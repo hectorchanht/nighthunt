@@ -6,6 +6,8 @@
     <!-- WAVE-4-RESONANCE -->
     <!-- WAVE-5-CIV -->
     <!-- NH-FTUE-FIX -->
+    <!-- NH-GLYPH-LIT -->
+    <!-- NH-P0-FIX -->
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
@@ -398,6 +400,10 @@
       .codex-row .st{ margin-left:auto; font-size:.7rem; font-weight:900; border:2px solid var(--bronze-lo); border-radius:999px; background:#0d0a08; padding:.12rem .55rem; color:var(--ink-dim); white-space:nowrap; }
       .codex-row .st.own{ border-color:var(--jade-lo); color:var(--jade-hi); }
       .codex-row .st.rare{ border-color:var(--gold); color:var(--gold); }
+      /* NH-GLYPH-LIT：識字進度格 — 已識出 glyph 本身（跟對照表色）、未識只出灰階問號（唔劇透含義） */
+      .lit-grid{ display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.45rem; }
+      .lit-cell{ width:2.3rem; height:2.3rem; display:flex; align-items:center; justify-content:center; font-size:1.15rem; font-weight:900; background:#0d0a08; border:2px solid var(--bronze-lo); }
+      .lit-cell.unknown{ color:#5a5142; border-color:#2b2119; }
       .more-row{ display:flex; align-items:center; width:100%; min-height:3.4rem; margin-top:.5rem; padding:.6rem .8rem; background:#1a140d; border:2px solid var(--bronze-lo); color:var(--ink); font-weight:900; font-size:1rem; text-align:left; }
       .more-row .chev{ margin-left:auto; color:var(--bronze-hi); }
       /* FTUE wave 1: move only, pulsing hint, skills dimmed */
@@ -501,6 +507,15 @@
       #tutPillText b{ color:var(--jade-hi); display:block; font-size:.9rem; }
       #tutPillText .tut-soft{ display:block; color:var(--ink-dim); font-size:.68rem; margin-top:.15rem; }
       #tutSkipBtn{ flex:0 0 auto; background:#0d0a08; color:var(--jade-hi); border:2px solid var(--jade-lo); padding:.3rem .6rem; font-weight:900; font-size:.8rem; }
+      /* ===== NH-P0-FIX：面序列化＋非阻塞教學 =====
+         .face-hide = 低級面俾高級面壓住嗰陣嘅唯一隱藏手段（display:none !important — 連 inline display 都壓得住，唔係半透明疊住）。
+         教學面本體（tutBar／gearToast）pointer-events:none — 只有佢哋自己嘅掣（跳過／復原）攞得返事件；
+         非 modal 元素永遠唔准攔截搖桿／戰場輸入。 */
+      .face-hide{ display:none !important; }
+      #tutBar{ pointer-events:none; }
+      #tutSkipBtn{ pointer-events:auto; }
+      #gearToast{ pointer-events:none; }
+      #gearToast button{ pointer-events:auto; }
       /* 打擊字（漫畫 SFX 大字）：單一節點、暫態、三段動畫 — 時長讀 SFX_BIG 常數（pop 120ms／hold 380ms／out 250ms） */
       #sfxBig{ position:absolute; left:50%; top:33%; transform:translate(-50%,-50%); z-index:9; pointer-events:none; opacity:0; font-family:"DotGothic16","Noto Sans TC",sans-serif; font-weight:900; color:var(--gold); -webkit-text-stroke:2px #0d0a08; text-shadow:0 0 0 #0d0a08, 3px 3px 0 rgba(13,10,8,.85), 0 0 26px rgba(242,201,76,.45); white-space:nowrap; }
       #sfxBig.on{ animation:sfxBigAnim .75s ease-out forwards; }
@@ -791,6 +806,7 @@
                 <button type="button" data-folder="rune">符文</button>
               </div>
               <div id="codexList"></div>
+              <div id="literacyPanel" style="text-align:left;font-size:.84rem;line-height:1.6;margin-top:.7rem;background:#141b16;border:2px solid var(--jade-lo);padding:.6rem .7rem"></div>
               <div class="px" style="margin-top:.6rem;text-align:left">ELITE AFFIXES 精英詞綴</div>
               <div id="affixPanel" style="text-align:left;font-size:.78rem;line-height:1.55;color:var(--ink-dim)"></div>
               <div id="wuxingPanel" style="text-align:left;font-size:.8rem;line-height:1.65;margin-top:.7rem;background:#141b16;border:2px solid var(--jade-lo);padding:.6rem .7rem">
@@ -4278,8 +4294,34 @@ function claimMission(listName, idx){
 }
 
 /* ---------- 獵績 durable record (versioned, migrate-forward, never wipe) ---------- */
+/* ===== NH-GLYPH-LIT：識字率（glyph literacy）— 跨 game 可攜規格 =====
+   存檔形狀（可攜・將來其他 Dawn game 接同一套）：SAVE.literacy = { [glyphId]: true }
+   glyphId 一律用既有 glyph 對照表嘅 id，唔另起 id 系統：
+     - 元素：ELEMENTS 嘅 key（metal／wood／water／fire／earth）
+     - 融合行：FUSION_ELEMENTS 嘅 key（liao／rong／ci／lei／wuzhang）
+     - 形態：FORM_GLYPHS 嘅 key（環繞／地效／脈衝／連鎖／斬擊／追蹤／投射）
+   字典總數 = glyphDict().length（即三表合併・讀同一常數，唔寫死）。
+   落旗時機（只此兩處・in-context 教學段完成嗰刻，見 openDraft 揀牌 handler）：
+     ① FTUE 步5（draft 揀牌完成）→ 教今次 offered 卡出現過嘅元素 id＋形態 id；
+     ② 首次 draft 教學段（draftTeach banner・跳過 FTUE 嘅玩家都經呢段）揀牌完成 → 同上。
+   冇 glyph 教學內容嘅步（步1–4／步6）唔落旗。圖鑑入面嘅 glyph 對照表（五行矩陣等）只供玩家
+   自己翻查，唔算「教」— renderCodex／識字進度面永不落旗，旗只嚟自上面兩段 in-context 教學。
+   已識唔重教：glyphTeachSegment(ids) 只回未識嗰啲；全識 → show=false（嗰段自動跳過＝當已展示，
+   FTUE 步本身嘅完成判定唔俾跳過卡住 — 步5 照樣靠揀牌完成）。 */
+function glyphIdKnown(id){ if(!id||typeof id!=="string") return false; if(ELEMENTS[id]||FUSION_ELEMENTS[id]) return true; try{ return !!FORM_GLYPHS[id]; }catch(e){ return false; } } /* FORM_GLYPHS 喺檔尾先定義 — 首次 loadSave 經 normalizeSave 行到呢度嗰陣佢未初始化，try/catch 兜住（嗰刻 literacy 必然係空，唔會誤殺） */
+function glyphDict(){ const out=[]; for(const k in ELEMENTS) out.push({id:k, glyph:ELEMENTS[k].name, col:ELEMENTS[k].col}); for(const k in FUSION_ELEMENTS) out.push({id:k, glyph:FUSION_ELEMENTS[k].glyph, col:FUSION_ELEMENTS[k].col}); let fg=null; try{ fg=FORM_GLYPHS; }catch(e){} if(fg) for(const k in fg) out.push({id:k, glyph:fg[k], col:"#c9b894"}); return out; }
+function glyphTotal(){ return glyphDict().length; }
+function glyphTaught(id){ return !!((typeof SAVE!=="undefined"&&SAVE&&SAVE.literacy)||{})[id]; }
+function literacyCount(){ const l=(typeof SAVE!=="undefined"&&SAVE&&SAVE.literacy)||{}; return Object.keys(l).length; }
+function untaughtOf(ids){ return (ids||[]).filter((id,i,a)=>id&&a.indexOf(id)===i&&!glyphTaught(id)); }
+function glyphTeachSegment(ids){ const fresh=untaughtOf(ids); return { show:fresh.length>0, fresh:fresh }; } /* 教學段守門：fresh 空 = 成段跳過 */
+function teachGlyphs(ids){ if(typeof SAVE==="undefined"||!SAVE) return 0; if(!SAVE.literacy||typeof SAVE.literacy!=="object") SAVE.literacy={}; let added=0; for(const id of (ids||[])){ if(glyphIdKnown(id)&&!SAVE.literacy[id]){ SAVE.literacy[id]=true; added++; } } if(added>0) persistSave(); return added; }
+function draftOfferGlyphIds(offered){ const ids=[]; for(const it of (offered||[])){ if(!it||!it.key||typeof WEAPONS==="undefined"||!WEAPONS[it.key]) continue; const e=(typeof effElement==="function")?effElement(it.key):null; if(e&&(ELEMENTS[e]||FUSION_ELEMENTS[e])) ids.push(e); const f=(typeof weaponForm==="function")?weaponForm(it.key):null; if(f) ids.push(f); } return ids.filter((v,i,a)=>a.indexOf(v)===i); } /* draft 卡 glyph chip 嘅同一套出處（glyphChipsHtml）：元素 id＋形態 id */
+function renderLiteracy(){ const el=$("literacyPanel"); if(!el) return; const dict=glyphDict(), total=dict.length, known=literacyCount();
+  let cells=""; for(const d of dict){ if(glyphTaught(d.id)) cells+='<span class="lit-cell known" style="border-color:'+d.col+';color:'+d.col+'">'+d.glyph+'</span>'; else cells+='<span class="lit-cell unknown">？</span>'; } /* 已識用 glyph 本身列（唔用文字名）；未識只出問號 — 唔劇透未見 glyph 嘅形同義（漸進披露） */
+  el.innerHTML='<span class="px" style="font-size:.52rem;color:var(--jade-hi)">GLYPH LITERACY '+t("lit_title")+'</span><div style="margin-top:.35rem">'+t("lit_known")+' <b style="color:var(--jade-hi)">'+known+'</b> / '+total+'</div><div class="lit-grid">'+cells+'</div>'; }
 const SAVE_KEY="nighthunt-save", SAVE_BACKUP_KEY="nighthunt-save-backup", SAVE_VERSION=4;
-function defaultSave(){ return { schemaVersion:SAVE_VERSION, best:{wave:0,level:0,time:0,combo:0,kills:0,jade:0}, totals:{runs:0,kills:0,jade:0,bossKills:0,time:0}, history:[], bank:0, skyJade:0, nightsCleared:0, continueUses:0, goalActive:"", goalDone:[], missions:null, meta:{hp:0,dmg:0,atk:0,spd:0,crit:0,magnet:0,armor:0}, unlocks:{startWeapon:false,startWeaponKey:"jadeshot",thirdSkill:false,healPack:0,startPick:0}, profile:{name:"無名獵手"}, alloc:{crit:0,dmg:0,dash:0,spd:0,magnet:0,nova:0}, mastery:{}, vault:[], modeBests:{}, heroCalamity:{yuling:0,hunter:0,guardian:0,fushi:0,yushou:0,yexunren:0}, marks:{qilin:0}, flags:{}, vaultGear:[], weaponPerm:{}, skillLv:{dash:1,burst:1,aegis:1}, skillCeil:{dash:1,burst:1,aegis:1}, sockets:{}, skillMut:{dash:{m3:null,m5:null},burst:{m3:null,m5:null},aegis:{m3:null,m5:null}}, skillBookSeen:{}, petMut:{}, runewordsFound:[], affixMarks:{}, weaponGodPerm:{}, quenched:{}, permMods:{}, charmBag:0, lairMats:{}, patrolClaimed:[], firsts:{}, comebackAt:0, profession:null, profBranch:null, profDeep:false, skillAlloc:{dash:0,burst:0,aegis:0}, booksLearned:0, affinity:{metal:0,wood:0,water:0,fire:0,earth:0}, hunterPts:0, pathPicks:[], procBind:{}, skillUse:{dash:0,burst:0,aegis:0}, profDeepNight:0, dailyBest:{}, settings:{hero:"yuling",mode:"standard",calamity:1,lang:"zht",atkMode:"auto",stickSens:1,stickDead:0.08,gearMode:"auto",viewRange:"far",camDrift:true}, territory:{hunt:0,mine:0,altar:0,tower:0,store:0,market:0,court:0,spent:0,lastTick:0,pending:0}, civ:{tier:0,policy:{},tierBase:{},pendingJade:0,pendingMats:0,lastTick:0,matCursor:0}, pvp:{wins:0,losses:0,draws:0}, runes:{owned:{},socketed:[]}, lore:{shards:[]}, fires:[], firesDiscovered:[], socketedEver:[], fusionOwned:[], fusionBooks:{}, fusionSockets:{}, biomeMastery:{}, dashStyle:"base", speciesKills:{}, cosmetics:[], packsOwned:[], packSkillPts:0, cosmeticDisplay:"", title:"", shelter:0, shelterClaimed:[], yyTokens:{yang:0,yin:0}, yyAttune:{}, windParts:0, windMods:0, investigations:{}, tut:{state:"active",step:1}, createdAt:Date.now(), updatedAt:Date.now() }; }
+function defaultSave(){ return { schemaVersion:SAVE_VERSION, best:{wave:0,level:0,time:0,combo:0,kills:0,jade:0}, totals:{runs:0,kills:0,jade:0,bossKills:0,time:0}, history:[], bank:0, skyJade:0, nightsCleared:0, continueUses:0, goalActive:"", goalDone:[], missions:null, meta:{hp:0,dmg:0,atk:0,spd:0,crit:0,magnet:0,armor:0}, unlocks:{startWeapon:false,startWeaponKey:"jadeshot",thirdSkill:false,healPack:0,startPick:0}, profile:{name:"無名獵手"}, alloc:{crit:0,dmg:0,dash:0,spd:0,magnet:0,nova:0}, mastery:{}, vault:[], modeBests:{}, heroCalamity:{yuling:0,hunter:0,guardian:0,fushi:0,yushou:0,yexunren:0}, marks:{qilin:0}, flags:{}, vaultGear:[], weaponPerm:{}, skillLv:{dash:1,burst:1,aegis:1}, skillCeil:{dash:1,burst:1,aegis:1}, sockets:{}, skillMut:{dash:{m3:null,m5:null},burst:{m3:null,m5:null},aegis:{m3:null,m5:null}}, skillBookSeen:{}, petMut:{}, runewordsFound:[], affixMarks:{}, weaponGodPerm:{}, quenched:{}, permMods:{}, charmBag:0, lairMats:{}, patrolClaimed:[], firsts:{}, comebackAt:0, profession:null, profBranch:null, profDeep:false, skillAlloc:{dash:0,burst:0,aegis:0}, booksLearned:0, affinity:{metal:0,wood:0,water:0,fire:0,earth:0}, hunterPts:0, pathPicks:[], procBind:{}, skillUse:{dash:0,burst:0,aegis:0}, profDeepNight:0, dailyBest:{}, settings:{hero:"yuling",mode:"standard",calamity:1,lang:"zht",atkMode:"auto",stickSens:1,stickDead:0.08,gearMode:"auto",viewRange:"far",camDrift:true}, territory:{hunt:0,mine:0,altar:0,tower:0,store:0,market:0,court:0,spent:0,lastTick:0,pending:0}, civ:{tier:0,policy:{},tierBase:{},pendingJade:0,pendingMats:0,lastTick:0,matCursor:0}, pvp:{wins:0,losses:0,draws:0}, runes:{owned:{},socketed:[]}, lore:{shards:[]}, fires:[], firesDiscovered:[], socketedEver:[], fusionOwned:[], fusionBooks:{}, fusionSockets:{}, biomeMastery:{}, dashStyle:"base", speciesKills:{}, cosmetics:[], packsOwned:[], packSkillPts:0, cosmeticDisplay:"", title:"", shelter:0, shelterClaimed:[], yyTokens:{yang:0,yin:0}, yyAttune:{}, windParts:0, windMods:0, investigations:{}, tut:{state:"active",step:1}, literacy:{}, createdAt:Date.now(), updatedAt:Date.now() }; }
 function num(v){ const n=Number(v); return isFinite(n)&&n>=0?n:0; }
 function normalizeSave(src){
   const out=defaultSave(); if(!src||typeof src!=="object") return out;
@@ -4370,6 +4412,8 @@ function normalizeSave(src){
   ["jpRegionDone","iwatoSeen","specMark"].forEach(keepAny); /* specMark 係字串 — keepObj 嘅 object 檢查會擋走佢（harness save.whitelist 捉到） */
   out.fusionCores=Math.min(99999, num(src.fusionCores)); out.mercyStreak=Math.min(9999, num(src.mercyStreak));
   out.resoPeak=Math.min(100, num(src.resoPeak)); /* WAVE-4：歷史共鳴峰值 — 蛻變棘齒讀佢，唔保留即 reload 洗走（P0-1 同類） */
+  /* NH-GLYPH-LIT：識字旗入白名單 — literacy = { glyphId: true }，id 只收既有對照表（ELEMENTS／FUSION_ELEMENTS／FORM_GLYPHS）嘅 key，其餘丟棄；reload 唔洗走 */
+  if(src.literacy && typeof src.literacy==="object"){ for(const k in src.literacy) if(glyphIdKnown(k) && src.literacy[k]) out.literacy[k]=true; }
   /* NH-FTUE-FIX：FTUE 教學狀態入白名單 — 有效值原樣保留；舊存檔冇呢欄嗰陣，打過局／清過夜嘅當已教完（唔好煩老玩家），真・新存檔保留 default 嘅 active／步1 */
   if(src.tut && (src.tut.state==="active"||src.tut.state==="done"||src.tut.state==="skipped")){ out.tut={ state:src.tut.state, step:Math.max(1, Math.min(6, num(src.tut.step)||1)) }; }
   else if((src.totals&&(src.totals.runs||0)>0) || (src.nightsCleared||0)>0){ out.tut={ state:"done", step:6 }; }
@@ -4425,6 +4469,9 @@ const STRINGS = {
   tut_soft:{zht:"教學中：同場敵人 ≤{cap}・出怪間隔 ×{mul}・敵速 ×{spd}",en:"Teaching: enemies ≤{cap} · spawn interval ×{mul} · enemy speed ×{spd}",ja:"指南中：敵 ≤{cap}・出現間隔 ×{mul}・敵速度 ×{spd}",ko:"안내 중: 적 ≤{cap} · 출현 간격 ×{mul} · 적 속도 ×{spd}"},
   tut_done_t:{zht:"教學完成",en:"Tutorial complete",ja:"チュートリアル完了",ko:"튜토리얼 완료"},
   tut_done_b:{zht:"基本操作已經教晒 — 之後全速開考，唔再調軟。",en:"Basics covered — full pressure from here on, no more softening.",ja:"基本操作は以上 — ここからは通常の圧力で、緩和なし。",ko:"기본 조작은 여기까지 — 이제부터 정상 압력, 완화 없음."},
+  lit_title:{zht:"識字進度",en:"Glyph Literacy",ja:"識字進度",ko:"글자 이해도"},
+  lit_known:{zht:"已識",en:"Known",ja:"習得済み",ko:"익힌 글자"},
+  lit_new:{zht:"新字",en:"New glyphs",ja:"新しい字",ko:"새 글자"},
   tut_s1t:{zht:"第一步 — 移動",en:"Step 1 — Move",ja:"ステップ1 — 移動",ko:"1단계 — 이동"},
   tut_s1b:{zht:"拖動（或 WASD／搖桿）嚟移動 — 行一段短路就完成呢步。",en:"Drag (or WASD / stick) to move — cover a short distance to finish this step.",ja:"ドラッグ（または WASD／スティック）で移動 — 少し進めば完了。",ko:"드래그(또는 WASD/스틱)로 이동 — 조금만 움직이면 완료."},
   tut_s2t:{zht:"第二步 — 自動攻擊＋走位",en:"Step 2 — Auto-attack & positioning",ja:"ステップ2 — 自動攻撃と位置取り",ko:"2단계 — 자동 공격과 무빙"},
@@ -4881,6 +4928,7 @@ function announceEvent(name, sub, opts){
   announceTick(0);
 }
 function announceTick(dt){
+  if(typeof FACE_TEACH_SUPPRESSED!=="undefined" && FACE_TEACH_SUPPRESSED) return; /* NH-P0-FIX：公告（教學級）俾決定／modal 面壓住嗰陣，顯示時鐘暫停 — 排隊等高級面散場先繼續，唔丟棄、唔疊面 */
   if(announceCurrent){
     announceElapsed+=dt;
     if(announceElapsed>=Math.max(ANNOUNCE.hold, ANNOUNCE.minShow)){
@@ -6008,20 +6056,34 @@ function gearToast(html, undo, recycledN){
   const el=$("gearToast"); if(!el) return;
   gearUndoState=undo||null;
   el.dataset.recycled=String(recycledN);
+  el.dataset.decision=undo?"1":""; /* NH-P0-FIX：有【復原】掣 = 決定面（faceSync／watchdog 當佢可見決定面計）；冇掣 = 純通知（教學級） */
   html=html+"（本局回收 "+recycledN+" 件）";
   el.innerHTML=html+(undo?' <button type="button" id="gearUndoBtn" style="margin-left:.35rem;padding:.18rem .55rem;background:#0d0a08;color:var(--gold);border:2px solid var(--gold);font-weight:900">復原</button>':"");
-  el.style.display="block";
+  el.style.display="block"; el.style.pointerEvents="none"; /* 本體唔攔輸入（CSS 已定）；只有【復原】掣攞事件 */
   const ub=$("gearUndoBtn"); if(ub) ub.addEventListener("click", undoAutoGear);
   if(gearToastTimer) clearTimeout(gearToastTimer);
-  gearToastTimer=setTimeout(()=>{ el.style.display="none"; gearUndoState=null; }, 5000);
+  gearToastTimer=setTimeout(gearToastHide, 5000);
+}
+function gearToastHide(){ /* NH-P0-FIX：決定面收尾單一出處 — DOM 隱藏＋pointer-events 雙保險、清 pending、補開排隊中嘅 draft */
+  const el=$("gearToast"); if(el){ el.style.display="none"; el.style.pointerEvents="none"; }
+  gearUndoState=null;
+  consumeDraftQueue();
+}
+function consumeDraftQueue(){ /* NH-P0-FIX：draft 隊列單一消費點 — 決定面（人手卡／復原）未清嗰陣唔准開；清咗即刻補開（resolveLootChoice／gearToastHide／watchdog 共用） */
+  if(!G || !G.draftQueued) return false;
+  if(G.pendingLoot || gearUndoState) return false; /* 仲有更高級決定未決 → 繼續排隊 */
+  G.draftQueued=false;
+  if((G.pendingLevels||0)>0){ openDraft(); return true; }
+  return false;
 }
 function undoAutoGear(){
   const u=gearUndoState; if(!u||!G) return; gearUndoState=null;
-  const el=$("gearToast"); if(el) el.style.display="none";
+  const el=$("gearToast"); if(el){ el.style.display="none"; el.style.pointerEvents="none"; } /* NH-P0-FIX：解決即刻喺 DOM 收起＋斷事件，唔留殘影 overlay */
   if(u.type==="equip"){ const ix=G.weapons.findIndex(w=>w.key===u.inst.key && (w.stars||0)===(u.inst.stars||0) && (w.god||null)===(u.inst.god||null)); if(ix>=0) G.weapons.splice(ix,1); if(u.replaced){ G.weapons.push(u.replaced); G.jade-=u.rv; G.gearRecycled=Math.max(0,(G.gearRecycled||0)-1); } refreshSets(); }
   else if(u.type==="recycle"){ G.jade-=u.rv; G.gearRecycled=Math.max(0,(G.gearRecycled||0)-1); u.inst._undoManual=true; (G.lootQueue=G.lootQueue||[]).unshift(u.inst); drainLootQueue(); }
   else if(u.type==="store"){ const fi=G.runFinds.findIndex(f=>f.kind==="weapon"&&f.key===u.inst.key); if(fi>=0) G.runFinds.splice(fi,1); u.inst._undoManual=true; (G.lootQueue=G.lootQueue||[]).unshift(u.inst); drainLootQueue(); }
   dmgNum(G.player.x, G.player.y-52, "已復原", "#c9b894", true); sfx.buy(); updateHUD();
+  consumeDraftQueue(); /* NH-P0-FIX：復原決定清咗 → 排隊中嘅 draft 即刻補開（人手卡經 drainLootQueue 先生效，嗰陣 consume 會因 pendingLoot 在場自動讓路） */
 }
 function applyAutoGear(inst, verdict){
   const sc=instScore(inst);
@@ -6118,10 +6180,10 @@ function showLootChoice(){
     +" "+elemPillHtml(inst.key); /* 修正版面：一句人話（理解）＋一列 pill（掃描／比較：評分・delta・星・元素・神綴）— 術語長句同 prose 收返入詳細卡 */
   $("lootEquipBtn").textContent = G.weapons.length<6 ? "著上" : "著上（換走最低分）";
   $("lootRecycleBtn").textContent = "回收 +"+Math.max(8,Math.round(sc/2))+" 玉";
-  el.style.display="block";
+  el.style.display="block"; el.style.pointerEvents="auto"; /* NH-P0-FIX：決定卡在場 = 可見＋㩒得到（同收起嗰陣嘅 none 對版） */
 }
 function resolveLootChoice(how){
-  const inst=G.pendingLoot; if(!inst) return; G.pendingLoot=null; $("lootChoice").style.display="none";
+  const inst=G.pendingLoot; if(!inst) return; G.pendingLoot=null; { const lcEl=$("lootChoice"); lcEl.style.display="none"; lcEl.style.pointerEvents="none"; } /* NH-P0-FIX：解決即刻收起＋斷事件（雙保險），唔留殘影食 touch */
   if(how==="equip"){
     if(G.weapons.length>=6){ let wi=0, ws=1e9; G.weapons.forEach((w,i)=>{ const sc2=scoreOf(w.key,w.tier||1,w.stars||0,w.god||null); if(sc2<ws){ws=sc2;wi=i;} }); G.weapons.splice(wi,1); }
     G.weapons.push(inst); refreshSets(); revealDim("elem","新維度：五行 — 屬性相剋，怪頭頂有屬性點，圖鑑有矩陣"); dmgNum(G.player.x,G.player.y-52,"著上 "+WEAPONS[inst.key].name+"！","#7df0bb",true);
@@ -6131,7 +6193,7 @@ function resolveLootChoice(how){
   } else { const v=Math.max(8,Math.round(scoreOf(inst.key,1,inst.stars,inst.god)/2)); G.jade+=v; dmgNum(G.player.x,G.player.y-52,"回收 +"+v+" 玉","#c9b894",true); }
   if(how==="equip") G.runFinds.push({kind:"weapon", key:inst.key, name:WEAPONS[inst.key].name, stars:inst.stars||0, god:inst.god||null, dual:inst.dual||null, sealed:false});
   sfx.buy(); updateHUD();
-  if(G.draftQueued){ G.draftQueued=false; openDraft(); return; } /* C-P1-2：卡面清咗先開返排隊中嘅 draft */
+  if(consumeDraftQueue()) return; /* NH-P0-FIX：卡面清咗先開返排隊中嘅 draft（單一消費點 consumeDraftQueue，取代舊 inline 分支） */
   drainLootQueue(); /* 隊入面下一件照行自動／人手分流（唔再盲彈卡） */
 }
 $("lootEquipBtn").addEventListener("click", ()=>resolveLootChoice("equip"));
@@ -6723,18 +6785,22 @@ const DRAFT_OPEN_MS = 0; /* NH-FTUE-FIX 追加3：draft 開面過渡 = 0ms — t
 const DRAFT_FACE_TEXT_MAX = 80; /* NH-FTUE-FIX 追加2：draft 決策面可見非卡文字上限（字元）— 標題＋一行提示＋流派掣，解釋一律入披露層；harness draft.face 對照 */
 function openDraft(){
   if(G && G.pendingLoot){ G.draftQueued=true; return; } /* C-P1-2：人手卡未決 → draft 排隊，唔疊面；resolveLootChoice 會補開 */
+  if(typeof gearUndoState!=="undefined" && gearUndoState){ if(G) G.draftQueued=true; return; } /* NH-P0-FIX：裝備決定（復原）未決 → draft 同樣排隊（決定卡 > draft）；gearToastHide／undoAutoGear 收尾經 consumeDraftQueue 補開 */
   G.mode="draft"; G.timeScale=(typeof G.tsTarget==="number")?G.tsTarget:(G.timeScale||1); /* 開面嗰下 timeScale 直接 snap 去目標（DRAFT_OPEN_MS=0） */
   tutStart(5); /* NH-FTUE-FIX：教學步5 — 第一次開 draft 面嗰陣出 */ hideAll(); $("draftOverlay").classList.add("on"); /* 全屏接管＋世界凍結（loop 只喺 play/sweep 行 update）— 揀牌係儀式，零時間壓力 */
   if(!G.draftOffered) G.draftOffered=draftOfferNew(); /* 牌一出就鎖定：睇流派來回唔重擲 */
   if(!(SAVE.firsts&&SAVE.firsts.draftTeach)){ if(!SAVE.firsts) SAVE.firsts={}; SAVE.firsts.draftTeach=1; persistSave(); G._draftTeach=true; } /* 草稿首次教學：喺 draftLuck 行前面印明點揀 */
   { const lk=luckOf(); const dl=$("draftLuck"); if(dl) dl.innerHTML=(G._draftTeach?("<b style='color:#7df0bb'>揀牌 — 先教後考</b>：升級獎勵，三揀一（有時四揀一）；㩒一張即刻生效成局，唔使留返之後。揀完返戰場。<br/>"):"")+"運勢 <b style='color:var(--gold)'>"+lk.total+"</b>（通夜 +"+lk.base+"・今局運星 +"+lk.run+"）— 第 4 選出現率 <b style='color:var(--gold)'>"+Math.round(fourthChance(lk.total)*100)+"%</b>"+(G.draftOffered.length>=4?" <span class='pill sm' style='border-color:var(--gold);color:var(--gold)'>今次出咗第 4 選！</span>":"")+"<br/><span style='color:var(--ink-dim)'>提升運勢，增加攞到 4 個選擇嘅機會。</span>"; }
+  { const seg=glyphTeachSegment(draftOfferGlyphIds(G.draftOffered)); G._litSeg=seg; if(seg.show && (G._draftTeach || (G.tut&&G.tut.activeStep===5))){ const dl2=$("draftLuck"); if(dl2){ const gm={}; glyphDict().forEach(d=>{ gm[d.id]=d; }); dl2.innerHTML+="<br/>"+t("lit_new")+"：" + seg.fresh.map(id=>{ const d=gm[id]; return d?('<span class="gchip" style="border-color:'+d.col+';color:'+d.col+'">'+d.glyph+'</span>'):""; }).join(""); } } } /* NH-GLYPH-LIT：教學段只教未識嘅 glyph（用 glyph 本身呈現）；全識 → seg.show=false，新字段成段跳過（＝當已展示，唔卡步5 完成判定） */
   { const dp=$("draftPips"); if(dp){ const counts=heldElementCounts(); const committed=committedElements(); dp.innerHTML = Object.keys(ELEMENTS).map(el=>'<span style="margin-right:.5rem;color:'+ELEMENTS[el].col+'">'+ELEMENTS[el].name+" "+"●".repeat(counts[el]||0)+"○".repeat(Math.max(0,3-(counts[el]||0)))+'</span>').join("") + '<span style="color:var(--ink-dim)">已-commit 元素線 '+committed.length+'/3 — Tier 3 要先有 Tier 1｜概率：進化必出・Super 入池 50%・專精紋 45%・其餘均等</span>'; } }
   const bp=$("draftBuildPanel"); if(bp) bp.style.display="none"; { const dm2=$("draftMeta"); if(dm2) dm2.classList.remove("on"); } /* 每次開面：披露層收起，決策面保持乾淨 */
  { const bd=$("bagPanelDraft"); if(bd) bindBagPanel(bd);} /* 主動欄行囊：波次之間換入場（共用 bagPanelHtml） */
   const box=$("draftCards"); box.innerHTML=""; draftBtns=[];
   { const offered=G.draftOffered; if(offered.some(i=>i.kind==="weapon"||i.kind==="evo") && SAVE.flags && !SAVE.flags.score){ SAVE.flags.score=true; persistSave(); }
   offered.forEach((it,idx)=>{ const el=draftCardEl(it, idx, chosen=>{
+    const litTeach=(G.tut&&G.tut.activeStep===5)||!!G._draftTeach; /* NH-GLYPH-LIT：今次揀牌屬唔屬教學段（FTUE 步5／首次 draft 教學）— 要喺 tutComplete 清走 activeStep 之前讀 */
     tutComplete(5); /* NH-FTUE-FIX：教學步5 — 揀完一張即完成 */
+    if(litTeach) teachGlyphs(draftOfferGlyphIds(offered)); /* NH-GLYPH-LIT：落旗 — 今次 offered 卡出現過嘅元素 id＋形態 id 入 SAVE.literacy（{ glyphId: true }） */
     missionEvent("draft", {});
     G._draftTeach=false; const _axesBefore=hunterAxes();
     if(applyItem(chosen)===false && !draftRemedy(chosen)) return; /* 補救都完成唔到先唔消耗揀牌（draftRemedy 設計上永遠完成） */
@@ -7255,7 +7321,7 @@ try{ const nowC=Date.now(); const awayMs=SAVE.updatedAt?(nowC-SAVE.updatedAt):0;
 }; }
 
 /* ---------- HUD / overlays ---------- */
-function hideAll(){ document.querySelectorAll(".overlay").forEach(o=>o.classList.remove("on")); const lc=$("lootChoice"); if(lc) lc.style.display="none"; if(G&&G.pendingLoot){ (G.lootQueue=G.lootQueue||[]).unshift(G.pendingLoot); G.pendingLoot=null; } } /* C-P1-2：人手卡唔係 .overlay — hideAll 要埋佢，且未決嘅件排返入隊頭，唔准死後／重開殘留死卡 */
+function hideAll(){ document.querySelectorAll(".overlay").forEach(o=>o.classList.remove("on")); const lc=$("lootChoice"); if(lc){ lc.style.display="none"; lc.style.pointerEvents="none"; } if(G&&G.pendingLoot){ (G.lootQueue=G.lootQueue||[]).unshift(G.pendingLoot); G.pendingLoot=null; } } /* C-P1-2：人手卡唔係 .overlay — hideAll 要埋佢，且未決嘅件排返入隊頭，唔准死後／重開殘留死卡；NH-P0-FIX：收起同時斷 pointer-events（雙保險） */
 /* ---------- 屏幕紀律（Hector）：一層 header、冇世界漏邊、數字必帶 style ---------- */
 function syncChrome(){ /* 局內 HUD 只准喺一局入面出現；選單／地圖／對戰／結算等 shell 只顯示自己嗰層狀態列 */
   const hud=$("hud"); if(!hud) return;
@@ -9077,9 +9143,9 @@ function gateSelfCheck(){
     G=newGame(); G.haunt=false; G.started=true; startWave(1);
     const lair=G.lairs.find(l=>l.id==="kunlun"); const boss=G.enemies.find(e=>e.lairId==="kunlun");
     G.player.hp=1000000; G.player.x=lair.x+LAIR_WAKE_R+30; G.player.y=lair.y;
-    update(0.1);
+    update(0.1); tickLairTriggers(); /* NH-P0-FIX：跟 loop 嘅真派發（update＋每幀 tickLairTriggers）— wake 判定而家喺解耦嗰邊，斷言語義不變 */
     const taught = SAVE.flags.lairTaught===1 && !lair.woken;
-    G.player.x=lair.x; G.player.y=lair.y; update(0.1);
+    G.player.x=lair.x; G.player.y=lair.y; update(0.1); tickLairTriggers();
     ok("lair.teach", !!boss && taught && lair.woken===true && boss.woken===true, "巢穴：企喺警戒圈外 30px → 先彈教學（lairTaught）未觸發；企入圈（半徑 "+LAIR_WAKE_R+"）→ lair.woken＋守巢者 woken 出擊");
   }catch(err){ ok("lair.teach", false, String(err&&err.message||err)); }
   try{ /* Dawn Analytics 接入斷言：DA 存在／init 入隊 session_start／milestone 去重／opt-out 寫 key 即停／CF beacon 在頁 — 全部用 test key＋靜音＋狀態全還原，唔污染真旗標同真 session */
@@ -9259,6 +9325,101 @@ function gateSelfCheck(){
     ok("tut.draft", d5on && d5done, "FTUE 步5：指針去到步5嗰陣開 draft → 步5 提示在場（pill 疊喺 draft 面之上）；㩒第一張卡 → 步5 完成、步號 →6");
     TUT_LIVE=realTUTLIVE; announceReset(); sfxReset();
   }catch(err){ ok("tut.start", false, String(err&&err.message||err)); }
+  try{ /* NH-GLYPH-LIT：識字率 — fresh 渲染／落旗＋持久／已識跳段／圖鑑對數（唔准自比：兩邊讀同一來源對數） */
+    const realTUTL=TUT_LIVE; TUT_LIVE=true;
+    SAVE=fakeSave(s=>{ s.literacy={}; s.tut={state:"done",step:6}; });
+    renderCodex();
+    const lpF=$("literacyPanel");
+    const freshOk = literacyCount()===0 && glyphTotal()===glyphDict().length && glyphTotal()>0 && !!lpF && lpF.querySelectorAll(".lit-cell.known").length===0 && lpF.querySelectorAll(".lit-cell.unknown").length===glyphTotal() && lpF.textContent.indexOf("/ "+glyphTotal())>=0;
+    ok("lit.fresh", freshOk, "fresh save：識字數 0・圖鑑識字進度面照常渲染唔出錯（未識格 "+glyphTotal()+" 全部問號・零已識格）・總數 "+glyphTotal()+" = glyphDict() 對照表長度（ELEMENTS＋FUSION_ELEMENTS＋FORM_GLYPHS 合併・讀同一常數冇寫死）");
+    SAVE=fakeSave(s=>{ s.literacy={}; s.tut={state:"active",step:5}; });
+    G=newGame(); G.haunt=false; G.pendingLevels=1; G.mode="play";
+    const poolL=draftPool(); const wItemL=poolL.find(i=>i.key==="jadeshot")||poolL.find(i=>WEAPONS[i.key]);
+    G.draftOffered=[wItemL];
+    const wantIds=draftOfferGlyphIds(G.draftOffered);
+    openDraft();
+    const segBefore=glyphTeachSegment(wantIds);
+    const dbL=(typeof draftBtns!=="undefined"?draftBtns:[]).filter(b=>b&&!b.disabled); if(dbL[0]) dbL[0].click();
+    const taughtOk = wantIds.length>0 && segBefore.show && wantIds.every(id=>SAVE.literacy[id]===true) && SAVE.tut.step===6;
+    persistSave(); const rrL=normalizeSave(JSON.parse(localStorage.getItem(SAVE_KEY)||"{}"));
+    const persistOk = wantIds.every(id=>rrL.literacy && rrL.literacy[id]===true);
+    ok("lit.teach", taughtOk && persistOk, "證據字串：存檔 key = SAVE.literacy・形狀 = { glyphId: true }（glyphId 用 ELEMENTS／FUSION_ELEMENTS／FORM_GLYPHS 既有 id，冇另起 id 系統）；落旗步 = FTUE 步5（draft 揀牌完成）＋首次 draft 教學段（draftTeach）— 今次驅動步5 完成 → 落旗 ["+wantIds.join("・")+"]（offered 卡嘅元素 id＋形態 id）・persistSave 後重讀仍在・normalizeSave 白名單唔洗走 ✓");
+    SAVE=normalizeSave(JSON.parse(localStorage.getItem(SAVE_KEY)||"{}"));
+    const segAfter=glyphTeachSegment(wantIds);
+    const otherId=glyphDict().map(d=>d.id).find(id=>wantIds.indexOf(id)<0);
+    const segOther=glyphTeachSegment([otherId]);
+    const skipOk = !segAfter.show && segAfter.fresh.length===0 && segOther.show && segOther.fresh.length===1 && segOther.fresh[0]===otherId && wantIds.every(id=>glyphTaught(id));
+    ok("lit.skip", skipOk, "reload 後再觸發同一批 glyph 嘅教學段 → glyphTeachSegment 回 show=false／fresh 空（成段跳過＝當已展示，唔卡步完成判定）；未教 glyph（"+otherId+"）嘅段照常出（fresh 只含未識嗰個）— 已識唔重教、未識照教");
+    renderCodex();
+    const lpC=$("literacyPanel");
+    const shownKnown=lpC?lpC.querySelectorAll(".lit-cell.known").length:-1;
+    const countOk = shownKnown===literacyCount() && literacyCount()===Object.keys(SAVE.literacy||{}).length && glyphTotal()===glyphDict().length && !!lpC && lpC.textContent.indexOf("/ "+glyphTotal())>=0;
+    ok("lit.codex", countOk, "圖鑑識字面對數：已識格 "+shownKnown+" = literacyCount() "+literacyCount()+" = SAVE.literacy 集合大小（兩邊讀同一來源）；總數 "+glyphTotal()+" = 對照表長度；已識格用 glyph 本身列（唔用文字名）、未識格問號灰階（唔劇透含義）・四語標籤 lit_title／lit_known 齊");
+    TUT_LIVE=realTUTL;
+  }catch(err){ ok("lit.teach", false, String(err&&err.message||err)); }
+  /* ================= NH-P0-FIX 新斷言組 p0.*（真機三症狀：面疊面／巢穴唔出怪／全凍結 — 拆單一閘 G.mode＋面集合，唔逐個症狀補鑊） ================= */
+  try{ /* p0.lair：UI 閘（mode=draft）＋守巢者被抽走（spawn 被吞嗰形）→ 入圈一 tick 原子補 spawn＋wake（用真機症狀本尊雷澤／雷神） */
+    SAVE=fakeSave(s=>{ s.flags={}; s.firsts={}; s.tut={state:"done",step:6}; });
+    G=newGame(); G.haunt=false; G.started=true; startWave(1);
+    const lairP=G.lairs.find(l=>l.id==="leize"); /* 雷澤（雷神 leishen）— 出生點本身就喺佢警戒圈內（距圈心 60 < LAIR_WAKE_R），真機症狀 2 嗰個巢 */
+    G.enemies=G.enemies.filter(e=>e.lairId!=="leize"); lairP.woken=false; /* 模擬 spawn 被吞：lair.alive=true 但成場冇守巢者 */
+    G.mode="draft"; /* UI pause 閘在場：舊版 wake 只喺 update 內、mode=play 先行 → 永不觸發 */
+    G.player.hp=1000000; G.player.x=lairP.x; G.player.y=lairP.y;
+    faceSync(); tickLairTriggers(); faceWatchdogTick(0.016); /* 照 loop() 每幀嗰組派發原位直行（faceSync→tickLairTriggers→watchdog）— 證明真 loop 入面、mode 唔係 play 都照落地 */
+    const bossP=G.enemies.find(e=>!e.dead&&e.lairId==="leize");
+    ok("p0.lair", !!bossP && lairP.woken===true && bossP.woken===true, "NH-P0-FIX p0.lair：fresh 開局 → 雷澤守巢者（雷神）預先抽走＋mode=draft → 玩家移入紅圈、照 loop 每幀派發一 tick：守巢者補 spawn 入 G.enemies ✓・lair.woken ✓・boss.woken ✓（同 tick 原子落地，冇經任何 UI 狀態旗；loop 呼叫點喺 loop() 主體、mode 派發之前）");
+    G.mode="play";
+  }catch(err){ ok("p0.lair", false, String(err&&err.message||err)); }
+  try{ /* p0.serial＋p0.toast＋p0.input：同一場景三段取樣 */
+    const menuWasOnP = $("menuOverlay") && $("menuOverlay").classList.contains("on");
+    SAVE=fakeSave(s=>{ s.tut={state:"active",step:1}; s.flags={}; s.firsts={}; });
+    G=newGame(); G.haunt=false; G.started=true; startWave(1); G.mode="play";
+    hideAll(); gearToastHide(); announceReset(); sfxReset(); /* 清走所有殘留面，取樣先純淨（gearToastHide 順手清埋上一場嘅復原 pending） */
+    const faceCountP=()=>{ let n=0;
+      if(document.querySelector(".overlay.on")) n++;
+      const lc2=$("lootChoice"); if(lc2 && lc2.style.display==="block" && !lc2.classList.contains("face-hide")) n++;
+      const gt2=$("gearToast"); if(gt2 && gt2.style.display==="block" && !gt2.classList.contains("face-hide")) n++;
+      const tb2=$("tutBar"); if(tb2 && tb2.classList.contains("on") && !tb2.classList.contains("face-hide")) n++;
+      const et2=$("eventToast"); if(et2 && et2.classList.contains("on") && !et2.classList.contains("face-hide")) n++;
+      const bc2=$("bossCard"); if(bc2 && bc2.classList.contains("on") && !bc2.classList.contains("face-hide")) n++;
+      return n; };
+    const teachCountP=()=>{ let n=0; const tb2=$("tutBar"); if(tb2 && tb2.classList.contains("on") && !tb2.classList.contains("face-hide")) n++; const et2=$("eventToast"); if(et2 && et2.classList.contains("on") && !et2.classList.contains("face-hide")) n++; const gt2=$("gearToast"); if(gt2 && gt2.style.display==="block" && gt2.dataset.decision!=="1" && !gt2.classList.contains("face-hide")) n++; return n; };
+    G.tut.activeStep=1; tutRefreshBar(); faceSync(); /* 教學 pending：步1 pill 在場 */
+    const s0=faceCountP(), t0=teachCountP();
+    G.pendingLoot={key:"sword",stars:0,god:null}; showLootChoice(); faceSync(); /* 教學期間觸發裝備決定 */
+    const s1=faceCountP(), t1=teachCountP();
+    const lcP=$("lootChoice"), btnP=$("lootEquipBtn"), rP=btnP.getBoundingClientRect();
+    const hitP=document.elementFromPoint(rP.left+rP.width/2, rP.top+rP.height/2);
+    const hitOk=!!hitP && (hitP===btnP || btnP.contains(hitP));
+    ok("p0.serial", s1===1 && lcP.style.display==="block" && hitOk, "NH-P0-FIX p0.serial：教學 pending 期間觸發裝備決定 → faceSync 後可見面數 "+s1+"（只得 lootChoice 決定卡・tutBar 已 .face-hide 排隊）・elementFromPoint 命中決定掣 = "+(hitP?(hitP.id||hitP.tagName):"null")+"（㩒得到）");
+    ok("p0.toast", s0<=1 && t0<=1 && t1===0, "NH-P0-FIX p0.toast：全程取樣 — 教學單獨在場：面數 "+s0+"・教學面 "+t0+"（≤1）；決定面在場：教學面 "+t1+"（=0，俾決定面壓住排隊，唔疊面）・任何一刻決定面 ≤1");
+    resolveLootChoice("store"); /* 解決決定 → 即刻驗 DOM 收起＋搖桿位移 */
+    const goneOk = lcP.style.display==="none" && lcP.style.pointerEvents==="none" && !G.pendingLoot;
+    const x0=G.player.x, y0=G.player.y, joyBakP={on:joy.on, dx:joy.dx, dy:joy.dy};
+    joy.on=true; joy.dx=1; joy.dy=0;
+    for(let i=0;i<5;i++) update(1/60);
+    joy.on=joyBakP.on; joy.dx=joyBakP.dx; joy.dy=joyBakP.dy;
+    const movedP=Math.hypot(G.player.x-x0, G.player.y-y0);
+    ok("p0.input", goneOk && movedP>1, "NH-P0-FIX p0.input：解決決定後 lootChoice 即刻 display:none＋pointer-events:none（雙保險・零殘影）・pendingLoot 清空 ✓；搖桿向右行 5 幀 → 玩家位移 "+movedP.toFixed(1)+"px（>1 = 輸入即刻生效，冇俾 stale 狀態食住）");
+    if(menuWasOnP) $("menuOverlay").classList.add("on");
+  }catch(err){ ok("p0.serial", false, String(err&&err.message||err)); }
+  try{ /* p0.watchdog：人造冇可見面嘅 stale pending-pause → N 秒內自動解除＋落旗；正常 draft 唔誤觸發 */
+    SAVE=fakeSave(s=>{ s.tut={state:"done",step:6}; s.flags={}; s.firsts={}; });
+    G=newGame(); G.haunt=false; G.started=true; startWave(1);
+    hideAll(); gearToastHide(); announceReset(); /* 清走所有可見面＋殘留決定 toast，保證 stuck 條件純淨 */
+    const fired0=faceWatch.fired;
+    G.mode="draft"; G.pendingLoot={key:"sword",stars:0,god:null}; /* 人造 stale：mode 停喺 draft 但冇 draft 面；pending 在但卡冇出 */
+    for(let i=0;i<PENDING_WATCHDOG_S*2;i++) faceWatchdogTick(0.5);
+    const firedOk = faceWatch.fired===fired0+1 && G.mode==="play" && faceWatch.lastReason.indexOf("draft")>=0;
+    const cardBack = !G.pendingLoot || $("lootChoice").style.display==="block"; /* pending 或者清咗（自動分流）、或者以可見卡重新呈現 — 唔准隱形 */
+    if(G.pendingLoot) resolveLootChoice("store"); gearToastHide(); /* 排走 watchdog 重新呈現嘅決定，先測正常 draft */
+    G.pendingLevels=1; G.mode="play"; openDraft();
+    const draftOn = G.mode==="draft" && $("draftOverlay").classList.contains("on");
+    for(let i=0;i<PENDING_WATCHDOG_S*2;i++) faceWatchdogTick(0.5);
+    const noFalse = faceWatch.fired===fired0+1 && G.mode==="draft";
+    ok("p0.watchdog", firedOk && cardBack && draftOn && noFalse, "NH-P0-FIX p0.watchdog：人造 stale（mode=draft・冇可見面・隱形 pending）→ "+PENDING_WATCHDOG_S+" 秒內 watchdog 自動解除（fired "+fired0+"→"+faceWatch.fired+"・mode 還原 play・原因旗："+faceWatch.lastReason+"）・pending 重新可見="+cardBack+"；正常 draft 開面行滿 "+PENDING_WATCHDOG_S+" 秒 → 冇誤觸發（fired 不變・mode 仍 draft）");
+    G.pendingLevels=0; G.mode="play"; hideAll();
+  }catch(err){ ok("p0.watchdog", false, String(err&&err.message||err)); }
   try{ /* 追加1：XP 節奏 — seeded pilot 實測第一張 draft 遊戲時間 */
     const xpRR=Math.random, xpRI=runId, xpRW=W, xpRH=H, xpRG=GOV.tier, xpRT=tier;
     const xpPilot=(seed)=>{
@@ -10127,8 +10288,9 @@ function update(dt){
       if(!lair.discovered && Math.hypot(p.x-lair.x,p.y-lair.y)<320+territoryLv("tower")*140){ lair.discovered=true; dmgNum(p.x,p.y-58,"發現巢穴："+lair.name+"（傳送石已記錄）","#f2c94c",true); }
       /* 先教後考：第一次行近警戒圈（未入圈）→ 教學 pill 講明入圈代價，只教一次 */
       if(lair.alive && SAVE.flags && !SAVE.flags.lairTaught){ const d1=Math.hypot(p.x-lair.x,p.y-lair.y); if(d1<LAIR_WAKE_R+90 && d1>=LAIR_WAKE_R){ SAVE.flags.lairTaught=1; persistSave(); daTutStep("lair_intro",0); const h=$("hint"); if(h){ h.textContent=t("lair_teach"); h.style.opacity="1"; setTimeout(()=>{ if(h) h.style.opacity="0"; }, 4600); } } }
-      /* 觸發（印＝計）：企入警戒圈 → 守巢者出擊（唔再受 430 歸巢繩限制） */
-      if(lair.alive && !lair.woken && Math.hypot(p.x-lair.x,p.y-lair.y)<LAIR_WAKE_R){ lair.woken=true; const be=G.enemies.find(e=>!e.dead&&e.lairId===lair.id); if(be){ be.woken=true; dmgNum(p.x,p.y-58,lair.name+" — "+t("lair_wake"),"#e0684a",true); sfx.boss(); } }
+      /* 觸發（印＝計）：企入警戒圈 → 守巢者出擊（唔再受 430 歸巢繩限制）— NH-P0-FIX：判定抽出做 lairWakeCheck（單一出處）；
+         update 內原位照呼叫（pilot 量度路徑不變），loop() 另外每幀直行 tickLairTriggers，唔再單靠 update 呢條 mode 閘 */
+      if(lair.alive) lairWakeCheck(lair);
       if(!lair.alive) lair.woken=false;
       if(!lair.alive){ lair.respawnT-=dt; if(lair.respawnT<=0){ const lb=spawnLairBoss(lair); if(lb){ lair.alive=true; dmgNum(p.x,p.y-58,lair.name+" 首領重生","#e0684a",true); } else lair.respawnT=5; /* 守門者未放行（出雲深淵）：靜靜等，唔扮重生 */ } }
     }
@@ -10904,6 +11066,94 @@ function render(){
   }
 }
 
+/* ================= NH-P0-FIX：決定面序列化＋看門狗＋巢穴解耦（單一出處） =================
+   【根因（真機三症狀同一條鏈）】v51 每塊面各自 show/hide：gearToast 自家 5 秒 timer・咩 mode 都出（z-24 疊得住 draft overlay z-10）、
+   tutBar z-70 設計上疊所有 overlay、lootChoice／consumBar／lootCard／hint 共用底部 strip — 冇一個集合閘，面同面可以同時可見兼可㩒。
+   而世界只喺 loop() 派發到 G.mode==="play" 嗰陣先行 update()；update() 係三樣嘢嘅唯一屋企：① 玩家移動（inputVec 消費）
+   ② 波次 spawn 鐘 ③ 巢穴 wake 檢查（舊 line 10203）。canvas pointerdown 亦以 mode==="play" 守門（4757）。
+   ⇒ 任何令 mode／pending 停喺「冇可見面」狀態嘅路徑（決定解決後 mode 冇還原、pending 卡 display:none 但旗仲喺、
+   復原後排隊嘅人手卡喺非 play mode 入面 drain 唔到），三樣一齊凍結：冇怪、巢穴唔觸發、搖桿零反應 — 唔係三個 bug，係一個閘。
+   【修法（拆閘，唔逐個症狀補鑊）】
+   A) faceSync()：每幀計「邊塊面最高級」，低級面一律 .face-hide（display:none，唔准半透明疊住），高級面散場自動放行（排隊語義）。
+      面優先序（高→低・跟返「邊塊擋住遊戲」嘅現行語義）：決定卡 decision（lootChoice 人手卡／gearToast 帶復原掣）＞ modal／draft
+      （.overlay 全屏面，本身由 hideAll＋mode 序列化）＞ 警告 warn（bossCard／lootCard／hint）＞ 教學 teach（tutBar／eventToast／
+      radarToast／sfxBig／冇掣 gearToast）。教學面定性非阻塞：pointer-events:none（CSS）、唔入 pause、顯示時鐘俾壓住嗰陣暫停
+      （announceTick 查 FACE_TEACH_SUPPRESSED — 排隊等，唔係丟棄）。
+   B) faceWatchdogTick()：mode／pending 唔係 play 而畫面冇任何可見可㩒面，持續 PENDING_WATCHDOG_S 秒 → 自動解除：
+      hideAll（未決件排返隊頭）＋mode 還原 play＋drainLootQueue 重新呈現決定＋announceEvent 公告＋faceWatch 旗落字。
+      有可見面（正常 draft／決定／選單…）嗰陣 stuck 條件唔成立，永不誤觸發。
+   C) lair 解耦（揀呢條路，寫明）：lair trigger 評估抽出做 lairWakeCheck()，loop() 每一幀（run live 就計）直接行，
+      唔經 mode／決定／教學任何 UI 旗；update() 內原位改呼叫同一函數（pilot 量度路徑不變）。玩家企入紅圈嗰一 tick：
+      檢查＋保證守巢者在場（唔在場即同 tick 補 spawn — 舊版 spawn 被吞嗰陣 lair.alive=true 但成場冇守巢者，正是症狀 2 嘅形）
+      ＋落 woken 旗，原子完成。波次 spawn 鐘本身照跟世界模擬（合法 modal 凍結世界係設計），但入圈承諾唔屬可凍結範圍。 */
+const FACE_PRI = { decision:4, modal:3, warn:2, teach:1 }; /* 面優先序（印＝行：faceSync 跟呢張表判邊塊面要讓路） */
+const PENDING_WATCHDOG_S = 8; /* 看門狗單一常數：pause／pending 冇可見面超過 8 秒 → 自動解除（harness p0.watchdog 對照呢個數） */
+let FACE_TEACH_SUPPRESSED = false; /* faceSync 每幀寫、announceTick 讀：教學／公告面俾高級面壓住中 */
+const faceWatch = { t:0, fired:0, lastReason:"" }; /* 看門狗可讀旗（gate p0.watchdog 讀 fired／lastReason）；window.__faceWatch 同步掛出 */
+if(typeof window!=="undefined") window.__faceWatch = faceWatch;
+function faceSetSupp(el, on){ if(!el) return; const has=el.classList.contains("face-hide"); if(on && !has) el.classList.add("face-hide"); else if(!on && has) el.classList.remove("face-hide"); }
+function faceAnyVisible(){ /* 有冇任何「可見＋可㩒」嘅決定／modal 面喺場（watchdog 嘅 stuck 判定另一半） */
+  if(document.querySelector(".overlay.on")) return true;
+  const lc=$("lootChoice"); if(lc && lc.style.display==="block") return true;
+  const gt=$("gearToast"); if(gt && gt.style.display==="block" && gt.dataset.decision==="1") return true;
+  return false;
+}
+function faceSync(){
+  if(typeof document==="undefined" || !document.querySelector) return;
+  const modal = !!document.querySelector(".overlay.on") && !(typeof G!=="undefined" && G && G.mode==="menu"); /* 選單唔算 blocking 面：FTUE 步6 教學 pill 本來就喺營地選單面出（NH-FTUE-FIX 設計），唔准壓走 */
+  const lc=$("lootChoice"), gt=$("gearToast");
+  const lcOn = !!(lc && lc.style.display==="block");
+  const gtOn = !!(gt && gt.style.display==="block");
+  const gtDecision = gtOn && gt.dataset.decision==="1";
+  const decision = lcOn || gtDecision;
+  const top = decision ? "decision" : (modal ? "modal" : null);
+  FACE_TEACH_SUPPRESSED = !!top;
+  /* 教學級：決定／modal 在場 → 全部收起（排隊，唔渲染） */
+  faceSetSupp($("tutBar"), !!top);
+  faceSetSupp($("eventToast"), !!top);
+  faceSetSupp($("radarToast"), !!top);
+  faceSetSupp($("sfxBig"), !!top);
+  if(gtOn && !gtDecision) faceSetSupp(gt, !!top); else faceSetSupp(gt, false);
+  /* 警告級：決定／modal 在場 → 警告面讓路（唔再同決定卡疊住俾人誤讀） */
+  faceSetSupp($("bossCard"), !!top);
+  faceSetSupp($("lootCard"), !!top);
+  faceSetSupp($("hint"), !!top);
+  /* 常駐道具欄（續命丹等）喺決定卡在場嗰陣讓位 — 唔准遮住決定面／警告（真機症狀 1 尾段） */
+  faceSetSupp($("consumBar"), lcOn);
+  /* 警告 hint 在場而道具欄又在場嗰陣，hint 升上道具欄之上，唔俾常駐掣切剩半截 */
+  const h=$("hint"), cb=$("consumBar");
+  if(h){ const cbOn = !!(cb && cb.style.display!=="none" && cb.children && cb.children.length>0 && !lcOn); h.style.bottom = cbOn ? "4.7rem" : ""; }
+}
+function faceWatchdogTick(raw){
+  if(!G || !G.started || !G.player){ faceWatch.t=0; return; }
+  const stuck = ((G.mode!=="play" && G.mode!=="sweep") || !!G.pendingLoot) && !faceAnyVisible();
+  if(!stuck){ faceWatch.t=0; return; }
+  faceWatch.t += raw;
+  if(faceWatch.t < PENDING_WATCHDOG_S) return;
+  faceWatch.t=0; faceWatch.fired++;
+  faceWatch.lastReason = "mode="+G.mode+"・pendingLoot="+!!G.pendingLoot+"・draftQueued="+!!G.draftQueued+"・冇可見決定面超過 "+PENDING_WATCHDOG_S+" 秒";
+  try{ console.warn("[NH-P0-FIX watchdog] 自動解除卡住狀態："+faceWatch.lastReason); }catch(e){}
+  hideAll(); /* 未決裝備件排返入隊頭（既有語義），唔靜默吞決定 */
+  G.mode="play";
+  drainLootQueue(); /* 排隊決定即刻重新呈現（可見＋㩒得到） */
+  consumeDraftQueue();
+  announceEvent("已自動解除卡住狀態", "有個暫停／決定狀態冇面可見超過 "+PENDING_WATCHDOG_S+" 秒 — 已還原戰場，排隊中嘅決定會重新出面", {prio:true});
+}
+function lairWakeCheck(lair){ /* 巢穴觸發單一出處：檢查＋補 spawn＋落旗，同一 tick 原子完成，唔讀任何 UI 狀態 */
+  if(!lair || !lair.alive || !G || !G.player) return false;
+  const p=G.player;
+  if(Math.hypot(p.x-lair.x, p.y-lair.y) >= LAIR_WAKE_R) return false;
+  let be=G.enemies.find(e=>!e.dead && e.lairId===lair.id);
+  if(!be){ try{ be=spawnLairBoss(lair); }catch(e){} } /* 守巢者唔在場（spawn 曾被吞）→ 同一 tick 補返，唔等下一幀、唔靠任何旗 */
+  if(be && !be.woken){ be.woken=true; if(!lair.woken){ dmgNum(p.x,p.y-58,lair.name+" — "+t("lair_wake"),"#e0684a",true); sfx.boss(); } }
+  lair.woken=true;
+  return true;
+}
+function tickLairTriggers(){ /* loop() 每幀直行（run live 就計）— 同 mode／決定面／教學狀態完全解耦 */
+  if(!G || !G.player || !G.lairs) return;
+  for(const lair of G.lairs) lairWakeCheck(lair);
+}
+
 /* ---------- main loop + auto quality tiers ---------- */
 let last=performance.now(), fpsFrames=0, fpsTime=0;
 function tickWaveWatchdog(raw){ /* P0：開局後 1.5 秒波次仍未啟動（wave<1）而選單唔喺面 → 補 startWave(1)。成場空・WAVE 顯示「—」= 無聲死局 = defect */
@@ -10926,6 +11176,9 @@ function loop(now){
   if(!G) return;
   announceTick(raw); sfxTick(raw); /* NH-FTUE-FIX：中央公告隊列＋打擊字用真時間推進（hitStop 凍結世界嗰陣文字照行） */
   tickWaveWatchdog(raw); /* P0 看門狗（定義喺 loop 上面）：波次未啟動唔准無聲死局 */
+  faceSync(); /* NH-P0-FIX：面序列化 — 每幀對齊邊塊面最高級，低級面 .face-hide（唔疊面） */
+  if(G.started && G.player && (G.player.hp||0)>0 && ["menu","over","deathchoice"].indexOf(G.mode)<0) tickLairTriggers(); /* NH-P0-FIX：巢穴觸發同 UI pause／決定狀態解耦 — mode 唔係 play 都照評估，企入紅圈嗰 tick 即 wake＋補 spawn */
+  faceWatchdogTick(raw); /* NH-P0-FIX：pause／pending 冇可見面超過 PENDING_WATCHDOG_S 秒 → 自動解除＋公告＋落旗 */
   if(G.hurtFlash>0) G.hurtFlash=Math.max(0, G.hurtFlash-raw*1.6);
   if(G.hitStop>0){ G.hitStop-=raw; render(); safePixiSync(0); return; }
   let simDt=raw;
@@ -10943,7 +11196,7 @@ function loop(now){
       G.endTimer-=raw;
       if(G.endTimer<=0){ const k=G.endKind; G.endTimer=-1; if(k==="boss") bossDownFlow(); else if(G.duel) finishDuel(G.duel.done?"win":"lose"); else { clearEnemiesOnly(); startSweep(()=>{ if(!G.continueUsed) showDeathChoice(); else showEnd(); }); } }
     }
-    if(G.mode==="play"){ update(simDt); drainLootQueue(); /* draft／商店完結返 play嗰幀，排隊嘅 pickup 決定先呈現（序列化） */
+    if(G.mode==="play"){ update(simDt); drainLootQueue(); consumeDraftQueue(); /* draft／商店完結返 play嗰幀，排隊嘅 pickup 決定先呈現（序列化）；NH-P0-FIX：draft 隊列同幀經單一消費點補開 */
       if(!REDUCED && Math.random()<0.10 && G.parts.length<320){ const ak=ambientKind(); partPush({x:G.cam.x+Math.random()*viewW(), y:ak.vy<0?G.cam.y+viewH()+4:G.cam.y-6, vx:ak.vx+(Math.random()*8-4), vy:ak.vy, life:4.5, max:4.5, col:ak.col, size:ak.size, ember:true}); } /* ambient 粒子：個場永遠唔靜（低密度・governor 之下） */ }
   } else if(G.mode==="ceremony"){
     updateCeremony(raw); /* 世界凍結：只行儀式狀態機＋粒子（同 draft 凍結同級） */
@@ -10998,6 +11251,7 @@ function codexEntries(){
   return out;
 }
 function renderCodex(){
+  renderLiteracy(); /* NH-GLYPH-LIT：識字進度面跟圖鑑一齊渲染（只顯示・永不落旗 — 翻查唔算教） */
   const el=$("codexList"); if(!el) return;
   const q=(($("codexSearch")||{}).value||"").trim();
   let list=codexEntries().filter(e=>{
