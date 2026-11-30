@@ -279,6 +279,7 @@
       .skill-btn .sk-name{ font-size:.7rem; font-weight:900; letter-spacing:.04em; color:#e8dcc0; } /* 右欄字級下限＋對比：過細過暗係 defect（真機驗收） */
       .skill-btn .sk-cd{ position:absolute; left:0; right:0; bottom:0; height:100%; background:rgba(6,4,2,.72); transform-origin:bottom; transform:scaleY(0); pointer-events:none; }
       .skill-btn.locked{ opacity:.45; border-color:var(--bronze-lo); }
+      .skill-btn.active{border-color:#9adbe8;color:#dff6ff;box-shadow:0 0 0 2px rgba(154,219,232,.35) inset}
       #growthPanel{ text-align:left; font-size:.84rem; line-height:1.75; background:#1a140d; border:2px solid var(--bronze-lo); padding:.55rem .7rem; margin-top:.55rem; }
       #growthPanel .px{ font-size:.5rem; color:var(--bronze-hi); }
       /* keyboard + records + share */
@@ -654,6 +655,8 @@
           <button class="skill-btn locked" id="zoneBtn" type="button" aria-label="玉降 ZONE"><span class="sk-glyph" style="color:#7df0bb">降</span><span class="sk-name">玉降 ZONE</span><span class="sk-key" id="zonePct">0%</span></button>
           <button class="skill-btn locked" id="tstopBtn" type="button" aria-label="時停"><span class="sk-glyph" style="color:#9fd8ea">停</span><span class="sk-name">時停 FREEZE</span><span class="sk-key" id="tstopPct">玉降 100</span></button>
           <button class="skill-btn locked" id="geassBtn" type="button" aria-label="令咒"><span class="sk-glyph" style="color:#e8b4d8">咒</span><span class="sk-name">令咒 GEASS</span><span class="sk-key" id="geassPct">未學</span></button>
+          <button class="skill-btn" id="slowBtn" type="button" aria-label="凝時"><span class="sk-glyph" style="color:#9adbe8">凝</span><span class="sk-name">凝時 SLOW</span><span class="sk-key" id="slowInfo">2玉/秒</span></button>
+          <button class="skill-btn" id="speedBtn" type="button" aria-label="加速"><span class="sk-glyph" style="color:#ffd968">速</span><span class="sk-name" id="speedName">速 ×1</span><span class="sk-key">免費 FREE</span></button>
         </div>
         <div id="frostVeil" aria-hidden="true"></div>
         <div id="cutinOverlay" aria-hidden="true"><div class="ci-band"></div><div class="ci-in"><div id="cutinGlyph">爆</div><div id="cutinName">玉爆</div><div id="cutinSub">必殺</div></div></div>
@@ -725,7 +728,8 @@
               <span class="px" style="font-size:.52rem;color:var(--bronze-hi)">MISSION BOARD 任務板 — 每日 3 ・ 每週 3 ・ 昨日未領唔會消失</span>
               <div id="missionBoard"></div>
             </div>
-            <div id="packPanel" style="text-align:left;font-size:.84rem;line-height:1.6;background:#1a140d;border:2px solid var(--bronze-lo);padding:.6rem .7rem;margin-top:.7rem">
+            <div id="bagPanelMenu" style="text-align:left;font-size:.84rem;line-height:1.6;background:#1a140d;border:2px solid var(--bronze-lo);padding:.6rem.7rem;margin-top:.7rem"></div>
+ <div id="packPanel" style="text-align:left;font-size:.84rem;line-height:1.6;background:#1a140d;border:2px solid var(--bronze-lo);padding:.6rem .7rem;margin-top:.7rem">
               <span class="px" style="font-size:.52rem;color:var(--bronze-hi)">GIFT PACKS 禮包 — 支援夜獵・加速成長</span>
               <div style="margin-top:.3rem;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
                 <span style="border:2px solid var(--gold);background:#0d0a08;padding:.2rem .55rem;font-weight:900">戰力 POWER <b id="packPowerText" style="color:var(--gold);font-size:1.15rem">0</b></span>
@@ -857,7 +861,7 @@
                 <div><b>密度預算</b>：敵彈 ≤ <span class="pill sm">220</span> ・ 裝飾粒子 ≤ <span class="pill sm">420</span> ・ 傷害數字 ≤ <span class="pill sm">24</span>（反應＞暴擊＞破位＞普通＞DoT 優先，舊嘅普通數字先回收）。密度高嗰陣引擎自動調暗：天氣 → 擊殺粒子 → 你武器透明度 → 光暈；<b>預警、彈芯、狀態 icon 永遠唔暗</b>。</div>
                 <div><b>數字紀律</b>：持續射擊每目標 0.25 秒聚合一個數字；<b>你受到嘅傷害永遠唔係浮動數字</b> — 只有紅邊＋血 pill＋受傷聲。聲音有優先級：受傷＞預警＞反應＞武器＞拾取＞音樂＞天氣，高位出聲嗰陣低位自動 duck 6dB、同類聲音最多 4 把同時。</div>
                 <div><b>攻擊預警法（船閘）</b>：冇預警，冇傷害。敵彈出膛前有 <span class="pill sm">0.45 秒</span>蓄力光；彈本身係圓珠＋白芯，判定＝珠芯掂到你 <span class="pill sm">4.2px</span> 核心點先計（彈畫幾大都唔膨脹判定 — 掂到身邊唔掂粒點＝冇傷），擦身而過出「擦過」。衝刺／撲擊出手前，地面先畫出衝刺線，企出線外就安全。<b>高傷攻擊，預警升一級</b>：砸地（刑天／檮杌）有專用警報聲＋命名閃字＋脈衝填圈，<span class="pill sm">0.8 秒</span>先落地，圈外 32px 係擦過帶；Boss 撲擊有 Boss 警聲＋衝刺線。熔岩裂縫噴發前 <span class="pill sm">2.2 秒</span>縫光預警（尾段脈衝），傷害範圍＝畫出嚟嗰條裂縫，一寸不差。反傷怪身上有「棘」記號 — 未埋身打佢，已經睇到。危險永遠填滿、永遠出聲；安全位永遠安靜。</div>
-                <div><b>一閃判定・見切階（ms 制・唔數幀）</b>：開玉盾或者疾風之後 <span class="pill sm">260ms</span> 之內擋下攻擊 = 一閃，按擋下嗰刻離開窗幾耐分三階（越遲越值錢，結算嗰刻彈階名 pill）：<b style="color:#ffd968">紙一重</b>（≤60ms）反擊 ×2＋慢動作 0.30 秒＋破勢 +40；<b style="color:#9adbe8">見切</b>（≤180ms）反擊（26＋波次×2）＋慢動作 0.14 秒＋破勢 +15；<b>受流</b>（≤260ms）淨係抵消傷害，冇反擊。判定窗用真時間（ms）計，60Hz 同 120Hz 一模一樣，唔會數幀。觸感雙脈衝。</div>
+                <div><b>一閃判定・見切階（ms 制・唔數幀）</b>：開玉盾或者疾風之後 <span class="pill sm">260ms</span> 之內擋下攻擊 = 一閃，按擋下嗰刻離開窗幾耐分三階（越遲越值錢，結算嗰刻彈階名 pill）：<b style="color:#ffd968">紙一重</b>（≤60ms）反擊 ×2＋慢動作 0.24 秒（凍結最少隔 3.5 秒先再嚟）＋破勢 +40；<b style="color:#9adbe8">見切</b>（≤180ms）反擊（26＋波次×2）＋破勢 +15（冇慢動作）；<b>受流</b>（≤260ms）淨係抵消傷害，冇反擊。判定窗用真時間（ms）計，60Hz 同 120Hz 一模一樣，唔會數幀。觸感雙脈衝。</div>
                 <div><b>仁慈無敵（受擊回氣）</b>：任何一擊落地之後 <span class="pill sm">800ms</span> 內唔再入傷（角色閃爍）— 永遠有窗口行出怪嘅埋身範圍，連續埋身唔會屈死人。埋身傷本身每隻怪每 <span class="pill sm">0.65 秒</span> 先跳一次，唔會逐幀計。受擊嗰下：紅邊＋白閃格＋手機震動，三路一齊。</div>
                 <div><b>描形判定・石化</b>：首領血量跌穿一半會放石化凝視 — 全場凍結 <span class="pill sm">3.2 秒</span>，喺框入面描出 S 形：平均誤差 ≤ <span class="pill sm">8.5%</span>（禍亂 3+ 收緊到 5.5%）即解咒 + 破勢 35 + 反擊窗（全傷 +30%，2.5 秒）；失敗 = 石化 1.6 秒 + 受 8 傷。</div>
                 <div><b>高度・姿態判定</b>：衝鋒怪嘅撲擊係<b>高段</b>攻擊 — 疾風啱啱完嗰 <span class="pill sm">120ms</span> 低姿態會俾高掃穿過（唔中）；企定就照中。出招數據：疾風 前搖 0ms・有效 220ms（全程無敵幀）；玉爆 前搖 0ms；玉盾 前搖 0ms・持盾 3 秒起。輸入緩衝 <span class="pill sm">150ms</span>：冷卻完之前㩒定，完嗰幀即刻出，輸入唔會俾食。冇全域後搖鎖。</div>
@@ -942,6 +946,7 @@
             <button type="button" id="draftBuildBtn" style="margin-top:.6rem">睇流派（睇完返嚟 — 牌唔會變）</button>
             <div id="draftBuildPanel" style="display:none;text-align:left;font-size:.82rem;line-height:1.65;margin-top:.5rem;background:#14100c;border:2px solid var(--bronze-lo);padding:.55rem .65rem"></div>
             <div id="draftPips" style="text-align:left;font-size:.8rem;line-height:1.7;margin-top:.5rem"></div>
+ <div id="bagPanelDraft" style="text-align:left;font-size:.84rem;line-height:1.6;margin-top:.6rem;background:#14100c;border:2px solid var(--bronze-lo);padding:.55rem.65rem"></div>
           </div>
         </div>
 
@@ -1036,8 +1041,8 @@
                 <div class="atk-mode"><button id="atkAutoBtn" type="button">自動 AUTO</button><button id="atkManualBtn" type="button">手動 MANUAL</button></div>
                 <div class="atk-mode"><button id="ctlGestureBtn" type="button">操作・手勢</button><button id="ctlButtonsBtn" type="button">操作・按鈕</button></div>
                 <div class="atk-mode"><button id="hapticsBtn" type="button">觸感回饋</button></div>
-                <div style="margin-top:.55rem"><span data-i18n="set_wave1d">凝時／喘息／呈現（Wave 1d）</span> <span style="color:var(--ink-dim);font-size:.76rem" data-i18n="set_wave1d_note">凝時：冇操控 → 淺凝 ×0.68・儲能 ≥15 自動深凝 ×0.30（燒玉降 10/秒・郁動回充 3/秒）・喘息：5 秒冇受擊入狀態，息環 3 秒一環回命 2%＋玉降 +6。衝擊字可揀日字／中字（預設日字）。</span></div>
-                <div class="atk-mode"><button id="condenseBtn" type="button">凝時</button><button id="flashBtn" type="button">Impact 閃幀</button><button id="impactScriptBtn" type="button">衝擊字：日字</button></div>
+                <div style="margin-top:.55rem"><span data-i18n="set_wave1d">凝時／喘息／呈現（Wave 1d）</span> <span style="color:var(--ink-dim);font-size:.76rem" data-i18n="set_wave1d_note">凝時：㩒掣開關嘅主動技 — 開住 ×0.30 慢鏡，燒 2 玉/秒（先扣局內玉、後扣銀行），玉完自動停；閒置永不減速。加速掣免費 ×1／×2／×3。喘息：5 秒冇受擊入狀態，息環 3 秒一環回命 2%＋玉降 +6。衝擊字可揀日字／中字（預設日字）。</span></div>
+                <div class="atk-mode"><button id="flashBtn" type="button">Impact 閃幀</button><button id="impactScriptBtn" type="button">衝擊字：日字</button></div>
                 <div style="margin-top:.55rem">視野 VIEW RANGE <span style="color:var(--ink-dim);font-size:.76rem">鏡頭距離 — 近＝單位大・睇近啲；遠＝VS 式大視野（預設）：單位約 ×0.60、可視範圍約 ×1.67，預早見威脅</span> <b id="setViewInfo" style="color:var(--jade-hi)"></b></div>
                 <div class="atk-mode"><button id="viewNearBtn" type="button">近 NEAR</button><button id="viewStdBtn" type="button">標準 STD</button><button id="viewFarBtn" type="button">遠 FAR</button></div>
                 <div class="atk-mode"><button id="camDriftBtn" type="button">高密度自動拉遠</button></div>
@@ -2050,17 +2055,47 @@ const PET_SKILLS = {
 function petDmgMul(id){ const c = petCult(id); if (!c) return 1; return (1 + c.atk*0.08) * (c.evolved?1.3:1); }
 function petNameOf(id){ const d = PET_DEFS.find(p=>p.id===id); if (!d) return ""; const c = petCult(id); if (c && c.playerName) return c.playerName; if (c && c.systemName) return c.systemName; return d.name + (c && c.evolved ? "・蛻" : ""); }
 function consumableDef(id){ return CONSUMABLES.find(c=>c.id===id)||null; }
-function gainConsumable(id){ if(!G) return; if(!G.consumables) G.consumables={}; G.consumables[id]=(G.consumables[id]||0)+1; const d=consumableDef(id); if(d) dmgNum(G.player.x, G.player.y-58, "本局道具【"+d.name+"】×"+G.consumables[id]+" — 㩒掣列／數字鍵用（只活今局）", d.col, true); if(id==="bloodbead") bloodAutoCombine(); renderConsumables(); }
-function renderConsumables(){ const el=$("consumBar"); if(!el||!G) return; const ids=Object.keys(G.consumables||{}).filter(k=>G.consumables[k]>0);
-  let extra="";
-  /* blood ladder + curated fusion, craftable right from the bar (inputs printed) */
-  if((G.consumables.bloodsmall||0)>=3 && ((SAVE.materials||{})["髓"]||0)>=1) extra+='<button type="button" data-craft="big" style="flex:1;padding:.45rem .3rem;background:#2a1408;color:#ff7a4c;border:2px solid #ff7a4c;font-weight:900;font-size:.78rem;min-height:2.6rem">合成 大血包<br/><span style="font-size:.62rem;color:var(--ink-dim)">小血包×3＋血髓×1</span></button>';
-  if((G.consumables.bloodbig||0)>=2 && (SAVE.fusionCores||0)>=1) extra+='<button type="button" data-craft="revive" style="flex:1;padding:.45rem .3rem;background:#2a2110;color:#f2c94c;border:2px solid #f2c94c;font-weight:900;font-size:.78rem;min-height:2.6rem">合成 續命丹<br/><span style="font-size:.62rem;color:var(--ink-dim)">大血包×2＋融合核×1</span></button>';
-  for(const fp of FUSION_PAIRS){ if((G.consumables[fp.a]||0)>=1 && (G.consumables[fp.b]||0)>=1) extra+='<button type="button" data-craft="fuse:'+fp.a+':'+fp.b+'" style="flex:1;padding:.45rem .3rem;background:#1a1030;color:#e8b4d8;border:2px solid #e8b4d8;font-weight:900;font-size:.78rem;min-height:2.6rem">融合 '+fp.out+'<br/><span style="font-size:.62rem;color:var(--ink-dim)">'+fp.ds+'</span></button>'; }
-  el.innerHTML=ids.map(id=>{ const d=consumableDef(id); return '<button type="button" data-consum="'+id+'" style="flex:1;padding:.45rem .3rem;background:#0d0a08;color:'+d.col+';border:2px solid '+d.col+';font-weight:900;font-size:.78rem;min-height:2.6rem">'+d.glyph+" "+d.name+" ×"+G.consumables[id]+'<br/><span style="font-size:.62rem;color:var(--ink-dim)">'+d.ds+'</span></button>'; }).join("")+extra;
-  el.style.display=(ids.length||extra)?"flex":"none";
-  el.querySelectorAll("[data-consum]").forEach(b=>b.addEventListener("click",()=>useConsumable(b.getAttribute("data-consum"))));
-  el.querySelectorAll("[data-craft]").forEach(b=>b.addEventListener("click",()=>craftConsumable(b.getAttribute("data-craft")))); }
+/* ACTIVE BAR 主動欄（Hector 2026-11-30 裁決）：右列已有約 10 粒技能掣，底部主動欄上限 5 格 ×54px ≈ 300px 啱電話闊度；11+ 種道具迫玩家揀帶咩入場，選擇先有意義。材料類（血髓／融合核）永不入戰鬥欄，合成／融合搬去行囊面。 */
+const ACTIVE_BAR_MAX = 5;
+const LOADOUT_PRIORITY = ["bloodbig","bloodsmall","bloodbead","revivepill"];
+function ensureLoadout(){
+if(!G) return [];
+if(!G.consumables) G.consumables={};
+if(!Array.isArray(G.loadout)) G.loadout=[];
+const before=G.loadout.length;
+G.loadout=G.loadout.filter(id=>consumableDef(id) && (G.consumables[id]||0)>0);
+const pruned=before-G.loadout.length;
+if(pruned>0 || before===0){
+const want=(before===0)?ACTIVE_BAR_MAX:Math.min(ACTIVE_BAR_MAX, before);
+const order=LOADOUT_PRIORITY.concat(CONSUMABLES.map(c=>c.id));
+for(const id of order){ if(G.loadout.length>=want) break; if(!G.loadout.includes(id) && (G.consumables[id]||0)>0) G.loadout.push(id);}
+}
+return G.loadout;
+}
+function loadoutAdd(id){ /* 行囊換入：滿員回 false＋bagMsg（唔准靜靜失敗） */
+if(!G ||!consumableDef(id)) return false;
+ensureLoadout();
+if(G.loadout.includes(id)) return true;
+if(G.loadout.length>=ACTIVE_BAR_MAX){ G.bagMsg="full"; return false;}
+G.loadout.push(id); G.bagMsg=""; renderConsumables(); return true;
+}
+function loadoutRemove(id){
+if(!G ||!Array.isArray(G.loadout)) return false;
+const i=G.loadout.indexOf(id); if(i<0) return false;
+G.loadout.splice(i,1); renderConsumables(); return true;
+}
+function gainConsumable(id){ if(!G) return; if(!G.consumables) G.consumables={}; G.consumables[id]=(G.consumables[id]||0)+1; if(!Array.isArray(G.loadout)) G.loadout=[]; if(!G.loadout.includes(id) && G.loadout.length<ACTIVE_BAR_MAX) G.loadout.push(id); ensureLoadout(); const inBar=G.loadout.includes(id); const d=consumableDef(id); if(d) dmgNum(G.player.x, G.player.y-58, inBar?("本局道具【"+d.name+"】×"+G.consumables[id]+" — 已上欄"):("本局道具【"+d.name+"】×"+G.consumables[id]+" — 入袋（營地換入場）"), d.col, true); if(id==="bloodbead") bloodAutoCombine(); renderConsumables();}
+function renderConsumables(){ const el=$("consumBar"); if(!el||!G) return; ensureLoadout();
+const ids=(G.loadout||[]).filter(id=>(G.consumables[id]||0)>0);
+el.innerHTML=ids.map(id=>{ const d=consumableDef(id); const off=(d.use==="tonic"&&(G.tonicT||0)>0);
+return '<button type="button" class="consum-btn" data-consum="'+id+'" aria-label="'+d.name+'" '+(off?"disabled":"")+' style="position:relative;width:54px;height:54px;flex:0 0 54px;padding:0;background:#0d0a08;color:'+d.col+';border:2px solid '+d.col+';font-weight:900;'+(off?"filter:grayscale(1);opacity:.45;":"")+'"><span style="font-size:1.3rem;line-height:1">'+d.glyph+'</span><span style="position:absolute;top:1px;right:3px;font-size:.66rem;color:#fff">×'+G.consumables[id]+'</span></button>';}).join("");
+el.style.display=ids.length?"flex":"none";
+el.querySelectorAll("[data-consum]").forEach(b=>{ const id=b.getAttribute("data-consum"); let lpT=null, lpFired=false;
+b.addEventListener("pointerdown", ()=>{ lpFired=false; if(lpT) clearTimeout(lpT); lpT=setTimeout(()=>{ lpFired=true; b.dataset.lpFired="1"; openConsumDetail(id); if(navigator.vibrate){ try{ navigator.vibrate(12);}catch(_){}} setTimeout(()=>{ delete b.dataset.lpFired;}, 900);}, 400);});
+b.addEventListener("pointerup", ()=>{ if(lpT){ clearTimeout(lpT); lpT=null;}});
+b.addEventListener("pointerleave", ()=>{ if(lpT){ clearTimeout(lpT); lpT=null;}});
+b.addEventListener("click", ()=>{ if(lpFired || b.dataset.lpFired){ lpFired=false; delete b.dataset.lpFired; return;} useConsumable(id);});
+});}
 function craftConsumable(kind){ if(!G) return;
   if(kind==="big"){ G.consumables.bloodsmall-=3; SAVE.materials["髓"]--; G.consumables.bloodbig=(G.consumables.bloodbig||0)+1; dmgNum(G.player.x,G.player.y-40,"合成：大血包！","#ff7a4c",true); }
   else if(kind==="revive"){ G.consumables.bloodbig-=2; SAVE.fusionCores--; G.consumables.revivepill=(G.consumables.revivepill||0)+1; dmgNum(G.player.x,G.player.y-40,"合成：續命丹！","#f2c94c",true); }
@@ -2068,8 +2103,46 @@ function craftConsumable(kind){ if(!G) return;
     if(parts[1]==="bursttal"){ G.roots.push({x:G.player.x,y:G.player.y,r:100,t:5,poison:true}); for(const e of G.enemies.slice()){ if(!e.dead&&Math.hypot(e.x-G.player.x,e.y-G.player.y)<120) damageEnemy(e,90,false,"bomb"); } dmgNum(G.player.x,G.player.y-40,"爆裂毒符！","#e8b4d8",true); }
     else { for(const e of G.enemies.slice()){ if(e.dead) continue; if((e.burnT||0)>0){ damageEnemy(e,50,false,"reaction"); } if((e.poisonT||0)>0){ const nb=G.enemies.find(n2=>!n2.dead&&n2!==e&&(n2.poisonT||0)<=0&&Math.hypot(n2.x-e.x,n2.y-e.y)<120); if(nb) nb.poisonT=3; } e.burnT=Math.max(e.burnT||0,2); e.chill=2; } dmgNum(G.player.x,G.player.y-40,"蒸氣瓶！","#e8b4d8",true); } }
   persistSave(); sfx.level(); renderConsumables(); }
+function consumDetailHtml(id){ const d=consumableDef(id); if(!d) return "";
+let h='<div class="find-attrs">';
+h+='<div class="find-glyph" style="color:'+d.col+'">'+escHtml(d.glyph)+'</div>';
+h+='<div class="find-ds">'+escHtml(d.ds)+'</div>';
+h+=findAttrRow("持有", '<span class="pill sm">×'+((G&&G.consumables&&G.consumables[id])||0)+'</span>'+((G&&G.loadout&&G.loadout.includes(id))?' <span class="pill sm">已上欄</span>':' <span class="pill sm red">喺袋（營地／波次之間換入場）</span>'));
+if(d.use==="heal") h+=findAttrRow("回復", '<span class="pill sm">最大生命 30%</span>');
+else if(d.use==="healflat") h+=findAttrRow("回復", '<span class="pill sm">'+d.amt+' 生命</span>');
+else if(d.use==="bead") h+=findAttrRow("回復", '<span class="pill sm">即食 +15</span>');
+else if(d.use==="bomb") h+=findAttrRow("效果", '<span class="pill sm">全場 60 傷＋擊退</span>');
+else if(d.use==="tonic") h+=findAttrRow("持續", '<span class="pill sm">20 秒</span>');
+else if(d.use==="revive") h+=findAttrRow("被動", '<span class="pill sm">致命傷自動續命（唔經主動欄）</span>');
+if(d.dmg) h+=findAttrRow("傷害", '<span class="pill sm">'+d.dmg+'</span>');
+if(d.volley) h+=findAttrRow("齊射", '<span class="pill sm">'+d.volley+' 劍 × 34</span>');
+if(d.poison) h+=findAttrRow("毒霧域", '<span class="pill sm">半徑 90・5 秒</span>');
+h+='</div>'; return h;}
+function openConsumDetail(id){ const d=consumableDef(id); if(!d) return; const ov=$("detailOverlay"); if(!ov) return; $("detailTitle").textContent=d.name; $("detailBody").innerHTML=consumDetailHtml(id); ov.classList.add("on"); if(typeof styleNumsIn==="function") styleNumsIn(ov);}
+function bagPanelHtml(){
+if(!G) return "";
+ensureLoadout();
+const held=CONSUMABLES.filter(c=>(G.consumables[c.id]||0)>0);
+let h='<div class="px" style="font-size:.52rem;color:var(--bronze-hi)">BAG 行囊 — 主動欄 '+(G.loadout||[]).length+'/'+ACTIVE_BAR_MAX+'（戰鬥欄只出上欄嗰啲・長按欄掣睇詳情）</div>';
+if(G.bagMsg==="full") h+='<div style="color:#ff9a5c;font-size:.78rem;margin-top:.25rem">主動欄已滿 '+ACTIVE_BAR_MAX+' 格 — 先移出一種，先換到入場。</div>';
+if(!held.length) h+='<div style="font-size:.82rem;color:var(--ink-dim);margin-top:.3rem">行囊係空嘅 — 戰鬥中拾到嘅本局道具會入嚟。</div>';
+h+=held.map(c=>{ const inBar=(G.loadout||[]).includes(c.id); return '<div class="meta-row" style="align-items:center"><span style="flex:1 1 auto;min-width:0"><b style="color:'+c.col+'">'+c.glyph+' '+escHtml(c.name)+'</b> <span class="pill sm">×'+(G.consumables[c.id]||0)+'</span> '+(inBar?'<span class="pill sm">已上欄</span>':'<span class="pill sm red">喺袋</span>')+'<br/><span style="color:var(--ink-dim);font-size:.74rem">'+escHtml(c.ds)+'</span></span>'+(inBar?('<button type="button" data-bag-out="'+c.id+'" style="flex-shrink:0">移出</button>'):('<button type="button" data-bag-in="'+c.id+'" style="flex-shrink:0">帶入場</button>'))+'</div>';}).join("");
+let craft="";
+if((G.consumables.bloodsmall||0)>=3 && ((SAVE.materials||{})["髓"]||0)>=1) craft+='<button type="button" data-craft="big" style="padding:.45rem .5rem;background:#2a1408;color:#ff7a4c;border:2px solid #ff7a4c;font-weight:900;font-size:.78rem;min-height:2.6rem">合成 大血包<br/><span style="font-size:.62rem;color:var(--ink-dim)">小血包×3＋血髓×1</span></button>';
+if((G.consumables.bloodbig||0)>=2 && (SAVE.fusionCores||0)>=1) craft+='<button type="button" data-craft="revive" style="padding:.45rem .5rem;background:#2a2110;color:#f2c94c;border:2px solid #f2c94c;font-weight:900;font-size:.78rem;min-height:2.6rem">合成 續命丹<br/><span style="font-size:.62rem;color:var(--ink-dim)">大血包×2＋融合核×1</span></button>';
+for(const fp of FUSION_PAIRS){ if((G.consumables[fp.a]||0)>=1 && (G.consumables[fp.b]||0)>=1) craft+='<button type="button" data-craft="fuse:'+fp.a+':'+fp.b+'" style="padding:.45rem .5rem;background:#1a1030;color:#e8b4d8;border:2px solid #e8b4d8;font-weight:900;font-size:.78rem;min-height:2.6rem">融合 '+fp.out+'<br/><span style="font-size:.62rem;color:var(--ink-dim)">'+fp.ds+'</span></button>';}
+if(craft) h+='<div style="margin-top:.45rem;display:flex;gap:.4rem;flex-wrap:wrap">'+craft+'</div>';
+return h;
+}
+function bindBagPanel(el){ if(!el) return; el.innerHTML=bagPanelHtml();
+el.querySelectorAll("[data-bag-in]").forEach(b=>b.addEventListener("click", ()=>{ loadoutAdd(b.getAttribute("data-bag-in")); bindBagPanels();}));
+el.querySelectorAll("[data-bag-out]").forEach(b=>b.addEventListener("click", ()=>{ loadoutRemove(b.getAttribute("data-bag-out")); bindBagPanels();}));
+el.querySelectorAll("[data-craft]").forEach(b=>b.addEventListener("click", ()=>{ craftConsumable(b.getAttribute("data-craft")); bindBagPanels();}));
+}
+function bindBagPanels(){ bindBagPanel($("bagPanelMenu")); bindBagPanel($("bagPanelDraft")); renderConsumables();}
 function bloodAutoCombine(){ if(!G||!G.consumables) return; while((G.consumables.bloodbead||0)>=3){ G.consumables.bloodbead-=3; G.consumables.bloodsmall=(G.consumables.bloodsmall||0)+1; dmgNum(G.player.x,G.player.y-46,"血珠 ×3 合體：小血包！","#e0684a",true); sfx.level(); } }
-function useConsumable(id){ if(!G||G.mode!=="play"||!(G.consumables&&G.consumables[id]>0)) return; const d=consumableDef(id); if(!d) return; const p=G.player;
+function useConsumable(id){ if(!G||G.mode!=="play"||!(G.consumables&&G.consumables[id]>0)) return; if(!Array.isArray(G.loadout)||!G.loadout.includes(id)) return; /* 主動欄守衛：唔喺 loadout 用唔到（續命丹被動續命直讀 G.consumables，唔經呢度） */ const d=consumableDef(id); if(!d) return; const p=G.player;
+ if(d.use==="tonic" && (G.tonicT||0)>0) return; /* 疾風釀生效中：唔俾撳（欄掣同步灰階 disabled） */
   if((d.use==="heal"||d.use==="bead"||d.use==="healflat") && p.hp<p.maxHp) fwOnHealUsed(); /* FULLNESS：絕療誓 — 回復類道具同血包同罪 */
   if(d.use==="heal"){ if(p.hp>=p.maxHp) return; p.hp=Math.min(p.maxHp,p.hp+p.maxHp*0.30); dmgNum(p.x,p.y-30,"回春 +"+Math.round(p.maxHp*0.30),"#7df0bb",true); }
   else if(d.use==="bomb"){ G.rings.push({x:p.x,y:p.y,r:14,life:0.5,max:0.5,fire:true}); jadeShatter(p.x,p.y,18); G.trauma=Math.min(1,G.trauma+0.4); for(const e of G.enemies.slice()){ if(!e.dead){ damageEnemy(e,60,false,"bomb"); if(!e.dead&&!e.boss){ const a=Math.atan2(e.y-p.y,e.x-p.x); e.x+=Math.cos(a)*36; e.y+=Math.sin(a)*36; } } } beep(150,0.25,"sawtooth",0.07,0.4); }
@@ -4190,8 +4263,10 @@ const STRINGS = {
   radar_a:{zht:"甲（玉）",en:"A (jade)",ja:"甲（玉）",ko:"갑(옥)"}, radar_b:{zht:"乙（紅）",en:"B (red)",ja:"乙（赤）",ko:"을(적)"},
   hunter_you:{zht:"獵手（現 build）",en:"Hunter (current build)",ja:"狩人（現ビルド）",ko:"헌터(현재 빌드)"},
   set_wave1d:{zht:"凝時／喘息／呈現（Wave 1d）",en:"Condense / Breath / Presentation (Wave 1d)",ja:"凝時／息／演出（Wave 1d）",ko:"응시/호흡/연출(Wave 1d)"},
-  set_wave1d_note:{zht:"凝時：冇操控 → 淺凝 ×0.68・儲能 ≥15 自動深凝 ×0.30（燒玉降 10/秒・郁動回充 3/秒）・喘息：5 秒冇受擊入狀態，息環 3 秒一環回命 2%＋玉降 +6。衝擊字可揀日字／中字（預設日字）。",en:"Condense: no input → Shallow ×0.68 · gauge ≥15 auto Deep ×0.30 (drains 10/s · moving recharges 3/s) · Breath: 5s unhit enters state, 3s ring heals 2% HP + gauge +6. Impact words: Japanese or Chinese script (default Japanese).",ja:"凝時：無操作→浅凝×0.68・ゲージ15以上で自動深凝×0.30（10/秒消費・移動で3/秒回復）・息：5秒無被弾で突入、3秒リングでHP2%＋ゲージ+6。衝撃字は日本字／漢字を選べる（既定は日本字）。",ko:"응시: 무조작 → 얕은 응시 ×0.68 · 게이지 15 이상 자동 깊은 응시 ×0.30(초당 10 소모 · 이동 시 초당 3 충전) · 호흡: 5초 무피격 시 진입, 3초 링마다 HP 2% + 게이지 +6. 충격 문자는 일본자/한자 선택 가능(기본 일본자)."},
+  set_wave1d_note:{zht:"凝時：㩒掣開關嘅主動技 — 開住 ×0.30 慢鏡，燒 2 玉/秒（先扣局內玉、後扣銀行），玉完自動停；閒置永不減速。加速掣免費 ×1／×2／×3。喘息：5 秒冇受擊入狀態，息環 3 秒一環回命 2%＋玉降 +6。衝擊字可揀日字／中字（預設日字）。",en:"Condense: a paid active skill on a button — ×0.30 slow while on, burns 2 Jade/s (run Jade first, then the bank), auto-stops when Jade runs out; idle never slows you. Speed button is free ×1/×2/×3. Breath: 5s unhit enters state, 3s ring heals 2% HP + gauge +6. Impact words: Japanese or Chinese script (default Japanese).",ja:"凝時：ボタンで開閉する有料の能動技 — オンで ×0.30 スロー、2玉/秒消費（局内玉→銀行の順）、玉切れで自動停止；放置で減速はしない。加速ボタンは無料 ×1／×2／×3。息：5秒無被弾で突入、3秒リングでHP2%＋ゲージ+6。衝撃字は日本字／漢字を選べる（既定は日本字）。",ko:"응시: 버튼으로 켜는 유료 능동 기술 — 켜면 ×0.30 슬로우, 초당 옥 2 소모 (판 내 옥 먼저, 그다음 은행), 옥이 다하면 자동 정지; 가만히 있어도 절대 느려지지 않는다. 가속 버튼은 무료 ×1/×2/×3. 호흡: 5초 무피격 시 진입, 3초 링마다 HP 2% + 게이지 +6. 충격 문자는 일본자/한자 선택 가능(기본 일본자)."},
   condense:{zht:"凝時",en:"Condense",ja:"凝時",ko:"응시"},
+  slow_nojade:{zht:"玉唔夠 — 凝時要 {c} 玉/秒（現有 {p} 玉）",en:"Not enough Jade — Condense costs {c} Jade/s (you have {p})",ja:"玉不足 — 凝時は {c}玉/秒（所持 {p}）",ko:"옥 부족 — 응시는 {c}옥/초 (보유 {p})"},
+  slow_out:{zht:"玉用完 — 凝時停",en:"Out of Jade — Condense off",ja:"玉切れ — 凝時オフ",ko:"옥 소진 — 응시 종료"},
   impact_script:{zht:"衝擊字",en:"Impact Words",ja:"衝撃字",ko:"충격 문자"},
   word_jp:{zht:"日字",en:"Japanese",ja:"日本字",ko:"일본자"},
   word_zh:{zht:"中字",en:"Chinese",ja:"漢字",ko:"한자"},
@@ -4211,14 +4286,12 @@ const STRINGS = {
   lair_teach:{zht:"巢穴：紅色警戒圈 — 企入去即引出守巢者，未準備好唔好入",en:"Lair: red alert ring — stepping in wakes the guardian. Don't enter unprepared",ja:"巣窟：赤い警戒圏 — 入ると守護者が目覚める。準備なしに入るな",ko:"소굴: 빨간 경계 고리 — 들어서면 수호자가 깨어난다. 준비 없이 들어가지 마"},
   lair_wake:{zht:"守巢者俾你引出咗！",en:"You woke the guardian!",ja:"守護者を起こした！",ko:"수호자를 깨웠다!"},
   breath:{zht:"喘息",en:"BREATH",ja:"喘息",ko:"호흡"},
-  condense_deep:{zht:"・深",en:" DEEP",ja:"・深",ko:" 심"},
   morph_suffix:{zht:" — 雷達變形",en:" — radar morph",ja:" — レーダー変形",ko:" — 레이더 변형"},
-  ps_deep:{zht:"・深凝中",en:" · DEEP",ja:"・深凝中",ko:" · 심응시 중"},
   ps_breath_on:{zht:"喘息中・已結 {n} 環",en:"Breathing · {n} rings settled",ja:"喘息中・{n}環清算済",ko:"호흡 중 · {n}고리 정산"},
   ps_breath_wait:{zht:"未受擊 {x} / {n} 秒入喘息",en:"Unhit {x} / {n}s to Breath",ja:"無被弾 {x} / {n}秒で喘息",ko:"피격 없음 {x} / {n}초면 호흡"},
   ps_world:{zht:"世界鐘",en:"World clock",ja:"世界時計",ko:"세계 시계"},
   tag_axes:{zht:"六軸",en:"Axes",ja:"六軸",ko:"6축"},
-  tag_swift:{zht:"疾行：凝時影響 −60%（深凝對佢冇咁慢）",en:"Swift: Condense effect −60% (Deep slows it less)",ja:"疾行：凝時の影響 −60%（深凝でも鈍りにくい）",ko:"질행: 응시 효과 −60% (심응시에도 덜 느려짐)"},
+  tag_swift:{zht:"疾行：凝時影響 −60%（凝時 ×0.30 嗰陣佢行 ×0.72）",en:"Swift: Condense effect −60% (at ×0.30 it moves ×0.72)",ja:"疾行：凝時の影響 −60%（凝時 ×0.30 でも ×0.72 で動く）",ko:"질행: 응시 효과 −60% (응시 ×0.30에서도 ×0.72로 움직임)"},
   tag_named:{zht:"名招 {s}：出招前有靜格",en:"Named {s}: a Silence Beat precedes it",ja:"名招 {s}：発動前に静格あり",ko:"명기술 {s}: 발동 전 정격 있음"}, impact_flash:{zht:"Impact 閃幀",en:"Impact Flash",ja:"インパクト閃フレーム",ko:"임팩트 플래시"},
   on:{zht:"開",en:"ON",ja:"オン",ko:"켜짐"}, off:{zht:"關",en:"OFF",ja:"オフ",ko:"꺼짐"},
   set_analytics:{zht:"分享匿名遊玩數據",en:"Share anonymous play data",ja:"匿名のプレイデータを共有",ko:"익명 플레이 데이터 공유"},
@@ -4348,13 +4421,13 @@ function newGame(){
     superOps:{}, roots:[], recallT:2.6, recallDmg:0, totalDmgDealt:0, dashHitSet:[], perfectDash:false, emberStacks:{},
     lsAcc:0, bossTime:0, itemsTaken:[], waveGearDrops:0, mercyRuns:0,
     armorStacks:0, combatT:99, stackBonus:0, shieldDelay:0,
-    consumables:{}, runFinds:[], specRun:{}, tonicT:0, extracted:false, lostFinds:[],
+    consumables:{}, loadout:[], runFinds:[], specRun:{}, tonicT:0, extracted:false, lostFinds:[],
     mealId:selMeal, contracts:activeContracts().map(c=>c.id), helperId:selHelper, helper:null, helperPet:null,
     bossKills:0, recorded:false, newRecords:[], lastSweep:0, sweepTotal:0, sweepGained:0, sweepNext:null, sweepT:0, sweepTick:0,
     hbT:0, hbPulse:0,
     isFirstRun:(SAVE.totals.runs||0)===0, runLore:[], won:false, continueUsed:false, nightChoiceDone:false, endless:false,
-    waveElapsed:0, waveBeat:null, bossWarning:0, pendingBossKind:null, bossLoot:null, slowmoT:0,
-    momentum:50, hordeT:0.8, hordeKills:0, waveHordeKills:0, tideWaves:[], tideLast:null, _tick:0, timeScale:1, tsTarget:1, lastInputAge:99, deepOn:false, noHurtT:0, breathOn:false, breathCycle:0, breathCycles:0, _breathHp:maxHp0, words:[], flashes:[], silenceT:0, desatOn:false, silenceCount:0, radarSeen:{}, lastRadarToast:null, lastRadarMorph:null, _wordT:0, /* WAVE-3-HORDE：獸勢（舞台狀態・唔係貨幣）＋潮壓帳 */
+    waveElapsed:0, waveBeat:null, bossWarning:0, pendingBossKind:null, bossLoot:null, slowmoT:0, ceremonySlowAt:-1e9, ceremonySlowN:0, parrySlowAt:-1e9, parrySlowN:0, /* 事件慢鏡克制帳（EVENT_SLOW）：儀式／一閃凍結嘅上次授予印戳＋計數 */
+    momentum:50, hordeT:0.8, hordeKills:0, waveHordeKills:0, tideWaves:[], tideLast:null, _tick:0, timeScale:1, tsTarget:1, speedIdx:0, slowOn:false, slowCarry:0, slowMsg:"", noHurtT:0, breathOn:false, breathCycle:0, breathCycles:0, _breathHp:maxHp0, words:[], flashes:[], silenceT:0, desatOn:false, silenceCount:0, radarSeen:{}, lastRadarToast:null, lastRadarMorph:null, _wordT:0, /* WAVE-3-HORDE：獸勢（舞台狀態・唔係貨幣）＋潮壓帳 */
     reso:0, resoComboT:0, resoFeedP:0, resoFeedH:0, resoCombos:0, resoLoops:0, resoSkills:0, lastResoSkill:null, petEngaged:false, /* WAVE-4-RESONANCE：共鳴（局內即時值）＋回饋環存貨＋殘心窗＋見切階帳 */
     zanshinT:0, zanshinStrike:false, zanshinStill:0, zanshinN:0, lastMikiri:null, mikiriN:{},
     beatsFired:{}, gateOpen:false, legacyPace:false,
@@ -5145,7 +5218,7 @@ function tryParry(ax, ay){
   const p=G.player;
   if(gr.counterMul>0){ const cdmg=(26+(G.wave||1)*2)*gr.counterMul;
     for(const o of G.enemies.slice()){ if(!o.dead && Math.hypot(o.x-p.x, o.y-p.y)<140+o.r){ damageEnemy(o, cdmg, true, "parry"); if(gr.poise) addPoise(o, gr.poise); } } }
-  if(gr.slow>0) G.hitStop=Math.max(G.hitStop||0, gr.slow);
+  if(gr.slow>0){ const nowP=performance.now(); if(nowP-(G.parrySlowAt||-1e9) >= EVENT_SLOW.parryGap*1000){ G.parrySlowAt=nowP; G.parrySlowN=(G.parrySlowN||0)+1; G.hitStop=Math.max(G.hitStop||0, gr.slow); } } /* 事件慢鏡克制：一閃凍結最少隔 EVENT_SLOW.parryGap 秒先再授予 — 反擊／破勢／階名 pill 照常，唔扣技術回報 */
   G.rings.push({x:p.x, y:p.y, r:14, life:0.4, max:0.4});
   dmgNum(p.x, p.y-46, locName(gr)+"！", gr.col, true); spawnImpact("block", p.x, p.y-30); buzz("parry"); beep(1180, 0.09, "square", 0.05, 1.6); /* 結算彈階名 pill：玩家唔使背數字，自然學識越遲越值錢 */
   return true;
@@ -5157,8 +5230,8 @@ function highSweepMisses(e){ return !!(ENEMIES[e.type] && ENEMIES[e.type].dashes
    玩家出招餵返寵（下一擊 +15%）— 雙向都係真計數，唔係文案。Stage B 揭幕：第一隻靈寵蛻變之後先解鎖／先教。 */
 /* --- A5 見切階：開盾／疾風後擋下攻擊嗰刻，離開窗 ms 分三階（窗同回報全部入 data，圖鑑判定頁照呢份印） --- */
 const MIKIRI = { grades:[
-  { id:"kamihitoe", name:"紙一重", en:"PAPER-THIN", ja:"紙一重", ko:"종이 한 장", maxMs:60, counterMul:2, slow:0.30, poise:40, col:"#ffd968" },
-  { id:"mikiri", name:"見切", en:"MIKIRI", ja:"見切り", ko:"미키리", maxMs:180, counterMul:1, slow:0.14, poise:15, col:"#9adbe8" },
+  { id:"kamihitoe", name:"紙一重", en:"PAPER-THIN", ja:"紙一重", ko:"종이 한 장", maxMs:60, counterMul:2, slow:0.24, poise:40, col:"#ffd968" },
+  { id:"mikiri", name:"見切", en:"MIKIRI", ja:"見切り", ko:"미키리", maxMs:180, counterMul:1, slow:0, poise:15, col:"#9adbe8" },
   { id:"ukenagashi", name:"受流", en:"FLOW-GUARD", ja:"受け流し", ko:"받아흘리기", maxMs:260, counterMul:0, slow:0, poise:0, col:"#c9b894" },
 ]};
 function mikiriGrade(ms){ for(const g of MIKIRI.grades){ if(ms<=g.maxMs) return g; } return null; }
@@ -5857,7 +5930,7 @@ function killEnemy(e){
       missionEvent("lair", {});
       for(const fe in FUSION_ELEMENTS){ const fd=FUSION_ELEMENTS[fe]; if(!(SAVE.fusionOwned||[]).includes(fe) && parentsSocketedEver(fd.parents) && Math.random()<0.30){ if(!SAVE.fusionOwned) SAVE.fusionOwned=[]; SAVE.fusionOwned.push(fe); const fwk=FUSION_WEAPON_OF_ELEM[fe]; G.runFinds.push({kind:"weapon", key:fwk, name:WEAPONS[fwk].name, stars:2, god:null, sealed:false}); if(G.weapons.length<6 && !G.weapons.find(w=>w.key===fwk)){ G.weapons.push(rollInstance({key:fwk, lv:1, tier:2, cd:0})); refreshSets(); } persistSave(); dmgNum(e.x, e.y-72, "融合書【"+fd.name+"】！融合行解鎖（營地融合鑲嵌）＋名器【"+WEAPONS[fwk].name+"】鍛成", fd.col, true); break; } }
       { const inv=investigationOf(lair); if(inv && inv.unlocked && !inv.done){ inv.rec.done=true; SAVE.bank=(SAVE.bank||0)+50; persistSave(); dmgNum(e.x, e.y-84, "地脈調查完成："+lair.name+" ・ +50 玉入庫", "#f2c94c", true); } }
-      G.hitStop=Math.max(G.hitStop, REDUCED?0.08:FEEL.hitStopBoss); G.trauma=Math.min(1,G.trauma+FEEL.traumaBoss); G.slowmoT=Math.max(G.slowmoT,0.6); // kill ceremony
+      G.hitStop=Math.max(G.hitStop, REDUCED?0.08:FEEL.hitStopBoss); G.trauma=Math.min(1,G.trauma+FEEL.traumaBoss); ceremonySlowForce(); // kill ceremony — 巢穴首領係絕對高峰：儀式慢鏡 force 授予（唔經間隔，照入 EVENT_SLOW 計數／印戳）
       grantRune(true); // 巢穴首領必跌符文
       const shard=LORE_SHARDS.find(s=>s.lair===lair.id);
       if(shard && !(SAVE.lore&&SAVE.lore.shards.includes(shard.lair))){ if(!SAVE.lore) SAVE.lore={shards:[]}; SAVE.lore.shards.push(shard.lair); G.runLore.push(shard.lair); persistSave(); dmgNum(e.x, e.y-52, "故事碎片【"+shard.title+"】— 去武器庫區閱讀", "#e8b4d8", true); }
@@ -5884,8 +5957,8 @@ function killEnemy(e){
   }
   if(e.boss && !e.lairId){
     G.bossKills=(G.bossKills||0)+1;
-    /* kill ceremony: 250ms hit-stop + 0.6s slow-mo + tappable pictured loot card */
-    G.hitStop = Math.max(G.hitStop, REDUCED?0.08:FEEL.hitStopBoss); G.trauma=Math.min(1,G.trauma+FEEL.traumaBoss); G.slowmoT=Math.max(G.slowmoT,0.6); sfx.kill();
+    /* kill ceremony: 250ms hit-stop + tappable pictured loot card；0.6s 慢鏡只留高峰 — ceremonySlow(!!G.bossWave)：排程 boss 波先有資格，兼受 EVENT_SLOW.ceremonyGap 間隔（唔合資格／間隔內其餘儀式內容照舊） */
+    G.hitStop = Math.max(G.hitStop, REDUCED?0.08:FEEL.hitStopBoss); G.trauma=Math.min(1,G.trauma+FEEL.traumaBoss); ceremonySlow(!!G.bossWave); sfx.kill();
     showLootCard(bossTheatre(e.type, null).drop);
     fireworks(e.x, e.y, true); /* 慶祝煙花：首領擊破儀式 */
     G.endTimer=1.0; G.endKind="boss"; $("bossWrap").classList.remove("on");
@@ -6299,6 +6372,7 @@ function openDraft(){
   { const lk=luckOf(); const dl=$("draftLuck"); if(dl) dl.innerHTML=(G._draftTeach?("<b style='color:#7df0bb'>揀牌 — 先教後考</b>：升級獎勵，三揀一（有時四揀一）；㩒一張即刻生效成局，唔使留返之後。揀完返戰場。<br/>"):"")+"運勢 <b style='color:var(--gold)'>"+lk.total+"</b>（通夜 +"+lk.base+"・今局運星 +"+lk.run+"）— 第 4 選出現率 <b style='color:var(--gold)'>"+Math.round(fourthChance(lk.total)*100)+"%</b>"+(G.draftOffered.length>=4?" <span class='pill sm' style='border-color:var(--gold);color:var(--gold)'>今次出咗第 4 選！</span>":"")+"<br/><span style='color:var(--ink-dim)'>提升運勢，增加攞到 4 個選擇嘅機會。</span>"; }
   { const dp=$("draftPips"); if(dp){ const counts=heldElementCounts(); const committed=committedElements(); dp.innerHTML = Object.keys(ELEMENTS).map(el=>'<span style="margin-right:.5rem;color:'+ELEMENTS[el].col+'">'+ELEMENTS[el].name+" "+"●".repeat(counts[el]||0)+"○".repeat(Math.max(0,3-(counts[el]||0)))+'</span>').join("") + '<span style="color:var(--ink-dim)">已-commit 元素線 '+committed.length+'/3 — Tier 3 要先有 Tier 1｜概率：進化必出・Super 入池 50%・專精紋 45%・其餘均等</span>'; } }
   const bp=$("draftBuildPanel"); if(bp) bp.style.display="none";
+ { const bd=$("bagPanelDraft"); if(bd) bindBagPanel(bd);} /* 主動欄行囊：波次之間換入場（共用 bagPanelHtml） */
   const box=$("draftCards"); box.innerHTML=""; draftBtns=[];
   { const offered=G.draftOffered; if(offered.some(i=>i.kind==="weapon"||i.kind==="evo") && SAVE.flags && !SAVE.flags.score){ SAVE.flags.score=true; persistSave(); }
   offered.forEach((it,idx)=>{ const el=draftCardEl(it, idx, chosen=>{
@@ -6733,6 +6807,7 @@ function hasOp(id){ return !!(typeof G!=="undefined"&&G&&G.ops&&G.ops.includes(i
 function doZone(){ if(!G||G.mode!=="play"||(G.zoneT||0)>0||(G.zone||0)<100) return; const p=G.player; G.zone=0; G.zoneT=8; G.rings.push({x:p.x,y:p.y,r:16,life:0.6,max:0.6}); dmgNum(p.x,p.y-58,"玉降 ZONE！8 秒 — 傷害・攻速 +25%・移速 +8%","#7df0bb",true); sfx.level(); firstBanner("zone","首次玉降"); fwCutin("玉降 ZONE","八秒・全開","#7df0bb"); }
 window.addEventListener("keydown", e=>{ if(e.key && e.key.toLowerCase()==="f") doZone(); });
 { const zb0=document.getElementById("zoneBtn"); if(zb0) zb0.addEventListener("click", doZone); }
+{ const slb=document.getElementById("slowBtn"); if(slb) slb.addEventListener("click", ()=>{ if(toggleSlow()){ sfx.buy(); } else if(typeof sfx!=="undefined" && sfx && typeof sfx.deny==="function") sfx.deny(); }); const spb=document.getElementById("speedBtn"); if(spb) spb.addEventListener("click", ()=>{ cycleSpeed(); sfx.buy(); }); } /* WAVE-TIME-CTRL：凝時掣（成功先響）＋免費加速掣 */
 /* ---------- WAVE 5 per-frame systems ---------- */
 function w5Update(dt){
   const p=G.player; if(!p) return;
@@ -6838,6 +6913,9 @@ syncChrome();
    Hector 2026-11-30 自由令：隱藏代價同 FOMO 係獲准嘅工具 — 但數據照舊寫死喺 data、揭曉後永誌、窗口印明。
    全部數字喺下面 const 度印死，營地「夜契盤」同圖鑑照印；機械系統全部入閘門 harness 做對照斷言。 */
 const CUTIN_BEAT=0.85, CUTIN_SLOW=0.45, CUTIN_GAP=5; /* 必殺 Cut-in：全屏名號 0.85 秒＋慢鏡 0.45 秒・唔鎖輸入・㩒屏即跳・兩次之間至少 5 秒 */
+const EVENT_SLOW = { ceremony:0.6, ceremonyGap:20, cutinSlowGap:12, parryGap:3.5 }; /* 事件慢鏡克制（Hector 2026-11-30 裁決：慢鏡要稀有先有驚喜）— 單一出處：ceremony=Boss 儀式慢鏡秒數／ceremonyGap=通用 boss 儀式慢鏡最少隔幾多秒局內時間／cutinSlowGap=Cut-in 畫面照舊 CUTIN_GAP，但慢鏡部分最少隔幾多秒／parryGap=一閃凍結最少隔幾多秒。付費凝時（TIME_CTRL）／加速／時停 ZONE 唔入呢本帳，唔受影響。 */
+function ceremonySlow(peak, force){ if(typeof G==="undefined"||!G) return false; const t=G.time||0; if(!force && !peak) return false; if(!force && (t-(G.ceremonySlowAt!==undefined?G.ceremonySlowAt:-1e9))<EVENT_SLOW.ceremonyGap) return false; G.ceremonySlowAt=t; G.ceremonySlowN=(G.ceremonySlowN||0)+1; G.slowmoT=Math.max(G.slowmoT||0, EVENT_SLOW.ceremony); return true; }
+function ceremonySlowForce(){ return ceremonySlow(true, true); } /* 巢穴首領專用：絕對高峰，跳過間隔檢查，照 stamp＋計數＋授予 */
 const DESPERATE={ t1:0.35, t2:0.18, dmg1:1.20, dmg2:1.35, spd1:1.10, spd2:1.15, grace:0.35 }; /* 絕境逆轉：HP≤35% 逆轉（傷×1.20・速×1.10）；HP≤18% 絕境（傷×1.35・速×1.15・自在閃避 額外 35% 自動閃避）— 同仁慈無敵（受擊後 800ms）係兩個唔同狀態，分開印 */
 const TIMESTOP_DUR=2.5, TIMESTOP_COST=100; /* 時停：ZONE 級 — 食滿玉降儲能 100，世界凍結 2.5 秒，淨係玩家郁；首領破勢時鐘照行 */
 const GEASS_T=10, GEASS_RANGE=320, GEASS_DMG_MUL=3, GEASS_MAX_CHARGES=3; /* 令咒：320 內一隻非首領獸，為你而戰 10 秒，攻擊 ×3；每局次數 = 已學令咒書本數（上限 3） */
@@ -6882,7 +6960,7 @@ function fwSetPact(id){ fw().secretSigned=id; persistSave(); if(typeof renderMen
 function activeTimedHunt(now){ const slot=Math.floor(now/FW_HUNT_MS); return { def:TIMED_HUNTS[slot%TIMED_HUNTS.length], start:slot*FW_HUNT_MS, end:(slot+1)*FW_HUNT_MS }; }
 /* --- 必殺 Cut-in --- */
 function fwCutin(title, sub, col, glyph){ const now=performance.now(); if(now-(window._fwCutinAt||0)<CUTIN_GAP*1000) return false; window._fwCutinAt=now;
-  if(G){ G.cutinCount=(G.cutinCount||0)+1; G.cutinLast=title; G.slowmoT=Math.max(G.slowmoT||0, CUTIN_SLOW); }
+  if(G){ G.cutinCount=(G.cutinCount||0)+1; G.cutinLast=title; if(now-(window._fwCutinSlowAt||-1e9) >= EVENT_SLOW.cutinSlowGap*1000){ window._fwCutinSlowAt=now; G.slowmoT=Math.max(G.slowmoT||0, CUTIN_SLOW); } } /* Cut-in 畫面照出（CUTIN_GAP 5 秒），慢鏡部分自己一本帳：最少隔 EVENT_SLOW.cutinSlowGap 秒先再授予 */
   const ov=$("cutinOverlay"); if(ov){ ov.style.setProperty("--ci-col", col||"#f2c94c"); const g=$("cutinGlyph"); if(g) g.textContent=glyph||"爆"; const n=$("cutinName"); if(n) n.textContent=title; const s=$("cutinSub"); if(s) s.textContent=sub||""; ov.classList.add("on"); clearTimeout(window._fwCutinT); window._fwCutinT=setTimeout(()=>{ ov.classList.remove("on"); }, CUTIN_BEAT*1000); }
   buzz("parry"); return true; }
 function fwSkillCutin(key, glyph, col){ const sm=skillMutOf(key); if(!sm||!sm.m5) return; const def=SKILL_MUT[key]; if(!def) return; fwCutin(sm.m5==="deep"?def.m5deep.name:def.m5counter.name, "絕式・必殺", col, glyph); }
@@ -6934,7 +7012,7 @@ function fwPrepPanel(cg){ if(!cg) return; let fp=$("fwPanel");
   SECRET_PACTS.forEach(pc=>{ const on=f.secretSigned===pc.id, rev=!!f.secretRevealed[pc.id]; const c=selCard(pc.name+"（契主："+pc.from+"）", "回報：<b style='color:var(--gold)'>"+pc.reward+"</b><br/>代價："+(rev?("<b>"+pc.costText+"</b>（已揭曉・永誌）"):("<b style='color:#ff9a5c'>代價未明</b> — 簽嗰陣唔印；第一次觸發嗰刻揭曉，之後永遠印喺呢度。代價寫死喺契度，永不追溯更改")), on); c.addEventListener("click",()=>{ fwSetPact(on?null:pc.id); sfx.level(); }); pg.appendChild(c); });
   fp.appendChild(pg);
   const nums=document.createElement("div"); nums.style.cssText="text-align:left;font-size:.78rem;line-height:1.65;color:var(--ink-dim);margin-top:.55rem";
-  nums.innerHTML="<b style='color:var(--gold)'>絕境逆轉</b>：HP ≤35% → 傷害 ×1.20・移速 ×1.10；HP ≤18%（絕境）→ 傷害 ×1.35・移速 ×1.15＋<b>自在閃避</b> 額外 35% 自動閃避。呢個同<b>仁慈無敵</b>（受擊後 800ms 唔再入傷）係兩個狀態，分開計。<br/><b style='color:var(--gold)'>時停</b>：玉降儲能 100 → 世界凍結 "+TIMESTOP_DUR+" 秒（敵人／敵彈全停，淨係你郁；首領破勢時鐘照行）。【時停】掣／X 鍵。同玉降 ZONE 二揀一：同一格儲能。<br/><b style='color:var(--gold)'>令咒</b>：令咒書（技能書池掉落）每學一本，每局 +1 次（上限 "+GEASS_MAX_CHARGES+")：命令 "+GEASS_RANGE+" 內一隻<b>非首領</b>獸為你而戰 "+GEASS_T+" 秒（攻擊 ×"+GEASS_DMG_MUL+"・唔食你嘅傷・唔會傷你）。【令咒】掣／G 鍵。<br/><b style='color:var(--gold)'>必殺 Cut-in</b>：玉爆／絕式／玉降／時停觸發 — 全屏名號 "+CUTIN_BEAT+" 秒＋慢鏡 "+CUTIN_SLOW+" 秒；㩒任意處即跳，唔鎖輸入；連觸至少隔 "+CUTIN_GAP+" 秒。";
+  nums.innerHTML="<b style='color:var(--gold)'>絕境逆轉</b>：HP ≤35% → 傷害 ×1.20・移速 ×1.10；HP ≤18%（絕境）→ 傷害 ×1.35・移速 ×1.15＋<b>自在閃避</b> 額外 35% 自動閃避。呢個同<b>仁慈無敵</b>（受擊後 800ms 唔再入傷）係兩個狀態，分開計。<br/><b style='color:var(--gold)'>時停</b>：玉降儲能 100 → 世界凍結 "+TIMESTOP_DUR+" 秒（敵人／敵彈全停，淨係你郁；首領破勢時鐘照行）。【時停】掣／X 鍵。同玉降 ZONE 二揀一：同一格儲能。<br/><b style='color:var(--gold)'>令咒</b>：令咒書（技能書池掉落）每學一本，每局 +1 次（上限 "+GEASS_MAX_CHARGES+")：命令 "+GEASS_RANGE+" 內一隻<b>非首領</b>獸為你而戰 "+GEASS_T+" 秒（攻擊 ×"+GEASS_DMG_MUL+"・唔食你嘅傷・唔會傷你）。【令咒】掣／G 鍵。<br/><b style='color:var(--gold)'>必殺 Cut-in</b>：玉爆／絕式／玉降／時停觸發 — 全屏名號 "+CUTIN_BEAT+" 秒＋慢鏡 "+CUTIN_SLOW+" 秒；㩒任意處即跳，唔鎖輸入；連觸至少隔 "+CUTIN_GAP+" 秒・慢鏡部分最少隔 "+EVENT_SLOW.cutinSlowGap+" 秒。";
   fp.appendChild(nums); }
 { const tb=$("tstopBtn"); if(tb) tb.addEventListener("click", ()=>doTimeStop()); const gb=$("geassBtn"); if(gb) gb.addEventListener("click", ()=>doGeass()); }
 /* ---------- Wave A 高天原裂境：區域圖鑑（8 格 completable）＋九尾同源異傳鏈＋神頁 ---------- */
@@ -6994,45 +7072,73 @@ document.addEventListener("pointerdown", ()=>{ const ov=$("cutinOverlay"); if(ov
 
 /* ================= WAVE 1D — 凝時／喘息・息環／文字即特效／雷達接收層 =================
    全部數字喺呢度出世，圖鑑面板／設定頁／harness 讀同一份 — 印 = 計。 */
-/* --- (1) 凝時 CONDENSE：世界時間，唔係玩家 buff。冇操控 → 淺凝；儲能夠 → 深凝燒玉降。
-   時停（freezeT・ZONE 主動全凍結）係另一層，喺 update 內行，唔經呢度。 --- */
-const CONDENSE = { shallow:0.68, deep:0.30, grace:1.2, easeTau:0.07, deepMin:15, deepDrain:10, moveGain:3, swiftResist:0.6 };
-function condenseOn(){ return !(typeof SAVE!=="undefined" && SAVE.settings && SAVE.settings.condense===false); }
+/* --- (1) 時間控制 TIME CONTROL（WAVE-TIME-CTRL・《時間控制法》Hector 2026-11-30 裁決）：閒置永不減速 — 冇任何 code path 會因為冇輸入／手指離開而慢；
+   凝時係付費主動技（㩒掣開關・燒玉）；加速免費（×1/×2/×3）。時停（freezeT・ZONE 主動全凍結）係另一層，喺 update 內行，唔經呢度。 --- */
+const TIME_CTRL = { slowRate:0.30, slowCost:2, speeds:[1,2,3], easeTau:0.07, swiftResist:0.6, moveGain:3 };
 function flashOn(){ return !(typeof SAVE!=="undefined" && SAVE.settings && SAVE.settings.impactFlash===false); }
-function inputActiveNow(){
-  if(typeof joy!=="undefined" && joy && joy.on) return true;
-  if(typeof keys!=="undefined" && keys){ for(const k in keys) if(keys[k]) return true; }
-  if(typeof G!=="undefined" && G && ((G.dashT||0)>0 || G.brace)) return true;
-  return false;
+function slowPool(){ return ((typeof G!=="undefined" && G && G.jade)||0) + ((typeof SAVE!=="undefined" && SAVE && SAVE.bank)||0); }
+function slowFeedback(kind){
+  if(typeof dmgNum!=="function" || typeof G==="undefined" || !G || !G.player) return;
+  if(kind==="short") dmgNum(G.player.x, G.player.y-58, t("slow_nojade").replace("{c}", TIME_CTRL.slowCost).replace("{p}", slowPool()), "#9adbe8", true);
+  else if(kind==="out") dmgNum(G.player.x, G.player.y-58, t("slow_out"), "#9adbe8", true);
 }
-function condenseStep(raw){
+function refreshTimeBtns(){
+  const pool=slowPool();
+  const si=(typeof $==="function")?$("slowInfo"):null; if(si) si.textContent=((typeof G!=="undefined" && G && G.slowOn) ? ("−"+TIME_CTRL.slowCost+"玉/秒・玉 "+pool) : (TIME_CTRL.slowCost+"玉/秒・玉 "+pool));
+  const sb=(typeof $==="function")?$("slowBtn"):null; if(sb && sb.classList) sb.classList.toggle("active", !!((typeof G!=="undefined" && G && G.slowOn)));
+  const sn=(typeof $==="function")?$("speedName"):null; if(sn) sn.textContent="速 ×"+TIME_CTRL.speeds[((typeof G!=="undefined" && G && G.speedIdx)||0)];
+}
+function toggleSlow(){
+  if(typeof G==="undefined" || !G || G.mode!=="play") return false;
+  if(G.slowOn){ G.slowOn=false; G.slowMsg="off"; refreshTimeBtns(); return true; }
+  if(slowPool() < TIME_CTRL.slowCost){ G.slowMsg="jade_short"; slowFeedback("short"); refreshTimeBtns(); return false; }
+  G.slowOn=true; G.slowMsg="on"; refreshTimeBtns(); return true;
+}
+function cycleSpeed(){
+  if(typeof G==="undefined" || !G) return 1;
+  G.speedIdx=(((G.speedIdx||0)+1)%TIME_CTRL.speeds.length);
+  refreshTimeBtns();
+  return TIME_CTRL.speeds[G.speedIdx||0];
+}
+function timeCtrlStep(raw){
   if(!G) return 1;
   if(G.timeScale===undefined) G.timeScale=1;
-  if(G.lastInputAge===undefined) G.lastInputAge=99;
-  const active = (G.mode==="play") && inputActiveNow();
-  if(active){ G.lastInputAge=0; G.deepOn=false; }
-  else G.lastInputAge+=raw;
-  let target=1;
-  if(condenseOn() && G.mode==="play" && G.lastInputAge>=CONDENSE.grace){
-    if(G.deepOn || (G.zone||0)>=CONDENSE.deepMin){
-      if((G.zone||0)>0){ G.deepOn=true; G.zone=Math.max(0,(G.zone||0)-CONDENSE.deepDrain*raw); target=CONDENSE.deep; }
-      else { G.deepOn=false; target=CONDENSE.shallow; }
-    } else target=CONDENSE.shallow;
+  if(G.tsTarget===undefined) G.tsTarget=1;
+  if(G.speedIdx===undefined) G.speedIdx=0;
+  if(G.slowOn===undefined) G.slowOn=false;
+  if(G.slowCarry===undefined) G.slowCarry=0;
+  if(G.mode!=="play") return G.timeScale;
+  if(G.slowOn){
+    const pool=slowPool();
+    if(pool<=0){ G.slowOn=false; G.slowMsg="jade_out"; G.slowCarry=0; slowFeedback("out"); refreshTimeBtns(); }
+    else{
+      G.slowCarry += TIME_CTRL.slowCost*raw;
+      const whole=Math.floor(G.slowCarry+1e-9); /* 1e-9 浮點校正：2玉/秒×2秒必須扣足 4 — IEEE 累加會停喺 0.9999…，唔准食玉 */
+      if(whole>0){
+        const pay=Math.min(whole, pool);
+        const fromRun=Math.min(G.jade||0, pay); G.jade=(G.jade||0)-fromRun;
+        const rest=pay-fromRun;
+        if(rest>0 && typeof SAVE!=="undefined" && SAVE){ SAVE.bank=Math.max(0,(SAVE.bank||0)-rest); if(typeof persistSave==="function") persistSave(); }
+        G.slowCarry -= pay; if(G.slowCarry<0) G.slowCarry=0;
+        if(slowPool()<=0) G.slowCarry=0;
+      }
+    }
   }
+  const target=TIME_CTRL.speeds[G.speedIdx||0]*(G.slowOn?TIME_CTRL.slowRate:1);
   G.tsTarget=target;
-  const k=1-Math.exp(-raw/CONDENSE.easeTau);
+  const k=1-Math.exp(-raw/TIME_CTRL.easeTau);
   let d=(target-G.timeScale)*k;
   const maxStep=raw*4; if(d>maxStep) d=maxStep; else if(d<-maxStep) d=-maxStep; /* 過渡無跳格：單幀變化封頂 */
   G.timeScale+=d;
   return G.timeScale;
 }
 function enemyTs(e, ts){ /* 疾行 trait：受凝時影響 −60%（只郁時間，唔郁血／傷） */
-  if(e && e.swift) return 1-(1-ts)*(1-CONDENSE.swiftResist);
+  if(e && e.swift) return 1-(1-ts)*(1-TIME_CTRL.swiftResist);
   return ts;
 }
-function tickCondenseWorld(dt){ /* 主動走位回充：郁緊（非深凝）→ 玉降 +3/世界秒（擊殺回充行既有 killEnemy 環） */
-  if(!G || G.deepOn) return;
-  const v=inputVec(); if(Math.hypot(v.x,v.y)>0.5) G.zone=Math.min(100,(G.zone||0)+CONDENSE.moveGain*dt);
+function tickZoneMoveGain(dt){ /* 主動走位回充：郁緊 → 玉降 +3/世界秒（ZONE／時停嘅燃料回充，唔關凝時事；擊殺回充行既有 killEnemy 環） */
+  if(!G) return;
+  const v=inputVec(); if(Math.hypot(v.x,v.y)>0.5) G.zone=Math.min(100,(G.zone||0)+TIME_CTRL.moveGain*dt);
 }
 /* --- (2) 喘息 BREATH＋息環：5 秒冇受擊入狀態；3 秒一環結算（受擊即斷環作廢） --- */
 const BREATH = { need:5, cycle:3, hpPct:0.02, zonePer:6 };
@@ -7197,10 +7303,11 @@ function wave1dPanelHtml(){
   if(LANG!=="zht"){ const swN=Object.keys(MONSTER_CORE).filter(id=>MONSTER_CORE[id].traits.includes("swift")).map(id=>MONSTER_CORE[id].name).join("・"); const nrN=Object.keys(MONSTER_CORE).filter(id=>MONSTER_CORE[id].named.length).map(id=>MONSTER_CORE[id].name+"【"+MONSTER_CORE[id].named.map(sk=>{ const skd=MONSTER_CORE[id].skills.find(x=>x.id===sk); return skd?skd.name:sk; }).join("／")+"】").join("・"); return wave1dPanelHtmlL(LANG, swN, nrN); }
   const swiftNames=Object.keys(MONSTER_CORE).filter(id=>MONSTER_CORE[id].traits.includes("swift")).map(id=>MONSTER_CORE[id].name).join("・");
   const namedRows=Object.keys(MONSTER_CORE).filter(id=>MONSTER_CORE[id].named.length).map(id=>MONSTER_CORE[id].name+"【"+MONSTER_CORE[id].named.map(sk=>{ const skd=MONSTER_CORE[id].skills.find(x=>x.id===sk); return skd?skd.name:sk; }).join("／")+"】").join("・");
-  return '<span class="px" style="font-size:.52rem;color:#7df0bb">WAVE 1D — 凝時・喘息／息環・六軸雷達・文字即特效</span>'
-  + '<div style="margin-top:.35rem"><b style="color:var(--gold)">凝時（世界時間・唔係 buff）</b>：冇操控嗰陣成個世界（你＋全部怪＋敵彈＋出怪時鐘）一齊慢 — 淺凝 <span class="pill sm">×'+CONDENSE.shallow+'</span>（免費・常開・純可讀層）；最後一個輸入之後 <span class="pill sm">'+CONDENSE.grace+' 秒</span>寬限先跌速，過渡約 200ms 滑行無跳格。玉降儲能 ≥ <span class="pill sm">'+CONDENSE.deepMin+'</span> 嗰陣自動入<b>深凝</b> <span class="pill sm">×'+CONDENSE.deep+'</span>，燒玉降 <span class="pill sm">'+CONDENSE.deepDrain+'/秒</span>；儲能靠擊殺（+2／精英 +8／首領 +25）同主動走位回充 <span class="pill sm">+'+CONDENSE.moveGain+'/秒</span> — 諗嘅時間係打返嚟嘅。一操控即返全速。局內時鐘行世界時間（慢嗰陣時鐘都慢，紀錄可比）。同「時停」分層：凝時係常開嘅慢，時停（玉降 ZONE 凍結）係主動嘅停。設定頁可關（預設開）。</div>'
-  + '<div><b style="color:var(--gold)">疾行 trait（前沿誠實）</b>：速 ≥110 嘅獸（'+swiftNames+'）受凝時影響少 60% — 佢哋嘅有效倍率 = 1−(1−世界倍率)×0.4（深凝嗰陣佢哋行 ×'+(1-(1-CONDENSE.deep)*(1-CONDENSE.swiftResist)).toFixed(2)+'，唔係 ×'+CONDENSE.deep+'）；玉劫層精英有機會帶疾行，印喺怪卡。深凝唔係萬能解。</div>'
-  + '<div><b style="color:var(--gold)">喘息＋息環</b>：維持 <span class="pill sm">'+BREATH.need+' 秒</span>冇受擊 → 入喘息（角色腳下有環俾你睇住進度；未入嗰段計時都畫埋）。入咗之後息環 <span class="pill sm">'+BREATH.cycle+' 秒</span>一環，完成一環先結算：回命 <span class="pill sm">最大生命 '+Math.round(BREATH.hpPct*100)+'%</span>＋玉降 <span class="pill sm">+'+BREATH.zonePer+'</span>；環未滿俾人打中，嗰環作廢、計時重置。呢條係通用脫戰回復（唔再限營火邊），同凝時成環：凝時幫你唔中招 → 喘息獎你唔中招 → 回滿儲能再買深凝。回復率刻意低過吸血主軸。</div>'
+  return '<span class="px" style="font-size:.52rem;color:#7df0bb">WAVE 1D — 時間控制・喘息／息環・六軸雷達・文字即特效</span>'
+  + '<div style="margin-top:.35rem"><b style="color:var(--gold)">凝時（付費主動技・《時間控制法》）</b>：㩒掣自己開關 — 開住成個世界（你＋全部怪＋敵彈＋出怪時鐘）一齊慢到 <span class="pill sm">×'+TIME_CTRL.slowRate+'</span>，燒 <span class="pill sm">'+TIME_CTRL.slowCost+' 玉/秒</span>（先扣局內玉、唔夠先扣銀行玉）；玉一用完即刻自動停，掣面同角色頭上都有回饋字。唔開就唔慢 — <b>閒置永不減速</b>：企喺度等怪、手指離開螢幕，世界都係全速，冇免費慢鏡。開關過渡約 200ms 滑行無跳格。局內時鐘行世界時間（慢嗰陣時鐘都慢，紀錄可比）。同「時停」分層：凝時係你買返嚟嘅慢，時停（玉降 ZONE 凍結）係主動嘅停。</div>'
+ + '<div><b style="color:var(--gold)">加速（免費）</b>：㩒掣隨時切 <span class="pill sm">×'+TIME_CTRL.speeds[0]+'／×'+TIME_CTRL.speeds[1]+'／×'+TIME_CTRL.speeds[2]+'</span>，倍率印喺掣面 — 等怪、行路嗰陣自己揀快，唔使呆等。世界時鐘一致咁行（加速嗰陣時鐘都快），紀錄可比。</div>'
+  + '<div><b style="color:var(--gold)">疾行 trait（前沿誠實）</b>：速 ≥110 嘅獸（'+swiftNames+'）受凝時影響少 '+Math.round(TIME_CTRL.swiftResist*100)+'% — 佢哋嘅有效倍率 = 1−(1−世界倍率)×'+(1-TIME_CTRL.swiftResist)+'（凝時嗰陣佢哋行 ×'+(1-(1-TIME_CTRL.slowRate)*(1-TIME_CTRL.swiftResist)).toFixed(2)+'，唔係 ×'+TIME_CTRL.slowRate+'）；玉劫層精英有機會帶疾行，印喺怪卡。凝時唔係萬能解。</div>'
+  + '<div><b style="color:var(--gold)">喘息＋息環</b>：維持 <span class="pill sm">'+BREATH.need+' 秒</span>冇受擊 → 入喘息（角色腳下有環俾你睇住進度；未入嗰段計時都畫埋）。入咗之後息環 <span class="pill sm">'+BREATH.cycle+' 秒</span>一環，完成一環先結算：回命 <span class="pill sm">最大生命 '+Math.round(BREATH.hpPct*100)+'%</span>＋玉降 <span class="pill sm">+'+BREATH.zonePer+'</span>；環未滿俾人打中，嗰環作廢、計時重置。呢條係通用脫戰回復（唔再限營火邊），儲能係玉降 ZONE／時停嘅燃料。回復率刻意低過吸血主軸。</div>'
   + '<div><b style="color:var(--gold)">六軸雷達（力／速／防／技／靈／體・1–10）</b>：全宇宙同一套軸，由共享核心 base 派生（力=傷/2.2・速=速/13・體=log₁₀(血+1)×3.3・防=甲×2+體×0.4・技=技能數×2+遠程2+首領2・靈=分/12）。圖鑑怪卡印六軸＋下面疊圖比較；獵手頁有你張雷達（疊靈寵）；<b>接收層</b>：首領／精英第一次出場嗰刻，佢張雷達會喺戰鬥畫面彈出嚟疊住你嗰張 — 嗰下先係你第一次「知」佢幾強；武器蛻變嗰刻雷達即場變形。</div>'
   + '<div><b style="color:var(--gold)">文字即特效（A1）</b>：命中唔再淨係得數字 — 擬音字講質感、數字講幾多，唔同位唔打架：'+IMPACT_WORDS.map(w=>w.jp+"／"+w.zh+"（"+w.event+"・"+w.note+"）").join("｜")+'。同屏最多 4 個字，多出併入最大嗰個。設定可揀<b>日字／中字</b>（預設日字）：日字係漫畫擬音原字，中字用同義漢字效果字（破、轟、閃…），同一個事件永遠同一個字。字體法：數字用 Press Start 2P 等寬像素字、衝擊字用 DotGothic16 展示字、標籤用骨架字，唔准瀏覽器預設字裸出。</div>'
   + '<div><b style="color:var(--gold)">靜格（A2）</b>：名招（'+namedRows+'）出手前 <span class="pill sm">'+SILENCE.dur+' 秒</span>靜格 — 音訊壓到 −24dB 以下、環境粒子停、畫面去飽和 30%，然後 telegraph 照舊行足（靜格加喺 telegraph 之前，唔食佢時間）。一局出現幾多次，由名招數量自然封頂。</div>'
@@ -7209,11 +7316,12 @@ function wave1dPanelHtml(){
 
 function wave1dPanelHtmlL(lang, swiftNames, namedRows){
   const words=IMPACT_WORDS.map(w=>w.jp+"/"+w.zh+" ("+w.event+")").join(" | ");
-  const swiftEff=(1-(1-CONDENSE.deep)*(1-CONDENSE.swiftResist)).toFixed(2);
+  const swiftEff=(1-(1-TIME_CTRL.slowRate)*(1-TIME_CTRL.swiftResist)).toFixed(2);
   if(lang==="en"){
-    return '<span class="px" style="font-size:.52rem;color:#7df0bb">WAVE 1D — CONDENSE · BREATH/RINGS · SIX-AXIS RADAR · TEXT AS FX</span>'
-    + '<div style="margin-top:.35rem"><b style="color:var(--gold)">Condense (world time, not a buff)</b>: with no input the whole world (you + every monster + enemy shots + the spawn clock) slows together — Shallow <span class="pill sm">×'+CONDENSE.shallow+'</span> (free, always on, readability only); a <span class="pill sm">'+CONDENSE.grace+'s</span> grace follows your last input, easing over ~200ms with no steps. At gauge ≥ <span class="pill sm">'+CONDENSE.deepMin+'</span>, Deep engages automatically at <span class="pill sm">×'+CONDENSE.deep+'</span>, draining '+CONDENSE.deepDrain+'/s; kills refill (normal +2, elite +8, boss +25) and moving while idle refills +'+CONDENSE.moveGain+'/s — thinking time is earned back. Any input snaps back to full speed. Distinct from the ZONE time-stop: Condense is the always-on slow, time-stop is the active freeze. Run clocks use world time.</div>'
-    + '<div><b style="color:var(--gold)">Swift trait (frontier honesty)</b>: beasts with SPD ≥110 ('+swiftNames+') resist Condense by 60% — effective scale = 1−(1−world)×0.4 (in Deep they move at ×'+swiftEff+', not ×'+CONDENSE.deep+'); Jade-Calamity elites may carry Swift, printed on their cards. Deep is no universal answer.</div>'
+    return '<span class="px" style="font-size:.52rem;color:#7df0bb">WAVE 1D — TIME CONTROL · BREATH/RINGS · SIX-AXIS RADAR · TEXT AS FX</span>'
+    + '<div style="margin-top:.35rem"><b style="color:var(--gold)">Condense (paid active skill — the Time Control law)</b>: toggle it with the Condense button — while on, the whole world (you + every monster + enemy shots + the spawn clock) slows to <span class="pill sm">×'+TIME_CTRL.slowRate+'</span>, burning <span class="pill sm">'+TIME_CTRL.slowCost+' Jade/s</span> (run Jade first, then the bank); the moment Jade runs out it stops by itself, with feedback on the button and over your head. Off means full speed — <b>idle never slows you</b>: standing around waiting for monsters, fingers off the screen, the world stays at full speed; there is no free slow-mo. Toggling eases over ~200ms with no steps. Run clocks use world time. Distinct from the ZONE time-stop: Condense is slow you buy, time-stop is the active freeze.</div>'
+ + '<div><b style="color:var(--gold)">Speed-up (free)</b>: the Speed button cycles <span class="pill sm">×'+TIME_CTRL.speeds[0]+' / ×'+TIME_CTRL.speeds[1]+' / ×'+TIME_CTRL.speeds[2]+'</span> any time, multiplier printed on the button — skip the dead time while waiting or travelling. The world clock scales with it, so records stay comparable.</div>'
+    + '<div><b style="color:var(--gold)">Swift trait (frontier honesty)</b>: beasts with SPD ≥110 ('+swiftNames+') resist Condense by '+Math.round(TIME_CTRL.swiftResist*100)+'% — effective scale = 1−(1−world)×'+(1-TIME_CTRL.swiftResist)+' (under Condense they move at ×'+swiftEff+', not ×'+TIME_CTRL.slowRate+'); Jade-Calamity elites may carry Swift, printed on their cards. Condense is no universal answer.</div>'
     + '<div><b style="color:var(--gold)">Breath + Rings</b>: stay unhit for <span class="pill sm">'+BREATH.need+'s</span> → Breath (a ring at your feet shows progress; the pre-Breath timer is drawn too). Rings settle every <span class="pill sm">'+BREATH.cycle+'s</span> — only a completed ring pays: HP <span class="pill sm">+'+Math.round(BREATH.hpPct*100)+'% max</span> + gauge <span class="pill sm">+'+BREATH.zonePer+'</span>; a hit mid-ring voids the ring and resets the timer.</div>'
     + '<div><b style="color:var(--gold)">Six-axis radar (POW/SPD/DEF/TEC/SOUL/VIT, 1–10)</b>: one axis set universe-wide, derived from the shared core (POW = dmg/2.2, SPD = spd/13, VIT = log10(hp+1)×3.3, DEF = armor×2 + VIT×0.4, TEC = skills×2 + ranged 2 + boss 2, SOUL = score/12). Codex cards print axes + overlay compare below; the hunter page shows yours (pet overlaid). <b>Reception</b>: the first time a boss/elite appears, its radar pops over yours mid-combat — that is when you first truly know it; weapon morphs reshape the radar live.</div>'
     + '<div><b style="color:var(--gold)">Text as FX (A1)</b>: hits are no longer numbers alone — impact words carry texture, numbers carry amount, placed apart: '+words+'. Max 4 words on screen; overflow merges into the largest. Settings choose Japanese / Chinese script (default Japanese): Japanese keeps the manga originals, Chinese uses equivalent kanji effect words — the same event always shows the same word. Font law: numbers in Press Start 2P pixel mono, impact words in DotGothic16 display, labels in skeleton type — no naked browser defaults.</div>'
@@ -7221,18 +7329,20 @@ function wave1dPanelHtmlL(lang, swiftNames, namedRows){
     + '<div><b style="color:var(--gold)">Impact frames (A3)</b>: shares the hit-stop tier table — heavy 1 frame (radius '+HIT_TIERS.heavy.r+'), crit 1 frame ('+HIT_TIERS.crit.r+'), break/one-shot 2 frames ('+HIT_TIERS.break.r+'), all local inverse radial flashes at the hit point, never fullscreen. Settings has a photosensitivity toggle (flash off, hit-stop kept).</div>';
   }
   if(lang==="ja"){
-    return '<span class="px" style="font-size:.52rem;color:#7df0bb">WAVE 1D — 凝時・喘息／息環・六軸レーダー・文字＝特効</span>'
-    + '<div style="margin-top:.35rem"><b style="color:var(--gold)">凝時（世界時間、バフではない）</b>：無操作で全世界（あなた＋全モンスター＋敵弾＋出現時計）が一緒に遅くなる — 浅凝 <span class="pill sm">×'+CONDENSE.shallow+'</span>（無料・常時・可読性のみ）；最後の入力から <span class="pill sm">'+CONDENSE.grace+'秒</span>の猶予、約200msで滑らかに遷移。ゲージ ≥ <span class="pill sm">'+CONDENSE.deepMin+'</span> で深凝 <span class="pill sm">×'+CONDENSE.deep+'</span> が自動発動し '+CONDENSE.deepDrain+'/秒 消費；撃破で回復（通常+2、エリート+8、ボス+25）、無操作中の移動でも +'+CONDENSE.moveGain+'/秒 — 考える時間は戦って取り戻す。入力すれば即全速。ZONEの時止めとは別層：凝時は常時の遅さ、時止めは能動の停止。記録時計は世界時間。</div>'
-    + '<div><b style="color:var(--gold)">疾行トレイト（前線の正直さ）</b>：速 ≥110 の獣（'+swiftNames+'）は凝時の影響 −60% — 実効倍率 = 1−(1−世界)×0.4（深凝でも ×'+swiftEff+' で動く、×'+CONDENSE.deep+' ではない）；玉劫エリートが持つ場合があり、カードに明記。深凝は万能ではない。</div>'
+    return '<span class="px" style="font-size:.52rem;color:#7df0bb">WAVE 1D — 時間制御・喘息／息環・六軸レーダー・文字＝特効</span>'
+    + '<div style="margin-top:.35rem"><b style="color:var(--gold)">凝時（有料の能動技・時間制御法）</b>：ボタンで自分で開閉 — オンで全世界（あなた＋全モンスター＋敵弾＋出現時計）が <span class="pill sm">×'+TIME_CTRL.slowRate+'</span> まで遅くなり、<span class="pill sm">'+TIME_CTRL.slowCost+'玉/秒</span> を消費（局内玉→銀行の順）；玉が尽きた瞬間に自動停止し、ボタンと頭上にフィードバック。オフなら全速 — <b>放置で減速は一切しない</b>：モンスター待ちで立っていても、指を離しても世界は全速、タダのスローはない。開閉は約200msで滑らかに遷移。記録時計は世界時間。ZONEの時止めとは別層：凝時は買う遅さ、時止めは能動の停止。</div>'
+ + '<div><b style="color:var(--gold)">加速（無料）</b>：ボタンでいつでも <span class="pill sm">×'+TIME_CTRL.speeds[0]+'／×'+TIME_CTRL.speeds[1]+'／×'+TIME_CTRL.speeds[2]+'</span> を切替、倍率はボタン面に表示 — 待ち時間や移動は自分で早送り。世界時計も一緒に進むので記録は比較可能。</div>'
+    + '<div><b style="color:var(--gold)">疾行トレイト（前線の正直さ）</b>：速 ≥110 の獣（'+swiftNames+'）は凝時の影響 −'+Math.round(TIME_CTRL.swiftResist*100)+'% — 実効倍率 = 1−(1−世界)×'+(1-TIME_CTRL.swiftResist)+'（凝時でも ×'+swiftEff+' で動く、×'+TIME_CTRL.slowRate+' ではない）；玉劫エリートが持つ場合があり、カードに明記。凝時は万能ではない。</div>'
     + '<div><b style="color:var(--gold)">喘息＋息環</b>：<span class="pill sm">'+BREATH.need+'秒</span>無被弾で喘息（足元の環で進捗表示、入る前のタイマーも描画）。息環は <span class="pill sm">'+BREATH.cycle+'秒</span>ごとに清算 — 完走した環だけ：HP <span class="pill sm">最大 '+Math.round(BREATH.hpPct*100)+'%</span>＋ゲージ <span class="pill sm">+'+BREATH.zonePer+'</span>；環の途中で被弾するとその環は無効、タイマーリセット。</div>'
     + '<div><b style="color:var(--gold)">六軸レーダー（力／速／防／技／霊／体・1–10）</b>：全宇宙共通の軸、共有コアから派生（力=傷/2.2、速=速/13、体=log10(血+1)×3.3、防=甲×2+体×0.4、技=技能数×2+遠程2+首領2、霊=分/12）。図鑑カードに六軸＋下に重ね比較；ハンター頁にはあなたのレーダー（霊ペット重ね）；<b>受信層</b>：ボス／エリート初登場の瞬間、そのレーダーが戦闘画面であなたの上に重なって出る — あの瞬間が初めて「知る」時；武器蛻変の瞬間レーダーはその場で変形する。</div>'
     + '<div><b style="color:var(--gold)">文字＝特効（A1）</b>：命中は数字だけではない — 擬音字が質感を、数字が量を、別の位置で語る：'+words+'。同時表示は最大4つ、溢れたら最大の字に合流。設定で日本字／漢字を選べる（既定は日本字）— 同じイベントは常に同じ字。書体法：数字は Press Start 2P、衝撃字は DotGothic16、ラベルは骨架書体 — ブラウザ既定書体の裸出し禁止。</div>'
     + '<div><b style="color:var(--gold)">静格（A2）</b>：名招（'+namedRows+'）の発動前 <span class="pill sm">'+SILENCE.dur+'秒</span>の静格 — 音声 −24dB以下、環境粒子停止、彩度 −30%、その後テレグラフは全うする（静格は前に足すだけ、時間を食わない）。1局の回数は名招の数で自然に上限。</div>'
     + '<div><b style="color:var(--gold)">インパクト閃フレーム（A3）</b>：ヒットストップと同段階表 — 重撃1フレーム（半径 '+HIT_TIERS.heavy.r+'）、会心1フレーム（'+HIT_TIERS.crit.r+'）、破位・一撃2フレーム（'+HIT_TIERS.break.r+'）、すべて命中点の局所反転放射、全画面にはならない。設定に光過敏配慮トグル（閃光オフ、ヒットストップ維持）。</div>';
   }
-  return '<span class="px" style="font-size:.52rem;color:#7df0bb">WAVE 1D — 응시・호흡/고리・6축 레이더・문자=특효</span>'
-  + '<div style="margin-top:.35rem"><b style="color:var(--gold)">응시 (세계 시간, 버프 아님)</b>: 조작이 없으면 전 세계(당신 + 모든 몬스터 + 적탄 + 출현 시계)가 함께 느려진다 — 얕은 응시 <span class="pill sm">×'+CONDENSE.shallow+'</span> (무료・상시・가독성 전용); 마지막 입력 후 <span class="pill sm">'+CONDENSE.grace+'초</span> 유예, 약 200ms로 부드럽게 전환. 게이지 ≥ <span class="pill sm">'+CONDENSE.deepMin+'</span>이면 깊은 응시 <span class="pill sm">×'+CONDENSE.deep+'</span> 자동 발동, '+CONDENSE.deepDrain+'/초 소모; 처치로 회복(일반 +2, 엘리트 +8, 보스 +25), 무조작 중 이동도 +'+CONDENSE.moveGain+'/초 — 생각할 시간은 싸워서 되찾는다. 입력하면 즉시 전속. ZONE 시간 정지와 별개 층: 응시는 상시의 느림, 시간 정지는 능동의 정지. 기록 시계는 세계 시간.</div>'
-  + '<div><b style="color:var(--gold)">질행 특성 (전선의 정직함)</b>: 속 ≥110인 짐승('+swiftNames+')은 응시 영향 −60% — 실효 배율 = 1−(1−세계)×0.4 (깊은 응시에서도 ×'+swiftEff+'로 움직임, ×'+CONDENSE.deep+' 아님); 옥겁 엘리트가 가질 수 있고 카드에 명기. 깊은 응시는 만능이 아니다.</div>'
+  return '<span class="px" style="font-size:.52rem;color:#7df0bb">WAVE 1D — 시간 제어・호흡/고리・6축 레이더・문자=특효</span>'
+  + '<div style="margin-top:.35rem"><b style="color:var(--gold)">응시 (유료 능동 기술 — 시간 제어법)</b>: [응시] 버튼으로 직접 켜고 끈다 — 켜면 전 세계(당신 + 모든 몬스터 + 적탄 + 출현 시계)가 <span class="pill sm">×'+TIME_CTRL.slowRate+'</span>까지 느려지고 <span class="pill sm">초당 옥 '+TIME_CTRL.slowCost+'</span> 소모 (판 내 옥 먼저, 그다음 은행); 옥이 다하는 순간 자동 정지하고 버튼과 머리 위에 피드백이 뜬다. 끄면 전속 — <b>가만히 있어도 절대 느려지지 않는다</b>: 몬스터를 기다리며 서 있어도, 손가락을 떼도 세계는 전속, 공짜 슬로우는 없다. 전환은 약 200ms 부드럽게. 기록 시계는 세계 시간. ZONE 시간 정지와 별개 층: 응시는 사서 쓰는 느림, 시간 정지는 능동의 정지.</div>'
+ + '<div><b style="color:var(--gold)">가속 (무료)</b>: [속] 버튼으로 언제든 <span class="pill sm">×'+TIME_CTRL.speeds[0]+' / ×'+TIME_CTRL.speeds[1]+' / ×'+TIME_CTRL.speeds[2]+'</span> 전환, 배율은 버튼에 표시 — 기다림과 이동은 직접 빨리 감기. 세계 시계도 함께 가므로 기록 비교 가능.</div>'
+  + '<div><b style="color:var(--gold)">질행 특성 (전선의 정직함)</b>: 속 ≥110인 짐승('+swiftNames+')은 응시 영향 −'+Math.round(TIME_CTRL.swiftResist*100)+'% — 실효 배율 = 1−(1−세계)×'+(1-TIME_CTRL.swiftResist)+' (응시에서도 ×'+swiftEff+'로 움직임, ×'+TIME_CTRL.slowRate+' 아님); 옥겁 엘리트가 가질 수 있고 카드에 명기. 응시는 만능이 아니다.</div>'
   + '<div><b style="color:var(--gold)">호흡 + 고리</b>: <span class="pill sm">'+BREATH.need+'초</span> 피격 없으면 호흡 (발밑 고리로 진행 표시, 진입 전 타이머도 그림). 고리는 <span class="pill sm">'+BREATH.cycle+'초</span>마다 정산 — 완주한 고리만: HP <span class="pill sm">최대 '+Math.round(BREATH.hpPct*100)+'%</span> + 게이지 <span class="pill sm">+'+BREATH.zonePer+'</span>; 고리 도중 피격하면 그 고리는 무효, 타이머 초기화.</div>'
   + '<div><b style="color:var(--gold)">6축 레이더 (힘/속/방/기/령/체・1–10)</b>: 전 우주 공통 축, 공유 코어에서 파생 (힘=피해/2.2, 속=속도/13, 체=log10(체력+1)×3.3, 방=갑옷×2+체×0.4, 기=기술 수×2+원거리 2+보스 2, 령=점수/12). 도감 카드에 6축 + 아래 겹쳐 비교; 헌터 페이지에 당신의 레이더 (영혼 펫 겹침). <b>수신층</b>: 보스/엘리트 첫 등장 순간, 그 레이더가 전투 화면에서 당신 것 위에 겹쳐 뜬다 — 그 순간이 처음으로 "아는" 때; 무기 탈바꿈 순간 레이더는 그 자리에서 변형된다.</div>'
   + '<div><b style="color:var(--gold)">문자=특효 (A1)</b>: 타격은 숫자만이 아니다 — 의성어가 질감을, 숫자가 양을, 다른 위치에서 말한다: '+words+'. 동시 표시는 최대 4개, 넘치면 가장 큰 글자에 합류. 설정에서 일본자/한자 선택 가능(기본 일본자) — 같은 이벤트는 항상 같은 글자. 서체법: 숫자는 Press Start 2P, 충격 글자는 DotGothic16, 라벨은 골격 서체 — 브라우저 기본 서체 노출 금지.</div>'
@@ -7243,7 +7353,7 @@ function wave1dPanelHtmlL(lang, swiftNames, namedRows){
 function wave4PanelHtml(){
   if(LANG!=="zht") return wave4PanelHtmlL(LANG);
   const t1=RESO.thresholds[0], t2=RESO.thresholds[1];
-  const gradeRows=MIKIRI.grades.map(g=>'<b style="color:'+g.col+'">'+g.name+'</b>（≤'+g.maxMs+'ms）：'+(g.counterMul>0?('反擊 ×'+g.counterMul+'（基礎 26＋波次×2）・慢動作 '+g.slow+' 秒・破勢 +'+g.poise):'淨係抵消傷害（冇反擊・冇慢動作・冇破勢）')).join("｜");
+  const gradeRows=MIKIRI.grades.map(g=>'<b style="color:'+g.col+'">'+g.name+'</b>（≤'+g.maxMs+'ms）：'+(g.counterMul>0?('反擊 ×'+g.counterMul+'（基礎 26＋波次×2）'+(g.slow>0?('・慢動作 '+g.slow+' 秒'+(g.id==="kamihitoe"?('（凍結最少隔 '+EVENT_SLOW.parryGap+' 秒先再嚟）'):'')):'・冇慢動作')+'・破勢 +'+g.poise):'淨係抵消傷害（冇反擊・冇慢動作・冇破勢）')).join("｜");
   return '<span class="px" style="font-size:.52rem;color:#e8b4d8">WAVE 4 — 靈魂共鳴・見切階・殘心</span>'
   + '<div style="margin-top:.35rem"><b style="color:var(--gold)">靈魂共鳴（獵人 × 靈寵・出處 SOUL EATER 波長）</b>：羈絆係進度，共鳴係<b>局內即時值</b> <span class="pill sm">0–'+RESO.max+'%</span>，印喺靈寵圈邊（外環＋數字）。<b>揭幕 Stage B</b>：第一隻靈寵蛻變之後先解鎖 — 之前寵卡印住鎖同解鎖條件。升法：同寵並肩作戰 <span class="pill sm">+'+RESO.gainFight+'/秒</span>（寵交戰中先計）・反應連攜成功 <span class="pill sm">+'+RESO.gainCombo+'</span>（觸發最密・累積最快 — 逼你用雙元素源）・寵物動詞收尾一殺 <span class="pill sm">+'+RESO.gainPetKill+'</span>（單次最大）。</div>'
   + '<div><b style="color:var(--gold)">共鳴技（寵版玉爆級・行既有寵技掣位，唔加掣）</b>：寵技出招嗰刻共鳴夠門檻，嗰格改出共鳴技 — <b>'+t1.name+'</b> ≥ <span class="pill sm">'+t1.at+'%</span>：寵技傷 ×'+t1.mult+'・環爆 130・<b>耗共鳴 '+t1.cost+'</b>；<b>'+t2.name+'</b> ≥ <span class="pill sm">'+t2.at+'%</span>：×'+t2.mult+'・<b>耗共鳴 '+t2.cost+'</b>。觸發行必殺 Cut-in。代價印明：共鳴技食共鳴率本身 — 出完跌返落去；資源係「關係熱度」，唔係藍條。</div>'
@@ -7254,7 +7364,7 @@ function wave4PanelHtml(){
 }
 function wave4PanelHtmlL(lang){
   const t1=RESO.thresholds[0], t2=RESO.thresholds[1], zb=Math.round(ZANSHIN.strikePoise*(1+ZANSHIN.poisePct/100));
-  const grades=MIKIRI.grades.map(g=>'<b style="color:'+g.col+'">'+(lang==="en"?g.en:(lang==="ja"?g.ja:g.ko))+'</b> (≤'+g.maxMs+'ms): '+(g.counterMul>0?('counter ×'+g.counterMul+' (base 26+wave×2) · slow-mo '+g.slow+'s · poise +'+g.poise):'damage negated only')).join(" | ");
+  const grades=MIKIRI.grades.map(g=>'<b style="color:'+g.col+'">'+(lang==="en"?g.en:(lang==="ja"?g.ja:g.ko))+'</b> (≤'+g.maxMs+'ms): '+(g.counterMul>0?('counter ×'+g.counterMul+' (base 26+wave×2)'+(g.slow>0?(' · slow-mo '+g.slow+'s'+(g.id==="kamihitoe"?(' (freeze min gap '+EVENT_SLOW.parryGap+'s)'):'')):' · no slow-mo')+' · poise +'+g.poise):'damage negated only')).join(" | ");
   if(lang==="en"){
     return '<span class="px" style="font-size:.52rem;color:#e8b4d8">WAVE 4 — SOUL RESONANCE · MIKIRI GRADES · ZANSHIN</span>'
     + '<div style="margin-top:.35rem"><b style="color:var(--gold)">Soul Resonance (hunter × pet — Soul Eater wavelength)</b>: bond is progression; resonance is a live in-run value <span class="pill sm">0–'+RESO.max+'%</span> printed on the pet ring edge (outer arc + number). <b>Stage B reveal</b>: unlocks only after your first pet evolution — before that the pet card shows it locked with the condition. Gains: fighting alongside your pet <span class="pill sm">+'+RESO.gainFight+'/s</span> (pet engaged) · successful reaction combo <span class="pill sm">+'+RESO.gainCombo+'</span> (most frequent — fastest to accumulate; pushes dual-element sources) · kill finished by a pet verb <span class="pill sm">+'+RESO.gainPetKill+'</span> (largest single event).</div>'
@@ -7743,12 +7853,65 @@ function gateSelfCheck(){
     ok("fw.timestop", started && zt && poiseTicked && playerActed && refused, "時停：玉降 100 → 凍結 "+TIMESTOP_DUR+"s（儲能歸零）・凍結中首領破勢時鐘照行 2 → 1.5・位置不動・玩家玉爆照打 −"+Math.round(100000-f1.hp)+"（凍嘅係世界，唔係玩家）・儲能 50 → 拒發");
   }catch(err){ ok("fw.timestop", false, String(err&&err.message||err)); }
   try{
-    SAVE=fakeSave(); fwEnsure(); window._fwCutinAt=-1e9; /* 確定性重置 rate limiter（設 0 嗰陣若 performance.now() 未過 5 秒 gap 會誤擋 — 環境時序 flake） */
+    SAVE=fakeSave(); fwEnsure(); window._fwCutinAt=-1e9; window._fwCutinSlowAt=-1e9; /* 確定性重置 rate limiter（設 0 嗰陣若 performance.now() 未過 5 秒 gap 會誤擋 — 環境時序 flake）；慢鏡間隔印戳一齊重置，令 slowmo 授予確定 */
     const c1=fakeEnemy("qiongqi",1040,1000); G=fakeG(g=>{ g.enemies=[c1]; });
     doBurst();
     const ov=$("cutinOverlay");
     ok("fw.cutin", (G.cutinCount||0)>=1 && G.cutinLast==="玉爆" && !!ov && ov.classList.contains("on") && (G.slowmoT||0)>0, "必殺 Cut-in：玉爆觸發 → 名號「"+(G.cutinLast||"")+"」全屏一閃（"+CUTIN_BEAT+"s・㩒屏即跳・pointer-events:none 唔鎖輸入）＋慢鏡 "+CUTIN_SLOW+"s");
   }catch(err){ ok("fw.cutin", false, String(err&&err.message||err)); }
+  /* ===== slowmo.restraint 組（Hector 2026-11-30 事件慢鏡克制裁決改例，唔係放水）：Boss 儀式慢鏡只留高峰（排程 boss 波＋間隔／巢穴首領 force）・一閃凍結只留紙一重＋間隔＋縮短（見切 slow 0.14→0、紙一重 0.30→0.24）・Cut-in 慢鏡自設 12 秒間隔。全部實驅真路徑（killEnemy／tryParry／fwCutin），唔齋查常數。mikiri.grades／mikiri.rewards 冇斷言 slow 值，今次改動唔使改佢哋。 ===== */
+  const srG=(mut)=>fakeG(g=>{ g.slowmoT=0; g.ceremonySlowAt=-1e9; g.ceremonySlowN=0; g.parrySlowAt=-1e9; g.parrySlowN=0; g.bossKills=0; g.kills=0; g.hitStop=0; g.weapons=[{key:"jadeshot",lv:1,tier:1,cd:0}]; g.runFinds=[]; g.words=[]; if(mut) mut(g); });
+  try{
+    SAVE=fakeSave();
+    const b=fakeEnemy("luwu",1040,1000,{boss:true});
+    G=srG(g=>{ g.enemies=[b]; g.bossWave=false; g.time=100; });
+    killEnemy(b);
+    ok("restraint.bossOff", (G.slowmoT||0)===0 && (G.ceremonySlowN||0)===0 && (G.bossKills||0)===1 && (G.hitStop||0)>0, "非 bossWave Boss 擊殺（真 killEnemy 路徑）：slowmoT="+(G.slowmoT||0)+"（保持 0）・ceremonySlowN="+(G.ceremonySlowN||0)+"・bossKills="+(G.bossKills||0)+"（loot／結算照常）・hitStop="+(G.hitStop||0)+"（儀式凍格照舊，只扣慢鏡）");
+  }catch(err){ ok("restraint.bossOff", false, String(err&&err.message||err)); }
+  try{
+    SAVE=fakeSave();
+    G=srG(g=>{ g.bossWave=true; g.time=100; });
+    const k1=fakeEnemy("luwu",1040,1000,{boss:true}); G.enemies=[k1]; killEnemy(k1);
+    const s1=G.slowmoT||0, n1=G.ceremonySlowN||0;
+    const k2=fakeEnemy("luwu",1040,1000,{boss:true}); G.enemies=[k2]; killEnemy(k2);
+    const n2=G.ceremonySlowN||0;
+    G.time=100+EVENT_SLOW.ceremonyGap+1; G.slowmoT=0;
+    const k3=fakeEnemy("luwu",1040,1000,{boss:true}); G.enemies=[k3]; killEnemy(k3);
+    ok("restraint.bossPeak", s1>0 && n1===1 && n2===1 && (G.ceremonySlowN||0)===2 && (G.slowmoT||0)>0 && (G.bossKills||0)===3, "bossWave 擊殺#1：slowmoT="+s1+"・ceremonySlowN="+n1+"；即刻擊殺#2（G.time 冇推）：ceremonySlowN="+n2+"（間隔 "+EVENT_SLOW.ceremonyGap+"s 擋住）；G.time 推 +"+(EVENT_SLOW.ceremonyGap+1)+"s 擊殺#3：ceremonySlowN="+(G.ceremonySlowN||0)+"・slowmoT="+(G.slowmoT||0)+"・bossKills="+(G.bossKills||0));
+  }catch(err){ ok("restraint.bossPeak", false, String(err&&err.message||err)); }
+  try{
+    SAVE=fakeSave();
+    const f1=fakeEnemy("qiongqi",1080,1000,{elite:true,poiseMax:45});
+    G=srG(g=>{ g.enemies=[f1]; g.wave=1; });
+    G.parryArmAt=performance.now()-40; G.parrySpent=false;
+    const t1=tryParry(f1.x, f1.y); const hs1=G.hitStop||0, pn1=G.parrySlowN||0;
+    const f2=fakeEnemy("qiongqi",1080,1000,{elite:true,poiseMax:45}); G.enemies=[f2]; const hp2=f2.hp;
+    G.hitStop=0; /* 清走第一次凍結，證明第二次冇重新授予（授予前 0 → 授予後對照） */
+    G.parryArmAt=performance.now()-40; G.parrySpent=false;
+    const t2=tryParry(f2.x, f2.y); const dmg2=hp2-f2.hp, hs2=G.hitStop||0, pn2=G.parrySlowN||0;
+    const f3=fakeEnemy("qiongqi",1080,1000,{elite:true,poiseMax:45}); G.enemies=[f3];
+    G.hitStop=0; G.parryArmAt=performance.now()-120; G.parrySpent=false;
+    const t3=tryParry(f3.x, f3.y);
+    ok("restraint.parry", t1 && hs1>0 && pn1===1 && t2 && dmg2>0 && pn2===1 && hs2===0 && t3 && f3.hp<100000 && f3.poise===MIKIRI.grades[1].poise && (G.hitStop||0)===0, "紙一重#1：hitStop="+hs1+"（="+MIKIRI.grades[0].slow+"s）・parrySlowN="+pn1+"；即刻紙一重#2：反擊傷 "+Math.round(dmg2)+" 照出・parrySlowN="+pn2+"・hitStop="+hs2+"（冇重新授予，間隔 "+EVENT_SLOW.parryGap+"s）；見切（120ms）：反擊傷 "+Math.round(100000-f3.hp)+"＋破勢 "+f3.poise+" 照常・hitStop="+(G.hitStop||0)+"（見切 slow=0，保持 0）");
+  }catch(err){ ok("restraint.parry", false, String(err&&err.message||err)); }
+  try{
+    SAVE=fakeSave(); fwEnsure();
+    window._fwCutinAt=-1e9; window._fwCutinSlowAt=-1e9;
+    G=srG(g=>{ g.enemies=[]; g.cutinCount=0; });
+    const r1=fwCutin("玉爆","必殺・NOVA","#f2c94c","爆"); const cs1=G.slowmoT||0, cc1=G.cutinCount||0;
+    G.slowmoT=0; window._fwCutinAt=-1e9; /* 只重置畫面間隔：畫面過咗、慢鏡間隔未過 */
+    const r2=fwCutin("玉爆","必殺・NOVA","#f2c94c","爆");
+    ok("restraint.cutin", r1 && cs1>0 && cc1===1 && r2 && (G.cutinCount||0)===2 && (G.slowmoT||0)===0, "Cut-in#1（雙印戳重置）：slowmoT="+cs1+"・cutinCount="+cc1+"；Cut-in#2（只過畫面間隔 "+CUTIN_GAP+"s、慢鏡間隔 "+EVENT_SLOW.cutinSlowGap+"s 未過）：cutinCount="+(G.cutinCount||0)+"（畫面照出）・清走後 slowmoT="+(G.slowmoT||0)+"（冇再授予）");
+  }catch(err){ ok("restraint.cutin", false, String(err&&err.message||err)); }
+  try{
+    SAVE=fakeSave(s=>{ s.chaseGot={}; s.attempts={}; s.pityDry={}; s.lore={shards:[]}; s.fusionOwned=[]; s.phaseOwned={}; s.phaseActive={}; });
+    const lsrc=LAIRS[0];
+    const lb=fakeEnemy(lsrc.boss, lsrc.x, lsrc.y, {boss:true, lairId:lsrc.id});
+    G=srG(g=>{ g.enemies=[lb]; g.bossWave=false; g.time=55; g.ceremonySlowAt=50; g.runLore=[]; g.lairs=[{id:lsrc.id, name:lsrc.name, boss:lsrc.boss, x:lsrc.x, y:lsrc.y, respawn:lsrc.respawn, loot:lsrc.loot, alive:true, respawnT:0, discovered:true}]; }); /* ceremonySlowAt=50、擊殺 G.time=55：喺 ceremonyGap(20s) 之內 — 非 force 路徑會俾擋，巢穴首領 force 照俾 */
+    killEnemy(lb);
+    const lairAlive=G.lairs[0].alive;
+    ok("restraint.lair", (G.slowmoT||0)>0 && (G.ceremonySlowN||0)===1 && G.ceremonySlowAt===55 && lairAlive===false, "巢穴首領擊殺（真 killEnemy 巢穴路徑・間隔內：上次印戳 50、今 55、差 5 < "+EVENT_SLOW.ceremonyGap+"）：force 授予 slowmoT="+(G.slowmoT||0)+"・ceremonySlowN="+(G.ceremonySlowN||0)+"・印戳更新 "+G.ceremonySlowAt+"・巢穴 alive="+lairAlive+"（已清）");
+  }catch(err){ ok("restraint.lair", false, String(err&&err.message||err)); }
   /* --- VS FEEL BENCHMARK + 調數包 pilot：同一個 scripted pilot — 舊節奏（BEFORE・種子跑）vs 校準後（AFTER・PILOT_SEEDS 4 跑逐跑印出取平均），數字印喺報告度 --- */
   let pilotVNow=0; /* WAVE-4：pilot 虛擬時鐘 — performance.now 係第五樣要釘死嘅輸入（見 seededPilot 註） */
   function runPilot(legacy, tierId){
@@ -8296,22 +8459,142 @@ function gateSelfCheck(){
     const kept = G.weapons.includes(starOld) && (G.runFinds||[]).some(f=>f.key===strongKey);
     ok("gear.protect", preOk && kept, "自動著裝：最弱舊件係 2 星 → 唔自動回收，新件改入庫（舊件保留 ✓／新件入收穫 ✓）");
   }catch(err){ ok("gear.protect", false, String(err&&err.message||err)); }
-  try{ /* 凝時：無輸入 ≈ 印明倍率・深凝燒玉降・㩒住 = 全速・過渡無跳格・寬限唔閃爍・走位回充・疾行抗性 */
+  /* ===== time.ctrl 組（Hector 2026-11-30 《時間控制法》裁決改例，唔係放水）：舊 condense.core 斷言 idle 淺層慢鏡 ×0.68／儲能 ≥15 自動深層慢鏡／1.2 秒寬限 — 全部係「免費 idle 減速」，裁決廢除，改例為 time.ctrl.*：閒置零減速零消耗・凝時付費主動技（先局內玉後銀行）・加速免費。 ===== */
+  const tcBase=()=>fakeG(g=>{ g.mode="play"; g.timeScale=1; g.tsTarget=1; g.speedIdx=0; g.slowOn=false; g.slowCarry=0; g.jade=0; g.zone=0; });
+  try{
+    SAVE=fakeSave(); SAVE.bank=11;
+    G=tcBase(); G.jade=7; G.zone=33;
+    for(let i=0;i<600;i++) timeCtrlStep(1/60);
+    ok("time.ctrl.idle", Math.abs(G.timeScale-1)<=1e-6 && G.slowOn===false && G.zone===33 && G.jade===7 && SAVE.bank===11,
+      "閒置 10 秒：倍率 "+G.timeScale+"（=1）・slowOn=false・玉降 "+G.zone+"・玉 7・銀行 11 — 零減速零消耗（舊 condense.core 嘅 idle 免費慢鏡斷言已按 2026-11-30 裁決廢除）");
+  }catch(err){ ok("time.ctrl.idle", false, String(err&&err.message||err)); }
+  try{
+    SAVE=fakeSave(); SAVE.bank=0;
+    G=tcBase(); G.speedIdx=1; G.timeScale=2; G.tsTarget=2;
+    let mn=Infinity; for(let i=0;i<600;i++){ timeCtrlStep(1/60); if(G.timeScale<mn) mn=G.timeScale; }
+    ok("time.ctrl.idlefast", Math.abs(G.timeScale-2)<=0.02 && mn>=1.99,
+      "加速 ×2 閒置 10 秒：倍率 "+G.timeScale.toFixed(3)+"・全程最低 "+mn.toFixed(3)+"（冇跌穿 1.99 — 等怪嗰陣加速唔會自己跌返）");
+  }catch(err){ ok("time.ctrl.idlefast", false, String(err&&err.message||err)); }
+  try{
+    SAVE=fakeSave(); SAVE.bank=0;
+    G=tcBase(); G.jade=10;
+    const opened=toggleSlow();
+    for(let i=0;i<120;i++) timeCtrlStep(1/60);
+    const pool=G.jade+SAVE.bank;
+    ok("time.ctrl.drain", opened===true && G.timeScale>=0.27 && G.timeScale<=0.33 && pool===6,
+      "開凝時 2 秒：倍率 "+G.timeScale.toFixed(3)+"（∈[0.27,0.33]）・玉池 10→"+pool+"（扣足 "+TIME_CTRL.slowCost+"/秒×2 秒，一玉不差）");
+  }catch(err){ ok("time.ctrl.drain", false, String(err&&err.message||err)); }
+  try{
+    SAVE=fakeSave(); SAVE.bank=10;
+    G=tcBase(); G.jade=1;
+    toggleSlow();
+    for(let i=0;i<120;i++) timeCtrlStep(1/60);
+    ok("time.ctrl.split", G.jade===0 && SAVE.bank===7,
+      "先扣局內後扣銀行：局內玉 1→"+G.jade+"・銀行 10→"+SAVE.bank+"（合共扣 4 = "+TIME_CTRL.slowCost+"/秒×2 秒）");
+  }catch(err){ ok("time.ctrl.split", false, String(err&&err.message||err)); }
+  try{
+    SAVE=fakeSave(); SAVE.bank=0;
+    G=tcBase(); G.jade=1;
+    const opened=toggleSlow();
+    ok("time.ctrl.short", opened===false && G.slowOn===false && G.slowMsg==="jade_short",
+      "玉池 1 < 價 "+TIME_CTRL.slowCost+"：toggleSlow="+opened+"・slowOn=false・slowMsg="+G.slowMsg+"（開唔到，有回饋唔靜靜失敗）");
+  }catch(err){ ok("time.ctrl.short", false, String(err&&err.message||err)); }
+  try{
+    SAVE=fakeSave(); SAVE.bank=0;
+    G=tcBase(); G.jade=3;
+    toggleSlow();
+    let steps=0; while(G.slowOn && steps<300){ timeCtrlStep(1/60); steps++; }
+    const msg=G.slowMsg, poolAtOut=slowPool();
+    for(let i=0;i<120;i++) timeCtrlStep(1/60);
+    ok("time.ctrl.out", msg==="jade_out" && poolAtOut===0 && G.timeScale>0.9,
+      "玉 3 開凝時："+steps+" 步後自動熄（slowMsg="+msg+"・池="+poolAtOut+"）・再 120 步倍率返到 "+G.timeScale.toFixed(3)+"（>0.9）");
+  }catch(err){ ok("time.ctrl.out", false, String(err&&err.message||err)); }
+  try{
+    SAVE=fakeSave(); SAVE.bank=0;
+    G=tcBase();
+    const r1=cycleSpeed(); for(let i=0;i<90;i++) timeCtrlStep(1/60); const ts2=G.timeScale, lbl=($("speedName")?$("speedName").textContent:"");
+    const r2=cycleSpeed(); for(let i=0;i<90;i++) timeCtrlStep(1/60); const ts3=G.timeScale;
+    const r3=cycleSpeed(); for(let i=0;i<90;i++) timeCtrlStep(1/60); const ts1=G.timeScale;
+    ok("time.ctrl.speed", r1===2 && Math.abs(ts2-2)<=0.06 && lbl.indexOf("×2")>=0 && r2===3 && Math.abs(ts3-3)<=0.06 && r3===1 && Math.abs(ts1-1)<=0.06,
+      "cycleSpeed：→×2（倍率 "+ts2.toFixed(3)+"・掣面印「"+lbl+"」）→×3（"+ts3.toFixed(3)+"）→×1（"+ts1.toFixed(3)+"）— 免費加速，印 = 計");
+  }catch(err){ ok("time.ctrl.speed", false, String(err&&err.message||err)); }
+  try{
+    SAVE=fakeSave(); SAVE.bank=0;
+    G=tcBase(); G.jade=10;
+    toggleSlow();
+    let maxJump=0, prev=G.timeScale; for(let i=0;i<120;i++){ timeCtrlStep(1/60); maxJump=Math.max(maxJump, Math.abs(G.timeScale-prev)); prev=G.timeScale; }
+    ok("time.ctrl.ease", maxJump<=0.15, "開凝時過渡：單幀最大跳幅 "+maxJump.toFixed(3)+"（≤0.15，無跳格）");
+  }catch(err){ ok("time.ctrl.ease", false, String(err&&err.message||err)); }
+  try{
+    const sw=enemyTs({swift:true}, TIME_CTRL.slowRate), pl=enemyTs({}, 0.3);
+    ok("time.ctrl.swift", Math.abs(sw-0.72)<=0.01 && pl===0.3,
+      "疾行抗性：凝時 ×"+TIME_CTRL.slowRate+" 對疾行有效 ×"+sw.toFixed(2)+"（1−(1−0.30)×(1−"+TIME_CTRL.swiftResist+")）・普通怪 ×"+pl);
+  }catch(err){ ok("time.ctrl.swift", false, String(err&&err.message||err)); }
+  try{
     SAVE=fakeSave();
-    const joyBak={on:joy.on, dx:joy.dx, dy:joy.dy}; joy.on=false; joy.dx=0; joy.dy=0;
-    const keyBak={}; for(const k in keys){ keyBak[k]=keys[k]; keys[k]=false; }
-    const mk=()=>fakeG(g=>{ g.mode="play"; g.timeScale=1; g.tsTarget=1; g.lastInputAge=99; g.deepOn=false; g.zone=0; g.dashT=0; });
-    G=mk(); for(let i=0;i<180;i++) condenseStep(1/60); const shallowTs=G.timeScale;
-    G=mk(); G.zone=50; for(let i=0;i<180;i++) condenseStep(1/60); const deepTs=G.timeScale, deepZone=G.zone;
-    G=mk(); G.timeScale=0.3; G.lastInputAge=0; joy.on=true; joy.dx=1; for(let i=0;i<60;i++) condenseStep(1/60); const inputTs=G.timeScale; joy.on=false; joy.dx=0;
-    G=mk(); let maxJump=0, prev=1; for(let i=0;i<120;i++){ condenseStep(1/60); maxJump=Math.max(maxJump, Math.abs(G.timeScale-prev)); prev=G.timeScale; }
-    G=mk(); G.lastInputAge=0; for(let i=0;i<60;i++) condenseStep(1/60); const graceTs=G.timeScale; for(let i=0;i<90;i++) condenseStep(1/60); const afterGraceTs=G.timeScale;
-    G=mk(); G.zone=10; joy.on=true; joy.dx=1; tickCondenseWorld(1); const moveZone=G.zone; joy.on=false; joy.dx=0;
-    for(const k in keys) keys[k]=keyBak[k]; joy.on=joyBak.on; joy.dx=joyBak.dx; joy.dy=joyBak.dy;
-    const swiftOk = Math.abs(enemyTs({swift:true},0.68)-0.872)<0.01 && Math.abs(enemyTs({swift:true},0.30)-0.72)<0.01 && enemyTs({},0.3)===0.3;
-    ok("condense.core", shallowTs>0.65 && shallowTs<0.71 && deepTs>0.27 && deepTs<0.33 && deepZone>=15 && deepZone<=35 && inputTs>0.97 && maxJump<=0.15 && graceTs>0.95 && afterGraceTs<0.85 && moveZone===13 && swiftOk,
-      "淺凝 ×"+shallowTs.toFixed(2)+"（印 0.68）・深凝 ×"+deepTs.toFixed(2)+"（印 0.30）燒玉降 50→"+Math.round(deepZone)+"（10/秒）・㩒住 ×"+inputTs.toFixed(2)+"（全速）・過渡最大跳 "+maxJump.toFixed(3)+"（≤0.15）・寬限 1 秒後 ×"+graceTs.toFixed(2)+"（仍全速）→ 2.5 秒 ×"+afterGraceTs.toFixed(2)+"・走位回充 +3/秒 ✓・疾行 ×0.872／×0.72 ✓");
-  }catch(err){ ok("condense.core", false, String(err&&err.message||err)); }
+    const joyBak={on:joy.on, dx:joy.dx, dy:joy.dy};
+    G=tcBase(); G.zone=10; joy.on=true; joy.dx=1; joy.dy=0;
+    tickZoneMoveGain(1);
+    const z=G.zone; joy.on=joyBak.on; joy.dx=joyBak.dx; joy.dy=joyBak.dy;
+    ok("time.ctrl.movegain", z===13, "走位回充保留：搖桿郁 1 世界秒 → 玉降 10→"+z+"（+"+TIME_CTRL.moveGain+"/秒，ZONE／時停燃料）");
+  }catch(err){ ok("time.ctrl.movegain", false, String(err&&err.message||err)); }
+  /* ===== bar.* 主動欄組（Hector 2026-11-30 主動欄裁決改例）：舊 renderConsumables 係文字長卡 flex:1 撐滿下半屏 — 改例：54px 圖示掣・上限 5 格・行囊換入場・合成搬去袋面。 ===== */
+  const barKinds=["heal","bomb","flask_fire","flask_water","flask_metal","frostbomb","tonic","bursttal"];
+  try{
+    SAVE=fakeSave();
+    G=fakeG(g=>{ g.consumables={}; barKinds.forEach(k=>g.consumables[k]=2); g.loadout=barKinds.slice(0,5); });
+    renderConsumables();
+    const bar=$("consumBar"); const n=bar?bar.querySelectorAll("[data-consum]").length:0; const crafts=bar?bar.querySelectorAll("[data-craft]").length:0;
+    ok("bar.cap", n<=ACTIVE_BAR_MAX && n===5 && crafts===0,
+      "持有 8 種・loadout 滿 "+ACTIVE_BAR_MAX+"：戰鬥欄掣數 "+n+"（≤5）・data-craft 掣 "+crafts+"（合成／融合已搬去行囊面）");
+  }catch(err){ ok("bar.cap", false, String(err&&err.message||err)); }
+  try{
+    SAVE=fakeSave();
+    G=fakeG(g=>{ g.consumables={heal:3,bomb:1}; g.loadout=["heal","bomb"]; });
+    renderConsumables();
+    const bar=$("consumBar"); const btns=bar?Array.from(bar.querySelectorAll("[data-consum]")):[];
+    const iconOk=btns.length===2 && btns.every(b=>{ const d=consumableDef(b.getAttribute("data-consum")); const txt=b.textContent||""; if(txt.indexOf(d.glyph)<0) return false; if(txt.indexOf("×"+((G.consumables[d.id])||0))<0) return false; for(let i=0;i+6<=d.ds.length;i++){ if(txt.indexOf(d.ds.substr(i,6))>=0) return false; } return true; });
+    ok("bar.icon", iconOk, "每格：大 glyph＋×N badge・textContent 零 ds 片段（≥6 字）・零名稱零說明 — 純圖示掣（54px 固定，冇 flex:1 撐闊）");
+  }catch(err){ ok("bar.icon", false, String(err&&err.message||err)); }
+  try{
+    SAVE=fakeSave();
+    G=fakeG(g=>{ g.consumables={}; barKinds.slice(0,5).forEach(k=>g.consumables[k]=1); g.loadout=barKinds.slice(0,5); });
+    gainConsumable("poisondart");
+    renderConsumables();
+    const bar=$("consumBar"); const inBar=bar?!!bar.querySelector('[data-consum="poisondart"]'):true;
+    const pd=consumableDef("poisondart"); const bag=bagPanelHtml();
+    ok("bar.bag", (G.consumables.poisondart||0)===1 && !inBar && bag.indexOf(pd.name)>=0 && bag.indexOf(pd.ds)>=0,
+      "欄滿時新種類：計數 +1（="+(G.consumables.poisondart||0)+"）・戰鬥欄冇佢掣・行囊面有齊名＋ds 全文（入袋唔上欄）");
+  }catch(err){ ok("bar.bag", false, String(err&&err.message||err)); }
+  try{
+    SAVE=fakeSave();
+    G=fakeG(g=>{ g.consumables={}; barKinds.slice(0,6).forEach(k=>g.consumables[k]=1); g.consumables.flyorder=1; g.loadout=barKinds.slice(0,5); });
+    const sixth=barKinds[5];
+    const rm=loadoutRemove(G.loadout[0]);
+    const add=loadoutAdd(sixth);
+    const lenOk=G.loadout.length<=ACTIVE_BAR_MAX && G.loadout.includes(sixth);
+    const addFull=loadoutAdd("flyorder");
+    ok("bar.swap", rm===true && add===true && lenOk && addFull===false && G.bagMsg==="full",
+      "袋面換入：移出 → 換入第 6 種（"+consumableDef(sixth).name+"）成功・loadout "+G.loadout.length+" 格（≤"+ACTIVE_BAR_MAX+"）・滿員直加俾拒（回傳 false・bagMsg="+G.bagMsg+"，唔靜靜成功）");
+  }catch(err){ ok("bar.swap", false, String(err&&err.message||err)); }
+  try{ /* 斷言層修正（2026-11-30，遊戲邏輯 openConsumDetail／useConsumable／render 一律冇郁）：(1) 舊查法查 detailBody.innerHTML — 名根本喺 detailTitle 唔喺 body，而且 styleNumsIn 將 ds 數字包入 span，innerHTML 永遠冇 ds 連串（14 種有 13 種中招）；玩家睇到嘅真值係 textContent，改查 detailOverlay.textContent 全文逐字。(2) 使用步前置傷血：回覆類滿血唔俾用係正確設計（滿血 heal 實測 2→2），呼叫 useConsumable 前先將 hp 設到 maxHp 40% 令使用合法。逐隻 14 種全驗。 */
+    SAVE=fakeSave();
+    const detailFails=[], useFails=[]; let checked=0;
+    for(const def of CONSUMABLES){
+      G=fakeG(g=>{ g.consumables={}; g.consumables[def.id]=2; g.loadout=[def.id]; g.enemies=[]; g.roots=[]; }); /* roots=[] 係真 G 初值（newGame），fakeG 冇帶 — 毒霧彈 useConsumable 要 push 落去，fixture 補返 */
+      openConsumDetail(def.id);
+      const ov=$("detailOverlay"); const txt=ov?ov.textContent:"";
+      const nameOk=txt.includes(def.name), dsOk=txt.includes(def.ds), keepOk=(G.consumables[def.id]||0)===2;
+      if(!(nameOk&&dsOk&&keepOk)) detailFails.push(def.id+"(名:"+(nameOk?"✓":"✗")+"/ds全文:"+(dsOk?"✓":"✗")+"/開卡量:"+(G.consumables[def.id]||0)+")");
+      G.player.hp=Math.floor(G.player.maxHp*0.4); /* 前置傷血：hp = maxHp×40% */
+      useConsumable(def.id);
+      if((G.consumables[def.id]||0)!==1) useFails.push(def.id+"="+(G.consumables[def.id]||0));
+      checked++;
+    }
+    if(typeof closeDetail==="function") closeDetail();
+    ok("bar.detail", checked===CONSUMABLES.length && !detailFails.length && !useFails.length,
+      "斷言層修正：詳情卡以 textContent 為準（全文逐字，唔用 innerHTML）＋使用步前置傷血（hp=maxHp×40%）＋fixture 補真 G 初值 roots=[]・實測 "+checked+"/"+CONSUMABLES.length+" 種逐隻：detailOverlay.textContent 含名＋ds 全文・開卡數量不變（=2，唔消耗）・傷血後 useConsumable 數量 2→1（−1）"+(detailFails.length?("・詳情 FAIL："+detailFails.join("、")):"")+(useFails.length?("・使用 FAIL（傷血後量應 =1）："+useFails.join("、")):""));
+  }catch(err){ ok("bar.detail", false, String(err&&err.message||err)); }
   try{ /* 喘息／息環：5 秒入狀態・一環 = 印明回血＋回充・受擊重置 */
     SAVE=fakeSave();
     G=fakeG(g=>{ g.player.hp=50; g.player.maxHp=100; g.zone=0; g.noHurtT=0; g.breathOn=false; g.breathCycle=0; g.breathCycles=0; g._breathHp=50; });
@@ -8550,7 +8833,7 @@ function refreshPauseSettings(){
   const am=atkMode(); $("atkAutoBtn").classList.toggle("on", am==="auto"); $("atkManualBtn").classList.toggle("on", am==="manual");
   const cm=ctlMode(); $("ctlGestureBtn").classList.toggle("on", cm==="gesture"); $("ctlButtonsBtn").classList.toggle("on", cm==="buttons"); applyCtlMode();
   $("hapticsBtn").textContent="觸感回饋："+((SAVE.settings&&SAVE.settings.haptics===false)?"關":"開");
-  { const cb=$("condenseBtn"); if(cb) cb.textContent=t("condense")+"："+(condenseOn()?t("on"):t("off")); const fb=$("flashBtn"); if(fb) fb.textContent=t("impact_flash")+"："+(flashOn()?t("on"):t("off")); const sb=$("impactScriptBtn"); if(sb) sb.textContent=t("impact_script")+"："+(impactScript()==="zh"?t("word_zh"):t("word_jp")); } /* WAVE 1D 設定：凝時開關（預設開）＋光敏友善閃幀開關＋衝擊字日字／中字 */
+  { const fb=$("flashBtn"); if(fb) fb.textContent=t("impact_flash")+"："+(flashOn()?t("on"):t("off")); const sb=$("impactScriptBtn"); if(sb) sb.textContent=t("impact_script")+"："+(impactScript()==="zh"?t("word_zh"):t("word_jp")); } /* WAVE 1D 設定：光敏友善閃幀開關＋衝擊字日字／中字（凝時已改付費主動技，冇設定開關） */
   refreshStickLabels();
   { const gm=gearMode(); $("gearAutoBtn").classList.toggle("on", gm==="auto"); $("gearKeepBtn").classList.toggle("on", gm==="keep"); $("gearManualBtn").classList.toggle("on", gm==="manual"); }
   { const vt=viewTier(), vtid=viewTierId(); $("viewNearBtn").classList.toggle("on", vtid==="near"); $("viewStdBtn").classList.toggle("on", vtid==="std"); $("viewFarBtn").classList.toggle("on", vtid==="far");
@@ -8579,7 +8862,7 @@ function openPause(){
   $("pauseStats").innerHTML="獵手 "+(G.heroDef?G.heroDef.name:"")+" ・ 模式 "+(MODES[G.modeId]?MODES[G.modeId].name:"")+(G.modeId==="calamity"?' <span class="pill sm red">禍亂'+G.calamity+"</span>":"")+" ・ 流派 "+detectArchetype().name+'<br/>攻擊傷害 <span class="pill sm">×'+p.dmgMul.toFixed(2)+'</span> ・ 攻速 <span class="pill sm">×'+p.atkMul.toFixed(2)+'</span> ・ 移速 <span class="pill sm">'+Math.round(p.spd)+'</span> ・ 暴擊 <span class="pill sm">'+Math.round(p.crit*100)+'%</span><br/>護甲 <span class="pill sm">'+effArmor()+'（基 '+p.armor+'＋疊 '+Math.floor(G.armorStacks||0)+' 疊）</span> ・ 護盾 <span class="pill sm">'+Math.ceil(p.shieldHp||0)+'/'+(p.shieldMax||0)+'</span> ・ 格擋 <span class="pill sm">'+Math.round(Math.min(BLOCK_CAP,p.block||0)*100)+'%</span> ・ 閃避 <span class="pill sm">'+Math.round(Math.min(DODGE_CAP,p.dodge||0)*100)+'%</span> ・ 反傷 <span class="pill sm">'+thornsDamage(null)+'</span> ・ 磁吸 <span class="pill sm">'+Math.round(p.magnet)+'</span> ・ 最大生命 <span class="pill sm">'+p.maxHp+'</span> ・ 等級 <span class="pill sm gold">Lv.'+p.level+"</span>"+(p.harvest?' ・ 採玉 <span class="pill sm">'+p.harvest+"</span>":"")+"<br/>職業套裝："+(setTxt||"—")+"<br/>地形 "+TERRAINS[G.terrainId].name+" ・ 天氣 "+weatherDef().name+' ・ 地形擊殺 <span class="pill sm">'+(G.hazardKills||0)+"</span><br/>巢穴："+lairTxt+"<br/>幻影："+(rival?('在場，攜玉 <span class="pill sm">'+(rival.carried||0)+"</span>"):"未出現")+'<br/>今局：第 <span class="pill sm gold">'+G.wave+' 波</span> ・ 擊殺 <span class="pill sm">'+G.kills+'</span> ・ 拾玉 <span class="pill sm">'+G.totalJade+'</span> ・ 最高連斬 <span class="pill sm gold">×'+G.bestCombo+"</span>";
   { const seP=sustainEff(); $("pauseStats").innerHTML+='<br/>攻擊模式 <span class="pill sm">'+(atkMode()==="manual"?"手動 MANUAL":"自動 AUTO")+'</span> ・ 回復 ♥ <span class="pill sm">'+(Math.round((seP.regen+seP.ooc)*10)/10)+'/秒'+(seP.ls>0?" ・ 吸血 "+Math.round(seP.ls*1000)/10+"%":"")+(seP.onKill>0?" ・ 擊殺回 "+Math.round(seP.onKill*10)/10:"")+'</span> ・ 疊甲 <span class="pill sm">'+Math.floor(G.armorStacks||0)+' / '+stackMax()+' 疊</span>'; } /* 次要讀數（攻擊模式／回復／防禦）由頂欄搬入暫停頁 — 頂欄只留必需品 */
   $("pauseStats").innerHTML+='<br/>渲染 <span class="pill sm">'+(renderFallbackReason?("Canvas 2D 備援 — Pixi 世界層已停用（"+renderFallbackReason+"）・今個 session 唔會再試"):"Pixi WebGL")+"</span>"; /* P0：備援原因入檔，唔靜默 */
-  $("pauseStats").innerHTML+='<br/>'+t("condense")+' <span class="pill sm">×'+(G.timeScale||1).toFixed(2)+(G.deepOn?t("ps_deep"):"")+'</span> ・ '+t("breath")+' <span class="pill sm">'+(G.breathOn?(t("ps_breath_on").replace("{n}",(G.breathCycles||0))):(t("ps_breath_wait").replace("{x}",(G.noHurtT||0).toFixed(1)).replace("{n}",BREATH.need)))+'</span> ・ '+t("ps_world")+' <span class="pill sm">'+fmtTime(Math.floor(G.time||0))+'</span>'; /* WAVE 1D：凝時倍率／喘息計時印喺暫停頁，唔隱藏 */
+  { const tcMult=TIME_CTRL.speeds[G.speedIdx||0]; $("pauseStats").innerHTML+='<br/>時間 <span class="pill sm">速 ×'+tcMult+'</span> ・ 凝時 '+(G.slowOn?('<span class="pill sm">×'+TIME_CTRL.slowRate.toFixed(2)+'・'+TIME_CTRL.slowCost+'玉/秒・餘 '+slowPool()+' 玉</span>'):'<span class="pill sm">關</span>')+' ・ '+t("breath")+' <span class="pill sm">'+(G.breathOn?(t("ps_breath_on").replace("{n}",(G.breathCycles||0))):(t("ps_breath_wait").replace("{x}",(G.noHurtT||0).toFixed(1)).replace("{n}",BREATH.need)))+'</span> ・ '+t("ps_world")+' <span class="pill sm">'+fmtTime(Math.floor(G.time||0))+'</span>'; } /* WAVE-TIME-CTRL：時間倍率／凝時狀態・價・餘玉印喺暫停頁，唔隱藏 */
   const pm=$("pauseMapInfo"); if(pm) pm.innerHTML="地形 "+TERRAINS[G.terrainId].icon+" "+TERRAINS[G.terrainId].name+" ・ 天氣 "+weatherDef().icon+" "+weatherDef().name+"<br/>"+G.lairs.map(l=>"<b style='color:var(--gold)'>"+l.name+"</b>（"+ENEMIES[l.boss].name+"）"+(l.alive?" 首領在":" 重生 "+fmtTime(Math.max(0,l.respawnT)))+" ・ 名器 "+WEAPONS[l.loot[0]].name+" ・ "+t("lair_rule")).join("<br/>")+'<br/>營火 已燃 <span class="pill sm">'+(G.pits||[]).filter(fp=>fp.lit).length+" / "+(G.pits||[]).length+"</span> 堆";
   const pk=$("pauseSkills"); if(pk) pk.innerHTML=SKILL_GRID.map(g=>{ const lv=(SAVE.alloc||{})[g.key]||0; return g.row+"・"+g.name+' <span class="pill sm">'+lv+"/"+g.max+"</span>"; }).join("<br/>")+'<br/>可用技能點 <span class="pill sm gold">'+Math.max(0,skillPointsTotal()-skillPointsSpent())+"</span>";
   const pv2=$("pauseVault"); if(pv2){ const sock=(SAVE.runes&&SAVE.runes.socketed)||[]; const sockNames=sock.map(k=>{ const r=runeDef(k); return r?r.name:k; }).join("、"); pv2.innerHTML="名器："+(((SAVE.vault||[]).length)?SAVE.vault.map(k=>WEAPONS[k].name).join("、"):"未有（討伐巢穴首領）")+"<br/>已鑲嵌符文："+(sock.length?sockNames:"未鑲嵌")+'<br/>故事碎片：<span class="pill sm">'+((SAVE.lore&&SAVE.lore.shards)||[]).length+" / "+LORE_SHARDS.length+"</span>"
@@ -8604,7 +8887,7 @@ $("atkManualBtn").addEventListener("click", ()=>{ if(!SAVE.settings) SAVE.settin
 $("ctlGestureBtn").addEventListener("click", ()=>{ if(!SAVE.settings) SAVE.settings={}; SAVE.settings.ctlMode="gesture"; persistSave(); refreshPauseSettings(); sfx.buy(); });
 $("ctlButtonsBtn").addEventListener("click", ()=>{ if(!SAVE.settings) SAVE.settings={}; SAVE.settings.ctlMode="buttons"; persistSave(); refreshPauseSettings(); sfx.buy(); });
 $("hapticsBtn").addEventListener("click", ()=>{ if(!SAVE.settings) SAVE.settings={}; SAVE.settings.haptics=(SAVE.settings.haptics===false)?true:false; persistSave(); refreshPauseSettings(); if(SAVE.settings.haptics) buzz("parry"); });
-{ const cb=$("condenseBtn"); if(cb) cb.addEventListener("click", ()=>{ if(!SAVE.settings) SAVE.settings={}; SAVE.settings.condense=!condenseOn(); persistSave(); refreshPauseSettings(); sfx.buy(); }); const fb=$("flashBtn"); if(fb) fb.addEventListener("click", ()=>{ if(!SAVE.settings) SAVE.settings={}; SAVE.settings.impactFlash=!flashOn(); persistSave(); refreshPauseSettings(); sfx.buy(); }); const sb=$("impactScriptBtn"); if(sb) sb.addEventListener("click", ()=>{ if(!SAVE.settings) SAVE.settings={}; SAVE.settings.impactScript=(impactScript()==="zh")?"jp":"zh"; persistSave(); refreshPauseSettings(); sfx.buy(); }); }
+{ const fb=$("flashBtn"); if(fb) fb.addEventListener("click", ()=>{ if(!SAVE.settings) SAVE.settings={}; SAVE.settings.impactFlash=!flashOn(); persistSave(); refreshPauseSettings(); sfx.buy(); }); const sb=$("impactScriptBtn"); if(sb) sb.addEventListener("click", ()=>{ if(!SAVE.settings) SAVE.settings={}; SAVE.settings.impactScript=(impactScript()==="zh")?"jp":"zh"; persistSave(); refreshPauseSettings(); sfx.buy(); }); }
 $("focusChip").addEventListener("click", ()=>{ clearFocus(); });
 $("volSlider").addEventListener("input", e=>{ masterVol=(+e.target.value)/100; });
 $("stickSensSlider").addEventListener("input", e=>{ if(!SAVE.settings) SAVE.settings={}; SAVE.settings.stickSens=(+e.target.value)/100; persistSave(); refreshStickLabels(); });
@@ -8811,7 +9094,7 @@ window.addEventListener("keydown", e=>{
     else if(code==="KeyQ"){ if(!e.repeat) doStance(); }
     else if(code==="KeyX"){ if(!e.repeat) doTimeStop(); } /* FULLNESS 時停：玉降 100 → 世界凍結 2.5 秒 */
     else if(code==="KeyG"){ if(!e.repeat) doGeass(); } /* FULLNESS 令咒：命令一隻非首領獸 */
-    else if(code.indexOf("Digit")===0){ const cn=+code.slice(5); const cids=Object.keys(G.consumables||{}).filter(k=>G.consumables[k]>0); if(cn>=1&&cn<=cids.length){ e.preventDefault(); useConsumable(cids[cn-1]); } }
+    else if(code.indexOf("Digit")===0){ const cn=+code.slice(5); const cids=(G.loadout||[]).filter(k=>(G.consumables||{})[k]>0); /* 數字鍵 1–5 對應 loadout 順序（主動欄裁決） */ if(cn>=1&&cn<=cids.length){ e.preventDefault(); useConsumable(cids[cn-1]); } }
     else if(code==="KeyP"||code==="Escape"){ e.preventDefault(); openPause(); }
   } else if(mode==="pause"){
     const pn=code.indexOf("Digit")===0?+code.slice(5):0;
@@ -8858,6 +9141,7 @@ function skillUI(){
   const zf=$("zoneFill"); if(zf) zf.style.width=Math.max(0,Math.min(100,G.zone||0))+"%";
   const zp=$("zonePct"); if(zp) zp.textContent=((G.zoneT||0)>0)?("FLOW "+Math.ceil(G.zoneT)+"s"):(Math.floor(G.zone||0)+"%");
   const zb2=$("zoneBtn"); if(zb2){ zb2.classList.toggle("locked", !((G.zone||0)>=100||(G.zoneT||0)>0)); zb2.style.borderColor=((G.zone||0)>=100)?"#f2c94c":""; }
+  refreshTimeBtns(); /* WAVE-TIME-CTRL：凝時價／餘玉／加速倍率跟 HUD 一齊刷新 */
   updateFeetHp(); /* 腳下血條：每幀跟位＋格數（回復／DoT 呢啲冇行 updateHUD 嘅變化都即刻見到） */
 }
 
@@ -8912,7 +9196,7 @@ function update(dt){
   if(G.brace){ if((G.zone||0)>0){ G.zone=Math.max(0, G.zone-25*dt); p.shieldT=Math.max(p.shieldT||0, 0.12); } else G.brace=false; }
   if(!SAVE.flags.healTaught && (G.healPacks||0)>0 && p.hp<p.maxHp*0.55){ SAVE.flags.healTaught=1; persistSave(); daTutStep("heal_intro",0); const hh=$("hint"); if(hh){ hh.textContent="手勢：向下滑 = 飲血包"; hh.style.opacity="1"; setTimeout(()=>{ if(hh) hh.style.opacity="0"; }, 3600); } }
   w5Update(dt); /* WAVE 5: 玉降計時・風痕・玉裂・連爆・盾反/行盾 */
-  tickCondenseWorld(dt); tickBreath(dt); /* WAVE 1D：走位回充＋喘息／息環 */
+  tickZoneMoveGain(dt); tickBreath(dt); /* WAVE-TIME-CTRL：走位回充（ZONE／時停燃料）＋喘息／息環 */
   tickReso(dt); tickZanshin(dt); /* WAVE-4：共鳴升跌（並肩／斷鏈衰減）＋殘心窗（靜止散窗） */
   /* MASTERY LOOT clean tracking: any HP drop this frame marks every live graded target (elite/boss) unclean */
   if(G.prevHp===undefined) G.prevHp=p.hp; if(p.hp<G.prevHp-0.01){ for(const e of (G.enemies||[])){ if(!e.dead&&(e.elite||e.boss)) e.clean=false; } resoOnPlayerHurt(); } G.prevHp=p.hp; /* WAVE-4：受擊嗰幀 — 身邊靈寵一齊被掃倒（斷鏈） */
@@ -9863,7 +10147,7 @@ function render(){
     /* WAVE 1D 息環＋凝時標示（角色附近印明，唔隱藏）：喘息中 = 實環逐環行；未滿 = 淡環行緊 5 秒計時；凝時中 = 倍率標示 */
     if(G.breathOn){ const bf=Math.max(0,Math.min(1,(G.breathCycle||0)/BREATH.cycle)); ctx.strokeStyle="rgba(125,240,187,.95)"; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(p.x,p.y,34,-Math.PI/2,-Math.PI/2+bf*Math.PI*2); ctx.stroke(); ctx.font='900 '+Math.round(11/Z)+'px "Noto Serif TC",serif'; ctx.textAlign="center"; ctx.fillStyle="#0d0a08"; ctx.fillText(t("breath"), p.x+1, p.y-38/Z+1); ctx.fillStyle="#7df0bb"; ctx.fillText(t("breath"), p.x, p.y-38/Z); }
     else if((G.noHurtT||0)>0.5){ const bf2=Math.max(0,Math.min(1,(G.noHurtT||0)/BREATH.need)); ctx.strokeStyle="rgba(125,240,187,.35)"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(p.x,p.y,34,-Math.PI/2,-Math.PI/2+bf2*Math.PI*2); ctx.stroke(); }
-    if((G.timeScale||1)<0.99){ ctx.font='900 '+Math.round(11/Z)+'px "Noto Serif TC",serif'; ctx.textAlign="center"; ctx.fillStyle="#0d0a08"; ctx.fillText(G.deepOn?(t("condense")+t("condense_deep")+" ×"+CONDENSE.deep.toFixed(2)):(t("condense")+" ×"+CONDENSE.shallow.toFixed(2)), p.x+1, p.y+52/Z+1); ctx.fillStyle="#9adbe8"; ctx.fillText(G.deepOn?(t("condense")+t("condense_deep")+" ×"+CONDENSE.deep.toFixed(2)):(t("condense")+" ×"+CONDENSE.shallow.toFixed(2)), p.x, p.y+52/Z); }
+    { const tcMult=TIME_CTRL.speeds[G.speedIdx||0]; const tcLabel=G.slowOn?("凝時 ×"+TIME_CTRL.slowRate.toFixed(2)):(tcMult>1?("加速 ×"+tcMult):""); if(tcLabel){ ctx.font='900 '+Math.round(11/Z)+'px "Noto Serif TC",serif'; ctx.textAlign="center"; ctx.fillStyle="#0d0a08"; ctx.fillText(tcLabel, p.x+1, p.y+52/Z+1); ctx.fillStyle=G.slowOn?"#9adbe8":"#ffd968"; ctx.fillText(tcLabel, p.x, p.y+52/Z); } } /* WAVE-TIME-CTRL：開凝時／加速先印標示，×1 靜默 */
     if(G.brace){ ctx.strokeStyle="rgba(232,180,216,.9)"; ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(p.x, p.y, 15+Math.sin(G.t*8)*1.5, 0, 7); ctx.stroke(); }
   }
   ctx.restore();
@@ -9958,7 +10242,7 @@ function loop(now){
   if(G.hurtFlash>0) G.hurtFlash=Math.max(0, G.hurtFlash-raw*1.6);
   if(G.hitStop>0){ G.hitStop-=raw; render(); safePixiSync(0); return; }
   let simDt=raw;
-  if(G.mode==="play"){ condenseStep(raw); tickWords(raw);
+  if(G.mode==="play"){ timeCtrlStep(raw); tickWords(raw);
     if(G.silenceT>0) G.silenceT=Math.max(0, G.silenceT-raw);
     G.desatOn=(G.silenceT||0)>0;
     const _cf=G.desatOn?("saturate("+SILENCE.desat+")"):""; if(canvas.style.filter!==_cf) canvas.style.filter=_cf;
@@ -10340,6 +10624,7 @@ function renderMenu(){
   renderMissions();
   accrueTerritory();
   resetMenuScroll();
+  { const bm=$("bagPanelMenu"); if(bm) bindBagPanel(bm);} /* 主動欄行囊：營地換入場（共用 bagPanelHtml） */
   const heroKeys=Object.keys(HEROES), unlockedHeroes=heroKeys.filter(k=>!HEROES[k].future&&heroUnlocked(k));
   if(unlockedHeroes.length<=1){ /* only one selectable hero: one compact row, locked ones shrink to chips */
     const hk=unlockedHeroes.indexOf(selHero)>=0?selHero:(unlockedHeroes[0]||"yuling"), hh=HEROES[hk];
