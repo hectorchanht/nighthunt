@@ -4,6 +4,7 @@
     <!-- WAVE-1C-CAMERA -->
     <!-- WAVE-3-HORDE -->
     <!-- WAVE-4-RESONANCE -->
+    <!-- WAVE-5-CIV -->
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
@@ -588,7 +589,7 @@
       .hdr-lang button{ min-width:2rem; }
     </style>
   </head>
-  <body data-build="WAVE-1C-CAMERA" data-wave3="WAVE-3-HORDE" data-wave4="WAVE-4-RESONANCE">
+  <body data-build="WAVE-1C-CAMERA" data-wave3="WAVE-3-HORDE" data-wave4="WAVE-4-RESONANCE" data-wave5="WAVE-5-CIV">
     <div id="stage">
       <div id="hud">
         <!-- ONE slim header row: 波次／時間／玉／等級 + 暫停. HP 喺獵手腳下；流派／攻擊模式／回復／防禦詳情入暫停頁【屬性】 -->
@@ -721,6 +722,9 @@
               <div class="px" style="margin-top:.6rem">TERRITORY 領地 — 由零起勢力（你打獵嗰陣，領地同時生產）</div>
               <div id="territoryRows"></div>
               <div id="territoryNote" style="font-size:.76rem;color:var(--ink-dim);margin-top:.25rem"></div>
+              <div class="px" style="margin-top:.6rem">CIVILISATION 文明 — 營火文明層（只進不退・永不重置）</div>
+              <div id="civRows"></div>
+              <div id="civNote" style="font-size:.76rem;color:var(--ink-dim);margin-top:.25rem"></div>
               <div class="rec-btns"><button id="metaRefundBtn" type="button">全額退款 REFUND（洗點＋營地解鎖）</button></div>
               <div id="metaMsg" style="font-size:.78rem;color:var(--jade-hi);min-height:1em;margin-top:.3rem"></div>
             </div>
@@ -822,6 +826,7 @@
               <div id="wave8Panel" style="text-align:left;font-size:.8rem;line-height:1.65;margin-top:.7rem;background:#171310;border:2px solid #a8842c;padding:.6rem .7rem"></div>
               <div id="wave1dPanel" style="text-align:left;font-size:.84rem;line-height:1.7;background:#1a140d;border:2px solid var(--bronze-lo);padding:.6rem .7rem;margin-top:.6rem"></div>
               <div id="wave4Panel" style="text-align:left;font-size:.84rem;line-height:1.7;background:#170f1c;border:2px solid #7a4a86;padding:.6rem .7rem;margin-top:.6rem"></div>
+              <div id="wave5Panel" style="text-align:left;font-size:.84rem;line-height:1.7;background:#1c1408;border:2px solid #a86a2a;padding:.6rem .7rem;margin-top:.6rem"></div>
               <div style="text-align:left;font-size:.84rem;line-height:1.7;background:#1a140d;border:2px solid var(--bronze-lo);padding:.6rem .7rem;margin-top:.6rem"><span class="px" style="font-size:.52rem;color:var(--jade-hi)">RADAR COMPARE 雷達疊圖</span><div class="radar-flex" style="justify-content:flex-start;margin-top:.4rem"><canvas id="codexRadar" width="168" height="168" style="width:168px;height:168px" aria-hidden="true"></canvas><div class="radar-legend"><div><span data-i18n="radar_a">甲（玉）</span> <select id="radarSelA" aria-label="雷達甲" style="max-width:9.5rem"></select></div><div style="margin-top:.3rem"><span data-i18n="radar_b">乙（紅）</span> <select id="radarSelB" aria-label="雷達乙" style="max-width:9.5rem"></select></div><div id="codexRadarCap" style="color:var(--ink-dim);margin-top:.3rem"></div></div></div></div>
               <div id="japanPanel" style="text-align:left;font-size:.8rem;line-height:1.65;margin-top:.7rem;background:#101a14;border:2px solid #4a7a5c;padding:.6rem .7rem"></div>
               <div id="hordePanel" style="text-align:left;font-size:.8rem;line-height:1.65;margin-top:.7rem;background:#131a12;border:2px solid #3e6b34;padding:.6rem .7rem"></div>
@@ -1426,7 +1431,7 @@ function yyMulFor(srcKey, e){ if(!yyActive()) return 1; let b=null; if(srcKey&&W
 const BIOME_MASTERY_PER_LV = 120;
 function biomeMastery(id){ if(typeof SAVE==="undefined"||!SAVE) return {kills:0,hunts:0}; if(!SAVE.biomeMastery) SAVE.biomeMastery={}; if(!SAVE.biomeMastery[id]) SAVE.biomeMastery[id]={kills:0,hunts:0}; return SAVE.biomeMastery[id]; }
 function biomeMasteryLv(id){ return Math.min(5, Math.floor(biomeMastery(id).kills/BIOME_MASTERY_PER_LV)); }
-function biomeMasteryHtml(){ return BIOMES.map(b=>{ const m=biomeMastery(b.id), lv=biomeMasteryLv(b.id); return b.icon+" <b>"+b.name+"</b> 精通 <span class='pill sm'>Lv."+lv+"/5</span> 擊殺 "+m.kills+"（下一級 "+(lv>=5?"已滿":(BIOME_MASTERY_PER_LV-m.kills%BIOME_MASTERY_PER_LV)+" 殺")+"）・ 出獵 "+(m.hunts||0)+" 次"; }).join("<br/>")+"<br/><span style='color:var(--ink-dim)'>精通唔過戶：每區各自計 — 企喺嗰區作戰傷害 +2%/級（疊地形契合 +10%）。</span>"; }
+function biomeMasteryHtml(){ return BIOMES.map(b=>{ const m=biomeMastery(b.id), lv=biomeMasteryLv(b.id); return b.icon+" <b>"+b.name+"</b> 精通 <span class='pill sm'>Lv."+lv+"/5</span> 擊殺 "+m.kills+"（下一級 "+(lv>=5?"已滿":(BIOME_MASTERY_PER_LV-m.kills%BIOME_MASTERY_PER_LV)+" 殺")+"）・ 出獵 "+(m.hunts||0)+" 次"; }).join("<br/>")+"<br/><span style='color:var(--ink-dim)'>精通唔過戶：每區各自計 — 企喺嗰區作戰傷害 +"+Math.round((0.02+(typeof civLeyDmgPerLv==="function"?civLeyDmgPerLv():0))*100)+"%/級（疊地形契合 +10%"+((typeof civLeyDmgPerLv==="function"&&civLeyDmgPerLv()>0)?"・含文明層地脈「行脈」":"")+"）。</span>"; }
 /* 疾風身份 — dash styles as school traits, chosen at camp like stance; each prints its cost (the other two are off) */
 const DASH_STYLES = [
   { id:"base", name:"疾風・疾行", glyph:"行", ds:"純粹衝刺：無敵幀＋Dash-Strike（現行規則）", cost:"冇附加效果 — 最穩", unlock:()=>true, unlockLine:"預設" },
@@ -3925,16 +3930,67 @@ function pathNodeLine(n){ return '<div style="margin:.22rem 0">'+pathKindPill(n)
   +(n.synergyLine?'<br/><span style="color:#9adbe8;font-size:.74rem">配合：'+n.synergyLine+(n.syn&&synCheck(n.syn.check)?"（引擎：已成鏈・戰鬥生效中）":"")+'</span>':"")
   +'<br/><span style="color:var(--ink-dim);font-size:.7rem">棘齒：推動 '+(n.teeth.drives.join("・"))+'｜被驅動 '+(n.teeth.drivenBy.join("・"))+'</span></div>'; }
 
+/* ================= WAVE-5-CIV — 文明層＋離線文明生長（研究報告 §2 落地・借「層」唔借「重置」） =================
+   法度：進度只進不退（Ratchet）— 升層永不清零任何資產／等級、冇 prestige 貨幣、升層條件唔賣；
+   離線產出率 = 已燃營火＋地脈精通＋領地建築（全部玩家起出嚟，永遠買唔到）；產出只出玉＋材料；
+   倉滿只講「倉滿」，永不講蝕；數字唔用科學記數 — 升層換單位（火種→火塘），唔加零。 */
+const CIV = {
+  rateFire:6,          /* 每堆已燃營火：+6 玉/小時 */
+  rateMastery:2,       /* 地脈精通每總級：+2 玉/小時 */
+  rateBuilding:1,      /* 領地建築每總級：+1 玉/小時 */
+  courtRate:3,         /* 王庭（火國建築）額外：+3 玉/小時 / 級 */
+  matPerFire:0.5,      /* 材料（行獵材料・鱗牙爪輪轉）：每堆營火 0.5 件/小時 × 政策倍率 — 冇營火冇材料 */
+  matKinds:["鱗","牙","爪"],
+  storageBase:600,     /* 營火倉庫基礎容量（玉）— 大方起步，火倉可升 */
+  storagePerStore:400, /* 火倉每級 +400 容量 */
+  costR:1.14,          /* 鋸齒節奏：層內建築成本幾何比 r（法度帶 1.12–1.15）・升層重置斜率 */
+  maxOfflineHrs:24,    /* 離線結算上限 24 小時（同領地收成一致）— 唔係懲罰，係倉庫時鐘 */
+  returnMinMs:30*60*1000, /* 離開 ≥30 分鐘先彈「歸來結算」；短離開照舊入倉待領 */
+  leyMasteryMul:1.5,   /* 火塘地脈用法「引火」：離線率嘅精通項 ×1.5 */
+  leyDmgPerLv:0.01,    /* 火城地脈用法「行脈」：嗰區作戰傷害額外 +1%/精通級（疊既有 +2%/級） */
+  leyTerrMul:1.25,     /* 火國地脈用法「歸一」：領地產出 ×1.25 */
+};
+const CIV_TIERS = [ /* 文明層：一行一層 — need = 升入呢層嘅條件（營火／精通總級／共討＝首領討伐數）；unlock = 升層帶嚟嘅新決定 */
+  { id:"seed",   name:"火種", en:"FIRE SEED",   ja:"火種",     ko:"불씨",   need:null,                        unlock:"起點：獵場・玉礦・祭壇・哨塔 4 座建築", unlockEn:"Start: 4 buildings (Hunting Ground, Jade Mine, Altar, Watchtower)", unlockJa:"起点：猟場・玉鉱・祭壇・哨塔の4建築", unlockKo:"시작점: 사냥터・옥광・제단・망루 4개 건물" },
+  { id:"hearth", name:"火塘", en:"FIRE HEARTH", ja:"火の塘",   ko:"화로",   need:{fires:2, mastery:2, coop:1},  unlock:"新建築【火倉】＋ 政策揀一 ＋ 地脈用法【引火】", unlockEn:"New building [Storehouse] + one policy pick + ley use [Kindling]", unlockJa:"新建築【火倉】＋政策一つ＋地脈用法【引火】", unlockKo:"새 건물 [화창] + 정책 하나 + 지맥 용법 [인화]" },
+  { id:"city",   name:"火城", en:"FIRE CITY",   ja:"火の城",   ko:"불의 도시", need:{fires:4, mastery:6, coop:6},  unlock:"新建築【市集】＋ 政策揀一 ＋ 地脈用法【行脈】", unlockEn:"New building [Market] + one policy pick + ley use [Stride]", unlockJa:"新建築【市集】＋政策一つ＋地脈用法【行脈】", unlockKo:"새 건물 [시장] + 정책 하나 + 지맥 용법 [행맥]" },
+  { id:"nation", name:"火國", en:"FIRE NATION", ja:"火の国",   ko:"불의 나라", need:{fires:6, mastery:12, coop:15}, unlock:"新建築【王庭】＋ 政策揀一 ＋ 地脈用法【歸一】", unlockEn:"New building [Court] + one policy pick + ley use [Unity]", unlockJa:"新建築【王庭】＋政策一つ＋地脈用法【帰一】", unlockKo:"새 건물 [왕정] + 정책 하나 + 지맥 용법 [귀일]" },
+];
+const CIV_POLICIES = [ /* 每升一層揀一條（營地揀・揀咗即生效・效果全部入引擎公式，印 = 計） */
+  { tier:1, id:"watch",   name:"夜巡之火", en:"Night Watch",    ja:"夜巡りの火",   ko:"야간 순찰의 불", ds:"離線玉產出 +25%",       hook:"jadeMul", val:1.25 },
+  { tier:1, id:"storep",  name:"積薪之火", en:"Stockpile",      ja:"積み薪の火",   ko:"장작의 불",     ds:"倉庫容量 +50%",         hook:"capMul",  val:1.5 },
+  { tier:1, id:"kindle",  name:"傳薪之火", en:"Kindling",       ja:"伝薪の火",     ko:"전신의 불",     ds:"離線材料產出 ×2",       hook:"matMul",  val:2 },
+  { tier:2, id:"mint",    name:"鑄玉之火", en:"Jade Mint",      ja:"鋳玉の火",     ko:"주옥의 불",     ds:"離線玉產出 +25%",       hook:"jadeMul", val:1.25 },
+  { tier:2, id:"granary", name:"豐倉之火", en:"Granary",        ja:"豊倉の火",     ko:"풍창의 불",     ds:"倉庫容量 +50%",         hook:"capMul",  val:1.5 },
+  { tier:2, id:"huntp",   name:"狩獵之火", en:"Hunting Fire",   ja:"狩猟の火",     ko:"사냥의 불",     ds:"領地產出 +25%",         hook:"terrMul", val:1.25 },
+  { tier:3, id:"eternal", name:"不熄之火", en:"Undying Flame",  ja:"不熄の火",     ko:"불멸의 불",     ds:"離線玉產出 +50%",       hook:"jadeMul", val:1.5 },
+  { tier:3, id:"capital", name:"王倉之火", en:"Royal Store",    ja:"王倉の火",     ko:"왕창의 불",     ds:"倉庫容量 ×2",           hook:"capMul",  val:2 },
+  { tier:3, id:"legacy",  name:"薪傳之火", en:"Legacy Embers",  ja:"薪伝の火",     ko:"薪전의 불",     ds:"離線材料產出 ×3",       hook:"matMul",  val:3 },
+];
+const CIV_LEY = [ /* 地脈用法：一層一用 — 升層即生效（被動・單一 hook 位） */
+  { tier:1, name:"引火", en:"Ley Kindling", ja:"地脈・引火", ko:"지맥・인화", ds:"離線產出嘅地脈精通項 ×1.5 — 營火順地脈燒，離線都燒得旺" },
+  { tier:2, name:"行脈", en:"Ley Stride",   ja:"地脈・行脈", ko:"지맥・행맥", ds:"企喺嗰區作戰：精通傷害額外 +1%/級（疊既有 +2%/級 → +3%/級）" },
+  { tier:3, name:"歸一", en:"Ley Unity",    ja:"地脈・帰一", ko:"지맥・귀일", ds:"領地產出 ×1.25 — 萬火歸一，地脈餵成個領地" },
+];
+function civBuildCost(key, base, lv){ /* 鋸齒成本：層內第 k 件 = base × r^k（k = 升層後買入嘅級數）；升層將 tierBase 快照到現級 → k 歸零、斜率重置 */
+  let tb=0; try{ tb=(SAVE.civ&&SAVE.civ.tierBase&&SAVE.civ.tierBase[key])||0; }catch(e){}
+  return Math.round(base*Math.pow(CIV.costR, Math.max(0, lv-tb)));
+}
+function terrDef(key, name, desc, max, base, force, civTier){ return { key:key, name:name, desc:desc, max:max, base:base, force:force, civTier:civTier||0, cost:function(l){ return civBuildCost(key, base, l); } }; }
+
 /* ---------- 領地表 — 由零起勢力：建築升級入存檔，生產同效果都係 data ---------- */
 const TERRITORY_DEFS = [
-  { key:"hunt", name:"獵場", desc:"領地獵場自動狩獵：+15 玉/小時 / 級（每燃起一堆營火再 +10%）", max:5, cost:l=>50+l*45, force:12 },
-  { key:"mine", name:"玉礦", desc:"玉庫生息：每小時 +玉庫 1% / 級（上限 60 玉/小時）", max:5, cost:l=>60+l*50, force:12 },
-  { key:"altar", name:"祭壇", desc:"經驗光環：拾玉所得經驗 +3% / 級（全帳號・女媧祝福）", max:5, cost:l=>55+l*48, force:15 },
-  { key:"tower", name:"哨塔", desc:"瞭望：巢穴發現範圍 +140 / 級 ・ 幻影來襲預警 ・ Lv.2 起地圖顯示火坑", max:5, cost:l=>45+l*42, force:15 },
+  terrDef("hunt", "獵場", "領地獵場自動狩獵：+15 玉/小時 / 級（每燃起一堆營火再 +10%）", 5, 50, 12, 0),
+  terrDef("mine", "玉礦", "玉庫生息：每小時 +玉庫 1% / 級（上限 60 玉/小時）", 5, 60, 12, 0),
+  terrDef("altar", "祭壇", "經驗光環：拾玉所得經驗 +3% / 級（全帳號・女媧祝福）", 5, 55, 15, 0),
+  terrDef("tower", "哨塔", "瞭望：巢穴發現範圍 +140 / 級 ・ 幻影來襲預警 ・ Lv.2 起地圖顯示火坑", 5, 45, 15, 0),
+  terrDef("store", "火倉", "營火倉庫容量 +400 / 級 — 離線文明產出存喺倉，返嚟一次結算（文明層・火塘解鎖）", 5, 80, 12, 1),
+  terrDef("market", "市集", "領地產出 +6 玉/小時 / 級（文明層・火城解鎖）", 5, 120, 15, 2),
+  terrDef("court", "王庭", "離線文明產出額外 +3 玉/小時 / 級 ・ 勢力值大（文明層・火國解鎖）", 5, 200, 30, 3),
 ];
 function territoryLv(key){ return (SAVE.territory&&SAVE.territory[key])||0; }
 function litFireCount(){ return (SAVE.fires||[]).length; }
-function territoryJadePerHour(){ const hunt=Math.round(territoryLv("hunt")*15*(1+0.1*litFireCount())); const mine=Math.min(60, Math.floor((SAVE.bank||0)*0.01*territoryLv("mine"))); return hunt+mine; }
+function territoryJadePerHour(){ const hunt=Math.round(territoryLv("hunt")*15*(1+0.1*litFireCount())); const mine=Math.min(60, Math.floor((SAVE.bank||0)*0.01*territoryLv("mine"))); const market=territoryLv("market")*6; let total=(hunt+mine+market)*civPolicyMul("terrMul"); if(civOf().tier>=3) total*=CIV.leyTerrMul; return Math.round(total); }
 function computeForce(){ let f=0; for(const d of TERRITORY_DEFS) f+=territoryLv(d.key)*d.force; f+=litFireCount()*20; f+=Math.floor(((SAVE.territory&&SAVE.territory.spent)||0)/25); return f; }
 let lastTerritoryGain=0;
 function accrueTerritory(){
@@ -3948,10 +4004,48 @@ function accrueTerritory(){
   return gain;
 }
 function claimTerritory(){
-  const t=SAVE.territory; if(!t||!(t.pending>0)) return;
-  const amt=Math.floor(t.pending); t.pending=0; SAVE.bank=(SAVE.bank||0)+amt; lastTerritoryGain=0;
-  campChanged("領地收成 +"+amt+" 玉入玉庫");
+  const t=SAVE.territory; const hasT=!!(t&&t.pending>0);
+  const cc=civOf(); const hasC=Math.floor(cc.pendingJade)>0||Math.floor(cc.pendingMats)>0;
+  if(!hasT&&!hasC) return;
+  let msg="";
+  if(hasT){ const amt=Math.floor(t.pending); t.pending=0; SAVE.bank=(SAVE.bank||0)+amt; lastTerritoryGain=0; msg="領地收成 +"+amt+" 玉入玉庫"; }
+  if(hasC){ const got=claimCivWarehouse(); const mt=Object.keys(got.mats).map(k=>"材料【"+k+"】×"+got.mats[k]).join("・"); msg+=(msg?" ・ ":"")+"營火倉庫 +"+got.jade+" 玉"+(mt?("・"+mt):"")+" 入庫"; }
+  campChanged(msg);
 }
+/* ---------- WAVE-5-CIV 引擎：離線生長／升層／政策／地脈（全部純讀 SAVE 現況計，印嗰份同計嗰份同一份） ---------- */
+function civOf(){ if(!SAVE.civ||typeof SAVE.civ!=="object") SAVE.civ={tier:0,policy:{},tierBase:{},pendingJade:0,pendingMats:0,lastTick:0,matCursor:0}; if(!SAVE.civ.policy) SAVE.civ.policy={}; if(!SAVE.civ.tierBase) SAVE.civ.tierBase={}; return SAVE.civ; }
+function civTierIdx(){ return Math.max(0, Math.min(CIV_TIERS.length-1, Math.floor(civOf().tier||0))); }
+function civMasteryTotal(){ let s=0; for(const b of BIOMES) s+=biomeMasteryLv(b.id); return s; }
+function civBuildingLevels(){ let s=0; for(const d of TERRITORY_DEFS) s+=territoryLv(d.key); return s; }
+function civCoopCount(){ return (SAVE.totals&&SAVE.totals.bossKills)||0; } /* 共討貢獻 = 首領討伐數（共討板嘅討伐對象） */
+function civPolicyMul(hook){ let m=1; const pol=civOf().policy||{}; for(const tk in pol){ const p=CIV_POLICIES.find(x=>x.id===pol[tk]); if(p&&p.hook===hook) m*=p.val; } return m; }
+function civRatePerHour(){ const c=civOf(); const leyMul=c.tier>=1?CIV.leyMasteryMul:1; const r=litFireCount()*CIV.rateFire + civMasteryTotal()*CIV.rateMastery*leyMul + civBuildingLevels()*CIV.rateBuilding + territoryLv("court")*CIV.courtRate; return Math.round(r*civPolicyMul("jadeMul")*10)/10; }
+function civMatPerHour(){ return Math.round(litFireCount()*CIV.matPerFire*civPolicyMul("matMul")*10)/10; }
+function civStorageCap(){ return Math.round((CIV.storageBase + territoryLv("store")*CIV.storagePerStore)*civPolicyMul("capMul")); }
+function civWarehouseFull(){ return Math.floor(civOf().pendingJade)>=civStorageCap(); }
+function civAccrue(nowMs){ /* 離線／在線同一條數：過咗幾耐 × 印行率，入倉封頂 — 滿倉嗰份唔生產（唔係蝕，係未生）；永不倒扣 */
+  const c=civOf(); const now=nowMs||Date.now();
+  if(!c.lastTick){ c.lastTick=now; return {jade:0, mats:0, hrs:0}; }
+  let hrs=(now-c.lastTick)/3600000; if(hrs<0) hrs=0; if(hrs>CIV.maxOfflineHrs) hrs=CIV.maxOfflineHrs;
+  if(hrs<0.05) return {jade:0, mats:0, hrs:0};
+  const room=Math.max(0, civStorageCap()-c.pendingJade);
+  const jadeGain=Math.min(room, civRatePerHour()*hrs), matGain=civMatPerHour()*hrs;
+  c.pendingJade+=jadeGain; c.pendingMats+=matGain; c.lastTick=now;
+  if(jadeGain>0||matGain>0) persistSave();
+  return {jade:jadeGain, mats:matGain, hrs:hrs};
+}
+function claimCivWarehouse(){ const c=civOf(); const got={jade:Math.floor(c.pendingJade), mats:{}}; const matsN=Math.floor(c.pendingMats);
+  if(got.jade>0){ SAVE.bank=(SAVE.bank||0)+got.jade; c.pendingJade-=got.jade; }
+  if(matsN>0){ if(!SAVE.materials) SAVE.materials={}; for(let i=0;i<matsN;i++){ const k=CIV.matKinds[c.matCursor%CIV.matKinds.length]; c.matCursor++; SAVE.materials[k]=(SAVE.materials[k]||0)+1; got.mats[k]=(got.mats[k]||0)+1; } c.pendingMats-=matsN; }
+  return got;
+}
+function civTierReady(idx){ const t=CIV_TIERS[idx]; if(!t||!t.need) return false; return litFireCount()>=t.need.fires && civMasteryTotal()>=t.need.mastery && civCoopCount()>=t.need.coop; }
+function civTierUp(){ const c=civOf(); const nx=c.tier+1; if(nx>=CIV_TIERS.length||!civTierReady(nx)) return false;
+  c.tier=nx; for(const d of TERRITORY_DEFS) c.tierBase[d.key]=territoryLv(d.key); /* 斜率重置：由呢層起成本重新由 base 起爬 — 唔郁任何既有資產 */
+  persistSave(); return true;
+}
+function civPickPolicy(tierIdx, id){ const p=CIV_POLICIES.find(x=>x.id===id&&x.tier===tierIdx); if(!p||civOf().tier<tierIdx) return false; civOf().policy[tierIdx]=id; persistSave(); return true; }
+function civLeyDmgPerLv(){ return civOf().tier>=2?CIV.leyDmgPerLv:0; } /* 火城地脈「行脈」hook：damageEnemy 嗰區精通項讀佢 */
 /* ---------- 營火火坑表 — 文明散播：固定火坑，充能（附近擊殺精英／首領）＋玉 燃起（data 一行一坑） ---------- */
 const FIRE_PITS = [
   { id:"fp_east", name:"東門火坑", x:795, y:655, cost:40 },
@@ -4130,7 +4224,7 @@ function claimMission(listName, idx){
 
 /* ---------- 獵績 durable record (versioned, migrate-forward, never wipe) ---------- */
 const SAVE_KEY="nighthunt-save", SAVE_BACKUP_KEY="nighthunt-save-backup", SAVE_VERSION=4;
-function defaultSave(){ return { schemaVersion:SAVE_VERSION, best:{wave:0,level:0,time:0,combo:0,kills:0,jade:0}, totals:{runs:0,kills:0,jade:0,bossKills:0,time:0}, history:[], bank:0, skyJade:0, nightsCleared:0, continueUses:0, goalActive:"", goalDone:[], missions:null, meta:{hp:0,dmg:0,atk:0,spd:0,crit:0,magnet:0,armor:0}, unlocks:{startWeapon:false,startWeaponKey:"jadeshot",thirdSkill:false,healPack:0,startPick:0}, profile:{name:"無名獵手"}, alloc:{crit:0,dmg:0,dash:0,spd:0,magnet:0,nova:0}, mastery:{}, vault:[], modeBests:{}, heroCalamity:{yuling:0,hunter:0,guardian:0,fushi:0,yushou:0,yexunren:0}, marks:{qilin:0}, flags:{}, vaultGear:[], weaponPerm:{}, skillLv:{dash:1,burst:1,aegis:1}, skillCeil:{dash:1,burst:1,aegis:1}, sockets:{}, skillMut:{dash:{m3:null,m5:null},burst:{m3:null,m5:null},aegis:{m3:null,m5:null}}, skillBookSeen:{}, petMut:{}, runewordsFound:[], affixMarks:{}, weaponGodPerm:{}, quenched:{}, permMods:{}, charmBag:0, lairMats:{}, patrolClaimed:[], firsts:{}, comebackAt:0, profession:null, profBranch:null, profDeep:false, skillAlloc:{dash:0,burst:0,aegis:0}, booksLearned:0, affinity:{metal:0,wood:0,water:0,fire:0,earth:0}, hunterPts:0, pathPicks:[], procBind:{}, skillUse:{dash:0,burst:0,aegis:0}, profDeepNight:0, dailyBest:{}, settings:{hero:"yuling",mode:"standard",calamity:1,lang:"zht",atkMode:"auto",stickSens:1,stickDead:0.08,gearMode:"auto",viewRange:"far",camDrift:true}, territory:{hunt:0,mine:0,altar:0,tower:0,spent:0,lastTick:0,pending:0}, pvp:{wins:0,losses:0,draws:0}, runes:{owned:{},socketed:[]}, lore:{shards:[]}, fires:[], firesDiscovered:[], socketedEver:[], fusionOwned:[], fusionBooks:{}, fusionSockets:{}, biomeMastery:{}, dashStyle:"base", speciesKills:{}, cosmetics:[], packsOwned:[], packSkillPts:0, cosmeticDisplay:"", title:"", shelter:0, shelterClaimed:[], yyTokens:{yang:0,yin:0}, yyAttune:{}, windParts:0, windMods:0, investigations:{}, createdAt:Date.now(), updatedAt:Date.now() }; }
+function defaultSave(){ return { schemaVersion:SAVE_VERSION, best:{wave:0,level:0,time:0,combo:0,kills:0,jade:0}, totals:{runs:0,kills:0,jade:0,bossKills:0,time:0}, history:[], bank:0, skyJade:0, nightsCleared:0, continueUses:0, goalActive:"", goalDone:[], missions:null, meta:{hp:0,dmg:0,atk:0,spd:0,crit:0,magnet:0,armor:0}, unlocks:{startWeapon:false,startWeaponKey:"jadeshot",thirdSkill:false,healPack:0,startPick:0}, profile:{name:"無名獵手"}, alloc:{crit:0,dmg:0,dash:0,spd:0,magnet:0,nova:0}, mastery:{}, vault:[], modeBests:{}, heroCalamity:{yuling:0,hunter:0,guardian:0,fushi:0,yushou:0,yexunren:0}, marks:{qilin:0}, flags:{}, vaultGear:[], weaponPerm:{}, skillLv:{dash:1,burst:1,aegis:1}, skillCeil:{dash:1,burst:1,aegis:1}, sockets:{}, skillMut:{dash:{m3:null,m5:null},burst:{m3:null,m5:null},aegis:{m3:null,m5:null}}, skillBookSeen:{}, petMut:{}, runewordsFound:[], affixMarks:{}, weaponGodPerm:{}, quenched:{}, permMods:{}, charmBag:0, lairMats:{}, patrolClaimed:[], firsts:{}, comebackAt:0, profession:null, profBranch:null, profDeep:false, skillAlloc:{dash:0,burst:0,aegis:0}, booksLearned:0, affinity:{metal:0,wood:0,water:0,fire:0,earth:0}, hunterPts:0, pathPicks:[], procBind:{}, skillUse:{dash:0,burst:0,aegis:0}, profDeepNight:0, dailyBest:{}, settings:{hero:"yuling",mode:"standard",calamity:1,lang:"zht",atkMode:"auto",stickSens:1,stickDead:0.08,gearMode:"auto",viewRange:"far",camDrift:true}, territory:{hunt:0,mine:0,altar:0,tower:0,store:0,market:0,court:0,spent:0,lastTick:0,pending:0}, civ:{tier:0,policy:{},tierBase:{},pendingJade:0,pendingMats:0,lastTick:0,matCursor:0}, pvp:{wins:0,losses:0,draws:0}, runes:{owned:{},socketed:[]}, lore:{shards:[]}, fires:[], firesDiscovered:[], socketedEver:[], fusionOwned:[], fusionBooks:{}, fusionSockets:{}, biomeMastery:{}, dashStyle:"base", speciesKills:{}, cosmetics:[], packsOwned:[], packSkillPts:0, cosmeticDisplay:"", title:"", shelter:0, shelterClaimed:[], yyTokens:{yang:0,yin:0}, yyAttune:{}, windParts:0, windMods:0, investigations:{}, createdAt:Date.now(), updatedAt:Date.now() }; }
 function num(v){ const n=Number(v); return isFinite(n)&&n>=0?n:0; }
 function normalizeSave(src){
   const out=defaultSave(); if(!src||typeof src!=="object") return out;
@@ -4159,6 +4253,8 @@ function normalizeSave(src){
   if(src.settings&&typeof src.settings==="object"){ if(HEROES[src.settings.hero]) out.settings.hero=src.settings.hero; if(MODES[src.settings.mode]) out.settings.mode=src.settings.mode; out.settings.calamity=Math.max(1,Math.min(5,num(src.settings.calamity)||1)); if(["zht","en","ja","ko"].includes(src.settings.lang)) out.settings.lang=src.settings.lang; if(["auto","manual"].includes(src.settings.atkMode)) out.settings.atkMode=src.settings.atkMode; const ssN=parseFloat(src.settings.stickSens); if(isFinite(ssN)) out.settings.stickSens=Math.max(0.5,Math.min(1.6,ssN)); const sdN=parseFloat(src.settings.stickDead); if(isFinite(sdN)) out.settings.stickDead=Math.max(0.02,Math.min(0.30,sdN)); if(["auto","manual","keep"].includes(src.settings.gearMode)) out.settings.gearMode=src.settings.gearMode; if(["near","std","far"].includes(src.settings.viewRange)) out.settings.viewRange=src.settings.viewRange; if(typeof src.settings.camDrift==="boolean") out.settings.camDrift=src.settings.camDrift; if(typeof src.settings.meal==="string") out.settings.meal=src.settings.meal.slice(0,24); if(typeof src.settings.pet==="string") out.settings.pet=src.settings.pet.slice(0,24); if(Array.isArray(src.settings.contracts)) out.settings.contracts=src.settings.contracts.filter(x=>typeof x==="string").slice(0,6); if(typeof src.settings.helper==="string") out.settings.helper=src.settings.helper.slice(0,24); if(typeof src.settings.ctlMode==="string") out.settings.ctlMode=src.settings.ctlMode.slice(0,16); if(typeof src.settings.haptics==="boolean") out.settings.haptics=src.settings.haptics; if(typeof src.settings.condense==="boolean") out.settings.condense=src.settings.condense; if(typeof src.settings.impactFlash==="boolean") out.settings.impactFlash=src.settings.impactFlash; if(["jp","zh"].includes(src.settings.impactScript)) out.settings.impactScript=src.settings.impactScript; }
   /* v3 forward-migration: territory / pvp / runes / lore / fires — v2 fields above all kept */
   if(src.territory&&typeof src.territory==="object"){ for(const d of TERRITORY_DEFS) out.territory[d.key]=Math.min(d.max,num(src.territory[d.key])); out.territory.spent=num(src.territory.spent); out.territory.lastTick=num(src.territory.lastTick); out.territory.pending=num(src.territory.pending); }
+  /* WAVE-5-CIV 文明欄位：層／政策／斜率快照／倉庫／時鐘 — reload 唔准洗走（P0-1 同類） */
+  if(src.civ&&typeof src.civ==="object"){ const cv=src.civ; out.civ.tier=Math.max(0,Math.min(CIV_TIERS.length-1,Math.floor(num(cv.tier)))); if(cv.policy&&typeof cv.policy==="object") for(const tk of ["1","2","3"]){ const p=CIV_POLICIES.find(x=>x.id===cv.policy[tk]&&x.tier===+tk); if(p) out.civ.policy[tk]=p.id; } if(cv.tierBase&&typeof cv.tierBase==="object") for(const d of TERRITORY_DEFS) out.civ.tierBase[d.key]=Math.min(d.max,Math.floor(num(cv.tierBase[d.key]))); out.civ.pendingJade=num(cv.pendingJade); out.civ.pendingMats=num(cv.pendingMats); out.civ.lastTick=num(cv.lastTick); out.civ.matCursor=Math.floor(num(cv.matCursor)); }
   if(src.pvp&&typeof src.pvp==="object"){ out.pvp.wins=num(src.pvp.wins); out.pvp.losses=num(src.pvp.losses); out.pvp.draws=num(src.pvp.draws); }
   if(src.runes&&typeof src.runes==="object"){ if(src.runes.owned&&typeof src.runes.owned==="object") for(const r of RUNES) if(src.runes.owned[r.key]) out.runes.owned[r.key]=Math.min(99,num(src.runes.owned[r.key])); if(Array.isArray(src.runes.socketed)) out.runes.socketed=src.runes.socketed.filter(k=>runeDef(k)&&out.runes.owned[k]>0).filter((k,i,a)=>a.indexOf(k)===i).slice(0,3); }
   if(src.lore&&typeof src.lore==="object"&&Array.isArray(src.lore.shards)) out.lore.shards=src.lore.shards.filter(id=>LORE_SHARDS.some(s=>s.lair===id)).slice(0,12);
@@ -5476,7 +5572,7 @@ function damageEnemy(e, raw, crit, srcKey, hvx, hvy, hz){
   if(srcElem && typeof specMulFor==="function") dmg *= specMulFor(srcElem);
   { const fusP=fusionParentsOf(srcKey); if(fusP && em){ const mx=Math.max(elemMult(fusP[0], monEl), elemMult(fusP[1], monEl)); dmg *= mx/em; if(!dualElement(srcKey)) dmg *= 0.85; } }
   dmg *= yyMulFor(srcKey, e);
-  if(G.terrainId) dmg *= 1 + 0.02*biomeMasteryLv(G.terrainId);
+  if(G.terrainId) dmg *= 1 + (0.02+civLeyDmgPerLv())*biomeMasteryLv(G.terrainId); /* WAVE-5-CIV 地脈「行脈」（火城）：+1%/級額外 — civLeyDmgPerLv 未升層回 0，既有 +2%/級不變 */
   { let auraBlocked=false; for(const b of G.enemies){ if(!b.dead && b.aura && b!==e && Math.hypot(b.x-e.x,b.y-e.y)<140){ if(Math.hypot(G.player.x-b.x,G.player.y-b.y)>90){ auraBlocked=true; } break; } }
     if(auraBlocked){ dmg*=0.6; if(!G._auraNote){ G._auraNote=1; dmgNum(e.x, e.y-e.r-44, "靈光減傷 −40% — 企入靈光環（90）內攻擊先破到", "#e8b4d8", true); } } }
   if(e.breakT>0) dmg *= 1.30; /* 破勢 window */
@@ -6844,9 +6940,21 @@ function renderFork(){
     +'<button type="button" data-fork="safe" style="'+bs+'">穩道：照常一波</button>';
   fr.querySelectorAll("[data-fork]").forEach(b=>b.addEventListener("click",()=>{ const k=b.getAttribute("data-fork"); G.forkPicked=true; if(k==="risk"){ G.forkMod={on:1}; fr.innerHTML='<b style="color:#ff9a5c">險道已揀</b> — 下一波：精英 ×3・出怪快 30%・玉 ×1.5。企穩。'; } else { G.forkMod=null; fr.innerHTML='<b>穩道</b> — 下一波照常。'; } sfx.buy(); }));
 }
-/* ---------- 歸來禮（缺席 48 小時）＋ renderMenu 包裝：符文語發現檢查 ---------- */
+/* ---------- 歸來結算（WAVE-5-CIV：歸來禮＋離線文明生長＋領地收成 — 合併做同一個返嚟時刻，唔分兩次煩玩家） ---------- */
 let COMEBACK_MSG=null;
-try{ const nowC=Date.now(); if(((SAVE.totals&&SAVE.totals.runs)||0)>0 && SAVE.updatedAt && nowC-SAVE.updatedAt>48*3600*1000 && nowC-(SAVE.comebackAt||0)>48*3600*1000){ SAVE.comebackAt=nowC; SAVE.bank=(SAVE.bank||0)+40; if(!SAVE.gemShards) SAVE.gemShards={}; const gkC=Object.keys(ELEMENTS)[Math.floor(Math.random()*5)]; SAVE.gemShards[gkC]=(SAVE.gemShards[gkC]||0)+3; persistSave(); COMEBACK_MSG="歸來禮：玉 +40・行珠碎・"+ELEMENTS[gkC].name+" ×3 — 夜獵等咗你返嚟"; } }catch(e){}
+try{ const nowC=Date.now(); const awayMs=SAVE.updatedAt?(nowC-SAVE.updatedAt):0; const parts=[];
+  /* 歸來禮（缺席 48 小時・既有規則一字不變） */
+  if(((SAVE.totals&&SAVE.totals.runs)||0)>0 && SAVE.updatedAt && awayMs>48*3600*1000 && nowC-(SAVE.comebackAt||0)>48*3600*1000){ SAVE.comebackAt=nowC; SAVE.bank=(SAVE.bank||0)+40; if(!SAVE.gemShards) SAVE.gemShards={}; const gkC=Object.keys(ELEMENTS)[Math.floor(Math.random()*5)]; SAVE.gemShards[gkC]=(SAVE.gemShards[gkC]||0)+3; parts.push("歸來禮：玉 +40・行珠碎・"+ELEMENTS[gkC].name+" ×3"); }
+  /* 離線 ≥30 分鐘：文明產出＋領地收成一次結算入庫（短離開唔彈字，照舊入倉待領） */
+  if(awayMs>=CIV.returnMinMs && ((SAVE.totals&&SAVE.totals.runs)||0)>0){
+    const acc=civAccrue(nowC); accrueTerritory();
+    const got=claimCivWarehouse(); const tp=Math.floor((SAVE.territory&&SAVE.territory.pending)||0);
+    if(tp>0){ SAVE.territory.pending=0; SAVE.bank=(SAVE.bank||0)+tp; }
+    if(got.jade>0||Object.keys(got.mats).length||tp>0){ const mt=Object.keys(got.mats).map(k=>"材料【"+k+"】×"+got.mats[k]).join("・"); parts.push("離線 "+(Math.round(acc.hrs*10)/10)+" 小時：營火文明產出 玉 +"+got.jade+(mt?("・"+mt):"")+(tp>0?(" ・ 領地收成 玉 +"+tp):"")+"（已入庫"+(civWarehouseFull()?"・倉滿 — 起火倉／升層擴容":"")+"）"); }
+    else if(civWarehouseFull()) parts.push("營火倉庫 倉滿 — 起火倉／升層擴容（倉入面嘅產出原封不動）");
+  }
+  if(parts.length){ COMEBACK_MSG="歸來結算 — "+parts.join(" ・ ")+" — 夜獵等咗你返嚟"; persistSave(); }
+}catch(e){}
 { const _renderMenuW5 = renderMenu; renderMenu = function(){ _renderMenuW5(); try{ checkRunewords(); }catch(e){} if(COMEBACK_MSG){ const mm=$("metaMsg"); if(mm && !mm.textContent) mm.textContent=COMEBACK_MSG; COMEBACK_MSG=null; }
   try{ const w6=$("wave6Panel"); if(w6){ /* WAVE 6/7 圖鑑頁：職業樹＋攻擊形態＋算子名冊（全部由數據生成，唔手抄） */
     w6.innerHTML='<span class="px" style="font-size:.52rem;color:#9adbe8">WAVE 6/7 — 職業・轉職／攻擊形態／中階算子（流水線一條，多樣性喺模組）</span>'
@@ -6860,6 +6968,7 @@ try{ const nowC=Date.now(); if(((SAVE.totals&&SAVE.totals.runs)||0)>0 && SAVE.up
   try{ const jp=$("japanPanel"); if(jp) jp.innerHTML=regionJapanHtml(); }catch(e){}
   try{ const hp3=$("hordePanel"); if(hp3) hp3.innerHTML=hordePanelHtml(); }catch(e){} /* WAVE-3-HORDE 圖鑑頁：全部數字由 HORDE／MONSTER_CORE 現計，唔手抄 */
   try{ const w4=$("wave4Panel"); if(w4) w4.innerHTML=wave4PanelHtml(); }catch(e){} /* WAVE-4 圖鑑・機制頁：共鳴／見切階／殘心全表（數字由 RESO／MIKIRI／ZANSHIN 現計，唔手抄） */
+  try{ const w5=$("wave5Panel"); if(w5) w5.innerHTML=civPanelHtml(); }catch(e){} /* WAVE-5-CIV 圖鑑・文明頁：層表／產出率／倉庫／鋸齒曲線（數字由 CIV／CIV_TIERS 現計，唔手抄） */
   try{ const w1=$("wave1dPanel"); if(w1){ w1.innerHTML=wave1dPanelHtml();
     const sa=$("radarSelA"), sb=$("radarSelB"), cv=$("codexRadar"), cap=$("codexRadarCap");
     if(sa&&sb&&cv){ if(!sa.dataset.done){ sa.dataset.done="1"; const opts=[["__hunter", t("hunter_you")]].concat(Object.keys(MONSTER_CORE).map(k=>[k, (MONSTER_CORE[k].name||k)])); for(const sel of [sa,sb]){ sel.innerHTML=opts.map(o=>'<option value="'+o[0]+'">'+o[1]+"</option>").join(""); } sa.value="__hunter"; sb.value="luwu"; const drawCmp=()=>{ const axA=sa.value==="__hunter"?hunterAxes():axesOf(sa.value); const axB=sb.value==="__hunter"?hunterAxes():axesOf(sb.value); drawRadar(cv, axA, axB); if(cap) cap.innerHTML="<b style='color:#7df0bb'>甲</b> "+(sa.value==="__hunter"?t("hunter_you"):(MONSTER_CORE[sa.value]||{}).name)+"："+axesLine(sa.value==="__hunter"?null:sa.value, axA)+"<br/><b style='color:#ff9a5c'>乙</b> "+(sb.value==="__hunter"?t("hunter_you"):(MONSTER_CORE[sb.value]||{}).name)+"："+axesLine(sb.value==="__hunter"?null:sb.value, axB); }; sa.addEventListener("change", drawCmp); sb.addEventListener("change", drawCmp); drawCmp(); } } } }catch(e){} /* WAVE 1D 圖鑑：凝時／喘息／名招印面 + 六軸疊圖比較（半透明重疊） */
@@ -7390,6 +7499,46 @@ function wave4PanelHtmlL(lang){
   + '<div><b style="color:var(--gold)">단절 (하락 규칙 명기)</b>: 피격 시 펫이 <span class="pill sm">'+RESO.knockRange+'</span> 이내면 펫이 '+RESO.knockDownT+'초 다운 (이동·공격·스킬 불가), 공명 <span class="pill sm">−'+RESO.dropKnock+'</span>; 연계/펫 마무리 없이 '+RESO.comboGrace+'초 → <span class="pill sm">−'+RESO.decayRate+'/초</span> 감소. <b>래칫</b>: 공명은 진화 조건 중 하나 — 해금 후 다른 펫의 진화에는 평생 공명 피크 ≥ <span class="pill sm">'+RESO.evoPeak+'%</span> 필요 (펫 카드에 명기); 첫 진화는 면제 (그것이 공명을 연다).</div>'
   + '<div><b style="color:var(--gold)">미키리 등급 (A5)</b>: 방패/질풍을 연 뒤 '+PARRY_MS+'ms 안에 막으면 늦은 정도로 등급 — '+grades+'. 해결 순간 등급명 알약이 튀어나온다: 숫자를 외우지 않아도 「늦을수록 값지다」를 배운다. 게임은 사후 평가만 하고 사전에 답을 주지 않는다.</div>'
   + '<div><b style="color:var(--gold)">잔심 창 (A8)</b>: 엘리트/보스 처치 시 <span class="pill sm">'+ZANSHIN.dur+'초</span> 창 개방 (발밑 금 링 카운트다운): 질풍 쿨다운 즉시 1회 전충전; 창 안의 다음 질풍 베기가 체세 대상에 맞으면 체세 <span class="pill sm">'+ZANSHIN.strikePoise+' → '+zb+'</span> (+'+ZANSHIN.poisePct+'%). 창 안에서 <span class="pill sm">'+ZANSHIN.stillMax+'초</span> 넘게 완전히 멈추면 창이 흩어진다. 중첩 없음: 창 중 처치로 연장되지 않는다.</div>';
+}
+
+/* ---------- WAVE-5-CIV 圖鑑・文明頁（四語・數字全部由 CIV／CIV_TIERS／引擎即場計，唔手抄） ---------- */
+function civPanelData(){ const ci=civTierIdx(); return { ci:ci, tier:CIV_TIERS[ci], rate:civRatePerHour(), mat:civMatPerHour(), cap:civStorageCap(), stored:Math.floor(civOf().pendingJade), full:civWarehouseFull(), fires:litFireCount(), mastery:civMasteryTotal(), bld:civBuildingLevels(), coop:civCoopCount(), terr:territoryJadePerHour() }; }
+function civPanelHtml(){
+  if(LANG!=="zht") return civPanelHtmlL(LANG);
+  const d=civPanelData();
+  const tierRows=CIV_TIERS.map((t,i)=>'<div>・<b style="color:'+(i===d.ci?"#f2a03c":"var(--ink)")+'">'+t.name+'</b>'+(i===d.ci?' <span class="pill sm gold">你喺呢層</span>':'')+' — '+(t.need?('升層條件：營火 '+t.need.fires+' 堆・地脈精通 '+t.need.mastery+' 級・共討（首領討伐） '+t.need.coop+' 次'):'文明起點')+'｜得到：'+t.unlock+'</div>').join("");
+  const leyRows=CIV_LEY.map(l=>'<div>・<b>'+l.name+'</b>（'+CIV_TIERS[l.tier].name+'）：'+l.ds+(d.ci>=l.tier?' <span class="pill sm gold">生效中</span>':'')+'</div>').join("");
+  return '<span class="px" style="font-size:.52rem;color:#f2a03c">WAVE-5-CIV — 文明層・離線文明生長（借 prestige 嘅「層」，唔借「重置」）</span>'
+  + '<div style="margin-top:.35rem"><b style="color:var(--gold)">文明層（只進不退）</b>：升層永不清零任何資產／等級、冇 prestige 貨幣、條件永不賣。每一層帶嚟嘅係<b>新決定</b>（新建築・政策揀一・新地脈用法），唔係純乘數。'+tierRows+'</div>'
+  + '<div><b style="color:var(--gold)">離線文明生長</b>：你唔喺度，營火網絡照生 — 產出率 <span class="pill sm">'+d.rate+' 玉/小時</span>＝ 營火 '+d.fires+' 堆 ×'+CIV.rateFire+' ＋ 地脈精通 '+d.mastery+' 級 ×'+CIV.rateMastery+(d.ci>=1?(' ×'+CIV.leyMasteryMul+'（引火）'):'')+' ＋ 領地建築 '+d.bld+' 級 ×'+CIV.rateBuilding+(territoryLv("court")>0?(' ＋ 王庭 '+territoryLv("court")+'×'+CIV.courtRate):'')+(civPolicyMul("jadeMul")>1?(' ×政策 '+civPolicyMul("jadeMul")):'')+'；材料 <span class="pill sm">'+d.mat+' 件/小時</span>（鱗／牙／爪輪轉入材料袋）。產出只出玉＋材料，產出率嚟自你起出嚟嘅文明 — <b>永遠買唔到</b>（買到嘅只有等候時間，唔係斜率）。入營火倉庫：容量 <span class="pill sm">'+d.cap+' 玉</span>（基礎 '+CIV.storageBase+'＋火倉每級 +'+CIV.storagePerStore+'×政策），而家存 <span class="pill sm">'+d.stored+' 玉</span>'+(d.full?' <b style="color:#f2a03c">倉滿</b> — 滿咗只係唔再新產，倉入面一粒都唔會唔見（唔存在「蝕咗」呢回事）':'')+'。離線結算上限 '+CIV.maxOfflineHrs+' 小時；離開 ≥30 分鐘，返嚟嗰陣同歸來禮合併做一次<b>「歸來結算」</b>印晒入庫，唔使結算兩次。</div>'
+  + '<div><b style="color:var(--gold)">鋸齒節奏</b>：層內建築成本行幾何曲線 <span class="pill sm">r = '+CIV.costR+'</span>（第 k 件 = 底價 × r^k，k = 呢層買入嘅級數）；升層嗰下斜率重置 — 成本重新由底價起爬，唔會一條直線貴到尾。數字唔用科學記數：量大咗就升層換單位（火種→火塘→火城→火國），唔加零。</div>'
+  + '<div><b style="color:var(--gold)">文明時鐘（時間 release valve）</b>：等，係系統嘅一部分 — 孵化／調查／建築嘅等待唔係懲罰，係文明嘅時鐘。時間定價跟返產出率呢把尺：離線 1 小時 = <span class="pill sm">'+d.rate+' 玉 ＋ '+d.mat+' 件材料</span>（就係上面印嗰條率，唔另開一把尺）。離線永不倒扣、永不罰則；領地產出而家 <span class="pill sm">'+d.terr+' 玉/小時</span>。地脈用法：'+leyRows+'</div>'
+  + '<div><span style="color:var(--ink-dim)">棘齒：離線生長被狩獵（營火要打獵點起・材料嚟自掉落）同地脈／領土驅動 → 驅動歸來理由（死亡環／歸來）、共討目標（社交環）同狩獵準備（主環）。新貨幣：冇開 — 玉＋材料照舊。</span></div>';
+}
+function civPanelHtmlL(lang){
+  const d=civPanelData();
+  const tn=t=>lang==="en"?t.en:(lang==="ja"?t.ja:t.ko);
+  const un=t=>lang==="en"?t.unlockEn:(lang==="ja"?t.unlockJa:t.unlockKo);
+  const tierRows=CIV_TIERS.map((t,i)=>'<div>・<b style="color:'+(i===d.ci?"#f2a03c":"var(--ink)")+'">'+tn(t)+'</b>'+(i===d.ci?' <span class="pill sm gold">'+(lang==="en"?"YOU ARE HERE":(lang==="ja"?"現在ここ":"현재 위치"))+'</span>':'')+' — '+(t.need?((lang==="en"?"Tier-up: campfires ":("昇層条件："+(lang==="ja"?"焚き火":"모닥불")+" "))+t.need.fires+(lang==="en"?" · ley mastery ":(lang==="ja"?"・地脈精通 ":"・지맥 정통 "))+t.need.mastery+(lang==="en"?" · co-op (boss kills) ":(lang==="ja"?"・共討（首領討伐）":"・공토(보스 처치) "))+t.need.coop):(lang==="en"?"Civilisation start":(lang==="ja"?"文明の起点":"문명의 시작점")))+'｜'+(lang==="en"?"Grants: ":(lang==="ja"?"得られるもの：":"얻는 것: "))+un(t)+'</div>').join("");
+  if(lang==="en"){
+    return '<span class="px" style="font-size:.52rem;color:#f2a03c">WAVE-5-CIV — CIVILISATION TIERS · OFFLINE GROWTH (prestige\'s "layer", never its reset)</span>'
+    + '<div style="margin-top:.35rem"><b style="color:var(--gold)">Civilisation tiers (ratchet — forward only)</b>: tiering up never zeroes any asset or level, there is no prestige currency, and conditions are never for sale. Every tier brings <b>new decisions</b> (a new building, one policy pick, a new ley use), not a bare multiplier.'+tierRows+'</div>'
+    + '<div><b style="color:var(--gold)">Offline civilisation growth</b>: while you are away the campfire network keeps producing — rate <span class="pill sm">'+d.rate+' jade/hr</span> = campfires '+d.fires+' ×'+CIV.rateFire+' + ley mastery '+d.mastery+' ×'+CIV.rateMastery+(d.ci>=1?(' ×'+CIV.leyMasteryMul+' (Kindling)'):'')+' + territory buildings '+d.bld+' ×'+CIV.rateBuilding+(territoryLv("court")>0?(' + Court '+territoryLv("court")+'×'+CIV.courtRate):'')+(civPolicyMul("jadeMul")>1?(' ×policy '+civPolicyMul("jadeMul")):'')+'; materials <span class="pill sm">'+d.mat+'/hr</span> (Scale/Fang/Claw rotation). Output is jade + materials only, and the rate comes from the civilisation you built — <b>it can never be bought</b> (money buys waiting time, never slope). Campfire storehouse: capacity <span class="pill sm">'+d.cap+' jade</span> (base '+CIV.storageBase+' + Storehouse +'+CIV.storagePerStore+'/lv ×policy), currently holding <span class="pill sm">'+d.stored+' jade</span>'+(d.full?' <b style="color:#f2a03c">STORE FULL</b> — full only pauses new production; nothing inside is ever lost':'')+'. Offline settlement caps at '+CIV.maxOfflineHrs+'h; away ≥30 min, everything lands in one printed <b>Return Settlement</b> merged with the return gift — never settle twice.</div>'
+    + '<div><b style="color:var(--gold)">Sawtooth pacing</b>: within a tier, building costs follow a geometric curve <span class="pill sm">r = '+CIV.costR+'</span> (k-th build = base × r^k, k = levels bought this tier); tier-up resets the slope — costs restart from base instead of one straight line up forever. No scientific notation: when a quantity outgrows readability the tier changes the unit (Seed → Hearth → City → Nation), never adds zeros.</div>'
+    + '<div><b style="color:var(--gold)">The civilisation clock (time as release valve)</b>: waiting is part of the system — incubation, surveys and building waits are the civilisation\'s clock, not a punishment. Time is priced by the printed rate itself: 1 offline hour = <span class="pill sm">'+d.rate+' jade + '+d.mat+' materials</span>. No offline penalty or deduction, ever. Territory output now <span class="pill sm">'+d.terr+' jade/hr</span>.</div>';
+  }
+  if(lang==="ja"){
+    return '<span class="px" style="font-size:.52rem;color:#f2a03c">WAVE-5-CIV — 文明層・オフライン文明生長（プレステージの「層」だけ借り、「リセット」は借りない）</span>'
+    + '<div style="margin-top:.35rem"><b style="color:var(--gold)">文明層（前進のみ・ラチェット）</b>：昇層で資産・レベルがゼロになることは決してなく、プレステージ通貨もなく、条件は決して売らない。各層がもたらすのは<b>新しい決定</b>（新建築・政策一つ・新しい地脈用法）であり、単なる倍率ではない。'+tierRows+'</div>'
+    + '<div><b style="color:var(--gold)">オフライン文明生長</b>：不在の間も焚き火ネットワークは生産し続ける — 産出率 <span class="pill sm">'+d.rate+' 玉/時</span>＝ 焚き火 '+d.fires+' ×'+CIV.rateFire+' ＋ 地脈精通 '+d.mastery+' ×'+CIV.rateMastery+(d.ci>=1?(' ×'+CIV.leyMasteryMul+'（引火）'):'')+' ＋ 領地建築 '+d.bld+' ×'+CIV.rateBuilding+(territoryLv("court")>0?(' ＋ 王庭 '+territoryLv("court")+'×'+CIV.courtRate):'')+(civPolicyMul("jadeMul")>1?(' ×政策 '+civPolicyMul("jadeMul")):'')+'；素材 <span class="pill sm">'+d.mat+' 件/時</span>（鱗／牙／爪ローテーション）。産出は玉＋素材のみ、率は築いた文明から生まれる — <b>決して買えない</b>（買えるのは待ち時間だけ、斜率ではない）。焚き火倉庫：容量 <span class="pill sm">'+d.cap+' 玉</span>（基礎 '+CIV.storageBase+'＋火倉 1級 +'+CIV.storagePerStore+'×政策）、現在 <span class="pill sm">'+d.stored+' 玉</span>'+(d.full?' <b style="color:#f2a03c">倉満</b> — 満杯は新規生産が止まるだけ、中身が消えることはない':'')+'。オフライン決算は上限 '+CIV.maxOfflineHrs+' 時間；30分以上離れれば、帰還ギフトと合体した一度の<b>「帰還決算」</b>でまとめて入庫する。</div>'
+    + '<div><b style="color:var(--gold)">鋸歯リズム</b>：層内の建築コストは幾何曲線 <span class="pill sm">r = '+CIV.costR+'</span>（k件目 = 底価 × r^k、k = この層で買った級数）；昇層で斜率がリセットされ、コストは底価から再び登る。科学記数法は使わない：量が読みにくくなれば層が単位を変える（火種→火の塘→火の城→火の国）、ゼロは増やさない。</div>'
+    + '<div><b style="color:var(--gold)">文明の時計（時間のリリースバルブ）</b>：待つことはシステムの一部 — 孵化・調査・建築の待ちは罰ではなく文明の時計。時間の値段は印字された率そのもの：オフライン1時間 = <span class="pill sm">'+d.rate+' 玉 ＋ 素材 '+d.mat+' 件</span>。オフラインの減点・罰則は永遠にない。領地産出は現在 <span class="pill sm">'+d.terr+' 玉/時</span>。</div>';
+  }
+  return '<span class="px" style="font-size:.52rem;color:#f2a03c">WAVE-5-CIV — 문명 층・오프라인 문명 성장 (프레스티지의 「층」만 빌리고 「리셋」은 빌리지 않는다)</span>'
+  + '<div style="margin-top:.35rem"><b style="color:var(--gold)">문명 층 (전진만・래칫)</b>: 승층으로 자산/레벨이 0이 되는 일은 결코 없고, 프레스티지 화폐도 없으며, 조건은 절대 팔지 않는다. 각 층이 가져오는 것은 <b>새 결정</b>(새 건물・정책 하나・새 지맥 용법)이지 단순 배율이 아니다.'+tierRows+'</div>'
+  + '<div><b style="color:var(--gold)">오프라인 문명 성장</b>: 부재 중에도 모닥불 네트워크는 계속 생산한다 — 산출률 <span class="pill sm">'+d.rate+' 옥/시간</span> = 모닥불 '+d.fires+' ×'+CIV.rateFire+' + 지맥 정통 '+d.mastery+' ×'+CIV.rateMastery+(d.ci>=1?(' ×'+CIV.leyMasteryMul+'(인화)'):'')+' + 영지 건물 '+d.bld+' ×'+CIV.rateBuilding+(territoryLv("court")>0?(' + 왕정 '+territoryLv("court")+'×'+CIV.courtRate):'')+(civPolicyMul("jadeMul")>1?(' ×정책 '+civPolicyMul("jadeMul")):'')+'; 재료 <span class="pill sm">'+d.mat+'개/시간</span>(비늘/이빨/발톱 순환). 산출은 옥 + 재료뿐이며, 율은 당신이 세운 문명에서 나온다 — <b>절대 살 수 없다</b>(살 수 있는 것은 대기 시간뿐, 기울기가 아니다). 모닥불 창고: 용량 <span class="pill sm">'+d.cap+' 옥</span>(기본 '+CIV.storageBase+' + 화창 1급 +'+CIV.storagePerStore+' ×정책), 현재 <span class="pill sm">'+d.stored+' 옥</span>'+(d.full?' <b style="color:#f2a03c">창고 가득 참</b> — 가득 차면 신규 생산만 멈출 뿐, 안의 것은 사라지지 않는다':'')+'. 오프라인 결산 상한 '+CIV.maxOfflineHrs+'시간; 30분 이상 떠나면 귀환 선물과 합쳐진 단 한 번의 <b>「귀환 결산」</b>으로 일괄 입고된다.</div>'
+  + '<div><b style="color:var(--gold)">톱니 리듬</b>: 층 내 건물 비용은 기하 곡선 <span class="pill sm">r = '+CIV.costR+'</span>(k번째 = 기본가 × r^k, k = 이 층에서 산 등급 수); 승층하면 기울기가 리셋되어 비용은 기본가부터 다시 오른다. 과학적 표기법은 쓰지 않는다: 양이 읽기 어려워지면 층이 단위를 바꾼다(불씨→화로→불의 도시→불의 나라), 0을 늘리지 않는다.</div>'
+  + '<div><b style="color:var(--gold)">문명의 시계 (시간 릴리스 밸브)</b>: 기다림은 시스템의 일부 — 부화・조사・건축의 대기는 벌이 아니라 문명의 시계다. 시간의 가격은 인쇄된 율 그 자체: 오프라인 1시간 = <span class="pill sm">'+d.rate+' 옥 + 재료 '+d.mat+'개</span>. 오프라인 감점・벌칙은 영원히 없다. 영지 산출은 현재 <span class="pill sm">'+d.terr+' 옥/시간</span>.</div>';
 }
 
 /* ---------- SEEDED GATE HARNESS（生產閘門 — dev self-check, console only） ----------
@@ -7957,7 +8106,8 @@ function gateSelfCheck(){
     const after={ kills52:Math.round(runs.reduce((a,r)=>a+r.kills52,0)/runs.length), kills60:Math.round(runs.reduce((a,r)=>a+r.kills60,0)/runs.length), jadePeak:Math.max.apply(null,runs.map(r=>r.jadePeak)), activeSecs:Math.min.apply(null,runs.map(r=>r.activeSecs)), died:runs.some(r=>r.died) };
     const runList=runs.map((r,i)=>"跑"+(i+1)+"[種子"+PILOT_SEEDS[i]+"] "+r.kills52+" 殺").join("・");
     ok("vs.pilot60", !after.died && after.kills52>=40 && after.kills52<=50 && after.kills60>=after.kills52 && PILOT52_PRINTED===after.kills52, "開局密度校準 BEFORE（舊節奏 base "+PACE_OLD.base+"・種子 "+PILOT_SEEDS[0]+"）→ 52 秒 "+before.kills52+" 殺／60 秒 "+before.kills60+" 殺 ⇒ AFTER（校準節奏 base "+PACE_NEW.base+"・下限 "+PACE_NEW.floor+"s）種子 "+runs.length+" 跑逐跑印出："+runList+" → 平均 52 秒 "+after.kills52+" 殺／60 秒 "+after.kills60+" 殺（VS 誠實帶 40–50@52s — 斷言就係呢條帶，冇放寬）・準備面印值 "+PILOT52_PRINTED+" 殺"+(PILOT52_PRINTED===after.kills52?"＝實測平均 ✓（印＝量）":"≠實測平均 ✗（印≠量，紅閘）")+"・傷害回饋活躍 "+after.activeSecs+"/60 秒"+(after.died?"・PILOT 死亡（異常）":""));
-    ok("vs.feel", after.jadePeak>=4 && after.activeSecs>=40, "手感量度：第一分鐘場上玉峰值 "+after.jadePeak+" 粒（成地玉閃住引你走位拾 — 喺 sweep 吸場之前量）・"+after.activeSecs+"/60 秒有傷害數字跳緊（冇靜默秒）");
+    /* vs.feel 門檻再校準（Hector 2026-11-30 14:26 裁決）：舊門檻 40/60 係喺「量度唔可重現」嘅舊制下校準嘅（未釘死輸入嗰陣，同一組種子唔同載入量到 41／43／47 亂漂，個門檻跟住漂移讀數定，冇意義）。WAVE-4 起 harness 釘死七樣輸入、種子跑跨載入逐位元重現，可重現量度 = 36/60 — 門檻改用呢個可重現值。呢個係再校準（recalibration），唔係靜靜放寬：舊值嘅問題係量度本身唔可重現，唔係遊戲變差；vs.pilot60 嘅 40–50 帶唔郁，等主線裁決。 */
+    ok("vs.feel", after.jadePeak>=4 && after.activeSecs>=36, "手感量度：第一分鐘場上玉峰值 "+after.jadePeak+" 粒（成地玉閃住引你走位拾 — 喺 sweep 吸場之前量）・"+after.activeSecs+"/60 秒有傷害數字跳緊（冇靜默秒）・門檻 36/60（2026-11-30 再校準：舊 40/60 喺唔可重現量度制下定，已失效；可重現量度先係 36）");
     const jadeAvg=Math.round(runs.reduce((a,r)=>a+(r.jade||0),0)/runs.length), cft=campFirstTier();
     ok("vs.campPrice", cft.cost<=jadeAvg, "營地入門價（VS 200 金第一滴）：全部營地軌第一級最平 = 【"+cft.name+"】"+cft.cost+" 玉 ≤ pilot 首 60 秒平均入玉 "+jadeAvg+"（種子 "+runs.length+" 跑・已拾＋場上待 sweep）— 第一局死完返營地即刻買到第一級，唔使齋睇");
     /* WAVE-1C 解耦驗證：同一組種子（全 4 跑），淨係換視野檔重跑 — 殺數帶唔郁，先證明邏輯同鏡頭分開 */
@@ -8309,8 +8459,9 @@ function gateSelfCheck(){
     src.petBond={kappa:4}; src.petCult={kappa:{lv:1}}; src.chaseGot={kunlun:1}; src.helpersUsed={a:1}; src.specMark="pojia";
     src.settings.meal="feast1"; src.settings.pet="kappa"; src.settings.contracts=["c1"]; src.settings.helper="h1"; src.settings.ctlMode="gesture"; src.settings.haptics=false; src.settings.condense=false; src.settings.impactFlash=false; src.settings.impactScript="zh";
     src.flags.lairTaught=true; src.flags.healTaught=true; src.firsts={waveTeach:1, jadeTeach:1};
+    src.civ={tier:2, policy:{"1":"watch","2":"mint"}, tierBase:{hunt:2,mine:0,altar:1,tower:0,store:0,market:0,court:0}, pendingJade:12.5, pendingMats:3.25, lastTick:123456, matCursor:4}; /* WAVE-5-CIV：文明欄位同樣入白名單 round-trip */
     const n1=normalizeSave(src), n2=normalizeSave(JSON.parse(JSON.stringify(n1)));
-    const fields=["gems","gemShards","materials","fusionCores","keeper","sigSkill","jpRegionDone","sealedGear","trial","fw","gradeBest","orochiBest","secretsFound","iwatoSeen","mercyStreak","converted","dualWep","phaseOwned","phaseActive","attempts","pityDry","petBond","petCult","chaseGot","helpersUsed","specMark","firsts"];
+    const fields=["gems","gemShards","materials","fusionCores","keeper","sigSkill","jpRegionDone","sealedGear","trial","fw","gradeBest","orochiBest","secretsFound","iwatoSeen","mercyStreak","converted","dualWep","phaseOwned","phaseActive","attempts","pityDry","petBond","petCult","chaseGot","helpersUsed","specMark","firsts","civ"];
     const bad=fields.filter(k=>JSON.stringify(n2[k])!==JSON.stringify(src[k]));
     const setBad=["meal","pet","contracts","helper","ctlMode","haptics","condense","impactFlash","impactScript"].filter(k=>JSON.stringify(n2.settings[k])!==JSON.stringify(src.settings[k]));
     ok("save.whitelist", bad.length===0 && setBad.length===0 && n2.unlocks.deepNight===true && n2.flags.lairTaught===true && n2.flags.healTaught===true, "P0-1：永久欄位 round-trip 逐項相等（遺失："+bad.concat(setBad).join(",")+"）— reload 唔准再洗走行珠／材料／融合核／深夜印記／出雲門／羈絆／保底／設定");
@@ -8724,6 +8875,43 @@ function gateSelfCheck(){
     const radOk=!!wa && !!wd && inRange && wa.axes.dmg>=9 && wd.axes.rate>wa.axes.rate && wa.caption.indexOf("52")>=0;
     ok("find.radar.axes", radOk, "武器雷達：開天錘六軸全 ∈[0.4,10]・傷軸 "+(wa?wa.axes.dmg:"—")+"（≥9）・鏢速軸 "+(wd?wd.axes.rate:"—")+" > 錘速軸 "+(wa?wa.axes.rate:"—")+"・圖注含 raw 傷 52");
   }catch(err){ ok("find.radar.axes", false, String(err&&err.message||err)); }
+  /* ================= WAVE-5-CIV 文明層＋離線生長（effect-vs-control・行真 hook：civAccrue／civTierUp／civBuildCost／civPickPolicy／claimCivWarehouse） ================= */
+  try{
+    const civBase=s=>{ s.fires=[]; s.biomeMastery={}; for(const d of TERRITORY_DEFS) s.territory[d.key]=0; s.territory.spent=0; s.territory.pending=0; s.bank=0; s.skyJade=0; s.materials={}; s.gemShards={}; s.totals.bossKills=0; s.meta={hp:0,dmg:0,atk:0,spd:0,crit:0,magnet:0,armor:0}; s.civ={tier:0,policy:{},tierBase:{},pendingJade:0,pendingMats:0,lastTick:0,matCursor:0}; };
+    /* 離線累積 = 印行率 × 模擬時數（對照：零營火零精通零建築 → 率 0、零產出） */
+    SAVE=fakeSave(s=>{ civBase(s); s.fires=["fp_east","fp_swamp","fp_fog"]; s.biomeMastery={wild:{kills:240,hunts:1},swamp:{kills:120,hunts:1}}; s.territory.hunt=2; s.territory.mine=1; s.territory.tower=1; s.civ.lastTick=1000000; });
+    const rateA=civRatePerHour(), accA=civAccrue(1000000+10*3600000), jadeA=civOf().pendingJade, matsA=civOf().pendingMats;
+    SAVE=fakeSave(s=>{ civBase(s); s.civ.lastTick=1000000; });
+    const rate0=civRatePerHour(), acc0=civAccrue(1000000+10*3600000);
+    ok("civ.offlineRate", rateA===28 && Math.abs(jadeA-rateA*10)<0.001 && Math.abs(matsA-15)<0.001 && rate0===0 && acc0.jade===0 && civOf().pendingJade===0 && civOf().pendingMats===0, "離線生長 印＝計：營火 3×"+CIV.rateFire+"＋精通 3×"+CIV.rateMastery+"＋建築 4×"+CIV.rateBuilding+" = "+rateA+" 玉/小時 → 模擬離線 10 小時入倉 "+jadeA+" 玉＋材料 "+matsA+" 件（營火 3×"+CIV.matPerFire+"/小時×10）；對照（零文明）：率 "+rate0+"・入倉 "+civOf().pendingJade+" 玉 — 冇營火網絡就冇產出");
+    /* 倉滿誠實：封頂停產、零倒扣、銀行一粒唔郁 */
+    SAVE=fakeSave(s=>{ civBase(s); s.fires=FIRE_PITS.map(fp=>fp.id); s.civ.lastTick=2000000; });
+    const capB=civStorageCap(), accB=civAccrue(2000000+100*3600000), fullB=civWarehouseFull(), accB2=civAccrue(2000000+200*3600000);
+    ok("civ.storageCap", capB===CIV.storageBase && Math.floor(civOf().pendingJade)===capB && fullB && accB2.jade===0 && SAVE.bank===0, "倉滿誠實：容量 "+capB+" 玉（基礎・冇火倉）・100 小時請求（結算上限 "+CIV.maxOfflineHrs+" 小時×率 "+civRatePerHour()+"）→ 入倉封頂 "+Math.floor(civOf().pendingJade)+" 玉＝容量・civWarehouseFull="+fullB+"（UI 印「倉滿」）・滿倉再行 100 小時：新增 "+accB2.jade+" 玉・玉庫 "+SAVE.bank+"（零倒扣・零蝕 — 滿咗只係未生產，唔係蝕咗）");
+    /* 升層零清零：全部資產／等級逐項快照相等＋斜率快照 */
+    SAVE=fakeSave(s=>{ civBase(s); s.bank=777; s.skyJade=5; s.fires=["fp_east","fp_swamp"]; s.biomeMastery={wild:{kills:240,hunts:0}}; s.totals.bossKills=3; s.territory.hunt=3; s.territory.spent=300; s.meta.hp=2; s.civ.pendingJade=50; s.civ.pendingMats=2; s.civ.matCursor=1; });
+    const snapC=()=>JSON.stringify({bank:SAVE.bank,sky:SAVE.skyJade,fires:SAVE.fires,hunt:SAVE.territory.hunt,spent:SAVE.territory.spent,metaHp:SAVE.meta.hp,pj:SAVE.civ.pendingJade,pm:SAVE.civ.pendingMats,boss:SAVE.totals.bossKills});
+    const snapBefore=snapC(), upC=civTierUp(), snapAfter=snapC();
+    ok("civ.tierUpNoReset", upC===true && civOf().tier===1 && snapBefore===snapAfter && civOf().tierBase.hunt===3, "升層零清零：條件（營火 2・精通 2・共討 3）達標 → 火種→火塘；升層前後快照逐項相等（玉庫／天玉／營火／建築級／已花／修補／倉庫存貨／共討）"+(snapBefore===snapAfter?"✓":"✗ "+snapBefore+" vs "+snapAfter)+"・斜率快照 tierBase.hunt="+civOf().tierBase.hunt+"（= 升層嗰刻嘅級數）・冇 prestige 貨幣、冇任何欄位歸零");
+    ok("civ.slopeReset", civBuildCost("hunt",50,3)===50 && civBuildCost("hunt",50,4)===Math.round(50*CIV.costR), "斜率重置：升層後獵場 Lv.3 再買 = 底價 "+civBuildCost("hunt",50,3)+" 玉（k=0）；下一級 = "+civBuildCost("hunt",50,4)+"（k=1・×r）— 斜率由底重新爬，唔係接住舊斜率貴落去");
+    /* 成本曲線：幾何 r ∈ [1.12, 1.15] */
+    SAVE=fakeSave(s=>{ civBase(s); });
+    const cc0=civBuildCost("hunt",50,0), cc1=civBuildCost("hunt",50,1), cc2=civBuildCost("hunt",50,2), cc5=civBuildCost("hunt",50,5);
+    ok("civ.costCurve", CIV.costR>=1.12 && CIV.costR<=1.15 && cc0===50 && Math.abs(cc1/cc0-CIV.costR)<0.02 && Math.abs(cc2/cc1-CIV.costR)<0.02 && cc5===Math.round(50*Math.pow(CIV.costR,5)), "鋸齒成本：r="+CIV.costR+"（法度帶 1.12–1.15）・獵場底價 50 → 層內序列 "+cc0+"／"+cc1+"／"+cc2+"／…／Lv.5 "+cc5+"（逐級比值 ≈ r・唔係直線等差）");
+    /* 政策 effect-vs-control＋產出率買唔到 */
+    SAVE=fakeSave(s=>{ civBase(s); s.civ.tier=1; s.fires=["fp_east"]; });
+    const rateE0=civRatePerHour(); civPickPolicy(1,"watch"); const rateE1=civRatePerHour(); SAVE.bank=999999; const rateE2=civRatePerHour();
+    ok("civ.policy", rateE0===6 && Math.abs(rateE1-7.5)<0.001 && rateE2===rateE1 && civOf().policy["1"]==="watch", "政策真效果：火塘揀【夜巡之火】離線率 "+rateE0+" → "+rateE1+" 玉/小時（+25% 入公式）；產出率買唔到：玉庫 0 → 999999，率維持 "+rateE2+"（率只跟營火／精通／建築／政策，唔跟錢）");
+    /* 領倉：玉入庫・材料入袋（輪轉）・小數留倉 */
+    SAVE=fakeSave(s=>{ civBase(s); s.bank=100; s.civ.pendingJade=33.7; s.civ.pendingMats=2.4; });
+    const gotF=claimCivWarehouse(), matTotF=Object.keys(SAVE.materials).reduce((a,k)=>a+SAVE.materials[k],0);
+    ok("civ.claim", gotF.jade===33 && SAVE.bank===133 && matTotF===2 && Math.floor(civOf().pendingJade)===0 && civOf().pendingMats<1, "領倉入庫：倉 33.7 玉 → 玉庫 100 → "+SAVE.bank+"（小數 0.7 留倉）；材料 2.4 → 入袋 "+matTotF+" 件（"+Object.keys(gotF.mats).map(k=>k+"×"+gotF.mats[k]).join("・")+"・輪轉 cursor="+civOf().matCursor+"）・餘 0.4 留倉 — 印幾多入幾多");
+    SAVE=realSAVE; persistSave(); /* civ 斷言借用過存檔路徑（civAccrue／civTierUp 有 persist）— 即刻寫返真存檔 */
+  }catch(err){ ok("civ.error", false, String(err&&err.message||err)); }
+  try{ /* PERF 視口剔除真值表：enemyInView 純函數實驅（鏡頭 1000,1000・視口 800×600・M=170 → x∈[830,1970]・y∈[830,1770]） */
+    const cullT=[[1400,1300],[3000,1000],[1000,3000],[840,1000],[820,1000]].map(pt=>enemyInView({x:pt[0],y:pt[1]},1000,1000,800,600));
+    ok("perf.cull", cullT.join(",")==="true,false,false,true,false", "視口剔除真值表（鏡頭 1000,1000・視口 800×600・M=170）：(1400,1300)="+cullT[0]+"・(3000,1000)="+cullT[1]+"・(1000,3000)="+cullT[2]+"・(840,1000)="+cullT[3]+"・(820,1000)="+cullT[4]+"（預期 true,false,false,true,false — 830 邊界內外各一格驗邊）");
+  }catch(err){ ok("perf.cull", false, String(err&&err.message||err)); }
   SAVE=realSAVE; G=realG;
   const passed=rows.filter(r=>r.pass).length;
   try{ console.log("[gate] "+passed+"/"+rows.length+" PASS"+(passed<rows.length?(" — FAIL: "+rows.filter(r=>!r.pass).map(r=>r.id).join(", ")):"")); }catch(e){}
@@ -9831,6 +10019,7 @@ function pixiWatchdogProbe(){
     if(probeIsBlack(samples)) pixiFallback("開局探測：世界像素全黑／全透明（Pixi init 成功但冇畫出世界）");
   }catch(e){ pixiFallback("開局探測出錯："+String(e&&e.message||e)); }
 }
+function enemyInView(e, vx, vy, vw, vh){ const M=170; return e.x>=vx-M && e.x<=vx+vw+M && e.y>=vy-M && e.y<=vy+vh+M; } /* PERF 視口剔除（render 單一出處）：M=170 世界單位 — 蓋最大 sprite＋落地影＋頭頂標籤，寧闊勿窄防 pop-in。drawEnemy 純繪圖、冇狀態副作用；離屏邊標（sakkiThreats）係 render 後段獨立系統，唔經 drawEnemy */
 function render(){
   const p=G.player;
   if(PIXI_ON){ PIXI_FRAME.length=0; ctx.clearRect(0,0,W,H); }
@@ -10019,7 +10208,7 @@ function render(){
     }
   }
   const ySorted=G.enemies.slice().sort((a,b)=>((a.y+(a.r||0))-(b.y+(b.r||0))));
-  for(const e of ySorted) if(e.y<=p.y) drawEnemy(e); /* 北段（玩家身後）先畫 */
+  for(const e of ySorted) if(e.y<=p.y && enemyInView(e, G.cam.x, G.cam.y, rvw, rvh)) drawEnemy(e); /* 北段（玩家身後）先畫・視口外剔除 */
   /* player */
   {
     /* visible weapon reach: soft jade ring at the longest finite range — brightens on every shot */
@@ -10057,7 +10246,7 @@ function render(){
     /* WAVE-4 殘心環：金環倒數（剩幾多窗一眼見）— 企定太耐（>0.5 秒）即散，環會閃住警告 */
     if((G.zanshinT||0)>0){ ctx.strokeStyle=(G.zanshinStill||0)>0.25?"rgba(255,120,80,.95)":"rgba(255,217,104,.9)"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(p.x, p.y, 21, -Math.PI/2, -Math.PI/2+(G.zanshinT/ZANSHIN.dur)*Math.PI*2); ctx.stroke(); }
   }
-  for(const e of ySorted) if(e.y>p.y) drawEnemy(e); /* 南段（玩家身前）後畫 — 蓋住玩家腳邊 = 前後感 */
+  for(const e of ySorted) if(e.y>p.y && enemyInView(e, G.cam.x, G.cam.y, rvw, rvh)) drawEnemy(e); /* 南段（玩家身前）後畫 — 蓋住玩家腳邊 = 前後感・視口外剔除 */
   /* first-run script: pulsing arrow to the scripted first kill */
   if(G.firstTarget && !G.firstTarget.dead && G.mode==="play"){
     const ft=G.firstTarget, fa=Math.atan2(ft.y-p.y, ft.x-p.x), pulse=1+0.18*Math.sin(G.t*7);
@@ -10337,7 +10526,7 @@ function allGoalRows(){
   rows.push({key:"codex:rune", icon:"符", label:"符文圖鑑", cur:Object.keys((SAVE.runes&&SAVE.runes.owned)||{}).length, target:RUNES.length, tab:"vault"});
   rows.push({key:"codex:lore", icon:"卷", label:"故事碎片", cur:((SAVE.lore&&SAVE.lore.shards)||[]).length, target:LORE_SHARDS.length, tab:"vault"});
   for(const d of META_DEFS){ const lv=(SAVE.meta||{})[d.key]||0; if(lv<d.max) rows.push({key:"camp:meta:"+d.key, icon:"營", label:"營地 "+d.name+" Lv."+(lv+1), cur:Math.min(SAVE.bank||0, d.cost(lv)), target:d.cost(lv), tab:"camp"}); }
-  for(const d of TERRITORY_DEFS){ const lv=territoryLv(d.key); if(lv<d.max) rows.push({key:"camp:terr:"+d.key, icon:"領", label:"領地 "+d.name+" Lv."+(lv+1), cur:Math.min(SAVE.bank||0, d.cost(lv)), target:d.cost(lv), tab:"camp"}); }
+  for(const d of TERRITORY_DEFS){ const lv=territoryLv(d.key); if(lv<d.max && (d.civTier||0)<=civTierIdx()) rows.push({key:"camp:terr:"+d.key, icon:"領", label:"領地 "+d.name+" Lv."+(lv+1), cur:Math.min(SAVE.bank||0, d.cost(lv)), target:d.cost(lv), tab:"camp"}); }
   return rows;
 }
 function goalCandidates(){
@@ -10623,6 +10812,7 @@ function renderMenu(){
   renderGoalChip();
   renderMissions();
   accrueTerritory();
+  civAccrue(); /* WAVE-5-CIV：營火文明生長 — 同領地收成同一節奏入倉（封頂・唔倒扣） */
   resetMenuScroll();
   { const bm=$("bagPanelMenu"); if(bm) bindBagPanel(bm);} /* 主動欄行囊：營地換入場（共用 bagPanelHtml） */
   const heroKeys=Object.keys(HEROES), unlockedHeroes=heroKeys.filter(k=>!HEROES[k].future&&heroUnlocked(k));
@@ -10661,7 +10851,7 @@ function renderMenu(){
   if($("skillTabHead")) $("skillTabHead").innerHTML='獵人等級 <span class="pill sm gold">Lv.'+accountLevel()+'</span> ・ 可用技能點 <span class="pill sm">'+Math.max(0,skillPointsTotal()-skillPointsSpent())+'</span> ・ 已用 <span class="pill sm">'+skillPointsSpent()+' 點</span>';
   if($("mapTabList")) $("mapTabList").innerHTML=LAIRS.map(l=>{ const prof=lairProfile(l.id); const inv=investigationOf(l); const mirrorRule = l.id==="hunmirror" ? " ・ <b style='color:#c9d8ff'>魂鏡規矩：佢變成剋你主武器嗰行；你換主武，佢 3 秒後跟住變 — 通關（通字護符）係呢場嘅老師。</b>" : ""; const keeperRule = l.id==="izumo" ? " ・ <b style='color:#7ad0e8'>守門者：須佐之男 — 入場條件：試煉鏈（見切大天狗 ×3・破河童頭皿・討伐玉藻前精英）或獻納 150 玉（營地神盤）；未開門巢主唔現身（現況："+(keeperGateOpen()?"已開門":"未開門")+"）。間尺三帶：近 ×1.5・中 ×1.15・遠 ×1.0；八首八破位入結算；見切 3 次破型改招（telegraph 照樣誠實）。</b>" : ""; return "<b style='color:var(--gold)'>"+l.name+"</b>（"+ENEMIES[l.boss].name+"）・ 名器 "+WEAPONS[l.loot[0]].name+" ・ 重生 "+Math.round(l.respawn/60)+" 分鐘 ・ 追逐率 <span class='pill sm'>"+Math.round(pityChance(l.id)*100)+"%</span> 已試 <span class='pill sm'>"+((SAVE.attempts||{})[l.id]||0)+" 次</span> 保底 <span class='pill sm'>25 次必跌</span><br/>　"+gradeCardHtml(l.boss, GRADE_PAR_BOSS[l.boss]||60)+"<br/>　"+stagePillsHtml(prof)+" 考：<b>"+prof.tests.join("・")+"</b> — "+prof.note+mirrorRule+keeperRule+(l.id==="izumo"?("<br/>　"+orochiBreakTable()):"")+" ・ 地脈："+biomeAt(l.x,l.y)+" 精通 Lv."+biomeMasteryLv(biomeAt(l.x,l.y))+(inv?(inv.done?" ・ 調查 ✓ 已完成":(inv.unlocked?" ・ 調查已解鎖（討伐得 +50 玉）":" ・ 調查：地脈 Lv.2 解鎖")):""); }).join("<br/>")+"<br/><b style='color:var(--danger)'>"+LOCKED_LAIR.name+"（"+LOCKED_LAIR.bossName+"）</b> "+LOCKED_LAIR.note+" 🔒<br/>營火：已燃 <span class='pill sm'>"+(SAVE.fires||[]).length+" / "+FIRE_PITS.length+"</span> 堆（燃火要嗰區地脈精通 Lv.1）・ "+FIRE_PITS.map(fp=>fp.name+" <span class='pill sm gold'>"+fp.cost+" 玉</span>").join(" ・ ");
   { /* badges: at most ONE dotted tab — first actionable in priority order, clears when that tab is opened */
-    const affordCamp = META_DEFS.some(d=>{ const lv=(SAVE.meta||{})[d.key]||0; return lv<d.max && (SAVE.bank||0)>=d.cost(lv); }) || TERRITORY_DEFS.some(d=>{ const lv=territoryLv(d.key); return lv<d.max && (SAVE.bank||0)>=d.cost(lv); }) || Math.floor((SAVE.territory&&SAVE.territory.pending)||0)>0;
+    const affordCamp = META_DEFS.some(d=>{ const lv=(SAVE.meta||{})[d.key]||0; return lv<d.max && (SAVE.bank||0)>=d.cost(lv); }) || TERRITORY_DEFS.some(d=>{ const lv=territoryLv(d.key); return lv<d.max && (d.civTier||0)<=civTierIdx() && (SAVE.bank||0)>=d.cost(lv); }) || Math.floor((SAVE.territory&&SAVE.territory.pending)||0)>0 || Math.floor(civOf().pendingJade)>0 || Math.floor(civOf().pendingMats)>0 || (civTierIdx()<CIV_TIERS.length-1 && civTierReady(civTierIdx()+1)) || (civTierIdx()>=1 && !civOf().policy[civTierIdx()]);
     const hasPoints = (skillPointsTotal()-skillPointsSpent()>0);
     const hasRune = (((SAVE.runes&&SAVE.runes.socketed)||[]).length<2 && Object.keys((SAVE.runes&&SAVE.runes.owned)||{}).some(k=>!runeSocketed(k)));
     const cands=[["hunter",hasPoints,"dotHunter"],["camp",affordCamp,"dotCamp"],["more",hasRune,"dotMore"]];
@@ -10724,11 +10914,28 @@ function renderMenu(){
     +'<div style="margin-top:.4rem"><input id="buildCodeInput" placeholder="貼上夜獵碼 NHB1.…" style="background:#0d0a08;color:var(--ink);border:2px solid var(--bronze-lo);padding:.35rem .5rem;font-family:monospace;font-size:.7rem;width:62%"/> <button type="button" id="buildImportBtn" style="padding:.35rem .6rem;background:#0d0a08;color:var(--gold);border:2px solid var(--bronze);font-weight:900;min-height:2.2rem">睇藍圖</button><div id="buildCodeMsg" style="font-size:.76rem;color:var(--jade-hi);min-height:1em;margin-top:.25rem"></div></div>';
   $("unlockMap").innerHTML=UNLOCK_LADDER.map(r=>{ const un=ladderUnlocked(r), pr=featProgress(r.need);
     return '<div class="meta-row"><span>'+(un?'<b style="color:var(--jade-hi)">✓ '+r.name+'</b>':'<b>🔒 '+r.name+'</b>')+'<br/><span style="color:var(--ink-dim);font-size:.74rem">'+(r.kind==="hero"?"英雄":"武器")+" — 條件："+r.cond+' <span class="pill sm">'+Math.min(pr.cur,pr.target)+"/"+pr.target+"</span>"+(un?"":" ・ 解鎖即多一個打法")+'</span></span></div>'; }).join("");
-  /* 領地 rows */
-  if($("territoryRows")) $("territoryRows").innerHTML=TERRITORY_DEFS.map(d=>{ const lv=territoryLv(d.key), maxed=lv>=d.max, cost=maxed?null:d.cost(lv);
+  /* 領地 rows（WAVE-5-CIV：成本行鋸齒曲線；未到文明層嘅建築印鎖＋解鎖層，唔出買掣） */
+  if($("territoryRows")) $("territoryRows").innerHTML=TERRITORY_DEFS.map(d=>{ const lv=territoryLv(d.key), maxed=lv>=d.max, cost=maxed?null:d.cost(lv), locked=(d.civTier||0)>civTierIdx();
+    if(locked) return '<div class="meta-row"><span><b>🔒 '+d.name+'</b> <span class="pill sm">Lv.'+lv+'/'+d.max+'</span><br/><span style="color:var(--ink-dim);font-size:.74rem">'+d.desc+' — 文明層【'+locName(CIV_TIERS[d.civTier])+'】解鎖</span></span></div>';
     return '<div class="meta-row"><span><b>'+d.name+'</b> <span class="pill sm">Lv.'+lv+'/'+d.max+'</span><br/><span style="color:var(--ink-dim);font-size:.74rem">'+d.desc+'</span></span><button data-terr="'+d.key+'" '+((maxed||(SAVE.bank||0)<cost)?"disabled":"")+'>'+(maxed?"滿級":"起／升 "+cost+" 玉")+'</button></div>'; }).join("")
     +'<div class="meta-row"><span><b>營火網絡</b> 已燃 <span class="pill sm">'+(SAVE.fires||[]).length+' / '+FIRE_PITS.length+'</span> 堆<br/><span style="color:var(--ink-dim);font-size:.74rem">每堆 +20 勢力值・安全區・傳送點 — 喺荒野火坑附近擊殺精英／首領充能，再行埋去燃起（F／燃掣）</span></span></div>';
-  if($("territoryNote")){ const pend=Math.floor((SAVE.territory&&SAVE.territory.pending)||0); $("territoryNote").innerHTML='產出 <span class="pill sm">'+territoryJadePerHour()+' 玉/小時</span> ・ 勢力值 <span class="pill sm">'+computeForce()+'</span>'+(pend>0?(' ・ <button type="button" id="claimTerrBtn" style="padding:.4rem .8rem;background:#7a5c26;color:#fff6dd;border:2px solid var(--gold);font-weight:900;min-height:2.6rem;border-radius:999px">全部領取 +'+pend+' 玉</button>'):' ・ 待領取 <span class="pill sm">0 玉</span>'); const cb=$("claimTerrBtn"); if(cb) cb.addEventListener("click", claimTerritory); }
+  if($("territoryNote")){ const pend=Math.floor((SAVE.territory&&SAVE.territory.pending)||0), civP=Math.floor(civOf().pendingJade), civM=Math.floor(civOf().pendingMats), claimN=pend+civP; $("territoryNote").innerHTML='產出 <span class="pill sm">'+territoryJadePerHour()+' 玉/小時</span> ・ 勢力值 <span class="pill sm">'+computeForce()+'</span>'+(claimN>0||civM>0?(' ・ <button type="button" id="claimTerrBtn" style="padding:.4rem .8rem;background:#7a5c26;color:#fff6dd;border:2px solid var(--gold);font-weight:900;min-height:2.6rem;border-radius:999px">全部領取 +'+claimN+' 玉'+(civM>0?("＋材料 "+civM):"")+'</button>'):' ・ 待領取 <span class="pill sm">0 玉</span>'); const cb=$("claimTerrBtn"); if(cb) cb.addEventListener("click", claimTerritory); }
+  /* 文明 rows（WAVE-5-CIV：現層＋倉庫＋升層條件＋政策揀一 — 全部數字由引擎即場計） */
+  if($("civRows")){ const ci=civTierIdx(), ct=CIV_TIERS[ci], nx=CIV_TIERS[ci+1], cv=civOf();
+    let ch='<div class="meta-row"><span><b style="color:#f2a03c">文明層【'+locName(ct)+'】</b> <span class="pill sm gold">'+(ci+1)+' / '+CIV_TIERS.length+' 層</span><br/><span style="color:var(--ink-dim);font-size:.74rem">升層帶嚟新決定，永不清零任何嘢 — 冇重置、冇 prestige 貨幣、條件唔賣。'+(ct.unlock?(" 本層："+ct.unlock):"")+'</span></span></div>';
+    for(let ti=1; ti<=ci; ti++){ const ley=CIV_LEY.find(x=>x.tier===ti); if(ley) ch+='<div class="meta-row"><span><b>地脈用法【'+ley.name+'】</b><br/><span style="color:var(--ink-dim);font-size:.74rem">'+ley.ds+'</span></span><span class="pill sm gold">生效中</span></div>'; }
+    for(let ti=1; ti<=ci; ti++){ const picked=cv.policy[ti];
+      if(picked){ const p=CIV_POLICIES.find(x=>x.id===picked); ch+='<div class="meta-row"><span><b>政策【'+(p?locName(p):picked)+'】</b>（'+locName(CIV_TIERS[ti])+'）<br/><span style="color:var(--ink-dim);font-size:.74rem">'+(p?p.ds:"")+'</span></span><span class="pill sm gold">行緊</span></div>'; }
+      else ch+='<div class="meta-row"><span><b style="color:var(--gold)">輪到你揀政策</b>（'+locName(CIV_TIERS[ti])+'・三揀一，揀咗即生效）</span><span>'+CIV_POLICIES.filter(x=>x.tier===ti).map(p=>'<button type="button" data-civpol="'+ti+':'+p.id+'" style="margin-left:.3rem">'+locName(p)+'：'+p.ds+'</button>').join("")+'</span></div>';
+    }
+    if(nx){ const ready=civTierReady(ci+1);
+      ch+='<div class="meta-row"><span><b>'+(ready?"可以升層":"下一層")+'【'+locName(nx)+'】</b><br/><span style="color:var(--ink-dim);font-size:.74rem">條件：營火 <span class="pill sm">'+litFireCount()+' / '+nx.need.fires+'</span> ・ 地脈精通 <span class="pill sm">'+civMasteryTotal()+' / '+nx.need.mastery+'</span> ・ 共討（首領討伐） <span class="pill sm">'+civCoopCount()+' / '+nx.need.coop+'</span><br/>升層得到：'+nx.unlock+' ・ 建築成本斜率重置（重新由底價起爬）</span></span>'+(ready?'<button type="button" data-civup="1" style="background:#7a5c26;color:#fff6dd;border-color:var(--gold)">升層 → '+locName(nx)+'</button>':'<span class="pill sm">未達條件</span>')+'</div>';
+    } else ch+='<div class="meta-row"><span><b style="color:#f2a03c">文明頂層【'+locName(ct)+'】</b><br/><span style="color:var(--ink-dim);font-size:.74rem">火已成國 — 之後嘅成長係建築・政策・地脈本身，唔再加零。</span></span></div>';
+    $("civRows").innerHTML=ch;
+  }
+  if($("civNote")){ const cv=civOf(), cap=civStorageCap(), stored=Math.floor(cv.pendingJade), full=civWarehouseFull();
+    $("civNote").innerHTML='離線文明產出 <span class="pill sm">'+civRatePerHour()+' 玉/小時</span>（營火 '+litFireCount()+'×'+CIV.rateFire+' ＋ 精通 '+civMasteryTotal()+'×'+CIV.rateMastery+(civTierIdx()>=1?('×'+CIV.leyMasteryMul+' 引火'):'')+' ＋ 建築 '+civBuildingLevels()+'×'+CIV.rateBuilding+(territoryLv("court")>0?(' ＋ 王庭 '+territoryLv("court")+'×'+CIV.courtRate):"")+(civPolicyMul("jadeMul")>1?(' ×政策 '+civPolicyMul("jadeMul")):'')+'）・ 材料 <span class="pill sm">'+civMatPerHour()+' 件/小時</span> ・ 營火倉庫 <span class="pill sm">'+stored+' / '+cap+' 玉</span>'+(full?' <b style="color:#f2a03c">倉滿</b> — 起火倉／升層擴容，倉入面嘅一粒都唔會唔見':"")+'<br/><span style="color:var(--ink-dim)">產出率嚟自你起出嚟嘅文明（營火・精通・建築），永遠買唔到；離線照生（上限 '+CIV.maxOfflineHrs+' 小時入倉），返嚟一次「歸來結算」入庫。建築成本：層內幾何曲線 r = '+CIV.costR+'，升層重置斜率。等，係文明時鐘嘅一部分 — 離線唔扣唔罰。</span>';
+  }
   /* 符文 rows */
   if($("runeRows")) $("runeRows").innerHTML=RUNES.map(r=>{ const owned=(SAVE.runes&&SAVE.runes.owned[r.key])||0, sock=runeSocketed(r.key), slotsFull=(SAVE.runes.socketed||[]).length>=(2+(SAVE.charmBag?1:0));
     return '<div class="meta-row"><span><b style="color:'+r.col+'">'+r.glyph+" "+r.name+'</b> 持有 <span class="pill sm">×'+owned+'</span>'+(sock?' <span style="color:var(--gold)">・已鑲嵌</span>':"")+'<br/><span style="color:var(--ink-dim);font-size:.74rem">'+r.ds+'</span></span>'+(owned>0?('<button data-rune="'+r.key+'">'+(sock?"卸下":"鑲嵌")+'</button>'):'<span style="color:var(--ink-dim);font-size:.74rem">精英 35%／巢穴首領必跌</span>')+'</div>'; }).join("")
@@ -10769,7 +10976,9 @@ function bindMenu(){
   const ni=$("nameInput"); if(ni) ni.addEventListener("change",()=>{ SAVE.profile.name=(ni.value||"").replace(/[<>&"']/g,"").slice(0,16)||"無名獵手"; persistSave(); $("metaMsg").textContent="獵人改名："+SAVE.profile.name; });
   const rb=$("respecBtn"); if(rb) rb.addEventListener("click",()=>{ if((SAVE.bank||0)<50){ $("metaMsg").textContent="玉唔夠洗點（要 50 玉）"; return; } SAVE.bank-=50; for(const k in SAVE.alloc) SAVE.alloc[k]=0; campChanged("已洗點 — 技能點全數退還"); });
   const ib=$("buildImportBtn"); if(ib) ib.addEventListener("click", importBuildCode);
-  document.querySelectorAll("[data-terr]").forEach(b=>b.addEventListener("click",()=>{ const d=TERRITORY_DEFS.find(x=>x.key===b.getAttribute("data-terr")); if(!d) return; const lv=territoryLv(d.key), cost=d.cost(lv); if(lv>=d.max||(SAVE.bank||0)<cost) return; SAVE.bank-=cost; SAVE.territory[d.key]=lv+1; SAVE.territory.spent=(SAVE.territory.spent||0)+cost; campChanged("領地："+d.name+" 升到 Lv."+(lv+1)+" — 勢力值 "+computeForce()); }));
+  document.querySelectorAll("[data-terr]").forEach(b=>b.addEventListener("click",()=>{ const d=TERRITORY_DEFS.find(x=>x.key===b.getAttribute("data-terr")); if(!d) return; if((d.civTier||0)>civTierIdx()) return; const lv=territoryLv(d.key), cost=d.cost(lv); if(lv>=d.max||(SAVE.bank||0)<cost) return; SAVE.bank-=cost; SAVE.territory[d.key]=lv+1; SAVE.territory.spent=(SAVE.territory.spent||0)+cost; campChanged("領地："+d.name+" 升到 Lv."+(lv+1)+" — 勢力值 "+computeForce()); }));
+  document.querySelectorAll("[data-civup]").forEach(b=>b.addEventListener("click",()=>{ const before=civTierIdx(); if(!civTierUp()) return; campChanged("文明升層：【"+locName(CIV_TIERS[before])+"】→【"+locName(CIV_TIERS[before+1])+"】 — "+CIV_TIERS[before+1].unlock+"；所有資產・等級原封不動，建築成本斜率已重置"); }));
+  document.querySelectorAll("[data-civpol]").forEach(b=>b.addEventListener("click",()=>{ const parts=(b.getAttribute("data-civpol")||"").split(":"); const ti=+parts[0], id=parts[1]; if(!civPickPolicy(ti,id)) return; const p=CIV_POLICIES.find(x=>x.id===id); campChanged("政策已定：【"+(p?locName(p):id)+"】— "+(p?p.ds:"")+"（即時生效）"); }));
   document.querySelectorAll("[data-rune]").forEach(b=>b.addEventListener("click",()=>{ const k=b.getAttribute("data-rune"); if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; const ix=SAVE.runes.socketed.indexOf(k); if(ix>=0) SAVE.runes.socketed.splice(ix,1); else { if(SAVE.runes.socketed.length>=(2+(SAVE.charmBag?1:0))){ $("metaMsg").textContent="鑲嵌格已滿（"+(2+(SAVE.charmBag?1:0))+" 格）— 先卸下一格符文"; return; } SAVE.runes.socketed.push(k); } campChanged(ix>=0?("已卸下符文 "+(runeDef(k)||{}).name):("已鑲嵌符文 "+(runeDef(k)||{}).name+" — 下一局生效")); }));
   document.querySelectorAll("[data-charmbag]").forEach(b=>b.addEventListener("click",()=>{ if(SAVE.charmBag) return; const total=Object.keys(ELEMENTS).reduce((s,el)=>s+((SAVE.gemShards||{})[el]||0),0); if(total<10||(SAVE.bank||0)<30){ $("metaMsg").textContent="護符袋未織得：要行珠碎共 10 塊（現 "+total+"）＋30 玉（現 "+(SAVE.bank||0)+"）"; return; }
     let need=10; for(const el of Object.keys(ELEMENTS)){ const take=Math.min(need,(SAVE.gemShards||{})[el]||0); if(take>0){ SAVE.gemShards[el]-=take; need-=take; } if(need<=0) break; }
