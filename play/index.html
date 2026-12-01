@@ -678,7 +678,7 @@
 .price{ display:inline-flex; align-items:center; gap:.3rem;}
  </style>
   </head>
-  <body data-wave-p0="WAVE-P0-CAP" data-build="WAVE-1C-CAMERA" data-wave3="WAVE-3-HORDE" data-wave4="WAVE-4-RESONANCE" data-wave5="WAVE-5-CIV" data-wave6="WAVE-6-FUSION" data-wave-occ="WAVE-OCC-TRANSPARENT" data-wave-fullscreen="WAVE-FS-FULLSCREEN" data-wave-skill="WAVE-SKILL-PROGRESS" data-wave-zone="WAVE-ZONE-DEMO7">
+  <body data-wave-p0="WAVE-P0-CAP" data-build="WAVE-1C-CAMERA" data-wave3="WAVE-3-HORDE" data-wave4="WAVE-4-RESONANCE" data-wave5="WAVE-5-CIV" data-wave6="WAVE-6-FUSION" data-wave-occ="WAVE-OCC-TRANSPARENT" data-wave-fullscreen="WAVE-FS-FULLSCREEN" data-wave-skill="WAVE-SKILL-PROGRESS" data-wave-zone="WAVE-ZONE-DEMO7" data-wave-meiki="WAVE-7-MEIKI">
     <div id="stage">
       <div id="hud">
         <!-- ONE slim header row: 波次／時間／玉／等級 + 暫停. HP 喺獵手腳下；流派／攻擊模式／回復／防禦詳情入暫停頁【屬性】 -->
@@ -1990,6 +1990,7 @@ function weaponCardExtra(key){ const d=WEAPONS[key]; if(!d) return "";
     h+="<br/>換上後： 單發 <span class='pill sm' style='"+(dd>=0?"color:var(--jade-hi)":"color:#ffb0a0")+"'>"+(dd>=0?"▲ +":"▼ ")+dd+"</span> 射速 <span class='pill sm' style='"+(dr>=0?"color:var(--jade-hi)":"color:#ffb0a0")+"'>"+(dr>=0?"▲ +":"▼ ")+dr+"%</span> 擊退 <span class='pill sm'>"+d.knock+" vs "+cur.knock+"</span>"; } }
   h+=weaponPathLine(key); /* WAVE 8 裝備路：每件武器印明佢開邊條路（穿孔路口／蛻變終點／玉淬／融合） */
   { const elv=(SAVE.weaponPerm||{})[key]||0; if(elv<10&&typeof enhOdds==="function") h+="<br/><span style='color:#ffb0a0;font-size:.72rem'>強化賭局：現 +"+elv+" → 成功 "+enhOdds(elv).ok+"%"+(enhOdds(elv).brk?("・爆裂 "+enhOdds(elv).brk+"%（跌 2 級・不退）"):"")+"・失敗退 50% 玉（全曲線喺營地武器軌）</span>"; }
+  if(typeof meikiCardHtml==="function") h+=meikiCardHtml(key); /* WAVE-7-MEIKI：玉解段（Stage C 前全隱） */
   return h;
 }
 /* VS rule: maxed weapon + its paired charm owned → evolution offered */
@@ -2155,6 +2156,101 @@ function accountLevel(){ const xp=(SAVE.totals.kills||0)*2+(SAVE.totals.jade||0)
 function skillPointsTotal(){ return accountLevel(); }
 function skillPointsSpent(){ const a=SAVE.alloc||{}; return Object.keys(a).reduce((s2,k)=>s2+(a[k]||0),0); }
 for(const u of UNIQUES){ const c=Object.assign({}, u); delete c.effectLine; WEAPONS[u.key]=c; }
+/* ================= WAVE-7-MEIKI — 名器兩段解放（T5・始解形／玉解形） =================
+   蛻變 = 第一解放（既有）；第二解放 = 玉解形：每件名器一條「認可試煉」（印喺武器卡，完成條件只有兩款：
+   攜此器喺指定巢穴打出獵評甲級／以此器觸發指定反應 N 次），試煉進度 per-weapon 入 SAVE.meikiTrial（白名單）。
+   試煉成 → 局內玉降滿嗰陣用 ZONE 手勢家族嘅長撳分工（雙指長撳／F 長撳／玉降掣長撳）入玉解形 dur 秒：
+   招牌絕技跟形走（ult2 動詞＋參數，引擎同 base 動詞同一批消費點）；期間防禦／回復 ×defMul（攻強守弱，卡面印 = 引擎食同一常數）。
+   Stage C 揭幕：玩家第一次名器蛻變（evo_ 入庫／perm）之前，試煉／玉解 UI 同進度一律唔存在（Discovery Doctrine）。
+   名器身份（ledger）：每行 = 固定招牌（ult2）＋2–3 個廣域變數（dur／defMul／dmgMul）＋兩段名＋一句 lore＋巢穴專屬出處（LAIRS.loot）。 */
+const MEIKI = {
+  uniq_jian:    { form2:{name:"誅仙・旋刃千鋒", en:"IMMORTAL-SLAYER · THOUSAND ORBIT BLADES", ja:"誅仙・旋刃千鋒", ko:"주선・선인 천봉"}, lore:{name:"陸吾守崑崙之門——過門者，劍自鳴認主。", en:"Luwu guards Kunlun's gate — the blade hums for the one who passes.", ja:"陸吾は崑崙の門を守る——門を過ぎる者、剣は自ら鳴いて主を認める。", ko:"육오가 곤륜의 문을 지킨다 — 문을 지난 자, 검이 스스로 울어 주인을 인정한다."}, trial:{kind:"grade", lair:"kunlun"}, dur:10, defMul:0.5, ult2:{verb:"orbit", orbitT:0.8, dmgMul:1.5} },
+  uniq_gong:    { form2:{name:"落日・墜日千爆", en:"SUNFALL · A THOUSAND FALLING SUNS", ja:"落日・墜日千爆", ko:"낙일・추일 천폭"}, lore:{name:"裂空弓弦斷嗰日，天上落過第二個太陽。", en:"The day the bowstring snapped, a second sun fell from the sky.", ja:"裂空の弦が切れた日、空から二つ目の太陽が落ちた。", ko:"열공의 현이 끊긴 날, 하늘에서 두 번째 태양이 떨어졌다."}, trial:{kind:"react", glyph:"爆", n:25}, dur:10, defMul:0.5, ult2:{verb:"novaOnKill", chance:0.30, dmgMul:1.4} },
+  uniq_chui:    { form2:{name:"撼天・碎嶽裂甲", en:"SKYSHAKE · RIDGE-SPLITTING CLEAVE", ja:"撼天・砕嶽裂甲", ko:"감천・쇄악 열갑"}, lore:{name:"刑天舞干戚——錘落之處，山嶽先裂甲。", en:"Xingtian dances with axe and shield — where the maul falls, ridges crack first.", ja:"刑天は干戚を舞う——錘の落ちる所、山嶽が先に裂ける。", ko:"형천이 간척을 추듯 — 망치가 떨어지는 곳, 산맥이 먼저 갈라진다."}, trial:{kind:"grade", lair:"duanshou"}, dur:11, defMul:0.4, ult2:{verb:"shockArmor", cutT:8, dmgMul:1.5} },
+  uniq_xuanji:  { form2:{name:"璇璣・疾輪星鏈", en:"ASTROLABE · SWIFT STAR-WHEEL", ja:"璇璣・疾輪星鎖", ko:"선기・질륜 성쇄"}, lore:{name:"璇璣轉一格，星鏈就快一分——快到盡頭，星都追唔上。", en:"Each notch of the astrolabe quickens the star-chain — at its limit, even stars lag behind.", ja:"璇璣が一格進むごとに星鎖は速くなる——極まれば星さえ追いつけない。", ko:"선기가 한 칸 돌 때마다 성쇄가 빨라진다 — 극에 달하면 별조차 따라오지 못한다."}, trial:{kind:"react", glyph:"裂", n:20}, dur:9, defMul:0.6, ult2:{verb:"orbit", orbitT:0.5, dmgMul:1.4} },
+  uniq_shiyu:   { form2:{name:"噬玉・雙啜金縫", en:"JADE-EATER · TWIN SIP", ja:"噬玉・双啜金縫", ko:"서옥・쌍즙 금봉"}, lore:{name:"金縫弓食玉唔吐骨——暴擊嗰啖，啜得比人深一倍。", en:"The Jade-Eater never spits the bone — its critical sip drinks twice as deep.", ja:"金縫の弓は玉を食べて骨を吐かない——会心の一啜りは二倍深い。", ko:"금봉궁은 옥을 먹고 뼈를 뱉지 않는다 — 치명의 한 모금은 두 배 깊다."}, trial:{kind:"grade", lair:"fajiao"}, dur:10, defMul:0.5, ult2:{verb:"jadeCrit", jadeN:2, dmgMul:1.4} },
+  uniq_fenbu:   { form2:{name:"九焰・爆燃燎原", en:"NINE FLAMES · BURSTING WILDFIRE", ja:"九焔・爆燃燎原", ko:"구염・폭연 요원"}, lore:{name:"九焰符燃到第九重，連死者都識爆返起身。", en:"At the ninth flame, even the fallen burst back up burning.", ja:"九焔が第九重に燃えれば、倒れた者さえ爆ぜて起き上がる。", ko:"구염이 아홉 겹 타오르면, 쓰러진 자조차 폭발하며 일어난다."}, trial:{kind:"react", glyph:"熔", n:20}, dur:10, defMul:0.5, ult2:{verb:"novaOnKill", chance:0.25, dmgMul:1.5} },
+  uniq_jinglei: { form2:{name:"驚雷・連鎖破甲", en:"STORMCALLER · CHAINED ARMOR-BREAK", ja:"驚雷・連鎖破甲", ko:"경뢰・연쇄 파갑"}, lore:{name:"喚雨珠響嗰陣，雷唔劈人——劈甲，一層一層咁劈。", en:"When the orb sounds, lightning strikes no flesh — it strips armor, layer by layer.", ja:"喚雨珠が鳴る時、雷は人を打たない——鎧を打つ、一層ずつ。", ko:"환우주가 울릴 때, 번개는 사람을 치지 않는다 — 갑옷을 친다, 한 겹씩."}, trial:{kind:"grade", lair:"jiushou"}, dur:10, defMul:0.5, ult2:{verb:"shockArmor", cutT:5, dmgMul:1.5} },
+  uniq_liejia:  { form2:{name:"裂甲・開天裂甲", en:"ARMORCLEAVER · SKY-OPENING CLEAVE", ja:"裂甲・開天裂甲", ko:"열갑・개천 열갑"}, lore:{name:"開山斧第一斧劈山，第二斧——劈天。", en:"The cleaver's first stroke split a mountain; its second split the sky.", ja:"開山斧の一斧は山を割り、二斧は——天を割る。", ko:"개산부의 첫 도끼는 산을, 두 번째는 — 하늘을 가른다."}, trial:{kind:"grade", lair:"qionglin"}, dur:11, defMul:0.4, ult2:{verb:"shockArmor", cutT:8, dmgMul:1.6} },
+  uniq_shuangxin:{ form2:{name:"霜心・爆鈴碎玉", en:"FROSTHEART · SHATTER-BELL BURST", ja:"霜心・爆鈴砕玉", ko:"상심・폭령 쇄옥"}, lore:{name:"攝魂鈴凍到極處，鈴聲一響，玉先碎。", en:"Frozen to its heart, the bell rings once — and jade shatters first.", ja:"魂を凍らせる鈴が極まれば、鈴の音ひとつで玉が先に砕ける。", ko:"섭혼령이 극한까지 얼면, 방울 소리 한 번에 옥이 먼저 깨진다."}, trial:{kind:"react", glyph:"凍", n:12}, dur:9, defMul:0.6, ult2:{verb:"novaOnKill", chance:0.20, dmgMul:1.4} },
+  uniq_leigu:   { form2:{name:"擂天・天罰連爆", en:"THUNDERDRUM · HEAVEN'S JUDGEMENT CHAIN", ja:"擂天・天罰連爆", ko:"뇌천・천벌 연폭"}, lore:{name:"雷神擂鼓三通，天罰就唔再係一下，係一串。", en:"Three rolls of the thunder drum, and judgement falls not once but in a chain.", ja:"雷神の鼓が三度鳴れば、天罰は一度でなく連なり落ちる。", ko:"뇌신의 북이 세 번 울리면, 천벌은 한 번이 아니라 줄줄이 떨어진다."}, trial:{kind:"grade", lair:"leize"}, dur:10, defMul:0.5, ult2:{verb:"novaOnKill", chance:0.30, dmgMul:1.5} },
+  uniq_kuigu:   { form2:{name:"夔鼓・震海裂甲", en:"KUI DRUM · SEA-SHAKING CLEAVE", ja:"夔鼓・震海裂甲", ko:"기고・진해 열갑"}, lore:{name:"夔皮為鼓，其聲如雷——震開嘅唔止海，仲有甲。", en:"Kui-hide drum, voice like thunder — it shakes open not just seas, but armor.", ja:"夔の皮の鼓、その声は雷の如く——震わせ開くのは海だけではない、鎧もだ。", ko:"기 가죽 북, 그 소리 우레 같으니 — 흔들어 여는 것은 바다만이 아니라 갑옷이다."}, trial:{kind:"grade", lair:"liubo"}, dur:11, defMul:0.4, ult2:{verb:"shockArmor", cutT:8, dmgMul:1.5} },
+  uniq_kusanagi:{ form2:{name:"草薙・裂空長痕", en:"KUSANAGI · ENDURING SKY-REND", ja:"草薙・裂空長痕", ko:"초치・열공 장흔"}, lore:{name:"大蛇尾中之劍，裂痕一留，就留到天光。", en:"The sword from the serpent's tail leaves a rend that lasts till dawn.", ja:"大蛇の尾の剣、裂け目は留まれば夜明けまで残る。", ko:"대뱀 꼬리의 검, 그 균열은 새벽까지 남는다."}, trial:{kind:"grade", lair:"izumo"}, dur:10, defMul:0.5, ult2:{verb:"shockArmor", cutT:10, dmgMul:1.45} },
+  fw_liao:      { form2:{name:"燎原・焚天連爆", en:"BLAZE · SKY-BURNING CHAINBURST", ja:"燎原・焚天連爆", ko:"요원・분천 연폭"}, lore:{name:"雙生刃一生一死——死嗰邊爆開，生嗰邊就燎原。", en:"One blade lives, one dies — the dying bursts, the living sets the plain ablaze.", ja:"双生の刃は一方が生き一方が死ぬ——死ぬ方が爆ぜ、生きる方が野を焼く。", ko:"쌍생날 한쪽은 살고 한쪽은 죽는다 — 죽는 쪽이 터지고, 사는 쪽이 들판을 태운다."}, trial:{kind:"react", glyph:"燎", n:25}, dur:10, defMul:0.5, ult2:{verb:"novaOnKill", chance:0.25, dmgMul:1.5} },
+  fw_rong:      { form2:{name:"熔核・熔山裂甲", en:"MOLTEN CORE · MOUNTAIN-MELTING CLEAVE", ja:"熔核・熔山裂甲", ko:"용핵・용산 열갑"}, lore:{name:"鎮山鉾鎮得住山，熔得開甲——核熱到盡頭，山都係甲。", en:"The maul pins mountains and melts armor — at full core-heat, a mountain is just armor.", ja:"鎮山の鉾は山を鎮め鎧を熔かす——核が極熱になれば、山もただの鎧。", ko:"진산모는 산을 누르고 갑옷을 녹인다 — 핵이 극열에 달하면 산도 그저 갑옷이다."}, trial:{kind:"react", glyph:"熔", n:20}, dur:11, defMul:0.4, ult2:{verb:"shockArmor", cutT:8, dmgMul:1.5} },
+  fw_ci:        { form2:{name:"磁縛・疾輪璇璣", en:"MAGNET · SWIFT ASTROLABE WHEEL", ja:"磁縛・疾輪璇璣", ko:"자박・질륜 선기"}, lore:{name:"璇璣輪縛得住星，縛唔住自己轉快嗰陣。", en:"The astrolabe wheel binds stars — but not itself when it spins too fast.", ja:"璇璣の輪は星を縛れるが、速く回る自分は縛れない。", ko:"선기륜은 별을 묶어도, 빠르게 도는 자기 자신은 묶지 못한다."}, trial:{kind:"react", glyph:"磁", n:20}, dur:10, defMul:0.5, ult2:{verb:"orbit", orbitT:0.6, dmgMul:1.5} },
+  fw_lei:       { form2:{name:"雷澤・連鎖破甲", en:"THUNDER MARSH · CHAINED ARMOR-BREAK", ja:"雷澤・連鎖破甲", ko:"뇌택・연쇄 파갑"}, lore:{name:"雷澤嘅雨落極唔停——連鎖去到邊，甲就裂到邊。", en:"Thunder-marsh rain never stops — where the chain reaches, armor cracks.", ja:"雷澤の雨は降り止まない——連鎖の届く所、鎧が裂ける。", ko:"뇌택의 비는 그치지 않는다 — 연쇄가 닿는 곳, 갑옷이 갈라진다."}, trial:{kind:"react", glyph:"雷", n:25}, dur:10, defMul:0.5, ult2:{verb:"shockArmor", cutT:5, dmgMul:1.5} },
+  fw_wuzhang:   { form2:{name:"霧瘴・瘴爆連環", en:"MIASMA · CHAINED MIASMA BURSTS", ja:"霧瘴・瘴爆連環", ko:"무장・장폭 연환"}, lore:{name:"攝魂鈴喺瘴霧入面響——一響一爆，連環唔斷。", en:"The bell rings inside the miasma — each ring a burst, chained without pause.", ja:"瘴霧の中で鈴が鳴る——一鳴き一爆、連環は途切れない。", ko:"장무 속에서 방울이 울린다 — 울릴 때마다 폭발, 연환은 끊기지 않는다."}, trial:{kind:"react", glyph:"瘴", n:25}, dur:9, defMul:0.6, ult2:{verb:"novaOnKill", chance:0.25, dmgMul:1.4} },
+};
+const MEIKI_TXT = {
+  form2Tag:{zht:"玉解形", en:"SECOND FORM", ja:"玉解形", ko:"옥해형"},
+  cost:{zht:"玉解 {dur} 秒・防禦／回復 ×{def}・玉降滿＋雙指長撳入形", en:"Second form {dur}s · defence/recovery ×{def} · at full gauge, two-finger long-press to enter", ja:"玉解 {dur} 秒・防御／回復 ×{def}・玉降フル＋2本指長押しで突入", ko:"옥해 {dur}초 · 방어/회복 ×{def} · 옥강 가득 + 두 손가락 길게 눌러 돌입"},
+  ult_orbit:{zht:"玉解絕技：彈丸環繞 {t} 秒即放・傷害 ×{m}", en:"2nd-form art: shots orbit {t}s then loose · damage ×{m}", ja:"玉解絶技：弾は {t} 秒旋回して放たれる・ダメージ ×{m}", ko:"옥해 절기: 탄환 {t}초 선회 후 발사 · 피해 ×{m}"},
+  ult_novaOnKill:{zht:"玉解絕技：擊殺 {c}% 觸發小玉爆・傷害 ×{m}", en:"2nd-form art: kills trigger a mini-nova {c}% · damage ×{m}", ja:"玉解絶技：撃破 {c}% で小玉爆・ダメージ ×{m}", ko:"옥해 절기: 처치 {c}% 확률로 소옥폭 · 피해 ×{m}"},
+  ult_shockArmor:{zht:"玉解絕技：命中破甲（護甲 −3・{t} 秒）・傷害 ×{m}", en:"2nd-form art: hits break armor (−3, {t}s) · damage ×{m}", ja:"玉解絶技：命中で破甲（鎧 −3・{t} 秒）・ダメージ ×{m}", ko:"옥해 절기: 명중 시 파갑 (갑옷 −3 · {t}초) · 피해 ×{m}"},
+  ult_jadeCrit:{zht:"玉解絕技：暴擊額外跌 {n} 玉・傷害 ×{m}", en:"2nd-form art: criticals drop +{n} extra Jade · damage ×{m}", ja:"玉解絶技：会心で追加 {n} 玉ドロップ・ダメージ ×{m}", ko:"옥해 절기: 치명타 시 추가 옥 {n}개 · 피해 ×{m}"},
+  trialGrade:{zht:"認可試煉：攜此器於【{lair}】打出獵評甲級", en:"Approval trial: earn a Grade-A hunt rating in {lair} wielding this weapon", ja:"認可試練：この武器で【{lair}】の狩評・甲を取る", ko:"인정 시련: 이 무기로 [{lair}]에서 사냥평 갑 달성"},
+  trialReact:{zht:"認可試煉：以此器觸發【{g}】反應 {n}／{need}", en:"Approval trial: trigger the [{g}] reaction with this weapon {n}/{need}", ja:"認可試練：この武器で【{g}】反応 {n}／{need}", ko:"인정 시련: 이 무기로 [{g}] 반응 촉발 {n}/{need}"},
+  approved:{zht:"認可 ✓", en:"APPROVED ✓", ja:"認可 ✓", ko:"인정 ✓"},
+};
+function meikiTxt(k){ const o=MEIKI_TXT[k]; if(!o) return ""; const L=(typeof LANG!=="undefined"&&LANG)||"zht"; return o[L]||o.zht; }
+function meikiRevealed(){ try{ return !!((SAVE.vault||[]).some(k=>k.indexOf("evo_")===0)||Object.keys(SAVE.weaponPerm||{}).some(k=>k.indexOf("evo_")===0)); }catch(e){ return false; } } /* Stage C：第一次名器蛻變之後先揭幕（同 pathOwned wpnEvo 同一判定） */
+function meikiTrialState(key){ if(!SAVE.meikiTrial) SAVE.meikiTrial={}; if(!SAVE.meikiTrial[key]) SAVE.meikiTrial[key]={n:0,done:false}; return SAVE.meikiTrial[key]; }
+function meikiTrialDone(key){ return !!(MEIKI[key] && SAVE.meikiTrial && SAVE.meikiTrial[key] && SAVE.meikiTrial[key].done); }
+function meikiTrialReact(key, glyph){ /* 反應試煉入賬：只計「嗰件武器」觸發嗰款反應（reactPop 經 G._reactSrc 歸屬呼叫） */
+  if(!key || !MEIKI[key] || !meikiRevealed()) return;
+  const r=MEIKI[key]; if(r.trial.kind!=="react" || r.trial.glyph!==glyph) return;
+  const st=meikiTrialState(key); if(st.done) return;
+  st.n=Math.min(r.trial.n, (st.n||0)+1);
+  if(st.n>=r.trial.n){ st.done=true; persistSave(); if(typeof G!=="undefined"&&G&&G.player) dmgNum(G.player.x, G.player.y-58, WEAPONS[key].name+" "+meikiTxt("approved"), "#f2c94c", true); }
+  else if(st.n%5===0) persistSave();
+}
+function meikiTrialGrade(lairId){ /* 獵評試煉入賬：攜試煉武器喺嗰個巢穴打出甲級（killEnemy grade 點呼叫） */
+  if(!lairId || !meikiRevealed() || typeof G==="undefined" || !G || !G.weapons) return;
+  for(const w of G.weapons){ const r=MEIKI[w.key]; if(r && r.trial.kind==="grade" && r.trial.lair===lairId){ const st=meikiTrialState(w.key); if(!st.done){ st.done=true; st.n=1; persistSave(); if(G.player) dmgNum(G.player.x, G.player.y-58, WEAPONS[w.key].name+" "+meikiTxt("approved"), "#f2c94c", true); } } }
+}
+function meikiForm2ActiveFor(key){ return !!(typeof G!=="undefined" && G && G.form2 && G.form2.t>0 && key && G.form2.key===key); }
+function meikiForm2Factor(){ /* 玉解形代價常數：防禦／回復一律食呢個（卡面 defMul 同一出處） */
+  if(typeof G==="undefined" || !G || !G.form2 || !(G.form2.t>0)) return 1;
+  const r=MEIKI[G.form2.key]; return r? r.defMul : 1;
+}
+function meikiEnterForm2(){ /* 入玉解形：玉降滿＋已認可名器在手（ZONE 手勢家族長撳分工呼叫；唔加掣唔加手勢） */
+  if(typeof G==="undefined" || !G || G.mode!=="play" || !G.player) return false;
+  if(G.form2 && G.form2.t>0) return false;
+  if((G.zone||0)<100) return false;
+  if(!meikiRevealed()) return false;
+  const w=(G.weapons||[]).find(w2=>MEIKI[w2.key] && meikiTrialDone(w2.key));
+  if(!w) return false;
+  const r=MEIKI[w.key];
+  G.zone=0; G.form2={ key:w.key, t:r.dur };
+  const p=G.player;
+  G.rings.push({x:p.x,y:p.y,r:16,life:0.6,max:0.6});
+  dmgNum(p.x, p.y-58, meikiTxt("form2Tag")+"【"+locName(r.form2)+"】", WEAPONS[w.key].color||"#f2c94c", true);
+  if(typeof fwCutin==="function") fwCutin(locName(r.form2), meikiTxt("form2Tag"), WEAPONS[w.key].color||"#f2c94c", WEAPONS[w.key].glyph);
+  if(typeof sfx!=="undefined" && sfx && sfx.level) sfx.level();
+  return true;
+}
+function tickMeikiForm2(dt){ if(typeof G==="undefined" || !G || !G.form2) return; if(!(G.form2.t>0)) return; const key=G.form2.key, p=G.player;
+  G.form2.t-=dt;
+  if(p && Math.random()<dt*22) partPush({x:p.x+(Math.random()*38-19), y:p.y+(Math.random()*26-13), vx:0, vy:-26, life:0.35, max:0.35, col:(WEAPONS[key]||{}).color||"#f2c94c", size:2.5, grav:0});
+  if(G.form2.t<=0){ G.form2=null; if(p) dmgNum(p.x, p.y-52, locName(MEIKI[key].form2), (WEAPONS[key]||{}).color||"#f2c94c", false); }
+}
+function meikiCardHtml(key){ /* 武器卡玉解段：Stage C 前完全唔出（連存在都唔印）；數字全部即場讀 MEIKI 行（印 = 計） */
+  const r=MEIKI[key]; if(!r || !meikiRevealed()) return "";
+  const st=(SAVE.meikiTrial&&SAVE.meikiTrial[key])||{n:0,done:false};
+  const u=r.ult2;
+  const ultLine=meikiTxt("ult_"+u.verb).replace("{t}", u.orbitT!==undefined?u.orbitT:u.cutT).replace("{c}", Math.round((u.chance||0)*100)).replace("{n}", u.jadeN||1).replace("{m}", u.dmgMul);
+  let trialLine;
+  if(r.trial.kind==="grade"){ const lair=LAIRS.find(l=>l.id===r.trial.lair); trialLine=meikiTxt("trialGrade").replace("{lair}", lair?lair.name:r.trial.lair); }
+  else trialLine=meikiTxt("trialReact").replace("{g}", r.trial.glyph).replace("{n}", st.done?r.trial.n:(st.n||0)).replace("{need}", r.trial.n);
+  if(st.done) trialLine+=" — "+meikiTxt("approved");
+  return '<div style="margin-top:.3rem;border-top:1px dashed rgba(242,201,76,.35);padding-top:.3rem">'
+    +'<div style="font-size:.84rem"><span class="pill sm gold">'+meikiTxt("form2Tag")+'</span> <b style="color:'+(WEAPONS[key].color||"#f2c94c")+'">'+escHtml(locName(r.form2))+'</b></div>'
+    +'<div style="font-size:.8rem;margin-top:.15rem">'+escHtml(ultLine)+'</div>'
+    +'<div style="font-size:.8rem;color:var(--ink-dim)">'+escHtml(meikiTxt("cost").replace("{dur}", r.dur).replace("{def}", "×"+r.defMul))+'</div>'
+    +'<div style="font-size:.8rem;color:'+(st.done?"#7df0bb":"#ffd98a")+'">'+escHtml(trialLine)+'</div>'
+    +'<div style="font-size:.76rem;color:var(--ink-dim);font-style:italic">'+escHtml(locName(r.lore))+'</div></div>';
+}
 function masteryLevel(cls){ return Math.floor(((SAVE.mastery||{})[cls]||0)/100); }
 /* 流派表 — 一行一流派（signature = 招牌武器/修飾，drawback = 代價） */
 const ARCHETYPES = [
@@ -2495,7 +2591,7 @@ function monDefLine(type){
 }
 /* ---- player defence helpers ---- */
 function stackMax(){ return STACK_BASE_MAX + ((G && G.stackBonus) || 0); }
-function effArmor(){ if(!G || !G.player) return 0; return G.player.armor + gearTier("panshou") + Math.floor((G.armorStacks||0)/STACK_PER_ARMOR); } /* WAVE 5 磐守：+1 甲／級 */
+function effArmor(){ if(!G || !G.player) return 0; return (G.player.armor + gearTier("panshou") + Math.floor((G.armorStacks||0)/STACK_PER_ARMOR)) * ((typeof meikiForm2Factor==="function")?meikiForm2Factor():1); } /* WAVE 5 磐守：+1 甲／級・WAVE-7-MEIKI：玉解形期間護甲食 defMul（攻強守弱・卡面印 = 此常數） */
 function defRevealed(){ return !!((SAVE.flags && (SAVE.flags.armor || SAVE.flags.defstack)) || (G && G.player && G.player.armor>0) || (G && (G.stackBonus||0)>0)); }
 function gainArmorStacks(n){ if(!G || !G.player) return; if(G.player.armor<=0 && !(G.stackBonus>0) && G.heroId!=="guardian") return; /* 疊甲要先有甲基：守山人／著甲／疊甲符先疊得起 */
   G.armorStacks=Math.min(stackMax(), (G.armorStacks||0)+n); G.combatT=0; }
@@ -2506,10 +2602,11 @@ function soakShield(dmg){ /* shield = second HP layer, soaked BEFORE hp; soul/do
 }
 function rollDefence(dmg, canDodge){ /* printed chance defence: dodge full-avoid (cap 35%), block halves (cap 40%); returns {dmg, dodged} */
   const p=G.player; if(!p || dmg<=0) return { dmg:dmg, dodged:false };
-  const effDodge=Math.min(DODGE_CAP, (p.dodge||0) + 0.03*((typeof gearTier==="function")?gearTier("yufeng"):0)); /* 裝備技能・御風：+3%／級 */
+  const mf2=(typeof meikiForm2Factor==="function")?meikiForm2Factor():1; /* WAVE-7-MEIKI：玉解形期間閃避／格擋同食 defMul（絕境自在閃避係另一機制，唔入呢本帳） */
+  const effDodge=Math.min(DODGE_CAP, (p.dodge||0) + 0.03*((typeof gearTier==="function")?gearTier("yufeng"):0)) * mf2; /* 裝備技能・御風：+3%／級 */
   if(canDodge !== false && typeof desperateTier==="function" && desperateTier()===2 && Math.random() < DESPERATE.grace){ dmgNum(p.x, p.y-52, "自在閃避！", "#ffe9a0", true); buzz("parry"); return { dmg:0, dodged:true }; } /* FULLNESS 絕境逆轉・自在閃避：絕境（HP ≤18%）額外 35% 自動閃避 — 同仁慈無敵（受擊後 800ms）分開印、分開計 */
   if(canDodge !== false && effDodge>0 && Math.random() < effDodge){ dmgNum(p.x, p.y-46, "閃避！", "#cfe8dd", true); spawnImpact("dodge_clean", p.x, p.y-28); return { dmg:0, dodged:true }; }
-  if((p.block||0)>0 && Math.random() < Math.min(BLOCK_CAP, p.block)){ dmg=Math.max(1, Math.ceil(dmg/2)); dmgNum(p.x, p.y-46, "格擋！傷害減半", "#9adbe8", false); spawnImpact("block", p.x, p.y-28); }
+  if((p.block||0)>0 && Math.random() < Math.min(BLOCK_CAP, p.block)*mf2){ dmg=Math.max(1, Math.ceil(dmg/2)); dmgNum(p.x, p.y-46, "格擋！傷害減半", "#9adbe8", false); spawnImpact("block", p.x, p.y-28); }
   return { dmg:dmg, dodged:false };
 }
 function thornsDamage(e){ const p=G.player; if(!p || !(p.thorns>0)) return 0; return Math.round(p.thorns + effArmor()*0.8); /* 反傷隨甲厚：甲愈厚，反得愈痛 */ }
@@ -2698,8 +2795,8 @@ function useConsumable(id){ if(!G||G.mode!=="play"||!(G.consumables&&G.consumabl
   else if(d.use==="bomb"){ G.rings.push({x:p.x,y:p.y,r:14,life:0.5,max:0.5,fire:true}); jadeShatter(p.x,p.y,18); G.trauma=Math.min(1,G.trauma+0.4); for(const e of G.enemies.slice()){ if(!e.dead){ damageEnemy(e,60,false,"bomb"); if(!e.dead&&!e.boss){ const a=Math.atan2(e.y-p.y,e.x-p.x); e.x+=Math.cos(a)*36; e.y+=Math.sin(a)*36; } } } beep(150,0.25,"sawtooth",0.07,0.4); }
   else if(d.use==="flask"){ for(const e of G.enemies.slice()){ if(e.dead) continue; if(d.elem==="fire"){ e.burnT=Math.max(e.burnT||0,4); } else if(d.elem==="metal"){ e.shred=Math.min(5,(e.shred||0)+1); } else { e.chill=3; e.chillT=4; e.slow=Math.max(e.slow||0,1.5); } burst(e.x,e.y,d.col,3,70,0.3,2); } dmgNum(p.x,p.y-34,d.name+"！",d.col,true); }
   else if(d.use==="tonic"){ G.tonicT=20; dmgNum(p.x,p.y-34,"疾風釀：攻速＋移速 20 秒","#e8b4d8",true); }
-  else if(d.use==="bead"){ if(p.hp>=p.maxHp) return; p.hp=Math.min(p.maxHp,p.hp+15); dmgNum(p.x,p.y-30,"血珠 +15","#e0684a",false); }
-  else if(d.use==="healflat"){ if(p.hp>=p.maxHp) return; p.hp=Math.min(p.maxHp,p.hp+d.amt); dmgNum(p.x,p.y-30,d.name+" +"+d.amt,"#7df0bb",true); }
+  else if(d.use==="bead"){ if(p.hp>=p.maxHp) return; const bh=Math.round(15*((typeof meikiForm2Factor==="function")?meikiForm2Factor():1)); p.hp=Math.min(p.maxHp,p.hp+bh); dmgNum(p.x,p.y-30,"血珠 +"+bh,"#e0684a",false); } /* WAVE-7-MEIKI：血珠回復食 defMul（印 = 入） */
+  else if(d.use==="healflat"){ if(p.hp>=p.maxHp) return; const fh=Math.round(d.amt*((typeof meikiForm2Factor==="function")?meikiForm2Factor():1)); p.hp=Math.min(p.maxHp,p.hp+fh); dmgNum(p.x,p.y-30,d.name+" +"+fh,"#7df0bb",true); } /* WAVE-7-MEIKI：回復道具食 defMul（印 = 入） */
   else if(d.use==="revive"){ G.reviveArmed=true; dmgNum(p.x,p.y-34,"續命丹已備：致命傷自動續命","#f2c94c",true); }
   else if(d.use==="active"){ const tgt=nearestEnemy(p.x,p.y,700);
     if(d.dmg){ const tx=tgt?tgt.x:p.x+Math.cos(p.face||0)*80, ty=tgt?tgt.y:p.y+Math.sin(p.face||0)*80; G.rings.push({x:tx,y:ty,r:12,life:0.4,max:0.4,fire:true}); for(const e of G.enemies.slice()){ if(!e.dead&&Math.hypot(e.x-tx,e.y-ty)<110) damageEnemy(e,d.dmg,false,"bomb"); } burst(tx,ty,d.col,16,130,0.5,3); }
@@ -2762,6 +2859,7 @@ function findDetailHtml(f, idx){ if(!f) return "";
       const uq=(typeof UNIQUES!=="undefined")?UNIQUES.find(u=>u.key===f.key):null;
       const effLine=(uq&&uq.effectLine)||d.effectLine||"";
       if(effLine) h+='<div class="find-effect">'+escHtml(effLine)+'</div>';
+      if(typeof meikiCardHtml==="function") h+=meikiCardHtml(f.key); /* WAVE-7-MEIKI：玉解段（Stage C 前全隱） */
       const elKey=(typeof effElement==="function")?effElement(f.key):null;
       const fe=(typeof fusionElemOf==="function")?fusionElemOf(f.key):null;
       if(fe && typeof FUSION_ELEMENTS!=="undefined" && FUSION_ELEMENTS[fe]) h+=findAttrRow("元素", '<span class="pill sm" style="border-color:'+FUSION_ELEMENTS[fe].col+';color:'+FUSION_ELEMENTS[fe].col+'">'+FUSION_ELEMENTS[fe].name+'</span> <span style="font-size:.8rem">'+escHtml(FUSION_ELEMENTS[fe].status)+'</span>');
@@ -5072,7 +5170,7 @@ function skillChainTick(dt){ /* 每幀（jitTick 尾呼叫）：速・接近判�
   if(skillsRec().taught[f]) return;
   if(skillTeachEvent(f)) skillJitFire(f);
 }
-function defaultSave(){ return { schemaVersion:SAVE_VERSION, best:{wave:0,level:0,time:0,combo:0,kills:0,jade:0}, totals:{runs:0,kills:0,jade:0,bossKills:0,time:0}, history:[], bank:0, skyJade:0, nightsCleared:0, continueUses:0, goalActive:"", goalDone:[], missions:null, meta:{hp:0,dmg:0,atk:0,spd:0,crit:0,magnet:0,armor:0}, unlocks:{startWeapon:false,startWeaponKey:"jadeshot",thirdSkill:false,healPack:0,startPick:0}, profile:{name:"無名獵手"}, alloc:{crit:0,dmg:0,dash:0,spd:0,magnet:0,nova:0}, mastery:{}, vault:[], modeBests:{}, heroCalamity:{yuling:0,hunter:0,guardian:0,fushi:0,yushou:0,yexunren:0}, marks:{qilin:0}, zoneClear:{}, zoneFails:{}, flags:{}, vaultGear:[], weaponPerm:{}, skillLv:{dash:1,burst:1,aegis:1}, skillCeil:{dash:1,burst:1,aegis:1}, sockets:{}, skillMut:{dash:{m3:null,m5:null},burst:{m3:null,m5:null},aegis:{m3:null,m5:null}}, skillBookSeen:{}, petMut:{}, runewordsFound:[], affixMarks:{}, weaponGodPerm:{}, quenched:{}, permMods:{}, charmBag:0, lairMats:{}, patrolClaimed:[], firsts:{}, comebackAt:0, profession:null, profBranch:null, profDeep:false, skillAlloc:{dash:0,burst:0,aegis:0}, booksLearned:0, affinity:{metal:0,wood:0,water:0,fire:0,earth:0}, hunterPts:0, pathPicks:[], procBind:{}, skillUse:{dash:0,burst:0,aegis:0}, profDeepNight:0, dailyBest:{}, settings:{hero:"yuling",mode:"standard",calamity:1,lang:"zht",atkMode:"auto",stickSens:1,stickDead:0.08,gearMode:"auto",viewRange:"far",camDrift:true}, territory:{hunt:0,mine:0,altar:0,tower:0,store:0,market:0,court:0,spent:0,lastTick:0,pending:0}, civ:{tier:0,policy:{},tierBase:{},pendingJade:0,pendingMats:0,lastTick:0,matCursor:0}, pvp:{wins:0,losses:0,draws:0}, runes:{owned:{},socketed:[]}, lore:{shards:[]}, fires:[], firesDiscovered:[], socketedEver:[], fusionOwned:[], fusionBooks:{}, fusionSockets:{}, biomeMastery:{}, dashStyle:"base", speciesKills:{}, cosmetics:[], packsOwned:[], packSkillPts:0, cosmeticDisplay:"", title:"", shelter:0, shelterClaimed:[], yyTokens:{yang:0,yin:0}, yyAttune:{}, windParts:0, windMods:0, investigations:{}, tut:{state:"active",step:1,jit:{}}, skills:{unlocked:["dash"],uses:{},taught:{}}, literacy:{}, createdAt:Date.now(), updatedAt:Date.now() }; }
+function defaultSave(){ return { schemaVersion:SAVE_VERSION, best:{wave:0,level:0,time:0,combo:0,kills:0,jade:0}, totals:{runs:0,kills:0,jade:0,bossKills:0,time:0}, history:[], bank:0, skyJade:0, nightsCleared:0, continueUses:0, goalActive:"", goalDone:[], missions:null, meta:{hp:0,dmg:0,atk:0,spd:0,crit:0,magnet:0,armor:0}, unlocks:{startWeapon:false,startWeaponKey:"jadeshot",thirdSkill:false,healPack:0,startPick:0}, profile:{name:"無名獵手"}, alloc:{crit:0,dmg:0,dash:0,spd:0,magnet:0,nova:0}, mastery:{}, vault:[], modeBests:{}, heroCalamity:{yuling:0,hunter:0,guardian:0,fushi:0,yushou:0,yexunren:0}, marks:{qilin:0}, zoneClear:{}, zoneFails:{}, meikiTrial:{}, flags:{}, vaultGear:[], weaponPerm:{}, skillLv:{dash:1,burst:1,aegis:1}, skillCeil:{dash:1,burst:1,aegis:1}, sockets:{}, skillMut:{dash:{m3:null,m5:null},burst:{m3:null,m5:null},aegis:{m3:null,m5:null}}, skillBookSeen:{}, petMut:{}, runewordsFound:[], affixMarks:{}, weaponGodPerm:{}, quenched:{}, permMods:{}, charmBag:0, lairMats:{}, patrolClaimed:[], firsts:{}, comebackAt:0, profession:null, profBranch:null, profDeep:false, skillAlloc:{dash:0,burst:0,aegis:0}, booksLearned:0, affinity:{metal:0,wood:0,water:0,fire:0,earth:0}, hunterPts:0, pathPicks:[], procBind:{}, skillUse:{dash:0,burst:0,aegis:0}, profDeepNight:0, dailyBest:{}, settings:{hero:"yuling",mode:"standard",calamity:1,lang:"zht",atkMode:"auto",stickSens:1,stickDead:0.08,gearMode:"auto",viewRange:"far",camDrift:true}, territory:{hunt:0,mine:0,altar:0,tower:0,store:0,market:0,court:0,spent:0,lastTick:0,pending:0}, civ:{tier:0,policy:{},tierBase:{},pendingJade:0,pendingMats:0,lastTick:0,matCursor:0}, pvp:{wins:0,losses:0,draws:0}, runes:{owned:{},socketed:[]}, lore:{shards:[]}, fires:[], firesDiscovered:[], socketedEver:[], fusionOwned:[], fusionBooks:{}, fusionSockets:{}, biomeMastery:{}, dashStyle:"base", speciesKills:{}, cosmetics:[], packsOwned:[], packSkillPts:0, cosmeticDisplay:"", title:"", shelter:0, shelterClaimed:[], yyTokens:{yang:0,yin:0}, yyAttune:{}, windParts:0, windMods:0, investigations:{}, tut:{state:"active",step:1,jit:{}}, skills:{unlocked:["dash"],uses:{},taught:{}}, literacy:{}, createdAt:Date.now(), updatedAt:Date.now() }; }
 function num(v){ const n=Number(v); return isFinite(n)&&n>=0?n:0; }
 function normalizeSave(src){
   const out=defaultSave(); if(!src||typeof src!=="object") return out;
@@ -5110,6 +5208,8 @@ function normalizeSave(src){
   /* WAVE-ZONE-DEMO7 補白名單（P0）：zone 通關／失敗痕 — zoneClear 只收 ZONES 7 個 id（truthy→true，bogus 丟棄）；zoneFails 只收有效 id、clamp 0–5（同 zoneFailMarks 一致）。唔保留即 reload 解鎖歸零、Hades ladder 唔跨 session */
   if(src.zoneClear&&typeof src.zoneClear==="object") for(const z of ZONES) if(src.zoneClear[z.id]) out.zoneClear[z.id]=true;
   if(src.zoneFails&&typeof src.zoneFails==="object") for(const z of ZONES) if(src.zoneFails[z.id]!==undefined) out.zoneFails[z.id]=Math.max(0,Math.min(5,Math.floor(num(src.zoneFails[z.id])||0)));
+  /* WAVE-7-MEIKI 白名單：名器認可試煉進度 — 只收 MEIKI 表內 key；n 按試煉款式 clamp（react = trial.n・grade = 1），bogus 丟棄；唔保留即 reload 試煉歸零 */
+  if(src.meikiTrial&&typeof src.meikiTrial==="object") for(const mk in MEIKI){ const mt=src.meikiTrial[mk]; if(mt&&typeof mt==="object"){ const need=MEIKI[mk].trial.kind==="react"?MEIKI[mk].trial.n:1; out.meikiTrial[mk]={ n:Math.max(0,Math.min(need,Math.floor(num(mt.n)||0))), done:!!mt.done }; } }
   if(src.weaponPerm&&typeof src.weaponPerm==="object") for(const k in src.weaponPerm) if(WEAPONS[k]) out.weaponPerm[k]=Math.min(10,num(src.weaponPerm[k]));
   if(src.skillLv&&typeof src.skillLv==="object") for(const k of ["dash","burst","aegis"]) out.skillLv[k]=Math.max(1,Math.min(9,num(src.skillLv[k])||1));
   if(src.skillCeil&&typeof src.skillCeil==="object") for(const k of ["dash","burst","aegis"]) out.skillCeil[k]=Math.max(out.skillLv[k],Math.min(9,num(src.skillCeil[k])||1));
@@ -5565,6 +5665,7 @@ canvas.addEventListener("pointerdown", e=>{
   if(activePtrs.size===2){
     const pts=Array.from(activePtrs.values());
     twoFingerCand={ t:performance.now(), moved:false };
+    twoFingerCand.holdT=setTimeout(()=>{ if(twoFingerCand && !twoFingerCand.moved && !(pinchState&&pinchState.acted) && typeof meikiEnterForm2==="function" && skillUnlocked("zone") && meikiEnterForm2()) twoFingerCand.consumed=true; }, 450); /* WAVE-7-MEIKI：雙指長撳 = 玉解形（同 ZONE 手勢家族，撳／長撳分工；短撳照舊 ZONE） */
     pinchState={ d0:Math.max(10, Math.hypot(pts[0].x-pts[1].x, pts[0].y-pts[1].y)), acted:false };
     joy.on=false; joyHide(); flickCand=null; braceCand=null;
     return;
@@ -5597,7 +5698,7 @@ function joyEnd(e){ if(e.pointerId===joy.id){ joy.on=false; joy.dx=joy.dy=0; joy
 canvas.addEventListener("pointerup", e=>{
   activePtrs.delete(e.pointerId);
   if(G && G.traceJ) return;
-  if(twoFingerCand){ const quick=performance.now()-twoFingerCand.t<260 && !twoFingerCand.moved; twoFingerCand=null; pinchState=null; joyEnd(e); if(quick && activePtrs.size<2){ suppressTapUntil=performance.now()+300; if(skillUnlocked("zone")) doZone(); } return; }
+  if(twoFingerCand){ const heldMs=performance.now()-twoFingerCand.t, moved2=!!twoFingerCand.moved, quick=heldMs<260 && !moved2, consumed=!!twoFingerCand.consumed; if(twoFingerCand.holdT) clearTimeout(twoFingerCand.holdT); twoFingerCand=null; pinchState=null; joyEnd(e); if(consumed){ suppressTapUntil=performance.now()+300; return; } if(quick && activePtrs.size<2){ suppressTapUntil=performance.now()+300; if(skillUnlocked("zone")) doZone(); } else if(heldMs>=450 && !moved2 && activePtrs.size<2 && skillUnlocked("zone") && typeof meikiEnterForm2==="function") meikiEnterForm2(); return; } /* WAVE-7-MEIKI：長撳放手嗰路（timer 未觸發先放手都照入形，唔誤觸 ZONE） */
   if(activePtrs.size>0){ joyEnd(e); return; }
   if(G) G.brace=false; braceCand=null;
   const wasJoy = joy.on && e.pointerId===joy.id;
@@ -5611,7 +5712,7 @@ canvas.addEventListener("pointerup", e=>{
   if(dur<280 && disp>=56){ swipeAction(e.clientX-tapX, e.clientY-tapY); return; } /* 場地快滑：下滑血包／上滑架式／左右轉焦點 */
   if(dur<260 && disp<12) handleTap(e);
 });
-canvas.addEventListener("pointercancel", e=>{ activePtrs.delete(e.pointerId); twoFingerCand=null; pinchState=null; if(G) G.brace=false; braceCand=null; flickCand=null; joyEnd(e); });
+canvas.addEventListener("pointercancel", e=>{ activePtrs.delete(e.pointerId); if(twoFingerCand&&twoFingerCand.holdT) clearTimeout(twoFingerCand.holdT); twoFingerCand=null; pinchState=null; if(G) G.brace=false; braceCand=null; flickCand=null; joyEnd(e); });
 /* --- VS 調數包 (5)：搖桿靈敏度／死區（VS 手機版第一鬧點 — 我哋正面俾設定） --- */
 function stickSens(){ const v=(typeof SAVE!=="undefined"&&SAVE.settings)?parseFloat(SAVE.settings.stickSens):NaN; return isFinite(v)?Math.max(0.5,Math.min(1.6,v)):1; }
 function stickDead(){ const v=(typeof SAVE!=="undefined"&&SAVE.settings)?parseFloat(SAVE.settings.stickDead):NaN; return isFinite(v)?Math.max(0.02,Math.min(0.30,v)):0.08; }
@@ -6415,6 +6516,7 @@ const GESTURE_GRAMMAR=[
   { id:"swipeUp", label:"場地向上滑（快）", fingers:1, action:"stance", does:"切換架式" },
   { id:"swipeSide", label:"場地向左／右滑（快）", fingers:1, action:"cycleFocus", does:"轉焦點（最近順序）" },
   { id:"twoFingerTap", label:"雙指撳戰場", fingers:2, action:"zone", does:"玉降 ZONE（儲能滿先出得）" },
+  { id:"twoFingerHold", label:"雙指長撳戰場（450ms+）", fingers:2, action:"meiki2", does:"玉解形（名器認可後・玉降滿先入得）" },
   { id:"pinchIn", label:"兩指捏合", fingers:2, action:"lockElite", does:"鎖定最近精英／首領" },
   { id:"pinchOut", label:"兩指張開", fingers:2, action:"clearFocus", does:"放開焦點" },
   { id:"reserved", label:"（預留）更多手勢", fingers:0, action:"—", does:"將來擴充 — 文法表加行即生效" },
@@ -6605,6 +6707,7 @@ function handleTap(e){
   gestureTap(G.cam.x+(e.clientX-r.left)/camZoomCur, G.cam.y+(e.clientY-r.top)/camZoomCur);
 }
 function reactPop(e, glyph, col){ e.reactGlyph=glyph; e.reactCol=col; e.reactT=0.55; dmgNum(e.x, e.y-e.r-34, glyph, col, true); if(G && G.zone!==undefined) G.zone=Math.min(100,(G.zone||0)+3);
+  if(glyph!=="破" && typeof G!=="undefined" && G && G._reactSrc && typeof meikiTrialReact==="function") meikiTrialReact(G._reactSrc, glyph); /* WAVE-7-MEIKI：反應歸屬入帳（邊件武器觸發邊款反應 — applyElementHit 入口寫 _reactSrc，寵／反應自身傷害冇武器 key 唔計） */
   if(glyph!=="破" && typeof resoCombo==="function") resoCombo(); /* WAVE-4 共鳴：反應連攜成功 = 升共鳴最快嘅路（破勢「破」唔係元素反應，唔計） */
   if(e && e.hp!==undefined && typeof hasOp==="function" && hasOp("yuzhen") && !G._yuzhen && Math.random()<0.3){ G._yuzhen=1; damageEnemy(e, 10+(G.wave||1)*2, false, "reaction"); G._yuzhen=0; } } /* WAVE 5 玉降儲能：反應 +3・WAVE 7 算子・餘震 */
 function addPoise(e, v){ if(!e||e.dead||!e.poiseMax) return; if(e.breakT>0) return; e.poise=Math.min(e.poiseMax,(e.poise||0)+v);
@@ -6621,12 +6724,13 @@ function applyFusionStatus(e, fus, dmg){
   else if(fus==="wuzhang"){ e.poisonT=Math.max(e.poisonT||0,3); e.slow=Math.max(e.slow||0,0.8); reactPop(e,"瘴",fd.col); }
 }
 function applyElementHit(e, elem, dmg, hvx, hvy, srcKey){
-  { const fusE=fusionElemOf(srcKey); if(fusE){ applyFusionStatus(e, fusE, dmg); return; } }
+  const _prs=(typeof G!=="undefined"&&G)?G._reactSrc:null; if(typeof G!=="undefined"&&G) G._reactSrc=srcKey||null; /* WAVE-7-MEIKI：反應歸屬（巢狀呼叫還原返上一層） */
+  { const fusE=fusionElemOf(srcKey); if(fusE){ applyFusionStatus(e, fusE, dmg); if(typeof G!=="undefined"&&G) G._reactSrc=_prs; return; } }
   const monElem = ENEMIES[e.type].element;
   const durMul = (elem===monElem) ? 0.5 : 1; /* 同行： status resisted, duration halved */
   const potency = (srcKey && WEAPONS[srcKey] && SAVE.sockets && SAVE.sockets[srcKey] && GENERATES[WEAPONS[srcKey].element]===SAVE.sockets[srcKey]) ? 1 : 0; /* 母生子鑲嵌： +1 potency */
 
-  if(!elem || e.dead) return;
+  if(!elem || e.dead){ if(typeof G!=="undefined"&&G) G._reactSrc=_prs; return; }
   const wdef = null;
   /* WAVE 2 — boss poise: control never silently fails on bosses; it fills the break gauge */
   const pf2 = srcKey? phaseFormOf(srcKey) : null;
@@ -6675,6 +6779,7 @@ function applyElementHit(e, elem, dmg, hvx, hvy, srcKey){
     }
     if(Math.random()<0.18) e.stunT=Math.max(e.stunT||0,0.45*durMul);
   }
+  if(typeof G!=="undefined"&&G) G._reactSrc=_prs; /* WAVE-7-MEIKI：歸屬還原 */
 }
 function damageEnemy(e, raw, crit, srcKey, hvx, hvy, hz){
   /* WAVE-ZONE-DEMO7 EXP-005 R2：傷害挑釁沉睡守衛（未入預警）= 即時甦醒，嗰一擊照著陸（R3 ×2 見下面）；DoT 唔挑釁，照舊俾閘擋。
@@ -6753,8 +6858,10 @@ function damageEnemy(e, raw, crit, srcKey, hvx, hvy, hz){
   if(crit) dmg *= 2;
   if(G.heroDef && (e.elite||e.boss)) dmg *= (G.heroDef.eliteDmgMul||1); // 玉靈 drawback vs elites/bosses
   const srcDef = srcKey? WEAPONS[srcKey] : null;
-  if(crit && srcDef && srcDef.effect==="jadeCrit") dropJade(e.x, e.y, 1);
-  if(srcDef && srcDef.effect==="shockArmor") e.armorCut = 5;
+  const f2src = (typeof meikiForm2ActiveFor==="function" && meikiForm2ActiveFor(srcKey)) ? MEIKI[srcKey].ult2 : null; /* WAVE-7-MEIKI：絕技跟形走 — 玉解形期間招牌動詞換 ult2（同 base 同一批消費點） */
+  const srcVerb = f2src ? f2src.verb : (srcDef ? srcDef.effect : null);
+  if(crit && srcVerb==="jadeCrit"){ const jn=f2src?(f2src.jadeN||1):1; for(let ji=0;ji<jn;ji++) dropJade(e.x, e.y, 1); }
+  if(srcVerb==="shockArmor") e.armorCut = f2src ? (f2src.cutT||5) : 5;
   /* monster dodge: chance defence, printed % — soul and already-applied DoT cannot be dodged */
   if(e.monDodge && dtype!=="soul" && dtype!=="dot" && Math.random()<e.monDodge){ dmgNum(e.x, e.y-e.r-16, "閃避！", "#cfe8dd", false); e.flash=0.06; return; }
   /* elite shield soaks first — EXCEPT soul and DoT, which bypass shields entirely (printed counter) */
@@ -7101,6 +7208,7 @@ function killEnemy(e){
     dmgNum(e.x, e.y-e.r-58, "獵評【"+gdK.name+"】", gdK.col, true);
     dmgNum(e.x, e.y-e.r-40, "用時 "+Math.round(kg.t)+"s／PAR "+kg.par+"s"+(kg.clean?"・無傷":""), "#e8e4da", false);
     revealDim("grade","新維度：獵評 — 精英／首領打得快＋無傷，掉落更完整更高階（PAR 印喺 Boss 卡）");
+    if(kg.g==="jia" && e.lairId && typeof meikiTrialGrade==="function") meikiTrialGrade(e.lairId); /* WAVE-7-MEIKI：獵評甲級試煉入賬（攜試煉武器喺嗰巢先計） */
   }
   if(!SAVE.speciesKills) SAVE.speciesKills={}; SAVE.speciesKills[e.type]=(SAVE.speciesKills[e.type]||0)+1;
   try{ fusionKillHook(e); }catch(err){} /* WAVE-6-FUSION：入譜登記＋同體 instance 供應（獸潮最快）＋銘紋掉落 — 環咬合入獵場 */
@@ -7112,7 +7220,7 @@ function killEnemy(e){
   biomeMastery(biomeAt(e.x,e.y)).kills++;
   if(FLYING_BEASTS.includes(e.type) && Math.random()<0.3){ SAVE.windParts=(SAVE.windParts||0)+1; persistSave(); dmgNum(e.x,e.y-e.r-20,"風紋料・羽 +1（營地：羽×3＋行珠碎 合成風紋）","#9adbe8",false); }
   /* SUSTAIN: on-kill heal (kill-chain sustain) */
-  { const seK=sustainEff(); if (seK.onKill>0 && G.player.hp>0){ G.player.hp=Math.min(G.player.maxHp, G.player.hp+seK.onKill); } }
+  { const seK=sustainEff(); if (seK.onKill>0 && G.player.hp>0){ G.player.hp=Math.min(G.player.maxHp, G.player.hp+seK.onKill*((typeof meikiForm2Factor==="function")?meikiForm2Factor():1)); } } /* WAVE-7-MEIKI：玉解形期間擊殺回血同食 defMul */
   /* PET CULTIVATION: xp from fighting beside you; level → stat point */
   if (G.pet && G.pet.cult){ const c=G.pet.cult; c.xp += e.boss?20:(e.elite?6:2); const need=10+c.lv*8; if (c.xp>=need && c.lv<20){ c.xp-=need; c.lv++; c.points++; dmgNum(G.pet.x, G.pet.y-30, "靈寵 Lv."+c.lv+"！加點 +1（準備面分配）", "#7df0bb", true); } if (G.kills%20===0){ if(!SAVE.petBond) SAVE.petBond={}; SAVE.petBond[G.pet.id]=(SAVE.petBond[G.pet.id]||0)+1; } persistSave(); }
   /* SUPER 木・生生： wood kills root a zone */
@@ -7212,10 +7320,11 @@ function killEnemy(e){
       }
     }
   }
-  if(!e.lairId && G.weapons.some(w=>WEAPONS[w.key]&&WEAPONS[w.key].effect==="novaOnKill") && Math.random()<0.12){
-    G.rings.push({x:e.x,y:e.y,r:8,life:0.3,max:0.3});
-    for(const o of G.enemies.slice()){ if(o!==e&&!o.dead&&Math.hypot(o.x-e.x,o.y-e.y)<82) damageEnemy(o, 18, false, "nova"); }
-  }
+  if(!e.lairId){ let nc=0; for(const w of G.weapons){ if(typeof meikiForm2ActiveFor==="function" && meikiForm2ActiveFor(w.key)){ if(MEIKI[w.key].ult2.verb==="novaOnKill") nc=Math.max(nc, MEIKI[w.key].ult2.chance||0); } else if(WEAPONS[w.key]&&WEAPONS[w.key].effect==="novaOnKill") nc=Math.max(nc, 0.12); } /* WAVE-7-MEIKI：玉解形嗰件 nova 機會跟 ult2 行（base 12% 原封） */
+    if(nc>0 && Math.random()<nc){
+      G.rings.push({x:e.x,y:e.y,r:8,life:0.3,max:0.3});
+      for(const o of G.enemies.slice()){ if(o!==e&&!o.dead&&Math.hypot(o.x-e.x,o.y-e.y)<82) damageEnemy(o, 18, false, "nova"); }
+    } }
   if(e.boss && !e.lairId){
     G.bossKills=(G.bossKills||0)+1;
     /* kill ceremony: 250ms hit-stop + tappable pictured loot card；0.6s 慢鏡只留高峰 — ceremonySlow(!!G.bossWave)：排程 boss 波先有資格，兼受 EVENT_SLOW.ceremonyGap 間隔（唔合資格／間隔內其餘儀式內容照舊） */
@@ -7235,6 +7344,7 @@ function fireWeapon(w){
   { const main=strongestWeapon(); if(main && main.key!==w.key && GENERATES[effElement(main.key)]===effElement(w.key)) dmg *= 1.10; } /* 相生連攜： main generates off-hand → off +10% */
   /* WAVE 2 — phase form dmg, stance shape, Super 金・歸一 merge, dual tax */
   dmg *= phaseDmgMul(w.key);
+  if(typeof meikiForm2ActiveFor==="function" && meikiForm2ActiveFor(w.key)) dmg *= (MEIKI[w.key].ult2.dmgMul||1); /* WAVE-7-MEIKI：玉解形嗰件武器傷害 ×ult2.dmgMul（卡面印 = 此數；近戰／連鎖／脈衝／投射同一出處） */
   const st2 = stanceOf(w), wel = effElement(w.key);
   if(superOwned("metal") && wel==="metal"){ if(def.cls==="melee"){ dmg*=1.8; } else { dmg*=2.2; w._superMerge=true; } } else w._superMerge=false;
   if(dualElement(w.key, w)) dmg *= isFusionWeaponKey(w.key)?0.85:0.90;
@@ -7287,11 +7397,12 @@ function fireWeapon(w){
   if(st2===1) mdmg*=1.3; else if(stanceUnlocked(w.key)) mdmg*=0.85;
   const sizeMul=wm.size==="aoe"?1.5:(wm.size==="conc"?0.6:1);
   const opSpd=(hasOp("ningshi")?0.9:1)*(hasOp("zhuifeng")?1.25:1)*(hasOp("chenchui")?0.88:1)*(hasOp("guanri")?0.92:1)*(G.stormWind?1.2:1); /* 算子・凝形 −10%／追風 +25%／沉錘 −12%／貫日 −8%（代價疊得）／風暴契・借風 旋風紋 +20% */
+  const _f2u=(typeof meikiForm2ActiveFor==="function" && meikiForm2ActiveFor(w.key)) ? MEIKI[w.key].ult2 : null; /* WAVE-7-MEIKI：投射動詞（orbit／burnpatch）跟形走 — base 行為原封（BEHAVIOUR_OF） */
   for(let si=0; si<nShot; si++){
     const aa=a+(si-(nShot-1)/2)*(st2===1?0.05:0.13);
     G.projs.push(acquireProj({ x:p.x, y:p.y-8, vx:Math.cos(aa)*def.spd*opSpd*(wm.wind==="spd"?1.3:(wm.wind==="turn"?1.15:1)), vy:Math.sin(aa)*def.spd*opSpd*(wm.wind==="spd"?1.3:(wm.wind==="turn"?1.15:1)),
       dmg:mdmg, crit, key:w.key, pierce:def.pierce+(wm.pierce||0)+(wm.wind==="turn"?1:0)+(st2===1?1:0)+(w._superMerge?2:0)+(hasOp("ningshi")?1:0)+(hasOp("guanri")?1:0), aoe:(def.aoe||0)*sizeMul*(hasOp("kuosan")?1.2:1), slow:def.slow||0, knock:def.knock||0,
-      chain:wm.chain||0, chainMul:0.85, homing:!!(wm.homing||def.targeting==="homing"||hasOp("zhuifeng")), elem:effElement(w.key), elem2:dualElement(w.key,w), bounce:(superOwned("water")&&wel==="water")?2:0, burn:BEHAVIOUR_OF[w.key]==="burnpatch", orbit:BEHAVIOUR_OF[w.key]==="orbit", orbitT:BEHAVIOUR_OF[w.key]==="orbit"?1.6:0, orbitA:Math.random()*Math.PI*2,
+      chain:wm.chain||0, chainMul:0.85, homing:!!(wm.homing||def.targeting==="homing"||hasOp("zhuifeng")), elem:effElement(w.key), elem2:dualElement(w.key,w), bounce:(superOwned("water")&&wel==="water")?2:0, burn:(_f2u?_f2u.verb==="burnpatch":BEHAVIOUR_OF[w.key]==="burnpatch"), orbit:(_f2u?_f2u.verb==="orbit":BEHAVIOUR_OF[w.key]==="orbit"), orbitT:(_f2u?(_f2u.verb==="orbit"?(_f2u.orbitT||1.6):0):(BEHAVIOUR_OF[w.key]==="orbit"?1.6:0)), orbitA:Math.random()*Math.PI*2,
       col:def.color, life:1.4*(hasOp("huifeng")?1.3:1), hitSet:[] }));
   }
   if(hasOp("lianzhu")){ G.shotN=(G.shotN||0)+1; if(G.shotN%4===0){ G.projs.push(acquireProj({ x:p.x, y:p.y-8, vx:Math.cos(a)*def.spd*opSpd, vy:Math.sin(a)*def.spd*opSpd, dmg:mdmg, crit, key:w.key, pierce:def.pierce+(wm.pierce||0)+(hasOp("ningshi")?1:0), aoe:(def.aoe||0)*sizeMul, slow:def.slow||0, knock:def.knock||0, chain:wm.chain||0, chainMul:0.85, homing:!!(wm.homing||def.targeting==="homing"||hasOp("zhuifeng")), elem:effElement(w.key), elem2:dualElement(w.key,w), col:def.color, life:1.4, hitSet:[] })); } } /* 算子・連珠：每第 4 發多一發 */
@@ -8126,14 +8237,20 @@ for(const o of MID_OPS){ if(OP_ONE_LINES[o.id]) o.oneLine=OP_ONE_LINES[o.id]; } 
 function hasOp(id){ return !!(typeof G!=="undefined"&&G&&G.ops&&G.ops.includes(id)); }
 /* ---------- 玉降 ZONE ---------- */
 function doZone(){ if(!G||G.mode!=="play"||(G.zoneT||0)>0||(G.zone||0)<100) return; const p=G.player; G.zone=0; G.zoneT=8; G.rings.push({x:p.x,y:p.y,r:16,life:0.6,max:0.6}); dmgNum(p.x,p.y-58,"玉降 ZONE！8 秒 — 傷害・攻速 +25%・移速 +8%","#7df0bb",true); sfx.level(); firstBanner("zone","首次玉降"); fwCutin("玉降 ZONE","八秒・全開","#7df0bb"); if(typeof skillNoteUse==="function") skillNoteUse("zone"); /* NH-SKILL-PROGRESS：gauge 滿先啟動得 = ZONE 正確用過 */ }
-window.addEventListener("keydown", e=>{ if(e.key && e.key.toLowerCase()==="f" && skillUnlocked("zone")) doZone(); });
-{ const zb0=document.getElementById("zoneBtn"); if(zb0) zb0.addEventListener("click", ()=>{ if(skillUnlocked("zone")) doZone(); }); }
+/* WAVE-7-MEIKI：ZONE 入口撳／長撳分工（同一掣同一鍵，唔加掣）— 短撳 = 玉降 ZONE（照舊）；長撳 450ms = 玉解形 */
+let _zonePress=null;
+function zonePressStart(){ if(_zonePress) return; const st={ t:performance.now(), consumed:false, timer:0 }; _zonePress=st; st.timer=setTimeout(()=>{ if(_zonePress===st && typeof meikiEnterForm2==="function" && skillUnlocked("zone") && meikiEnterForm2()) st.consumed=true; }, 450); }
+function zonePressEnd(){ const st=_zonePress; if(!st) return; _zonePress=null; if(st.timer) clearTimeout(st.timer); if(st.consumed) return "consumed"; if(performance.now()-st.t>=450){ if(typeof meikiEnterForm2==="function" && skillUnlocked("zone")) meikiEnterForm2(); return "held"; } return "tap"; }
+window.addEventListener("keydown", e=>{ if(e.key && e.key.toLowerCase()==="f" && !e.repeat) zonePressStart(); });
+window.addEventListener("keyup", e=>{ if(e.key && e.key.toLowerCase()==="f"){ if(zonePressEnd()==="tap" && skillUnlocked("zone")) doZone(); } });
+{ const zb0=document.getElementById("zoneBtn"); if(zb0){ zb0.addEventListener("pointerdown", ()=>zonePressStart()); zb0.addEventListener("pointerleave", ()=>{ if(_zonePress){ if(_zonePress.timer) clearTimeout(_zonePress.timer); _zonePress=null; } }); zb0.addEventListener("click", ()=>{ if(zonePressEnd()==="tap" && skillUnlocked("zone")) doZone(); }); } }
 { const slb=document.getElementById("slowBtn"); if(slb) slb.addEventListener("click", ()=>{ if(!skillUnlocked("slow")){ if(typeof sfx!=="undefined" && sfx && typeof sfx.deny==="function") sfx.deny(); return; } if(toggleSlow()){ sfx.buy(); } else if(typeof sfx!=="undefined" && sfx && typeof sfx.deny==="function") sfx.deny(); }); const spb=document.getElementById("speedBtn"); if(spb) spb.addEventListener("click", ()=>{ if(!skillUnlocked("speed")){ if(typeof sfx!=="undefined" && sfx && typeof sfx.deny==="function") sfx.deny(); return; } cycleSpeed(); sfx.buy(); }); } /* WAVE-TIME-CTRL：凝時掣（成功先響）＋免費加速掣・NH-SKILL-PROGRESS：未解鎖嗰陣掣面已隱藏，listener 再守一重閘 */
 /* ---------- WAVE 5 per-frame systems ---------- */
 function w5Update(dt){
   const p=G.player; if(!p) return;
   if((G.aegisMagnetT||0)>0) G.aegisMagnetT-=dt; /* 潮師・墟吸：持盾磁吸窗跟盾一齊倒數 */
   if((G.zoneT||0)>0){ G.zoneT-=dt; if(Math.random()<dt*22) partPush({x:p.x+(Math.random()*38-19),y:p.y+(Math.random()*26-13),vx:0,vy:-26,life:0.35,max:0.35,col:"#7df0bb",size:2.5,grav:0}); }
+  if(typeof tickMeikiForm2==="function") tickMeikiForm2(dt); /* WAVE-7-MEIKI：玉解形倒數（dur 秒到即還形） */
   if((G.ghostT||0)>0) G.ghostT-=dt;
   if(G.grounds&&G.grounds.length){ for(const gr of G.grounds){ gr.t-=dt; if(Math.random()<dt*2) burst(gr.x+(Math.random()-0.5)*gr.r, gr.y+(Math.random()-0.5)*gr.r, gr.chill?"#9adbe8":"#ff9a5c", 1, 40, 0.4, 2); for(const e of G.enemies){ if(!e.dead&&Math.hypot(e.x-gr.x,e.y-gr.y)<gr.r+e.r&&(gr.dps||0)>0) damageEnemy(e, gr.dps*dt, false, "reaction"); } if(gr.chill){ gr.tickT=(gr.tickT||0)-dt; if(gr.tickT<=0){ gr.tickT=1; for(const e of G.enemies){ if(!e.dead&&Math.hypot(e.x-gr.x,e.y-gr.y)<gr.r+e.r) applyElementHit(e, "water", 1, 0, 0, "burst"); } } } } G.grounds=G.grounds.filter(g2=>g2.t>0); } /* 燎原火地＋雪師寒泉（每秒疊寒 1 層） */
   if(G.scars&&G.scars.length){ for(const s of G.scars){ s.t-=dt;
@@ -8146,7 +8263,7 @@ function w5Update(dt){
       for(const e of G.enemies.slice()){ const d=Math.hypot(e.x-p.x,e.y-p.y); if(d<nc.R+e.r){ damageEnemy(e, nc.dmg*nc.mul, Math.random()<p.crit, "burst"); if(!e.dead){ const a=Math.atan2(e.y-p.y,e.x-p.x); e.x+=Math.cos(a)*22; e.y+=Math.sin(a)*22; } } }
       G.novaChain = nc.stage>1 ? {t:0.4, mul:0.3, R:nc.R, dmg:nc.dmg, stage:nc.stage-1} : null; sfx.crit(); } }
   if(p.shieldT>0){ const am=skillMutOf("aegis");
-    if(am.m3==="ward"||am.m5==="counter") p.hp=Math.min(p.maxHp, p.hp+((am.m3==="ward"?(am.m5==="deep"?3.5:2):1.2))*dt);
+    if(am.m3==="ward"||am.m5==="counter") p.hp=Math.min(p.maxHp, p.hp+((am.m3==="ward"?(am.m5==="deep"?3.5:2):1.2))*((typeof meikiForm2Factor==="function")?meikiForm2Factor():1)*dt); /* WAVE-7-MEIKI：持盾回復食 defMul */
     if(am.m3==="reflect"||am.m5==="counter"||(am.m3==="prof"&&profBranchOf()&&profBranchOf().id==="panshan")){ G._reflT=(G._reflT||0)-dt; if(G._reflT<=0){ G._reflT=0.5; const rd=(am.m3==="reflect"?(am.m5==="deep"?26:14):(am.m3==="prof"?12:8))*(G.reflectMult||1); for(const e of G.enemies.slice()){ if(!e.dead&&Math.hypot(e.x-p.x,e.y-p.y)<(synCheck("reflect_jingran")?85:60)+e.r) damageEnemy(e, rd, false, "aegis"); } } } } /* WAVE 8 配合：反盾 × 荊燃 半徑 85 */
   if(G.rift){ const r=G.rift; r.t-=dt; r.tick-=dt; if(r.tick<=0){ r.tick=0.5; G.rings.push({x:r.x,y:r.y,r:r.r*0.45,life:0.5,max:0.5}); }
     if(Math.hypot(p.x-r.x,p.y-r.y)<r.r){ r.charge+=dt; r.spawnT-=dt; if(r.spawnT<=0){ r.spawnT=2.2; spawnEnemy(pickType(), Math.max(40,Math.min(WORLD.w-40,r.x+(Math.random()*170-85))), Math.max(40,Math.min(WORLD.h-40,r.y+(Math.random()*170-85)))); }
@@ -8856,7 +8973,7 @@ function tickBreath(dt){
     G.breathCycle=(G.breathCycle||0)+dt;
     while(G.breathCycle>=BREATH.cycle){
       G.breathCycle-=BREATH.cycle; G.breathCycles=(G.breathCycles||0)+1;
-      const heal=Math.max(1, Math.round(p.maxHp*BREATH.hpPct));
+      const heal=Math.max(1, Math.round(p.maxHp*BREATH.hpPct*((typeof meikiForm2Factor==="function")?meikiForm2Factor():1))); /* WAVE-7-MEIKI：息環回復食 defMul */
       p.hp=Math.min(p.maxHp, p.hp+heal);
       G.zone=Math.min(100,(G.zone||0)+BREATH.zonePer);
       if(typeof dmgNum==="function") dmgNum(p.x, p.y-44, "息環 +"+heal+"／玉降 +"+BREATH.zonePer, "#7df0bb", false);
@@ -9605,8 +9722,8 @@ function doHeal(){
   if(!G || G.mode!=="play" || (G.healPacks||0)<=0) return;
   const p=G.player; if(p.hp>=p.maxHp) return;
   fwOnHealUsed(); /* FULLNESS：絕療誓 — 用血包即破誓（罰則喺 fwBreakVow） */
-  G.healPacks--; p.hp=Math.min(p.maxHp, p.hp+p.maxHp*0.35);
-  dmgNum(p.x,p.y-30,"血包 +"+Math.round(p.maxHp*0.35),"#7df0bb",true); sfx.level(); updateHUD();
+  G.healPacks--; const healAmt=p.maxHp*0.35*((typeof meikiForm2Factor==="function")?meikiForm2Factor():1); p.hp=Math.min(p.maxHp, p.hp+healAmt); /* WAVE-7-MEIKI：血包回復食 defMul（印出嚟嗰個數 = 實際入嗰個數） */
+  dmgNum(p.x,p.y-30,"血包 +"+Math.round(healAmt),"#7df0bb",true); sfx.level(); updateHUD();
 }
 function doTeleport(){
   if(!G || G.mode!=="play") return;
@@ -9709,7 +9826,7 @@ function skillUI(){
   const fb=$("fireBtn"); if(fb){ const pit=G.nearPit; fb.style.display=(pit&&G.mode==="play")?"flex":"none"; if(pit) $("fireBtnName").textContent=pit.charged?("燃起營火 "+pit.cost+"玉"):"火坑未充能"; }
   /* WAVE 5 玉降 meter */
   const zf=$("zoneFill"); if(zf) zf.style.width=Math.max(0,Math.min(100,G.zone||0))+"%";
-  const zp=$("zonePct"); if(zp) zp.textContent=((G.zoneT||0)>0)?("FLOW "+Math.ceil(G.zoneT)+"s"):(Math.floor(G.zone||0)+"%");
+  const zp=$("zonePct"); if(zp) zp.textContent=(G.form2&&G.form2.t>0)?("玉解 "+Math.ceil(G.form2.t)+"s"):(((G.zoneT||0)>0)?("FLOW "+Math.ceil(G.zoneT)+"s"):(Math.floor(G.zone||0)+"%")); /* WAVE-7-MEIKI：玉解形期間玉降格顯示形剩餘秒（既有格，唔加新掣） */
   const zb2=$("zoneBtn"); if(zb2){ zb2.classList.toggle("locked", !((G.zone||0)>=100||(G.zoneT||0)>0)); zb2.style.borderColor=((G.zone||0)>=100)?"#f2c94c":""; }
   refreshTimeBtns(); /* WAVE-TIME-CTRL：凝時價／餘玉／加速倍率跟 HUD 一齊刷新 */
   updateFeetHp(); /* 腳下血條：每幀跟位＋格數（回復／DoT 呢啲冇行 updateHUD 嘅變化都即刻見到） */
@@ -9881,13 +9998,13 @@ function update(dt){
   }
 
   /* ===== WAVE 2 update systems: sustain / helper / roots / fire-spread / tonic / recall ===== */
-  { const se2=sustainEff();
-    if(se2.regen>0 && p.hp>0) p.hp=Math.min(p.maxHp, p.hp+se2.regen*dt);
+  { const se2=sustainEff(); const hf2=(typeof meikiForm2Factor==="function")?meikiForm2Factor():1; /* WAVE-7-MEIKI：持續回復／營火回復／吸血同食 defMul */
+    if(se2.regen>0 && p.hp>0) p.hp=Math.min(p.maxHp, p.hp+se2.regen*hf2*dt);
     /* out-of-combat regen: near a lit campfire with no enemy close */
     const nearFire=(G.pits||[]).some(pit=>pit.lit&&Math.hypot(p.x-pit.x,p.y-pit.y)<170);
     const calm=!G.enemies.some(o=>!o.dead&&Math.hypot(o.x-p.x,o.y-p.y)<210);
-    if(nearFire&&calm&&p.hp>0) p.hp=Math.min(p.maxHp, p.hp+(4+se2.ooc)*dt);
-    if(G.lsAcc>0){ const cap=p.maxHp*0.03*dt; const healAmt=Math.min(G.lsAcc, cap); p.hp=Math.min(p.maxHp,p.hp+healAmt); G.lsAcc=Math.max(0,G.lsAcc-healAmt); }
+    if(nearFire&&calm&&p.hp>0) p.hp=Math.min(p.maxHp, p.hp+(4+se2.ooc)*hf2*dt);
+    if(G.lsAcc>0){ const cap=p.maxHp*0.03*dt; const healAmt=Math.min(G.lsAcc, cap)*hf2; p.hp=Math.min(p.maxHp,p.hp+healAmt); G.lsAcc=Math.max(0,G.lsAcc-healAmt); }
     if(G.bossRef&&!G.bossRef.dead) G.bossTime+=dt; else G.bossTime=0;
     /* WAVE 4: stacking armour decays out of combat (4s grace, then −6 stacks/s); shield regens after 5s untouched (6/s) */
     G.combatT=(G.combatT||0)+dt;
@@ -10271,7 +10388,7 @@ function update(dt){
       p.hp-=dmg; p.hurtCd=0.25; p.mercyT=MERCY_MS/1000; G.whiteFlash=0.22; G.trauma=Math.min(1,G.trauma+0.3); momentumPush(-HORDE.hurtMom); /* WAVE-3-HORDE 獸勢：俾獸打中 −6（印明） */
       /* SUSTAIN: heal-on-hit-taken (tank path) + pet 磐守 shield block */
       if(G.petShield){ G.petShield=false; p.hp=Math.min(p.maxHp, p.hp+dmg); dmgNum(p.x,p.y-44,"磐守擋下！","#d8a86a",true); }
-      else { const seH=sustainEff(); if(seH.onHit>0 && p.hp>0) p.hp=Math.min(p.maxHp, p.hp+seH.onHit); }
+      else { const seH=sustainEff(); if(seH.onHit>0 && p.hp>0) p.hp=Math.min(p.maxHp, p.hp+seH.onHit*((typeof meikiForm2Factor==="function")?meikiForm2Factor():1)); } /* WAVE-7-MEIKI：受擊回血食 defMul */
       /* 荊棘符：受擊反震 */
       if(hasRuneCond("thornsNova") && Math.random()<(runewordActive("jingran")?0.40:0.25)){ G.rings.push({x:p.x,y:p.y,r:10,life:0.35,max:0.35}); for(const o of G.enemies.slice()){ if(!o.dead&&Math.hypot(o.x-p.x,o.y-p.y)<92) damageEnemy(o, (runewordActive("jingran")?24:15), false, "rune"); } dmgNum(p.x,p.y-40,"荊棘反震！","#e8b4d8",false); } /* 符文語・荊燃：機會 40%・傷 24 */
       /* R5: player damage taken = red edge + HP pill + hurt sound, never a floating number */
