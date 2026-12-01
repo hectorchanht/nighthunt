@@ -957,6 +957,7 @@
               <div id="wave5Panel" style="text-align:left;font-size:.84rem;line-height:1.7;background:#1c1408;border:2px solid #a86a2a;padding:.6rem .7rem;margin-top:.6rem"></div>
               <div style="text-align:left;font-size:.84rem;line-height:1.7;background:#1a140d;border:2px solid var(--bronze-lo);padding:.6rem .7rem;margin-top:.6rem"><span class="px" style="font-size:.52rem;color:var(--jade-hi)">RADAR COMPARE 雷達疊圖</span><div class="radar-flex" style="justify-content:flex-start;margin-top:.4rem"><canvas id="codexRadar" width="168" height="168" style="width:168px;height:168px" aria-hidden="true"></canvas><div class="radar-legend"><div><span data-i18n="radar_a">甲（玉）</span> <select id="radarSelA" aria-label="雷達甲" style="max-width:9.5rem"></select></div><div style="margin-top:.3rem"><span data-i18n="radar_b">乙（紅）</span> <select id="radarSelB" aria-label="雷達乙" style="max-width:9.5rem"></select></div><div id="codexRadarCap" style="color:var(--ink-dim);margin-top:.3rem"></div></div></div></div>
               <div id="japanPanel" style="text-align:left;font-size:.8rem;line-height:1.65;margin-top:.7rem;background:#101a14;border:2px solid #4a7a5c;padding:.6rem .7rem"></div>
+              <div id="northPanel" style="text-align:left;font-size:.8rem;line-height:1.65;margin-top:.7rem;background:#10141f;border:2px solid #4a5a7a;padding:.6rem .7rem"></div>
               <div id="hordePanel" style="text-align:left;font-size:.8rem;line-height:1.65;margin-top:.7rem;background:#131a12;border:2px solid #3e6b34;padding:.6rem .7rem"></div>
               <div id="fusionPanel" style="text-align:left;font-size:.84rem;line-height:1.65;background:#16121e;border:2px solid #6a5a9a;padding:.6rem .7rem;margin-top:.7rem"></div>
               <div id="tuningPanel" style="text-align:left;font-size:.8rem;line-height:1.65;margin-top:.7rem;background:#141b16;border:2px solid var(--jade-lo);padding:.6rem .7rem">
@@ -1838,15 +1839,15 @@ const TITLES = [
 ];
 function titleDef(){ return TITLES.find(t=>t.id===(SAVE.title||""))||TITLES[0]; }
 function titleName(){ const t=titleDef(); return t.id?("【"+t.name+"】"):""; }
-const HELPER_COSMETICS = { hp_burst:"荊冠", hp_spread:"月白披風", hp_homing:"月白披風", hp_thorns:"荊冠" };
+const HELPER_COSMETICS = { hp_burst:"荊冠", hp_spread:"月白披風", hp_homing:"月白披風", hp_thorns:"荊冠", hp_valkyrie:"翼盔" };
 /* 夜契 supply pool — authored by the codex （通曉） and by Calamity tiers; same printed wound/payout law */
 let _ccCache=null;
 function codexContracts(){ if(_ccCache) return _ccCache; _ccCache=[];
   for(const sp of ["luwu","kaiming","xingtian","taowu","hundun","guiche","fenghuang","qilin"]){ if(ENEMIES[sp]) _ccCache.push({ id:"cc_"+sp, species:sp, name:"獵書契・"+ENEMIES[sp].name, glyph:"契", wound:"最大生命 −15%", payout:"技能書掉率 ×2（通曉 "+ENEMIES[sp].name+" 先簽得）", hpMul:0.85, bookMul:2 }); }
   for(let ct=1; ct<=5; ct++){ _ccCache.push({ id:"cal"+ct, name:"邊境契・禍亂"+ct, glyph:"境", wound:"最大生命 −20%", payout:"全部傷害 +12%（通關禍亂 "+ct+" 先簽得）", hpMul:0.80, dmgMul:1.12, calReq:ct }); }
   return _ccCache; }
-function allContracts(){ return CONTRACTS.concat(codexContracts()).concat(godContracts()); }
-function contractUnlocked(c){ if(c.god) return keeperGateOpen(); if(c.species) return isTongxiao(c.species); if(c.calReq) return Math.max(SAVE.heroCalamity.yuling||0,SAVE.heroCalamity.hunter||0,SAVE.heroCalamity.guardian||0,SAVE.heroCalamity.fushi||0,SAVE.heroCalamity.yushou||0,SAVE.heroCalamity.yexunren||0)>=c.calReq; return true; }
+function allContracts(){ return CONTRACTS.concat(codexContracts()).concat(godContractsAll()); }
+function contractUnlocked(c){ if(c.god==="susanoo") return keeperGateOpen(); if(c.god==="odin") return godAffinity("odin")>=2; if(c.god==="loki") return true; if(c.god) return godAffinity(c.god)>=GOD_AFFINITY_UNLOCK; if(c.species) return isTongxiao(c.species); if(c.calReq) return Math.max(SAVE.heroCalamity.yuling||0,SAVE.heroCalamity.hunter||0,SAVE.heroCalamity.guardian||0,SAVE.heroCalamity.fushi||0,SAVE.heroCalamity.yushou||0,SAVE.heroCalamity.yexunren||0)>=c.calReq; return true; }
 /* —— Wave A 神契：須佐之男・風暴契線 3 張（契主＝神本人；代價／補償簽之前全印 — 神可以陰，系統唔可以陰） —— */
 const GOD_CONTRACTS = [
   { id:"storm1", god:"susanoo", name:"風暴契・借風", glyph:"嵐", wound:"最大生命 −15%", payout:"旋風紋 delivery：全武器彈速 +20%", hpMul:0.85, windGlyph:true },
@@ -1854,6 +1855,22 @@ const GOD_CONTRACTS = [
   { id:"storm3", god:"susanoo", name:"風暴契・嵐眼", glyph:"眼", wound:"最大生命 −10%", payout:"對八岐大蛇：見切 2 次即破型（通常 3 次）", hpMul:0.90, formBreak:2 },
 ];
 function godContracts(){ return GOD_CONTRACTS; }
+/* —— Wave B 神契：奧丁・知識契線（關係 ≥2 解鎖）＋洛基・雙面詭契（同一位神兩面・互斥二揀一）＋希臘三神專屬契（關係 ≥4 解鎖）——
+   代價／補償簽之前全印；欄位只用引擎真消費嗰啲（hpMul／dashMul／dmgMul／bookMul／blockAdd／harvestAdd — newGame 應用路＋dropLoot 書率路逐欄消費） */
+const ODIN_CONTRACTS = [
+  { id:"odin1", god:"odin", name:"知識契・密米爾泉", glyph:"泉", wound:"最大生命 −10%", payout:"技能書掉率 ×2（知識價：以血換知 — 奧丁以一目換泉水嗰筆賬）", hpMul:0.90, bookMul:2 },
+  { id:"odin2", god:"odin", name:"知識契・雙鴉眼", glyph:"鴉", wound:"最大生命 −15%", payout:"全部傷害 +12%（雙鴉胡金／穆寧：思想與記憶替你睇住全場）", hpMul:0.85, dmgMul:1.12 },
+];
+const LOKI_CONTRACTS = [
+  { id:"loki_shadow", god:"loki", face:"shadow", name:"詭契・影面", glyph:"影", wound:"最大生命 −15%", payout:"疾風冷卻 −25%（影面：溜得快，命薄啲）", hpMul:0.85, dashMul:0.75 },
+  { id:"loki_flame", god:"loki", face:"flame", name:"詭契・焰面", glyph:"焰", wound:"疾風冷卻 +25%", payout:"全部傷害 +18%（焰面：打得痛，腳步慢）", hpMul:1.00, dashMul:1.25, dmgMul:1.18 },
+];
+const GREEK_CONTRACTS = [
+  { id:"athena_pact", god:"athena", name:"智慧契・明鏡止水", glyph:"鏡", wound:"最大生命 −10%", payout:"格擋 +10%（專屬契・雅典娜關係 ≥4）", hpMul:0.90, blockAdd:0.10 },
+  { id:"zeus_pact", god:"zeus", name:"雷霆契・天罰之眼", glyph:"霆", wound:"最大生命 −10%", payout:"全部傷害 +15%（專屬契・宙斯關係 ≥4）", hpMul:0.90, dmgMul:1.15 },
+  { id:"demeter_pact", god:"demeter", name:"豐穰契・大地之環", glyph:"穰", wound:"最大生命 −8%", payout:"採玉 +6（專屬契・德墨忒爾關係 ≥4）", hpMul:0.92, harvestAdd:6 },
+];
+function godContractsAll(){ return GOD_CONTRACTS.concat(ODIN_CONTRACTS).concat(LOKI_CONTRACTS).concat(GREEK_CONTRACTS); }
 function investigationOf(lair){ if(!lair) return null; const b=biomeAt(lair.x, lair.y); if(!SAVE.investigations) SAVE.investigations={}; if(!SAVE.investigations[lair.id]) SAVE.investigations[lair.id]={done:false}; return { biome:b, unlocked:biomeMasteryLv(b)>=2, done:!!SAVE.investigations[lair.id].done, rec:SAVE.investigations[lair.id] }; }
 /* STAGE CHALLENGE IDENTITY — every stage declares its axes; all printed pre-run, nothing hidden.
    Axes: vol 數量型 / qual 質量型 / terr 地形型 / skill 技能型 (0–3). tests = what the stage examines. */
@@ -1872,6 +1889,7 @@ const LAIR_PROFILES = {
   leize:{ vol:2, qual:2, terr:1, skill:3, tests:["走位","連鎖"], note:"雷神擂鼓齊射＋雷撲 — 連鎖同走位場" },
   liubo:{ vol:2, qual:3, terr:2, skill:2, tests:["單體爆發","走位"], note:"夔一足震海：鼓音齊射＋震海一踏（踏圈要走出）— 質量場，企位唔好俾踏圈套死" },
   izumo:{ vol:2, qual:3, terr:2, skill:3, tests:["部位狩獵","間尺","見切"], note:"八岐大蛇：八首八破位（逐首破，入結算）＋間尺三帶（近帶間の一撃 ×1.5）＋見切破型（見切夠 3 次佢改招，telegraph 照樣誠實）— 守門者須佐之男管入場：試煉鏈或獻納 150 玉（營地神盤）" },
+  gleipnir:{ vol:2, qual:3, terr:2, skill:3, tests:["縛鏈破位","階段應對","走位"], note:"芬里爾：三條縛鏈＝三個可破部位（每鏈血＝本體 ×0.16，入巢 ×1.25 同步重算）— 階段 0 全縛：唔撲擊、唔出彈，但近身受擊反咬（縛反噬）；斷一鏈（階段 1）：解鎖掙鏈震地（0.8 秒填圈預警）；斷兩鏈（階段 2）：解鎖噬月獠牙扇射；全斷（階段 3・諸神黃昏）：移速 ×1.3・攻擊 ×1.2 全開。逐鏈破入結算 — 守門者奧丁管入場（ZONE 梯：通關出雲深淵先開）" },
 };
 const TERRAIN_PROFILES = {
   wild:{ vol:2, qual:1, terr:0, skill:1, tests:["範圍清場"], note:"開闊標準場" },
@@ -2029,7 +2047,7 @@ const SHOP_RULES = { slots:4, weaponChance:0.35, priceInflation:0.10, rerollBase
 const ECONOMY_RULES = { harvestBase:6, harvestCompound:0.05 };
 /* 首領巢穴表 — 一行一巢（x/y = 世界座標，boss = 獸 key，loot = 名器表，respawn = 秒） */
 const LAIR_WAKE_R = 120; /* 巢穴警戒圈半徑（印＝計）：玩家企入呢個圈，守巢者即出擊 — 名牌／地圖／教學全部印呢個數 */
-const LAIR_WAVE = { kunlun:1, qionglin:1, duanshou:1, hunmirror:1, tianmen:3, diaoya:3, liubo:3, chiyuan:3, leize:5, jiushou:5, fajiao:5, hundunyuan:5, izumo:5 }; /* 巢穴蘇醒波數（分級開放・印＝計）：未到波數 = 波次封印，打唔入亦打唔醒 */
+const LAIR_WAVE = { kunlun:1, qionglin:1, duanshou:1, hunmirror:1, tianmen:3, diaoya:3, liubo:3, chiyuan:3, leize:5, jiushou:5, fajiao:5, hundunyuan:5, izumo:5, gleipnir:5 }; /* 巢穴蘇醒波數（分級開放・印＝計）：未到波數 = 波次封印，打唔入亦打唔醒 */
 const LAIR_WARN_S = 3; /* 入圈／驚動預警秒數（印＝計）：預警期內打唔入，離圈即取消返瞓 */
 const LAIR_LEASH_R = 320; /* 戰鬥半徑（印＝計）= 320（EXP-001 實測）：以巢心計，玩家本人企喺呢個半徑外，boss 唔受任何傷害（過渡防狙擊）；同 wake 120 分家，唔再由 wake 推導。boss 本人冇 leash — 入戰後追到分勝負（Hector 2026-12-01 仇恨唔准甩） */
 const CAMP_SAFE_R = 140; /* 營火安全半徑（印＝計）：世界中心營火呢個範圍內永不觸發 wake */
@@ -2051,6 +2069,7 @@ const LAIRS = [
   { id:"leize", name:"雷澤", boss:"leishen", x:620, y:560, respawn:280, loot:["uniq_leigu"] },
   { id:"liubo", name:"流波澤", boss:"kui", x:945, y:130, respawn:290, loot:["uniq_kuigu"] },
   { id:"izumo", name:"出雲深淵", boss:"orochi", x:455, y:690, respawn:300, loot:["uniq_kusanagi"], keeper:"susanoo" },
+  { id:"gleipnir", name:"縛狼原", boss:"fenrir", x:300, y:430, respawn:300, loot:["fw_lei"], keeper:"odin" },
 ];
 /* ================= WAVE-ZONE-DEMO7 — Zone 系統／沉睡生態／升格處置 =================
    設計權威：nighthunt-zone-design-2026-12-01（zone.*）+ nighthunt-boss-kit-design §3/§4（wake.*／adds.*）+ EXP-005 §8 R1–R7（dormant.*）。
@@ -2083,6 +2102,7 @@ const LAIR_ADDS = {
   diaoya:["jiuwei","lili","jiuwei","gudiao"],
   leize:["zhulong","qiongqi","longzhi","xiangliu"],
   izumo:["dijiang","mini","dijiang","yinglong"],
+  gleipnir:["draugr","frostgiant","valkyrie","draugr"],
   qionglin:["qiongqi","xuangui","qiongqi","taotie"],
   hunmirror:["jiuwei","feifei","qiongqi","gudiao"],
   chiyuan:["qiongqi","zhuyan","bifang","qiongqi"],
@@ -2107,6 +2127,8 @@ const ZONES = [
     segments:[ {at:0.30, group:[["xiangliu",1]]}, {at:0.58, group:[["longzhi",1],["zhulong",1],["xiangliu",1]]}, {at:0.84, group:[["yinglong",1],["longzhi",1],["zhulong",1],["tengu",1,1]]} ] },
   { id:"izumo", lair:"izumo", tier:5, glyph:"雲", col:"#bfe8c9", threatR:430, keeperBonus:60, decor:"snake",
     segments:[ {at:0.30, group:[["yinglong",1],["dijiang",2]]}, {at:0.58, group:[["dijiang",3],["yinglong",1]]}, {at:0.84, group:[["baize",1,1],["tamamo",1,1],["dijiang",2]]} ] },
+  { id:"gleipnir", lair:"gleipnir", tier:5, glyph:"縛", col:"#b8c8e8", threatR:430, keeperBonus:60, decor:"plain",
+    segments:[ {at:0.30, group:[["draugr",3]]}, {at:0.58, group:[["frostgiant",1],["draugr",2]]}, {at:0.84, group:[["valkyrie",1,1],["cerberus",1,1],["chimera",1,1],["draugr",1]]} ] },
 ];
 function zoneRadius(z){ return Math.max(500, z.threatR+80) + (z.keeperBonus||0); } /* zone 半徑公式（印＝計）：max(500, 威脅射程+80)，召喚／keeper +60 */
 function zoneDef(id){ return ZONES.find(z=>z.id===id)||null; }
@@ -2344,6 +2366,8 @@ const HELPERS = [
   { id:"hp_spread", name:"散射・千雨", main:"fan", mainElem:"wood", school:"散射流", pet:"dijiang", petElem:"wood", ds:"主武 罡風扇（木）＋靈寵 帝江（木）— 覆蓋＋毒，清群幫手。" },
   { id:"hp_homing", name:"追蹤・無聲", main:"ice", mainElem:"water", school:"追蹤流", pet:"gudiao", petElem:"water", ds:"主武 冰錐（水）＋靈寵 蠱雕（水）— 追蹤＋寒，凍結幫手。" },
   { id:"hp_thorns", name:"荊棘・磐石", main:"bell", mainElem:"water", school:"荊棘流", pet:"bifang", petElem:"fire", ds:"主武 攝魂鈴（水）＋靈寵 畢方（火）— 脈衝＋火，水火蒸氣幫手。" },
+  /* Wave B 女武神・助戰幻影位：佢自己就係幻影本體（petSpr — 唔佔靈寵格、唔係寵物）；解鎖＝討伐精英女武神一次（picker 印明） */
+  { id:"hp_valkyrie", name:"女武神・命運槍", main:"spear", mainElem:"metal", school:"命運槍流", pet:null, petSpr:"valkyrie", petElem:"metal", ds:"主武 長槍（金）＋幻影本體 女武神（金）— 命運槍雨，揀選戰死者嘅手。" },
 ];
 const BIOME_ELEMENT = { lava:"fire", swamp:"water", frost:"water", thorn:"wood", fogwood:"wood", vale:"earth", wild:"earth" };
 const DROP_BANDS = { normalGear:0.02, eliteGear:0.40, eliteBook:0.30, waveBossBook:1, lairChase:0.10, pityStart:5, pityStep:0.02, pityCap:25 }; /* 掉率單一來源：dropLoot 直接讀呢度，印面 DROP_RATES_PRINT 跟呢度對齊（A-P1-1 修復：唔再係死常數） */
@@ -2606,7 +2630,7 @@ function rollDefence(dmg, canDodge){ /* printed chance defence: dodge full-avoid
   const effDodge=Math.min(DODGE_CAP, (p.dodge||0) + 0.03*((typeof gearTier==="function")?gearTier("yufeng"):0)) * mf2; /* 裝備技能・御風：+3%／級 */
   if(canDodge !== false && typeof desperateTier==="function" && desperateTier()===2 && Math.random() < DESPERATE.grace){ dmgNum(p.x, p.y-52, "自在閃避！", "#ffe9a0", true); buzz("parry"); return { dmg:0, dodged:true }; } /* FULLNESS 絕境逆轉・自在閃避：絕境（HP ≤18%）額外 35% 自動閃避 — 同仁慈無敵（受擊後 800ms）分開印、分開計 */
   if(canDodge !== false && effDodge>0 && Math.random() < effDodge){ dmgNum(p.x, p.y-46, "閃避！", "#cfe8dd", true); spawnImpact("dodge_clean", p.x, p.y-28); return { dmg:0, dodged:true }; }
-  if((p.block||0)>0 && Math.random() < Math.min(BLOCK_CAP, p.block)*mf2){ dmg=Math.max(1, Math.ceil(dmg/2)); dmgNum(p.x, p.y-46, "格擋！傷害減半", "#9adbe8", false); spawnImpact("block", p.x, p.y-28); }
+  if((p.block||0)>0 && Math.random() < Math.min(BLOCK_CAP, p.block)*mf2){ dmg=Math.max(1, Math.ceil(dmg/2)); dmgNum(p.x, p.y-46, "格擋！傷害減半", "#9adbe8", false); spawnImpact("block", p.x, p.y-28); if(typeof hasBoon==="function" && hasBoon("reso_ath_dem") && p.hp>0) p.hp=Math.min(p.maxHp, p.hp+1); } /* 共鳴・盾園：格擋成功嗰下回復 1（餵回復環） */
   return { dmg:dmg, dodged:false };
 }
 function thornsDamage(e){ const p=G.player; if(!p || !(p.thorns>0)) return 0; return Math.round(p.thorns + effArmor()*0.8); /* 反傷隨甲厚：甲愈厚，反得愈痛 */ }
@@ -2620,7 +2644,7 @@ const GRADE_DEFS = {
   ding:{ name:"丁", col:"#9a958a", extraRolls:0, matUp:0, partUp:0, partBonus:0 },
 };
 const GRADE_RANK = { ding:1, bing:2, yi:3, jia:4 };
-const GRADE_PAR_BOSS = { luwu:55, kaiming:60, xingtian:50, taowu:50, jiuwei:55, chenghuang:45, gudiao:45, feifei:50, baize:55, soulmirror:80, hundun:60, leishen:70, kui:70, orochi:120 };
+const GRADE_PAR_BOSS = { luwu:55, kaiming:60, xingtian:50, taowu:50, jiuwei:55, chenghuang:45, gudiao:45, feifei:50, baize:55, soulmirror:80, hundun:60, leishen:70, kui:70, orochi:120, fenrir:130 };
 const GRADE_PAR_ELITE = 25;
 function gradePar(e){ if(!e) return 0; if(e.boss) return GRADE_PAR_BOSS[e.type]||60; if(e.elite) return GRADE_PAR_ELITE; return 0; }
 function gradeKill(e){ if(!e || (!e.elite && !e.boss)) return null; const par=gradePar(e); if(!par) return null;
@@ -3119,6 +3143,18 @@ const MONSTER_CORE = {
   orochi:   { name:"八岐大蛇", en:"YAMATA OROCHI", ja:"八岐大蛇",   name_full:"八岐大蛇", name_reading:"ヤマタノオロチ", element:"water", spr:"orochi",   base:{ hp:2400, spd:30,  dmg:20, r:34, jade:80, score:120 },              skills:[{id:"volley",   name:"八首輪射"},{id:"tailsweep", name:"尾掃"}], gait:{kind:"slither", stride:40, bob:1.2, squash:0.04, lean:0.03, sway:0.12}, drops:{jade:80}, role:"boss_lair", heads:8, tradition:"japan", source_layer:"原典層", living_tradition:false, motif_chain:"many_heads", element_note:"水：出雲河川之主 — 八首即八個可破部位，多目標水行；間尺三帶：近帶間の一撃 ×1.5・中帶 ×1.15・遠帶 ×1.0", lore:{tradition:"日本神話", origin:"原文典籍", note:"八岐大蛇：《古事記》《日本書紀》出雲神話 — 八首八尾，須佐之男斬之，尾中得草薙劍"} },
   susanoo:  { name:"須佐之男", en:"SUSANOO",       ja:"須佐之男",   name_full:"須佐之男命", name_reading:"スサノオノミコト", element:"water", spr:"susanoo",  base:{ hp:999,  spd:0,   dmg:0,  r:16, jade:0,  score:0  },              skills:[{id:"contract", name:"風暴神契"}], gait:{kind:"float",  stride:30, bob:1.6, squash:0.02, lean:0.02, sway:0.03}, drops:{jade:0}, role:"npc_god", tradition:"japan", source_layer:"活宗教・敬謹處理", living_tradition:true, motif_chain:null, element_note:"水（暴風雨）＋風紋 delivery（旋風紋）：風暴係水行加送法，唔開雷／風行", lore:{tradition:"日本神話", origin:"原文典籍", note:"須佐之男：《古事記》斬八岐大蛇者 — 夜獵入面係契主兼出雲深淵守門者，只做 NPC，永不做怪／寵"} },
   amaterasu:{ name:"天照",     en:"AMATERASU",     ja:"天照",       name_full:"天照大御神", name_reading:"アマテラスオオミカミ", element:"fire",  spr:"amaterasu",base:{ hp:999,  spd:0,   dmg:0,  r:16, jade:0,  score:0  },              skills:[{id:"iwato",    name:"天岩戶"}],   gait:{kind:"float",  stride:30, bob:1.6, squash:0.02, lean:0.02, sway:0.03}, drops:{jade:0}, role:"npc_god", tradition:"japan", source_layer:"活宗教・敬謹處理", living_tradition:true, motif_chain:null, element_note:"唔入元素行：陰陽『日』badge 嘅最高代表 — 首波只出季節事件（天岩戶），唔出常駐", lore:{tradition:"日本神話", origin:"原文典籍", note:"天照：《古事記》日神，天岩戶傳說『光躲起來世界變黑』— 夜獵入面係季節事件主神，只做 NPC，永不做怪／寵"} },
+  /* —— 全球神話擴張 Wave B（北歐「諸神黃昏裂境」＋希臘恩賜試點）：北歐／希臘屬文學遺產層（埃達／荷馬・赫西俄德原典）— source_layer 標原典層、living_tradition:false；
+     元素只行既有門：霜＝水行冰相態、毒＝木行毒相態、雷＝既有雷鏈接口，唔開新行；主神（奧丁／洛基／海拉）只做 NPC，永不做怪／寵／血條；
+     芬里爾係例外：神話本身就係被縛、被討伐嗰位，故入巢穴 Boss —— */
+  frostgiant:{ name:"霜巨人", en:"FROST GIANT", ja:"霜の巨人", name_full:"霜巨人（Hrímþursar）", name_reading:"フリームスルス", element:"water", spr:"frostgiant", base:{ hp:95, spd:34, dmg:16, r:20, jade:5, score:4, armor:2 }, skills:[{id:"slam", name:"霜砸"}], gait:{kind:"stride", stride:30, bob:2.2, squash:0.09, lean:0.03, sway:0.03}, drops:{jade:5}, role:"roster", tradition:"norse", source_layer:"原典層", living_tradition:false, motif_chain:null, element_note:"水：霜＝水行嘅冰相態（寒意／凍結狀態接口）— 原傳統冇獨立冰行，照入水行", lore:{tradition:"北歐神話", origin:"原文典籍", note:"霜巨人：《詩體埃達》《散文埃達》約頓海姆（Jötunheimr）嘅霜巨人族 — 諸神黃昏嘅敵陣"} },
+  draugr:    { name:"屍鬼", en:"DRAUGR", ja:"ドラウグル", name_full:"屍鬼（Draugr）", name_reading:"ドラウグル", element:"earth", spr:"draugr", base:{ hp:78, spd:26, dmg:14, r:17, jade:4, score:3, armor:1 }, skills:[{id:"pounce", name:"墳塚撲"}], gait:{kind:"stride", stride:24, bob:2.0, squash:0.08, lean:0.03, sway:0.03}, drops:{jade:4}, role:"roster", tradition:"norse", source_layer:"原典層", living_tradition:false, motif_chain:null, element_note:"土／陰：墳塚死者以土行登記，陰陽徽走陰（yyHash 派生）— 慢而硬，守財撲擊", lore:{tradition:"北歐神話", origin:"原文典籍", note:"Draugr：冰島薩迦所載墳塚不死者 — 守住陪葬財寶，身軀會漲大"} },
+  valkyrie:  { name:"女武神", en:"VALKYRIE", ja:"戦乙女", name_full:"女武神（Valkyrja）", name_reading:"ワルキューレ", element:"metal", spr:"valkyrie", base:{ hp:88, spd:96, dmg:14, r:15, jade:6, score:6 }, skills:[{id:"spread", name:"命運槍雨"}], gait:{kind:"flap", stride:30, bob:2.0, squash:0.05, lean:0.05, sway:0.06, rate:8}, drops:{jade:6}, role:"elite", tradition:"norse", source_layer:"原典層", living_tradition:false, motif_chain:null, element_note:"金／陽：命運之槍以金行登記，陰陽徽走陽；精英 — 討伐一次後其幻影入助戰位（HELPERS hp_valkyrie），唔入靈寵位", lore:{tradition:"北歐神話", origin:"原文典籍", note:"女武神：《詩體埃達》揀選戰死者嘅戰乙女 — 夜獵入面係精英＋助戰幻影，唔係寵物"} },
+  cerberus:  { name:"冥府三首犬", en:"CERBERUS", ja:"ケルベロス", name_full:"刻耳柏洛斯（Cerberus）", name_reading:"ケルベロス", element:"fire", spr:"cerberus", base:{ hp:170, spd:52, dmg:15, r:19, jade:7, score:7 }, skills:[{id:"pounce", name:"三首噬撲"}], gait:{kind:"quad", stride:32, bob:1.8, squash:0.06, lean:0.05, sway:0.04}, drops:{jade:7}, role:"elite", heads:3, tradition:"greek", source_layer:"原典層", living_tradition:false, motif_chain:"many_heads", element_note:"火：冥府門犬以火行登記；三首＝三個可破部位（heads:3 — 沿用八岐大蛇八首破位 pattern 嘅縮細版，逐首破入結算）", lore:{tradition:"希臘神話", origin:"原文典籍", note:"刻耳柏洛斯：赫西俄德《神譜》所載冥府三首犬 — 同八岐大蛇同屬 many_heads 母題鏈"} },
+  chimera:   { name:"喀邁拉", en:"CHIMERA", ja:"キマイラ", name_full:"喀邁拉（Chimera）", name_reading:"キマイラ", element:"fire", spr:"chimera", base:{ hp:150, spd:58, dmg:14, r:18, jade:7, score:7 }, skills:[{id:"spread", name:"毒焰連珠"}], gait:{kind:"quad", stride:32, bob:1.8, squash:0.06, lean:0.05, sway:0.04}, drops:{jade:7}, role:"elite", heads:3, tradition:"greek", source_layer:"原典層", living_tradition:false, motif_chain:"many_heads", element_note:"火＋毒相態：獅首噴火（火行）、蛇尾毒（木行毒相態接口）；三首＝三個可破部位（heads:3）", lore:{tradition:"希臘神話", origin:"原文典籍", note:"喀邁拉：荷馬《伊利亞特》所載獅・羊・蛇合體獸 — many_heads 母題鏈嘅希臘格"} },
+  fenrir:    { name:"芬里爾", en:"FENRIR", ja:"フェンリル", name_full:"芬里爾（Fenrir）", name_reading:"フェンリル", element:"metal", spr:"fenrir", base:{ hp:2600, spd:46, dmg:22, r:34, jade:90, score:130 }, skills:[{id:"volley", name:"噬月獠牙"},{id:"slam", name:"掙鏈震地"}], gait:{kind:"quad", stride:42, bob:2.0, squash:0.07, lean:0.05, sway:0.04}, drops:{jade:90}, role:"boss_lair", chains:3, chainFrac:0.16, tradition:"norse", source_layer:"原典層", living_tradition:false, motif_chain:null, element_note:"金：巨狼獠牙＋格萊普尼爾縛鏈以金行登記；三鏈＝三個可破縛鏈部位（chains:3・每鏈血＝本體 ×chainFrac），逐鏈斷＝逐階段解放（規則印喺縛狼原巢穴卡）", lore:{tradition:"北歐神話", origin:"原文典籍", note:"芬里爾：《散文埃達》所載巨狼 — 神話本身就係被縛、被討伐嘅對象（諸神黃昏吞奧丁），故可做巢穴 Boss；主神永不做血條"} },
+  odin:      { name:"奧丁", en:"ODIN", ja:"オーディン", name_full:"奧丁（Óðinn）", name_reading:"オーディン", element:"metal", spr:"odin", base:{ hp:999, spd:0, dmg:0, r:16, jade:0, score:0 }, skills:[{id:"contract", name:"知識神契"}], gait:{kind:"float", stride:30, bob:1.6, squash:0.02, lean:0.02, sway:0.03}, drops:{jade:0}, role:"npc_god", tradition:"norse", source_layer:"原典層", living_tradition:false, motif_chain:null, element_note:"金：盧恩刻於金石 — 知識契線契主兼縛狼原守門者，只做 NPC，永不做怪／寵／血條", lore:{tradition:"北歐神話", origin:"原文典籍", note:"奧丁：《詩體埃達》獨眼求知者 — 以一目換密米爾之泉嘅知識；夜獵入面係契主，唔係獵物"} },
+  loki:      { name:"洛基", en:"LOKI", ja:"ロキ", name_full:"洛基（Loki）", name_reading:"ロキ", element:"fire", spr:"loki", base:{ hp:999, spd:0, dmg:0, r:16, jade:0, score:0 }, skills:[{id:"contract", name:"雙面詭契"}], gait:{kind:"float", stride:30, bob:1.6, squash:0.02, lean:0.02, sway:0.03}, drops:{jade:0}, role:"npc_god", tradition:"norse", source_layer:"原典層", living_tradition:false, motif_chain:null, element_note:"火：詭變之焰 — 雙面契主（影面／焰面二揀一・互斥），兼幻影 rival 嘅神格化試點；只做 NPC", lore:{tradition:"北歐神話", origin:"原文典籍", note:"洛基：《散文埃達》詭譎者 — 夜獵入面係雙面契主：同一位神兩面契，揀邊面有唔同代價／回報，全印明"} },
+  hel:       { name:"海拉", en:"HEL", ja:"ヘル", name_full:"海拉（Hel）", name_reading:"ヘル", element:"earth", spr:"hel", base:{ hp:999, spd:0, dmg:0, r:16, jade:0, score:0 }, skills:[{id:"host", name:"冥界結算"}], gait:{kind:"float", stride:30, bob:1.6, squash:0.02, lean:0.02, sway:0.03}, drops:{jade:0}, role:"npc_god", tradition:"norse", source_layer:"原典層", living_tradition:false, motif_chain:null, element_note:"土／陰：冥界之主 — 死亡結算第二主持（同女媧輪換雙主持），只做 NPC，結算數字唔經佢改", lore:{tradition:"北歐神話", origin:"原文典籍", note:"海拉：《散文埃達》冥界（Helheim）之主，半生半死之相 — 夜獵入面同女媧輪流主持死亡結算"} },
   /* —— WAVE-6-FUSION 血統規格・新 canonical 本體（寫一次・永不俾融合改動）——
      四聖獸係預先寫好嘅 canonical 本體（合靈譜上嘅高階結果／材料）；黃龍 fusionOnly：只准特殊合靈
      （青龍＋白虎＋朱雀＋玄武）直出，冇捕獲／掉落／購買任何第二條路 — 佢係 library 入面預寫嘅本體，
@@ -4082,6 +4118,137 @@ SPR.amaterasu = bake([
 "............",
 "............",
 ], { w:"#e8e0cc", e:"#14100b", g:"#f2c94c" }, U);
+/* —— Wave B 北歐／希臘組 sprite（core 出世・共用資產） —— */
+SPR.frostgiant = bake([
+"..i......i..",
+"...i....i...",
+"....ffffff..",
+"...ffffff...",
+"...feffef...",
+"...ffffff...",
+"..ffffffff..",
+".f.ffffff.f.",
+".f..ffff..f.",
+"....f..f....",
+"...ff..ff...",
+"............",
+], { f:"#bfe0f2", e:"#1a2a3a", i:"#7ad0e8" }, U);
+SPR.draugr = bake([
+"............",
+"....dddd....",
+"...dddddd...",
+"...dedded...",
+"...dddddd...",
+"....dddd....",
+"..dddddddd..",
+".d.dddddd.d.",
+".d..dddd..d.",
+"....d..d....",
+"...dd..dd...",
+"............",
+], { d:"#5a6e52", e:"#c9402e" }, U);
+SPR.valkyrie = bake([
+".w........w.",
+".ww......ww.",
+"..wwwwwwww..",
+"...gggggg...",
+"...geggeg...",
+"...gggggg...",
+"....gggg....",
+"..gggggggg..",
+".g.gggggg.g.",
+"....g..g....",
+"...ss..ss...",
+"............",
+], { w:"#e8eef8", g:"#c9a84c", e:"#14100b", s:"#8a93a8" }, U);
+SPR.cerberus = bake([
+".h..h..h....",
+".hh.hh.hh...",
+"..hhhhhh....",
+"..hehehe....",
+"...bbbbb....",
+"..bbbbbbb...",
+".bbbbbbbb.t.",
+"..bbbbbb..t.",
+"...b.bb.b...",
+"..bb....bb..",
+"............",
+"............",
+], { h:"#7a3a2e", b:"#5e2f26", e:"#f2c94c", t:"#3f7d5a" }, U);
+SPR.chimera = bake([
+"....gg......",
+"...gggg.....",
+"...gegg..s..",
+"..oooooo.s..",
+".oooooooo.ss",
+".ooooooooo..",
+"..oooooo....",
+"...o.oo.o...",
+"..oo....oo..",
+"............",
+"............",
+"............",
+], { o:"#d98a3d", g:"#e8e0cc", e:"#14100b", s:"#3f7d5a" }, U);
+SPR.fenrir = bake([
+"................",
+".g............g.",
+".gg..........gg.",
+"..gggggggggggg..",
+"..gegggggggeg...",
+"...gggggggggg...",
+"..gggggggggggg..",
+".gggggggggggggg.",
+"..gggggggggggg..",
+"...gggg..gggg...",
+"...gg......gg...",
+"....g......g....",
+"................",
+"................",
+"................",
+"................",
+], { g:"#6a7484", e:"#e0684a" }, U);
+SPR.odin = bake([
+".....oo.....",
+"....oooo....",
+"...oooooo...",
+"...oeoooo...",
+"...oooooo...",
+"....oooo....",
+"..oooooooo..",
+".o.oooooo.s.",
+"....o..o.s..",
+"...oo..oo.s.",
+".....o...s..",
+"....oo......",
+], { o:"#3a4a6e", e:"#f2c94c", s:"#c9d8ff" }, U);
+SPR.loki = bake([
+".h........h.",
+"..h......h..",
+"...gggggg...",
+"...gggggg...",
+"...geggeg...",
+"...gggggg...",
+"....gggg....",
+"..gggggggg..",
+".g.gggggg.g.",
+"....g..g....",
+"...gg..gg...",
+"............",
+], { g:"#3e6b34", e:"#f2c94c", h:"#c9a84c" }, U);
+SPR.hel = bake([
+".....hh.....",
+"....hhhh....",
+"...hhwwdd...",
+"...hewwed...",
+"...hhwwdd...",
+"....hhww....",
+"..hhwwwwdd..",
+".h.hwwwww.d.",
+"....w..d....",
+"...ww..dd...",
+"............",
+"............",
+], { h:"#2b2b3a", w:"#d8dce8", d:"#4a3a52", e:"#14100b" }, U);
 /* — 夜獵 adapter：本 game 專屬行為旗（AI／波次角色），唔係 canonical 數據 — */
 const MONSTER_GAME = {
   qiongqi:{ behaviour:"chaser", skill:"pounce" }, bifang:{ behaviour:"dasher" },
@@ -4121,6 +4288,12 @@ const MONSTER_GAME = {
   /* WAVE-3-HORDE 潮層：behaviour 只准 chaser（冇遠程・冇技能・唔出彈）— 移動／LOD／圍勢全部行 hordeTickEnemy 單一 hook */
   qiongqi_ying:{ behaviour:"chaser" }, mini_ying:{ behaviour:"chaser" }, bifang_ying:{ behaviour:"chaser" },
   orochi:{ behaviour:"boss", boss:true, skill:"volley" },
+  /* Wave B 北歐／希臘組：霜巨人（slam 步行）／屍鬼（chaser）／女武神・三首獸（精英限定）／芬里爾（巢穴 Boss） */
+  frostgiant:{ behaviour:"slam", skill:"slam" }, draugr:{ behaviour:"chaser", skill:"pounce" },
+  valkyrie:{ behaviour:"ranged", ranged:true, skill:"spread", eliteOnly:true },
+  cerberus:{ behaviour:"chaser", skill:"pounce", eliteOnly:true }, chimera:{ behaviour:"ranged", ranged:true, skill:"spread", eliteOnly:true },
+  fenrir:{ behaviour:"boss", boss:true, skill:"volley" },
+  /* odin／loki／hel：role npc_god — 冇 MONSTER_GAME 行，永不入池、永不 spawn、永不做寵 */
   /* WAVE-6-FUSION 新本體行為行（四聖／黃龍唔入波次池 — 只經合靈譜出現；蜚入第 3 波池做蟲族材料面） */
   fei:{ behaviour:"chaser", skill:"pounce" },
   qinglong:{ behaviour:"ranged", ranged:true, skill:"spread" },
@@ -4969,6 +5142,15 @@ const DEATH_BARKS = [
   { cause:"hazard", line:"女媧：荒野本身都係一隻獸 — 地形嘅牙，唔會出聲。" },
   { cause:"swarm", line:"女媧：獸潮唔係一隻獸，係成個夜晚壓埋嚟。補返塊石，再嚟。" },
 ];
+/* Wave B 海拉・冥界帳房：死亡結算第二主持（雙主持試點）— 同女媧逐次輪換（SAVE.deathHostN 奇偶決定邊位當值，印明）；
+   結算數字／規則／碎片一概不變，只係主持身份輪換 — 海拉嘅帳房口吻：冷靜、記帳、唔講情 */
+const HEL_BARKS = [
+  { cause:"boss", line:"海拉：巢主嗰筆帳，我記低咗。你欠佢一次，佢欠你一次 — 下次嚟清。" },
+  { cause:"elite", line:"海拉：精英嘅帳唔難計：佢出幾多招，你蝕幾多步。冥界嘅簿，寫得清清楚楚。" },
+  { cause:"hazard", line:"海拉：地形殺人，唔使簽名。呢筆入「荒野」戶口，你冇得追。" },
+  { cause:"swarm", line:"海拉：獸潮嘅帳係流水帳 — 一隻一隻數返，總有一晚數到盡頭。" },
+];
+function deathHostOf(){ return (((typeof SAVE!=="undefined"&&SAVE&&SAVE.deathHostN)||0)%2===1) ? "hel" : "nuwa"; } /* 雙主持輪換：偶數次女媧（修補）／奇數次海拉（冥界帳）— prepareDeath 每局入帳一次 */
 const DAILY_MISSION_POOL = [
   { id:"d_kill60", type:"kills", target:60, reward:25, name:"獵殺 60 隻妖獸", icon:"獵" },
   { id:"d_species_qiongqi", type:"species", species:"qiongqi", target:25, reward:25, name:"獵殺窮奇 25 隻", icon:"窮" },
@@ -5261,9 +5443,9 @@ function normalizeSave(src){
   if(src.updatedAt) out.updatedAt=num(src.updatedAt)||out.updatedAt; /* 歸來禮靠呢個時間戳計 48 小時 — 唔保留就永遠觸發唔到（seeded 驗證捉到） */
   /* P0-1 補齊白名單：以下永久欄位有寫有讀，舊版 normalize 冇保留 → reload 即歸零（行珠／碎／材料／融合核／出雲門／嵐斷／轉行／專精／寵物羈絆／巢穴保底）。逐項保留，唔准靜默洗紀錄。 */
   const keepObj=k=>{ if(src[k]&&typeof src[k]==="object") out[k]=src[k]; };
-  ["gems","gemShards","materials","keeper","sigSkill","sealedGear","trial","fw","gradeBest","orochiBest","secretsFound","converted","phaseOwned","phaseActive","attempts","pityDry","petBond","petCult","helpersUsed","chaseGot","dualWep","fusion"].forEach(keepObj); /* fusion：WAVE-6 合靈 instance 層（入譜／庫存／銘紋格／銘紋庫）— 同 petCult 一樣係永久記錄，唔准 reload 洗走 */
+  ["gems","gemShards","materials","keeper","sigSkill","sealedGear","trial","fw","gradeBest","orochiBest","secretsFound","converted","phaseOwned","phaseActive","attempts","pityDry","petBond","petCult","helpersUsed","chaseGot","dualWep","fusion","godAffinity","godTrial","boonSeen","giftLog"].forEach(keepObj); /* fusion：WAVE-6 合靈 instance 層（入譜／庫存／銘紋格／銘紋庫）— 同 petCult 一樣係永久記錄，唔准 reload 洗走；godAffinity／godTrial／boonSeen／giftLog：Wave B 神關係帳／試煉帳／恩賜收集／送禮日誌 — 永久記錄 */
   const keepAny=k=>{ if(src[k]!==undefined) out[k]=src[k]; };
-  ["jpRegionDone","iwatoSeen","specMark"].forEach(keepAny); /* specMark 係字串 — keepObj 嘅 object 檢查會擋走佢（harness save.whitelist 捉到） */
+  ["jpRegionDone","iwatoSeen","specMark","northRegionDone","deathHostN"].forEach(keepAny); /* specMark 係字串 — keepObj 嘅 object 檢查會擋走佢（harness save.whitelist 捉到）；northRegionDone／deathHostN：Wave B 北境完成旗／雙主持輪換計數 */
   out.fusionCores=Math.min(99999, num(src.fusionCores)); out.mercyStreak=Math.min(9999, num(src.mercyStreak));
   out.resoPeak=Math.min(100, num(src.resoPeak)); /* WAVE-4：歷史共鳴峰值 — 蛻變棘齒讀佢，唔保留即 reload 洗走（P0-1 同類） */
   /* NH-GLYPH-LIT：識字旗入白名單 — literacy = { glyphId: true }，id 只收既有對照表（ELEMENTS／FUSION_ELEMENTS／FORM_GLYPHS）嘅 key，其餘丟棄；reload 唔洗走 */
@@ -5503,7 +5685,7 @@ function newGame(){
     shakeX:0, shakeY:0, endTimer:-1, bossRef:null, bossKind:null, started:false,
     time:0, bossDown:false, bossWave:false, afterWave:null, decor:[],
     dashT:0, dashDir:{x:1,y:0}, skills:{ dash:{cd:0,max:2.5*heroDef.dashCdMul*(1-((SAVE.alloc&&SAVE.alloc.dash)||0)*0.08)*(1-0.08*((SAVE.skillLv&&SAVE.skillLv.dash||1)-1))}, burst:{cd:0,max:8*(heroDef.burstCdMul||1)}, aegis:{cd:0,max:14} }, cam:{x:0,y:0}, weather:{type:"clear",t:20,next:26}, night:0, rivalT:8, packT:6,
-    superOps:{}, roots:[], recallT:2.6, recallDmg:0, totalDmgDealt:0, dashHitSet:[], perfectDash:false, emberStacks:{},
+    superOps:{}, boons:[], roots:[], recallT:2.6, recallDmg:0, totalDmgDealt:0, dashHitSet:[], perfectDash:false, emberStacks:{},
     lsAcc:0, bossTime:0, itemsTaken:[], waveGearDrops:0, mercyRuns:0,
     armorStacks:0, combatT:99, stackBonus:0, shieldDelay:0,
     consumables:{}, loadout:[], runFinds:[], specRun:{}, tonicT:0, extracted:false, lostFinds:[],
@@ -5530,7 +5712,7 @@ function newGame(){
     else if(pd && pd.spr){ const bond=(SAVE.petBond&&SAVE.petBond[pd.id])||0; const cult=petCult(pd.id); G.pet={ id:pd.id, spr:pd.spr, x:0, y:0, atkT:0, elem:pd.elem, verb:pd.verb, name:petNameOf(pd.id), bond: bond, skillCd:2, cult: cult, downT:0 }; G.petBondLv=bond; }
     else if(selPet!=="auto"){ G.pet=null; }
     const hd2 = helperDef();
-    if(!solo && hd2 && hd2.main){ G.helper={ name:hd2.name, main:hd2.main, mainElem:hd2.mainElem, school:hd2.school, x:0, y:0, atkT:1, cd:0 }; if(hd2.pet) G.helperPet={ spr:hd2.pet, elem:hd2.petElem, x:0, y:0, atkT:0.5 }; if(!SAVE.helpersUsed) SAVE.helpersUsed={}; SAVE.helpersUsed[hd2.id]=(SAVE.helpersUsed[hd2.id]||0)+1; }
+    if(!solo && hd2 && hd2.main){ G.helper={ name:hd2.name, main:hd2.main, mainElem:hd2.mainElem, school:hd2.school, x:0, y:0, atkT:1, cd:0 }; if(hd2.pet) G.helperPet={ spr:hd2.pet, elem:hd2.petElem, x:0, y:0, atkT:0.5 }; else if(hd2.petSpr) G.helperPet={ spr:hd2.petSpr, elem:hd2.petElem, x:0, y:0, atkT:0.5 }; if(!SAVE.helpersUsed) SAVE.helpersUsed={}; SAVE.helpersUsed[hd2.id]=(SAVE.helpersUsed[hd2.id]||0)+1; } /* Wave B：petSpr = 幻影本體（女武神）— 行既有 helperPet 攻擊環，唔佔靈寵格 */
     const md = mealDef();
     if(md){ if(md.hp){ G.player.maxHp+=md.hp; G.player.hp+=md.hp; } if(md.armor) G.player.armor+=md.armor; if(md.spdMul) G.player.spd*=md.spdMul; if(md.dashMul) G.skills.dash.max*=md.dashMul; G.mealElemMul = md.dmgElem? {[md.dmgElem]: md.dmgMul} : {}; G.mealResist = md.resistElem||null; }
     if(md && md.id!=="none" && G.pet && G.pet.id){ if(!SAVE.petBond) SAVE.petBond={}; SAVE.petBond[G.pet.id]=(SAVE.petBond[G.pet.id]||0)+1; G.pet.skillCd=(G.pet.skillCd||2)*0.5; G.mealFedPet=G.pet.id; persistSave(); }
@@ -5540,6 +5722,8 @@ function newGame(){
       if(cd2.dmgMul) G.player.dmgMul*=cd2.dmgMul;
       if(cd2.noArmor) G.player.armor=0;
       if(cd2.windGlyph) G.stormWind=true; /* 風暴契・借風：旋風紋 delivery（fireWeapon 彈速 ×1.2） */
+      if(cd2.blockAdd) G.player.block=Math.min(BLOCK_CAP,(G.player.block||0)+cd2.blockAdd); /* Wave B 專屬契・格擋（智慧契） */
+      if(cd2.harvestAdd) G.player.harvest=(G.player.harvest||0)+cd2.harvestAdd; /* Wave B 專屬契・採玉（豐穰契） */
     }
     const ch=$("contractHud"); if(ch){ const lines=[]; if(hd2&&hd2.main&&!solo) lines.push("助戰・"+hd2.name+"（"+hd2.school+"）"); for(const cid of G.contracts){ const cd3=allContracts().find(c=>c.id===cid); if(cd3) lines.push(cd3.god?("神契・"+cd3.name):("夜契・"+cd3.name)); } if(md&&md.id!=="none") lines.push("獵食・"+md.name); ch.innerHTML=lines.map(x=>"<span>"+x+"</span>").join(""); ch.classList.toggle("on", lines.length>0); }
   }
@@ -6151,6 +6335,7 @@ function spawnEnemy(type, x, y, elite){
     if(cc && cc.forms){ const f=cc.forms[Math.floor(rng()*cc.forms.length)]; e.formId=f.id; e.formName=f.name; e.elemOverride=f.element; e.sprOverride=f.spr; }
     if(cc && cc.weakPart){ e.weakPart={ id:cc.weakPart.id, name:cc.weakPart.name, hp:e.maxHp*cc.weakPart.hpFrac, maxHp:e.maxHp*cc.weakPart.hpFrac, breakDmgMul:cc.weakPart.breakDmgMul, broken:false }; }
     if(cc && cc.heads){ e.heads=[]; for(let hi=0; hi<cc.heads; hi++) e.heads.push({ hp:e.maxHp/cc.heads, broken:false }); e.headIdx=0; e.headT=4; e.headsBroken=0; e.miegiri=0; e.formBroken=false; }
+    if(cc && cc.chains){ const cfrac=(typeof cc.chainFrac==="number")?cc.chainFrac:0.16; e.chains=[]; for(let ci2=0; ci2<cc.chains; ci2++) e.chains.push({ hp:e.maxHp*cfrac, broken:false }); e.chainIdx=0; e.chainStage=0; e.baseSpdFenrir=e.spd; e.baseDmgFenrir=e.dmg; e.spd*=0.35; e.lastCounter=-9; } /* Wave B 芬里爾：縛鏈部位初始化（每鏈血＝本體 ×chainFrac）＋全縛階段移速 ×0.35（縛住 — 巢穴卡印明） */
     if(cc && cc.horde){ /* WAVE-3-HORDE 潮層：血量行潮層自己嘅印明成長（×0.15/波，唔跟一般獸 ×0.5 — 永遠係糧）・接觸傷害釘死擦傷級 */
       e.horde=true; const hm=(1+(wv-1)*HORDE.hpWaveMul)*cm.enemyHp; e.hp=Math.max(1,Math.round(d.hp*hm)); e.maxHp=e.hp; e.dmg=HORDE.graze; e.kbx=0; e.kby=0; e.hvx=0; e.hvy=0; }
   }
@@ -6281,6 +6466,7 @@ function spawnLairBoss(lair){
     if(gp){ if(gp.elite){ e.elite=true; e.guardianElite=true; e.r*=1.3; e.scale=1.3; } else { e.boss=true; e.promotedBoss=true; e.poiseMax=100; }
       const tgt=(gp.hpBand[0]+gp.hpBand[1])/2, sc=tgt/Math.max(1,e.maxHp); e.hp*=sc; e.maxHp*=sc; } }
   if(e.heads){ for(const hd of e.heads) hd.hp=e.maxHp/e.heads.length; } /* 巢穴血量 ×1.25 之後，八首部位血同步重算（部位總和＝本體，印＝計） */
+  if(e.chains){ const ccF=MONSTER_CORE[e.type]; const cfrac=(ccF&&typeof ccF.chainFrac==="number")?ccF.chainFrac:0.16; for(const cn of e.chains) cn.hp=e.maxHp*cfrac; } /* Wave B：縛鏈血同 ×1.25 同步重算（每鏈＝本體 ×chainFrac，印＝計） */
   return e;
 }
 /* Brotato sweep: every 玉 on the field flies to the hero and is counted — nothing earned is left behind */
@@ -6319,6 +6505,8 @@ function endWave(){
   /* WAVE-3-HORDE 潮壓：今波清潮速度評分（tideScoreFor — 印＝計，入全夜帳） */
   if((G.wave||0)>=HORDE.fromWave && !G.bossWave){ const tsc=tideScoreFor(G.waveHordeKills||0, G.waveElapsed||0); if(!G.tideWaves) G.tideWaves=[]; G.tideWaves.push(tsc); G.tideLast=tsc; if((G.waveHordeKills||0)>0) dmgNum(p0.x, p0.y-64, "潮壓 "+tsc+"（今波清潮 "+G.waveHordeKills+" 隻）", "#7df0bb", true); }
   if(p0.harvest>0){ const bonus=Math.round(p0.harvest*Math.pow(1+ECONOMY_RULES.harvestCompound, G.wave-1)*((G.heroDef&&G.heroDef.harvestMul)||1)); gainJade(bonus); dmgNum(p0.x, p0.y-46, "採玉派息 +"+bonus, "#46e0a0", true); }
+  if(typeof hasBoon==="function" && hasBoon("dem_earth") && p0.hp>0){ const dh=Math.round(p0.maxHp*0.05); if(dh>0 && p0.hp<p0.maxHp){ p0.hp=Math.min(p0.maxHp, p0.hp+dh); dmgNum(p0.x, p0.y-64, "大地之息 +"+dh, "#7df0bb", true); } } /* 恩賜・大地之息：每波開始回復 5% 最大生命（波末派息後、清場前結算） */
+  try{ flushGodTrials(); }catch(err){} /* Wave B 試煉累計入帳 */
   clearEnemiesOnly();
   startSweep(()=>{
     if(G.pendingLevels>0){ G.afterWave="shop"; openDraft(); }
@@ -6433,7 +6621,7 @@ function gainJade(v){
   v=Math.max(1,Math.round(v*mul));
   if(runeWordSafeLianyu()) v+=1; /* 符文語・連玉：15% 額外 +1（喺 mul 之後，唔疊乘） */
   missionEvent("jade", {amount:v});
-  G.jade+=v; G.totalJade+=v;
+  G.jade+=v; G.totalJade+=v; if(typeof G!=="undefined"&&G) G._demJade=(G._demJade||0)+v; /* Wave B 試煉・豐年：拾玉累計（flushGodTrials 入德墨忒爾關係帳） */
   if(typeof gearTier==="function"&&gearTier("xuming")>0&&G.player&&G.player.hp>0){ G.xmAcc=(G.xmAcc||0)+v; const per=gearTier("xuming")>=2?15:25; while(G.xmAcc>=per){ G.xmAcc-=per; if(G.player.hp<G.player.maxHp) G.player.hp=Math.min(G.player.maxHp,G.player.hp+1); } } /* 裝備技能・續命：拾玉療傷（1 級 25 玉／2 級 15 玉回 1 血） */
   addXP(v + v*0.03*territoryLv("altar")); // 祭壇光環：經驗加成（玉本身不變）・VS 調數包曲線喺 addXP 入面
   updateHUD();
@@ -6706,7 +6894,7 @@ function handleTap(e){
   const r=wrap.getBoundingClientRect();
   gestureTap(G.cam.x+(e.clientX-r.left)/camZoomCur, G.cam.y+(e.clientY-r.top)/camZoomCur);
 }
-function reactPop(e, glyph, col){ e.reactGlyph=glyph; e.reactCol=col; e.reactT=0.55; dmgNum(e.x, e.y-e.r-34, glyph, col, true); if(G && G.zone!==undefined) G.zone=Math.min(100,(G.zone||0)+3);
+function reactPop(e, glyph, col){ e.reactGlyph=glyph; e.reactCol=col; e.reactT=0.55; dmgNum(e.x, e.y-e.r-34, glyph, col, true); if(G && G.zone!==undefined) G.zone=Math.min(100,(G.zone||0)+3); if(G) G._zeuReact=(G._zeuReact||0)+1; /* Wave B 試煉・雷審：反應次數累計（flushGodTrials 入宙斯關係帳） */
   if(glyph!=="破" && typeof G!=="undefined" && G && G._reactSrc && typeof meikiTrialReact==="function") meikiTrialReact(G._reactSrc, glyph); /* WAVE-7-MEIKI：反應歸屬入帳（邊件武器觸發邊款反應 — applyElementHit 入口寫 _reactSrc，寵／反應自身傷害冇武器 key 唔計） */
   if(glyph!=="破" && typeof resoCombo==="function") resoCombo(); /* WAVE-4 共鳴：反應連攜成功 = 升共鳴最快嘅路（破勢「破」唔係元素反應，唔計） */
   if(e && e.hp!==undefined && typeof hasOp==="function" && hasOp("yuzhen") && !G._yuzhen && Math.random()<0.3){ G._yuzhen=1; damageEnemy(e, 10+(G.wave||1)*2, false, "reaction"); G._yuzhen=0; } } /* WAVE 5 玉降儲能：反應 +3・WAVE 7 算子・餘震 */
@@ -6781,6 +6969,14 @@ function applyElementHit(e, elem, dmg, hvx, hvy, srcKey){
   }
   if(typeof G!=="undefined"&&G) G._reactSrc=_prs; /* WAVE-7-MEIKI：歸屬還原 */
 }
+/* Wave B 芬里爾・斷鏈階段轉換：每斷一鏈轉一階段 — 攻擊 pattern 逐階段變（規則全印喺縛狼原巢穴卡）：
+   階段 0 全縛：移速 ×0.35、唔撲擊唔出彈、近身受擊反咬（縛反噬，damageEnemy 內）；
+   階段 1：移速 ×0.7＋解鎖掙鏈震地（0.8 秒填圈預警）；階段 2：移速 ×1.0＋解鎖噬月獠牙扇射；階段 3（全斷・諸神黃昏）：移速 ×1.3、攻擊 ×1.2、兩招全開兼節奏加快 */
+function fenrirStageUp(e){ if(!e||e.type!=="fenrir"||!e.chains) return e?e.chainStage:0; e.chainStage=(e.chainStage||0)+1; const st=e.chainStage; const bs=e.baseSpdFenrir||e.spd; if(st===1){ e.spd=bs*0.7; } else if(st===2){ e.spd=bs*1.0; } else if(st>=3){ e.spd=bs*1.3; e.dmg=Math.round((e.baseDmgFenrir||e.dmg)*1.2); }
+  const stageLine = st===1 ? "斷鏈・一 — 掙鏈震地解鎖（0.8 秒填圈預警）" : st===2 ? "斷鏈・二 — 噬月獠牙扇射解鎖" : "斷鏈・全 — 諸神黃昏：移速 ×1.3・攻擊 ×1.2";
+  if(typeof announceEvent==="function") announceEvent("芬里爾掙鏈", stageLine+"（階段 "+st+"／"+e.chains.length+"）");
+  if(typeof godTrialProgress==="function") godTrialProgress("odin", 1); /* 試煉・斷鏈：奧丁關係帳 */
+  return st; }
 function damageEnemy(e, raw, crit, srcKey, hvx, hvy, hz){
   /* WAVE-ZONE-DEMO7 EXP-005 R2：傷害挑釁沉睡守衛（未入預警）= 即時甦醒，嗰一擊照著陸（R3 ×2 見下面）；DoT 唔挑釁，照舊俾閘擋。
      挑釁成立條件：玩家本人喺戰鬥半徑（LAIR_LEASH_R）之內 — 即閘自己對「入戰」嘅定義；圈外流彈（自動武器 homing 誤中）唔算挑釁，照舊俾 dormant 閘擋走，唔會無端喚醒守衛走嚟營地 */
@@ -6797,6 +6993,9 @@ function damageEnemy(e, raw, crit, srcKey, hvx, hvy, hz){
   if(typeof hasOp==="function"){ if(hasOp("lianzhu")) dmg*=0.92; if(hasOp("zhuifeng")) dmg*=0.95; if(hasOp("podian")&&e.hp>=e.maxHp*0.8) dmg*=1.2; if(hasOp("pozhen")&&(e.elite||e.boss)) dmg*=1.15; /* 算子・破陣：專打精英／首領 +15% */ if(hasOp("lieshang")&&srcKey&&WEAPONS[srcKey]){ dmg*=1+0.02*(e.lieshang||0); e.lieshang=Math.min(5,(e.lieshang||0)+1); } }
   /* CONTENT WAVE 算子（命中段）：沉錘 +25%・擴散 ×0.94・裂變主傷 ×0.95・弱點（帶狀態 +10%）・連鎖反應（反應傷 +20%）・碎甲手（每 5 擊 +1 碎甲） */
   if(typeof hasOp==="function"){ if(hasOp("chenchui")) dmg*=1.25; if(hasOp("kuosan")) dmg*=0.94; if(hasOp("liebian")&&srcKey&&WEAPONS[srcKey]) dmg*=0.95; if(hasOp("ruodian")&&((e.burnT||0)>0||(e.poisonT||0)>0||(e.shred||0)>0||(e.freezeT||0)>0)) dmg*=1.10; if(srcKey==="reaction"&&hasOp("liansuo")) dmg*=1.2; if(hasOp("suijia")&&srcKey&&WEAPONS[srcKey]){ e.hitN=(e.hitN||0)+1; if(e.hitN%5===0) e.shred=Math.min(5,(e.shred||0)+1); } if(hasOp("hanren")) dmg*=1+0.04*(e.chill||0); if(hasOp("pokong")&&MONSTER_CORE[e.type]&&MONSTER_CORE[e.type].gait&&MONSTER_CORE[e.type].gait.kind==="flap") dmg*=1.12; } /* 算子・寒刃：每層寒意 +4%（讀水行寫入嘅寒意狀態）・算子・破空：飛行獸（flap 步態）+12% */
+  if(typeof hasBoon==="function"){ if(hasBoon("zeu_wrath")&&(e.elite||e.boss)) dmg*=1.15; /* 恩賜・天罰：精英／首領 +15%（破陣接口） */
+    if(srcKey&&WEAPONS[srcKey]){ if(hasBoon("ath_expose")){ e.expose=Math.min(3,(e.expose||0)+1); e.exposeT=5; if(e.expose>1) dmg*=1+0.06*(e.expose-1); } /* 恩賜・暴露之瞳：疊層破甲變體 — 每層 +6%（第二層起計） */
+      if(hasBoon("zeu_jolt")){ e.jolt=Math.min(3,(e.jolt||0)+1); e.joltT=5; if(e.jolt>=3){ e.jolt=0; e.joltBurst=(e.joltBurst||0)+25; } } } } /* 恩賜・震盪印記：滿 3 層爆 25（扣血後結算） */
   /* WAVE 8 獵手路・形態星（只認本行 — 數字同星座卡印嗰啲一致） */
   if(srcKey&&WEAPONS[srcKey]&&typeof pathOwnedId==="function"){ const fe0=effElement(srcKey); if(fe0&&pathOwnedId("hunt."+fe0+".form")){ if(fe0==="metal"&&e.hp>=e.maxHp*0.8) dmg*=1.10; else if(fe0==="wood") e.slow=Math.max(e.slow||0,0.25); else if(fe0==="water"&&((e.slow||0)>0||(e.freezeT||0)>0)) dmg*=1.12; else if(fe0==="fire"&&(e.burnT||0)>0) dmg*=1.12; else if(fe0==="earth"&&((e.stunT||0)>0||(e.breakT||0)>0)) dmg*=1.15; } }
   /* WAVE 2 tuning: boss %HP DoT cap — printed on the boss card (每跳 ≤ 最大生命 0.4%) */
@@ -6867,13 +7066,18 @@ function damageEnemy(e, raw, crit, srcKey, hvx, hvy, hz){
   /* elite shield soaks first — EXCEPT soul and DoT, which bypass shields entirely (printed counter) */
   if(e.shield>0 && dtype!=="soul" && dtype!=="dot"){ const absorbed=Math.min(e.shield, dmg); e.shield-=absorbed; dmg-=absorbed; if(e.shield<=0) dmgNum(e.x, e.y-e.r-16, "破盾！", "#f2c94c", false); if(dmg<=0){ e.flash=0.06; return; } }
   /* Wave A 八岐大蛇・間尺（A4）：三帶間環 — 近帶（<150）間の一撃 ×1.5・中帶（<300）×1.15・遠帶 ×1.0；帶別即場記錄，數字印喺出雲深淵巢穴卡 */
-  if(e.heads){ const md2=Math.hypot(e.x-G.player.x, e.y-G.player.y); e.maaiBand = md2<150?0:(md2<300?1:2); dmg *= [1.5,1.15,1.0][e.maaiBand]; }
+  if(e.heads && e.type==="orochi"){ const md2=Math.hypot(e.x-G.player.x, e.y-G.player.y); e.maaiBand = md2<150?0:(md2<300?1:2); dmg *= [1.5,1.15,1.0][e.maaiBand]; } /* 間尺係八岐大蛇專屬規則（巢穴卡印明）— 其他多首獸（三首犬／喀邁拉）唔食呢條，只行逐首破位 */
   e.hp -= dmg; e.flash = crit?0.13:0.09;
   if(e.boss) bossAddsCheck(e); /* WAVE-P0-CAP: boss adds 75/50/25 */
   if(e.boss) e.lastDmgT = (typeof G!=="undefined" && G && G.time)||0; /* 無敵位偵測：boss 真受傷嗰刻入帳（俾閘擋走嘅唔計） */
   /* Wave A 部位狩獵：河童頭皿（可破弱點部位）／八岐八首 — 傷害同步入當前曝露部位，破位即時入袋＋入結算 */
   if(e.weakPart && !e.weakPart.broken){ const wp=e.weakPart; wp.hp-=dmg; if(wp.hp<=0){ wp.broken=true; if(!REDUCED) grantHitStop(0.09); beep(170,0.16,"sawtooth",0.06,0.45); e.dmg*=wp.breakDmgMul; if(!SAVE.materials) SAVE.materials={}; SAVE.materials[wp.name]=(SAVE.materials[wp.name]||0)+1; dmgNum(e.x, e.y-e.r-26, "破位！【"+wp.name+"】破 — "+ENEMIES[e.type].name+" 失力（攻擊 ×"+wp.breakDmgMul+"）", "#f2c94c", true); G.rings.push({x:e.x,y:e.y,r:8,life:0.4,max:0.4}); if(e.type==="kappa"){ const trT=trialState(); if(!trT.sara){ trT.sara=1; persistSave(); trialCheck(); } } } }
   if(e.heads){ const hd=e.heads[e.headIdx]; if(hd && !hd.broken){ hd.hp-=dmg; if(hd.hp<=0){ hd.broken=true; if(!REDUCED) grantHitStop(0.09); beep(170,0.16,"sawtooth",0.06,0.45); e.headsBroken=(e.headsBroken||0)+1; if(!SAVE.materials) SAVE.materials={}; SAVE.materials["首"]=(SAVE.materials["首"]||0)+1; dropJade(e.x, e.y, 6); dmgNum(e.x, e.y-e.r-30, "破首！（"+e.headsBroken+"／"+e.heads.length+"）首料＋6 玉入結算", "#f2c94c", true); G.rings.push({x:e.x,y:e.y,r:10,life:0.45,max:0.45,fire:true}); const nx=e.heads.findIndex(h2=>!h2.broken); if(nx>=0) e.headIdx=nx; } } }
+  /* Wave B 芬里爾・縛鏈：傷害同步入當前縛鏈 — 斷鏈即階段轉換（fenrirStageUp 改攻擊 pattern，規則印喺縛狼原巢穴卡）＋鏈料入袋 */
+  if(e.chains){ const chn=e.chains[e.chainIdx||0]; if(chn && !chn.broken){ chn.hp-=dmg; if(chn.hp<=0){ chn.broken=true; if(!REDUCED) grantHitStop(0.09); beep(170,0.16,"sawtooth",0.06,0.45); if(!SAVE.materials) SAVE.materials={}; SAVE.materials["鏈"]=(SAVE.materials["鏈"]||0)+1; dropJade(e.x, e.y, 6); dmgNum(e.x, e.y-e.r-30, "斷鏈！（"+(e.chains.filter(c2=>c2.broken).length)+"／"+e.chains.length+"）鏈料＋6 玉入結算", "#b8c8e8", true); G.rings.push({x:e.x,y:e.y,r:12,life:0.5,max:0.5,fire:true}); fenrirStageUp(e); const nx2=e.chains.findIndex(c2=>!c2.broken); if(nx2>=0) e.chainIdx=nx2; } } }
+  /* 恩賜・連鎖雷霆＋震盪爆（扣血後結算・反應源：餵反應環，唔遞迴觸發自己 — 來源唔係武器直擊嗰下） */
+  if(typeof hasBoon==="function" && srcKey && WEAPONS[srcKey] && !G._zbGuard){ if(hasBoon("zeu_chain") && Math.random()<0.20){ G._zbGuard=1; let bo=null,bd9=200; for(const o of G.enemies){ if(!o.dead&&o!==e){ const dd9=Math.hypot(o.x-e.x,o.y-e.y); if(dd9<bd9){ bd9=dd9; bo=o; } } } if(bo){ G.bolts.push({x1:e.x,y1:e.y,x2:bo.x,y2:bo.y,life:0.13}); damageEnemy(bo, dmg*0.4, false, "reaction"); } G._zbGuard=0; }
+    if(e.joltBurst){ const jb=e.joltBurst; e.joltBurst=0; G._zbGuard=1; damageEnemy(e, jb, false, "reaction"); reactPop(e,"震","#ffe9a0"); G._zbGuard=0; } }
   if(G.player.shieldT>0 && typeof skillMutOf==="function" && skillMutOf("aegis").m3==="shatter") G.shieldAbsorb=(G.shieldAbsorb||0)+dmg*0.25; /* WAVE 4 變式・裂盾：持盾期間打出嘅傷害 25% 儲起，盾完結爆開（aegisShatter） */
   if(srcKey && (WEAPONS[srcKey] || srcKey==="pet" || srcKey==="helper")) gainArmorStacks(1); /* 疊甲：造成傷害就疊 — 进攻即係防禦 */
   /* boss theatre: visible 50% seam/phase switch — new pattern + a bark */
@@ -6894,6 +7098,8 @@ function damageEnemy(e, raw, crit, srcKey, hvx, hvy, hz){
       if(G.player.hp<=0){ G.player.hp=0; updateHUD(); die(); return; } } /* A-P1-4：反傷行返傷害閘 — 仁慈無敵窗（800ms）內唔入傷，入傷後開返新窗，唔准繞過印明規則打死人 */
     else if(rdLeft>0){ dmgNum(G.player.x, G.player.y-26, "反傷俾無敵窗擋咗", "#9adbe8", false); }
   }
+  /* Wave B 芬里爾・縛反噬：全縛階段（chainStage 0）俾武器近擊（170 內）→ 反咬（攻擊 ×0.8・扣甲；傷害閘照行 — 疾風／持盾／仁慈窗擋得住；1.2 秒一咬，唔連咬） */
+  if(e.type==="fenrir" && (e.chainStage||0)===0 && srcKey && WEAPONS[srcKey] && dtype!=="soul" && dtype!=="dot" && G.player.hp>0 && G.mode==="play" && Math.hypot(e.x-G.player.x, e.y-G.player.y)<170 && (G.time||0)-(e.lastCounter||-9)>1.2 && canDamagePlayer()){ e.lastCounter=G.time||0; let cd2=Math.max(1, Math.round(e.dmg*0.8)-effArmor()); const drc2=rollDefence(cd2, true); cd2=drc2.dmg; if(!drc2.dodged) cd2=soakShield(cd2); if(cd2>0){ G.player.hp-=cd2; G.player.mercyT=MERCY_MS/1000; dmgNum(G.player.x, G.player.y-26, "縛反噬！", "#b8c8e8", false); updateHUD(); if(G.player.hp<=0){ G.player.hp=0; updateHUD(); die(); return; } } }
   /* 爆裂符：暴擊引爆小玉爆 */
   if(crit && srcKey!=="rune" && hasRuneCond("critNova") && Math.random()<0.18){
     G.rings.push({x:e.x,y:e.y,r:8,life:0.3,max:0.3});
@@ -6940,6 +7146,7 @@ function dropLoot(e, isExtra){
   const boss=e.boss, elite=e.elite;
   const bookSkill = MONSTER_BOOK[e.type];
   let bookCh = boss ? (isExtra?0.30:DROP_BANDS.waveBossBook) : (elite?DROP_BANDS.eliteBook : (bookSkill?0.10:0.02)); /* 獵評額外擲用精英率，唔重複 Boss 必跌 */
+  { let bm=1; for(const cid of ((typeof G!=="undefined"&&G&&G.contracts)||[])){ const cc2=allContracts().find(c=>c.id===cid); if(cc2&&cc2.bookMul) bm*=cc2.bookMul; } if(bm!==1) bookCh=Math.min(1, bookCh*bm); } /* 契・書率：獵書契／不拾玉契／知識契嘅 bookMul 真消費（簽之前印明 ×2 — 印＝計） */
   if(bookSkill && Math.random()<bookCh){
     const sk = boss||elite||bookSkill ? (bookSkill||SKILL_BOOKS[Math.floor(Math.random()*SKILL_BOOKS.length)].skill) : null;
     if(sk){ const b=SKILL_BOOKS.find(x=>x.skill===sk); const mat=boss?"jade":(elite?"gold":"silver"); G.pickups.push({x:e.x,y:e.y,v:0,vx:0,vy:0,ph:Math.random()*7,heal:false,age:0,lootKind:"book",skill:sk,glyph:b.glyph,col:MATERIALS[mat].col,mat:mat}); burst(e.x,e.y,"#8a7a5c",7,60,0.4,3); beep(90,0.1,"sine",0.06,0.5); dmgNum(e.x,e.y-e.r-30,"技能書跌落！","#f2c94c",true); } /* P0-2：每格獨立擲 — 中書唔再 return 吞咗後段（融合核主擲舊版實際 0%） */
@@ -7189,12 +7396,16 @@ function killEnemy(e){
     if(hasOp("yuhua")&&!e.elite&&!e.boss&&Math.random()<0.12) gainJade(1); /* 算子・玉化 */
     if(hasOp("yujin")&&(e.burnT||0)>0){ for(const o of G.enemies.slice()){ if(!o.dead&&o!==e&&Math.hypot(o.x-e.x,o.y-e.y)<70) damageEnemy(o, 15, false, "reaction"); } G.rings.push({x:e.x,y:e.y,r:10,life:0.35,max:0.35,fire:true}); } /* 算子・餘燼：燃死爆開 */
     if(hasOp("huichun")&&!e.elite&&!e.boss) G.player.hp=Math.min(G.player.maxHp, G.player.hp+0.15); /* 算子・回春 */
+    if(typeof hasBoon==="function" && hasBoon("dem_growth") && !e.elite && !e.boss) G.player.hp=Math.min(G.player.maxHp, G.player.hp+0.15); /* 恩賜・生長回春（回春接口・德墨忒爾） */
+    if(typeof hasBoon==="function" && hasBoon("reso_zeu_dem") && e.lastSrc==="reaction" && Math.random()<0.20) gainJade(1); /* 共鳴・風暴豐收：反應擊殺 20% 額外 +1 玉 */
+    if(e.elite && typeof godTrialProgress==="function") godTrialProgress("athena", 1); /* 試煉・盾牆：擊殺精英入帳 */
     if(hasOp("xueji")&&e.elite) G.player.hp=Math.min(G.player.maxHp, G.player.hp+4); /* 算子・血汲 */
     if(hasOp("tuogu")&&Math.random()<0.2){ for(const o of G.enemies.slice()){ if(!o.dead&&o!==e&&Math.hypot(o.x-e.x,o.y-e.y)<60) o.slow=Math.max(o.slow||0,1); } } /* 算子・脫骨：擊殺 20% 緩速周圍 60 內 1 秒 */
     if(hasOp("ranji")&&(e.burnT||0)>0){ G.player.hp=Math.min(G.player.maxHp, G.player.hp+1); if(G.zone!==undefined) G.zone=Math.min(100,(G.zone||0)+2); } /* 算子・燃汲：擊殺燃緊嘅敵人回 1・玉降 +2（讀燃燒狀態） */
     if(hasRuneCond("frostShatter")&&((e.chill||0)>0||(e.freezeT||0)>0)){ for(const o of G.enemies.slice()){ if(!o.dead&&o!==e&&Math.hypot(o.x-e.x,o.y-e.y)<60){ damageEnemy(o, 10, false, "rune"); if(!o.dead){ o.chill=Math.min(3,(o.chill||0)+1); o.chillT=3; } } } G.rings.push({x:e.x,y:e.y,r:10,life:0.35,max:0.35}); if(runewordActive("hanji")) G.player.hp=Math.min(G.player.maxHp, G.player.hp+2); } /* 符文・霜裂：擊殺寒／凍敵人爆霜兼寫寒意俾下一手；符文語・寒汲：霜裂回 2 */
     if((G.ghostT||0)>0){ G.skills.dash.cd=0; G.ghostT=0; dmgNum(G.player.x,G.player.y-46,"鬼斬 — 疾風重置！","#b48ae0",false); } /* 劍鬼專屬變式 */
     try{ flushAffinity(false); }catch(err){} /* WAVE 8：親和儲夠 40 就入賬（唔使等收局） */
+    try{ flushGodTrials(); }catch(err){} /* Wave B：宙斯／德墨忒爾試煉累計入帳（反應／拾玉 — 同親和 flush 同節奏） */
   }
   /* VS 調數包 beats：初首領寶箱／永解首領永久解鎖 */
   if(e.beatBoss && !e._beatPaid){ e._beatPaid=1; showLootCard(bossTheatre("luwu", null).drop); announceEvent("寶箱入手", "初首領擊破 — 㩒寶箱卡領名器"); fireworks(e.x, e.y, true); }
@@ -7507,6 +7718,8 @@ function draftPool(includeEvo){
     if(isPhysicalRun() && Math.random()<0.45) pool.push({ kind:"spec", key:"phys", name:"專精紋・體", en:"SPECIALISATION", glyph:"體", col:"#e8e4da", ds:"物理傷害 +12%（本局疊加）— 無行體術流", price:40 }); }
   /* WAVE 7 — 中階算子入池：每局最多 3 個，規則＋代價印喺卡面 */
   if((G.ops||[]).length<3){ const un=MID_OPS.filter(o=>!(G.ops||[]).includes(o.id)); for(let i=0;i<2&&un.length;i++){ const od=un.splice(Math.floor(Math.random()*un.length),1)[0]; pool.push({ kind:"op", key:od.id, name:"算子・"+od.name, en:"OPERATOR — "+od.stage+"段", glyph:od.stage[0], col:"#c9b8f0", ds:od.ds+"｜代價："+od.cost+"（本局・負重 2）", price:55 }); } }
+  /* WAVE B 希臘恩賜：命名子池（追邊位神就揀邊條線）— 每局最多 3 個恩賜，同算子分開計；共鳴唔入池（達門檻自動授予）；恩賜唔賣（冇價錢以外嘅買法 — 呢度嘅價係局內玉，同打怪掉玉同一個環） */
+  if((G.boons||[]).length<3){ const un2=BOONS.filter(b=>b.god!=="duo" && !(G.boons||[]).includes(b.id)); for(let i=0;i<2&&un2.length;i++){ const bd2=un2.splice(Math.floor(Math.random()*un2.length),1)[0]; pool.push({ kind:"boon", key:bd2.id, god:bd2.god, name:"恩賜・"+bd2.name, en:"BOON — "+BOON_GODS[bd2.god].en, glyph:bd2.glyph, col:bd2.col, ds:bd2.ds+"｜恩賜者："+BOON_GODS[bd2.god].name+"（揀佢嘅恩賜 → 關係 +1）", oneLine:bd2.oneLine, price:55 }); } }
   /* WAVE 5 臨式 graft：今局限定變式 — 唔覆蓋永久變式（冇永久變式嗰招先出） */
   if(Math.random()<0.5){ const sks=["dash","burst","aegis"].filter(k=>((SAVE.skillLv||{})[k]||1)>=2 && !(SAVE.skillMut&&SAVE.skillMut[k]&&SAVE.skillMut[k].m3)); if(sks.length){ const gk=sks[Math.floor(Math.random()*sks.length)]; const gopt=SKILL_MUT[gk].m3[Math.floor(Math.random()*SKILL_MUT[gk].m3.length)]; pool.push({ kind:"graft", key:gk, graftId:gopt.id, name:"臨式・"+gopt.name.split("・")[1], en:"GRAFT", glyph:"臨", col:"#b48ae0", ds:"今局限定（"+({dash:"疾風",burst:"玉爆",aegis:"玉盾"})[gk]+"）："+gopt.ds, price:45 }); } }
   /* VS 式運勢入池：運星 — 揀咗之後每次升級，第 4 選出現率 +4%（公式印喺升級畫面） */
@@ -7533,6 +7746,7 @@ function applyItem(it){
   else if(it.kind==="merge"){ const same=G.weapons.filter(w=>w.key===it.key&&(w.tier||1)===it.tier); if(same.length>=2){ const keep=same[0]; keep.tier=(keep.tier||1)+1; keep.lv=Math.max(keep.lv,3); G.weapons.splice(G.weapons.indexOf(same[1]),1); burst(G.player.x,G.player.y,"#f2c94c",30,150,0.8,4); dmgNum(G.player.x,G.player.y-40,"合併 T"+keep.tier+"！","#f2c94c",true); } }
   else if(it.kind==="evo"){ const w=G.weapons.find(w=>w.key===it.key); w.key=it.evo; w.lv=1; SAVE.lairMats.essence--; persistSave(); firstBanner("evo","首次蛻變名器"); fireworks(G.player.x,G.player.y,true); }
   else if(it.kind==="wup"){ G.weapons.find(w=>w.key===it.key).lv++; }
+  else if(it.kind==="boon"){ if(!G.boons) G.boons=[]; if(G.boons.length>=3) return false; const bd3=boonDef(it.key); if(!bd3||bd3.god==="duo"||G.boons.includes(it.key)) return false; G.boons.push(it.key); if(!SAVE.boonSeen) SAVE.boonSeen={}; SAVE.boonSeen[it.key]=(SAVE.boonSeen[it.key]||0)+1; applyBoon(bd3); const ar=addGodAffinity(bd3.god, 1, "draft 揀咗恩賜・"+bd3.name); dmgNum(p.x,p.y-52,"恩賜・"+bd3.name+" — "+BOON_GODS[bd3.god].name+" 之贈","#ffe9a0",true); stripSay("關係 +1 — "+BOON_GODS[bd3.god].name+" 關係值 "+ar.before+" → "+ar.after+"（draft 揀路）", "#ffe9a0"); boonResonanceCheck(); sfx.level(); }
   else if(it.kind==="op"){ if(!G.ops) G.ops=[]; if(G.ops.length>=capCatCap("o")) return false; /* WAVE-P0-CAP：算子硬頂改 capCatCap("o") */ G.ops.push(it.key); const od=MID_OPS.find(o=>o.id===it.key); dmgNum(p.x,p.y-52,"算子・"+(od?od.name:"")+" — "+(od?od.stage:"")+"段改寫！","#c9b8f0",true); sfx.level(); }
   else if(it.kind==="super"){ G.superOps[it.key]=true; burst(p.x,p.y,ELEMENTS[it.key].col,34,170,0.8,4); G.rings.push({x:p.x,y:p.y,r:12,life:0.7,max:0.7}); dmgNum(p.x,p.y-52,SUPER_OPS[it.key].name+" — 規則改寫！",ELEMENTS[it.key].col,true); sfx.level(); }
   else if(it.kind==="spec"){ if(it.key==="phys"){ G.specRun.phys=(G.specRun.phys||0)+1; } else { G.specRun[it.key]=(G.specRun[it.key]||0)+1; } dmgNum(p.x,p.y-44,"專精紋疊加："+it.name,"#f2c94c",true); }
@@ -7927,17 +8141,21 @@ function computeNearMiss(){
 }
 function prepareDeath(){
   if(G.deathPrepared) return; G.deathPrepared=true;
+  /* Wave B 雙主持輪換：今局主持喺呢度定一次（之後 deathDeliveryHtml／bark 同源讀 G.deathHost），計數入 SAVE.deathHostN — 下一局自動輪到另一位 */
+  G.deathHost=deathHostOf(); SAVE.deathHostN=((SAVE.deathHostN||0)+1); persistSave();
   /* first death always delivers lore shard 1 — death is a delivery, not a receipt */
   if((SAVE.totals.runs||0)===0 && !(SAVE.lore&&SAVE.lore.shards.includes("kunlun"))){
     if(!SAVE.lore) SAVE.lore={shards:[]};
     SAVE.lore.shards.push("kunlun"); if(!G.runLore.includes("kunlun")) G.runLore.push("kunlun"); persistSave();
   }
-  G.deathBark=(DEATH_BARKS.find(b=>b.cause===G.deathCause)||DEATH_BARKS[3]).line;
+  { const barks=(G.deathHost==="hel")?HEL_BARKS:DEATH_BARKS; G.deathBark=(barks.find(b=>b.cause===G.deathCause)||barks[3]).line; } /* Wave B：邊位主持就用邊位嘅口吻（死因分行照舊） */
 }
 function deathDeliveryHtml(){
-  if(!G.runLore||!G.runLore.length) return "";
-  const s=LORE_SHARDS.find(x=>x.lair===G.runLore[G.runLore.length-1]); if(!s) return "";
-  return '<div class="delivery-card">📜 故事碎片 <b>【'+escHtml(s.title)+'】</b> 已送到收藏<br/>'+escHtml(s.text)+'</div>';
+  /* Wave B 雙主持試點：主持身份永遠印明（邊位當值）— 結算數字／碎片規則不變 */
+  const hostPill='<div class="delivery-card">結算主持：<b>'+(G.deathHost==="hel"?"海拉（冥界帳）":"女媧（修補）")+'</b> ・ 雙主持試點（女媧／海拉逐局輪換 — 數字同規則不變）</div>';
+  if(!G.runLore||!G.runLore.length) return hostPill;
+  const s=LORE_SHARDS.find(x=>x.lair===G.runLore[G.runLore.length-1]); if(!s) return hostPill;
+  return hostPill+'<div class="delivery-card">📜 故事碎片 <b>【'+escHtml(s.title)+'】</b> 已送到收藏<br/>'+escHtml(s.text)+'</div>';
 }
 function continueCost(){ return 40+(SAVE.continueUses||0)*30; }
 function showDeathChoice(){
@@ -7988,6 +8206,7 @@ function nextUpgradeHtml(){
   return "下一升級："+best.name+' <span class="pill sm">'+Math.min(SAVE.bank||0,best.cost)+"/"+best.cost+" 玉</span>"+(((SAVE.bank||0)>=best.cost)?" — 返營地即升得！":"");
 }
 function showEnd(){
+  try{ flushGodTrials(); if(typeof G!=="undefined"&&G&&G.contracts&&(G.contracts.includes("loki_shadow")||G.contracts.includes("loki_flame"))) godTrialProgress("loki", 1); }catch(err){} /* Wave B：試煉・雙面 — 簽任一面詭契並完成一局（收局嗰下入帳，關係升降印喺事件橫額） */
   G.mode="over"; hideAll(); $("endOverlay").classList.add("on");
   if(!G._daEndSent){ G._daEndSent=true; daTrack("run_end",{result: G.won?"win":(G._daDied?"lose":"quit")}); } /* Dawn Analytics：結算（勝／敗／主動收尾・撤離） */
   $("bossWrap").classList.remove("on");
@@ -8083,7 +8302,7 @@ const GEAR_SKILLS={ pojia:{name:"破甲", line:"物理打甲：護甲效力 −1
 const GEAR_SKILL_OF={ "破甲砂":"pojia", "玄武甲片":"panshou", "鐵壁符":"panshou", "疾風符":"jixing", "踏風靴":"jixing", "影步符":"jixing", "引玉盤":"yugan", "聚玉陣":"yugan", "貪玉盤":"yugan", "劍冢殘簡":"pojia", "山神像":"panshou", "爆竹引線":"jixing", "續命香":"xuming", "回春佩":"xuming", "丹爐灰":"xuming", "血玉髓":"xuming", "潮汐貝":"yufeng", "避塵符":"yufeng", "裂甲釘":"pojia", "流雲履":"jixing", "霜鱗片":"lengfeng", "寒玉簪":"lengfeng", "雷澤霆砂":"pojia", "應龍鱗佩":"panshou", "霧行斗篷":"yufeng", "寒泉石":"lengfeng", "聽玉鈴":"yugan" };
 function gearSkillPts(id){ if(typeof G==="undefined"||!G||!G.upgrades) return 0; let n=0; for(const nm of G.upgrades) if(GEAR_SKILL_OF[nm]===id) n++; return n; }
 function gearTier(id){ const n=gearSkillPts(id); return n>=5?2:(n>=3?1:0); }
-function capCostOf(it){ if(!it) return 0; if(it.kind==="weapon"||it.kind==="super") return 3; if(it.kind==="evo"||it.kind==="wup"||it.kind==="merge"||it.kind==="graft") return 0; if(it.stat==="heal"||it.stat==="harvest") return 1; if(it.kind==="op") return 2; return 2; }
+function capCostOf(it){ if(!it) return 0; if(it.kind==="weapon"||it.kind==="super") return 3; if(it.kind==="evo"||it.kind==="wup"||it.kind==="merge"||it.kind==="graft") return 0; if(it.kind==="boon") return 0; /* Wave B 恩賜：唔食負重（自己一本帳 — 每局最多 3 個，applyItem 硬頂） */ if(it.stat==="heal"||it.stat==="harvest") return 1; if(it.kind==="op") return 2; return 2; }
 function capBudget(){ return 16 + accountLevel() + 2*(((SAVE.meta||{}).capacity)||0); } /* WAVE-P0-CAP */
 const CAP_CAT_START = { w:4, i:5, o:3 };
 function capCatOf(it){ if(!it) return null; if(capCostOf(it)<=0) return null; if(it.kind==="weapon"||it.kind==="super") return "w"; if(it.kind==="op") return "o"; return "i"; }
@@ -8235,6 +8454,50 @@ const MID_OPS=[
 ];
 for(const o of MID_OPS){ if(OP_ONE_LINES[o.id]) o.oneLine=OP_ONE_LINES[o.id]; } /* 一句話卡面：算子行都要有 oneLine（harness 完整性閘） */
 function hasOp(id){ return !!(typeof G!=="undefined"&&G&&G.ops&&G.ops.includes(id)); }
+/* ================= WAVE B — 希臘恩賜系統 v1（報告 §2.2 移植：恩賜 = 帶神名嘅算子包） =================
+   一神一 signature：雅典娜 = 反彈／格擋＋「暴露」破甲變體、宙斯 = 雷／鏈式傷害、德墨忒爾 = 生長／回復／豐收。
+   每個恩賜本質係一個已存在嘅算子／狀態接口（格擋 block／荊棘 thorns／疊層 expose・jolt／裂變式鏈傷／破陣／採玉 harvest／回春），
+   由神名包裝 — 唔另起系統。恩賜入 draft 命名子池（kind:"boon"，同算子分開計，每局最多 3 個）；
+   唔入夜市、唔收天玉／真錢 — 神嘅嘢只可以用打（draft）同虔誠（關係值）換（§2.7 神級商店 CUT 條款）。 */
+const BOON_GODS = { athena:{ name:"雅典娜", en:"ATHENA", col:"#9adbe8" }, zeus:{ name:"宙斯", en:"ZEUS", col:"#ffe9a0" }, demeter:{ name:"德墨忒爾", en:"DEMETER", col:"#7df0bb" } };
+const BOONS = [
+  { id:"ath_shield", god:"athena", name:"神盾壁壘", glyph:"盾", col:"#9adbe8", ds:"格擋 +10%（格擋接口・40% 上限照計）", oneLine:"雅典娜嘅盾：格擋 +10%。", apply:"block" },
+  { id:"ath_reflect", god:"athena", name:"明鏡反光", glyph:"鏡", col:"#9adbe8", ds:"荊棘 +6（反傷接口：反傷 ＝ 荊棘 ＋ 甲×0.8，印喺暫停頁）", oneLine:"反傷 +6（荊棘介面）。", apply:"thorns" },
+  { id:"ath_expose", god:"athena", name:"暴露之瞳", glyph:"瞳", col:"#9adbe8", ds:"武器命中疊【暴露】（上限 3 層・5 秒）：由第二層起，每層令目標受傷 +6% — 破甲變體（疊層接口）", oneLine:"命中疊暴露，愈打愈入肉。", apply:null },
+  { id:"zeu_chain", god:"zeus", name:"連鎖雷霆", glyph:"雷", col:"#ffe9a0", ds:"武器命中 20% 機會：雷鏈跳最近另一隻（200 內）受今擊 40% 傷害（反應源 — 餵反應環）", oneLine:"命中 20% 跳雷鏈去隔籬。", apply:null },
+  { id:"zeu_jolt", god:"zeus", name:"震盪印記", glyph:"震", col:"#ffe9a0", ds:"武器命中疊【震】（上限 3 層・5 秒）：滿 3 層即爆 25 傷（反應源）兼清層", oneLine:"疊滿三層震，即刻爆開。", apply:null },
+  { id:"zeu_wrath", god:"zeus", name:"天罰", glyph:"罰", col:"#ffe9a0", ds:"打精英／首領 +15%（破陣接口）", oneLine:"專劈精英同首領 +15%。", apply:null },
+  { id:"dem_harvest", god:"demeter", name:"豐收之環", glyph:"穗", col:"#7df0bb", ds:"採玉 +6（採玉接口：每波派息跟複利公式，印喺波末）", oneLine:"採玉 +6，每波派息多啲。", apply:"harvest" },
+  { id:"dem_growth", god:"demeter", name:"生長回春", glyph:"芽", col:"#7df0bb", ds:"擊殺回復 0.15 生命（回春接口・精英／首領唔計）", oneLine:"殺一隻，回少少血。", apply:null },
+  { id:"dem_earth", god:"demeter", name:"大地之息", glyph:"息", col:"#7df0bb", ds:"最大生命 +20（即補 20）＋每波開始回復 5% 最大生命", oneLine:"血上限 +20，每波回血。", apply:"earth" },
+  /* 雙神共鳴（Duo 移植）：同時持有兩位神各 ≥2 個恩賜先開 — 唔入 draft 池，達門檻自動授予，餵入既有反應環 */
+  { id:"reso_ath_zeu", god:"duo", pair:["athena","zeus"], name:"共鳴・雷盾", glyph:"雷", col:"#cfe8f2", ds:"雙神共鳴（雅典娜×宙斯）：你嘅反傷命中嗰下，額外電弧跳最近一隻 12 傷（反應源）", oneLine:"反傷嗰下，順手劈道雷。", apply:null },
+  { id:"reso_ath_dem", god:"duo", pair:["athena","demeter"], name:"共鳴・盾園", glyph:"園", col:"#cfe8f2", ds:"雙神共鳴（雅典娜×德墨忒爾）：格擋成功嗰下回復 1 生命（格擋接口餵回復環）", oneLine:"擋得住，就回得返。", apply:null },
+  { id:"reso_zeu_dem", god:"duo", pair:["zeus","demeter"], name:"共鳴・風暴豐收", glyph:"嵐", col:"#cfe8f2", ds:"雙神共鳴（宙斯×德墨忒爾）：反應擊殺 20% 機會額外 +1 玉（反應環餵經濟環）", oneLine:"反應殺敵，有機會多跌玉。", apply:null },
+];
+function hasBoon(id){ return !!(typeof G!=="undefined"&&G&&G.boons&&G.boons.includes(id)); }
+function boonDef(id){ return BOONS.find(b=>b.id===id)||null; }
+function boonCountByGod(god){ if(typeof G==="undefined"||!G||!G.boons) return 0; return G.boons.filter(id=>{ const b=boonDef(id); return b&&b.god===god; }).length; }
+function applyBoon(bd){ if(!bd||typeof G==="undefined"||!G||!G.player) return; const p=G.player; if(bd.apply==="block") p.block=Math.min(BLOCK_CAP,(p.block||0)+0.10); else if(bd.apply==="thorns") p.thorns=(p.thorns||0)+6; else if(bd.apply==="harvest") p.harvest=(p.harvest||0)+6; else if(bd.apply==="earth"){ p.maxHp+=20; p.hp=Math.min(p.maxHp,p.hp+20); } }
+function boonResonanceCheck(){ if(typeof G==="undefined"||!G||!G.boons) return []; const got=[]; for(const b of BOONS){ if(b.god!=="duo"||G.boons.includes(b.id)) continue; if(boonCountByGod(b.pair[0])>=2&&boonCountByGod(b.pair[1])>=2){ G.boons.push(b.id); got.push(b); if(typeof SAVE!=="undefined"&&SAVE){ if(!SAVE.boonSeen) SAVE.boonSeen={}; SAVE.boonSeen[b.id]=(SAVE.boonSeen[b.id]||0)+1; persistSave(); } if(G.player) dmgNum(G.player.x, G.player.y-58, "雙神共鳴！"+b.name, b.col, true); } } return got; }
+/* ---------- 關係值 v1（虔誠：送禮／試煉／揀路 — 升降永遠印明，唔准靜靜變） ----------
+   SAVE.godAffinity 係神關係帳（同 SAVE.affinity 五行親和分開，唔好撈亂）。來源三條：送禮（銀行玉 — 打返嚟嘅玉，唔係真錢／天玉）、
+   完成嗰位神嘅試煉（+2）、draft 揀咗嗰位神嘅恩賜（+1）。關係 ≥4 解鎖嗰位神嘅專屬契（夜契系統既有接口）；奧丁知識契線 ≥2 開。 */
+const GOD_AFFINITY_UNLOCK = 4;
+const GIFT_COST = 25, GIFT_DAILY_CAP = 2;
+const GOD_TRIALS = {
+  athena:{ name:"試煉・盾牆", target:3, metric:"eliteKills", ds:"擊殺精英 3 隻（累計跨局）" },
+  zeus:{ name:"試煉・雷審", target:15, metric:"reactions", ds:"觸發元素反應 15 次（累計跨局）" },
+  demeter:{ name:"試煉・豐年", target:300, metric:"jadeGained", ds:"拾玉 300（累計跨局）" },
+  odin:{ name:"試煉・斷鏈", target:1, metric:"chainsBroken", ds:"斷芬里爾縛鏈 1 條" },
+  loki:{ name:"試煉・雙面", target:1, metric:"lokiRuns", ds:"簽任一面洛基詭契並完成一局" },
+};
+function godNameOf(god){ return (BOON_GODS[god]||{}).name || (typeof MONSTER_CORE!=="undefined" ? (MONSTER_CORE[god]||{}).name : null) || god; }
+function godAffinity(god){ return ((typeof SAVE!=="undefined"&&SAVE&&SAVE.godAffinity)||{})[god]||0; }
+function addGodAffinity(god, delta, why){ if(typeof SAVE==="undefined"||!SAVE) return {before:0, after:0}; if(!SAVE.godAffinity) SAVE.godAffinity={}; const before=SAVE.godAffinity[god]||0; const after=Math.max(0, before+delta); SAVE.godAffinity[god]=after; persistSave(); return { before:before, after:after, why:why||"" }; }
+function godTrialState(){ if(typeof SAVE==="undefined"||!SAVE) return {}; if(!SAVE.godTrial) SAVE.godTrial={}; return SAVE.godTrial; }
+function godTrialProgress(god, n){ const tr=GOD_TRIALS[god]; if(!tr||typeof SAVE==="undefined"||!SAVE) return; const st=godTrialState(); if(st[god+"_done"]) return; st[tr.metric]=(st[tr.metric]||0)+(n||1); if(st[tr.metric]>=tr.target){ st[god+"_done"]=1; persistSave(); const r=addGodAffinity(god, 2, tr.name+" 完成"); if(typeof announceEvent==="function") announceEvent("試煉完成", godNameOf(god)+"・"+tr.name+" — 關係 "+r.before+" → "+r.after+"（+2）"); } else persistSave(); }
+function flushGodTrials(){ if(typeof G==="undefined"||!G) return; if((G._zeuReact||0)>0){ const n=G._zeuReact; G._zeuReact=0; godTrialProgress("zeus", n); } if((G._demJade||0)>0){ const n=G._demJade; G._demJade=0; godTrialProgress("demeter", n); } }
 /* ---------- 玉降 ZONE ---------- */
 function doZone(){ if(!G||G.mode!=="play"||(G.zoneT||0)>0||(G.zone||0)<100) return; const p=G.player; G.zone=0; G.zoneT=8; G.rings.push({x:p.x,y:p.y,r:16,life:0.6,max:0.6}); dmgNum(p.x,p.y-58,"玉降 ZONE！8 秒 — 傷害・攻速 +25%・移速 +8%","#7df0bb",true); sfx.level(); firstBanner("zone","首次玉降"); fwCutin("玉降 ZONE","八秒・全開","#7df0bb"); if(typeof skillNoteUse==="function") skillNoteUse("zone"); /* NH-SKILL-PROGRESS：gauge 滿先啟動得 = ZONE 正確用過 */ }
 /* WAVE-7-MEIKI：ZONE 入口撳／長撳分工（同一掣同一鍵，唔加掣）— 短撳 = 玉降 ZONE（照舊）；長撳 450ms = 玉解形 */
@@ -8670,6 +8933,7 @@ try{ const nowC=Date.now(); const awayMs=SAVE.updatedAt?(nowC-SAVE.updatedAt):0;
     +'<div><span style="color:var(--ink-dim)">棘齒：算子被 draft／負重預算驅動 → 驅動七段流水線嘅每一格；職業算子被轉職驅動 → 驅動技能家族同營地儀式。引擎永不分叉 — 面目全非嘅係模組，唔係邏輯。</span></div>';
   } }catch(e){}
   try{ const jp=$("japanPanel"); if(jp) jp.innerHTML=regionJapanHtml(); }catch(e){}
+  try{ const np=$("northPanel"); if(np) np.innerHTML=regionNorthHtml(); }catch(e){} /* Wave B：北境區域圖鑑＋奧林匹斯恩賜頁 */
   try{ const hp3=$("hordePanel"); if(hp3) hp3.innerHTML=hordePanelHtml(); }catch(e){} /* WAVE-3-HORDE 圖鑑頁：全部數字由 HORDE／MONSTER_CORE 現計，唔手抄 */
   try{ const fp=$("fusionPanel"); if(fp){ fp.innerHTML=fusionPanelHtml(); bindFusionPanel(fp); } }catch(e){} /* WAVE-6-FUSION：合靈譜（正查／反查／名山／邊數・現計） */
   try{ const w4=$("wave4Panel"); if(w4) w4.innerHTML=wave4PanelHtml(); }catch(e){} /* WAVE-4 圖鑑・機制頁：共鳴／見切階／殘心全表（數字由 RESO／MIKIRI／ZANSHIN 現計，唔手抄） */
@@ -8860,6 +9124,40 @@ function regionJapanHtml(){
   +'<div style="margin-top:.35rem"><b style="color:var(--gold)">地區護符</b>：勾玉（magatama）— 日本招牌可穿戴護符，入符文鑲嵌格：每擊殺 10 隻額外跌 1 玉。</div>'
   +'<div style="margin-top:.35rem;color:var(--ink-dim)">入界註（每條外來條目同文）：天漏裂嘅唔止係天，係各地神話嘅「界」— 諸界嘅獸同神跟住裂縫嚟到呢個世界；嚟到，就要跟呢個世界嘅物理（五行・五狀態・八反應）。原傳統嘅雷／風以融合行同風紋 delivery 入界，唔開新行。</div>';
 }
+/* ===== Wave B 北境區域圖鑑（completable・目標格數印明）＋奧林匹斯恩賜頁（新圖鑑頁型：恩賜收集進度＋關係值）＋ many_heads 同源異傳 ===== */
+const NORTH_CELLS = [
+  { id:"frostgiant", label:"霜巨人", kind:"基礎" }, { id:"draugr", label:"屍鬼", kind:"基礎" },
+  { id:"valkyrie", label:"女武神", kind:"精英" }, { id:"cerberus", label:"冥府三首犬", kind:"精英" },
+  { id:"chimera", label:"喀邁拉", kind:"精英" }, { id:"fenrir", label:"芬里爾", kind:"巢主" },
+  { id:"gods", label:"神頁", kind:"神" },
+];
+function northCellDone(c){ if(c.id==="gods") return godAffinity("odin")>=1 || godAffinity("loki")>=1 || ((SAVE.deathHostN||0)>=2); if(c.id==="fenrir") return ((SAVE.speciesKills||{}).fenrir||0)>=1; return codexStateOf(c.id).st!=="未見聞"; }
+function regionNorthState(){ const cells=NORTH_CELLS.map(c=>({ label:c.label, kind:c.kind, done:northCellDone(c) })); return { cells:cells, done:cells.filter(c=>c.done).length, total:NORTH_CELLS.length }; }
+function olympusHtml(){ /* 奧林匹斯恩賜頁：每神恩賜收集進度（見過／持有過）＋關係值＋專屬契狀態＋共鳴格 — 數字全部讀 SAVE／BOONS，印＝計 */
+  const rows=["athena","zeus","demeter"].map(god=>{ const g=BOON_GODS[god]; const line=BOONS.filter(b=>b.god===god); const seen=line.filter(b=>(SAVE.boonSeen||{})[b.id]).length; const aff=godAffinity(god);
+    return '<div style="margin-top:.3rem"><b style="color:'+g.col+'">'+g.name+'</b>（'+g.en+'）恩賜收集 <b>'+seen+'／3</b>：'+line.map(b=>'<span class="pill sm'+(((SAVE.boonSeen||{})[b.id])?' gold':'')+'" style="margin:0 .2rem .2rem 0">'+(((SAVE.boonSeen||{})[b.id])?'✓ ':'')+b.name+'</span>').join("")+' 關係值 <b>'+aff+'</b> ・ 專屬契：'+(aff>=GOD_AFFINITY_UNLOCK?'已解鎖（準備面契約格）':'關係 ≥'+GOD_AFFINITY_UNLOCK+' 解鎖')+'</div>'; }).join("");
+  const duo=BOONS.filter(b=>b.god==="duo").map(b=>'<span class="pill sm'+(((SAVE.boonSeen||{})[b.id])?' gold':'')+'" style="margin:0 .2rem .2rem 0">'+(((SAVE.boonSeen||{})[b.id])?'✓ ':'')+b.name+'（'+BOON_GODS[b.pair[0]].name+'×'+BOON_GODS[b.pair[1]].name+' 各 ≥2）</span>').join("");
+  return '<div style="margin-top:.55rem"><b style="color:var(--gold)">奧林匹斯恩賜頁</b>（恩賜只入 draft — 追邊位神揀邊條線；唔賣，唔收天玉）</div>'+rows+'<div style="margin-top:.3rem">雙神共鳴：'+duo+'</div>';
+}
+function regionNorthHtml(){
+  const st=regionNorthState();
+  let ceremony="";
+  if(st.done===st.total && !SAVE.northRegionDone){ SAVE.northRegionDone=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned.voltseal=(SAVE.runes.owned.voltseal||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>區域圖鑑完成・儀式</b>：諸神黃昏裂境 "+st.total+"／"+st.total+" — 縛鏈嘅迴響掃過圖鑑一遍。完成獎：雷紋 ×1＋25 玉（一次性，已入袋）。</div>"; }
+  else if(SAVE.northRegionDone) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>區域圖鑑已完成（"+st.total+"／"+st.total+"）— 完成獎已領。</div>";
+  const mh=["orochi","cerberus","chimera"].map(id=>codexStateOf(id).st!=="未見聞");
+  const essay=(mh[0]&&mh[1]&&mh[2])
+    ? "<div style='margin-top:.3rem'>《多首同源異傳》：八岐大蛇（日本・《古事記》）八首 — 逐首破位、間尺三段；刻耳柏洛斯（希臘・赫西俄德《神譜》）三首 — 冥府門犬；喀邁拉（希臘・荷馬《伊利亞特》）三首合體 — 獅首噴火、蛇尾帶毒。三地不約而同將「多首」寫成不可正面硬撼嘅守門者 — 夜獵將佢哋串成同一條 many_heads 母題鏈：破位規則同源（逐首／逐部位破入結算），間尺係大蛇專屬，唔外借。</div>"
+    : "<div style='margin-top:.3rem;color:var(--ink-dim)'>《多首同源異傳》對照短文：見聞三格後解鎖 — 八岐大蛇（"+(mh[0]?"已見聞":"未見聞")+"）＋冥府三首犬（"+(mh[1]?"已見聞":"未見聞")+"）＋喀邁拉（"+(mh[2]?"已見聞":"未見聞")+"）。</div>";
+  return '<span class="px" style="font-size:.52rem;color:#9adbe8">WAVE B — 諸神黃昏裂境（北歐＋希臘）區域圖鑑 ・ REGION CODEX</span>'
+  +'<div style="margin-top:.35rem">完成度 <b>'+st.done+'／'+st.total+'</b> 格（見聞即入格；巢主要討伐過；神頁要同奧丁／洛基有關係，或者見過雙主持輪換）。completable 切片，舊區永遠開放。</div>'
+  +'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+c.kind+'）</span>').join("")+'</div>'
+  +ceremony
+  +'<div style="margin-top:.5rem"><b style="color:var(--gold)">同源異傳・多首鏈</b>（母題鏈 many_heads）：八岐大蛇 ↔ 冥府三首犬 ↔ 喀邁拉。</div>'
+  +essay
+  +'<div style="margin-top:.5rem"><b style="color:var(--gold)">神頁</b>：<b>奧丁</b> — 契主（知識契線）兼縛狼原守門者。<b>洛基</b> — 雙面契主（影面／焰面互斥）兼幻影 rival 嘅神格化試點。<b>海拉</b> — 死亡結算第二主持（同女媧輪換）。<b>宙斯／雅典娜／德墨忒爾</b> — 恩賜者（draft 俾恩賜、試煉出題）。北歐／希臘主神屬文學遺產層（原典層）— 只做 NPC，永不做怪／寵／血條（coreAudit 硬規則）；芬里爾係例外：神話本身就係被縛、被討伐嗰位。</div>'
+  +olympusHtml()
+  +'<div style="margin-top:.35rem;color:var(--ink-dim)">入界註（每條外來條目同文）：天漏裂嘅唔止係天，係各地神話嘅「界」— 諸界嘅獸同神跟住裂縫嚟到呢個世界；嚟到，就要跟呢個世界嘅物理（五行・五狀態・八反應）。霜＝水行冰相態、毒＝木行毒相態、雷行既有雷鏈接口，唔開新行。</div>';
+}
 /* --- 營地・神盤：須佐之男（守門者／契主／神師）— 神喺既有節點出現（準備面／營地），每次接觸 ≤10 秒；選擇全部喺呢度 --- */
 function susanooPrepPanel(cg){ if(!cg) return;
   if((SAVE.nightsCleared||0)>=1 && keeperGateOpen()){ const lab=document.createElement("div"); lab.style.cssText="font-size:.78rem;color:#7ad0e8;margin-top:6px"; lab.textContent="神契 — 須佐之男・風暴契線（代價／補償簽之前全印；同夜契共用最多 2 張）"; cg.appendChild(lab);
@@ -8883,6 +9181,32 @@ function susanooPrepPanel(cg){ if(!cg) return;
     +'<div style="margin-top:.45rem;color:var(--ink-dim)"><b style="color:#f2c94c">天照</b>：季節事件主神・日軸 — 首波只出「天岩戶」事件（光躲起來世界變黑 12 秒），唔出常駐。'+(SAVE.iwatoSeen?'已見聞 ✓':'未見聞 — 等天岩戶嗰夜。')+'</div>'
     +'</div>';
   const ob=gp.querySelector("[data-offering]"); if(ob) ob.addEventListener("click",()=>{ if((SAVE.bank||0)<150){ const mm=$("metaMsg"); if(mm) mm.textContent="獻納未成：銀行玉唔夠 150（現 "+(SAVE.bank||0)+"）— 或者行試煉鏈，一玉都唔使。"; return; } SAVE.bank-=150; if(!SAVE.keeper) SAVE.keeper={}; SAVE.keeper.izumo="offering"; persistSave(); campChanged("須佐之男收下獻納 — 出雲深淵開門（八岐大蛇現身；風暴神契已入準備面契約格）"); });
+}
+/* ===== Wave B 神盤：奧丁（知識契線＋縛狼原守門）／洛基（雙面詭契）／希臘三神（恩賜線）=====
+   神只喺既有節點出現（呢度＝營地準備面、draft、結算）— 唔起神殿、唔加新掣；關係值升降逐格印明；
+   送禮只收銀行玉（打返嚟嘅），唔收天玉／真錢 — 神嘅嘢只可以用打同虔誠換（§2.7）。 */
+function waveBPrepPanel(cg){ if(!cg) return;
+  let gp=document.getElementById("godPanelB"); if(!gp){ gp=document.createElement("div"); gp.id="godPanelB"; const anchor=document.getElementById("godPanel"); if(anchor) anchor.after(gp); else cg.appendChild(gp); }
+  const today=todayStr(); if(!SAVE.giftLog) SAVE.giftLog={};
+  const godRow=(god, extra)=>{
+    const aff=godAffinity(god), tr=GOD_TRIALS[god], st=godTrialState();
+    const prog = tr ? (st[god+"_done"] ? "試煉完成 ✓（關係 +2 已入帳）" : (tr.name+"："+Math.min(st[tr.metric]||0, tr.target)+"／"+tr.target+" — "+tr.ds)) : "";
+    const giftedToday=SAVE.giftLog[god+"@"+today]||0;
+    return '<div style="margin-top:.5rem"><b style="color:'+((BOON_GODS[god]||{}).col||"#b8c8e8")+'">'+godNameOf(god)+'</b> 關係值 <b>'+aff+'</b>'
+      +(prog?' <span style="color:var(--ink-dim)">'+prog+'</span>':'')
+      +(extra||'')
+      +' <button type="button" data-gift="'+god+'" style="margin-left:.4rem;padding:.35rem .6rem;background:#0d0a08;color:var(--gold);border:2px solid var(--bronze);font-weight:900;min-height:2.4rem">送禮 '+GIFT_COST+' 玉（銀行）・關係 +1 — 今日 '+giftedToday+'／'+GIFT_DAILY_CAP+'</button></div>';
+  };
+  const odinUnlock = godAffinity("odin")>=2;
+  const greekRow=(god)=>{ const aff=godAffinity(god); const seen=BOONS.filter(b=>b.god===god).filter(b=>(SAVE.boonSeen||{})[b.id]).length; return godRow(god, ' <span style="color:var(--ink-dim)">恩賜收集 '+seen+'／3 ・ 專屬契：'+(aff>=GOD_AFFINITY_UNLOCK?'已解鎖（準備面契約格揀）':'關係 ≥'+GOD_AFFINITY_UNLOCK+' 解鎖（現 '+aff+'）')+'</span>'); };
+  gp.innerHTML='<div class="sec-label px" style="margin-top:.8rem">GODS 諸神 — 北歐＋希臘（關係值：送禮／試煉／draft 揀恩賜 — 升降永遠印明）</div>'
+    +'<div style="border:2px solid var(--bronze);background:#171310;padding:.6rem .7rem">'
+    + godRow("odin", ' <span style="color:var(--ink-dim)">知識契線：'+(odinUnlock?'已開（準備面契約格揀：密米爾泉／雙鴉眼）':'關係 ≥2 解鎖')+' ・ 縛狼原守門：通關出雲深淵後開（ZONE 梯）</span>')
+    + godRow("loki", ' <span style="color:var(--ink-dim)">雙面詭契：影面（疾風 −25%・生命 −15%）／焰面（傷害 +18%・疾風 +25%）— 同一位神兩面，互斥二揀一，喺契約格揀</span>')
+    + greekRow("athena") + greekRow("zeus") + greekRow("demeter")
+    +'<div style="margin-top:.45rem;color:var(--ink-dim)"><b style="color:#b8c8e8">海拉</b>：死亡結算第二主持 — 同女媧逐局輪換（結算面印明邊位當值，數字不變）。<b style="color:#b8c8e8">恩賜</b>：只入 draft（追邊位神揀邊條線）；雙神共鳴＝兩位神各持 ≥2 個恩賜自動授予。</div>'
+    +'</div>';
+  gp.querySelectorAll("[data-gift]").forEach(btn=>{ btn.addEventListener("click",()=>{ const god=btn.getAttribute("data-gift"); const key=god+"@"+todayStr(); if(!SAVE.giftLog) SAVE.giftLog={}; if((SAVE.giftLog[key]||0)>=GIFT_DAILY_CAP){ const mm=$("metaMsg"); if(mm) mm.textContent="送禮未成："+godNameOf(god)+" 今日已收 "+GIFT_DAILY_CAP+" 份（每日上限 — 虔誠唔係鬥多）"; return; } if((SAVE.bank||0)<GIFT_COST){ const mm=$("metaMsg"); if(mm) mm.textContent="送禮未成：銀行玉唔夠 "+GIFT_COST+"（現 "+(SAVE.bank||0)+" 玉）— 玉要打返嚟，唔賣。"; return; } SAVE.bank-=GIFT_COST; SAVE.giftLog[key]=(SAVE.giftLog[key]||0)+1; const r=addGodAffinity(god, 1, "送禮"); campChanged(godNameOf(god)+" 收下供品 — 關係值 "+r.before+" → "+r.after+"（+1・送禮；銀行玉 −"+GIFT_COST+"）"); }); });
 }
 document.addEventListener("pointerdown", ()=>{ const ov=$("cutinOverlay"); if(ov&&ov.classList.contains("on")){ ov.classList.remove("on"); clearTimeout(window._fwCutinT); } }, true); /* Cut-in 跳過：㩒任意處即走 */
 
@@ -10210,6 +10534,8 @@ function update(dt){
     if(e.freezeT>0) e.freezeT-=dt;
     if(e.stunT>0) e.stunT-=dt;
     if(e.rootT>0) e.rootT-=dt;
+    if(e.exposeT>0){ e.exposeT-=dt; if(e.exposeT<=0) e.expose=0; } /* Wave B 恩賜・暴露（疊層 5 秒到期清層） */
+    if(e.joltT>0){ e.joltT-=dt; if(e.joltT<=0) e.jolt=0; } /* Wave B 恩賜・震（疊層 5 秒到期清層） */
     const def=ENEMIES[e.type], slowMul = (e.slow>0?0.55:1) * ((e.chill||0)>0?(1-0.16*e.chill):1) * ((e.freezeT>0||e.stunT>0||e.rootT>0)?0:1) * ((()=>{ if(G.mires) for(const mz of G.mires){ if(Math.hypot(e.x-mz.x,e.y-mz.y)<mz.r) return 0.55; } return 1; })());
     let tx=p.x, ty=p.y, sp=e.spd*slowMul; /* NH-JIT：教學永不凍結 — 敵速唔因教學調整 */
     if(G.decoys && G.decoys.length && !e.boss){ let bd2=Math.hypot(p.x-e.x,p.y-e.y); for(const dc of G.decoys){ const dd2=Math.hypot(dc.x-e.x,dc.y-e.y); if(dd2<bd2){ bd2=dd2; tx=dc.x; ty=dc.y; } } }
@@ -10333,6 +10659,15 @@ function update(dt){
         else { e.tailT=(e.tailT===undefined?2.2:e.tailT)-dt; if(e.tailT<=0){ e.tailTele=0.8; e.tailX=p.x; e.tailY=p.y; beep(140,0.22,"sawtooth",0.07,0.55,1); dmgNum(e.x, e.y-e.r-26, "八岐大蛇・尾掃！", "#ff7a50", true); } }
       }
     }
+    if(!e.aiHandled && e.type==="fenrir"){ /* Wave B 芬里爾：斷鏈階段制 — 階段 0 全縛只慢爬（aiHandled，唔行通用撲擊）；階段 ≥1 掙鏈震地（0.8 秒填圈預警，同尾掃同誠實規格）；階段 ≥2 噬月獠牙扇射；階段 3 節奏加快。移動：階段 ≥1 唔 set aiHandled，行 Boss 通用分支 */
+      const stF=e.chainStage||0, pdF=Math.hypot(p.x-e.x,p.y-e.y);
+      if(stF===0){ const aF=Math.atan2(ty-e.y,tx-e.x); e.x+=Math.cos(aF)*sp*dt; e.y+=Math.sin(aF)*sp*dt; e.aiHandled=true; }
+      else {
+        if((e.tailTele||0)>0){ e.tailTele-=dt; if(e.tailTele<=0){ G.rings.push({x:e.tailX,y:e.tailY,r:12,life:0.35,max:0.35,fire:true}); burst(e.tailX,e.tailY,"#b8c8e8",14,120,0.4,3); G.trauma=Math.min(1,G.trauma+0.25); if(Math.hypot(p.x-e.tailX,p.y-e.tailY)<130 && canDamagePlayer()){ let dmgF=Math.max(1,20*wakeRageMul(e)-effArmor()); const drsF=rollDefence(dmgF, true); dmgF=drsF.dmg; if(!drsF.dodged) dmgF=soakShield(dmgF); p.hp-=dmgF; p.mercyT=MERCY_MS/1000; G.whiteFlash=0.22; buzz("hurt"); G.hurtFlash=0.32; sfx.hurt(); momentumPush(-HORDE.hurtMom); updateHUD(); if(p.hp<=0){ p.hp=0; die(); return; } } e.tailT=(stF>=3?3.2:4.5); } }
+        else { e.tailT=(e.tailT===undefined?2.0:e.tailT)-dt; if(e.tailT<=0){ e.tailTele=0.8; e.tailX=p.x; e.tailY=p.y; beep(140,0.22,"sawtooth",0.07,0.55,1); dmgNum(e.x, e.y-e.r-26, "芬里爾・掙鏈震地！", "#b8c8e8", true); } }
+        if(stF>=2){ e.shootT-=dt; if(e.shootT<=0 && pdF<430){ e.shootT=(stF>=3?2.0:2.6); const baseF=Math.atan2(p.y-e.y,p.x-e.x); for(let iF=0;iF<5;iF++){ const aF2=baseF+(iF-2)*0.19; G.eprojs.push({x:e.x,y:e.y,vx:Math.cos(aF2)*205,vy:Math.sin(aF2)*205,r:6,dmg:16,life:2.6,col:"#b8c8e8",src:e,age:0}); } dmgNum(e.x, e.y-e.r-24, "噬月獠牙！", "#b8c8e8", true); sfx.boss(); } }
+      }
+    }
     if(!e.aiHandled && e.type==="qiongqi" && G.sk && G.sk.pounce){ // 窮奇 pounce (skill tier)
       e.dashT-=dt;
       if(e.dashState===0&&e.dashT<=0){ e.dashState=1; e.dashT=0.32; const a=Math.atan2(aimY-e.y,aimX-e.x); e.dashVx=Math.cos(a); e.dashVy=Math.sin(a); }
@@ -10379,6 +10714,7 @@ function update(dt){
     else if(canDamagePlayer() && !ENEMIES[e.type].crate && e.hitCd<=0 && contactHitsPlayer(e)){
       e.hitCd=0.65; e.flash=Math.max(e.flash,0.2); G.hurtFlash=0.32; // attacker flashes + red edge flash: no invisible damage
       if(p.thorns) damageEnemy(e, thornsDamage(e), false, "thorns"); /* 反傷隨甲厚：荊棘＋有效護甲×0.8 */
+      if(p.thorns && typeof hasBoon==="function" && hasBoon("reso_ath_zeu")){ let bo2=null,bd10=1e9; for(const o of G.enemies){ if(!o.dead&&o!==e){ const dd10=Math.hypot(o.x-e.x,o.y-e.y); if(dd10<bd10){ bd10=dd10; bo2=o; } } } if(bo2){ G.bolts.push({x1:e.x,y1:e.y,x2:bo2.x,y2:bo2.y,life:0.13}); damageEnemy(bo2, 12, false, "reaction"); } } /* 共鳴・雷盾：反傷嗰下額外電弧跳最近一隻 12 傷（反應源 — 餵反應環） */
       let dmg = e.horde ? hordeContactDamage(e) : Math.max(1, e.dmg*wakeRageMul(e) - effArmor()); /* WAVE-ZONE-DEMO7 R4：接觸第一擊初醒狂暴 ×2（wakeRageMul 食一次即止） */ /* WAVE-3-HORDE：潮獸接觸＝擦傷級（封頂印值，扣甲後更少） */
       if(ENEMIES[e.type].element && HERO_RESIST[G.heroId]===ENEMIES[e.type].element){ dmg=Math.max(1,Math.round(dmg*0.75)); dmgNum(p.x,p.y-40,"屬性防禦 −25%","#9adbe8",false); }
       const defRoll=rollDefence(dmg, true); dmg=defRoll.dmg; /* 格擋減半／閃避全免 — 機會印喺暫停頁 */
@@ -10711,6 +11047,7 @@ function render(){
       if(e.freezeT>0){ ctx.fillStyle="rgba(160,220,245,.38)"; ctx.fillRect(e.x-e.r-2, e.y-e.r-4, e.r*2+4, e.r*2+8); ctx.strokeStyle="rgba(220,245,255,.85)"; ctx.lineWidth=2; ctx.strokeRect(e.x-e.r-2, e.y-e.r-4, e.r*2+4, e.r*2+8); }
       const icons=[];
       if(e.freezeT>0) icons.push(["凍","#9adbe8"]); if(e.burnT>0) icons.push(["燃","#ff9a5c"]); if(e.poisonT>0) icons.push(["毒","#7df0bb"]);
+      if((e.expose||0)>0) icons.push(["露","#9adbe8"]); if((e.jolt||0)>0) icons.push(["震","#ffe9a0"]); /* Wave B 恩賜狀態：暴露／震疊層 icon（長按詳情先出全文） */
       if(e.rootT>0) icons.push(["纏","#7df0bb"]); if(e.stunT>0) icons.push(["暈","#d8a86a"]); if(e.shred>0) icons.push(["碎","#f2c94c"]); if(e.thornsReflect>0) icons.push(["棘","#e8b4d8"]); if((e.chill||0)>0) icons.push(["寒","#9adbe8"]);
       const show=icons.slice(0,3), iwS=statusIconWorld(Z), iw=iwS+1; /* WAVE-1C：狀態 icon 最小顯示尺寸 — 世界格邊 iwS 隨 zoom 反比放大，屏幕恆 ≥12px（statusIconScreen・harness cam.iconMin） */
       show.forEach((ic,ii)=>{ const ix=e.x+(ii-(show.length-1)/2)*iw, iy=e.y-e.r-24, ih=iwS/2;
@@ -11052,6 +11389,7 @@ function resetLairBoss(lair, be, why){ /* 脫戰 reset（無敵位 stuck 專用�
   be.woken=false; be.resetting=true; be.resetUntil=(G.time||0)+1; /* 返巢後 1 秒傷害閘 reason=resetting */
   be.engageT=0; be.lastActNearT=0; be.lastDmgT=0; be.phase2=false; be.dashState=0;
   if(be.heads){ for(const hd of be.heads){ hd.hp=be.maxHp/be.heads.length; hd.broken=false; } be.headsBroken=0; be.headIdx=0; }
+  if(be.chains){ const ccF2=MONSTER_CORE[be.type]; const cfrac2=(ccF2&&typeof ccF2.chainFrac==="number")?ccF2.chainFrac:0.16; for(const cn2 of be.chains){ cn2.hp=be.maxHp*cfrac2; cn2.broken=false; } be.chainIdx=0; be.chainStage=0; if(be.baseSpdFenrir) be.spd=be.baseSpdFenrir*0.35; if(be.baseDmgFenrir) be.dmg=be.baseDmgFenrir; } /* Wave B：芬里爾脫戰返巢 — 縛鏈全復、返全縛階段（同八首／弱點復原同規矩） */
   if(be.weakPart){ be.weakPart.hp=be.weakPart.maxHp; be.weakPart.broken=false; }
   be.partsLeft=3;
   lair.woken=false; lair.warnAt=null; lair.wasIn=false;
@@ -11584,13 +11922,19 @@ function renderWave2Prep(){
   const cg=$("contractGrid"); if(cg){ const locked=(SAVE.nightsCleared||0)<1; cg.innerHTML=""; if(locked){ cg.innerHTML='<div style="font-size:.78rem;color:var(--ink-dim)">首次通夜後解鎖 — 夜契係你自己簽嘅難度。</div>'; }
     else CONTRACTS.forEach(cd5=>{ const on=selContracts.includes(cd5.id); const c=selCard(cd5.name, "傷口："+cd5.wound+"<br/>回報："+cd5.payout, on); c.addEventListener("click",()=>{ if(on) selContracts=selContracts.filter(x=>x!==cd5.id); else { if(selContracts.length>=2) selContracts.shift(); selContracts.push(cd5.id); } persist(); renderMenu(); }); cg.appendChild(c); });
       const ccg=codexContracts().filter(contractUnlocked); if(ccg.length){ const lab=document.createElement("div"); lab.style.cssText="font-size:.78rem;color:var(--gold);margin-top:6px"; lab.textContent="圖鑑契 — 通曉物種／禍亂通關解鎖（同夜契共用最多 2 張）"; cg.appendChild(lab); ccg.forEach(cd5=>{ const on=selContracts.includes(cd5.id); const c=selCard(cd5.name, "傷口："+cd5.wound+"<br/>回報："+cd5.payout, on); c.addEventListener("click",()=>{ if(on) selContracts=selContracts.filter(x=>x!==cd5.id); else { if(selContracts.length>=2) selContracts.shift(); selContracts.push(cd5.id); } persist(); renderMenu(); }); cg.appendChild(c); }); } }
+  /* Wave B 神契：奧丁知識契線（關係 ≥2）／洛基雙面詭契（兩面互斥・二揀一）／希臘專屬契（關係 ≥4）— 未解鎖唔入格，解鎖條件印喺神盤 */
+  { const gb=godContractsAll().filter(c=>c.god!=="susanoo"&&contractUnlocked(c)); if(gb.length){ const lab=document.createElement("div"); lab.style.cssText="font-size:.78rem;color:var(--gold);margin-top:6px"; lab.textContent="神契 — 北歐／希臘諸神（同夜契共用最多 2 張；洛基兩面互斥）"; cg.appendChild(lab); gb.forEach(cd6=>{ const on=selContracts.includes(cd6.id); const c=selCard(cd6.name, "傷口："+cd6.wound+"<br/>回報："+cd6.payout, on); c.addEventListener("click",()=>{ if(on) selContracts=selContracts.filter(x=>x!==cd6.id); else { if(cd6.god==="loki") selContracts=selContracts.filter(x=>x!=="loki_shadow"&&x!=="loki_flame"); /* 雙面互斥：揀一面即退另一面 */ if(selContracts.length>=2) selContracts.shift(); selContracts.push(cd6.id); } persist(); renderMenu(); }); cg.appendChild(c); }); } }
   /* HELPER — 幻影助戰 */
   let hg=$("helperGrid"); if(!hg && cg){ const lab=document.createElement("div"); lab.className="sec-label px"; lab.textContent="HELPER 助戰 — 帶一位幻影獵手（原型替身）・佢嘅元素係多一個反應源"; hg=document.createElement("div"); hg.id="helperGrid"; hg.className="sel-grid two"; cg.after(lab); lab.after(hg); }
   if(hg){ hg.innerHTML=""; HELPERS.forEach(hd3=>{ let sub=hd3.ds;
     if(hd3.id!=="none"){ const wname=(WEAPONS[hd3.main]||{}).name||hd3.main; const pd4=PET_DEFS.find(pp=>pp.id===hd3.pet); const role=(hd3.ds.split("—")[1]||"").trim();
-      sub="流派："+hd3.school+" ・ 主武："+wname+"（"+(ELEMENTS[hd3.mainElem]?ELEMENTS[hd3.mainElem].name:hd3.mainElem)+"行・"+DMG_TYPES[dmgTypeOfKey(hd3.main)].name+"）<br/>靈寵："+(pd4?pd4.name:hd3.pet)+"（"+(ELEMENTS[hd3.petElem]?ELEMENTS[hd3.petElem].name:hd3.petElem)+"行・"+DMG_TYPES[petDmgType(hd3.pet)].name+"）"+(role?"<br/>"+role:"")+"<br/>展示外觀："+(HELPER_COSMETICS[hd3.id]||"素服")+"（主人嘅收藏 — 身份，零戰力）"; }
-    const c=selCard(hd3.id==="none"?hd3.name:("幻影助戰・"+hd3.name), sub, selHelper===hd3.id); c.addEventListener("click",()=>{ selHelper=hd3.id; persist(); renderMenu(); }); hg.appendChild(c); }); }
+      const allyLine = hd3.petSpr ? ("幻影本體："+((MONSTER_CORE[hd3.petSpr]||{}).name||hd3.petSpr)+"（"+(ELEMENTS[hd3.petElem]?ELEMENTS[hd3.petElem].name:hd3.petElem)+"行 — 助戰幻影位，唔佔靈寵格、唔係寵物）") : ("靈寵："+(pd4?pd4.name:hd3.pet)+"（"+(ELEMENTS[hd3.petElem]?ELEMENTS[hd3.petElem].name:hd3.petElem)+"行・"+DMG_TYPES[petDmgType(hd3.pet)].name+"）");
+      sub="流派："+hd3.school+" ・ 主武："+wname+"（"+(ELEMENTS[hd3.mainElem]?ELEMENTS[hd3.mainElem].name:hd3.mainElem)+"行・"+DMG_TYPES[dmgTypeOfKey(hd3.main)].name+"）<br/>"+allyLine+(role?"<br/>"+role:"")+"<br/>展示外觀："+(HELPER_COSMETICS[hd3.id]||"素服")+"（主人嘅收藏 — 身份，零戰力）"; }
+    const lockedB = hd3.id==="hp_valkyrie" && (((SAVE.speciesKills||{}).valkyrie||0)<1); /* Wave B：女武神幻影要討伐過先肯嚟 — 未解鎖印明條件，唔俾揀 */
+    if(lockedB) sub="未解鎖：討伐女武神（精英）一次 — 佢嘅幻影先肯嚟助戰<br/>"+sub;
+    const c=selCard(hd3.id==="none"?hd3.name:("幻影助戰・"+hd3.name), sub, selHelper===hd3.id && !lockedB); if(lockedB) c.classList.add("dim"); else c.addEventListener("click",()=>{ selHelper=hd3.id; persist(); renderMenu(); }); hg.appendChild(c); }); }
   susanooPrepPanel(cg); /* Wave A：須佐之男神盤 — 守門／試煉鏈／獻納／神契格（神喺既有節點出現） */
+  waveBPrepPanel(cg); /* Wave B：奧丁／洛基／希臘三神盤 — 關係值・試煉・送禮・專屬契門檻（神喺既有節點出現，每次接觸 ≤10 秒） */
   fwPrepPanel(cg); /* FULLNESS：夜契盤 — 誓約層／秘契／限時令／令咒・時停・絕境・必殺 印刷數值 */
   const note=$("wave2PrepNote"); if(note) note.innerHTML="架式：主武器強化 +3 後，戰鬥中㩒 Q／架式掣免費切換散↔貫。專精紋同無行（物理）喺營地揀 — 收窄換深度，全部印明。<br/>"+stagePrepHtml();
   /* codex lines */
