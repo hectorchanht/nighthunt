@@ -1769,7 +1769,7 @@ const ECONOMY_RULES = { harvestBase:6, harvestCompound:0.05 };
 const LAIR_WAKE_R = 120; /* 巢穴警戒圈半徑（印＝計）：玩家企入呢個圈，守巢者即出擊 — 名牌／地圖／教學全部印呢個數 */
 const LAIR_WAVE = { kunlun:1, qionglin:1, duanshou:1, hunmirror:1, tianmen:3, diaoya:3, liubo:3, chiyuan:3, leize:5, jiushou:5, fajiao:5, hundunyuan:5, izumo:5 }; /* 巢穴蘇醒波數（分級開放・印＝計）：未到波數 = 波次封印，打唔入亦打唔醒 */
 const LAIR_WARN_S = 3; /* 入圈／驚動預警秒數（印＝計）：預警期內打唔入，離圈即取消返瞓 */
-const LAIR_LEASH_R = LAIR_WAKE_R*1.6; /* 戰鬥半徑／leash（印＝計）= 192：以巢心計，玩家本人企喺呢個半徑外，boss 唔受任何傷害；boss 追出呢個半徑即返巢 reset */
+const LAIR_LEASH_R = 320; /* 戰鬥半徑（印＝計）= 320（EXP-001 實測）：以巢心計，玩家本人企喺呢個半徑外，boss 唔受任何傷害（過渡防狙擊）；同 wake 120 分家，唔再由 wake 推導。boss 本人冇 leash — 入戰後追到分勝負（Hector 2026-12-01 仇恨唔准甩） */
 const CAMP_SAFE_R = 140; /* 營火安全半徑（印＝計）：世界中心營火呢個範圍內永不觸發 wake */
 const BOSS_STUCK_S = 8; /* 無敵位偵測（印＝計）：engaged boss 連續 8 秒冇攻擊動作落喺玩家附近、但期間有受傷 → 判定地形異常，teleport 返巢 reset */
 let lastBossBlock = null; /* 傷害總閘最近一次攔截 {reason:"sealed"|"dormant"|"warning"|"outofarena"|"resetting"|"spawning", t} — harness／真 loop 讀呢度斷言 */
@@ -9441,7 +9441,7 @@ function update(dt){
     }
     if(G.cratePending>0 && G.mode==="play"){ G.cratePending--; G.pendingLevels++; openDraft(); return; }
   }
-  tickBossGate(dt); /* 首領閘 tick：leash 返巢 reset／無敵位偵測／resetting 落旗／入場無敵倒數 — 同 lair 觸發一樣，唔靠逐個武器自律 */
+  tickBossGate(dt); /* 首領閘 tick：stuck 返巢 reset／無敵位偵測／resetting 落旗／入場無敵倒數 — 同 lair 觸發一樣，唔靠逐個武器自律 */
   /* projectiles — spatial hash (cell 72) rebuilt per frame; squared distances, no hypot in the hot loop */
   const SH=new Map();
   for(const e of G.enemies){ if(e.dead) continue; const kk=((e.x/72)|0)+":"+((e.y/72)|0); let a=SH.get(kk); if(!a){ a=[]; SH.set(kk,a); } a.push(e); }
@@ -10314,7 +10314,7 @@ function lairWarnCancel(lair, be){
   lair.warnAt=null; lair.wasIn=false;
   if(be){ wipeBossStatus(be); be.lastDmgT=0; } /* 返瞓：唔留仇恨、唔留 DoT */
 }
-function resetLairBoss(lair, be, why){ /* 脫戰 reset（leash／無敵位）：teleport 返巢、全滿、status＋仇恨全清、回瞓；reset 唔跌嘢唔計殺（呢條路永不經 killEnemy） */
+function resetLairBoss(lair, be, why){ /* 脫戰 reset（無敵位 stuck 專用；位置 leash 已廢除）：teleport 返巢、全滿、status＋仇恨全清、回瞓；reset 唔跌嘢唔計殺（呢條路永不經 killEnemy） */
   if(!lair || !be) return;
   be.x=lair.x; be.y=lair.y; be.hp=be.maxHp; wipeBossStatus(be);
   be.woken=false; be.resetting=true; be.resetUntil=(G.time||0)+1; /* 返巢後 1 秒傷害閘 reason=resetting */
@@ -10341,7 +10341,7 @@ function bossGateReason(e){ /* 首領傷害總閘：回攔截原因或者 null�
     return null;
   }
   if(e.waveBoss){
-    if(Math.hypot(G.player.x-e.x, G.player.y-e.y) > 340) return "outofarena"; /* 波次 boss arena：離 boss 本人太遠（遠程狙擊）唔計傷 */
+    if(Math.hypot(G.player.x-e.x, G.player.y-e.y) > 300) return "outofarena"; /* 波次 boss arena = 300（EXP-001 實測）：= tickBossGate 交戰信用半徑，入傷 ⟺ 入信用，冇灰色帶；離 boss 本人太遠（遠程狙擊）唔計傷 */
     return null;
   }
   return null;
@@ -10358,7 +10358,7 @@ function bossGateBlock(e, reason, srcKey){
     else if(reason==="outofarena") dmgNum(e.x, e.y-e.r-16, "太遠 — 首領唔受呢啲攻擊", "#ffb0a0", true, "gate:out");
   }
 }
-function tickBossGate(dt){ /* 每幀（update 內）：入場無敵倒數／resetting 落旗／leash reset／無敵位偵測 */
+function tickBossGate(dt){ /* 每幀（update 內）：入場無敵倒數／resetting 落旗／stuck reset／無敵位偵測 */
   if(!G || !G.enemies || !G.player) return;
   const now=G.time||0;
   for(const e of G.enemies){
@@ -10373,7 +10373,7 @@ function tickBossGate(dt){ /* 每幀（update 內）：入場無敵倒數／rese
     if(e.lairId){
       const lair=lairById(e.lairId);
       if(!lair || !e.woken) continue;
-      if(Math.hypot(e.x-lair.x, e.y-lair.y) > LAIR_LEASH_R){ resetLairBoss(lair, e, "leash"); continue; } /* 追出 leash → 返巢全滿 */
+      /* 仇恨唔准甩（Hector 2026-12-01 裁決）：入戰後冇位置 leash — boss 追到分勝負，漂到邊都唔返巢唔回血；reset 只剩下面 stuck 兜底 */
       if(stuck){ resetLairBoss(lair, e, "stuck"); continue; } /* 無敵位／卡位：8 秒冇交戰但持續受傷 → teleport reset＋公告 */
     } else if(e.waveBoss && stuck){
       e.x=e.homeX; e.y=e.homeY; e.hp=e.maxHp; wipeBossStatus(e); e.resetting=true; e.resetUntil=now+1; e.lastDmgT=0; e.lastActNearT=now; e.engageT=now; G.bossStuckResets=(G.bossStuckResets||0)+1;
@@ -10389,8 +10389,9 @@ function lairWakeCheck(lair){ /* 巢穴觸發單一出處：封印唔理 → 補
   if(!be){ try{ be=spawnLairBoss(lair); }catch(e){} } /* 守巢者唔在場（spawn 曾被吞）→ 同一 tick 補返，唔等下一幀、唔靠任何旗 */
   const inCamp = Math.hypot(p.x-WORLD.w/2, p.y-WORLD.h/2) < CAMP_SAFE_R;
   const inside = !inCamp && Math.hypot(p.x-lair.x, p.y-lair.y) < LAIR_WAKE_R;
+  const inCombat = !inCamp && Math.hypot(p.x-lair.x, p.y-lair.y) < LAIR_LEASH_R; /* 預警取消以戰鬥半徑 320 計（EXP-001）：企喺正常戰鬥距離（120–320）唔會取消預警 — 修 re-wake trap */
   if(lair.warnAt){
-    if(!inside){ lairWarnCancel(lair, be); return false; } /* 預警期離圈（或入返營火安全區）→ 取消，返瞓 */
+    if(!inCombat){ lairWarnCancel(lair, be); return false; } /* 預警期離開戰鬥半徑（或入返營火安全區）→ 取消，返瞓 */
     if((G.time||0) >= lair.warnAt){ lairWakeComplete(lair, be); lair.wasIn=true; return true; }
     lair.wasIn=true; return false;
   }
