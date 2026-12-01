@@ -500,13 +500,19 @@
       #draftOverlay .dc-line{ font-size:.8rem; color:var(--ink-dim); }
       .gchip{ display:inline-flex; align-items:center; justify-content:center; min-width:1.7rem; height:1.7rem; padding:0 .3rem; margin-right:.3rem; border:2px solid var(--bronze-lo); background:#0d0a08; font-size:1rem; font-weight:900; line-height:1; }
       .gchip b{ font-family:var(--font-disp); font-size:.62rem; margin-left:.25rem; }
-      /* 教學 pill：常駐底部（主動欄之上）、唔入 unsafe 區、唔擋操作 */
-      #tutBar{ position:absolute; left:50%; transform:translateX(-50%); bottom:calc(env(safe-area-inset-bottom, 0px) + 5.6rem); z-index:70; display:none; align-items:center; gap:.55rem; max-width:92%; background:rgba(13,10,8,.92); border:2px solid var(--jade); color:var(--ink); padding:.4rem .5rem .4rem .7rem; }
+      /* 教學 bar：唯一教學表面 — 最頂 slim bar（貼 #stage 頂・safe-area 內）、單行短句、唔擋操作。
+         舊版底部浮卡＋中央 announce 雙出同一步內容（Hector 2026-11-30 真機截圖）已廢：announce 唔再出教學步，bar 係唯一出處。 */
+      #tutBar{ position:absolute; left:50%; transform:translateX(-50%); top:calc(env(safe-area-inset-top, 0px) + .45rem); z-index:70; display:none; align-items:center; gap:.45rem; max-width:94%; max-height:44px; overflow:hidden; background:rgba(13,10,8,.92); border:2px solid var(--jade); color:var(--ink); padding:.28rem .4rem .28rem .6rem; }
       #tutBar.on{ display:flex; }
-      #tutPillText{ font-size:.82rem; line-height:1.45; }
-      #tutPillText b{ color:var(--jade-hi); display:block; font-size:.9rem; }
-      #tutPillText .tut-soft{ display:block; color:var(--ink-dim); font-size:.68rem; margin-top:.15rem; }
-      #tutSkipBtn{ flex:0 0 auto; background:#0d0a08; color:var(--jade-hi); border:2px solid var(--jade-lo); padding:.3rem .6rem; font-weight:900; font-size:.8rem; }
+      #tutPillText{ font-size:.78rem; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      #tutPillText b{ color:var(--jade-hi); font-size:.78rem; }
+      #tutSkipBtn{ flex:0 0 auto; background:#0d0a08; color:var(--jade-hi); border:2px solid var(--jade-lo); padding:.15rem .5rem; font-weight:900; font-size:.72rem; }
+      #tutDetailBtn{ flex:0 0 auto; background:#0d0a08; color:var(--gold); border:2px solid var(--bronze-lo); padding:.15rem .5rem; font-weight:900; font-size:.72rem; pointer-events:auto; }
+      /* 長按詳情細卡：bar 之下、display-only（pointer-events:none）— 完整 body＋凍結說明，步變／完成／跳過／6 秒自動收 */
+      #tutDetail{ position:absolute; left:50%; transform:translateX(-50%); top:calc(env(safe-area-inset-top, 0px) + 3.1rem); z-index:69; display:none; max-width:92%; background:rgba(13,10,8,.94); border:2px solid var(--jade-lo); color:var(--ink); padding:.45rem .6rem; font-size:.78rem; line-height:1.5; pointer-events:none; }
+      #tutDetail.on{ display:block; }
+      #tutDetail b{ color:var(--jade-hi); }
+      #tutDetail .tut-freeze-line{ display:block; color:var(--gold); font-size:.72rem; margin-top:.25rem; }
       /* ===== NH-P0-FIX：面序列化＋非阻塞教學 =====
          .face-hide = 低級面俾高級面壓住嗰陣嘅唯一隱藏手段（display:none !important — 連 inline display 都壓得住，唔係半透明疊住）。
          教學面本體（tutBar／gearToast）pointer-events:none — 只有佢哋自己嘅掣（跳過／復原）攞得返事件；
@@ -630,7 +636,7 @@
       .hdr-lang button{ min-width:2rem; }
     </style>
   </head>
-  <body data-build="WAVE-1C-CAMERA" data-wave3="WAVE-3-HORDE" data-wave4="WAVE-4-RESONANCE" data-wave5="WAVE-5-CIV">
+  <body data-build="WAVE-1C-CAMERA" data-wave3="WAVE-3-HORDE" data-wave4="WAVE-4-RESONANCE" data-wave5="WAVE-5-CIV" data-wave6="WAVE-6-FUSION">
     <div id="stage">
       <div id="hud">
         <!-- ONE slim header row: 波次／時間／玉／等級 + 暫停. HP 喺獵手腳下；流派／攻擊模式／回復／防禦詳情入暫停頁【屬性】 -->
@@ -873,6 +879,7 @@
               <div style="text-align:left;font-size:.84rem;line-height:1.7;background:#1a140d;border:2px solid var(--bronze-lo);padding:.6rem .7rem;margin-top:.6rem"><span class="px" style="font-size:.52rem;color:var(--jade-hi)">RADAR COMPARE 雷達疊圖</span><div class="radar-flex" style="justify-content:flex-start;margin-top:.4rem"><canvas id="codexRadar" width="168" height="168" style="width:168px;height:168px" aria-hidden="true"></canvas><div class="radar-legend"><div><span data-i18n="radar_a">甲（玉）</span> <select id="radarSelA" aria-label="雷達甲" style="max-width:9.5rem"></select></div><div style="margin-top:.3rem"><span data-i18n="radar_b">乙（紅）</span> <select id="radarSelB" aria-label="雷達乙" style="max-width:9.5rem"></select></div><div id="codexRadarCap" style="color:var(--ink-dim);margin-top:.3rem"></div></div></div></div>
               <div id="japanPanel" style="text-align:left;font-size:.8rem;line-height:1.65;margin-top:.7rem;background:#101a14;border:2px solid #4a7a5c;padding:.6rem .7rem"></div>
               <div id="hordePanel" style="text-align:left;font-size:.8rem;line-height:1.65;margin-top:.7rem;background:#131a12;border:2px solid #3e6b34;padding:.6rem .7rem"></div>
+              <div id="fusionPanel" style="text-align:left;font-size:.84rem;line-height:1.65;background:#16121e;border:2px solid #6a5a9a;padding:.6rem .7rem;margin-top:.7rem"></div>
               <div id="tuningPanel" style="text-align:left;font-size:.8rem;line-height:1.65;margin-top:.7rem;background:#141b16;border:2px solid var(--jade-lo);padding:.6rem .7rem">
                 <span class="px" style="font-size:.52rem;color:var(--jade-hi)">TUNING 調校憲法 — 得來不易先甜（掉率帶・TTK 錨・保底全印明）</span>
                 <div style="margin-top:.35rem"><b style="color:var(--gold)">掉率帶</b>：普通獸 裝備 <span class="pill sm">1–2%</span> ・ 精英 裝備 <span class="pill sm">25–40%</span>／書・名器 <span class="pill sm">3–5%</span> ・ 波次 Boss 必跌 1 裝＋書 <span class="pill sm">15–25%</span> ・ 巢穴 Boss 必跌 1–2 裝＋追逐物 <span class="pill sm">8–12%/次</span>。</div>
@@ -1217,7 +1224,8 @@
         </div>
       </div>
       <!-- NH-FTUE-FIX：FTUE 教學 pill（#stage 直接子層 — 疊喺所有 overlay 之上、唔同中央公告重疊） -->
-      <div id="tutBar" aria-live="polite"><span id="tutPillText"></span><button type="button" id="tutSkipBtn">跳過教學</button></div>
+      <div id="tutBar" aria-live="polite"><span id="tutPillText"></span><button type="button" id="tutDetailBtn">詳情</button><button type="button" id="tutSkipBtn">跳過教學</button></div>
+      <div id="tutDetail" aria-hidden="true"></div>
     </div>
 <script async src="https://cdn.jsdelivr.net/npm/pixi.js@7.4.2/dist/pixi.min.js"></script>
 <script>
@@ -1820,6 +1828,17 @@ const PET_DEFS = [
   { id:"kun", name:"鯤", spr:"kun", elem:"water", verb:"吞江 surge", ds:"水行吞江 — 浪環將獸群扯埋一齊，疊寒收成一團。" },
   { id:"wenyao", name:"文鰩", spr:"wenyao", elem:"wood", verb:"環毒 ring", ds:"木行環毒 — 夜飛之魚繞身放毒，毒係火爆燃嘅引信。" },
   { id:"bakeneko", name:"化貓", spr:"bakeneko", elem:"wood", verb:"環毒 ring", ds:"木行環毒 — 高天原裂境嘅伴生化貓，雙尾繞身放毒（日本・民間附會層）。" },
+  /* WAVE-6-FUSION：合靈譜本體入靈寵位 — 河童／玉藻前（core petOk）＋混沌／蜚＋四聖＋黃龍。
+     呢啲本體嘅 instance 主要經合靈／請返到手（黃龍只准特殊合靈）；入寵位之後同其他寵一樣養成。 */
+  { id:"kappa", name:"河童", spr:"kappa", elem:"water", verb:"環繞 orbit", ds:"水行環繞 — 頭皿之水繞身，寒意疊層（日本・民間附會層）。" },
+  { id:"tamamo", name:"玉藻前", spr:"tamamo", elem:"fire", verb:"噴吐 spray", ds:"火行噴吐 — 九尾狐火，渡日演化形（日本・後世演化層）。" },
+  { id:"hundun", name:"混沌", spr:"hundun", elem:"water", verb:"環繞 orbit", ds:"水行環繞 — 元靈混沌，無形之水繞身疊寒。" },
+  { id:"fei", name:"蜚", spr:"fei", elem:"earth", verb:"撲咬 dart", ds:"土行撲咬 — 蟲族小體，跳躍噬咬，震盪起手。" },
+  { id:"qinglong", name:"青龍", spr:"qinglong", elem:"wood", verb:"環繞 orbit", ds:"木行環繞 — 四象之東，蒼木之氣繞身生毒。" },
+  { id:"baihu", name:"白虎", spr:"baihu", elem:"metal", verb:"突角 gore", ds:"金行突撲 — 四象之西，裂風虎噬，碎甲開窗。" },
+  { id:"zhuque", name:"朱雀", spr:"zhuque", elem:"fire", verb:"噴吐 spray", ds:"火行噴吐 — 四象之南，朱炎連珠。" },
+  { id:"xuanwu", name:"玄武", spr:"xuanwu", elem:"water", verb:"守護 guard", ds:"水行守護 — 四象之北，玄甲龜蛇，企喺你前面。" },
+  { id:"huanglong", name:"黃龍", spr:"huanglong", elem:"earth", verb:"守護 guard", ds:"土行守護 — 四象之央，只經特殊合靈（四聖）到手嘅至尊本體。" },
 ];
 /* 助戰 HELPERS — PAD friend-helper pattern. Prototype: shadow-roster aces as 幻影助戰 (honest label).
    Production (codex social page): real friends register an ace; owner earns 友情玉 when borrowed; daily borrow limits; raid bosses for helper parties. */
@@ -1895,7 +1914,7 @@ const SECRET_DROPS = [
   { id:"sec_flask", name:"不竭瓶", ds:"秘藏消耗：回滿生命一次" },
   { id:"sec_crown", name:"荊冠", ds:"秘藏外觀：荊棘之冠（零戰力）" },
 ];
-const PARTS_OF = { luwu:["角","尾","翼"], kaiming:["面","角","爪"], xingtian:["首","斧痕","甲"], taowu:["牙","爪","皮"], hundun:["核","翼","腹"], zhuyan:["臂","牙","毛"], gudiao:["喙","翼","羽"], guiche:["首","羽","爪"], xiezhi:["角","目","蹄"], fenghuang:["羽","冠","尾"], qilin:["角","鱗","蹄"], soulmirror:["鏡","面","芯"], leishen:["鼓","角","爪"], yinglong:["角","鱗","翼"], jiufeng:["首","羽","冠"], zheng:["尾","角","爪"], feiyi:["翼","鱗","尾"], zuochi:["齒","甲","爪"], yayu:["首","牙","鱗"], dafei:["翼","羽","喙"], longzhi:["耳","尾","爪"], chiru:["鱗","鰭","尾"], lushu:["角","蹄","毛"], lili:["距","皮","蹄"], fuzhu:["角","蹄","毛"], wenyao:["翼","鱗","尾"], ershu:["耳","翼","毛"], menghuai:["刺","皮","牙"], heluo:["首","鱗","鰭"], xiqu:["角","皮","蹄"], tianma:["翼","蹄","鬃"], aoyin:["牙","爪","皮"], kui:["皮","角","足"], karasu:["喙","羽","爪"], kappa:["皿","蹼","甲"], oni:["角","棒","牙"], tengu:["鼻","羽","扇"], tamamo:["尾","玉","毛"], bakeneko:["尾","鈴","爪"], orochi:["首","鱗","牙"] };
+const PARTS_OF = { luwu:["角","尾","翼"], kaiming:["面","角","爪"], xingtian:["首","斧痕","甲"], taowu:["牙","爪","皮"], hundun:["核","翼","腹"], zhuyan:["臂","牙","毛"], gudiao:["喙","翼","羽"], guiche:["首","羽","爪"], xiezhi:["角","目","蹄"], fenghuang:["羽","冠","尾"], qilin:["角","鱗","蹄"], soulmirror:["鏡","面","芯"], leishen:["鼓","角","爪"], yinglong:["角","鱗","翼"], jiufeng:["首","羽","冠"], zheng:["尾","角","爪"], feiyi:["翼","鱗","尾"], zuochi:["齒","甲","爪"], yayu:["首","牙","鱗"], dafei:["翼","羽","喙"], longzhi:["耳","尾","爪"], chiru:["鱗","鰭","尾"], lushu:["角","蹄","毛"], lili:["距","皮","蹄"], fuzhu:["角","蹄","毛"], wenyao:["翼","鱗","尾"], ershu:["耳","翼","毛"], menghuai:["刺","皮","牙"], heluo:["首","鱗","鰭"], xiqu:["角","皮","蹄"], tianma:["翼","蹄","鬃"], aoyin:["牙","爪","皮"], kui:["皮","角","足"], karasu:["喙","羽","爪"], kappa:["皿","蹼","甲"], oni:["角","棒","牙"], tengu:["鼻","羽","扇"], tamamo:["尾","玉","毛"], bakeneko:["尾","鈴","爪"], orochi:["首","鱗","牙"], fei:["目","尾","足"], qinglong:["角","鱗","鬚"], baihu:["牙","爪","皮"], zhuque:["羽","冠","尾"], xuanwu:["甲","首","尾"], huanglong:["角","鱗","珠"] };
 const FUSION_PAIRS = [
   { a:"bursttal", b:"poisondart", out:"爆裂毒符", ds:"爆裂＋留毒域（策展融合・新功能，唔係加數）" },
   { a:"flask_fire", b:"flask_water", out:"蒸氣瓶", ds:"全場蒸氣：燃者爆・毒者蔓延" },
@@ -2104,8 +2123,20 @@ const PET_SKILLS = {
   kun:{ name:"吞江環", cd:9, ds:"身邊浪環 120% 寵傷＋寒，兼將敵人扯近 26（聚怪俾範圍技收）" },
   wenyao:{ name:"鰩尾毒環", cd:7, ds:"身邊木環 120% 寵傷＋毒（寫入劇毒狀態：火爆燃／毒蔓延讀佢）" },
   bakeneko:{ name:"雙尾毒環", cd:7, ds:"身邊木環 120% 寵傷＋毒（寫入劇毒狀態：火爆燃／毒蔓延讀佢）— 化貓雙尾一掃，毒先行" },
+  kappa:{ name:"皿水環", cd:8, ds:"身邊水環 120% 寵傷＋寒（寫入寒意狀態：凍結讀佢）— 頭皿之水唔倒瀉，環亦唔斷" },
+  tamamo:{ name:"狐火環", cd:8, ds:"身邊火環 120% 寵傷＋燃（寫入燃燒狀態：爆燃讀佢）— 九尾狐火繞身" },
+  hundun:{ name:"混沌環", cd:8, ds:"身邊水環 120% 寵傷＋寒 — 元靈無形，水自成環" },
+  fei:{ name:"蜚震撲", cd:6, ds:"跳躍撲咬 150% 寵傷＋震盪（寫入暈眩讀取面）— 蟲族小體，快而狠" },
+  qinglong:{ name:"蒼木環", cd:8, ds:"身邊木環 125% 寵傷＋毒 — 四象之東，蒼龍之氣" },
+  baihu:{ name:"裂風突", cd:7, ds:"突撲 170% 寵傷＋碎甲 1 層（寫入碎甲狀態）— 四象之西，虎噬裂風" },
+  zhuque:{ name:"朱炎環", cd:8, ds:"身邊火環 125% 寵傷＋燃 — 四象之南，朱雀炎羽" },
+  xuanwu:{ name:"玄甲守", cd:10, ds:"為你擋下一擊＋回 10 血 — 四象之北，玄甲負嶽" },
+  huanglong:{ name:"黃霖守", cd:10, ds:"為你擋下一擊＋回 14 血 — 四象之央，黃龍中土" },
 };
-function petDmgMul(id){ const c = petCult(id); if (!c) return 1; return (1 + c.atk*0.08) * (c.evolved?1.3:1); }
+function petDmgMul(id){ const c = petCult(id); if (!c) return 1; let m = (1 + c.atk*0.08) * (c.evolved?1.3:1);
+  /* WAVE-6-FUSION 引擎鈎：銘紋連線（攻型線／本行線・每線 +linePct%）＋繼承技（每招 +bredPct%）— 印＝計 */
+  try{ m *= motifDmgMul(id); if(c.bredSkills && c.bredSkills.length) m *= 1 + 0.01*FUSION.bredPct*c.bredSkills.length; }catch(e){}
+  return m; }
 function petNameOf(id){ const d = PET_DEFS.find(p=>p.id===id); if (!d) return ""; const c = petCult(id); if (c && c.playerName) return c.playerName; if (c && c.systemName) return c.systemName; return d.name + (c && c.evolved ? "・蛻" : ""); }
 function consumableDef(id){ return CONSUMABLES.find(c=>c.id===id)||null; }
 /* ACTIVE BAR 主動欄（Hector 2026-11-30 裁決）：右列已有約 10 粒技能掣，底部主動欄上限 5 格 ×54px ≈ 300px 啱電話闊度；11+ 種道具迫玩家揀帶咩入場，選擇先有意義。材料類（血髓／融合核）永不入戰鬥欄，合成／融合搬去行囊面。 */
@@ -2524,6 +2555,16 @@ const MONSTER_CORE = {
   orochi:   { name:"八岐大蛇", en:"YAMATA OROCHI", ja:"八岐大蛇",   name_full:"八岐大蛇", name_reading:"ヤマタノオロチ", element:"water", spr:"orochi",   base:{ hp:2400, spd:30,  dmg:20, r:34, jade:80, score:120 },              skills:[{id:"volley",   name:"八首輪射"},{id:"tailsweep", name:"尾掃"}], gait:{kind:"slither", stride:40, bob:1.2, squash:0.04, lean:0.03, sway:0.12}, drops:{jade:80}, role:"boss_lair", heads:8, tradition:"japan", source_layer:"原典層", living_tradition:false, motif_chain:"many_heads", element_note:"水：出雲河川之主 — 八首即八個可破部位，多目標水行；間尺三帶：近帶間の一撃 ×1.5・中帶 ×1.15・遠帶 ×1.0", lore:{tradition:"日本神話", origin:"原文典籍", note:"八岐大蛇：《古事記》《日本書紀》出雲神話 — 八首八尾，須佐之男斬之，尾中得草薙劍"} },
   susanoo:  { name:"須佐之男", en:"SUSANOO",       ja:"須佐之男",   name_full:"須佐之男命", name_reading:"スサノオノミコト", element:"water", spr:"susanoo",  base:{ hp:999,  spd:0,   dmg:0,  r:16, jade:0,  score:0  },              skills:[{id:"contract", name:"風暴神契"}], gait:{kind:"float",  stride:30, bob:1.6, squash:0.02, lean:0.02, sway:0.03}, drops:{jade:0}, role:"npc_god", tradition:"japan", source_layer:"活宗教・敬謹處理", living_tradition:true, motif_chain:null, element_note:"水（暴風雨）＋風紋 delivery（旋風紋）：風暴係水行加送法，唔開雷／風行", lore:{tradition:"日本神話", origin:"原文典籍", note:"須佐之男：《古事記》斬八岐大蛇者 — 夜獵入面係契主兼出雲深淵守門者，只做 NPC，永不做怪／寵"} },
   amaterasu:{ name:"天照",     en:"AMATERASU",     ja:"天照",       name_full:"天照大御神", name_reading:"アマテラスオオミカミ", element:"fire",  spr:"amaterasu",base:{ hp:999,  spd:0,   dmg:0,  r:16, jade:0,  score:0  },              skills:[{id:"iwato",    name:"天岩戶"}],   gait:{kind:"float",  stride:30, bob:1.6, squash:0.02, lean:0.02, sway:0.03}, drops:{jade:0}, role:"npc_god", tradition:"japan", source_layer:"活宗教・敬謹處理", living_tradition:true, motif_chain:null, element_note:"唔入元素行：陰陽『日』badge 嘅最高代表 — 首波只出季節事件（天岩戶），唔出常駐", lore:{tradition:"日本神話", origin:"原文典籍", note:"天照：《古事記》日神，天岩戶傳說『光躲起來世界變黑』— 夜獵入面係季節事件主神，只做 NPC，永不做怪／寵"} },
+  /* —— WAVE-6-FUSION 血統規格・新 canonical 本體（寫一次・永不俾融合改動）——
+     四聖獸係預先寫好嘅 canonical 本體（合靈譜上嘅高階結果／材料）；黃龍 fusionOnly：只准特殊合靈
+     （青龍＋白虎＋朱雀＋玄武）直出，冇捕獲／掉落／購買任何第二條路 — 佢係 library 入面預寫嘅本體，
+     唔係玩家造出嚟嘅怪。蜚係蟲族代表本體（補齊五族合靈譜）。 */
+  fei:      { name:"蜚",       en:"FEI",           ja:"蜚",         element:"earth", spr:"fei",      base:{ hp:20,   spd:92,  dmg:8,  r:12, jade:2,  score:2  },              skills:[{id:"pounce",   name:"蜚撲"}],     gait:{kind:"hop",    stride:24, bob:3.0, squash:0.10, lean:0.03, sway:0.05}, drops:{jade:2}, petOk:true, lore:{tradition:"華夏・山海經", origin:"原文典籍", note:"《山海經・中次四經》：蜚狀如牛、白首一目、蛇尾，行水則竭、行草則死 — 蟲族小體，跳躍而行"} },
+  qinglong: { name:"青龍",     en:"AZURE DRAGON",  ja:"青龍",       element:"wood",  spr:"qinglong", base:{ hp:420,  spd:56,  dmg:17, r:24, jade:25, score:30 },              skills:[{id:"spread",   name:"蒼木連珠"},{id:"swoop", name:"盤空俯衝"}], gait:{kind:"slither", stride:40, bob:1.4, squash:0.04, lean:0.03, sway:0.12}, drops:{jade:25}, role:"sacred", petOk:true, lore:{tradition:"華夏・四象", origin:"原文典籍", note:"青龍：四象之東，木行蒼龍 — 合靈譜高階本體，特殊合靈（四聖）材料之一"} },
+  baihu:    { name:"白虎",     en:"WHITE TIGER",   ja:"白虎",       element:"metal", spr:"baihu",    base:{ hp:380,  spd:88,  dmg:19, r:22, jade:25, score:30 },              skills:[{id:"pounce",   name:"虎噬撲"},{id:"tripledash", name:"裂風三撲"}], gait:{kind:"quad", stride:38, bob:1.8, squash:0.06, lean:0.06, sway:0.04}, drops:{jade:25}, role:"sacred", petOk:true, lore:{tradition:"華夏・四象", origin:"原文典籍", note:"白虎：四象之西，金行猛虎 — 合靈譜高階本體，特殊合靈（四聖）材料之一"} },
+  zhuque:   { name:"朱雀",     en:"VERMILION BIRD",ja:"朱雀",       element:"fire",  spr:"zhuque",   base:{ hp:340,  spd:76,  dmg:16, r:20, jade:25, score:30 },              skills:[{id:"spread",   name:"朱炎連珠"}], gait:{kind:"flap",   stride:30, bob:2.2, squash:0.05, lean:0.04, sway:0.06, rate:8}, drops:{jade:25}, role:"sacred", petOk:true, lore:{tradition:"華夏・四象", origin:"原文典籍", note:"朱雀：四象之南，火行靈鳥 — 合靈譜高階本體，特殊合靈（四聖）材料之一"} },
+  xuanwu:   { name:"玄武",     en:"BLACK TORTOISE",ja:"玄武",       element:"water", spr:"xuanwu",   base:{ hp:620,  spd:26,  dmg:15, r:26, jade:25, score:30, armor:4 },   skills:[{id:"shell",    name:"玄甲"},{id:"slam", name:"負嶽砸地"}], gait:{kind:"tread", stride:22, bob:1.0, squash:0.08, lean:0.02, sway:0.03}, drops:{jade:25}, role:"sacred", petOk:true, lore:{tradition:"華夏・四象", origin:"原文典籍", note:"玄武：四象之北，水行龜蛇 — 合靈譜高階本體，特殊合靈（四聖）材料之一"} },
+  huanglong:{ name:"黃龍",     en:"YELLOW DRAGON", ja:"黄龍",       element:"earth", spr:"huanglong",base:{ hp:900,  spd:48,  dmg:21, r:28, jade:60, score:60 },              skills:[{id:"volley",   name:"黃霖齊射"},{id:"spread", name:"中土連珠"}], gait:{kind:"float", stride:36, bob:1.6, squash:0.03, lean:0.02, sway:0.05}, drops:{jade:60}, role:"sacred", petOk:true, fusionOnly:true, lore:{tradition:"華夏・四象", origin:"原文典籍", note:"黃龍：四象之央，土行至尊 — 只准特殊合靈（青龍＋白虎＋朱雀＋玄武）直出，冇其他途徑；佢係 library 預寫本體，唔係玩家造怪"} },
 };
 /* — 傳承出處旗（WAVE 4 華夏組）：lore.origin 只准三值 — 原文典籍／後世演化／民間傳承 — */
 const MONSTER_LORE = {
@@ -2553,6 +2594,91 @@ SPR.qiongqi = bake([
 "..oo....oo..",
 "............",
 ], {o:"#d98a3d", O:"#8a5420", e:"#14100b"}, U);
+/* WAVE-6-FUSION 新本體 sprite（core 出世・共用資產） */
+SPR.fei = bake([
+"............",
+"..o......o..",
+"...o....o...",
+"....oooo....",
+"...oeooeo...",
+"...oooooo...",
+"....oooo....",
+"...o.oo.o...",
+"..o......o..",
+"..oo....oo..",
+"............",
+"............",
+], {o:"#a8895a", e:"#14100b"}, U);
+SPR.qinglong = bake([
+"....hh......",
+"...oooo.....",
+"..oooooo....",
+"..oeoooo....",
+"..oooooooo..",
+"...oooooo...",
+"..oo.OO.oo..",
+"..o..OO..o..",
+"..oo....oo..",
+"....oooo....",
+".....oo.....",
+"............",
+], {o:"#3fae8a", O:"#1f6e52", e:"#14100b", h:"#f2c94c"}, U);
+SPR.baihu = bake([
+".oo......oo.",
+".ooo....ooo.",
+"..oooooooo..",
+"..oeooooeo..",
+"..osssssoo..",
+"...oooooo...",
+"..oooooooo..",
+".o.oooooo.o.",
+"...o.oo.o...",
+"...o....o...",
+"..oo....oo..",
+"............",
+], {o:"#e8e4da", s:"#8a8f96", e:"#14100b"}, U);
+SPR.zhuque = bake([
+".....rr.....",
+"....rrrr....",
+"..r.oooo.r..",
+".rr.oeoo.rr.",
+"....oooo....",
+"...oooooo...",
+"..oooooooo..",
+".o.oooooo.o.",
+"....o..o....",
+"....o..o....",
+"...rr..rr...",
+"............",
+], {o:"#e0684a", r:"#f2c94c", e:"#14100b"}, U);
+SPR.xuanwu = bake([
+"............",
+"....ssss....",
+"...sooos....",
+"..oooooooo..",
+".oooooooooo.",
+".ooeooooeoo.",
+".oooooooooo.",
+"..oooooooo..",
+"...oooooo...",
+"..oo....oo..",
+".oo......oo.",
+"............",
+], {o:"#3c5a4a", s:"#c9973f", e:"#14100b"}, U);
+SPR.huanglong = bake([
+"....hh......",
+"...oooo.....",
+"..oooooo....",
+"..oeoooo....",
+"..oooooooo..",
+"...oooooo...",
+"..oo.oo.oo..",
+"..o..oo..o..",
+"..oo....oo..",
+"....oooo....",
+".....oo.....",
+"............",
+], {o:"#f2c94c", e:"#14100b", h:"#e0684a"}, U);
 SPR.taotie = bake([
 ".b........b.",
 ".bb......bb.",
@@ -3431,6 +3557,13 @@ const MONSTER_GAME = {
   /* WAVE-3-HORDE 潮層：behaviour 只准 chaser（冇遠程・冇技能・唔出彈）— 移動／LOD／圍勢全部行 hordeTickEnemy 單一 hook */
   qiongqi_ying:{ behaviour:"chaser" }, mini_ying:{ behaviour:"chaser" }, bifang_ying:{ behaviour:"chaser" },
   orochi:{ behaviour:"boss", boss:true, skill:"volley" },
+  /* WAVE-6-FUSION 新本體行為行（四聖／黃龍唔入波次池 — 只經合靈譜出現；蜚入第 3 波池做蟲族材料面） */
+  fei:{ behaviour:"chaser", skill:"pounce" },
+  qinglong:{ behaviour:"ranged", ranged:true, skill:"spread" },
+  baihu:{ behaviour:"chaser", skill:"pounce", dashes:2 },
+  zhuque:{ behaviour:"ranged", ranged:true, skill:"spread" },
+  xuanwu:{ behaviour:"chaser", skill:"shell" },
+  huanglong:{ behaviour:"ranged", ranged:true, skill:"volley" },
   /* susanoo／amaterasu：role npc_god — 冇 MONSTER_GAME 行，永不入池、永不 spawn、永不做寵 */
 };
 /* ================= WAVE 1D — 六軸雷達（共享核心欄・全宇宙同一套軸） =================
@@ -3468,6 +3601,48 @@ for(const id in MONSTER_CORE){
   c.traits=((c.base&&c.base.spd>=110)?["swift"]:[]);
   c.named=namedSkillsOf(id);
 }
+/* ================= WAVE-6-FUSION — 血統規格（LINEAGE SPEC・共享核心層） =================
+   兩層永不撈亂：
+   (a) Library 層（canonical）：MONSTER_CORE 每隻獸寫一次 — 數值／故事／身份永不俾融合改動；
+       合靈永遠唔寫入 core，coreAudit 逐欄守住零背離。
+   (b) Player 層（instance）：玩家手上嘅寵係 library 本體嘅 instance（SAVE.petCult 養成記錄＋
+       SAVE.fusion 庫存 instance）；融合／銘紋傳承只發生喺 instance 層。instance 帶血統標記
+       （lineage：佢承邊兩隻材料嘅血）— 本體認得返（同一隻九尾狐），血統係玩家自己嘅故事。
+       Canonical 俾認同感，lineage 俾歸屬感。
+   族（race）＝ core 既有身形分類：由 gait 身形派生（四足／步行／踐踏→獸・振翅→羽・蛇行／游水→鱗・
+   跳躍小體→蟲・浮游／無形→靈），具名例外入 RACE_OVERRIDE（帝江＝元靈、旋龜／玄武＝龜鱗、黃龍＝龍鱗）。
+   圖鑑等級（dexLv）＝ 六軸總和 ×0.9（夾 1–60）— 合靈結果等級用材料嘅 dexLv 平均，唔用養成等級，
+   所以結果 100% 可預測（印＝計，coreAudit 逐隻重算）。 */
+const RACES = { beast:"獸", feather:"羽", scale:"鱗", insect:"蟲", spirit:"靈" };
+const RACE_BY_GAIT = { quad:"beast", stride:"beast", tread:"beast", flap:"feather", slither:"scale", swim:"scale", hop:"insect", float:"spirit", still:"spirit" };
+const RACE_OVERRIDE = { dijiang:"spirit", xuangui:"scale", xuanwu:"scale", huanglong:"scale", rival:"spirit" };
+function raceOf(id){ const c=MONSTER_CORE[id]; if(!c) return null; return RACE_OVERRIDE[id] || RACE_BY_GAIT[c.gait&&c.gait.kind] || "beast"; }
+function dexLvOf(id){ const c=MONSTER_CORE[id]; if(!c||!c.axes) return 1; const s=AXIS_KEYS.reduce((a,k)=>a+(c.axes[k]||0),0); return Math.max(1, Math.min(60, Math.round(s*0.9))); }
+for(const id in MONSTER_CORE){ const c=MONSTER_CORE[id]; c.race=raceOf(id); c.dexLv=dexLvOf(id); }
+/* 合靈圖（固定・寫死・永不隨機）：族×族 → 結果族；行×行 → 結果行（相生／相剋規則全覆蓋 25 格）。
+   結果本體 = 結果族＋結果行嘅靈寵位本體入面，圖鑑等級最接近（向上取）「材料 dexLv 平均＋1」嗰隻；
+   冇更高就攞最高嗰隻。特殊合靈（四聖→黃龍）跳出圖表，係譜上嘅名山。 */
+const RACE_CHART = {
+  beast:  { beast:"beast", feather:"feather", scale:"scale", insect:"beast", spirit:"spirit" },
+  feather:{ beast:"feather", feather:"feather", scale:"scale", insect:"insect", spirit:"feather" },
+  scale:  { beast:"scale", feather:"scale", scale:"scale", insect:"insect", spirit:"scale" },
+  insect: { beast:"beast", feather:"insect", scale:"insect", insect:"insect", spirit:"spirit" },
+  spirit: { beast:"spirit", feather:"feather", scale:"scale", insect:"spirit", spirit:"spirit" }
+};
+const ELEM_GEN = { wood:"fire", fire:"earth", earth:"metal", metal:"water", water:"wood" }; /* 相生 */
+const ELEM_COUNTER = { wood:"earth", earth:"water", water:"fire", fire:"metal", metal:"wood" }; /* 相剋 */
+function fuseElemOf(a, b){ if(a===b) return a; if(ELEM_GEN[a]===b) return b; if(ELEM_GEN[b]===a) return a; if(ELEM_COUNTER[a]===b) return ELEM_GEN[a]; return ELEM_GEN[b]; } /* 同行→同行；相生→取子行；相剋→取剋方所生 */
+const FUSION = {
+  linePct: 4,        /* 銘紋連線獎（%）：同行成線（同行）／同型成線 — 起始值 4%，harness 校（印＝計） */
+  bredPct: 3,        /* 繼承技每招寵傷 +%（印喺寵卡／合靈面） */
+  feeBase: 30, feePerLv: 2,       /* 合靈費 = feeBase + 結果 dexLv × feePerLv（玉） */
+  recallBase: 20, recallPerLv: 2, /* 請返費 = recallBase + 本體 dexLv × recallPerLv（玉） */
+  dupNormal: 0.12, dupElite: 0.5, dupBoss: 1, dupHorde: 0.3, /* 同體 instance 掉率：一般／精英／首領／潮影（印喺合靈譜） */
+  motifElite: 0.25, motifBoss: 1, /* 銘紋掉率：精英／首領 */
+  specialTarget: "huanglong", specialMats: ["qinglong","baihu","zhuque","xuanwu"] /* 特殊合靈：四聖 → 黃龍（名山） */
+};
+function fusionFee(resultId){ return FUSION.feeBase + dexLvOf(resultId)*FUSION.feePerLv; }
+function recallFee(bodyId){ return FUSION.recallBase + dexLvOf(bodyId)*FUSION.recallPerLv; }
 function axesOf(id){ const c=MONSTER_CORE[id]; return c?c.axes:null; }
 function axesLine(id, ax){ const a=ax||axesOf(id); if(!a) return ""; return AXIS_KEYS.map(k=>axisName(k)+" "+a[k]).join("・"); }
 function isNamedSkill(e, skillId){ if(!e) return false; const c=MONSTER_CORE[e.type]; return !!((c&&c.named&&c.named.includes(skillId)) || (e.boss && (skillId==="slam"||skillId==="volley"))); }
@@ -3475,7 +3650,7 @@ function isNamedSkill(e, skillId){ if(!e) return false; const c=MONSTER_CORE[e.t
 const ENEMIES = {};
 for(const id in MONSTER_CORE){ const c=MONSTER_CORE[id]; const row=Object.assign({}, c.base, MONSTER_GAME[id]||{}); row.name=c.name; row.spr=c.spr; row.role=c.role||((MONSTER_GAME[id]||{}).boss?"boss":"monster"); row.lore=c.lore||MONSTER_LORE[id]||null;
   /* Wave A 全球擴展欄：tradition／source_layer／motif_chain／element_note 由 core 派生（唔准喺 game 層另寫一份） */
-  row.axes=c.axes; row.traits=c.traits||[]; row.named=c.named||[]; row.tradition=c.tradition||"huaxia"; row.roles=[c.role||row.role].concat(c.roles||[]); if("source_layer" in c) row.sourceLayer=c.source_layer; if("motif_chain" in c) row.motifChain=c.motif_chain; if(c.element_note) row.elementNote=c.element_note; if(c.petOk) row.petOk=true; if(c.living_tradition!==undefined) row.livingTradition=!!c.living_tradition; if(c.name_full) row.nameFull=c.name_full; if(c.name_reading) row.nameReading=c.name_reading;
+  row.axes=c.axes; row.traits=c.traits||[]; row.named=c.named||[]; row.race=c.race; row.dexLv=c.dexLv; row.tradition=c.tradition||"huaxia"; row.roles=[c.role||row.role].concat(c.roles||[]); if("source_layer" in c) row.sourceLayer=c.source_layer; if("motif_chain" in c) row.motifChain=c.motif_chain; if(c.element_note) row.elementNote=c.element_note; if(c.petOk) row.petOk=true; if(c.living_tradition!==undefined) row.livingTradition=!!c.living_tradition; if(c.name_full) row.nameFull=c.name_full; if(c.name_reading) row.nameReading=c.name_reading;
   ENEMIES[id]=row; }
 const MONSTER_ELEMENT = {};
 for(const id in MONSTER_CORE) MONSTER_ELEMENT[id]=MONSTER_CORE[id].element;
@@ -3510,6 +3685,14 @@ function coreAudit(){
     if(rolesA.includes("npc_god") && c.petOk) bad.push(id+": npc_god 唔准有 pet_ok — 神永不做寵");
     if(c.living_tradition && (c.petOk || rolesA.some(r=>["monster","roster","elite","boss","boss_lair","boss_world"].includes(r)))) bad.push(id+": 活宗教條目唔准係可 farm 定位（只准 NPC）");
     if(c.tradition && c.tradition!=="huaxia"){ if(!("source_layer" in c)) bad.push(id+": 外來條目缺 source_layer 欄"); if(!("motif_chain" in c)) bad.push(id+": 外來條目缺 motif_chain 欄"); if(!c.name_full) bad.push(id+": 外來條目缺 name_full（原名全寫）欄"); if(!c.name_reading) bad.push(id+": 外來條目缺 name_reading（讀音）欄"); }
+    /* WAVE-6-FUSION 血統規格守門：族／圖鑑等級係 core 派生欄，逐隻重算對照（背離即 defect）；
+       黃龍 fusionOnly — 只准特殊合靈直出；四聖必須係預寫 canonical 本體（petOk・入譜材料） */
+    if(!c.race || !RACES[c.race]) bad.push(id+": 缺族欄或族唔喺 RACES 表");
+    else if(raceOf(id)!==c.race) bad.push(id+".race 背離派生（core="+c.race+" 派生="+raceOf(id)+"）");
+    if(!c.dexLv) bad.push(id+": 缺圖鑑等級 dexLv 欄");
+    else if(dexLvOf(id)!==c.dexLv) bad.push(id+".dexLv 背離公式（core="+c.dexLv+" 公式="+dexLvOf(id)+"）");
+    if(id==="huanglong" && !c.fusionOnly) bad.push("huanglong: 缺 fusionOnly 旗 — 黃龍只准特殊合靈，唔係玩家造怪、冇第二條路");
+    if(FUSION.specialMats.includes(id) && !c.petOk) bad.push(id+": 四聖材料必須 petOk（入得靈寵位先做得特殊合靈材料）");
   }
   for(const id in ENEMIES){ if(!MONSTER_CORE[id]) bad.push(id+": ENEMIES 有行但 core 冇 — 數據唔准活喺 core 之外"); }
   return bad;
@@ -3554,7 +3737,7 @@ function hordeSpawnInterval(){
   const ph=hordePacingPhase(frac);
   if(ph==="charge") iv*=HORDE.chargeMul;
   else if(ph==="siege") iv*=(1.25-0.4*(frac/HORDE.beats[0])); /* 圍困：間隔 ×1.25 → ×0.85 漸密 */
-  return tutSoftOn()? iv*TUT_SOFT.spawnMul : iv; /* NH-FTUE-FIX：教學段獸潮間隔同步拉長（同主 spawn 同一 TUT_SOFT） */
+  return iv; /* 教學期間世界由 update() 凍結閘全凍（tutFrozenNow）— 唔再用間隔調軟（TUT_SOFT 已刪） */
 }
 function hordeAliveCount(){ if(!G||!G.enemies) return 0; let n=0; for(const e of G.enemies) if(e.horde&&!e.dead) n++; return n; }
 function hordeCapNow(){ return Math.round(HORDE.cap*HORDE.momCapMul[momentumLevel(G?G.momentum:50)+1]); }
@@ -3736,7 +3919,7 @@ function weaponUnlocked(key){ const r=UNLOCK_LADDER.find(u=>u.kind==="weapon"&&u
 const WAVE_TABLE = [
   { wave:1, dur:25, pool:[["qiongqi",10]] },
   { wave:2, dur:30, pool:[["qiongqi",10],["bifang",5],["xuangui",4],["taotie",3]] },
-  { wave:3, dur:35, pool:[["qiongqi",9],["bifang",5],["xuangui",4],["taotie",3],["dijiang",5],["jiuwei",4],["feifei",3],["hundun",3]] },
+  { wave:3, dur:35, pool:[["qiongqi",9],["bifang",5],["xuangui",4],["taotie",3],["dijiang",5],["jiuwei",4],["feifei",3],["hundun",3],["fei",2]] },
   { wave:4, dur:40, pool:[["qiongqi",8],["bifang",6],["xuangui",5],["taotie",4],["dijiang",5],["jiuwei",4],["yingzhao",4],["xiezhi",4],["chenghuang",3],["tiangou",3],["lushu",3],["ershu",3]] },
   { wave:5, dur:0, boss:"luwu", pool:[["qiongqi",8],["bifang",5],["dijiang",4]] },
   { wave:6, dur:45, pool:[["qiongqi",7],["bifang",5],["xuangui",5],["taotie",4],["dijiang",5],["jiuwei",5],["yingzhao",4],["fenghuang",4],["gudiao",4],["zhuyan",3],["xiangliu",3],["zheng",3],["chiru",3],["yayu",2],["lili",3],["xiqu",3],["kappa",2],["oni",2]] },
@@ -4407,7 +4590,7 @@ function normalizeSave(src){
   if(src.updatedAt) out.updatedAt=num(src.updatedAt)||out.updatedAt; /* 歸來禮靠呢個時間戳計 48 小時 — 唔保留就永遠觸發唔到（seeded 驗證捉到） */
   /* P0-1 補齊白名單：以下永久欄位有寫有讀，舊版 normalize 冇保留 → reload 即歸零（行珠／碎／材料／融合核／出雲門／嵐斷／轉行／專精／寵物羈絆／巢穴保底）。逐項保留，唔准靜默洗紀錄。 */
   const keepObj=k=>{ if(src[k]&&typeof src[k]==="object") out[k]=src[k]; };
-  ["gems","gemShards","materials","keeper","sigSkill","sealedGear","trial","fw","gradeBest","orochiBest","secretsFound","converted","phaseOwned","phaseActive","attempts","pityDry","petBond","petCult","helpersUsed","chaseGot","dualWep"].forEach(keepObj);
+  ["gems","gemShards","materials","keeper","sigSkill","sealedGear","trial","fw","gradeBest","orochiBest","secretsFound","converted","phaseOwned","phaseActive","attempts","pityDry","petBond","petCult","helpersUsed","chaseGot","dualWep","fusion"].forEach(keepObj); /* fusion：WAVE-6 合靈 instance 層（入譜／庫存／銘紋格／銘紋庫）— 同 petCult 一樣係永久記錄，唔准 reload 洗走 */
   const keepAny=k=>{ if(src[k]!==undefined) out[k]=src[k]; };
   ["jpRegionDone","iwatoSeen","specMark"].forEach(keepAny); /* specMark 係字串 — keepObj 嘅 object 檢查會擋走佢（harness save.whitelist 捉到） */
   out.fusionCores=Math.min(99999, num(src.fusionCores)); out.mercyStreak=Math.min(9999, num(src.mercyStreak));
@@ -4466,9 +4649,17 @@ const STRINGS = {
   slow_nojade:{zht:"玉唔夠 — 凝時要 {c} 玉/秒（現有 {p} 玉）",en:"Not enough Jade — Condense costs {c} Jade/s (you have {p})",ja:"玉不足 — 凝時は {c}玉/秒（所持 {p}）",ko:"옥 부족 — 응시는 {c}옥/초 (보유 {p})"},
   tut_skip:{zht:"跳過教學",en:"Skip tutorial",ja:"チュートリアルをスキップ",ko:"튜토리얼 건너뛰기"},
   tut_waiting:{zht:"教學進行中 — 第 {s} 步會喺相關事件發生嗰陣出現。",en:"Tutorial in progress — step {s} appears when its moment comes.",ja:"チュートリアル進行中 — ステップ{s}は場面が来たら表示されます。",ko:"튜토리얼 진행 중 — {s}단계는 해당 상황이 오면 나타납니다."},
-  tut_soft:{zht:"教學中：同場敵人 ≤{cap}・出怪間隔 ×{mul}・敵速 ×{spd}",en:"Teaching: enemies ≤{cap} · spawn interval ×{mul} · enemy speed ×{spd}",ja:"指南中：敵 ≤{cap}・出現間隔 ×{mul}・敵速度 ×{spd}",ko:"안내 중: 적 ≤{cap} · 출현 간격 ×{mul} · 적 속도 ×{spd}"},
+  tut_detail:{zht:"詳情",en:"Details",ja:"詳細",ko:"상세"},
+  tut_wait_s:{zht:"教學進行中 — 第 {s} 步稍後出現",en:"Tutorial — step {s} appears soon",ja:"チュートリアル中 — ステップ{s}はまもなく表示",ko:"튜토리얼 중 — {s}단계가 곧 나타납니다"},
+  tut_freeze:{zht:"教學中：世界凍結 — 唔出怪・唔扣血・波次鐘暫停",en:"Tutorial: the world is frozen — no spawns, no damage, wave clock paused",ja:"チュートリアル中：世界は凍結 — 出現なし・ダメージなし・ウェーブ時計停止",ko:"튜토리얼 중: 세계 동결 — 출현 없음·피해 없음·웨이브 시계 정지"},
+  tut_s1s:{zht:"拖動／WASD 移動 — 行一段就完成",en:"Drag / WASD to move — a short walk finishes it",ja:"ドラッグ／WASDで移動 — 少し歩けば完了",ko:"드래그/WASD로 이동 — 조금 걸으면 완료"},
+  tut_s2s:{zht:"武器自動打最近嘅怪 — 保持距離",en:"Your weapon auto-fires at the nearest foe — keep distance",ja:"武器は最寄りの敵を自動攻撃 — 距離を保とう",ko:"무기가 가장 가까운 적을 자동 공격 — 거리 유지"},
+  tut_s3s:{zht:"怪亮預警嗰刻開玉盾／疾風 = 一閃",en:"When a foe flashes its telegraph, Aegis / Dash = Mikiri",ja:"敵の予兆が光った瞬間に玉盾／疾風 = 見切り",ko:"적 예고가 빛나는 순간 옥방패/질풍 = 미키리"},
+  tut_s4s:{zht:"㩒『凝』（付費慢鏡）或『速』（免費加速）試吓",en:"Try Condense (paid slow-mo) or Swift (free speed-up)",ja:"「凝」（有料スロー）か「速」（無料加速）を試そう",ko:"「응시」(유료 슬로모)나 「속도」(무료 가속)를 눌러보세요"},
+  tut_s5s:{zht:"三揀一 — 㩒一張即刻生效",en:"Pick 1 of 3 — applies at once",ja:"3択 — 押せば即有効",ko:"3장 중 1장 — 즉시 적용"},
+  tut_s6s:{zht:"開升級面睇吓，或返出去開下一局",en:"Open an upgrade panel, or head back out",ja:"強化画面を開くか、外に出よう",ko:"강화 화면을 열거나 밖으로 나가세요"},
   tut_done_t:{zht:"教學完成",en:"Tutorial complete",ja:"チュートリアル完了",ko:"튜토리얼 완료"},
-  tut_done_b:{zht:"基本操作已經教晒 — 之後全速開考，唔再調軟。",en:"Basics covered — full pressure from here on, no more softening.",ja:"基本操作は以上 — ここからは通常の圧力で、緩和なし。",ko:"기본 조작은 여기까지 — 이제부터 정상 압력, 완화 없음."},
+  tut_done_b:{zht:"基本操作已經教晒 — 之後全速開考，唔再凍結。",en:"Basics covered — full speed from here on, no more freezes.",ja:"基本操作は以上 — ここからは全速で、凍結なし。",ko:"기본 조작은 여기까지 — 이제부터 전속력, 동결 없음."},
   lit_title:{zht:"識字進度",en:"Glyph Literacy",ja:"識字進度",ko:"글자 이해도"},
   lit_known:{zht:"已識",en:"Known",ja:"習得済み",ko:"익힌 글자"},
   lit_new:{zht:"新字",en:"New glyphs",ja:"新しい字",ko:"새 글자"},
@@ -4929,6 +5120,7 @@ function announceEvent(name, sub, opts){
 }
 function announceTick(dt){
   if(typeof FACE_TEACH_SUPPRESSED!=="undefined" && FACE_TEACH_SUPPRESSED) return; /* NH-P0-FIX：公告（教學級）俾決定／modal 面壓住嗰陣，顯示時鐘暫停 — 排隊等高級面散場先繼續，唔丟棄、唔疊面 */
+  if(typeof FACE_BAR_HELD!=="undefined" && FACE_BAR_HELD) return; /* FTUE 單一表面：tutBar 可見嗰陣公告唔好同框 — 同一套暫停機制，隊列等 bar 散先出 */
   if(announceCurrent){
     announceElapsed+=dt;
     if(announceElapsed>=Math.max(ANNOUNCE.hold, ANNOUNCE.minShow)){
@@ -4982,18 +5174,32 @@ function sfxReset(){ sfxBigT=-1; sfxBigCool=0; const el=$("sfxBig"); if(el){ el.
 /* ===== NH-FTUE-FIX：FTUE 首三輪教學（六步・綁真遊戲事件・可跳過・狀態入 SAVE.tut）=====
    總則：唔開說明書頁、唔開局長文；每步喺事件自然發生嗰刻先出（步1 開局／步2 怪埋身／步3 首次 telegraph／
    步4 夠玉或喘息位／步5 首次 draft／步6 首次入營地），完成即收，唔硬塞時間線。
-   壓力調軟只綁「當前步 active」嗰段（TUT_SOFT 單一常數；數值印喺教學 pill 細字 — 印＝行）：
-   步完、步與步之間、跳過／完成之後，一律回復原值（先教後考，唔好成局軟）。
+   【2026-11-30 Hector 真機裁決・凍結取代調軟】教學係疊喺 gameplay 上面嘅狀態（state stack）：任何步驟
+   顯示期間（tutFrozenNow()）世界模擬全凍 — 怪唔郁、唔攻擊、唔出怪、玩家零傷害、波次鐘暫停；步驟完成／
+   跳過先解凍續行。舊 TUT_SOFT 壓力調軟成套刪除（凍結取代佢，唔留死 code）：嗰陣玩家一路睇字一路俾怪
+   打（combo／傷害字／波次鐘照飛）係缺陷，唔係難度。呢個凍結係「合法可見面 pause」— tutBar 在場＝玩家
+   睇得到點解停、㩒跳過即解凍，同 P0 嗰種隱形 pending 本質唔同；faceWatchdogTick 唔會誤觸（mode 保持
+   "play"＋tutBar 係可見面），唔好為凍結改 watchdog。教學表面只有一個：最頂 slim bar（tutRefreshBar 係
+   唯一渲染出處；announce 唔再出教學步 — 完成公告除外）。
    TUT_LIVE 只由真・開始路徑（開始掣／即刻重開）點著 — harness／pilot 直接叫 startWave 唔會誤觸教學；
    狀態入 SAVE.tut（defaultSave／normalizeSave 白名單），done／skipped 之後永不再教。 */
-const TUT_SOFT = { enemyCap:6, spawnMul:2, enemySpdMul:0.8 };
-const TUT = { moveDist:120, moveTime:1.5, step2Secs:6 };
+const TUT = { moveDist:120, moveTime:1.5, step2Secs:6, step3Secs:5 };
 let TUT_LIVE = false;
 function tutState(){ return (typeof SAVE!=="undefined" && SAVE && SAVE.tut) ? SAVE.tut : { state:"done", step:6 }; }
-function tutSoftOn(){ return tutState().state==="active" && typeof G!=="undefined" && !!G && !!G.tut && (G.tut.activeStep||0)>0; }
-function tutEnemySpdMul(){ return tutSoftOn()? TUT_SOFT.enemySpdMul : 1; }
 function tutText(n, part){ let s=t("tut_s"+n+part); if(n===4) s=s.replace("{c}", TIME_CTRL.slowCost); return s; }
-function tutSoftLine(){ return t("tut_soft").replace("{cap}", TUT_SOFT.enemyCap).replace("{mul}", TUT_SOFT.spawnMul).replace("{spd}", TUT_SOFT.enemySpdMul); }
+/* 凍結條件（單一出處）：教學 active＋有步在場＋身處 play — 步5（draft）／步6（menu）唔入呢個條件，行為不變 */
+function tutFrozenNow(){ return tutState().state==="active" && typeof G!=="undefined" && !!G && !!G.tut && (G.tut.activeStep||0)>0 && G.mode==="play"; }
+let tutDetailStep=0, tutDetailTimer=null, tutDetailHideT=null;
+function hideTutDetail(){ const d=$("tutDetail"); if(d) d.classList.remove("on"); tutDetailStep=0; if(tutDetailHideT){ clearTimeout(tutDetailHideT); tutDetailHideT=null; } }
+function showTutDetail(){
+  const d=$("tutDetail"); if(!d || typeof G==="undefined" || !G || !G.tut) return;
+  const n=G.tut.activeStep||0; if(n<=0) return;
+  tutDetailStep=n;
+  d.innerHTML="<b>"+tutText(n,"t")+"</b> "+tutText(n,"b")+'<span class="tut-freeze-line">'+t("tut_freeze")+"</span>";
+  d.classList.add("on");
+  if(tutDetailHideT) clearTimeout(tutDetailHideT);
+  tutDetailHideT=setTimeout(hideTutDetail, 6000); /* 6 秒自動收 */
+}
 function tutRefreshBar(){
   const bar=$("tutBar"); if(!bar) return;
   const st=tutState();
@@ -5001,9 +5207,11 @@ function tutRefreshBar(){
   bar.classList.toggle("on", !!show);
   if(show){
     const skip=$("tutSkipBtn"); if(skip) skip.textContent=t("tut_skip");
+    const db=$("tutDetailBtn"); if(db) db.textContent=t("tut_detail");
     const tx=$("tutPillText"); const n=G.tut.activeStep||0;
-    if(tx) tx.innerHTML = n>0 ? ("<b>"+tutText(n,"t")+"</b>"+tutText(n,"b")+'<span class="tut-soft">'+tutSoftLine()+"</span>") : ("<b>"+t("tut_waiting").replace("{s}", st.step)+"</b>");
-  }
+    if(tx) tx.innerHTML = n>0 ? ("<b>"+tutText(n,"t")+"</b> "+t("tut_s"+n+"s")) : ("<b>"+t("tut_wait_s").replace("{s}", st.step)+"</b>");
+    if(tutDetailStep && tutDetailStep!==n) hideTutDetail(); /* 步變 → 詳情卡收 */
+  } else hideTutDetail();
 }
 function tutStart(n){
   if(!TUT_LIVE) return false;
@@ -5012,7 +5220,8 @@ function tutStart(n){
   if(G.tut.activeStep===n) return false;
   G.tut.activeStep=n; G.tut.stepT=0;
   if(n===4) G.tut.step4Shown=true;
-  if(n!==5) announceEvent(tutText(n,"t"), tutText(n,"b")); /* 步5 喺 draft 面：提示只入 pill（tutBar 疊喺 overlay 之上），唔同決策面搶中央 */
+  /* 教學只准一個表面：tutBar 係唯一渲染出處 — 唔再經 announceEvent 出中央大卡（舊版頂部金框＋底部綠框
+     同一步出兩次，Hector 真機截圖實證）。tutComplete 嘅 tut_done 公告保留（完成公告，唔係步驟表面）。 */
   daTutStep("ftue_step"+n, n);
   tutRefreshBar();
   return true;
@@ -5060,11 +5269,44 @@ function tutTick(dt){
   } else if(T.activeStep===2){
     if(T.stepT>=TUT.step2Secs || (G.kills||0)>=1) tutComplete(2);
   } else if(T.activeStep===3){
+    /* 凍結完成路徑（唔加會死鎖）：凍結期間 telegraph 掛喺玩家面前唔會落下嚟 — 睇夠 TUT.step3Secs 秒當已
+       展示完成；解凍後嗰下 dash 照落嚟俾玩家實戰（一閃成功路徑照舊，見 tutTick 之外嘅判定）。 */
+    if(tutFrozenNow() && T.stepT>=TUT.step3Secs){ tutComplete(3); return; }
     const live=tutTelegraphLive(true);
     if((T._teleCount||0)>=2 && !live) tutComplete(3); /* 兩次時機都過咗未成功 → 當已展示完成，永唔卡死教學 */
   }
 }
+/* 凍結期間淨玩家移動：速度公式同 update() 步行分支逐項一致（泥沼／疾行紋／玉降移速／絕境移速／滑地慣性），
+   但唔行荊棘傷害、唔行 dashStrike；G.dashT 照倒數唔郁位（凍結中唔俾 dash 衝出教學畫面）；
+   行完照 clamp 世界邊＋resolveWalls＋相機跟隨。世界其餘一切（G.t／波次鐘／spawn／敵 AI／寵／武器／天氣）唔推進。 */
+function tutFrozenMove(dt){
+  const p=G.player; if(!p) return;
+  const v=(G.brace||(p.petrifyT||0)>0)?{x:0,y:0}:inputVec(), mag=Math.min(1, Math.hypot(v.x,v.y));
+  if(G.dashT>0){ G.dashT-=dt; /* 照倒數，唔郁位、唔出 dashStrike */ }
+  else {
+    const mud = inPatch(p.x,p.y,"mud")? 0.55 : 1;
+    const sp=p.spd * (0.35+0.65*mag) * mud * (1+0.04*gearTier("jixing")) * ((G.zoneT||0)>0?1.08:1) * (typeof desperateSpdMul==="function"?desperateSpdMul():1);
+    const slickF = (G.terrainId==="frost"?0.88:0) + (weatherDef().slick||0)*0.55;
+    if(slickF>0.05){
+      const k=Math.min(1, dt*(7-5.5*slickF));
+      p.ivx += (v.x*sp-p.ivx)*k; p.ivy += (v.y*sp-p.ivy)*k;
+      p.x += p.ivx*dt; p.y += p.ivy*dt; p.pvx=p.ivx; p.pvy=p.ivy;
+    } else { p.x += v.x*sp*dt; p.y += v.y*sp*dt; p.pvx=v.x*sp; p.pvy=v.y*sp; p.ivx=p.pvx; p.ivy=p.pvy; }
+    p.walk = (v.x||v.y)? p.walk+dt*11 : 0;
+  }
+  p.x=Math.max(18,Math.min(WORLD.w-18,p.x)); p.y=Math.max(18,Math.min(WORLD.h-18,p.y));
+  resolveWalls(p,14);
+  if(v.x) p.face = v.x<0?-1:1;
+  if(v.x||v.y){ const vl=Math.hypot(v.x,v.y)||1; G.aimDir={x:v.x/vl, y:v.y/vl}; }
+  const camTgtX=clampCamAxis(p.x-viewW()/2, viewW(), WORLD.w), camTgtY=clampCamAxis(p.y-viewH()/2, viewH(), WORLD.h);
+  G.cam.x+=(camTgtX-G.cam.x)*Math.min(1,dt*5); G.cam.y+=(camTgtY-G.cam.y)*Math.min(1,dt*5);
+}
 { const sb2=$("tutSkipBtn"); if(sb2) sb2.addEventListener("click", tutSkip); }
+{ const db2=$("tutDetailBtn"); if(db2){ /* 長按 ≥400ms 先開詳情（短㩒唔開 — bar 本體 pointer-events:none，呢粒 chip 係唯一入口） */
+  const startLP=()=>{ if(tutDetailTimer) clearTimeout(tutDetailTimer); tutDetailTimer=setTimeout(showTutDetail, 400); };
+  const stopLP=()=>{ if(tutDetailTimer){ clearTimeout(tutDetailTimer); tutDetailTimer=null; } };
+  db2.addEventListener("pointerdown", startLP); db2.addEventListener("pointerup", stopLP); db2.addEventListener("pointerleave", stopLP); db2.addEventListener("pointercancel", stopLP);
+} }
 function showBossCard(kind, lairId){
   const th=bossTheatre(kind, lairId), drop=WEAPONS[th.drop], card=$("bossCard"); if(!card||!drop) return;
   $("bossCardName").textContent=ENEMIES[kind].name;
@@ -5434,8 +5676,8 @@ function addXP(v){
 const CAP_STEPS = [ [0,90],[60,120],[120,150],[180,180],[240,210],[300,240],[420,270],[540,300] ];
 let PERF_CAP = 300;
 function capStepAt(t){ let c=CAP_STEPS[0][1]; for(const s of CAP_STEPS){ if(t>=s[0]) c=s[1]; } return c; }
-function enemyCapNow(){ const base=Math.min(capStepAt(G?(G.time||0):0), PERF_CAP); return tutSoftOn()? Math.min(base, TUT_SOFT.enemyCap) : base; } /* NH-FTUE-FIX：教學步 active 嗰段先壓上限（TUT_SOFT），步完即回原值 */
-function waveSpawnInterval(){ if(!G) return 1; const wv=G.wave||1; const density = G.waveElapsed<5 ? 0.7 : (G.waveT<=5 ? 1.2 : 1.0); const pace = G.legacyPace ? PACE_OLD : PACE_NEW; const base = Math.max(wv>=6?pace.floorLate:pace.floor, (pace.base - wv*0.11 - G.waveElapsed*0.006)/density) * (G.forkMod?0.7:1); return tutSoftOn()? base*TUT_SOFT.spawnMul : base; } /* NH-FTUE-FIX：主 spawn 間隔抽出做單一出處（公式同舊 inline 版逐字一致）；教學段 ×TUT_SOFT.spawnMul */
+function enemyCapNow(){ const base=Math.min(capStepAt(G?(G.time||0):0), PERF_CAP); return base; } /* 教學步 active 嗰段世界全凍（tutFrozenNow），唔再壓上限（TUT_SOFT 已刪） */
+function waveSpawnInterval(){ if(!G) return 1; const wv=G.wave||1; const density = G.waveElapsed<5 ? 0.7 : (G.waveT<=5 ? 1.2 : 1.0); const pace = G.legacyPace ? PACE_OLD : PACE_NEW; const base = Math.max(wv>=6?pace.floorLate:pace.floor, (pace.base - wv*0.11 - G.waveElapsed*0.006)/density) * (G.forkMod?0.7:1); return base; } /* 主 spawn 間隔單一出處（公式同舊 inline 版逐字一致）；教學段由凍結閘接管，唔再 ×調軟倍率（TUT_SOFT 已刪） */
 function bossAddsCap(){ return Math.max(26, Math.round(enemyCapNow()*0.35)); } /* 首領戰隨從上限 = 場上上限 ×0.35（下限 26） */
 function govTierFor(d){ return d>380?3 : d>300?2 : d>220?1 : 0; } /* R3/R4 governor 階梯 — frame loop 同 harness 共用同一條公式 */
 
@@ -5660,7 +5902,7 @@ function resoPetKill(){ if(!resoOn()) return; G.resoComboT=0; resoGain(RESO.gain
 function resoOnPlayerHurt(){ /* 獵人受擊 → 身邊靈寵一齊被掃倒 = 斷鏈 */
   if(!resoOn()) return; const pet=G.pet; if(!pet || (pet.downT||0)>0) return;
   if(Math.hypot(pet.x-G.player.x, pet.y-G.player.y)>RESO.knockRange) return;
-  pet.downT=RESO.knockDownT; G.reso=Math.max(0,(G.reso||0)-RESO.dropKnock); G.resoComboT=RESO.comboGrace; /* 即刻開始衰減 */
+  pet.downT=RESO.knockDownT*motifGuardMul(pet.id); G.reso=Math.max(0,(G.reso||0)-RESO.dropKnock); G.resoComboT=RESO.comboGrace; /* 即刻開始衰減；WAVE-6-FUSION：銘紋守型線 — 每線擊倒時間 −linePct% */
   dmgNum(pet.x, pet.y-30, "靈寵被擊倒！共鳴 −"+RESO.dropKnock, "#ff9a5c", true);
 }
 function tickReso(dt){
@@ -6243,6 +6485,7 @@ function killEnemy(e){
     revealDim("grade","新維度：獵評 — 精英／首領打得快＋無傷，掉落更完整更高階（PAR 印喺 Boss 卡）");
   }
   if(!SAVE.speciesKills) SAVE.speciesKills={}; SAVE.speciesKills[e.type]=(SAVE.speciesKills[e.type]||0)+1;
+  try{ fusionKillHook(e); }catch(err){} /* WAVE-6-FUSION：入譜登記＋同體 instance 供應（獸潮最快）＋銘紋掉落 — 環咬合入獵場 */
   /* Wave A hooks：試煉鏈入賬（玉藻前精英）／大蛇破位結算／風暴契・以暴制暴回氣／勾玉計數 */
   if(e.type==="tamamo" && e.elite){ const trM=trialState(); if(!trM.tamamo){ trM.tamamo=1; persistSave(); trialCheck(); } }
   if(e.type==="orochi"){ const hb=e.headsBroken||0; if(!SAVE.orochiBest) SAVE.orochiBest=0; if(hb>SAVE.orochiBest){ SAVE.orochiBest=hb; persistSave(); } dmgNum(e.x, e.y-e.r-84, "破位結算：破首 ×"+hb+"／8 — 每首首料＋6 玉已入袋", "#f2c94c", true); }
@@ -7270,6 +7513,363 @@ function renderFork(){
     +'<button type="button" data-fork="safe" style="'+bs+'">穩道：照常一波</button>';
   fr.querySelectorAll("[data-fork]").forEach(b=>b.addEventListener("click",()=>{ const k=b.getAttribute("data-fork"); G.forkPicked=true; if(k==="risk"){ G.forkMod={on:1}; fr.innerHTML='<b style="color:#ff9a5c">險道已揀</b> — 下一波：精英 ×3・出怪快 30%・玉 ×1.5。企穩。'; } else { G.forkMod=null; fr.innerHTML='<b>穩道</b> — 下一波照常。'; } sfx.buy(); }));
 }
+/* ================= WAVE-6-FUSION — 合靈／銘紋格／合靈譜 引擎（instance 層・營地／圖鑑面） =================
+   MARKER: WAVE-6-FUSION
+   紅線（code＋harness 雙守）：① 繼承全自選 — 冇隨機繼承、冇 reroll；② 冇合靈事故 — 結果由固定圖表
+   決定，㩒之前印晒；③ 合靈結果永不賣錢 — 全 game 冇任何商店／禮包／付費路俾合靈本體，只有獵＋合＋請返；
+   ④ 材料唔會真消失 — 用嚟合靈／做供品嘅本體即入譜（fusion.reg），營地隨時用玉請返白板 instance。
+   三環咬合（研究 §4）：獸潮層係最快嘅同體 instance 供應（潮影 30%）→ 合靈消耗重複 instance →
+   文明／離線生長俾營地行為時間同地方；歸來結算嗰刻印合靈就緒（邊對可合／欠咩材料／去邊度獵）。 */
+function fusionOf(){
+  if(typeof SAVE==="undefined" || !SAVE) return null;
+  if(!SAVE.fusion || typeof SAVE.fusion!=="object") SAVE.fusion={};
+  const F=SAVE.fusion;
+  if(!F.reg || typeof F.reg!=="object") F.reg={};
+  if(!F.stock || typeof F.stock!=="object") F.stock={};
+  if(!F.grid || typeof F.grid!=="object") F.grid={};
+  if(!Array.isArray(F.motifs)) F.motifs=[];
+  if(!F.acc || typeof F.acc!=="object") F.acc={};
+  if(!F.macc || typeof F.macc!=="object") F.macc={};
+  return F;
+}
+function fusionBodies(){ return PET_DEFS.filter(p=>p.id!=="none"&&p.id!=="auto").map(p=>p.id); } /* 入得靈寵位嘅本體（合靈結果池） */
+function materialBodies(){ return Object.keys(MONSTER_CORE).filter(id=>{ const c=MONSTER_CORE[id]; const rl=[c.role].concat(c.roles||[]); return !rl.includes("npc_god") && !c.living_tradition && !c.horde; }); } /* 材料池：非神・非潮影嘅 canonical 本體 */
+function fusePreview(aId, bId){
+  const ca=MONSTER_CORE[aId], cb=MONSTER_CORE[bId]; if(!ca||!cb) return null;
+  const race=RACE_CHART[ca.race][cb.race], elem=fuseElemOf(ca.element, cb.element);
+  const targetLv=Math.floor((ca.dexLv+cb.dexLv)/2)+1;
+  let cands=fusionBodies().filter(id=>{ const c=MONSTER_CORE[id]; return c && !c.fusionOnly && c.race===race; });
+  const elemCands=cands.filter(id=>MONSTER_CORE[id].element===elem);
+  if(elemCands.length) cands=elemCands;
+  if(!cands.length) return null;
+  let pick=null;
+  for(const id of cands){ const lv=MONSTER_CORE[id].dexLv; if(lv>=targetLv && (!pick || lv<MONSTER_CORE[pick].dexLv)) pick=id; }
+  if(!pick){ for(const id of cands){ const lv=MONSTER_CORE[id].dexLv; if(!pick || lv>MONSTER_CORE[pick].dexLv) pick=id; } }
+  return { result:pick, race:race, elem:elem, targetLv:targetLv, fee:fusionFee(pick) };
+}
+function fuseSpecialPreview(){
+  const ok=FUSION.specialMats.every(m=>instanceAvailable(m)>0);
+  return { result:FUSION.specialTarget, mats:FUSION.specialMats.slice(), fee:fusionFee(FUSION.specialTarget), ready:ok };
+}
+/* instance 帳：raised（petCult 記錄在場嗰隻養成 instance）＋ stock（庫存 instance 記錄列） */
+function hasRaised(body){ return !!((typeof SAVE!=="undefined"&&SAVE&&SAVE.petCult||{})[body]); }
+function stockOf(body){ const F=fusionOf(); return (F&&F.stock[body])||[]; }
+function instanceAvailable(body){ return (hasRaised(body)?1:0) + stockOf(body).length; }
+function blankInstance(lv){ return { skills:[], lineage:[], lv:lv||1 }; }
+function addStock(body, rec){ const F=fusionOf(); if(!F) return; if(!F.stock[body]) F.stock[body]=[]; F.stock[body].push(rec||blankInstance(1)); F.reg[body]=true; }
+function resetRaisedInstance(body){ /* 養成 instance 被合靈／供品消耗 → 本體入譜，寵位回白板（名保留：名係身份唔係戰力） */
+  const F=fusionOf(); if(F) F.reg[body]=true;
+  if(!SAVE.petCult) SAVE.petCult={};
+  const old=SAVE.petCult[body]||{};
+  SAVE.petCult[body]={ lv:1, xp:0, points:0, atk:0, spd:0, vit:0, lin:0, bond:0, evolved:false, systemName:old.systemName||null, playerName:old.playerName||null, nameDeriv:old.nameDeriv||"", lineage:null, bredSkills:[] };
+}
+function consumeInstance(ref){ /* ref = {body, src:"raised"} 或 {body, src:"stock", idx} — 消耗嗰刻材料本體入譜 */
+  const F=fusionOf(); if(!F) return false;
+  if(ref.src==="raised"){ if(!hasRaised(ref.body)) return false; resetRaisedInstance(ref.body); return true; }
+  const st=F.stock[ref.body]||[]; if(ref.idx<0||ref.idx>=st.length) return false; st.splice(ref.idx,1); F.reg[ref.body]=true; return true;
+}
+/* 技能繼承（全自選）：材料技能總池（core 技＋養成 instance 嘅寵技＋已繼承技）；招牌技（core named 名招）
+   同本命書技永不入池；上限 = 材料總技數（連招牌計）÷2 向下取整・最少 1 — 養大先合，傳得愈多。 */
+function materialSkillPool(refs){
+  const pool=[], seen={};
+  let total=0;
+  for(const ref of refs){
+    const c=MONSTER_CORE[ref.body]; if(!c) continue;
+    const sig=new Set(c.named||[]); if(c.drops&&c.drops.book) sig.add(c.drops.book);
+    for(const sk of (c.skills||[])){ total++; if(sig.has(sk.id)) continue; const key="core:"+sk.id; if(seen[key]) continue; seen[key]=1; pool.push({ id:sk.id, name:sk.name, from:ref.body }); }
+    if(ref.src==="raised"){
+      const cult=(SAVE.petCult||{})[ref.body];
+      if(cult && Array.isArray(cult.bredSkills)) for(const bs of cult.bredSkills){ total++; const key="bred:"+bs.id; if(seen[key]) continue; seen[key]=1; pool.push({ id:bs.id, name:bs.name, from:ref.body }); }
+      const ps=PET_SKILLS[ref.body]; if(ps){ total++; const key="pet:"+ref.body; if(!seen[key]){ seen[key]=1; pool.push({ id:"pet:"+ref.body, name:ps.name, from:ref.body }); } }
+    }
+  }
+  return { pool:pool, total:total, cap:Math.max(1, Math.floor(total/2)) };
+}
+function fuseExecute(refs, chosenIds, special){
+  const F=fusionOf(); if(!F) return { ok:false, why:"no-save" };
+  if(!special && refs.length!==2) return { ok:false, why:"need-2" };
+  if(special && refs.length!==4) return { ok:false, why:"need-4" };
+  /* 可用性驗算（raised 唔可以重複用兩次；stock 按 idx 由大到細消耗先唔會走位） */
+  const usedRaised={};
+  for(const r of refs){ if(r.src==="raised"){ if(usedRaised[r.body] || !hasRaised(r.body)) return { ok:false, why:"material-missing" }; usedRaised[r.body]=1; } else { const st=F.stock[r.body]||[]; if(r.idx<0||r.idx>=st.length) return { ok:false, why:"material-missing" }; } }
+  const pv = special? fuseSpecialPreview() : fusePreview(refs[0].body, refs[1].body);
+  if(!pv || !pv.result) return { ok:false, why:"no-result" };
+  const fee = pv.fee;
+  if((SAVE.bank||0)<fee) return { ok:false, why:"jade", fee:fee };
+  const sp=materialSkillPool(refs);
+  const chosen=sp.pool.filter(s=>(chosenIds||[]).includes(s.id)).slice(0, sp.cap);
+  const sortedRefs=refs.slice().sort((x,y)=> (x.src===y.src? (y.idx||0)-(x.idx||0) : 0));
+  for(const r of sortedRefs) consumeInstance(r);
+  SAVE.bank-=fee;
+  const rec={ skills:chosen.map(s=>({id:s.id, name:s.name})), lineage:refs.map(r=>r.body), lv:dexLvOf(pv.result) };
+  addStock(pv.result, rec);
+  for(const r of refs) F.reg[r.body]=true;
+  persistSave();
+  return { ok:true, result:pv.result, fee:fee, rec:rec, cap:sp.cap };
+}
+function recallBody(body){ /* 請返：入譜本體先請得返 — 白板 instance 入庫存 */
+  const F=fusionOf(); if(!F || !F.reg[body]) return { ok:false, why:"not-registered" };
+  const fee=recallFee(body);
+  if((SAVE.bank||0)<fee) return { ok:false, why:"jade", fee:fee };
+  SAVE.bank-=fee; addStock(body, blankInstance(1)); persistSave();
+  return { ok:true, fee:fee };
+}
+function adoptInstance(body, idx){ /* 迎入：庫存 instance 做養成 instance（舊養成 instance 嘅血統記錄退回庫存，唔蒸發） */
+  const F=fusionOf(); if(!F) return false;
+  const st=F.stock[body]||[]; if(idx<0||idx>=st.length) return false;
+  const rec=st.splice(idx,1)[0];
+  if(!SAVE.petCult) SAVE.petCult={};
+  const old=SAVE.petCult[body];
+  if(old && ((old.bredSkills&&old.bredSkills.length) || old.lineage)) addStock(body, { skills:(old.bredSkills||[]).slice(), lineage:(old.lineage||[]).slice(), lv:old.lv||1 });
+  const keep=old||{};
+  SAVE.petCult[body]={ lv:Math.max(1, Math.min(20, rec.lv||1)), xp:0, points:0, atk:0, spd:0, vit:0, lin:0, bond:(keep.bond||0), evolved:false, systemName:keep.systemName||null, playerName:keep.playerName||null, nameDeriv:keep.nameDeriv||"", lineage:(rec.lineage||[]).slice(), bredSkills:(rec.skills||[]).slice() };
+  persistSave();
+  return true;
+}
+/* 銘紋：五行＋型（攻／守／速 — 既有攻防語言）。型由來源本體六軸派生（力→攻・防體→守・速→速）。 */
+const MOTIF_FORMS = { atk:"攻", def:"守", spd:"速" };
+function motifFormOf(body){ const c=MONSTER_CORE[body]; if(!c||!c.axes) return "atk"; const a=c.axes; const sc={ atk:a.pow, def:(a.def+a.vit)/2, spd:a.spd }; let best="atk"; for(const k of ["atk","def","spd"]) if(sc[k]>sc[best]) best=k; return best; }
+function motifOf(body){ const c=MONSTER_CORE[body]; if(!c) return null; return { elem:c.element, form:motifFormOf(body), from:body }; }
+function offerMotif(ref){ /* 供品傳承：instance 消失 → 一粒銘紋；供品本體入譜（請返得返） */
+  const F=fusionOf(); if(!F) return null;
+  const m=motifOf(ref.body); if(!m) return null;
+  if(!consumeInstance(ref)) return null;
+  F.motifs.push(m); persistSave();
+  return m;
+}
+function gridOf(petId){ const F=fusionOf(); if(!F) return [null,null,null,null,null,null]; if(!Array.isArray(F.grid[petId]) || F.grid[petId].length!==6) F.grid[petId]=[null,null,null,null,null,null]; return F.grid[petId]; }
+function gridPlace(petId, slot, motifIdx){ const F=fusionOf(); if(!F) return false; const g=gridOf(petId); if(slot<0||slot>5||g[slot]) return false; const m=F.motifs[motifIdx]; if(!m) return false; F.motifs.splice(motifIdx,1); g[slot]=m; persistSave(); return true; }
+function gridClear(petId, slot){ const F=fusionOf(); if(!F) return false; const g=gridOf(petId); if(!g[slot]) return false; F.motifs.push(g[slot]); g[slot]=null; persistSave(); return true; }
+function motifLines(petId){ /* 連線：每行 3 格同行 → 行線；同型 → 型線。各 +FUSION.linePct%（印＝計） */
+  const g=gridOf(petId); const out={ elemLines:[], formLines:[], atk:0, def:0, spd:0, elemCount:{} };
+  for(let r=0;r<2;r++){ const row=[g[r*3],g[r*3+1],g[r*3+2]]; if(row.some(m=>!m)) continue;
+    if(row[0].elem===row[1].elem && row[1].elem===row[2].elem){ out.elemLines.push({ elem:row[0].elem, row:r }); out.elemCount[row[0].elem]=(out.elemCount[row[0].elem]||0)+1; }
+    if(row[0].form===row[1].form && row[1].form===row[2].form){ out.formLines.push({ form:row[0].form, row:r }); out[row[0].form]++; }
+  }
+  return out;
+}
+function motifDmgMul(petId){ const ml=motifLines(petId); const pd=PET_DEFS.find(p=>p.id===petId); let m=1 + 0.01*FUSION.linePct*ml.atk; if(pd && ml.elemCount[pd.elem]) m += 0.01*FUSION.linePct*ml.elemCount[pd.elem]; return m; }
+function motifCdMul(petId){ const ml=motifLines(petId); return Math.max(0.5, 1 - 0.01*FUSION.linePct*ml.spd); }
+function motifGuardMul(petId){ const ml=motifLines(petId); return Math.max(0.5, 1 - 0.01*FUSION.linePct*ml.def); }
+function motifGridMiniHtml(petId){ /* WAVE-6-FUSION 唯讀迷你銘紋格（2×3）：寵卡／圖鑑共用 — 同營地格讀同一份 gridOf 數據，唔係第二份狀態 */
+  const g=gridOf(petId);
+  return '<span style="display:inline-grid;grid-template-columns:repeat(3,1.6rem);gap:.14rem;vertical-align:middle">'
+    + g.map(m=>'<span style="display:inline-flex;align-items:center;justify-content:center;height:1.6rem;background:#0d0a08;border:2px solid '+(m?ELEMENTS[m.elem].col:"var(--bronze-lo)")+';font-size:.62rem;font-weight:900;line-height:1.05;text-align:center">'+(m? (ELEMENTS[m.elem].name+"<br/>"+MOTIF_FORMS[m.form]) : '<span style="color:var(--ink-dim)">空</span>')+'</span>').join("")
+    + '</span>';
+}
+function lineageLineHtml(cu, bodyId){ /* WAVE-6-FUSION instance 面：本體＋血統標記＋繼承技 — 印＝計（bredPct 引擎鈎讀 bredSkills 長度逐招計） */
+  if(!cu) return "";
+  let s="";
+  if(cu.lineage && cu.lineage.length) s+='<br/>血統【'+cu.lineage.map(x=>((MONSTER_CORE[x]||{}).name||x)).join("＋")+'】— 本體係 '+((MONSTER_CORE[bodyId]||{}).name||bodyId)+'（canonical 不變），血統係你合出嚟嘅標記';
+  if(cu.bredSkills && cu.bredSkills.length) s+='<br/>繼承技：'+cu.bredSkills.map(s2=>s2.name).join("／")+'（每招寵傷 +'+FUSION.bredPct+'%・共 +'+(FUSION.bredPct*cu.bredSkills.length)+'%）';
+  return s;
+}
+function motifMissing(petId){ /* 差一格成線：每行差一格（2 格同行／同型＋1 空格）→ 指明欠嗰格要咩 */
+  const g=gridOf(petId); const hints=[];
+  for(let r=0;r<2;r++){ const row=[g[r*3],g[r*3+1],g[r*3+2]]; const empty=row.indexOf(null); if(empty<0) continue; const filled=row.filter(Boolean); if(filled.length!==2) continue;
+    if(filled[0].elem===filled[1].elem) hints.push({ row:r, slot:r*3+empty, kind:"elem", need:filled[0].elem });
+    if(filled[0].form===filled[1].form) hints.push({ row:r, slot:r*3+empty, kind:"form", need:filled[0].form });
+  }
+  return hints;
+}
+/* 合靈邊數（新怪價值公式）：一隻本體喺合靈圖上新增幾多條邊 = 做材料嘅路線數 + 做結果嘅路線數。
+   一次過全圖計完入 cache（圖係固定 data，唔會變）。特殊合靈：四聖各 +1 材料邊、黃龍 +1 結果邊。 */
+let FUSION_EDGE_CACHE=null;
+function fusionEdgesOf(id){
+  if(!FUSION_EDGE_CACHE){
+    FUSION_EDGE_CACHE={};
+    const mats=materialBodies(), res={};
+    const bump=(k,f)=>{ if(!res[k]) res[k]={asMat:0, asRes:0}; res[k][f]++; };
+    for(let i=0;i<mats.length;i++) for(let j=i;j<mats.length;j++){ const pv=fusePreview(mats[i], mats[j]); if(!pv) continue; bump(mats[i],"asMat"); if(mats[j]!==mats[i]) bump(mats[j],"asMat"); bump(pv.result,"asRes"); }
+    for(const m of FUSION.specialMats) bump(m,"asMat");
+    bump(FUSION.specialTarget,"asRes");
+    FUSION_EDGE_CACHE=res;
+  }
+  const e=FUSION_EDGE_CACHE[id]; return e? (e.asMat+e.asRes) : 0;
+}
+function reverseFusion(targetId){
+  if(targetId===FUSION.specialTarget) return { special:true, mats:FUSION.specialMats.slice(), pairs:[] };
+  const mats=materialBodies(), pairs=[];
+  for(let i=0;i<mats.length;i++) for(let j=i;j<mats.length;j++){ const pv=fusePreview(mats[i], mats[j]); if(pv && pv.result===targetId){ pairs.push([mats[i], mats[j]]); if(pairs.length>=24) return { special:false, pairs:pairs }; } }
+  return { special:false, pairs:pairs };
+}
+function huntLineOf(body){
+  const c=MONSTER_CORE[body]; if(!c) return "圖鑑未錄";
+  const rl=[c.role].concat(c.roles||[]);
+  if(rl.includes("npc_god") || c.living_tradition) return "NPC・唔係獵物";
+  if(c.fusionOnly) return "合靈譜・特殊合靈（四聖）";
+  const lair=(typeof LAIRS!=="undefined")? LAIRS.find(l=>l.boss===body) : null;
+  if(lair) return "巢穴・"+lair.name;
+  let wv=0; for(const w of WAVE_TABLE){ if(w.pool && w.pool.some(p=>p[0]===body)){ wv=w.wave; break; } }
+  const hordeBase=Object.keys(MONSTER_CORE).some(id=>MONSTER_CORE[id].variantOf===body);
+  const parts=[];
+  if(wv) parts.push("出獵第 "+wv+" 波起");
+  if(hordeBase) parts.push("獸潮影體（第 "+HORDE.fromWave+" 波起・最快供應）");
+  if(fusionBodies().includes(body)) parts.push("合靈譜・一般合靈可出");
+  return parts.length? parts.join("／") : "合靈譜・一般合靈可出";
+}
+function fusionReadyReport(){ /* 環咬合面：歸來結算／營地印 — 邊對可合、特殊合靈欠咩材料＋去邊度獵 */
+  const bodies=fusionBodies().filter(b=>instanceAvailable(b)>0);
+  const pairs=[];
+  for(let i=0;i<bodies.length;i++) for(let j=i;j<bodies.length;j++){ if(i===j && instanceAvailable(bodies[i])<2) continue; const pv=fusePreview(bodies[i], bodies[j]); if(pv) pairs.push({ a:bodies[i], b:bodies[j], result:pv.result }); if(pairs.length>=6) break; }
+  const specialMissing=FUSION.specialMats.filter(m=>instanceAvailable(m)===0).map(m=>({ body:m, hunt:huntLineOf(m) }));
+  return { pairs:pairs, specialMissing:specialMissing, specialReady:specialMissing.length===0 };
+}
+function fusionKillHook(e){ /* 獵場入環：入譜登記＋同體 instance 供應（累進制 — 長期率同印值逐分一致，唔擲骰唔郁 RNG 流）＋銘紋掉落 */
+  const F=fusionOf(); if(!F || !e || !MONSTER_CORE[e.type]) return;
+  const c=MONSTER_CORE[e.type]; const rl=[c.role].concat(c.roles||[]);
+  if(rl.includes("npc_god") || c.living_tradition) return;
+  F.reg[e.type]=true;
+  let gainBody=null, rate=0;
+  if(e.horde){ gainBody=c.variantOf||e.type; rate=FUSION.dupHorde; }
+  else if(e.boss){ gainBody=e.type; rate=FUSION.dupBoss; }
+  else if(e.elite){ gainBody=e.type; rate=FUSION.dupElite; }
+  else if(((SAVE.speciesKills||{})[e.type]||0)>=2){ gainBody=e.type; rate=FUSION.dupNormal; }
+  if(gainBody && MONSTER_CORE[gainBody] && rate>0){
+    F.acc[gainBody]=(F.acc[gainBody]||0)+rate;
+    if(F.acc[gainBody]>=1){ F.acc[gainBody]-=1; addStock(gainBody, blankInstance(1)); if(typeof dmgNum==="function" && G && G.player) dmgNum(e.x, e.y-e.r-46, "同體 instance +1【"+MONSTER_CORE[gainBody].name+"】（合靈材料・入譜）", "#8ae0c0", false); }
+  }
+  if(e.boss || e.elite){
+    const mrate=e.boss? FUSION.motifBoss : FUSION.motifElite;
+    F.macc[e.type]=(F.macc[e.type]||0)+mrate;
+    if(F.macc[e.type]>=1){ F.macc[e.type]-=1; const m=motifOf(e.type); if(m){ F.motifs.push(m); if(typeof dmgNum==="function" && G && G.player) dmgNum(e.x, e.y-e.r-62, "銘紋【"+ELEMENTS[m.elem].name+"・"+MOTIF_FORMS[m.form]+"】（"+c.name+"）入庫", "#f0c8ff", false); } }
+  }
+}
+/* ---------- WAVE-6-FUSION 營地合靈台＋銘紋格 UI（營地面・唔加新掣／新手勢 — 全部行既有營地／圖鑑面） ---------- */
+let fusMode="chart", fusSelA="", fusSelB="", fusPicks=new Set(), fusGridPet="", fusMotifSel=-1, fusOfferSel="";
+let cdxFusA="jiuwei", cdxFusB="leishen", cdxFusT="huanglong";
+function fusNameOf(id){ const c=MONSTER_CORE[id]; if(!c) return id; return LANG==="zht"? c.name : (LANG==="ja"? c.ja : c.en); }
+function fusRefOptions(){
+  const out=[];
+  for(const b of fusionBodies()) if(hasRaised(b)) out.push({ key:"r:"+b, ref:{body:b, src:"raised"}, label:MONSTER_CORE[b].name+"（養成 instance・Lv."+(((SAVE.petCult||{})[b]||{}).lv||1)+"）" });
+  const F=fusionOf();
+  for(const b in (F?F.stock:{})) (F.stock[b]||[]).forEach((rec,idx)=>{ out.push({ key:"s:"+b+":"+idx, ref:{body:b, src:"stock", idx:idx}, label:MONSTER_CORE[b].name+"（庫存 instance"+(rec.lineage&&rec.lineage.length?("・血統 "+rec.lineage.map(x=>MONSTER_CORE[x].name).join("＋")):"")+"）" }); });
+  return out;
+}
+function fusRefByKey(key){ const o=fusRefOptions().find(x=>x.key===key); return o? o.ref : null; }
+function fusCurrentRefs(){
+  if(fusMode==="special") return FUSION.specialMats.map(m=> hasRaised(m)? {body:m, src:"raised"} : {body:m, src:"stock", idx:0});
+  const a=fusRefByKey(fusSelA), b=fusRefByKey(fusSelB);
+  return (a&&b)? [a,b] : null;
+}
+function renderCampFusion(){
+  const camp=$("tabPage-camp"); if(!camp) return;
+  let panel=$("campFusionPanel");
+  if(!panel){ panel=document.createElement("div"); panel.id="campFusionPanel"; panel.style.cssText="text-align:left;font-size:.84rem;line-height:1.6;background:#16121e;border:2px solid #6a5a9a;padding:.6rem .7rem;margin-top:.7rem"; const host=$("campWave3Panel"); if(host&&host.parentNode) host.parentNode.insertBefore(panel, host.nextSibling); else camp.appendChild(panel); }
+  const F=fusionOf(); if(!F){ panel.innerHTML=""; return; }
+  const opts=fusRefOptions();
+  if(!fusSelA && opts[0]) fusSelA=opts[0].key;
+  if(!fusSelB && opts[1]) fusSelB=opts[1].key; else if(!fusSelB && opts[0]) fusSelB=opts[0].key;
+  const bs='padding:.4rem .6rem;background:#0d0a08;color:var(--gold);border:2px solid var(--bronze-lo);font-weight:900;min-height:2.3rem';
+  let h='<span class="px" style="font-size:.52rem;color:#c9b8f0">WAVE-6-FUSION 合靈台 — 兩隻 instance 合成一隻（營地儀式・結果㩒之前印晒）</span>';
+  h+='<div style="margin-top:.3rem">規則：結果由 <b>族×族圖＋行×行</b> 固定決定（冇隨機、冇事故）；結果等級 = 材料<b>圖鑑等級</b>平均＋1 就近取本體；繼承技<b>你親手揀</b>（招牌技／本命書技永不傳）；合靈費 = '+FUSION.feeBase+'＋結果圖鑑等級×'+FUSION.feePerLv+' 玉。材料唔會真消失 — 合完即<b>入譜</b>，隨時用玉<b>請返</b>白板 instance（請返費 = '+FUSION.recallBase+'＋圖鑑等級×'+FUSION.recallPerLv+' 玉）。<b>合靈結果永不賣錢</b> — 只有獵、合、請返三條路。</div>';
+  h+='<div style="margin-top:.25rem;color:var(--ink-dim);font-size:.78rem">三環咬合：獸潮層出重複 instance（最快嘅材料供應）→ 合靈喺呢度消耗佢哋 → 文明／離線生長俾營地行為時間同地方；合出嚟嘅強寵，係你打將領層嘅本錢。</div>';
+  /* 模式＋材料 */
+  h+='<div style="margin-top:.45rem"><button type="button" data-fusmode="chart" style="'+bs+(fusMode==="chart"?';border-color:var(--gold);background:#2a2110':'')+'">一般合靈</button> <button type="button" data-fusmode="special" style="'+bs+(fusMode==="special"?';border-color:var(--gold);background:#2a2110':'')+'">特殊合靈・四聖 → 黃龍</button></div>';
+  let refs=null, pv=null;
+  if(fusMode==="chart"){
+    const selOpts=selKey=>opts.map(o=>'<option value="'+o.key+'"'+(o.key===selKey?" selected":"")+'>'+o.label+'</option>').join("");
+    h+='<div style="margin-top:.4rem">材料甲 <select id="fusSelA" style="max-width:15rem">'+selOpts(fusSelA)+'</select> ＋ 材料乙 <select id="fusSelB" style="max-width:15rem">'+selOpts(fusSelB)+'</select></div>';
+    refs=fusCurrentRefs(); pv=(refs&&refs[0].body!==undefined)? fusePreview(refs[0].body, refs[1].body) : null;
+    if(refs && refs[0].body===refs[1].body && refs[0].src==="raised" && refs[1].src==="raised") pv=null;
+  } else {
+    const sp=fuseSpecialPreview();
+    h+='<div style="margin-top:.4rem">'+FUSION.specialMats.map(m=>{ const av=instanceAvailable(m)>0; return '<span class="pill sm'+(av?" gold":" red")+'">'+MONSTER_CORE[m].name+(av?" ✓ 有 instance":" ✗ 欠（"+huntLineOf(m)+"）")+'</span>'; }).join(" ＋ ")+' → <b style="color:var(--gold)">'+MONSTER_CORE[FUSION.specialTarget].name+'</b>（特殊合靈・跳出圖表嘅名山）</div>';
+    refs=fusCurrentRefs(); pv=sp.ready? sp : null;
+    if(!sp.ready) h+='<div style="color:var(--ink-dim)">四聖未齊 — 欠嘅材料去合靈譜反查點出。齊咗先㩒得落。</div>';
+  }
+  /* 預覽＋繼承揀技 */
+  if(refs && pv){
+    const rc=MONSTER_CORE[pv.result];
+    const lvLine = fusMode==="special" ? ("結果圖鑑等級 "+rc.dexLv) : ("材料圖鑑等級 "+MONSTER_CORE[refs[0].body].dexLv+"＋"+MONSTER_CORE[refs[1].body].dexLv+" → 平均＋1 = "+pv.targetLv+" → 就近取 "+rc.name+"（圖鑑等級 "+rc.dexLv+"）");
+    h+='<div style="margin-top:.4rem;background:#0d0a08;border:2px solid var(--bronze-lo);padding:.5rem .6rem"><b style="color:var(--gold)">結果預覽</b>：<b>'+rc.name+'</b>（'+RACES[rc.race]+"族・"+ELEMENTS[rc.element].name+"行）・"+lvLine+'<br/>合靈費 <span class="pill sm">'+pv.fee+' 玉</span>（你有 '+(SAVE.bank||0)+' 玉）・材料請返價：'+refs.map(r=>MONSTER_CORE[r.body].name+" "+recallFee(r.body)+" 玉").join("・")+'（合完隨時請返，唔使而家俾）・合靈邊數 '+fusionEdgesOf(pv.result)+' 邊';
+    const sp2=materialSkillPool(refs);
+    fusPicks=new Set([...fusPicks].filter(id=>sp2.pool.some(s=>s.id===id)));
+    h+='<div style="margin-top:.35rem">繼承技（你揀・上限 '+sp2.cap+' 招 — 材料總技數 '+sp2.total+'÷2；招牌技／本命書技唔喺池入面，永不傳）：</div><div>'
+      + sp2.pool.map(s=>{ const on=fusPicks.has(s.id); return '<button type="button" data-fuspicks="'+s.id+'" style="'+bs+(on?';border-color:#7df0bb;color:#7df0bb':'')+'">'+(on?"✓ ":"")+s.name+'（'+MONSTER_CORE[s.from].name+'）</button>'; }).join(" ")
+      + '</div><div style="color:var(--ink-dim);font-size:.76rem">已揀 '+fusPicks.size+'／'+sp2.cap+' 招 — 結果 instance 會帶住呢啲技＋血統標記【'+refs.map(r=>MONSTER_CORE[r.body].name).join("＋")+'】出世。</div>';
+    h+='<div style="margin-top:.35rem"><button type="button" id="fusDoBtn" style="'+bs+';border-color:var(--gold)" '+(((SAVE.bank||0)<pv.fee)?"disabled":"")+'>合靈（'+pv.fee+' 玉）— 材料入譜・結果入庫存</button></div></div>';
+  } else if(fusMode==="chart"){
+    h+='<div style="margin-top:.4rem;color:var(--ink-dim)">未有夠材料：要兩隻 instance（養成寵／庫存）。打重複怪（精英 50%・首領必出・潮影 30% 出本體）或者請返入譜本體嚟補。</div>';
+  }
+  /* 請返 */
+  const regBodies=Object.keys(F.reg).filter(b=>MONSTER_CORE[b]);
+  h+='<div style="margin-top:.55rem"><b style="color:var(--gold)">請返（入譜本體・白板 instance 入庫存）</b>：'+(regBodies.length? "" : '<span style="color:var(--ink-dim)">未有入譜本體 — 打過／合過嘅本體自動入譜。</span>')+'</div>';
+  if(regBodies.length) h+='<div>'+regBodies.map(b=>'<button type="button" data-fusrecall="'+b+'" style="'+bs+'" '+(((SAVE.bank||0)<recallFee(b))?"disabled":"")+'>'+MONSTER_CORE[b].name+' 請返 '+recallFee(b)+' 玉</button>').join(" ")+'</div>';
+  /* 庫存／迎入 */
+  const stockRows=[];
+  for(const b in F.stock) (F.stock[b]||[]).forEach((rec,idx)=>{ stockRows.push('<div class="meta-row"><span><b>'+MONSTER_CORE[b].name+'</b> <span style="color:var(--ink-dim);font-size:.74rem">庫存 instance'+(rec.lineage&&rec.lineage.length?("・血統【"+rec.lineage.map(x=>MONSTER_CORE[x].name).join("＋")+"】"):"")+(rec.skills&&rec.skills.length?("・繼承技："+rec.skills.map(s=>s.name).join("／")):"")+'</span></span><button type="button" data-fusadopt="'+b+":"+idx+'">迎入做養成寵</button></div>'); });
+  if(stockRows.length) h+='<div style="margin-top:.5rem"><b style="color:var(--gold)">庫存 instance</b>（迎入 = 嗰隻 instance 做你養嗰隻；舊養成 instance 嘅血統記錄退回庫存）'+stockRows.join("")+'</div>';
+  /* 銘紋格 */
+  if(!fusGridPet || !fusionBodies().includes(fusGridPet)) fusGridPet=(selPet!=="auto"&&selPet!=="none"&&fusionBodies().includes(selPet))? selPet : "jiuwei";
+  if(!fusionBodies().includes(fusGridPet)) fusGridPet=fusionBodies()[0];
+  const gp=fusGridPet, grid=gridOf(gp), ml=motifLines(gp), miss=motifMissing(gp);
+  h+='<div style="margin-top:.55rem"><b style="color:var(--gold)">銘紋格（2×3）</b> — 寵：<select id="fusGridPet">'+fusionBodies().map(b=>'<option value="'+b+'"'+(b===gp?" selected":"")+'>'+MONSTER_CORE[b].name+'</option>').join("")+'</select> <span style="color:var(--ink-dim);font-size:.76rem">連線獎：成行同行 → 本行寵技傷 +'+FUSION.linePct+'%・成行同型 → 攻型線寵傷 +'+FUSION.linePct+'%／速型線寵技 CD −'+FUSION.linePct+'%／守型線擊倒時間 −'+FUSION.linePct+'%（每線計・印＝計）</span></div>';
+  h+='<div style="display:grid;grid-template-columns:repeat(3,3.4rem);gap:.3rem;margin-top:.35rem">'+grid.map((m,i)=>'<button type="button" data-fusslot="'+i+'" style="height:3.4rem;background:#0d0a08;border:2px solid '+(m?ELEMENTS[m.elem].col:"var(--bronze-lo)")+';color:var(--ink);font-weight:900">'+(m? (ELEMENTS[m.elem].name+"<br/>"+MOTIF_FORMS[m.form]) : '<span style="color:var(--ink-dim)">空</span>')+'</button>').join("")+'</div>';
+  h+='<div style="font-size:.78rem;margin-top:.3rem">現有連線：'+(ml.elemLines.length? ml.elemLines.map(l=>ELEMENTS[l.elem].name+"行線（第 "+(l.row+1)+" 行）").join("・") : "冇行線")+"／"+(ml.formLines.length? ml.formLines.map(l=>MOTIF_FORMS[l.form]+"型線（第 "+(l.row+1)+" 行）").join("・") : "冇型線")
+    +(miss.length? '<br/><b style="color:#f2a03c">差一格成線</b>：'+miss.map(x=>"第 "+(x.row+1)+" 行第 "+(x.slot%3+1)+" 格欠 "+(x.kind==="elem"? ELEMENTS[x.need].name+"行銘紋" : MOTIF_FORMS[x.need]+"型銘紋")).join("・") : "")+'</div>';
+  h+='<div style="margin-top:.3rem">銘紋庫存：'+(F.motifs.length? F.motifs.map((m,i)=>'<button type="button" data-fusmotif="'+i+'" style="'+bs+(fusMotifSel===i?';border-color:#f0c8ff;color:#f0c8ff':'')+'">'+ELEMENTS[m.elem].name+"・"+MOTIF_FORMS[m.form]+'（'+MONSTER_CORE[m.from].name+'）</button>').join(" ") : '<span style="color:var(--ink-dim)">冇 — 精英 25%・首領必跌銘紋，或者用 instance 做供品轉銘紋。</span>')+'</div>';
+  h+='<div style="margin-top:.3rem">供品傳承：<select id="fusOfferSel" style="max-width:15rem">'+opts.map(o=>'<option value="'+o.key+'"'+(o.key===fusOfferSel?" selected":"")+'>'+o.label+'</option>').join("")+'</select> <button type="button" id="fusOfferBtn" style="'+bs+'">轉做銘紋（instance 消失・本體入譜請返得返）</button></div>';
+  h+='<div id="fusMsg" style="margin-top:.35rem;color:#7df0bb"></div>';
+  panel.innerHTML=h;
+  const msg=t2=>{ const m=$("fusMsg"); if(m) m.textContent=t2; };
+  panel.querySelectorAll("[data-fusmode]").forEach(b=>b.addEventListener("click",()=>{ fusMode=b.getAttribute("data-fusmode"); fusPicks=new Set(); renderCampFusion(); }));
+  const sa=$("fusSelA"), sb=$("fusSelB");
+  if(sa) sa.addEventListener("change",()=>{ fusSelA=sa.value; fusPicks=new Set(); renderCampFusion(); });
+  if(sb) sb.addEventListener("change",()=>{ fusSelB=sb.value; fusPicks=new Set(); renderCampFusion(); });
+  panel.querySelectorAll("[data-fuspicks]").forEach(b=>b.addEventListener("click",()=>{ const id=b.getAttribute("data-fuspicks"); if(fusPicks.has(id)) fusPicks.delete(id); else fusPicks.add(id); renderCampFusion(); }));
+  const doBtn=$("fusDoBtn");
+  if(doBtn) doBtn.addEventListener("click",()=>{ const r2=fusCurrentRefs(); if(!r2) return; const res=fuseExecute(r2, [...fusPicks], fusMode==="special"); if(res.ok){ fusPicks=new Set(); campChanged("合靈成："+MONSTER_CORE[res.result].name+" instance 入庫存（血統【"+res.rec.lineage.map(x=>MONSTER_CORE[x].name).join("＋")+"】・繼承 "+res.rec.skills.length+" 招）— 材料已入譜，隨時請返"); } else msg("合靈唔成："+res.why+(res.fee?("（要 "+res.fee+" 玉）"):"")); });
+  panel.querySelectorAll("[data-fusrecall]").forEach(b=>b.addEventListener("click",()=>{ const r2=recallBody(b.getAttribute("data-fusrecall")); if(r2.ok) campChanged("請返："+MONSTER_CORE[b.getAttribute("data-fusrecall")].name+" 白板 instance 入庫存（−"+r2.fee+" 玉）"); else msg("請返唔成："+r2.why); }));
+  panel.querySelectorAll("[data-fusadopt]").forEach(b=>b.addEventListener("click",()=>{ const pr=b.getAttribute("data-fusadopt").split(":"); if(adoptInstance(pr[0], parseInt(pr[1],10))) campChanged("迎入："+MONSTER_CORE[pr[0]].name+" instance 做你養嗰隻（血統／繼承技跟身）"); }));
+  const gpSel=$("fusGridPet"); if(gpSel) gpSel.addEventListener("change",()=>{ fusGridPet=gpSel.value; renderCampFusion(); });
+  panel.querySelectorAll("[data-fusmotif]").forEach(b=>b.addEventListener("click",()=>{ fusMotifSel=parseInt(b.getAttribute("data-fusmotif"),10); renderCampFusion(); }));
+  panel.querySelectorAll("[data-fusslot]").forEach(b=>b.addEventListener("click",()=>{ const slot=parseInt(b.getAttribute("data-fusslot"),10); const g2=gridOf(fusGridPet); if(g2[slot]){ gridClear(fusGridPet, slot); } else if(fusMotifSel>=0){ if(gridPlace(fusGridPet, slot, fusMotifSel)) fusMotifSel=-1; } renderCampFusion(); }));
+  const offSel=$("fusOfferSel"); if(offSel) offSel.addEventListener("change",()=>{ fusOfferSel=offSel.value; });
+  const offBtn=$("fusOfferBtn"); if(offBtn) offBtn.addEventListener("click",()=>{ const r2=fusRefByKey(fusOfferSel||(opts[0]||{}).key); if(!r2){ msg("冇 instance 可做供品"); return; } const m=offerMotif(r2); if(m) campChanged("供品傳承："+MONSTER_CORE[r2.body].name+" → 銘紋【"+ELEMENTS[m.elem].name+"・"+MOTIF_FORMS[m.form]+"】入庫（本體已入譜，請返得返）"); else msg("供品唔成"); });
+}
+/* ---------- WAVE-6-FUSION 圖鑑・合靈譜（慾望引擎：正查＋反查＋名山・數字全部現計） ---------- */
+const FUSION_PANEL_STR = {
+  title:{zht:"合靈譜 FUSION CODEX — 正查（揀兩隻睇結果）・反查（揀目標睇點合）・特殊合靈名山",en:"FUSION CODEX — forward (pick two, see the result) · reverse (pick a target, see the route) · the special-fusion mountain",ja:"合霊譜 — 順引き（2体で結果）・逆引き（目標から素材）・特殊合霊の名山",ko:"합령보 — 정조회(두 마리로 결과)·역조회(목표에서 소재)·특수 합령 명산"},
+  rules:{zht:"結果 100% 可預測：族×族查圖＋行×行（相生取子・相剋取剋方所生），結果等級 = 材料圖鑑等級平均＋1 就近取本體。繼承全自選（上限 = 材料總技數÷2），招牌技／本命書技永不傳。冇合靈事故、冇隨機繼承、合靈結果永不賣錢。",en:"Results are 100% predictable: race×race chart + element×element (generation takes the child, countering takes the counterer's child); result level = average of the materials' codex levels + 1, nearest body at or above. Inheritance is fully player-chosen (cap = total material skills ÷ 2); signature and book skills never transfer. No fusion accidents, no random inheritance, fusion results are never sold.",ja:"結果は100%予測可能：族×族チャート＋行×行（相生は子、相剋は剋す側の子）、結果レベル = 素材の図鑑レベルの平均＋1 に最も近い個体。継承は全選択式（上限 = 素材総技数÷2）、看板技／本命書技は継承不可。合体事故なし、ランダム継承なし、結果は決して売らない。",ko:"결과는 100% 예측 가능: 족×족 차트 + 행×행(상생은 자식, 상극은 극하는 쪽의 자식), 결과 레벨 = 소재 도감 레벨 평균 +1에 가장 가까운 개체. 계승은 전적으로 선택식(상한 = 소재 총 기술 수 ÷2), 간판기/본명서 기술은 계승 불가. 합령 사고 없음, 무작위 계승 없음, 결과는 절대 팔지 않음."},
+  supply:{zht:"材料供應（同體 instance）：一般重複擊殺 12%・精英 50%・首領 100%・獸潮影體 30%（出本體）— 獸潮層係最快供應；銘紋：精英 25%・首領 100%。合靈費 = 30＋結果圖鑑等級×2 玉；請返費 = 20＋圖鑑等級×2 玉。",en:"Material supply (duplicate instances): repeat kills 12% · elites 50% · bosses 100% · horde shades 30% (of the base body) — the horde layer is the fastest supply; motifs: elites 25% · bosses 100%. Fusion fee = 30 + result codex level ×2 Jade; recall fee = 20 + codex level ×2 Jade.",ja:"素材供給（同体インスタンス）：通常の重複撃破 12%・精鋭 50%・ボス 100%・獣潮の影 30%（本体分）— 獣潮層が最速の供給；銘紋：精鋭 25%・ボス 100%。合霊費 = 30＋結果図鑑レベル×2 玉；請返費 = 20＋図鑑レベル×2 玉。",ko:"소재 공급(동체 인스턴스): 일반 중복 처치 12% · 정예 50% · 보스 100% · 수조 그림자 30%(본체) — 수조 층이 가장 빠른 공급; 명문: 정예 25% · 보스 100%. 합령비 = 30 + 결과 도감 레벨×2 옥; 청환비 = 20 + 도감 레벨×2 옥."},
+  mountain:{zht:"特殊合靈・名山",en:"Special fusion — the named mountain",ja:"特殊合霊・名山",ko:"특수 합령・명산"},
+  forward:{zht:"正查",en:"Forward",ja:"順引き",ko:"정조회"},
+  reverse:{zht:"反查",en:"Reverse",ja:"逆引き",ko:"역조회"},
+  chart:{zht:"合靈圖・本體邊數（新怪價值 = 佢喺圖上新增嘅邊數：做材料路線＋做結果路線）",en:"The chart — edge counts (a new monster's value = edges it adds: routes as material + routes as result)",ja:"合霊図・辺数（新しい怪の価値 = 図に追加する辺：素材ルート＋結果ルート）",ko:"합령도・간선 수(새 몬스터의 가치 = 도에 추가하는 간선: 소재 루트 + 결과 루트)"}
+};
+function fusionPanelStr(k){ const s=FUSION_PANEL_STR[k]; return s? (s[LANG]||s.en||s.zht) : k; }
+function fusionPanelHtml(){
+  const L=LANG;
+  let h='<span class="px" style="font-size:.52rem;color:#c9b8f0">WAVE-6-FUSION — '+fusionPanelStr("title")+'</span>';
+  h+='<div style="margin-top:.35rem">'+fusionPanelStr("rules")+'</div>';
+  h+='<div>'+fusionPanelStr("supply")+'</div>';
+  /* 名山：四聖 → 黃龍 */
+  const sp=fuseSpecialPreview();
+  h+='<div style="margin-top:.45rem;background:#0d0a08;border:2px solid var(--gold);padding:.5rem .6rem"><b style="color:var(--gold)">'+fusionPanelStr("mountain")+'：'+fusNameOf("huanglong")+'</b>（'+RACES[MONSTER_CORE.huanglong.race]+"族・"+ELEMENTS[MONSTER_CORE.huanglong.element].name+'行・圖鑑等級 '+MONSTER_CORE.huanglong.dexLv+'・邊數 '+fusionEdgesOf("huanglong")+'）<br/>'
+    + FUSION.specialMats.map(m=>{ const av=instanceAvailable(m)>0; return '<span class="pill sm'+(av?" gold":" red")+'">'+fusNameOf(m)+(av?" ✓":" ✗ "+huntLineOf(m))+'</span>'; }).join(" ＋ ")
+    + ' → <b>'+fusNameOf("huanglong")+'</b>（費 '+sp.fee+' 玉・營地合靈台）<div style="color:var(--ink-dim);font-size:.76rem">'+(L==="zht"?"黃龍只准呢條路 — 冇捕獲、冇掉落、冇得買。佢係圖鑑預先寫好嘅本體，唔係玩家造出嚟嘅怪。":"Huanglong comes only this way — no capture, no drop, no purchase. It is a pre-written codex body, not a player-created monster.")+'</div></div>';
+  /* 正查 */
+  const matOpts=sel=>materialBodies().map(id=>'<option value="'+id+'"'+(id===sel?" selected":"")+'>'+fusNameOf(id)+'</option>').join("");
+  const pv=fusePreview(cdxFusA, cdxFusB);
+  h+='<div style="margin-top:.45rem"><b style="color:var(--gold)">'+fusionPanelStr("forward")+'</b>：<select id="cdxFusA" style="max-width:11rem">'+matOpts(cdxFusA)+'</select> ＋ <select id="cdxFusB" style="max-width:11rem">'+matOpts(cdxFusB)+'</select>'
+    + (pv? ' → <b>'+fusNameOf(pv.result)+'</b>（'+RACES[pv.race]+'族・'+ELEMENTS[pv.elem].name+'行・材料圖鑑等級 '+MONSTER_CORE[cdxFusA].dexLv+'＋'+MONSTER_CORE[cdxFusB].dexLv+' → 平均＋1 = '+pv.targetLv+' → '+fusNameOf(pv.result)+' 圖鑑等級 '+MONSTER_CORE[pv.result].dexLv+'・費 '+pv.fee+' 玉・邊數 '+fusionEdgesOf(pv.result)+'）' : ' → —') + '</div>';
+  /* 反查 */
+  const rv=reverseFusion(cdxFusT);
+  h+='<div style="margin-top:.35rem"><b style="color:var(--gold)">'+fusionPanelStr("reverse")+'</b>：<select id="cdxFusT" style="max-width:11rem">'+fusionBodies().map(id=>'<option value="'+id+'"'+(id===cdxFusT?" selected":"")+'>'+fusNameOf(id)+'</option>').join("")+'</select> '
+    + (rv.special? ('← '+rv.mats.map(m=>fusNameOf(m)).join("＋")+'（特殊合靈・見名山）') : (rv.pairs.length? rv.pairs.slice(0,8).map(pr=>{ const miss=pr.filter(b=>instanceAvailable(b)===0); return fusNameOf(pr[0])+"＋"+fusNameOf(pr[1])+(miss.length?("（欠："+miss.map(b=>fusNameOf(b)+" — "+huntLineOf(b)).join("・")+"）"):"（材料齊 ✓）"); }).join("；") : "（呢隻冇一般合靈路線）")) + '</div>';
+  /* 圖表＋邊數 */
+  h+='<div style="margin-top:.45rem"><b style="color:var(--gold)">'+fusionPanelStr("chart")+'</b></div>'
+    + fusionBodies().map(id=>{ const c=MONSTER_CORE[id]; const ml=motifLines(id); return '<div>・<b>'+fusNameOf(id)+'</b>（'+RACES[c.race]+'族・'+ELEMENTS[c.element].name+'行・圖鑑等級 '+c.dexLv+'）— 邊數 <b style="color:var(--gold)">'+fusionEdgesOf(id)+'</b>・持有 instance '+instanceAvailable(id)+'・銘紋格連線：行線 '+ml.elemLines.length+'／型線 '+ml.formLines.length+' '+motifGridMiniHtml(id)+'</div>'; }).join("");
+  return h;
+}
+function bindFusionPanel(fp){
+  const a=$("cdxFusA"), b=$("cdxFusB"), t2=$("cdxFusT");
+  const re=()=>{ fp.innerHTML=fusionPanelHtml(); bindFusionPanel(fp); };
+  if(a) a.addEventListener("change",()=>{ cdxFusA=a.value; re(); });
+  if(b) b.addEventListener("change",()=>{ cdxFusB=b.value; re(); });
+  if(t2) t2.addEventListener("change",()=>{ cdxFusT=t2.value; re(); });
+}
 /* ---------- 歸來結算（WAVE-5-CIV：歸來禮＋離線文明生長＋領地收成 — 合併做同一個返嚟時刻，唔分兩次煩玩家） ---------- */
 let COMEBACK_MSG=null;
 try{ const nowC=Date.now(); const awayMs=SAVE.updatedAt?(nowC-SAVE.updatedAt):0; const parts=[];
@@ -7282,6 +7882,11 @@ try{ const nowC=Date.now(); const awayMs=SAVE.updatedAt?(nowC-SAVE.updatedAt):0;
     if(tp>0){ SAVE.territory.pending=0; SAVE.bank=(SAVE.bank||0)+tp; }
     if(got.jade>0||Object.keys(got.mats).length||tp>0){ const mt=Object.keys(got.mats).map(k=>"材料【"+k+"】×"+got.mats[k]).join("・"); parts.push("離線 "+(Math.round(acc.hrs*10)/10)+" 小時：營火文明產出 玉 +"+got.jade+(mt?("・"+mt):"")+(tp>0?(" ・ 領地收成 玉 +"+tp):"")+"（已入庫"+(civWarehouseFull()?"・倉滿 — 起火倉／升層擴容":"")+"）"); }
     else if(civWarehouseFull()) parts.push("營火倉庫 倉滿 — 起火倉／升層擴容（倉入面嘅產出原封不動）");
+    /* WAVE-6-FUSION 環咬合：歸來結算嗰刻印合靈就緒 — 收離線 → 睇合靈譜 → 獵欠料，30 秒回訪心跳 */
+    try{ const fr=fusionReadyReport();
+      if(fr.pairs.length){ const p0=fr.pairs[0]; parts.push("合靈就緒："+MONSTER_CORE[p0.a].name+"＋"+MONSTER_CORE[p0.b].name+" → "+MONSTER_CORE[p0.result].name+"（營地合靈台・費 "+fusionFee(p0.result)+" 玉）"+(fr.pairs.length>1?("・共 "+fr.pairs.length+" 對可合"):"")); }
+      if(fr.specialMissing.length>0 && fr.specialMissing.length<4) parts.push("黃龍之路：四聖欠 "+fr.specialMissing.map(m=>MONSTER_CORE[m.body].name+"（"+m.hunt+"）").join("・"));
+    }catch(e){}
   }
   if(parts.length){ COMEBACK_MSG="歸來結算 — "+parts.join(" ・ ")+" — 夜獵等咗你返嚟"; persistSave(); }
 }catch(e){}
@@ -7297,6 +7902,7 @@ try{ const nowC=Date.now(); const awayMs=SAVE.updatedAt?(nowC-SAVE.updatedAt):0;
   } }catch(e){}
   try{ const jp=$("japanPanel"); if(jp) jp.innerHTML=regionJapanHtml(); }catch(e){}
   try{ const hp3=$("hordePanel"); if(hp3) hp3.innerHTML=hordePanelHtml(); }catch(e){} /* WAVE-3-HORDE 圖鑑頁：全部數字由 HORDE／MONSTER_CORE 現計，唔手抄 */
+  try{ const fp=$("fusionPanel"); if(fp){ fp.innerHTML=fusionPanelHtml(); bindFusionPanel(fp); } }catch(e){} /* WAVE-6-FUSION：合靈譜（正查／反查／名山／邊數・現計） */
   try{ const w4=$("wave4Panel"); if(w4) w4.innerHTML=wave4PanelHtml(); }catch(e){} /* WAVE-4 圖鑑・機制頁：共鳴／見切階／殘心全表（數字由 RESO／MIKIRI／ZANSHIN 現計，唔手抄） */
   try{ const w5=$("wave5Panel"); if(w5) w5.innerHTML=civPanelHtml(); }catch(e){} /* WAVE-5-CIV 圖鑑・文明頁：層表／產出率／倉庫／鋸齒曲線（數字由 CIV／CIV_TIERS 現計，唔手抄） */
   try{ const w1=$("wave1dPanel"); if(w1){ w1.innerHTML=wave1dPanelHtml();
@@ -8794,8 +9400,9 @@ function gateSelfCheck(){
     src.settings.meal="feast1"; src.settings.pet="kappa"; src.settings.contracts=["c1"]; src.settings.helper="h1"; src.settings.ctlMode="gesture"; src.settings.haptics=false; src.settings.condense=false; src.settings.impactFlash=false; src.settings.impactScript="zh";
     src.flags.lairTaught=true; src.flags.healTaught=true; src.firsts={waveTeach:1, jadeTeach:1};
     src.civ={tier:2, policy:{"1":"watch","2":"mint"}, tierBase:{hunt:2,mine:0,altar:1,tower:0,store:0,market:0,court:0}, pendingJade:12.5, pendingMats:3.25, lastTick:123456, matCursor:4}; /* WAVE-5-CIV：文明欄位同樣入白名單 round-trip */
+    src.fusion={reg:{kappa:true}, stock:{kappa:[{skills:[{id:"pounce",name:"撲擊"}],lineage:["jiuwei"],lv:3}]}, grid:{kappa:[{elem:"water",form:"atk",from:"kappa"},null,null,null,null,null]}, motifs:[{elem:"fire",form:"spd",from:"fei"}], acc:{kappa:0.5}, macc:{}}; /* WAVE-6-FUSION：instance 層記錄（入譜／庫存／銘紋格／銘紋庫）同樣入白名單 round-trip */
     const n1=normalizeSave(src), n2=normalizeSave(JSON.parse(JSON.stringify(n1)));
-    const fields=["gems","gemShards","materials","fusionCores","keeper","sigSkill","jpRegionDone","sealedGear","trial","fw","gradeBest","orochiBest","secretsFound","iwatoSeen","mercyStreak","converted","dualWep","phaseOwned","phaseActive","attempts","pityDry","petBond","petCult","chaseGot","helpersUsed","specMark","firsts","civ"];
+    const fields=["gems","gemShards","materials","fusionCores","keeper","sigSkill","jpRegionDone","sealedGear","trial","fw","gradeBest","orochiBest","secretsFound","iwatoSeen","mercyStreak","converted","dualWep","phaseOwned","phaseActive","attempts","pityDry","petBond","petCult","chaseGot","helpersUsed","specMark","firsts","civ","fusion"];
     const bad=fields.filter(k=>JSON.stringify(n2[k])!==JSON.stringify(src[k]));
     const setBad=["meal","pet","contracts","helper","ctlMode","haptics","condense","impactFlash","impactScript"].filter(k=>JSON.stringify(n2.settings[k])!==JSON.stringify(src.settings[k]));
     ok("save.whitelist", bad.length===0 && setBad.length===0 && n2.unlocks.deepNight===true && n2.flags.lairTaught===true && n2.flags.healTaught===true, "P0-1：永久欄位 round-trip 逐項相等（遺失："+bad.concat(setBad).join(",")+"）— reload 唔准再洗走行珠／材料／融合核／深夜印記／出雲門／羈絆／保底／設定");
@@ -9242,6 +9849,58 @@ function gateSelfCheck(){
     ok("civ.claim", gotF.jade===33 && SAVE.bank===133 && matTotF===2 && Math.floor(civOf().pendingJade)===0 && civOf().pendingMats<1, "領倉入庫：倉 33.7 玉 → 玉庫 100 → "+SAVE.bank+"（小數 0.7 留倉）；材料 2.4 → 入袋 "+matTotF+" 件（"+Object.keys(gotF.mats).map(k=>k+"×"+gotF.mats[k]).join("・")+"・輪轉 cursor="+civOf().matCursor+"）・餘 0.4 留倉 — 印幾多入幾多");
     SAVE=realSAVE; persistSave(); /* civ 斷言借用過存檔路徑（civAccrue／civTierUp 有 persist）— 即刻寫返真存檔 */
   }catch(err){ ok("civ.error", false, String(err&&err.message||err)); }
+  /* WAVE-6-FUSION — 合靈／銘紋格／合靈譜／環咬合：全部行真函數＋fake SAVE 隔離；印＝計逐項對獨立重算值 */
+  try{
+    const blankCult=(nm)=>({lv:1,xp:0,points:0,atk:0,spd:0,vit:0,lin:0,bond:1,evolved:false,systemName:nm,playerName:null,nameDeriv:"",lineage:null,bredSkills:[]});
+    SAVE=fakeSave(s=>{ s.bank=100000; s.petCult={ jiuwei:blankCult("九尾狐"), leishen:blankCult("雷神") }; s.fusion={reg:{},stock:{},grid:{},motifs:[],acc:{},macc:{}}; });
+    let coreBad=[];
+    for(const id in MONSTER_CORE){ const c=MONSTER_CORE[id]; if(!RACES[c.race]||c.race!==raceOf(id)||c.dexLv!==dexLvOf(id)) coreBad.push(id); }
+    ok("fusion.core", coreBad.length===0 && MONSTER_CORE.huanglong.fusionOnly===true && FUSION.specialMats.length===4 && FUSION.specialMats.every(m=>!!PET_SKILLS[m] && !!PET_DEFS.find(p=>p.id===m)), "核心血統層：每隻 canonical 本體有族（獸／羽／鱗／蟲／靈）＋圖鑑等級（六軸×0.9 派生・逐隻對 raceOf/dexLvOf 重算零分歧"+(coreBad.length?("・分歧："+coreBad.join(",")):"")+"）；黃龍 fusionOnly（只准特殊合靈）；四聖入寵表（合得出嚟）");
+    const pvA=fusePreview("jiuwei","leishen"), pvB=fusePreview("jiuwei","leishen"), pvC=fusePreview("leishen","jiuwei");
+    const expRace=RACE_CHART[MONSTER_CORE.jiuwei.race][MONSTER_CORE.leishen.race], expElem=fuseElemOf(MONSTER_CORE.jiuwei.element, MONSTER_CORE.leishen.element);
+    const expLv=Math.floor((MONSTER_CORE.jiuwei.dexLv+MONSTER_CORE.leishen.dexLv)/2)+1;
+    const coreSnap=JSON.stringify(MONSTER_CORE.jiuwei)+JSON.stringify(MONSTER_CORE.leishen);
+    ok("fusion.predict", !!pvA && pvA.result===pvB.result && pvA.result===pvC.result && pvA.race===expRace && pvA.elem===expElem && pvA.targetLv===expLv && MONSTER_CORE[pvA.result].race===expRace && pvA.result!=="huanglong" && pvA.fee===fusionFee(pvA.result) && (JSON.stringify(MONSTER_CORE.jiuwei)+JSON.stringify(MONSTER_CORE.leishen))===coreSnap, "結果 100% 可預測：九尾狐（"+RACES[MONSTER_CORE.jiuwei.race]+"・"+MONSTER_CORE.jiuwei.element+"・圖鑑 "+MONSTER_CORE.jiuwei.dexLv+"）＋雷神 → "+(pvA?MONSTER_CORE[pvA.result].name:"—")+"（族 "+expRace+"・行 "+expElem+"・目標等級 "+expLv+"・費 "+(pvA?pvA.fee:0)+" 玉）— 連計兩次＋掉轉材料次序結果不變・唔會撞出黃龍・canonical 列合完零改動（library 層永不俾 fusion 郁）");
+    const refsR=[{body:"jiuwei",src:"raised"},{body:"leishen",src:"raised"}];
+    const pool=materialSkillPool(refsR);
+    const namedAll=[].concat(MONSTER_CORE.jiuwei.named||[], MONSTER_CORE.leishen.named||[]);
+    ok("fusion.inheritCap", pool.total>0 && pool.cap===Math.max(1,Math.floor(pool.total/2)) && pool.pool.every(s=>namedAll.indexOf(s.id)<0) && pool.pool.every(s=>s.id!==(MONSTER_CORE.jiuwei.drops&&MONSTER_CORE.jiuwei.drops.book)), "繼承全自選＋上限：材料總技數 "+pool.total+" → 上限 "+pool.cap+" 招（÷2）；可揀池 "+pool.pool.length+" 招入面零招牌技（"+namedAll.join("／")+"）零本命書技 — 揀邊招由玩家，引擎唔擲骰唔 reroll");
+    const bankB=SAVE.bank;
+    const ex=fuseExecute(refsR, pool.pool.map(s=>s.id).concat(namedAll));
+    const exRec=ex&&ex.ok? stockOf(ex.result)[stockOf(ex.result).length-1] : null;
+    ok("fusion.execute", !!ex && ex.ok===true && ex.result===pvA.result && SAVE.bank===bankB-fusionFee(pvA.result) && !!exRec && JSON.stringify(exRec.lineage)===JSON.stringify(["jiuwei","leishen"]) && exRec.skills.length===pool.cap && SAVE.petCult.jiuwei.lv===1 && SAVE.petCult.jiuwei.bredSkills.length===0 && fusionOf().reg.jiuwei===true && fusionOf().reg.leishen===true, "執行＝預覽：結果 "+(ex?MONSTER_CORE[ex.result].name:"—")+" 同預覽逐字一致・玉庫 "+bankB+" → "+SAVE.bank+"（扣費 = 印出嘅合靈費 "+fusionFee(pvA.result)+"）・結果 instance 入庫存（血統【九尾狐＋雷神】・繼承技截到上限 "+pool.cap+" 招・多傳嘅招牌技被拒）・兩隻材料養成 instance 回白板＋本體入譜（唔會真消失）");
+    ok("fusion.result", !!pvA && pvA.race===expRace && pvA.elem===expElem && pvA.targetLv===expLv && !!ex && ex.ok===true && ex.result===pvA.result && !!exRec && exRec.skills.length===pool.cap && exRec.skills.every(s=>pool.pool.some(p=>p.id===s.id)) && exRec.skills.every(s=>namedAll.indexOf(s.id)<0) && JSON.stringify(exRec.lineage)===JSON.stringify(["jiuwei","leishen"]), "fusion.result 總閘（報告 §1 命名斷言）：族×族圖（"+expRace+"）＋行×行（"+expElem+"）＋材料圖鑑等級平均＋1（"+expLv+"）決定結果，執行結果逐字 = 預覽；繼承技逐招都係玩家喺可揀池親手揀嘅（截到上限 "+pool.cap+" 招・零招牌技混入・冇隨機冇 reroll）；結果 instance 帶血統【九尾狐＋雷神】");
+    const bankR=SAVE.bank; const rc=recallBody("jiuwei"); const rcBad=recallBody("xuanwu");
+    ok("fusion.recall", rc.ok===true && SAVE.bank===bankR-recallFee("jiuwei") && stockOf("jiuwei").length===1 && stockOf("jiuwei")[0].skills.length===0 && stockOf("jiuwei")[0].lineage.length===0 && rcBad.ok===false, "請返：入譜本體九尾狐俾 "+recallFee("jiuwei")+" 玉請返白板 instance（玉庫 "+bankR+" → "+SAVE.bank+"・零技零血統）；未入譜嘅玄武請唔返（rcBad.ok=false）— 入譜先請得，費率印＝計");
+    SAVE=fakeSave(s=>{ s.bank=100000; s.petCult={}; s.fusion={reg:{},stock:{},grid:{},motifs:[],acc:{},macc:{}}; });
+    FUSION.specialMats.forEach(m=>addStock(m, blankInstance(1)));
+    const spPrev=fuseSpecialPreview(); const bankS=SAVE.bank;
+    const exS=fuseExecute(FUSION.specialMats.map(m=>({body:m,src:"stock",idx:0})), [], true);
+    let anyChartHL=false; { const mb=materialBodies(); for(let i=0;i<mb.length&&!anyChartHL;i++) for(let j=i;j<mb.length;j++){ const p2=fusePreview(mb[i],mb[j]); if(p2&&p2.result==="huanglong"){ anyChartHL=true; break; } } }
+    ok("fusion.special", spPrev.ready===true && !!exS && exS.ok===true && exS.result==="huanglong" && SAVE.bank===bankS-fusionFee("huanglong") && stockOf("huanglong").length===1 && FUSION.specialMats.every(m=>stockOf(m).length===0 && fusionOf().reg[m]===true) && anyChartHL===false, "特殊合靈：四聖齊 → 黃龍（費 "+fusionFee("huanglong")+" 玉・四聖入譜請返得返）；一般圖表逐對掃晒（"+materialBodies().length+" 隻材料兩兩）零一對出黃龍 — 黃龍只有名山一條路");
+    SAVE=fakeSave(s=>{ s.bank=0; s.petCult={ kappa:blankCult("河童") }; s.fusion={reg:{},stock:{},grid:{kappa:[{elem:"fire",form:"atk",from:"fei"},{elem:"fire",form:"atk",from:"fei"},{elem:"water",form:"atk",from:"fei"},null,null,null]},motifs:[],acc:{},macc:{}}; });
+    const ml6=motifLines("kappa"); const dmgWith=petDmgMul("kappa"); SAVE.fusion.grid.kappa=[null,null,null,null,null,null]; const dmgCtrl=petDmgMul("kappa");
+    SAVE.fusion.grid.kappa=[{elem:"fire",form:"atk",from:"fei"},{elem:"fire",form:"atk",from:"fei"},null,null,null,null]; const miss6=motifMissing("kappa");
+    ok("fusion.motifLine", ml6.atk===1 && ml6.elemLines.length===0 && Math.abs(dmgWith-(1+0.01*FUSION.linePct))<1e-9 && Math.abs(dmgCtrl-1)<1e-9 && miss6.some(x=>x.slot===2&&x.kind==="elem"&&x.need==="fire") && miss6.some(x=>x.slot===2&&x.kind==="form"&&x.need==="atk"), "銘紋連線 印＝計：河童格第一行攻型×3 成線 → 寵傷 ×"+dmgWith.toFixed(2)+"（對照空格 ×"+dmgCtrl.toFixed(2)+"・每線 +"+FUSION.linePct+"%）；差一格成線：第 1 行第 3 格同時欠【火行】同【攻型】銘紋 — 最細慾望單位印到明邊格欠咩");
+    SAVE.fusion.grid.kappa=[{elem:"water",form:"atk",from:"fei"},{elem:"water",form:"def",from:"fei"},{elem:"water",form:"spd",from:"fei"},null,null,null];
+    const mlE=motifLines("kappa"); const dmgElem=petDmgMul("kappa"); const cdElem=motifCdMul("kappa"); const gdElem=motifGuardMul("kappa");
+    ok("fusion.grid", mlE.elemLines.length===1 && mlE.elemLines[0].elem==="water" && mlE.formLines.length===0 && Math.abs(dmgElem-(1+0.01*FUSION.linePct))<1e-9 && Math.abs(cdElem-1)<1e-9 && Math.abs(gdElem-1)<1e-9, "fusion.grid 總閘（報告 §1 命名斷言）：銘紋格 2×3 — 同行成線（水行×3・三格型各異）→ 本行（水）寵傷 ×"+dmgElem.toFixed(2)+"（每線 +"+FUSION.linePct+"%・印＝計）；冇速型線／守型線 → CD 倍率 "+cdElem.toFixed(2)+"・擊倒倍率 "+gdElem.toFixed(2)+"（對照不變）— 行線同型線各自獨立計，唔撈亂");
+    addStock("jiuwei", blankInstance(1)); const om=offerMotif({body:"jiuwei",src:"stock",idx:0});
+    ok("fusion.offer", !!om && om.elem===MONSTER_CORE.jiuwei.element && om.form===motifFormOf("jiuwei") && stockOf("jiuwei").length===0 && fusionOf().reg.jiuwei===true && fusionOf().motifs.length===1, "供品傳承：九尾狐 instance 轉銘紋【"+(om?ELEMENTS[om.elem].name+"・"+MOTIF_FORMS[om.form]:"—")+"】（行＝本體行・型＝六軸派生）・instance 消失但本體入譜（請返得返）");
+    const eHL=fusionEdgesOf("huanglong"), eJW=fusionEdgesOf("jiuwei");
+    ok("fusion.edges", eHL>=1 && eJW>=2 && fusionEdgesOf("huanglong")===eHL, "合靈邊數（新怪價值公式）：黃龍 "+eHL+" 邊（特殊合靈結果邊）・九尾狐 "+eJW+" 邊（材料路線＋結果路線）— 圖鑑怪卡／合靈譜逐隻印同一公式現計值");
+    let knownPair=null, tgtX=null;
+    { const mb=materialBodies(); outer: for(let i=0;i<mb.length;i++) for(let j=i;j<mb.length;j++){ const p3=fusePreview(mb[i],mb[j]); if(p3){ knownPair=[mb[i],mb[j]]; tgtX=p3.result; break outer; } } }
+    const rvX=reverseFusion(tgtX); const rvHL=reverseFusion("huanglong");
+    ok("fusion.reverse", !!knownPair && rvX.pairs.some(pr=>(pr[0]===knownPair[0]&&pr[1]===knownPair[1])||(pr[0]===knownPair[1]&&pr[1]===knownPair[0])) && rvX.pairs.every(pr=>fusePreview(pr[0],pr[1]).result===tgtX) && rvHL.special===true && rvHL.mats.length===4 && huntLineOf("huanglong").indexOf("特殊合靈")>=0, "反查正確：目標 "+MONSTER_CORE[tgtX].name+" 嘅 "+rvX.pairs.length+" 條路線逐條用 fusePreview 複驗全部命中・含已知材料對（"+MONSTER_CORE[knownPair[0]].name+"＋"+MONSTER_CORE[knownPair[1]].name+"）；黃龍反查 = 特殊合靈四聖名單・獵線印「"+huntLineOf("huanglong")+"」");
+    let panelOk6=false; try{ const ph6=fusionPanelHtml(); panelOk6 = ph6.indexOf(fusNameOf("huanglong"))>=0 && ph6.indexOf(fusionPanelStr("forward"))>=0 && ph6.indexOf(fusionPanelStr("reverse"))>=0 && ph6.indexOf(fusionPanelStr("mountain"))>=0 && ph6.indexOf(fusNameOf(tgtX))>=0 && ph6.indexOf(String(fusionEdgesOf("huanglong")))>=0; }catch(e6){ panelOk6=false; }
+    ok("fusion.codex", panelOk6 && rvHL.special===true && rvHL.mats.length===4 && rvX.pairs.length>0 && !!knownPair, "fusion.codex 總閘（報告 §1 命名斷言）：合靈譜面真渲染 — 正查段／反查段／名山段齊，名山印 "+fusNameOf("huanglong")+"＋邊數 "+fusionEdgesOf("huanglong")+"；正查（揀兩隻）同反查（揀目標 "+MONSTER_CORE[tgtX].name+"・"+rvX.pairs.length+" 條路線）讀同一份 fusePreview／reverseFusion 數據，黃龍反查 = 特殊合靈四聖");
+    SAVE=fakeSave(s=>{ s.bank=0; s.petCult={ tamamo:blankCult("玉藻前"), hundun:blankCult("渾沌") }; s.fusion={reg:{},stock:{},grid:{},motifs:[],acc:{},macc:{}}; });
+    const pvR=fusePreview("tamamo","hundun"); const rep6=fusionReadyReport();
+    ok("fusion.ring", !!pvR && rep6.pairs.some(p=>((p.a==="tamamo"&&p.b==="hundun")||(p.a==="hundun"&&p.b==="tamamo"))&&p.result===pvR.result) && rep6.specialMissing.length===4 && rep6.specialMissing.every(m=>typeof m.hunt==="string"&&m.hunt.length>0), "環咬合：手持玉藻前＋渾沌 instance → 就緒報告出佢哋嗰對（結果 "+(pvR?MONSTER_CORE[pvR.result].name:"—")+"・同 fusePreview 一致）；四聖全欠 → specialMissing 逐隻帶獵線（去邊度獵）— 歸來結算／營地印嘅就係呢份報告");
+    const shopTxt=JSON.stringify(typeof SHOP_ITEMS!=="undefined"? SHOP_ITEMS : [])+JSON.stringify(typeof GEAR_CATALOG!=="undefined"? GEAR_CATALOG : []);
+    ok("fusion.nosell", typeof window["sell"+"FusionResult"]==="undefined" && !fusionBodies().some(b=>shopTxt.indexOf('"'+b+'"')>=0), "禁售令：冇 sellFusionResult 呢類函數・商店／裝備目錄零合靈本體上架 — 合靈結果只有獵＋合＋請返，永不賣錢（兩路分途）");
+  }catch(err){ ok("fusion.error", false, String(err&&err.message||err)); }
   try{ /* PERF 視口剔除真值表：enemyInView 純函數實驅（鏡頭 1000,1000・視口 800×600・M=170 → x∈[830,1970]・y∈[830,1770]） */
     const cullT=[[1400,1300],[3000,1000],[1000,3000],[840,1000],[820,1000]].map(pt=>enemyInView({x:pt[0],y:pt[1]},1000,1000,800,600));
     ok("perf.cull", cullT.join(",")==="true,false,false,true,false", "視口剔除真值表（鏡頭 1000,1000・視口 800×600・M=170）：(1400,1300)="+cullT[0]+"・(3000,1000)="+cullT[1]+"・(1000,3000)="+cullT[2]+"・(840,1000)="+cullT[3]+"・(820,1000)="+cullT[4]+"（預期 true,false,false,true,false — 830 邊界內外各一格驗邊）");
@@ -9304,11 +9963,7 @@ function gateSelfCheck(){
     G.enemies=[fakeEnemy("xuangui", G.player.x+300, G.player.y, {})]; tutTick(0.1);
     const step2On = G.tut.activeStep===2;
     ok("tut.sequence", advOk && step2On, "逐步推進：郁動 "+130+"px 完成步1 → SAVE 步號 1→2、步2 未即出（等事件）；怪埋身 300px → 步2 先觸發（按序、唔跳步）");
-    const capSoft=enemyCapNow(), ivSoft=waveSpawnInterval(), spdMul=tutEnemySpdMul();
-    tutComplete(2);
-    const capNorm=enemyCapNow(), ivNorm=waveSpawnInterval(), capBase=Math.min(capStepAt(G.time||0), PERF_CAP);
-    const softOk = capSoft===TUT_SOFT.enemyCap && spdMul===TUT_SOFT.enemySpdMul && Math.abs(ivSoft/ivNorm-TUT_SOFT.spawnMul)<1e-9 && capNorm===capBase && capBase>TUT_SOFT.enemyCap;
-    ok("tut.soft", softOk, "教學調軟（只綁 active 步）：步2 active 嗰陣同場上限 "+capSoft+"（= TUT_SOFT.enemyCap "+TUT_SOFT.enemyCap+"）・spawn 間隔 ×"+(ivSoft/ivNorm).toFixed(2)+"（= TUT_SOFT.spawnMul "+TUT_SOFT.spawnMul+"）・敵速 ×"+spdMul+"；步2 完成即回復：上限 "+capNorm+"（= 正常階梯 "+capBase+"）・間隔原值 — 先教後考");
+    tutComplete(2); /* 舊 tut.soft 斷言成段刪除：調軟機制已被世界凍結取代（tut.freeze.* 組接手，同 time.ctrl 取代 condense.core 先例 — 機制被取代，唔係放寬門檻） */
     tutSkip();
     const skipState = SAVE.tut.state==="skipped" && !$("tutBar").classList.contains("on") && G.tut.activeStep===0;
     persistSave(); const reread=normalizeSave(JSON.parse(localStorage.getItem(SAVE_KEY)||"{}"));
@@ -9325,6 +9980,50 @@ function gateSelfCheck(){
     ok("tut.draft", d5on && d5done, "FTUE 步5：指針去到步5嗰陣開 draft → 步5 提示在場（pill 疊喺 draft 面之上）；㩒第一張卡 → 步5 完成、步號 →6");
     TUT_LIVE=realTUTLIVE; announceReset(); sfxReset();
   }catch(err){ ok("tut.start", false, String(err&&err.message||err)); }
+  try{ /* ===== tut.freeze.*（Hector 2026-11-30 裁決：教學期間世界全凍結＋教學只准一個表面）=====
+     取代舊 tut.soft（調軟已刪）：凍結係 state stack — 教學步在場嗰陣 update() 只行 tutTick＋淨玩家移動。 */
+    const realTUTF=TUT_LIVE; TUT_LIVE=true; announceReset(); sfxReset();
+    SAVE=fakeSave(s=>{ delete s.tut; s.totals.runs=0; s.nightsCleared=0; }); SAVE=normalizeSave(SAVE);
+    G=newGame(); G.haunt=false; G.started=true; startWave(1);
+    tutTick(0.05); G.player.x+=130; tutTick(0.05); /* 步1 完成 → 指針去步2 */
+    G.enemies=[fakeEnemy("xuangui", G.player.x+300, G.player.y, {})]; tutTick(0.1); /* 怪埋身 → 步2 觸發 */
+    const step2Active = G.tut.activeStep===2 && tutFrozenNow()===true;
+    /* ④ tut.bar.single：步 active 之後，可見教學表面數 ==1（bar 計 1；eventToast 唔准載住該步標題；announce 冇現行教學公告） */
+    faceSync();
+    const tbF=$("tutBar"), etF=$("eventToast");
+    const barCounts = !!(tbF && tbF.classList.contains("on") && !tbF.classList.contains("face-hide"));
+    const toastDup = !!(etF && etF.classList.contains("on") && (etF.textContent||"").indexOf(tutText(2,"t"))>=0);
+    const annF=announceDebug();
+    const annDup = !!((annF.current && annF.current.indexOf(tutText(2,"t"))>=0) || annF.queue.some(q=>q.indexOf(tutText(2,"t"))>=0));
+    const surfaces = (barCounts?1:0) + (toastDup?1:0);
+    ok("tut.bar.single", step2Active && surfaces===1 && !annDup, "教學單一表面：步2 active 後可見教學表面數 "+surfaces+"（tutBar=1・eventToast 載步標題="+toastDup+"・announce 現行／排隊含教學步="+annDup+"）— tutStart 已唔再經 announceEvent 出中央大卡，bar 係唯一出處");
+    /* ⑤ tut.bar.slim：slim bar 高度 ≤44px＋CSS max-height 在場 */
+    const slimH = tbF? tbF.offsetHeight : 999;
+    const slimCss = tbF? (window.getComputedStyle(tbF).maxHeight==="44px") : false;
+    ok("tut.bar.slim", barCounts && slimH<=44 && slimCss, "slim bar：步 active 嗰陣 tutBar.offsetHeight="+slimH+"（≤44）・computed max-height 44px 在場="+slimCss+"（貼頂單行短句＋跳過／詳情細 chip）");
+    /* ① tut.freeze.world：接觸範圍內放 spd>0 嘅敵，連行 120 幀 update — 敵座標／玩家 HP／波次鐘／敵數逐值不變 */
+    const ceF=fakeEnemy("xuangui", G.player.x+12, G.player.y, {}); /* 旋龜 spd 30，接觸範圍內 */
+    G.enemies=[ceF];
+    const fz={ x:ceF.x, y:ceF.y, hp:G.player.hp, t:G.time, we:G.waveElapsed, n:G.enemies.length };
+    let hpMin=G.player.hp;
+    for(let i=0;i<120;i++){ update(1/60); if(G.player.hp<hpMin) hpMin=G.player.hp; }
+    const worldFrozen = tutFrozenNow()===true && ceF.x===fz.x && ceF.y===fz.y && G.player.hp===fz.hp && hpMin===fz.hp && G.time===fz.t && G.waveElapsed===fz.we && G.enemies.length===fz.n;
+    ok("tut.freeze.world", step2Active && worldFrozen, "世界凍結：步2 active＋旋龜（spd "+ENEMIES.xuangui.spd+"）喺接觸範圍，update(1/60)×120 後 — 敵座標 ("+ceF.x+","+ceF.y+") 不變="+((ceF.x===fz.x&&ceF.y===fz.y))+"・玩家 HP "+G.player.hp+"（全程最低 "+hpMin+"，零傷害）・G.time "+G.time+"／波次鐘 "+G.waveElapsed+" 唔推進・敵數 "+G.enemies.length+" 不變・tutFrozenNow()="+tutFrozenNow());
+    /* ② tut.freeze.resume：跳過 → 解凍，敵即刻郁返 */
+    tutSkip();
+    const frozenOff = tutFrozenNow()===false;
+    for(let i=0;i<30;i++) update(1/60);
+    const moved = ceF.x!==fz.x || ceF.y!==fz.y;
+    ok("tut.freeze.resume", frozenOff && moved, "解凍續行：tutSkip() 後 tutFrozenNow()="+tutFrozenNow()+"・update(1/60)×30 → 旋龜座標 ("+fz.x+","+fz.y+") → ("+Math.round(ceF.x)+","+Math.round(ceF.y)+") 有變="+moved);
+    /* ③ tut.freeze.step3：凍結中 telegraph 睇夠 TUT.step3Secs 秒 → 步3 完成（唔加會死鎖） */
+    SAVE=fakeSave(s=>{ s.tut={state:"active",step:3}; });
+    G=newGame(); G.haunt=false; G.started=true; G.mode="play"; G.tut.activeStep=3; G.tut.stepT=0;
+    const fr3 = tutFrozenNow()===true;
+    for(let i=0;i<Math.ceil(TUT.step3Secs*60)+30;i++) update(1/60);
+    const step3Done = SAVE.tut.step===4 && G.tut.activeStep===0;
+    ok("tut.freeze.step3", fr3 && step3Done, "步3 凍結完成路徑：activeStep=3＋凍結在場，update 行滿 "+TUT.step3Secs+" 秒（TUT.step3Secs）→ 步3 自動完成（SAVE 步號 →"+SAVE.tut.step+"・activeStep="+G.tut.activeStep+"）— 凍住嘅 telegraph 本身就係教學畫面，唔會死鎖");
+    TUT_LIVE=realTUTF; announceReset(); sfxReset();
+  }catch(err){ ok("tut.freeze.error", false, String(err&&err.message||err)); }
   try{ /* NH-GLYPH-LIT：識字率 — fresh 渲染／落旗＋持久／已識跳段／圖鑑對數（唔准自比：兩邊讀同一來源對數） */
     const realTUTL=TUT_LIVE; TUT_LIVE=true;
     SAVE=fakeSave(s=>{ s.literacy={}; s.tut={state:"done",step:6}; });
@@ -10031,6 +10730,14 @@ function burrowTick(e, dt, sp, tx, ty){
 /* ---------- update ---------- */
 function update(dt){
   if(G.traceJ){ G.traceJ.t-=dt; if(G.traceJ.t<=0) resolveTrace(false); return; } /* 描形判定：成個世界凍結，淨係倒數行 */
+  /* NH-FTUE-FIX 凍結閘（Hector 2026-11-30 裁決）：教學步在場期間教學係疊喺 gameplay 上嘅狀態 — 下面個世界要停。
+     凍結時 update() 只行三樣：① tutTick(dt)（教學步進用真時間）② tutFrozenMove(dt)（淨玩家移動）③ return。
+     G.t／G.time／波次鐘／spawn／敵 AI／寵／武器／天氣一律唔推進 — 玩家零傷害零死亡。
+     呢個凍結係「合法可見面 pause」：tutBar 在場＝玩家睇得到點解停、㩒跳過即解凍，同 P0 隱形 pending 本質唔同；
+     faceWatchdogTick 唔會誤觸發（mode 保持 "play"＋tutBar 係可見面），唔好為凍結改 watchdog。
+     tickLairTriggers 喺 loop 派發之前照行嗰課唔走樣：凍結期間入圈照 wake＋補 spawn（觸發評估唔係世界模擬；
+     spawn 出嚟嘅守巢者同樣凍住，解凍先郁）。 */
+  if(tutFrozenNow()){ tutTick(dt); tutFrozenMove(dt); return; }
   const p=G.player; G.t+=dt; G.time+=dt;
   tickInputBuffer(); /* 輸入緩衝：冷卻完嗰幀即刻出 */
   if(G.counterT>0) G.counterT-=dt;
@@ -10135,7 +10842,7 @@ function update(dt){
       /* PET SKILL: one active verb per species, own cooldown (ring drawn on the pet) */
       pet.skillCd-=dt;
       if(pet.skillCd<=0 && tgt){ const sk=PET_SKILLS[pet.id]; if(sk){ const pm=petMutOf(pet.id); const pDeep=pm.m5==="deep", pCounter=pm.m5==="counter"; /* WAVE 5 寵技變式（跟個別寵物羈絆） */
-        pet.skillCd=sk.cd*((pet.id==="dijiang"&&pm.m3==="heavy")?(pDeep?1.25:1.4):1)*((pet.id==="xiezhi"&&pm.m3==="swift")?0.7:1);
+        pet.skillCd=sk.cd*((pet.id==="dijiang"&&pm.m3==="heavy")?(pDeep?1.25:1.4):1)*((pet.id==="xiezhi"&&pm.m3==="swift")?0.7:1)*motifCdMul(pet.id); /* WAVE-6-FUSION：銘紋速型線 — 每線寵技 CD −linePct% */
         const pbase=(9+p.level*1.6)*p.dmgMul*petDmgMul(pet.id);
         const rCast=resoCast(pet, tgt, pbase); /* WAVE-4 共鳴技：共鳴過門檻嗰陣，寵技呢一格改出共鳴技（食共鳴率本身）— 行既有寵技掣位／CD 環，唔加新掣 */
         if(rCast){ /* 共鳴技已結算（resoCast 內扣率＋Cut-in） */ }
@@ -10366,7 +11073,7 @@ function update(dt){
     if(e.stunT>0) e.stunT-=dt;
     if(e.rootT>0) e.rootT-=dt;
     const def=ENEMIES[e.type], slowMul = (e.slow>0?0.55:1) * ((e.chill||0)>0?(1-0.16*e.chill):1) * ((e.freezeT>0||e.stunT>0||e.rootT>0)?0:1) * ((()=>{ if(G.mires) for(const mz of G.mires){ if(Math.hypot(e.x-mz.x,e.y-mz.y)<mz.r) return 0.55; } return 1; })());
-    let tx=p.x, ty=p.y, sp=e.spd*slowMul*tutEnemySpdMul(); /* NH-FTUE-FIX：教學段敵速 ×TUT_SOFT.enemySpdMul（其餘時間恆等 1） */
+    let tx=p.x, ty=p.y, sp=e.spd*slowMul; /* 教學段敵人唔郁係因為世界凍結（tutFrozenNow），唔再另乘調軟敵速（TUT_SOFT 已刪） */
     if(G.decoys && G.decoys.length && !e.boss){ let bd2=Math.hypot(p.x-e.x,p.y-e.y); for(const dc of G.decoys){ const dd2=Math.hypot(dc.x-e.x,dc.y-e.y); if(dd2<bd2){ bd2=dd2; tx=dc.x; ty=dc.y; } } }
     if(G.aiTier>=2 && inPatch(e.x,e.y,"mud")) sp*=0.7; // deep mud slows beasts too at higher tiers
     if(G.fogHidden && Math.hypot(p.x-e.x,p.y-e.y)>170 && !e.boss && !e.lairId){ tx=G.lastKnownX||p.x; ty=G.lastKnownY||p.y; } // fog breaks tracking
@@ -11089,6 +11796,7 @@ function render(){
 const FACE_PRI = { decision:4, modal:3, warn:2, teach:1 }; /* 面優先序（印＝行：faceSync 跟呢張表判邊塊面要讓路） */
 const PENDING_WATCHDOG_S = 8; /* 看門狗單一常數：pause／pending 冇可見面超過 8 秒 → 自動解除（harness p0.watchdog 對照呢個數） */
 let FACE_TEACH_SUPPRESSED = false; /* faceSync 每幀寫、announceTick 讀：教學／公告面俾高級面壓住中 */
+let FACE_BAR_HELD = false; /* faceSync 每幀寫、announceTick 讀：tutBar 可見（.on＋冇 .face-hide）嗰陣公告同 bar 唔好同框 — 顯示時鐘暫停、隊列等 bar 散先出（同 FACE_TEACH_SUPPRESSED 同一套暫停機制，唔另起旗系統） */
 const faceWatch = { t:0, fired:0, lastReason:"" }; /* 看門狗可讀旗（gate p0.watchdog 讀 fired／lastReason）；window.__faceWatch 同步掛出 */
 if(typeof window!=="undefined") window.__faceWatch = faceWatch;
 function faceSetSupp(el, on){ if(!el) return; const has=el.classList.contains("face-hide"); if(on && !has) el.classList.add("face-hide"); else if(!on && has) el.classList.remove("face-hide"); }
@@ -11110,7 +11818,9 @@ function faceSync(){
   FACE_TEACH_SUPPRESSED = !!top;
   /* 教學級：決定／modal 在場 → 全部收起（排隊，唔渲染） */
   faceSetSupp($("tutBar"), !!top);
+  faceSetSupp($("tutDetail"), !!top); /* 詳情卡跟 tutBar 同組（teach 級一齊 .face-hide） */
   faceSetSupp($("eventToast"), !!top);
+  { const tbF=$("tutBar"); FACE_BAR_HELD = !!(tbF && tbF.classList.contains("on") && !tbF.classList.contains("face-hide")); } /* bar 在場 → announceTick 當俾壓住咁處理 */
   faceSetSupp($("radarToast"), !!top);
   faceSetSupp($("sfxBig"), !!top);
   if(gtOn && !gtDecision) faceSetSupp(gt, !!top); else faceSetSupp(gt, false);
@@ -11182,7 +11892,7 @@ function loop(now){
   if(G.hurtFlash>0) G.hurtFlash=Math.max(0, G.hurtFlash-raw*1.6);
   if(G.hitStop>0){ G.hitStop-=raw; render(); safePixiSync(0); return; }
   let simDt=raw;
-  if(G.mode==="play"){ timeCtrlStep(raw); tickWords(raw);
+  if(G.mode==="play"){ if(!tutFrozenNow()) timeCtrlStep(raw); tickWords(raw); /* 教學凍結期間唔行 timeCtrlStep — 唔燒玩家啲玉；打擊字照行 */
     if(G.silenceT>0) G.silenceT=Math.max(0, G.silenceT-raw);
     G.desatOn=(G.silenceT||0)>0;
     const _cf=G.desatOn?("saturate("+SILENCE.desat+")"):""; if(canvas.style.filter!==_cf) canvas.style.filter=_cf;
@@ -11241,6 +11951,7 @@ function codexEntries(){
     if(d.lore) tag+=" ・ "+d.lore.tradition+"（"+d.lore.origin+"）";
     if(d.axes) tag+=" ・ "+t("tag_axes")+" "+axesLine(k)+((d.traits&&d.traits.indexOf("swift")>=0)?" ・ "+t("tag_swift"):"")+((d.named&&d.named.length)?(" ・ "+t("tag_named").replace("{s}",d.named.join("／"))):""); /* WAVE 1D：怪卡印六軸／疾行抗性／名招靜格 — 印＝計 */
     if(d.tradition && d.tradition!=="huaxia") tag+=" ・ 出處層："+(d.sourceLayer||"—")+(d.motifChain?(" ・ 母題鏈："+d.motifChain):"")+(d.nameFull?(" ・ 全名："+d.nameFull+(d.nameReading?("（"+d.nameReading+"）"):"")):"")+" ・ 入界註：天漏裂嘅係各地神話嘅「界」— 嚟到呢個世界，就要跟呢個世界嘅物理（五行）"+(d.elementNote?(" ・ "+d.elementNote):"");
+    tag+=" ・ "+RACES[d.race]+"族・圖鑑等級 "+d.dexLv+"・合靈邊數 "+fusionEdgesOf(k)+(fusionOf()&&fusionOf().reg[k]?"・已入譜":"")+"・持有 instance "+instanceAvailable(k); /* WAVE-6-FUSION：怪卡印族／圖鑑等級／合靈邊數／入譜 — 圖鑑邊度出現本體，邊度有邊數 */
     out.push({name:d.name, sub:(d.behaviour||"神座")+tag+" ・ 屬性 <span data-elemgo='"+d.element+"' style='color:"+ELEMENTS[d.element].col+";font-weight:900'>"+ELEMENTS[d.element].name+"</span> ・ 弱點："+ELEMENTS[d.weakness].name+"（剋 ×1.4） ・ "+monDefLine(k)+" ・ 跌落："+monsterDropsLine(k)+" ・ 擊殺 "+killsN+" 隻（收服 10 ・ 通曉 30"+(loreReq?(" ＋ 殘篇 "+loreReq.filter(s=>(SAVE.lore.shards||[]).includes(s)).length+"/"+loreReq.length+" 齊套，未齊套通曉唔成立"):"")+"）"+(isTongxiao(k)?" ・ 通曉解鎖：圖鑑獵書契（營地夜契格）":"")+((SAVE.gradeBest&&SAVE.gradeBest[k])?(" ・ "+gradePill(SAVE.gradeBest[k])):""), gx:gradeCardHtml(k, gradeParForType(k, d)), st:cs.st, cls:cs.cls, folder:"all", own:cs.st!=="未見聞"}); }
   for(const k in WEAPONS){ const d=WEAPONS[k]; if(k.indexOf("evo_")===0) continue; const own=(SAVE.vault||[]).includes(k)||(G&&G.weapons.some(w=>w.key===k));
     out.push({name:d.name, sub:"材質 "+MATERIALS[materialOf(k)].name+" ・ "+weaponIdentityLine(k)+" ・ "+dmgTypeLine(k)+" ・ 特性："+(((d.tags||(WMETA[k]||[])[3]||[]).join("／"))||"—")+((d.reqLv||0)>0?(" ・ 等級限制 Lv."+d.reqLv+(accountLevel()<d.reqLv?"（未達）":"")):"")+(genBonusMul(k)>1?" ・ 相生鑲嵌 +15%":""), st:own?"已收服":"未見聞", cls:own?"own":"", folder:"weapon", own:own}); }
@@ -11436,6 +12147,8 @@ function renderWave2Prep(){
     else PET_DEFS.forEach(pd2=>{ let sub=pd2.ds+(pd2.id!=="none"&&pd2.id!=="auto"?("<br/>傷害類：<b>"+DMG_TYPES[petDmgType(pd2.id)].name+"</b>（"+DMG_TYPES[petDmgType(pd2.id)].line+"）"):"");
       if(pd2.id!=="none"&&pd2.id!=="auto"){ const cu=petCult(pd2.id); const sk=PET_SKILLS[pd2.id]; sub+='<br/>Lv.'+cu.lv+' 羈絆 '+((SAVE.petBond||{})[pd2.id]||0)+' ・ 攻 '+cu.atk+' 速 '+cu.spd+' 體 '+cu.vit+' 靈 '+cu.lin+(cu.points>0?' ・ <b style="color:var(--gold)">未用加點 '+cu.points+'</b>':"")+(sk?'<br/>寵技：'+sk.name+'（'+sk.ds+'）':"")+(cu.evolved?'<br/><b style="color:var(--gold)">已蛻變</b>':"");
         sub+=resoCardHtml(pd2.id); /* WAVE-4：共鳴段（未解鎖印鎖＋條件・解鎖印全表＋蛻變棘齒現況） */
+        sub+=lineageLineHtml(cu, pd2.id); /* WAVE-6-FUSION：寵卡 instance 面 = 本體＋血統標記＋繼承技（印＝計） */
+        { const mlc=motifLines(pd2.id); sub+='<br/>銘紋格（2×3）：'+motifGridMiniHtml(pd2.id)+' <span style="color:var(--ink-dim);font-size:.72rem">連線 行 '+mlc.elemLines.length+'／型 '+mlc.formLines.length+'（每線 +'+FUSION.linePct+'%・營地合靈台排格）</span>'; } /* WAVE-6-FUSION：銘紋格上寵卡（同營地／圖鑑同一份 gridOf） */
         sub+='<br/>賜名：<b style="color:var(--gold)">'+(cu.systemName||pd2.name)+'</b> ・ 族名：'+pd2.name+(cu.nameDeriv?'<br/><span style="color:var(--ink-dim);font-size:.74rem">'+cu.nameDeriv+'</span>':"");
         sub+='<br/><input type="text" data-petname-input="'+pd2.id+'" maxlength="'+PET_NAME_CAP+'" placeholder="為佢改名（最多 '+PET_NAME_CAP+' 字）" style="background:#0d0a08;color:var(--ink);border:2px solid var(--bronze-lo);padding:.3rem .45rem;font-family:inherit;font-size:.8rem;min-height:2.4rem;width:9.5rem"/> <button type="button" data-petrename="'+pd2.id+'">改名（羈絆 +1）</button><span style="color:var(--ink-dim);font-size:.72rem"> 留空改名 = 還原賜名；你嘅名行先，賜名／族名永遠留喺下面</span>';
         if(cu.lv>=3&&cu.points>0) sub+='<br/><span data-petalloc="'+pd2.id+'">㩒卡分配加點（攻→速→體→靈 輪住加）</span>';
@@ -11479,7 +12192,7 @@ function renderWave2Prep(){
   const dr=$("dropRatesLine"); if(dr) dr.textContent=DROP_RATES_PRINT;
   const sl=$("secretLine"); if(sl) sl.innerHTML='<b style="color:#e8e4da">秘藏 '+secretCount()+'/'+SECRET_DROPS.length+'</b> — 存在同總數印明，係咩、邊度跌唔印；搵到先揭曉（最低率 0.05% 保證）。'+((SAVE.secretsFound&&SAVE.secretsFound.length)?' 已搵到：'+SAVE.secretsFound.map(id=>{ const s=SECRET_DROPS.find(x=>x.id===id); return s?s.name:id; }).join("、"):"");
   const hu=$("helperUsedLine"); if(hu){ const huo=SAVE.helpersUsed||{}; const ks=Object.keys(huo); hu.textContent=ks.length?("獵績・助戰使用："+ks.map(k=>{ const h2=HELPERS.find(x=>x.id===k); return (h2?h2.name:k)+" ×"+huo[k]; }).join(" ・ ")):"獵績・助戰使用：未用過 — 唔用都完全冇問題。"; }
-  renderCampWave2(); renderCampWave3();
+  renderCampWave2(); renderCampWave3(); renderCampFusion(); /* WAVE-6-FUSION：合靈台＋銘紋格＋請返（營地面） */
 }
 function renderCampWave3(){
   let panel=document.getElementById("campWave3Panel");
