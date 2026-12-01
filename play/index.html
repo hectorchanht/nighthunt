@@ -1365,6 +1365,248 @@ SPR.player = bake([
 ], {j:"#46e0a0", w:"#e9f5e6", s:"#f0c08a", e:"#14100b", c:"#234237", b:"#c9973f", g:"#f2c94c"}, U);
 /* 妖獸 sprite bakes 已搬入 @dawn-studio/games-monsters 圖書館 section（MONSTER_CORE 之下） */
 SPR.hunter = SPR.player; SPR.guardian = SPR.player;
+
+/* ================= NH-CHAR-PREP — paper-doll 職業 sprite 系統（sandbox prep・copy only） =================
+   WYSIWYG 裝備呈現：角色唔再係一張固定 bake，而係圖層合成 —
+   [職業 base] + [武器層（主武 family × tier band）] + [衫層（cosmetic/甲/披風）] + [帽層（簪/荊冠）] + [鞋層]。
+   合成時機：equip signature 變先 rebake 一張 canvas（裝備變動罕有），drawSprite/PIXI 單 texture 路徑零改動。
+   數據綁定（全部真 state，冇發明道具）：
+     職業 ← G.heroId（fushi→mage，其餘→hunter）／sandbox override ?class=hunter|mage 或 __setVisClass()
+     武器 ← strongestWeapon() 主武 instance（key→WEAPON_CLASS_OF family；tier/lv/god→dollTierBand）
+     衫 ← SAVE.cosmeticDisplay（月白披風/荊冠）+ G.itemsTaken（玄武甲片等 panshou 件→甲層；霧行斗篷→霧層）
+     帽 ← G.itemsTaken 寒玉簪（簪）／cosmetic 荊冠；冇專屬帽裝數據 → 職業預設（hood/闊邊帽）【DATA GAP】
+     鞋 ← G.itemsTaken 踏風靴/流雲履（疾行件）；冇獨立鞋 slot → 有疾行件先換靴層，否則職業預設【DATA GAP】 */
+const DOLL_PAL = { k:"#0a1410", J:"#46e0a0", j:"#2f9e74", h:"#1f6a4a", T:"#1e4634", t:"#12291d", A:"#f2c94c", a:"#c9973f",
+  S:"#f0c08a", D:"#100d0a", E:"#ffb340", L:"#eafff3", l:"#7df0bb", W:"#7a4a21", w:"#35b586",
+  M:"#cfe8dd", R:"#e8f2e4", G:"#ffe9a0", d:"#5a4632", B:"#8a5a24", b:"#175040", P:"#b48ae0" };
+const DOLL_U = 3;
+const HUNTER_BASE=[
+"..........kk..........",
+".........khhk.........",
+"........khhhhk........",
+".......khhhhhhk.......",
+"......khhjhhjhhk......",
+"......khhhhhhhhk......",
+"......khDDDDDDhk......",
+"......khDEDDEDhk......",
+"......khDDEEDDhk......",
+"......khaAAAAahk......",
+".....kTTTTTTTTTTk.....",
+".....kTTTTTTTTTTkk....",
+".....kTTtTTTTTTtkAkk..",
+".....kTAAAAAAAAkllLk..",
+".....kaakTtTTTTklLLk..",
+".....kaakTtTTTTkllLk..",
+".....kTTTTTTTTTkAkk...",
+".....kTTTTTTTTTTk.....",
+"....kTTTTTTTTTTTTk....",
+"....ktTTTTTTTTTTtk....",
+".....kkttttttttkk.....",
+".....kbbk....kbbk.....",
+".....kbbk....kbbk.....",
+".....kkkk....kkkk.....",
+];
+const MAGE_BASE=[
+"..................Ll..",
+".................lLlk.",
+".................kAAk.",
+"......kkkkkk......kAAk",
+"......kTTTTk......kWWk",
+"..kkkkTTTTTTkkkkkkkWWk",
+".kTTTTTTTTTTTTTTTTkWk.",
+".kttttttttttttttttkWk.",
+"....kTTSSSSSSSSTTkWk..",
+"....kTSDSSDSSDSTk.kWk.",
+"....kTSSSSSSSSTk..kWk.",
+"....kTSddSSddSTk..kSk.",
+".....kkTTTLTTkk...kWk.",
+"....kTTTTlJTTTTk..kWk.",
+"....kTTTTJTTTTk...kWk.",
+"...kTTTTTTJTTk....kWk.",
+"..kTtTTTTTTTTk....kWk.",
+"..ktTTTTTTTTtk....kWk.",
+"...kTTTTTTTTk.....kWk.",
+"....kkkkkkkk......kWk.",
+"......tt..tt......kWk.",
+".....kBBk.kBBk....kk..",
+".....kBBk.kBBk........",
+".....kkkk.kkkk........",
+];
+const DOLL_WPN_BOW1=[
+"ww..ww................",
+".wwww.................",
+"..wWW.................",
+"...WW.................",
+"....WW................",
+".....W................",
+];
+const DOLL_WPN_BOW3=[
+"ww..ww................",
+".wwww.................",
+"..wWW.................",
+"...WW.................",
+"....WW.......G........",
+".....W................",
+"......G...............",
+];
+const DOLL_WPN_BLADE=[
+"","","","","","","","","","","","",
+"....W.................",
+"...kMk................",
+"...kMk................",
+"..kMk.................",
+"..kMk.................",
+"..kMk.................",
+"...k..................",
+];
+const DOLL_WPN_BLUNT=[
+"","","","","","","","","","","","",
+".kMMak................",
+".kMMak................",
+"...kWk................",
+"...kWk................",
+"...kWk................",
+"...kWk................",
+"...kkk................",
+];
+const DOLL_WPN_TALISMAN_HUNTER=[
+"","","","","","","","","",
+"...l..................",
+"..kRAk................",
+"..kRAk................",
+"..kRRk................",
+"...kk.................",
+];
+const DOLL_WPN_TOOL=[
+"","","","","","","","","","",
+"..kllk................",
+".klLLlk...............",
+".klLLlk...............",
+"..kllk................",
+];
+const DOLL_WPN_TALISMAN_MAGE=[
+".................G.lG.",
+"................lLLl..",
+"................lLLl..",
+".................GG...",
+];
+const DOLL_WPN_BOW_MAGE=[
+"","","","","","","","","","","",
+".wwwwww...............",
+".kWWWWk...............",
+"..kWWk................",
+];
+const DOLL_OUTFIT_ARMOR=[
+"","","","","","","","","","",
+"....kaaak....kaaak....",
+"....kAaak....kAaak....",
+".........kaak.........",
+".........kaak.........",
+];
+const DOLL_OUTFIT_PALE=[
+"","","","","","","","","","",
+"....kRRRRRRRRRRRRk....",
+"....kRk......kRRRk....",
+"....kRk......kRRRk....",
+];
+const DOLL_OUTFIT_MIST=[
+"","","","","","","","","","","","","","","","","","",
+"...j.j........j.j.....",
+"....j.jj....jj.j......",
+];
+const DOLL_HAT_PIN_HUNTER=[
+"","","",
+"..............lL......",
+"..............Ll......",
+];
+const DOLL_HAT_PIN_MAGE=[
+"","","","","","",
+"..............lL......",
+];
+const DOLL_HAT_THORN_HUNTER=[
+".......j.j..j.j.......",
+"........j.j.j.........",
+];
+const DOLL_SHOES_WIND=[
+"","","","","","","","","","","","","","","","","","","","",
+".....kAAk....kAAk.....",
+".....kjjk....kjjk.....",
+".....kkkk....kkkk.....",
+];
+const DOLL_TRIM2=[
+"","","","","","","","","","",
+".....A..........A.....",
+];
+const DOLL_TRIM3=[
+"","","","","","","","","","",
+".....G..........G.....",
+"","","",
+"..........GG..........",
+];
+function dollDrawMap(g, map, pal){
+  for(let y=0;y<map.length;y++) for(let x=0;x<map[y].length;x++){
+    const col=pal[map[y][x]]; if(!col) continue;
+    g.fillStyle=col; g.fillRect(x*DOLL_U, y*DOLL_U, DOLL_U, DOLL_U);
+  }
+}
+function dollTierBand(w){ if(!w) return 1; if(w.god || (w.tier||1)>=3) return 3; if((w.tier||1)>=2 || (w.lv||1)>=4) return 2; return 1; }
+let VISCLASS_OVERRIDE = null;
+try{ const q=new URLSearchParams(location.search).get("class"); if(q==="mage"||q==="hunter") VISCLASS_OVERRIDE=q; }catch(e){}
+function visClassNow(){ if(VISCLASS_OVERRIDE) return VISCLASS_OVERRIDE; const h=(typeof G!=="undefined"&&G)?G.heroId:null; return h==="fushi"?"mage":"hunter"; }
+window.__setVisClass=function(c){ if(c==="mage"||c==="hunter"||c===null) VISCLASS_OVERRIDE=c; };
+const CLASSVIS={
+  hunter:{ scale:0.62, glow:{x:17.5,y:14.5}, projStyle:"bolt", tell:"recoil", nameCol:"#7df0bb" },
+  mage:{ scale:0.62, glow:{x:19.2,y:1.4}, projStyle:"orb", tell:"cast", nameCol:"#a9ffd9" },
+};
+function dollState(){
+  const cls=visClassNow();
+  let mw=null; try{ mw=(typeof G!=="undefined"&&G&&G.weapons&&G.weapons.length)?strongestWeapon():null; }catch(e){}
+  const fam=mw?(WEAPON_CLASS_OF[mw.key]||"tool"):"bow";
+  const band=dollTierBand(mw);
+  const names=(typeof G!=="undefined"&&G&&G.itemsTaken)?G.itemsTaken.map(i=>i.name):[];
+  const has=n=>names.indexOf(n)>=0;
+  const cos=(typeof SAVE!=="undefined"&&SAVE.cosmeticDisplay)||"";
+  return { cls:cls, key:mw?mw.key:"", fam:fam, band:band,
+    armor:["玄武甲片","鐵壁符","山神像","應龍鱗佩"].some(has), mist:has("霧行斗篷"),
+    wind:["踏風靴","流雲履"].some(has), pin:has("寒玉簪"),
+    pale:cos==="月白披風", thorn:cos==="荊冠" };
+}
+function dollSignature(){ const s=dollState(); return [s.cls,s.key,s.band,s.armor,s.mist,s.wind,s.pin,s.pale,s.thorn].join("|"); }
+function bakeDoll(){
+  const s=dollState();
+  const c=document.createElement("canvas"); c.width=22*DOLL_U; c.height=24*DOLL_U;
+  const g=c.getContext("2d");
+  dollDrawMap(g, s.cls==="mage"?MAGE_BASE:HUNTER_BASE, DOLL_PAL);
+  /* 武器層：主武 family × tier band（talisman 按職業分形） */
+  let wm=null;
+  if(s.fam==="bow") wm = s.cls==="mage" ? DOLL_WPN_BOW_MAGE : (s.band>=3?DOLL_WPN_BOW3:DOLL_WPN_BOW1);
+  else if(s.fam==="blade") wm=DOLL_WPN_BLADE;
+  else if(s.fam==="blunt") wm=DOLL_WPN_BLUNT;
+  else if(s.fam==="talisman") wm = s.cls==="mage" ? DOLL_WPN_TALISMAN_MAGE : DOLL_WPN_TALISMAN_HUNTER;
+  else wm=DOLL_WPN_TOOL;
+  if(wm) dollDrawMap(g, wm, DOLL_PAL);
+  /* 衫層：展示外觀 > 甲件 > 霧披 */
+  if(s.pale) dollDrawMap(g, DOLL_OUTFIT_PALE, DOLL_PAL);
+  if(s.armor) dollDrawMap(g, DOLL_OUTFIT_ARMOR, DOLL_PAL);
+  if(s.mist) dollDrawMap(g, DOLL_OUTFIT_MIST, DOLL_PAL);
+  /* tier 描邊：band2 琥珀釘／band3 金釘＋金腰帶扣 */
+  if(s.band===2) dollDrawMap(g, DOLL_TRIM2, DOLL_PAL);
+  if(s.band>=3) dollDrawMap(g, DOLL_TRIM3, DOLL_PAL);
+  /* 帽層 */
+  if(s.pin) dollDrawMap(g, s.cls==="mage"?DOLL_HAT_PIN_MAGE:DOLL_HAT_PIN_HUNTER, DOLL_PAL);
+  if(s.thorn && s.cls!=="mage") dollDrawMap(g, DOLL_HAT_THORN_HUNTER, DOLL_PAL);
+  /* 鞋層 */
+  if(s.wind) dollDrawMap(g, DOLL_SHOES_WIND, DOLL_PAL);
+  return c;
+}
+let DOLL_CACHE={sig:null,img:null};
+function playerDoll(){ const sig=dollSignature(); if(DOLL_CACHE.sig!==sig){ DOLL_CACHE={sig:sig,img:bakeDoll()}; } return DOLL_CACHE.img; }
+/* guardian/NPC：去特徵變體 — 同 silhouette、燈籠唔發光、冇武器層、冇琥珀（玩家唯一性） */
+SPR.guardian=(function(){ const pal=Object.assign({}, DOLL_PAL, {L:"#3d7a5e", l:"#2a5a44", A:"#8a7a5c", a:"#6a5a40", E:"#8a6a3a", J:"#3d8a6a", j:"#2a6a4e", h:"#274d3a"});
+  const c=document.createElement("canvas"); c.width=22*DOLL_U; c.height=24*DOLL_U; const g=c.getContext("2d"); dollDrawMap(g, HUNTER_BASE, pal); return c; })();
+SPR.hunter=(function(){ const c=document.createElement("canvas"); c.width=22*DOLL_U; c.height=24*DOLL_U; const g=c.getContext("2d"); dollDrawMap(g, HUNTER_BASE, DOLL_PAL); return c; })();
+/* 攻擊 tell 記帳：fireWeapon 每條成功路徑 call 一次（純視覺，唔掂數值） */
+function noteShot(a){ const p=(typeof G!=="undefined"&&G)?G.player:null; if(p){ p.atkT=0.18; p.atkA=a||0; } }
 SPR.rival = bake([
 "....rrrr....",
 "...rwwwwr...",
@@ -6736,14 +6978,14 @@ function fireWeapon(w){
   if(superOwned("metal") && wel==="metal"){ if(def.cls==="melee"){ dmg*=1.8; } else { dmg*=2.2; w._superMerge=true; } } else w._superMerge=false;
   if(dualElement(w.key, w)) dmg *= isFusionWeaponKey(w.key)?0.85:0.90;
   if(def.aoePulse){ // soul bell: radial pulse
-    G.rangePulse=1;
+    G.rangePulse=1; noteShot(p.face<0?Math.PI:0);
     G.rings.push({x:p.x,y:p.y,r:10,life:0.4,max:0.4});
     for(const e of G.enemies.slice()){ if(Math.hypot(e.x-p.x,e.y-p.y)<def.range+e.r) damageEnemy(e, dmg, crit, w.key); }
     beep(740,0.16,"sine",0.05,0.6); sfx.shoot(); return true;
   }
   if(def.cls==="melee"){ /* MELEE: slow swing, LARGE arc, hits EVERY beast in the shown sector — geometric, no miss rolls */
     const fa = focusAlive() ? Math.atan2(G.focus.y-p.y, G.focus.x-p.x) : Math.atan2(G.aimDir.y, G.aimDir.x);
-    G.rangePulse=1;
+    G.rangePulse=1; noteShot(fa);
     const arcHalf = st2===1? 0.62 : (superOwned("metal")&&wel==="metal" ? 0.7 : 1.05);
     const cleaveR=(def.cleaveR||def.range)*(w.god==="twin"?1.3:1)*(st2===1?1.08:1);
     (G.swings=G.swings||[]).push({x:p.x, y:p.y-4, a:fa, col:def.color, t:0.16, max:0.16, r:cleaveR});
@@ -6762,7 +7004,7 @@ function fireWeapon(w){
     sfx.shoot(); return true;
   }
   if(def.chain){ // thunder orb: instant chain
-    G.rangePulse=1;
+    G.rangePulse=1; noteShot(Math.atan2(tgt.y-p.y, tgt.x-p.x));
     let cur=tgt, hitSet=[];
     for(let i=0;i<def.chain && cur;i++){
       G.bolts.push({x1:i?hitSet[i-1].x:p.x, y1:i?hitSet[i-1].y:p.y-14, x2:cur.x, y2:cur.y, life:0.14});
@@ -6775,7 +7017,7 @@ function fireWeapon(w){
     sfx.shoot(); return true;
   }
   const a = (def.targeting==="aimed" && focusAlive()) ? Math.atan2(G.focus.y-p.y, G.focus.x-p.x) : Math.atan2(tgt.y-p.y, tgt.x-p.x);
-  G.rangePulse=1; // the range ring brightens on every shot
+  G.rangePulse=1; noteShot(a); // the range ring brightens on every shot
   burst(p.x+Math.cos(a)*16, p.y-8+Math.sin(a)*16, def.color, 2, 55, 0.16, 2); // muzzle flash at the hunter's hands
   if(def.cls==="melee") (G.swings=G.swings||[]).push({x:p.x, y:p.y-4, a:a, col:def.color, t:0.13, max:0.13, r:def.cleaveR||74});
   const wm=w.mods||{}; let nShot=(wm.split?3:1)+(w.god==="twin"?1:0);
@@ -9400,6 +9642,7 @@ function update(dt){
     if(w.cd<=0 && !G.brace){ if(fireWeapon(w)) w.cd = WEAPONS[w.key].cd / p.atkMul * (w.god==="haste"?0.75:1) * (w._superMerge?1.4:1) / ((G.tonicT>0)?1.3:1) * ((G.zoneT>0)?0.8:1); else w.cd=0.08; } /* WAVE 5 玉降：攻速 +25%・無敵・定期間唔開火 */
   }
   if(G.rangePulse>0) G.rangePulse=Math.max(0, G.rangePulse-dt*3.2);
+  if(p.atkT>0) p.atkT=Math.max(0, p.atkT-dt); /* NH-CHAR-PREP：攻擊 tell 衰減 */
   if(G.grazeT>0) G.grazeT-=dt;
   if(G.swings){ for(const s of G.swings) s.t-=dt; G.swings=G.swings.filter(s=>s.t>0); }
 
@@ -10067,21 +10310,35 @@ function render(){
       ctx.globalAlpha=1;
     }
     const bob = (p.walk? Math.abs(Math.sin(p.walk))*3 : Math.sin(G.t*2.4)*1.4);
-    ctx.fillStyle="rgba(0,0,0,.4)"; ctx.beginPath(); ctx.ellipse(p.x, p.y+14, 13, 5, 0, 0, 7); ctx.fill();
+    ctx.fillStyle="rgba(0,0,0,.4)"; ctx.beginPath(); ctx.ellipse(p.x, p.y+21, 15, 5.5, 0, 0, 7); ctx.fill();
     const blink = p.hurtCd>0 && Math.floor(G.t*20)%2===0;
-    drawSprite(SPR.player, p.x, p.y-bob, 0.88, p.face<0, false, blink?0.35:1);
+    /* NH-CHAR-PREP：paper-doll 職業 sprite（裝備 signature 變先 rebake）+ 燈籠光暈（身份焦點・跟步伐搖）+ 攻擊 tell + 名牌 */
+    { const cv=CLASSVIS[visClassNow()], flipS=p.face<0?-1:1;
+      const sway=(p.walk? Math.sin(p.walk*2)*1.6 : Math.sin(G.t*1.7)*0.8);
+      const flare=(p.atkT>0)? Math.min(1, p.atkT/0.18) : 0;
+      const gx=p.x + flipS*(cv.glow.x-11)*DOLL_U*cv.scale, gy=p.y - bob + (cv.glow.y-12)*DOLL_U*cv.scale + sway*0.4;
+      const gr=15 + sway*1.2 + flare*7;
+      const grd=ctx.createRadialGradient(gx,gy,1,gx,gy,gr);
+      grd.addColorStop(0,"rgba(140,255,200,"+(0.16+0.30*flare)+")"); grd.addColorStop(1,"rgba(140,255,200,0)");
+      ctx.fillStyle=grd; ctx.beginPath(); ctx.arc(gx,gy,gr,0,7); ctx.fill();
+      let rdx=0, rdy=0;
+      if(p.atkT>0){ const k2=p.atkT/0.18; if(cv.tell==="cast"){ rdy-=2.2*k2; } else { rdx-=Math.cos(p.atkA||0)*2.4*k2; rdy-=Math.sin(p.atkA||0)*1.2*k2; } }
+      const rrot=p.walk? Math.sin(p.walk*2)*0.035 : Math.sin(G.t*1.8)*0.012;
+      drawSprite(playerDoll(), p.x+rdx, p.y-bob+rdy, cv.scale, p.face<0, false, blink?0.35:1, rrot);
+      ctx.font='900 9px "Noto Serif TC",serif'; ctx.textAlign="center";
+      const nm=(typeof SAVE!=="undefined"&&SAVE.profile&&SAVE.profile.name)||"無名獵手";
+      ctx.fillStyle="#0d0a08"; ctx.fillText(nm, p.x+1, p.y-27+1); ctx.fillStyle=cv.nameCol; ctx.fillText(nm, p.x, p.y-27);
+    }
     /* DASH-STRIKE: cooldown as a jade ring ON the character (not a UI bar) */
-    { const sk=G.skills.dash; const frac=sk.max>0? Math.max(0,1-sk.cd/sk.max):1; ctx.strokeStyle="rgba(70,224,160,.28)"; ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(p.x,p.y,17,0,7); ctx.stroke(); if(frac>0){ ctx.strokeStyle=frac>=1?"#46e0a0":"rgba(70,224,160,.9)"; ctx.beginPath(); ctx.arc(p.x,p.y,17,-Math.PI/2,-Math.PI/2+frac*Math.PI*2); ctx.stroke(); } if(frac>=1){ ctx.fillStyle="rgba(70,224,160,.9)"; ctx.fillRect(p.x-1.5,p.y-19.5,3,3); } }
-    /* hurtbox core: damage only lands when an attack overlaps THIS 9px core */
-    ctx.strokeStyle="rgba(216,255,233,"+(0.5+0.25*Math.sin(G.t*5))+")"; ctx.lineWidth=1.6;
-    ctx.beginPath(); ctx.arc(p.x, p.y, 9, 0, 7); ctx.stroke();
-    ctx.fillStyle="rgba(216,255,233,.85)"; ctx.fillRect(p.x-1.5, p.y-1.5, 3, 3);
+    { const sk=G.skills.dash; const frac=sk.max>0? Math.max(0,1-sk.cd/sk.max):1; if(frac<1){ ctx.strokeStyle="rgba(70,224,160,.28)"; ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(p.x,p.y,17,0,7); ctx.stroke(); ctx.strokeStyle="rgba(70,224,160,.9)"; ctx.beginPath(); ctx.arc(p.x,p.y,17,-Math.PI/2,-Math.PI/2+frac*Math.PI*2); ctx.stroke(); } if(frac>=1){ ctx.fillStyle="rgba(70,224,160,.9)"; ctx.fillRect(p.x-1.5,p.y-19.5,3,3); } } /* NH-CHAR-PREP：dash 圈改 on-demand — 冷卻中先畫，就緒淨返一點 */
+    /* NH-CHAR-PREP：舊 9px hurtbox 圈刪除 — 判定點由最上層 core 點（PLAYER_CORE_R）唯一呈現，唔再雙重畫圈 */
     if(p.shieldT>0){ ctx.strokeStyle="rgba(232,180,216,"+(0.55+0.3*Math.sin(G.t*10))+")"; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(p.x,p.y,24,0,7); ctx.stroke(); }
-    /* magnet ring hint */
-    ctx.strokeStyle="rgba(70,224,160,.13)"; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(p.x,p.y,p.magnet,0,7); ctx.stroke();
+    /* magnet ring hint — NH-CHAR-PREP：改 on-demand，範圍內真有拾取物被吸先畫 */
+    { let magOn=false; for(const pk of (G.pickups||[])){ if(Math.abs(pk.x-p.x)<p.magnet && Math.abs(pk.y-p.y)<p.magnet && Math.hypot(pk.x-p.x,pk.y-p.y)<p.magnet){ magOn=true; break; } }
+      if(magOn){ ctx.strokeStyle="rgba(70,224,160,.13)"; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(p.x,p.y,p.magnet,0,7); ctx.stroke(); } }
     /* xp bar thin under player */
-    ctx.fillStyle="#0d0a08"; ctx.fillRect(p.x-16, p.y+19, 32, 3);
-    ctx.fillStyle="#46e0a0"; ctx.fillRect(p.x-16, p.y+19, 32*Math.min(1,p.xp/p.xpNext), 3);
+    ctx.fillStyle="#0d0a08"; ctx.fillRect(p.x-16, p.y+26, 32, 3);
+    ctx.fillStyle="#46e0a0"; ctx.fillRect(p.x-16, p.y+26, 32*Math.min(1,p.xp/p.xpNext), 3);
     /* WAVE-4 殘心環：金環倒數（剩幾多窗一眼見）— 企定太耐（>0.5 秒）即散，環會閃住警告 */
     if((G.zanshinT||0)>0){ ctx.strokeStyle=(G.zanshinStill||0)>0.25?"rgba(255,120,80,.95)":"rgba(255,217,104,.9)"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(p.x, p.y, 21, -Math.PI/2, -Math.PI/2+(G.zanshinT/ZANSHIN.dur)*Math.PI*2); ctx.stroke(); }
   }
@@ -10116,7 +10373,19 @@ function render(){
       ctx.font='900 9px "Noto Serif TC",serif'; ctx.textAlign="center"; ctx.fillStyle="#0d0a08"; ctx.fillText(rTxt, pet.x+1, pet.y+27); ctx.fillStyle=rDown?"#ff9a5c":(rt2?rt2.col:"#e8b4d8"); ctx.fillText(rTxt, pet.x, pet.y+26); }
   }
   /* projectiles: +30% size with a two-step trail (FEEL.projScale) */
+  const projOrb = CLASSVIS[visClassNow()].projStyle==="orb"; /* NH-CHAR-PREP：法師 = orb/火球呈現；獵手 = 弩箭 bolt（原矩形） */
   for(const pr of G.projs){
+    if(projOrb){
+      const fl=1+Math.sin(G.t*34+pr.x*0.6+pr.y*0.3)*0.15, or2=5.2*FEEL.projScale*fl, wa2=GOV.weaponAlpha;
+      const vl=Math.hypot(pr.vx,pr.vy)||1, ux=pr.vx/vl, uy=pr.vy/vl;
+      ctx.fillStyle=pr.col;
+      for(let ti=2;ti>=1;ti--){ ctx.globalAlpha=0.16*wa2/ti; ctx.beginPath(); ctx.arc(pr.x-ux*ti*9, pr.y-uy*ti*9, or2*(1-ti*0.26),0,7); ctx.fill(); }
+      ctx.globalAlpha=0.30*wa2; ctx.beginPath(); ctx.arc(pr.x,pr.y,or2*1.9,0,7); ctx.fill();
+      ctx.globalAlpha=0.92*wa2; ctx.beginPath(); ctx.arc(pr.x,pr.y,or2,0,7); ctx.fill();
+      ctx.fillStyle="#fff2cc"; ctx.globalAlpha=wa2; ctx.beginPath(); ctx.arc(pr.x,pr.y,or2*0.42,0,7); ctx.fill();
+      ctx.globalAlpha=1;
+      continue;
+    }
     ctx.save(); ctx.translate(pr.x,pr.y); ctx.rotate(Math.atan2(pr.vy,pr.vx));
     const pL=16*FEEL.projScale, pH=6*FEEL.projScale, wa=GOV.weaponAlpha; /* R4: own-weapon opacity is a governor budget */
     ctx.globalAlpha=.16*wa; ctx.fillStyle=pr.col; ctx.fillRect(-pL-17,-pH/2,pL,pH);
