@@ -58,7 +58,7 @@
       .px{ font-family:"Press Start 2P", monospace; }
 
       #stage{
-        position:relative; margin:0 auto; width:100%; max-width:540px; height:100dvh; box-sizing:border-box; /* NO STRETCH：stage 唔准闊過 viewport — 右欄被切走係呢度漏水 */
+        position:relative; margin:0 auto; width:100%; height:100dvh; box-sizing:border-box; /* WAVE-FS-FULLSCREEN（Hector 2026-12-01 真機裁決）：stage 闊 = viewport 闊 — 舊 540px cap 令 iPad/桌面收窄成中間一條 column＋兩邊黑邊（letterbox），已廢。多出嘅闊度入戰場視野（camera W/H 經 ResizeObserver＋vpSyncCheck 既有同步路跟 wrap rect 走），唔係拉闊 UI。NO STRETCH 仍然生效：各面板保持自己嘅幾何（plaque max-width 等原封），唔准撐大組件；右欄 #skills／minimap 貼 stage 右邊 — 被切走即呢度漏水 */
         padding-top:env(safe-area-inset-top,0px); padding-right:env(safe-area-inset-right,0px); padding-bottom:env(safe-area-inset-bottom,0px); padding-left:env(safe-area-inset-left,0px); /* iPad standalone：狀態列浮喺內容上 — 四邊 inset 頂返內容入安全區 */
         display:flex; flex-direction:column; background:var(--basalt);
         border-left:3px solid var(--bronze-lo); border-right:3px solid var(--bronze-lo);
@@ -678,7 +678,7 @@
 .price{ display:inline-flex; align-items:center; gap:.3rem;}
  </style>
   </head>
-  <body data-wave-p0="WAVE-P0-CAP" data-build="WAVE-1C-CAMERA" data-wave3="WAVE-3-HORDE" data-wave4="WAVE-4-RESONANCE" data-wave5="WAVE-5-CIV" data-wave6="WAVE-6-FUSION" data-wave-occ="WAVE-OCC-TRANSPARENT">
+  <body data-wave-p0="WAVE-P0-CAP" data-build="WAVE-1C-CAMERA" data-wave3="WAVE-3-HORDE" data-wave4="WAVE-4-RESONANCE" data-wave5="WAVE-5-CIV" data-wave6="WAVE-6-FUSION" data-wave-occ="WAVE-OCC-TRANSPARENT" data-wave-fullscreen="WAVE-FS-FULLSCREEN">
     <div id="stage">
       <div id="hud">
         <!-- ONE slim header row: 波次／時間／玉／等級 + 暫停. HP 喺獵手腳下；流派／攻擊模式／回復／防禦詳情入暫停頁【屬性】 -->
