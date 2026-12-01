@@ -4823,7 +4823,7 @@ function newGame(){
     weapons:[{ key:((SAVE.unlocks&&SAVE.unlocks.startWeapon&&WEAPONS[SAVE.unlocks.startWeaponKey])?SAVE.unlocks.startWeaponKey:((heroDef.startWeapon&&weaponUnlocked(heroDef.startWeapon))?heroDef.startWeapon:"jadeshot")), lv:1, tier:1, cd:0 }], healPacks:(SAVE.unlocks?(SAVE.unlocks.healPack||0):0), shieldT:0, zone:0, zoneT:0, graft:{}, scars:[], rift:null, forkMod:null, capSpent:0, novaChain:null, ops:[], shotN:0, grounds:[], ghostT:0, reflectMult:1, haunt:((SAVE.nightsCleared||0)>=1 && Math.random()<0.35), heroDef:heroDef, novaMul:(1+((SAVE.alloc&&SAVE.alloc.nova)||0)*0.10)*(heroDef.novaMul||1), weaponMul:heroDef.weaponDmgMul||1, pet:heroDef.pet?{spr:heroDef.pet,x:0,y:0,atkT:0}:null, runesActive:(SAVE.runes?(SAVE.runes.socketed||[]).slice():[]), runeKills:0, duel:null, duelRef:null, nearPit:null, rivalWarned:false, pits:FIRE_PITS.map(fp=>({id:fp.id,name:fp.name,x:fp.x,y:fp.y,cost:fp.cost,lit:(SAVE.fires||[]).includes(fp.id)||heroDef.bonusFire===fp.id,charged:false,discovered:(SAVE.firesDiscovered||[]).includes(fp.id)})), lairs:LAIRS.map(l=>({id:l.id,name:l.name,boss:l.boss,x:l.x,y:l.y,respawn:l.respawn,loot:l.loot,alive:(l.id!=="izumo"||keeperGateOpen()),respawnT:0,discovered:false})),
     jade:0, totalJade:0, kills:0, combo:0, comboT:0, bestCombo:0,
     focus:null, enemies:[], projs:[], eprojs:[], pickups:[], parts:[], nums:[], rings:[], bolts:[], swings:[], rangePulse:0, hurtFlash:0, grazeT:0,
-    trauma:0, hitStop:0, gearRecycled:0, tut:{activeStep:0,stepT:0,moveDist:0,moveT:0,lastX:null,lastY:null,_teleCount:0,step4Shown:false}, pendingLevels:(SAVE.unlocks?(SAVE.unlocks.startPick||0):0), rerollCost:5, upgrades:[], lockedItem:null, crateDrafts:0,
+    trauma:0, hitStop:0, gearRecycled:0, tut:{activeStep:0,stepT:0,moveDist:0,moveT:0,lastX:null,lastY:null,_teleCount:0,step4Shown:false,base:null,gapT:0}, pendingLevels:(SAVE.unlocks?(SAVE.unlocks.startPick||0):0), rerollCost:5, upgrades:[], lockedItem:null, crateDrafts:0,
     shakeX:0, shakeY:0, endTimer:-1, bossRef:null, bossKind:null, started:false,
     time:0, bossDown:false, bossWave:false, afterWave:null, decor:[],
     dashT:0, dashDir:{x:1,y:0}, skills:{ dash:{cd:0,max:2.5*heroDef.dashCdMul*(1-((SAVE.alloc&&SAVE.alloc.dash)||0)*0.08)*(1-0.08*((SAVE.skillLv&&SAVE.skillLv.dash||1)-1))}, burst:{cd:0,max:8*(heroDef.burstCdMul||1)}, aegis:{cd:0,max:14} }, cam:{x:0,y:0}, weather:{type:"clear",t:20,next:26}, night:0, rivalT:8, packT:6,
@@ -5181,14 +5181,39 @@ function sfxReset(){ sfxBigT=-1; sfxBigCool=0; const el=$("sfxBig"); if(el){ el.
    睇得到點解停、㩒跳過即解凍，同 P0 嗰種隱形 pending 本質唔同；faceWatchdogTick 唔會誤觸（mode 保持
    "play"＋tutBar 係可見面），唔好為凍結改 watchdog。教學表面只有一個：最頂 slim bar（tutRefreshBar 係
    唯一渲染出處；announce 唔再出教學步 — 完成公告除外）。
+   【2026-11-30 夜獵真 bug 修正・凍結覆蓋成個引導 session＋完成條件改步內基線】外部實跑實證：舊凍結只覆蓋
+   「有步在場」嗰陣 — 步1 完成嗰幀世界轉 live，自動武器即時擊殺貼身怪，步2 完成條件（全域 kills>=1）俾環境
+   預先滿足 → 步2 閃完成；跟住步間等待期世界照 live，玩家企定俾怪打（HP 60→16.4）再死亡。兩處一齊修：
+   ① 凍結判定收歸 tutFrozenNow() 單一出處，範圍 = 成個引導階段（SAVE.tut 指針 1–4，含步間等待期），mode
+   "play" 期間全凍；步4 完成嗰刻引導階段結束先解凍（先教後考）。步5／步6 喺天然暫停／安全場景，唔入凍結
+   範圍；tutBar 等待字樣只准喺凍結在場期間顯示（引導結束即收 bar，唔准「bar 話教學中但世界 live」）。
+   ② 每步完成改計步內增量：tutStart 快照基線入 G.tut.base，完成判定一律現值−基線（六步逐歩審查見
+   tut.freeze.step2window 閘證據字串）。下一步觸發必須凍結下可達：步3 由 tutTick 喺凍結等待期評估最近敵
+   距離＋喺佢身上起 telegraph 做觀察對象（唔等敵人自己攻擊 — 凍結下永唔會發生）；步4 玉未達標有真時間
+   後備 TUT.step4WaitMax。
    TUT_LIVE 只由真・開始路徑（開始掣／即刻重開）點著 — harness／pilot 直接叫 startWave 唔會誤觸教學；
    狀態入 SAVE.tut（defaultSave／normalizeSave 白名單），done／skipped 之後永不再教。 */
-const TUT = { moveDist:120, moveTime:1.5, step2Secs:6, step3Secs:5 };
+const TUT = { moveDist:120, moveTime:1.5, step2Secs:6, step3Secs:5, teachDist:520, step4WaitMax:8, step2WindowMin:5.5 };
 let TUT_LIVE = false;
 function tutState(){ return (typeof SAVE!=="undefined" && SAVE && SAVE.tut) ? SAVE.tut : { state:"done", step:6 }; }
 function tutText(n, part){ let s=t("tut_s"+n+part); if(n===4) s=s.replace("{c}", TIME_CTRL.slowCost); return s; }
-/* 凍結條件（單一出處）：教學 active＋有步在場＋身處 play — 步5（draft）／步6（menu）唔入呢個條件，行為不變 */
-function tutFrozenNow(){ return tutState().state==="active" && typeof G!=="undefined" && !!G && !!G.tut && (G.tut.activeStep||0)>0 && G.mode==="play"; }
+/* 引導階段（單一出處）：FTUE 指針 1–4 嗰段 in-run 引導序列（步5 draft／步6 營地喺天然暫停／安全場景，唔入） */
+function tutGuidedPhase(){ const st=tutState(); return st.state==="active" && st.step>=1 && st.step<=4; }
+/* 凍結條件（單一出處）：引導階段在場（含有步在場＋步間等待）＋身處 play＋真 FTUE session（TUT_LIVE）→ 世界全凍。
+   唔再逐 step 各自判、唔再淨睇 activeStep — 步間等待（bar 在場）同樣凍，教學在場期間零傷害零死亡。 */
+function tutFrozenNow(){ return TUT_LIVE && tutGuidedPhase() && typeof G!=="undefined" && !!G && !!G.tut && G.mode==="play"; }
+function mikiriTotal(){ if(typeof G==="undefined" || !G || !G.mikiriN) return 0; let s=0; for(const k in G.mikiriN) s+=(G.mikiriN[k]||0); return s; }
+/* 步3 凍結觀察對象：喺最近敵身上起一個 telegraph（用佢自己行為嗰套狀態 — dasher 蓄衝／slam 蓄砸；其他行為
+   借 slamTele 危險圈顯示，記 _tutForcedTele 旗，步3 完／跳過嗰刻清走，唔留永久危險圈）。凍結期間狀態唔推進，
+   嗰下蓄勢就係俾玩家睇滿 TUT.step3Secs 嘅教學畫面；解凍後 dasher／slam 嗰下照落嚟俾玩家實戰。 */
+function tutForceTelegraph(e){
+  if(!e || e.dead || typeof G==="undefined" || !G || !G.player) return;
+  const p=G.player, def=(typeof ENEMIES!=="undefined" && ENEMIES[e.type])||{}, beh=def.behaviour||e.behaviour||"";
+  if(beh==="dasher" || def.dashes){ e.dashState=1; e.dashT=0.32; const a=Math.atan2(p.y-e.y, p.x-e.x); e.dashVx=Math.cos(a); e.dashVy=Math.sin(a); }
+  else if(beh==="slam"){ if(!(e.slamTele>0)){ e.slamTele=0.8; e.slamT=Math.max(e.slamT||0, 3.4); } }
+  else { e.slamTele=0.8; e._tutForcedTele=true; }
+}
+function tutClearForcedTele(){ if(typeof G==="undefined" || !G || !G.enemies) return; for(const e of G.enemies){ if(e && e._tutForcedTele){ e._tutForcedTele=false; if(e.slamTele>0) e.slamTele=0; } } }
 let tutDetailStep=0, tutDetailTimer=null, tutDetailHideT=null;
 function hideTutDetail(){ const d=$("tutDetail"); if(d) d.classList.remove("on"); tutDetailStep=0; if(tutDetailHideT){ clearTimeout(tutDetailHideT); tutDetailHideT=null; } }
 function showTutDetail(){
@@ -5203,7 +5228,9 @@ function showTutDetail(){
 function tutRefreshBar(){
   const bar=$("tutBar"); if(!bar) return;
   const st=tutState();
-  const show = st.state==="active" && typeof G!=="undefined" && !!G && !!G.tut && (G.tut.activeStep>0 || ["play","draft","shop","milestone","sweep","ceremony","deathchoice"].indexOf(G.mode)>=0);
+  /* bar 顯示規則：有步在場（任何 mode，步5 draft／步6 營地照出）或者引導階段凍結等待中（mode play＋指針 1–4）。
+     「教學進行中」等待字樣只准喺凍結在場期間出 — 引導階段結束（指針 ≥5）嗰刻 bar 收起，唔准出現 bar 話教學中但世界 live 嘅狀態。 */
+  const show = st.state==="active" && typeof G!=="undefined" && !!G && !!G.tut && (G.tut.activeStep>0 || (tutGuidedPhase() && G.mode==="play"));
   bar.classList.toggle("on", !!show);
   if(show){
     const skip=$("tutSkipBtn"); if(skip) skip.textContent=t("tut_skip");
@@ -5218,7 +5245,10 @@ function tutStart(n){
   if(typeof G==="undefined" || !G || !G.tut) return false;
   const st=tutState(); if(st.state!=="active" || st.step!==n) return false;
   if(G.tut.activeStep===n) return false;
-  G.tut.activeStep=n; G.tut.stepT=0;
+  G.tut.activeStep=n; G.tut.stepT=0; G.tut.gapT=0;
+  /* 步內基線（修2・單一快照位）：相關計數器喺開步嗰刻入 G.tut.base — 之後所有完成判定用現值−基線，
+     開步之前／環境造成嘅累計永唔計入今步（步2 全域 kills 預先滿足就係咁嚟）。 */
+  G.tut.base={ kills:(G.kills||0), moveDist:(G.tut.moveDist||0), moveT:(G.tut.moveT||0), x:(G.player?G.player.x:0), y:(G.player?G.player.y:0), mikiri:mikiriTotal(), tele:(G.tut._teleCount||0), tcPress:(G.tcPress||0), picks:(G.tutPicks||0), campActs:(G.campActs||0) };
   if(n===4) G.tut.step4Shown=true;
   /* 教學只准一個表面：tutBar 係唯一渲染出處 — 唔再經 announceEvent 出中央大卡（舊版頂部金框＋底部綠框
      同一步出兩次，Hector 真機截圖實證）。tutComplete 嘅 tut_done 公告保留（完成公告，唔係步驟表面）。 */
@@ -5229,7 +5259,8 @@ function tutStart(n){
 function tutComplete(n){
   if(typeof G==="undefined" || !G || !G.tut) return false;
   if(G.tut.activeStep!==n) return false;
-  G.tut.activeStep=0;
+  G.tut.activeStep=0; G.tut.gapT=0;
+  if(n===3) tutClearForcedTele(); /* 借嚟做觀察對象嘅 telegraph（非 slam 行為嗰種）步完即清，唔留低俾實戰 */
   const st=tutState(); if(st.state!=="active"){ tutRefreshBar(); return false; }
   st.step=n+1; if(n>=6) st.state="done";
   SAVE.tut=st; persistSave();
@@ -5241,6 +5272,7 @@ function tutComplete(n){
 function tutSkip(){
   const st=tutState(); st.state="skipped"; if(typeof SAVE!=="undefined" && SAVE) SAVE.tut=st; persistSave();
   if(typeof G!=="undefined" && G && G.tut) G.tut.activeStep=0;
+  tutClearForcedTele(); /* 跳過都清觀察用 telegraph — 解凍後唔留假危險圈 */
   daTutStep("ftue_skip", 0);
   tutRefreshBar();
 }
@@ -5254,26 +5286,40 @@ function tutTick(dt){
   if(typeof G==="undefined" || !G || !G.tut || !G.player) return;
   const st=tutState(); if(st.state!=="active") return;
   const T=G.tut, p=G.player;
-  if(!T.activeStep){ /* 步與步之間：等下一個自然事件觸發下一步（呢段壓力係原值 — 先教後考） */
-    if(st.step===2){ for(const e of G.enemies){ if(e && !e.dead && !e.crate && Math.hypot(e.x-p.x, e.y-p.y)<520){ tutStart(2); break; } } }
-    else if(st.step===3){ if(tutTelegraphLive(false)) tutStart(3); }
-    else if(st.step===4){ if(slowPool()>=TIME_CTRL.slowCost || G.breathOn) tutStart(4); }
+  let B=T.base||{};
+  if(!T.activeStep){ /* 步與步之間：引導階段內世界全凍（tutFrozenNow）— 觸發條件一律要喺凍結下可評估／可達，唔准靠世界自己郁嚟觸發（凍結下永唔會發生＝死鎖） */
+    T.gapT=(T.gapT||0)+dt;
+    if(st.step===2){ for(const e of G.enemies){ if(e && !e.dead && !e.crate && Math.hypot(e.x-p.x, e.y-p.y)<TUT.teachDist){ tutStart(2); break; } } }
+    else if(st.step===3){
+      if(tutTelegraphLive(false)) tutStart(3); /* 已有真 telegraph 在場（例如凍結嗰刻蓄緊勢嗰隻）→ 直接開步觀察 */
+      else { /* 凍結下敵人永唔會自己起 telegraph：最近敵入可教距離即開步，並喺佢身上起一個 telegraph 做凍結觀察對象 */
+        let near=null, nd=Infinity;
+        for(const e of G.enemies){ if(!e || e.dead || e.crate) continue; const d=Math.hypot(e.x-p.x, e.y-p.y); if(d<nd){ nd=d; near=e; } }
+        if(near && nd<TUT.teachDist && tutStart(3)) tutForceTelegraph(near);
+      }
+    }
+    /* 步4：玉 ≥ 凝 1 秒成本（凍結下玉唔變，開步嗰刻已滿足就即觸發）＋真時間後備 TUT.step4WaitMax（玉未達標都照開步 — 速係免費、凝㩒落去有 jade_short 回饋，兩樣都係教學內容，唔准等玉等到死鎖） */
+    else if(st.step===4){ if(slowPool()>=TIME_CTRL.slowCost || G.breathOn || (T.gapT||0)>=TUT.step4WaitMax) tutStart(4); }
     if(!T.activeStep) return;
+    B=T.base||{}; /* 啱啱 tutStart 快照咗新基線 — 完成判定要用返今步嗰份 */
   }
   T.stepT+=dt;
   if(T.activeStep===1){
     if(T.lastX==null){ T.lastX=p.x; T.lastY=p.y; }
     const d=Math.hypot(p.x-T.lastX, p.y-T.lastY); T.lastX=p.x; T.lastY=p.y;
     T.moveDist=(T.moveDist||0)+d; if(d>0.5) T.moveT=(T.moveT||0)+dt;
-    if(T.moveDist>=TUT.moveDist || T.moveT>=TUT.moveTime) tutComplete(1);
+    if((T.moveDist||0)-(B.moveDist||0)>=TUT.moveDist || (T.moveT||0)-(B.moveT||0)>=TUT.moveTime) tutComplete(1); /* 步內位移／步內郁動時間（基線＝開步嗰刻累計＋起點座標快照，門檻語義不變） */
   } else if(T.activeStep===2){
-    if(T.stepT>=TUT.step2Secs || (G.kills||0)>=1) tutComplete(2);
+    if(T.stepT>=TUT.step2Secs || (G.kills||0)-(B.kills||0)>=1) tutComplete(2); /* 步內擊殺 ≥1 或步內計時 ≥ step2Secs — 開步前嘅環境擊殺（基線）永唔計入，今次主犯就係呢格 */
   } else if(T.activeStep===3){
+    if(mikiriTotal()-(B.mikiri||0)>=1){ tutComplete(3); return; } /* 步內成功一閃（tryParry 入 G.mikiriN 計數，呢度以增量判定） */
     /* 凍結完成路徑（唔加會死鎖）：凍結期間 telegraph 掛喺玩家面前唔會落下嚟 — 睇夠 TUT.step3Secs 秒當已
-       展示完成；解凍後嗰下 dash 照落嚟俾玩家實戰（一閃成功路徑照舊，見 tutTick 之外嘅判定）。 */
+       展示完成；解凍後嗰下 dash 照落嚟俾玩家實戰。 */
     if(tutFrozenNow() && T.stepT>=TUT.step3Secs){ tutComplete(3); return; }
     const live=tutTelegraphLive(true);
-    if((T._teleCount||0)>=2 && !live) tutComplete(3); /* 兩次時機都過咗未成功 → 當已展示完成，永唔卡死教學 */
+    if((T._teleCount||0)-(B.tele||0)>=2 && !live) tutComplete(3); /* 步內 telegraph 出現 2 次未成功 → 當已展示完成，永唔卡死教學 */
+  } else if(T.activeStep===4){
+    if((G.tcPress||0)-(B.tcPress||0)>=1) tutComplete(4); /* 步內㩒過凝／速任何一掣（兩掣 handler 入 G.tcPress 計數）；冇㩒就 showEnd 局尾當已展示（嗰條判定唔受基線影響） */
   }
 }
 /* 凍結期間淨玩家移動：速度公式同 update() 步行分支逐項一致（泥沼／疾行紋／玉降移速／絕境移速／滑地慣性），
@@ -5841,7 +5887,7 @@ function tryParry(ax, ay){
   G.rings.push({x:p.x, y:p.y, r:14, life:0.4, max:0.4});
   dmgNum(p.x, p.y-46, locName(gr)+"！", gr.col, true); spawnImpact("block", p.x, p.y-30); buzz("parry"); beep(1180, 0.09, "square", 0.05, 1.6); /* 結算彈階名 pill：玩家唔使背數字，自然學識越遲越值錢 */
   if(gr.id==="kamihitoe"||gr.id==="mikiri") sfxBigTry(IMPACT_BY_EVENT["dodge_clean"]); /* NH-FTUE-FIX：一閃大事件 → 打擊字（用既有 dodge_clean 見切行，唔另起詞彙） */
-  tutComplete(3); /* NH-FTUE-FIX：教學步3 — 成功一閃即完成（未 active 嗰陣內部自動 no-op） */
+  /* NH-FTUE-FIX：教學步3 — 成功一閃已入 G.mikiriN 計數（上面），完成由 tutTick 以步內基線增量判定（唔再喺度直接 tutComplete — 開步前嘅一閃永唔計入今步） */
   return true;
 }
 function highSweepMisses(e){ return !!(ENEMIES[e.type] && ENEMIES[e.type].dashes && (e.dashState||0)>=2 && G && (G.postureT||0)>0); } /* 高掃（衝鋒怪撲擊＝高段）對低姿態（疾風剛完 120ms）穿過唔中 */
@@ -7042,7 +7088,7 @@ function openDraft(){
   { const offered=G.draftOffered; if(offered.some(i=>i.kind==="weapon"||i.kind==="evo") && SAVE.flags && !SAVE.flags.score){ SAVE.flags.score=true; persistSave(); }
   offered.forEach((it,idx)=>{ const el=draftCardEl(it, idx, chosen=>{
     const litTeach=(G.tut&&G.tut.activeStep===5)||!!G._draftTeach; /* NH-GLYPH-LIT：今次揀牌屬唔屬教學段（FTUE 步5／首次 draft 教學）— 要喺 tutComplete 清走 activeStep 之前讀 */
-    tutComplete(5); /* NH-FTUE-FIX：教學步5 — 揀完一張即完成 */
+    G.tutPicks=(G.tutPicks||0)+1; if(G.tut && G.tut.activeStep===5 && (G.tutPicks-((G.tut.base&&G.tut.base.picks)||0))>=1) tutComplete(5); /* NH-FTUE-FIX：教學步5 — 步內揀一張即完成（基線＝開面嗰刻已揀數；揀牌事件只會喺開面之後發生，冇跨面預滿足） */
     if(litTeach) teachGlyphs(draftOfferGlyphIds(offered)); /* NH-GLYPH-LIT：落旗 — 今次 offered 卡出現過嘅元素 id＋形態 id 入 SAVE.literacy（{ glyphId: true }） */
     missionEvent("draft", {});
     G._draftTeach=false; const _axesBefore=hunterAxes();
@@ -8134,15 +8180,15 @@ function refreshTimeBtns(){
   const sn=(typeof $==="function")?$("speedName"):null; if(sn) sn.textContent="速 ×"+TIME_CTRL.speeds[((typeof G!=="undefined" && G && G.speedIdx)||0)];
 }
 function toggleSlow(){
-  tutComplete(4); /* NH-FTUE-FIX：教學步4 — 㩒過凝掣即完成（就算玉唔夠開唔成，識㩒已經教到） */
+  if(typeof G!=="undefined" && G) G.tcPress=(G.tcPress||0)+1; /* NH-FTUE-FIX：教學步4 — 㩒凝掣入計數，完成由 tutTick 以步內基線增量判定（就算玉唔夠開唔成，識㩒已經教到） */
   if(typeof G==="undefined" || !G || G.mode!=="play") return false;
   if(G.slowOn){ G.slowOn=false; G.slowMsg="off"; refreshTimeBtns(); return true; }
   if(slowPool() < TIME_CTRL.slowCost){ G.slowMsg="jade_short"; slowFeedback("short"); refreshTimeBtns(); return false; }
   G.slowOn=true; G.slowMsg="on"; refreshTimeBtns(); return true;
 }
 function cycleSpeed(){
-  tutComplete(4); /* NH-FTUE-FIX：教學步4 — 㩒過速掣即完成 */
   if(typeof G==="undefined" || !G) return 1;
+  G.tcPress=(G.tcPress||0)+1; /* NH-FTUE-FIX：教學步4 — 㩒速掣入計數，完成由 tutTick 以步內基線增量判定 */
   G.speedIdx=(((G.speedIdx||0)+1)%TIME_CTRL.speeds.length);
   refreshTimeBtns();
   return TIME_CTRL.speeds[G.speedIdx||0];
@@ -9981,12 +10027,20 @@ function gateSelfCheck(){
     TUT_LIVE=realTUTLIVE; announceReset(); sfxReset();
   }catch(err){ ok("tut.start", false, String(err&&err.message||err)); }
   try{ /* ===== tut.freeze.*（Hector 2026-11-30 裁決：教學期間世界全凍結＋教學只准一個表面）=====
-     取代舊 tut.soft（調軟已刪）：凍結係 state stack — 教學步在場嗰陣 update() 只行 tutTick＋淨玩家移動。 */
+     取代舊 tut.soft（調軟已刪）：凍結係 state stack — 引導階段在場嗰陣 update() 只行 tutTick＋淨玩家移動。
+     【2026-11-30 閘硬化】本組一律行真戰鬥場景：真武器（newGame 預設 jadeshot・range 460・自動開火）＋
+     spawnEnemy 真怪（可擊殺・真 AI）＋真 tutStart/tutTick 路徑 — 舊版齋用冇擊殺路徑嘅 fakeEnemy，遮住咗
+     「步1 完成嗰幀環境擊殺預先滿足步2」嗰隻真 bug，唔准再咁過骨。 */
     const realTUTF=TUT_LIVE; TUT_LIVE=true; announceReset(); sfxReset();
     SAVE=fakeSave(s=>{ delete s.tut; s.totals.runs=0; s.nightsCleared=0; }); SAVE=normalizeSave(SAVE);
     G=newGame(); G.haunt=false; G.started=true; startWave(1);
-    tutTick(0.05); G.player.x+=130; tutTick(0.05); /* 步1 完成 → 指針去步2 */
-    G.enemies=[fakeEnemy("xuangui", G.player.x+300, G.player.y, {})]; tutTick(0.1); /* 怪埋身 → 步2 觸發 */
+    /* 真戰鬥場景：出生點貼身真怪（+30px・spawnEnemy 真路徑）＋真武器在手（射程蓋到貼身怪） */
+    const ceF=spawnEnemy("xuangui", G.player.x+30, G.player.y, false);
+    G.enemies=[ceF];
+    const spawnDist=Math.hypot(ceF.x-G.player.x, ceF.y-G.player.y);
+    const realScene = G.weapons.length>0 && (WEAPONS[G.weapons[0].key].range||0)>=spawnDist && ceF.hp>0 && ceF.spd>0 && spawnDist>=12 && spawnDist<=50;
+    tutTick(0.05); G.player.x+=130; tutTick(0.05); /* 步1 完成 → 指針去步2（成段凍結：武器冇開過火、怪冇郁過） */
+    tutTick(0.1); /* 貼身怪喺可教距離內 → 步2 經真 tutTick 觸發 */
     const step2Active = G.tut.activeStep===2 && tutFrozenNow()===true;
     /* ④ tut.bar.single：步 active 之後，可見教學表面數 ==1（bar 計 1；eventToast 唔准載住該步標題；announce 冇現行教學公告） */
     faceSync();
@@ -10001,20 +10055,53 @@ function gateSelfCheck(){
     const slimH = tbF? tbF.offsetHeight : 999;
     const slimCss = tbF? (window.getComputedStyle(tbF).maxHeight==="44px") : false;
     ok("tut.bar.slim", barCounts && slimH<=44 && slimCss, "slim bar：步 active 嗰陣 tutBar.offsetHeight="+slimH+"（≤44）・computed max-height 44px 在場="+slimCss+"（貼頂單行短句＋跳過／詳情細 chip）");
-    /* ① tut.freeze.world：接觸範圍內放 spd>0 嘅敵，連行 120 幀 update — 敵座標／玩家 HP／波次鐘／敵數逐值不變 */
-    const ceF=fakeEnemy("xuangui", G.player.x+12, G.player.y, {}); /* 旋龜 spd 30，接觸範圍內 */
-    G.enemies=[ceF];
-    const fz={ x:ceF.x, y:ceF.y, hp:G.player.hp, t:G.time, we:G.waveElapsed, n:G.enemies.length };
+    /* ① tut.freeze.world：真戰鬥場景＋步2 active（凍結），連行 120 幀 update — 敵座標／敵 HP（武器冇開火＝冇環境擊殺）／玩家 HP／波次鐘／敵數逐值不變 */
+    const fz={ x:ceF.x, y:ceF.y, hp:G.player.hp, ehp:ceF.hp, t:G.time, we:G.waveElapsed, n:G.enemies.length };
     let hpMin=G.player.hp;
     for(let i=0;i<120;i++){ update(1/60); if(G.player.hp<hpMin) hpMin=G.player.hp; }
-    const worldFrozen = tutFrozenNow()===true && ceF.x===fz.x && ceF.y===fz.y && G.player.hp===fz.hp && hpMin===fz.hp && G.time===fz.t && G.waveElapsed===fz.we && G.enemies.length===fz.n;
-    ok("tut.freeze.world", step2Active && worldFrozen, "世界凍結：步2 active＋旋龜（spd "+ENEMIES.xuangui.spd+"）喺接觸範圍，update(1/60)×120 後 — 敵座標 ("+ceF.x+","+ceF.y+") 不變="+((ceF.x===fz.x&&ceF.y===fz.y))+"・玩家 HP "+G.player.hp+"（全程最低 "+hpMin+"，零傷害）・G.time "+G.time+"／波次鐘 "+G.waveElapsed+" 唔推進・敵數 "+G.enemies.length+" 不變・tutFrozenNow()="+tutFrozenNow());
-    /* ② tut.freeze.resume：跳過 → 解凍，敵即刻郁返 */
+    const worldFrozen = tutFrozenNow()===true && ceF.x===fz.x && ceF.y===fz.y && ceF.hp===fz.ehp && G.player.hp===fz.hp && hpMin===fz.hp && G.time===fz.t && G.waveElapsed===fz.we && G.enemies.length===fz.n;
+    ok("tut.freeze.world", realScene && step2Active && worldFrozen, "世界凍結（真戰鬥場景）：武器 "+G.weapons[0].key+"（range "+WEAPONS[G.weapons[0].key].range+"・自動開火）＋spawnEnemy 旋龜（hp "+fz.ehp+"・spd "+Math.round(ceF.spd)+"）喺出生點 +"+Math.round(spawnDist)+"px，步2 active＋update(1/60)×120 後 — 敵座標 ("+ceF.x+","+ceF.y+") 不變="+((ceF.x===fz.x&&ceF.y===fz.y))+"・敵 HP "+ceF.hp+" 不變（武器冇開火・零環境擊殺）・玩家 HP "+G.player.hp+"（全程最低 "+hpMin+"，零傷害）・G.time "+G.time+"／波次鐘 "+G.waveElapsed+" 唔推進・敵數 "+G.enemies.length+" 不變・tutFrozenNow()="+tutFrozenNow());
+    /* ② tut.freeze.resume：跳過 → 解凍，真武器即刻開火（敵 HP 跌／死）＋敵郁返 — 證明場景真係 live 戰鬥，唔係假人場 */
     tutSkip();
     const frozenOff = tutFrozenNow()===false;
-    for(let i=0;i<30;i++) update(1/60);
-    const moved = ceF.x!==fz.x || ceF.y!==fz.y;
-    ok("tut.freeze.resume", frozenOff && moved, "解凍續行：tutSkip() 後 tutFrozenNow()="+tutFrozenNow()+"・update(1/60)×30 → 旋龜座標 ("+fz.x+","+fz.y+") → ("+Math.round(ceF.x)+","+Math.round(ceF.y)+") 有變="+moved);
+    let resFrames=0;
+    while(resFrames<600 && !ceF.dead && ceF.hp>=fz.ehp && ceF.x===fz.x && ceF.y===fz.y){ update(1/60); resFrames++; }
+    const resumed = ceF.dead || ceF.hp<fz.ehp || ceF.x!==fz.x || ceF.y!==fz.y;
+    ok("tut.freeze.resume", frozenOff && resumed, "解凍續行：tutSkip() 後 tutFrozenNow()="+tutFrozenNow()+"・update 行 "+resFrames+" 幀內真武器開火／真怪郁動 — 旋龜 HP "+fz.ehp+" → "+Math.round(ceF.hp)+"（dead="+!!ceF.dead+"）・座標 ("+fz.x+","+fz.y+") → ("+Math.round(ceF.x)+","+Math.round(ceF.y)+")");
+    /* ⑥ tut.freeze.gap：真戰鬥場景下完成步1 → 步間等待期（真怪喺可教距離外、下一步未觸發）— 世界照凍（舊 bug 就係呢段 live 俾怪打）；之後行近 → 步2 喺凍結下照觸發（可達，唔死鎖） */
+    SAVE=fakeSave(s=>{ delete s.tut; s.totals.runs=0; s.nightsCleared=0; }); SAVE=normalizeSave(SAVE);
+    G=newGame(); G.haunt=false; G.started=true; startWave(1);
+    const ge=spawnEnemy("xuangui", G.player.x+700, G.player.y, false); /* 真怪・spd>0：live 嘅話 2 秒行 60px 埋身；喺 TUT.teachDist 外 → 步2 未觸發 */
+    G.enemies=[ge];
+    tutTick(0.05); G.player.x+=130; tutTick(0.05); /* 步1 完成 → 步間等待期開始 */
+    const gapDist0=Math.hypot(ge.x-G.player.x, ge.y-G.player.y);
+    const gapState = SAVE.tut.step===2 && G.tut.activeStep===0 && tutFrozenNow()===true && $("tutBar").classList.contains("on");
+    const gz={ x:ge.x, y:ge.y, hp:G.player.hp, t:G.time, we:G.waveElapsed, n:G.enemies.length };
+    let gHpConst=true;
+    for(let i=0;i<120;i++){ const hb=G.player.hp; update(1/60); if(G.player.hp!==hb) gHpConst=false; }
+    const gapFrozen = gapState && tutFrozenNow()===true && G.tut.activeStep===0 && ge.x===gz.x && ge.y===gz.y && G.player.hp===gz.hp && gHpConst && G.time===gz.t && G.waveElapsed===gz.we && G.enemies.length===gz.n;
+    G.player.x+=100; tutTick(0.1); /* 行近（凍結下玩家照行得）→ 距離入可教範圍 → 步2 觸發 */
+    const gapTrig = G.tut.activeStep===2;
+    ok("tut.freeze.gap", gapFrozen && gapTrig, "步間等待凍結：步1 完成後 activeStep=0・指針=2・tutFrozenNow()="+tutFrozenNow()+"（bar 在場顯示等待字樣）＋真怪喺 "+Math.round(gapDist0)+"px 外（可教距離 "+TUT.teachDist+" 外・下一步未觸發），update(1/60)×120 — 敵座標 ("+ge.x+","+ge.y+") 不變="+((ge.x===gz.x&&ge.y===gz.y))+"・玩家 HP 逐幀不變="+gHpConst+"（終值 "+G.player.hp+"）・G.time／波次鐘 "+G.time+"/"+G.waveElapsed+" 唔推進・敵數 "+G.enemies.length+" 不變；其後玩家行近 → 步2 喺凍結下照觸發="+gapTrig+"（等待期凍結唔死鎖）");
+    /* ⑦ tut.freeze.step2window：真戰鬥場景（貼身可擊殺真怪＋真武器）＋環境預先擊殺（G.kills 預設 3 — 模擬步1 完成嗰幀／之前嘅環境擊殺，舊判定 kills>=1 會即刻完成步2）— 步2 由 tutStart 到完成嘅步內時長 ≥ TUT.step2WindowMin（跟 6 秒計時路徑，容差印明），且基線快照 = 3（嗰啲擊殺入咗基線、永唔計入步2） */
+    SAVE=fakeSave(s=>{ delete s.tut; s.totals.runs=0; s.nightsCleared=0; }); SAVE=normalizeSave(SAVE);
+    G=newGame(); G.haunt=false; G.started=true; startWave(1);
+    const we2=spawnEnemy("xuangui", G.player.x+30, G.player.y, false);
+    G.enemies=[we2];
+    const winDist=Math.hypot(we2.x-G.player.x, we2.y-G.player.y);
+    G.kills=3; /* 環境預先滿足：開步2 之前全域擊殺已經 3（≥1） */
+    tutTick(0.05); G.player.x+=130; tutTick(0.05); /* 步1 完成 */
+    tutTick(0.1); /* 步2 觸發 → tutStart(2) 快照基線 */
+    const baseKills = (G.tut.base&&typeof G.tut.base.kills==="number")? G.tut.base.kills : -1;
+    const startedOk = G.tut.activeStep===2 && baseKills===3;
+    let wFrames=0; const wMax=60*20;
+    while(SAVE.tut.step===2 && wFrames<wMax){ update(1/60); wFrames++; }
+    const winSecs=wFrames/60;
+    const windowOk = startedOk && SAVE.tut.step===3 && winSecs>=TUT.step2WindowMin && G.kills===3;
+    ok("tut.freeze.step2window", windowOk, "步2 教學窗唔俾環境預先滿足：真場景（貼身 "+Math.round(winDist)+"px 可擊殺真怪＋真武器 live）＋開步前 G.kills=3，tutStart(2) 基線快照 base.kills="+baseKills+"（環境擊殺入基線）→ 步2 步內時長 "+winSecs.toFixed(2)+"s ≥ TUT.step2WindowMin "+TUT.step2WindowMin+"s（計時路徑 TUT.step2Secs="+TUT.step2Secs+"s）・完成嗰刻 G.kills 仍 = "+G.kills+"（步內擊殺 0 — 凍結中武器冇開火，完成嚟自步內計時，唔係舊嗰 3 殺）・指針 →"+SAVE.tut.step);
+    /* ⑧ tut.freeze.audit：六步完成條件審查表（證據字串）＋基線快照形狀實測（tutStart 已寫入全部計數器基線） */
+    const baseShape = !!G.tut.base && ["kills","moveDist","moveT","mikiri","tele","tcPress","picks","campActs"].every(k=>typeof G.tut.base[k]==="number");
+    ok("tut.freeze.audit", baseShape, "六步審查表（原完成條件 → 有冇預先滿足 → 改法；基線快照形狀實測齊="+baseShape+"）：步1 移動 — 原＝moveDist/moveT 累計判定（只喺步1 active 期間累加，冇跨步預滿足，唯起點冇快照）→ 基線＝開步嗰刻累計移動距離／時間＋起點座標，完成＝步內位移 ≥"+TUT.moveDist+"px 或步內郁動 ≥"+TUT.moveTime+"s（門檻語義不變）。步2 攻擊走位 — 原＝全域 kills>=1【有預先滿足・今次主犯：步1 完成嗰幀自動武器擊殺貼身怪即滿足，步2 閃完成】→ 基線＝開步嗰刻 G.kills，完成＝步內擊殺 ≥1 或步內計時 ≥"+TUT.step2Secs+"s（兩路徑保留）。步3 一閃 — 原＝全域 telegraph 累計 ≥2＋一閃 handler 直呼完成【telegraph 計數有跨步預滿足風險】→ 基線＝開步嗰刻一閃成功總數＋telegraph 已出現數，完成＝步內一閃 ≥1／步內 telegraph ≥2 未成功／凍結觀察 "+TUT.step3Secs+"s（現行三路徑保留，全改步內增量）。步4 凝速 — 原＝兩掣 handler 直呼完成（事件型：㩒掣只喺步 active 嗰陣生效，冇累計預滿足）→ 兩掣入 G.tcPress 計數＋基線增量，完成＝步內㩒過任何一掣；冇㩒局尾當已展示（showEnd 判定唔受基線影響）。步5 draft 揀牌 — 原＝揀牌 handler 直呼（審查確認：揀牌事件只會喺 draft 開面之後發生，冇跨面預滿足）→ 基線＝開面嗰刻已揀牌數＋增量核對，完成＝步內揀一張。步6 營地 — 原＝campChanged／離營事件直呼（審查確認：事件型，冇預滿足）→ 基線＝入營嗰刻升級面開啟數＋campChanged 增量核對，完成＝步內開過升級面或離開營地。凍結單一出處＝tutFrozenNow()（引導階段 tutGuidedPhase 指針 1–4＋mode play＋TUT_LIVE，含步間等待）；步3 凍結可達＝tutTick 等待期評估最近敵 < TUT.teachDist "+TUT.teachDist+"px 即 tutStart(3)＋tutForceTelegraph 起 telegraph 做觀察對象；步4 凍結可達＝玉 ≥ 凝成本即觸發＋真時間後備 TUT.step4WaitMax "+TUT.step4WaitMax+"s。");
     /* ③ tut.freeze.step3：凍結中 telegraph 睇夠 TUT.step3Secs 秒 → 步3 完成（唔加會死鎖） */
     SAVE=fakeSave(s=>{ s.tut={state:"active",step:3}; });
     G=newGame(); G.haunt=false; G.started=true; G.mode="play"; G.tut.activeStep=3; G.tut.stepT=0;
@@ -10730,8 +10817,8 @@ function burrowTick(e, dt, sp, tx, ty){
 /* ---------- update ---------- */
 function update(dt){
   if(G.traceJ){ G.traceJ.t-=dt; if(G.traceJ.t<=0) resolveTrace(false); return; } /* 描形判定：成個世界凍結，淨係倒數行 */
-  /* NH-FTUE-FIX 凍結閘（Hector 2026-11-30 裁決）：教學步在場期間教學係疊喺 gameplay 上嘅狀態 — 下面個世界要停。
-     凍結時 update() 只行三樣：① tutTick(dt)（教學步進用真時間）② tutFrozenMove(dt)（淨玩家移動）③ return。
+  /* NH-FTUE-FIX 凍結閘（Hector 2026-11-30 裁決）：引導階段期間（tutFrozenNow 單一出處 — 步在場＋步間等待都計）教學係疊喺 gameplay 上嘅狀態 — 下面個世界要停。
+     凍結時 update() 只行三樣：① tutTick(dt)（教學步進＋下一步觸發用真時間，凍結下照可達）② tutFrozenMove(dt)（淨玩家移動）③ return。
      G.t／G.time／波次鐘／spawn／敵 AI／寵／武器／天氣一律唔推進 — 玩家零傷害零死亡。
      呢個凍結係「合法可見面 pause」：tutBar 在場＝玩家睇得到點解停、㩒跳過即解凍，同 P0 隱形 pending 本質唔同；
      faceWatchdogTick 唔會誤觸發（mode 保持 "play"＋tutBar 係可見面），唔好為凍結改 watchdog。
@@ -11932,7 +12019,7 @@ function loop(now){
 }
 /* ---------- menu: heroes / modes / camp / unlock map ---------- */
 function saveSettings(){ SAVE.settings=Object.assign({}, SAVE.settings||{}, {hero:selHero,mode:selMode,calamity:selCalamity,lang:LANG}); persistSave(); } /* merge 唔覆寫：搖桿／裝備處理／觸感等設定要留得住 */
-function campChanged(msg){ tutComplete(6); /* NH-FTUE-FIX：教學步6 — 開過升級面即完成（喺 newGame 重置 G 之前計） */ persistSave(); newGame(); hideAll(); $("menuOverlay").classList.add("on"); G.mode="menu"; renderMenu(); renderRecordPanel(); if(msg) $("metaMsg").textContent=msg; }
+function campChanged(msg){ if(typeof G!=="undefined" && G){ G.campActs=(G.campActs||0)+1; if(G.tut && G.tut.activeStep===6 && (G.campActs-((G.tut.base&&G.tut.base.campActs)||0))>=1) tutComplete(6); } /* NH-FTUE-FIX：教學步6 — 步內開過升級面即完成（基線＝入營嗰刻開啟數；喺 newGame 重置 G 之前計） */ persistSave(); newGame(); hideAll(); $("menuOverlay").classList.add("on"); G.mode="menu"; renderMenu(); renderRecordPanel(); if(msg) $("metaMsg").textContent=msg; }
 function resetMenuScroll(){ document.querySelectorAll("#menuPlaque .tab-page").forEach(p=>{ p.scrollTop=0; }); const ov=$("menuOverlay"); if(ov) ov.scrollTop=0; }
 let menuTab="hunt";
 const TAB_ORDER=["hunt","hunter","camp","map","codex","more"]; /* 分頁方向：右去左入／左去右入（動畫層） */
