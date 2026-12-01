@@ -8,6 +8,7 @@
     <!-- NH-FTUE-FIX -->
     <!-- NH-GLYPH-LIT -->
     <!-- NH-P0-FIX -->
+    <!-- WAVE-OCC-TRANSPARENT -->
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
@@ -145,7 +146,7 @@
       #miniMapWrap{ position:absolute; top:.5rem; right:max(.5rem, env(safe-area-inset-right, 0px)); z-index:4; display:none; pointer-events:none; text-align:left; }
       #mmLegend{ font-size:.6rem; font-weight:900; color:#e8dcc0; background:rgba(13,10,8,.78); padding:.14rem .3rem; margin-top:.2rem; line-height:1.5; }
       #miniMapWrap.on{ display:block; }
-      #miniMap{ display:block; width:104px; height:104px; border:2px solid #6e5327; background:rgba(10,8,6,.8); image-rendering:pixelated; }
+      #miniMap{ display:block; width:104px; height:104px; border:2px solid #6e5327; background:rgba(10,8,6,.8); image-rendering:pixelated; position:relative; margin-left:auto; } /* WAVE-OCC：position:relative 脫離通用 canvas{position:absolute} 規則（viewport-lab §5 恆常移位 bug）；margin-left:auto 令 canvas 右邊貼齊 wrap 右邊 −8（legend 闊過 104 都唔推歪） */
       #miniMapCap{ display:block; margin-top:2px; font-family:"Press Start 2P", monospace; font-size:7px; color:#c9b894; text-shadow:1px 1px 0 #000; white-space:nowrap; }
       /* focus target pill floats over the play field (top centre), out of the header */
       #focusChip{ position:absolute; left:50%; top:.5rem; transform:translateX(-50%); z-index:7; }
@@ -504,7 +505,7 @@
       .mission-row .m-bar span{ display:block; height:100%; background:var(--jade); }
       .mission-row button{ flex:0 0 auto; padding:.4rem .6rem; background:#0d0a08; color:var(--gold); border:2px solid var(--bronze); border-radius:999px; font-weight:900; min-height:2.4rem; }
       .mission-row button:disabled{ opacity:.45; color:var(--ink-dim); }
-      #eventToast{ position:absolute; left:50%; top:.7rem; transform:translate(-50%,-8px); z-index:8; min-width:11rem; max-width:88%; text-align:center; background:rgba(13,10,8,.88); border:2px solid var(--gold); color:var(--ink); padding:.45rem .8rem; opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; }
+      #eventToast{ position:absolute; left:50%; top:.7rem; transform:translate(-50%,-8px); z-index:8; min-width:11rem; max-width:88%; text-align:center; background:rgba(13,10,8,.62); border:2px solid var(--gold); color:var(--ink); padding:.45rem .8rem; opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; text-shadow:0 1px 2px rgba(0,0,0,.9); } /* WAVE-OCC 遮擋透明法：卡底 .88→.62 半透明（文字靠 text-shadow 保可讀） */
       #eventToast.on{ opacity:1; transform:translate(-50%,0); }
       #eventToast b{ display:block; font-size:1.05rem; letter-spacing:.14em; color:var(--gold); }
       #eventToast span{ display:block; font-size:.74rem; color:var(--ink-dim); margin-top:.1rem; }
@@ -551,14 +552,14 @@
       #sfxBig.on{ animation:sfxBigAnim .75s ease-out forwards; }
       @keyframes sfxBigAnim{ 0%{ opacity:0; transform:translate(-50%,-50%) scale(.4) rotate(var(--sfx-rot,-6deg)); } 16%{ opacity:1; transform:translate(-50%,-50%) scale(1.18) rotate(var(--sfx-rot,-6deg)); } 26%{ transform:translate(-50%,-50%) scale(1) rotate(var(--sfx-rot,-6deg)); } 66%{ opacity:1; transform:translate(-50%,-50%) scale(1.02) rotate(var(--sfx-rot,-6deg)); } 100%{ opacity:0; transform:translate(-50%,-56%) scale(.86) rotate(var(--sfx-rot,-6deg)); } }
       .hud-glyph{ font-weight:900; color:var(--gold); margin-right:.3rem; }
-      #bossCard{ position:absolute; left:50%; top:16%; transform:translate(-50%,0) scale(.96); z-index:9; width:min(19rem,88%); text-align:center; background:rgba(20,12,6,.94); border:3px solid var(--gold); box-shadow:0 0 0 3px #0d0a08, 0 0 34px rgba(242,201,76,.35); padding:.8rem .9rem; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; }
+      #bossCard{ position:absolute; left:50%; top:5%; transform:translate(-50%,0) scale(.96); z-index:9; width:min(17rem,84%); text-align:center; background:rgba(20,12,6,.55); border:3px solid var(--gold); box-shadow:0 0 0 3px rgba(13,10,8,.55), 0 0 34px rgba(242,201,76,.35); padding:.6rem .7rem; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; text-shadow:0 1px 2px rgba(0,0,0,.92); } /* WAVE-OCC 遮擋透明法（Hector 2026-12-01）：卡底 .94→.55 半透明＋移上 5%＋縮窄 — 背後戰場同怪移動要透得返嚟，卡唔准做牆；文字／雷達線條本身唔透，靠 text-shadow 保可讀 */
       #bossCard.on{ opacity:1; transform:translate(-50%,0) scale(1); animation:bossPulse .55s ease-in-out infinite alternate; }
-      @keyframes bossPulse{ from{ box-shadow:0 0 0 3px #0d0a08, 0 0 18px rgba(242,201,76,.25);} to{ box-shadow:0 0 0 3px #0d0a08, 0 0 42px rgba(242,201,76,.5);} }
+      @keyframes bossPulse{ from{ box-shadow:0 0 0 3px rgba(13,10,8,.55), 0 0 18px rgba(242,201,76,.25);} to{ box-shadow:0 0 0 3px rgba(13,10,8,.55), 0 0 42px rgba(242,201,76,.5);} } /* WAVE-OCC：外框環跟卡底同透，唔留實色環做牆邊 */
       #bossCardName{ font-size:1.7rem; font-weight:900; letter-spacing:.16em; color:#ffb0a0; margin:.15rem 0; }
       #bossCardDrop{ display:flex; align-items:center; justify-content:center; gap:.5rem; font-weight:900; color:var(--ink); }
       #bossCardDrop .d-glyph{ width:2.4rem; height:2.4rem; display:flex; align-items:center; justify-content:center; border:2px solid var(--gold); background:#0d0a08; font-size:1.2rem; }
       #bossCardCount{ font-family:"Press Start 2P",monospace; color:var(--gold); font-size:.8rem; margin-top:.45rem; }
-      #lootCard{ position:absolute; left:.6rem; bottom:.6rem; z-index:30; display:none; align-items:center; gap:.55rem; max-width:calc(100% - 5.6rem); padding:.55rem .7rem; background:#2a2110; border:3px solid var(--gold); color:var(--ink); box-shadow:0 4px 0 #0d0a08; text-align:left; }
+      #lootCard{ position:absolute; left:.6rem; bottom:.6rem; z-index:30; display:none; align-items:center; gap:.55rem; max-width:calc(100% - 5.6rem); padding:.55rem .7rem; background:rgba(42,33,16,.8); border:3px solid var(--gold); color:var(--ink); box-shadow:0 4px 0 rgba(13,10,8,.6); text-align:left; text-shadow:0 1px 2px rgba(0,0,0,.9); } /* WAVE-OCC 遮擋透明法：實色 #2a2110→rgba .8 半透明＋投影透化 */
       #lootCard.on{ display:flex; animation:goalBurst .8s ease-out 2; }
       #lootCard .l-glyph{ flex:0 0 2.3rem; width:2.3rem; height:2.3rem; display:flex; align-items:center; justify-content:center; background:#0d0a08; border:2px solid var(--gold); font-size:1.15rem; font-weight:900; }
       #lootCard .l-nm{ font-weight:900; }
@@ -650,7 +651,7 @@
       @media (prefers-reduced-motion: reduce){ .draft-card, .overlay.on .plaque, .tab-page.on.slide-r, .tab-page.on.slide-l{ animation:none !important; } }
       /* ---------- WAVE 1D：雷達接收層＋字體法 ---------- */
       .num-font{ font-family:"Press Start 2P", monospace; }
-      #radarToast{ position:absolute; left:50%; top:12%; transform:translate(-50%,0) scale(.96); z-index:9; width:min(17.5rem,88%); text-align:center; background:rgba(20,12,6,.94); border:3px solid var(--bronze); box-shadow:0 0 0 3px #0d0a08, 0 0 26px rgba(62,201,143,.3); padding:.6rem .7rem; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; }
+      #radarToast{ position:absolute; left:50%; top:5%; transform:translate(-50%,0) scale(.96); z-index:9; width:min(15.5rem,84%); text-align:center; background:rgba(20,12,6,.55); border:3px solid var(--bronze); box-shadow:0 0 0 3px rgba(13,10,8,.55), 0 0 26px rgba(62,201,143,.3); padding:.5rem .6rem; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; text-shadow:0 1px 2px rgba(0,0,0,.92); } /* WAVE-OCC 遮擋透明法：卡底 .94→.55＋移上 5%＋縮窄（RADAR 標籤排版唔喺今波範圍） */
       #radarToast.on{ opacity:1; transform:translate(-50%,0) scale(1); }
       #radarToastName{ font-size:1.25rem; font-weight:900; letter-spacing:.12em; color:#ffb0a0; }
       #radarToastCap, #bossRadarCap{ font-size:.72rem; color:var(--ink-dim); line-height:1.55; margin-top:.3rem; }
@@ -660,7 +661,7 @@
       .hdr-lang button{ min-width:2rem; }
     </style>
   </head>
-  <body data-build="WAVE-1C-CAMERA" data-wave3="WAVE-3-HORDE" data-wave4="WAVE-4-RESONANCE" data-wave5="WAVE-5-CIV" data-wave6="WAVE-6-FUSION">
+  <body data-build="WAVE-1C-CAMERA" data-wave3="WAVE-3-HORDE" data-wave4="WAVE-4-RESONANCE" data-wave5="WAVE-5-CIV" data-wave6="WAVE-6-FUSION" data-wave-occ="WAVE-OCC-TRANSPARENT">
     <div id="stage">
       <div id="hud">
         <!-- ONE slim header row: 波次／時間／玉／等級 + 暫停. HP 喺獵手腳下；流派／攻擊模式／回復／防禦詳情入暫停頁【屬性】 -->
@@ -4984,17 +4985,44 @@ const TIERS = [
   { name:"LOW",   dpr:1.25,part:0.25 },
 ];
 let tier = 0;
+/* WAVE-OCC-TRANSPARENT viewport 細修（viewport-lab REPORT §7 定版四點）：
+   根因 = W/H 係 wrap rect 嘅 cached 快照，舊版只靠 window resize 事件鏈同步 — FPS governor 喺 layout
+   暫態縮細嗰刻讀到細 rect 即落毒（W/H 跌落地版 280/320），tier 釘死極端後 governor 唔再呼叫 resize → 成 session 唔 heal。
+   (1) 補同步點：ResizeObserver(wrap) → resize()，兼 loop 每 VP_SYNC_S 秒行 vpSyncCheck() 對比 rect，diverge >VP_DIVERGE_PX 即 resize()；
+   (2) resize() 防衛：冇 window resize／orientation 事件背書嘅「大幅縮細讀數」（W 或 H 比 session 內最大值 vpMaxW/vpMaxH 跌 >VP_SHRINK_MAX）
+       唔即刻信 — 用返上一個可信值 vpTrustW/vpTrustH，等下一個真事件確認；
+   (3) Governor 補漏：tier 釘死極端時 loop 嘅 vpSyncCheck 照行 — (1) 已自動涵蓋，governor 本身唔使改；
+   (4) Minimap CSS 已同波修（#miniMap position:relative，見 CSS）。常數全表：VP_SYNC_S=1・VP_SHRINK_MAX=0.25・VP_DIVERGE_PX=4。 */
+const VP_SYNC_S = 1, VP_SHRINK_MAX = 0.25, VP_DIVERGE_PX = 4;
+let vpMaxW = 0, vpMaxH = 0;       /* session 內可信最大值（只升唔跌 — 防衛基準） */
+let vpTrustW = 0, vpTrustH = 0;   /* 上一個可信 raw 讀數（未 clamp） */
+let vpEventBacked = false;        /* 待消費背書旗：真 window resize／orientation 事件 set，resize() 消費 */
 function resize(){
   const r = wrap.getBoundingClientRect();
+  let rw = r.width, rh = r.height;
+  if(!vpEventBacked && vpMaxW>0 && (rw < vpMaxW*(1-VP_SHRINK_MAX) || rh < vpMaxH*(1-VP_SHRINK_MAX))){
+    rw = vpTrustW; rh = vpTrustH; /* 未經背書嘅大幅縮細 = layout 暫態毒讀數：唔信，用返可信值 */
+  } else {
+    vpTrustW = rw; vpTrustH = rh;
+    if(rw>vpMaxW) vpMaxW = rw;
+    if(rh>vpMaxH) vpMaxH = rh;
+  }
+  vpEventBacked = false;
   const cap = TIERS[tier].dpr;
   DPR = Math.min(window.devicePixelRatio||1, cap);
-  W = Math.max(280, r.width); H = Math.max(320, r.height);
+  W = Math.max(280, rw); H = Math.max(320, rh);
   canvas.width = Math.round(W*DPR); canvas.height = Math.round(H*DPR);
   ctx.setTransform(DPR,0,0,DPR,0,0); ctx.imageSmoothingEnabled = false;
   if(PIXI_ON && pixiApp) pixiApp.renderer.resize(Math.round(W), Math.round(H));
   if(G){ G.player.x = Math.min(Math.max(G.player.x,20), WORLD.w-20); G.player.y = Math.min(Math.max(G.player.y,20), WORLD.h-20); }
 }
-window.addEventListener("resize", resize);
+function vpSyncCheck(){ /* loop 同步點（兼 poison heal 入口）：W/H 同 wrap rect diverge >VP_DIVERGE_PX 即 resize() */
+  const r = wrap.getBoundingClientRect();
+  if(Math.abs(Math.max(280, r.width)-W) > VP_DIVERGE_PX || Math.abs(Math.max(320, r.height)-H) > VP_DIVERGE_PX) resize();
+}
+window.addEventListener("resize", ()=>{ vpEventBacked = true; resize(); });
+window.addEventListener("orientationchange", ()=>{ vpEventBacked = true; resize(); });
+if(window.ResizeObserver){ try{ new ResizeObserver(()=>resize()).observe(wrap); }catch(e){} }
 
 /* ================= WAVE-1C-CAMERA 鏡頭改革 =================
    鏡頭拉高拉遠：視野三檔 = data rows。zoom = 每 1 世界單位佔幾多屏幕 px（＝單位視覺大小倍率）；
@@ -9927,7 +9955,7 @@ function render(){
   /* rings (平安扣 ripple / fire aoe) */
   for(const r of G.rings){
     ctx.strokeStyle = r.fire? "rgba(224,104,58,"+(r.life/r.max)+")" : "rgba(125,240,187,"+(r.life/r.max)+")";
-    ctx.lineWidth=3; ctx.beginPath(); ctx.arc(r.x,r.y,r.r,0,7); ctx.stroke();
+    ctx.lineWidth=3; ctx.beginPath(); ctx.arc(r.x,r.y,Math.max(0,r.r),0,7); ctx.stroke(); /* WAVE-OCC ring clamp：半徑衰減／dt 異常過零冇 clamp 曾掟 IndexSizeError 截斷成場 sim（實測 −29.9/−176.7/−200.1）— 喺出事呼叫點 clamp 到永不為負，唔准只 catch */
   }
   /* enemies — WAVE-1C y-sort：單位按腳 y（北→南）描繪，南邊蓋北邊 = 平價 2.5D 前後次序；抽出 drawEnemy(e) 分兩段畫，玩家夾喺中間（以玩家腳 y 分界） */
   function drawEnemy(e){
@@ -10408,6 +10436,7 @@ function tickLairTriggers(){ /* loop() 每幀直行（run live 就計）— 同 
 
 /* ---------- main loop + auto quality tiers ---------- */
 let last=performance.now(), fpsFrames=0, fpsTime=0;
+let vpSyncT = 0; /* WAVE-OCC：vpSyncCheck 累計鐘（每 VP_SYNC_S 秒對一次 wrap rect） */
 function tickWaveWatchdog(raw){ /* P0：開局後 1.5 秒波次仍未啟動（wave<1）而選單唔喺面 → 補 startWave(1)。成場空・WAVE 顯示「—」= 無聲死局 = defect */
   if(!G) return;
   if(G.started && (!G.wave || G.wave<1)){ const mo=$("menuOverlay"); if(!(mo&&mo.classList.contains("on"))){ G._ww=(G._ww||0)+raw; if(G._ww>=1.5){ G._ww=0; try{ startWave(1); }catch(e){} } } } else if(G._ww) G._ww=0;
@@ -10439,6 +10468,7 @@ function loop(now){
     }
     $("tierCap").textContent = "QUALITY "+TIERS[tier].name+(REDUCED?" ・ REDUCED MOTION":"");
   }
+  vpSyncT += raw; if(vpSyncT >= VP_SYNC_S){ vpSyncT = 0; vpSyncCheck(); } /* WAVE-OCC 同步點：就算 governor tier 釘死極端、冇 window 事件，W/H diverge 都喺 1 秒內 heal */
   if(!G) return;
   _nfFrame++;
   announceTick(raw); sfxTick(raw); /* NH-FTUE-FIX：中央公告隊列＋打擊字用真時間推進（hitStop 凍結世界嗰陣文字照行） */
