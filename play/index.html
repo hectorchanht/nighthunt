@@ -8538,6 +8538,7 @@ function civPanelHtmlL(lang){
    分析未載入／被 block／已 opt-out 時全部靜默 no-op，永不拖冧 game。 */
 function daHolder(){ if(!window.__daH) window.__daH={ msKey:"nighthunt-da-ms", mute:false, log:[], lastScreen:null }; return window.__daH; }
 function daTrack(ev, props){ const H=daHolder(); H.log.push({event:ev, props:props||{}}); if(H.log.length>200) H.log.shift(); if(H.mute) return; try{ if(window.DA&&DA.track) DA.track(ev, props||{}); }catch(e){} }
+function daTrackLocal(ev, props){ const H=daHolder(); H.log.push({event:ev, props:props||{}}); if(H.log.length>200) H.log.shift(); /* 本地 outbox only：唔經 DA.track — 永不入 PostHog 發送隊列（harness 自測專用 send gate 出口） */ }
 function daMilestone(id){ const H=daHolder(); let flags={}; try{ flags=JSON.parse(localStorage.getItem(H.msKey)||"{}")||{}; }catch(e){} if(flags[id]) return; flags[id]=1; try{ localStorage.setItem(H.msKey, JSON.stringify(flags)); }catch(e){} daTrack("milestone",{milestone_id:id}); }
 function daScreen(s){ const H=daHolder(); if(H.lastScreen===s) return; H.lastScreen=s; daTrack("screen_view",{screen:s}); }
 function daTutStep(stepId, idx){ daTrack("tutorial_step",{step_id:stepId, step_index:idx}); }
@@ -8549,26 +8550,46 @@ function daFailContext(){ if(!G) return "wave_1_3"; if(G.deathBoss||G.deathCause
    守則：① opt-out（dawn-analytics-off=1 或 DNT，跟 DA.optedOut 同一判準）→ 連 outbox 都唔入，零事件；
    ② 同一 error（message+source+line）每 session 只發第一次，之後只計 dropped；另設全域上限
    NH_TEL_CAP，loop 錯誤唔准洗版；③ inHandler 重入旗 — telemetry 自己出錯永不觸發多一層 handler；
-   ④ message／stack 截斷（唔成頁 dump）、唔帶 PII（冇玩家輸入、冇存檔內容、冇 anon id 以外嘅識別）。
+   ④ message／stack 截斷（唔成頁 dump）、唔帶 PII（冇玩家輸入、冇存檔內容、冇 anon id 以外嘅識別）；
+   ⑤ harness 自測標記（nhTelTestBegin／End，ENG-1b）：自測 error 照被 handler 捕捉、計入 seen／total，
+   但 send gate 分流去本地 outbox only — 永不入 DA 隊列、sent 唔郁，唔准污染生產 PostHog 錯誤計數。
+   ⑥ control probe 零留件（ENG-1b 修正）：驗「真實錯誤會 send」只准用 dry-run 路由檢查（opts.dryRun）驗
+   handler 回傳嘅路由決定（send／local-only／dropped／optout），唔准真發一單合成 error 入 DA 隊列嚟驗；
+   harness 行完嗰刻 DA 隊列入面 harness 來源 game_error 必須係零（eng1.noTestLeak 終態斷言把關）。
    計數單一出處 NH_TEL（window.__nhTel 掛出同一物件）— 印值＝計值，harness eng1.* 逐項對照。
    slug／版本／session 由 DA baseProps 帶（game=nighthunt・game_version・session_id），呢層只補 error 欄＋run 上下文。 */
 const NH_TEL_CAP = 20;           /* 每 session game_error 上限（去重後計）— 超出只計 dropped */
 const NH_TEL_MSG_MAX = 300, NH_TEL_STACK_MAX = 600, NH_TEL_SRC_MAX = 200;
-const NH_TEL = { seen:{}, total:0, sent:0, dropped:0, watchdogSent:0, inHandler:false };
+const NH_TEL = { seen:{}, total:0, sent:0, dropped:0, watchdogSent:0, inHandler:false, testDepth:0, testCaptured:0 };
+function nhTelTestBegin(){ NH_TEL.testDepth++; }   /* harness 自測區間開始：區間內嘅 error 照計 seen/total，但 send gate 擋走，永不入 DA 隊列 */
+function nhTelTestEnd(){ if(NH_TEL.testDepth>0) NH_TEL.testDepth--; }
 if(typeof window!=="undefined") window.__nhTel = NH_TEL;
 function nhTelOptedOut(){ try{ if(localStorage.getItem("dawn-analytics-off")==="1") return true; }catch(e){} try{ if(navigator.doNotTrack==="1"||window.doNotTrack==="1") return true; }catch(e){} return false; }
 function nhTelTrunc(s, n){ s=(s==null?"":String(s)); return s.length>n ? s.slice(0,n) : s; }
 function nhTelRunCtx(){ const c={ run_id:(typeof runId!=="undefined"?runId:null) }; try{ if(typeof G!=="undefined"&&G){ c.mode=G.mode||null; c.wave=(typeof G.wave==="number"?G.wave:null); } }catch(e){} return c; }
-function nhTelError(kind, message, source, line, col, stack){
-  if(NH_TEL.inHandler) return;                 /* 重入守門：telemetry 本身唔准再觸發 telemetry */
-  if(nhTelOptedOut()) return;                  /* opt-out：零事件（outbox／DA queue 都唔入，計數唔郁） */
+function nhTelError(kind, message, source, line, col, stack, opts){
+  /* 回傳路由決定（ENG-1b 修正）：「send」= 真實發送路徑（daTrack → DA queue）／「local-only」= harness 標記本地捕捉／
+     「dropped」= 去重或封頂／「optout」= 已 opt-out／「reentrant」= 重入守門。harness control 只驗回傳值，唔靠隊列留件證明。
+     opts.dryRun=true：純路由檢查 — 用同一組判準（opt-out／去重／封頂／test 標記）計出決定，零副作用：
+     唔郁 seen／total／sent／dropped／testCaptured，唔入本地 outbox，唔入 DA queue。 */
+  if(NH_TEL.inHandler) return "reentrant";     /* 重入守門：telemetry 本身唔准再觸發 telemetry */
+  if(nhTelOptedOut()) return "optout";         /* opt-out：零事件（outbox／DA queue 都唔入，計數唔郁） */
+  const dryRun = !!(opts && opts.dryRun);
+  if(dryRun){
+    const dMsg = nhTelTrunc(message, NH_TEL_MSG_MAX);
+    const dKey = dMsg+"|"+(source||"")+"|"+(line||0);
+    if(NH_TEL.seen[dKey]) return "dropped";
+    if(NH_TEL.testDepth===0 && NH_TEL.sent >= NH_TEL_CAP) return "dropped";
+    return NH_TEL.testDepth>0 ? "local-only" : "send";
+  }
   NH_TEL.inHandler = true;
   try{
     NH_TEL.total++;
     const msg = nhTelTrunc(message, NH_TEL_MSG_MAX);
     const key = msg+"|"+(source||"")+"|"+(line||0);
-    if(NH_TEL.seen[key]){ NH_TEL.dropped++; return; }          /* 重複 error：去重，只計數唔再發 */
-    if(NH_TEL.sent >= NH_TEL_CAP){ NH_TEL.dropped++; return; } /* 全域封頂：loop 錯誤唔准洗版 PostHog */
+    if(NH_TEL.seen[key]){ NH_TEL.dropped++; return "dropped"; }          /* 重複 error：去重，只計數唔再發 */
+    const isTest = NH_TEL.testDepth>0;                          /* harness 自測標記：send gate 喺呢層分流 */
+    if(!isTest && NH_TEL.sent >= NH_TEL_CAP){ NH_TEL.dropped++; return "dropped"; } /* 全域封頂：loop 錯誤唔准洗版 PostHog（自測唔食真封頂） */
     NH_TEL.seen[key] = 1;
     const props = nhTelRunCtx();
     props.error_kind = kind||"onerror";
@@ -8577,20 +8598,20 @@ function nhTelError(kind, message, source, line, col, stack){
     props.error_line = (typeof line==="number"?line:0);
     props.error_col = (typeof col==="number"?col:0);
     props.error_stack = nhTelTrunc(stack||"", NH_TEL_STACK_MAX);
-    daTrack("game_error", props);
-    NH_TEL.sent++;
-  }catch(e){ /* telemetry 永不拖冧 game */ }
+    if(isTest){ daTrackLocal("game_error", props); NH_TEL.testCaptured++; return "local-only"; } /* 自測：本地捕捉＋計數照舊，但唔入 DA outbox、sent 唔郁 */
+    daTrack("game_error", props); NH_TEL.sent++; return "send";        /* 真實錯誤：原路徑一字不改 */
+  }catch(e){ return "error"; /* telemetry 永不拖冧 game */ }
   finally{ NH_TEL.inHandler = false; }
 }
-function nhTelHandleErrorEvent(ev){ /* window「error」事件 → game_error（harness 以同一入口注入受控 error，行真路徑） */
-  if(!ev) return;
-  nhTelError("onerror", ev.message||"", ev.filename||"", (typeof ev.lineno==="number"?ev.lineno:0), (typeof ev.colno==="number"?ev.colno:0), (ev.error&&ev.error.stack)||"");
+function nhTelHandleErrorEvent(ev, opts){ /* window「error」事件 → game_error（harness 以同一入口注入受控 error，行真路徑）；回傳 nhTelError 嘅路由決定，opts.dryRun 即純路由檢查、零留件 */
+  if(!ev) return "ignored";
+  return nhTelError("onerror", ev.message||"", ev.filename||"", (typeof ev.lineno==="number"?ev.lineno:0), (typeof ev.colno==="number"?ev.colno:0), (ev.error&&ev.error.stack)||"", opts);
 }
-function nhTelHandleRejection(ev){ /* unhandledrejection → game_error（reason 唔係 Error 都照字串化；唔抽 reason 入面任何玩家資料） */
+function nhTelHandleRejection(ev, opts){ /* unhandledrejection → game_error（reason 唔係 Error 都照字串化；唔抽 reason 入面任何玩家資料） */
   const r = ev ? ev.reason : null;
   const msg = (r && r.message) ? r.message : String(r==null?"":r);
   const stk = (r && r.stack) ? r.stack : "";
-  nhTelError("unhandledrejection", msg, "", 0, 0, stk);
+  return nhTelError("unhandledrejection", msg, "", 0, 0, stk, opts);
 }
 if(typeof window!=="undefined" && window.addEventListener){
   window.addEventListener("error", nhTelHandleErrorEvent);
@@ -9907,23 +9928,25 @@ function gateSelfCheck(){
     const H=daHolder();
     let prevOffT=null; try{ prevOffT=localStorage.getItem("dawn-analytics-off"); }catch(e){}
     try{ localStorage.removeItem("dawn-analytics-off"); }catch(e){}
-    const t0={ total:NH_TEL.total, sent:NH_TEL.sent, dropped:NH_TEL.dropped, wd:NH_TEL.watchdogSent };
+    const t0={ total:NH_TEL.total, sent:NH_TEL.sent, dropped:NH_TEL.dropped, wd:NH_TEL.watchdogSent, tc:NH_TEL.testCaptured };
     const ctlMsg="ENG1 harness controlled error r"+Math.floor(Math.random()*1e9);
     const ctlStack="Error: "+ctlMsg+"\n    at harnessCtl (harness-eng1.js:42:7)";
     const ctlEv={ message:ctlMsg, filename:"harness-eng1.js", lineno:42, colno:7, error:{ stack:ctlStack } };
     const geList=()=>H.log.filter(x=>x.event==="game_error"&&x.props&&x.props.error_message===ctlMsg);
+    nhTelTestBegin(); /* ENG-1b：以下自測注入全部打 harness 標記 — handler 照捕捉計數，send gate 擋離 DA 隊列 */
     nhTelHandleErrorEvent(ctlEv); /* 受控 error #1：經生產 handler 入口（同 window error 事件同一函數） */
     const ge1=geList(), gp=ge1.length?ge1[0].props:{};
     const daQ=(window.DA&&DA._state&&DA._state.queue)||[];
-    const inQ=daQ.some(e=>e.event==="game_error"&&e.properties&&e.properties.game==="nighthunt"&&e.properties.error_message===ctlMsg&&typeof e.properties.game_version==="string"&&e.properties.game_version.length>0);
+    const inQ=daQ.some(e=>e.event==="game_error"&&e.properties&&e.properties.error_message===ctlMsg);
     const daLive=!!(window.DA&&DA._state&&DA._state.enabled);
     const fieldsOk=ge1.length===1&&gp.error_kind==="onerror"&&gp.error_source==="harness-eng1.js"&&gp.error_line===42&&gp.error_col===7&&gp.error_stack===ctlStack&&("run_id" in gp);
-    ok("eng1.gameError", fieldsOk&&(!daLive||inQ), "ENG-1 game_error：受控 error 經真 handler → outbox "+ge1.length+" 件・欄齊（kind="+gp.error_kind+"・source="+gp.error_source+":"+gp.error_line+":"+gp.error_col+"・stack 原樣（<"+NH_TEL_STACK_MAX+" 截斷上限）・run_id="+(gp.run_id===undefined?"—":gp.run_id)+"）・DA queue 含 slug=nighthunt＋game_version="+(daLive?String(inQ):"DA 未啟用（env opt-out）跳過"));
+    ok("eng1.gameError", fieldsOk&&!inQ, "ENG-1 game_error：受控 error 經真 handler → 本地 outbox "+ge1.length+" 件・欄齊（kind="+gp.error_kind+"・source="+gp.error_source+":"+gp.error_line+":"+gp.error_col+"・stack 原樣（<"+NH_TEL_STACK_MAX+" 截斷上限）・run_id="+(gp.run_id===undefined?"—":gp.run_id)+"）・harness 標記 → DA queue 冇呢件（inQ="+inQ+"，send gate 已擋）");
     nhTelHandleErrorEvent(ctlEv); /* 同一 error #2：去重 — 唔再發，只計 dropped */
-    nhTelHandleRejection({ reason:new Error("ENG1 harness rejection probe") }); /* rejection 通道：唔同 message → 照發 */
+    nhTelHandleRejection({ reason:new Error("ENG1 harness rejection probe") }); /* rejection 通道：唔同 message → 照捕捉（同樣 harness 標記，唔出街） */
+    nhTelTestEnd();
     const rejOk=H.log.some(x=>x.event==="game_error"&&x.props&&x.props.error_kind==="unhandledrejection"&&x.props.error_message==="ENG1 harness rejection probe");
-    const dedupeOk=geList().length===1&&(NH_TEL.sent-t0.sent)===2&&(NH_TEL.dropped-t0.dropped)===1&&(NH_TEL.total-t0.total)===3;
-    ok("eng1.dedupe", dedupeOk&&rejOk, "ENG-1 去重：同一 error（message+source+line）連發兩次 → outbox 只 +1（實 "+geList().length+"）・第二次計 dropped（Δ="+(NH_TEL.dropped-t0.dropped)+"）；rejection 通道獨立發 game_error="+rejOk+"；印＝計：Δtotal "+(NH_TEL.total-t0.total)+" = Δsent "+(NH_TEL.sent-t0.sent)+" + Δdropped "+(NH_TEL.dropped-t0.dropped)+"（__nhTel 同一計數物件）");
+    const dedupeOk=geList().length===1&&(NH_TEL.sent-t0.sent)===0&&(NH_TEL.testCaptured-t0.tc)===2&&(NH_TEL.dropped-t0.dropped)===1&&(NH_TEL.total-t0.total)===3;
+    ok("eng1.dedupe", dedupeOk&&rejOk, "ENG-1 去重：同一 error（message+source+line）連發兩次 → 本地 outbox 只 +1（實 "+geList().length+"）・第二次計 dropped（Δ="+(NH_TEL.dropped-t0.dropped)+"）；rejection 通道獨立捕捉 game_error="+rejOk+"；印＝計：Δtotal "+(NH_TEL.total-t0.total)+" = ΔtestCaptured "+(NH_TEL.testCaptured-t0.tc)+" + Δdropped "+(NH_TEL.dropped-t0.dropped)+"，Δsent "+(NH_TEL.sent-t0.sent)+"（自測零發送，__nhTel 同一計數物件）");
     try{ localStorage.setItem("dawn-analytics-off","1"); }catch(e){}
     const om=H.log.length, oq=(window.DA&&DA._state)?DA._state.queue.length:-1;
     nhTelHandleErrorEvent({ message:"ENG1 optout probe", filename:"harness-eng1.js", lineno:99, colno:1, error:{ stack:"x" } });
@@ -9941,6 +9964,30 @@ function gateSelfCheck(){
     const wdEvs=H.log.filter(x=>x.event==="watchdog_trigger"), wp=wdEvs.length?wdEvs[wdEvs.length-1].props:{};
     const wdOk=faceWatch.fired===firedW0+1&&wdEvs.length===wdBefore+1&&wp.face_mode==="draft"&&wp.pending_loot===true&&wp.any_visible===false&&typeof wp.frozen_s==="number"&&wp.frozen_s>=PENDING_WATCHDOG_S&&typeof wp.reason==="string"&&wp.reason.indexOf("draft")>=0&&(NH_TEL.watchdogSent-t0.wd)===1;
     ok("eng1.watchdog", wdOk, "ENG-1 watchdog_trigger：人造 stale → 真 watchdog 自動解除（fired "+firedW0+"→"+faceWatch.fired+"）同時入 outbox +1 件：reason 含 draft・face_mode="+wp.face_mode+"・pending_loot="+wp.pending_loot+"・any_visible="+wp.any_visible+"・frozen_s="+wp.frozen_s+"（≥"+PENDING_WATCHDOG_S+"）・watchdogSent Δ=1（印＝計）");
+    /* eng1.noTestLeak（ENG-1b・effect-vs-control・零留件修正）：harness 標記 error 行完 → sent 唔郁＋DA 隊列冇 game_error（effect）；
+       非標記真實 error 嘅 control 改用 dry-run 純路由檢查：經同一 handler 入口驗回傳路由決定＝send，零副作用、零留件 —
+       唔准再真發一單合成 game_error 入 DA 隊列嚟驗（嗰單會照 flush 上生產 PostHog）；終態再掃全隊列：harness 來源 game_error 必須係零。 */
+    const lkSent0=NH_TEL.sent, lkCap0=NH_TEL.testCaptured;
+    const lkQ=()=>((window.DA&&DA._state&&DA._state.queue)||[]).filter(e=>e.event==="game_error");
+    const lkQ0=lkQ().length;
+    const lkMsg="ENG1 harness leak probe r"+Math.floor(Math.random()*1e9);
+    nhTelTestBegin();
+    nhTelHandleErrorEvent({ message:lkMsg, filename:"harness-eng1.js", lineno:77, colno:3, error:{ stack:"Error: "+lkMsg+"\n    at harnessLeak (harness-eng1.js:77:3)" } });
+    nhTelTestEnd();
+    const lkInLog=H.log.some(x=>x.event==="game_error"&&x.props&&x.props.error_message===lkMsg);
+    const lkInQ=lkQ().some(e=>e.properties&&e.properties.error_message===lkMsg);
+    const effectOk=lkInLog&&(NH_TEL.testCaptured-lkCap0)===1&&NH_TEL.sent===lkSent0&&lkQ().length===lkQ0&&!lkInQ;
+    const rlMsg="ENG1 real-path control probe r"+Math.floor(Math.random()*1e9);
+    const rlTotal0=NH_TEL.total, rlLog0=H.log.length;
+    const rlDecision=nhTelHandleErrorEvent({ message:rlMsg, filename:"real-probe.js", lineno:5, colno:1, error:{ stack:"Error: "+rlMsg } }, { dryRun:true }); /* 非 harness 標記＋dry-run：同一入口純路由檢查，只驗回傳決定，唔產生任何事件 */
+    const rlInQ=lkQ().some(e=>e.properties&&e.properties.error_message===rlMsg);
+    const rlInLog=H.log.some(x=>x.event==="game_error"&&x.props&&x.props.error_message===rlMsg);
+    const controlOk=rlDecision==="send"&&NH_TEL.sent===lkSent0&&NH_TEL.total===rlTotal0&&H.log.length===rlLog0&&!rlInQ&&!rlInLog;
+    /* 終態斷言：成個 harness（連 control）行完嗰刻，DA 隊列入面 harness 來源 game_error ＝ 零，隊列 game_error 總數同起點一樣 */
+    const harnessMsgs=[ctlMsg, lkMsg, rlMsg, "ENG1 harness rejection probe", "ENG1 optout probe"];
+    const termLeaks=lkQ().filter(e=>e.properties&&harnessMsgs.indexOf(e.properties.error_message)>=0);
+    const termOk=lkQ().length===lkQ0&&termLeaks.length===0;
+    ok("eng1.noTestLeak", effectOk&&controlOk&&termOk, "ENG-1b noTestLeak：harness 標記 error → 本地捕捉="+lkInLog+"（testCaptured Δ="+(NH_TEL.testCaptured-lkCap0)+"）・sent 唔郁（"+lkSent0+"→"+NH_TEL.sent+"）・DA 隊列 game_error 冇新增（"+lkQ0+"→"+lkQ().length+"・inQ="+lkInQ+"）；對照真實 error（dry-run 純路由檢查）→ 路由決定="+rlDecision+"（send＝真路徑會入 DA 隊列）・零副作用：sent Δ="+(NH_TEL.sent-lkSent0)+"・total Δ="+(NH_TEL.total-rlTotal0)+"・本地 outbox 新增="+(H.log.length-rlLog0)+"・DA 隊列留件="+rlInQ+"；終態：DA 隊列 harness 來源 game_error="+termLeaks.length+" 件（必須零）");
     if(G.pendingLoot) resolveLootChoice("store"); gearToastHide(); G.pendingLevels=0; G.mode="play"; hideAll();
   }catch(err){ ok("eng1.error", false, String(err&&err.message||err)); }
   /* --- 夜獵三修：safe-area 頂部／find 外卡 chips／DETAIL 全屬性／武器六角雷達（全部 printed=computed） --- */
@@ -12972,7 +13019,7 @@ if("serviceWorker" in navigator){ try{ navigator.serviceWorker.register("/sw.js"
 </script>
 <script>
 /* Dawn Analytics init — game 已經載入完、主選單可互動嗰點呼叫；順手留低 init 即時入隊快照俾 harness 驗證 session_start */
-if (window.DA) { DA.init({ game: 'nighthunt', version: 'nighthunt-v6-20261130-eng1' }); window.__daInitEvents = DA._state.queue.map(function (e) { return e.event; }); }
+if (window.DA) { DA.init({ game: 'nighthunt', version: 'nighthunt-v6-20261130-eng1b' }); window.__daInitEvents = DA._state.queue.map(function (e) { return e.event; }); }
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b378318d057440a7a6bae24ecde52416"}'></script>
   </body>
