@@ -280,6 +280,26 @@
       }
       .skill-btn:active{ transform:translateY(2px); box-shadow:0 1px 0 #0d0a08; }
       .skill-btn .sk-glyph{ font-size:1.18rem; font-weight:900; line-height:1; }
+      /* NH-ICONS：SVG pictogram 系統 — icon 自己講到係乜，跨語言，唔靠單字 */
+      .sk-glyph svg{ display:block; }
+      .nh-ico{ display:inline-flex; align-items:center; justify-content:center; vertical-align:-3px; line-height:1; }
+      .consum-btn svg{ display:block; margin:0 auto; }
+      /* NH-STARTFLOW：TITLE / STORY / PREP 開局流程 */
+      #titleOverlay{ background:radial-gradient(ellipse at 50% 80%, rgba(224,104,58,.30), rgba(9,6,4,.97) 64%); overflow:hidden; }
+      #titleOverlay .plaque{ position:relative; z-index:2; text-align:center; margin:auto; }
+      .jade-rain{ position:absolute; inset:0; pointer-events:none; z-index:1; overflow:hidden; }
+      .jade-rain i{ position:absolute; top:-6%; width:9px; height:9px; background:#7df0bb; opacity:.85; transform:rotate(45deg); box-shadow:0 0 8px rgba(125,240,187,.8); animation:jadeFall linear infinite; }
+      @keyframes jadeFall{ to{ transform:rotate(45deg) translateY(115vh); } }
+      .title-logo{ font-size:3rem; font-weight:900; letter-spacing:.3em; color:var(--jade-hi); text-shadow:4px 4px 0 #0d0a08, 0 0 26px rgba(125,240,187,.35); }
+      .title-pitch{ color:var(--ink); font-size:1rem; line-height:1.7; margin:.7rem 0 .2rem; }
+      .camp-glow{ width:118px; height:118px; margin:.4rem auto 0; border-radius:50%; background:radial-gradient(circle, rgba(242,160,60,.55), rgba(224,104,58,.18) 55%, transparent 72%); animation:glowPulse 2.6s ease-in-out infinite; }
+      @keyframes glowPulse{ 0%,100%{ transform:scale(1); opacity:.85; } 50%{ transform:scale(1.12); opacity:1; } }
+      #storyOverlay .plaque, #prepOverlay .plaque{ margin:auto; text-align:center; }
+      .story-ico{ width:92px; height:92px; margin:0 auto .4rem; display:flex; align-items:center; justify-content:center; border:3px solid var(--bronze); background:#0d0a08; border-radius:50%; animation:glowPulse 2.6s ease-in-out infinite; }
+      .story-txt{ font-size:1.02rem; line-height:1.8; min-height:3.6em; }
+      .flow-row{ display:flex; gap:.5rem; margin-top:.8rem; }
+      .flow-row .big-btn{ margin-top:0; }
+      .ghost-btn{ display:block; width:100%; padding:.8rem 1rem; background:#0d0a08; color:var(--ink-dim); border:3px solid var(--bronze-lo); font-size:1rem; font-weight:900; letter-spacing:.14em; }
       .skill-btn .sk-name{ font-size:.7rem; font-weight:900; letter-spacing:.04em; color:#e8dcc0; } /* 右欄字級下限＋對比：過細過暗係 defect（真機驗收） */
       .skill-btn .sk-cd{ position:absolute; left:0; right:0; bottom:0; height:100%; background:rgba(6,4,2,.72); transform-origin:bottom; transform:scaleY(0); pointer-events:none; }
       .skill-btn.locked{ opacity:.45; border-color:var(--bronze-lo); }
@@ -507,6 +527,7 @@
       #tutPillText{ font-size:.78rem; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
       #tutPillText b{ color:var(--jade-hi); font-size:.78rem; }
       #tutSkipBtn{ flex:0 0 auto; background:#0d0a08; color:var(--jade-hi); border:2px solid var(--jade-lo); padding:.15rem .5rem; font-weight:900; font-size:.72rem; }
+      #tutGoBtn{ flex:0 0 auto; background:#0d0a08; color:var(--jade-hi); border:2px solid var(--jade-lo); padding:.15rem .5rem; font-weight:900; font-size:.72rem; }
       #tutDetailBtn{ flex:0 0 auto; background:#0d0a08; color:var(--gold); border:2px solid var(--bronze-lo); padding:.15rem .5rem; font-weight:900; font-size:.72rem; pointer-events:auto; }
       /* 長按詳情細卡：bar 之下、display-only（pointer-events:none）— 完整 body＋凍結說明，步變／完成／跳過／6 秒自動收 */
       #tutDetail{ position:absolute; left:50%; transform:translateX(-50%); top:calc(env(safe-area-inset-top, 0px) + 3.1rem); z-index:69; display:none; max-width:92%; background:rgba(13,10,8,.94); border:2px solid var(--jade-lo); color:var(--ink); padding:.45rem .6rem; font-size:.78rem; line-height:1.5; pointer-events:none; }
@@ -520,6 +541,7 @@
       .face-hide{ display:none !important; }
       #tutBar{ pointer-events:none; }
       #tutSkipBtn{ pointer-events:auto; }
+      #tutGoBtn{ pointer-events:auto; }
       #gearToast{ pointer-events:none; }
       #gearToast button{ pointer-events:auto; }
       /* 打擊字（漫畫 SFX 大字）：單一節點、暫態、三段動畫 — 時長讀 SFX_BIG 常數（pop 120ms／hold 380ms／out 250ms） */
@@ -643,12 +665,12 @@
         <div class="hud-row" id="hudMain">
           <div class="hud-chip"><span class="px">WAVE</span><b id="waveText">—</b></div>
           <div class="hud-chip"><span class="px">TIME</span><b id="timerText">—</b></div>
-          <div class="hud-chip jade"><span class="px">玉</span><b id="jadeText">0</b></div>
+          <div class="hud-chip jade"><span class="px nh-ico" data-icon="gem" style="color:var(--jade-hi)"></span><b id="jadeText">0</b></div>
           <div class="hud-chip"><span class="px">LV</span><b id="lvlText">Lv.1</b></div>
           <button class="icon-btn" id="pauseBtn" aria-label="暫停">❚❚</button>
         </div>
         <div id="zoneStrip" aria-hidden="true"><div id="zoneFill"></div></div>
-        <div id="momentumStrip" aria-hidden="true"><span class="m-label"><span class="hud-glyph" title="獸勢 Momentum">勢</span></span><div id="momentumTrack"><div id="momentumFill"></div></div><span id="momentumText">均勢 50</span></div>
+        <div id="momentumStrip" aria-hidden="true"><span class="m-label"><span class="hud-glyph nh-ico" data-icon="flame" title="獸勢 Momentum"></span></span><div id="momentumTrack"><div id="momentumFill"></div></div><span id="momentumText">均勢 50</span></div>
         <div class="hud-row" id="bossWrap">
           <div class="hud-chip" id="bossName" style="border-color:var(--gold); color:var(--gold)">陸吾</div>
           <div id="bossBar"><div id="bossFill"></div></div>
@@ -680,12 +702,12 @@
             <button type="button" id="lootRecycleBtn" style="flex:1;padding:.5rem;background:#0d0a08;color:var(--ink-dim);border:2px solid var(--bronze-lo);font-weight:900">回收</button>
           </div>
         </div>
-        <button id="lootCard" type="button"><span class="l-glyph" id="lootGlyph">落</span><span><span class="l-nm" id="lootName">名器</span><span class="l-sub">㩒住領取</span></span></button>
+        <button id="lootCard" type="button"><span class="l-glyph nh-ico" id="lootGlyph" data-icon="loot"></span><span><span class="l-nm" id="lootName">名器</span><span class="l-sub">㩒住領取</span></span></button>
         <div id="gearToast" style="display:none;position:absolute;top:4.8rem;left:50%;transform:translateX(-50%);z-index:24;background:#141b16;border:2px solid var(--gold);padding:.45rem .7rem;font-size:.82rem;font-weight:900;max-width:94%;text-align:center"></div>
         <div class="overlay" id="ceremonyOverlay">
           <div class="plaque" style="text-align:center">
             <div class="px" style="font-size:.55rem;color:var(--bronze-hi)">CHEST 寶箱儀式</div>
-            <div id="ceremonyGlyph" style="font-size:2.6rem;line-height:1.2">箱</div>
+            <div id="ceremonyGlyph" style="font-size:2.6rem;line-height:1.2"><span class="nh-ico" data-icon="chest"></span></div>
             <div id="ceremonyTally" style="font-size:2rem;font-weight:900;color:var(--gold)">玉 +0</div>
             <div id="ceremonyItem" style="min-height:2.4rem;margin-top:.3rem"></div>
             <div style="color:var(--ink-dim);font-size:.78rem">世界凍結中 — 㩒任意處即刻結算（跳過儀式）</div>
@@ -694,21 +716,57 @@
         <div id="consumBar" style="display:none;position:absolute;left:.6rem;right:5.2rem;bottom:.6rem;z-index:6;gap:.4rem"></div>
         <div id="kbBar">WASD 移動 · Space 疾風 · K 玉爆 · 1-3 揀牌 · P 暫停</div>
         <div id="skills">
-          <button class="skill-btn" id="dashBtn" aria-label="疾風衝刺"><span class="sk-glyph" style="color:var(--jade-hi)">風</span><span class="sk-name">疾風 DASH</span><span class="sk-key">SPACE / J</span><div class="sk-cd" id="dashCd"></div></button>
-          <button class="skill-btn" id="burstBtn" aria-label="玉爆"><span class="sk-glyph" style="color:var(--gold)">爆</span><span class="sk-name">玉爆 NOVA</span><span class="sk-key">K / L</span><div class="sk-cd" id="burstCd"></div></button>
-          <button class="skill-btn locked" id="aegisBtn" aria-label="玉盾"><span class="sk-glyph" style="color:#e8b4d8">盾</span><span class="sk-name">玉盾 AEGIS</span><span class="sk-key">U / I</span><div class="sk-cd" id="aegisCd"></div></button>
-          <button class="skill-btn locked" id="healBtn" aria-label="血包"><span class="sk-glyph" style="color:#e0684a">包</span><span class="sk-name">血包 ×<span id="healCount">0</span></span><span class="sk-key">H</span></button>
-          <button class="skill-btn" id="stanceBtn" aria-label="切換架式"><span class="sk-glyph" style="color:#e0b56a">式</span><span class="sk-name" id="stanceName">架式・散</span><span class="sk-key">Q</span></button>
-          <button class="skill-btn" id="tpBtn" aria-label="傳送石"><span class="sk-glyph" style="color:#9adbe8">傳</span><span class="sk-name">傳送石</span><span class="sk-key">T</span></button>
-          <button class="skill-btn" id="fireBtn" aria-label="燃起營火" style="display:none;border-color:var(--gold)"><span class="sk-glyph" style="color:#f2a03c">燃</span><span class="sk-name" id="fireBtnName">燃起營火</span><span class="sk-key">F</span></button>
-          <button class="skill-btn locked" id="zoneBtn" type="button" aria-label="玉降 ZONE"><span class="sk-glyph" style="color:#7df0bb">降</span><span class="sk-name">玉降 ZONE</span><span class="sk-key" id="zonePct">0%</span></button>
-          <button class="skill-btn locked" id="tstopBtn" type="button" aria-label="時停"><span class="sk-glyph" style="color:#9fd8ea">停</span><span class="sk-name">時停 FREEZE</span><span class="sk-key" id="tstopPct">玉降 100</span></button>
-          <button class="skill-btn locked" id="geassBtn" type="button" aria-label="令咒"><span class="sk-glyph" style="color:#e8b4d8">咒</span><span class="sk-name">令咒 GEASS</span><span class="sk-key" id="geassPct">未學</span></button>
-          <button class="skill-btn" id="slowBtn" type="button" aria-label="凝時"><span class="sk-glyph" style="color:#9adbe8">凝</span><span class="sk-name">凝時 SLOW</span><span class="sk-key" id="slowInfo">2玉/秒</span></button>
-          <button class="skill-btn" id="speedBtn" type="button" aria-label="加速"><span class="sk-glyph" style="color:#ffd968">速</span><span class="sk-name" id="speedName">速 ×1</span><span class="sk-key">免費 FREE</span></button>
+          <button class="skill-btn" id="dashBtn" aria-label="疾風衝刺"><span class="sk-glyph nh-ico" data-icon="dash" style="color:var(--jade-hi)"></span><span class="sk-name">疾風 DASH</span><span class="sk-key">SPACE / J</span><div class="sk-cd" id="dashCd"></div></button>
+          <button class="skill-btn" id="burstBtn" aria-label="玉爆"><span class="sk-glyph nh-ico" data-icon="burst" style="color:var(--gold)"></span><span class="sk-name">玉爆 NOVA</span><span class="sk-key">K / L</span><div class="sk-cd" id="burstCd"></div></button>
+          <button class="skill-btn locked" id="aegisBtn" aria-label="玉盾"><span class="sk-glyph nh-ico" data-icon="aegis" style="color:#e8b4d8"></span><span class="sk-name">玉盾 AEGIS</span><span class="sk-key">U / I</span><div class="sk-cd" id="aegisCd"></div></button>
+          <button class="skill-btn locked" id="healBtn" aria-label="血包"><span class="sk-glyph nh-ico" data-icon="pouch" style="color:#e0684a"></span><span class="sk-name">血包 ×<span id="healCount">0</span></span><span class="sk-key">H</span></button>
+          <button class="skill-btn" id="stanceBtn" aria-label="切換架式"><span class="sk-glyph nh-ico" data-icon="stance" style="color:#e0b56a"></span><span class="sk-name" id="stanceName">架式・散</span><span class="sk-key">Q</span></button>
+          <button class="skill-btn" id="tpBtn" aria-label="傳送石"><span class="sk-glyph nh-ico" data-icon="portal" style="color:#9adbe8"></span><span class="sk-name">傳送石</span><span class="sk-key">T</span></button>
+          <button class="skill-btn" id="fireBtn" aria-label="燃起營火" style="display:none;border-color:var(--gold)"><span class="sk-glyph nh-ico" data-icon="campfire" style="color:#f2a03c"></span><span class="sk-name" id="fireBtnName">燃起營火</span><span class="sk-key">F</span></button>
+          <button class="skill-btn locked" id="zoneBtn" type="button" aria-label="玉降 ZONE"><span class="sk-glyph nh-ico" data-icon="zone" style="color:#7df0bb"></span><span class="sk-name">玉降 ZONE</span><span class="sk-key" id="zonePct">0%</span></button>
+          <button class="skill-btn locked" id="tstopBtn" type="button" aria-label="時停"><span class="sk-glyph nh-ico" data-icon="tstop" style="color:#9fd8ea"></span><span class="sk-name">時停 FREEZE</span><span class="sk-key" id="tstopPct">玉降 100</span></button>
+          <button class="skill-btn locked" id="geassBtn" type="button" aria-label="令咒"><span class="sk-glyph nh-ico" data-icon="geass" style="color:#e8b4d8"></span><span class="sk-name">令咒 GEASS</span><span class="sk-key" id="geassPct">未學</span></button>
+          <button class="skill-btn" id="slowBtn" type="button" aria-label="凝時"><span class="sk-glyph nh-ico" data-icon="slow" style="color:#9adbe8"></span><span class="sk-name">凝時 SLOW</span><span class="sk-key" id="slowInfo">2玉/秒</span></button>
+          <button class="skill-btn" id="speedBtn" type="button" aria-label="加速"><span class="sk-glyph nh-ico" data-icon="speed" style="color:#ffd968"></span><span class="sk-name" id="speedName">速 ×1</span><span class="sk-key">免費 FREE</span></button>
         </div>
         <div id="frostVeil" aria-hidden="true"></div>
         <div id="cutinOverlay" aria-hidden="true"><div class="ci-band"></div><div class="ci-in"><div id="cutinGlyph">爆</div><div id="cutinName">玉爆</div><div id="cutinSub">必殺</div></div></div>
+
+        <!-- NH-STARTFLOW TITLE -->
+        <div class="overlay" id="titleOverlay">
+          <div class="jade-rain" id="jadeRain" aria-hidden="true"></div>
+          <div class="plaque">
+            <div class="px" style="font-size:.55rem;color:var(--bronze-hi)">NIGHTHUNT ・ DAWN STUDIO</div>
+            <div class="title-logo">夜獵</div>
+            <div class="camp-glow" aria-hidden="true"></div>
+            <p class="title-pitch">天裂玉落，獸食玉成魔。<br/>你係守營火嘅獵手 — 活到天光。</p>
+            <button class="big-btn" id="titleEnterBtn" type="button">入夜</button>
+            <p class="dim" style="font-size:.76rem">入夜之後：營地整備 → 出獵</p>
+          </div>
+        </div>
+        <!-- NH-STARTFLOW STORY -->
+        <div class="overlay" id="storyOverlay">
+          <div class="plaque">
+            <div class="px" style="font-size:.55rem;color:var(--bronze-hi)">PROLOGUE 序章 <span id="storyIdx">1 / 3</span></div>
+            <div class="story-ico" id="storyIco"></div>
+            <h2 id="storyTitle">天裂</h2>
+            <p class="story-txt" id="storyText"></p>
+            <div class="flow-row">
+              <button class="ghost-btn" id="storySkipBtn" type="button" style="flex:0 0 38%">跳過</button>
+              <button class="big-btn" id="storyNextBtn" type="button" style="flex:1">下一格 →</button>
+            </div>
+          </div>
+        </div>
+        <!-- NH-STARTFLOW PREP -->
+        <div class="overlay" id="prepOverlay">
+          <div class="plaque">
+            <div class="px" style="font-size:.55rem;color:var(--bronze-hi)">TONIGHT 今夜準備</div>
+            <h2>營火邊・出獵前</h2>
+            <p class="story-txt" id="prepText"></p>
+            <div id="prepDraftNote" style="color:var(--gold);font-weight:900;font-size:.9rem;min-height:1.4em"></div>
+            <button class="big-btn" id="prepStartBtn" type="button">開始夜獵</button>
+          </div>
+        </div>
 
         <!-- MENU -->
         <div class="overlay on" id="menuOverlay">
@@ -1224,7 +1282,7 @@
         </div>
       </div>
       <!-- NH-FTUE-FIX：FTUE 教學 pill（#stage 直接子層 — 疊喺所有 overlay 之上、唔同中央公告重疊） -->
-      <div id="tutBar" aria-live="polite"><span id="tutPillText"></span><button type="button" id="tutDetailBtn">詳情</button><button type="button" id="tutSkipBtn">跳過教學</button></div>
+      <div id="tutBar" aria-live="polite"><span id="tutPillText"></span><button type="button" id="tutGoBtn">繼續</button><button type="button" id="tutDetailBtn">詳情</button><button type="button" id="tutSkipBtn">跳過教學</button></div>
       <div id="tutDetail" aria-hidden="true"></div>
     </div>
 <script async src="https://cdn.jsdelivr.net/npm/pixi.js@7.4.2/dist/pixi.min.js"></script>
@@ -1707,6 +1765,14 @@ const SHOP_RULES = { slots:4, weaponChance:0.35, priceInflation:0.10, rerollBase
 const ECONOMY_RULES = { harvestBase:6, harvestCompound:0.05 };
 /* 首領巢穴表 — 一行一巢（x/y = 世界座標，boss = 獸 key，loot = 名器表，respawn = 秒） */
 const LAIR_WAKE_R = 120; /* 巢穴警戒圈半徑（印＝計）：玩家企入呢個圈，守巢者即出擊 — 名牌／地圖／教學全部印呢個數 */
+const LAIR_WAVE = { kunlun:1, qionglin:1, duanshou:1, hunmirror:1, tianmen:3, diaoya:3, liubo:3, chiyuan:3, leize:5, jiushou:5, fajiao:5, hundunyuan:5, izumo:5 }; /* 巢穴蘇醒波數（分級開放・印＝計）：未到波數 = 波次封印，打唔入亦打唔醒 */
+const LAIR_WARN_S = 3; /* 入圈／驚動預警秒數（印＝計）：預警期內打唔入，離圈即取消返瞓 */
+const LAIR_LEASH_R = LAIR_WAKE_R*1.6; /* 戰鬥半徑／leash（印＝計）= 192：以巢心計，玩家本人企喺呢個半徑外，boss 唔受任何傷害；boss 追出呢個半徑即返巢 reset */
+const CAMP_SAFE_R = 140; /* 營火安全半徑（印＝計）：世界中心營火呢個範圍內永不觸發 wake */
+const BOSS_STUCK_S = 8; /* 無敵位偵測（印＝計）：engaged boss 連續 8 秒冇攻擊動作落喺玩家附近、但期間有受傷 → 判定地形異常，teleport 返巢 reset */
+let lastBossBlock = null; /* 傷害總閘最近一次攔截 {reason:"sealed"|"dormant"|"warning"|"outofarena"|"resetting"|"spawning", t} — harness／真 loop 讀呢度斷言 */
+function lairUnlocked(lair){ return !!lair && ((typeof G!=="undefined" && G && G.wave)||1) >= (LAIR_WAVE[lair.id]||1); }
+function lairById(id){ return (typeof G!=="undefined" && G && G.lairs) ? (G.lairs.find(l=>l.id===id)||null) : null; }
 const LAIRS = [
   { id:"kunlun", name:"崑崙墟", boss:"luwu", x:815, y:205, respawn:240, loot:["uniq_jian"] },
   { id:"tianmen", name:"天門台", boss:"kaiming", x:540, y:85, respawn:300, loot:["uniq_gong"] },
@@ -1885,6 +1951,40 @@ function specId(){ return (SAVE.specMark)||""; }
 function isPhysicalRun(){ return specId()==="phys"; }
 function specMulFor(elem){ const s=specId(); if(!s||s==="phys"||!elem) return 1; let m = (s===elem)? 1.35 : 0.88; if(G&&G.specRun&&G.specRun[elem]) m *= 1+0.12*G.specRun[elem]; return m; }
 /* ---------- RUN CONSUMABLES 本局道具 — 只活今局，用咗先有價值 ---------- */
+/* NH-ICONS：universal SVG pictogram 系統（24 viewBox・stroke=currentColor・線寬一致）— 取代所有單字 glyph 掣面（Hector 裁決：單字冇圖像、唔跨語言、冇味道）。icon 自己講到係乜，唔靠文字補鑊。 */
+const ICON_PATHS = {
+  dash:'<path d="M3 8h9.5a2.8 2.8 0 1 0-2.8-2.8"/><path d="M2 12.5h14.5a2.8 2.8 0 1 1-2.8 2.8"/><path d="M3 17h6"/>',
+  burst:'<circle cx="12" cy="12" r="2.2"/><path d="M12 3v3.5M12 17.5V21M3 12h3.5M17.5 12H21M5.6 5.6l2.5 2.5M15.9 15.9l2.5 2.5M18.4 5.6l-2.5 2.5M8.1 15.9l-2.5 2.5"/>',
+  aegis:'<path d="M12 3l7 2.8v5.4c0 4.8-3 7.9-7 9.8-4-1.9-7-5-7-9.8V5.8z"/><path d="M9 11.5l2.2 2.2 4.3-4.2"/>',
+  pouch:'<rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/><path d="M12 10.5v6M9 13.5h6"/>',
+  pouchbig:'<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M9 6V5a3 3 0 0 1 6 0v1"/><path d="M12 10v7M8.5 13.5h7"/>',
+  stance:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17 4.25 4.25 0 0 1 0-8.5 4.25 4.25 0 0 0 0-8.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="16.2" r="1.1"/>',
+  portal:'<ellipse cx="12" cy="12" rx="8" ry="10"/><ellipse cx="12" cy="12" rx="3.2" ry="5.5"/>',
+  campfire:'<path d="M12 2.5c.8 3.4-3.6 5.3-3.6 8.8a3.6 3.6 0 0 0 7.2 0c0-3.5-2.8-5.4-3.6-8.8z"/><path d="M4.5 20.2l15-2.4M19.5 20.2l-15-2.4"/>',
+  zone:'<path d="M12 2.5l4.2 5.8L12 14 7.8 8.3z"/><path d="M5 17.5l-1.2 2.5M19 17.5l1.2 2.5M12 17.5V21"/>',
+  tstop:'<path d="M6 3h12M6 21h12"/><path d="M7 3v2.5L12 11l5-5.5V3M7 21v-2.5L12 13l5 5.5V21"/>',
+  geass:'<path d="M8 3h8a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H8"/><path d="M8 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3"/><circle cx="12" cy="12" r="2.6"/>',
+  slow:'<path d="M12 2.5v19M4 7l16 10M20 7L4 17"/><path d="M9.8 4.6L12 2.5l2.2 2.1M9.8 19.4L12 21.5l2.2-2.1"/>',
+  speed:'<path d="M3.5 5.5L11 12l-7.5 6.5M11.5 5.5L19 12l-7.5 6.5"/>',
+  herb:'<path d="M5.5 19.5C5.5 11 11.5 4.8 20 4.3c-.4 8.4-6.3 14.7-14.5 15.2z"/><path d="M5.5 19.5c2.8-5.8 6.8-9.7 11-11.8"/>',
+  bomb:'<circle cx="11" cy="14.5" r="6.5"/><path d="M14.5 9L17 5.5"/><path d="M19.5 2.8l-.8 2M21 5.6l-2.2.7M20.6 9.4l-2.4-.6"/>',
+  flaskfire:'<path d="M10 3h4M10.5 3v4.8L5.8 17a2.4 2.4 0 0 0 2.1 3.5h8.2a2.4 2.4 0 0 0 2.1-3.5L13.5 7.8V3"/><path d="M12 11.5c.9 1.6-1.3 2.2-1.3 3.7a1.9 1.9 0 0 0 3.8 0c0-1.5-1.9-2.1-2.5-3.7z"/>',
+  flaskwater:'<path d="M10 3h4M10.5 3v4.8L5.8 17a2.4 2.4 0 0 0 2.1 3.5h8.2a2.4 2.4 0 0 0 2.1-3.5L13.5 7.8V3"/><path d="M12 11c1.1 1.5 1.9 2.5 1.9 3.6a1.9 1.9 0 1 1-3.8 0c0-1.1.8-2.1 1.9-3.6z"/>',
+  flaskmetal:'<path d="M10 3h4M10.5 3v4.8L5.8 17a2.4 2.4 0 0 0 2.1 3.5h8.2a2.4 2.4 0 0 0 2.1-3.5L13.5 7.8V3"/><path d="M9.5 11l2.8 2.8-2 2.4 2.8 2.3"/>',
+  frostbomb:'<circle cx="12" cy="12" r="7.5"/><path d="M12 7v10M7.7 9.5l8.6 5M15.3 9.5l-8.6 5"/>',
+  tonic:'<path d="M10 2.8h4M10 2.8v4L7.8 10v9.2A1.8 1.8 0 0 0 9.6 21h4.8a1.8 1.8 0 0 0 1.8-1.8V10L14 6.8v-4"/><path d="M2.5 9.5H6M2 13.5h3.8"/>',
+  talisman:'<rect x="7" y="3" width="10" height="18" rx="1"/><path d="M12 7.5v7M9.2 11h5.6M10 8.6l4 4.6M14 8.6l-4 4.6"/>',
+  sword:'<path d="M10 6l2-3.5L14 6v7.5h-4z"/><path d="M6.5 15.5h11M12 15.5V19"/><circle cx="12" cy="20.6" r="1.1"/>',
+  mist:'<path d="M7 15a4.2 4.2 0 1 1 .6-8.35A5.4 5.4 0 0 1 18 8.6 3.6 3.6 0 0 1 17.4 15z"/><circle cx="8" cy="19.5" r=".6" fill="currentColor" stroke="none"/><circle cx="12" cy="20.6" r=".6" fill="currentColor" stroke="none"/><circle cx="16" cy="19.5" r=".6" fill="currentColor" stroke="none"/>',
+  drop:'<path d="M12 3c2.8 4.3 5.8 7.9 5.8 11a5.8 5.8 0 1 1-11.6 0c0-3.1 3-6.7 5.8-11z"/><path d="M9.3 14.5a2.8 2.8 0 0 0 2 3.2"/>',
+  pill:'<circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r="8" stroke-dasharray="3.5 3.2"/>',
+  flame:'<path d="M12 2.8c.9 3.9-4.2 6-4.2 10.2a4.2 4.2 0 0 0 8.4 0C16.2 8.8 12.9 6.7 12 2.8z"/><path d="M12 21.2a2.4 2.4 0 0 1-2.4-2.4c0-1.8 1.6-2.6 2.4-4.2.8 1.6 2.4 2.4 2.4 4.2a2.4 2.4 0 0 1-2.4 2.4z"/>',
+  gem:'<path d="M7 4h10l3.2 5L12 20 3.8 9z"/><path d="M3.8 9h16.4M12 20L8.6 9 12 4l3.4 5L12 20"/>',
+  chest:'<path d="M3.5 20.5v-9a8.5 6.5 0 0 1 17 0v9z"/><path d="M3.5 12.5h17M12 6v14.5"/><rect x="10.2" y="11" width="3.6" height="4.6" rx="1"/>',
+  loot:'<path d="M10 6l2-3.5L14 6v7.5h-4z"/><path d="M6.5 15.5h11M12 15.5V19"/><circle cx="12" cy="20.6" r="1.1"/>'
+};
+function iconSvg(n, sz){ const p=ICON_PATHS[n]||ICON_PATHS.gem; const s=sz||22; return '<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'; }
+const CONSUM_ICON = { heal:"herb", bomb:"bomb", flask_fire:"flaskfire", flask_water:"flaskwater", flask_metal:"flaskmetal", frostbomb:"frostbomb", tonic:"tonic", bursttal:"talisman", flyorder:"sword", poisondart:"mist", bloodbead:"drop", bloodsmall:"pouch", bloodbig:"pouchbig", revivepill:"pill" };
 const CONSUMABLES = [
   { id:"heal", name:"回春散", glyph:"散", col:"#7df0bb", ds:"即回 30% 生命", use:"heal" },
   { id:"bomb", name:"震天雷", glyph:"雷", col:"#f2c94c", ds:"全場爆擊 60 傷＋擊退", use:"bomb" },
@@ -2172,7 +2272,7 @@ function gainConsumable(id){ if(!G) return; if(!G.consumables) G.consumables={};
 function renderConsumables(){ const el=$("consumBar"); if(!el||!G) return; ensureLoadout();
 const ids=(G.loadout||[]).filter(id=>(G.consumables[id]||0)>0);
 el.innerHTML=ids.map(id=>{ const d=consumableDef(id); const off=(d.use==="tonic"&&(G.tonicT||0)>0);
-return '<button type="button" class="consum-btn" data-consum="'+id+'" aria-label="'+d.name+'" '+(off?"disabled":"")+' style="position:relative;width:54px;height:54px;flex:0 0 54px;padding:0;background:#0d0a08;color:'+d.col+';border:2px solid '+d.col+';font-weight:900;'+(off?"filter:grayscale(1);opacity:.45;":"")+'"><span style="font-size:1.3rem;line-height:1">'+d.glyph+'</span><span style="position:absolute;top:1px;right:3px;font-size:.66rem;color:#fff">×'+G.consumables[id]+'</span></button>';}).join("");
+return '<button type="button" class="consum-btn" data-consum="'+id+'" aria-label="'+d.name+'" '+(off?"disabled":"")+' style="position:relative;width:54px;height:54px;flex:0 0 54px;padding:0;background:#0d0a08;color:'+d.col+';border:2px solid '+d.col+';font-weight:900;'+(off?"filter:grayscale(1);opacity:.45;":"")+'"><span class="nh-ico" style="line-height:1">'+iconSvg(CONSUM_ICON[id]||"gem",26)+'</span><span style="position:absolute;top:1px;right:3px;font-size:.66rem;color:#fff">×'+G.consumables[id]+'</span></button>';}).join("");
 el.style.display=ids.length?"flex":"none";
 el.querySelectorAll("[data-consum]").forEach(b=>{ const id=b.getAttribute("data-consum"); let lpT=null, lpFired=false;
 b.addEventListener("pointerdown", ()=>{ lpFired=false; if(lpT) clearTimeout(lpT); lpT=setTimeout(()=>{ lpFired=true; b.dataset.lpFired="1"; openConsumDetail(id); if(navigator.vibrate){ try{ navigator.vibrate(12);}catch(_){}} setTimeout(()=>{ delete b.dataset.lpFired;}, 900);}, 400);});
@@ -2189,7 +2289,7 @@ function craftConsumable(kind){ if(!G) return;
   persistSave(); sfx.level(); renderConsumables(); }
 function consumDetailHtml(id){ const d=consumableDef(id); if(!d) return "";
 let h='<div class="find-attrs">';
-h+='<div class="find-glyph" style="color:'+d.col+'">'+escHtml(d.glyph)+'</div>';
+h+='<div class="find-glyph" style="color:'+d.col+'">'+iconSvg(CONSUM_ICON[id]||"gem",34)+'</div>';
 h+='<div class="find-ds">'+escHtml(d.ds)+'</div>';
 h+=findAttrRow("持有", '<span class="pill sm">×'+((G&&G.consumables&&G.consumables[id])||0)+'</span>'+((G&&G.loadout&&G.loadout.includes(id))?' <span class="pill sm">已上欄</span>':' <span class="pill sm red">喺袋（營地／波次之間換入場）</span>'));
 if(d.use==="heal") h+=findAttrRow("回復", '<span class="pill sm">最大生命 30%</span>');
@@ -2210,7 +2310,7 @@ const held=CONSUMABLES.filter(c=>(G.consumables[c.id]||0)>0);
 let h='<div class="px" style="font-size:.52rem;color:var(--bronze-hi)">BAG 行囊 — 主動欄 '+(G.loadout||[]).length+'/'+ACTIVE_BAR_MAX+'（戰鬥欄只出上欄嗰啲・長按欄掣睇詳情）</div>';
 if(G.bagMsg==="full") h+='<div style="color:#ff9a5c;font-size:.78rem;margin-top:.25rem">主動欄已滿 '+ACTIVE_BAR_MAX+' 格 — 先移出一種，先換到入場。</div>';
 if(!held.length) h+='<div style="font-size:.82rem;color:var(--ink-dim);margin-top:.3rem">行囊係空嘅 — 戰鬥中拾到嘅本局道具會入嚟。</div>';
-h+=held.map(c=>{ const inBar=(G.loadout||[]).includes(c.id); return '<div class="meta-row" style="align-items:center"><span style="flex:1 1 auto;min-width:0"><b style="color:'+c.col+'">'+c.glyph+' '+escHtml(c.name)+'</b> <span class="pill sm">×'+(G.consumables[c.id]||0)+'</span> '+(inBar?'<span class="pill sm">已上欄</span>':'<span class="pill sm red">喺袋</span>')+'<br/><span style="color:var(--ink-dim);font-size:.74rem">'+escHtml(c.ds)+'</span></span>'+(inBar?('<button type="button" data-bag-out="'+c.id+'" style="flex-shrink:0">移出</button>'):('<button type="button" data-bag-in="'+c.id+'" style="flex-shrink:0">帶入場</button>'))+'</div>';}).join("");
+h+=held.map(c=>{ const inBar=(G.loadout||[]).includes(c.id); return '<div class="meta-row" style="align-items:center"><span style="flex:1 1 auto;min-width:0"><b style="color:'+c.col+'"><span class="nh-ico">'+iconSvg(CONSUM_ICON[c.id]||"gem",18)+'</span> '+escHtml(c.name)+'</b> <span class="pill sm">×'+(G.consumables[c.id]||0)+'</span> '+(inBar?'<span class="pill sm">已上欄</span>':'<span class="pill sm red">喺袋</span>')+'<br/><span style="color:var(--ink-dim);font-size:.74rem">'+escHtml(c.ds)+'</span></span>'+(inBar?('<button type="button" data-bag-out="'+c.id+'" style="flex-shrink:0">移出</button>'):('<button type="button" data-bag-in="'+c.id+'" style="flex-shrink:0">帶入場</button>'))+'</div>';}).join("");
 let craft="";
 if((G.consumables.bloodsmall||0)>=3 && ((SAVE.materials||{})["髓"]||0)>=1) craft+='<button type="button" data-craft="big" style="padding:.45rem .5rem;background:#2a1408;color:#ff7a4c;border:2px solid #ff7a4c;font-weight:900;font-size:.78rem;min-height:2.6rem">合成 大血包<br/><span style="font-size:.62rem;color:var(--ink-dim)">小血包×3＋血髓×1</span></button>';
 if((G.consumables.bloodbig||0)>=2 && (SAVE.fusionCores||0)>=1) craft+='<button type="button" data-craft="revive" style="padding:.45rem .5rem;background:#2a2110;color:#f2c94c;border:2px solid #f2c94c;font-weight:900;font-size:.78rem;min-height:2.6rem">合成 續命丹<br/><span style="font-size:.62rem;color:var(--ink-dim)">大血包×2＋融合核×1</span></button>';
@@ -4650,7 +4750,7 @@ const STRINGS = {
   tut_skip:{zht:"跳過教學",en:"Skip tutorial",ja:"チュートリアルをスキップ",ko:"튜토리얼 건너뛰기"},
   tut_waiting:{zht:"教學進行中 — 第 {s} 步會喺相關事件發生嗰陣出現。",en:"Tutorial in progress — step {s} appears when its moment comes.",ja:"チュートリアル進行中 — ステップ{s}は場面が来たら表示されます。",ko:"튜토리얼 진행 중 — {s}단계는 해당 상황이 오면 나타납니다."},
   tut_detail:{zht:"詳情",en:"Details",ja:"詳細",ko:"상세"},
-  tut_wait_s:{zht:"教學進行中 — 第 {s} 步稍後出現",en:"Tutorial — step {s} appears soon",ja:"チュートリアル中 — ステップ{s}はまもなく表示",ko:"튜토리얼 중 — {s}단계가 곧 나타납니다"},
+  tut_go:{zht:"繼續",en:"Continue",ja:"つづける",ko:"계속"},tut_wait_s:{zht:"教學進行中 — 第 {s} 步稍後出現",en:"Tutorial — step {s} appears soon",ja:"チュートリアル中 — ステップ{s}はまもなく表示",ko:"튜토리얼 중 — {s}단계가 곧 나타납니다"},
   tut_freeze:{zht:"教學中：世界凍結 — 唔出怪・唔扣血・波次鐘暫停",en:"Tutorial: the world is frozen — no spawns, no damage, wave clock paused",ja:"チュートリアル中：世界は凍結 — 出現なし・ダメージなし・ウェーブ時計停止",ko:"튜토리얼 중: 세계 동결 — 출현 없음·피해 없음·웨이브 시계 정지"},
   tut_s1s:{zht:"拖動／WASD 移動 — 行一段就完成",en:"Drag / WASD to move — a short walk finishes it",ja:"ドラッグ／WASDで移動 — 少し歩けば完了",ko:"드래그/WASD로 이동 — 조금 걸으면 완료"},
   tut_s2s:{zht:"武器自動打最近嘅怪 — 保持距離",en:"Your weapon auto-fires at the nearest foe — keep distance",ja:"武器は最寄りの敵を自動攻撃 — 距離を保とう",ko:"무기가 가장 가까운 적을 자동 공격 — 거리 유지"},
@@ -4820,10 +4920,10 @@ function newGame(){
     terrainId:"wild", patches:[], walls:[], cracks:[], aiTier:0, sk:{}, thornTick:0, decoys:[], frostStepT:0, dashStyle:(SAVE.dashStyle||"base"),
     player:{ x:0, y:0, hp:maxHp0, maxHp:maxHp0, spd:heroDef.spd*(1+(meta.spd||0)*0.03)* (1+((SAVE.alloc&&SAVE.alloc.spd)||0)*0.02), level:1, xp:0, xpNext:xpNeedFor(1),
       dmgMul:1+(meta.dmg||0)*0.04+((SAVE.alloc&&SAVE.alloc.dmg)||0)*0.03, atkMul:1+(meta.atk||0)*0.04, crit:heroDef.crit+(meta.crit||0)*0.02+((SAVE.alloc&&SAVE.alloc.crit)||0)*0.02, magnet:heroDef.magnet+(meta.magnet||0)*12+((SAVE.alloc&&SAVE.alloc.magnet)||0)*10, armor:heroDef.armor+(meta.armor||0), hurtCd:0, face:1, walk:0, thorns:heroDef.thorns||0, dodge:(selHero==="hunter"?0.10:(selHero==="yexunren"?0.06:0.03)), block:(selHero==="guardian"?0.20:0.05), shieldMax:0, shieldHp:0, ivx:0, ivy:0, pvx:0, pvy:0, harvest:0 },
-    weapons:[{ key:((SAVE.unlocks&&SAVE.unlocks.startWeapon&&WEAPONS[SAVE.unlocks.startWeaponKey])?SAVE.unlocks.startWeaponKey:((heroDef.startWeapon&&weaponUnlocked(heroDef.startWeapon))?heroDef.startWeapon:"jadeshot")), lv:1, tier:1, cd:0 }], healPacks:(SAVE.unlocks?(SAVE.unlocks.healPack||0):0), shieldT:0, zone:0, zoneT:0, graft:{}, scars:[], rift:null, forkMod:null, capSpent:0, novaChain:null, ops:[], shotN:0, grounds:[], ghostT:0, reflectMult:1, haunt:((SAVE.nightsCleared||0)>=1 && Math.random()<0.35), heroDef:heroDef, novaMul:(1+((SAVE.alloc&&SAVE.alloc.nova)||0)*0.10)*(heroDef.novaMul||1), weaponMul:heroDef.weaponDmgMul||1, pet:heroDef.pet?{spr:heroDef.pet,x:0,y:0,atkT:0}:null, runesActive:(SAVE.runes?(SAVE.runes.socketed||[]).slice():[]), runeKills:0, duel:null, duelRef:null, nearPit:null, rivalWarned:false, pits:FIRE_PITS.map(fp=>({id:fp.id,name:fp.name,x:fp.x,y:fp.y,cost:fp.cost,lit:(SAVE.fires||[]).includes(fp.id)||heroDef.bonusFire===fp.id,charged:false,discovered:(SAVE.firesDiscovered||[]).includes(fp.id)})), lairs:LAIRS.map(l=>({id:l.id,name:l.name,boss:l.boss,x:l.x,y:l.y,respawn:l.respawn,loot:l.loot,alive:(l.id!=="izumo"||keeperGateOpen()),respawnT:0,discovered:false})),
+    weapons:[{ key:((SAVE.unlocks&&SAVE.unlocks.startWeapon&&WEAPONS[SAVE.unlocks.startWeaponKey])?SAVE.unlocks.startWeaponKey:((heroDef.startWeapon&&weaponUnlocked(heroDef.startWeapon))?heroDef.startWeapon:"jadeshot")), lv:1, tier:1, cd:0 }], healPacks:(SAVE.unlocks?(SAVE.unlocks.healPack||0):0), shieldT:0, zone:0, zoneT:0, graft:{}, scars:[], rift:null, forkMod:null, capSpent:0, novaChain:null, ops:[], shotN:0, grounds:[], ghostT:0, reflectMult:1, haunt:((SAVE.nightsCleared||0)>=1 && Math.random()<0.35), heroDef:heroDef, novaMul:(1+((SAVE.alloc&&SAVE.alloc.nova)||0)*0.10)*(heroDef.novaMul||1), weaponMul:heroDef.weaponDmgMul||1, pet:heroDef.pet?{spr:heroDef.pet,x:0,y:0,atkT:0}:null, runesActive:(SAVE.runes?(SAVE.runes.socketed||[]).slice():[]), runeKills:0, duel:null, duelRef:null, nearPit:null, rivalWarned:false, pits:FIRE_PITS.map(fp=>({id:fp.id,name:fp.name,x:fp.x,y:fp.y,cost:fp.cost,lit:(SAVE.fires||[]).includes(fp.id)||heroDef.bonusFire===fp.id,charged:false,discovered:(SAVE.firesDiscovered||[]).includes(fp.id)})), lairs:LAIRS.map(l=>({id:l.id,name:l.name,boss:l.boss,x:l.x,y:l.y,respawn:l.respawn,loot:l.loot,alive:(l.id!=="izumo"||keeperGateOpen()),respawnT:0,discovered:false,wakeWave:(LAIR_WAVE[l.id]||1),inside:false,warnAt:0})),
     jade:0, totalJade:0, kills:0, combo:0, comboT:0, bestCombo:0,
     focus:null, enemies:[], projs:[], eprojs:[], pickups:[], parts:[], nums:[], rings:[], bolts:[], swings:[], rangePulse:0, hurtFlash:0, grazeT:0,
-    trauma:0, hitStop:0, gearRecycled:0, tut:{activeStep:0,stepT:0,moveDist:0,moveT:0,lastX:null,lastY:null,_teleCount:0,step4Shown:false,base:null,gapT:0}, pendingLevels:(SAVE.unlocks?(SAVE.unlocks.startPick||0):0), rerollCost:5, upgrades:[], lockedItem:null, crateDrafts:0,
+    trauma:0, hitStop:0, gearRecycled:0, lootQueue:[], pendingLoot:null, tut:{activeStep:0,beat:"",stepT:0,moveDist:0,moveT:0,lastX:null,lastY:null,_teleCount:0,step4Shown:false,base:null,gapT:0}, pendingLevels:(SAVE.unlocks?(SAVE.unlocks.startPick||0):0), rerollCost:5, upgrades:[], lockedItem:null, crateDrafts:0,
     shakeX:0, shakeY:0, endTimer:-1, bossRef:null, bossKind:null, started:false,
     time:0, bossDown:false, bossWave:false, afterWave:null, decor:[],
     dashT:0, dashDir:{x:1,y:0}, skills:{ dash:{cd:0,max:2.5*heroDef.dashCdMul*(1-((SAVE.alloc&&SAVE.alloc.dash)||0)*0.08)*(1-0.08*((SAVE.skillLv&&SAVE.skillLv.dash||1)-1))}, burst:{cd:0,max:8*(heroDef.burstCdMul||1)}, aegis:{cd:0,max:14} }, cam:{x:0,y:0}, weather:{type:"clear",t:20,next:26}, night:0, rivalT:8, packT:6,
@@ -4843,6 +4943,7 @@ function newGame(){
     firstKillDone:false, firstTarget:null, eventFogT:0, deathBoss:null, deathCause:"swarm", deathPrepared:false, aimDir:{x:1,y:0}, booksThisRun:0,
     noted1000:false, noted10000:false, crescendoDone:false, lastHurtType:null,
   };
+  try{ gearUndoState=null; if(gearToastTimer){ clearTimeout(gearToastTimer); gearToastTimer=null; } const _gt0=$("gearToast"); if(_gt0){ _gt0.style.display="none"; _gt0.style.pointerEvents="none"; } }catch(e){} /* NH-STARTFLOW 開局淨化：跨局殘留決定面／復原狀態喺 newGame 一律清走 */
   refreshSkillFlags();
   refreshSets();
   if(SAVE.unlocks && SAVE.unlocks.deepNight) G.jade=25; /* 深夜印記（25:00 永解首領）：每局開局 +25 玉 — 印喺準備面時鐘 */
@@ -5201,7 +5302,13 @@ function tutText(n, part){ let s=t("tut_s"+n+part); if(n===4) s=s.replace("{c}",
 function tutGuidedPhase(){ const st=tutState(); return st.state==="active" && st.step>=1 && st.step<=4; }
 /* 凍結條件（單一出處）：引導階段在場（含有步在場＋步間等待）＋身處 play＋真 FTUE session（TUT_LIVE）→ 世界全凍。
    唔再逐 step 各自判、唔再淨睇 activeStep — 步間等待（bar 在場）同樣凍，教學在場期間零傷害零死亡。 */
-function tutFrozenNow(){ return TUT_LIVE && tutGuidedPhase() && typeof G!=="undefined" && !!G && !!G.tut && G.mode==="play"; }
+function tutBarVisible(){ const b=(typeof document!=="undefined" && document.getElementById)?document.getElementById("tutBar"):null; return !!(b && b.classList.contains("on") && !b.classList.contains("face-hide")); }
+/* NH-STARTFLOW 凍結可見法＋步間唔凍：凍結只准喺「步在場（activeStep>0）＋tutBar 真可見（.on 且冇 .face-hide）」嗰陣成立。
+   bar 俾決定面／modal 壓住（.face-hide）→ 凍結即時解除，世界照行，教學等面散先續 — 唔准再有隱形凍結。
+   步間等待期唔再凍結（19:5x 過度修正今波撤）：步完成條件已改步內基線增量，等待期世界 live 唔會預先滿足下一步。 */
+function tutFrozenNow(){ return TUT_LIVE && tutGuidedPhase() && typeof G!=="undefined" && !!G && !!G.tut && G.mode==="play" && tutBarVisible(); }
+/* 兩拍制單一出處（法源：Hector 2026-11-30 21:00 裁決 — 教學讀字拍／等待期角色本身都要凍結，注意力只喺閱讀文字或跳過教學；實做拍先郁得。build marker: FTUE-BEATS） */
+function tutPlayerFrozenNow(){ return tutFrozenNow() && !(typeof G!=="undefined" && G && G.tut && G.tut.beat==="do"); }
 function mikiriTotal(){ if(typeof G==="undefined" || !G || !G.mikiriN) return 0; let s=0; for(const k in G.mikiriN) s+=(G.mikiriN[k]||0); return s; }
 /* 步3 凍結觀察對象：喺最近敵身上起一個 telegraph（用佢自己行為嗰套狀態 — dasher 蓄衝／slam 蓄砸；其他行為
    借 slamTele 危險圈顯示，記 _tutForcedTele 旗，步3 完／跳過嗰刻清走，唔留永久危險圈）。凍結期間狀態唔推進，
@@ -5235,8 +5342,11 @@ function tutRefreshBar(){
   if(show){
     const skip=$("tutSkipBtn"); if(skip) skip.textContent=t("tut_skip");
     const db=$("tutDetailBtn"); if(db) db.textContent=t("tut_detail");
+    /* 繼續 chip：只喺 READ 拍顯示（兩拍制）— DO／WAIT／步5/6 一律隱藏 */
+    const go=$("tutGoBtn"); if(go){ go.textContent=t("tut_go"); go.style.display = (G.tut.beat==="read") ? "" : "none"; }
     const tx=$("tutPillText"); const n=G.tut.activeStep||0;
-    if(tx) tx.innerHTML = n>0 ? ("<b>"+tutText(n,"t")+"</b> "+t("tut_s"+n+"s")) : ("<b>"+t("tut_wait_s").replace("{s}", st.step)+"</b>");
+    const pr=tutDoProgress(); G.tut._progCache=pr;
+    if(tx) tx.innerHTML = n>0 ? ("<b>"+tutText(n,"t")+"</b> "+t("tut_s"+n+"s")+(pr?(" · "+pr):"")) : ("<b>"+t("tut_wait_s").replace("{s}", st.step)+"</b>");
     if(tutDetailStep && tutDetailStep!==n) hideTutDetail(); /* 步變 → 詳情卡收 */
   } else hideTutDetail();
 }
@@ -5246,6 +5356,8 @@ function tutStart(n){
   const st=tutState(); if(st.state!=="active" || st.step!==n) return false;
   if(G.tut.activeStep===n) return false;
   G.tut.activeStep=n; G.tut.stepT=0; G.tut.gapT=0;
+  G.tut.beat = (n>=1 && n<=4) ? "read" : ""; /* 兩拍制：引導步 1–4 開步入 READ 拍（世界＋玩家全凍讀字）；步5/6 唔加兩拍，beat 保持 "" */
+  G.tut._progCache="";
   /* 步內基線（修2・單一快照位）：相關計數器喺開步嗰刻入 G.tut.base — 之後所有完成判定用現值−基線，
      開步之前／環境造成嘅累計永唔計入今步（步2 全域 kills 預先滿足就係咁嚟）。 */
   G.tut.base={ kills:(G.kills||0), moveDist:(G.tut.moveDist||0), moveT:(G.tut.moveT||0), x:(G.player?G.player.x:0), y:(G.player?G.player.y:0), mikiri:mikiriTotal(), tele:(G.tut._teleCount||0), tcPress:(G.tcPress||0), picks:(G.tutPicks||0), campActs:(G.campActs||0) };
@@ -5260,6 +5372,7 @@ function tutComplete(n){
   if(typeof G==="undefined" || !G || !G.tut) return false;
   if(G.tut.activeStep!==n) return false;
   G.tut.activeStep=0; G.tut.gapT=0;
+  G.tut.beat = (n>=1 && n<=3) ? "wait" : ""; /* 兩拍制：步1–3 完成入 WAIT 拍（等下一步觸發・全凍）；步4 完成 beat 清空＝引導結束解凍；步5/6 沿用 "" */
   if(n===3) tutClearForcedTele(); /* 借嚟做觀察對象嘅 telegraph（非 slam 行為嗰種）步完即清，唔留低俾實戰 */
   const st=tutState(); if(st.state!=="active"){ tutRefreshBar(); return false; }
   st.step=n+1; if(n>=6) st.state="done";
@@ -5271,10 +5384,27 @@ function tutComplete(n){
 }
 function tutSkip(){
   const st=tutState(); st.state="skipped"; if(typeof SAVE!=="undefined" && SAVE) SAVE.tut=st; persistSave();
-  if(typeof G!=="undefined" && G && G.tut) G.tut.activeStep=0;
+  if(typeof G!=="undefined" && G && G.tut){ G.tut.activeStep=0; G.tut.beat=""; } /* 兩拍制：跳過後 beat 清空 */
   tutClearForcedTele(); /* 跳過都清觀察用 telegraph — 解凍後唔留假危險圈 */
   daTutStep("ftue_skip", 0);
   tutRefreshBar();
+}
+function tutGo(){
+  if(typeof G==="undefined" || !G || !G.tut) return false;
+  const T=G.tut;
+  if(T.beat!=="read" || !(T.activeStep>=1 && T.activeStep<=4)) return false;
+  T.beat="do"; T.stepT=0; T._progCache="";
+  tutRefreshBar();
+  return true;
+}
+function tutDoProgress(){
+  if(typeof G==="undefined" || !G || !G.tut) return "";
+  const T=G.tut, B=T.base||{}, n=T.activeStep||0;
+  if(T.beat!=="do" || n<1 || n>4) return "";
+  if(n===1){ const d=Math.max(0, Math.min(TUT.moveDist, Math.floor((T.moveDist||0)-(B.moveDist||0)))); return d+"/"+TUT.moveDist+"px"; }
+  if(n===2){ const k=Math.max(0, Math.min(1, (G.kills||0)-(B.kills||0))); return k+"/1 · "+Math.min(TUT.step2Secs, T.stepT||0).toFixed(1)+"/"+TUT.step2Secs+"s"; }
+  if(n===3){ const m=Math.max(0, Math.min(1, mikiriTotal()-(B.mikiri||0))); return m+"/1 · "+Math.min(TUT.step3Secs, T.stepT||0).toFixed(1)+"/"+TUT.step3Secs+"s"; }
+  const c=Math.max(0, Math.min(1, (G.tcPress||0)-(B.tcPress||0))); return c+"/1";
 }
 function tutTelegraphLive(countIt){
   if(typeof G==="undefined" || !G || !G.enemies) return false;
@@ -5303,29 +5433,33 @@ function tutTick(dt){
     if(!T.activeStep) return;
     B=T.base||{}; /* 啱啱 tutStart 快照咗新基線 — 完成判定要用返今步嗰份 */
   }
-  T.stepT+=dt;
-  if(T.activeStep===1){
+  /* 兩拍制：stepT 只計 DO 拍時間（步5/6 沿用現行累加）— READ／WAIT 期間 stepT 保持 0；完成判定各步分支只喺 DO 拍評估（步5/6 沿用現行事件路徑） */
+  if(T.activeStep>=5 || T.beat==="do") T.stepT+=dt;
+  if(T.beat==="do" && T.activeStep===1){
     if(T.lastX==null){ T.lastX=p.x; T.lastY=p.y; }
     const d=Math.hypot(p.x-T.lastX, p.y-T.lastY); T.lastX=p.x; T.lastY=p.y;
     T.moveDist=(T.moveDist||0)+d; if(d>0.5) T.moveT=(T.moveT||0)+dt;
     if((T.moveDist||0)-(B.moveDist||0)>=TUT.moveDist || (T.moveT||0)-(B.moveT||0)>=TUT.moveTime) tutComplete(1); /* 步內位移／步內郁動時間（基線＝開步嗰刻累計＋起點座標快照，門檻語義不變） */
-  } else if(T.activeStep===2){
+  } else if(T.beat==="do" && T.activeStep===2){
     if(T.stepT>=TUT.step2Secs || (G.kills||0)-(B.kills||0)>=1) tutComplete(2); /* 步內擊殺 ≥1 或步內計時 ≥ step2Secs — 開步前嘅環境擊殺（基線）永唔計入，今次主犯就係呢格 */
-  } else if(T.activeStep===3){
+  } else if(T.beat==="do" && T.activeStep===3){
     if(mikiriTotal()-(B.mikiri||0)>=1){ tutComplete(3); return; } /* 步內成功一閃（tryParry 入 G.mikiriN 計數，呢度以增量判定） */
     /* 凍結完成路徑（唔加會死鎖）：凍結期間 telegraph 掛喺玩家面前唔會落下嚟 — 睇夠 TUT.step3Secs 秒當已
        展示完成；解凍後嗰下 dash 照落嚟俾玩家實戰。 */
     if(tutFrozenNow() && T.stepT>=TUT.step3Secs){ tutComplete(3); return; }
     const live=tutTelegraphLive(true);
     if((T._teleCount||0)-(B.tele||0)>=2 && !live) tutComplete(3); /* 步內 telegraph 出現 2 次未成功 → 當已展示完成，永唔卡死教學 */
-  } else if(T.activeStep===4){
+  } else if(T.beat==="do" && T.activeStep===4){
     if((G.tcPress||0)-(B.tcPress||0)>=1) tutComplete(4); /* 步內㩒過凝／速任何一掣（兩掣 handler 入 G.tcPress 計數）；冇㩒就 showEnd 局尾當已展示（嗰條判定唔受基線影響） */
   }
+  /* DO 拍進度刷新：計新進度字串，同 bar 現行嗰串唔同先寫 DOM（經 tutRefreshBar 單一出處，唔逐幀寫） */
+  if(T.beat==="do" && T.activeStep>=1 && T.activeStep<=4){ const pr2=tutDoProgress(); if(pr2 && pr2!==T._progCache) tutRefreshBar(); }
 }
 /* 凍結期間淨玩家移動：速度公式同 update() 步行分支逐項一致（泥沼／疾行紋／玉降移速／絕境移速／滑地慣性），
    但唔行荊棘傷害、唔行 dashStrike；G.dashT 照倒數唔郁位（凍結中唔俾 dash 衝出教學畫面）；
    行完照 clamp 世界邊＋resolveWalls＋相機跟隨。世界其餘一切（G.t／波次鐘／spawn／敵 AI／寵／武器／天氣）唔推進。 */
 function tutFrozenMove(dt){
+  if(tutPlayerFrozenNow()) return; /* 雙保險（兩拍制）：READ／WAIT 拍玩家全凍 — update() 凍結分支本身已唔呼叫呢度，呢度再守一道，邊個呼叫點嚟都唔准郁 */
   const p=G.player; if(!p) return;
   const v=(G.brace||(p.petrifyT||0)>0)?{x:0,y:0}:inputVec(), mag=Math.min(1, Math.hypot(v.x,v.y));
   if(G.dashT>0){ G.dashT-=dt; /* 照倒數，唔郁位、唔出 dashStrike */ }
@@ -5348,6 +5482,7 @@ function tutFrozenMove(dt){
   G.cam.x+=(camTgtX-G.cam.x)*Math.min(1,dt*5); G.cam.y+=(camTgtY-G.cam.y)*Math.min(1,dt*5);
 }
 { const sb2=$("tutSkipBtn"); if(sb2) sb2.addEventListener("click", tutSkip); }
+{ const gb2=$("tutGoBtn"); if(gb2) gb2.addEventListener("click", tutGo); } /* 兩拍制：繼續 chip → tutGo() 入 DO 拍 */
 { const db2=$("tutDetailBtn"); if(db2){ /* 長按 ≥400ms 先開詳情（短㩒唔開 — bar 本體 pointer-events:none，呢粒 chip 係唯一入口） */
   const startLP=()=>{ if(tutDetailTimer) clearTimeout(tutDetailTimer); tutDetailTimer=setTimeout(showTutDetail, 400); };
   const stopLP=()=>{ if(tutDetailTimer){ clearTimeout(tutDetailTimer); tutDetailTimer=null; } };
@@ -5364,7 +5499,7 @@ function showBossCard(kind, lairId){
 function hideBossCard(){ const c=$("bossCard"); if(c) c.classList.remove("on"); }
 function showLootCard(key){ spawnImpact("pickup_rare", G&&G.player?G.player.x:0, G&&G.player?G.player.y-44:0);
   const d=WEAPONS[key], el=$("lootCard"); if(!d||!el) return;
-  G.bossLoot=key; $("lootGlyph").textContent=d.glyph; $("lootGlyph").style.color=d.color; $("lootName").textContent=d.name;
+  G.bossLoot=key; $("lootGlyph").innerHTML=iconSvg("loot",26); $("lootGlyph").style.color=d.color; $("lootName").textContent=d.name;
   el.classList.add("on");
 }
 
@@ -5541,7 +5676,8 @@ function startWave(n){
   const wc=$("waveText"); if(wc&&wc.parentElement) wc.parentElement.classList.toggle("boss-chip", !!((n===5)||(n>5&&n%5===0)));
   if(n===1) genTerrain();
   G.dominantTerrain=terrainForSegment(Math.floor((n-1)/5));
-  if(n===1) for(const lair of G.lairs){ try{ spawnLairBoss(lair); }catch(e){} } /* P0：一隻巢出事唔准拖死成個首波 */
+  if(n===1) for(const lair of G.lairs){ if(lairUnlocked(lair)){ try{ spawnLairBoss(lair); }catch(e){} } } /* P0：一隻巢出事唔准拖死成個首波；波次封印中嘅巢唔出 boss（封印係硬門檻） */
+  if(n>1) for(const lair of G.lairs){ if(lair.alive && lairUnlocked(lair) && !G.enemies.some(e=>!e.dead&&e.lairId===lair.id)){ const nb=(()=>{ try{ return spawnLairBoss(lair); }catch(e){ return null; } })(); if(nb) dmgNum(G.player.x,G.player.y-58,lair.name+" 蘇醒 — 守巢者現身","#e0684a",true); } } /* 分級開放：波次到達嗰下，嗰級巢穴守巢者先現身 */
   G.bossWave = (n===5) || (n>5 && n%5===0);
   G.waveT = G.bossWave ? 0 : waveDuration(n);
   G.spawnT=0.4; G.bossSpawnT=3;
@@ -5575,6 +5711,7 @@ function spawnWaveBoss(){
   const kind=G.pendingBossKind||G.bossKind||"luwu"; G.pendingBossKind=null;
   const b = spawnEnemy(kind, G.player.x, Math.max(30, G.player.y-330));
   if(G.isFirstRun && G.wave===5){ b.hp*=0.55; b.maxHp*=0.55; b.dmg*=0.8; } // soft first 陸吾
+  b.waveBoss=true; b.woken=true; b.homeX=b.x; b.homeY=b.y; b.spawnGuardT=1.2; b.engageT=G.time||0; b.lastActNearT=G.time||0; b.lastDmgT=0; /* 波次 boss 同一 engaged 語義：入場 1.2 秒無敵（傷害閘 reason=spawning）＋錨點入帳（無敵位 reset 返呢度） */
   G.bossRef=b; sfx.boss(); $("bossWrap").classList.add("on");
   $("bossName").textContent = ENEMIES[kind].name;
   hideBossCard();
@@ -6116,6 +6253,8 @@ function applyElementHit(e, elem, dmg, hvx, hvy, srcKey){
   }
 }
 function damageEnemy(e, raw, crit, srcKey, hvx, hvy, hz){
+  const _bb = bossGateReason(e); /* 首領傷害總閘（單一出處）：所有來源（武器／寵／召喚／AoE／DoT／反傷）打 boss 級敵人之前一律過閘 — 未 wake／封印／預警／玩家喺戰鬥半徑外／reset 中／入場中 = 傷害 0 */
+  if(_bb){ bossGateBlock(e, _bb, srcKey); return; }
   if(e.charmedT>0 && srcKey!=="geass") return; /* FULLNESS 令咒：受令之獸唔食玩家傷害 — 佢係自己人（10 秒） */
   let dmg = raw * G.player.dmgMul * ((G.zoneT||0)>0 ? 1.25 : 1) * ((G.counterT||0)>0 ? 1.3 : 1) * (typeof fwDmgMul==="function"?fwDmgMul():1); /* WAVE 5 玉降 ZONE：flow state 全傷 +25%・解石化反擊窗 +30%・FULLNESS 絕境逆轉／誓約倍率 */
   /* WAVE-4 共鳴回饋環（波長互相放大・真計數）：寵餵你嗰份喺你下一次武器命中結算（+12%）；你餵寵嗰份喺寵下一次命中結算（+15%）— 食咗即清，唔疊 */
@@ -6194,6 +6333,7 @@ function damageEnemy(e, raw, crit, srcKey, hvx, hvy, hz){
   /* Wave A 八岐大蛇・間尺（A4）：三帶間環 — 近帶（<150）間の一撃 ×1.5・中帶（<300）×1.15・遠帶 ×1.0；帶別即場記錄，數字印喺出雲深淵巢穴卡 */
   if(e.heads){ const md2=Math.hypot(e.x-G.player.x, e.y-G.player.y); e.maaiBand = md2<150?0:(md2<300?1:2); dmg *= [1.5,1.15,1.0][e.maaiBand]; }
   e.hp -= dmg; e.flash = crit?0.13:0.09;
+  if(e.boss) e.lastDmgT = (typeof G!=="undefined" && G && G.time)||0; /* 無敵位偵測：boss 真受傷嗰刻入帳（俾閘擋走嘅唔計） */
   /* Wave A 部位狩獵：河童頭皿（可破弱點部位）／八岐八首 — 傷害同步入當前曝露部位，破位即時入袋＋入結算 */
   if(e.weakPart && !e.weakPart.broken){ const wp=e.weakPart; wp.hp-=dmg; if(wp.hp<=0){ wp.broken=true; if(!REDUCED) grantHitStop(0.09); beep(170,0.16,"sawtooth",0.06,0.45); e.dmg*=wp.breakDmgMul; if(!SAVE.materials) SAVE.materials={}; SAVE.materials[wp.name]=(SAVE.materials[wp.name]||0)+1; dmgNum(e.x, e.y-e.r-26, "破位！【"+wp.name+"】破 — "+ENEMIES[e.type].name+" 失力（攻擊 ×"+wp.breakDmgMul+"）", "#f2c94c", true); G.rings.push({x:e.x,y:e.y,r:8,life:0.4,max:0.4}); if(e.type==="kappa"){ const trT=trialState(); if(!trT.sara){ trT.sara=1; persistSave(); trialCheck(); } } } }
   if(e.heads){ const hd=e.heads[e.headIdx]; if(hd && !hd.broken){ hd.hp-=dmg; if(hd.hp<=0){ hd.broken=true; if(!REDUCED) grantHitStop(0.09); beep(170,0.16,"sawtooth",0.06,0.45); e.headsBroken=(e.headsBroken||0)+1; if(!SAVE.materials) SAVE.materials={}; SAVE.materials["首"]=(SAVE.materials["首"]||0)+1; dropJade(e.x, e.y, 6); dmgNum(e.x, e.y-e.r-30, "破首！（"+e.headsBroken+"／"+e.heads.length+"）首料＋6 玉入結算", "#f2c94c", true); G.rings.push({x:e.x,y:e.y,r:10,life:0.45,max:0.45,fire:true}); const nx=e.heads.findIndex(h2=>!h2.broken); if(nx>=0) e.headIdx=nx; } } }
@@ -6401,11 +6541,12 @@ function handleLootInstance(inst){
   applyAutoGear(inst, verdict);
 }
 function routeLootInstance(inst){
-  if(!G || G.mode!=="play" || G.pendingLoot){ (G.lootQueue=G.lootQueue||[]).push(inst); return; } /* draft／商店／結算期間：一律排隊，唔疊面 */
+  if(!G || G.mode!=="play" || G.pendingLoot || !(G.kills>0)){ (G.lootQueue=G.lootQueue||[]).push(inst); return; } /* draft／商店／結算期間＋第一隻怪死之前：一律排隊，唔疊面（NH-STARTFLOW：開局唔准觸發 autoGear／回收決定面） */
   handleLootInstance(inst);
 }
 function drainLootQueue(){
   if(!G || G.mode!=="play" || G.pendingLoot || !(G.lootQueue&&G.lootQueue.length)) return;
+  if(!(G.kills>0)) return; /* NH-STARTFLOW：未有真 kill 之前唔 drain — 非 kill 來源（開局整備／復原回隊）排到 firstKill 後先處理 */
   handleLootInstance(G.lootQueue.shift());
 }
 /* ---------- 寶箱儀式（學 VS 開箱嗰種興奮）：噴發 → 落定 → 吸入 → 滾動結算 → 名器壓軸 ----------
@@ -6417,7 +6558,7 @@ function startChestCeremony(contents){
   if(!G || !G.player) return;
   const c={ phase:"erupt", t:0, jade:contents.jade||0, item:contents.item||null, tier:contents.tier||"gold", bank:!!contents.bank, x:G.player.x, y:G.player.y, tallyShown:0, applied:false, coins:[], tickAt:0 };
   G.ceremony=c; G.mode="ceremony"; hideAll(); $("ceremonyOverlay").classList.add("on");
-  $("ceremonyGlyph").textContent = c.tier==="silver" ? "銀" : "箱";
+  $("ceremonyGlyph").innerHTML = iconSvg("chest", 46);
   $("ceremonyItem").innerHTML=""; $("ceremonyTally").textContent="玉 +0";
   sfx.chest();
   const n=Math.max(10, Math.min(26, 10+Math.floor(c.jade/10)));
@@ -6895,7 +7036,7 @@ function cardEl(it, price, onBuy, idx){
     '<div class="ds">'+oneLineOf(it)+'</div>'+cardPillsHtml(it)+'<div class="dc-detail" style="display:none">'+it.ds+((WEAPONS[it.key]&&(it.kind==="weapon"||it.kind==="wup"||it.kind==="evo"||it.kind==="merge"))?weaponCardExtra(it.key):"")+((WEAPONS[it.key]&&(it.kind==="weapon"||it.kind==="wup"||it.kind==="evo"||it.kind==="merge"))?' ・形態：'+weaponForm(it.key):"")+((typeof capCostOf==="function"&&capCostOf(it)>0)?' ・負重 '+capCostOf(it):"")+((typeof GEAR_SKILL_OF!=="undefined"&&GEAR_SKILL_OF[it.name])?' ・裝備技能【'+GEAR_SKILLS[GEAR_SKILL_OF[it.name]].name+'】+1（門檻 3／5）':"")+((typeof gearPathLine==="function")?gearPathLine(it.name):"")+'</div></div>'+
     (price>0?'<div class="price">'+price+' 玉</div>':'');
   if(price>0 && G.jade<price) b.disabled=true;
-  b.addEventListener("click", ()=>onBuy(it, price, b));
+  b.addEventListener("click", e=>{ if(!flowTapOk(e)) return; onBuy(it, price, b); }); /* NH-P0B：揀牌／買牌同一道冷卻閘 — 觸發開面嗰下 tap 唔准穿落張卡度 */
   return b;
 }
 /* ---------- VS 式升級畫面：運勢／第 4 選／卡片解剖／睇流派 ---------- */
@@ -7098,6 +7239,7 @@ function openDraft(){
     if(G.pendingLevels>0) openDraft();
     else if(G.afterWave==="shop"){ G.afterWave=null; openShop(); }
     else if(G.afterWave==="milestone"){ G.afterWave=null; showMilestone(); }
+    else if(G._prepLaunch){ G._prepLaunch=false; launchRun(); } /* NH-STARTFLOW：出獵整備揀完 → 先至 launch（世界第一秒唔准疊 draft） */
     else { G.mode="play"; hideAll(); }
   }); draftBtns.push(el); box.appendChild(el); }); }
 }
@@ -7973,7 +8115,9 @@ try{ const nowC=Date.now(); const awayMs=SAVE.updatedAt?(nowC-SAVE.updatedAt):0;
 }; }
 
 /* ---------- HUD / overlays ---------- */
-function hideAll(){ document.querySelectorAll(".overlay").forEach(o=>o.classList.remove("on")); const lc=$("lootChoice"); if(lc){ lc.style.display="none"; lc.style.pointerEvents="none"; } if(G&&G.pendingLoot){ (G.lootQueue=G.lootQueue||[]).unshift(G.pendingLoot); G.pendingLoot=null; } } /* C-P1-2：人手卡唔係 .overlay — hideAll 要埋佢，且未決嘅件排返入隊頭，唔准死後／重開殘留死卡；NH-P0-FIX：收起同時斷 pointer-events（雙保險） */
+let __faceChangedAt=0;
+function flowTapOk(e){ if(e && e.detail>0 && (((typeof performance!=="undefined"&&performance.now)?performance.now():Date.now())-__faceChangedAt)<400) return false; return true; } /* NH-P0B 輸入冷卻：面切換後 400ms 內，真 pointer click（detail>0）唔准落新面流程掣 — 防同一次 tap 殘餘／ghost 連環跳面；程式化 .click()（detail=0：鍵盤流程／harness）唔受影響 */
+function hideAll(){ __faceChangedAt=(typeof performance!=="undefined"&&performance.now)?performance.now():Date.now(); document.querySelectorAll(".overlay").forEach(o=>o.classList.remove("on")); const lc=$("lootChoice"); if(lc){ lc.style.display="none"; lc.style.pointerEvents="none"; } if(G&&G.pendingLoot){ (G.lootQueue=G.lootQueue||[]).unshift(G.pendingLoot); G.pendingLoot=null; } } /* C-P1-2：人手卡唔係 .overlay — hideAll 要埋佢，且未決嘅件排返入隊頭，唔准死後／重開殘留死卡；NH-P0-FIX：收起同時斷 pointer-events（雙保險） */
 /* ---------- 屏幕紀律（Hector）：一層 header、冇世界漏邊、數字必帶 style ---------- */
 function syncChrome(){ /* 局內 HUD 只准喺一局入面出現；選單／地圖／對戰／結算等 shell 只顯示自己嗰層狀態列 */
   const hud=$("hud"); if(!hud) return;
@@ -9310,7 +9454,7 @@ function gateSelfCheck(){
     const godCard = vGod==="manual" && !!G.pendingLoot;
     G.pendingLoot=null; $("lootChoice").style.display="none";
     ok("gear.auto", vUp==="equip" && equippedOk && recycleOk && closeCard && godCard, "裝備處理・自動（帶 ±"+GEAR_BAND+"）：明顯升級 "+upKey+"（評分 "+upScore+"）→ verdict "+vUp+"・已著上冇彈卡 ✓・明顯降級 "+dnKey+"（"+dnScore+"）→ "+vDn+"・玉 +"+(recycleOk?recycleValueOf(dnKey,0,null):"?")+" 對數 ✓・同分 close call → 人手卡 ✓・神級詞綴 → 人手卡 ✓");
-    G=fakeG(g=>{ g.weapons=[{key:"jadeshot", lv:1, tier:1, cd:0, stars:0, god:null}]; g.jade=0; g.mode="draft"; g.lootQueue=[]; g.pendingLoot=null; g.runFinds=[]; });
+    G=fakeG(g=>{ g.weapons=[{key:"jadeshot", lv:1, tier:1, cd:0, stars:0, god:null}]; g.jade=0; g.mode="draft"; g.lootQueue=[]; g.pendingLoot=null; g.runFinds=[]; g.kills=1; }); /* NH-STARTFLOW：呢件係 kill drop（神級詞綴跌落）— fixture 帶返佢來源嗰次擊殺，firstKill 閘先准 drain（閘本身另有 start.autogear 斷言） */
     $("lootChoice").style.display="none";
     routeLootInstance({key:dnKey, lv:1, tier:1, cd:0, stars:0, god:"haste"});
     const queuedOk = !G.pendingLoot && (G.lootQueue||[]).length===1 && $("lootChoice").style.display!=="block";
@@ -9343,7 +9487,7 @@ function gateSelfCheck(){
   /* --- 寶箱儀式：狀態機順序＋結算對數＋跳過同終局 --- */
   try{
     SAVE=fakeSave(s=>{ s.settings=Object.assign({}, s.settings, { gearMode:"manual" }); });
-    const cereG=()=>fakeG(g=>{ g.mode="play"; g.jade=0; g.lootQueue=[]; g.pendingLoot=null; g.runFinds=[]; g.weapons=[{key:"jadeshot", lv:1, tier:1, cd:0, stars:0, god:null}]; g.ceremony=null; });
+    const cereG=()=>fakeG(g=>{ g.mode="play"; g.jade=0; g.lootQueue=[]; g.pendingLoot=null; g.runFinds=[]; g.weapons=[{key:"jadeshot", lv:1, tier:1, cd:0, stars:0, god:null}]; g.ceremony=null; g.kills=1; }); /* NH-STARTFLOW：寶箱係首領擊殺獎勵 — fixture 帶擊殺數，儀式完結 routeLootInstance 先過到 firstKill 閘 */
     G=cereG();
     startChestCeremony({ jade:120, item:{key:"sword", lv:1, tier:1, cd:0, stars:2, god:null}, tier:"gold" });
     const seq=[]; let guard=0;
@@ -9783,8 +9927,8 @@ function gateSelfCheck(){
     G=fakeG(g=>{ g.consumables={heal:3,bomb:1}; g.loadout=["heal","bomb"]; });
     renderConsumables();
     const bar=$("consumBar"); const btns=bar?Array.from(bar.querySelectorAll("[data-consum]")):[];
-    const iconOk=btns.length===2 && btns.every(b=>{ const d=consumableDef(b.getAttribute("data-consum")); const txt=b.textContent||""; if(txt.indexOf(d.glyph)<0) return false; if(txt.indexOf("×"+((G.consumables[d.id])||0))<0) return false; for(let i=0;i+6<=d.ds.length;i++){ if(txt.indexOf(d.ds.substr(i,6))>=0) return false; } return true; });
-    ok("bar.icon", iconOk, "每格：大 glyph＋×N badge・textContent 零 ds 片段（≥6 字）・零名稱零說明 — 純圖示掣（54px 固定，冇 flex:1 撐闊）");
+    const iconOk=btns.length===2 && btns.every(b=>{ const d=consumableDef(b.getAttribute("data-consum")); const txt=b.textContent||""; if(!b.querySelector("svg")) return false; if(txt.indexOf("×"+((G.consumables[d.id])||0))<0) return false; for(let i=0;i+6<=d.ds.length;i++){ if(txt.indexOf(d.ds.substr(i,6))>=0) return false; } return true; });
+    ok("bar.icon", iconOk, "每格：大 SVG pictogram（NH-ICONS 取代單字 glyph — Hector 裁決單字＝垃圾級）＋×N badge・textContent 零 ds 片段（≥6 字）・零名稱零說明 — 純圖示掣（54px 固定，冇 flex:1 撐闊）");
   }catch(err){ ok("bar.icon", false, String(err&&err.message||err)); }
   try{
     SAVE=fakeSave();
@@ -9888,10 +10032,12 @@ function gateSelfCheck(){
     G=newGame(); G.haunt=false; G.started=true; startWave(1);
     const lair=G.lairs.find(l=>l.id==="kunlun"); const boss=G.enemies.find(e=>e.lairId==="kunlun");
     G.player.hp=1000000; G.player.x=lair.x+LAIR_WAKE_R+30; G.player.y=lair.y;
-    update(0.1); tickLairTriggers(); /* NH-P0-FIX：跟 loop 嘅真派發（update＋每幀 tickLairTriggers）— wake 判定而家喺解耦嗰邊，斷言語義不變 */
-    const taught = SAVE.flags.lairTaught===1 && !lair.woken;
-    G.player.x=lair.x; G.player.y=lair.y; update(0.1); tickLairTriggers();
-    ok("lair.teach", !!boss && taught && lair.woken===true && boss.woken===true, "巢穴：企喺警戒圈外 30px → 先彈教學（lairTaught）未觸發；企入圈（半徑 "+LAIR_WAKE_R+"）→ lair.woken＋守巢者 woken 出擊");
+    update(0.1); tickLairTriggers(); /* NH-P0-FIX：跟 loop 嘅真派發（update＋每幀 tickLairTriggers）— wake 判定喺解耦嗰邊 */
+    const taught = SAVE.flags.lairTaught===1 && !lair.woken && !lair.warnAt;
+    G.player.x=lair.x; G.player.y=lair.y; update(0.1); tickLairTriggers(); /* 邊緣觸發 → 先出預警（warnAt），未 wake */
+    const warned = !!lair.warnAt && !lair.woken && !boss.woken;
+    G.time += LAIR_WARN_S+0.1; tickLairTriggers(); /* 預警期滿 → 同一條路 wake 完成 */
+    ok("lair.teach", !!boss && taught && warned && lair.woken===true && boss.woken===true, "巢穴：企喺警戒圈外 30px → 先彈教學（lairTaught）未觸發、冇預警；入圈（邊緣觸發）→ 先出 "+LAIR_WARN_S+" 秒預警（warnAt 在場・未 wake）；預警期滿 → lair.woken＋守巢者 woken 出擊");
   }catch(err){ ok("lair.teach", false, String(err&&err.message||err)); }
   try{ /* Dawn Analytics 接入斷言：DA 存在／init 入隊 session_start／milestone 去重／opt-out 寫 key 即停／CF beacon 在頁 — 全部用 test key＋靜音＋狀態全還原，唔污染真旗標同真 session */
     const daOk=!!(window.DA&&typeof DA.init==="function"&&typeof DA.track==="function"&&typeof DA.setOptOut==="function");
@@ -10162,6 +10308,7 @@ function gateSelfCheck(){
     const pill1=$("tutPillText").textContent||"";
     const step1On = G.tut.activeStep===1 && $("tutBar").classList.contains("on") && pill1.indexOf(tutText(1,"t"))>=0;
     ok("tut.start", freshState && step1On && normOk, "FTUE 步1：fresh save（冇 tut 欄）→ normalize 補 active／步1 ✓・開局即出步1（activeStep=1・pill 在場印住步1標題）・⑦ normalizeSave 白名單：skipped/4 同 active/2 原樣保留 ✓");
+    tutGo(); /* spec 變更：Hector 2026-11-30 21:00 兩拍制 — 完成判定只喺 DO 拍評估，司機一律先經 tutGo() 入 DO */
     tutTick(0.05); G.player.x+=130; tutTick(0.05);
     const advOk = SAVE.tut.step===2 && G.tut.activeStep===0;
     G.enemies=[fakeEnemy("xuangui", G.player.x+300, G.player.y, {})]; tutTick(0.1);
@@ -10185,7 +10332,7 @@ function gateSelfCheck(){
     TUT_LIVE=realTUTLIVE; announceReset(); sfxReset();
   }catch(err){ ok("tut.start", false, String(err&&err.message||err)); }
   try{ /* ===== tut.freeze.*（Hector 2026-11-30 裁決：教學期間世界全凍結＋教學只准一個表面）=====
-     取代舊 tut.soft（調軟已刪）：凍結係 state stack — 引導階段在場嗰陣 update() 只行 tutTick＋淨玩家移動。
+     取代舊 tut.soft（調軟已刪）：凍結係 state stack — 引導階段在場嗰陣 update() 只行 tutTick（兩拍制：tutFrozenMove 只喺 DO 拍呼叫，READ／WAIT 連玩家都凍 — tut.freeze.player 把關）。
      【2026-11-30 閘硬化】本組一律行真戰鬥場景：真武器（newGame 預設 jadeshot・range 460・自動開火）＋
      spawnEnemy 真怪（可擊殺・真 AI）＋真 tutStart/tutTick 路徑 — 舊版齋用冇擊殺路徑嘅 fakeEnemy，遮住咗
      「步1 完成嗰幀環境擊殺預先滿足步2」嗰隻真 bug，唔准再咁過骨。 */
@@ -10197,6 +10344,7 @@ function gateSelfCheck(){
     G.enemies=[ceF];
     const spawnDist=Math.hypot(ceF.x-G.player.x, ceF.y-G.player.y);
     const realScene = G.weapons.length>0 && (WEAPONS[G.weapons[0].key].range||0)>=spawnDist && ceF.hp>0 && ceF.spd>0 && spawnDist>=12 && spawnDist<=50;
+    tutGo(); /* spec 變更：Hector 2026-11-30 21:00 兩拍制 — 步1 完成判定只喺 DO 拍評估，司機先經 tutGo() 入 DO（場景本體不變） */
     tutTick(0.05); G.player.x+=130; tutTick(0.05); /* 步1 完成 → 指針去步2（成段凍結：武器冇開過火、怪冇郁過） */
     tutTick(0.1); /* 貼身怪喺可教距離內 → 步2 經真 tutTick 觸發 */
     const step2Active = G.tut.activeStep===2 && tutFrozenNow()===true;
@@ -10231,16 +10379,20 @@ function gateSelfCheck(){
     G=newGame(); G.haunt=false; G.started=true; startWave(1);
     const ge=spawnEnemy("xuangui", G.player.x+700, G.player.y, false); /* 真怪・spd>0：live 嘅話 2 秒行 60px 埋身；喺 TUT.teachDist 外 → 步2 未觸發 */
     G.enemies=[ge];
+    tutGo(); /* spec 變更：Hector 2026-11-30 21:00 兩拍制 — 步1 完成判定只喺 DO 拍評估，司機先經 tutGo() 入 DO；完成後入 WAIT 拍 */
     tutTick(0.05); G.player.x+=130; tutTick(0.05); /* 步1 完成 → 步間等待期開始 */
     const gapDist0=Math.hypot(ge.x-G.player.x, ge.y-G.player.y);
     const gapState = SAVE.tut.step===2 && G.tut.activeStep===0 && tutFrozenNow()===true && $("tutBar").classList.contains("on");
     const gz={ x:ge.x, y:ge.y, hp:G.player.hp, t:G.time, we:G.waveElapsed, n:G.enemies.length };
-    let gHpConst=true;
-    for(let i=0;i<120;i++){ const hb=G.player.hp; update(1/60); if(G.player.hp!==hb) gHpConst=false; }
-    const gapFrozen = gapState && tutFrozenNow()===true && G.tut.activeStep===0 && ge.x===gz.x && ge.y===gz.y && G.player.hp===gz.hp && gHpConst && G.time===gz.t && G.waveElapsed===gz.we && G.enemies.length===gz.n;
-    G.player.x+=100; tutTick(0.1); /* 行近（凍結下玩家照行得）→ 距離入可教範圍 → 步2 觸發 */
+    const gpz={ x:G.player.x, y:G.player.y };
+    let gHpConst=true, gPosConst=true;
+    keys["d"]=true; /* spec 變更：Hector 2026-11-30 21:00 兩拍制 — WAIT 拍注入移動輸入，凍結集擴至玩家座標：座標要逐幀不變 */
+    for(let i=0;i<120;i++){ const hb=G.player.hp; update(1/60); if(G.player.hp!==hb) gHpConst=false; if(G.player.x!==gpz.x||G.player.y!==gpz.y) gPosConst=false; }
+    keys["d"]=false;
+    const gapFrozen = gapState && tutFrozenNow()===true && G.tut.activeStep===0 && ge.x===gz.x && ge.y===gz.y && G.player.hp===gz.hp && gHpConst && gPosConst && G.time===gz.t && G.waveElapsed===gz.we && G.enemies.length===gz.n;
+    G.player.x+=100; tutTick(0.1); /* spec 變更：Hector 2026-11-30 21:00 兩拍制 — WAIT 期間玩家行唔到，改用直接設定玩家座標（測試佈置，唔係斷言放寬）入可教距離 → 步2 觸發（斷言本體不變） */
     const gapTrig = G.tut.activeStep===2;
-    ok("tut.freeze.gap", gapFrozen && gapTrig, "步間等待凍結：步1 完成後 activeStep=0・指針=2・tutFrozenNow()="+tutFrozenNow()+"（bar 在場顯示等待字樣）＋真怪喺 "+Math.round(gapDist0)+"px 外（可教距離 "+TUT.teachDist+" 外・下一步未觸發），update(1/60)×120 — 敵座標 ("+ge.x+","+ge.y+") 不變="+((ge.x===gz.x&&ge.y===gz.y))+"・玩家 HP 逐幀不變="+gHpConst+"（終值 "+G.player.hp+"）・G.time／波次鐘 "+G.time+"/"+G.waveElapsed+" 唔推進・敵數 "+G.enemies.length+" 不變；其後玩家行近 → 步2 喺凍結下照觸發="+gapTrig+"（等待期凍結唔死鎖）");
+    ok("tut.freeze.gap", gapFrozen && gapTrig, "步間等待凍結：步1 完成後 activeStep=0・指針=2・tutFrozenNow()="+tutFrozenNow()+"（bar 在場顯示等待字樣）＋真怪喺 "+Math.round(gapDist0)+"px 外（可教距離 "+TUT.teachDist+" 外・下一步未觸發），update(1/60)×120 — 敵座標 ("+ge.x+","+ge.y+") 不變="+((ge.x===gz.x&&ge.y===gz.y))+"・玩家 HP 逐幀不變="+gHpConst+"（終值 "+G.player.hp+"）・G.time／波次鐘 "+G.time+"/"+G.waveElapsed+" 唔推進・敵數 "+G.enemies.length+" 不變・玩家座標逐幀不變="+gPosConst+"（WAIT 拍注入移動輸入 — spec 變更：Hector 2026-11-30 21:00 兩拍制，凍結集擴至玩家座標）；其後直接設定玩家座標入可教距離 → 步2 喺凍結下照觸發="+gapTrig+"（等待期凍結唔死鎖）");
     /* ⑦ tut.freeze.step2window：真戰鬥場景（貼身可擊殺真怪＋真武器）＋環境預先擊殺（G.kills 預設 3 — 模擬步1 完成嗰幀／之前嘅環境擊殺，舊判定 kills>=1 會即刻完成步2）— 步2 由 tutStart 到完成嘅步內時長 ≥ TUT.step2WindowMin（跟 6 秒計時路徑，容差印明），且基線快照 = 3（嗰啲擊殺入咗基線、永唔計入步2） */
     SAVE=fakeSave(s=>{ delete s.tut; s.totals.runs=0; s.nightsCleared=0; }); SAVE=normalizeSave(SAVE);
     G=newGame(); G.haunt=false; G.started=true; startWave(1);
@@ -10248,8 +10400,10 @@ function gateSelfCheck(){
     G.enemies=[we2];
     const winDist=Math.hypot(we2.x-G.player.x, we2.y-G.player.y);
     G.kills=3; /* 環境預先滿足：開步2 之前全域擊殺已經 3（≥1） */
+    tutGo(); /* spec 變更：Hector 2026-11-30 21:00 兩拍制 — 步1 完成判定只喺 DO 拍評估，司機先經 tutGo() 入 DO */
     tutTick(0.05); G.player.x+=130; tutTick(0.05); /* 步1 完成 */
-    tutTick(0.1); /* 步2 觸發 → tutStart(2) 快照基線 */
+    tutTick(0.1); /* 步2 觸發 → tutStart(2) 快照基線（入 READ 拍） */
+    tutGo(); /* spec 變更：Hector 2026-11-30 21:00 兩拍制 — 司機改經 tutGo() 入 DO 先量步內時長（stepT 改計 DO 時間；斷言 ≥ TUT.step2WindowMin 本體不變） */
     const baseKills = (G.tut.base&&typeof G.tut.base.kills==="number")? G.tut.base.kills : -1;
     const startedOk = G.tut.activeStep===2 && baseKills===3;
     let wFrames=0; const wMax=60*20;
@@ -10260,13 +10414,36 @@ function gateSelfCheck(){
     /* ⑧ tut.freeze.audit：六步完成條件審查表（證據字串）＋基線快照形狀實測（tutStart 已寫入全部計數器基線） */
     const baseShape = !!G.tut.base && ["kills","moveDist","moveT","mikiri","tele","tcPress","picks","campActs"].every(k=>typeof G.tut.base[k]==="number");
     ok("tut.freeze.audit", baseShape, "六步審查表（原完成條件 → 有冇預先滿足 → 改法；基線快照形狀實測齊="+baseShape+"）：步1 移動 — 原＝moveDist/moveT 累計判定（只喺步1 active 期間累加，冇跨步預滿足，唯起點冇快照）→ 基線＝開步嗰刻累計移動距離／時間＋起點座標，完成＝步內位移 ≥"+TUT.moveDist+"px 或步內郁動 ≥"+TUT.moveTime+"s（門檻語義不變）。步2 攻擊走位 — 原＝全域 kills>=1【有預先滿足・今次主犯：步1 完成嗰幀自動武器擊殺貼身怪即滿足，步2 閃完成】→ 基線＝開步嗰刻 G.kills，完成＝步內擊殺 ≥1 或步內計時 ≥"+TUT.step2Secs+"s（兩路徑保留）。步3 一閃 — 原＝全域 telegraph 累計 ≥2＋一閃 handler 直呼完成【telegraph 計數有跨步預滿足風險】→ 基線＝開步嗰刻一閃成功總數＋telegraph 已出現數，完成＝步內一閃 ≥1／步內 telegraph ≥2 未成功／凍結觀察 "+TUT.step3Secs+"s（現行三路徑保留，全改步內增量）。步4 凝速 — 原＝兩掣 handler 直呼完成（事件型：㩒掣只喺步 active 嗰陣生效，冇累計預滿足）→ 兩掣入 G.tcPress 計數＋基線增量，完成＝步內㩒過任何一掣；冇㩒局尾當已展示（showEnd 判定唔受基線影響）。步5 draft 揀牌 — 原＝揀牌 handler 直呼（審查確認：揀牌事件只會喺 draft 開面之後發生，冇跨面預滿足）→ 基線＝開面嗰刻已揀牌數＋增量核對，完成＝步內揀一張。步6 營地 — 原＝campChanged／離營事件直呼（審查確認：事件型，冇預滿足）→ 基線＝入營嗰刻升級面開啟數＋campChanged 增量核對，完成＝步內開過升級面或離開營地。凍結單一出處＝tutFrozenNow()（引導階段 tutGuidedPhase 指針 1–4＋mode play＋TUT_LIVE，含步間等待）；步3 凍結可達＝tutTick 等待期評估最近敵 < TUT.teachDist "+TUT.teachDist+"px 即 tutStart(3)＋tutForceTelegraph 起 telegraph 做觀察對象；步4 凍結可達＝玉 ≥ 凝成本即觸發＋真時間後備 TUT.step4WaitMax "+TUT.step4WaitMax+"s。");
-    /* ③ tut.freeze.step3：凍結中 telegraph 睇夠 TUT.step3Secs 秒 → 步3 完成（唔加會死鎖） */
+    /* ③ tut.freeze.step3：凍結中 telegraph 睇夠 TUT.step3Secs 秒 → 步3 完成（唔加會死鎖）
+       spec 變更：Hector 2026-11-30 21:00 兩拍制 — 司機改行真路徑：等待期 tutTick 觸發 tutStart(3)（READ 拍＋喺最近敵起 telegraph），再經 tutGo() 入 DO 先計觀察時間（stepT 只計 DO）；斷言本體不變 */
     SAVE=fakeSave(s=>{ s.tut={state:"active",step:3}; });
-    G=newGame(); G.haunt=false; G.started=true; G.mode="play"; G.tut.activeStep=3; G.tut.stepT=0;
+    G=newGame(); G.haunt=false; G.started=true; G.mode="play";
+    const e3=spawnEnemy("xuangui", G.player.x+200, G.player.y, false); G.enemies=[e3];
+    tutTick(0.1); /* 等待期評估：最近敵入可教距離 → tutStart(3)＋tutForceTelegraph（READ 拍已經睇到蓄勢畫面） */
+    const read3 = G.tut.activeStep===3 && G.tut.beat==="read";
+    tutGo(); /* 入 DO 拍：凍結觀察計時開始 */
     const fr3 = tutFrozenNow()===true;
     for(let i=0;i<Math.ceil(TUT.step3Secs*60)+30;i++) update(1/60);
     const step3Done = SAVE.tut.step===4 && G.tut.activeStep===0;
-    ok("tut.freeze.step3", fr3 && step3Done, "步3 凍結完成路徑：activeStep=3＋凍結在場，update 行滿 "+TUT.step3Secs+" 秒（TUT.step3Secs）→ 步3 自動完成（SAVE 步號 →"+SAVE.tut.step+"・activeStep="+G.tut.activeStep+"）— 凍住嘅 telegraph 本身就係教學畫面，唔會死鎖");
+    ok("tut.freeze.step3", fr3 && read3 && step3Done, "步3 凍結完成路徑：tutStart(3) 入 READ 拍="+read3+"（telegraph 已起）・tutGo() 入 DO＋凍結在場，update 行滿 "+TUT.step3Secs+" 秒（TUT.step3Secs・只計 DO 時間）→ 步3 自動完成（SAVE 步號 →"+SAVE.tut.step+"・activeStep="+G.tut.activeStep+"）— 凍住嘅 telegraph 本身就係教學畫面，唔會死鎖");
+    /* ⑨ tut.freeze.player（新增・spec 變更：Hector 2026-11-30 21:00 兩拍制）：真路徑場景（唔准自比）— 步1 READ 拍駁 update 凍結分支多幀＋注入移動輸入（inputVec 有向量）→ 玩家座標逐幀不變・tutPlayerFrozenNow()=true；行 tutGo() 入 DO → 同一輸入 → 座標有變；另一場 READ 期間 tutSkip() → skipped＋解凍＋beat="" */
+    SAVE=fakeSave(s=>{ delete s.tut; s.totals.runs=0; s.nightsCleared=0; }); SAVE=normalizeSave(SAVE);
+    G=newGame(); G.haunt=false; G.started=true; startWave(1);
+    const readP = G.tut.activeStep===1 && G.tut.beat==="read" && tutPlayerFrozenNow()===true && tutFrozenNow()===true;
+    const pp0={ x:G.player.x, y:G.player.y };
+    keys["d"]=true; keys["w"]=true; /* 注入移動輸入：inputVec 有向量（→＋↑） */
+    let pFrozen=true;
+    for(let i=0;i<60;i++){ update(1/60); if(G.player.x!==pp0.x||G.player.y!==pp0.y) pFrozen=false; }
+    const goP = tutGo()===true && G.tut.beat==="do" && G.tut.stepT===0 && tutPlayerFrozenNow()===false;
+    let pMoved=false;
+    for(let i=0;i<60;i++){ update(1/60); if(G.player.x!==pp0.x||G.player.y!==pp0.y) pMoved=true; }
+    keys["d"]=false; keys["w"]=false;
+    SAVE=fakeSave(s=>{ delete s.tut; s.totals.runs=0; s.nightsCleared=0; }); SAVE=normalizeSave(SAVE);
+    G=newGame(); G.haunt=false; G.started=true; startWave(1);
+    const readP2 = G.tut.activeStep===1 && G.tut.beat==="read";
+    tutSkip();
+    const skipP = SAVE.tut.state==="skipped" && tutFrozenNow()===false && G.tut.beat==="";
+    ok("tut.freeze.player", readP && pFrozen && goP && pMoved && readP2 && skipP, "玩家凍結（兩拍制・真路徑）：步1 READ 拍（activeStep=1・beat=read・tutPlayerFrozenNow()=true・開場實測="+readP+"）駁 update 凍結分支×60 幀＋注入移動輸入（keys d/w・inputVec 有向量）→ 玩家座標逐幀不變="+pFrozen+"；tutGo() → beat=do・stepT=0・tutPlayerFrozenNow()=false（="+goP+"）→ 同一輸入×60 幀 → 座標有變="+pMoved+"；另一場 READ 期間 tutSkip() → SAVE.tut.state="+SAVE.tut.state+"・tutFrozenNow()=false・beat=\"\"（="+skipP+"）");
     TUT_LIVE=realTUTF; announceReset(); sfxReset();
   }catch(err){ ok("tut.freeze.error", false, String(err&&err.message||err)); }
   try{ /* NH-GLYPH-LIT：識字率 — fresh 渲染／落旗＋持久／已識跳段／圖鑑對數（唔准自比：兩邊讀同一來源對數） */
@@ -10305,15 +10482,106 @@ function gateSelfCheck(){
   try{ /* p0.lair：UI 閘（mode=draft）＋守巢者被抽走（spawn 被吞嗰形）→ 入圈一 tick 原子補 spawn＋wake（用真機症狀本尊雷澤／雷神） */
     SAVE=fakeSave(s=>{ s.flags={}; s.firsts={}; s.tut={state:"done",step:6}; });
     G=newGame(); G.haunt=false; G.started=true; startWave(1);
-    const lairP=G.lairs.find(l=>l.id==="leize"); /* 雷澤（雷神 leishen）— 出生點本身就喺佢警戒圈內（距圈心 60 < LAIR_WAKE_R），真機症狀 2 嗰個巢 */
-    G.enemies=G.enemies.filter(e=>e.lairId!=="leize"); lairP.woken=false; /* 模擬 spawn 被吞：lair.alive=true 但成場冇守巢者 */
+    const lairP=G.lairs.find(l=>l.id==="leize"); /* 雷澤（雷神 leishen）— 第 5 波蘇醒巢；巢心距營火 82 < CAMP_SAFE_R，入圈要喺圈東側（離營火 >140）先計邊緣觸發 */
+    G.wave=5; /*  fixture：去到蘇醒波數（第 1 波嗰陣封印中，見 sealed.hit） */
+    G.enemies=G.enemies.filter(e=>e.lairId!=="leize"); lairP.woken=false; lairP.warnAt=null; lairP.wasIn=false; /* 模擬 spawn 被吞：lair.alive=true 但成場冇守巢者 */
     G.mode="draft"; /* UI pause 閘在場：舊版 wake 只喺 update 內、mode=play 先行 → 永不觸發 */
-    G.player.hp=1000000; G.player.x=lairP.x; G.player.y=lairP.y;
+    G.player.hp=1000000; G.player.x=lairP.x+100; G.player.y=lairP.y; /* 圈東側入圈（距巢心 100 < R・距營火 181 > CAMP_SAFE_R） */
     faceSync(); tickLairTriggers(); faceWatchdogTick(0.016); /* 照 loop() 每幀嗰組派發原位直行（faceSync→tickLairTriggers→watchdog）— 證明真 loop 入面、mode 唔係 play 都照落地 */
     const bossP=G.enemies.find(e=>!e.dead&&e.lairId==="leize");
-    ok("p0.lair", !!bossP && lairP.woken===true && bossP.woken===true, "NH-P0-FIX p0.lair：fresh 開局 → 雷澤守巢者（雷神）預先抽走＋mode=draft → 玩家移入紅圈、照 loop 每幀派發一 tick：守巢者補 spawn 入 G.enemies ✓・lair.woken ✓・boss.woken ✓（同 tick 原子落地，冇經任何 UI 狀態旗；loop 呼叫點喺 loop() 主體、mode 派發之前）");
+    const warnedP = !!bossP && !!lairP.warnAt && !lairP.woken; /* 補 spawn＋預警同 tick 落地 */
+    G.time += LAIR_WARN_S+0.1; tickLairTriggers(); /* 預警期滿 → wake 完成（G.time 人手推 — draft 凍結中世界唔行） */
+    ok("p0.lair", !!bossP && warnedP && lairP.woken===true && bossP.woken===true, "NH-P0-FIX p0.lair：fresh 開局（wave 推到 5 解封雷澤）→ 守巢者預先抽走＋mode=draft → 玩家入圈東側、照 loop 每幀派發：守巢者補 spawn 入 G.enemies ✓・預警 warnAt 同 tick 落地 ✓・期滿 lair.woken ✓・boss.woken ✓（冇經任何 UI 狀態旗；loop 呼叫點喺 loop() 主體、mode 派發之前）");
     G.mode="play";
   }catch(err){ ok("p0.lair", false, String(err&&err.message||err)); }
+  try{ /* sealed.hit：波次封印中嘅巢 boss — 打唔入、打唔醒 */
+    SAVE=fakeSave(s=>{ s.flags={}; s.firsts={}; s.tut={state:"done",step:6}; });
+    G=newGame(); G.haunt=false; G.started=true; startWave(1); G.mode="play";
+    const lair=G.lairs.find(l=>l.id==="leize"); /* 第 5 波先蘇醒：第 1 波封印中（正常流程唔出 boss，人手現身嚟試打） */
+    const be=spawnLairBoss(lair); const hp0=be?be.hp:0; lastBossBlock=null;
+    damageEnemy(be, 500, false, "jadeshot");
+    ok("sealed.hit", !!be && be.hp===hp0 && !lair.woken && !lair.warnAt && lastBossBlock && lastBossBlock.reason==="sealed", "封印巢（雷澤・第 "+LAIR_WAVE.leize+" 波蘇醒）第 1 波受擊 → HP 不變（"+hp0+"）・冇 wake・冇預警・lastBossBlock.reason=sealed");
+  }catch(err){ ok("sealed.hit", false, String(err&&err.message||err)); }
+  try{ /* dormant.hit：已啟用未 wake boss — 打唔入，但第一擊驚動入預警；預警取消返瞓、零 status 殘留 */
+    SAVE=fakeSave(s=>{ s.flags={}; s.firsts={}; s.tut={state:"done",step:6}; });
+    G=newGame(); G.haunt=false; G.started=true; startWave(1); G.mode="play";
+    const lair=G.lairs.find(l=>l.id==="kunlun"); const be=G.enemies.find(e=>e.lairId==="kunlun");
+    G.player.x=WORLD.w/2; G.player.y=WORLD.h/2; /* 玩家遠喺營火（圈外遠程試打） */
+    const hp0=be?be.hp:0; lastBossBlock=null;
+    damageEnemy(be, 500, false, "jadeshot");
+    const hitOk = !!be && be.hp===hp0 && lastBossBlock && lastBossBlock.reason==="dormant" && !!lair.warnAt && !be.woken;
+    if(be){ be.poisonT=3; be.burnT=2; } /* 預警期唔准留 status */
+    tickLairTriggers(); /* 玩家喺圈外 → 預警取消 */
+    ok("dormant.hit", hitOk && !lair.warnAt && !lair.woken && be.poisonT===0 && be.burnT===0, "沉睡守巢者（崑崙墟）受擊 → HP 不變・reason=dormant・預警啟動（warnAt 有值・未 wake）；玩家喺圈外 → 預警取消返瞓、burn/poison 殘留清零（burnT="+be.burnT+"・poisonT="+be.poisonT+"）");
+  }catch(err){ ok("dormant.hit", false, String(err&&err.message||err)); }
+  try{ /* arena.outside：wake 後玩家企戰鬥半徑外攻擊（含寵物代打）→ 零傷 */
+    SAVE=fakeSave(s=>{ s.flags={}; s.firsts={}; s.tut={state:"done",step:6}; });
+    G=newGame(); G.haunt=false; G.started=true; startWave(1); G.mode="play";
+    const lair=G.lairs.find(l=>l.id==="kunlun"); const be=G.enemies.find(e=>e.lairId==="kunlun");
+    G.player.hp=1000000; G.player.x=lair.x; G.player.y=lair.y; tickLairTriggers(); G.time+=LAIR_WARN_S+0.1; tickLairTriggers(); /* 正規入圈 → 預警 → wake */
+    const wokenOk = !!be && be.woken===true && lair.woken===true;
+    G.player.x=lair.x+LAIR_LEASH_R+60; G.player.y=lair.y; /* 玩家本人企喺戰鬥半徑（"+LAIR_LEASH_R+"）外 */
+    const hp0=be.hp; lastBossBlock=null;
+    damageEnemy(be, 500, false, "jadeshot"); const r1=lastBossBlock&&lastBossBlock.reason;
+    damageEnemy(be, 500, false, "pet"); const r2=lastBossBlock&&lastBossBlock.reason;
+    ok("arena.outside", wokenOk && be.hp===hp0 && r1==="outofarena" && r2==="outofarena", "wake 後玩家企半徑外 → 武器傷 HP 不變・寵物代打一樣 HP 不變・兩次 lastBossBlock.reason=outofarena（玩家本人要入場，寵入圈唔計）");
+  }catch(err){ ok("arena.outside", false, String(err&&err.message||err)); }
+  try{ /* dot.cheese：上 DoT 後離場 → leash reset → 全滿＋status 清零＋DoT 唔再跳傷 */
+    SAVE=fakeSave(s=>{ s.flags={}; s.firsts={}; s.tut={state:"done",step:6}; });
+    G=newGame(); G.haunt=false; G.started=true; startWave(1); G.mode="play";
+    const lair=G.lairs.find(l=>l.id==="kunlun"); const be=G.enemies.find(e=>e.lairId==="kunlun");
+    G.player.hp=1000000; G.player.x=lair.x; G.player.y=lair.y; tickLairTriggers(); G.time+=LAIR_WARN_S+0.1; tickLairTriggers();
+    G.player.x=lair.x+50; G.player.y=lair.y;
+    damageEnemy(be, 1000, false, "jadeshot"); const hurtOk = be.hp<be.maxHp;
+    be.burnT=2.5; be.poisonT=2.5; /* 合法 engaged 期間上 DoT */
+    G.player.x=lair.x+LAIR_LEASH_R+80; G.player.y=lair.y; /* 玩家離場 */
+    be.x=lair.x+LAIR_LEASH_R+30; be.y=lair.y; /* boss 追出 leash */
+    update(0.1); /* tickBossGate → leash reset */
+    const resetOk = be.hp===be.maxHp && be.burnT===0 && be.poisonT===0 && !be.woken;
+    const hp1=be.hp; damageEnemy(be, 50, false, "dot"); /* reset 後 DoT 路徑再試 → 照擋 */
+    ok("dot.cheese", hurtOk && resetOk && be.hp===hp1, "上毒／燃後離場 → boss 追出 leash 即 reset：HP 全滿（"+be.hp+"/"+be.maxHp+"）・burn/poison 清零・返瞓；reset 後 DoT 跳傷再試 → HP 不變（冇得上毒行開毒死）");
+  }catch(err){ ok("dot.cheese", false, String(err&&err.message||err)); }
+  try{ /* kite.reset：反覆拉出 leash ×2 → 每次全滿 reset、零掉落零擊殺 */
+    SAVE=fakeSave(s=>{ s.flags={}; s.firsts={}; s.tut={state:"done",step:6}; });
+    G=newGame(); G.haunt=false; G.started=true; startWave(1); G.mode="play";
+    const lair=G.lairs.find(l=>l.id==="kunlun"); const be=G.enemies.find(e=>e.lairId==="kunlun");
+    G.player.hp=1000000;
+    const kills0=G.kills, pk0=G.pickups.length, finds0=(G.runFinds||[]).length;
+    let allFull=true, allSleep=true;
+    for(let round=0; round<2; round++){
+      G.player.x=lair.x; G.player.y=lair.y; tickLairTriggers(); G.time+=LAIR_WARN_S+0.1; tickLairTriggers(); /* 入圈 → 預警 → wake */
+      G.player.x=lair.x+50; G.player.y=lair.y; damageEnemy(be, 1000, false, "jadeshot"); /* 圈內打傷 */
+      be.x=lair.x+LAIR_LEASH_R+30; be.y=lair.y; G.player.x=lair.x+LAIR_LEASH_R+80; G.player.y=lair.y; update(0.1); /* 拉出 leash → reset */
+      if(be.hp!==be.maxHp) allFull=false;
+      if(be.woken) allSleep=false;
+    }
+    ok("kite.reset", allFull && allSleep && G.kills===kills0 && G.pickups.length===pk0 && (G.runFinds||[]).length===finds0, "拉仇恨出 leash ×2 → 每次 teleport 返巢全滿＋返瞓；擊殺數不變（"+G.kills+"）・場上掉落不變（"+G.pickups.length+"）・收穫不變（"+((G.runFinds||[]).length)+"）— reset 零獎勵");
+  }catch(err){ ok("kite.reset", false, String(err&&err.message||err)); }
+  try{ /* stuck.reset：boss 8 秒冇攻擊動作落喺玩家附近＋期間持續受傷 → teleport reset＋公告 */
+    SAVE=fakeSave(s=>{ s.flags={}; s.firsts={}; s.tut={state:"done",step:6}; });
+    G=newGame(); G.haunt=false; G.started=true; startWave(1); G.mode="play";
+    const lair=G.lairs.find(l=>l.id==="kunlun"); const be=G.enemies.find(e=>e.lairId==="kunlun");
+    G.player.hp=1000000; G.player.x=lair.x; G.player.y=lair.y; tickLairTriggers(); G.time+=LAIR_WARN_S+0.1; tickLairTriggers(); /* wake */
+    G.player.x=lair.x+150; G.player.y=lair.y; /* 玩家喺戰鬥半徑內（錨距 150<192）但離 boss 300 — 模擬到唔到嘅 bug 位 */
+    be.x=lair.x-150; be.y=lair.y; be.lastActNearT=G.time; be.engageT=G.time;
+    damageEnemy(be, 500, false, "jadeshot"); const hurtOk = be.hp<be.maxHp; /* 合法距離照打得入 */
+    G.time+=BOSS_STUCK_S+0.5;
+    damageEnemy(be, 500, false, "jadeshot"); /* 8 秒後仍喺度受傷，boss 攻擊動作冇掂到玩家附近 */
+    const stuck0=G.bossStuckResets||0;
+    update(0.1); /* tickBossGate → 無敵位 reset */
+    const ann = announceDebug(); const annOk = (ann.current||"")==="首領脫離戰鬥" || ann.queue.indexOf("首領脫離戰鬥")>=0;
+    ok("stuck.reset", hurtOk && (G.bossStuckResets||0)===stuck0+1 && be.hp===be.maxHp && !be.woken && Math.hypot(be.x-lair.x,be.y-lair.y)<1 && annOk, "無敵位：boss "+BOSS_STUCK_S+" 秒冇攻擊動作近玩家＋期間受傷 → teleport 返巢全滿・返瞓・announce「首領脫離戰鬥」有出（queue/current）・stuckResets="+((G.bossStuckResets||0))+"");
+  }catch(err){ ok("stuck.reset", false, String(err&&err.message||err)); }
+  try{ /* fight.normal：圈內正常戰鬥 — 傷害全通、打得死、獎勵照計（回歸面） */
+    SAVE=fakeSave(s=>{ s.flags={}; s.firsts={}; s.tut={state:"done",step:6}; });
+    G=newGame(); G.haunt=false; G.started=true; startWave(1); G.mode="play";
+    const lair=G.lairs.find(l=>l.id==="kunlun"); const be=G.enemies.find(e=>e.lairId==="kunlun");
+    G.player.hp=1000000; G.player.x=lair.x; G.player.y=lair.y; tickLairTriggers(); G.time+=LAIR_WARN_S+0.1; tickLairTriggers();
+    G.player.x=lair.x+50; G.player.y=lair.y;
+    const kills0=G.kills, ess0=(SAVE.lairMats&&SAVE.lairMats.essence)||0;
+    let guard=0; while(!be.dead && guard<60){ damageEnemy(be, 20000, false, "jadeshot"); guard++; }
+    ok("fight.normal", be.dead && G.kills===kills0+1 && lair.alive===false && ((SAVE.lairMats&&SAVE.lairMats.essence)||0)===ess0+1, "圈內正常戰鬥：傷害全通（"+guard+" 擊打死）・擊殺計數 +1・巢穴 alive→false（respawn 計時接手）・巢穴精華 +1（獎勵照計，冇俾閘誤傷）");
+  }catch(err){ ok("fight.normal", false, String(err&&err.message||err)); }
   try{ /* p0.serial＋p0.toast＋p0.input：同一場景三段取樣 */
     const menuWasOnP = $("menuOverlay") && $("menuOverlay").classList.contains("on");
     SAVE=fakeSave(s=>{ s.tut={state:"active",step:1}; s.flags={}; s.firsts={}; });
@@ -10513,6 +10781,132 @@ function gateSelfCheck(){
     const hudOk = !!ms && !!ms.querySelector(".hud-glyph") && /\d/.test(($("momentumText")||{}).textContent||"") && !!$("jadeText") && /\d/.test(($("jadeText")||{}).textContent||"0");
     ok("hud.glyph", hudOk, "HUD 計量 glyph 化：獸勢條以「勢」glyph＋數字呈現（文字標籤退入 title／詳情）；玉計量 = 玉 glyph＋數字在場");
   }catch(err){ ok("hud.glyph", false, String(err&&err.message||err)); }
+  /* ================= NH-STARTFLOW 新斷言組（A 開局淨化／凍結可見／world watchdog・B 開局流程・C icon・D 巢穴再平衡） ================= */
+  try{ /* start.purge：beginRun 硬性淨化 — 開局唔准有回收／復原殘留 */
+    SAVE=fakeSave(); G=fakeG(g=>{ g.gearRecycled=7; g.lootQueue=[{key:"sword",stars:0,god:null}]; g.pendingLoot={key:"bow",stars:0,god:null}; });
+    gearUndoState={ type:"recycle", inst:{key:"sword",stars:0,god:null}, rv:10 };
+    const gtEl=$("gearToast"); if(gtEl) gtEl.style.display="block";
+    beginRun();
+    const purged = G.gearRecycled===0 && G.lootQueue.length===0 && G.pendingLoot===null && gearUndoState===null && (!gtEl || gtEl.style.display==="none");
+    ok("start.purge", purged, "NH-STARTFLOW 開局淨化：beginRun 後 gearRecycled="+G.gearRecycled+"・lootQueue="+(G.lootQueue||[]).length+"・pendingLoot="+G.pendingLoot+"・gearUndoState="+gearUndoState+"・gearToast display="+((gtEl||{}).style||{}).display+"（開局第一秒唔准有自動回收 toast／復原決定殘留）");
+  }catch(err){ ok("start.purge", false, String(err&&err.message||err)); }
+  try{ /* start.autogear：firstKill 之前 loot 只入隊唔 drain */
+    SAVE=fakeSave(); G=fakeG(g=>{ g.kills=0; g.weapons=[{key:"jadeshot",lv:1,tier:1,cd:0}]; g.lootQueue=[]; g.pendingLoot=null; g.runFinds=[]; g.gearRecycled=0; });
+    routeLootInstance({key:"sword",stars:0,god:null});
+    const queued = G.lootQueue.length===1 && G.pendingLoot===null && G.gearRecycled===0;
+    G.kills=1; drainLootQueue();
+    const drained = G.lootQueue.length===0 && (G.pendingLoot!==null || G.weapons.length>1 || (G.runFinds||[]).length>0 || G.gearRecycled>0);
+    ok("start.autogear", queued && drained, "NH-STARTFLOW firstKill 閘：kills=0 嗰陣 routeLootInstance 只入隊唔出決定面唔回收="+queued+"；kills=1 後 drainLootQueue 照處理="+drained);
+  }catch(err){ ok("start.autogear", false, String(err&&err.message||err)); }
+  try{ /* freeze.visible：bar 俾高級面壓住 → 凍結解除＋G.t 推進 */
+    const realTUT2=TUT_LIVE; TUT_LIVE=true;
+    SAVE=fakeSave(s=>{ s.tut={state:"active",step:2}; });
+    G=newGame(); G.haunt=false; G.started=true; G.mode="play"; G.tut.activeStep=2;
+    hideAll(); tutRefreshBar(); faceSync(); /* 清走閘門前段殘留嘅面壓制（冇高級面在場嗰陣 faceSync 會還原 bar 可見） */
+    const visFrozen = tutFrozenNow()===true;
+    $("tutBar").classList.add("face-hide"); /* 模擬決定面在場壓走 bar（faceSync 嘅實作結果） */
+    const heldNotFrozen = tutFrozenNow()===false;
+    const t0=G.t; update(1/60); update(1/60);
+    const worldMoved = G.t>t0;
+    $("tutBar").classList.remove("face-hide"); tutRefreshBar();
+    TUT_LIVE=realTUT2;
+    ok("freeze.visible", visFrozen && heldNotFrozen && worldMoved, "NH-STARTFLOW 凍結可見法：步在場＋bar 可見 → tutFrozenNow()="+visFrozen+"；bar 加 .face-hide（俾高級面壓住）→ 凍結即時解除="+heldNotFrozen+"・update 後 G.t "+t0+"→"+G.t+" 有推進="+worldMoved+"（唔再隱形凍結）");
+  }catch(err){ TUT_LIVE=false; ok("freeze.visible", false, String(err&&err.message||err)); }
+  try{ /* world.watch：注入假凍結（traceJ＋hitStop 阻塞）→ watchdog 3 秒自解 */
+    SAVE=fakeSave(s=>{ s.tut={state:"done",step:6}; });
+    G=newGame(); G.haunt=false; G.started=true; G.mode="play"; G.player.hp=G.player.maxHp;
+    hideAll(); gearToastHide();
+    G.traceJ={ t:99 }; G.hitStop=5;
+    const ww0=window.__worldWatch; ww0.lastT=G.t; ww0.lastMove=((typeof performance!=="undefined"&&performance.now)?performance.now():Date.now())-4000; const fired0=ww0.fired;
+    worldWatchTick(0.016);
+    const fired = ww0.fired===fired0+1 && G.traceJ===null && G.hitStop===0;
+    ok("world.watch", fired, "NH-STARTFLOW world-tick watchdog：mode=play＋冇可見面＋G.t 停 4 秒（注入 traceJ／hitStop 阻塞源）→ worldWatchTick 自解：fired "+fired0+"→"+ww0.fired+"・traceJ 清="+(""===null||G.traceJ===null)+"・hitStop 清="+(G.hitStop===0));
+  }catch(err){ ok("world.watch", false, String(err&&err.message||err)); }
+  try{ /* icons.svg：#skills＋#consumBar 冇單字 glyph・CONSUMABLES 全表有 icon */
+    const skEls=Array.from(document.querySelectorAll("#skills .sk-glyph"));
+    const skOk = skEls.length===12 && skEls.every(el=>!!el.querySelector("svg"));
+    const allConsumIcons = CONSUMABLES.every(c=>!!(CONSUM_ICON[c.id]&&ICON_PATHS[CONSUM_ICON[c.id]]));
+    SAVE=fakeSave(); G=fakeG(g=>{ g.consumables={bloodsmall:2, flyorder:1, revivepill:1}; g.loadout=["bloodsmall","flyorder","revivepill"]; });
+    renderConsumables();
+    const btns=Array.from(document.querySelectorAll("#consumBar .consum-btn"));
+    const cbOk = btns.length===3 && btns.every(b=>!!b.querySelector("svg"));
+    const singleChar = btns.some(b=>/^[一-鿿]$/.test((b.textContent||"").trim()));
+    ok("icons.svg", skOk && cbOk && allConsumIcons && !singleChar, "NH-ICONS：#skills "+skEls.length+" 掣 .sk-glyph 全部含 SVG pictogram="+skOk+"；#consumBar 3 掣全部含 SVG="+cbOk+"・冇單一 CJK 字元掣面="+(!singleChar)+"；CONSUMABLES 全表 "+CONSUMABLES.length+" 隻全部有 icon="+allConsumIcons);
+  }catch(err){ ok("icons.svg", false, String(err&&err.message||err)); }
+  try{ /* start.flow：fresh 存檔 TITLE→STORY→PREP→HUNT ≤3 click＋第一隻敵在場 */
+    const realTUT3=TUT_LIVE;
+    SAVE=fakeSave(s=>{ s.totals.runs=0; s.tut={state:"active",step:1}; s.unlocks=s.unlocks||{}; s.unlocks.startPick=0; });
+    G=newGame(); G.haunt=false;
+    window.__startFlow.clicks=0;
+    showTitle();
+    const titleOn = $("titleOverlay").classList.contains("on");
+    $("titleEnterBtn").click();
+    const storyOn = $("storyOverlay").classList.contains("on");
+    $("storySkipBtn").click();
+    const prepOn = $("prepOverlay").classList.contains("on");
+    $("prepStartBtn").click();
+    const inPlay = G.mode==="play" && G.wave===1 && G.enemies.some(e=>!e.dead);
+    const clicksOk = window.__startFlow.clicks<=3;
+    if(storyTimer){ clearInterval(storyTimer); storyTimer=null; }
+    TUT_LIVE=realTUT3;
+    ok("start.flow", titleOn && storyOn && prepOn && inPlay && clicksOk, "NH-STARTFLOW 開局流程：TITLE 在場="+titleOn+" → 入夜 → STORY="+storyOn+" → 跳過 → PREP="+prepOn+" → 開始夜獵 → mode=play・wave=1・第一隻敵在場="+inPlay+"；總 click="+window.__startFlow.clicks+"（≤3・跳過故事計 1）");
+  }catch(err){ ok("start.flow", false, String(err&&err.message||err)); }
+  try{ /* dev.bootface：developed 存檔＋閘門借用後 hideAll 殘留死局 → restoreBootFace 即還原 TITLE；bootFaceWatchTick 累積 >3s 同樣還原＋__worldWatch.fired+1 */
+    SAVE=fakeSave(s=>{ s.tut={state:"done",step:6}; s.totals.runs=14; s.unlocks.startPick=2; });
+    G=newGame(); G.haunt=false;
+    hideAll();
+    const noFace = !document.querySelector(".overlay.on") && !G.started;
+    const restored = restoreBootFace()===true && $("titleOverlay").classList.contains("on");
+    hideAll();
+    const wwF0=window.__worldWatch.fired;
+    bootFaceWatchTick(1.6); const midNoFire = window.__worldWatch.fired===wwF0 && !$("titleOverlay").classList.contains("on");
+    bootFaceWatchTick(1.6);
+    const watchOk = window.__worldWatch.fired===wwF0+1 && $("titleOverlay").classList.contains("on");
+    ok("dev.bootface", noFace && restored && midNoFire && watchOk, "NH-P0B boot 面還原：developed 存檔＋hideAll 殘留（冇面 .on・未入局）="+noFace+" → restoreBootFace 即還原 TITLE="+restored+"；bootFaceWatchTick 1.6s 未觸發="+midNoFire+"・累積 >3s → fired+1＋TITLE 還原="+watchOk);
+  }catch(err){ ok("dev.bootface", false, String(err&&err.message||err)); }
+  try{ /* dev.noautoskip：story 冇自動跳計時器（storyTimer 永遠 null・面板停格）＋flowTapOk 冷卻語義（真 pointer 400ms 內擋・程式 click 唔擋） */
+    SAVE=fakeSave(s=>{ s.totals.runs=0; s.tut={state:"active",step:1}; });
+    G=newGame(); G.haunt=false;
+    hideAll(); const so=$("storyOverlay"); if(so) so.classList.add("on"); storyShow(0);
+    const noTimer = storyTimer===null && storyIdx===0;
+    hideAll(); /* 面切換 → 冷卻起點 */
+    const blockReal = flowTapOk({detail:1})===false;
+    const passSynthetic = flowTapOk({detail:0})===true && flowTapOk(null)===true;
+    ok("dev.noautoskip", noTimer && blockReal && passSynthetic, "NH-P0B 冇自動跳：storyShow 後 storyTimer=null（自動播已刪）="+noTimer+"・面板停喺第 1 格；面切換後真 pointer click（detail=1）俾 400ms 冷卻擋="+blockReal+"・程式化 click（detail=0）唔擋="+passSynthetic);
+  }catch(err){ ok("dev.noautoskip", false, String(err&&err.message||err)); }
+  try{ /* dev.flowchain：developed 存檔成條入場鏈 — TITLE → 入夜（返嚟玩家直入營地・冇 story）→ start → 出獵整備 draft（startPick）→ 揀滿 → mode=play＋敵在場 */
+    SAVE=fakeSave(s=>{ s.tut={state:"done",step:6}; s.totals.runs=14; s.unlocks.startPick=2; });
+    G=newGame(); G.haunt=false;
+    window.__startFlow.clicks=0;
+    showTitle();
+    const tOn=$("titleOverlay").classList.contains("on");
+    $("titleEnterBtn").click();
+    const menuOn=$("menuOverlay").classList.contains("on") && !$("storyOverlay").classList.contains("on");
+    $("startBtn").click();
+    const draftOn = G.mode==="draft" && $("draftOverlay").classList.contains("on") && (G.pendingLevels||0)>0;
+    let guard=0;
+    while(G.mode==="draft" && guard<8){ const b=(typeof draftBtns!=="undefined"?draftBtns:[]).find(x=>x&&!x.disabled); if(!b) break; b.click(); guard++; }
+    const inPlay = G.mode==="play" && !!G.started && G.enemies.some(e=>!e.dead);
+    ok("dev.flowchain", tOn && menuOn && draftOn && inPlay, "NH-P0B developed 入場鏈：TITLE="+tOn+" → 入夜 → 營地（返嚟玩家・冇 story）="+menuOn+" → start → 出獵整備 draft（startPick pendingLevels）="+draftOn+" → 揀滿 "+guard+" 次 → mode=play・敵在場="+inPlay);
+  }catch(err){ ok("dev.flowchain", false, String(err&&err.message||err)); }
+  try{ /* lair.balance：分級啟用＋出生零 wake＋邊緣預警＋leash（NH-STARTFLOW 語義 — 行 dorm1 現行 API：lairUnlocked 分級／G.time 預警期限／tickBossGate leash reset，檢查項同原版逐項對應，冇放寬） */
+    SAVE=fakeSave(s=>{ s.flags={}; s.firsts={}; s.tut={state:"done",step:6}; });
+    G=newGame(); G.haunt=false; G.started=true; startWave(1); G.mode="play";
+    const lz=G.lairs.find(l=>l.id==="leize"), kl=G.lairs.find(l=>l.id==="kunlun");
+    const tiersOk = lairUnlocked(lz)===false && lairUnlocked(kl)===true && !G.enemies.some(e=>e.lairId==="leize") && G.enemies.some(e=>e.lairId==="kunlun");
+    G.player.hp=1000000; G.player.x=WORLD.w/2; G.player.y=WORLD.h/2;
+    for(let i=0;i<10;i++) tickLairTriggers();
+    const dormOk = tiersOk && !lz.woken && !lz.warnAt && !kl.woken;
+    G.player.x=kl.x+LAIR_WAKE_R+30; G.player.y=kl.y; tickLairTriggers();
+    G.player.x=kl.x; G.player.y=kl.y; tickLairTriggers();
+    const warnOk = !!kl.warnAt && !kl.woken;
+    G.time += LAIR_WARN_S+0.1; tickLairTriggers();
+    const kb=G.enemies.find(e=>e.lairId==="kunlun");
+    const wakeOk = kl.woken===true && !!kb && kb.woken===true;
+    let leashOk=false;
+    if(kb){ G.player.x=kl.x+50; G.player.y=kl.y; damageEnemy(kb, 1000, false, "jadeshot"); G.player.x=kl.x+LAIR_LEASH_R+80; G.player.y=kl.y; kb.x=kl.x+LAIR_LEASH_R+30; kb.y=kl.y; update(0.1); leashOk = kb.hp===kb.maxHp && kb.woken===false && kl.woken===false && Math.hypot(kb.x-kl.x,kb.y-kl.y)<1; }
+    ok("lair.balance", dormOk && warnOk && wakeOk && leashOk, "NH-STARTFLOW 巢穴再平衡（dorm1 API 對應）：波1 啟用級（雷澤封印・冇守巢者・崑崙墟 active）="+tiersOk+"；企出生點連 tick → 零 wake／零預警="+dormOk+"；入已啟用巢圈（邊緣觸發）→ 先 "+LAIR_WARN_S+" 秒預警未 wake="+warnOk+"；預警期滿 → wake="+wakeOk+"；boss 追出 leash（"+LAIR_LEASH_R+"）→ tickBossGate 返巢・回滿・重新沉睡="+leashOk);
+  }catch(err){ ok("lair.balance", false, String(err&&err.message||err)); }
   announceReset(); sfxReset();
   SAVE=realSAVE; G=realG;
   { const dov=$("draftOverlay"); if(dov) dov.classList.remove("on"); if(typeof tutRefreshBar==="function") tutRefreshBar(); } /* NH-FTUE-FIX：閘門借用完交返乾淨畫面（draft 面收起・教學 pill 跟真存檔狀態） */
@@ -10522,7 +10916,25 @@ function gateSelfCheck(){
 }
 setTimeout(()=>{ syncChrome(); applyCtlMode(); if(window.matchMedia && matchMedia("(pointer:fine)").matches && matchMedia("(hover:hover)").matches) document.body.classList.add("kb"); const mo0=$("menuOverlay"); if(mo0) styleNumsIn(mo0); }, 0);
 /* 生產閘門延後到 load 之後先跑：harness 內含 60 秒 pilot 模擬，喺 parse 期間行會拖慢 DOMContentLoaded（實測本機 12–14 秒、審計 15 秒上限超標）— UI chrome 照 0ms 起，閘門 load+400ms 補跑，__gateReport 語義不變 */
-function runGateDeferred(){ try{ window.__gateReport = gateSelfCheck(); }catch(e){ window.__gateReport={error:String(e&&e.message||e)}; } }
+function restoreBootFace(){ /* NH-P0B：借用流程（閘門）完事後 boot 面必須還原 — hideAll 殘留＋mode=menu＋冇面 .on = 一刷新即死局（Hector 21:33 真機：標題閃過→戰場凍結冇 HUD 冇怪）。已入局／有面喺場就唔掂 */
+  try{
+    if(typeof G!=="undefined" && G && G.started) return false;
+    if(document.querySelector(".overlay.on")) return false;
+    showTitle(); return true;
+  }catch(e){ return false; }
+}
+let bootFaceWatchT=0;
+function bootFaceWatchTick(raw){ /* NH-P0B boot 面看門狗：未入局＋冇任何可見面持續 >3 秒 = boot 面缺失（俾借用流程／異常路徑食咗）→ 自動還原 TITLE＋留痕（__worldWatch.fired 同步計・lastReason 印原因） */
+  const ww=window.__worldWatch; if(!ww) return;
+  if((typeof G!=="undefined" && G && G.started) || faceAnyVisible()){ bootFaceWatchT=0; return; }
+  bootFaceWatchT+=raw;
+  if(bootFaceWatchT>3){
+    bootFaceWatchT=0; ww.fired++; ww.lastReason="未入局＋冇可見面超過 3 秒（boot 面缺失）— 已還原 TITLE";
+    try{ console.warn("[NH-P0B boot-face-watch] "+ww.lastReason); }catch(e){}
+    restoreBootFace();
+  }
+}
+function runGateDeferred(){ try{ window.__gateReport = gateSelfCheck(); }catch(e){ window.__gateReport={error:String(e&&e.message||e)}; } restoreBootFace(); /* NH-P0B：閘門借用 SAVE/G/DOM 完事 — SAVE/G 閘門自己還原，面都要還原返 TITLE，唔准留 hideAll 死局 */ }
 if(document.readyState==="complete") setTimeout(runGateDeferred, 400); else window.addEventListener("load", ()=>setTimeout(runGateDeferred, 400));
 /* ---------- 長按詳細卡（Hector）：短㩒照舊意思；長㩒 400ms 開完整詳細卡，唔觸發短㩒 ---------- */
 const LP_SEL = ".card, .sel-btn, .meta-row, .more-row";
@@ -10590,8 +11002,37 @@ function updateHUD(){
   { const pw=$("bossPoiseWrap"); if(pw){ let be=(G.bossRef&&!G.bossRef.dead&&G.bossRef.poiseMax)?G.bossRef:null; if(!be) for(const e of (G.enemies||[])){ if(!e.dead&&e.boss&&e.poiseMax&&(e.poise>0||e.breakT>0)){ be=e; break; } } const show=!!be && ((be.poise||0)>0 || (be.breakT||0)>0 || be===G.bossRef); if(!show){ pw.classList.remove("on","broken"); } else { pw.classList.add("on"); pw.classList.toggle("broken",(be.breakT||0)>0); const f=$("bossPoiseFill"); if(f) f.style.width=Math.round((be.poise||0)/be.poiseMax*100)+"%"; const tx=$("bossPoiseText"); if(tx) tx.textContent=(be.breakT>0)?"破防中！":("破勢 "+Math.round((be.poise||0)/be.poiseMax*100)+"%"); } } } /* P0：POISE 顯示逐幀對返真狀態 — 未受擊／未破勢唔准出「破防中」 */
   { const mf=$("momentumFill"), mt2=$("momentumText"); if(mf&&mt2){ const m=(G.momentum===undefined?50:G.momentum), lv=momentumLevel(m); mf.style.width=Math.max(0,Math.min(100,m))+"%"; mf.style.background = lv>0 ? "repeating-linear-gradient(90deg,#46e0a0 0 8px,#2a9a68 8px 10px)" : (lv<0 ? "repeating-linear-gradient(90deg,#e0684a 0 8px,#9c3d31 8px 10px)" : "repeating-linear-gradient(90deg,#e0b56a 0 8px,#b08a4a 8px 10px)"); mt2.textContent=(lv>0?"勢盛":(lv<0?"勢危":"均勢"))+" "+Math.round(m); } } /* WAVE-3-HORDE 獸勢：HUD 邊條（永不搶中心） */
 }
-function instantRestart(){ TUT_LIVE=true; newGame(); G.started=true; startWave(1); if(G.pendingLevels>0) openDraft(); }
-$("startBtn").addEventListener("click", ()=>{ beep(523,0.1,"square",0.05); TUT_LIVE=true; tutComplete(6); /* NH-FTUE-FIX：離開營地開局 = 步6 完成（喺 newGame 之前計） */ if(G.heroId!==selHero||G.modeId!==selMode||G.calamity!==((selMode==="calamity")?selCalamity:0)) newGame(); G.started=true; startWave(1); if(G.pendingLevels>0) openDraft(); });
+/* ---------- NH-STARTFLOW 開局流程：TITLE →（首次）STORY×3 → PREP → HUNT ----------
+   節奏法（Hector 裁決）：2–3 click 入 gameplay，唔准一開頁丟人入空白地圖，唔准快到零介紹。
+   首次：入夜(1) → 故事跳過(1) → 開始夜獵(1) = 3 click；返嚟嘅玩家：入夜(1) → 營地開始夜獵(1) = 2 click。
+   startPick 開局 draft 改做 launch 之前嘅「出獵整備」面（_prepLaunch）— 世界未開始，面係可見嘅，揀完先 startWave(1)。 */
+window.__startFlow = { clicks:0 };
+function flowClick(){ window.__startFlow.clicks++; }
+function beginRun(){ /* 開局淨化單一出處：launch 前硬性歸零／清空 — gearRecycled／lootQueue／pendingLoot／gearUndoState／gearToast 殘留一律唔准入局 */
+  if(!G) return;
+  G.gearRecycled=0; G.lootQueue=[]; G.pendingLoot=null;
+  try{ gearUndoState=null; }catch(e){}
+  const gt=$("gearToast"); if(gt){ gt.style.display="none"; gt.style.pointerEvents="none"; }
+}
+function launchRun(){ beginRun(); G.started=true; startWave(1); }
+const STORY_PANELS = [
+  { icon:"zone", t:"天裂", b:"玉由天跌落人間，獸食玉成魔，夜夜出獵。" },
+  { icon:"campfire", t:"營火", b:"廢墟營地入面，女媧守住最後一堆火 — 營火邊係安全區，亦係傳送點。" },
+  { icon:"dash", t:"點玩", b:"拖動走位、武器自動攻擊；儲玉升級揀牌。紅圈係首領巢穴 — 有準備先好入。活到天光。" }
+];
+let storyIdx=0, storyTimer=null;
+function showTitle(){ hideAll(); const jr=$("jadeRain"); if(jr && !jr.children.length){ for(let i=0;i<14;i++){ const s=document.createElement("i"); s.style.left=(Math.random()*98)+"%"; s.style.animationDuration=(2.6+Math.random()*2.8)+"s"; s.style.animationDelay=(Math.random()*3)+"s"; jr.appendChild(s); } } const to=$("titleOverlay"); if(to) to.classList.add("on"); }
+function storyShow(i){ storyIdx=i; const p=STORY_PANELS[i]; if(!p) return; const ic=$("storyIco"); if(ic) ic.innerHTML=iconSvg(p.icon,52); const tt=$("storyTitle"); if(tt) tt.textContent=p.t; const tx=$("storyText"); if(tx) tx.textContent=p.b; const ix=$("storyIdx"); if(ix) ix.textContent=(i+1)+" / "+STORY_PANELS.length; const nb=$("storyNextBtn"); if(nb) nb.textContent = i>=STORY_PANELS.length-1 ? "去準備 →" : "下一格 →"; /* NH-P0B：故事格唔准自己跳（Hector 21:33 裁決）— 自動播計時器成個刪走，只准㩒掣推進；storyTimer 保留宣告（永遠 null）俾舊 harness 行參照唔出錯 */ }
+function storyEnd(){ if(storyTimer){ clearInterval(storyTimer); storyTimer=null; } showPrep(); }
+function showPrep(){ hideAll(); const hd=(typeof HEROES!=="undefined" && HEROES[selHero])?HEROES[selHero].name:"獵手"; const pt=$("prepText"); if(pt) pt.textContent="獵手："+hd+"。今夜目標：活到天光。第一波先學走位同自動攻擊，儲玉升級揀牌；紅圈係首領巢穴，未準備好唔好入。"; const dn=$("prepDraftNote"); if(dn) dn.textContent=(G&&(G.pendingLevels||0)>0)?("出獵整備：有 "+G.pendingLevels+" 次免費揀牌 — 㩒開始夜獵之後、入場之前揀好。"):""; const po=$("prepOverlay"); if(po) po.classList.add("on"); }
+function prepGo(){ if(!G) return; if((G.pendingLevels||0)>0){ G._prepLaunch=true; hideAll(); openDraft(); } else launchRun(); }
+function enterNight(){ TUT_LIVE=true; const fresh=((SAVE.totals&&SAVE.totals.runs)||0)===0 && tutState().state==="active"; if(fresh){ hideAll(); const so=$("storyOverlay"); if(so) so.classList.add("on"); storyShow(0); } else { hideAll(); const mo=$("menuOverlay"); if(mo) mo.classList.add("on"); G.mode="menu"; renderMenu(); } }
+$("titleEnterBtn").addEventListener("click", e=>{ if(!flowTapOk(e)) return; flowClick(); beep(523,0.1,"square",0.05); enterNight(); });
+$("storyNextBtn").addEventListener("click", e=>{ if(!flowTapOk(e)) return; flowClick(); beep(440,0.07,"square",0.04); if(storyIdx<STORY_PANELS.length-1) storyShow(storyIdx+1); else storyEnd(); });
+$("storySkipBtn").addEventListener("click", e=>{ if(!flowTapOk(e)) return; flowClick(); storyEnd(); });
+$("prepStartBtn").addEventListener("click", e=>{ if(!flowTapOk(e)) return; flowClick(); beep(523,0.1,"square",0.05); prepGo(); });
+function instantRestart(){ TUT_LIVE=true; newGame(); launchRun(); if(G.pendingLevels>0) openDraft(); }
+$("startBtn").addEventListener("click", e=>{ if(!flowTapOk(e)) return; beep(523,0.1,"square",0.05); flowClick(); TUT_LIVE=true; tutComplete(6); /* NH-FTUE-FIX：離開營地開局 = 步6 完成（喺 newGame 之前計） */ if(G.heroId!==selHero||G.modeId!==selMode||G.calamity!==((selMode==="calamity")?selCalamity:0)) newGame(); const fresh=((SAVE.totals&&SAVE.totals.runs)||0)===0 && tutState().state==="active"; if(fresh) showPrep(); else prepGo(); /* NH-STARTFLOW：首次經 PREP 面先 launch；返嚟嘅玩家直出獵（startPick draft 係 prepGo 內嘅出獵整備面，launch 前揀好） */ });
 $("restartBtn").addEventListener("click", instantRestart);
 $("restartBtn2").addEventListener("click", instantRestart);
 $("copyShareBtn").addEventListener("click", ()=>{ copyText($("shareText").textContent, $("shareMsg"), "戰績已複製 ✓ 去貼俾朋友睇"); });
@@ -10902,7 +11343,7 @@ window.addEventListener("keydown", e=>{
   } else if(mode==="menu"){
     const mn=code.indexOf("Digit")===0?+code.slice(5):0;
     if(mn>=1&&mn<=5){ e.preventDefault(); setMenuTab(["camp","hunt","hunter","codex","more"][mn-1]); }
-    else if(code==="Enter"||code==="Space"){ e.preventDefault(); $("startBtn").click(); }
+    else if(code==="Enter"||code==="Space"){ e.preventDefault(); if(e.repeat) return; if($("titleOverlay").classList.contains("on")) $("titleEnterBtn").click(); else if($("storyOverlay").classList.contains("on")) $("storyNextBtn").click(); else if($("prepOverlay").classList.contains("on")) $("prepStartBtn").click(); else $("startBtn").click(); } /* NH-STARTFLOW-RI：Enter/Space 沿開局流程推進（標題→故事→準備→出獵），冇流程面嗰陣先係營地開始掣 */
   } else if(mode==="milestone"){
     if(code==="Enter"||code==="Space"){ e.preventDefault(); $("milestoneBtn").click(); }
   } else if(mode==="nightchoice"){
@@ -10982,7 +11423,7 @@ function update(dt){
      faceWatchdogTick 唔會誤觸發（mode 保持 "play"＋tutBar 係可見面），唔好為凍結改 watchdog。
      tickLairTriggers 喺 loop 派發之前照行嗰課唔走樣：凍結期間入圈照 wake＋補 spawn（觸發評估唔係世界模擬；
      spawn 出嚟嘅守巢者同樣凍住，解凍先郁）。 */
-  if(tutFrozenNow()){ tutTick(dt); tutFrozenMove(dt); return; }
+  if(tutFrozenNow()){ tutTick(dt); if(G.tut && G.tut.beat==="do") tutFrozenMove(dt); return; } /* 兩拍制：READ／WAIT 拍唔呼叫移動 — 玩家全凍 */
   const p=G.player; G.t+=dt; G.time+=dt;
   tickInputBuffer(); /* 輸入緩衝：冷卻完嗰幀即刻出 */
   if(G.counterT>0) G.counterT-=dt;
@@ -11244,10 +11685,11 @@ function update(dt){
          update 內原位照呼叫（pilot 量度路徑不變），loop() 另外每幀直行 tickLairTriggers，唔再單靠 update 呢條 mode 閘 */
       if(lair.alive) lairWakeCheck(lair);
       if(!lair.alive) lair.woken=false;
-      if(!lair.alive){ lair.respawnT-=dt; if(lair.respawnT<=0){ const lb=spawnLairBoss(lair); if(lb){ lair.alive=true; dmgNum(p.x,p.y-58,lair.name+" 首領重生","#e0684a",true); } else lair.respawnT=5; /* 守門者未放行（出雲深淵）：靜靜等，唔扮重生 */ } }
+      if(!lair.alive){ lair.respawnT-=dt; if(lair.respawnT<=0){ if(!lairUnlocked(lair)){ lair.respawnT=5; /* 波次封印中：唔准偷步重生 */ } else { const lb=spawnLairBoss(lair); if(lb){ lair.alive=true; dmgNum(p.x,p.y-58,lair.name+" 首領重生","#e0684a",true); } else lair.respawnT=5; /* 守門者未放行（出雲深淵）：靜靜等，唔扮重生 */ } } }
     }
     if(G.cratePending>0 && G.mode==="play"){ G.cratePending--; G.pendingLevels++; openDraft(); return; }
   }
+  tickBossGate(dt); /* 首領閘 tick：leash 返巢 reset／無敵位偵測／resetting 落旗／入場無敵倒數 — 同 lair 觸發一樣，唔靠逐個武器自律 */
   /* projectiles — spatial hash (cell 72) rebuilt per frame; squared distances, no hypot in the hot loop */
   const SH=new Map();
   for(const e of G.enemies){ if(e.dead) continue; const kk=((e.x/72)|0)+":"+((e.y/72)|0); let a=SH.get(kk); if(!a){ a=[]; SH.set(kk,a); } a.push(e); }
@@ -11313,6 +11755,7 @@ function update(dt){
       if(e.burnTick>=0.5){ e.burnTick=0; damageEnemy(e, Math.max(1,e.maxHp*0.012), false, "dot"); if(e.dead) continue; } }
     if(e.poisonT>0){ e.poisonT-=dt; e.poisonTick+=dt; if(Math.random()<dt*4) burst(e.x,e.y-e.r,"#7df0bb",1,26,0.35,2);
       if(e.poisonTick>=0.5){ e.poisonTick=0; damageEnemy(e, Math.max(1,e.maxHp*0.010), false, "dot"); if(e.dead) continue; } }
+    if(e.lairId && !e.woken) continue; /* 沉睡守巢者（未 wake／預警中）：唔郁、唔攻、零接觸傷 — 狀態時鐘行完就停喺巢心瞓；傷害另有總閘封死 */
     if(e.chillT>0){ e.chillT-=dt; if(e.chillT<=0) e.chill=0; }
     if(e.freezeT>0) e.freezeT-=dt;
     if(e.stunT>0) e.stunT-=dt;
@@ -11682,11 +12125,16 @@ function render(){
   }
   for(const lair of G.lairs){
     if(lair.discovered) drawStone(lair.x, lair.y+70, null, "#9adbe8");
-    if(lair.alive){ /* 危險造型：紅色棘邊警戒圈（半徑 = 觸發半徑 LAIR_WAKE_R，印＝計）+ 危 pill + 觸發規則印喺名牌 */
+    if(lair.alive && !lairUnlocked(lair)){ /* 波次封印中：灰虛線沉睡圈＋蘇醒波數牌（打唔入、打唔醒 — 傷害閘 reason=sealed） */
+      ctx.save(); ctx.strokeStyle="rgba(140,130,110,.55)"; ctx.lineWidth=2; ctx.setLineDash([4,7]); ctx.beginPath(); ctx.arc(lair.x,lair.y,LAIR_WAKE_R,0,7); ctx.stroke(); ctx.restore();
+      ctx.font='900 11px "Noto Serif TC",serif'; ctx.textAlign="center"; ctx.fillStyle="#0d0a08"; ctx.fillText(lair.name+" — 封印中・第 "+(LAIR_WAVE[lair.id]||1)+" 波蘇醒", lair.x+1, lair.y-55); ctx.fillStyle="#9a8a6d"; ctx.fillText(lair.name+" — 封印中・第 "+(LAIR_WAVE[lair.id]||1)+" 波蘇醒", lair.x, lair.y-56);
+    }
+    else if(lair.alive){ /* 危險造型：紅色棘邊警戒圈（半徑 = 觸發半徑 LAIR_WAKE_R，印＝計）+ 危 pill + 觸發規則印喺名牌 */
       ctx.save(); ctx.strokeStyle="rgba(224,80,60,.8)"; ctx.lineWidth=2.5; ctx.setLineDash([9,6]); ctx.beginPath(); ctx.arc(lair.x,lair.y,LAIR_WAKE_R,0,7); ctx.stroke(); ctx.restore();
       ctx.strokeStyle="rgba(242,201,76,.6)"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(lair.x,lair.y,44+Math.sin(G.t*3)*3,0,7); ctx.stroke();
       ctx.font='900 12px "Noto Serif TC",serif'; ctx.textAlign="center"; ctx.fillStyle="#0d0a08"; ctx.fillText(lair.name+" — "+ENEMIES[lair.boss].name+" ・"+t("lair_danger"), lair.x+1, lair.y-55); ctx.fillStyle="#ff7a5c"; ctx.fillText(lair.name+" — "+ENEMIES[lair.boss].name+" ・"+t("lair_danger"), lair.x, lair.y-56);
       ctx.font='900 10px "Noto Serif TC",serif'; ctx.fillStyle="#0d0a08"; ctx.fillText(t("lair_rule"), lair.x+1, lair.y-41); ctx.fillStyle="#ffb59a"; ctx.fillText(t("lair_rule"), lair.x, lair.y-42);
+      if(lair.warnAt){ ctx.font='900 11px "Noto Serif TC",serif'; ctx.fillStyle="#0d0a08"; ctx.fillText("驚醒中 "+Math.max(0,Math.ceil(lair.warnAt-(G.time||0)))+" 秒 — 離圈可取消", lair.x+1, lair.y-69); ctx.fillStyle="#ff7a5c"; ctx.fillText("驚醒中 "+Math.max(0,Math.ceil(lair.warnAt-(G.time||0)))+" 秒 — 離圈可取消", lair.x, lair.y-70); }
     } else { ctx.font='900 11px "Noto Serif TC",serif'; ctx.textAlign="center"; ctx.fillStyle="#c9b894"; ctx.fillText(lair.name+" 重生 "+fmtTime(Math.max(0,lair.respawnT)), lair.x, lair.y-50); }
   }
   /* corner braziers (camp) */
@@ -12096,15 +12544,110 @@ function faceWatchdogTick(raw){
   consumeDraftQueue();
   announceEvent("已自動解除卡住狀態", "有個暫停／決定狀態冇面可見超過 "+PENDING_WATCHDOG_S+" 秒 — 已還原戰場，排隊中嘅決定會重新出面", {prio:true});
 }
-function lairWakeCheck(lair){ /* 巢穴觸發單一出處：檢查＋補 spawn＋落旗，同一 tick 原子完成，唔讀任何 UI 狀態 */
+/* ---------- 巢穴 wake 流程（單一出處）：邊緣觸發／受擊驚動 → 3 秒預警（warnAt）→ wake 完成；預警取消／脫戰 reset 返瞓。
+   所有 wake 路徑（入圈、打沉睡 boss）共用呢度，唔准第二套。傷害點過閘見 bossGateReason（damageEnemy 頂）。 ---------- */
+function wipeBossStatus(e){ if(!e) return; e.burnT=0; e.burnTick=0; e.poisonT=0; e.poisonTick=0; e.chill=0; e.chillT=0; e.freezeT=0; e.stunT=0; e.rootT=0; e.slow=0; e.shred=0; e.lieshang=0; e.breakT=0; e.pendingShift=null; e.shiftWarnT=0; e.armorCut=0; } /* 脫戰／取消嗰下 status 全清 — 唔准「上毒→行開→毒死」 */
+function lairWarnStart(lair, be){
+  if(!lair || lair.warnAt || lair.woken || !lairUnlocked(lair)) return false; /* 封印中：打唔醒（硬門檻） */
+  if(!be){ be=G.enemies.find(e=>!e.dead && e.lairId===lair.id); if(!be){ try{ be=spawnLairBoss(lair); }catch(e){} } }
+  if(!be) return false;
+  lair.warnAt=(G.time||0)+LAIR_WARN_S;
+  dmgNum(G.player.x, G.player.y-58, lair.name+" — 守巢者驚醒中…（"+LAIR_WARN_S+" 秒・離圈可取消）", "#e0684a", true); sfx.boss();
+  return true;
+}
+function lairWakeComplete(lair, be){
+  lair.warnAt=null; lair.woken=true;
+  if(be){ be.woken=true; be.engageT=G.time||0; be.lastActNearT=G.time||0; be.lastDmgT=0; }
+  dmgNum(G.player.x, G.player.y-58, lair.name+" — "+t("lair_wake"), "#e0684a", true); sfx.boss();
+}
+function lairWarnCancel(lair, be){
+  lair.warnAt=null; lair.wasIn=false;
+  if(be){ wipeBossStatus(be); be.lastDmgT=0; } /* 返瞓：唔留仇恨、唔留 DoT */
+}
+function resetLairBoss(lair, be, why){ /* 脫戰 reset（leash／無敵位）：teleport 返巢、全滿、status＋仇恨全清、回瞓；reset 唔跌嘢唔計殺（呢條路永不經 killEnemy） */
+  if(!lair || !be) return;
+  be.x=lair.x; be.y=lair.y; be.hp=be.maxHp; wipeBossStatus(be);
+  be.woken=false; be.resetting=true; be.resetUntil=(G.time||0)+1; /* 返巢後 1 秒傷害閘 reason=resetting */
+  be.engageT=0; be.lastActNearT=0; be.lastDmgT=0; be.phase2=false; be.dashState=0;
+  if(be.heads){ for(const hd of be.heads){ hd.hp=be.maxHp/be.heads.length; hd.broken=false; } be.headsBroken=0; be.headIdx=0; }
+  if(be.weakPart){ be.weakPart.hp=be.weakPart.maxHp; be.weakPart.broken=false; }
+  be.partsLeft=3;
+  lair.woken=false; lair.warnAt=null; lair.wasIn=false;
+  if(why==="stuck"){ G.bossStuckResets=(G.bossStuckResets||0)+1; announceEvent("首領脫離戰鬥", "地形異常，戰鬥重置 — "+lair.name+" 守巢者已返巢（全滿）"); }
+  else dmgNum(lair.x, lair.y-58, lair.name+" 守巢者返巢 — 脫戰重置（全滿）", "#c9b894", true);
+}
+function bossGateReason(e){ /* 首領傷害總閘：回攔截原因或者 null（放行）。boss 級 = 守巢者＋波次 boss＋scripted 首領（e.boss） */
+  if(!e || !e.boss || e.dead) return null;
+  if(e.resetting && (G.time||0) < (e.resetUntil||0)) return "resetting";
+  if((e.spawnGuardT||0)>0) return "spawning"; /* 入場動畫期間無敵 */
+  if(e.lairId){
+    const lair=lairById(e.lairId);
+    if(lair){ /* 巢穴本體喺 G.lairs 先有封印／沉睡／半徑語義（單位 fixture 冇 lairs 表嗰啲唔入呢閘） */
+      if(!lairUnlocked(lair)) return "sealed"; /* 波次封印：打唔入、打唔醒 */
+      if(lair.warnAt) return "warning"; /* 預警期照舊打唔入 */
+      if(!e.woken) return "dormant"; /* 瞓緊：打唔入（第一擊另行驚動，見 bossGateBlock） */
+      if(Math.hypot(G.player.x-lair.x, G.player.y-lair.y) > LAIR_LEASH_R) return "outofarena"; /* 玩家本人企喺戰鬥半徑外 — 寵／召喚入圈都唔計 */
+    }
+    return null;
+  }
+  if(e.waveBoss){
+    if(Math.hypot(G.player.x-e.x, G.player.y-e.y) > 340) return "outofarena"; /* 波次 boss arena：離 boss 本人太遠（遠程狙擊）唔計傷 */
+    return null;
+  }
+  return null;
+}
+function bossGateBlock(e, reason, srcKey){
+  lastBossBlock = { reason:reason, t:(typeof G!=="undefined" && G && G.time)||0, type:e.type, lairId:e.lairId||null };
+  try{ window.__lastBossBlock = lastBossBlock; }catch(_){}
+  if(reason==="sealed" || reason==="dormant" || reason==="warning"){ e.burnT=0; e.poisonT=0; e.burnTick=0; e.poisonTick=0; } /* 未開戰唔准掛 DoT 喺身 */
+  if(reason==="dormant" && e.lairId && srcKey!=="dot"){ const lair=lairById(e.lairId); if(lair && !lair.warnAt && !e.woken) lairWarnStart(lair, e); } /* 第一擊驚動 → 共用預警路（封印巢喺 lairWarnStart 內再擋多次） */
+  const now=(typeof G!=="undefined" && G && G.time)||0;
+  if(now-(e._blockNoteT||-9) >= 1.2){ e._blockNoteT=now; /* 浮字節流：唔准刷屏 */
+    if(reason==="sealed"){ const lair=lairById(e.lairId); dmgNum(e.x, e.y-e.r-16, "封印中・第 "+((lair&&LAIR_WAVE[lair.id])||1)+" 波蘇醒", "#9adbe8", true); }
+    else if(reason==="dormant") dmgNum(e.x, e.y-e.r-16, "沉睡 — 驚動咗佢！", "#e8b4d8", true);
+    else if(reason==="outofarena") dmgNum(e.x, e.y-e.r-16, "太遠 — 首領唔受呢啲攻擊", "#ffb0a0", true);
+  }
+}
+function tickBossGate(dt){ /* 每幀（update 內）：入場無敵倒數／resetting 落旗／leash reset／無敵位偵測 */
+  if(!G || !G.enemies || !G.player) return;
+  const now=G.time||0;
+  for(const e of G.enemies){
+    if(e.dead || !e.boss) continue;
+    if((e.spawnGuardT||0)>0) e.spawnGuardT=Math.max(0, e.spawnGuardT-dt);
+    if(e.resetting && now>=(e.resetUntil||0)) e.resetting=false;
+    if(!e.woken) continue;
+    /* 交戰信用：boss 攻擊動作有冇喺玩家附近發生 — 埋身／衝刺掠過／彈幕在飛都計，揮空都算交戰（正常風箏唔誤觸） */
+    const pd=Math.hypot(G.player.x-e.x, G.player.y-e.y);
+    if(pd<300 || (e.dashState>0 && pd<430) || G.eprojs.some(pr=>pr.src===e)) e.lastActNearT=now;
+    const stuck = e.lastDmgT && (now-(e.lastActNearT||0) >= BOSS_STUCK_S) && (e.lastDmgT > (e.lastActNearT||0)) && ((now-e.lastDmgT) < BOSS_STUCK_S) && ((now-(e.engageT||0)) >= BOSS_STUCK_S);
+    if(e.lairId){
+      const lair=lairById(e.lairId);
+      if(!lair || !e.woken) continue;
+      if(Math.hypot(e.x-lair.x, e.y-lair.y) > LAIR_LEASH_R){ resetLairBoss(lair, e, "leash"); continue; } /* 追出 leash → 返巢全滿 */
+      if(stuck){ resetLairBoss(lair, e, "stuck"); continue; } /* 無敵位／卡位：8 秒冇交戰但持續受傷 → teleport reset＋公告 */
+    } else if(e.waveBoss && stuck){
+      e.x=e.homeX; e.y=e.homeY; e.hp=e.maxHp; wipeBossStatus(e); e.resetting=true; e.resetUntil=now+1; e.lastDmgT=0; e.lastActNearT=now; e.engageT=now; G.bossStuckResets=(G.bossStuckResets||0)+1;
+      announceEvent("首領脫離戰鬥", "地形異常，戰鬥重置 — 首領已返位（全滿）");
+    }
+  }
+}
+function lairWakeCheck(lair){ /* 巢穴觸發單一出處：封印唔理 → 補 spawn → 邊緣觸發出預警 → 預警期滿 wake／離圈取消，唔讀任何 UI 狀態 */
   if(!lair || !lair.alive || !G || !G.player) return false;
   const p=G.player;
-  if(Math.hypot(p.x-lair.x, p.y-lair.y) >= LAIR_WAKE_R) return false;
+  if(!lairUnlocked(lair)){ lair.wasIn=false; return false; } /* 波次封印中：唔 spawn、唔 wake、唔預警 */
   let be=G.enemies.find(e=>!e.dead && e.lairId===lair.id);
   if(!be){ try{ be=spawnLairBoss(lair); }catch(e){} } /* 守巢者唔在場（spawn 曾被吞）→ 同一 tick 補返，唔等下一幀、唔靠任何旗 */
-  if(be && !be.woken){ be.woken=true; if(!lair.woken){ dmgNum(p.x,p.y-58,lair.name+" — "+t("lair_wake"),"#e0684a",true); sfx.boss(); } }
-  lair.woken=true;
-  return true;
+  const inCamp = Math.hypot(p.x-WORLD.w/2, p.y-WORLD.h/2) < CAMP_SAFE_R;
+  const inside = !inCamp && Math.hypot(p.x-lair.x, p.y-lair.y) < LAIR_WAKE_R;
+  if(lair.warnAt){
+    if(!inside){ lairWarnCancel(lair, be); return false; } /* 預警期離圈（或入返營火安全區）→ 取消，返瞓 */
+    if((G.time||0) >= lair.warnAt){ lairWakeComplete(lair, be); lair.wasIn=true; return true; }
+    lair.wasIn=true; return false;
+  }
+  if(lair.woken){ lair.wasIn=inside; return true; }
+  if(inside && !lair.wasIn) lairWarnStart(lair, be); /* 邊緣觸發：由圈外行入嚟先算數 — 出生／傳送直接喺圈入面唔偷步 wake */
+  lair.wasIn=inside;
+  return false;
 }
 function tickLairTriggers(){ /* loop() 每幀直行（run live 就計）— 同 mode／決定面／教學狀態完全解耦 */
   if(!G || !G.player || !G.lairs) return;
@@ -12116,6 +12659,20 @@ let last=performance.now(), fpsFrames=0, fpsTime=0;
 function tickWaveWatchdog(raw){ /* P0：開局後 1.5 秒波次仍未啟動（wave<1）而選單唔喺面 → 補 startWave(1)。成場空・WAVE 顯示「—」= 無聲死局 = defect */
   if(!G) return;
   if(G.started && (!G.wave || G.wave<1)){ const mo=$("menuOverlay"); if(!(mo&&mo.classList.contains("on"))){ G._ww=(G._ww||0)+raw; if(G._ww>=1.5){ G._ww=0; try{ startWave(1); }catch(e){} } } } else if(G._ww) G._ww=0;
+}
+window.__worldWatch = { lastT:-1, lastMove:0, fired:0, lastReason:"" };
+function worldWatchTick(raw){ /* NH-STARTFLOW world-tick watchdog：mode=play＋冇可見面＋冇合法凍結（教學步＋bar 可見）嗰陣，G.t 停 >3 秒 = 無聲凍結 → 清阻塞源（traceJ／hitStop／殘留 pending）＋公告＋留痕 */
+  const ww=window.__worldWatch; if(!ww) return;
+  const nowMs=(typeof performance!=="undefined" && performance.now)?performance.now():Date.now();
+  if(!G || !G.started || G.mode!=="play" || !G.player || (G.player.hp||0)<=0 || tutFrozenNow() || faceAnyVisible()){ ww.lastT=G?G.t:-1; ww.lastMove=nowMs; return; }
+  if(ww.lastT!==G.t){ ww.lastT=G.t; ww.lastMove=nowMs; return; }
+  if(nowMs-ww.lastMove>3000){
+    ww.fired++; ww.lastMove=nowMs; ww.lastReason="G.t 停喺 "+G.t+" 超過 3 秒（mode=play・冇可見面・冇合法凍結）";
+    G.traceJ=null; G.hitStop=0;
+    if(G.pendingLoot){ (G.lootQueue=G.lootQueue||[]).unshift(G.pendingLoot); G.pendingLoot=null; const lc=$("lootChoice"); if(lc){ lc.style.display="none"; lc.style.pointerEvents="none"; } }
+    try{ console.warn("[NH-STARTFLOW world-watch] "+ww.lastReason+" — 已清阻塞源"); }catch(e){}
+    announceEvent("世界已自動回復", "戰場停頓超過 3 秒而冇任何可見介面 — 已清除阻塞源，戰鬥繼續", {prio:true});
+  }
 }
 function loop(now){
   requestAnimationFrame(loop);
@@ -12136,6 +12693,8 @@ function loop(now){
   faceSync(); /* NH-P0-FIX：面序列化 — 每幀對齊邊塊面最高級，低級面 .face-hide（唔疊面） */
   if(G.started && G.player && (G.player.hp||0)>0 && ["menu","over","deathchoice"].indexOf(G.mode)<0) tickLairTriggers(); /* NH-P0-FIX：巢穴觸發同 UI pause／決定狀態解耦 — mode 唔係 play 都照評估，企入紅圈嗰 tick 即 wake＋補 spawn */
   faceWatchdogTick(raw); /* NH-P0-FIX：pause／pending 冇可見面超過 PENDING_WATCHDOG_S 秒 → 自動解除＋公告＋落旗 */
+  worldWatchTick(raw); /* NH-STARTFLOW：world-tick watchdog（mode=play 無聲凍結 >3s 自解＋留痕）— 喺 hitStop 早退之前行，hitStop 卡死都救到 */
+  bootFaceWatchTick(raw); /* NH-P0B：boot 面看門狗 — 未入局＋冇可見面 >3s 自動還原 TITLE＋留痕 */
   if(G.hurtFlash>0) G.hurtFlash=Math.max(0, G.hurtFlash-raw*1.6);
   if(G.hitStop>0){ G.hitStop-=raw; render(); safePixiSync(0); return; }
   let simDt=raw;
@@ -12145,6 +12704,7 @@ function loop(now){
     const _cf=G.desatOn?("saturate("+SILENCE.desat+")"):""; if(canvas.style.filter!==_cf) canvas.style.filter=_cf;
     simDt=raw*(G.timeScale||1); }
   if(G.slowmoT>0){ G.slowmoT-=raw; simDt*=0.3; } // boss-kill ceremony slow-mo
+  if(G.mode==="play" && G.lairs && G.lairs.some(l=>l.warnAt)) simDt*=0.55; /* 巢穴 wake 預警慢鏡（×0.55）：俾玩家睇清兼決定入唔入場 — 預警取消／完成即回復 */
   if(G.mode==="sweep"){
     updateSweep(raw); /* 結算用真實時間：慢動作／擊停唔准拉長結算 — 成段 ≤1.5 秒，㩒屏即跳完 */
   } else if(G.mode==="play"){
@@ -12811,6 +13371,8 @@ applyLang();
 renderMenu();
 setMenuTab("hunt");
 resize();
+document.querySelectorAll("[data-icon]").forEach(el=>{ el.innerHTML=iconSvg(el.getAttribute("data-icon"), el.closest(".skill-btn")?24:20); }); /* NH-ICONS：靜態掣面／HUD chips 填 SVG pictogram */
+showTitle(); /* NH-STARTFLOW：載入先出 TITLE 面（唔再一入嚟就營地大頁壓住地圖） */
 requestAnimationFrame(loop);
 </script>
 <script>
