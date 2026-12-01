@@ -659,9 +659,26 @@
       .radar-legend{ font-size:.72rem; line-height:1.7; text-align:left; }
       #bossCard canvas{ display:block; margin:.35rem auto 0; }
       .hdr-lang button{ min-width:2rem; }
-    </style>
+   
+/* WAVE-P0-CAP - Dawn Glyph Lib numeric-type system + capacity bar */
+.nh-num { display:inline-flex; align-items:center; gap:0.22rem; vertical-align:-2px; }
+.nh-num svg { flex:0 0 auto; }
+.nh-num b { font-weight:900; }
+.capbar { display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap; margin:0.3rem 0; }
+.capbar .capseg { display:inline-flex; align-items:center; gap:0.25rem; padding:0.12rem 0.45rem; border:2px solid var(--bronze-lo); background:#0d0a08; font-weight:900; font-size:0.8rem; }
+.capbar .capseg.full { border-color:#e0684a; color:#ffb0a0; }
+.capbar .captrack { flex:1 1 90px; min-width:70px; height:10px; background:#241a10; border:2px solid var(--bronze-lo); position:relative; }
+.capbar .capfill { position:absolute; left:0; top:0; bottom:0; background:repeating-linear-gradient(90deg,#46e0a0 0 7px,#2f9e74 7px 9px); }
+.capbar .capfill.full { background:repeating-linear-gradient(90deg,#e0684a 0 7px,#9c3d31 7px 9px); }
+.capbar .captot { display:inline-flex; align-items:center; gap:0.25rem; font-weight:900; font-size:0.8rem; }
+.dc-glyph svg, .glyph svg { display:block; margin:0 auto; }
+.gchip svg { display:inline-block; vertical-align:-2px; }
+.price { display:inline-flex; align-items:center; gap:0.3rem; }
+.vh { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.price{ display:inline-flex; align-items:center; gap:.3rem;}
+ </style>
   </head>
-  <body data-build="WAVE-1C-CAMERA" data-wave3="WAVE-3-HORDE" data-wave4="WAVE-4-RESONANCE" data-wave5="WAVE-5-CIV" data-wave6="WAVE-6-FUSION" data-wave-occ="WAVE-OCC-TRANSPARENT">
+  <body data-wave-p0="WAVE-P0-CAP" data-build="WAVE-1C-CAMERA" data-wave3="WAVE-3-HORDE" data-wave4="WAVE-4-RESONANCE" data-wave5="WAVE-5-CIV" data-wave6="WAVE-6-FUSION" data-wave-occ="WAVE-OCC-TRANSPARENT">
     <div id="stage">
       <div id="hud">
         <!-- ONE slim header row: 波次／時間／玉／等級 + 暫停. HP 喺獵手腳下；流派／攻擊模式／回復／防禦詳情入暫停頁【屬性】 -->
@@ -1052,7 +1069,7 @@
         </div>
 
         <!-- LEVEL UP DRAFT -->
-        <div class="overlay" id="draftOverlay">
+        <div class="overlay" id="draftOverlay" data-wave-p0="WAVE-P0-CAP">
           <div class="plaque">
             <div class="px sub">LEVEL UP</div>
             <h2 data-i18n="draft_title">升級！揀一張</h2>
@@ -1070,7 +1087,7 @@
         </div>
 
         <!-- SHOP -->
-        <div class="overlay" id="shopOverlay">
+        <div class="overlay" id="shopOverlay" data-wave-p0="WAVE-P0-CAP">
           <div class="plaque">
             <div class="shop-head">
               <div style="text-align:left">
@@ -1136,7 +1153,7 @@
         </div>
 
         <!-- PAUSE -->
-        <div class="overlay" id="pauseOverlay">
+        <div class="overlay" id="pauseOverlay" data-wave-p0="WAVE-P0-CAP">
           <div class="plaque" id="pausePlaque" style="text-align:left">
             <div class="px sub" style="text-align:center">PAUSED</div>
             <h2 style="text-align:center;margin-bottom:.2rem" data-i18n="paused">暫停</h2>
@@ -1232,7 +1249,7 @@
         </div>
 
         <!-- END -->
-        <div class="overlay" id="endOverlay">
+        <div class="overlay" id="endOverlay" data-wave-p0="WAVE-P0-CAP">
           <div class="plaque">
             <div class="px sub" id="endKicker">RUN COMPLETE</div>
             <h2 id="endTitle">夜獵告終</h2>
@@ -2226,7 +2243,38 @@ const ICON_PATHS = {
   flame:'<path d="M12 2.8c.9 3.9-4.2 6-4.2 10.2a4.2 4.2 0 0 0 8.4 0C16.2 8.8 12.9 6.7 12 2.8z"/><path d="M12 21.2a2.4 2.4 0 0 1-2.4-2.4c0-1.8 1.6-2.6 2.4-4.2.8 1.6 2.4 2.4 2.4 4.2a2.4 2.4 0 0 1-2.4 2.4z"/>',
   gem:'<path d="M7 4h10l3.2 5L12 20 3.8 9z"/><path d="M3.8 9h16.4M12 20L8.6 9 12 4l3.4 5L12 20"/>',
   chest:'<path d="M3.5 20.5v-9a8.5 6.5 0 0 1 17 0v9z"/><path d="M3.5 12.5h17M12 6v14.5"/><rect x="10.2" y="11" width="3.6" height="4.6" rx="1"/>',
-  loot:'<path d="M10 6l2-3.5L14 6v7.5h-4z"/><path d="M6.5 15.5h11M12 15.5V19"/><circle cx="12" cy="20.6" r="1.1"/>'
+  loot:'<path d="M10 6l2-3.5L14 6v7.5h-4z"/><path d="M6.5 15.5h11M12 15.5V19"/><circle cx="12" cy="20.6" r="1.1"/>',
+/* WAVE-P0-CAP Dawn Glyph Lib — 數值類型＋武器／形態 pictogram（穩定 ID・silhouette） */
+star:'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"/>',
+wave:'<path d="M2.5 9c2.8-3 5.7-3 8.5 0s5.7 3 8.5 0"/><path d="M2.5 15c2.8-3 5.7-3 8.5 0s5.7 3 8.5 0"/>',
+range:'<path d="M4 20a11 11 0 0 1 16-13"/><path d="M20 3v4h-4"/><circle cx="4" cy="20" r="1.4" fill="currentColor" stroke="none"/>',
+weight:'<path d="M8.5 7.5a3.5 3.5 0 0 1 7 0"/><rect x="4" y="7.5" width="16" height="12.5" rx="2"/><path d="M4 12h16"/>',
+heart:'<path d="M12 20.5S3.8 15.4 3.8 9.6A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 8.2 3.2c0 5.8-8.2 10.9-8.2 10.9z"/>',
+boot:'<path d="M6 3v9.2L3.5 15v4h13.5v-3.4H9.5L8 13.5V3z"/><path d="M3.5 19h15"/>',
+bow:'<path d="M7 2.8c5.5 4.6 5.5 13.8 0 18.4"/><path d="M7 2.8v18.4"/><path d="M7 12h12.5"/><path d="M16.5 8.8L19.5 12l-3 3.2"/>',
+spear:'<path d="M12 2.5l2.2 4.5H9.8z"/><path d="M12 7v14.5"/>',
+hammer:'<path d="M4 5.5h10.5v5H4z"/><path d="M12.5 8l6 10.5"/><path d="M15.5 16.5l2-1.2"/>',
+bell:'<path d="M12 3.5a5.5 5.5 0 0 1 5.5 5.5c0 3.4 1 4.6 1.8 5.6H4.7C5.5 13.6 6.5 12.4 6.5 9A5.5 5.5 0 0 1 12 3.5z"/><path d="M10 19.6a2.2 2.2 0 0 0 4 0"/>',
+dart:'<path d="M4 20L16.5 7.5"/><path d="M13 4l7 7-4.5 1L14 8z"/><path d="M4 20l1-5 4 4z"/>',
+dagger:'<path d="M5 19L15.5 8.5"/><path d="M15.5 3.5l5 5L13 16l-2.5-2.5z"/><path d="M5 19l-1.5 1.5"/>',
+chain:'<path d="M9.5 14.5l-2.3 2.3a3.4 3.4 0 0 1-4.8-4.8l2.3-2.3"/><path d="M14.5 9.5l2.3-2.3a3.4 3.4 0 0 1 4.8 4.8l-2.3 2.3"/><path d="M8.5 15.5l7-7"/>',
+wheel:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.4"/><path d="M12 3.5v6M12 14.5v6M3.5 12h6M14.5 12h6"/>',
+drum:'<ellipse cx="12" cy="6" rx="7.5" ry="2.8"/><path d="M4.5 6v11c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8V6"/><path d="M15 2.8l4.5 4M9 2.8L4.5 6.8"/>',
+axe:'<path d="M13 4c3.5.5 6 3 6.5 6.5L13 12z"/><path d="M13 4L5 20"/>',
+pin:'<path d="M12 21V9"/><path d="M12 9c-3 0-5-2.2-5-5 1.8 0 3.4.7 4.4 1.9C12.4 4.7 14 4 15.8 4c0 2.8-2 5-3.8 5z"/>',
+staff:'<path d="M7 21L16 6"/><circle cx="17.5" cy="4.5" r="2.6"/><path d="M6 15l3 3"/>',
+fan:'<path d="M12 20L4 7a11 11 0 0 1 16 0z"/><path d="M12 20L8.5 6.5M12 20V5M12 20l3.5-13.5"/>',
+lantern:'<path d="M9 3.5h6M12 3.5V6"/><path d="M7.5 6h9l1.5 4-1.5 8h-9L6 10z"/><path d="M12 10.5a2 2 0 0 1 0 4"/>',
+target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/>',
+orbit:'<circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="9.5" ry="4.2" transform="rotate(-24 12 12)"/>',
+pulse:'<path d="M3 12h4.5l2-6 3.5 11 2.2-5H21"/>',
+ground:'<path d="M3 19.5h18"/><path d="M6 19.5a6 6 0 0 1 12 0"/><path d="M12 8V4M9 5.5L12 3l3 2.5"/>',
+arrow:'<path d="M4 20L19 5"/><path d="M10 5h9v9"/>',
+hex:'<path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/>',
+leaf:'<path d="M5.5 19.5C5.5 11 11.5 4.8 20 4.3c-.4 8.4-6.3 14.7-14.5 15.2z"/><path d="M5.5 19.5c2.8-5.8 6.8-9.7 11-11.8"/>',
+mount:'<path d="M3 20L10 7l3.5 5.5L16 9l5 11z"/>',
+moon:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/>',
+skull:'<circle cx="12" cy="10" r="7"/><path d="M9 20v-3.5M12 20.5V17M15 20v-3.5"/><circle cx="9.2" cy="10.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="14.8" cy="10.5" r="1.2" fill="currentColor" stroke="none"/>'
 };
 function iconSvg(n, sz){ const p=ICON_PATHS[n]||ICON_PATHS.gem; const s=sz||22; return '<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'; }
 const CONSUM_ICON = { heal:"herb", bomb:"bomb", flask_fire:"flaskfire", flask_water:"flaskwater", flask_metal:"flaskmetal", frostbomb:"frostbomb", tonic:"tonic", bursttal:"talisman", flyorder:"sword", poisondart:"mist", bloodbead:"drop", bloodsmall:"pouch", bloodbig:"pouchbig", revivepill:"pill" };
@@ -2553,6 +2601,7 @@ if(!G) return "";
 ensureLoadout();
 const held=CONSUMABLES.filter(c=>(G.consumables[c.id]||0)>0);
 let h='<div class="px" style="font-size:.52rem;color:var(--bronze-hi)">BAG 行囊 — 主動欄 '+(G.loadout||[]).length+'/'+ACTIVE_BAR_MAX+'（戰鬥欄只出上欄嗰啲・長按欄掣睇詳情）</div>';
+  h+=capBarHtml(); /* WAVE-P0-CAP */
 if(G.bagMsg==="full") h+='<div style="color:#ff9a5c;font-size:.78rem;margin-top:.25rem">主動欄已滿 '+ACTIVE_BAR_MAX+' 格 — 先移出一種，先換到入場。</div>';
 if(!held.length) h+='<div style="font-size:.82rem;color:var(--ink-dim);margin-top:.3rem">行囊係空嘅 — 戰鬥中拾到嘅本局道具會入嚟。</div>';
 h+=held.map(c=>{ const inBar=(G.loadout||[]).includes(c.id); return '<div class="meta-row" style="align-items:center"><span style="flex:1 1 auto;min-width:0"><b style="color:'+c.col+'"><span class="nh-ico">'+iconSvg(CONSUM_ICON[c.id]||"gem",18)+'</span> '+escHtml(c.name)+'</b> <span class="pill sm">×'+(G.consumables[c.id]||0)+'</span> '+(inBar?'<span class="pill sm">已上欄</span>':'<span class="pill sm red">喺袋</span>')+'<br/><span style="color:var(--ink-dim);font-size:.74rem">'+escHtml(c.ds)+'</span></span>'+(inBar?('<button type="button" data-bag-out="'+c.id+'" style="flex-shrink:0">移出</button>'):('<button type="button" data-bag-in="'+c.id+'" style="flex-shrink:0">帶入場</button>'))+'</div>';}).join("");
@@ -4082,12 +4131,14 @@ function hordeSpawnInterval(){
   const ph=hordePacingPhase(frac);
   if(ph==="charge") iv*=HORDE.chargeMul;
   else if(ph==="siege") iv*=(1.25-0.4*(frac/HORDE.beats[0])); /* 圍困：間隔 ×1.25 → ×0.85 漸密 */
-  return iv; /* NH-JIT：教學永不凍結 — spawn 間隔唔因教學調整（TUT_SOFT／凍結閘已刪） */
+  return iv * dirSpawnMul(); /* WAVE-P0-CAP Director sawtooth + NH-JIT：教學永不凍結 — spawn 間隔唔因教學調整（TUT_SOFT／凍結閘已刪） */
 }
 function hordeAliveCount(){ if(!G||!G.enemies) return 0; let n=0; for(const e of G.enemies) if(e.horde&&!e.dead) n++; return n; }
 function hordeCapNow(){ return Math.round(HORDE.cap*HORDE.momCapMul[momentumLevel(G?G.momentum:50)+1]); }
 function tickHorde(dt){
   if(!G) return;
+  G.dirT=(G.dirT||0)+dt; { const cyc=26+DIR.sustainS+8+DIR.relaxS; if(G.dirT>=cyc) G.dirT-=cyc; } /* WAVE-P0-CAP Director cycle */
+  if(G.mode==="play" && !G.bossWave && (G.wave||0)>=HORDE.fromWave && !G.dirWarned){ const dur=waveDuration(G.wave||1), cat=dur*HORDE.beats[0]; if((G.waveElapsed||0)>=cat-DIR.warnS && (G.waveElapsed||0)<cat){ G.dirWarned=true; announceEvent("獸潮將至", "潮峰 "+DIR.warnS+" 秒後", {slim:true}); try{ sfx.boss(); }catch(_){ } const pp=G.player; if(pp) for(let gi=0; gi<4; gi++){ const ga=gi*Math.PI/2+0.78; G.rings.push({x:pp.x+Math.cos(ga)*210, y:pp.y+Math.sin(ga)*210, r:10, life:1.6, max:1.6, fire:true}); } } } /* DRG-style warning window: announce -> delay -> spawn */
   if(G.momentum===undefined) G.momentum=50;
   if(G.hordeT===undefined) G.hordeT=0.8;
   /* 獸勢自然流（印明）：被圍跌・站穩升 */
@@ -4100,7 +4151,7 @@ function tickHorde(dt){
   G.hordeT-=dt;
   if(G.hordeT<=0){
     G.hordeT=iv;
-    if(alive<hordeCapNow() && G.enemies.length<enemyCapNow()) spawnEnemy(HORDE.types[Math.floor(rng()*HORDE.types.length)]);
+    if(alive<hordeCapNow() && G.enemies.length<enemyCapNow() && slotOpen()) spawnEnemy(HORDE.types[Math.floor(rng()*HORDE.types.length)]); /* WAVE-P0-CAP: budget-priced chaff stream + Vermintide slot cap */
   }
 }
 function hordeContactDamage(e){ /* 擦傷封頂：未扣甲 = HORDE.graze；扣甲／格擋／閃避之後只會更少，永不超印值 */
@@ -5769,7 +5820,7 @@ function spawnPos(){
 }
 function spawnEnemy(type, x, y, elite){
   const d = ENEMIES[type], wv = G.wave;
-  const hpMul = (1 + (wv-1)*0.5) * (elite?6:1) * (d.boss&&wv>=10?1.6:1) * ((G.endless&&wv>15)?(1+0.25*Math.floor((wv-15)/3)):1);
+  const hpMul = Math.pow(1.17, wv-1) * (elite?6:1) /* WAVE-P0-CAP（precedent-audit 定版）：mon.hp_growth_per_wave 線性 +50%/波 → 乘算 ×1.17/tier 族（Diablo 共識公式）— 總量同階，形狀咬合玩家 DPS 乘算成長 */ * (d.boss&&wv>=10?1.6:1) * ((G.endless&&wv>15)?(1+0.25*Math.floor((wv-15)/3)):1);
   const p = (x!==undefined)?{x,y}:spawnPos();
   /* 營火安全區：燃起嘅營火（同營地第一營火）周圍唔出怪 */
   if(x===undefined && G && G.pits){
@@ -5852,7 +5903,7 @@ function startWave(n){
   G.bossWave = (n===5) || (n>5 && n%5===0);
   G.waveT = G.bossWave ? 0 : waveDuration(n);
   G.spawnT=0.4; G.bossSpawnT=3;
-  G.waveElapsed=0; G.crescendoDone=false; G.waveHordeKills=0; G.hordeT=0.8; /* WAVE-3-HORDE：每波潮壓重新計 */
+  G.waveElapsed=0; G.crescendoDone=false; G.waveHordeKills=0; G.hordeT=0.8; G.dirWarned=false; /* WAVE-3-HORDE：每波潮壓重新計 */
   /* wave beat script: lull → pressure → announced event (~15s) → crescendo */
   if(!G.bossWave && n>=3){
     const pool=waveEventPool(n), evId=pool[Math.floor(rng()*pool.length)];
@@ -6028,7 +6079,7 @@ function addXP(v){
 
 /* --- (2) 場上敵數階梯（分鐘位）＋效能守門 PERF_CAP（harness 喺 floor tier 實測 frame budget 後收窄・印明） --- */
 const CAP_STEPS = [ [0,90],[60,120],[120,150],[180,180],[240,210],[300,240],[420,270],[540,300] ];
-let PERF_CAP = 300;
+let PERF_CAP = 100; /* WAVE-P0-CAP HC-6：手機同場上限跟 Brotato 100，唔跟 VS 300 */
 function capStepAt(t){ let c=CAP_STEPS[0][1]; for(const s of CAP_STEPS){ if(t>=s[0]) c=s[1]; } return c; }
 function enemyCapNow(){ const base=Math.min(capStepAt(G?(G.time||0):0), PERF_CAP); return base; } /* NH-JIT：教學永不凍結 — 上限唔因教學調整 */
 function waveSpawnInterval(){ if(!G) return 1; const wv=G.wave||1; const density = G.waveElapsed<5 ? 0.7 : (G.waveT<=5 ? 1.2 : 1.0); const pace = G.legacyPace ? PACE_OLD : PACE_NEW; const base = Math.max(wv>=6?pace.floorLate:pace.floor, (pace.base - wv*0.11 - G.waveElapsed*0.006)/density) * (G.forkMod?0.7:1); return base; } /* 主 spawn 間隔單一出處（公式同舊 inline 版逐字一致）；NH-JIT：教學永不凍結，唔再 ×調軟倍率 */
@@ -6504,6 +6555,7 @@ function damageEnemy(e, raw, crit, srcKey, hvx, hvy, hz){
   /* Wave A 八岐大蛇・間尺（A4）：三帶間環 — 近帶（<150）間の一撃 ×1.5・中帶（<300）×1.15・遠帶 ×1.0；帶別即場記錄，數字印喺出雲深淵巢穴卡 */
   if(e.heads){ const md2=Math.hypot(e.x-G.player.x, e.y-G.player.y); e.maaiBand = md2<150?0:(md2<300?1:2); dmg *= [1.5,1.15,1.0][e.maaiBand]; }
   e.hp -= dmg; e.flash = crit?0.13:0.09;
+  if(e.boss) bossAddsCheck(e); /* WAVE-P0-CAP: boss adds 75/50/25 */
   if(e.boss) e.lastDmgT = (typeof G!=="undefined" && G && G.time)||0; /* 無敵位偵測：boss 真受傷嗰刻入帳（俾閘擋走嘅唔計） */
   /* Wave A 部位狩獵：河童頭皿（可破弱點部位）／八岐八首 — 傷害同步入當前曝露部位，破位即時入袋＋入結算 */
   if(e.weakPart && !e.weakPart.broken){ const wp=e.weakPart; wp.hp-=dmg; if(wp.hp<=0){ wp.broken=true; if(!REDUCED) grantHitStop(0.09); beep(170,0.16,"sawtooth",0.06,0.45); e.dmg*=wp.breakDmgMul; if(!SAVE.materials) SAVE.materials={}; SAVE.materials[wp.name]=(SAVE.materials[wp.name]||0)+1; dmgNum(e.x, e.y-e.r-26, "破位！【"+wp.name+"】破 — "+ENEMIES[e.type].name+" 失力（攻擊 ×"+wp.breakDmgMul+"）", "#f2c94c", true); G.rings.push({x:e.x,y:e.y,r:8,life:0.4,max:0.4}); if(e.type==="kappa"){ const trT=trialState(); if(!trT.sara){ trT.sara=1; persistSave(); trialCheck(); } } } }
@@ -6688,7 +6740,7 @@ function applyAutoGear(inst, verdict){
   const sc=instScore(inst);
   if(verdict==="equip"){
     let replaced=null, rv=0;
-    if(G.weapons.length>=6){ const wk=weakestWeapon(); const cand=G.weapons[wk.i];
+    if(G.weapons.length>=capCatCap("w")){ const wk=weakestWeapon(); /* WAVE-P0-CAP：loot 著裝上限跟分類閘 */ const cand=G.weapons[wk.i];
       if(cand.god || (cand.stars||0)>=2){ /* C-P1-3：被換走嘅舊件係 god／高星 → 唔准自動回收；新件改入庫，舊件保留（保護要睇埋出嗰件，唔止入嗰件） */
         G.runFinds.push({kind:"weapon", key:inst.key, name:WEAPONS[inst.key].name, stars:inst.stars||0, god:inst.god||null, dual:inst.dual||null, sealed:false});
         gearToast("舊裝 "+WEAPONS[cand.key].name+" 有神紋／高星，唔自動回收 — "+WEAPONS[inst.key].name+" 改入庫", { type:"store", inst:inst }, 0); sfx.buy(); updateHUD(); return; }
@@ -6762,7 +6814,7 @@ function finishCeremony(){ const c=G.ceremony; if(!c||c.applied) return; c.appli
   G.ceremony=null; $("ceremonyOverlay").classList.remove("on"); G.mode="play"; updateHUD();
   if(c.item){ if(c.bank){ /* 首領寶箱卡嘅既定語義：封存入庫＋有位即刻裝上（同舊路一致，儀式只係包裝） */
       G.runFinds.push({kind:"weapon", key:c.item.key, name:WEAPONS[c.item.key].name, stars:2, god:null, sealed:false});
-      if(G.weapons.length<6 && !G.weapons.find(w=>w.key===c.item.key)){ G.weapons.push(rollInstance({key:c.item.key, lv:1, tier:2, cd:0})); refreshSets(); }
+      if(G.weapons.length<capCatCap("w") && !G.weapons.find(w=>w.key===c.item.key)) /* WAVE-P0-CAP */{ G.weapons.push(rollInstance({key:c.item.key, lv:1, tier:2, cd:0})); refreshSets(); }
       dmgNum(G.player.x, G.player.y-52, "名器【"+WEAPONS[c.item.key].name+"】入手！夜市封存先永久入庫", "#f2c94c", true); sfx.level(); renderMenu();
     } else routeLootInstance(c.item); /* 其他寶箱路：名器壓軸之後先到裝備決定（序列化：儀式 > pickup） */ }
 }
@@ -6778,14 +6830,14 @@ function showLootChoice(){
     +" <span class='pill sm gold'>"+"★".repeat(inst.stars||0)+((inst.stars||0)===0?"—":"")+"</span>"
     +(inst.god?(' <span class="matpill mat-jade">神級詞綴・'+godName(inst.god)+'</span>'):"")
     +" "+elemPillHtml(inst.key); /* 修正版面：一句人話（理解）＋一列 pill（掃描／比較：評分・delta・星・元素・神綴）— 術語長句同 prose 收返入詳細卡 */
-  $("lootEquipBtn").textContent = G.weapons.length<6 ? "著上" : "著上（換走最低分）";
+  $("lootEquipBtn").textContent = G.weapons.length<capCatCap("w") ? "著上" : "著上（換走最低分）";
   $("lootRecycleBtn").textContent = "回收 +"+Math.max(8,Math.round(sc/2))+" 玉";
   el.style.display="block"; el.style.pointerEvents="auto"; /* NH-P0-FIX：決定卡在場 = 可見＋㩒得到（同收起嗰陣嘅 none 對版） */
 }
 function resolveLootChoice(how){
   const inst=G.pendingLoot; if(!inst) return; G.pendingLoot=null; { const lcEl=$("lootChoice"); lcEl.style.display="none"; lcEl.style.pointerEvents="none"; } /* NH-P0-FIX：解決即刻收起＋斷事件（雙保險），唔留殘影食 touch */
   if(how==="equip"){
-    if(G.weapons.length>=6){ let wi=0, ws=1e9; G.weapons.forEach((w,i)=>{ const sc2=scoreOf(w.key,w.tier||1,w.stars||0,w.god||null); if(sc2<ws){ws=sc2;wi=i;} }); G.weapons.splice(wi,1); }
+    if(G.weapons.length>=capCatCap("w")){ let wi=0, ws=1e9; /* WAVE-P0-CAP：loot 著裝上限跟分類閘 */ G.weapons.forEach((w,i)=>{ const sc2=scoreOf(w.key,w.tier||1,w.stars||0,w.god||null); if(sc2<ws){ws=sc2;wi=i;} }); G.weapons.splice(wi,1); }
     G.weapons.push(inst); refreshSets(); revealDim("elem","新維度：五行 — 屬性相剋，怪頭頂有屬性點，圖鑑有矩陣"); dmgNum(G.player.x,G.player.y-52,"著上 "+WEAPONS[inst.key].name+"！","#7df0bb",true);
   } else if(how==="store"){
     G.runFinds.push({kind:"weapon", key:inst.key, name:WEAPONS[inst.key].name, stars:inst.stars||0, god:inst.god||null, dual:inst.dual||null, sealed:false});
@@ -6800,7 +6852,8 @@ $("lootEquipBtn").addEventListener("click", ()=>resolveLootChoice("equip"));
 $("lootStoreBtn").addEventListener("click", ()=>resolveLootChoice("store"));
 $("lootRecycleBtn").addEventListener("click", ()=>resolveLootChoice("recycle"));
 function killEnemy(e){
-  e.dead=true; G.kills++;
+  e.dead=true;
+  if(e.boss) bossAddsOnBossDeath(e); /* WAVE-P0-CAP: boss death clears adds */ G.kills++;
   if(G.kills===1) daMilestone("first_kill");
   if(e.lastSrc==="pet") resoPetKill(); /* WAVE-4 共鳴：寵物動詞收尾 +10（resoPetKill 自己查解鎖） */
   if(e.elite||e.boss) openZanshin(); /* WAVE-4 殘心：擊殺精英／首領開窗（openZanshin 自己擋疊加） */
@@ -7152,7 +7205,7 @@ function applyItem(it){
   const p=G.player;
   /* WAVE 5 負重預算：每件貨有容量，總容量 = 12 + 帳號等級 — 滿咗就帶唔走（印喺卡面） */
   const cc=capCostOf(it);
-  if(cc>0 && capSpentNow()+cc>capBudget()){ dmgNum(p.x,p.y-52,"負重已滿（"+capSpentNow()+"/"+capBudget()+"）— "+it.name+" 帶唔走","#e0684a",true); beep(160,0.12,"square",0.05); return false; }
+  if(cc>0 && !capFits(it)){ dmgNum(p.x,p.y-52,"負重已滿（"+capSpentNow()+"/"+capBudget()+"）— "+it.name+" 帶唔走","#e0684a",true); beep(160,0.12,"square",0.05); return false; }
   if(it.kind==="evo" && (SAVE.lairMats&&SAVE.lairMats.essence||0)<1){ dmgNum(p.x,p.y-52,"蛻變要巢穴精華 ×1（討伐巢穴首領跌）— 未夠材料","#e0684a",true); beep(160,0.12,"square",0.05); return false; }
   if(cc>0 && it.kind!=="weapon") G.capSpent=(G.capSpent||0)+cc; /* 武器唔入累計 — 由 capSpentNow() 派生（件數×3） */
   if(it.kind==="graft"){ if(!G.graft) G.graft={}; G.graft[it.key]=it.graftId; dmgNum(p.x,p.y-52,"臨式・"+it.name+" — 今局生效（唔覆蓋永久變式）","#b48ae0",true); }
@@ -7161,7 +7214,7 @@ function applyItem(it){
   else if(it.kind==="merge"){ const same=G.weapons.filter(w=>w.key===it.key&&(w.tier||1)===it.tier); if(same.length>=2){ const keep=same[0]; keep.tier=(keep.tier||1)+1; keep.lv=Math.max(keep.lv,3); G.weapons.splice(G.weapons.indexOf(same[1]),1); burst(G.player.x,G.player.y,"#f2c94c",30,150,0.8,4); dmgNum(G.player.x,G.player.y-40,"合併 T"+keep.tier+"！","#f2c94c",true); } }
   else if(it.kind==="evo"){ const w=G.weapons.find(w=>w.key===it.key); w.key=it.evo; w.lv=1; SAVE.lairMats.essence--; persistSave(); firstBanner("evo","首次蛻變名器"); fireworks(G.player.x,G.player.y,true); }
   else if(it.kind==="wup"){ G.weapons.find(w=>w.key===it.key).lv++; }
-  else if(it.kind==="op"){ if(!G.ops) G.ops=[]; if(G.ops.length>=3) return false; G.ops.push(it.key); const od=MID_OPS.find(o=>o.id===it.key); dmgNum(p.x,p.y-52,"算子・"+(od?od.name:"")+" — "+(od?od.stage:"")+"段改寫！","#c9b8f0",true); sfx.level(); }
+  else if(it.kind==="op"){ if(!G.ops) G.ops=[]; if(G.ops.length>=capCatCap("o")) return false; /* WAVE-P0-CAP：算子硬頂改 capCatCap("o") */ G.ops.push(it.key); const od=MID_OPS.find(o=>o.id===it.key); dmgNum(p.x,p.y-52,"算子・"+(od?od.name:"")+" — "+(od?od.stage:"")+"段改寫！","#c9b8f0",true); sfx.level(); }
   else if(it.kind==="super"){ G.superOps[it.key]=true; burst(p.x,p.y,ELEMENTS[it.key].col,34,170,0.8,4); G.rings.push({x:p.x,y:p.y,r:12,life:0.7,max:0.7}); dmgNum(p.x,p.y-52,SUPER_OPS[it.key].name+" — 規則改寫！",ELEMENTS[it.key].col,true); sfx.level(); }
   else if(it.kind==="spec"){ if(it.key==="phys"){ G.specRun.phys=(G.specRun.phys||0)+1; } else { G.specRun[it.key]=(G.specRun[it.key]||0)+1; } dmgNum(p.x,p.y-44,"專精紋疊加："+it.name,"#f2c94c",true); }
   else if(it.sustain){ (G.itemsTaken=G.itemsTaken||[]).push(it); dmgNum(p.x,p.y-44,it.name+" — 持續軸生效（♥ 數字見 HUD）","#7df0bb",true); }
@@ -7202,10 +7255,10 @@ function cardEl(it, price, onBuy, idx){
   const rar = (it.kind==="super"||it.kind==="evo"||(it.price||0)>=80) ? "epic" : ((it.price||0)>=50 ? "rare" : "");
   if(rar==="epic"){ b.style.borderColor="#f2c94c"; b.style.boxShadow="0 0 14px rgba(242,201,76,.45)"; }
   else if(rar==="rare"){ b.style.borderColor="#9adbe8"; b.style.boxShadow="0 0 8px rgba(154,219,232,.3)"; }
-  b.innerHTML = (idx!==undefined?'<span class="key-badge">'+(idx+1)+'</span>':'')+'<div class="glyph" style="color:'+it.col+'">'+it.glyph+'</div>'+
+  b.innerHTML = (idx!==undefined?'<span class="key-badge">'+(idx+1)+'</span>':'')+'<div class="glyph" style="color:'+it.col+'">'+glyphSvgHtml(it,30)+'</div>'+
     '<div><div class="nm">'+locName(it)+(rar==="epic"?'<span class="tag" style="background:#8a6a14">秘</span>':(rar==="rare"?'<span class="tag" style="background:#2a5a6a">珍</span>':''))+(it.kind==="evo"?'<span class="tag" style="background:#8a6a14">'+t("evo")+'</span>':(price===0?'<span class="tag">'+t("bonus")+'</span>':''))+'</div>'+
     '<div class="ds">'+oneLineOf(it)+'</div>'+cardPillsHtml(it)+'<div class="dc-detail" style="display:none">'+it.ds+((WEAPONS[it.key]&&(it.kind==="weapon"||it.kind==="wup"||it.kind==="evo"||it.kind==="merge"))?weaponCardExtra(it.key):"")+((WEAPONS[it.key]&&(it.kind==="weapon"||it.kind==="wup"||it.kind==="evo"||it.kind==="merge"))?' ・形態：'+weaponForm(it.key):"")+((typeof capCostOf==="function"&&capCostOf(it)>0)?' ・負重 '+capCostOf(it):"")+((typeof GEAR_SKILL_OF!=="undefined"&&GEAR_SKILL_OF[it.name])?' ・裝備技能【'+GEAR_SKILLS[GEAR_SKILL_OF[it.name]].name+'】+1（門檻 3／5）':"")+((typeof gearPathLine==="function")?gearPathLine(it.name):"")+'</div></div>'+
-    (price>0?'<div class="price">'+price+' 玉</div>':'');
+    (price>0?'<div class="price">'+iconSvg("gem",14)+price+'</div>':'');
   if(price>0 && G.jade<price) b.disabled=true;
   b.addEventListener("click", e=>{ if(!flowTapOk(e)) return; onBuy(it, price, b); }); /* NH-P0B：揀牌／買牌同一道冷卻閘 — 觸發開面嗰下 tap 唔准穿落張卡度 */
   return b;
@@ -7215,6 +7268,8 @@ function luckOf(){ const base=Math.min(5,(SAVE.nightsCleared||0)); const run=(G&
 function fourthChance(luck){ return Math.min(0.40, Math.max(0,luck)*0.04); } /* 每點運勢 +4% 第 4 選出現率，上限 40% — 印喺升級畫面 */
 function rollFourth(luck, roll){ return roll < fourthChance(luck); }
 function draftOfferNew(){ const pool=draftPool(); const offered=pick3(pool); const lk=luckOf();
+/* WAVE-P0-CAP 出牌保證（ADAPTED・VS 滿分類唔出新件嘅等價實作）：offered 入面冇非回復牌過到 capFits() 嗰陣，將最後一格換成已持武器嘅成本-0 升級牌（wup/evo/merge）— 每次 level-up 必有至少一張即刻裝得落嘅非回復牌，唔使回收。介入率 ~23%（EXP-002 D6 實測）係未證實估算，等真玩家數據覆核 */
+if(!offered.some(it=>!(it.stat==="heal"||it.stat==="harvest") && capFits(it))){ const up=pool.find(it=>(it.kind==="wup"||it.kind==="evo"||it.kind==="merge") &&!offered.includes(it)); if(up) offered[offered.length-1]=up;}
   if(rollFourth(lk.total, Math.random())){ const rest=pool.filter(i=>!offered.includes(i)); if(rest.length) offered.push(rest[Math.floor(Math.random()*rest.length)]); }
   return offered; }
 /* ================= 一句話卡面（學 VS：卡面得一句人話 — Hector 2026-11-30） =================
@@ -7294,11 +7349,11 @@ function oneLineOf(it){ /* 卡面嗰一句：數據行 authored 一次，邊個�
   const byName=ITEMS.find(i=>i.name===it.name); if(byName&&byName.oneLine) return byName.oneLine;
   return plainLine(it);
 }
-function elemPillHtml(key){ const d=WEAPONS[key]; if(!d) return ""; const wm=(typeof WMETA!=="undefined"?WMETA[key]:null)||[]; const e=(typeof effElement==="function"?effElement(key):null)||d.element||wm[1]; const def=(e&&ELEMENTS[e])||(e&&FUSION_ELEMENTS[e]); if(!def) return ""; return '<span class="pill sm" style="border-color:'+def.col+';color:'+def.col+'">'+def.name+'</span>'; }
+function elemPillHtml(key){ const d=WEAPONS[key]; if(!d) return ""; const wm=(typeof WMETA!=="undefined"?WMETA[key]:null)||[]; const e=(typeof effElement==="function"?effElement(key):null)||d.element||wm[1]; const def=(e&&ELEMENTS[e])||(e&&FUSION_ELEMENTS[e]); if(!def) return ""; return '<span class="pill sm nh-num" style="border-color:'+def.col+';color:'+def.col+'">'+iconSvg(ELEM_ICON[e]||"gem",12)+def.name+'</span>'; }
 function cardPillsHtml(it, opts){ /* 卡面狀態 pill 行（Hector 修正版面）：元素／形態／特性（≤3）／負重／裝備技能 — 全部細 pill 結構化，唔准寫成一串術語句 */
   let h="";
   if(WEAPONS[it.key]&&(it.kind==="weapon"||it.kind==="wup"||it.kind==="evo"||it.kind==="merge")){ h+=elemPillHtml(it.key)+' <span class="pill sm">'+weaponForm(it.key)+'</span>'; const tg=(WEAPONS[it.key].tags||(WMETA[it.key]||[])[3]||[]); if(tg[0]) h+=' <span class="pill sm">'+tg[0]+'</span>'; }
-  if(!(opts&&opts.noCap) && typeof capCostOf==="function" && capCostOf(it)>0) h+=' <span class="pill sm">負重 '+capCostOf(it)+'</span>';
+  if(!(opts&&opts.noCap) && typeof capCostOf==="function" && capCostOf(it)>0) h+=" "+numPill("weight", capCostOf(it));
   if(typeof GEAR_SKILL_OF!=="undefined"&&GEAR_SKILL_OF[it.name]) h+=' <span class="pill sm">裝備技能【'+GEAR_SKILLS[GEAR_SKILL_OF[it.name]].name+'】</span>';
   return h?('<div class="card-pills" style="margin-top:.15rem">'+h+'</div>'):"";
 }
@@ -7329,13 +7384,11 @@ function flavorOf(it){ /* 詳細卡嘅 flavor 層：ds 剝走機械行（plainLi
   if(eff && ds.indexOf(eff)===0){ ds=ds.slice(eff.length).replace(/^[。・\s]+/, ""); }
   return ds;
 }
-function draftStateLine(it){ /* 卡面印明狀態（㩒之前就知）：負重現況／滿位補救／蛻變材料 */
+function draftStateLine(it){ /* WAVE-P0-CAP + text-zero: state = category icon bar + numbers, no sentence */
   if(typeof G==="undefined" || !G || !G.player) return "";
+  if(it.kind==="evo" && ((SAVE.lairMats&&SAVE.lairMats.essence)||0)<1) return '<div style="margin-top:.2rem">'+numPill("jade","0/1")+' <span class="pill sm" style="color:#ffb0a0">+15</span></div>';
   const cc=(typeof capCostOf==="function")?capCostOf(it):0;
-  if(it.kind==="evo" && ((SAVE.lairMats&&SAVE.lairMats.essence)||0)<1) return '<div style="font-size:.72rem;color:#ffb0a0;font-weight:900">未夠巢穴精華 — 㩒卡改攞 +15 玉補給（唔會死卡）</div>';
-  if(cc>0){ const sp=capSpentNow(), bg=capBudget();
-    if(sp+cc>bg) return '<div style="font-size:.72rem;color:#ffb0a0;font-weight:900">負重 '+sp+'/'+bg+' 滿位 — 㩒卡自動回收最低分武器騰位</div>';
-    return '<div style="font-size:.72rem;color:var(--ink-dim)">負重 '+sp+'/'+bg+'（呢張 +'+cc+'）</div>'; }
+  if(cc>0) return capBarHtml(true);
   return "";
 }
 /* NH-FTUE-FIX 表達階梯（Hector 2026-11-30 定版：圖案／glyph 行先、數字第二、文字入詳情）：
@@ -7348,21 +7401,22 @@ function glyphChipsHtml(it){
     const wm=(typeof WMETA!=="undefined"?WMETA[it.key]:null)||[]; const d=WEAPONS[it.key];
     const e=(typeof effElement==="function"?effElement(it.key):null)||d.element||wm[1];
     const def=(e&&ELEMENTS[e])||(e&&typeof FUSION_ELEMENTS!=="undefined"&&FUSION_ELEMENTS[e]);
-    if(def) h+='<span class="gchip" style="border-color:'+def.col+';color:'+def.col+'" title="'+def.name+'">'+String(def.name).charAt(0)+'</span>';
-    const form=weaponForm(it.key); h+='<span class="gchip" title="'+form+'">'+(FORM_GLYPHS[form]||String(form).charAt(0))+'</span>';
-    const tg=(d.tags||wm[3]||[]); if(tg[0]) h+='<span class="gchip" title="'+tg[0]+'">'+String(tg[0]).charAt(0)+'</span>';
+    if(def) h+='<span class="gchip" style="border-color:'+def.col+';color:'+def.col+'" title="'+def.name+'">'+iconSvg(ELEM_ICON[e]||"gem",12)+def.name+'</span>';
+    const form=weaponForm(it.key); h+='<span class="gchip" title="'+form+'">'+iconSvg(FORM_ICON[form]||"burst",12)+'</span>';
+    const tg=(d.tags||wm[3]||[]); if(tg[0]) h+='<span class="gchip" title="'+tg[0]+'">'+iconSvg("burst",12)+'</span>';
   }
   return h?('<div class="card-pills" style="margin-top:.15rem">'+h+'</div>'):"";
 }
-function draftNumOf(it){ if(WEAPONS[it.key]) return "傷 "+WEAPONS[it.key].dmg; if(it.price) return "玉 "+it.price; if(it.kind==="evo") return "T"+((it.tier||1)+1); if(typeof capCostOf==="function" && capCostOf(it)>0) return "負重 "+capCostOf(it); if(it.kind==="luck") return "運勢 "+((typeof luckOf==="function")?(luckOf().total+1):1); return ""; } /* NH-FTUE-FIX 表達階梯：每張卡保證有一個真數字 pill（武器傷／價／階 — 全部讀真 data） */
+function draftNumOf(it){ if(WEAPONS[it.key]) return {type:"dmg", val:WEAPONS[it.key].dmg}; if(it.price) return {type:"jade", val:it.price}; if(it.kind==="evo") return {type:"level", val:"T"+((it.tier||1)+1)}; if(typeof capCostOf==="function" && capCostOf(it)>0) return {type:"weight", val:capCostOf(it)}; if(it.kind==="luck") return {type:"level", val:((typeof luckOf==="function")?(luckOf().total+1):1)}; return null; }
+function draftNumHtml(it, pill){ const n=draftNumOf(it); if(!n) return ""; if(pill && /\d/.test(pill.txt) && n.type!=="dmg") return ""; return numPill(n.type, n.val).replace("nh-num","nh-num dc-pill num"); }
 function draftCardEl(it, idx, onPick){
   const b=document.createElement("button"); b.className="card draft-card"+(it.super?" super-card":"")+(WEAPONS[it.key]?" matB-"+materialOf(it.key):"");
   b.style.animationDelay=(idx*0.07)+"s"; /* 發牌：逐張 stagger + spring settle（動畫層） */
   const pill=draftPillOf(it);
-  const numTxt=draftNumOf(it); const numPill=(numTxt && !(pill && /\d/.test(pill.txt)))?('<span class="dc-pill num">'+numTxt+'</span>'):"";
+  const numPill=draftNumHtml(it, pill);
   const fl=flavorOf(it);
   const detail='<span class="dc-effect">'+plainLine(it)+'</span> '+(fl?('<span class="dc-flavor">'+fl+'</span> '):"")+((WEAPONS[it.key]&&(it.kind==="weapon"||it.kind==="wup"||it.kind==="evo"||it.kind==="merge"))?weaponCardExtra(it.key):"")+((typeof capCostOf==="function"&&capCostOf(it)>0)?' <span class="pill sm">負重 '+capCostOf(it)+'</span>':"")+((typeof GEAR_SKILL_OF!=="undefined"&&GEAR_SKILL_OF[it.name])?' <span class="pill sm">裝備技能【'+GEAR_SKILLS[GEAR_SKILL_OF[it.name]].name+'】</span>':""); /* 詳細卡分層：EFFECT 機械行（一次）→ FLAVOR → 欄位 pill — 卡面嗰句係人話版，唔同呢行重複 */
-  b.innerHTML='<span class="key-badge">'+(idx+1)+'</span><div class="dc-glyph" style="color:'+it.col+'">'+it.glyph+'</div><div class="dc-main"><div class="dc-top"><span class="nm">'+locName(it)+'</span>'+(pill?'<span class="dc-pill '+pill.cls+'">'+pill.txt+'</span>':"")+numPill+'</div><div class="dc-line">'+oneLineOf(it)+'</div>'+glyphChipsHtml(it)+draftStateLine(it)+'<div class="dc-detail" style="display:none">'+detail+'</div></div>';
+  b.innerHTML='<span class="key-badge">'+(idx+1)+'</span><div class="dc-glyph" style="color:'+it.col+'">'+glyphSvgHtml(it,34)+'</div><div class="dc-main"><div class="dc-top"><span class="nm">'+locName(it)+'</span>'+(pill?'<span class="dc-pill '+pill.cls+'">'+pill.txt+'</span>':"")+numPill+'</div><div class="dc-line">'+oneLineOf(it)+'</div>'+glyphChipsHtml(it)+draftStateLine(it)+'<div class="dc-detail" style="display:none">'+detail+'</div></div>';
   b.addEventListener("click", ()=>onPick(it));
   return b; }
 function draftBuildHtml(){ if(!G) return ""; const p=G.player; const lk=luckOf();
@@ -7372,7 +7426,7 @@ function draftPeekBuild(){ const bp=$("draftBuildPanel"); if(!bp) return; const 
 function draftRemedy(chosen){ /* 死 draft 永遠唔准發生（Hector 實測：滿負重嗰陣成個 draft 㩒唔到）：就地補救，喺同一張卡完成 —
    1) 負重滿 → 自動回收現裝評分最低嗰件武器（唔郁最後一件）騰位，跟手攞呢張卡；2) 點都唔得（eg 蛻變缺精華）→ 張卡化作 +15 玉補給。永遠 return true = 揀牌完成。 */
   const cc=capCostOf(chosen);
-  if(cc>0 && capSpentNow()+cc>capBudget() && G.weapons.length>1){
+  if(cc>0 &&!capFits(chosen) && G.weapons.length>1){ /* WAVE-P0-CAP：觸發條件改 capFits */
     let wi=0, ws=1e9; G.weapons.forEach((w,i)=>{ const s=scoreOf(w.key,w.tier||1,w.stars||0,w.god||null); if(s<ws){ ws=s; wi=i; } });
     const rw=G.weapons[wi], rv=Math.max(8, Math.round(ws/2));
     G.weapons.splice(wi,1); G.jade+=rv; refreshSets();
@@ -7444,7 +7498,7 @@ function rollShop(){
     const price=shopPrice(it);
     const el=cardEl(it, price, (chosen, pr, btn)=>{
       if(G.jade<pr) return;
-      if(capCostOf(chosen)>0 && capSpentNow()+capCostOf(chosen)>capBudget()){ $("shopNote").textContent="負重已滿（"+capSpentNow()+"/"+capBudget()+"）— "+chosen.name+" 帶唔走。唔使離開夜市：下面【行囊・回收整理】即刻回收一件武器（賣返 25%），騰出負重即刻買得。"; beep(160,0.12,"square",0.05); const rr=$("recycleRow"); if(rr){ rr.scrollIntoView({block:"nearest"}); rr.style.outline="2px solid var(--gold)"; setTimeout(()=>{ rr.style.outline=""; },1400); } return; }
+      if(capCostOf(chosen)>0 && !capFits(chosen)){ $("shopNote").innerHTML=capBarHtml(true); beep(160,0.12,"square",0.05); const rr=$("recycleRow"); if(rr){ rr.scrollIntoView({block:"nearest"}); rr.style.outline="2px solid var(--gold)"; setTimeout(()=>{ rr.style.outline=""; },1400); } return; }
       if(chosen.kind==="evo" && (SAVE.lairMats&&SAVE.lairMats.essence||0)<1){ $("shopNote").textContent="蛻變要巢穴精華 ×1 — 去討伐巢穴首領先。"; beep(160,0.12,"square",0.05); return; }
       G.jade-=pr; applyItem(chosen); sfx.buy(); btn.disabled=true; btn.classList.add("owned");
       const pel=btn.querySelector(".price"); if(pel) pel.textContent="已買";
@@ -7479,20 +7533,20 @@ function renderRecycle(){
   const el=$("recycleRow"); if(!el) return;
   const capEl=$("shopCap");
   if(!G){ el.innerHTML=""; if(capEl) capEl.innerHTML=""; return; }
-  if(capEl) capEl.innerHTML='負重 <span class="pill sm">'+capSpentNow()+' / '+capBudget()+'</span>（武器 '+G.weapons.length+' 件 ×3 ・ 物品／算子 '+(G.capSpent||0)+'）— 滿咗買唔到：唔使離開夜市，下面即刻回收整理';
+  if(capEl) capEl.innerHTML=capBarHtml(); /* WAVE-P0-CAP */
   /* 垃圾標記：評分遠低過最強嗰件（−45）或者同名低階重複 — 神級／高星受保護，永不標記 */
   const scores=G.weapons.map(w=>scoreOf(w.key,w.tier||1,w.stars||0,w.god||null));
   const bestS=Math.max.apply(null, scores.concat([0]));
   const junk=G.weapons.map((w,i)=>{ if(G.weapons.length<=1) return false; if(w.god||(w.stars||0)>=2) return false; const dup=G.weapons.some((o,j)=>j!==i&&o.key===w.key&&((o.tier||1)>(w.tier||1)||((o.tier||1)===(w.tier||1)&&j<i))); return scores[i]<bestS-45 || dup; });
-  let h='<div style="font-size:.84rem;color:var(--gold);font-weight:900">行囊・回收整理（賣返 25%）— 負重 '+capSpentNow()+' / '+capBudget()+'</div><div class="rec-chips">';
-  G.weapons.forEach((w,i)=>{ const val=Math.max(8, Math.round((WEAPONS[w.key].price||60)*SHOP_RULES.recycleRate)); h+='<button type="button" data-rec="'+i+'" '+(G.weapons.length<=1?'disabled title="得返一件武器 — 要嚟打，唔回收得"':'')+'>'+WEAPONS[w.key].name+' T'+(w.tier||1)+' <span class="pill sm">負重 3</span> 評分 '+scores[i]+(junk[i]?' <span style="color:#ffb0a0;font-weight:900">建議回收</span>':'')+' → '+val+' 玉</button>';
+  let h=capBarHtml()+'<div class="rec-chips">';
+  G.weapons.forEach((w,i)=>{ const val=Math.max(8, Math.round((WEAPONS[w.key].price||60)*SHOP_RULES.recycleRate)); h+='<button type="button" data-rec="'+i+'" '+(G.weapons.length<=1?'disabled title="得返一件武器 — 要嚟打，唔回收得"':'')+'>'+WEAPONS[w.key].name+' T'+(w.tier||1)+' '+numPill("weight",3)+' 評分 '+scores[i]+(junk[i]?' <span style="color:#ffb0a0;font-weight:900">建議回收</span>':'')+' → '+val+' 玉</button>';
     if(w.god && !CHASE_GODS.includes(w.god)) h+='<button type="button" data-ext="'+i+'">提取紋【'+(godName(w.god)||w.god)+'】（拆咗件武器，紋入庫）</button>';
     else if(w.god) h+='<span style="font-size:.72rem;color:var(--ink-dim)">【'+(godName(w.god)||w.god)+'】chase 詞綴 — 永不提取</span>'; });
   h+='</div>';
   const junkIdx=[]; junk.forEach((j,i)=>{ if(j) junkIdx.push(i); });
   if(junkIdx.length) h+='<button type="button" id="recAllJunk" style="margin-top:.35rem;padding:.45rem .7rem;background:#3a1410;color:#ffb0a0;border:2px solid #e0684a;font-weight:900">一鍵回收全部標記（'+junkIdx.length+' 件・騰出負重 '+(junkIdx.length*3)+'）</button>';
-  const itemRows=(G.upgrades||[]).map(nm=>{ const def=ITEMS.find(x=>x.name===nm); return def?nm+' <span class="pill sm">負重 '+capCostOf(def)+'</span>':null; }).filter(Boolean);
-  if(itemRows.length||(G.ops||[]).length) h+='<div style="font-size:.74rem;color:var(--ink-dim);margin-top:.35rem">已生效・唔可回收：'+itemRows.join("・")+((G.ops||[]).length?((itemRows.length?"・":"")+"算子 ×"+G.ops.length+' <span class="pill sm">負重 '+(G.ops.length*2)+'</span>'):"")+'</div>';
+  const itemRows=(G.upgrades||[]).map(nm=>{ const def=ITEMS.find(x=>x.name===nm); return def?nm+' '+numPill("weight",capCostOf(def)):null; }).filter(Boolean);
+  if(itemRows.length||(G.ops||[]).length) h+='<div style="font-size:.74rem;color:var(--ink-dim);margin-top:.35rem">已生效・唔可回收：'+itemRows.join("・")+((G.ops||[]).length?((itemRows.length?"・":"")+"算子 ×"+G.ops.length+' '+numPill("weight",(G.ops.length*2))):"")+'</div>';
   el.innerHTML=h;
   const raj=$("recAllJunk"); if(raj) raj.addEventListener("click", ()=>{ let gained=0; junkIdx.slice().sort((a,b)=>b-a).forEach(i=>{ const w=G.weapons[i]; if(!w) return; gained+=Math.max(8, Math.round((WEAPONS[w.key].price||60)*SHOP_RULES.recycleRate)); G.weapons.splice(i,1); }); if(gained>0){ G.jade+=gained; sfx.buy(); refreshSets(); updateHUD(); $("shopJade").textContent=G.jade; } renderRecycle(); });
   el.querySelectorAll("button[data-rec]").forEach(b=>b.addEventListener("click", ()=>{ const i=+b.getAttribute("data-rec"); const w=G.weapons[i]; if(!w) return;
@@ -7710,7 +7764,34 @@ const GEAR_SKILL_OF={ "破甲砂":"pojia", "玄武甲片":"panshou", "鐵壁符"
 function gearSkillPts(id){ if(typeof G==="undefined"||!G||!G.upgrades) return 0; let n=0; for(const nm of G.upgrades) if(GEAR_SKILL_OF[nm]===id) n++; return n; }
 function gearTier(id){ const n=gearSkillPts(id); return n>=5?2:(n>=3?1:0); }
 function capCostOf(it){ if(!it) return 0; if(it.kind==="weapon"||it.kind==="super") return 3; if(it.kind==="evo"||it.kind==="wup"||it.kind==="merge"||it.kind==="graft") return 0; if(it.stat==="heal"||it.stat==="harvest") return 1; if(it.kind==="op") return 2; return 2; }
-function capBudget(){ return 16 + accountLevel() + 2*(((SAVE.meta||{}).capacity)||0) + (G&&G.player?(G.player.level||1):0); } /* 負重上限 = 基礎 16 ＋ 帳號等級 ＋ 營地【擴容行囊】+2/級 ＋ 本局等級 ×1（升級即刻俾位 — 升級嗰刻永遠唔會俾負重塞住；印喺營地／暫停頁／準備面時鐘） */
+function capBudget(){ return 16 + accountLevel() + 2*(((SAVE.meta||{}).capacity)||0); } /* WAVE-P0-CAP */
+const CAP_CAT_START = { w:4, i:5, o:3 };
+function capCatOf(it){ if(!it) return null; if(capCostOf(it)<=0) return null; if(it.kind==="weapon"||it.kind==="super") return "w"; if(it.kind==="op") return "o"; return "i"; }
+function capCatCount(cat){ if(typeof G==="undefined"||!G) return 0; if(cat==="w") return G.weapons?G.weapons.length:0; if(cat==="o") return (G.ops||[]).length; return (G.upgrades||[]).length; }
+function capCatCap(cat){ return CAP_CAT_START[cat]; }
+function capFits(it){ const c=capCostOf(it); if(c<=0) return true; const cat=capCatOf(it); if(cat && capCatCount(cat)>=capCatCap(cat)) return false; return capSpentNow()+c<=capBudget(); }
+function capGateBlock(it){ const c=capCostOf(it); if(c<=0) return null; const cat=capCatOf(it); const catFull=!!(cat && capCatCount(cat)>=capCatCap(cat)); const wFull=capSpentNow()+c>capBudget(); if(catFull&&wFull) return "both"; if(catFull) return "cat"; if(wFull) return "weight"; return null; }
+const NUM_ICON = { jade:"gem", price:"gem", weight:"weight", dmg:"burst", range:"range", speed:"speed", level:"star", time:"tstop", wave:"wave", flame:"flame" };
+const NUM_COL = { jade:"#46e0a0", price:"#46e0a0", weight:"#d8c9a3", dmg:"#ff9a5c", range:"#9adbe8", speed:"#cfe8dd", level:"#ffe9a0", time:"#c9b8f0", wave:"#7fd4c0", flame:"#e0684a" };
+function numPill(type, val){ return '<span class="pill sm nh-num" data-numtype="'+type+'" style="color:'+(NUM_COL[type]||"#d8c9a3")+'">'+iconSvg(NUM_ICON[type]||"gem",13)+'<b>'+val+'</b></span>'; }
+const ELEM_ICON = { metal:"hex", wood:"leaf", water:"drop", fire:"flame", earth:"mount" };
+const FORM_ICON = { "\u74b0\u7e5e":"orbit", "\u5730\u6548":"ground", "\u8108\u885d":"pulse", "\u9023\u9396":"chain", "\u65ac\u64ca":"sword", "\u8ffd\u8e64":"target", "\u6295\u5c04":"arrow" };
+const WEAPON_ICON = { sword:"sword", bow:"bow", talisman:"talisman", ice:"frostbomb", thunder:"burst", spear:"spear", fan:"fan", hammer:"hammer", bell:"bell", dart:"dart", dagger:"dagger", chainblade:"chain", repeater:"bow", boomerang:"wheel", frosttal:"talisman", drum:"drum", stoneaxe:"axe", jadepin:"pin", jadeshot:"bow", flysword:"sword", flysabre:"sword", warstaff:"staff", flameseal:"flame", froststaff:"frostbomb", moonring:"wheel", halberd:"spear", chaodao:"wave", luanshi:"bomb", panlong:"hammer", wuyin:"lantern" };
+function weaponIconOf(key){ if(WEAPON_ICON[key]) return WEAPON_ICON[key]; const d=WEAPONS[key]; if(!d) return "gem"; if(d.aoePulse) return "bell"; if(d.chain) return "chain"; const f=(typeof weaponForm==="function")?weaponForm(key):""; if(FORM_ICON[f]) return FORM_ICON[f]; if(d.aoe) return "burst"; return "sword"; }
+function itemIconOf(it){ if(!it) return "gem"; if(it.kind==="weapon"||it.kind==="wup"||it.kind==="evo"||it.kind==="merge"||it.kind==="super") return weaponIconOf(it.key); if(it.kind==="op") return "geass"; if(it.kind==="luck") return "star"; if(it.kind==="graft"||it.kind==="mod") return "talisman"; if(it.kind==="spec") return "stance"; if(it.defKind) return "aegis"; if(it.sustain) return "heart"; switch(it.stat){ case "maxHp": return "heart"; case "spd": return "boot"; case "dmg": return "burst"; case "atk": return "speed"; case "crit": return "target"; case "magnet": return "gem"; case "armor": return "aegis"; case "heal": return "herb"; case "harvest": return "gem"; } return "gem"; }
+function glyphSvgHtml(it, sz){ const lb=(it&&it.en)||(it&&typeof WEAPONS!=="undefined"&&WEAPONS[it.key]&&WEAPONS[it.key].en)||(it&&it.name)||""; return iconSvg(itemIconOf(it), sz||30)+(lb?'<span class="vh">'+lb+"</span>":""); }
+function capBarHtml(compact){ if(typeof G==="undefined"||!G) return ""; const seg=function(cat,icon){ const n=capCatCount(cat), cap=capCatCap(cat); return '<span class="capseg'+(n>=cap?" full":"")+'" data-capcat="'+cat+'">'+iconSvg(icon,14)+'<b>'+n+"/"+cap+"</b></span>"; }; const sp=capSpentNow(), bg=capBudget(), pct=Math.max(0,Math.min(100,Math.round(sp/Math.max(1,bg)*100))); return '<div class="capbar" data-wave-p0="WAVE-P0-CAP">'+seg("w","sword")+seg("i","pouch")+seg("o","geass")+'<span class="captrack"><span class="capfill'+(sp>=bg?" full":"")+'" style="width:'+pct+'%"></span></span><span class="captot" style="color:'+NUM_COL.weight+'">'+iconSvg("weight",14)+"<b>"+sp+"/"+bg+"</b></span></div>"; }
+const DIR = { sustainS:4, relaxS:38, slotCap:10, warnS:3, cost:{ chaff:1, fast:2, ranged:3, charger:3, tank:10, buffer:6, elite:32, miniboss:80 }, chaffShare:0.78 };
+function dirCostOf(e){ if(!e) return DIR.cost.chaff; if(e.boss) return DIR.cost.miniboss; if(e.elite) return DIR.cost.elite; const b=e.behaviour||""; if(b==="buffer"||b==="summoner") return DIR.cost.buffer; if(b==="ranged"||b==="spitter") return DIR.cost.ranged; if(b==="charger"||b==="dasher") return DIR.cost.charger; if(b==="tank") return DIR.cost.tank; if((e.spd||0)>=120) return DIR.cost.fast; return DIR.cost.chaff; }
+function dirPhase(){ if(!G) return "buildup"; const t=G.dirT||0; if(t<26) return "buildup"; if(t<26+DIR.sustainS) return "sustain"; if(t<34) return "fade"; return "relax"; }
+function dirSpawnMul(){ const ph=dirPhase(); if(ph==="relax") return 3.2; if(ph==="fade") return 2.2; if(ph==="sustain") return 0.8; return 1; }
+function attackersNearPlayer(){ if(!G||!G.player||!G.enemies) return 0; let n=0; for(const e of G.enemies){ if(!e.dead && Math.hypot(e.x-G.player.x,e.y-G.player.y)<140) n++; } return n; }
+function slotOpen(){ return attackersNearPlayer()<DIR.slotCap; }
+const BOSS_ADDS = { thresholds:[0.75,0.5,0.25], cap:12, batch:6, gateMarkS:1.5 };
+function bossAddsAlive(boss){ if(!G||!G.enemies) return 0; let n=0; for(const e of G.enemies){ if(!e.dead && e.addOf===boss) n++; } return n; }
+function bossAddsCheck(e){ if(!e||!e.boss||e.dead||!G||!G.player) return; if(e.addsBusy) return; const frac=e.hp/Math.max(1,e.maxHp); if(!e.addsHit) e.addsHit={}; for(const th of BOSS_ADDS.thresholds){ const key="t"+Math.round(th*100); if(frac<=th && !e.addsHit[key]){ e.addsHit[key]=1; if(bossAddsAlive(e)>0) return; const n=Math.min(BOSS_ADDS.batch, BOSS_ADDS.cap-bossAddsAlive(e)); if(n<=0) return; e.addsBusy=true; e.summonShieldUntil=(G.time||0)+2.2; e.pendingAdds={ n:n, t:BOSS_ADDS.gateMarkS }; const lair=e.lairId?lairById(e.lairId):null; const cx=lair?lair.x:e.x, cyy=lair?lair.y:e.y; for(let i=0;i<n;i++){ const a=i/Math.max(1,n)*Math.PI*2; G.rings.push({x:cx+Math.cos(a)*150, y:cyy+Math.sin(a)*150, r:10, life:BOSS_ADDS.gateMarkS, max:BOSS_ADDS.gateMarkS, fire:true}); } announceEvent("\u9996\u9818\u559a\u63f4", ENEMIES[e.type].name, {slim:true}); return; } } }
+function bossAddsTick(dt){ if(!G||!G.enemies) return; for(const e of G.enemies.slice()){ if(e.dead||!e.pendingAdds) continue; const pa=e.pendingAdds; pa.t-=dt; if(pa.t>0) continue; e.pendingAdds=null; e.addsBusy=false; const lair=e.lairId?lairById(e.lairId):null; const cx=lair?lair.x:e.x, cyy=lair?lair.y:e.y; const row=waveRow(G.wave||1), pool=row.pool||[]; for(let i=0;i<pa.n;i++){ if(bossAddsAlive(e)>=BOSS_ADDS.cap) break; if(G.enemies.length>=enemyCapNow()) break; const a=i/Math.max(1,pa.n)*Math.PI*2; const t2=pool.length?pool[i%pool.length][0]:"qiongqi"; const ad=spawnEnemy(t2, Math.max(24,Math.min(WORLD.w-24, cx+Math.cos(a)*170)), Math.max(24,Math.min(WORLD.h-24, cyy+Math.sin(a)*170))); if(ad) ad.addOf=e; } } }
+function bossAddsOnBossDeath(e){ if(!G||!G.enemies) return; for(const o of G.enemies){ if(!o.dead && o.addOf===e){ o.dead=true; burst(o.x,o.y,"#c9b894",6,90,0.35,3); } } }
 /* 負重已用：武器即時派生（件數 ×3 — 回收／合併／換裝自動回落，唔再只加唔減）＋ 非武器物品累計（G.capSpent） */
 function capSpentNow(){ if(typeof G==="undefined"||!G) return 0; return (G.weapons?G.weapons.length*3:0) + (G.capSpent||0); }
 /* ---------- 玉淬／紋 ---------- */
@@ -7868,10 +7949,10 @@ function renderFork(){
   if(!G || G.wave<2 || G.forkPicked){ fr.innerHTML=""; fr.style.display="none"; return; }
   fr.style.display="";
   const bs="padding:.45rem .7rem;background:#0d0a08;color:var(--gold);border:2px solid var(--bronze-lo);font-weight:900;min-height:2.4rem;margin-right:.4rem";
-  fr.innerHTML='<b style="color:#ff9a5c">岔路 — 下一波點行，你揀（只保一波・代價同回報都印明）</b><br/>'
-    +'<button type="button" data-fork="risk" style="'+bs+'">險道：精英 ×3・出怪快 30%・玉 ×1.5</button>'
-    +'<button type="button" data-fork="safe" style="'+bs+'">穩道：照常一波</button>';
-  fr.querySelectorAll("[data-fork]").forEach(b=>b.addEventListener("click",()=>{ const k=b.getAttribute("data-fork"); G.forkPicked=true; if(k==="risk"){ G.forkMod={on:1}; fr.innerHTML='<b style="color:#ff9a5c">險道已揀</b> — 下一波：精英 ×3・出怪快 30%・玉 ×1.5。企穩。'; } else { G.forkMod=null; fr.innerHTML='<b>穩道</b> — 下一波照常。'; } sfx.buy(); }));
+  fr.innerHTML='<div style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:center"><span style="color:#ff9a5c">'+iconSvg("skull",18)+'</span>'
+    +'<button type="button" data-fork="risk" style="'+bs+'">\u96aa\u9053 '+numPill("flame","\u00d73")+' '+numPill("speed","+30%")+' '+numPill("jade","\u00d71.5")+'</button>'
+    +'<button type="button" data-fork="safe" style="'+bs+'">\u7a69\u9053 '+iconSvg("aegis",14)+'</button></div>';
+  fr.querySelectorAll("[data-fork]").forEach(b=>b.addEventListener("click",()=>{ const k=b.getAttribute("data-fork"); G.forkPicked=true; if(k==="risk"){ G.forkMod={on:1}; fr.innerHTML='<span style="color:#ff9a5c">'+iconSvg("skull",16)+'</span> '+numPill("jade","\u00d71.5"); } else { G.forkMod=null; fr.innerHTML=iconSvg("aegis",16); } sfx.buy(); }));
 }
 /* ================= WAVE-6-FUSION — 合靈／銘紋格／合靈譜 引擎（instance 層・營地／圖鑑面） =================
    MARKER: WAVE-6-FUSION
@@ -8647,7 +8728,7 @@ function drawRadar(cv, axesA, axesB, axisDefs){
   const c2=cv.getContext("2d"); if(!c2) return;
   const keys=(axisDefs&&axisDefs.length)?axisDefs.map(dd=>dd.k):AXIS_KEYS;
   const nameAt=i=> (axisDefs&&axisDefs.length)? axisDefs[i].n : axisName(keys[i]);
-  const W2=cv.width, cx=W2/2, cy=W2/2, R=W2/2-16;
+  const W2=cv.width, cx=W2/2, cy=W2/2, R=W2/2-26; /* WAVE-P0-CAP: label gutter */
   c2.clearRect(0,0,W2,W2);
   const pt=(i,v)=>{ const a=-Math.PI/2 + i*(Math.PI*2/keys.length); return [cx+Math.cos(a)*R*v, cy+Math.sin(a)*R*v]; };
   c2.lineWidth=1;
@@ -8657,7 +8738,7 @@ function drawRadar(cv, axesA, axesB, axisDefs){
   poly(axesB, "rgba(224,104,58,.38)", "#e0684a");
   poly(axesA, "rgba(62,201,143,.42)", "#7df0bb");
   c2.font='900 10px "Noto Serif TC","Noto Serif KR",serif'; c2.textAlign="center"; c2.textBaseline="middle";
-  keys.forEach((k,i)=>{ const q=pt(i,1.14); c2.fillStyle="#0d0a08"; c2.fillText(nameAt(i), q[0]+1, q[1]+1); c2.fillStyle="#e0b56a"; c2.fillText(nameAt(i), q[0], q[1]); });
+  keys.forEach((k,i)=>{ const q=pt(i,1.22); const lx=Math.max(10,Math.min(W2-10,q[0])), ly=Math.max(8,Math.min(W2-8,q[1])); c2.fillStyle="rgba(13,10,8,.88)"; c2.fillRect(lx-9, ly-6.5, 18, 13); c2.fillStyle="#e0b56a"; c2.fillText(nameAt(i), lx, ly); }); /* WAVE-P0-CAP: labels on own backing, clamped inside canvas - never overlap chart/text */
 }
 function hunterAxes(){
   const base={pow:3,spd:7,def:2,tec:3,soul:2,vit:6};
@@ -9126,7 +9207,7 @@ function openPause(){
   const pm=$("pauseMapInfo"); if(pm) pm.innerHTML="地形 "+TERRAINS[G.terrainId].icon+" "+TERRAINS[G.terrainId].name+" ・ 天氣 "+weatherDef().icon+" "+weatherDef().name+"<br/>"+G.lairs.map(l=>"<b style='color:var(--gold)'>"+l.name+"</b>（"+ENEMIES[l.boss].name+"）"+(l.alive?" 首領在":" 重生 "+fmtTime(Math.max(0,l.respawnT)))+" ・ 名器 "+WEAPONS[l.loot[0]].name+" ・ "+t("lair_rule")).join("<br/>")+'<br/>營火 已燃 <span class="pill sm">'+(G.pits||[]).filter(fp=>fp.lit).length+" / "+(G.pits||[]).length+"</span> 堆";
   const pk=$("pauseSkills"); if(pk) pk.innerHTML=SKILL_GRID.map(g=>{ const lv=(SAVE.alloc||{})[g.key]||0; return g.row+"・"+g.name+' <span class="pill sm">'+lv+"/"+g.max+"</span>"; }).join("<br/>")+'<br/>可用技能點 <span class="pill sm gold">'+Math.max(0,skillPointsTotal()-skillPointsSpent())+"</span>";
   const pv2=$("pauseVault"); if(pv2){ const sock=(SAVE.runes&&SAVE.runes.socketed)||[]; const sockNames=sock.map(k=>{ const r=runeDef(k); return r?r.name:k; }).join("、"); pv2.innerHTML="名器："+(((SAVE.vault||[]).length)?SAVE.vault.map(k=>WEAPONS[k].name).join("、"):"未有（討伐巢穴首領）")+"<br/>已鑲嵌符文："+(sock.length?sockNames:"未鑲嵌")+'<br/>故事碎片：<span class="pill sm">'+((SAVE.lore&&SAVE.lore.shards)||[]).length+" / "+LORE_SHARDS.length+"</span>"
-    +'<br/>負重：<span class="pill sm">'+capSpentNow()+' / '+capBudget()+'</span>（武器 3・物品 2・回復／採玉 1・營地【擴容行囊】+2/級）'
+    +capBarHtml()
     +'<br/>裝備技能（門檻 3／5 點）：'+Object.keys(GEAR_SKILLS).map(id=>GEAR_SKILLS[id].name+' '+gearSkillPts(id)+' 點'+(gearTier(id)?' <span class="pill sm gold">'+gearTier(id)+' 級生效</span>':"")).join(" ・ ")
     +'<br/>玉降 ZONE：<span class="pill sm">'+Math.floor(G.zone||0)+' / 100</span>（反應 +3・擊殺 +2／精英 +8／首領 +25 — 滿咗㩒 F／玉降掣）'; }
   setPauseTab("main");
@@ -10624,7 +10705,9 @@ function resetLairBoss(lair, be, why){ /* 脫戰 reset（無敵位 stuck 專用�
   else dmgNum(lair.x, lair.y-58, lair.name+" 守巢者返巢 — 脫戰重置（全滿）", "#c9b894", true);
 }
 function bossGateReason(e){ /* 首領傷害總閘：回攔截原因或者 null（放行）。boss 級 = 守巢者＋波次 boss＋scripted 首領（e.boss） */
-  if(!e || !e.boss || e.dead) return null;
+  if(!e || e.dead) return null;
+  if(!e.boss && !e.lairId) return null; /* WAVE-P0-CAP keeper gate */
+  if((e.summonShieldUntil||0)>(G.time||0)) return "warning"; /* WAVE-P0-CAP summon shield */
   if(e.resetting && (G.time||0) < (e.resetUntil||0)) return "resetting";
   if((e.spawnGuardT||0)>0) return "spawning"; /* 入場動畫期間無敵 */
   if(e.lairId){
@@ -10661,6 +10744,7 @@ function tickBossGate(dt){ /* 每幀（update 內）：入場無敵倒數／rese
   for(const e of G.enemies){
     if(e.dead || !e.boss) continue;
     if((e.spawnGuardT||0)>0) e.spawnGuardT=Math.max(0, e.spawnGuardT-dt);
+ if((e.summonShieldT||0)>0) e.summonShieldT=Math.max(0, e.summonShieldT-dt); /* WAVE-P0-CAP boss adds 護盾倒數 */
     if(e.resetting && now>=(e.resetUntil||0)) e.resetting=false;
     if(!e.woken) continue;
     /* 交戰信用：boss 攻擊動作有冇喺玩家附近發生 — 埋身／衝刺掠過／彈幕在飛都計，揮空都算交戰（正常風箏唔誤觸） */
@@ -10699,6 +10783,7 @@ function lairWakeCheck(lair){ /* 巢穴觸發單一出處：封印唔理 → 補
   return false;
 }
 function tickLairTriggers(){ /* loop() 每幀直行（run live 就計）— 同 mode／決定面／教學狀態完全解耦 */
+ try{ bossAddsTick(1/60);}catch(_){} /* WAVE-P0-CAP：boss adds 邊門標記倒數（≥1.5s 先入場） */
   if(!G || !G.player || !G.lairs) return;
   for(const lair of G.lairs) lairWakeCheck(lair);
 }
@@ -11127,7 +11212,7 @@ function renderRunClock(){ /* 準備面「今夜時鐘」：成局嘅印刷規�
     + '<div>獸潮層（第 '+HORDE.fromWave+' 波起）：潮獸生成間隔 = '+HORDE.baseInterval+'s × 數量軸（vol3 ×'+HORDE.volMul[3]+'／vol2 ×'+HORDE.volMul[2]+'／vol1 ×'+HORDE.volMul[1]+'）× 獸勢（勢盛 ×'+HORDE.momIntMul[2]+'／均勢 ×'+HORDE.momIntMul[1]+'／勢危 ×'+HORDE.momIntMul[0]+'）・蓄拍 ×'+HORDE.chargeMul+'・爆拍停生（空場喘息）— 同屏上限 '+HORDE.cap+' 隻（×獸勢 '+HORDE.momCapMul[0]+'–'+HORDE.momCapMul[2]+'），同敵彈 ≤220 分開計（潮獸唔出彈）・接觸擦傷封頂 '+HORDE.graze+'・潮壓：每秒清潮 '+HORDE.tidePar+' 隻 = 100 分・獸勢：清潮 +'+HORDE.killMom+'／精英 +'+HORDE.eliteMom+'／首領 +'+HORDE.bossMom+'／俾獸打中 −'+HORDE.hurtMom+'／被圍 −'+HORDE.pressRate+'/秒（harness horde.* 每次載入驗證）</div>'
     + '<div>調數守則：敵人接觸傷害 <b style="color:var(--gold)">唔隨波次加</b> — 同一種獸第 1 波同第 15 波咬你一樣痛；越夜越危險係因為數量・組成・技能，波次只推血量</div>'
     + '<div>營地入門：第一級最平 <b style="color:var(--gold)">'+campFirstTier().cost+' 玉</b>（'+campFirstTier().name+'）— 第一局死完返營地即刻買到，唔使齋睇（harness vs.campPrice 用 pilot 首分鐘入玉實測對照）</div>'
-    + '<div>負重：上限 = 16 ＋ 帳號 Lv ＋ 營地擴容 ×2 ＋ <b style="color:var(--gold)">本局等級 ×1</b>（升級即刻俾位）・draft 滿位㩒卡自動回收最低分武器騰位，永遠唔死卡</div>'
+    + '<div>負重：上限 = 16 ＋ 帳號 Lv ＋ 營地擴容 ×2（<b style="color:var(--gold)">局內固定</b>）・升級唔加位，保證嚟自出牌保證：升級 draft 必換入一張成本-0 升級牌，裝得落先出・draft 滿位㩒卡自動回收最低分武器騰位，永遠唔死卡</div>'
     + '<div>牆：出生點 '+WALL_CLEAR_R+' 內零牆・牆只係狹谷地貌（淺石身＋銅光頂邊＋深描邊，一眼可辨）</div>'
     + '<div>視野：'+VIEW_TIERS.map(t=>t.name+' ×'+t.zoom.toFixed(2)).join('／')+'（單位視覺大小）・預設遠檔可視範圍 <b style="color:var(--gold)">×'+(1/VIEW_TIERS[2].zoom).toFixed(2)+'</b>（VS 式大視野，設定頁可改）・高密度自動拉遠最多 −8%（設定頁可關）・牆身 2.5D：立面 '+WALL_H+'px＋頂面・單位按 y-sort 描繪＋全單位投影（harness cam.* 驗證）・粒子預算：效能適應先斬粒子數（part '+TIERS.map(t=>t.part).join('→')+'）後斬解像度（dpr '+TIERS[0].dpr+'→'+TIERS[TIERS.length-1].dpr+'），減效唔郁狀態 icon／元素邊嘅可讀地板（harness fx.particleBudget 驗證）</div>';
 }
