@@ -678,7 +678,7 @@
 .price{ display:inline-flex; align-items:center; gap:.3rem;}
  </style>
   </head>
-  <body data-wave-p0="WAVE-P0-CAP" data-build="WAVE-1C-CAMERA" data-wave3="WAVE-3-HORDE" data-wave4="WAVE-4-RESONANCE" data-wave5="WAVE-5-CIV" data-wave6="WAVE-6-FUSION" data-wave-occ="WAVE-OCC-TRANSPARENT" data-wave-fullscreen="WAVE-FS-FULLSCREEN" data-wave-skill="WAVE-SKILL-PROGRESS" data-wave-zone="WAVE-ZONE-DEMO7" data-wave-meiki="WAVE-7-MEIKI" data-wave-mythc="WAVE-C-EGYPT" data-wave-10="WAVE-10-SHANHAI" data-wave-11="WAVE-11-MESOPOTAMIA">
+  <body data-wave-p0="WAVE-P0-CAP" data-build="WAVE-1C-CAMERA" data-wave3="WAVE-3-HORDE" data-wave4="WAVE-4-RESONANCE" data-wave5="WAVE-5-CIV" data-wave6="WAVE-6-FUSION" data-wave-occ="WAVE-OCC-TRANSPARENT" data-wave-fullscreen="WAVE-FS-FULLSCREEN" data-wave-skill="WAVE-SKILL-PROGRESS" data-wave-zone="WAVE-ZONE-DEMO7" data-wave-meiki="WAVE-7-MEIKI" data-wave-mythc="WAVE-C-EGYPT" data-wave-10="WAVE-10-SHANHAI" data-wave-11="WAVE-11-MESOPOTAMIA" data-wave-12="WAVE-12-INDIA">
     <div id="stage">
       <div id="hud">
         <!-- ONE slim header row: 波次／時間／玉／等級 + 暫停. HP 喺獵手腳下；流派／攻擊模式／回復／防禦詳情入暫停頁【屬性】 -->
@@ -691,6 +691,7 @@
         </div>
         <div id="zoneStrip" aria-hidden="true"><div id="zoneFill"></div></div>
         <div class="hud-row" id="polWrap" style="display:none"><div class="hud-chip" id="polChip" style="border-color:#b678e8; color:#d8b0f8">污染澤</div></div>
+        <div class="hud-row" id="coilWrap" style="display:none"><div class="hud-chip" id="coilChip" style="border-color:#7ac74f; color:#b8e89a">纏縛</div></div>
         <div id="momentumStrip" aria-hidden="true"><span class="m-label"><span class="hud-glyph nh-ico" data-icon="flame" title="獸勢 Momentum"></span></span><div id="momentumTrack"><div id="momentumFill"></div></div><span id="momentumText">均勢 50</span></div>
         <div class="hud-row" id="bossWrap">
           <div class="hud-chip" id="bossName" style="border-color:var(--gold); color:var(--gold)">陸吾</div>
@@ -964,6 +965,7 @@
               <div id="deathHostsPanel" style="text-align:left;font-size:.8rem;line-height:1.65;margin-top:.7rem;background:#14101a;border:2px solid #5a4a7a;padding:.6rem .7rem"></div>
               <div id="mesoPanel" style="text-align:left;font-size:.8rem;line-height:1.65;margin-top:.7rem;background:#0d1620;border:2px solid #3a6a8a;padding:.6rem .7rem"></div>
               <div id="cataclysmPanel" style="text-align:left;font-size:.8rem;line-height:1.65;margin-top:.7rem;background:#1a1014;border:2px solid #7a3a4a;padding:.6rem .7rem"></div>
+              <div id="indiaPanel" style="text-align:left;font-size:.8rem;line-height:1.65;margin-top:.7rem;background:#141a0d;border:2px solid #7a9a3a;padding:.6rem .7rem"></div>
               <div id="hordePanel" style="text-align:left;font-size:.8rem;line-height:1.65;margin-top:.7rem;background:#131a12;border:2px solid #3e6b34;padding:.6rem .7rem"></div>
               <div id="fusionPanel" style="text-align:left;font-size:.84rem;line-height:1.65;background:#16121e;border:2px solid #6a5a9a;padding:.6rem .7rem;margin-top:.7rem"></div>
               <div id="tuningPanel" style="text-align:left;font-size:.8rem;line-height:1.65;margin-top:.7rem;background:#141b16;border:2px solid var(--jade-lo);padding:.6rem .7rem">
@@ -1700,6 +1702,9 @@ const WEAPONS = {
   evo_hammer:  { name:"開天錘",     en:"SKY HAMMER", glyph:"開", color:"#fff0c9", cd:1.30, dmg:52, spd:420, range:9999, pierce:0, aoe:92, price:0 },
   evo_bell:    { name:"天籟鈴",     en:"HEAVEN BELL", glyph:"籟", color:"#ffd8f2", cd:1.70, dmg:26, spd:0,   range:315, pierce:0, aoePulse:true, price:0 },
   evo_dart:    { name:"暴雨鏢",     en:"STORM DARTS", glyph:"暴", color:"#ffd0a0", cd:0.26, dmg:11, spd:680, range:9999, pierce:1, price:0 },
+  /* WAVE-12-INDIA 迦樓羅線武器（garuda 標記 — 打世界蛇母題鏈 ×1.5，GARUDA 單一出處・garudaMulFor 消費） */
+  garudablade: { name:"金翅羽刃",   en:"GARUDA FEATHER BLADE", glyph:"羽", color:"#f2c94c", cd:0.44, dmg:10, spd:620, range:430, pierce:1, price:68, garuda:true },
+  ganeshchu:   { name:"象頭杵",     en:"GANESHA MACE", glyph:"杵", color:"#d8a86a", cd:1.50, dmg:29, spd:400, range:9999, pierce:0, aoe:55, price:70, garuda:true },
 };
 /* ---------- 五行 + weapon identity meta (ONE table — every number below is printed on cards) ----------
    cls: ranged = fast, single-target, low per-hit | melee = slow, large-arc cleave, high per-hit, big knockback
@@ -1759,6 +1764,7 @@ const WMETA = {
   fw_liao:["melee","wood","aimed",["劍","融合"],14,4], fw_rong:["melee","fire","aimed",["錘","融合"],22,4],
   fw_ci:["ranged","metal","homing",["御劍","融合"],4,4], fw_lei:["ranged","metal","homing",["連鎖","融合"],3,4],
   fw_wuzhang:["melee","water","aimed",["近戰法器","融合","名器"],10,4],
+  garudablade:["ranged","metal","homing",["羽刃","克蛇"],3,2], ganeshchu:["melee","earth","aimed",["杵","震盪","克蛇"],24,2],
 };
 /* ---------- WAVE 3: DUAL-ELEMENT ROSTER (10 pairs, named) + SCHOOLS + FUSION ELEMENTS + 陰陽 + DASH STYLES ----------
    Dual rule (unchanged canon): main 60% / sub 40%, total ×0.90 tax, each line rolls its own status.
@@ -2058,7 +2064,7 @@ const WEAPON_CLASSES = [
   { id:"blunt", name:"錘", en:"BLUNT", setVerb:"armor", setDesc:"護甲" },
   { id:"tool", name:"器", en:"TOOL", setVerb:"magnet", setDesc:"磁吸＋採玉" },
 ];
-const WEAPON_CLASS_OF = { sword:"blade", evo_sword:"blade", bow:"bow", evo_bow:"bow", talisman:"talisman", evo_talisman:"talisman", ice:"tool", thunder:"talisman", evo_ice:"tool", evo_thunder:"talisman", spear:"blade", evo_spear:"blade", fan:"tool", evo_fan:"tool", hammer:"blunt", evo_hammer:"blunt", bell:"tool", evo_bell:"tool", dart:"bow", evo_dart:"bow", uniq_jian:"blade", uniq_gong:"bow", uniq_chui:"blunt", dagger:"blade", chainblade:"blade", repeater:"bow", boomerang:"bow", frosttal:"talisman", drum:"blunt", stoneaxe:"blunt", jadepin:"tool", uniq_xuanji:"blade", uniq_shiyu:"bow", uniq_fenbu:"talisman", uniq_jinglei:"talisman", uniq_liejia:"blunt", uniq_shuangxin:"tool", jadeshot:"bow", flysword:"blade", flysabre:"blade", warstaff:"talisman", flameseal:"talisman", froststaff:"talisman", moonring:"tool", halberd:"blade", chaodao:"blade", luanshi:"bow", panlong:"blunt", wuyin:"tool", uniq_kuigu:"blunt", uniq_leigu:"talisman", uniq_kusanagi:"blade", uniq_xinpan:"talisman", xianshi:"bow", uniq_duze:"blade", winddart:"bow", uniq_yanhai:"talisman" };
+const WEAPON_CLASS_OF = { sword:"blade", evo_sword:"blade", bow:"bow", evo_bow:"bow", talisman:"talisman", evo_talisman:"talisman", ice:"tool", thunder:"talisman", evo_ice:"tool", evo_thunder:"talisman", spear:"blade", evo_spear:"blade", fan:"tool", evo_fan:"tool", hammer:"blunt", evo_hammer:"blunt", bell:"tool", evo_bell:"tool", dart:"bow", evo_dart:"bow", uniq_jian:"blade", uniq_gong:"bow", uniq_chui:"blunt", dagger:"blade", chainblade:"blade", repeater:"bow", boomerang:"bow", frosttal:"talisman", drum:"blunt", stoneaxe:"blunt", jadepin:"tool", uniq_xuanji:"blade", uniq_shiyu:"bow", uniq_fenbu:"talisman", uniq_jinglei:"talisman", uniq_liejia:"blunt", uniq_shuangxin:"tool", jadeshot:"bow", flysword:"blade", flysabre:"blade", warstaff:"talisman", flameseal:"talisman", froststaff:"talisman", moonring:"tool", halberd:"blade", chaodao:"blade", luanshi:"bow", panlong:"blunt", wuyin:"tool", uniq_kuigu:"blunt", uniq_leigu:"talisman", uniq_kusanagi:"blade", uniq_xinpan:"talisman", xianshi:"bow", uniq_duze:"blade", winddart:"bow", uniq_yanhai:"talisman", garudablade:"blade", ganeshchu:"blunt" };
 const SET_THRESHOLDS = [2,3,4,5,6]; // 每階 +線性加成；器職業 4 階起雙刃：磁吸大但回復減半
 /* 夜市規則表（Brotato 實證數字） */
 const SHOP_RULES = { slots:4, weaponChance:0.35, priceInflation:0.10, rerollBase:5, rerollStep:4, lockFree:true, recycleRate:0.25, earlyWeaponGuarantee:2 };
@@ -2544,7 +2550,7 @@ const SECRET_DROPS = [
   { id:"sec_flask", name:"不竭瓶", ds:"秘藏消耗：回滿生命一次" },
   { id:"sec_crown", name:"荊冠", ds:"秘藏外觀：荊棘之冠（零戰力）" },
 ];
-const PARTS_OF = { luwu:["角","尾","翼"], kaiming:["面","角","爪"], xingtian:["首","斧痕","甲"], taowu:["牙","爪","皮"], hundun:["核","翼","腹"], zhuyan:["臂","牙","毛"], gudiao:["喙","翼","羽"], guiche:["首","羽","爪"], xiezhi:["角","目","蹄"], fenghuang:["羽","冠","尾"], qilin:["角","鱗","蹄"], soulmirror:["鏡","面","芯"], leishen:["鼓","角","爪"], yinglong:["角","鱗","翼"], jiufeng:["首","羽","冠"], zheng:["尾","角","爪"], feiyi:["翼","鱗","尾"], zuochi:["齒","甲","爪"], yayu:["首","牙","鱗"], dafei:["翼","羽","喙"], longzhi:["耳","尾","爪"], chiru:["鱗","鰭","尾"], lushu:["角","蹄","毛"], lili:["距","皮","蹄"], fuzhu:["角","蹄","毛"], wenyao:["翼","鱗","尾"], ershu:["耳","翼","毛"], menghuai:["刺","皮","牙"], heluo:["首","鱗","鰭"], xiqu:["角","皮","蹄"], tianma:["翼","蹄","鬃"], aoyin:["牙","爪","皮"], kui:["皮","角","足"], karasu:["喙","羽","爪"], kappa:["皿","蹼","甲"], oni:["角","棒","牙"], tengu:["鼻","羽","扇"], tamamo:["尾","玉","毛"], bakeneko:["尾","鈴","爪"], orochi:["首","鱗","牙"], sobek:["鱗","牙","尾"], serpopard:["頸","爪","皮"], scarab:["甲","翼","足"], ammit:["心","鱗","牙"], fei:["目","尾","足"], qinglong:["角","鱗","鬚"], baihu:["牙","爪","皮"], zhuque:["羽","冠","尾"], xuanwu:["甲","首","尾"], huanglong:["角","鱗","珠"], bo:["角","牙","尾"], jingwei:["喙","羽","足"], suanyu:["翼","目","鱗"], huan:["尾","目","毛"], zaoyu:["鰭","足","鱗"], tuofei:["羽","面","爪"], mengji:["牙","爪","皮"], paoxiao:["齒","爪","皮"], yazhi:["首","鱗","牙"], pazuzu:["爪","羽","尾"], humbaba:["面","臂","皮"], mushussu:["角","鱗","尾"], ugallu:["首","匕","爪"], kusarikku:["角","蹄","皮"], girtablilu:["尾","鉗","甲"], enkidu:["拳","毛","足"], anzu:["喙","爪","羽"], lamassu:["首","翼","蹄"], tiamat:["鱗","角","心"] };
+const PARTS_OF = { luwu:["角","尾","翼"], kaiming:["面","角","爪"], xingtian:["首","斧痕","甲"], taowu:["牙","爪","皮"], hundun:["核","翼","腹"], zhuyan:["臂","牙","毛"], gudiao:["喙","翼","羽"], guiche:["首","羽","爪"], xiezhi:["角","目","蹄"], fenghuang:["羽","冠","尾"], qilin:["角","鱗","蹄"], soulmirror:["鏡","面","芯"], leishen:["鼓","角","爪"], yinglong:["角","鱗","翼"], jiufeng:["首","羽","冠"], zheng:["尾","角","爪"], feiyi:["翼","鱗","尾"], zuochi:["齒","甲","爪"], yayu:["首","牙","鱗"], dafei:["翼","羽","喙"], longzhi:["耳","尾","爪"], chiru:["鱗","鰭","尾"], lushu:["角","蹄","毛"], lili:["距","皮","蹄"], fuzhu:["角","蹄","毛"], wenyao:["翼","鱗","尾"], ershu:["耳","翼","毛"], menghuai:["刺","皮","牙"], heluo:["首","鱗","鰭"], xiqu:["角","皮","蹄"], tianma:["翼","蹄","鬃"], aoyin:["牙","爪","皮"], kui:["皮","角","足"], karasu:["喙","羽","爪"], kappa:["皿","蹼","甲"], oni:["角","棒","牙"], tengu:["鼻","羽","扇"], tamamo:["尾","玉","毛"], bakeneko:["尾","鈴","爪"], orochi:["首","鱗","牙"], sobek:["鱗","牙","尾"], serpopard:["頸","爪","皮"], scarab:["甲","翼","足"], ammit:["心","鱗","牙"], fei:["目","尾","足"], qinglong:["角","鱗","鬚"], baihu:["牙","爪","皮"], zhuque:["羽","冠","尾"], xuanwu:["甲","首","尾"], huanglong:["角","鱗","珠"], bo:["角","牙","尾"], jingwei:["喙","羽","足"], suanyu:["翼","目","鱗"], huan:["尾","目","毛"], zaoyu:["鰭","足","鱗"], tuofei:["羽","面","爪"], mengji:["牙","爪","皮"], paoxiao:["齒","爪","皮"], yazhi:["首","鱗","牙"], pazuzu:["爪","羽","尾"], humbaba:["面","臂","皮"], mushussu:["角","鱗","尾"], ugallu:["首","匕","爪"], kusarikku:["角","蹄","皮"], girtablilu:["尾","鉗","甲"], enkidu:["拳","毛","足"], anzu:["喙","爪","羽"], lamassu:["首","翼","蹄"], tiamat:["鱗","角","心"], naga:["牙","鱗","珠"], rakshasa:["牙","爪","角"], asura:["臂","焰","角"], yaksha:["牙","爪","葉"], vetala:["爪","髮","牙"], makara:["牙","鼻","尾"], kinnara:["羽","弦","爪"], gandharva:["羽","弦","香"], pishacha:["牙","爪","骨"], airavata:["牙","鼻","蹄"] };
 const FUSION_PAIRS = [
   { a:"bursttal", b:"poisondart", out:"爆裂毒符", ds:"爆裂＋留毒域（策展融合・新功能，唔係加數）" },
   { a:"flask_fire", b:"flask_water", out:"蒸氣瓶", ds:"全場蒸氣：燃者爆・毒者蔓延" },
@@ -3215,7 +3221,7 @@ const MONSTER_CORE = {
      神一律 npc_god（只做 NPC／恩賜者／主持／契主，永不做怪／寵／血條）；阿佩普係共討事件目標（boss_world・eventOnly — 唔入巢、唔入波次池、唔做合靈材料）；
      拉瑪蘇係美索不達米亞預告位（tradition:mesopotamia — 營地守衛 NPC 化，深淵層第 2 格守門，未開放）。 */
   sobek:     { name:"索貝克", en:"SOBEK", ja:"セベク", name_full:"索貝克（Sobek）", name_reading:"セベク", element:"water", spr:"sobek", base:{ hp:150, spd:52, dmg:16, r:19, jade:6, score:7, armor:2 }, skills:[{id:"slam", name:"尼羅重咬"}], gait:{kind:"stride", stride:30, bob:2.0, squash:0.08, lean:0.03, sway:0.05}, drops:{jade:6}, role:"elite", tradition:"egypt", source_layer:"原典層", living_tradition:false, motif_chain:null, element_note:"水：尼羅河鱷神本行 — 河水之力以水行登記；精英位（審判廳壓陣），唔入靈寵位", lore:{tradition:"埃及神話", origin:"原文典籍", note:"索貝克：尼羅河鱷魚神，法尤姆崇拜中心 — 河流豐饒與危險一身；夜獵入面係審判廳精英，唔係寵物"} },
-  serpopard: { name:"蛇豹", en:"SERPOPARD", ja:"セルポパード", name_full:"蛇豹（Serpopard）", name_reading:"セルポパード", element:"earth", spr:"serpopard", base:{ hp:64, spd:104, dmg:12, r:14, jade:4, score:4 }, skills:[{id:"pounce", name:"長頸絞撲"}], gait:{kind:"quad", stride:32, bob:1.8, squash:0.05, lean:0.06, sway:0.06}, drops:{jade:4}, role:"roster", petOk:true, tradition:"egypt", source_layer:"原典層", living_tradition:false, motif_chain:null, element_note:"土：沙原獵獸以土行登記 — 蛇頸係形，唔開蛇行；納爾邁調色板嘅交頸像係原典圖像層", lore:{tradition:"埃及神話", origin:"原文典籍", note:"蛇豹：納爾邁調色板（約公元前 3100 年）交頸蛇豹 — 豹身蛇頸，混沌與秩序交界嘅獵獸"} },
+  serpopard: { name:"蛇豹", en:"SERPOPARD", ja:"セルポパード", name_full:"蛇豹（Serpopard）", name_reading:"セルポパード", element:"earth", spr:"serpopard", base:{ hp:64, spd:104, dmg:12, r:14, jade:4, score:4 }, skills:[{id:"pounce", name:"長頸絞撲"}], gait:{kind:"quad", stride:32, bob:1.8, squash:0.05, lean:0.06, sway:0.06}, drops:{jade:4}, role:"roster", petOk:true, tradition:"egypt", source_layer:"原典層", living_tradition:false, motif_chain:"world_serpent", element_note:"土：沙原獵獸以土行登記 — 蛇頸係形，唔開蛇行；納爾邁調色板嘅交頸像係原典圖像層；Wave 12 登記入 world_serpent 母題鏈做埃及第二格（交頸蛇形 — 迦樓羅克蛇跨區計埋佢）", lore:{tradition:"埃及神話", origin:"原文典籍", note:"蛇豹：納爾邁調色板（約公元前 3100 年）交頸蛇豹 — 豹身蛇頸，混沌與秩序交界嘅獵獸"} },
   scarab:    { name:"聖甲蟲群", en:"SCARAB SWARM", ja:"スカラベ", name_full:"聖甲蟲群（Scarab Swarm）", name_reading:"スカラベ", element:"earth", spr:"scarab", base:{ hp:12, spd:88, dmg:6, r:10, jade:1, score:1 }, skills:[{id:"pounce", name:"群湧"}], gait:{kind:"hop", stride:20, bob:2.6, squash:0.10, lean:0.03, sway:0.05}, drops:{jade:1}, role:"roster", tradition:"egypt", source_layer:"原典層", living_tradition:false, motif_chain:null, swarm:{pack:5}, element_note:"土：沙丘甲蟲群以土行登記 — 群體怪：一隻現身即成群（pack 5・spawnEnemy 真 hook）；凱普里推日之像，係圖像層唔係戰力層", lore:{tradition:"埃及神話", origin:"原文典籍", note:"聖甲蟲：凱普里（Khepri）推日過天嘅聖像 — 冥界入面成群湧動，係數量唔係個體"} },
   ammit:     { name:"阿米特", en:"AMMIT", ja:"アメミット", name_full:"阿米特（Ammit）", name_reading:"アメミット", element:"fire", spr:"ammit", base:{ hp:2800, spd:38, dmg:22, r:34, jade:100, score:140 }, skills:[{id:"volley", name:"焚心輪射"},{id:"slam", name:"鱷口審判"}], gait:{kind:"quad", stride:40, bob:1.8, squash:0.06, lean:0.04, sway:0.04}, drops:{jade:100}, role:"boss_lair", judge:true, tradition:"egypt", source_layer:"原典層", living_tradition:false, motif_chain:null, element_note:"火：冥界火湖之畔嘅吞心者以火行登記 — 焚心係審判結果唔係元素宣稱；獵評審判機制（judge）係巢穴規則，唔係元素行", lore:{tradition:"埃及神話", origin:"原文典籍", note:"阿米特：《亡靈書》稱心審判 — 心比羽毛重者俾佢吞噬；鱷首・獅身・河馬後軀。夜獵入面係審判廳巢主：神話本身就係執行審判嗰位，故可做巢穴 Boss"} },
   anubis:    { name:"阿努比斯", en:"ANUBIS", ja:"アヌビス", name_full:"阿努比斯（Anubis）", name_reading:"アヌビス", element:"earth", spr:"anubis", base:{ hp:999, spd:0, dmg:0, r:16, jade:0, score:0 }, skills:[{id:"host", name:"稱心審判"}], gait:{kind:"float", stride:30, bob:1.6, squash:0.02, lean:0.02, sway:0.03}, drops:{jade:0}, role:"npc_god", tradition:"egypt", source_layer:"原典層", living_tradition:false, motif_chain:null, element_note:"土／陰：冥界稱量者以土行登記 — 死亡結算第三主持（同女媧／海拉三方輪換），只做 NPC，結算數字唔經佢改", lore:{tradition:"埃及神話", origin:"原文典籍", note:"阿努比斯：《亡靈書》胡狼首稱心者 — 心放天秤一邊、瑪亞特之羽放另一邊；夜獵入面主持稱心審判結算"} },
@@ -3265,6 +3271,23 @@ const MONSTER_CORE = {
   marduk:    { name:"馬爾杜克", en:"MARDUK", ja:"マルドゥク", name_full:"馬爾杜克（Marduk）", name_reading:"マルドゥク", element:"metal", spr:"marduk", base:{ hp:999, spd:0, dmg:0, r:16, jade:0, score:0 }, skills:[{id:"guard", name:"分海守門"}], gait:{kind:"float", stride:30, bob:1.6, squash:0.02, lean:0.02, sway:0.03}, drops:{jade:0}, role:"npc_god", tradition:"mesopotamia", source_layer:"原典層", living_tradition:false, motif_chain:null, element_note:"金＋雷：巴比倫主神以金行登記 — 佢嘅武器係風暴同雷箭：雷走金行連鎖介面（雷珠系同一套），風係送法唔開風行；斬提亞馬特者，夜獵入面做鹽海守門 NPC，只做 NPC，永不做怪／寵／血條", lore:{tradition:"美索不達米亞神話", origin:"原文典籍", note:"馬爾杜克：《埃努瑪・埃利什》眾神推舉嘅戰神，以網、風暴同箭劈開提亞馬特、造天地、立巴比倫 — 夜獵入面佢守原初鹽海入口：邊個想入最深嗰層，要過斬海嗰位嗰關（入場條件全印明）"} },
   gilgamesh: { name:"吉爾伽美什", en:"GILGAMESH", ja:"ギルガメシュ", name_full:"吉爾伽美什（Gilgamesh）", name_reading:"ギルガメシュ", element:"earth", spr:"gilgamesh", base:{ hp:999, spd:0, dmg:0, r:16, jade:0, score:0 }, skills:[{id:"guide", name:"獵人前輩"}], gait:{kind:"float", stride:30, bob:1.6, squash:0.02, lean:0.02, sway:0.03}, drops:{jade:0}, role:"npc", tradition:"mesopotamia", source_layer:"原典層", living_tradition:false, motif_chain:null, element_note:"土：烏魯克城牆之王以土行登記 — 佢係人物唔係神（史詩明言三分之二神、三分之一人）；夜獵入面係獵人前輩 NPC：教嘅唔係招，係「永生求唔到、咁獵嚟做咩」嗰課，只做 NPC", lore:{tradition:"美索不達米亞神話", origin:"原文典籍", note:"吉爾伽美什：烏魯克之王，人類最古老史詩嘅主角 — 摯友恩奇杜死後，佢ข้าม死亡之水去搵烏特納皮什提姆問永生，最後空手回城，將故事刻上泥板。夜獵入面佢同女媧嗰條「死亡結算」線對話：一個補天、一個刻板 — 都係對死亡嘅回答"} },
   utnapishtim:{ name:"烏特納皮什提姆", en:"UTNAPISHTIM", ja:"ウトナピシュティム", name_full:"烏特納皮什提姆（Utnapishtim）", name_reading:"ウトナピシュティム", element:"water", spr:"utnapishtim", base:{ hp:999, spd:0, dmg:0, r:16, jade:0, score:0 }, skills:[{id:"host", name:"遠方之水"}], gait:{kind:"float", stride:30, bob:1.6, squash:0.02, lean:0.02, sway:0.03}, drops:{jade:0}, role:"npc", tradition:"mesopotamia", source_layer:"原典層", living_tradition:false, motif_chain:"cataclysm", element_note:"水：大洪水唯一倖存者以水行登記 — 住喺死亡之水嗰邊、河流出口嘅遠方；災變母題（cataclysm）洪水格：佢嗰場洪水同提亞馬特嗰次斷裂，係同一母題兩面（專題頁對照），只做 NPC", lore:{tradition:"美索不達米亞神話", origin:"原文典籍", note:"烏特納皮什提姆：《吉爾伽美什史詩》第十一泥板 — 眾神降大洪水滅世，佢造方舟獨存，事後得永生，住喺遠方。吉爾伽美什去到佢面前，先知永生唔係打得贏嘅嘢 — 呢段係人類文學最早嘅洪水敘事之一"} },
+  /* —— WAVE-12-INDIA 印度組（恆河日出裂境）：10 名冊／精英／守門＋3 神 NPC。印度教係活宗教（報告 §0 鐵律 4）：
+     主神（象頭神／迦樓羅／因陀羅）只做 NPC（living_tradition:true・source_layer 活宗教・敬謹處理，同須佐之男／天照先例），永不做怪／寵／血條；
+     名冊嗰 10 隻係神話生物／鬼族／神獸（唔係受崇拜嘅主神本身），跟日本妖怪先例 living_tradition:false 入冊可獵 ——
+     coreAudit 硬規則：living_tradition:true ＋可 farm 定位 = defect，兩邊唔准撈亂。 */
+  naga:      { name:"那伽", en:"NAGA", ja:"ナーガ", name_full:"那伽（Nāga）", name_reading:"ナーガ", element:"water", spr:"naga", base:{ hp:72, spd:58, dmg:13, r:16, jade:5, score:5 }, skills:[{id:"spread", name:"毒牙連珠"}], gait:{kind:"slither", stride:34, bob:1.4, squash:0.04, lean:0.03, sway:0.12}, drops:{jade:5}, role:"roster", coil:true, tradition:"india", source_layer:"原典層", living_tradition:false, motif_chain:"world_serpent", element_note:"水：那伽係水族（居水・司雨・守水寶）以水行登記 — world_serpent 母題鏈印度格；纏縛係佢嘅招式（NAGA_COIL 單一出處，數字印喺佢張卡），唔係元素宣稱。印度教係活宗教 — 那伽係神話水族唔係主神，故入名冊；主神只做 NPC", lore:{tradition:"印度神話", origin:"原文典籍", note:"那伽：《摩訶婆羅多》蛇族，居地下水界（Pātāla），守寶藏同水泉；同迦樓羅係世仇 — 金翅鳥捕蛇，就係「迦樓羅克蛇」嗰條線嘅原典出處"} },
+  rakshasa:  { name:"羅剎", en:"RAKSHASA", ja:"ラークシャサ", name_full:"羅剎（Rākṣasa）", name_reading:"ラークシャサ", element:"fire", spr:"rakshasa", base:{ hp:170, spd:66, dmg:17, r:19, jade:7, score:8, armor:2 }, skills:[{id:"slam", name:"羅剎碎擊"}], gait:{kind:"stride", stride:30, bob:2.0, squash:0.08, lean:0.03, sway:0.04}, drops:{jade:7}, role:"elite", tradition:"india", source_layer:"原典層", living_tradition:false, motif_chain:null, element_note:"火：羅剎夜行食人、怒焰之性以火行登記 — 精英位（恆河夜岸壓陣），唔入靈寵位", lore:{tradition:"印度神話", origin:"原文典籍", note:"羅剎：《羅摩衍那》楞伽王羅波那（Rāvaṇa）一族 — 夜行、變形、食人，係史詩入面被討伐嗰方"} },
+  asura:     { name:"阿修羅", en:"ASURA", ja:"アスラ", name_full:"阿修羅（Asura）", name_reading:"アスラ", element:"fire", spr:"asura", base:{ hp:88, spd:54, dmg:15, r:17, jade:5, score:6 }, skills:[{id:"spread", name:"修羅怒焰"}], gait:{kind:"stride", stride:30, bob:1.9, squash:0.07, lean:0.03, sway:0.04}, drops:{jade:5}, role:"roster", tradition:"india", source_layer:"原典層", living_tradition:false, motif_chain:null, element_note:"火：阿修羅好鬥、與提婆（天神）爭戰不息以火行登記 — 佢哋係神族嘅對手面，唔係受崇拜嘅主神本身，入名冊做常客", lore:{tradition:"印度神話", origin:"原文典籍", note:"阿修羅：同提婆同源而世仇 — 為爭甘露（amṛta）而攪乳海；好鬥但唔係純惡，係秩序嘅對手面"} },
+  yaksha:    { name:"夜叉", en:"YAKSHA", ja:"ヤクシャ", name_full:"夜叉（Yakṣa）", name_reading:"ヤクシャ", element:"wood", spr:"yaksha", base:{ hp:54, spd:96, dmg:12, r:14, jade:4, score:4 }, skills:[{id:"pounce", name:"林間躍撲"}], gait:{kind:"stride", stride:32, bob:1.8, squash:0.06, lean:0.05, sway:0.04}, drops:{jade:4}, role:"roster", petOk:true, tradition:"india", source_layer:"原典層", living_tradition:false, motif_chain:null, element_note:"木：夜叉係林野・財寶守護靈（俱毗羅眷屬）以木行登記 — 本性守林守寶唔係惡鬼，收服後入靈寵位", lore:{tradition:"印度神話", origin:"原文典籍", note:"夜叉：俱毗羅（財神）眷屬，守林野同地下財寶 — 《摩訶婆羅多》「夜叉問答」入面，佢係出題考王者嗰位"} },
+  vetala:    { name:"起屍鬼", en:"VETALA", ja:"ヴェーターラ", name_full:"起屍鬼（Vetāla）", name_reading:"ヴェーターラ", element:"earth", spr:"vetala", base:{ hp:48, spd:70, dmg:12, r:14, jade:4, score:4 }, skills:[{id:"pounce", name:"懸屍撲"}], gait:{kind:"float", stride:30, bob:1.8, squash:0.03, lean:0.02, sway:0.05}, drops:{jade:4}, role:"roster", tradition:"india", source_layer:"原典層", living_tradition:false, motif_chain:null, element_note:"土：起屍鬼棲墓地、懸屍於樹 — 屍屬土以土行登記；佢係考問者（故事集主角），唔係受崇拜嘅神", lore:{tradition:"印度神話", origin:"原文典籍", note:"起屍鬼：《僵屍鬼故事集》（Vetālapañcaviṃśati）— 懸屍樹上，同維克拉姆王一問一答講故事考智慧；佢考嘅係腦"} },
+  makara:    { name:"摩羯", en:"MAKARA", ja:"マカラ", name_full:"摩羯（Makara）", name_reading:"マカラ", element:"water", spr:"makara", base:{ hp:185, spd:48, dmg:16, r:20, jade:7, score:8, armor:3 }, skills:[{id:"shell", name:"河口甲殼"}], gait:{kind:"swim", stride:34, bob:1.4, squash:0.05, lean:0.03, sway:0.08}, drops:{jade:7}, role:"elite", tradition:"india", source_layer:"原典層", living_tradition:false, motif_chain:null, element_note:"水：摩羯係河海巨獸（恆河女神坐騎）以水行登記 — 鱷口象鼻係形；精英位（河口壓陣），唔入靈寵位", lore:{tradition:"印度神話", origin:"原文典籍", note:"摩羯：恆河女神（Gaṅgā）同伐樓拿（Varuṇa）嘅坐騎 — 鱷身、象鼻、魚尾，河海之門嘅守獸；印度建築門楣常見佢嘅像"} },
+  kinnara:   { name:"緊那羅", en:"KINNARA", ja:"キンナラ", name_full:"緊那羅（Kinnara）", name_reading:"キンナラ", element:"wood", spr:"kinnara", base:{ hp:40, spd:100, dmg:11, r:13, jade:4, score:4 }, skills:[{id:"spread", name:"羽弦連音"}], gait:{kind:"flap", stride:28, bob:2.0, squash:0.05, lean:0.05, sway:0.06, rate:9}, drops:{jade:4}, role:"roster", petOk:true, tradition:"india", source_layer:"原典層", living_tradition:false, motif_chain:null, element_note:"木：緊那羅係天界樂伎、半人半鳥棲香山 — 以木行（香山林木）登記；羽弦係樂唔係兵器，收服後入靈寵位", lore:{tradition:"印度神話", origin:"原文典籍", note:"緊那羅：天界樂伎，半人半鳥，夫妻終生不離 — 棲喜馬拉雅香山（Gandhamādana），以歌聲事天神"} },
+  gandharva: { name:"乾闥婆", en:"GANDHARVA", ja:"ガンダルヴァ", name_full:"乾闥婆（Gandharva）", name_reading:"ガンダルヴァ", element:"metal", spr:"gandharva", base:{ hp:46, spd:92, dmg:11, r:14, jade:4, score:4 }, skills:[{id:"spread", name:"香音迷陣"}], gait:{kind:"flap", stride:28, bob:2.0, squash:0.05, lean:0.05, sway:0.06, rate:9}, drops:{jade:4}, role:"roster", tradition:"india", source_layer:"原典層", living_tradition:false, motif_chain:null, element_note:"金：乾闥婆係天界樂神、以香為食 — 聲音以金行（金聲玉振）登記，香係送法唔開香行；天神眷屬，唔入靈寵位", lore:{tradition:"印度神話", origin:"原文典籍", note:"乾闥婆：天界樂神，以香為食（gandha 即香）— 天神嘅使者同樂師，阿普莎拉（天女）嘅配偶族"} },
+  pishacha:  { name:"毗舍闍", en:"PISHACHA", ja:"ピシャーチャ", name_full:"毗舍闍（Piśāca）", name_reading:"ピシャーチャ", element:"earth", spr:"pishacha", base:{ hp:36, spd:108, dmg:11, r:12, jade:3, score:3 }, skills:[{id:"pounce", name:"墓丘蹦撲"}], gait:{kind:"hop", stride:22, bob:2.4, squash:0.09, lean:0.04, sway:0.05}, drops:{jade:3}, role:"roster", tradition:"india", source_layer:"原典層", living_tradition:false, motif_chain:null, element_note:"土：毗舍闍棲墓地荒野、食腐之鬼以土行登記 — 眾鬼之中最低階嗰種，係民俗層嘅鬼，唔係神", lore:{tradition:"印度神話", origin:"原文典籍", note:"毗舍闍：《摩訶婆羅多》有載嘅食腐鬼 — 棲墓地同荒野，專喺陰濕處出沒，係鬼族最底嗰層"} },
+  airavata:  { name:"白象", en:"AIRAVATA", ja:"アイラーヴァタ", name_full:"白象（Airāvata）", name_reading:"アイラーヴァタ", element:"metal", spr:"airavata", base:{ hp:140, spd:36, dmg:15, r:22, jade:8, score:8, armor:3 }, skills:[{id:"slam", name:"天象踏"}], gait:{kind:"tread", stride:38, bob:1.2, squash:0.07, lean:0.02, sway:0.03}, drops:{jade:8}, role:"roster", tradition:"india", source_layer:"原典層", living_tradition:false, motif_chain:null, element_note:"金：白象係因陀羅坐騎、雲雨之源 — 象牙同雷雲以金行登記（雷走金行接口）；神獸守門位（地區守門格）：企喺恆河門邊，唔入靈寵位", lore:{tradition:"印度神話", origin:"原文典籍", note:"白象：攪乳海（Samudra Manthana）出世嘅神象，因陀羅嘅坐騎 — 多頭白象，行雲布雨之源；夜獵入面係恆河裂境嘅守門神獸"} },
+  ganesha:   { name:"象頭神", en:"GANESHA", ja:"ガネーシャ", name_full:"象頭神（Gaṇeśa）", name_reading:"ガネーシャ", element:"earth", spr:"ganesha", base:{ hp:999, spd:0, dmg:0, r:16, jade:0, score:0 }, skills:[{id:"guard", name:"除障開門"}], gait:{kind:"float", stride:30, bob:1.6, squash:0.02, lean:0.02, sway:0.03}, drops:{jade:0}, role:"npc_god", tradition:"india", source_layer:"活宗教・敬謹處理", living_tradition:true, motif_chain:null, element_note:"土：象頭神係除障者・開門之神 — 穩重如山以土行登記；印度教主神（活宗教）— 只做 NPC 守門，永不做怪／寵／血條", lore:{tradition:"印度神話", origin:"原文典籍", note:"象頭神（Gaṇeśa）：濕婆之子，除障者（Vighnahartā）— 任何事開始之前先拜佢，因為佢係「開門嗰位」；夜獵入面恆河裂境經佢開門，係崗位唔係血條"} },
+  garuda:    { name:"迦樓羅", en:"GARUDA", ja:"ガルダ", name_full:"迦樓羅（Garuḍa）", name_reading:"ガルダ", element:"metal", spr:"garuda", base:{ hp:999, spd:0, dmg:0, r:16, jade:0, score:0 }, skills:[{id:"bless", name:"金翅賜福"}], gait:{kind:"float", stride:30, bob:1.6, squash:0.02, lean:0.02, sway:0.03}, drops:{jade:0}, role:"npc_god", tradition:"india", source_layer:"活宗教・敬謹處理", living_tradition:true, motif_chain:null, element_note:"金：迦樓羅係毗濕奴坐騎・金翅鳥王 — 金翅以金行登記；印度教神聖存在（活宗教）— 只做 NPC 恩賜者：佢俾出「迦樓羅克蛇」嗰條線，唔入波次池，永不做怪／寵", lore:{tradition:"印度神話", origin:"原文典籍", note:"迦樓羅（Garuḍa）：毗濕奴坐騎、金翅鳥王 — 為救母親脫奴藉去偷甘露，同那伽族結下世仇：天上嗰隻鳥，係蛇族嘅天敵（迦樓羅克蛇嘅原典出處）"} },
+  indra:     { name:"因陀羅", en:"INDRA", ja:"インドラ", name_full:"因陀羅（Indra）", name_reading:"インドラ", element:"metal", spr:"indra", base:{ hp:999, spd:0, dmg:0, r:16, jade:0, score:0 }, skills:[{id:"host", name:"千眼雷座"}], gait:{kind:"float", stride:30, bob:1.6, squash:0.02, lean:0.02, sway:0.03}, drops:{jade:0}, role:"npc_god", tradition:"india", source_layer:"活宗教・敬謹處理", living_tradition:true, motif_chain:"thunder_god", element_note:"金＋雷：因陀羅持金剛杵（vajra）司雷雨 — 雷走金行連鎖接口（同托爾／雷神同一套），唔開雷行；印度教主神（活宗教）— 只做 thunder_god 鏈參照格 NPC，永不做怪／寵／可 farm", lore:{tradition:"印度神話", origin:"原文典籍", note:"因陀羅（Indra）：《梨俱吠陀》讚歌最多嘅神 — 持金剛杵斬旱蛇弗栗多（Vṛtra）放水；佢係 thunder_god 母題鏈嘅印度格（Indra → Thor → Perun → Shango）"} },
 };
 /* — 傳承出處旗（WAVE 4 華夏組）：lore.origin 只准三值 — 原文典籍／後世演化／民間傳承 — */
 const MONSTER_LORE = {
@@ -4779,6 +4802,189 @@ SPR.utnapishtim = bake([
 "...tt..tt...",
 "............",
 ], { w:"#e8e4da", s:"#f0c08a", t:"#3a6a8a", e:"#14100b" }, U);
+/* WAVE-12-INDIA sprite bakes（同既有 12×12 像素風格） */
+SPR.naga = bake([
+"....gggg....",
+"...gggggg...",
+"...gegegg...",
+"..gggggggg..",
+"....gggg....",
+".....bb.....",
+"....bbbb....",
+"...bbbbbb...",
+"..bbbb......",
+"....bbbb....",
+".....bbbb...",
+"....bb......",
+], { g:"#3f9e6a", b:"#2f7a8a", e:"#ffe9a0" }, U);
+SPR.rakshasa = bake([
+".h........h.",
+".hh......hh.",
+"...rrrrrr...",
+"...rererr...",
+"...rrrrrr...",
+"....rrrr....",
+"..bbbbbbbb..",
+"..bbbbbbbb..",
+"..bbbbbbbb..",
+"...bb..bb...",
+"...bb..bb...",
+"............",
+], { h:"#e8e4da", r:"#b03a2e", b:"#5a2e1a", e:"#ffe9a0" }, U);
+SPR.asura = bake([
+"....cccc....",
+"...aaaaaa...",
+"...aeaaea...",
+"..aaaaaaaa..",
+"....aaaa....",
+"...bbbbbb...",
+"..bbbbbbbb..",
+"..bbbbbbbb..",
+"....b..b....",
+"...bb..bb...",
+"............",
+"............",
+], { c:"#f2c94c", a:"#e0683a", b:"#7a3a1a", e:"#14100b" }, U);
+SPR.yaksha = bake([
+"....gggg....",
+"...gggggg...",
+"...ssssss...",
+"...sesses...",
+"....ssss....",
+"...bbbbbb...",
+"..bbbbbbbb..",
+"....bbbb....",
+"....b..b....",
+"...bb..bb...",
+"............",
+"............",
+], { g:"#4a7a3a", s:"#c9a86a", b:"#3a5a2a", e:"#14100b" }, U);
+SPR.vetala = bake([
+"....wwww....",
+"...wwwwww...",
+"...weweww...",
+"...wwwwww...",
+"....wwww....",
+"...bbbbbb...",
+"..b.bbbb.b..",
+"..b..bb..b..",
+".....bb.....",
+"....b..b....",
+"............",
+"............",
+], { w:"#d8d4c8", b:"#3a3a44", e:"#e0684a" }, U);
+SPR.makara = bake([
+"............",
+"..tt........",
+"..ttt.......",
+"...hhhhhh...",
+"...hehhhh...",
+"..hhhhhhhh..",
+".bbbbbbbbb..",
+".bbbbbbbbb..",
+"...b.b..b...",
+"............",
+"............",
+"............",
+], { t:"#8a9a8a", h:"#2f7a6a", b:"#275a4a", e:"#ffe9a0" }, U);
+SPR.kinnara = bake([
+"....hhhh....",
+"...hhhhhh...",
+"...hehehh...",
+"....hhhh....",
+"...bbbbbb...",
+"..wbbbbbbw..",
+"..wwbbbbww..",
+"....bbbb....",
+"....b..b....",
+"...cc..cc...",
+"............",
+"............",
+], { h:"#e8b45a", b:"#7a9a4a", w:"#cfe8f2", e:"#14100b", c:"#c9973f" }, U);
+SPR.gandharva = bake([
+"....vvvv....",
+"...vvvvvv...",
+"...vevevv...",
+"....vvvv....",
+"...bbbbbb...",
+"..bbbbbbbb..",
+"..b.bbbb.b..",
+"....bbbb....",
+"....b..b....",
+"...bb..bb...",
+"............",
+"............",
+], { v:"#8a6ab8", b:"#4a3a6a", e:"#ffe9a0" }, U);
+SPR.pishacha = bake([
+"....gggg....",
+"...gggggg...",
+"...gegegg...",
+"..gggggggg..",
+"....gggg....",
+"....bbbb....",
+"...bbbbbb...",
+"...b.bb.b...",
+"....b..b....",
+"...b....b...",
+"............",
+"............",
+], { g:"#6a7a5a", b:"#3a4034", e:"#ffb0a0" }, U);
+SPR.airavata = bake([
+"..wwwwwwww..",
+"..wwwwwwww..",
+"..wewwwwww..",
+"..wwwwwwww..",
+"...wwwwww...",
+"....wwww....",
+"....ww......",
+"....ww......",
+"..wwwwwwww..",
+"..w..ww..w..",
+"..w..ww..w..",
+"............",
+], { w:"#e8e8ea", e:"#14100b" }, U);
+SPR.ganesha = bake([
+"....cccc....",
+"..wwwwwwww..",
+"..wwwwwwww..",
+"..wewwwwww..",
+"..wwwwwwww..",
+"...wwwwww...",
+"....wwww....",
+"....ww......",
+"...bbbbbb...",
+"..bbbbbbbb..",
+"....b..b....",
+"...bb..bb...",
+], { c:"#f2c94c", w:"#d8c9b8", b:"#b8862e", e:"#14100b" }, U);
+SPR.garuda = bake([
+"....gggg....",
+"...gggggg...",
+"...gegegg...",
+"..gggggggg..",
+"....gggg....",
+"..bbbbbbbb..",
+"..wbbbbbbw..",
+"..wwbbbbww..",
+"....bbbb....",
+"....b..b....",
+"...cc..cc...",
+"............",
+], { g:"#f2c94c", b:"#b8862e", w:"#fff3b0", e:"#14100b", c:"#8a5a24" }, U);
+SPR.indra = bake([
+"...cccccc...",
+"....iiii....",
+"...iiiiii...",
+"...ieieii...",
+"...iiiiii...",
+"....iiii....",
+"...bbbbbb...",
+"..bbbbbbbb..",
+"....bbbb....",
+"....b..b....",
+"...bb..bb...",
+"............",
+], { c:"#f2c94c", i:"#7a9ac8", b:"#3a4a7a", e:"#14100b" }, U);
 SPR.tiamat = bake([
 ".hh.............",
 ".heh............",
@@ -4882,6 +5088,18 @@ const MONSTER_GAME = {
   lamassu:{ behaviour:"tank", skill:"shell" },
   anzu:{ behaviour:"thief", eliteOnly:true, skill:"steal" },
   tiamat:{ behaviour:"boss", boss:true, skill:"volley" },
+  /* WAVE-12-INDIA 印度組：那伽（遠程・纏縛 coil — core 旗驅動）／羅剎・摩羯（精英）／阿修羅・緊那羅・乾闥婆（遠程）／夜叉・起屍鬼・毗舍闍（追撲）／白象（守門・slam） */
+  naga:{ behaviour:"ranged", ranged:true, skill:"spread" },
+  rakshasa:{ behaviour:"slam", skill:"slam", eliteOnly:true },
+  asura:{ behaviour:"ranged", ranged:true, skill:"spread" },
+  yaksha:{ behaviour:"chaser", skill:"pounce" },
+  vetala:{ behaviour:"chaser", skill:"pounce" },
+  makara:{ behaviour:"chaser", skill:"shell", eliteOnly:true },
+  kinnara:{ behaviour:"ranged", ranged:true, skill:"spread" },
+  gandharva:{ behaviour:"ranged", ranged:true, skill:"spread" },
+  pishacha:{ behaviour:"chaser", skill:"pounce" },
+  airavata:{ behaviour:"slam", skill:"slam" },
+  /* ganesha／garuda／indra：role npc_god（活宗教主神）— 冇 MONSTER_GAME 行，永不入池、永不 spawn、永不做寵 */
 };
 /* ================= WAVE 1D — 六軸雷達（共享核心欄・全宇宙同一套軸） =================
    軸序：力 pow／速 spd／防 def／技 tec／靈 soul／體 vit（1–10）。公式係唯一來源：
@@ -5155,6 +5373,78 @@ function pollutionTick(dt){
     if(p.hp<=0){ p.hp=0; if(typeof updateHUD==="function") updateHUD(); die(); return; }
   }
 }
+/* ================= WAVE-12-INDIA — 迦樓羅克蛇（GARUDA）＋那伽纏縛（NAGA_COIL）＋象頭神開門 =================
+   今波一對新行為（跨界反應・研究報告 §3.2）：(a) 迦樓羅克蛇 — garuda 標記來源打 world_serpent 母題鏈 ×1.5，跨區有效，引擎喺 damageEnemy 真消費；
+   (b) 那伽纏縛 — 那伽（core coil 旗）命中玩家疊纏縛：每層移速／攻速微降，有 telegraph、有上限、有清除途徑（疾風／蛇蛻／時限）。
+   數字單一出處：GARUDA／NAGA_COIL — 印度地區頁／那伽圖鑑卡／世界蛇鏈怪卡／營地神盤全部讀呢度印，唔抄第二份數。 */
+const GARUDA = { mul:1.5, gearPct:0.25 };
+const GARUDA_STR = {
+  rule:{ zht:"迦樓羅克蛇：帶迦樓羅標記嘅武器／裝備技能／算子打世界蛇母題鏈（那伽・阿佩普・蛇豹 — 鏈上參照：耶夢加得・巴庫那瓦）傷害 ×{mul}（跨區有效）。標記來源：武器【金翅羽刃】【象頭杵】・裝備技能【金翅】2 級（全部武器）・算子【迦樓羅令】（玉爆）。裝備技能【金翅】1 級：全部武器對世界蛇 +{gear}%（同標記唔疊乘，取高者）。",
+         en:"Garuda Bane: garuda-marked weapons / gear skills / operators deal ×{mul} damage to the World-Serpent motif chain (Naga, Apep, Serpopard — chain references: Jörmungandr, Bakunawa), in every region. Marked sources: the weapons Garuda Feather Blade and Ganesha Mace; gear skill Golden Wings at tier 2 (all weapons); operator Garuda Decree (Jade Nova). Gear skill Golden Wings tier 1: all weapons +{gear}% vs the chain (never multiplies with the mark — the higher value wins).",
+         ja:"ガルダの蛇克ち：ガルダ標記の武器／装備スキル／演算子は世界蛇モチーフ連鎖（ナーガ・アペプ・セルポパード — 参照：ヨルムンガンド・バクナワ）に ×{mul} ダメージ（全地域有効）。標記の出所：武器【金翅羽刃】【象頭杵】・装備スキル【金翅】2 級（全武器）・演算子【ガルダ令】（玉爆）。装備スキル【金翅】1 級：全武器が世界蛇に +{gear}%（標記とは重ねず、高い方を取る）。",
+         ko:"가루다의 뱀 사냥: 가루다 표식 무기/장비 스킬/연산자는 세계뱀 모티프 연쇄(나가・아페프・세르포파드 — 참조: 요르문간드・바쿠나와)에 ×{mul} 피해(전 지역 유효). 표식 출처: 무기【금시우인】【상두저】・장비 스킬【금시】2급(전 무기)・연산자【가루다령】(옥폭). 장비 스킬【금시】1급: 전 무기가 세계뱀에 +{gear}%(표식과 곱해지지 않고 높은 쪽 적용)." }
+};
+function garudaFill(s){ return s.split("{mul}").join(GARUDA.mul).split("{gear}").join(Math.round(GARUDA.gearPct*100)); }
+function garudaRuleLine(lang){ const s=GARUDA_STR.rule[lang||"zht"]||GARUDA_STR.rule.zht; return garudaFill(s); }
+function garudaMulFor(srcKey, e){
+  if(!e || typeof MONSTER_CORE==="undefined") return 1;
+  const c=MONSTER_CORE[e.type]; if(!c || c.motif_chain!=="world_serpent") return 1;
+  let m=1;
+  if(srcKey && typeof WEAPONS!=="undefined" && WEAPONS[srcKey]){
+    if(WEAPONS[srcKey].garuda) m=Math.max(m, GARUDA.mul); /* 武器標記（金翅羽刃／象頭杵） */
+    const gt=(typeof gearTier==="function")?gearTier("jinshi"):0;
+    if(gt>=2) m=Math.max(m, GARUDA.mul); /* 裝備技能・金翅 2 級：全部武器帶標記 */
+    else if(gt>=1) m=Math.max(m, 1+GARUDA.gearPct*gt); /* 1 級：+25%（唔疊乘，取高者） */
+  }
+  if(srcKey==="burst" && typeof hasOp==="function" && hasOp("jialuoling")) m=Math.max(m, GARUDA.mul); /* 算子・迦樓羅令：玉爆帶標記 */
+  return m;
+}
+const NAGA_COIL = { max:5, spdPer:0.04, atkPer:0.03, dur:6, dashClear:2, wardCut:2 };
+const NAGA_COIL_STR = {
+  rule:{ zht:"那伽纏縛：那伽命中你（接觸／毒牙彈）疊 1 層纏縛（上限 {max} 層・迦樓羅符再 −{ward} 層）— 每層移速 −{spd}%・攻速 −{atk}%，疊到上限即移速 −{spdT}%・攻速 −{atkT}%；每層持續 {dur} 秒（再中刷新）。清除：疾風清 {dash} 層（算子・蛇蛻清全層）；唔再中，{dur} 秒後全解。纏縛嗰下有綠環 telegraph＋HUD 層數 pill — 永不靜靜疊。",
+         en:"Naga Coil: a Naga hit (contact / fang bolts) adds 1 Coil stack (cap {max}, Garudaseal −{ward} more) — each stack: move speed −{spd}%, attack speed −{atk}%; at the cap that is move −{spdT}% / attack −{atkT}%. Each stack lasts {dur}s (refreshed on hit). Cleanse: dashing removes {dash} stacks (operator Serpent Slough removes all); take no hit for {dur}s and it all falls off. Every stack shows a green ring telegraph plus the HUD stack pill — never silent.",
+         ja:"ナーガの纏縛：ナーガの命中（接触／毒牙弾）で纏縛 1 層（上限 {max} 層・ガルダ符でさらに −{ward}）— 1 層ごとに移動 −{spd}%・攻撃速度 −{atk}%、上限で移動 −{spdT}%・攻撃 −{atkT}%。持続 {dur} 秒（再命中で更新）。解除：疾風で {dash} 層除去（演算子・蛇蛻で全層）；{dur} 秒当たらなければ全解除。付与時は緑の輪のテレグラフと HUD の層ピル — 静かに重なることはない。",
+         ko:"나가 휘감기: 나가의 명중(접촉/독니탄)으로 휘감기 1층(상한 {max}층・가루다부로 −{ward} 추가) — 층마다 이동속도 −{spd}%・공격속도 −{atk}%, 상한 시 이동 −{spdT}%・공격 −{atkT}%. 지속 {dur}초(재명중 시 갱신). 해제: 질풍으로 {dash}층 제거(연산자・사퇴는 전층); {dur}초 맞지 않으면 전부 풀린다. 부여 시 초록 고리 예고와 HUD 층수 표시 — 조용히 쌓이지 않는다." },
+  pill:{ zht:"纏縛 ×{n} — 移速 −{spd}%・攻速 −{atk}%", en:"COIL ×{n} — move −{spd}% / atk −{atk}%", ja:"纏縛 ×{n} — 移動 −{spd}%・攻撃 −{atk}%", ko:"휘감기 ×{n} — 이동 −{spd}%・공격 −{atk}%" }
+};
+function nagaCoilMax(){ return Math.max(1, NAGA_COIL.max - (((typeof hasRuneCond==="function") && hasRuneCond("garudaWard")) ? NAGA_COIL.wardCut : 0)); }
+function nagaCoilFill(s){ const mx=nagaCoilMax(); return s.split("{max}").join(mx).split("{ward}").join(NAGA_COIL.wardCut).split("{spd}").join(Math.round(NAGA_COIL.spdPer*100)).split("{atk}").join(Math.round(NAGA_COIL.atkPer*100)).split("{spdT}").join(Math.round(NAGA_COIL.spdPer*mx*100)).split("{atkT}").join(Math.round(NAGA_COIL.atkPer*mx*100)).split("{dur}").join(NAGA_COIL.dur).split("{dash}").join(NAGA_COIL.dashClear); }
+function nagaCoilRuleLine(lang){ const s=NAGA_COIL_STR.rule[lang||"zht"]||NAGA_COIL_STR.rule.zht; return nagaCoilFill(s); }
+function nagaCoilStacks(){ return (typeof G!=="undefined" && G) ? (G.coilStacks||0) : 0; }
+function coilSpdMul(){ return 1 - nagaCoilStacks()*NAGA_COIL.spdPer; }
+function coilAtkMul(){ return 1 - nagaCoilStacks()*NAGA_COIL.atkPer; }
+function nagaCoilPillText(){ const n=nagaCoilStacks(); const s=NAGA_COIL_STR.pill[LANG]||NAGA_COIL_STR.pill.zht; return s.split("{n}").join(n).split("{spd}").join(Math.round(NAGA_COIL.spdPer*n*100)).split("{atk}").join(Math.round(NAGA_COIL.atkPer*n*100)); }
+function nagaCoilApply(srcE){
+  if(typeof G==="undefined" || !G || !G.player || G.mode!=="play") return 0;
+  const mx=nagaCoilMax();
+  G.coilStacks=Math.min(mx, (G.coilStacks||0)+1);
+  G.coilT=NAGA_COIL.dur;
+  const p=G.player;
+  if(G.rings) G.rings.push({x:p.x, y:p.y, r:10, life:0.4, max:0.4});
+  if(typeof dmgNum==="function") dmgNum(p.x, p.y-46, "纏縛 ×"+G.coilStacks+"／"+mx, "#7ac74f", false);
+  return G.coilStacks;
+}
+function nagaCoilOnPlayerHit(srcE, dmg){
+  if(!srcE || !(dmg>0)) return 0;
+  const c=(typeof MONSTER_CORE!=="undefined")?MONSTER_CORE[srcE.type]:null; if(!c || !c.coil) return 0;
+  return nagaCoilApply(srcE);
+}
+function nagaCoilCleanse(){
+  if(typeof G==="undefined" || !G) return 0;
+  const before=G.coilStacks||0; if(!before) return 0;
+  const n=(typeof hasOp==="function" && hasOp("shetui")) ? before : Math.min(before, NAGA_COIL.dashClear);
+  G.coilStacks=before-n; if(!G.coilStacks) G.coilT=0;
+  if(n>0 && G.player && typeof dmgNum==="function") dmgNum(G.player.x, G.player.y-46, "蛻縛 −"+n, "#b8e89a", false);
+  return n;
+}
+function nagaCoilTick(dt){
+  if(typeof G==="undefined" || !G || !G.player) return;
+  if((G.coilStacks||0)>0){ G.coilT=(G.coilT||0)-dt; if(G.coilT<=0){ G.coilStacks=0; G.coilT=0; } }
+  const chip=(typeof document!=="undefined") ? document.getElementById("coilChip") : null;
+  if(chip){ const wrap=chip.parentElement; const on=(G.coilStacks||0)>0; if(wrap) wrap.style.display=on?"":"none"; if(on) chip.textContent=nagaCoilPillText(); }
+}
+function ganeshaGateOpen(){ if(typeof SAVE==="undefined") return false; if(SAVE.keeper && SAVE.keeper.india) return true; return !!((SAVE.zoneClear||{}).duat); } /* WAVE-12 象頭神開門：獻納 200 玉（營地神盤・keeper.india）或通關審判廳（zoneClear.duat）— 跟馬爾杜克先例同一條件・同一禮儀 */
+const INDIA_IDS = ["naga","rakshasa","asura","yaksha","vetala","makara","kinnara","gandharva","pishacha","airavata"];
 /* ================= WAVE-3-HORDE — 獸潮層＋獸勢＋潮壓（Musou 群戰落地・研究報告 §3.3） =================
    雙層敵人：潮層（horde）＝ core 本體嘅印明倍率影體（MONSTER_CORE variantOf/mul）— 血少・冇技・唔出彈・
    接觸只擦傷；將領層（精英／首領）不變 — 全預警・全名・全掉落表，數量永不稀釋質量層。
@@ -5326,6 +5616,9 @@ const ITEMS = [
   { kind:"stat", stat:"dmg", name:"安祖羽墜", en:"ANZU FEATHER PENDANT", glyph:"羽", col:"#c9b8e8", ds:"全部傷害 +10%。安祖之羽 — 裝備技能【追贓】+1：疾風撞安祖多跌 1 件贓物、打帶贓安祖 +15%／級嗰條路。", price:38 },
   { kind:"stat", stat:"maxHp", name:"烏魯克城磚", en:"URUK CITY BRICK", glyph:"磚", col:"#d8a86a", ds:"最大生命 +15，即刻回 15。吉爾伽美什築城牆嗰塊磚 — 裝備技能【追贓】+1。", price:34 },
   { kind:"stat", stat:"atk", name:"孟極毒爪", en:"MENGJI POISON CLAW", glyph:"爪", col:"#7df0bb", ds:"全部武器攻速 +8%。孟極伏擊之爪，爪尖帶毒 — 裝備技能【噬毒】+1：毒傷每跳 +15%／級嗰條路（第二件）。", price:36 },
+  /* WAVE-12-INDIA 裝備件（金翅路開路件 — GEAR_SKILL_OF 對照） */
+  { kind:"stat", stat:"dmg", name:"金翅羽墜", en:"GARUDA FEATHER PENDANT", glyph:"墜", col:"#f2c94c", ds:"全部傷害 +10%。迦樓羅金翅之羽 — 裝備技能【金翅】+1：對世界蛇母題鏈傷害 +25%／級嗰條路。", price:38 },
+  { kind:"stat", stat:"maxHp", name:"象頭神像", en:"GANESHA ICON", glyph:"像", col:"#d8a86a", ds:"最大生命 +15，即刻回 15。象頭神除障之像，行夜路先除障 — 裝備技能【金翅】+1。", price:34 },
 ];
 /* TDZ-safe merge point: SUSTAIN_ITEMS (Wave 2 sustain axis) + DEF_ITEMS (Wave 4 defence axis) join the one item pool here, after ITEMS exists. */
 ITEMS.push.apply(ITEMS, SUSTAIN_ITEMS.concat(DEF_ITEMS));
@@ -5397,7 +5690,7 @@ const WAVE_TABLE = [
   { wave:13, dur:45, name:"雕鳴", pool:[["gudiao",6],["guiche",5],["fenghuang",5],["bifang",4],["jiufeng",2],["dafei",3],["jingwei",3],["suanyu",2]] },
   { wave:14, dur:45, name:"九首裂", pool:[["guiche",5],["dijiang",6],["hundun",5],["mini",4],["taotie",4],["longzhi",4],["heluo",3],["huan",3],["zaoyu",3]] },
   { wave:15, dur:0, boss:"luwu", pool:[["yinglong",3],["jiufeng",3],["zheng",4],["xiangliu",4],["yayu",3],["chiru",4]] },
-  { wave:16, dur:45, name:"龍吟", pool:[["yinglong",3],["jiufeng",3],["zhulong",3],["xiangliu",4],["jiuying",4],["feiyi",3],["zuochi",3],["dafei",4],["bo",3],["mengji",3],["tuofei",2],["paoxiao",2]] },
+  { wave:16, dur:45, name:"龍吟", pool:[["yinglong",3],["jiufeng",3],["zhulong",3],["xiangliu",4],["jiuying",4],["feiyi",3],["zuochi",3],["dafei",4],["bo",3],["mengji",3],["tuofei",2],["paoxiao",2],["naga",3],["asura",3],["yaksha",3],["vetala",3],["pishacha",3],["kinnara",2],["gandharva",2],["rakshasa",2],["makara",2],["airavata",1]] }, /* WAVE-12：印度組入第 16 波池（象頭神開門先出 — pickType 門閘過濾） */
 ];
 const WAVE_TIME = [0, 25, 30, 35, 40, 0]; // wave 5 = boss, no timer
 
@@ -5418,6 +5711,7 @@ const RUNES = [
   { key:"ankhseal", name:"安卡符", en:"ANKHSEAL", glyph:"安", col:"#e8c9a0", ds:"條件：安卡護符（冥界夜航裂境招牌形制）— 每拾一塊玉有 8% 機會額外生 1 玉（同玉噬符同一 hook，唔疊加）。", cond:"jadeFeast" },
   { key:"pureseal", name:"淨澤符", en:"PURESEAL", glyph:"淨", col:"#8ae0c0", ds:"條件：淨澤護符（相柳毒澤招牌形制）— 企喺污染澤入面受嘅污染傷害減半（污染 tick 嗰度計，印＝計）。", cond:"pureWard" },
   { key:"wedgeseal", name:"楔文符", en:"WEDGESEAL", glyph:"楔", col:"#d8c9a3", ds:"條件：楔文護符（原初鹽海招牌形制）— 安祖偷取嗰陣攜贓上限減半（玉 12→6・道具 2→1；偷嗰度計 stealCaps()，印＝計）。", cond:"tabletWard" },
+  { key:"garudaseal", name:"迦樓羅符", en:"GARUDASEAL", glyph:"翅", col:"#f2c94c", ds:"條件：迦樓羅護符（恆河日出裂境招牌形制）— 那伽纏縛上限 −2 層（纏縛嗰度計 nagaCoilMax()，印＝計）。", cond:"garudaWard" },
 ];
 function runeDef(key){ return RUNES.find(r=>r.key===key); }
 /* WAVE 5 — RUNEWORDS 符文語：兩符同鑲（護符袋後三符任兩符）組成命名組合，規則級效果。定義要早過 loadSave（消毒器會引用） */
@@ -6210,7 +6504,7 @@ function normalizeSave(src){
   const keepObj=k=>{ if(src[k]&&typeof src[k]==="object") out[k]=src[k]; };
   ["gems","gemShards","materials","keeper","sigSkill","sealedGear","trial","fw","gradeBest","orochiBest","secretsFound","converted","phaseOwned","phaseActive","attempts","pityDry","petBond","petCult","helpersUsed","chaseGot","dualWep","fusion","godAffinity","godTrial","boonSeen","giftLog","apep"].forEach(keepObj); /* apep：Wave C 共討 v0 演習池帳（週期／池／個人入池／階梯已付）— 永久記錄，唔准 reload 洗走 */ /* fusion：WAVE-6 合靈 instance 層（入譜／庫存／銘紋格／銘紋庫）— 同 petCult 一樣係永久記錄，唔准 reload 洗走；godAffinity／godTrial／boonSeen／giftLog：Wave B 神關係帳／試煉帳／恩賜收集／送禮日誌 — 永久記錄 */
   const keepAny=k=>{ if(src[k]!==undefined) out[k]=src[k]; };
-  ["jpRegionDone","iwatoSeen","specMark","northRegionDone","deathHostN","egyptRegionDone","shanhaiRegionDone","mesoRegionDone","gilgaLesson"].forEach(keepAny); /* specMark 係字串 — keepObj 嘅 object 檢查會擋走佢（harness save.whitelist 捉到）；northRegionDone／deathHostN：Wave B 北境完成旗／雙主持輪換計數；egyptRegionDone：Wave C 冥界圖鑑完成旗；shanhaiRegionDone：Wave 10 山海圖鑑完成旗（舊版漏入白名單 — reload 會失旗兼重複發完成獎，今波補入）；mesoRegionDone／gilgaLesson：Wave 11 鹽海圖鑑完成旗／吉爾伽美什一課旗 */
+  ["jpRegionDone","iwatoSeen","specMark","northRegionDone","deathHostN","egyptRegionDone","shanhaiRegionDone","mesoRegionDone","gilgaLesson","indiaRegionDone"].forEach(keepAny); /* specMark 係字串 — keepObj 嘅 object 檢查會擋走佢（harness save.whitelist 捉到）；northRegionDone／deathHostN：Wave B 北境完成旗／雙主持輪換計數；egyptRegionDone：Wave C 冥界圖鑑完成旗；shanhaiRegionDone：Wave 10 山海圖鑑完成旗（舊版漏入白名單 — reload 會失旗兼重複發完成獎，今波補入）；mesoRegionDone／gilgaLesson：Wave 11 鹽海圖鑑完成旗／吉爾伽美什一課旗；indiaRegionDone：Wave 12 恆河圖鑑完成旗（唔入白名單 = reload 失旗兼重複發完成獎） */
   out.fusionCores=Math.min(99999, num(src.fusionCores)); out.mercyStreak=Math.min(9999, num(src.mercyStreak));
   out.resoPeak=Math.min(100, num(src.resoPeak)); /* WAVE-4：歷史共鳴峰值 — 蛻變棘齒讀佢，唔保留即 reload 洗走（P0-1 同類） */
   /* NH-GLYPH-LIT：識字旗入白名單 — literacy = { glyphId: true }，id 只收既有對照表（ELEMENTS／FUSION_ELEMENTS／FORM_GLYPHS）嘅 key，其餘丟棄；reload 唔洗走 */
@@ -7125,7 +7419,8 @@ function waveRow(wv){
   return row;
 }
 function pickType(){
-  const row=waveRow(G.wave), pool=row.pool.map(p=>[p[0],p[1]]);
+  const row=waveRow(G.wave); let pool=row.pool.map(p=>[p[0],p[1]]);
+  if(typeof ganeshaGateOpen==="function" && !ganeshaGateOpen() && typeof INDIA_IDS!=="undefined") pool=pool.filter(p=>INDIA_IDS.indexOf(p[0])<0); /* WAVE-12：象頭神未開門，印度裂境獸唔入波次池（開門條件印喺營地神盤／印度地區頁） */
   const fav=(BIOME_BEASTS[G.terrainId]||[]);
   for(const f of fav){ const ex=pool.find(p=>p[0]===f); if(ex) ex[1]+=3; else pool.push([f,3]); }
   let tot=0; pool.forEach(p=>tot+=p[1]);
@@ -7769,6 +8064,7 @@ function damageEnemy(e, raw, crit, srcKey, hvx, hvy, hz){
   /* CONTENT WAVE 算子（命中段）：沉錘 +25%・擴散 ×0.94・裂變主傷 ×0.95・弱點（帶狀態 +10%）・連鎖反應（反應傷 +20%）・碎甲手（每 5 擊 +1 碎甲） */
   if(typeof hasOp==="function"){ if(hasOp("chenchui")) dmg*=1.25; if(hasOp("kuosan")) dmg*=0.94; if(hasOp("liebian")&&srcKey&&WEAPONS[srcKey]) dmg*=0.95; if(hasOp("ruodian")&&((e.burnT||0)>0||(e.poisonT||0)>0||(e.shred||0)>0||(e.freezeT||0)>0)) dmg*=1.10; if(srcKey==="reaction"&&hasOp("liansuo")) dmg*=1.2; if(hasOp("suijia")&&srcKey&&WEAPONS[srcKey]){ e.hitN=(e.hitN||0)+1; if(e.hitN%5===0) e.shred=Math.min(5,(e.shred||0)+1); } if(hasOp("hanren")) dmg*=1+0.04*(e.chill||0); if(hasOp("pokong")&&MONSTER_CORE[e.type]&&MONSTER_CORE[e.type].gait&&MONSTER_CORE[e.type].gait.kind==="flap") dmg*=1.12; if(hasOp("shize")&&typeof playerInPollution==="function"&&playerInPollution()) dmg*=1.20; if(hasOp("yanshi")){ const armY=((ENEMIES[e.type]||{}).armor||0)+(e.armorBonus||0); if(armY>=2) dmg*=1.12; } } /* 算子・寒刃：每層寒意 +4%（讀水行寫入嘅寒意狀態）・算子・破空：飛行獸（flap 步態）+12%・算子・蝕澤：企喺污染澤入面 +20%（讀污染機制寫入嘅狀態）・算子・鹽蝕：護甲 ≥2 +12%（讀怪卡護甲值） */
   if(typeof gearTier==="function" && gearTier("zhuizang")>0 && e.bag && e.bag.length) dmg*=1+0.15*gearTier("zhuizang"); /* WAVE-11 裝備技能・追贓：打帶贓嘅安祖 +15%／級（讀 thiefTick 寫入嘅贓袋狀態 — 袋空即冇加成） */
+  if(typeof garudaMulFor==="function"){ const gm12=garudaMulFor(srcKey, e); if(gm12>1) dmg*=gm12; } /* WAVE-12 迦樓羅克蛇：garuda 標記來源打世界蛇母題鏈 ×1.5（跨區有效 — garudaMulFor 單一出處，印＝計） */
   if(typeof hasBoon==="function"){ if(hasBoon("zeu_wrath")&&(e.elite||e.boss)) dmg*=1.15; /* 恩賜・天罰：精英／首領 +15%（破陣接口） */
     if(srcKey&&WEAPONS[srcKey]){ if(hasBoon("ath_expose")){ e.expose=Math.min(3,(e.expose||0)+1); e.exposeT=5; if(e.expose>1) dmg*=1+0.06*(e.expose-1); } /* 恩賜・暴露之瞳：疊層破甲變體 — 每層 +6%（第二層起計） */
       if(hasBoon("zeu_jolt")){ e.jolt=Math.min(3,(e.jolt||0)+1); e.joltT=5; if(e.jolt>=3){ e.jolt=0; e.joltBurst=(e.joltBurst||0)+25; } } } } /* 恩賜・震盪印記：滿 3 層爆 25（扣血後結算） */
@@ -8624,6 +8920,7 @@ const WEAPON_ONE_LINES = {
   uniq_jian:"名器：喺你身邊繞圈，割穿敵人。", uniq_gong:"名器：射穿四隻，殺敵會爆開。", uniq_chui:"名器：一錘震碎敵人護甲。", uniq_kusanagi:"名器：風刃識追敵，咬穿護甲。", uniq_xinpan:"名器：秤珠雷鏈跳敵，兼震碎護甲。",
   xianshi:"精衛銜石：石彈識追敵，填海咁填過去。", uniq_duze:"名器：刃部嗰段命中，傷得特別重。",
   winddart:"帕祖祖之羽：風魔咁快，鏢鏢追風。", uniq_yanhai:"名器：連鎖到邊，甲就裂到邊 — 分海之勢。",
+  garudablade:"迦樓羅金翅羽刃：打世界蛇，痛多一半。", ganeshchu:"象頭杵：除障重擊 — 打世界蛇一樣克。",
   uniq_xuanji:"名器：喺你身邊繞圈割敵。", uniq_shiyu:"名器：箭穿三隻，食玉更易暴擊。", uniq_fenbu:"名器：九焰符爆開一大圈。",
   uniq_jinglei:"名器：雷跳傳敵群，殺敵會爆開。", uniq_liejia:"名器：劈開一圈，兼碎敵人護甲。", uniq_shuangxin:"名器：鈴震埋身敵人，食玉更易暴擊。",
   uniq_leigu:"名器：雷鏈跳敵，兼震碎護甲。", uniq_kuigu:"名器：鼓聲震海，碎敵人護甲。",
@@ -8633,6 +8930,7 @@ const WEAPON_ONE_LINES = {
 const ITEM_ONE_LINES = {
   "窫窳牙墜":"攻擊痛啲，毒傷咬得更深。", "雷澤鏈環":"出手快啲，雷鏈跳多一跳。",
   "安祖羽墜":"打嗰隻偷嘢嘅鳥，痛啲，撞跌多件。", "烏魯克城磚":"硬淨啲 — 追贓嗰陣企得穩。", "孟極毒爪":"出手快啲，毒咬得更深。",
+  "金翅羽墜":"打世界蛇嗰條路，又痛啲。", "象頭神像":"硬淨啲 — 除障嗰陣企得穩。",
   "磐石湯":"命變長，即刻補返啲血。", "疾風符":"行得快咗，走位靈活啲。", "焚心精華":"所有攻擊都痛咗。", "連珠訣":"所有武器出手快咗。",
   "金縫石":"更容易打出暴擊大傷。", "引玉盤":"遠啲嘅玉都會吸埋嚟。", "玄武甲片":"捱打冇咁痛。", "回春丹":"即刻回返一半命。",
   "採玉訣":"每過一波自動派玉俾你，越派越多。", "血玉髓":"命變長，即刻補返啲血。", "踏風靴":"行得快咗，追得上又走得甩。",
@@ -8660,7 +8958,8 @@ const OP_ONE_LINES = {
   tuogu:"殺敵有時令周圍敵人慢落嚟。", hanren:"打凍到疊寒嗰啲敵人，痛啲。", duhuo:"火毒爆嗰下，本體中多下毒火。",
   ranji:"殺燃住嘅敵人，回血兼儲玉降。", pokong:"打識飛嗰啲獸，痛啲。", shuangran:"用火打凍住嘅敵人，爆痛兼解凍。",
   shize:"企入毒澤打，痛啲，但毒澤都咬緊你。",
-  yanshi:"鹽蝕硬甲：甲越厚，蝕得越入。", xuchao:"殺一隻，蓄一分潮 — 絕技嗰格快滿啲。"
+  yanshi:"鹽蝕硬甲：甲越厚，蝕得越入。", xuchao:"殺一隻，蓄一分潮 — 絕技嗰格快滿啲。",
+  jialuoling:"玉爆帶金翅：打世界蛇，痛多一半。", shetui:"疾風一掃，纏縛全蛻。"
 };
 const SKILL_ONE_LINES = { dash:"向前衝一段，衝嗰陣唔會受傷。", burst:"喺身邊爆開，炸飛周圍敵人。", aegis:"開盾擋傷，盾嗰陣唔會扣血。" };
 for(const k in WEAPONS){ if(WEAPON_ONE_LINES[k]) WEAPONS[k].oneLine=WEAPON_ONE_LINES[k]; }
@@ -9099,8 +9398,8 @@ function firstBanner(key, label){ if(!SAVE.firsts) SAVE.firsts={}; if(SAVE.first
 function runeWordSafeLianyu(){ return Math.random()<0.15 && runewordActive("lianyu"); }
 function checkRunewords(){ if(!SAVE.runewordsFound) SAVE.runewordsFound=[]; for(const rw of RUNEWORDS){ if(runewordActive(rw.id)&&!SAVE.runewordsFound.includes(rw.id)){ SAVE.runewordsFound.push(rw.id); persistSave(); announceEvent("符文語成形 ✦ "+rw.name, rw.ds); try{ sfx.level(); }catch(e){} firstBanner("runeword","首次符文語"); } } }
 /* ---------- 裝備技能（MH 式門檻）＋負重 ---------- */
-const GEAR_SKILLS={ pojia:{name:"破甲", line:"物理打甲：護甲效力 −15%／級"}, jixing:{name:"疾行", line:"移速 +4%／級"}, yugan:{name:"玉感", line:"拾玉磁吸 +20%／級"}, panshou:{name:"磐守", line:"護甲 +1／級"}, xuming:{name:"續命", line:"拾玉療傷：每拾 25 玉回 1 血（2 級：每 15 玉）"}, yufeng:{name:"御風", line:"閃避 +3%／級（同 35% 上限一齊計）"}, lengfeng:{name:"冷鋒", line:"水行命中：25%／級機會額外 +1 層寒意（疊滿凍結更快 — 寒意係雪師／寒刃嘅燃料）"}, shidu:{name:"噬毒", line:"毒傷（木行 DoT 每跳）+15%／級 — 毒係相柳澤嘅主場狀態，噬毒令佢咬得更深"}, yinlian:{name:"引鏈", line:"雷鏈武器（雷珠系）連鎖跳躍 +1／級 — 引相柳澤嘅雷，跳多一跳"}, zhuizang:{name:"追贓", line:"疾風撞安祖：每級多撞跌 1 件贓物；打帶贓嘅安祖 +15%／級 — 贓袋係安祖偷取寫入嘅狀態，追贓讀佢嚟咬"} };
-const GEAR_SKILL_OF={ "破甲砂":"pojia", "玄武甲片":"panshou", "鐵壁符":"panshou", "疾風符":"jixing", "踏風靴":"jixing", "影步符":"jixing", "引玉盤":"yugan", "聚玉陣":"yugan", "貪玉盤":"yugan", "劍冢殘簡":"pojia", "山神像":"panshou", "爆竹引線":"jixing", "續命香":"xuming", "回春佩":"xuming", "丹爐灰":"xuming", "血玉髓":"xuming", "潮汐貝":"yufeng", "避塵符":"yufeng", "裂甲釘":"pojia", "流雲履":"jixing", "霜鱗片":"lengfeng", "寒玉簪":"lengfeng", "雷澤霆砂":"pojia", "應龍鱗佩":"panshou", "霧行斗篷":"yufeng", "寒泉石":"lengfeng", "聽玉鈴":"yugan", "窫窳牙墜":"shidu", "雷澤鏈環":"yinlian", "安祖羽墜":"zhuizang", "烏魯克城磚":"zhuizang", "孟極毒爪":"shidu" };
+const GEAR_SKILLS={ pojia:{name:"破甲", line:"物理打甲：護甲效力 −15%／級"}, jixing:{name:"疾行", line:"移速 +4%／級"}, yugan:{name:"玉感", line:"拾玉磁吸 +20%／級"}, panshou:{name:"磐守", line:"護甲 +1／級"}, xuming:{name:"續命", line:"拾玉療傷：每拾 25 玉回 1 血（2 級：每 15 玉）"}, yufeng:{name:"御風", line:"閃避 +3%／級（同 35% 上限一齊計）"}, lengfeng:{name:"冷鋒", line:"水行命中：25%／級機會額外 +1 層寒意（疊滿凍結更快 — 寒意係雪師／寒刃嘅燃料）"}, shidu:{name:"噬毒", line:"毒傷（木行 DoT 每跳）+15%／級 — 毒係相柳澤嘅主場狀態，噬毒令佢咬得更深"}, yinlian:{name:"引鏈", line:"雷鏈武器（雷珠系）連鎖跳躍 +1／級 — 引相柳澤嘅雷，跳多一跳"}, zhuizang:{name:"追贓", line:"疾風撞安祖：每級多撞跌 1 件贓物；打帶贓嘅安祖 +15%／級 — 贓袋係安祖偷取寫入嘅狀態，追贓讀佢嚟咬"}, jinshi:{name:"金翅", line:"對世界蛇母題鏈（那伽／阿佩普／蛇豹）傷害 +25%／級；2 級：全部武器帶迦樓羅標記（×1.5）— 同標記武器唔疊乘，取高者（garudaMulFor 單一出處）"} };
+const GEAR_SKILL_OF={ "破甲砂":"pojia", "玄武甲片":"panshou", "鐵壁符":"panshou", "疾風符":"jixing", "踏風靴":"jixing", "影步符":"jixing", "引玉盤":"yugan", "聚玉陣":"yugan", "貪玉盤":"yugan", "劍冢殘簡":"pojia", "山神像":"panshou", "爆竹引線":"jixing", "續命香":"xuming", "回春佩":"xuming", "丹爐灰":"xuming", "血玉髓":"xuming", "潮汐貝":"yufeng", "避塵符":"yufeng", "裂甲釘":"pojia", "流雲履":"jixing", "霜鱗片":"lengfeng", "寒玉簪":"lengfeng", "雷澤霆砂":"pojia", "應龍鱗佩":"panshou", "霧行斗篷":"yufeng", "寒泉石":"lengfeng", "聽玉鈴":"yugan", "窫窳牙墜":"shidu", "雷澤鏈環":"yinlian", "安祖羽墜":"zhuizang", "烏魯克城磚":"zhuizang", "孟極毒爪":"shidu", "金翅羽墜":"jinshi", "象頭神像":"jinshi" };
 function gearSkillPts(id){ if(typeof G==="undefined"||!G||!G.upgrades) return 0; let n=0; for(const nm of G.upgrades) if(GEAR_SKILL_OF[nm]===id) n++; return n; }
 function gearTier(id){ const n=gearSkillPts(id); return n>=5?2:(n>=3?1:0); }
 function capCostOf(it){ if(!it) return 0; if(it.kind==="weapon"||it.kind==="super") return 3; if(it.kind==="evo"||it.kind==="wup"||it.kind==="merge"||it.kind==="graft") return 0; if(it.kind==="boon") return 0; /* Wave B 恩賜：唔食負重（自己一本帳 — 每局最多 3 個，applyItem 硬頂） */ if(it.stat==="heal"||it.stat==="harvest") return 1; if(it.kind==="op") return 2; return 2; }
@@ -9116,7 +9415,7 @@ const NUM_COL = { jade:"#46e0a0", price:"#46e0a0", weight:"#d8c9a3", dmg:"#ff9a5
 function numPill(type, val){ return '<span class="pill sm nh-num" data-numtype="'+type+'" style="color:'+(NUM_COL[type]||"#d8c9a3")+'">'+iconSvg(NUM_ICON[type]||"gem",13)+'<b>'+val+'</b></span>'; }
 const ELEM_ICON = { metal:"hex", wood:"leaf", water:"drop", fire:"flame", earth:"mount" };
 const FORM_ICON = { "\u74b0\u7e5e":"orbit", "\u5730\u6548":"ground", "\u8108\u885d":"pulse", "\u9023\u9396":"chain", "\u65ac\u64ca":"sword", "\u8ffd\u8e64":"target", "\u6295\u5c04":"arrow" };
-const WEAPON_ICON = { sword:"sword", bow:"bow", talisman:"talisman", ice:"frostbomb", thunder:"burst", spear:"spear", fan:"fan", hammer:"hammer", bell:"bell", dart:"dart", dagger:"dagger", chainblade:"chain", repeater:"bow", boomerang:"wheel", frosttal:"talisman", drum:"drum", stoneaxe:"axe", jadepin:"pin", jadeshot:"bow", flysword:"sword", flysabre:"sword", warstaff:"staff", flameseal:"flame", froststaff:"frostbomb", moonring:"wheel", halberd:"spear", chaodao:"wave", luanshi:"bomb", panlong:"hammer", wuyin:"lantern" };
+const WEAPON_ICON = { sword:"sword", bow:"bow", talisman:"talisman", ice:"frostbomb", thunder:"burst", spear:"spear", fan:"fan", hammer:"hammer", bell:"bell", dart:"dart", dagger:"dagger", chainblade:"chain", repeater:"bow", boomerang:"wheel", frosttal:"talisman", drum:"drum", stoneaxe:"axe", jadepin:"pin", jadeshot:"bow", flysword:"sword", flysabre:"sword", warstaff:"staff", flameseal:"flame", froststaff:"frostbomb", moonring:"wheel", halberd:"spear", chaodao:"wave", luanshi:"bomb", panlong:"hammer", wuyin:"lantern", garudablade:"sword", ganeshchu:"hammer" };
 function weaponIconOf(key){ if(WEAPON_ICON[key]) return WEAPON_ICON[key]; const d=WEAPONS[key]; if(!d) return "gem"; if(d.aoePulse) return "bell"; if(d.chain) return "chain"; const f=(typeof weaponForm==="function")?weaponForm(key):""; if(FORM_ICON[f]) return FORM_ICON[f]; if(d.aoe) return "burst"; return "sword"; }
 function itemIconOf(it){ if(!it) return "gem"; if(it.kind==="weapon"||it.kind==="wup"||it.kind==="evo"||it.kind==="merge"||it.kind==="super") return weaponIconOf(it.key); if(it.kind==="op") return "geass"; if(it.kind==="luck") return "star"; if(it.kind==="graft"||it.kind==="mod") return "talisman"; if(it.kind==="spec") return "stance"; if(it.defKind) return "aegis"; if(it.sustain) return "heart"; switch(it.stat){ case "maxHp": return "heart"; case "spd": return "boot"; case "dmg": return "burst"; case "atk": return "speed"; case "crit": return "target"; case "magnet": return "gem"; case "armor": return "aegis"; case "heal": return "herb"; case "harvest": return "gem"; } return "gem"; }
 function glyphSvgHtml(it, sz){ const lb=(it&&it.en)||(it&&typeof WEAPONS!=="undefined"&&WEAPONS[it.key]&&WEAPONS[it.key].en)||(it&&it.name)||""; return iconSvg(itemIconOf(it), sz||30)+(lb?'<span class="vh">'+lb+"</span>":""); }
@@ -9257,6 +9556,9 @@ const MID_OPS=[
  /* WAVE-11-MESOPOTAMIA — 算子擴充：鹽蝕讀護甲值（怪物防禦面寫入嘅狀態）・蓄潮讀擊殺事件（鹽海之潮） */
  {id:"yanshi", stage:"元素", name:"鹽蝕", ds:"打護甲 ≥2 嘅敵人 +12% 傷害（鹽蝕其甲 — 護甲值印喺怪卡）", cost:"薄甲／無甲敵人冇得益 — 鹽海之鹽，只蝕硬殼"},
  {id:"xuchao", stage:"擊殺", name:"蓄潮", ds:"擊殺回玉降 +2（精英 +4・首領 +6）— 鹽海蓄潮，殺得密，潮就滿", cost:"只加玉降儲能，唔加傷 — 俾絕技流嘅算子"},
+ /* WAVE-12-INDIA — 算子擴充：迦樓羅令俾玉爆（主動技）帶 garuda 標記・蛇蛻將疾風清縛升做清全層（兩者都讀 Wave 12 機制寫入／定義嘅狀態） */
+ {id:"jialuoling", stage:"命中", name:"迦樓羅令", ds:"玉爆帶迦樓羅標記：打世界蛇母題鏈（那伽／阿佩普／蛇豹）×1.5 — 迦樓羅克蛇，跨區有效（garudaMulFor 單一出處）", cost:"只對世界蛇鏈生效 — 其他怪冇得益，係俾獵蛇 build 嘅算子"},
+ {id:"shetui", stage:"出招", name:"蛇蛻", ds:"疾風即蛻：疾風清走全部纏縛層數（冇呢算子嗰陣疾風清 2 層）— 蛇蛻一身輕", cost:"要留疾風嚟解縛 — 嗰下用嚟進攻就冇得解，自己計數"},
 ];
 for(const o of MID_OPS){ if(OP_ONE_LINES[o.id]) o.oneLine=OP_ONE_LINES[o.id]; } /* 一句話卡面：算子行都要有 oneLine（harness 完整性閘） */
 function hasOp(id){ return !!(typeof G!=="undefined"&&G&&G.ops&&G.ops.includes(id)); }
@@ -9745,6 +10047,7 @@ try{ const nowC=Date.now(); const awayMs=SAVE.updatedAt?(nowC-SAVE.updatedAt):0;
   try{ const dh=$("deathHostsPanel"); if(dh) dh.innerHTML=deathHostsHtml(); }catch(e){} /* Wave C：「死亡主持」跨文化專題頁（女媧／海拉／阿努比斯三方對照） */
   try{ const mp=$("mesoPanel"); if(mp) mp.innerHTML=regionMesoHtml(); }catch(e){} /* Wave 11：美索不達米亞區域圖鑑 */
   try{ const cp=$("cataclysmPanel"); if(cp) cp.innerHTML=cataclysmHtml(); }catch(e){} /* Wave 11：「災變母題」跨文化專題頁（提亞馬特第一格） */
+  try{ const ip=$("indiaPanel"); if(ip) ip.innerHTML=regionIndiaHtml(); }catch(e){} /* Wave 12：印度恆河日出區域圖鑑＋世界蛇鏈／雷神鏈頁 */
   try{ const hp3=$("hordePanel"); if(hp3) hp3.innerHTML=hordePanelHtml(); }catch(e){} /* WAVE-3-HORDE 圖鑑頁：全部數字由 HORDE／MONSTER_CORE 現計，唔手抄 */
   try{ const fp=$("fusionPanel"); if(fp){ fp.innerHTML=fusionPanelHtml(); bindFusionPanel(fp); } }catch(e){} /* WAVE-6-FUSION：合靈譜（正查／反查／名山／邊數・現計） */
   try{ const w4=$("wave4Panel"); if(w4) w4.innerHTML=wave4PanelHtml(); }catch(e){} /* WAVE-4 圖鑑・機制頁：共鳴／見切階／殘心全表（數字由 RESO／MIKIRI／ZANSHIN 現計，唔手抄） */
@@ -10133,6 +10436,92 @@ function cataclysmHtml(){
   +'<div style="display:flex;gap:.45rem;margin-top:.45rem;flex-wrap:wrap">'+CATACLYSM_CELLS.map(cell).join("")+'</div>'
   +'<div style="margin-top:.4rem;color:var(--ink-dim)">點讀呢頁：同一母題、不同文化、不同答案 — 鹽海係「劈開嚟造」、洪水係「沉咗再嚟」、盤古係「死咗化成」、女媧係「漏咗就補」。對照只為睇清差異，唔係話邊個抄邊個。</div>';
 }
+/* ===== Wave 12 印度「恆河日出裂境」區域圖鑑（completable・諸界裂境）＋世界蛇鏈／雷神鏈同源異傳頁 =====
+   切片形狀（地區切片尺寸規格）：7 名冊＋2 精英（羅剎／摩羯）＋守門（白象・因陀羅坐騎神獸）＋神頁（象頭神開門／迦樓羅恩賜／因陀羅參照）＝11 格。
+   活宗教硬法（報告 §0 鐵律 4）：印度教係活宗教 — 主神只做 NPC（象頭神開門・迦樓羅恩賜・因陀羅參照），永不做怪／寵／血條；
+   迦樓羅克蛇／那伽纏縛規則全印喺呢頁＋那伽圖鑑卡＋世界蛇鏈怪卡＋營地神盤 — 全部讀 GARUDA／NAGA_COIL 單一出處（garudaRuleLine／nagaCoilRuleLine），唔抄第二份數。 */
+const INDIA_NEW = ["naga","rakshasa","asura","yaksha","vetala","makara","kinnara","gandharva","pishacha","airavata","ganesha","garuda","indra"];
+const INDIA_CELLS = [
+  { id:"naga", kind:"roster" }, { id:"asura", kind:"roster" }, { id:"yaksha", kind:"roster" }, { id:"vetala", kind:"roster" },
+  { id:"kinnara", kind:"roster" }, { id:"gandharva", kind:"roster" }, { id:"pishacha", kind:"roster" },
+  { id:"rakshasa", kind:"elite" }, { id:"makara", kind:"elite" }, { id:"airavata", kind:"keeper" }, { id:"gods", kind:"god" },
+];
+const INDIA_STR = {
+  title:{ zht:"WAVE 12 — 恆河日出（印度）區域圖鑑 ・ REGION CODEX ・ 諸界裂境", en:"WAVE 12 — GANGES SUNRISE (India) ・ REGION CODEX ・ Pantheon Rift", ja:"WAVE 12 — ガンジスの夜明け（インド）地域図鑑 ・ 諸界裂境", ko:"WAVE 12 — 갠지스 일출(인도) 지역 도감 ・ 제계 열경" },
+  progress:{ zht:"完成度 {done}／{total} 格（見聞即入格；守門要見過白象；神頁要開象頭神之門）。印度裂境獸要象頭神開門先入波次池（第 16 波起）。completable 切片，舊區永遠開放。", en:"{done}/{total} cells (seen = filled; the keeper cell needs Airavata seen; the god page needs Ganesha's gate opened). India rift beasts join the wave pool (wave 16+) only after Ganesha opens the gate. A completable slice — older regions stay open forever.", ja:"完成度 {done}／{total} セル（目撃で記録；守門はアイラーヴァタ目撃；神ページはガネーシャの門を開く）。インド裂境の獣は門が開いてから波次プール（16 波〜）に入る。completable な切片、旧地域は常時開放。", ko:"완성도 {done}/{total} 칸(목격하면 기록; 수문은 아이라바타 목격; 신 페이지는 가네샤의 문을 열어야). 인도 열경 짐승은 문이 열린 뒤에야 웨이브 풀(16웨이브~)에 든다. completable 조각, 이전 지역은 항상 열려 있음." },
+  done1:{ zht:"區域圖鑑完成・儀式：恆河日出 {total}／{total} — 日出過恆河，象頭神喺門邊點頭。完成獎：迦樓羅符 ×1＋25 玉（一次性，已入袋）。", en:"Region codex complete: Ganges Sunrise {total}/{total} — dawn crosses the river and Ganesha nods at the gate. Reward: Garudaseal ×1 + 25 Jade (one-time, claimed).", ja:"地域図鑑完成・儀式：ガンジスの夜明け {total}／{total} — 夜明けが川を渡り、ガネーシャが門で頷く。報酬：ガルダ符 ×1＋25 玉（一度きり、受取済み）。", ko:"지역 도감 완성・의식: 갠지스 일출 {total}/{total} — 새벽이 강을 건너고 가네샤가 문가에서 고개를 끄덕인다. 보상: 가루다부 ×1 + 25 옥(1회, 수령 완료)." },
+  done0:{ zht:"區域圖鑑已完成（{total}／{total}）— 完成獎已領。", en:"Region codex already complete ({total}/{total}) — reward claimed.", ja:"地域図鑑は完成済み（{total}／{total}）— 報酬受取済み。", ko:"지역 도감 완성 완료({total}/{total}) — 보상 수령 완료." },
+  garudaTitle:{ zht:"迦樓羅克蛇（迦樓羅・恩賜者）", en:"Garuda Bane (Garuda, benefactor)", ja:"ガルダの蛇克ち（ガルダ・恩賜者）", ko:"가루다의 뱀 사냥(가루다・은혜자)" },
+  coilTitle:{ zht:"那伽纏縛（那伽・名冊）", en:"Naga Coil (Naga, roster)", ja:"ナーガの纏縛（ナーガ・名冊）", ko:"나가 휘감기(나가・명단)" },
+  keeperTitle:{ zht:"守門・白象", en:"Gate keeper — Airavata", ja:"門の守り手・白象", ko:"문지기・백상" },
+  keeperLine:{ zht:"白象（Airāvata）係因陀羅嘅坐騎、攪乳海出世嘅神象 — 企喺恆河門邊做守門格：唔係巢主、唔係寵，係「過門嗰陣會見到嗰位」。佢嘅雷雲跟因陀羅嗰條 thunder_god 鏈（神盤／鏈頁）。", en:"Airavata, Indra's mount, the divine elephant born of the churning of the ocean, holds the keeper cell at the Ganges gate: not a lair boss, not a pet — the one you meet as you pass the gate. Its thundercloud belongs to Indra's thunder_god chain (god panel / chain page).", ja:"白象（アイラーヴァタ）はインドラの乗騎、乳海攪拌から生まれた神象 — ガンジスの門で守門セルを務める：巣主でもペットでもなく「門をくぐる時に会う者」。その雷雲はインドラの thunder_god 連鎖に属する（神盤／連鎖ページ）。", ko:"백상(아이라바타)은 인드라의 탈것, 유해 교반에서 태어난 신상 — 갠지스 문가에서 수문 칸을 맡는다: 소굴 주인도 펫도 아닌 '문을 지날 때 만나는 자'. 그 뇌운은 인드라의 thunder_god 연쇄에 속한다(신단/연쇄 페이지)." },
+  fusionTitle:{ zht:"合靈譜・新邊（雙向）", en:"Fusion Codex — new edges (both directions)", ja:"合霊譜・新しい辺（双方向）", ko:"합령보・새 간선(양방향)" },
+  fusionLine:{ zht:"今波 13 條新本體嘅合靈邊數（做材料嘅路線＋做結果嘅路線，圖鑑卡同合靈譜同數）：", en:"Fusion edge counts for this wave's 13 new bodies (routes as material + routes as result — same numbers on codex cards and in the Fusion Codex):", ja:"今波の新個体 13 体の合霊辺数（素材ルート＋結果ルート — 図鑑カードと合霊譜で同数）：", ko:"이번 웨이브 신종 13종의 합령 간선 수(소재 루트 + 결과 루트 — 도감 카드와 합령보에서 동일):" },
+  godTitle:{ zht:"神頁・象頭神（開門）＋迦樓羅（恩賜）＋因陀羅（參照）", en:"God page — Ganesha (gate) + Garuda (benefactor) + Indra (reference)", ja:"神ページ・ガネーシャ（開門）＋ガルダ（恩賜）＋インドラ（参照）", ko:"신 페이지・가네샤(개문) + 가루다(은혜) + 인드라(참조)" },
+  godLine:{ zht:"象頭神 — 除障者，夜獵入面守恆河裂境入口（入場條件：通關審判廳或獻納 200 玉，營地神盤辦理 — 跟馬爾杜克鹽海門同一禮儀）。迦樓羅 — 金翅鳥王、那伽世仇：佢唔落場，佢俾出「迦樓羅克蛇」成條線（標記武器／裝備技能／算子）。因陀羅 — 雷神，只做 thunder_god 母題鏈嘅印度參照格，唔落場。三位都係印度教主神／神聖存在（活宗教・敬謹處理）— 只做 NPC，永不做怪／寵／血條（coreAudit 硬規則）。", en:"Ganesha — remover of obstacles, here the keeper of the Ganges rift gate (entry: clear the Hall of Judgement, or offer 200 Jade at the camp god panel — the same rite as Marduk's Salt Sea gate). Garuda — the golden-winged king, hereditary foe of the Naga: he never takes the field; he grants the whole Garuda Bane line (marked weapons / gear skill / operator). Indra — the thunder god, present only as the Indian reference cell of the thunder_god motif chain. All three are principal deities / sacred beings of a living tradition, handled with reverence — NPC only, never monsters, pets, or health bars (coreAudit hard rule).", ja:"ガネーシャ — 障害を除く者、ここではガンジス裂境の守門者（入場：審判の間を踏破、またはキャンプ神盤で 200 玉を献納 — マルドゥクの塩海の門と同じ礼式）。ガルダ — 金翅の鳥王、ナーガの宿敵：彼は場に立たず、「ガルダの蛇克ち」の線そのものを授ける（標記武器／装備スキル／演算子）。インドラ — 雷神、thunder_god モチーフ連鎖のインド参照セルとしてのみ在る。三者とも活きた宗教の主神／神聖な存在として敬謹に扱う — NPC のみ、怪／ペット／HP バーには決してならない（coreAudit 硬規則）。", ko:"가네샤 — 장애를 치우는 자, 여기서는 갠지스 열경의 문지기(입장: 심판의 방 완파, 또는 캠프 신단에서 200옥 헌납 — 마르두크의 소금바다 문과 같은 예식). 가루다 — 금시조왕, 나가의 세수: 그는 전장에 서지 않고 '가루다의 뱀 사냥' 선 전체를 내린다(표식 무기/장비 스킬/연산자). 인드라 — 뇌신, thunder_god 모티프 연쇄의 인도 참조 칸으로만 존재한다. 세 명 모두 살아 있는 종교의 주신/신성한 존재로 경건히 다룬다 — NPC 전용, 절대 몬스터/펫/체력 바가 되지 않는다(coreAudit 경성 규칙)." },
+  godState:{ zht:"神頁格現況：{st}", en:"God cell now: {st}", ja:"神セル現況：{st}", ko:"신 칸 현황: {st}" },
+  godOpenGate:{ zht:"已開（象頭神之門已開）", en:"open (Ganesha's gate is open)", ja:"開放済み（ガネーシャの門が開いた）", ko:"열림(가네샤의 문이 열림)" },
+  godShut:{ zht:"未開 — 通關審判廳／獻納 200 玉開門（營地神盤・象頭神）", en:"closed — clear the Hall of Judgement / offer 200 Jade to open the gate (camp god panel, Ganesha)", ja:"未開放 — 審判の間を踏破／200 玉献納で門を開く（キャンプ神盤・ガネーシャ）", ko:"닫힘 — 심판의 방 완파/200옥 헌납으로 문을 연다(캠프 신단・가네샤)" },
+  runeLine:{ zht:"地區護符：迦樓羅符（garudaseal）— 恆河日出招牌可穿戴護符，入符文鑲嵌格：那伽纏縛上限 −2 層（5→3）。", en:"Region charm: Garudaseal — the Ganges Sunrise signature wearable charm for the rune socket: Naga Coil cap −2 stacks (5→3).", ja:"地域の護符：ガルダ符（garudaseal）— ガンジスの夜明けの看板護符、ルーンソケット用：ナーガの纏縛上限 −2 層（5→3）。", ko:"지역 부적: 가루다부(garudaseal) — 갠지스 일출의 간판 부적, 룬 소켓용: 나가 휘감기 상한 −2층(5→3)." },
+  chainSerpent:{ zht:"同源異傳・世界蛇鏈", en:"Same-source chain — World Serpent", ja:"同源異伝・世界蛇の連鎖", ko:"동원 이전・세계뱀 연쇄" },
+  chainThunder:{ zht:"同源異傳・雷神鏈", en:"Same-source chain — Thunder God", ja:"同源異伝・雷神の連鎖", ko:"동원 이전・뇌신 연쇄" },
+  kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, keeper:{zht:"守門",en:"gate keeper",ja:"守門",ko:"수문"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"} }
+};
+function indiaStr(k){ const s=INDIA_STR[k]; return s ? (s[LANG]||s.en||s.zht) : k; }
+function indiaCellDone(c){ if(c.id==="gods") return ganeshaGateOpen(); return codexStateOf(c.id).st!=="未見聞"; }
+function regionIndiaState(){ const cells=INDIA_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.ganesha.name+"・"+MONSTER_CORE.garuda.name+"・"+MONSTER_CORE.indra.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:indiaCellDone(c) })); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length }; }
+/* 世界蛇鏈（world_serpent）：印度格那伽今波登記 — 那伽（印度・本體）↔ 耶夢加得（北歐・參照）↔ 阿佩普（埃及・本體）↔ 巴庫那瓦（東南亞・參照）；蛇豹係埃及第二格（Wave 12 登記）。
+   參照格誠實標：嗰地嘅本體未入界，鏈頁只做對照，唔扮已收錄。迦樓羅克蛇跨區計嘅係已入界本體（那伽／阿佩普／蛇豹）。 */
+const SERPENT_CHAIN_CELLS = [
+  { body:"naga", culture:"印度", note:"那伽：居地下水界嘅蛇族，守水守寶 — 世界蛇唔一定係末日巨蛇，喺印度佢係水界嘅王族；俾迦樓羅追獵嗰面，就係克蛇線嘅出處" },
+  { body:null, who:"耶夢加得（Jörmungandr）", culture:"北歐（參照・未入界）", note:"塵世巨蟒：環繞世界咬住自己尾巴，諸神黃昏先鬆口 — 北歐格係「圍住世界嗰條」；本體未入界，鏈頁只做對照" },
+  { body:"apep", culture:"埃及", note:"阿佩普：混沌原水之蛇，拉夜航每夜要打退嗰位 — 埃及格係「每夜返嚟嗰條」，共討事件目標，永不俾單人擊殺" },
+  { body:null, who:"巴庫那瓦（Bakunawa）", culture:"東南亞（參照・未入界）", note:"巴庫那瓦：菲律賓神話吞月之蛇，月蝕就係佢食月 — 東南亞格係「吞月嗰條」；本體未入界，鏈頁只做對照" },
+  { body:"serpopard", culture:"埃及（第二格）", note:"蛇豹：納爾邁調色板交頸蛇豹 — 豹身蛇頸，Wave 12 登記入鏈做埃及第二格：形係蛇，獵法係豹" },
+];
+function serpentChainHtml(){
+  const cell=c=>{ const seen=c.body ? (codexStateOf(c.body).st!=="未見聞") : false; const name=c.body ? ((MONSTER_CORE[c.body]||{}).name||c.body) : c.who;
+    return '<div style="flex:1;min-width:9.5rem;border:2px solid '+(seen?"#7ac74f":"#3a4a34")+';padding:.45rem .5rem;background:'+(seen?"#141d10":"transparent")+'"><div style="color:#b8e89a;font-weight:900">'+name+' <span class="pill sm'+(seen?' gold':'')+'">'+(c.body?(seen?"已見聞":"未見聞"):"參照")+'</span></div><div style="margin-top:.25rem"><span style="color:var(--ink-dim)">'+c.culture+'</span></div><div style="margin-top:.25rem">'+c.note+'</div></div>'; };
+  return '<div style="margin-top:.5rem"><b style="color:var(--gold)">'+indiaStr("chainSerpent")+'</b>（母題鏈 world_serpent）：那伽 ↔ 耶夢加得 ↔ 阿佩普 ↔ 巴庫那瓦。</div>'
+  +'<div style="display:flex;gap:.45rem;margin-top:.45rem;flex-wrap:wrap">'+SERPENT_CHAIN_CELLS.map(cell).join("")+'</div>'
+  +'<div style="margin-top:.4rem;color:var(--ink-dim)">點讀呢頁：同一條「大蛇」母題 — 印度守水、北歐圍世、埃及混沌、東南亞吞月。對照只為睇清差異，唔係話邊個抄邊個。克蛇線（迦樓羅）跨區計嘅係已入界本體：那伽／阿佩普／蛇豹。</div>';
+}
+/* 雷神鏈（thunder_god）：因陀羅今波登記做印度參照格 — Indra → Thor → Perun → Shango，四格全部參照／NPC，無一格係可 farm 怪：
+   因陀羅係已入冊 NPC（神頁），其餘三位未入界，只做鏈上對照。雷永遠走金行連鎖接口，唔開雷行（報告 §0 鐵律 2）。 */
+const THUNDER_CHAIN_CELLS = [
+  { body:"indra", culture:"印度", note:"因陀羅：持金剛杵（vajra）斬旱蛇弗栗多放水 — 吠陀雷神，讚歌最多嗰位；夜獵入面只做 NPC 參照格，永不做怪" },
+  { body:null, who:"索爾（Thor）", culture:"北歐（參照・未入界）", note:"索爾：妙爾尼爾之鎚，諸神黃昏同耶夢加得同歸於盡 — 雷神鏈同世界蛇鏈喺佢嗰格交匯；本體未入界" },
+  { body:null, who:"佩倫（Perun）", culture:"斯拉夫（參照・未入界）", note:"佩倫：斯拉夫雷神，橡樹與斧 — 材料屬重構層（報告 §7 誠實標：斯拉夫材料最薄），鏈頁標明，唔扮原典" },
+  { body:null, who:"尚戈（Shango）", culture:"西非（參照・未入界）", note:"尚戈：約魯巴雷電 Orisha — 活傳統（Orisha 信仰現存），將來入界都要行慢一步：只准 NPC，唔做怪" },
+];
+function thunderChainHtml(){
+  const cell=c=>{ const seen=c.body ? true : false; const name=c.body ? ((MONSTER_CORE[c.body]||{}).name||c.body) : c.who;
+    return '<div style="flex:1;min-width:9.5rem;border:2px solid '+(seen?"#c9a83a":"#3a4a34")+';padding:.45rem .5rem;background:'+(seen?"#1d1a10":"transparent")+'"><div style="color:#ffe9a0;font-weight:900">'+name+' <span class="pill sm'+(seen?' gold':'')+'">'+(c.body?"NPC 參照格":"參照")+'</span></div><div style="margin-top:.25rem"><span style="color:var(--ink-dim)">'+c.culture+'</span></div><div style="margin-top:.25rem">'+c.note+'</div></div>'; };
+  return '<div style="margin-top:.5rem"><b style="color:var(--gold)">'+indiaStr("chainThunder")+'</b>（母題鏈 thunder_god）：因陀羅 → 索爾 → 佩倫 → 尚戈。</div>'
+  +'<div style="display:flex;gap:.45rem;margin-top:.45rem;flex-wrap:wrap">'+THUNDER_CHAIN_CELLS.map(cell).join("")+'</div>'
+  +'<div style="margin-top:.4rem;color:var(--ink-dim)">點讀呢頁：四地雷神 — 印度斬旱蛇、北歐戰巨蟒、斯拉夫劈橡樹、西非司雷電。雷喺夜獵永遠走金行連鎖接口（雷珠系同一套），唔因為嚟咗雷神就開多一行。四格全部係 NPC／參照 — 雷神唔做血條。</div>';
+}
+function regionIndiaHtml(){
+  const st=regionIndiaState();
+  let ceremony="";
+  if(st.done===st.total && !SAVE.indiaRegionDone){ SAVE.indiaRegionDone=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned.garudaseal=(SAVE.runes.owned.garudaseal||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>"+indiaStr("done1").split("{total}").join(st.total)+"</b></div>"; }
+  else if(SAVE.indiaRegionDone) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>"+indiaStr("done0").split("{total}").join(st.total)+"</div>";
+  const godState=ganeshaGateOpen() ? indiaStr("godOpenGate") : indiaStr("godShut");
+  return '<span class="px" style="font-size:.52rem;color:#b8e89a">'+indiaStr("title")+'</span>'
+  +'<div style="margin-top:.35rem">'+indiaStr("progress").replace("{done}", st.done).replace("{total}", st.total)+'</div>'
+  +'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+(INDIA_STR.kind[c.kind][LANG]||INDIA_STR.kind[c.kind].zht)+'）</span>').join("")+'</div>'
+  +ceremony
+  +'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+indiaStr("garudaTitle")+'</b>：'+garudaRuleLine(LANG)+'</div>'
+  +'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+indiaStr("coilTitle")+'</b>：'+nagaCoilRuleLine(LANG)+'</div>'
+  +'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+indiaStr("keeperTitle")+'</b>：'+indiaStr("keeperLine")+'</div>'
+  +'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+indiaStr("fusionTitle")+'</b>：'+indiaStr("fusionLine")+'</div>'
+  +'<div style="margin-top:.3rem">'+INDIA_NEW.map(id=>'<span class="pill sm" style="margin:0 .25rem .25rem 0">'+MONSTER_CORE[id].name+' '+fusionEdgesOf(id)+'</span>').join("")+'</div>'
+  +serpentChainHtml()
+  +thunderChainHtml()
+  +'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+indiaStr("godTitle")+'</b>：'+indiaStr("godLine")+'</div>'
+  +'<div style="margin-top:.35rem">'+indiaStr("godState").replace("{st}", godState)+'</div>'
+  +'<div style="margin-top:.35rem"><b style="color:var(--gold)">'+indiaStr("runeLine")+'</b></div>';
+}
 /* --- 營地・神盤：須佐之男（守門者／契主／神師）— 神喺既有節點出現（準備面／營地），每次接觸 ≤10 秒；選擇全部喺呢度 --- */
 function susanooPrepPanel(cg){ if(!cg) return;
   if((SAVE.nightsCleared||0)>=1 && keeperGateOpen()){ const lab=document.createElement("div"); lab.style.cssText="font-size:.78rem;color:#7ad0e8;margin-top:6px"; lab.textContent="神契 — 須佐之男・風暴契線（代價／補償簽之前全印；同夜契共用最多 2 張）"; cg.appendChild(lab);
@@ -10227,6 +10616,27 @@ function waveDPrepPanel(cg){ if(!cg) return;
     +'</div>';
   const ob=gp.querySelector("[data-offering-marduk]"); if(ob) ob.addEventListener("click",()=>{ if((SAVE.bank||0)<200){ const mm=$("metaMsg"); if(mm) mm.textContent="獻納未成：銀行玉唔夠 200（現 "+(SAVE.bank||0)+"）— 或者通關審判廳，一玉都唔使。"; return; } SAVE.bank-=200; if(!SAVE.keeper) SAVE.keeper={}; SAVE.keeper.saltsea="offering"; persistSave(); campChanged("馬爾杜克收下獻納 — 原初鹽海開門（提亞馬特現身；鹽海神頁格已開）"); });
   const lb=gp.querySelector("[data-gilga-lesson]"); if(lb) lb.addEventListener("click",()=>{ SAVE.gilgaLesson=1; persistSave(); campChanged("吉爾伽美什講完嗰課 — 鹽海神頁格已開（前輩嘅話，刻喺泥板度）"); });
+}
+/* --- 營地・神盤 E：象頭神（恆河開門）＋迦樓羅（恩賜者・克蛇線）＋因陀羅（雷神鏈參照）— Wave 12 印度 ---
+   活宗教硬法：三位都係印度教主神／神聖存在 — 只喺既有節點出現（營地神盤），唔起神殿、唔加新掣；開門條件跟馬爾杜克先例（通關審判廳或獻納 200 玉）。 */
+function waveEPrepPanel(cg){ if(!cg) return;
+  let gp=document.getElementById("godPanelE"); if(!gp){ gp=document.createElement("div"); gp.id="godPanelE"; const anchor=document.getElementById("godPanelD"); if(anchor) anchor.after(gp); else cg.appendChild(gp); }
+  const open=ganeshaGateOpen(), duatDone=!!((SAVE.zoneClear||{}).duat);
+  const step=(ok2,txt)=>'<div>'+(ok2?'<span class="pill sm gold">✓</span> ':'<span class="pill sm">未</span> ')+txt+'</div>';
+  gp.innerHTML='<div class="sec-label px" style="margin-top:.8rem">GODS 諸神 — 印度（恆河日出・諸界裂境）</div>'
+    +'<div style="border:2px solid #7a9a3a;background:#141a0d;padding:.6rem .7rem">'
+    +'<div><b style="color:#b8e89a">象頭神</b> <span style="color:var(--ink-dim)">（Gaṇeśa・除障者 — 印度教主神，活宗教敬謹處理：只做 NPC，永不做怪／寵）</span><br/>'
+    +'崗位：恆河日出裂境<b>守門者</b>。守門領域規則：印度裂境嘅入場以守門條件行先 — 未開門，印度獸唔入波次池（印喺度，唔係臨場改）。<br/>'
+    +'<b style="color:var(--gold)">入場條件（二揀一・印明）</b>：現況 '+(open?('<b style="color:#7df0bb">已開門</b>（'+(SAVE.keeper&&SAVE.keeper.india==="offering"?"獻納":"通關審判廳")+'）'):'<b style="color:#ff9a5c">未開門</b>')+'</div>'
+    +step(duatDone, '戰績開門：通關審判廳（埃及・深度 1）一次 — 過咗稱心審判嗰關，除障嗰位就認你')
+    +'<div style="margin-top:.3rem">或者<b>獻納</b>：俾象頭神 200 玉（銀行）即開門 — 兩路都通去同一個恆河裂境，冇邊路有獨家獎（同馬爾杜克鹽海門同一禮儀）。</div>'
+    +(open?'':'<button type="button" data-offering-ganesha="1" style="margin-top:.35rem;padding:.45rem .7rem;background:#0d0a08;color:var(--gold);border:2px solid var(--bronze);font-weight:900;min-height:2.6rem">獻納 200 玉・開恆河日出裂境（現有 '+(SAVE.bank||0)+' 玉）</button>')
+    +'<div style="margin-top:.55rem;border-top:1px solid #4a5e2a;padding-top:.5rem"><b style="color:#f2c94c">迦樓羅</b> <span style="color:var(--ink-dim)">恩賜者（金翅鳥王・那伽世仇 — 只做 NPC，唔落場、唔入波次池）</span><br/>'
+    +garudaRuleLine(LANG)+'</div>'
+    +'<div style="margin-top:.45rem;color:var(--ink-dim)"><b style="color:#ffe9a0">因陀羅</b>：雷神 — 只做 thunder_god 母題鏈嘅印度參照格（Indra → Thor → Perun → Shango，圖鑑印度頁有鏈頁），唔落場、唔可 farm。白象係佢坐騎，企喺恆河門邊做守門格。</div>'
+    +'<div style="margin-top:.45rem;color:var(--ink-dim)"><b style="color:#7ac74f">那伽</b>（恆河名冊）：'+nagaCoilRuleLine(LANG)+'</div>'
+    +'</div>';
+  const ob=gp.querySelector("[data-offering-ganesha]"); if(ob) ob.addEventListener("click",()=>{ if((SAVE.bank||0)<200){ const mm=$("metaMsg"); if(mm) mm.textContent="獻納未成：銀行玉唔夠 200（現 "+(SAVE.bank||0)+"）— 或者通關審判廳，一玉都唔使。"; return; } SAVE.bank-=200; if(!SAVE.keeper) SAVE.keeper={}; SAVE.keeper.india="offering"; persistSave(); campChanged("象頭神收下獻納 — 恆河日出裂境開門（印度獸入第 16 波池；印度神頁格已開）"); });
 }
 document.addEventListener("pointerdown", ()=>{ const ov=$("cutinOverlay"); if(ov&&ov.classList.contains("on")){ ov.classList.remove("on"); clearTimeout(window._fwCutinT); } }, true); /* Cut-in 跳過：㩒任意處即走 */
 
@@ -10932,6 +11342,7 @@ function doDash(){
   G.dashDir = (v.x||v.y)? {x:v.x,y:v.y} : {x:p.face,y:0};
   G.dashT=G.hopT||0.22; G.hopT=null; G.skills.dash.cd=G.skills.dash.max*(runewordActive("yingfeng")?0.8:1)*((skillMutOf("dash").m3==="scar"&&skillMutOf("dash").m5==="deep")?0.85:1)*((profOf()&&profOf().id==="ying")?0.9:1)*((profOf()&&profOf().id==="wu")?0.92:1)*((hasOp("shicheng")&&profOf()&&profOf().family==="dash")?0.88:1)*(typeof fwPactDashCdMul==="function"?fwPactDashCdMul():1); /* 霧行者霧心 −8%・FULLNESS 秘契・影縛契 疾風冷卻 −30%（簽咗先有） */ if(G.hopCd){ G.skills.dash.cd*=0.45; G.hopCd=false; } /* 短掃避開：疾風時間 0.1 秒・冷卻 45% */ /* 符文語・影風 −20%・絕式・痕爆 −15%・影行者本能 −10%・算子師承 −12% */
   G.dashHitSet=[]; G.dashStruck=false; G.dashHp0=p.hp;
+  if(typeof nagaCoilCleanse==="function") nagaCoilCleanse(); /* WAVE-12 那伽纏縛清除途徑：疾風清纏縛（NAGA_COIL.dashClear 層・算子・蛇蛻清全層 — nagaCoilCleanse 單一出處） */
   /* perfect-dodge setup: an enemy projectile or telegraph is close → threading it refunds the cooldown */
   G.dashPerfectWindow = (G.eprojs||[]).some(ep=>Math.hypot(ep.x-p.x,ep.y-p.y)<90) || G.enemies.some(e=>!e.dead&&(e.dashState===1||e.slamTele>0)&&Math.hypot(e.x-p.x,e.y-p.y)<170);
   G.dashTeleFoes = G.enemies.filter(e=>!e.dead&&(e.dashState===1||e.slamTele>0||(e.tailTele||0)>0)&&Math.hypot(e.x-p.x,e.y-p.y)<190); /* Wave A 見切：記低呢次疾風讀緊邊幾隻嘅 telegraph — 完美閃避確認嗰刻先入賬 */
@@ -11271,7 +11682,7 @@ function update(dt){
       G.dashTeleFoes=[]; }
   } else {
     const mud = inPatch(p.x,p.y,"mud")? 0.55 : 1; // 沼澤 slows the hunter, not the beasts
-    const sp=p.spd * (0.35+0.65*mag) * mud * (1+0.04*gearTier("jixing")) * ((G.zoneT||0)>0?1.08:1) * (typeof desperateSpdMul==="function"?desperateSpdMul():1); /* WAVE 5 疾行 +4%／級・玉降移速 +8%・FULLNESS 絕境逆轉移速（≤35% +10%／≤18% +15%） */
+    const sp=p.spd * (0.35+0.65*mag) * mud * (1+0.04*gearTier("jixing")) * ((G.zoneT||0)>0?1.08:1) * (typeof desperateSpdMul==="function"?desperateSpdMul():1) * (typeof coilSpdMul==="function"?coilSpdMul():1); /* WAVE 5 疾行 +4%／級・玉降移速 +8%・FULLNESS 絕境逆轉移速（≤35% +10%／≤18% +15%）・WAVE-12 那伽纏縛移速因子（coilSpdMul・NAGA_COIL 單一出處） */
     const slickF = (G.terrainId==="frost"?0.88:0) + (weatherDef().slick||0)*0.55;
     if(slickF>0.05){ // 寒原／雨地： inertia movement
       const k=Math.min(1, dt*(7-5.5*slickF));
@@ -11410,7 +11821,7 @@ function update(dt){
   /* weapons */
   for(const w of G.weapons){
     w.cd-=dt;
-    if(w.cd<=0 && !G.brace){ if(fireWeapon(w)) w.cd = WEAPONS[w.key].cd / p.atkMul * (w.god==="haste"?0.75:1) * (w._superMerge?1.4:1) / ((G.tonicT>0)?1.3:1) * ((G.zoneT>0)?0.8:1); else w.cd=0.08; } /* WAVE 5 玉降：攻速 +25%・無敵・定期間唔開火 */
+    if(w.cd<=0 && !G.brace){ if(fireWeapon(w)) w.cd = WEAPONS[w.key].cd / p.atkMul / (typeof coilAtkMul==="function"?coilAtkMul():1) * (w.god==="haste"?0.75:1) * (w._superMerge?1.4:1) / ((G.tonicT>0)?1.3:1) * ((G.zoneT>0)?0.8:1); else w.cd=0.08; } /* WAVE 5 玉降：攻速 +25%・無敵・定期間唔開火・WAVE-12 那伽纏縛攻速因子（coilAtkMul） */
   }
   if(G.rangePulse>0) G.rangePulse=Math.max(0, G.rangePulse-dt*3.2);
   if(p.atkT>0) p.atkT=Math.max(0, p.atkT-dt); /* NH-CHAR-PREP：攻擊 tell 衰減 */
@@ -11437,6 +11848,7 @@ function update(dt){
     if(bulletHitsPlayer(ep.x,ep.y) && (G.dashT>0 || p.shieldT>0) && tryParry(ep.x, ep.y)){ ep.life=0; } /* 一閃：開盾／疾風 260ms 內擋下敵彈 = 抵消＋見切階結算 */
     else if(canDamagePlayer() && bulletHitsPlayer(ep.x,ep.y)){ // 彈幕判定：只認核心點 4.2 + 珠芯 2.5 — 彈畫面掂到精靈邊唔計
       ep.life=0; let dmg=Math.max(1, ep.dmg*wakeRageMul(ep.src)-effArmor()); /* WAVE-ZONE-DEMO7 R4：守衛初醒狂暴 — 彈丸第一擊同食 ×2 */ const drp=rollDefence(dmg, true); dmg=drp.dmg; if(!drp.dodged) dmg=soakShield(dmg); gainArmorStacks(2); p.hp-=dmg; p.hurtCd=0.25; p.mercyT=MERCY_MS/1000; G.whiteFlash=0.22; G.trauma=Math.min(1,G.trauma+0.25); G.hurtFlash=0.32; momentumPush(-HORDE.hurtMom); /* WAVE-3-HORDE 獸勢：俾獸打中 −6（印明） */
+      if(typeof nagaCoilOnPlayerHit==="function") nagaCoilOnPlayerHit(ep.src, dmg); /* WAVE-12 那伽纏縛：那伽毒牙彈命中真入傷先疊纏縛 */
       if(ep.src && !ep.src.dead) ep.src.flash=Math.max(ep.src.flash||0,0.2); // the attacker flashes — "what hit me" is always answerable
       sfx.hurt(); buzz("hurt"); updateHUD(); /* R5: damage taken — edge flash + HP pill + sound, no floating number */
       if(p.hp<=0){ p.hp=0; updateHUD(); die(); return; }
@@ -11743,6 +12155,7 @@ function update(dt){
       gainArmorStacks(2); /* 受擊亦疊甲：捱打都係成長護甲嘅燃料 */
       G.lastHurtType = e.boss?"boss":(e.elite?"elite":"swarm");
       p.hp-=dmg; p.hurtCd=0.25; p.mercyT=MERCY_MS/1000; G.whiteFlash=0.22; G.trauma=Math.min(1,G.trauma+0.3); momentumPush(-HORDE.hurtMom); /* WAVE-3-HORDE 獸勢：俾獸打中 −6（印明） */
+      if(typeof nagaCoilOnPlayerHit==="function") nagaCoilOnPlayerHit(e, dmg); /* WAVE-12 那伽纏縛：那伽接觸命中真入傷先疊纏縛（NAGA_COIL 單一出處） */
       /* SUSTAIN: heal-on-hit-taken (tank path) + pet 磐守 shield block */
       if(G.petShield){ G.petShield=false; p.hp=Math.min(p.maxHp, p.hp+dmg); dmgNum(p.x,p.y-44,"磐守擋下！","#d8a86a",true); }
       else { const seH=sustainEff(); if(seH.onHit>0 && p.hp>0) p.hp=Math.min(p.maxHp, p.hp+seH.onHit*((typeof meikiForm2Factor==="function")?meikiForm2Factor():1)); } /* WAVE-7-MEIKI：受擊回血食 defMul */
@@ -11786,6 +12199,7 @@ function update(dt){
   for(const bz of G.burns){ bz.t-=dt; bz.tick=(bz.tick||0)-dt; if(bz.tick<=0){ bz.tick=0.4; for(const e of G.enemies.slice()){ if(!e.dead&&Math.hypot(e.x-bz.x,e.y-bz.y)<bz.r) damageEnemy(e,5,false,"burn",undefined,undefined,true); } } }
   G.burns=G.burns.filter(bz=>bz.t>0);
   pollutionTick(dt); /* WAVE-10 相柳污染：毒澤老化／sink 吸毒／玩家污染 tick（同地效同一節奏） */
+  nagaCoilTick(dt); /* WAVE-12 那伽纏縛：層數時限衰減／HUD pill（同地效同一節奏） */
   if(G.mires){ for(const mz of G.mires) mz.t-=dt; G.mires=G.mires.filter(mz=>mz.t>0); }
   if(G.elemChain){ G.elemChain.t-=dt; if(G.elemChain.t<=0){ G.elemChain.steps=0; G.elemChain.last=null; } }
   if(G.trauma>0) G.trauma=Math.max(0, G.trauma - dt*1.7);
@@ -12739,12 +13153,14 @@ function codexEntries(){
     if(d.axes) tag+=" ・ "+t("tag_axes")+" "+axesLine(k)+((d.traits&&d.traits.indexOf("swift")>=0)?" ・ "+t("tag_swift"):"")+((d.named&&d.named.length)?(" ・ "+t("tag_named").replace("{s}",d.named.join("／"))):""); /* WAVE 1D：怪卡印六軸／疾行抗性／名招靜格 — 印＝計 */
     if(k==="xiangliu") tag+=" ・ "+pollutionRuleLine(LANG); /* WAVE-10：相柳守澤卡 — 污染規則印喺守澤本人張圖鑑卡（pollutionRuleLine 單一出處） */
     if(k==="anzu") tag+=" ・ "+stealRuleLine(LANG); /* WAVE-11：安祖精英卡 — 偷取規則印喺偷取者本人張圖鑑卡（stealRuleLine 單一出處） */
+    if(k==="naga") tag+=" ・ "+nagaCoilRuleLine(LANG); /* WAVE-12：那伽名冊卡 — 纏縛規則印喺纏縛者本人張圖鑑卡（nagaCoilRuleLine 單一出處・四語） */
+    if(d.motifChain==="world_serpent") tag+=" ・ "+garudaRuleLine(LANG); /* WAVE-12：世界蛇鏈怪卡 — 迦樓羅克蛇規則印喺俾克嗰方張卡（garudaRuleLine 單一出處・四語） */
     if(k==="tiamat") tag+=" ・ 災變母題第一格（斷裂）— 對照：盤古身死成世界／女媧補天（圖鑑專題頁）"; /* WAVE-11：提亞馬特巢主卡 — 災變母題登記印喺巢主本人張卡 */
     if(d.tradition && d.tradition!=="huaxia") tag+=" ・ 出處層："+(d.sourceLayer||"—")+(d.motifChain?(" ・ 母題鏈："+d.motifChain):"")+(d.nameFull?(" ・ 全名："+d.nameFull+(d.nameReading?("（"+d.nameReading+"）"):"")):"")+" ・ 入界註：天漏裂嘅係各地神話嘅「界」— 嚟到呢個世界，就要跟呢個世界嘅物理（五行）"+(d.elementNote?(" ・ "+d.elementNote):"");
     tag+=" ・ "+RACES[d.race]+"族・圖鑑等級 "+d.dexLv+"・合靈邊數 "+fusionEdgesOf(k)+(fusionOf()&&fusionOf().reg[k]?"・已入譜":"")+"・持有 instance "+instanceAvailable(k); /* WAVE-6-FUSION：怪卡印族／圖鑑等級／合靈邊數／入譜 — 圖鑑邊度出現本體，邊度有邊數 */
     out.push({name:d.name, sub:(d.behaviour||"神座")+tag+" ・ 屬性 <span data-elemgo='"+d.element+"' style='color:"+ELEMENTS[d.element].col+";font-weight:900'>"+ELEMENTS[d.element].name+"</span> ・ 弱點："+ELEMENTS[d.weakness].name+"（剋 ×1.4） ・ "+monDefLine(k)+" ・ 跌落："+monsterDropsLine(k)+" ・ 擊殺 "+killsN+" 隻（收服 10 ・ 通曉 30"+(loreReq?(" ＋ 殘篇 "+loreReq.filter(s=>(SAVE.lore.shards||[]).includes(s)).length+"/"+loreReq.length+" 齊套，未齊套通曉唔成立"):"")+"）"+(isTongxiao(k)?" ・ 通曉解鎖：圖鑑獵書契（營地夜契格）":"")+((SAVE.gradeBest&&SAVE.gradeBest[k])?(" ・ "+gradePill(SAVE.gradeBest[k])):""), gx:gradeCardHtml(k, gradeParForType(k, d)), st:cs.st, cls:cs.cls, folder:"all", own:cs.st!=="未見聞"}); }
   for(const k in WEAPONS){ const d=WEAPONS[k]; if(k.indexOf("evo_")===0) continue; const own=(SAVE.vault||[]).includes(k)||(G&&G.weapons.some(w=>w.key===k));
-    out.push({name:d.name, sub:"材質 "+MATERIALS[materialOf(k)].name+" ・ "+weaponIdentityLine(k)+" ・ "+dmgTypeLine(k)+" ・ 特性："+(((d.tags||(WMETA[k]||[])[3]||[]).join("／"))||"—")+((d.reqLv||0)>0?(" ・ 等級限制 Lv."+d.reqLv+(accountLevel()<d.reqLv?"（未達）":"")):"")+(genBonusMul(k)>1?" ・ 相生鑲嵌 +15%":""), st:own?"已收服":"未見聞", cls:own?"own":"", folder:"weapon", own:own}); }
+    out.push({name:d.name, sub:"材質 "+MATERIALS[materialOf(k)].name+" ・ "+weaponIdentityLine(k)+" ・ "+dmgTypeLine(k)+" ・ 特性："+(((d.tags||(WMETA[k]||[])[3]||[]).join("／"))||"—")+((d.reqLv||0)>0?(" ・ 等級限制 Lv."+d.reqLv+(accountLevel()<d.reqLv?"（未達）":"")):"")+(genBonusMul(k)>1?" ・ 相生鑲嵌 +15%":"")+((d.garuda)?(" ・ "+garudaRuleLine(LANG)):""), st:own?"已收服":"未見聞", cls:own?"own":"", folder:"weapon", own:own}); } /* WAVE-12：迦樓羅標記武器卡印克蛇規則（garudaRuleLine 單一出處） */
   for(const u of UNIQUES){ const own=(SAVE.vault||[]).includes(u.key); out.push({name:u.name, sub:u.effectLine||"", st:own?"已收服":"未見聞", cls:own?"own":"rare", folder:"unique", own:own}); }
   for(const r of RUNES){ const n=(SAVE.runes&&SAVE.runes.owned[r.key])||0; out.push({name:r.name, sub:r.ds, st:n>0?("持有 ×"+n):"未見聞", cls:n>0?"own":"", folder:"rune", own:n>0}); }
   for(const row of UNLOCK_LADDER){ const un=ladderUnlocked(row); out.push({name:row.name, sub:row.cond, st:un?"已解鎖":"未見聞", cls:un?"own":"", folder:"ladder", own:un}); }
@@ -12983,6 +13399,7 @@ function renderWave2Prep(){
   waveBPrepPanel(cg); /* Wave B：奧丁／洛基／希臘三神盤 — 關係值・試煉・送禮・專屬契門檻（神喺既有節點出現，每次接觸 ≤10 秒） */
   waveCPrepPanel(cg); /* Wave C：埃及三神盤（阿努比斯主持／拉夜航／塞特灰色契）＋共討 v0 演習池＋拉瑪蘇守衛（神喺既有節點出現） */
   waveDPrepPanel(cg); /* Wave 11：美索不達米亞神盤 — 馬爾杜克守門（獻納／通關審判廳）＋吉爾伽美什前輩一課＋安祖偷取規則（神喺既有節點出現） */
+  waveEPrepPanel(cg); /* Wave 12：印度神盤 — 象頭神守門（獻納／通關審判廳）＋迦樓羅克蛇線＋因陀羅參照（神喺既有節點出現） */
   fwPrepPanel(cg); /* FULLNESS：夜契盤 — 誓約層／秘契／限時令／令咒・時停・絕境・必殺 印刷數值 */
   const note=$("wave2PrepNote"); if(note) note.innerHTML="架式：主武器強化 +3 後，戰鬥中㩒 Q／架式掣免費切換散↔貫。專精紋同無行（物理）喺營地揀 — 收窄換深度，全部印明。<br/>"+stagePrepHtml();
   /* codex lines */
