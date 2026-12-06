@@ -96,15 +96,27 @@ while (queue.length) {
 }
 // side-effect statements that only touch included names (e.g. ENEMIES[k].element = … loops)
 const includedNames = () => new Set(stmts.filter(st => include.has(st.i)).flatMap(st => st.names))
-for (let pass = 0; pass < 3; pass++) {
-  const have = includedNames()
+// Derive passes (WMETA → WEAPONS.cls/element…, MONSTER_CORE.axes/traits/named) call helpers that are not
+// data themselves: pull those helpers' full call-time closure in too, so the port runs the same passes.
+const drain = () => { while (queue.length) {
+  const [st, full] = queue.shift()
+  const deps = new Set(st.now); if (full) st.later.forEach(x => deps.add(x))
+  for (const d of deps) { const ds = declOf.get(d); if (ds && ds !== st) want(ds, ds.kind === 'function' ? true : full) }
+} }
+for (let pass = 0; pass < 6; pass++) {
+  const have = includedNames(); let added = 0
   for (const st of stmts) {
     if (include.has(st.i) || st.kind !== 'stmt') continue
     const all = [...st.now, ...st.later]
     if (!all.some(n => have.has(n) && /^[A-Z]/.test(n))) continue
     if (all.some(n => HOST.has(n))) continue
-    if (all.every(n => have.has(n) || !declOf.has(n))) include.add(st.i)
+    // only data-shaping passes: every top-level write target must be an included UPPERCASE table
+    const missing = all.filter(n => !have.has(n) && declOf.has(n))
+    if (missing.some(n => !['function', 'const'].includes(declOf.get(n).kind))) continue
+    include.add(st.i); added++
+    for (const n of missing) want(declOf.get(n), true)
   }
+  drain(); if (!added) break
 }
 
 // ---- trial evaluation (browserless) --------------------------------------------------------------
@@ -166,9 +178,15 @@ async function oracle () {
         const res=normalizeSave(JSON.parse(JSON.stringify(inp)));
         out.push({id, input: inp, output: JSON.parse(JSON.stringify(res))}); }
       return out })()`)
-    await page.waitFor('window.__gateReport && (window.__gateReport.rows || window.__gateReport.error)', 240000)
-    const gate = await page.evaluate(`(function(){ const g=window.__gateReport; if(g.error) return {error:g.error};
+    // The in-page seeded gate (gateSelfCheck → window.__gateReport) left the shipped bytes in f44f795
+    // (NH-JIT, 2026-12-01). Record its presence honestly instead of waiting for it.
+    const hasGate = await page.evaluate('typeof gateSelfCheck === "function"')
+    let gate = { error: 'absent: prototype bytes carry no gateSelfCheck (removed in f44f795)' }
+    if (hasGate) {
+      await page.waitFor('window.__gateReport && (window.__gateReport.rows || window.__gateReport.error)', 240000)
+      gate = await page.evaluate(`(function(){ const g=window.__gateReport; if(g.error) return {error:g.error};
       return { passed:g.passed, total:g.total, rows:(g.rows||[]).map(r=>({id:r.id, pass:!!r.pass, detail:String(r.detail||'').slice(0,240)})) } })()`)
+    }
     return { snap, saves, gate, written, pageErrors: page.errors.slice(0, 20) }
   } finally { await page.close(); srv.close() }
 }
@@ -178,7 +196,11 @@ const o = await oracle()
 const tmp = path.join(APP, 'node_modules/.nh-gen-check.mjs'); fs.writeFileSync(tmp, gen)
 const mod = await import(tmp + '?t=' + Date.now())
 const nodeSnap = {}; for (const n of exportNames) { try { nodeSnap[n] = fnv(canonSerialize(mod[n])) } catch (e) { nodeSnap[n] = 'ERR:' + e.message } }
-const divergence = exportNames.filter(n => nodeSnap[n] !== o.snap[n]).map(n => ({ name: n, node: nodeSnap[n], proto: o.snap[n] }))
+// live engine state (mutated by the running game, not canon data) — compared nowhere
+// Canon data = UPPERCASE const tables. let/var bindings and caches are engine state the live page mutates.
+const kindOf = new Map(kept.flatMap(st => st.names.map(n => [n, st.kind])))
+const RUNTIME_STATE = new Set(exportNames.filter(n => !(kindOf.get(n) === 'const' && /^[A-Z][A-Z0-9_]*$/.test(n)) || /CACHE|DIRTY/.test(n) || n === 'SPR' /* sprite atlas: canvases built at boot */))
+const divergence = exportNames.filter(n => !RUNTIME_STATE.has(n) && nodeSnap[n] !== o.snap[n]).map(n => ({ name: n, node: nodeSnap[n], proto: o.snap[n] }))
 const report = {
   proto: { file: 'play/index.html', md5: protoMd5, mainScriptChars: main.length, topLevelStatements: stmts.length },
   exported: exportNames.length, failedToPort: failed, divergence, pageErrors: o.pageErrors,
@@ -186,7 +208,7 @@ const report = {
 }
 const files = {
   [OUT_GEN]: gen, [OUT_DTS]: dts,
-  [path.join(FIX, 'proto-snapshot.json')]: JSON.stringify({ md5: protoMd5, hashes: o.snap }, null, 1) + '\n',
+  [path.join(FIX, 'proto-snapshot.json')]: JSON.stringify({ md5: protoMd5, hashes: Object.fromEntries(Object.entries(o.snap).filter(([k]) => !RUNTIME_STATE.has(k))) }, null, 1) + '\n',
   [path.join(FIX, 'proto-gate.json')]: JSON.stringify({ md5: protoMd5, ...o.gate }, null, 1) + '\n',
   [path.join(FIX, 'save-cases.json')]: JSON.stringify({ md5: protoMd5, written: o.written, cases: o.saves }, null, 1) + '\n',
   [path.join(FIX, 'extract-report.json')]: JSON.stringify(report, null, 1) + '\n'

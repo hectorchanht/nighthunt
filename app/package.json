@@ -9,7 +9,8 @@
     "test": "node --test test/",
     "check": "svelte-check --tsconfig ./tsconfig.json",
     "build": "vite build && node tools/stamp-sw.mjs",
-    "dev": "vite"
+    "dev": "vite",
+    "probe:legacy-gate": "node tools/legacy-gate-probe.mjs"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "7.3.2",

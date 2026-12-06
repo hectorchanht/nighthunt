@@ -1,0 +1,4140 @@
+{
+ "md5": "c3d7faf1b8b57adab4868a02d85d5277",
+ "written": [
+  "affinity",
+  "affixMarks",
+  "ainuGateOpen",
+  "ainuRegionDone",
+  "akanGateOpen",
+  "akanRegionDone",
+  "albaniaGateOpen78",
+  "albaniaRegionDone",
+  "amazonGateOpen",
+  "amazonRegionDone",
+  "andesGateOpen",
+  "andesRegionDone",
+  "apep",
+  "arabiaGateOpen",
+  "arabiaRegionDone",
+  "armeniaGateOpen",
+  "armeniaRegionDone",
+  "asturiasGateOpen102",
+  "asturiasRegionDone",
+  "attempts",
+  "auroraGateOpen",
+  "auroraRegionDone",
+  "aztecGateOpen",
+  "aztecRegionDone",
+  "balearicGateOpen100",
+  "balearicRegionDone",
+  "balticGateOpen",
+  "balticRegionDone",
+  "bank",
+  "bargain",
+  "basqueGateOpen",
+  "basqueRegionDone",
+  "bengalGateOpen",
+  "bengalRegionDone",
+  "berberGateOpen",
+  "berberRegionDone",
+  "biomeMastery",
+  "bohemiaGateOpen109",
+  "bohemiaPact",
+  "bohemiaRegionDone",
+  "booksLearned",
+  "boonSeen",
+  "bosniaGateOpen87",
+  "bosniaRegionDone",
+  "brittanyGateOpen96",
+  "brittanyRegionDone",
+  "bulgariaGateOpen83",
+  "bulgariaRegionDone",
+  "cataloniaGateOpen95",
+  "cataloniaRegionDone",
+  "celticRegionDone",
+  "charmBag",
+  "chaseGot",
+  "civ",
+  "colombiaGateOpen111",
+  "colombiaPact",
+  "colombiaRegionDone",
+  "comebackAt",
+  "continueUses",
+  "converted",
+  "cornwallGateOpen98",
+  "cornwallRegionDone",
+  "corsicaGateOpen99",
+  "corsicaRegionDone",
+  "cosmeticDisplay",
+  "cosmetics",
+  "croatiaGateOpen85",
+  "croatiaRegionDone",
+  "dailyBest",
+  "dance",
+  "dashStyle",
+  "deathHostN",
+  "delugeGateOpen",
+  "delugeRegionDone",
+  "denmarkGateOpen108",
+  "denmarkPact",
+  "denmarkRegionDone",
+  "dogonGateOpen113",
+  "dogonPact",
+  "dogonRegionDone",
+  "dualWep",
+  "dutchGateOpen116",
+  "dutchPact",
+  "dutchRegionDone",
+  "egyptRegionDone",
+  "englandGateOpen114",
+  "englandPact",
+  "englandRegionDone",
+  "estoniaGateOpen103",
+  "estoniaRegionDone",
+  "ethiopiaGateOpen",
+  "ethiopiaRegionDone",
+  "etruscanGateOpen",
+  "etruscanRegionDone",
+  "firsts",
+  "flags",
+  "fusion",
+  "fusionCores",
+  "fusionOwned",
+  "fusionSockets",
+  "fw",
+  "galiciaGateOpen90",
+  "galiciaRegionDone",
+  "geas",
+  "gemShards",
+  "gems",
+  "georgiaGateOpen",
+  "georgiaRegionDone",
+  "germanicGateOpen",
+  "germanicRegionDone",
+  "giftLog",
+  "gilgaLesson",
+  "goalActive",
+  "goalDone",
+  "godAffinity",
+  "godTrial",
+  "gradeBest",
+  "greekGateOpen118",
+  "greekPact",
+  "greekRegionDone",
+  "guaraniGateOpen",
+  "guaraniRegionDone",
+  "haitiGateOpen",
+  "haitiRegionDone",
+  "hausaGateOpen112",
+  "hausaPact",
+  "hausaRegionDone",
+  "hawaiiGateOpen",
+  "hawaiiRegionDone",
+  "helpersUsed",
+  "heroCalamity",
+  "history",
+  "hittiteGateOpen",
+  "hittiteRegionDone",
+  "hungaryGateOpen",
+  "hungaryRegionDone",
+  "hunterPts",
+  "icelandGateOpen91",
+  "icelandRegionDone",
+  "igboGateOpen",
+  "igboRegionDone",
+  "indiaRegionDone",
+  "indonesiaGateOpen",
+  "indonesiaRegionDone",
+  "investigations",
+  "irelandGateOpen81",
+  "irelandRegionDone",
+  "isleofmanGateOpen101",
+  "isleofmanRegionDone",
+  "iwatoSeen",
+  "japan2GateOpen119",
+  "japan2Pact",
+  "japan2RegionDone",
+  "jpRegionDone",
+  "kalevalaGateOpen",
+  "kalevalaRegionDone",
+  "kalungaGateOpen",
+  "kalungaPact",
+  "kalungaRegionDone",
+  "keeper",
+  "khmerGateOpen",
+  "khmerRegionDone",
+  "koreaGateOpen",
+  "koreaRegionDone",
+  "kushGateOpen",
+  "kushRegionDone",
+  "kusuguSeen112",
+  "lairMats",
+  "laosGateOpen",
+  "laosRegionDone",
+  "literacy",
+  "lore",
+  "macedoniaGateOpen89",
+  "macedoniaRegionDone",
+  "madagascarGateOpen",
+  "madagascarRegionDone",
+  "maltaGateOpen94",
+  "maltaRegionDone",
+  "mandeGateOpen",
+  "mandeRegionDone",
+  "maoriGateOpen",
+  "maoriRegionDone",
+  "mapucheGateOpen",
+  "mapucheRegionDone",
+  "marks",
+  "mastery",
+  "materials",
+  "mayaGateOpen",
+  "mayaRegionDone",
+  "meikiTrial",
+  "mercyStreak",
+  "mesoGateOpen",
+  "mesoRegionDone",
+  "mesoamericaRegionDone",
+  "mesopotamiaGateOpen",
+  "mesopotamiaRegionDone",
+  "minoanGateOpen",
+  "minoanRegionDone",
+  "missions",
+  "modeBests",
+  "mongoliaGateOpen",
+  "mongoliaRegionDone",
+  "montenegroGateOpen88",
+  "montenegroRegionDone",
+  "moonriseSeen115",
+  "myanmarGateOpen",
+  "myanmarRegionDone",
+  "navajoGateOpen",
+  "navajoRegionDone",
+  "nepalGateOpen",
+  "nepalRegionDone",
+  "nightsCleared",
+  "northAmericaGateOpen",
+  "northAmericaRegionDone",
+  "northRegionDone",
+  "orochiBest",
+  "packSkillPts",
+  "packStorage",
+  "packsOwned",
+  "pathPicks",
+  "patrolClaimed",
+  "permMods",
+  "persiaGateOpen",
+  "persiaRegionDone",
+  "petBond",
+  "petCult",
+  "petMut",
+  "phaseActive",
+  "phaseOwned",
+  "philippinesGateOpen",
+  "philippinesRegionDone",
+  "phoeniciaGateOpen",
+  "phoeniciaRegionDone",
+  "pityDry",
+  "polandGateOpen82",
+  "polandRegionDone",
+  "portugalGateOpen107",
+  "portugalPact",
+  "portugalRegionDone",
+  "procBind",
+  "profBranch",
+  "profDeep",
+  "profDeepNight",
+  "profession",
+  "pvp",
+  "quenched",
+  "resoPeak",
+  "romanGateOpen",
+  "romanRegionDone",
+  "runes",
+  "runewordsFound",
+  "ryukyuGateOpen",
+  "ryukyuRegionDone",
+  "samiGateOpen",
+  "samiRegionDone",
+  "sardiniaGateOpen92",
+  "sardiniaRegionDone",
+  "schemaVersion",
+  "scotGateOpen80",
+  "scotlandRegionDone",
+  "seAsiaGateOpen",
+  "seAsiaRegionDone",
+  "sealedGear",
+  "secretsFound",
+  "serbiaGateOpen84",
+  "serbiaRegionDone",
+  "settings",
+  "shanhaiRegionDone",
+  "shelter",
+  "shelterClaimed",
+  "shonaGateOpen",
+  "shonaRegionDone",
+  "sicilyGateOpen93",
+  "sicilyRegionDone",
+  "sigSkill",
+  "siguiSeen113",
+  "simurghFeathers",
+  "skillAlloc",
+  "skillBookSeen",
+  "skillCeil",
+  "skillLv",
+  "skillMut",
+  "skillUse",
+  "skills",
+  "skyJade",
+  "slavicRegionDone",
+  "sloveniaGateOpen86",
+  "sloveniaRegionDone",
+  "socketedEver",
+  "sockets",
+  "somaliGateOpen105",
+  "somaliPact",
+  "somaliRegionDone",
+  "songhaiGateOpen",
+  "songhaiRegionDone",
+  "specMark",
+  "speciesKills",
+  "srilankaGateOpen97",
+  "srilankaRegionDone",
+  "storyThreads",
+  "swahiliGateOpen115",
+  "swahiliPact",
+  "swahiliRegionDone",
+  "swedenGateOpen110",
+  "swedenPact",
+  "swedenRegionDone",
+  "swissGateOpen117",
+  "swissPact",
+  "swissRegionDone",
+  "tainoGateOpen",
+  "tainoRegionDone",
+  "tale",
+  "tamilGateOpen",
+  "tamilRegionDone",
+  "thailandGateOpen",
+  "thailandRegionDone",
+  "tibetGateOpen",
+  "tibetRegionDone",
+  "title",
+  "transylvaniaGateOpen77",
+  "transylvaniaRegionDone",
+  "trial",
+  "tupaChoice",
+  "turkicGateOpen",
+  "turkicRegionDone",
+  "tut",
+  "ukraineGateOpen106",
+  "ukrainePact",
+  "ukraineRegionDone",
+  "unlocks",
+  "updatedAt",
+  "vault",
+  "vaultGear",
+  "vietnamGateOpen",
+  "vietnamRegionDone",
+  "walesGateOpen79",
+  "walesRegionDone",
+  "weaponGodPerm",
+  "weaponPerm",
+  "westAfricaGateOpen",
+  "westAfricaRegionDone",
+  "windMods",
+  "windParts",
+  "windsorHornSeen114",
+  "wish",
+  "wishMade",
+  "wishShards",
+  "yakutGateOpen",
+  "yakutRegionDone",
+  "yorubaGateOpen",
+  "yorubaRegionDone",
+  "yyAttune",
+  "yyTokens",
+  "zapotecGateOpen",
+  "zapotecRegionDone",
+  "zoneClear",
+  "zoneFails",
+  "zuluGateOpen",
+  "zuluRegionDone"
+ ],
+ "cases": [
+  {
+   "id": "null",
+   "input": null,
+   "output": {
+    "schemaVersion": 4,
+    "best": {
+     "wave": 0,
+     "level": 0,
+     "time": 0,
+     "combo": 0,
+     "kills": 0,
+     "jade": 0
+    },
+    "totals": {
+     "runs": 0,
+     "kills": 0,
+     "jade": 0,
+     "bossKills": 0,
+     "time": 0
+    },
+    "history": [],
+    "bank": 0,
+    "skyJade": 0,
+    "nightsCleared": 0,
+    "continueUses": 0,
+    "goalActive": "",
+    "goalDone": [],
+    "missions": null,
+    "meta": {
+     "hp": 0,
+     "dmg": 0,
+     "atk": 0,
+     "spd": 0,
+     "crit": 0,
+     "magnet": 0,
+     "armor": 0
+    },
+    "unlocks": {
+     "startWeapon": false,
+     "startWeaponKey": "jadeshot",
+     "thirdSkill": false,
+     "healPack": 0,
+     "startPick": 0,
+     "marrow": 0
+    },
+    "profile": {
+     "name": "無名獵手"
+    },
+    "alloc": {
+     "crit": 0,
+     "dmg": 0,
+     "dash": 0,
+     "spd": 0,
+     "magnet": 0,
+     "nova": 0
+    },
+    "mastery": {},
+    "vault": [],
+    "modeBests": {},
+    "heroCalamity": {
+     "yuling": 0,
+     "hunter": 0,
+     "guardian": 0,
+     "fushi": 0,
+     "yushou": 0,
+     "yexunren": 0
+    },
+    "marks": {
+     "qilin": 0
+    },
+    "zoneClear": {},
+    "zoneFails": {},
+    "meikiTrial": {},
+    "flags": {},
+    "vaultGear": [],
+    "weaponPerm": {},
+    "skillLv": {
+     "dash": 1,
+     "burst": 1,
+     "aegis": 1
+    },
+    "skillCeil": {
+     "dash": 1,
+     "burst": 1,
+     "aegis": 1
+    },
+    "sockets": {},
+    "skillMut": {
+     "dash": {
+      "m3": null,
+      "m5": null
+     },
+     "burst": {
+      "m3": null,
+      "m5": null
+     },
+     "aegis": {
+      "m3": null,
+      "m5": null
+     }
+    },
+    "skillBookSeen": {},
+    "petMut": {},
+    "runewordsFound": [],
+    "affixMarks": {},
+    "weaponGodPerm": {},
+    "quenched": {},
+    "permMods": {},
+    "charmBag": 0,
+    "lairMats": {},
+    "patrolClaimed": [],
+    "firsts": {},
+    "comebackAt": 0,
+    "profession": null,
+    "profBranch": null,
+    "profDeep": false,
+    "skillAlloc": {
+     "dash": 0,
+     "burst": 0,
+     "aegis": 0
+    },
+    "booksLearned": 0,
+    "affinity": {
+     "metal": 0,
+     "wood": 0,
+     "water": 0,
+     "fire": 0,
+     "earth": 0
+    },
+    "hunterPts": 0,
+    "pathPicks": [],
+    "procBind": {},
+    "skillUse": {
+     "dash": 0,
+     "burst": 0,
+     "aegis": 0
+    },
+    "profDeepNight": 0,
+    "dailyBest": {},
+    "settings": {
+     "hero": "yuling",
+     "mode": "standard",
+     "calamity": 1,
+     "lang": "zht",
+     "atkMode": "auto",
+     "stickSens": 1,
+     "stickDead": 0.08,
+     "gearMode": "auto",
+     "viewRange": "far",
+     "camDrift": true
+    },
+    "territory": {
+     "hunt": 0,
+     "mine": 0,
+     "altar": 0,
+     "tower": 0,
+     "store": 0,
+     "market": 0,
+     "court": 0,
+     "spent": 0,
+     "lastTick": 0,
+     "pending": 0
+    },
+    "civ": {
+     "tier": 0,
+     "policy": {},
+     "tierBase": {},
+     "pendingJade": 0,
+     "pendingMats": 0,
+     "lastTick": 0,
+     "matCursor": 0
+    },
+    "pvp": {
+     "wins": 0,
+     "losses": 0,
+     "draws": 0
+    },
+    "runes": {
+     "owned": {},
+     "socketed": []
+    },
+    "lore": {
+     "shards": []
+    },
+    "fires": [],
+    "firesDiscovered": [],
+    "socketedEver": [],
+    "fusionOwned": [],
+    "fusionBooks": {},
+    "fusionSockets": {},
+    "biomeMastery": {},
+    "dashStyle": "base",
+    "speciesKills": {},
+    "cosmetics": [],
+    "packsOwned": [],
+    "packSkillPts": 0,
+    "packStorage": 0,
+    "cosmeticDisplay": "",
+    "title": "",
+    "shelter": 0,
+    "shelterClaimed": [],
+    "yyTokens": {
+     "yang": 0,
+     "yin": 0
+    },
+    "yyAttune": {},
+    "windParts": 0,
+    "windMods": 0,
+    "investigations": {},
+    "tut": {
+     "state": "active",
+     "step": 1,
+     "jit": {}
+    },
+    "skills": {
+     "unlocked": [
+      "dash"
+     ],
+     "uses": {},
+     "taught": {}
+    },
+    "literacy": {},
+    "createdAt": 1796582680220,
+    "updatedAt": 1796582680220
+   }
+  },
+  {
+   "id": "garbage-string",
+   "input": "x",
+   "output": {
+    "schemaVersion": 4,
+    "best": {
+     "wave": 0,
+     "level": 0,
+     "time": 0,
+     "combo": 0,
+     "kills": 0,
+     "jade": 0
+    },
+    "totals": {
+     "runs": 0,
+     "kills": 0,
+     "jade": 0,
+     "bossKills": 0,
+     "time": 0
+    },
+    "history": [],
+    "bank": 0,
+    "skyJade": 0,
+    "nightsCleared": 0,
+    "continueUses": 0,
+    "goalActive": "",
+    "goalDone": [],
+    "missions": null,
+    "meta": {
+     "hp": 0,
+     "dmg": 0,
+     "atk": 0,
+     "spd": 0,
+     "crit": 0,
+     "magnet": 0,
+     "armor": 0
+    },
+    "unlocks": {
+     "startWeapon": false,
+     "startWeaponKey": "jadeshot",
+     "thirdSkill": false,
+     "healPack": 0,
+     "startPick": 0,
+     "marrow": 0
+    },
+    "profile": {
+     "name": "無名獵手"
+    },
+    "alloc": {
+     "crit": 0,
+     "dmg": 0,
+     "dash": 0,
+     "spd": 0,
+     "magnet": 0,
+     "nova": 0
+    },
+    "mastery": {},
+    "vault": [],
+    "modeBests": {},
+    "heroCalamity": {
+     "yuling": 0,
+     "hunter": 0,
+     "guardian": 0,
+     "fushi": 0,
+     "yushou": 0,
+     "yexunren": 0
+    },
+    "marks": {
+     "qilin": 0
+    },
+    "zoneClear": {},
+    "zoneFails": {},
+    "meikiTrial": {},
+    "flags": {},
+    "vaultGear": [],
+    "weaponPerm": {},
+    "skillLv": {
+     "dash": 1,
+     "burst": 1,
+     "aegis": 1
+    },
+    "skillCeil": {
+     "dash": 1,
+     "burst": 1,
+     "aegis": 1
+    },
+    "sockets": {},
+    "skillMut": {
+     "dash": {
+      "m3": null,
+      "m5": null
+     },
+     "burst": {
+      "m3": null,
+      "m5": null
+     },
+     "aegis": {
+      "m3": null,
+      "m5": null
+     }
+    },
+    "skillBookSeen": {},
+    "petMut": {},
+    "runewordsFound": [],
+    "affixMarks": {},
+    "weaponGodPerm": {},
+    "quenched": {},
+    "permMods": {},
+    "charmBag": 0,
+    "lairMats": {},
+    "patrolClaimed": [],
+    "firsts": {},
+    "comebackAt": 0,
+    "profession": null,
+    "profBranch": null,
+    "profDeep": false,
+    "skillAlloc": {
+     "dash": 0,
+     "burst": 0,
+     "aegis": 0
+    },
+    "booksLearned": 0,
+    "affinity": {
+     "metal": 0,
+     "wood": 0,
+     "water": 0,
+     "fire": 0,
+     "earth": 0
+    },
+    "hunterPts": 0,
+    "pathPicks": [],
+    "procBind": {},
+    "skillUse": {
+     "dash": 0,
+     "burst": 0,
+     "aegis": 0
+    },
+    "profDeepNight": 0,
+    "dailyBest": {},
+    "settings": {
+     "hero": "yuling",
+     "mode": "standard",
+     "calamity": 1,
+     "lang": "zht",
+     "atkMode": "auto",
+     "stickSens": 1,
+     "stickDead": 0.08,
+     "gearMode": "auto",
+     "viewRange": "far",
+     "camDrift": true
+    },
+    "territory": {
+     "hunt": 0,
+     "mine": 0,
+     "altar": 0,
+     "tower": 0,
+     "store": 0,
+     "market": 0,
+     "court": 0,
+     "spent": 0,
+     "lastTick": 0,
+     "pending": 0
+    },
+    "civ": {
+     "tier": 0,
+     "policy": {},
+     "tierBase": {},
+     "pendingJade": 0,
+     "pendingMats": 0,
+     "lastTick": 0,
+     "matCursor": 0
+    },
+    "pvp": {
+     "wins": 0,
+     "losses": 0,
+     "draws": 0
+    },
+    "runes": {
+     "owned": {},
+     "socketed": []
+    },
+    "lore": {
+     "shards": []
+    },
+    "fires": [],
+    "firesDiscovered": [],
+    "socketedEver": [],
+    "fusionOwned": [],
+    "fusionBooks": {},
+    "fusionSockets": {},
+    "biomeMastery": {},
+    "dashStyle": "base",
+    "speciesKills": {},
+    "cosmetics": [],
+    "packsOwned": [],
+    "packSkillPts": 0,
+    "packStorage": 0,
+    "cosmeticDisplay": "",
+    "title": "",
+    "shelter": 0,
+    "shelterClaimed": [],
+    "yyTokens": {
+     "yang": 0,
+     "yin": 0
+    },
+    "yyAttune": {},
+    "windParts": 0,
+    "windMods": 0,
+    "investigations": {},
+    "tut": {
+     "state": "active",
+     "step": 1,
+     "jit": {}
+    },
+    "skills": {
+     "unlocked": [
+      "dash"
+     ],
+     "uses": {},
+     "taught": {}
+    },
+    "literacy": {},
+    "createdAt": 1796582680220,
+    "updatedAt": 1796582680220
+   }
+  },
+  {
+   "id": "empty",
+   "input": {},
+   "output": {
+    "schemaVersion": 4,
+    "best": {
+     "wave": 0,
+     "level": 0,
+     "time": 0,
+     "combo": 0,
+     "kills": 0,
+     "jade": 0
+    },
+    "totals": {
+     "runs": 0,
+     "kills": 0,
+     "jade": 0,
+     "bossKills": 0,
+     "time": 0
+    },
+    "history": [],
+    "bank": 0,
+    "skyJade": 0,
+    "nightsCleared": 0,
+    "continueUses": 0,
+    "goalActive": "",
+    "goalDone": [],
+    "missions": null,
+    "meta": {
+     "hp": 0,
+     "dmg": 0,
+     "atk": 0,
+     "spd": 0,
+     "crit": 0,
+     "magnet": 0,
+     "armor": 0
+    },
+    "unlocks": {
+     "startWeapon": false,
+     "startWeaponKey": "jadeshot",
+     "thirdSkill": false,
+     "healPack": 0,
+     "startPick": 0,
+     "marrow": 0
+    },
+    "profile": {
+     "name": "無名獵手"
+    },
+    "alloc": {
+     "crit": 0,
+     "dmg": 0,
+     "dash": 0,
+     "spd": 0,
+     "magnet": 0,
+     "nova": 0
+    },
+    "mastery": {},
+    "vault": [],
+    "modeBests": {},
+    "heroCalamity": {
+     "yuling": 0,
+     "hunter": 0,
+     "guardian": 0,
+     "fushi": 0,
+     "yushou": 0,
+     "yexunren": 0
+    },
+    "marks": {
+     "qilin": 0
+    },
+    "zoneClear": {},
+    "zoneFails": {},
+    "meikiTrial": {},
+    "flags": {},
+    "vaultGear": [],
+    "weaponPerm": {},
+    "skillLv": {
+     "dash": 1,
+     "burst": 1,
+     "aegis": 1
+    },
+    "skillCeil": {
+     "dash": 1,
+     "burst": 1,
+     "aegis": 1
+    },
+    "sockets": {},
+    "skillMut": {
+     "dash": {
+      "m3": null,
+      "m5": null
+     },
+     "burst": {
+      "m3": null,
+      "m5": null
+     },
+     "aegis": {
+      "m3": null,
+      "m5": null
+     }
+    },
+    "skillBookSeen": {},
+    "petMut": {},
+    "runewordsFound": [],
+    "affixMarks": {},
+    "weaponGodPerm": {},
+    "quenched": {},
+    "permMods": {},
+    "charmBag": 0,
+    "lairMats": {},
+    "patrolClaimed": [],
+    "firsts": {},
+    "comebackAt": 0,
+    "profession": null,
+    "profBranch": null,
+    "profDeep": false,
+    "skillAlloc": {
+     "dash": 0,
+     "burst": 0,
+     "aegis": 0
+    },
+    "booksLearned": 0,
+    "affinity": {
+     "metal": 0,
+     "wood": 0,
+     "water": 0,
+     "fire": 0,
+     "earth": 0
+    },
+    "hunterPts": 0,
+    "pathPicks": [],
+    "procBind": {},
+    "skillUse": {
+     "dash": 0,
+     "burst": 0,
+     "aegis": 0
+    },
+    "profDeepNight": 0,
+    "dailyBest": {},
+    "settings": {
+     "hero": "yuling",
+     "mode": "standard",
+     "calamity": 1,
+     "lang": "zht",
+     "atkMode": "auto",
+     "stickSens": 1,
+     "stickDead": 0.08,
+     "gearMode": "auto",
+     "viewRange": "far",
+     "camDrift": true
+    },
+    "territory": {
+     "hunt": 0,
+     "mine": 0,
+     "altar": 0,
+     "tower": 0,
+     "store": 0,
+     "market": 0,
+     "court": 0,
+     "spent": 0,
+     "lastTick": 0,
+     "pending": 0
+    },
+    "civ": {
+     "tier": 0,
+     "policy": {},
+     "tierBase": {},
+     "pendingJade": 0,
+     "pendingMats": 0,
+     "lastTick": 0,
+     "matCursor": 0
+    },
+    "pvp": {
+     "wins": 0,
+     "losses": 0,
+     "draws": 0
+    },
+    "runes": {
+     "owned": {},
+     "socketed": []
+    },
+    "lore": {
+     "shards": []
+    },
+    "fires": [],
+    "firesDiscovered": [],
+    "socketedEver": [],
+    "fusionOwned": [],
+    "fusionBooks": {},
+    "fusionSockets": {},
+    "biomeMastery": {},
+    "dashStyle": "base",
+    "speciesKills": {},
+    "cosmetics": [],
+    "packsOwned": [],
+    "packSkillPts": 0,
+    "packStorage": 0,
+    "cosmeticDisplay": "",
+    "title": "",
+    "shelter": 0,
+    "shelterClaimed": [],
+    "yyTokens": {
+     "yang": 0,
+     "yin": 0
+    },
+    "yyAttune": {},
+    "windParts": 0,
+    "windMods": 0,
+    "investigations": {},
+    "tut": {
+     "state": "active",
+     "step": 1,
+     "jit": {}
+    },
+    "skills": {
+     "unlocked": [
+      "dash"
+     ],
+     "uses": {},
+     "taught": {}
+    },
+    "literacy": {},
+    "createdAt": 1796582680220,
+    "updatedAt": 1796582680220,
+    "fusionCores": 0,
+    "mercyStreak": 0,
+    "storyThreads": 0,
+    "resoPeak": 0
+   }
+  },
+  {
+   "id": "v0-flat",
+   "input": {
+    "bestWave": 7,
+    "bestLevel": 12,
+    "bestTime": 345,
+    "bestCombo": 40,
+    "bestKills": 900,
+    "bestJade": 120,
+    "bank": 55
+   },
+   "output": {
+    "schemaVersion": 4,
+    "best": {
+     "wave": 7,
+     "level": 12,
+     "time": 345,
+     "combo": 40,
+     "kills": 900,
+     "jade": 120
+    },
+    "totals": {
+     "runs": 0,
+     "kills": 0,
+     "jade": 0,
+     "bossKills": 0,
+     "time": 0
+    },
+    "history": [],
+    "bank": 55,
+    "skyJade": 0,
+    "nightsCleared": 0,
+    "continueUses": 0,
+    "goalActive": "",
+    "goalDone": [],
+    "missions": null,
+    "meta": {
+     "hp": 0,
+     "dmg": 0,
+     "atk": 0,
+     "spd": 0,
+     "crit": 0,
+     "magnet": 0,
+     "armor": 0
+    },
+    "unlocks": {
+     "startWeapon": false,
+     "startWeaponKey": "jadeshot",
+     "thirdSkill": false,
+     "healPack": 0,
+     "startPick": 0,
+     "marrow": 0
+    },
+    "profile": {
+     "name": "無名獵手"
+    },
+    "alloc": {
+     "crit": 0,
+     "dmg": 0,
+     "dash": 0,
+     "spd": 0,
+     "magnet": 0,
+     "nova": 0
+    },
+    "mastery": {},
+    "vault": [],
+    "modeBests": {},
+    "heroCalamity": {
+     "yuling": 0,
+     "hunter": 0,
+     "guardian": 0,
+     "fushi": 0,
+     "yushou": 0,
+     "yexunren": 0
+    },
+    "marks": {
+     "qilin": 0
+    },
+    "zoneClear": {},
+    "zoneFails": {},
+    "meikiTrial": {},
+    "flags": {},
+    "vaultGear": [],
+    "weaponPerm": {},
+    "skillLv": {
+     "dash": 1,
+     "burst": 1,
+     "aegis": 1
+    },
+    "skillCeil": {
+     "dash": 1,
+     "burst": 1,
+     "aegis": 1
+    },
+    "sockets": {},
+    "skillMut": {
+     "dash": {
+      "m3": null,
+      "m5": null
+     },
+     "burst": {
+      "m3": null,
+      "m5": null
+     },
+     "aegis": {
+      "m3": null,
+      "m5": null
+     }
+    },
+    "skillBookSeen": {},
+    "petMut": {},
+    "runewordsFound": [],
+    "affixMarks": {},
+    "weaponGodPerm": {},
+    "quenched": {},
+    "permMods": {},
+    "charmBag": 0,
+    "lairMats": {},
+    "patrolClaimed": [],
+    "firsts": {},
+    "comebackAt": 0,
+    "profession": null,
+    "profBranch": null,
+    "profDeep": false,
+    "skillAlloc": {
+     "dash": 0,
+     "burst": 0,
+     "aegis": 0
+    },
+    "booksLearned": 0,
+    "affinity": {
+     "metal": 0,
+     "wood": 0,
+     "water": 0,
+     "fire": 0,
+     "earth": 0
+    },
+    "hunterPts": 0,
+    "pathPicks": [],
+    "procBind": {},
+    "skillUse": {
+     "dash": 0,
+     "burst": 0,
+     "aegis": 0
+    },
+    "profDeepNight": 0,
+    "dailyBest": {},
+    "settings": {
+     "hero": "yuling",
+     "mode": "standard",
+     "calamity": 1,
+     "lang": "zht",
+     "atkMode": "auto",
+     "stickSens": 1,
+     "stickDead": 0.08,
+     "gearMode": "auto",
+     "viewRange": "far",
+     "camDrift": true
+    },
+    "territory": {
+     "hunt": 0,
+     "mine": 0,
+     "altar": 0,
+     "tower": 0,
+     "store": 0,
+     "market": 0,
+     "court": 0,
+     "spent": 0,
+     "lastTick": 0,
+     "pending": 0
+    },
+    "civ": {
+     "tier": 0,
+     "policy": {},
+     "tierBase": {},
+     "pendingJade": 0,
+     "pendingMats": 0,
+     "lastTick": 0,
+     "matCursor": 0
+    },
+    "pvp": {
+     "wins": 0,
+     "losses": 0,
+     "draws": 0
+    },
+    "runes": {
+     "owned": {},
+     "socketed": []
+    },
+    "lore": {
+     "shards": []
+    },
+    "fires": [],
+    "firesDiscovered": [],
+    "socketedEver": [],
+    "fusionOwned": [],
+    "fusionBooks": {},
+    "fusionSockets": {},
+    "biomeMastery": {},
+    "dashStyle": "base",
+    "speciesKills": {},
+    "cosmetics": [],
+    "packsOwned": [],
+    "packSkillPts": 0,
+    "packStorage": 0,
+    "cosmeticDisplay": "",
+    "title": "",
+    "shelter": 0,
+    "shelterClaimed": [],
+    "yyTokens": {
+     "yang": 0,
+     "yin": 0
+    },
+    "yyAttune": {},
+    "windParts": 0,
+    "windMods": 0,
+    "investigations": {},
+    "tut": {
+     "state": "active",
+     "step": 1,
+     "jit": {}
+    },
+    "skills": {
+     "unlocked": [
+      "dash"
+     ],
+     "uses": {},
+     "taught": {}
+    },
+    "literacy": {},
+    "createdAt": 1796582680221,
+    "updatedAt": 1796582680221,
+    "fusionCores": 0,
+    "mercyStreak": 0,
+    "storyThreads": 0,
+    "resoPeak": 0
+   }
+  },
+  {
+   "id": "negatives-nan",
+   "input": {
+    "best": {
+     "wave": -3,
+     "level": "NaN",
+     "time": null
+    },
+    "bank": -1,
+    "skyJade": "12"
+   },
+   "output": {
+    "schemaVersion": 4,
+    "best": {
+     "wave": 0,
+     "level": 0,
+     "time": 0,
+     "combo": 0,
+     "kills": 0,
+     "jade": 0
+    },
+    "totals": {
+     "runs": 0,
+     "kills": 0,
+     "jade": 0,
+     "bossKills": 0,
+     "time": 0
+    },
+    "history": [],
+    "bank": 0,
+    "skyJade": 12,
+    "nightsCleared": 0,
+    "continueUses": 0,
+    "goalActive": "",
+    "goalDone": [],
+    "missions": null,
+    "meta": {
+     "hp": 0,
+     "dmg": 0,
+     "atk": 0,
+     "spd": 0,
+     "crit": 0,
+     "magnet": 0,
+     "armor": 0
+    },
+    "unlocks": {
+     "startWeapon": false,
+     "startWeaponKey": "jadeshot",
+     "thirdSkill": false,
+     "healPack": 0,
+     "startPick": 0,
+     "marrow": 0
+    },
+    "profile": {
+     "name": "無名獵手"
+    },
+    "alloc": {
+     "crit": 0,
+     "dmg": 0,
+     "dash": 0,
+     "spd": 0,
+     "magnet": 0,
+     "nova": 0
+    },
+    "mastery": {},
+    "vault": [],
+    "modeBests": {},
+    "heroCalamity": {
+     "yuling": 0,
+     "hunter": 0,
+     "guardian": 0,
+     "fushi": 0,
+     "yushou": 0,
+     "yexunren": 0
+    },
+    "marks": {
+     "qilin": 0
+    },
+    "zoneClear": {},
+    "zoneFails": {},
+    "meikiTrial": {},
+    "flags": {},
+    "vaultGear": [],
+    "weaponPerm": {},
+    "skillLv": {
+     "dash": 1,
+     "burst": 1,
+     "aegis": 1
+    },
+    "skillCeil": {
+     "dash": 1,
+     "burst": 1,
+     "aegis": 1
+    },
+    "sockets": {},
+    "skillMut": {
+     "dash": {
+      "m3": null,
+      "m5": null
+     },
+     "burst": {
+      "m3": null,
+      "m5": null
+     },
+     "aegis": {
+      "m3": null,
+      "m5": null
+     }
+    },
+    "skillBookSeen": {},
+    "petMut": {},
+    "runewordsFound": [],
+    "affixMarks": {},
+    "weaponGodPerm": {},
+    "quenched": {},
+    "permMods": {},
+    "charmBag": 0,
+    "lairMats": {},
+    "patrolClaimed": [],
+    "firsts": {},
+    "comebackAt": 0,
+    "profession": null,
+    "profBranch": null,
+    "profDeep": false,
+    "skillAlloc": {
+     "dash": 0,
+     "burst": 0,
+     "aegis": 0
+    },
+    "booksLearned": 0,
+    "affinity": {
+     "metal": 0,
+     "wood": 0,
+     "water": 0,
+     "fire": 0,
+     "earth": 0
+    },
+    "hunterPts": 0,
+    "pathPicks": [],
+    "procBind": {},
+    "skillUse": {
+     "dash": 0,
+     "burst": 0,
+     "aegis": 0
+    },
+    "profDeepNight": 0,
+    "dailyBest": {},
+    "settings": {
+     "hero": "yuling",
+     "mode": "standard",
+     "calamity": 1,
+     "lang": "zht",
+     "atkMode": "auto",
+     "stickSens": 1,
+     "stickDead": 0.08,
+     "gearMode": "auto",
+     "viewRange": "far",
+     "camDrift": true
+    },
+    "territory": {
+     "hunt": 0,
+     "mine": 0,
+     "altar": 0,
+     "tower": 0,
+     "store": 0,
+     "market": 0,
+     "court": 0,
+     "spent": 0,
+     "lastTick": 0,
+     "pending": 0
+    },
+    "civ": {
+     "tier": 0,
+     "policy": {},
+     "tierBase": {},
+     "pendingJade": 0,
+     "pendingMats": 0,
+     "lastTick": 0,
+     "matCursor": 0
+    },
+    "pvp": {
+     "wins": 0,
+     "losses": 0,
+     "draws": 0
+    },
+    "runes": {
+     "owned": {},
+     "socketed": []
+    },
+    "lore": {
+     "shards": []
+    },
+    "fires": [],
+    "firesDiscovered": [],
+    "socketedEver": [],
+    "fusionOwned": [],
+    "fusionBooks": {},
+    "fusionSockets": {},
+    "biomeMastery": {},
+    "dashStyle": "base",
+    "speciesKills": {},
+    "cosmetics": [],
+    "packsOwned": [],
+    "packSkillPts": 0,
+    "packStorage": 0,
+    "cosmeticDisplay": "",
+    "title": "",
+    "shelter": 0,
+    "shelterClaimed": [],
+    "yyTokens": {
+     "yang": 0,
+     "yin": 0
+    },
+    "yyAttune": {},
+    "windParts": 0,
+    "windMods": 0,
+    "investigations": {},
+    "tut": {
+     "state": "active",
+     "step": 1,
+     "jit": {}
+    },
+    "skills": {
+     "unlocked": [
+      "dash"
+     ],
+     "uses": {},
+     "taught": {}
+    },
+    "literacy": {},
+    "createdAt": 1796582680221,
+    "updatedAt": 1796582680221,
+    "fusionCores": 0,
+    "mercyStreak": 0,
+    "storyThreads": 0,
+    "resoPeak": 0
+   }
+  },
+  {
+   "id": "default-roundtrip",
+   "input": {
+    "schemaVersion": 4,
+    "best": {
+     "wave": 0,
+     "level": 0,
+     "time": 0,
+     "combo": 0,
+     "kills": 0,
+     "jade": 0
+    },
+    "totals": {
+     "runs": 0,
+     "kills": 0,
+     "jade": 0,
+     "bossKills": 0,
+     "time": 0
+    },
+    "history": [],
+    "bank": 0,
+    "skyJade": 0,
+    "nightsCleared": 0,
+    "continueUses": 0,
+    "goalActive": "",
+    "goalDone": [],
+    "missions": null,
+    "meta": {
+     "hp": 0,
+     "dmg": 0,
+     "atk": 0,
+     "spd": 0,
+     "crit": 0,
+     "magnet": 0,
+     "armor": 0
+    },
+    "unlocks": {
+     "startWeapon": false,
+     "startWeaponKey": "jadeshot",
+     "thirdSkill": false,
+     "healPack": 0,
+     "startPick": 0,
+     "marrow": 0
+    },
+    "profile": {
+     "name": "無名獵手"
+    },
+    "alloc": {
+     "crit": 0,
+     "dmg": 0,
+     "dash": 0,
+     "spd": 0,
+     "magnet": 0,
+     "nova": 0
+    },
+    "mastery": {},
+    "vault": [],
+    "modeBests": {},
+    "heroCalamity": {
+     "yuling": 0,
+     "hunter": 0,
+     "guardian": 0,
+     "fushi": 0,
+     "yushou": 0,
+     "yexunren": 0
+    },
+    "marks": {
+     "qilin": 0
+    },
+    "zoneClear": {},
+    "zoneFails": {},
+    "meikiTrial": {},
+    "flags": {},
+    "vaultGear": [],
+    "weaponPerm": {},
+    "skillLv": {
+     "dash": 1,
+     "burst": 1,
+     "aegis": 1
+    },
+    "skillCeil": {
+     "dash": 1,
+     "burst": 1,
+     "aegis": 1
+    },
+    "sockets": {},
+    "skillMut": {
+     "dash": {
+      "m3": null,
+      "m5": null
+     },
+     "burst": {
+      "m3": null,
+      "m5": null
+     },
+     "aegis": {
+      "m3": null,
+      "m5": null
+     }
+    },
+    "skillBookSeen": {},
+    "petMut": {},
+    "runewordsFound": [],
+    "affixMarks": {},
+    "weaponGodPerm": {},
+    "quenched": {},
+    "permMods": {},
+    "charmBag": 0,
+    "lairMats": {},
+    "patrolClaimed": [],
+    "firsts": {},
+    "comebackAt": 0,
+    "profession": null,
+    "profBranch": null,
+    "profDeep": false,
+    "skillAlloc": {
+     "dash": 0,
+     "burst": 0,
+     "aegis": 0
+    },
+    "booksLearned": 0,
+    "affinity": {
+     "metal": 0,
+     "wood": 0,
+     "water": 0,
+     "fire": 0,
+     "earth": 0
+    },
+    "hunterPts": 0,
+    "pathPicks": [],
+    "procBind": {},
+    "skillUse": {
+     "dash": 0,
+     "burst": 0,
+     "aegis": 0
+    },
+    "profDeepNight": 0,
+    "dailyBest": {},
+    "settings": {
+     "hero": "yuling",
+     "mode": "standard",
+     "calamity": 1,
+     "lang": "zht",
+     "atkMode": "auto",
+     "stickSens": 1,
+     "stickDead": 0.08,
+     "gearMode": "auto",
+     "viewRange": "far",
+     "camDrift": true
+    },
+    "territory": {
+     "hunt": 0,
+     "mine": 0,
+     "altar": 0,
+     "tower": 0,
+     "store": 0,
+     "market": 0,
+     "court": 0,
+     "spent": 0,
+     "lastTick": 0,
+     "pending": 0
+    },
+    "civ": {
+     "tier": 0,
+     "policy": {},
+     "tierBase": {},
+     "pendingJade": 0,
+     "pendingMats": 0,
+     "lastTick": 0,
+     "matCursor": 0
+    },
+    "pvp": {
+     "wins": 0,
+     "losses": 0,
+     "draws": 0
+    },
+    "runes": {
+     "owned": {},
+     "socketed": []
+    },
+    "lore": {
+     "shards": []
+    },
+    "fires": [],
+    "firesDiscovered": [],
+    "socketedEver": [],
+    "fusionOwned": [],
+    "fusionBooks": {},
+    "fusionSockets": {},
+    "biomeMastery": {},
+    "dashStyle": "base",
+    "speciesKills": {},
+    "cosmetics": [],
+    "packsOwned": [],
+    "packSkillPts": 0,
+    "packStorage": 0,
+    "cosmeticDisplay": "",
+    "title": "",
+    "shelter": 0,
+    "shelterClaimed": [],
+    "yyTokens": {
+     "yang": 0,
+     "yin": 0
+    },
+    "yyAttune": {},
+    "windParts": 0,
+    "windMods": 0,
+    "investigations": {},
+    "tut": {
+     "state": "active",
+     "step": 1,
+     "jit": {}
+    },
+    "skills": {
+     "unlocked": [
+      "dash"
+     ],
+     "uses": {},
+     "taught": {}
+    },
+    "literacy": {},
+    "createdAt": 1796582680221,
+    "updatedAt": 1796582680221
+   },
+   "output": {
+    "schemaVersion": 4,
+    "best": {
+     "wave": 0,
+     "level": 0,
+     "time": 0,
+     "combo": 0,
+     "kills": 0,
+     "jade": 0
+    },
+    "totals": {
+     "runs": 0,
+     "kills": 0,
+     "jade": 0,
+     "bossKills": 0,
+     "time": 0
+    },
+    "history": [],
+    "bank": 0,
+    "skyJade": 0,
+    "nightsCleared": 0,
+    "continueUses": 0,
+    "goalActive": "",
+    "goalDone": [],
+    "missions": null,
+    "meta": {
+     "hp": 0,
+     "dmg": 0,
+     "atk": 0,
+     "spd": 0,
+     "crit": 0,
+     "magnet": 0,
+     "armor": 0
+    },
+    "unlocks": {
+     "startWeapon": false,
+     "startWeaponKey": "jadeshot",
+     "thirdSkill": false,
+     "healPack": 0,
+     "startPick": 0,
+     "marrow": 0,
+     "deepNight": false
+    },
+    "profile": {
+     "name": "無名獵手"
+    },
+    "alloc": {
+     "crit": 0,
+     "dmg": 0,
+     "dash": 0,
+     "spd": 0,
+     "magnet": 0,
+     "nova": 0
+    },
+    "mastery": {},
+    "vault": [],
+    "modeBests": {},
+    "heroCalamity": {
+     "yuling": 0,
+     "hunter": 0,
+     "guardian": 0,
+     "fushi": 0,
+     "yushou": 0,
+     "yexunren": 0
+    },
+    "marks": {
+     "qilin": 0
+    },
+    "zoneClear": {},
+    "zoneFails": {},
+    "meikiTrial": {},
+    "flags": {
+     "elem": false,
+     "score": false,
+     "socket": false,
+     "dmgtype": false,
+     "armor": false,
+     "defstack": false,
+     "grade": false
+    },
+    "vaultGear": [],
+    "weaponPerm": {},
+    "skillLv": {
+     "dash": 1,
+     "burst": 1,
+     "aegis": 1
+    },
+    "skillCeil": {
+     "dash": 1,
+     "burst": 1,
+     "aegis": 1
+    },
+    "sockets": {},
+    "skillMut": {
+     "dash": {
+      "m3": null,
+      "m5": null
+     },
+     "burst": {
+      "m3": null,
+      "m5": null
+     },
+     "aegis": {
+      "m3": null,
+      "m5": null
+     }
+    },
+    "skillBookSeen": {},
+    "petMut": {},
+    "runewordsFound": [],
+    "affixMarks": {},
+    "weaponGodPerm": {},
+    "quenched": {},
+    "permMods": {},
+    "charmBag": 0,
+    "lairMats": {},
+    "patrolClaimed": [],
+    "firsts": {},
+    "comebackAt": 0,
+    "profession": null,
+    "profBranch": null,
+    "profDeep": false,
+    "skillAlloc": {
+     "dash": 0,
+     "burst": 0,
+     "aegis": 0
+    },
+    "booksLearned": 0,
+    "affinity": {
+     "metal": 0,
+     "wood": 0,
+     "water": 0,
+     "fire": 0,
+     "earth": 0
+    },
+    "hunterPts": 0,
+    "pathPicks": [],
+    "procBind": {},
+    "skillUse": {
+     "dash": 0,
+     "burst": 0,
+     "aegis": 0
+    },
+    "profDeepNight": 0,
+    "dailyBest": {},
+    "settings": {
+     "hero": "yuling",
+     "mode": "standard",
+     "calamity": 1,
+     "lang": "zht",
+     "atkMode": "auto",
+     "stickSens": 1,
+     "stickDead": 0.08,
+     "gearMode": "auto",
+     "viewRange": "far",
+     "camDrift": true
+    },
+    "territory": {
+     "hunt": 0,
+     "mine": 0,
+     "altar": 0,
+     "tower": 0,
+     "store": 0,
+     "market": 0,
+     "court": 0,
+     "spent": 0,
+     "lastTick": 0,
+     "pending": 0
+    },
+    "civ": {
+     "tier": 0,
+     "policy": {},
+     "tierBase": {
+      "hunt": 0,
+      "mine": 0,
+      "altar": 0,
+      "tower": 0,
+      "store": 0,
+      "market": 0,
+      "court": 0
+     },
+     "pendingJade": 0,
+     "pendingMats": 0,
+     "lastTick": 0,
+     "matCursor": 0
+    },
+    "pvp": {
+     "wins": 0,
+     "losses": 0,
+     "draws": 0
+    },
+    "runes": {
+     "owned": {},
+     "socketed": []
+    },
+    "lore": {
+     "shards": []
+    },
+    "fires": [],
+    "firesDiscovered": [],
+    "socketedEver": [],
+    "fusionOwned": [],
+    "fusionBooks": {},
+    "fusionSockets": {},
+    "biomeMastery": {},
+    "dashStyle": "base",
+    "speciesKills": {},
+    "cosmetics": [],
+    "packsOwned": [],
+    "packSkillPts": 0,
+    "packStorage": 0,
+    "cosmeticDisplay": "",
+    "title": "",
+    "shelter": 0,
+    "shelterClaimed": [],
+    "yyTokens": {
+     "yang": 0,
+     "yin": 0
+    },
+    "yyAttune": {},
+    "windParts": 0,
+    "windMods": 0,
+    "investigations": {},
+    "tut": {
+     "state": "active",
+     "step": 1,
+     "jit": {}
+    },
+    "skills": {
+     "unlocked": [
+      "dash"
+     ],
+     "uses": {},
+     "taught": {}
+    },
+    "literacy": {},
+    "createdAt": 1796582680221,
+    "updatedAt": 1796582680221,
+    "fusionCores": 0,
+    "mercyStreak": 0,
+    "storyThreads": 0,
+    "resoPeak": 0
+   }
+  },
+  {
+   "id": "written-fields-sentinel",
+   "input": {
+    "schemaVersion": 4,
+    "best": {
+     "wave": 0,
+     "level": 0,
+     "time": 0,
+     "combo": 0,
+     "kills": 0,
+     "jade": 0
+    },
+    "totals": {
+     "runs": 0,
+     "kills": 0,
+     "jade": 0,
+     "bossKills": 0,
+     "time": 0
+    },
+    "history": [],
+    "bank": 0,
+    "skyJade": 0,
+    "nightsCleared": 0,
+    "continueUses": 0,
+    "goalActive": "",
+    "goalDone": [],
+    "missions": null,
+    "meta": {
+     "hp": 0,
+     "dmg": 0,
+     "atk": 0,
+     "spd": 0,
+     "crit": 0,
+     "magnet": 0,
+     "armor": 0
+    },
+    "unlocks": {
+     "startWeapon": false,
+     "startWeaponKey": "jadeshot",
+     "thirdSkill": false,
+     "healPack": 0,
+     "startPick": 0,
+     "marrow": 0
+    },
+    "profile": {
+     "name": "無名獵手"
+    },
+    "alloc": {
+     "crit": 0,
+     "dmg": 0,
+     "dash": 0,
+     "spd": 0,
+     "magnet": 0,
+     "nova": 0
+    },
+    "mastery": {},
+    "vault": [],
+    "modeBests": {},
+    "heroCalamity": {
+     "yuling": 0,
+     "hunter": 0,
+     "guardian": 0,
+     "fushi": 0,
+     "yushou": 0,
+     "yexunren": 0
+    },
+    "marks": {
+     "qilin": 0
+    },
+    "zoneClear": {},
+    "zoneFails": {},
+    "meikiTrial": {},
+    "flags": {},
+    "vaultGear": [],
+    "weaponPerm": {},
+    "skillLv": {
+     "dash": 1,
+     "burst": 1,
+     "aegis": 1
+    },
+    "skillCeil": {
+     "dash": 1,
+     "burst": 1,
+     "aegis": 1
+    },
+    "sockets": {},
+    "skillMut": {
+     "dash": {
+      "m3": null,
+      "m5": null
+     },
+     "burst": {
+      "m3": null,
+      "m5": null
+     },
+     "aegis": {
+      "m3": null,
+      "m5": null
+     }
+    },
+    "skillBookSeen": {},
+    "petMut": {},
+    "runewordsFound": [],
+    "affixMarks": {},
+    "weaponGodPerm": {},
+    "quenched": {},
+    "permMods": {},
+    "charmBag": 0,
+    "lairMats": {},
+    "patrolClaimed": [],
+    "firsts": {},
+    "comebackAt": 0,
+    "profession": null,
+    "profBranch": null,
+    "profDeep": false,
+    "skillAlloc": {
+     "dash": 0,
+     "burst": 0,
+     "aegis": 0
+    },
+    "booksLearned": 0,
+    "affinity": {
+     "metal": 0,
+     "wood": 0,
+     "water": 0,
+     "fire": 0,
+     "earth": 0
+    },
+    "hunterPts": 0,
+    "pathPicks": [],
+    "procBind": {},
+    "skillUse": {
+     "dash": 0,
+     "burst": 0,
+     "aegis": 0
+    },
+    "profDeepNight": 0,
+    "dailyBest": {},
+    "settings": {
+     "hero": "yuling",
+     "mode": "standard",
+     "calamity": 1,
+     "lang": "zht",
+     "atkMode": "auto",
+     "stickSens": 1,
+     "stickDead": 0.08,
+     "gearMode": "auto",
+     "viewRange": "far",
+     "camDrift": true
+    },
+    "territory": {
+     "hunt": 0,
+     "mine": 0,
+     "altar": 0,
+     "tower": 0,
+     "store": 0,
+     "market": 0,
+     "court": 0,
+     "spent": 0,
+     "lastTick": 0,
+     "pending": 0
+    },
+    "civ": {
+     "tier": 0,
+     "policy": {},
+     "tierBase": {},
+     "pendingJade": 0,
+     "pendingMats": 0,
+     "lastTick": 0,
+     "matCursor": 0
+    },
+    "pvp": {
+     "wins": 0,
+     "losses": 0,
+     "draws": 0
+    },
+    "runes": {
+     "owned": {},
+     "socketed": []
+    },
+    "lore": {
+     "shards": []
+    },
+    "fires": [],
+    "firesDiscovered": [],
+    "socketedEver": [],
+    "fusionOwned": [],
+    "fusionBooks": {},
+    "fusionSockets": {},
+    "biomeMastery": {},
+    "dashStyle": "base",
+    "speciesKills": {},
+    "cosmetics": [],
+    "packsOwned": [],
+    "packSkillPts": 0,
+    "packStorage": 0,
+    "cosmeticDisplay": "",
+    "title": "",
+    "shelter": 0,
+    "shelterClaimed": [],
+    "yyTokens": {
+     "yang": 0,
+     "yin": 0
+    },
+    "yyAttune": {},
+    "windParts": 0,
+    "windMods": 0,
+    "investigations": {},
+    "tut": {
+     "state": "active",
+     "step": 1,
+     "jit": {}
+    },
+    "skills": {
+     "unlocked": [
+      "dash"
+     ],
+     "uses": {},
+     "taught": {}
+    },
+    "literacy": {},
+    "createdAt": 1796582680221,
+    "updatedAt": 1796582680221,
+    "ainuGateOpen": {
+     "__sentinel": "ainuGateOpen"
+    },
+    "ainuRegionDone": {
+     "__sentinel": "ainuRegionDone"
+    },
+    "akanGateOpen": {
+     "__sentinel": "akanGateOpen"
+    },
+    "akanRegionDone": {
+     "__sentinel": "akanRegionDone"
+    },
+    "albaniaGateOpen78": {
+     "__sentinel": "albaniaGateOpen78"
+    },
+    "albaniaRegionDone": {
+     "__sentinel": "albaniaRegionDone"
+    },
+    "amazonGateOpen": {
+     "__sentinel": "amazonGateOpen"
+    },
+    "amazonRegionDone": {
+     "__sentinel": "amazonRegionDone"
+    },
+    "andesGateOpen": {
+     "__sentinel": "andesGateOpen"
+    },
+    "andesRegionDone": {
+     "__sentinel": "andesRegionDone"
+    },
+    "apep": {
+     "__sentinel": "apep"
+    },
+    "arabiaGateOpen": {
+     "__sentinel": "arabiaGateOpen"
+    },
+    "arabiaRegionDone": {
+     "__sentinel": "arabiaRegionDone"
+    },
+    "armeniaGateOpen": {
+     "__sentinel": "armeniaGateOpen"
+    },
+    "armeniaRegionDone": {
+     "__sentinel": "armeniaRegionDone"
+    },
+    "asturiasGateOpen102": {
+     "__sentinel": "asturiasGateOpen102"
+    },
+    "asturiasRegionDone": {
+     "__sentinel": "asturiasRegionDone"
+    },
+    "attempts": {
+     "__sentinel": "attempts"
+    },
+    "auroraGateOpen": {
+     "__sentinel": "auroraGateOpen"
+    },
+    "auroraRegionDone": {
+     "__sentinel": "auroraRegionDone"
+    },
+    "aztecGateOpen": {
+     "__sentinel": "aztecGateOpen"
+    },
+    "aztecRegionDone": {
+     "__sentinel": "aztecRegionDone"
+    },
+    "balearicGateOpen100": {
+     "__sentinel": "balearicGateOpen100"
+    },
+    "balearicRegionDone": {
+     "__sentinel": "balearicRegionDone"
+    },
+    "balticGateOpen": {
+     "__sentinel": "balticGateOpen"
+    },
+    "balticRegionDone": {
+     "__sentinel": "balticRegionDone"
+    },
+    "bargain": {
+     "__sentinel": "bargain"
+    },
+    "basqueGateOpen": {
+     "__sentinel": "basqueGateOpen"
+    },
+    "basqueRegionDone": {
+     "__sentinel": "basqueRegionDone"
+    },
+    "bengalGateOpen": {
+     "__sentinel": "bengalGateOpen"
+    },
+    "bengalRegionDone": {
+     "__sentinel": "bengalRegionDone"
+    },
+    "berberGateOpen": {
+     "__sentinel": "berberGateOpen"
+    },
+    "berberRegionDone": {
+     "__sentinel": "berberRegionDone"
+    },
+    "bohemiaGateOpen109": {
+     "__sentinel": "bohemiaGateOpen109"
+    },
+    "bohemiaPact": {
+     "__sentinel": "bohemiaPact"
+    },
+    "bohemiaRegionDone": {
+     "__sentinel": "bohemiaRegionDone"
+    },
+    "boonSeen": {
+     "__sentinel": "boonSeen"
+    },
+    "bosniaGateOpen87": {
+     "__sentinel": "bosniaGateOpen87"
+    },
+    "bosniaRegionDone": {
+     "__sentinel": "bosniaRegionDone"
+    },
+    "brittanyGateOpen96": {
+     "__sentinel": "brittanyGateOpen96"
+    },
+    "brittanyRegionDone": {
+     "__sentinel": "brittanyRegionDone"
+    },
+    "bulgariaGateOpen83": {
+     "__sentinel": "bulgariaGateOpen83"
+    },
+    "bulgariaRegionDone": {
+     "__sentinel": "bulgariaRegionDone"
+    },
+    "cataloniaGateOpen95": {
+     "__sentinel": "cataloniaGateOpen95"
+    },
+    "cataloniaRegionDone": {
+     "__sentinel": "cataloniaRegionDone"
+    },
+    "celticRegionDone": {
+     "__sentinel": "celticRegionDone"
+    },
+    "chaseGot": {
+     "__sentinel": "chaseGot"
+    },
+    "colombiaGateOpen111": {
+     "__sentinel": "colombiaGateOpen111"
+    },
+    "colombiaPact": {
+     "__sentinel": "colombiaPact"
+    },
+    "colombiaRegionDone": {
+     "__sentinel": "colombiaRegionDone"
+    },
+    "converted": {
+     "__sentinel": "converted"
+    },
+    "cornwallGateOpen98": {
+     "__sentinel": "cornwallGateOpen98"
+    },
+    "cornwallRegionDone": {
+     "__sentinel": "cornwallRegionDone"
+    },
+    "corsicaGateOpen99": {
+     "__sentinel": "corsicaGateOpen99"
+    },
+    "corsicaRegionDone": {
+     "__sentinel": "corsicaRegionDone"
+    },
+    "croatiaGateOpen85": {
+     "__sentinel": "croatiaGateOpen85"
+    },
+    "croatiaRegionDone": {
+     "__sentinel": "croatiaRegionDone"
+    },
+    "dance": {
+     "__sentinel": "dance"
+    },
+    "deathHostN": {
+     "__sentinel": "deathHostN"
+    },
+    "delugeGateOpen": {
+     "__sentinel": "delugeGateOpen"
+    },
+    "delugeRegionDone": {
+     "__sentinel": "delugeRegionDone"
+    },
+    "denmarkGateOpen108": {
+     "__sentinel": "denmarkGateOpen108"
+    },
+    "denmarkPact": {
+     "__sentinel": "denmarkPact"
+    },
+    "denmarkRegionDone": {
+     "__sentinel": "denmarkRegionDone"
+    },
+    "dogonGateOpen113": {
+     "__sentinel": "dogonGateOpen113"
+    },
+    "dogonPact": {
+     "__sentinel": "dogonPact"
+    },
+    "dogonRegionDone": {
+     "__sentinel": "dogonRegionDone"
+    },
+    "dualWep": {
+     "__sentinel": "dualWep"
+    },
+    "dutchGateOpen116": {
+     "__sentinel": "dutchGateOpen116"
+    },
+    "dutchPact": {
+     "__sentinel": "dutchPact"
+    },
+    "dutchRegionDone": {
+     "__sentinel": "dutchRegionDone"
+    },
+    "egyptRegionDone": {
+     "__sentinel": "egyptRegionDone"
+    },
+    "englandGateOpen114": {
+     "__sentinel": "englandGateOpen114"
+    },
+    "englandPact": {
+     "__sentinel": "englandPact"
+    },
+    "englandRegionDone": {
+     "__sentinel": "englandRegionDone"
+    },
+    "estoniaGateOpen103": {
+     "__sentinel": "estoniaGateOpen103"
+    },
+    "estoniaRegionDone": {
+     "__sentinel": "estoniaRegionDone"
+    },
+    "ethiopiaGateOpen": {
+     "__sentinel": "ethiopiaGateOpen"
+    },
+    "ethiopiaRegionDone": {
+     "__sentinel": "ethiopiaRegionDone"
+    },
+    "etruscanGateOpen": {
+     "__sentinel": "etruscanGateOpen"
+    },
+    "etruscanRegionDone": {
+     "__sentinel": "etruscanRegionDone"
+    },
+    "fusion": {
+     "__sentinel": "fusion"
+    },
+    "fusionCores": {
+     "__sentinel": "fusionCores"
+    },
+    "fw": {
+     "__sentinel": "fw"
+    },
+    "galiciaGateOpen90": {
+     "__sentinel": "galiciaGateOpen90"
+    },
+    "galiciaRegionDone": {
+     "__sentinel": "galiciaRegionDone"
+    },
+    "geas": {
+     "__sentinel": "geas"
+    },
+    "gemShards": {
+     "__sentinel": "gemShards"
+    },
+    "gems": {
+     "__sentinel": "gems"
+    },
+    "georgiaGateOpen": {
+     "__sentinel": "georgiaGateOpen"
+    },
+    "georgiaRegionDone": {
+     "__sentinel": "georgiaRegionDone"
+    },
+    "germanicGateOpen": {
+     "__sentinel": "germanicGateOpen"
+    },
+    "germanicRegionDone": {
+     "__sentinel": "germanicRegionDone"
+    },
+    "giftLog": {
+     "__sentinel": "giftLog"
+    },
+    "gilgaLesson": {
+     "__sentinel": "gilgaLesson"
+    },
+    "godAffinity": {
+     "__sentinel": "godAffinity"
+    },
+    "godTrial": {
+     "__sentinel": "godTrial"
+    },
+    "gradeBest": {
+     "__sentinel": "gradeBest"
+    },
+    "greekGateOpen118": {
+     "__sentinel": "greekGateOpen118"
+    },
+    "greekPact": {
+     "__sentinel": "greekPact"
+    },
+    "greekRegionDone": {
+     "__sentinel": "greekRegionDone"
+    },
+    "guaraniGateOpen": {
+     "__sentinel": "guaraniGateOpen"
+    },
+    "guaraniRegionDone": {
+     "__sentinel": "guaraniRegionDone"
+    },
+    "haitiGateOpen": {
+     "__sentinel": "haitiGateOpen"
+    },
+    "haitiRegionDone": {
+     "__sentinel": "haitiRegionDone"
+    },
+    "hausaGateOpen112": {
+     "__sentinel": "hausaGateOpen112"
+    },
+    "hausaPact": {
+     "__sentinel": "hausaPact"
+    },
+    "hausaRegionDone": {
+     "__sentinel": "hausaRegionDone"
+    },
+    "hawaiiGateOpen": {
+     "__sentinel": "hawaiiGateOpen"
+    },
+    "hawaiiRegionDone": {
+     "__sentinel": "hawaiiRegionDone"
+    },
+    "helpersUsed": {
+     "__sentinel": "helpersUsed"
+    },
+    "hittiteGateOpen": {
+     "__sentinel": "hittiteGateOpen"
+    },
+    "hittiteRegionDone": {
+     "__sentinel": "hittiteRegionDone"
+    },
+    "hungaryGateOpen": {
+     "__sentinel": "hungaryGateOpen"
+    },
+    "hungaryRegionDone": {
+     "__sentinel": "hungaryRegionDone"
+    },
+    "icelandGateOpen91": {
+     "__sentinel": "icelandGateOpen91"
+    },
+    "icelandRegionDone": {
+     "__sentinel": "icelandRegionDone"
+    },
+    "igboGateOpen": {
+     "__sentinel": "igboGateOpen"
+    },
+    "igboRegionDone": {
+     "__sentinel": "igboRegionDone"
+    },
+    "indiaRegionDone": {
+     "__sentinel": "indiaRegionDone"
+    },
+    "indonesiaGateOpen": {
+     "__sentinel": "indonesiaGateOpen"
+    },
+    "indonesiaRegionDone": {
+     "__sentinel": "indonesiaRegionDone"
+    },
+    "irelandGateOpen81": {
+     "__sentinel": "irelandGateOpen81"
+    },
+    "irelandRegionDone": {
+     "__sentinel": "irelandRegionDone"
+    },
+    "isleofmanGateOpen101": {
+     "__sentinel": "isleofmanGateOpen101"
+    },
+    "isleofmanRegionDone": {
+     "__sentinel": "isleofmanRegionDone"
+    },
+    "iwatoSeen": {
+     "__sentinel": "iwatoSeen"
+    },
+    "japan2GateOpen119": {
+     "__sentinel": "japan2GateOpen119"
+    },
+    "japan2Pact": {
+     "__sentinel": "japan2Pact"
+    },
+    "japan2RegionDone": {
+     "__sentinel": "japan2RegionDone"
+    },
+    "jpRegionDone": {
+     "__sentinel": "jpRegionDone"
+    },
+    "kalevalaGateOpen": {
+     "__sentinel": "kalevalaGateOpen"
+    },
+    "kalevalaRegionDone": {
+     "__sentinel": "kalevalaRegionDone"
+    },
+    "kalungaGateOpen": {
+     "__sentinel": "kalungaGateOpen"
+    },
+    "kalungaPact": {
+     "__sentinel": "kalungaPact"
+    },
+    "kalungaRegionDone": {
+     "__sentinel": "kalungaRegionDone"
+    },
+    "keeper": {
+     "__sentinel": "keeper"
+    },
+    "khmerGateOpen": {
+     "__sentinel": "khmerGateOpen"
+    },
+    "khmerRegionDone": {
+     "__sentinel": "khmerRegionDone"
+    },
+    "koreaGateOpen": {
+     "__sentinel": "koreaGateOpen"
+    },
+    "koreaRegionDone": {
+     "__sentinel": "koreaRegionDone"
+    },
+    "kushGateOpen": {
+     "__sentinel": "kushGateOpen"
+    },
+    "kushRegionDone": {
+     "__sentinel": "kushRegionDone"
+    },
+    "kusuguSeen112": {
+     "__sentinel": "kusuguSeen112"
+    },
+    "laosGateOpen": {
+     "__sentinel": "laosGateOpen"
+    },
+    "laosRegionDone": {
+     "__sentinel": "laosRegionDone"
+    },
+    "macedoniaGateOpen89": {
+     "__sentinel": "macedoniaGateOpen89"
+    },
+    "macedoniaRegionDone": {
+     "__sentinel": "macedoniaRegionDone"
+    },
+    "madagascarGateOpen": {
+     "__sentinel": "madagascarGateOpen"
+    },
+    "madagascarRegionDone": {
+     "__sentinel": "madagascarRegionDone"
+    },
+    "maltaGateOpen94": {
+     "__sentinel": "maltaGateOpen94"
+    },
+    "maltaRegionDone": {
+     "__sentinel": "maltaRegionDone"
+    },
+    "mandeGateOpen": {
+     "__sentinel": "mandeGateOpen"
+    },
+    "mandeRegionDone": {
+     "__sentinel": "mandeRegionDone"
+    },
+    "maoriGateOpen": {
+     "__sentinel": "maoriGateOpen"
+    },
+    "maoriRegionDone": {
+     "__sentinel": "maoriRegionDone"
+    },
+    "mapucheGateOpen": {
+     "__sentinel": "mapucheGateOpen"
+    },
+    "mapucheRegionDone": {
+     "__sentinel": "mapucheRegionDone"
+    },
+    "materials": {
+     "__sentinel": "materials"
+    },
+    "mayaGateOpen": {
+     "__sentinel": "mayaGateOpen"
+    },
+    "mayaRegionDone": {
+     "__sentinel": "mayaRegionDone"
+    },
+    "mercyStreak": {
+     "__sentinel": "mercyStreak"
+    },
+    "mesoGateOpen": {
+     "__sentinel": "mesoGateOpen"
+    },
+    "mesoRegionDone": {
+     "__sentinel": "mesoRegionDone"
+    },
+    "mesoamericaRegionDone": {
+     "__sentinel": "mesoamericaRegionDone"
+    },
+    "mesopotamiaGateOpen": {
+     "__sentinel": "mesopotamiaGateOpen"
+    },
+    "mesopotamiaRegionDone": {
+     "__sentinel": "mesopotamiaRegionDone"
+    },
+    "minoanGateOpen": {
+     "__sentinel": "minoanGateOpen"
+    },
+    "minoanRegionDone": {
+     "__sentinel": "minoanRegionDone"
+    },
+    "mongoliaGateOpen": {
+     "__sentinel": "mongoliaGateOpen"
+    },
+    "mongoliaRegionDone": {
+     "__sentinel": "mongoliaRegionDone"
+    },
+    "montenegroGateOpen88": {
+     "__sentinel": "montenegroGateOpen88"
+    },
+    "montenegroRegionDone": {
+     "__sentinel": "montenegroRegionDone"
+    },
+    "moonriseSeen115": {
+     "__sentinel": "moonriseSeen115"
+    },
+    "myanmarGateOpen": {
+     "__sentinel": "myanmarGateOpen"
+    },
+    "myanmarRegionDone": {
+     "__sentinel": "myanmarRegionDone"
+    },
+    "navajoGateOpen": {
+     "__sentinel": "navajoGateOpen"
+    },
+    "navajoRegionDone": {
+     "__sentinel": "navajoRegionDone"
+    },
+    "nepalGateOpen": {
+     "__sentinel": "nepalGateOpen"
+    },
+    "nepalRegionDone": {
+     "__sentinel": "nepalRegionDone"
+    },
+    "northAmericaGateOpen": {
+     "__sentinel": "northAmericaGateOpen"
+    },
+    "northAmericaRegionDone": {
+     "__sentinel": "northAmericaRegionDone"
+    },
+    "northRegionDone": {
+     "__sentinel": "northRegionDone"
+    },
+    "orochiBest": {
+     "__sentinel": "orochiBest"
+    },
+    "persiaGateOpen": {
+     "__sentinel": "persiaGateOpen"
+    },
+    "persiaRegionDone": {
+     "__sentinel": "persiaRegionDone"
+    },
+    "petBond": {
+     "__sentinel": "petBond"
+    },
+    "petCult": {
+     "__sentinel": "petCult"
+    },
+    "phaseActive": {
+     "__sentinel": "phaseActive"
+    },
+    "phaseOwned": {
+     "__sentinel": "phaseOwned"
+    },
+    "philippinesGateOpen": {
+     "__sentinel": "philippinesGateOpen"
+    },
+    "philippinesRegionDone": {
+     "__sentinel": "philippinesRegionDone"
+    },
+    "phoeniciaGateOpen": {
+     "__sentinel": "phoeniciaGateOpen"
+    },
+    "phoeniciaRegionDone": {
+     "__sentinel": "phoeniciaRegionDone"
+    },
+    "pityDry": {
+     "__sentinel": "pityDry"
+    },
+    "polandGateOpen82": {
+     "__sentinel": "polandGateOpen82"
+    },
+    "polandRegionDone": {
+     "__sentinel": "polandRegionDone"
+    },
+    "portugalGateOpen107": {
+     "__sentinel": "portugalGateOpen107"
+    },
+    "portugalPact": {
+     "__sentinel": "portugalPact"
+    },
+    "portugalRegionDone": {
+     "__sentinel": "portugalRegionDone"
+    },
+    "resoPeak": {
+     "__sentinel": "resoPeak"
+    },
+    "romanGateOpen": {
+     "__sentinel": "romanGateOpen"
+    },
+    "romanRegionDone": {
+     "__sentinel": "romanRegionDone"
+    },
+    "ryukyuGateOpen": {
+     "__sentinel": "ryukyuGateOpen"
+    },
+    "ryukyuRegionDone": {
+     "__sentinel": "ryukyuRegionDone"
+    },
+    "samiGateOpen": {
+     "__sentinel": "samiGateOpen"
+    },
+    "samiRegionDone": {
+     "__sentinel": "samiRegionDone"
+    },
+    "sardiniaGateOpen92": {
+     "__sentinel": "sardiniaGateOpen92"
+    },
+    "sardiniaRegionDone": {
+     "__sentinel": "sardiniaRegionDone"
+    },
+    "scotGateOpen80": {
+     "__sentinel": "scotGateOpen80"
+    },
+    "scotlandRegionDone": {
+     "__sentinel": "scotlandRegionDone"
+    },
+    "seAsiaGateOpen": {
+     "__sentinel": "seAsiaGateOpen"
+    },
+    "seAsiaRegionDone": {
+     "__sentinel": "seAsiaRegionDone"
+    },
+    "sealedGear": {
+     "__sentinel": "sealedGear"
+    },
+    "secretsFound": {
+     "__sentinel": "secretsFound"
+    },
+    "serbiaGateOpen84": {
+     "__sentinel": "serbiaGateOpen84"
+    },
+    "serbiaRegionDone": {
+     "__sentinel": "serbiaRegionDone"
+    },
+    "shanhaiRegionDone": {
+     "__sentinel": "shanhaiRegionDone"
+    },
+    "shonaGateOpen": {
+     "__sentinel": "shonaGateOpen"
+    },
+    "shonaRegionDone": {
+     "__sentinel": "shonaRegionDone"
+    },
+    "sicilyGateOpen93": {
+     "__sentinel": "sicilyGateOpen93"
+    },
+    "sicilyRegionDone": {
+     "__sentinel": "sicilyRegionDone"
+    },
+    "sigSkill": {
+     "__sentinel": "sigSkill"
+    },
+    "siguiSeen113": {
+     "__sentinel": "siguiSeen113"
+    },
+    "simurghFeathers": {
+     "__sentinel": "simurghFeathers"
+    },
+    "slavicRegionDone": {
+     "__sentinel": "slavicRegionDone"
+    },
+    "sloveniaGateOpen86": {
+     "__sentinel": "sloveniaGateOpen86"
+    },
+    "sloveniaRegionDone": {
+     "__sentinel": "sloveniaRegionDone"
+    },
+    "somaliGateOpen105": {
+     "__sentinel": "somaliGateOpen105"
+    },
+    "somaliPact": {
+     "__sentinel": "somaliPact"
+    },
+    "somaliRegionDone": {
+     "__sentinel": "somaliRegionDone"
+    },
+    "songhaiGateOpen": {
+     "__sentinel": "songhaiGateOpen"
+    },
+    "songhaiRegionDone": {
+     "__sentinel": "songhaiRegionDone"
+    },
+    "specMark": {
+     "__sentinel": "specMark"
+    },
+    "srilankaGateOpen97": {
+     "__sentinel": "srilankaGateOpen97"
+    },
+    "srilankaRegionDone": {
+     "__sentinel": "srilankaRegionDone"
+    },
+    "storyThreads": {
+     "__sentinel": "storyThreads"
+    },
+    "swahiliGateOpen115": {
+     "__sentinel": "swahiliGateOpen115"
+    },
+    "swahiliPact": {
+     "__sentinel": "swahiliPact"
+    },
+    "swahiliRegionDone": {
+     "__sentinel": "swahiliRegionDone"
+    },
+    "swedenGateOpen110": {
+     "__sentinel": "swedenGateOpen110"
+    },
+    "swedenPact": {
+     "__sentinel": "swedenPact"
+    },
+    "swedenRegionDone": {
+     "__sentinel": "swedenRegionDone"
+    },
+    "swissGateOpen117": {
+     "__sentinel": "swissGateOpen117"
+    },
+    "swissPact": {
+     "__sentinel": "swissPact"
+    },
+    "swissRegionDone": {
+     "__sentinel": "swissRegionDone"
+    },
+    "tainoGateOpen": {
+     "__sentinel": "tainoGateOpen"
+    },
+    "tainoRegionDone": {
+     "__sentinel": "tainoRegionDone"
+    },
+    "tale": {
+     "__sentinel": "tale"
+    },
+    "tamilGateOpen": {
+     "__sentinel": "tamilGateOpen"
+    },
+    "tamilRegionDone": {
+     "__sentinel": "tamilRegionDone"
+    },
+    "thailandGateOpen": {
+     "__sentinel": "thailandGateOpen"
+    },
+    "thailandRegionDone": {
+     "__sentinel": "thailandRegionDone"
+    },
+    "tibetGateOpen": {
+     "__sentinel": "tibetGateOpen"
+    },
+    "tibetRegionDone": {
+     "__sentinel": "tibetRegionDone"
+    },
+    "transylvaniaGateOpen77": {
+     "__sentinel": "transylvaniaGateOpen77"
+    },
+    "transylvaniaRegionDone": {
+     "__sentinel": "transylvaniaRegionDone"
+    },
+    "trial": {
+     "__sentinel": "trial"
+    },
+    "tupaChoice": {
+     "__sentinel": "tupaChoice"
+    },
+    "turkicGateOpen": {
+     "__sentinel": "turkicGateOpen"
+    },
+    "turkicRegionDone": {
+     "__sentinel": "turkicRegionDone"
+    },
+    "ukraineGateOpen106": {
+     "__sentinel": "ukraineGateOpen106"
+    },
+    "ukrainePact": {
+     "__sentinel": "ukrainePact"
+    },
+    "ukraineRegionDone": {
+     "__sentinel": "ukraineRegionDone"
+    },
+    "vietnamGateOpen": {
+     "__sentinel": "vietnamGateOpen"
+    },
+    "vietnamRegionDone": {
+     "__sentinel": "vietnamRegionDone"
+    },
+    "walesGateOpen79": {
+     "__sentinel": "walesGateOpen79"
+    },
+    "walesRegionDone": {
+     "__sentinel": "walesRegionDone"
+    },
+    "westAfricaGateOpen": {
+     "__sentinel": "westAfricaGateOpen"
+    },
+    "westAfricaRegionDone": {
+     "__sentinel": "westAfricaRegionDone"
+    },
+    "windsorHornSeen114": {
+     "__sentinel": "windsorHornSeen114"
+    },
+    "wish": {
+     "__sentinel": "wish"
+    },
+    "wishMade": {
+     "__sentinel": "wishMade"
+    },
+    "wishShards": {
+     "__sentinel": "wishShards"
+    },
+    "yakutGateOpen": {
+     "__sentinel": "yakutGateOpen"
+    },
+    "yakutRegionDone": {
+     "__sentinel": "yakutRegionDone"
+    },
+    "yorubaGateOpen": {
+     "__sentinel": "yorubaGateOpen"
+    },
+    "yorubaRegionDone": {
+     "__sentinel": "yorubaRegionDone"
+    },
+    "zapotecGateOpen": {
+     "__sentinel": "zapotecGateOpen"
+    },
+    "zapotecRegionDone": {
+     "__sentinel": "zapotecRegionDone"
+    },
+    "zuluGateOpen": {
+     "__sentinel": "zuluGateOpen"
+    },
+    "zuluRegionDone": {
+     "__sentinel": "zuluRegionDone"
+    }
+   },
+   "output": {
+    "schemaVersion": 4,
+    "best": {
+     "wave": 0,
+     "level": 0,
+     "time": 0,
+     "combo": 0,
+     "kills": 0,
+     "jade": 0
+    },
+    "totals": {
+     "runs": 0,
+     "kills": 0,
+     "jade": 0,
+     "bossKills": 0,
+     "time": 0
+    },
+    "history": [],
+    "bank": 0,
+    "skyJade": 0,
+    "nightsCleared": 0,
+    "continueUses": 0,
+    "goalActive": "",
+    "goalDone": [],
+    "missions": null,
+    "meta": {
+     "hp": 0,
+     "dmg": 0,
+     "atk": 0,
+     "spd": 0,
+     "crit": 0,
+     "magnet": 0,
+     "armor": 0
+    },
+    "unlocks": {
+     "startWeapon": false,
+     "startWeaponKey": "jadeshot",
+     "thirdSkill": false,
+     "healPack": 0,
+     "startPick": 0,
+     "marrow": 0,
+     "deepNight": false
+    },
+    "profile": {
+     "name": "無名獵手"
+    },
+    "alloc": {
+     "crit": 0,
+     "dmg": 0,
+     "dash": 0,
+     "spd": 0,
+     "magnet": 0,
+     "nova": 0
+    },
+    "mastery": {},
+    "vault": [],
+    "modeBests": {},
+    "heroCalamity": {
+     "yuling": 0,
+     "hunter": 0,
+     "guardian": 0,
+     "fushi": 0,
+     "yushou": 0,
+     "yexunren": 0
+    },
+    "marks": {
+     "qilin": 0
+    },
+    "zoneClear": {},
+    "zoneFails": {},
+    "meikiTrial": {},
+    "flags": {
+     "elem": false,
+     "score": false,
+     "socket": false,
+     "dmgtype": false,
+     "armor": false,
+     "defstack": false,
+     "grade": false
+    },
+    "vaultGear": [],
+    "weaponPerm": {},
+    "skillLv": {
+     "dash": 1,
+     "burst": 1,
+     "aegis": 1
+    },
+    "skillCeil": {
+     "dash": 1,
+     "burst": 1,
+     "aegis": 1
+    },
+    "sockets": {},
+    "skillMut": {
+     "dash": {
+      "m3": null,
+      "m5": null
+     },
+     "burst": {
+      "m3": null,
+      "m5": null
+     },
+     "aegis": {
+      "m3": null,
+      "m5": null
+     }
+    },
+    "skillBookSeen": {},
+    "petMut": {},
+    "runewordsFound": [],
+    "affixMarks": {},
+    "weaponGodPerm": {},
+    "quenched": {},
+    "permMods": {},
+    "charmBag": 0,
+    "lairMats": {},
+    "patrolClaimed": [],
+    "firsts": {},
+    "comebackAt": 0,
+    "profession": null,
+    "profBranch": null,
+    "profDeep": false,
+    "skillAlloc": {
+     "dash": 0,
+     "burst": 0,
+     "aegis": 0
+    },
+    "booksLearned": 0,
+    "affinity": {
+     "metal": 0,
+     "wood": 0,
+     "water": 0,
+     "fire": 0,
+     "earth": 0
+    },
+    "hunterPts": 0,
+    "pathPicks": [],
+    "procBind": {},
+    "skillUse": {
+     "dash": 0,
+     "burst": 0,
+     "aegis": 0
+    },
+    "profDeepNight": 0,
+    "dailyBest": {},
+    "settings": {
+     "hero": "yuling",
+     "mode": "standard",
+     "calamity": 1,
+     "lang": "zht",
+     "atkMode": "auto",
+     "stickSens": 1,
+     "stickDead": 0.08,
+     "gearMode": "auto",
+     "viewRange": "far",
+     "camDrift": true
+    },
+    "territory": {
+     "hunt": 0,
+     "mine": 0,
+     "altar": 0,
+     "tower": 0,
+     "store": 0,
+     "market": 0,
+     "court": 0,
+     "spent": 0,
+     "lastTick": 0,
+     "pending": 0
+    },
+    "civ": {
+     "tier": 0,
+     "policy": {},
+     "tierBase": {
+      "hunt": 0,
+      "mine": 0,
+      "altar": 0,
+      "tower": 0,
+      "store": 0,
+      "market": 0,
+      "court": 0
+     },
+     "pendingJade": 0,
+     "pendingMats": 0,
+     "lastTick": 0,
+     "matCursor": 0
+    },
+    "pvp": {
+     "wins": 0,
+     "losses": 0,
+     "draws": 0
+    },
+    "runes": {
+     "owned": {},
+     "socketed": []
+    },
+    "lore": {
+     "shards": []
+    },
+    "fires": [],
+    "firesDiscovered": [],
+    "socketedEver": [],
+    "fusionOwned": [],
+    "fusionBooks": {},
+    "fusionSockets": {},
+    "biomeMastery": {},
+    "dashStyle": "base",
+    "speciesKills": {},
+    "cosmetics": [],
+    "packsOwned": [],
+    "packSkillPts": 0,
+    "packStorage": 0,
+    "cosmeticDisplay": "",
+    "title": "",
+    "shelter": 0,
+    "shelterClaimed": [],
+    "yyTokens": {
+     "yang": 0,
+     "yin": 0
+    },
+    "yyAttune": {},
+    "windParts": 0,
+    "windMods": 0,
+    "investigations": {},
+    "tut": {
+     "state": "active",
+     "step": 1,
+     "jit": {}
+    },
+    "skills": {
+     "unlocked": [
+      "dash"
+     ],
+     "uses": {},
+     "taught": {}
+    },
+    "literacy": {},
+    "createdAt": 1796582680221,
+    "updatedAt": 1796582680221,
+    "gems": {
+     "__sentinel": "gems"
+    },
+    "gemShards": {
+     "__sentinel": "gemShards"
+    },
+    "materials": {
+     "__sentinel": "materials"
+    },
+    "keeper": {
+     "__sentinel": "keeper"
+    },
+    "sigSkill": {
+     "__sentinel": "sigSkill"
+    },
+    "sealedGear": {
+     "__sentinel": "sealedGear"
+    },
+    "trial": {
+     "__sentinel": "trial"
+    },
+    "fw": {
+     "__sentinel": "fw"
+    },
+    "gradeBest": {
+     "__sentinel": "gradeBest"
+    },
+    "orochiBest": {
+     "__sentinel": "orochiBest"
+    },
+    "secretsFound": {
+     "__sentinel": "secretsFound"
+    },
+    "converted": {
+     "__sentinel": "converted"
+    },
+    "phaseOwned": {
+     "__sentinel": "phaseOwned"
+    },
+    "phaseActive": {
+     "__sentinel": "phaseActive"
+    },
+    "attempts": {
+     "__sentinel": "attempts"
+    },
+    "pityDry": {
+     "__sentinel": "pityDry"
+    },
+    "petBond": {
+     "__sentinel": "petBond"
+    },
+    "petCult": {
+     "__sentinel": "petCult"
+    },
+    "helpersUsed": {
+     "__sentinel": "helpersUsed"
+    },
+    "chaseGot": {
+     "__sentinel": "chaseGot"
+    },
+    "dualWep": {
+     "__sentinel": "dualWep"
+    },
+    "fusion": {
+     "__sentinel": "fusion"
+    },
+    "godAffinity": {
+     "__sentinel": "godAffinity"
+    },
+    "godTrial": {
+     "__sentinel": "godTrial"
+    },
+    "boonSeen": {
+     "__sentinel": "boonSeen"
+    },
+    "giftLog": {
+     "__sentinel": "giftLog"
+    },
+    "apep": {
+     "__sentinel": "apep"
+    },
+    "geas": {
+     "__sentinel": "geas"
+    },
+    "bargain": {
+     "__sentinel": "bargain"
+    },
+    "tale": {
+     "__sentinel": "tale"
+    },
+    "dance": {
+     "__sentinel": "dance"
+    },
+    "wish": {
+     "__sentinel": "wish"
+    },
+    "jpRegionDone": {
+     "__sentinel": "jpRegionDone"
+    },
+    "iwatoSeen": {
+     "__sentinel": "iwatoSeen"
+    },
+    "specMark": {
+     "__sentinel": "specMark"
+    },
+    "northRegionDone": {
+     "__sentinel": "northRegionDone"
+    },
+    "deathHostN": {
+     "__sentinel": "deathHostN"
+    },
+    "egyptRegionDone": {
+     "__sentinel": "egyptRegionDone"
+    },
+    "shanhaiRegionDone": {
+     "__sentinel": "shanhaiRegionDone"
+    },
+    "mesoRegionDone": {
+     "__sentinel": "mesoRegionDone"
+    },
+    "gilgaLesson": {
+     "__sentinel": "gilgaLesson"
+    },
+    "indiaRegionDone": {
+     "__sentinel": "indiaRegionDone"
+    },
+    "celticRegionDone": {
+     "__sentinel": "celticRegionDone"
+    },
+    "slavicRegionDone": {
+     "__sentinel": "slavicRegionDone"
+    },
+    "westAfricaRegionDone": {
+     "__sentinel": "westAfricaRegionDone"
+    },
+    "westAfricaGateOpen": {
+     "__sentinel": "westAfricaGateOpen"
+    },
+    "mesoamericaRegionDone": {
+     "__sentinel": "mesoamericaRegionDone"
+    },
+    "mesoGateOpen": {
+     "__sentinel": "mesoGateOpen"
+    },
+    "seAsiaRegionDone": {
+     "__sentinel": "seAsiaRegionDone"
+    },
+    "seAsiaGateOpen": {
+     "__sentinel": "seAsiaGateOpen"
+    },
+    "koreaRegionDone": {
+     "__sentinel": "koreaRegionDone"
+    },
+    "koreaGateOpen": {
+     "__sentinel": "koreaGateOpen"
+    },
+    "persiaRegionDone": {
+     "__sentinel": "persiaRegionDone"
+    },
+    "persiaGateOpen": {
+     "__sentinel": "persiaGateOpen"
+    },
+    "simurghFeathers": {
+     "__sentinel": "simurghFeathers"
+    },
+    "andesRegionDone": {
+     "__sentinel": "andesRegionDone"
+    },
+    "andesGateOpen": {
+     "__sentinel": "andesGateOpen"
+    },
+    "kalevalaRegionDone": {
+     "__sentinel": "kalevalaRegionDone"
+    },
+    "kalevalaGateOpen": {
+     "__sentinel": "kalevalaGateOpen"
+    },
+    "mongoliaRegionDone": {
+     "__sentinel": "mongoliaRegionDone"
+    },
+    "mongoliaGateOpen": {
+     "__sentinel": "mongoliaGateOpen"
+    },
+    "arabiaRegionDone": {
+     "__sentinel": "arabiaRegionDone"
+    },
+    "arabiaGateOpen": {
+     "__sentinel": "arabiaGateOpen"
+    },
+    "wishShards": {
+     "__sentinel": "wishShards"
+    },
+    "wishMade": {
+     "__sentinel": "wishMade"
+    },
+    "balticRegionDone": {
+     "__sentinel": "balticRegionDone"
+    },
+    "balticGateOpen": {
+     "__sentinel": "balticGateOpen"
+    },
+    "northAmericaRegionDone": {
+     "__sentinel": "northAmericaRegionDone"
+    },
+    "northAmericaGateOpen": {
+     "__sentinel": "northAmericaGateOpen"
+    },
+    "auroraRegionDone": {
+     "__sentinel": "auroraRegionDone"
+    },
+    "auroraGateOpen": {
+     "__sentinel": "auroraGateOpen"
+    },
+    "vietnamRegionDone": {
+     "__sentinel": "vietnamRegionDone"
+    },
+    "vietnamGateOpen": {
+     "__sentinel": "vietnamGateOpen"
+    },
+    "thailandRegionDone": {
+     "__sentinel": "thailandRegionDone"
+    },
+    "thailandGateOpen": {
+     "__sentinel": "thailandGateOpen"
+    },
+    "philippinesRegionDone": {
+     "__sentinel": "philippinesRegionDone"
+    },
+    "philippinesGateOpen": {
+     "__sentinel": "philippinesGateOpen"
+    },
+    "ethiopiaRegionDone": {
+     "__sentinel": "ethiopiaRegionDone"
+    },
+    "ethiopiaGateOpen": {
+     "__sentinel": "ethiopiaGateOpen"
+    },
+    "mesopotamiaRegionDone": {
+     "__sentinel": "mesopotamiaRegionDone"
+    },
+    "mesopotamiaGateOpen": {
+     "__sentinel": "mesopotamiaGateOpen"
+    },
+    "romanRegionDone": {
+     "__sentinel": "romanRegionDone"
+    },
+    "romanGateOpen": {
+     "__sentinel": "romanGateOpen"
+    },
+    "georgiaRegionDone": {
+     "__sentinel": "georgiaRegionDone"
+    },
+    "georgiaGateOpen": {
+     "__sentinel": "georgiaGateOpen"
+    },
+    "armeniaRegionDone": {
+     "__sentinel": "armeniaRegionDone"
+    },
+    "armeniaGateOpen": {
+     "__sentinel": "armeniaGateOpen"
+    },
+    "indonesiaRegionDone": {
+     "__sentinel": "indonesiaRegionDone"
+    },
+    "indonesiaGateOpen": {
+     "__sentinel": "indonesiaGateOpen"
+    },
+    "zuluRegionDone": {
+     "__sentinel": "zuluRegionDone"
+    },
+    "zuluGateOpen": {
+     "__sentinel": "zuluGateOpen"
+    },
+    "yorubaRegionDone": {
+     "__sentinel": "yorubaRegionDone"
+    },
+    "yorubaGateOpen": {
+     "__sentinel": "yorubaGateOpen"
+    },
+    "amazonRegionDone": {
+     "__sentinel": "amazonRegionDone"
+    },
+    "amazonGateOpen": {
+     "__sentinel": "amazonGateOpen"
+    },
+    "yakutRegionDone": {
+     "__sentinel": "yakutRegionDone"
+    },
+    "yakutGateOpen": {
+     "__sentinel": "yakutGateOpen"
+    },
+    "khmerRegionDone": {
+     "__sentinel": "khmerRegionDone"
+    },
+    "khmerGateOpen": {
+     "__sentinel": "khmerGateOpen"
+    },
+    "basqueRegionDone": {
+     "__sentinel": "basqueRegionDone"
+    },
+    "basqueGateOpen": {
+     "__sentinel": "basqueGateOpen"
+    },
+    "tibetRegionDone": {
+     "__sentinel": "tibetRegionDone"
+    },
+    "tibetGateOpen": {
+     "__sentinel": "tibetGateOpen"
+    },
+    "hungaryRegionDone": {
+     "__sentinel": "hungaryRegionDone"
+    },
+    "hungaryGateOpen": {
+     "__sentinel": "hungaryGateOpen"
+    },
+    "germanicRegionDone": {
+     "__sentinel": "germanicRegionDone"
+    },
+    "germanicGateOpen": {
+     "__sentinel": "germanicGateOpen"
+    },
+    "turkicRegionDone": {
+     "__sentinel": "turkicRegionDone"
+    },
+    "turkicGateOpen": {
+     "__sentinel": "turkicGateOpen"
+    },
+    "samiRegionDone": {
+     "__sentinel": "samiRegionDone"
+    },
+    "samiGateOpen": {
+     "__sentinel": "samiGateOpen"
+    },
+    "berberRegionDone": {
+     "__sentinel": "berberRegionDone"
+    },
+    "berberGateOpen": {
+     "__sentinel": "berberGateOpen"
+    },
+    "phoeniciaRegionDone": {
+     "__sentinel": "phoeniciaRegionDone"
+    },
+    "phoeniciaGateOpen": {
+     "__sentinel": "phoeniciaGateOpen"
+    },
+    "minoanRegionDone": {
+     "__sentinel": "minoanRegionDone"
+    },
+    "minoanGateOpen": {
+     "__sentinel": "minoanGateOpen"
+    },
+    "delugeRegionDone": {
+     "__sentinel": "delugeRegionDone"
+    },
+    "delugeGateOpen": {
+     "__sentinel": "delugeGateOpen"
+    },
+    "hittiteRegionDone": {
+     "__sentinel": "hittiteRegionDone"
+    },
+    "hittiteGateOpen": {
+     "__sentinel": "hittiteGateOpen"
+    },
+    "etruscanRegionDone": {
+     "__sentinel": "etruscanRegionDone"
+    },
+    "etruscanGateOpen": {
+     "__sentinel": "etruscanGateOpen"
+    },
+    "myanmarRegionDone": {
+     "__sentinel": "myanmarRegionDone"
+    },
+    "myanmarGateOpen": {
+     "__sentinel": "myanmarGateOpen"
+    },
+    "ainuRegionDone": {
+     "__sentinel": "ainuRegionDone"
+    },
+    "ainuGateOpen": {
+     "__sentinel": "ainuGateOpen"
+    },
+    "ryukyuRegionDone": {
+     "__sentinel": "ryukyuRegionDone"
+    },
+    "ryukyuGateOpen": {
+     "__sentinel": "ryukyuGateOpen"
+    },
+    "hawaiiRegionDone": {
+     "__sentinel": "hawaiiRegionDone"
+    },
+    "hawaiiGateOpen": {
+     "__sentinel": "hawaiiGateOpen"
+    },
+    "mayaRegionDone": {
+     "__sentinel": "mayaRegionDone"
+    },
+    "mayaGateOpen": {
+     "__sentinel": "mayaGateOpen"
+    },
+    "maoriRegionDone": {
+     "__sentinel": "maoriRegionDone"
+    },
+    "maoriGateOpen": {
+     "__sentinel": "maoriGateOpen"
+    },
+    "guaraniRegionDone": {
+     "__sentinel": "guaraniRegionDone"
+    },
+    "guaraniGateOpen": {
+     "__sentinel": "guaraniGateOpen"
+    },
+    "tupaChoice": {
+     "__sentinel": "tupaChoice"
+    },
+    "navajoRegionDone": {
+     "__sentinel": "navajoRegionDone"
+    },
+    "navajoGateOpen": {
+     "__sentinel": "navajoGateOpen"
+    },
+    "tainoRegionDone": {
+     "__sentinel": "tainoRegionDone"
+    },
+    "tainoGateOpen": {
+     "__sentinel": "tainoGateOpen"
+    },
+    "akanRegionDone": {
+     "__sentinel": "akanRegionDone"
+    },
+    "akanGateOpen": {
+     "__sentinel": "akanGateOpen"
+    },
+    "haitiRegionDone": {
+     "__sentinel": "haitiRegionDone"
+    },
+    "haitiGateOpen": {
+     "__sentinel": "haitiGateOpen"
+    },
+    "igboRegionDone": {
+     "__sentinel": "igboRegionDone"
+    },
+    "igboGateOpen": {
+     "__sentinel": "igboGateOpen"
+    },
+    "kushRegionDone": {
+     "__sentinel": "kushRegionDone"
+    },
+    "kushGateOpen": {
+     "__sentinel": "kushGateOpen"
+    },
+    "madagascarRegionDone": {
+     "__sentinel": "madagascarRegionDone"
+    },
+    "madagascarGateOpen": {
+     "__sentinel": "madagascarGateOpen"
+    },
+    "aztecRegionDone": {
+     "__sentinel": "aztecRegionDone"
+    },
+    "aztecGateOpen": {
+     "__sentinel": "aztecGateOpen"
+    },
+    "mandeRegionDone": {
+     "__sentinel": "mandeRegionDone"
+    },
+    "mandeGateOpen": {
+     "__sentinel": "mandeGateOpen"
+    },
+    "laosRegionDone": {
+     "__sentinel": "laosRegionDone"
+    },
+    "laosGateOpen": {
+     "__sentinel": "laosGateOpen"
+    },
+    "zapotecRegionDone": {
+     "__sentinel": "zapotecRegionDone"
+    },
+    "zapotecGateOpen": {
+     "__sentinel": "zapotecGateOpen"
+    },
+    "songhaiRegionDone": {
+     "__sentinel": "songhaiRegionDone"
+    },
+    "songhaiGateOpen": {
+     "__sentinel": "songhaiGateOpen"
+    },
+    "shonaRegionDone": {
+     "__sentinel": "shonaRegionDone"
+    },
+    "shonaGateOpen": {
+     "__sentinel": "shonaGateOpen"
+    },
+    "nepalRegionDone": {
+     "__sentinel": "nepalRegionDone"
+    },
+    "nepalGateOpen": {
+     "__sentinel": "nepalGateOpen"
+    },
+    "bengalRegionDone": {
+     "__sentinel": "bengalRegionDone"
+    },
+    "bengalGateOpen": {
+     "__sentinel": "bengalGateOpen"
+    },
+    "tamilRegionDone": {
+     "__sentinel": "tamilRegionDone"
+    },
+    "tamilGateOpen": {
+     "__sentinel": "tamilGateOpen"
+    },
+    "mapucheRegionDone": {
+     "__sentinel": "mapucheRegionDone"
+    },
+    "mapucheGateOpen": {
+     "__sentinel": "mapucheGateOpen"
+    },
+    "transylvaniaRegionDone": {
+     "__sentinel": "transylvaniaRegionDone"
+    },
+    "transylvaniaGateOpen77": {
+     "__sentinel": "transylvaniaGateOpen77"
+    },
+    "albaniaRegionDone": {
+     "__sentinel": "albaniaRegionDone"
+    },
+    "albaniaGateOpen78": {
+     "__sentinel": "albaniaGateOpen78"
+    },
+    "walesRegionDone": {
+     "__sentinel": "walesRegionDone"
+    },
+    "walesGateOpen79": {
+     "__sentinel": "walesGateOpen79"
+    },
+    "scotlandRegionDone": {
+     "__sentinel": "scotlandRegionDone"
+    },
+    "scotGateOpen80": {
+     "__sentinel": "scotGateOpen80"
+    },
+    "irelandRegionDone": {
+     "__sentinel": "irelandRegionDone"
+    },
+    "irelandGateOpen81": {
+     "__sentinel": "irelandGateOpen81"
+    },
+    "polandRegionDone": {
+     "__sentinel": "polandRegionDone"
+    },
+    "polandGateOpen82": {
+     "__sentinel": "polandGateOpen82"
+    },
+    "bulgariaRegionDone": {
+     "__sentinel": "bulgariaRegionDone"
+    },
+    "bulgariaGateOpen83": {
+     "__sentinel": "bulgariaGateOpen83"
+    },
+    "serbiaRegionDone": {
+     "__sentinel": "serbiaRegionDone"
+    },
+    "serbiaGateOpen84": {
+     "__sentinel": "serbiaGateOpen84"
+    },
+    "croatiaRegionDone": {
+     "__sentinel": "croatiaRegionDone"
+    },
+    "croatiaGateOpen85": {
+     "__sentinel": "croatiaGateOpen85"
+    },
+    "sloveniaRegionDone": {
+     "__sentinel": "sloveniaRegionDone"
+    },
+    "sloveniaGateOpen86": {
+     "__sentinel": "sloveniaGateOpen86"
+    },
+    "bosniaRegionDone": {
+     "__sentinel": "bosniaRegionDone"
+    },
+    "bosniaGateOpen87": {
+     "__sentinel": "bosniaGateOpen87"
+    },
+    "montenegroRegionDone": {
+     "__sentinel": "montenegroRegionDone"
+    },
+    "montenegroGateOpen88": {
+     "__sentinel": "montenegroGateOpen88"
+    },
+    "macedoniaRegionDone": {
+     "__sentinel": "macedoniaRegionDone"
+    },
+    "macedoniaGateOpen89": {
+     "__sentinel": "macedoniaGateOpen89"
+    },
+    "galiciaRegionDone": {
+     "__sentinel": "galiciaRegionDone"
+    },
+    "galiciaGateOpen90": {
+     "__sentinel": "galiciaGateOpen90"
+    },
+    "icelandRegionDone": {
+     "__sentinel": "icelandRegionDone"
+    },
+    "icelandGateOpen91": {
+     "__sentinel": "icelandGateOpen91"
+    },
+    "sardiniaRegionDone": {
+     "__sentinel": "sardiniaRegionDone"
+    },
+    "sardiniaGateOpen92": {
+     "__sentinel": "sardiniaGateOpen92"
+    },
+    "sicilyRegionDone": {
+     "__sentinel": "sicilyRegionDone"
+    },
+    "sicilyGateOpen93": {
+     "__sentinel": "sicilyGateOpen93"
+    },
+    "maltaRegionDone": {
+     "__sentinel": "maltaRegionDone"
+    },
+    "maltaGateOpen94": {
+     "__sentinel": "maltaGateOpen94"
+    },
+    "cataloniaRegionDone": {
+     "__sentinel": "cataloniaRegionDone"
+    },
+    "cataloniaGateOpen95": {
+     "__sentinel": "cataloniaGateOpen95"
+    },
+    "brittanyRegionDone": {
+     "__sentinel": "brittanyRegionDone"
+    },
+    "brittanyGateOpen96": {
+     "__sentinel": "brittanyGateOpen96"
+    },
+    "srilankaRegionDone": {
+     "__sentinel": "srilankaRegionDone"
+    },
+    "srilankaGateOpen97": {
+     "__sentinel": "srilankaGateOpen97"
+    },
+    "cornwallRegionDone": {
+     "__sentinel": "cornwallRegionDone"
+    },
+    "cornwallGateOpen98": {
+     "__sentinel": "cornwallGateOpen98"
+    },
+    "corsicaRegionDone": {
+     "__sentinel": "corsicaRegionDone"
+    },
+    "corsicaGateOpen99": {
+     "__sentinel": "corsicaGateOpen99"
+    },
+    "balearicRegionDone": {
+     "__sentinel": "balearicRegionDone"
+    },
+    "balearicGateOpen100": {
+     "__sentinel": "balearicGateOpen100"
+    },
+    "isleofmanRegionDone": {
+     "__sentinel": "isleofmanRegionDone"
+    },
+    "isleofmanGateOpen101": {
+     "__sentinel": "isleofmanGateOpen101"
+    },
+    "asturiasRegionDone": {
+     "__sentinel": "asturiasRegionDone"
+    },
+    "asturiasGateOpen102": {
+     "__sentinel": "asturiasGateOpen102"
+    },
+    "estoniaRegionDone": {
+     "__sentinel": "estoniaRegionDone"
+    },
+    "estoniaGateOpen103": {
+     "__sentinel": "estoniaGateOpen103"
+    },
+    "kalungaRegionDone": {
+     "__sentinel": "kalungaRegionDone"
+    },
+    "kalungaGateOpen": {
+     "__sentinel": "kalungaGateOpen"
+    },
+    "kalungaPact": {
+     "__sentinel": "kalungaPact"
+    },
+    "somaliRegionDone": {
+     "__sentinel": "somaliRegionDone"
+    },
+    "somaliGateOpen105": {
+     "__sentinel": "somaliGateOpen105"
+    },
+    "somaliPact": {
+     "__sentinel": "somaliPact"
+    },
+    "ukraineRegionDone": {
+     "__sentinel": "ukraineRegionDone"
+    },
+    "ukraineGateOpen106": {
+     "__sentinel": "ukraineGateOpen106"
+    },
+    "ukrainePact": {
+     "__sentinel": "ukrainePact"
+    },
+    "portugalRegionDone": {
+     "__sentinel": "portugalRegionDone"
+    },
+    "portugalGateOpen107": {
+     "__sentinel": "portugalGateOpen107"
+    },
+    "portugalPact": {
+     "__sentinel": "portugalPact"
+    },
+    "denmarkRegionDone": {
+     "__sentinel": "denmarkRegionDone"
+    },
+    "denmarkGateOpen108": {
+     "__sentinel": "denmarkGateOpen108"
+    },
+    "denmarkPact": {
+     "__sentinel": "denmarkPact"
+    },
+    "bohemiaRegionDone": {
+     "__sentinel": "bohemiaRegionDone"
+    },
+    "bohemiaGateOpen109": {
+     "__sentinel": "bohemiaGateOpen109"
+    },
+    "bohemiaPact": {
+     "__sentinel": "bohemiaPact"
+    },
+    "swedenRegionDone": {
+     "__sentinel": "swedenRegionDone"
+    },
+    "swedenGateOpen110": {
+     "__sentinel": "swedenGateOpen110"
+    },
+    "swedenPact": {
+     "__sentinel": "swedenPact"
+    },
+    "colombiaRegionDone": {
+     "__sentinel": "colombiaRegionDone"
+    },
+    "colombiaGateOpen111": {
+     "__sentinel": "colombiaGateOpen111"
+    },
+    "colombiaPact": {
+     "__sentinel": "colombiaPact"
+    },
+    "hausaRegionDone": {
+     "__sentinel": "hausaRegionDone"
+    },
+    "hausaGateOpen112": {
+     "__sentinel": "hausaGateOpen112"
+    },
+    "hausaPact": {
+     "__sentinel": "hausaPact"
+    },
+    "kusuguSeen112": {
+     "__sentinel": "kusuguSeen112"
+    },
+    "dogonRegionDone": {
+     "__sentinel": "dogonRegionDone"
+    },
+    "dogonGateOpen113": {
+     "__sentinel": "dogonGateOpen113"
+    },
+    "dogonPact": {
+     "__sentinel": "dogonPact"
+    },
+    "siguiSeen113": {
+     "__sentinel": "siguiSeen113"
+    },
+    "englandRegionDone": {
+     "__sentinel": "englandRegionDone"
+    },
+    "englandGateOpen114": {
+     "__sentinel": "englandGateOpen114"
+    },
+    "englandPact": {
+     "__sentinel": "englandPact"
+    },
+    "windsorHornSeen114": {
+     "__sentinel": "windsorHornSeen114"
+    },
+    "swahiliRegionDone": {
+     "__sentinel": "swahiliRegionDone"
+    },
+    "swahiliGateOpen115": {
+     "__sentinel": "swahiliGateOpen115"
+    },
+    "swahiliPact": {
+     "__sentinel": "swahiliPact"
+    },
+    "moonriseSeen115": {
+     "__sentinel": "moonriseSeen115"
+    },
+    "dutchRegionDone": {
+     "__sentinel": "dutchRegionDone"
+    },
+    "dutchGateOpen116": {
+     "__sentinel": "dutchGateOpen116"
+    },
+    "dutchPact": {
+     "__sentinel": "dutchPact"
+    },
+    "swissRegionDone": {
+     "__sentinel": "swissRegionDone"
+    },
+    "swissGateOpen117": {
+     "__sentinel": "swissGateOpen117"
+    },
+    "swissPact": {
+     "__sentinel": "swissPact"
+    },
+    "greekRegionDone": {
+     "__sentinel": "greekRegionDone"
+    },
+    "greekGateOpen118": {
+     "__sentinel": "greekGateOpen118"
+    },
+    "greekPact": {
+     "__sentinel": "greekPact"
+    },
+    "japan2RegionDone": {
+     "__sentinel": "japan2RegionDone"
+    },
+    "japan2GateOpen119": {
+     "__sentinel": "japan2GateOpen119"
+    },
+    "japan2Pact": {
+     "__sentinel": "japan2Pact"
+    },
+    "fusionCores": 0,
+    "mercyStreak": 0,
+    "storyThreads": 0,
+    "resoPeak": 0
+   }
+  }
+ ]
+}
