@@ -7,7 +7,7 @@ Branch `svelte-mvp`. `main` / nighthunt.dawnstudio.app stay on the prototype (`p
 | Step | State | Gate |
 |---|---|---|
 | a. Data layer + save schema | **green** | `npm test` — 12 checks: every UPPERCASE canon table hashes identically to the prototype running in headless Chrome; `normalizeSave` matches the prototype on 7 seeded saves; all 359 engine-written save fields survive migration; `coreAudit` zero data findings; drift gate fails if `play/index.html` changed since the last extract |
-| b. Seeded gate harness | **blocked** | the in-page harness (`gateSelfCheck` → `window.__gateReport`) left the prototype's shipped bytes in f44f795 (2026-12-01); no current source of it is in this repo. `tools/legacy-gate-probe.mjs` runs the last shipped copy against the current prototype |
+| b. Seeded gate harness | **blocked** | last shipped harness vs current prototype: 200/222 green, 22 red (fixtures/legacy-gate-probe.json); the in-page harness (`gateSelfCheck` → `window.__gateReport`) left the prototype's shipped bytes in f44f795 (2026-12-01); no current source of it is in this repo. `tools/legacy-gate-probe.mjs` runs the last shipped copy against the current prototype |
 | c–e. Pixi world, Svelte shell, playable loop | not started | wait for b |
 
 ## Commands

@@ -1,0 +1,32 @@
+{
+ "note": "last shipped gateSelfCheck (from f44f795^:play/index.html) run against the current prototype bytes",
+ "harnessSourceMd5": "b407ae755550b75bee99814ea6a06b0f",
+ "protoMd5": "c3d7faf1b8b57adab4868a02d85d5277",
+ "ranAt": "2026-12-06",
+ "total": 222,
+ "passed": 200,
+ "red": [
+  "gest.tapSelfShield | 撳自己 → pending・shieldT 0",
+  "gest.doubleTapBurst | 第一下待定焦點・第二下玉爆・焦點原封不動",
+  "judge.inputBuffer | 冷卻中㩒定 → 緩衝成立（150ms）・冷卻完嗰幀即刻出招",
+  "cap.budgetFormula | 上限 = 16＋帳號Lv＋擴容行囊×2＋本局等級 = 16",
+  "vs.pilot60 | Cannot read properties of undefined (reading '0')",
+  "cap.levelGrant | 升級俾位：Lv.5 → Lv.6 嗰刻 capBudget 16 → 16（+1）— budget 由等級即時派生，所以俾位一定喺 draft 開之前生效",
+  "card.oneline | 一句話卡面：完整性 — 武器 399／物品 272／算子 253 全部有 authored oneLine（缺：sandblade,peakbow,eyeblade,surgelance,cohobastaff,silkfang,talebell,sankofastaff,cro",
+  "vs.draft | Cannot read properties of undefined (reading '0')",
+  "p0.spawn | Cannot read properties of undefined (reading '0')",
+  "tut.start | TUT_LIVE is not defined",
+  "tut.freeze.error | TUT_LIVE is not defined",
+  "lit.teach | TUT_LIVE is not defined",
+  "dormant.hit | 沉睡守巢者（崑崙墟）受擊 → HP 不變・reason=dormant・預警啟動（warnAt 有值・未 wake）；玩家喺圈外 → 預警取消返瞓、burn/poison 殘留清零（burnT=2・poisonT=3）",
+  "dot.cheese | 上毒／燃後離場 → boss 追出 leash 即 reset：HP 全滿（168.5/812.5）・burn/poison 清零・返瞓；reset 後 DoT 跳傷再試 → HP 不變（冇得上毒行開毒死）",
+  "kite.reset | 拉仇恨出 leash ×2 → 每次 teleport 返巢全滿＋返瞓；擊殺數不變（1）・場上掉落不變（33）・收穫不變（1）— reset 零獎勵",
+  "p0.serial | Cannot set properties of undefined (setting 'activeStep')",
+  "p0.watchdog | Cannot read properties of undefined (reading '0')",
+  "xp.pace | XP 節奏（種子 pilot 實測）：第一張 draft 喺 -1.0s（目標帶 40–70s・舊曲線約 15s）・第二張隔 —s（≥10s，唔連爆）・首三波 draft 總數 0 ≤ 波數+1=4（一波一張上下）・曲線：Lv.1→2 需求 580（前置 575）",
+  "freeze.measure | Cannot read properties of undefined (reading '0')",
+  "draft.face | Cannot read properties of undefined (reading '0')",
+  "freeze.visible | TUT_LIVE is not defined",
+  "lair.balance | NH-STARTFLOW 巢穴再平衡（dorm1 API 對應）：波1 啟用級（雷澤封印・冇守巢者・崑崙墟 active）=true；企出生點連 tick → 零 wake／零預警=true；入已啟用巢圈（邊緣觸發）→ 先 3 秒預警未 wake=true；預警期滿 → wake"
+ ]
+}
