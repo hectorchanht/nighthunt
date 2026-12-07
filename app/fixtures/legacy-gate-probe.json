@@ -1,8 +1,8 @@
 {
- "note": "last shipped gateSelfCheck (from f44f795^:play/index.html) run against the current prototype bytes",
+ "note": "last shipped gateSelfCheck (from f44f795^:play/index.html, md5 b407ae75…) run against the current prototype bytes; the 22 red rows are the divergence list (prototype vs its own last harness) — `npm run gate` fails on any new red",
  "harnessSourceMd5": "b407ae755550b75bee99814ea6a06b0f",
- "protoMd5": "c3d7faf1b8b57adab4868a02d85d5277",
- "ranAt": "2026-12-06",
+ "protoMd5": "31af6c03c7308ac7839e4e58ee716e39",
+ "ranAt": "2026-12-07",
  "total": 222,
  "passed": 200,
  "red": [
@@ -12,7 +12,7 @@
   "cap.budgetFormula | 上限 = 16＋帳號Lv＋擴容行囊×2＋本局等級 = 16",
   "vs.pilot60 | Cannot read properties of undefined (reading '0')",
   "cap.levelGrant | 升級俾位：Lv.5 → Lv.6 嗰刻 capBudget 16 → 16（+1）— budget 由等級即時派生，所以俾位一定喺 draft 開之前生效",
-  "card.oneline | 一句話卡面：完整性 — 武器 399／物品 272／算子 253 全部有 authored oneLine（缺：sandblade,peakbow,eyeblade,surgelance,cohobastaff,silkfang,talebell,sankofastaff,cro",
+  "card.oneline | 一句話卡面：完整性 — 武器 438／物品 296／算子 277 全部有 authored oneLine（缺：sandblade,peakbow,eyeblade,surgelance,cohobastaff,silkfang,talebell,sankofastaff,cro",
   "vs.draft | Cannot read properties of undefined (reading '0')",
   "p0.spawn | Cannot read properties of undefined (reading '0')",
   "tut.start | TUT_LIVE is not defined",
@@ -28,5 +28,6 @@
   "draft.face | Cannot read properties of undefined (reading '0')",
   "freeze.visible | TUT_LIVE is not defined",
   "lair.balance | NH-STARTFLOW 巢穴再平衡（dorm1 API 對應）：波1 啟用級（雷澤封印・冇守巢者・崑崙墟 active）=true；企出生點連 tick → 零 wake／零預警=true；入已啟用巢圈（邊緣觸發）→ 先 3 秒預警未 wake=true；預警期滿 → wake"
- ]
+ ],
+ "harnessFile": "harness/gate-selfcheck.f44f795-parent.js"
 }

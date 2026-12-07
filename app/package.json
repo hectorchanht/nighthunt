@@ -10,7 +10,8 @@
     "check": "svelte-check --tsconfig ./tsconfig.json",
     "build": "vite build && node tools/stamp-sw.mjs",
     "dev": "vite",
-    "probe:legacy-gate": "node tools/legacy-gate-probe.mjs"
+    "probe:legacy-gate": "node tools/legacy-gate-probe.mjs harness/gate-selfcheck.f44f795-parent.js",
+    "gate": "node tools/legacy-gate-probe.mjs harness/gate-selfcheck.f44f795-parent.js --check fixtures/legacy-gate-probe.json"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "7.3.2",

@@ -171,12 +171,16 @@ async function oracle () {
       for (const n of ${JSON.stringify(exportNames)}) { try { out[n]=H(S(eval(n))) } catch(e){ out[n]='ERR:'+e.message } } return out })()`)
     // which SAVE fields does the engine write? (lossless-migration oracle)
     const written = [...new Set([...main.matchAll(/\bSAVE\.([A-Za-z_$][\w$]*)\s*(?:=(?!=)|\+=|-=|\|\|=|\?\?=)/g)].map(m => m[1]))].sort()
+    // Date.now is pinned while the cases normalize: the engine stamps createdAt/updatedAt with the wall
+    // clock, which made the drift gate fail on every re-run (seen 2026-12-07 on WAVE-132)
     const saves = await page.evaluate(`(function(){ const cases=${JSON.stringify(SAVE_CASES)}; const written=${JSON.stringify(written)}; const out=[];
+      const realNow=Date.now; Date.now=()=>1767225600000; try {
       for (const [id,inp0] of cases){ let inp=inp0;
         if (inp==='__DEFAULT__') inp=defaultSave();
         if (inp==='__SENTINEL__'){ inp=defaultSave(); for (const k of written) if (!(k in inp)) inp[k]={__sentinel:k}; }
         const res=normalizeSave(JSON.parse(JSON.stringify(inp)));
         out.push({id, input: inp, output: JSON.parse(JSON.stringify(res))}); }
+      } finally { Date.now=realNow }
       return out })()`)
     // The in-page seeded gate (gateSelfCheck → window.__gateReport) left the shipped bytes in f44f795
     // (NH-JIT, 2026-12-01). Record its presence honestly instead of waiting for it.
