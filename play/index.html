@@ -128,6 +128,15 @@
       #hudMain .hud-chip .px{ display:inline; font-size:.46rem; margin-right:.22rem; vertical-align:.14em; }
       #hudMain .hud-chip b{ font-size:.84rem; max-width:100%; overflow:hidden; text-overflow:ellipsis; }
       #hudMain .icon-btn{ width:2.5rem; height:2.5rem; min-height:2.5rem; flex:0 0 auto; }
+      /* NH-FOCUS-LOCK（GAME FOCUS LOCK，Hector GOLD 2026-11-21）— dawn-game-lock v1：畫面鎖嘅可見面。
+         HUD 右上角、44×44 hit box、icon 22px＝而家嘅狀態（鎖／未鎖）；㩒一下切換；開波自動鎖。
+         規則同 Song Beat（OpenMusic songbeat-scroll-lock.ts）一模一樣：roundStart→鎖、roundEnd→放、toggle→反轉。 */
+      #hudMain .icon-btn.dgl-toggle{ width:2.75rem; height:2.75rem; min-height:2.75rem; flex:0 0 auto; display:grid; place-items:center; padding:0; color:var(--ink-dim); }
+      .dgl-toggle svg{ width:22px; height:22px; display:block; pointer-events:none; }
+      #hudMain .icon-btn.dgl-toggle[aria-pressed="true"]{ background:var(--jade-lo); border-color:var(--jade-hi); color:#eafff4; } /* 鎖住＝實心玉色底＋合鎖 icon；未鎖＝暗底＋開鎖 icon（兩重提示） */
+      html.dgl-locked, html.dgl-locked body{ overflow:hidden; overscroll-behavior:none; touch-action:none; }
+      html.dgl-locked body{ position:fixed; inset:0; width:100%; }
+      html:not(.dgl-locked) body{ overscroll-behavior:auto; }
       @media (max-width:430px){
         #hudMain .hud-chip .px{ display:none; }
         #hudMain .hud-chip.jade .px{ display:inline; }
@@ -530,6 +539,7 @@
          舊版底部浮卡＋中央 announce 雙出同一步內容（Hector 2026-11-30 真機截圖）已廢：announce 唔再出教學步，bar 係唯一出處。 */
       #tutBar{ position:absolute; left:50%; transform:translateX(-50%); top:calc(env(safe-area-inset-top, 0px) + .45rem); z-index:70; display:none; align-items:center; gap:.45rem; width:94%; max-width:94%; max-height:44px; overflow:hidden; background:rgba(13,10,8,.92); border:2px solid var(--jade); color:var(--ink); padding:.28rem .4rem .28rem .6rem; } /* NH-FTUE-FIX2：width 94%（＝原 max-width 設計上限）— shrink-to-fit 之下 pill 文字 flex 尺寸塌成 min-content 逐字直排，定闊先有得 wrap */
       #tutBar.on{ display:flex; }
+      #tutBar{ left:.4rem; right:calc(env(safe-area-inset-right,0px) + 3.75rem); width:auto; max-width:none; transform:none; } /* NH-FOCUS-LOCK：教學 bar 讓出右上角 — 畫面鎖掣（#lockBtn）任何時候都睇得到、㩒得到；left＋right 定闊（唔係 shrink-to-fit），pill 文字照 wrap */
       /* NH-JIT ⑤：首次死亡教學行（死亡面內、按死因分行） */
       #deathTeach{ display:none; margin:.4rem 0; padding:.5rem .6rem; border:2px solid var(--jade-lo); background:rgba(13,10,8,.6); font-size:.8rem; line-height:1.55; text-align:left; }
       #deathTeach.on{ display:block; }
@@ -687,6 +697,7 @@
           <div class="hud-chip jade"><span class="px nh-ico" data-icon="gem" style="color:var(--jade-hi)"></span><b id="jadeText">0</b></div>
           <div class="hud-chip"><span class="px">LV</span><b id="lvlText">Lv.1</b></div>
           <button class="icon-btn" id="pauseBtn" aria-label="暫停">❚❚</button>
+          <button class="icon-btn dgl-toggle" id="lockBtn" type="button" aria-pressed="false" data-state="unlocked" aria-label="鎖定畫面" title="鎖定畫面"></button>
         </div>
         <div id="zoneStrip" aria-hidden="true"><div id="zoneFill"></div></div>
         <div class="hud-row" id="polWrap" style="display:none"><div class="hud-chip" id="polChip" style="border-color:#b678e8; color:#d8b0f8">污染澤</div></div>
@@ -32330,7 +32341,7 @@ if (a && a.pairTeleT > 0){ a.pairTeleT -= dt; if (a.pairTeleT <= 0) pairedComboS
 if (!a ||!b){ if (a) a.pairCd = PAIRED_COMBO.chargeS; continue;}
 if (a.pairCd == null) a.pairCd = PAIRED_COMBO.chargeS; a.pairCd -= dt;
 if (a.pairCd <= 0){ a.pairCd = PAIRED_COMBO.chargeS; a.pairCx = G.player.x; a.pairCy = G.player.y; a.pairTeleT = PAIRED_COMBO.warnS;
-fwCutin("雙生連攜", def.name + " — " + PAIRED_COMBO.warnS + " 秒後圈內 " + PAIRED_COMBO.dmg + " 傷，走出圈！", "#e8b4d8", "攜");
+if(!G.roundLive) fwCutin("雙生連攜", def.name + " — " + PAIRED_COMBO.warnS + " 秒後圈內 " + PAIRED_COMBO.dmg + " 傷，走出圈！", "#e8b4d8", "攜");
 dmgNum(a.x, a.y - 24, "連攜・" + def.name, "#e8b4d8", true); dmgNum(b.x, b.y - 24, "連攜・" + def.name, "#e8b4d8", true);}}}
 /* ================= WAVE-23-ARABIA 雙行為：沙暴 SANDSTORM ＋ 三願 WISH（單一常數表・印值＝計值） =================
 沙暴：每 30 秒一轉，頭 8 秒風暴窗口 — 沙漠系怪（DESERT_IDS）移速 ×1.30／攻速 ×1.25，玩家彈道散佈 ±0.12 rad（stormJitterRad）；
@@ -40505,6 +40516,7 @@ function newGame(){
     firstKillDone:false, firstTarget:null, eventFogT:0, deathBoss:null, deathCause:"swarm", deathPrepared:false, aimDir:{x:1,y:0}, booksThisRun:0,
     noted1000:false, noted10000:false, crescendoDone:false, lastHurtType:null,
   };
+  try{ if(window.DawnGameLock) DawnGameLock.dispatch("roundEnd"); }catch(e){} /* NH-FOCUS-LOCK：新局未開波 = 未鎖 */
   try{ gearUndoState=null; if(gearToastTimer){ clearTimeout(gearToastTimer); gearToastTimer=null; } const _gt0=$("gearToast"); if(_gt0){ _gt0.style.display="none"; _gt0.style.pointerEvents="none"; } }catch(e){} /* NH-STARTFLOW 開局淨化：跨局殘留決定面／復原狀態喺 newGame 一律清走 */
   refreshSkillFlags();
   refreshSets();
@@ -41042,7 +41054,7 @@ function showBossCard(kind, lairId){
   card.classList.add("on");
 }
 function hideBossCard(){ const c=$("bossCard"); if(c) c.classList.remove("on"); }
-function showLootCard(key){ spawnImpact("pickup_rare", G&&G.player?G.player.x:0, G&&G.player?G.player.y-44:0);
+function showLootCard(key){ if(G && G.roundLive){ G.bossLootHeld=key; return; } /* NH-FOCUS-LOCK：波中唔彈名器卡 — 波末 settleRound 開箱 */ spawnImpact("pickup_rare", G&&G.player?G.player.x:0, G&&G.player?G.player.y-44:0);
   const d=WEAPONS[key], el=$("lootCard"); if(!d||!el) return;
   G.bossLoot=key; $("lootGlyph").innerHTML=iconSvg("loot",26); $("lootGlyph").style.color=d.color; $("lootName").textContent=d.name;
   el.classList.add("on");
@@ -41288,8 +41300,52 @@ function waveDuration(n){
   if(n<5) return WAVE_TIME[n]||30;
   return 45;
 }
+/* ---------- NH-FOCUS-LOCK：dawn-game-lock v1（畫面鎖）----------
+   一個 reducer、一個可見掣：同 Song Beat 同一套規則（roundStart→鎖・roundEnd→放・toggle→反轉）。
+   鎖住 = html.dgl-locked：html/body overflow hidden＋overscroll-behavior none＋touch-action none＋body position fixed — 頁面唔會被拖／彈／捲。
+   G.roundLive = 「一波進行中」單一出處：startWave／startDuel 設 true；endWave／bossDownFlow／死亡／決鬥完結設 false。
+   波中規則（GAME FOCUS LOCK c）：除非玩家自己㩒，冇嘢喺戰場上面彈出 — 升級 draft、人手裝備卡、自動裝備 toast、首領名器卡全部排到波末（settleRound）。 */
+const DawnGameLock = (function(){
+  const ICON_LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+  const ICON_OPEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>';
+  function next(locked, ev){ if(ev==="roundStart") return true; if(ev==="roundEnd") return false; if(ev==="toggle") return !locked; return !!locked; }
+  let locked=false, btn=null;
+  function render(){
+    document.documentElement.classList.toggle("dgl-locked", locked);
+    if(btn){ btn.setAttribute("aria-pressed", locked?"true":"false"); btn.dataset.state=locked?"locked":"unlocked"; btn.innerHTML=locked?ICON_LOCK:ICON_OPEN; }
+    if(locked){ try{ if(window.scrollX||window.scrollY) window.scrollTo(0,0); }catch(e){} }
+  }
+  function dispatch(ev){ locked=next(locked, ev); render(); return locked; }
+  function mount(el){ if(!el||btn===el) return; btn=el; el.addEventListener("pointerdown", e=>e.stopPropagation()); el.addEventListener("click", e=>{ e.stopPropagation(); dispatch("toggle"); el.blur(); }); render(); }
+  return { next:next, dispatch:dispatch, mount:mount, isLocked:()=>locked };
+})();
+window.DawnGameLock = DawnGameLock;
+DawnGameLock.mount(document.getElementById("lockBtn"));
+function settleRound(cont){ /* NH-FOCUS-LOCK：波末結算單一出處 — 波中排咗隊嘅首領名器卡／裝備決定喺呢度先呈現，全部清完先 cont（draft／商店） */
+  if(!G){ if(cont) cont(); return; }
+  G.mode="settle"; /* 世界凍結：唔係 play，loop 唔再 update（唔會重複 endWave） */
+  if(G.bossLootHeld){ const key=G.bossLootHeld; G.bossLootHeld=null;
+    if(WEAPONS[key]){ startChestCeremony({ jade:chestJadeRoll(), item:{key:key, stars:2, god:null}, tier: evoGateOpen()?"silver":"gold", bank:true, onDone:()=>settleRound(cont) }); return; } }
+  while(G.lootQueue && G.lootQueue.length){ const inst=G.lootQueue.shift(); const v=autoGearVerdict(inst);
+    if(v==="manual"){ G.pendingLoot=inst; G._settleCont=cont; showLootChoice(); return; }
+    applyAutoGear(inst, v); }
+  G._settleCont=null; if(cont) cont();
+}
+function bankHeldLoot(){ /* NH-FOCUS-LOCK：一波未完就倒下 — 排隊中嘅掉落唔准消失，照入今局收穫（同人手「入庫」一樣） */
+  if(!G) return;
+  const keep=(inst)=>{ if(inst&&WEAPONS[inst.key]) G.runFinds.push({kind:"weapon", key:inst.key, name:WEAPONS[inst.key].name, stars:inst.stars||0, god:inst.god||null, dual:inst.dual||null, sealed:false}); };
+  (G.lootQueue||[]).forEach(keep); G.lootQueue=[];
+  if(G.bossLootHeld){ keep({key:G.bossLootHeld, stars:2}); G.bossLootHeld=null; }
+}
+function roundOver(){ /* NH-FOCUS-LOCK：一波完（波末／首領倒／死亡／決鬥完）— 放鎖＋寶箱升級轉做 pending */
+  if(!G) return;
+  G.roundLive=false; G._roundEndedAt=G.wave;
+  if(G.cratePending>0){ G.pendingLevels=(G.pendingLevels||0)+G.cratePending; G.cratePending=0; }
+  DawnGameLock.dispatch("roundEnd");
+}
 function startWave(n){
   G.wave=n; G.forkPicked=false; refreshSkillFlags();
+  G.roundLive=true; G._roundEndedAt=null; DawnGameLock.dispatch("roundStart"); /* NH-FOCUS-LOCK：開波自動鎖 */
   if(n===1) daTrack("run_start",{mode:G.modeId||"standard"}); /* Dawn Analytics：開局（mode = 模式 slug） */
   if(n===4) daMilestone("wave_3_clear"); if(n===6) daMilestone("wave_5_clear"); /* 入到第 4／6 波 = 前一里程碑波已清 */
   daScreen("battle");
@@ -41476,6 +41532,8 @@ function updateSweep(dt){
 }
 function clearField(){ clearEnemiesOnly(); G.pickups.length=0; }
 function endWave(){
+  if(!G.roundLive && G._roundEndedAt===G.wave) return; /* NH-FOCUS-LOCK：同一波唔准結兩次 */
+  roundOver();
   G.waveGearDrops=0; G.forkMod=null; /* WAVE 5 險道 fork 只保一波 */
   const p0=G.player;
   /* WAVE-3-HORDE 潮壓：今波清潮速度評分（tideScoreFor — 印＝計，入全夜帳） */
@@ -41484,18 +41542,19 @@ function endWave(){
   if(typeof hasBoon==="function" && hasBoon("dem_earth") && p0.hp>0){ const dh=Math.round(p0.maxHp*0.05); if(dh>0 && p0.hp<p0.maxHp){ p0.hp=Math.min(p0.maxHp, p0.hp+dh); dmgNum(p0.x, p0.y-64, "大地之息 +"+dh, "#7df0bb", true); } } /* 恩賜・大地之息：每波開始回復 5% 最大生命（波末派息後、清場前結算） */
   try{ flushGodTrials(); }catch(err){} /* Wave B 試煉累計入帳 */
   clearEnemiesOnly();
-  startSweep(()=>{
+  startSweep(()=>settleRound(()=>{
     if(G.pendingLevels>0){ G.afterWave="shop"; openDraft(); }
     else openShop();
-  });
+  }));
 }
 function bossDownFlow(){
+  roundOver(); /* NH-FOCUS-LOCK */
   G.bossDown=true; clearEnemiesOnly();
-  startSweep(()=>{
+  startSweep(()=>settleRound(()=>{
     if(G.wave>=15 && !G.nightChoiceDone){ showNightChoice(); }
     else if(G.pendingLevels>0){ G.afterWave="milestone"; openDraft(); }
     else showMilestone();
-  });
+  }));
 }
 function showNightChoice(){
   G.mode="nightchoice"; hideAll(); $("nightOverlay").classList.add("on"); sfx.level();
@@ -41792,7 +41851,7 @@ function resoCast(pet, tgt, pbase){ /* 共鳴技：行既有寵技掣位（寵�
   for(const o of G.enemies.slice()){ if(!o.dead && Math.hypot(o.x-pet.x, o.y-pet.y)<130){ damageEnemy(o, dm, false, "pet"); if(pet.elem) applyElementHit(o, pet.elem, 1); } }
   G.rings.push({x:pet.x, y:pet.y, r:16, life:0.5, max:0.5});
   G.resoSkills=(G.resoSkills||0)+1; G.lastResoSkill=locName(tier);
-  fwCutin(locName(tier), "靈魂共鳴 "+Math.round(before)+"% → "+Math.round(G.reso)+"%（消耗 "+tier.cost+"）", tier.col, "魂"); /* 玉爆級時刻：既有 Cut-in 待遇 */
+  if(!G.roundLive) fwCutin(locName(tier), "靈魂共鳴 "+Math.round(before)+"% → "+Math.round(G.reso)+"%（消耗 "+tier.cost+"）", tier.col, "魂"); /* 玉爆級時刻：既有 Cut-in 待遇 */
   dmgNum(pet.x, pet.y-40, locName(tier)+"！共鳴 −"+tier.cost, tier.col, true);
   return true;
 }
@@ -42372,11 +42431,11 @@ function handleLootInstance(inst){
   applyAutoGear(inst, verdict);
 }
 function routeLootInstance(inst){
-  if(!G || G.mode!=="play" || G.pendingLoot || !(G.kills>0)){ (G.lootQueue=G.lootQueue||[]).push(inst); return; } /* draft／商店／結算期間＋第一隻怪死之前：一律排隊，唔疊面（NH-STARTFLOW：開局唔准觸發 autoGear／回收決定面） */
+  if(!G || G.mode!=="play" || G.roundLive || G.pendingLoot || !(G.kills>0)){ (G.lootQueue=G.lootQueue||[]).push(inst); return; } /* NH-FOCUS-LOCK：波中一律排隊，波末 settleRound 先呈現 */ /* draft／商店／結算期間＋第一隻怪死之前：一律排隊，唔疊面（NH-STARTFLOW：開局唔准觸發 autoGear／回收決定面） */
   handleLootInstance(inst);
 }
 function drainLootQueue(){
-  if(!G || G.mode!=="play" || G.pendingLoot || !(G.lootQueue&&G.lootQueue.length)) return;
+  if(!G || G.mode!=="play" || G.roundLive || G.pendingLoot || !(G.lootQueue&&G.lootQueue.length)) return; /* NH-FOCUS-LOCK：波中唔 drain */
   if(!(G.kills>0)) return; /* NH-STARTFLOW：未有真 kill 之前唔 drain — 非 kill 來源（開局整備／復原回隊）排到 firstKill 後先處理 */
   handleLootInstance(G.lootQueue.shift());
 }
@@ -42387,7 +42446,7 @@ const CEREMONY_DUR = { erupt:0.5, settle:0.4, vacuum:0.45, tally:0.75, reveal:0.
 function chestJadeRoll(){ return 15 + ((G&&G.wave)||1)*3 + Math.floor(Math.random()*10); } /* 寶箱玉：開箱嗰刻 roll 一次，儀式結算對呢個數 */
 function startChestCeremony(contents){
   if(!G || !G.player) return;
-  const c={ phase:"erupt", t:0, jade:contents.jade||0, item:contents.item||null, tier:contents.tier||"gold", bank:!!contents.bank, x:G.player.x, y:G.player.y, tallyShown:0, applied:false, coins:[], tickAt:0 };
+  const c={ onDone:contents.onDone||null, phase:"erupt", t:0, jade:contents.jade||0, item:contents.item||null, tier:contents.tier||"gold", bank:!!contents.bank, x:G.player.x, y:G.player.y, tallyShown:0, applied:false, coins:[], tickAt:0 };
   G.ceremony=c; G.mode="ceremony"; hideAll(); $("ceremonyOverlay").classList.add("on");
   $("ceremonyGlyph").innerHTML = iconSvg("chest", 46);
   $("ceremonyItem").innerHTML=""; $("ceremonyTally").textContent="玉 +0";
@@ -42425,6 +42484,7 @@ function finishCeremony(){ const c=G.ceremony; if(!c||c.applied) return; c.appli
       if(G.weapons.length<capCatCap("w") && !G.weapons.find(w=>w.key===c.item.key)) /* WAVE-P0-CAP */{ G.weapons.push(rollInstance({key:c.item.key, lv:1, tier:2, cd:0})); refreshSets(); }
       dmgNum(G.player.x, G.player.y-52, "名器【"+WEAPONS[c.item.key].name+"】入手！夜市封存先永久入庫", "#f2c94c", true); sfx.level(); renderMenu();
     } else routeLootInstance(c.item); /* 其他寶箱路：名器壓軸之後先到裝備決定（序列化：儀式 > pickup） */ }
+  if(c.onDone) c.onDone(); /* NH-FOCUS-LOCK：波末開箱完 → 返 settleRound 繼續 */
 }
 function skipCeremony(){ if(G&&G.ceremony){ const c=G.ceremony; c.tallyShown=c.jade; $("ceremonyTally").textContent="玉 +"+c.jade; if(c.item) showCeremonyItem(); finishCeremony(); } }
 $("ceremonyOverlay").addEventListener("click", ()=>skipCeremony());
@@ -42453,6 +42513,7 @@ function resolveLootChoice(how){
   } else { const v=Math.max(8,Math.round(scoreOf(inst.key,1,inst.stars,inst.god)/2)); G.jade+=v; dmgNum(G.player.x,G.player.y-52,"回收 +"+v+" 玉","#c9b894",true); }
   if(how==="equip") G.runFinds.push({kind:"weapon", key:inst.key, name:WEAPONS[inst.key].name, stars:inst.stars||0, god:inst.god||null, dual:inst.dual||null, sealed:false});
   sfx.buy(); updateHUD();
+  if(G._settleCont){ const sc=G._settleCont; G._settleCont=null; settleRound(sc); return; } /* NH-FOCUS-LOCK：波末結算中 → 下一件／繼續去 draft／商店 */
   if(consumeDraftQueue()) return; /* NH-P0-FIX：卡面清咗先開返排隊中嘅 draft（單一消費點 consumeDraftQueue，取代舊 inline 分支） */
   drainLootQueue(); /* 隊入面下一件照行自動／人手分流（唔再盲彈卡） */
 }
@@ -43181,7 +43242,7 @@ const DRAFT_OPEN_MS = 0; /* NH-FTUE-FIX 追加3：draft 開面過渡 = 0ms — t
 const DRAFT_FACE_TEXT_MAX = 80; /* NH-FTUE-FIX 追加2：draft 決策面可見非卡文字上限（字元）— 標題＋一行提示＋流派掣，解釋一律入披露層；harness draft.face 對照 */
 function openDraft(){
   if(G && G.pendingLoot){ G.draftQueued=true; return; } /* C-P1-2：人手卡未決 → draft 排隊，唔疊面；resolveLootChoice 會補開 */
-  if(typeof gearUndoState!=="undefined" && gearUndoState){ if(G) G.draftQueued=true; return; } /* NH-P0-FIX：裝備決定（復原）未決 → draft 同樣排隊（決定卡 > draft）；gearToastHide／undoAutoGear 收尾經 consumeDraftQueue 補開 */
+  /* NH-FOCUS-LOCK：舊「復原 toast 未清 → draft 排隊」閘已移除 — toast 而家只喺波末出，z-index 24 浮喺 draft 面（10）之上照㩒得；排隊會令波末停喺 play 重複 endWave */ /* NH-P0-FIX：裝備決定（復原）未決 → draft 同樣排隊（決定卡 > draft）；gearToastHide／undoAutoGear 收尾經 consumeDraftQueue 補開 */
   G.mode="draft"; G.timeScale=(typeof G.tsTarget==="number")?G.tsTarget:(G.timeScale||1); /* 開面嗰下 timeScale 直接 snap 去目標（DRAFT_OPEN_MS=0） */
   jitFire("draft"); /* NH-JIT ②：首次 draft 開面嗰刻先出揀牌提示（bar 喺 draft 面之上，揀咗即收） */ hideAll(); $("draftOverlay").classList.add("on"); /* 全屏接管＋世界凍結（loop 只喺 play/sweep 行 update）— 揀牌係儀式，零時間壓力 */
   if(!G.draftOffered) G.draftOffered=draftOfferNew(); /* 牌一出就鎖定：睇流派來回唔重擲 */
@@ -51110,7 +51171,7 @@ $("titleEnterBtn").addEventListener("click", e=>{ if(!flowTapOk(e)) return; flow
 $("storyNextBtn").addEventListener("click", e=>{ if(!flowTapOk(e)) return; flowClick(); beep(440,0.07,"square",0.04); if(storyIdx<STORY_PANELS.length-1) storyShow(storyIdx+1); else storyEnd(); });
 $("storySkipBtn").addEventListener("click", e=>{ if(!flowTapOk(e)) return; flowClick(); storyEnd(); });
 $("prepStartBtn").addEventListener("click", e=>{ if(!flowTapOk(e)) return; flowClick(); beep(523,0.1,"square",0.05); prepGo(); });
-function instantRestart(){ newGame(); launchRun(); if(G.pendingLevels>0) openDraft(); }
+function instantRestart(){ newGame(); prepGo(); } /* NH-FOCUS-LOCK：開局整備 draft 喺 launch 之前（同 prepGo），唔喺第 1 波上面疊 */
 $("startBtn").addEventListener("click", e=>{ if(!flowTapOk(e)) return; beep(523,0.1,"square",0.05); flowClick(); if(G.heroId!==selHero||G.modeId!==selMode||G.calamity!==((selMode==="calamity")?selCalamity:0)) newGame(); const fresh=((SAVE.totals&&SAVE.totals.runs)||0)===0 && SAVE.tut && SAVE.tut.state==="active"; if(fresh) showPrep(); else prepGo(); /* NH-STARTFLOW：首次經 PREP 面先 launch；返嚟嘅玩家直出獵（startPick draft 係 prepGo 內嘅出獵整備面，launch 前揀好） */ });
 $("restartBtn").addEventListener("click", instantRestart);
 $("restartBtn2").addEventListener("click", instantRestart);
@@ -51794,7 +51855,7 @@ function update(dt){
       if(!lair.alive) lair.woken=false;
       if(!lair.alive){ lair.respawnT-=dt; if(lair.respawnT<=0){ if(!lairUnlocked(lair)){ lair.respawnT=5; /* 波次封印中：唔准偷步重生 */ } else { const lb=spawnLairBoss(lair); if(lb){ lair.alive=true; dmgNum(p.x,p.y-58,lair.name+" 首領重生","#e0684a",true); } else lair.respawnT=5; /* 守門者未放行（出雲深淵）：靜靜等，唔扮重生 */ } } }
     }
-    if(G.cratePending>0 && G.mode==="play"){ G.cratePending--; G.pendingLevels++; openDraft(); return; }
+    if(G.cratePending>0 && G.mode==="play" && !G.roundLive){ G.cratePending--; G.pendingLevels++; openDraft(); return; } /* NH-FOCUS-LOCK：波中寶箱升級留到波末（roundOver 轉 pending） */
   }
   tickBossGate(dt); /* 首領閘 tick：stuck 返巢 reset／無敵位偵測／resetting 落旗／入場無敵倒數 — 同 lair 觸發一樣，唔靠逐個武器自律 */
   /* projectiles — spatial hash (cell 72) rebuilt per frame; squared distances, no hypot in the hot loop */
@@ -52130,7 +52191,7 @@ twinTick(e, dt);
       else if(pk.soulPot109){ if(typeof collectSoulPot109==="function") collectSoulPot109(pk); } /* WAVE-109-BOHEMIA 魂壺：拾壺交替 +玉／+儲能（SOUL_POTS109 單一出處） */
       else if(pk.omen){ if(typeof collectOmen==="function") collectOmen(pk.omen); } /* WAVE-52-ETRUSCAN 臟卜預兆：拾兆即得（肝回血／心補玉降／羽加速・HARUSPEX 單一出處） */
       else if(pk.heal){ const hv19=10*((typeof venomHealMul==="function")?venomHealMul():1); p.hp=Math.min(p.maxHp,p.hp+hv19); dmgNum(p.x,p.y-24,"+"+Math.round(hv19),"#7df0bb"); } /* WAVE-19 蛇毒：回復包都係「受到嘅治療」— venomHealMul 嗰度扣（印＝計） */
-      else { gainJade(pk.v); if(hasRuneCond("jadeFeast") && Math.random()<0.08){ gainJade(1); dmgNum(p.x,p.y-24,"玉噬 +1","#46e0a0"); } if(G.pendingLevels>0 && G.mode==="play"){ openDraft(); } }
+      else { gainJade(pk.v); if(hasRuneCond("jadeFeast") && Math.random()<0.08){ gainJade(1); dmgNum(p.x,p.y-24,"玉噬 +1","#46e0a0"); } if(G.pendingLevels>0 && G.mode==="play" && !G.roundLive){ openDraft(); } } /* NH-FOCUS-LOCK：波中升級唔彈 draft — 波末 endWave 開 */
       sfx.pickup();
     }
   }
@@ -53204,7 +53265,7 @@ function loop(now){
     /* P0 hardening: 結局計時行先過 update — update 內任何一幀出錯，都唔可以餓死死亡／通關結算 */
     if(G.endTimer>0){
       G.endTimer-=raw;
-      if(G.endTimer<=0){ const k=G.endKind; G.endTimer=-1; if(k==="boss") bossDownFlow(); else if(G.duel) finishDuel(G.duel.done?"win":"lose"); else { clearEnemiesOnly(); startSweep(()=>{ if(!G.continueUsed) showDeathChoice(); else showEnd(); }); } }
+      if(G.endTimer<=0){ const k=G.endKind; G.endTimer=-1; if(k==="boss") bossDownFlow(); else if(G.duel) finishDuel(G.duel.done?"win":"lose"); else { roundOver(); bankHeldLoot(); clearEnemiesOnly(); startSweep(()=>{ if(!G.continueUsed) showDeathChoice(); else showEnd(); }); } }
     }
     if(G.mode==="play"){ update(simDt); drainLootQueue(); consumeDraftQueue(); /* draft／商店完結返 play嗰幀，排隊嘅 pickup 決定先呈現（序列化）；NH-P0-FIX：draft 隊列同幀經單一消費點補開 */
       if(!REDUCED && Math.random()<0.10 && G.parts.length<320){ const ak=ambientKind(); partPush({x:G.cam.x+Math.random()*viewW(), y:ak.vy<0?G.cam.y+viewH()+4:G.cam.y-6, vx:ak.vx+(Math.random()*8-4), vy:ak.vy, life:4.5, max:4.5, col:ak.col, size:ak.size, ember:true}); } /* ambient 粒子：個場永遠唔靜（低密度・governor 之下） */ }
@@ -53944,7 +54005,7 @@ function startDuel(rivalId){
   newGame();
   G.pendingLevels=0; G.wave=1; G.bossWave=false; G.waveT=90;
   G.duel={ rivalId:def.id, name:def.name, kit:def.kit, t:90, done:false, rewarded:false };
-  G.started=true; G.mode="play"; hideAll();
+  G.started=true; G.mode="play"; hideAll(); G.roundLive=true; DawnGameLock.dispatch("roundStart"); /* NH-FOCUS-LOCK */
   const p=G.player;
   const r=spawnEnemy("rival", Math.min(WORLD.w-40,p.x+230), Math.max(40,p.y-170));
   applyDuelKit(r, def); G.duelRef=r; G.bossRef=r;
@@ -53973,7 +54034,7 @@ function finishDuel(outcome){
     SAVE.pvp.draws++;
     banner='<div style="background:#1d1a12;border:2px solid var(--bronze-lo);padding:.55rem .7rem;margin:.4rem 0;font-size:.9rem"><b style="color:var(--gold)">計時完結・和局。</b> 血量佔比太接近，分唔出勝負。戰績已入獵績。</div>';
   }
-  G.duel=null; G.duelRef=null; G.bossRef=null;
+  G.duel=null; G.duelRef=null; G.bossRef=null; roundOver(); bankHeldLoot(); /* NH-FOCUS-LOCK */
   $("bossWrap").classList.remove("on");
   persistSave(); renderRecordPanel();
   G.mode="pvp"; hideAll(); $("pvpOverlay").classList.add("on");
