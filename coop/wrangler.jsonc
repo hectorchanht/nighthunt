@@ -1,0 +1,17 @@
+{
+  // 夜獵 co-op room server. Secret: `wrangler secret put ROOM_SECRET` (per env). Local: .dev.vars
+  "name": "nighthunt-coop",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-11-01",
+  "durable_objects": { "bindings": [{ "name": "ROOM", "class_name": "CoopRoom" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["CoopRoom"] }],
+  "vars": { "PLAY_ORIGIN": "https://nighthunt.dawnstudio.app" },
+  "env": {
+    // dev/preview kept separate from production (own Worker, own DO namespace, own secret)
+    "preview": {
+      "name": "nighthunt-coop-preview",
+      "durable_objects": { "bindings": [{ "name": "ROOM", "class_name": "CoopRoom" }] },
+      "vars": { "PLAY_ORIGIN": "https://svelte-mvp.nighthunt.pages.dev" }
+    }
+  }
+}

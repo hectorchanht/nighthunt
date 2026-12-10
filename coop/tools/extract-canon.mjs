@@ -1,0 +1,78 @@
+#!/usr/bin/env node
+// Pull the co-op server's numbers out of the prototype — never hand-copied.
+// One owner per fact: play/index.html (WEAPONS, MONSTER_CORE, MONSTER_GAME, SHOP_RULES).
+// The server only reads the fields it needs; co-op tuning lives in src/rules.ts
+// as printed multipliers on these base values (shared-numbers doctrine).
+//
+//   node tools/extract-canon.mjs          write src/canon.gen.json
+//   node tools/extract-canon.mjs --check  fail (exit 1) if the prototype moved since the last extract
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
+import * as acorn from 'acorn';
+
+const here = (p) => fileURLToPath(new URL(p, import.meta.url));
+const SRC = here('../../play/index.html');
+const OUT = here('../src/canon.gen.json');
+const WANT = ['WEAPONS', 'MONSTER_CORE', 'MONSTER_GAME', 'SHOP_RULES'];
+
+export function extract(html) {
+  const md5 = createHash('md5').update(html).digest('hex');
+  const found = {};
+  const re = /<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g;
+  for (let m; (m = re.exec(html)); ) {
+    const code = m[1];
+    if (!WANT.some((n) => code.includes(`const ${n}`))) continue;
+    let ast;
+    try { ast = acorn.parse(code, { ecmaVersion: 'latest', sourceType: 'script' }); } catch { continue; }
+    for (const st of ast.body) {
+      if (st.type !== 'VariableDeclaration') continue;
+      for (const d of st.declarations) {
+        const name = d.id?.name;
+        if (!WANT.includes(name) || found[name]) continue;
+        const ctx = vm.createContext({});
+        found[name] = vm.runInContext(`(${code.slice(d.init.start, d.init.end)})`, ctx, { timeout: 2000 });
+      }
+    }
+  }
+  for (const n of WANT) if (!found[n]) throw new Error(`extract-canon: ${n} not found in play/index.html — prototype changed shape`);
+
+  const weapons = {};
+  for (const [id, w] of Object.entries(found.WEAPONS)) {
+    if (typeof w.dmg !== 'number' || typeof w.cd !== 'number') continue;
+    weapons[id] = { name: w.name, en: w.en, glyph: w.glyph, dmg: w.dmg, cd: w.cd, price: w.price ?? 0 };
+  }
+  const monsters = {};
+  for (const [id, c] of Object.entries(found.MONSTER_CORE)) {
+    const g = found.MONSTER_GAME[id] || {};
+    const b = c.base || {};
+    if (typeof b.hp !== 'number') continue;
+    monsters[id] = {
+      name: c.name, en: c.en, element: c.element,
+      hp: b.hp, dmg: b.dmg ?? 0, armor: b.armor ?? 0, jade: b.jade ?? 0, score: b.score ?? 0,
+      boss: !!g.boss, behaviour: g.behaviour ?? null,
+    };
+  }
+  const shop = { priceInflation: found.SHOP_RULES.priceInflation };
+  if (typeof shop.priceInflation !== 'number') throw new Error('extract-canon: SHOP_RULES.priceInflation missing');
+  return { source: 'play/index.html', md5, shop, weapons, monsters };
+}
+
+const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
+if (isMain) {
+  const out = extract(readFileSync(SRC, 'utf8'));
+  const text = JSON.stringify(out, null, 1) + '\n';
+  if (process.argv.includes('--check')) {
+    let cur = '';
+    try { cur = readFileSync(OUT, 'utf8'); } catch {}
+    if (cur !== text) {
+      console.error(`drift: src/canon.gen.json is stale vs play/index.html (md5 ${out.md5}). Run npm run extract.`);
+      process.exit(1);
+    }
+    console.log(`drift ok: canon.gen.json = play/index.html ${out.md5} (${Object.keys(out.weapons).length} weapons, ${Object.keys(out.monsters).length} monsters)`);
+  } else {
+    writeFileSync(OUT, text);
+    console.log(`wrote src/canon.gen.json from play/index.html ${out.md5}: ${Object.keys(out.weapons).length} weapons, ${Object.keys(out.monsters).length} monsters`);
+  }
+}
