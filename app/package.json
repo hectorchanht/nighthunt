@@ -14,8 +14,9 @@
     "gate": "node tools/legacy-gate-probe.mjs harness/gate-selfcheck.f44f795-parent.js --check fixtures/legacy-gate-probe.json",
     "host": "node tools/host-proto.mjs",
     "preview:dir": "node tools/publish-preview.mjs",
-    "gate:client": "node tools/legacy-gate-probe.mjs harness/gate-selfcheck.f44f795-parent.js --check fixtures/legacy-gate-probe.json --root dist --path /?nhdebug=1 && node tools/settlement-seam.mjs --root dist",
+    "gate:client": "node tools/legacy-gate-probe.mjs harness/gate-selfcheck.f44f795-parent.js --check fixtures/legacy-gate-probe.json --root dist --path /?nhdebug=1 && node tools/settlement-seam.mjs --root dist && node tools/coop-seam.mjs --root dist",
     "seam:settlement": "node tools/settlement-seam.mjs --root dist",
+    "seam:coop": "node tools/coop-seam.mjs --root dist",
     "live-verify": "node tools/live-verify.mjs"
   },
   "devDependencies": {

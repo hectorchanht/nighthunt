@@ -96,6 +96,7 @@ async function main() {
 
     const room = await (await fetch(`${BASE}/api/coop/rooms`, { method: 'POST', body: JSON.stringify({ size: 3, stage: 'wave' }) })).json();
     check('room created with signed link', room.ok && room.token.includes('.') && room.link.includes('?room='));
+    check('link opens the play page and names this room server', new URL(room.link).searchParams.get('room') === room.token && new URL(room.link).searchParams.get('coop') === new URL(BASE).origin);
 
     // --- tamper: flip size 3 → 5 inside the link, keep the old signature ---
     const [body, mac] = room.token.split('.');

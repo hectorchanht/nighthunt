@@ -6,6 +6,7 @@ import App from './shell/App.svelte'
 import meta from './host-meta.json'
 import type { WorldBoot } from './world/renderer'
 import { mountSettlement, type SettlementStatus } from './settlement/mount.svelte'
+import { mountCoop, type CoopStatus } from './coop/mount.svelte'
 
 export interface NhClient {
   shell: 'svelte'
@@ -17,6 +18,8 @@ export interface NhClient {
   world: Omit<WorldBoot<unknown>, 'renderer'> | null
   /** 結算 settlement: native Svelte grid (strangler slice 2) or the engine's own (seam missing) */
   settlement: SettlementStatus | null
+  /** 組隊 co-op: ?room=<signed token>&coop=<room server> (slice 2 client seam); inactive = solo */
+  coop: CoopStatus | null
 }
 
 const w = window as unknown as { PIXI?: { VERSION?: string }; __nhClient?: NhClient }
@@ -29,6 +32,7 @@ const client: NhClient = {
   engineRenderer: w.PIXI?.VERSION ? 'pixi ' + w.PIXI.VERSION : 'pending',
   world: null,
   settlement: null,
+  coop: null,
 }
 w.__nhClient = client
 
@@ -37,3 +41,4 @@ const target = document.getElementById('nh-shell')
 if (!target) throw new Error('nh-shell mount point missing — host generator out of sync')
 mount(App, { target, props: { client, debug } })
 client.settlement = mountSettlement()
+client.coop = mountCoop()

@@ -14,6 +14,8 @@ export interface Env {
   ROOM: DurableObjectNamespace<CoopRoom>;
   ROOM_SECRET: string;
   PLAY_ORIGIN?: string;
+  /** full URL of the play page that reads ?room= (the Svelte client); default `${PLAY_ORIGIN}/play/` */
+  PLAY_URL?: string;
   WAVE_MS?: string; DRAFT_TURN_MS?: string; AI_TICK_MS?: string;
 }
 
@@ -62,8 +64,11 @@ export default {
         seed: crypto.getRandomValues(new Uint32Array(1))[0], exp: Date.now() + LINK_TTL_MS,
       };
       const token = await signRoom(cfg, env.ROOM_SECRET);
-      const origin = env.PLAY_ORIGIN || 'https://nighthunt.dawnstudio.app';
-      return json({ ok: true, token, cfg, link: `${origin}/play/?room=${encodeURIComponent(token)}`, ws: `/api/coop/ws?room=${encodeURIComponent(token)}` });
+      const play = env.PLAY_URL || `${env.PLAY_ORIGIN || 'https://nighthunt.dawnstudio.app'}/play/`;
+      // the link names this room server too (?coop=), so the client knows where to connect; the client
+      // only accepts allow-listed hosts (app/src/coop/protocol.ts allowedBase)
+      const link = `${play}?room=${encodeURIComponent(token)}&coop=${encodeURIComponent(url.origin)}`;
+      return json({ ok: true, token, cfg, link, ws: `/api/coop/ws?room=${encodeURIComponent(token)}` });
     }
     if (url.pathname === '/api/coop/ws') {
       if (req.headers.get('upgrade') !== 'websocket') return json({ ok: false, code: 'expected_websocket' }, 426);

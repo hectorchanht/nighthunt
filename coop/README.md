@@ -44,9 +44,20 @@ SHOP_RULES) by `tools/extract-canon.mjs` — never hand-edit. `npm test` fails i
 
 Production (`nighthunt-coop`, no `--env`) only after the preview passes e2e and the client is wired.
 
-## Not in slice 1 (next)
+## Client (slice 2)
 
-- Client: the play page does not yet read `?room=` or render shared state (Svelte client seam, `svelte-mvp`).
+The Svelte client (`../app/src/coop/`) reads `?room=<token>&coop=<this worker's origin>`: the room link this
+worker hands out carries both (`PLAY_URL` var = the play page; preview → `https://svelte-mvp.nighthunt.pages.dev/next/`).
+The client only connects to allow-listed hosts (`nighthunt-coop[-preview].*.workers.dev`, `*.dawnstudio.app`,
+localhost). It shows the 3-seat lobby + 就緒, relays the engine's own weapon fire (runtime seam on `fireWeapon`)
+as `hit` intents on the shared beasts, renders the alternating draft turn and the shared summary.
+Gate: `app: npm run seam:coop` (in `gate:client`) — a real page + 2 scripted hunters on local workerd; every frame
+the page sent must be a pure intent (`auditFrame`). Needs `npm ci` here first (it spawns `wrangler dev`).
+
+Deploy creds: `coop/.env` (git-ignored) with `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` for the Dawn account.
+
+## Not built yet (next)
+
 - Positions / movement are client-side; the server judges hits by target id + cooldown, not range.
 - Accounts: seats are anonymous (name + seat key); bridge to the shared Dawn account is not built.
 - Room creation is not rate-limited yet.
