@@ -21,6 +21,7 @@ Branch `svelte-mvp`. `main` / nighthunt.dawnstudio.app stay on the prototype (`p
     npm run gate      # step b ratchet: legacy seeded harness vs current prototype (needs Chrome, ~5–10 min)
     npm run build     # host the current prototype engine in the Svelte client → dist/
     npm run gate:client   # same harness against dist/ (+ client identity, engine md5, Pixi v8 probe)
+    npm run live-verify -- <url>   # served engine md5, sw cache name, Svelte shell + Pixi v8 probe + sw scope in headless Chrome
     npm run preview:dir   # dist/ → ../next/ (committed on svelte-mvp → https://svelte-mvp.nighthunt.pages.dev/next/)
 
 Preview ritual per prototype wave: merge origin/main → `npm run extract && npm test` → `npm run build && npm run gate:client`

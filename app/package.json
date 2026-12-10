@@ -14,7 +14,8 @@
     "gate": "node tools/legacy-gate-probe.mjs harness/gate-selfcheck.f44f795-parent.js --check fixtures/legacy-gate-probe.json",
     "host": "node tools/host-proto.mjs",
     "preview:dir": "node tools/publish-preview.mjs",
-    "gate:client": "node tools/legacy-gate-probe.mjs harness/gate-selfcheck.f44f795-parent.js --check fixtures/legacy-gate-probe.json --root dist --path /?nhdebug=1"
+    "gate:client": "node tools/legacy-gate-probe.mjs harness/gate-selfcheck.f44f795-parent.js --check fixtures/legacy-gate-probe.json --root dist --path /?nhdebug=1",
+    "live-verify": "node tools/live-verify.mjs"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "7.3.2",
