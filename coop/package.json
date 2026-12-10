@@ -1,0 +1,25 @@
+{
+  "name": "nighthunt-coop",
+  "private": true,
+  "type": "module",
+  "description": "夜獵 Night Hunt — small-party real-time co-op room server (Cloudflare Worker + Durable Object)",
+  "scripts": {
+    "extract": "node tools/extract-canon.mjs",
+    "drift": "node tools/extract-canon.mjs --check",
+    "typecheck": "tsc --noEmit",
+    "test": "node tools/extract-canon.mjs --check && vitest run test/unit",
+    "e2e": "node test/e2e/run.mjs",
+    "dev": "wrangler dev --local --port 8799",
+    "deploy:preview": "wrangler deploy --env preview"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260702.1",
+    "acorn": "^8.19.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7",
+    "wrangler": "^4.173.0"
+  },
+  "allowScripts": {
+    "workerd@1.20261208.1": true
+  }
+}
