@@ -1,6 +1,10 @@
 {
- "md5": "31af6c03c7308ac7839e4e58ee716e39",
+ "md5": "168317d87e8233f6859d4aa01f816872",
  "written": [
+  "abkGateOpen192",
+  "abkPact",
+  "abkRegionDone",
+  "abkRiteDone192",
   "affinity",
   "affixMarks",
   "ainuGateOpen",
@@ -9,13 +13,24 @@
   "akanRegionDone",
   "albaniaGateOpen78",
   "albaniaRegionDone",
+  "aleutGateOpen185",
+  "aleutPact",
+  "aleutRegionDone",
+  "aleutRiteDone185",
   "amazonGateOpen",
   "amazonRegionDone",
   "andesGateOpen",
   "andesRegionDone",
+  "apacheGateOpen139",
+  "apachePact",
+  "apacheRegionDone",
   "apep",
+  "araGateOpen200",
+  "araPact",
+  "araRiteDone200",
   "arabiaGateOpen",
   "arabiaRegionDone",
+  "arapahoRegionDone",
   "armeniaGateOpen",
   "armeniaRegionDone",
   "asturiasGateOpen102",
@@ -25,6 +40,9 @@
   "auroraRegionDone",
   "aztecGateOpen",
   "aztecRegionDone",
+  "bagandaGateOpen136",
+  "bagandaPact",
+  "bagandaRegionDone",
   "balearicGateOpen100",
   "balearicRegionDone",
   "balticGateOpen",
@@ -40,10 +58,14 @@
   "bengalRegionDone",
   "berberGateOpen",
   "berberRegionDone",
+  "bfGateOpen202",
+  "bfPact",
+  "bfRiteDone202",
   "bhutanGateOpen128",
   "bhutanPact",
   "bhutanRegionDone",
   "biomeMastery",
+  "blackfootRegionDone",
   "bohemiaGateOpen109",
   "bohemiaPact",
   "bohemiaRegionDone",
@@ -58,15 +80,53 @@
   "brittanyRegionDone",
   "bulgariaGateOpen83",
   "bulgariaRegionDone",
+  "buryatGateOpen172",
+  "buryatPact",
+  "buryatRegionDone",
+  "buryatRiteDone172",
   "cataloniaGateOpen95",
   "cataloniaRegionDone",
   "celticRegionDone",
   "charmBag",
   "chaseGot",
+  "cheGateOpen193",
+  "cheGateOpen198",
+  "chePact",
+  "cheRegionDone",
+  "cheRiteDone193",
+  "cheRiteDone198",
+  "cherokeeGateOpen141",
+  "cherokeePact",
+  "cherokeeRegionDone",
+  "cheyenneRegionDone",
+  "chiGateOpen197",
+  "chiPact",
+  "chiRiteDone197",
+  "chickasawRegionDone",
+  "chiloeGateOpen147",
+  "chiloePact",
+  "chiloeRegionDone",
+  "chiloeRiteDone147",
+  "choctawGateOpen158",
+  "choctawPact",
+  "choctawRegionDone",
+  "choctawRiteDone158",
+  "chukchiGateOpen171",
+  "chukchiPact",
+  "chukchiRegionDone",
+  "chukchiRiteDone171",
+  "chuvashGateOpen167",
+  "chuvashPact",
+  "chuvashRegionDone",
+  "chuvashRiteDone167",
   "civ",
   "colombiaGateOpen111",
   "colombiaPact",
   "colombiaRegionDone",
+  "comGateOpen201",
+  "comPact",
+  "comRiteDone201",
+  "comancheRegionDone",
   "comebackAt",
   "continueUses",
   "converted",
@@ -78,6 +138,10 @@
   "cosmetics",
   "croatiaGateOpen85",
   "croatiaRegionDone",
+  "dahomeyGateOpen144",
+  "dahomeyPact",
+  "dahomeyRegionDone",
+  "dahomeyRiteDone144",
   "dailyBest",
   "dance",
   "dashStyle",
@@ -90,6 +154,10 @@
   "dogonGateOpen113",
   "dogonPact",
   "dogonRegionDone",
+  "dreamGateOpen160",
+  "dreamPact",
+  "dreamRegionDone",
+  "dreamRiteDone160",
   "dualWep",
   "dutchGateOpen116",
   "dutchPact",
@@ -104,8 +172,19 @@
   "ethiopiaRegionDone",
   "etruscanGateOpen",
   "etruscanRegionDone",
+  "evenkiGateOpen177",
+  "evenkiPact",
+  "evenkiRegionDone",
+  "evenkiRiteDone177",
+  "fijiGateOpen162",
+  "fijiPact",
+  "fijiRegionDone",
+  "fijiRiteDone162",
   "firsts",
   "flags",
+  "franceGateOpen135",
+  "francePact",
+  "franceRegionDone",
   "fusion",
   "fusionCores",
   "fusionOwned",
@@ -150,6 +229,13 @@
   "history",
   "hittiteGateOpen",
   "hittiteRegionDone",
+  "hmongGateOpen157",
+  "hmongPact",
+  "hmongRegionDone",
+  "hmongRiteDone157",
+  "huaxiaGateOpen142",
+  "huaxiaPact",
+  "huaxiaRegionDone",
   "hungaryGateOpen",
   "hungaryRegionDone",
   "hunterPts",
@@ -171,10 +257,17 @@
   "iroquoisRegionDone",
   "isleofmanGateOpen101",
   "isleofmanRegionDone",
+  "itelmenGateOpen186",
+  "itelmenPact",
+  "itelmenRegionDone",
+  "itelmenRiteDone186",
   "iwatoSeen",
   "japan2GateOpen119",
   "japan2Pact",
   "japan2RegionDone",
+  "jewishGateOpen138",
+  "jewishPact",
+  "jewishRegionDone",
   "jpRegionDone",
   "kalevalaGateOpen",
   "kalevalaRegionDone",
@@ -185,14 +278,46 @@
   "kazakhPact",
   "kazakhRegionDone",
   "keeper",
+  "khantyGateOpen170",
+  "khantyPact",
+  "khantyRegionDone",
+  "khantyRiteDone170",
+  "khasiGateOpen154",
+  "khasiPact",
+  "khasiRegionDone",
+  "khasiRiteDone154",
   "khmerGateOpen",
   "khmerRegionDone",
+  "kioGateOpen199",
+  "kioPact",
+  "kioRiteDone199",
+  "kiowaRegionDone",
+  "komiGateOpen155",
+  "komiPact",
+  "komiRegionDone",
+  "komiRiteDone155",
   "koreaGateOpen",
   "koreaRegionDone",
+  "koryakGateOpen184",
+  "koryakPact",
+  "koryakRegionDone",
+  "koryakRiteDone184",
   "kupalaSeen125",
+  "kurdGateOpen148",
+  "kurdPact",
+  "kurdRegionDone",
+  "kurdRiteDone148",
   "kushGateOpen",
   "kushRegionDone",
   "kusuguSeen112",
+  "kwakGateOpen189",
+  "kwakPact",
+  "kwakRegionDone",
+  "kwakRiteDone189",
+  "kyrGateOpen191",
+  "kyrPact",
+  "kyrRegionDone",
+  "kyrRiteDone191",
   "lairMats",
   "lakotaGateOpen126",
   "lakotaPact",
@@ -203,13 +328,31 @@
   "latviaPact",
   "latviaRegionDone",
   "literacy",
+  "lithuaniaGateOpen145",
+  "lithuaniaPact",
+  "lithuaniaRegionDone",
+  "lithuaniaRiteDone145",
+  "llanosGateOpen133",
+  "llanosPact",
+  "llanosRegionDone",
   "lore",
+  "maasaiGateOpen134",
+  "maasaiPact",
+  "maasaiRegionDone",
   "macedoniaGateOpen89",
   "macedoniaRegionDone",
   "madagascarGateOpen",
   "madagascarRegionDone",
+  "malayGateOpen152",
+  "malayPact",
+  "malayRegionDone",
+  "malayRiteDone152",
   "maltaGateOpen94",
   "maltaRegionDone",
+  "manchuGateOpen166",
+  "manchuPact",
+  "manchuRegionDone",
+  "manchuRiteDone166",
   "mandeGateOpen",
   "mandeRegionDone",
   "maoriGateOpen",
@@ -222,6 +365,10 @@
   "mayaGateOpen",
   "mayaRegionDone",
   "meikiTrial",
+  "meiteiGateOpen151",
+  "meiteiPact",
+  "meiteiRegionDone",
+  "meiteiRiteDone151",
   "mercyStreak",
   "mesoGateOpen",
   "mesoRegionDone",
@@ -231,34 +378,90 @@
   "minoanGateOpen",
   "minoanRegionDone",
   "missions",
+  "mixtecGateOpen150",
+  "mixtecPact",
+  "mixtecRegionDone",
+  "mixtecRiteDone150",
+  "mocheGateOpen159",
+  "mochePact",
+  "mocheRegionDone",
+  "mocheRiteDone159",
   "modeBests",
   "mongoliaGateOpen",
   "mongoliaRegionDone",
   "montenegroGateOpen88",
   "montenegroRegionDone",
   "moonriseSeen115",
+  "mordvinGateOpen168",
+  "mordvinPact",
+  "mordvinRegionDone",
+  "mordvinRiteDone168",
   "myanmarGateOpen",
   "myanmarRegionDone",
+  "nanaiGateOpen174",
+  "nanaiPact",
+  "nanaiRegionDone",
+  "nanaiRiteDone174",
   "nartGateOpen120",
   "nartPact",
   "nartRegionDone",
   "navajoGateOpen",
   "navajoRegionDone",
+  "negidalGateOpen178",
+  "negidalPact",
+  "negidalRegionDone",
+  "negidalRiteDone178",
+  "nenetsGateOpen182",
+  "nenetsPact",
+  "nenetsRegionDone",
+  "nenetsRiteDone182",
   "nepalGateOpen",
   "nepalRegionDone",
+  "nganasanGateOpen181",
+  "nganasanPact",
+  "nganasanRegionDone",
+  "nganasanRiteDone181",
   "nightsCleared",
+  "nivkhGateOpen173",
+  "nivkhPact",
+  "nivkhRegionDone",
+  "nivkhRiteDone173",
   "northAmericaGateOpen",
   "northAmericaRegionDone",
   "northRegionDone",
   "norwayGateOpen123",
   "norwayPact",
   "norwayRegionDone",
+  "nuuGateOpen190",
+  "nuuPact",
+  "nuuRegionDone",
+  "nuuRiteDone190",
+  "ojibweGateOpen165",
+  "ojibwePact",
+  "ojibweRegionDone",
+  "ojibweRiteDone165",
+  "olmecGateOpen143",
+  "olmecPact",
+  "olmecRegionDone",
+  "olmecRiteDone143",
   "orochiBest",
+  "oroqenGateOpen176",
+  "oroqenPact",
+  "oroqenRegionDone",
+  "oroqenRiteDone176",
+  "paGateOpen204",
+  "paPact",
+  "paRiteDone204",
   "packSkillPts",
   "packStorage",
   "packsOwned",
+  "paiuteRegionDone",
   "pathPicks",
   "patrolClaimed",
+  "pawGateOpen196",
+  "pawPact",
+  "pawRegionDone",
+  "pawRiteDone196",
   "permMods",
   "persiaGateOpen",
   "persiaRegionDone",
@@ -271,6 +474,10 @@
   "philippinesRegionDone",
   "phoeniciaGateOpen",
   "phoeniciaRegionDone",
+  "phrygiaGateOpen163",
+  "phrygiaPact",
+  "phrygiaRegionDone",
+  "phrygiaRiteDone163",
   "pityDry",
   "polandGateOpen82",
   "polandRegionDone",
@@ -282,6 +489,10 @@
   "profDeep",
   "profDeepNight",
   "profession",
+  "purGateOpen194",
+  "purPact",
+  "purRegionDone",
+  "purRiteDone194",
   "pvp",
   "quenched",
   "resoPeak",
@@ -293,6 +504,10 @@
   "ryukyuRegionDone",
   "samiGateOpen",
   "samiRegionDone",
+  "samoaGateOpen161",
+  "samoaPact",
+  "samoaRegionDone",
+  "samoaRiteDone161",
   "sardiniaGateOpen92",
   "sardiniaRegionDone",
   "schemaVersion",
@@ -302,14 +517,29 @@
   "seAsiaRegionDone",
   "sealedGear",
   "secretsFound",
+  "selkupGateOpen183",
+  "selkupPact",
+  "selkupRegionDone",
+  "selkupRiteDone183",
+  "seminoleGateOpen156",
+  "seminolePact",
+  "seminoleRegionDone",
+  "seminoleRiteDone156",
   "serbiaGateOpen84",
   "serbiaRegionDone",
+  "sererGateOpen137",
+  "sererPact",
+  "sererRegionDone",
   "settings",
+  "shGateOpen203",
+  "shPact",
+  "shRiteDone203",
   "shanhaiRegionDone",
   "shelter",
   "shelterClaimed",
   "shonaGateOpen",
   "shonaRegionDone",
+  "shoshoneRegionDone",
   "sicilyGateOpen93",
   "sicilyRegionDone",
   "sigSkill",
@@ -352,32 +582,75 @@
   "swissRegionDone",
   "tainoGateOpen",
   "tainoRegionDone",
+  "taiwanGateOpen146",
+  "taiwanPact",
+  "taiwanRegionDone",
+  "taiwanRiteDone146",
   "tale",
   "tamilGateOpen",
   "tamilRegionDone",
+  "tatarGateOpen149",
+  "tatarPact",
+  "tatarRegionDone",
+  "tatarRiteDone149",
   "thailandGateOpen",
   "thailandRegionDone",
+  "thracianGateOpen164",
+  "thracianPact",
+  "thracianRegionDone",
+  "thracianRiteDone164",
   "tibetGateOpen",
   "tibetRegionDone",
   "title",
+  "tlingitGateOpen188",
+  "tlingitPact",
+  "tlingitRegionDone",
+  "tlingitRiteDone188",
   "transylvaniaGateOpen77",
   "transylvaniaRegionDone",
   "trial",
+  "trinidadGateOpen140",
+  "trinidadPact",
+  "trinidadRegionDone",
   "tupaChoice",
   "turkicGateOpen",
   "turkicRegionDone",
   "tut",
+  "udegeGateOpen179",
+  "udegePact",
+  "udegeRegionDone",
+  "udegeRiteDone179",
+  "udmurtGateOpen169",
+  "udmurtPact",
+  "udmurtRegionDone",
+  "udmurtRiteDone169",
+  "uiltaGateOpen180",
+  "uiltaPact",
+  "uiltaRegionDone",
+  "uiltaRiteDone180",
   "ukraineGateOpen106",
   "ukrainePact",
   "ukraineRegionDone",
+  "ulchiGateOpen175",
+  "ulchiPact",
+  "ulchiRegionDone",
+  "ulchiRiteDone175",
   "unlocks",
   "updatedAt",
+  "uzbekGateOpen153",
+  "uzbekPact",
+  "uzbekRegionDone",
+  "uzbekRiteDone153",
   "vault",
   "vaultGear",
   "vietnamGateOpen",
   "vietnamRegionDone",
+  "waGateOpen205",
+  "waPact",
+  "waRiteDone205",
   "walesGateOpen79",
   "walesRegionDone",
+  "washoeRegionDone",
   "weaponGodPerm",
   "weaponPerm",
   "westAfricaGateOpen",
@@ -392,6 +665,10 @@
   "yakutRegionDone",
   "yorubaGateOpen",
   "yorubaRegionDone",
+  "yupikGateOpen187",
+  "yupikPact",
+  "yupikRegionDone",
+  "yupikRiteDone187",
   "yyAttune",
   "yyTokens",
   "zapotecGateOpen",
@@ -399,7 +676,11 @@
   "zoneClear",
   "zoneFails",
   "zuluGateOpen",
-  "zuluRegionDone"
+  "zuluRegionDone",
+  "zunGateOpen195",
+  "zunPact",
+  "zunRegionDone",
+  "zunRiteDone195"
  ],
  "cases": [
   {
@@ -2251,6 +2532,18 @@
     "literacy": {},
     "createdAt": 1767225600000,
     "updatedAt": 1767225600000,
+    "abkGateOpen192": {
+     "__sentinel": "abkGateOpen192"
+    },
+    "abkPact": {
+     "__sentinel": "abkPact"
+    },
+    "abkRegionDone": {
+     "__sentinel": "abkRegionDone"
+    },
+    "abkRiteDone192": {
+     "__sentinel": "abkRiteDone192"
+    },
     "ainuGateOpen": {
      "__sentinel": "ainuGateOpen"
     },
@@ -2269,6 +2562,18 @@
     "albaniaRegionDone": {
      "__sentinel": "albaniaRegionDone"
     },
+    "aleutGateOpen185": {
+     "__sentinel": "aleutGateOpen185"
+    },
+    "aleutPact": {
+     "__sentinel": "aleutPact"
+    },
+    "aleutRegionDone": {
+     "__sentinel": "aleutRegionDone"
+    },
+    "aleutRiteDone185": {
+     "__sentinel": "aleutRiteDone185"
+    },
     "amazonGateOpen": {
      "__sentinel": "amazonGateOpen"
     },
@@ -2281,14 +2586,35 @@
     "andesRegionDone": {
      "__sentinel": "andesRegionDone"
     },
+    "apacheGateOpen139": {
+     "__sentinel": "apacheGateOpen139"
+    },
+    "apachePact": {
+     "__sentinel": "apachePact"
+    },
+    "apacheRegionDone": {
+     "__sentinel": "apacheRegionDone"
+    },
     "apep": {
      "__sentinel": "apep"
+    },
+    "araGateOpen200": {
+     "__sentinel": "araGateOpen200"
+    },
+    "araPact": {
+     "__sentinel": "araPact"
+    },
+    "araRiteDone200": {
+     "__sentinel": "araRiteDone200"
     },
     "arabiaGateOpen": {
      "__sentinel": "arabiaGateOpen"
     },
     "arabiaRegionDone": {
      "__sentinel": "arabiaRegionDone"
+    },
+    "arapahoRegionDone": {
+     "__sentinel": "arapahoRegionDone"
     },
     "armeniaGateOpen": {
      "__sentinel": "armeniaGateOpen"
@@ -2316,6 +2642,15 @@
     },
     "aztecRegionDone": {
      "__sentinel": "aztecRegionDone"
+    },
+    "bagandaGateOpen136": {
+     "__sentinel": "bagandaGateOpen136"
+    },
+    "bagandaPact": {
+     "__sentinel": "bagandaPact"
+    },
+    "bagandaRegionDone": {
+     "__sentinel": "bagandaRegionDone"
     },
     "balearicGateOpen100": {
      "__sentinel": "balearicGateOpen100"
@@ -2359,6 +2694,15 @@
     "berberRegionDone": {
      "__sentinel": "berberRegionDone"
     },
+    "bfGateOpen202": {
+     "__sentinel": "bfGateOpen202"
+    },
+    "bfPact": {
+     "__sentinel": "bfPact"
+    },
+    "bfRiteDone202": {
+     "__sentinel": "bfRiteDone202"
+    },
     "bhutanGateOpen128": {
      "__sentinel": "bhutanGateOpen128"
     },
@@ -2367,6 +2711,9 @@
     },
     "bhutanRegionDone": {
      "__sentinel": "bhutanRegionDone"
+    },
+    "blackfootRegionDone": {
+     "__sentinel": "blackfootRegionDone"
     },
     "bohemiaGateOpen109": {
      "__sentinel": "bohemiaGateOpen109"
@@ -2407,6 +2754,18 @@
     "bulgariaRegionDone": {
      "__sentinel": "bulgariaRegionDone"
     },
+    "buryatGateOpen172": {
+     "__sentinel": "buryatGateOpen172"
+    },
+    "buryatPact": {
+     "__sentinel": "buryatPact"
+    },
+    "buryatRegionDone": {
+     "__sentinel": "buryatRegionDone"
+    },
+    "buryatRiteDone172": {
+     "__sentinel": "buryatRiteDone172"
+    },
     "cataloniaGateOpen95": {
      "__sentinel": "cataloniaGateOpen95"
     },
@@ -2419,6 +2778,96 @@
     "chaseGot": {
      "__sentinel": "chaseGot"
     },
+    "cheGateOpen193": {
+     "__sentinel": "cheGateOpen193"
+    },
+    "cheGateOpen198": {
+     "__sentinel": "cheGateOpen198"
+    },
+    "chePact": {
+     "__sentinel": "chePact"
+    },
+    "cheRegionDone": {
+     "__sentinel": "cheRegionDone"
+    },
+    "cheRiteDone193": {
+     "__sentinel": "cheRiteDone193"
+    },
+    "cheRiteDone198": {
+     "__sentinel": "cheRiteDone198"
+    },
+    "cherokeeGateOpen141": {
+     "__sentinel": "cherokeeGateOpen141"
+    },
+    "cherokeePact": {
+     "__sentinel": "cherokeePact"
+    },
+    "cherokeeRegionDone": {
+     "__sentinel": "cherokeeRegionDone"
+    },
+    "cheyenneRegionDone": {
+     "__sentinel": "cheyenneRegionDone"
+    },
+    "chiGateOpen197": {
+     "__sentinel": "chiGateOpen197"
+    },
+    "chiPact": {
+     "__sentinel": "chiPact"
+    },
+    "chiRiteDone197": {
+     "__sentinel": "chiRiteDone197"
+    },
+    "chickasawRegionDone": {
+     "__sentinel": "chickasawRegionDone"
+    },
+    "chiloeGateOpen147": {
+     "__sentinel": "chiloeGateOpen147"
+    },
+    "chiloePact": {
+     "__sentinel": "chiloePact"
+    },
+    "chiloeRegionDone": {
+     "__sentinel": "chiloeRegionDone"
+    },
+    "chiloeRiteDone147": {
+     "__sentinel": "chiloeRiteDone147"
+    },
+    "choctawGateOpen158": {
+     "__sentinel": "choctawGateOpen158"
+    },
+    "choctawPact": {
+     "__sentinel": "choctawPact"
+    },
+    "choctawRegionDone": {
+     "__sentinel": "choctawRegionDone"
+    },
+    "choctawRiteDone158": {
+     "__sentinel": "choctawRiteDone158"
+    },
+    "chukchiGateOpen171": {
+     "__sentinel": "chukchiGateOpen171"
+    },
+    "chukchiPact": {
+     "__sentinel": "chukchiPact"
+    },
+    "chukchiRegionDone": {
+     "__sentinel": "chukchiRegionDone"
+    },
+    "chukchiRiteDone171": {
+     "__sentinel": "chukchiRiteDone171"
+    },
+    "chuvashGateOpen167": {
+     "__sentinel": "chuvashGateOpen167"
+    },
+    "chuvashPact": {
+     "__sentinel": "chuvashPact"
+    },
+    "chuvashRegionDone": {
+     "__sentinel": "chuvashRegionDone"
+    },
+    "chuvashRiteDone167": {
+     "__sentinel": "chuvashRiteDone167"
+    },
     "colombiaGateOpen111": {
      "__sentinel": "colombiaGateOpen111"
     },
@@ -2427,6 +2876,18 @@
     },
     "colombiaRegionDone": {
      "__sentinel": "colombiaRegionDone"
+    },
+    "comGateOpen201": {
+     "__sentinel": "comGateOpen201"
+    },
+    "comPact": {
+     "__sentinel": "comPact"
+    },
+    "comRiteDone201": {
+     "__sentinel": "comRiteDone201"
+    },
+    "comancheRegionDone": {
+     "__sentinel": "comancheRegionDone"
     },
     "converted": {
      "__sentinel": "converted"
@@ -2448,6 +2909,18 @@
     },
     "croatiaRegionDone": {
      "__sentinel": "croatiaRegionDone"
+    },
+    "dahomeyGateOpen144": {
+     "__sentinel": "dahomeyGateOpen144"
+    },
+    "dahomeyPact": {
+     "__sentinel": "dahomeyPact"
+    },
+    "dahomeyRegionDone": {
+     "__sentinel": "dahomeyRegionDone"
+    },
+    "dahomeyRiteDone144": {
+     "__sentinel": "dahomeyRiteDone144"
     },
     "dance": {
      "__sentinel": "dance"
@@ -2478,6 +2951,18 @@
     },
     "dogonRegionDone": {
      "__sentinel": "dogonRegionDone"
+    },
+    "dreamGateOpen160": {
+     "__sentinel": "dreamGateOpen160"
+    },
+    "dreamPact": {
+     "__sentinel": "dreamPact"
+    },
+    "dreamRegionDone": {
+     "__sentinel": "dreamRegionDone"
+    },
+    "dreamRiteDone160": {
+     "__sentinel": "dreamRiteDone160"
     },
     "dualWep": {
      "__sentinel": "dualWep"
@@ -2520,6 +3005,39 @@
     },
     "etruscanRegionDone": {
      "__sentinel": "etruscanRegionDone"
+    },
+    "evenkiGateOpen177": {
+     "__sentinel": "evenkiGateOpen177"
+    },
+    "evenkiPact": {
+     "__sentinel": "evenkiPact"
+    },
+    "evenkiRegionDone": {
+     "__sentinel": "evenkiRegionDone"
+    },
+    "evenkiRiteDone177": {
+     "__sentinel": "evenkiRiteDone177"
+    },
+    "fijiGateOpen162": {
+     "__sentinel": "fijiGateOpen162"
+    },
+    "fijiPact": {
+     "__sentinel": "fijiPact"
+    },
+    "fijiRegionDone": {
+     "__sentinel": "fijiRegionDone"
+    },
+    "fijiRiteDone162": {
+     "__sentinel": "fijiRiteDone162"
+    },
+    "franceGateOpen135": {
+     "__sentinel": "franceGateOpen135"
+    },
+    "francePact": {
+     "__sentinel": "francePact"
+    },
+    "franceRegionDone": {
+     "__sentinel": "franceRegionDone"
     },
     "fusion": {
      "__sentinel": "fusion"
@@ -2635,6 +3153,27 @@
     "hittiteRegionDone": {
      "__sentinel": "hittiteRegionDone"
     },
+    "hmongGateOpen157": {
+     "__sentinel": "hmongGateOpen157"
+    },
+    "hmongPact": {
+     "__sentinel": "hmongPact"
+    },
+    "hmongRegionDone": {
+     "__sentinel": "hmongRegionDone"
+    },
+    "hmongRiteDone157": {
+     "__sentinel": "hmongRiteDone157"
+    },
+    "huaxiaGateOpen142": {
+     "__sentinel": "huaxiaGateOpen142"
+    },
+    "huaxiaPact": {
+     "__sentinel": "huaxiaPact"
+    },
+    "huaxiaRegionDone": {
+     "__sentinel": "huaxiaRegionDone"
+    },
     "hungaryGateOpen": {
      "__sentinel": "hungaryGateOpen"
     },
@@ -2692,6 +3231,18 @@
     "isleofmanRegionDone": {
      "__sentinel": "isleofmanRegionDone"
     },
+    "itelmenGateOpen186": {
+     "__sentinel": "itelmenGateOpen186"
+    },
+    "itelmenPact": {
+     "__sentinel": "itelmenPact"
+    },
+    "itelmenRegionDone": {
+     "__sentinel": "itelmenRegionDone"
+    },
+    "itelmenRiteDone186": {
+     "__sentinel": "itelmenRiteDone186"
+    },
     "iwatoSeen": {
      "__sentinel": "iwatoSeen"
     },
@@ -2703,6 +3254,15 @@
     },
     "japan2RegionDone": {
      "__sentinel": "japan2RegionDone"
+    },
+    "jewishGateOpen138": {
+     "__sentinel": "jewishGateOpen138"
+    },
+    "jewishPact": {
+     "__sentinel": "jewishPact"
+    },
+    "jewishRegionDone": {
+     "__sentinel": "jewishRegionDone"
     },
     "jpRegionDone": {
      "__sentinel": "jpRegionDone"
@@ -2734,11 +3294,59 @@
     "keeper": {
      "__sentinel": "keeper"
     },
+    "khantyGateOpen170": {
+     "__sentinel": "khantyGateOpen170"
+    },
+    "khantyPact": {
+     "__sentinel": "khantyPact"
+    },
+    "khantyRegionDone": {
+     "__sentinel": "khantyRegionDone"
+    },
+    "khantyRiteDone170": {
+     "__sentinel": "khantyRiteDone170"
+    },
+    "khasiGateOpen154": {
+     "__sentinel": "khasiGateOpen154"
+    },
+    "khasiPact": {
+     "__sentinel": "khasiPact"
+    },
+    "khasiRegionDone": {
+     "__sentinel": "khasiRegionDone"
+    },
+    "khasiRiteDone154": {
+     "__sentinel": "khasiRiteDone154"
+    },
     "khmerGateOpen": {
      "__sentinel": "khmerGateOpen"
     },
     "khmerRegionDone": {
      "__sentinel": "khmerRegionDone"
+    },
+    "kioGateOpen199": {
+     "__sentinel": "kioGateOpen199"
+    },
+    "kioPact": {
+     "__sentinel": "kioPact"
+    },
+    "kioRiteDone199": {
+     "__sentinel": "kioRiteDone199"
+    },
+    "kiowaRegionDone": {
+     "__sentinel": "kiowaRegionDone"
+    },
+    "komiGateOpen155": {
+     "__sentinel": "komiGateOpen155"
+    },
+    "komiPact": {
+     "__sentinel": "komiPact"
+    },
+    "komiRegionDone": {
+     "__sentinel": "komiRegionDone"
+    },
+    "komiRiteDone155": {
+     "__sentinel": "komiRiteDone155"
     },
     "koreaGateOpen": {
      "__sentinel": "koreaGateOpen"
@@ -2746,8 +3354,32 @@
     "koreaRegionDone": {
      "__sentinel": "koreaRegionDone"
     },
+    "koryakGateOpen184": {
+     "__sentinel": "koryakGateOpen184"
+    },
+    "koryakPact": {
+     "__sentinel": "koryakPact"
+    },
+    "koryakRegionDone": {
+     "__sentinel": "koryakRegionDone"
+    },
+    "koryakRiteDone184": {
+     "__sentinel": "koryakRiteDone184"
+    },
     "kupalaSeen125": {
      "__sentinel": "kupalaSeen125"
+    },
+    "kurdGateOpen148": {
+     "__sentinel": "kurdGateOpen148"
+    },
+    "kurdPact": {
+     "__sentinel": "kurdPact"
+    },
+    "kurdRegionDone": {
+     "__sentinel": "kurdRegionDone"
+    },
+    "kurdRiteDone148": {
+     "__sentinel": "kurdRiteDone148"
     },
     "kushGateOpen": {
      "__sentinel": "kushGateOpen"
@@ -2757,6 +3389,30 @@
     },
     "kusuguSeen112": {
      "__sentinel": "kusuguSeen112"
+    },
+    "kwakGateOpen189": {
+     "__sentinel": "kwakGateOpen189"
+    },
+    "kwakPact": {
+     "__sentinel": "kwakPact"
+    },
+    "kwakRegionDone": {
+     "__sentinel": "kwakRegionDone"
+    },
+    "kwakRiteDone189": {
+     "__sentinel": "kwakRiteDone189"
+    },
+    "kyrGateOpen191": {
+     "__sentinel": "kyrGateOpen191"
+    },
+    "kyrPact": {
+     "__sentinel": "kyrPact"
+    },
+    "kyrRegionDone": {
+     "__sentinel": "kyrRegionDone"
+    },
+    "kyrRiteDone191": {
+     "__sentinel": "kyrRiteDone191"
     },
     "lakotaGateOpen126": {
      "__sentinel": "lakotaGateOpen126"
@@ -2782,6 +3438,36 @@
     "latviaRegionDone": {
      "__sentinel": "latviaRegionDone"
     },
+    "lithuaniaGateOpen145": {
+     "__sentinel": "lithuaniaGateOpen145"
+    },
+    "lithuaniaPact": {
+     "__sentinel": "lithuaniaPact"
+    },
+    "lithuaniaRegionDone": {
+     "__sentinel": "lithuaniaRegionDone"
+    },
+    "lithuaniaRiteDone145": {
+     "__sentinel": "lithuaniaRiteDone145"
+    },
+    "llanosGateOpen133": {
+     "__sentinel": "llanosGateOpen133"
+    },
+    "llanosPact": {
+     "__sentinel": "llanosPact"
+    },
+    "llanosRegionDone": {
+     "__sentinel": "llanosRegionDone"
+    },
+    "maasaiGateOpen134": {
+     "__sentinel": "maasaiGateOpen134"
+    },
+    "maasaiPact": {
+     "__sentinel": "maasaiPact"
+    },
+    "maasaiRegionDone": {
+     "__sentinel": "maasaiRegionDone"
+    },
     "macedoniaGateOpen89": {
      "__sentinel": "macedoniaGateOpen89"
     },
@@ -2794,11 +3480,35 @@
     "madagascarRegionDone": {
      "__sentinel": "madagascarRegionDone"
     },
+    "malayGateOpen152": {
+     "__sentinel": "malayGateOpen152"
+    },
+    "malayPact": {
+     "__sentinel": "malayPact"
+    },
+    "malayRegionDone": {
+     "__sentinel": "malayRegionDone"
+    },
+    "malayRiteDone152": {
+     "__sentinel": "malayRiteDone152"
+    },
     "maltaGateOpen94": {
      "__sentinel": "maltaGateOpen94"
     },
     "maltaRegionDone": {
      "__sentinel": "maltaRegionDone"
+    },
+    "manchuGateOpen166": {
+     "__sentinel": "manchuGateOpen166"
+    },
+    "manchuPact": {
+     "__sentinel": "manchuPact"
+    },
+    "manchuRegionDone": {
+     "__sentinel": "manchuRegionDone"
+    },
+    "manchuRiteDone166": {
+     "__sentinel": "manchuRiteDone166"
     },
     "mandeGateOpen": {
      "__sentinel": "mandeGateOpen"
@@ -2827,6 +3537,18 @@
     "mayaRegionDone": {
      "__sentinel": "mayaRegionDone"
     },
+    "meiteiGateOpen151": {
+     "__sentinel": "meiteiGateOpen151"
+    },
+    "meiteiPact": {
+     "__sentinel": "meiteiPact"
+    },
+    "meiteiRegionDone": {
+     "__sentinel": "meiteiRegionDone"
+    },
+    "meiteiRiteDone151": {
+     "__sentinel": "meiteiRiteDone151"
+    },
     "mercyStreak": {
      "__sentinel": "mercyStreak"
     },
@@ -2851,6 +3573,30 @@
     "minoanRegionDone": {
      "__sentinel": "minoanRegionDone"
     },
+    "mixtecGateOpen150": {
+     "__sentinel": "mixtecGateOpen150"
+    },
+    "mixtecPact": {
+     "__sentinel": "mixtecPact"
+    },
+    "mixtecRegionDone": {
+     "__sentinel": "mixtecRegionDone"
+    },
+    "mixtecRiteDone150": {
+     "__sentinel": "mixtecRiteDone150"
+    },
+    "mocheGateOpen159": {
+     "__sentinel": "mocheGateOpen159"
+    },
+    "mochePact": {
+     "__sentinel": "mochePact"
+    },
+    "mocheRegionDone": {
+     "__sentinel": "mocheRegionDone"
+    },
+    "mocheRiteDone159": {
+     "__sentinel": "mocheRiteDone159"
+    },
     "mongoliaGateOpen": {
      "__sentinel": "mongoliaGateOpen"
     },
@@ -2866,11 +3612,35 @@
     "moonriseSeen115": {
      "__sentinel": "moonriseSeen115"
     },
+    "mordvinGateOpen168": {
+     "__sentinel": "mordvinGateOpen168"
+    },
+    "mordvinPact": {
+     "__sentinel": "mordvinPact"
+    },
+    "mordvinRegionDone": {
+     "__sentinel": "mordvinRegionDone"
+    },
+    "mordvinRiteDone168": {
+     "__sentinel": "mordvinRiteDone168"
+    },
     "myanmarGateOpen": {
      "__sentinel": "myanmarGateOpen"
     },
     "myanmarRegionDone": {
      "__sentinel": "myanmarRegionDone"
+    },
+    "nanaiGateOpen174": {
+     "__sentinel": "nanaiGateOpen174"
+    },
+    "nanaiPact": {
+     "__sentinel": "nanaiPact"
+    },
+    "nanaiRegionDone": {
+     "__sentinel": "nanaiRegionDone"
+    },
+    "nanaiRiteDone174": {
+     "__sentinel": "nanaiRiteDone174"
     },
     "nartGateOpen120": {
      "__sentinel": "nartGateOpen120"
@@ -2887,11 +3657,59 @@
     "navajoRegionDone": {
      "__sentinel": "navajoRegionDone"
     },
+    "negidalGateOpen178": {
+     "__sentinel": "negidalGateOpen178"
+    },
+    "negidalPact": {
+     "__sentinel": "negidalPact"
+    },
+    "negidalRegionDone": {
+     "__sentinel": "negidalRegionDone"
+    },
+    "negidalRiteDone178": {
+     "__sentinel": "negidalRiteDone178"
+    },
+    "nenetsGateOpen182": {
+     "__sentinel": "nenetsGateOpen182"
+    },
+    "nenetsPact": {
+     "__sentinel": "nenetsPact"
+    },
+    "nenetsRegionDone": {
+     "__sentinel": "nenetsRegionDone"
+    },
+    "nenetsRiteDone182": {
+     "__sentinel": "nenetsRiteDone182"
+    },
     "nepalGateOpen": {
      "__sentinel": "nepalGateOpen"
     },
     "nepalRegionDone": {
      "__sentinel": "nepalRegionDone"
+    },
+    "nganasanGateOpen181": {
+     "__sentinel": "nganasanGateOpen181"
+    },
+    "nganasanPact": {
+     "__sentinel": "nganasanPact"
+    },
+    "nganasanRegionDone": {
+     "__sentinel": "nganasanRegionDone"
+    },
+    "nganasanRiteDone181": {
+     "__sentinel": "nganasanRiteDone181"
+    },
+    "nivkhGateOpen173": {
+     "__sentinel": "nivkhGateOpen173"
+    },
+    "nivkhPact": {
+     "__sentinel": "nivkhPact"
+    },
+    "nivkhRegionDone": {
+     "__sentinel": "nivkhRegionDone"
+    },
+    "nivkhRiteDone173": {
+     "__sentinel": "nivkhRiteDone173"
     },
     "northAmericaGateOpen": {
      "__sentinel": "northAmericaGateOpen"
@@ -2911,8 +3729,80 @@
     "norwayRegionDone": {
      "__sentinel": "norwayRegionDone"
     },
+    "nuuGateOpen190": {
+     "__sentinel": "nuuGateOpen190"
+    },
+    "nuuPact": {
+     "__sentinel": "nuuPact"
+    },
+    "nuuRegionDone": {
+     "__sentinel": "nuuRegionDone"
+    },
+    "nuuRiteDone190": {
+     "__sentinel": "nuuRiteDone190"
+    },
+    "ojibweGateOpen165": {
+     "__sentinel": "ojibweGateOpen165"
+    },
+    "ojibwePact": {
+     "__sentinel": "ojibwePact"
+    },
+    "ojibweRegionDone": {
+     "__sentinel": "ojibweRegionDone"
+    },
+    "ojibweRiteDone165": {
+     "__sentinel": "ojibweRiteDone165"
+    },
+    "olmecGateOpen143": {
+     "__sentinel": "olmecGateOpen143"
+    },
+    "olmecPact": {
+     "__sentinel": "olmecPact"
+    },
+    "olmecRegionDone": {
+     "__sentinel": "olmecRegionDone"
+    },
+    "olmecRiteDone143": {
+     "__sentinel": "olmecRiteDone143"
+    },
     "orochiBest": {
      "__sentinel": "orochiBest"
+    },
+    "oroqenGateOpen176": {
+     "__sentinel": "oroqenGateOpen176"
+    },
+    "oroqenPact": {
+     "__sentinel": "oroqenPact"
+    },
+    "oroqenRegionDone": {
+     "__sentinel": "oroqenRegionDone"
+    },
+    "oroqenRiteDone176": {
+     "__sentinel": "oroqenRiteDone176"
+    },
+    "paGateOpen204": {
+     "__sentinel": "paGateOpen204"
+    },
+    "paPact": {
+     "__sentinel": "paPact"
+    },
+    "paRiteDone204": {
+     "__sentinel": "paRiteDone204"
+    },
+    "paiuteRegionDone": {
+     "__sentinel": "paiuteRegionDone"
+    },
+    "pawGateOpen196": {
+     "__sentinel": "pawGateOpen196"
+    },
+    "pawPact": {
+     "__sentinel": "pawPact"
+    },
+    "pawRegionDone": {
+     "__sentinel": "pawRegionDone"
+    },
+    "pawRiteDone196": {
+     "__sentinel": "pawRiteDone196"
     },
     "persiaGateOpen": {
      "__sentinel": "persiaGateOpen"
@@ -2944,6 +3834,18 @@
     "phoeniciaRegionDone": {
      "__sentinel": "phoeniciaRegionDone"
     },
+    "phrygiaGateOpen163": {
+     "__sentinel": "phrygiaGateOpen163"
+    },
+    "phrygiaPact": {
+     "__sentinel": "phrygiaPact"
+    },
+    "phrygiaRegionDone": {
+     "__sentinel": "phrygiaRegionDone"
+    },
+    "phrygiaRiteDone163": {
+     "__sentinel": "phrygiaRiteDone163"
+    },
     "pityDry": {
      "__sentinel": "pityDry"
     },
@@ -2961,6 +3863,18 @@
     },
     "portugalRegionDone": {
      "__sentinel": "portugalRegionDone"
+    },
+    "purGateOpen194": {
+     "__sentinel": "purGateOpen194"
+    },
+    "purPact": {
+     "__sentinel": "purPact"
+    },
+    "purRegionDone": {
+     "__sentinel": "purRegionDone"
+    },
+    "purRiteDone194": {
+     "__sentinel": "purRiteDone194"
     },
     "resoPeak": {
      "__sentinel": "resoPeak"
@@ -2982,6 +3896,18 @@
     },
     "samiRegionDone": {
      "__sentinel": "samiRegionDone"
+    },
+    "samoaGateOpen161": {
+     "__sentinel": "samoaGateOpen161"
+    },
+    "samoaPact": {
+     "__sentinel": "samoaPact"
+    },
+    "samoaRegionDone": {
+     "__sentinel": "samoaRegionDone"
+    },
+    "samoaRiteDone161": {
+     "__sentinel": "samoaRiteDone161"
     },
     "sardiniaGateOpen92": {
      "__sentinel": "sardiniaGateOpen92"
@@ -3007,11 +3933,53 @@
     "secretsFound": {
      "__sentinel": "secretsFound"
     },
+    "selkupGateOpen183": {
+     "__sentinel": "selkupGateOpen183"
+    },
+    "selkupPact": {
+     "__sentinel": "selkupPact"
+    },
+    "selkupRegionDone": {
+     "__sentinel": "selkupRegionDone"
+    },
+    "selkupRiteDone183": {
+     "__sentinel": "selkupRiteDone183"
+    },
+    "seminoleGateOpen156": {
+     "__sentinel": "seminoleGateOpen156"
+    },
+    "seminolePact": {
+     "__sentinel": "seminolePact"
+    },
+    "seminoleRegionDone": {
+     "__sentinel": "seminoleRegionDone"
+    },
+    "seminoleRiteDone156": {
+     "__sentinel": "seminoleRiteDone156"
+    },
     "serbiaGateOpen84": {
      "__sentinel": "serbiaGateOpen84"
     },
     "serbiaRegionDone": {
      "__sentinel": "serbiaRegionDone"
+    },
+    "sererGateOpen137": {
+     "__sentinel": "sererGateOpen137"
+    },
+    "sererPact": {
+     "__sentinel": "sererPact"
+    },
+    "sererRegionDone": {
+     "__sentinel": "sererRegionDone"
+    },
+    "shGateOpen203": {
+     "__sentinel": "shGateOpen203"
+    },
+    "shPact": {
+     "__sentinel": "shPact"
+    },
+    "shRiteDone203": {
+     "__sentinel": "shRiteDone203"
     },
     "shanhaiRegionDone": {
      "__sentinel": "shanhaiRegionDone"
@@ -3021,6 +3989,9 @@
     },
     "shonaRegionDone": {
      "__sentinel": "shonaRegionDone"
+    },
+    "shoshoneRegionDone": {
+     "__sentinel": "shoshoneRegionDone"
     },
     "sicilyGateOpen93": {
      "__sentinel": "sicilyGateOpen93"
@@ -3115,6 +4086,18 @@
     "tainoRegionDone": {
      "__sentinel": "tainoRegionDone"
     },
+    "taiwanGateOpen146": {
+     "__sentinel": "taiwanGateOpen146"
+    },
+    "taiwanPact": {
+     "__sentinel": "taiwanPact"
+    },
+    "taiwanRegionDone": {
+     "__sentinel": "taiwanRegionDone"
+    },
+    "taiwanRiteDone146": {
+     "__sentinel": "taiwanRiteDone146"
+    },
     "tale": {
      "__sentinel": "tale"
     },
@@ -3124,17 +4107,53 @@
     "tamilRegionDone": {
      "__sentinel": "tamilRegionDone"
     },
+    "tatarGateOpen149": {
+     "__sentinel": "tatarGateOpen149"
+    },
+    "tatarPact": {
+     "__sentinel": "tatarPact"
+    },
+    "tatarRegionDone": {
+     "__sentinel": "tatarRegionDone"
+    },
+    "tatarRiteDone149": {
+     "__sentinel": "tatarRiteDone149"
+    },
     "thailandGateOpen": {
      "__sentinel": "thailandGateOpen"
     },
     "thailandRegionDone": {
      "__sentinel": "thailandRegionDone"
     },
+    "thracianGateOpen164": {
+     "__sentinel": "thracianGateOpen164"
+    },
+    "thracianPact": {
+     "__sentinel": "thracianPact"
+    },
+    "thracianRegionDone": {
+     "__sentinel": "thracianRegionDone"
+    },
+    "thracianRiteDone164": {
+     "__sentinel": "thracianRiteDone164"
+    },
     "tibetGateOpen": {
      "__sentinel": "tibetGateOpen"
     },
     "tibetRegionDone": {
      "__sentinel": "tibetRegionDone"
+    },
+    "tlingitGateOpen188": {
+     "__sentinel": "tlingitGateOpen188"
+    },
+    "tlingitPact": {
+     "__sentinel": "tlingitPact"
+    },
+    "tlingitRegionDone": {
+     "__sentinel": "tlingitRegionDone"
+    },
+    "tlingitRiteDone188": {
+     "__sentinel": "tlingitRiteDone188"
     },
     "transylvaniaGateOpen77": {
      "__sentinel": "transylvaniaGateOpen77"
@@ -3145,6 +4164,15 @@
     "trial": {
      "__sentinel": "trial"
     },
+    "trinidadGateOpen140": {
+     "__sentinel": "trinidadGateOpen140"
+    },
+    "trinidadPact": {
+     "__sentinel": "trinidadPact"
+    },
+    "trinidadRegionDone": {
+     "__sentinel": "trinidadRegionDone"
+    },
     "tupaChoice": {
      "__sentinel": "tupaChoice"
     },
@@ -3153,6 +4181,42 @@
     },
     "turkicRegionDone": {
      "__sentinel": "turkicRegionDone"
+    },
+    "udegeGateOpen179": {
+     "__sentinel": "udegeGateOpen179"
+    },
+    "udegePact": {
+     "__sentinel": "udegePact"
+    },
+    "udegeRegionDone": {
+     "__sentinel": "udegeRegionDone"
+    },
+    "udegeRiteDone179": {
+     "__sentinel": "udegeRiteDone179"
+    },
+    "udmurtGateOpen169": {
+     "__sentinel": "udmurtGateOpen169"
+    },
+    "udmurtPact": {
+     "__sentinel": "udmurtPact"
+    },
+    "udmurtRegionDone": {
+     "__sentinel": "udmurtRegionDone"
+    },
+    "udmurtRiteDone169": {
+     "__sentinel": "udmurtRiteDone169"
+    },
+    "uiltaGateOpen180": {
+     "__sentinel": "uiltaGateOpen180"
+    },
+    "uiltaPact": {
+     "__sentinel": "uiltaPact"
+    },
+    "uiltaRegionDone": {
+     "__sentinel": "uiltaRegionDone"
+    },
+    "uiltaRiteDone180": {
+     "__sentinel": "uiltaRiteDone180"
     },
     "ukraineGateOpen106": {
      "__sentinel": "ukraineGateOpen106"
@@ -3163,17 +4227,53 @@
     "ukraineRegionDone": {
      "__sentinel": "ukraineRegionDone"
     },
+    "ulchiGateOpen175": {
+     "__sentinel": "ulchiGateOpen175"
+    },
+    "ulchiPact": {
+     "__sentinel": "ulchiPact"
+    },
+    "ulchiRegionDone": {
+     "__sentinel": "ulchiRegionDone"
+    },
+    "ulchiRiteDone175": {
+     "__sentinel": "ulchiRiteDone175"
+    },
+    "uzbekGateOpen153": {
+     "__sentinel": "uzbekGateOpen153"
+    },
+    "uzbekPact": {
+     "__sentinel": "uzbekPact"
+    },
+    "uzbekRegionDone": {
+     "__sentinel": "uzbekRegionDone"
+    },
+    "uzbekRiteDone153": {
+     "__sentinel": "uzbekRiteDone153"
+    },
     "vietnamGateOpen": {
      "__sentinel": "vietnamGateOpen"
     },
     "vietnamRegionDone": {
      "__sentinel": "vietnamRegionDone"
     },
+    "waGateOpen205": {
+     "__sentinel": "waGateOpen205"
+    },
+    "waPact": {
+     "__sentinel": "waPact"
+    },
+    "waRiteDone205": {
+     "__sentinel": "waRiteDone205"
+    },
     "walesGateOpen79": {
      "__sentinel": "walesGateOpen79"
     },
     "walesRegionDone": {
      "__sentinel": "walesRegionDone"
+    },
+    "washoeRegionDone": {
+     "__sentinel": "washoeRegionDone"
     },
     "westAfricaGateOpen": {
      "__sentinel": "westAfricaGateOpen"
@@ -3205,6 +4305,18 @@
     "yorubaRegionDone": {
      "__sentinel": "yorubaRegionDone"
     },
+    "yupikGateOpen187": {
+     "__sentinel": "yupikGateOpen187"
+    },
+    "yupikPact": {
+     "__sentinel": "yupikPact"
+    },
+    "yupikRegionDone": {
+     "__sentinel": "yupikRegionDone"
+    },
+    "yupikRiteDone187": {
+     "__sentinel": "yupikRiteDone187"
+    },
     "zapotecGateOpen": {
      "__sentinel": "zapotecGateOpen"
     },
@@ -3216,6 +4328,18 @@
     },
     "zuluRegionDone": {
      "__sentinel": "zuluRegionDone"
+    },
+    "zunGateOpen195": {
+     "__sentinel": "zunGateOpen195"
+    },
+    "zunPact": {
+     "__sentinel": "zunPact"
+    },
+    "zunRegionDone": {
+     "__sentinel": "zunRegionDone"
+    },
+    "zunRiteDone195": {
+     "__sentinel": "zunRiteDone195"
     }
    },
    "output": {
@@ -4298,6 +5422,849 @@
     },
     "nartPact": {
      "__sentinel": "nartPact"
+    },
+    "washoeRegionDone": {
+     "__sentinel": "washoeRegionDone"
+    },
+    "waGateOpen205": {
+     "__sentinel": "waGateOpen205"
+    },
+    "waPact": {
+     "__sentinel": "waPact"
+    },
+    "waRiteDone205": {
+     "__sentinel": "waRiteDone205"
+    },
+    "paiuteRegionDone": {
+     "__sentinel": "paiuteRegionDone"
+    },
+    "paGateOpen204": {
+     "__sentinel": "paGateOpen204"
+    },
+    "paPact": {
+     "__sentinel": "paPact"
+    },
+    "paRiteDone204": {
+     "__sentinel": "paRiteDone204"
+    },
+    "shoshoneRegionDone": {
+     "__sentinel": "shoshoneRegionDone"
+    },
+    "shGateOpen203": {
+     "__sentinel": "shGateOpen203"
+    },
+    "shPact": {
+     "__sentinel": "shPact"
+    },
+    "shRiteDone203": {
+     "__sentinel": "shRiteDone203"
+    },
+    "blackfootRegionDone": {
+     "__sentinel": "blackfootRegionDone"
+    },
+    "bfGateOpen202": {
+     "__sentinel": "bfGateOpen202"
+    },
+    "bfPact": {
+     "__sentinel": "bfPact"
+    },
+    "bfRiteDone202": {
+     "__sentinel": "bfRiteDone202"
+    },
+    "comancheRegionDone": {
+     "__sentinel": "comancheRegionDone"
+    },
+    "comGateOpen201": {
+     "__sentinel": "comGateOpen201"
+    },
+    "comPact": {
+     "__sentinel": "comPact"
+    },
+    "comRiteDone201": {
+     "__sentinel": "comRiteDone201"
+    },
+    "arapahoRegionDone": {
+     "__sentinel": "arapahoRegionDone"
+    },
+    "araGateOpen200": {
+     "__sentinel": "araGateOpen200"
+    },
+    "araPact": {
+     "__sentinel": "araPact"
+    },
+    "araRiteDone200": {
+     "__sentinel": "araRiteDone200"
+    },
+    "kiowaRegionDone": {
+     "__sentinel": "kiowaRegionDone"
+    },
+    "kioGateOpen199": {
+     "__sentinel": "kioGateOpen199"
+    },
+    "kioPact": {
+     "__sentinel": "kioPact"
+    },
+    "kioRiteDone199": {
+     "__sentinel": "kioRiteDone199"
+    },
+    "cheyenneRegionDone": {
+     "__sentinel": "cheyenneRegionDone"
+    },
+    "cheGateOpen198": {
+     "__sentinel": "cheGateOpen198"
+    },
+    "chePact": {
+     "__sentinel": "chePact"
+    },
+    "cheRiteDone198": {
+     "__sentinel": "cheRiteDone198"
+    },
+    "chickasawRegionDone": {
+     "__sentinel": "chickasawRegionDone"
+    },
+    "chiGateOpen197": {
+     "__sentinel": "chiGateOpen197"
+    },
+    "chiPact": {
+     "__sentinel": "chiPact"
+    },
+    "chiRiteDone197": {
+     "__sentinel": "chiRiteDone197"
+    },
+    "pawRegionDone": {
+     "__sentinel": "pawRegionDone"
+    },
+    "pawGateOpen196": {
+     "__sentinel": "pawGateOpen196"
+    },
+    "pawPact": {
+     "__sentinel": "pawPact"
+    },
+    "pawRiteDone196": {
+     "__sentinel": "pawRiteDone196"
+    },
+    "zunRegionDone": {
+     "__sentinel": "zunRegionDone"
+    },
+    "zunGateOpen195": {
+     "__sentinel": "zunGateOpen195"
+    },
+    "zunPact": {
+     "__sentinel": "zunPact"
+    },
+    "zunRiteDone195": {
+     "__sentinel": "zunRiteDone195"
+    },
+    "purRegionDone": {
+     "__sentinel": "purRegionDone"
+    },
+    "purGateOpen194": {
+     "__sentinel": "purGateOpen194"
+    },
+    "purPact": {
+     "__sentinel": "purPact"
+    },
+    "purRiteDone194": {
+     "__sentinel": "purRiteDone194"
+    },
+    "cheRegionDone": {
+     "__sentinel": "cheRegionDone"
+    },
+    "cheGateOpen193": {
+     "__sentinel": "cheGateOpen193"
+    },
+    "cheRiteDone193": {
+     "__sentinel": "cheRiteDone193"
+    },
+    "abkRegionDone": {
+     "__sentinel": "abkRegionDone"
+    },
+    "abkGateOpen192": {
+     "__sentinel": "abkGateOpen192"
+    },
+    "abkPact": {
+     "__sentinel": "abkPact"
+    },
+    "abkRiteDone192": {
+     "__sentinel": "abkRiteDone192"
+    },
+    "kyrRegionDone": {
+     "__sentinel": "kyrRegionDone"
+    },
+    "kyrGateOpen191": {
+     "__sentinel": "kyrGateOpen191"
+    },
+    "kyrPact": {
+     "__sentinel": "kyrPact"
+    },
+    "kyrRiteDone191": {
+     "__sentinel": "kyrRiteDone191"
+    },
+    "nuuRegionDone": {
+     "__sentinel": "nuuRegionDone"
+    },
+    "nuuGateOpen190": {
+     "__sentinel": "nuuGateOpen190"
+    },
+    "nuuPact": {
+     "__sentinel": "nuuPact"
+    },
+    "nuuRiteDone190": {
+     "__sentinel": "nuuRiteDone190"
+    },
+    "kwakRegionDone": {
+     "__sentinel": "kwakRegionDone"
+    },
+    "kwakGateOpen189": {
+     "__sentinel": "kwakGateOpen189"
+    },
+    "kwakPact": {
+     "__sentinel": "kwakPact"
+    },
+    "kwakRiteDone189": {
+     "__sentinel": "kwakRiteDone189"
+    },
+    "tlingitRegionDone": {
+     "__sentinel": "tlingitRegionDone"
+    },
+    "tlingitGateOpen188": {
+     "__sentinel": "tlingitGateOpen188"
+    },
+    "tlingitPact": {
+     "__sentinel": "tlingitPact"
+    },
+    "tlingitRiteDone188": {
+     "__sentinel": "tlingitRiteDone188"
+    },
+    "yupikRegionDone": {
+     "__sentinel": "yupikRegionDone"
+    },
+    "yupikGateOpen187": {
+     "__sentinel": "yupikGateOpen187"
+    },
+    "yupikPact": {
+     "__sentinel": "yupikPact"
+    },
+    "yupikRiteDone187": {
+     "__sentinel": "yupikRiteDone187"
+    },
+    "itelmenRegionDone": {
+     "__sentinel": "itelmenRegionDone"
+    },
+    "itelmenGateOpen186": {
+     "__sentinel": "itelmenGateOpen186"
+    },
+    "itelmenPact": {
+     "__sentinel": "itelmenPact"
+    },
+    "itelmenRiteDone186": {
+     "__sentinel": "itelmenRiteDone186"
+    },
+    "aleutRegionDone": {
+     "__sentinel": "aleutRegionDone"
+    },
+    "aleutGateOpen185": {
+     "__sentinel": "aleutGateOpen185"
+    },
+    "aleutPact": {
+     "__sentinel": "aleutPact"
+    },
+    "aleutRiteDone185": {
+     "__sentinel": "aleutRiteDone185"
+    },
+    "koryakRegionDone": {
+     "__sentinel": "koryakRegionDone"
+    },
+    "koryakGateOpen184": {
+     "__sentinel": "koryakGateOpen184"
+    },
+    "koryakPact": {
+     "__sentinel": "koryakPact"
+    },
+    "koryakRiteDone184": {
+     "__sentinel": "koryakRiteDone184"
+    },
+    "selkupRegionDone": {
+     "__sentinel": "selkupRegionDone"
+    },
+    "selkupGateOpen183": {
+     "__sentinel": "selkupGateOpen183"
+    },
+    "selkupPact": {
+     "__sentinel": "selkupPact"
+    },
+    "selkupRiteDone183": {
+     "__sentinel": "selkupRiteDone183"
+    },
+    "nenetsRegionDone": {
+     "__sentinel": "nenetsRegionDone"
+    },
+    "nenetsGateOpen182": {
+     "__sentinel": "nenetsGateOpen182"
+    },
+    "nenetsPact": {
+     "__sentinel": "nenetsPact"
+    },
+    "nenetsRiteDone182": {
+     "__sentinel": "nenetsRiteDone182"
+    },
+    "nganasanRegionDone": {
+     "__sentinel": "nganasanRegionDone"
+    },
+    "nganasanGateOpen181": {
+     "__sentinel": "nganasanGateOpen181"
+    },
+    "nganasanPact": {
+     "__sentinel": "nganasanPact"
+    },
+    "nganasanRiteDone181": {
+     "__sentinel": "nganasanRiteDone181"
+    },
+    "uiltaRegionDone": {
+     "__sentinel": "uiltaRegionDone"
+    },
+    "uiltaGateOpen180": {
+     "__sentinel": "uiltaGateOpen180"
+    },
+    "uiltaPact": {
+     "__sentinel": "uiltaPact"
+    },
+    "uiltaRiteDone180": {
+     "__sentinel": "uiltaRiteDone180"
+    },
+    "udegeRegionDone": {
+     "__sentinel": "udegeRegionDone"
+    },
+    "udegeGateOpen179": {
+     "__sentinel": "udegeGateOpen179"
+    },
+    "udegePact": {
+     "__sentinel": "udegePact"
+    },
+    "udegeRiteDone179": {
+     "__sentinel": "udegeRiteDone179"
+    },
+    "negidalRegionDone": {
+     "__sentinel": "negidalRegionDone"
+    },
+    "negidalGateOpen178": {
+     "__sentinel": "negidalGateOpen178"
+    },
+    "negidalPact": {
+     "__sentinel": "negidalPact"
+    },
+    "negidalRiteDone178": {
+     "__sentinel": "negidalRiteDone178"
+    },
+    "evenkiRegionDone": {
+     "__sentinel": "evenkiRegionDone"
+    },
+    "evenkiGateOpen177": {
+     "__sentinel": "evenkiGateOpen177"
+    },
+    "evenkiPact": {
+     "__sentinel": "evenkiPact"
+    },
+    "evenkiRiteDone177": {
+     "__sentinel": "evenkiRiteDone177"
+    },
+    "oroqenRegionDone": {
+     "__sentinel": "oroqenRegionDone"
+    },
+    "oroqenGateOpen176": {
+     "__sentinel": "oroqenGateOpen176"
+    },
+    "oroqenPact": {
+     "__sentinel": "oroqenPact"
+    },
+    "oroqenRiteDone176": {
+     "__sentinel": "oroqenRiteDone176"
+    },
+    "ulchiRegionDone": {
+     "__sentinel": "ulchiRegionDone"
+    },
+    "ulchiGateOpen175": {
+     "__sentinel": "ulchiGateOpen175"
+    },
+    "ulchiPact": {
+     "__sentinel": "ulchiPact"
+    },
+    "ulchiRiteDone175": {
+     "__sentinel": "ulchiRiteDone175"
+    },
+    "nanaiRegionDone": {
+     "__sentinel": "nanaiRegionDone"
+    },
+    "nanaiGateOpen174": {
+     "__sentinel": "nanaiGateOpen174"
+    },
+    "nanaiPact": {
+     "__sentinel": "nanaiPact"
+    },
+    "nanaiRiteDone174": {
+     "__sentinel": "nanaiRiteDone174"
+    },
+    "nivkhRegionDone": {
+     "__sentinel": "nivkhRegionDone"
+    },
+    "nivkhGateOpen173": {
+     "__sentinel": "nivkhGateOpen173"
+    },
+    "nivkhPact": {
+     "__sentinel": "nivkhPact"
+    },
+    "nivkhRiteDone173": {
+     "__sentinel": "nivkhRiteDone173"
+    },
+    "buryatRegionDone": {
+     "__sentinel": "buryatRegionDone"
+    },
+    "buryatGateOpen172": {
+     "__sentinel": "buryatGateOpen172"
+    },
+    "buryatPact": {
+     "__sentinel": "buryatPact"
+    },
+    "buryatRiteDone172": {
+     "__sentinel": "buryatRiteDone172"
+    },
+    "chukchiRegionDone": {
+     "__sentinel": "chukchiRegionDone"
+    },
+    "chukchiGateOpen171": {
+     "__sentinel": "chukchiGateOpen171"
+    },
+    "chukchiPact": {
+     "__sentinel": "chukchiPact"
+    },
+    "chukchiRiteDone171": {
+     "__sentinel": "chukchiRiteDone171"
+    },
+    "khantyRegionDone": {
+     "__sentinel": "khantyRegionDone"
+    },
+    "khantyGateOpen170": {
+     "__sentinel": "khantyGateOpen170"
+    },
+    "khantyPact": {
+     "__sentinel": "khantyPact"
+    },
+    "khantyRiteDone170": {
+     "__sentinel": "khantyRiteDone170"
+    },
+    "udmurtRegionDone": {
+     "__sentinel": "udmurtRegionDone"
+    },
+    "udmurtGateOpen169": {
+     "__sentinel": "udmurtGateOpen169"
+    },
+    "udmurtPact": {
+     "__sentinel": "udmurtPact"
+    },
+    "udmurtRiteDone169": {
+     "__sentinel": "udmurtRiteDone169"
+    },
+    "mordvinRegionDone": {
+     "__sentinel": "mordvinRegionDone"
+    },
+    "mordvinGateOpen168": {
+     "__sentinel": "mordvinGateOpen168"
+    },
+    "mordvinPact": {
+     "__sentinel": "mordvinPact"
+    },
+    "mordvinRiteDone168": {
+     "__sentinel": "mordvinRiteDone168"
+    },
+    "chuvashRegionDone": {
+     "__sentinel": "chuvashRegionDone"
+    },
+    "chuvashGateOpen167": {
+     "__sentinel": "chuvashGateOpen167"
+    },
+    "chuvashPact": {
+     "__sentinel": "chuvashPact"
+    },
+    "chuvashRiteDone167": {
+     "__sentinel": "chuvashRiteDone167"
+    },
+    "manchuRegionDone": {
+     "__sentinel": "manchuRegionDone"
+    },
+    "manchuGateOpen166": {
+     "__sentinel": "manchuGateOpen166"
+    },
+    "manchuPact": {
+     "__sentinel": "manchuPact"
+    },
+    "manchuRiteDone166": {
+     "__sentinel": "manchuRiteDone166"
+    },
+    "ojibweRegionDone": {
+     "__sentinel": "ojibweRegionDone"
+    },
+    "ojibweGateOpen165": {
+     "__sentinel": "ojibweGateOpen165"
+    },
+    "ojibwePact": {
+     "__sentinel": "ojibwePact"
+    },
+    "ojibweRiteDone165": {
+     "__sentinel": "ojibweRiteDone165"
+    },
+    "thracianRegionDone": {
+     "__sentinel": "thracianRegionDone"
+    },
+    "thracianGateOpen164": {
+     "__sentinel": "thracianGateOpen164"
+    },
+    "thracianPact": {
+     "__sentinel": "thracianPact"
+    },
+    "thracianRiteDone164": {
+     "__sentinel": "thracianRiteDone164"
+    },
+    "phrygiaRegionDone": {
+     "__sentinel": "phrygiaRegionDone"
+    },
+    "phrygiaGateOpen163": {
+     "__sentinel": "phrygiaGateOpen163"
+    },
+    "phrygiaPact": {
+     "__sentinel": "phrygiaPact"
+    },
+    "phrygiaRiteDone163": {
+     "__sentinel": "phrygiaRiteDone163"
+    },
+    "fijiRegionDone": {
+     "__sentinel": "fijiRegionDone"
+    },
+    "fijiGateOpen162": {
+     "__sentinel": "fijiGateOpen162"
+    },
+    "fijiPact": {
+     "__sentinel": "fijiPact"
+    },
+    "fijiRiteDone162": {
+     "__sentinel": "fijiRiteDone162"
+    },
+    "samoaRegionDone": {
+     "__sentinel": "samoaRegionDone"
+    },
+    "samoaGateOpen161": {
+     "__sentinel": "samoaGateOpen161"
+    },
+    "samoaPact": {
+     "__sentinel": "samoaPact"
+    },
+    "samoaRiteDone161": {
+     "__sentinel": "samoaRiteDone161"
+    },
+    "dreamRegionDone": {
+     "__sentinel": "dreamRegionDone"
+    },
+    "dreamGateOpen160": {
+     "__sentinel": "dreamGateOpen160"
+    },
+    "dreamPact": {
+     "__sentinel": "dreamPact"
+    },
+    "dreamRiteDone160": {
+     "__sentinel": "dreamRiteDone160"
+    },
+    "mocheRegionDone": {
+     "__sentinel": "mocheRegionDone"
+    },
+    "mocheGateOpen159": {
+     "__sentinel": "mocheGateOpen159"
+    },
+    "mochePact": {
+     "__sentinel": "mochePact"
+    },
+    "mocheRiteDone159": {
+     "__sentinel": "mocheRiteDone159"
+    },
+    "choctawRegionDone": {
+     "__sentinel": "choctawRegionDone"
+    },
+    "choctawGateOpen158": {
+     "__sentinel": "choctawGateOpen158"
+    },
+    "choctawPact": {
+     "__sentinel": "choctawPact"
+    },
+    "choctawRiteDone158": {
+     "__sentinel": "choctawRiteDone158"
+    },
+    "hmongRegionDone": {
+     "__sentinel": "hmongRegionDone"
+    },
+    "hmongGateOpen157": {
+     "__sentinel": "hmongGateOpen157"
+    },
+    "hmongPact": {
+     "__sentinel": "hmongPact"
+    },
+    "hmongRiteDone157": {
+     "__sentinel": "hmongRiteDone157"
+    },
+    "seminoleRegionDone": {
+     "__sentinel": "seminoleRegionDone"
+    },
+    "seminoleGateOpen156": {
+     "__sentinel": "seminoleGateOpen156"
+    },
+    "seminolePact": {
+     "__sentinel": "seminolePact"
+    },
+    "seminoleRiteDone156": {
+     "__sentinel": "seminoleRiteDone156"
+    },
+    "komiRegionDone": {
+     "__sentinel": "komiRegionDone"
+    },
+    "komiGateOpen155": {
+     "__sentinel": "komiGateOpen155"
+    },
+    "komiPact": {
+     "__sentinel": "komiPact"
+    },
+    "komiRiteDone155": {
+     "__sentinel": "komiRiteDone155"
+    },
+    "khasiRegionDone": {
+     "__sentinel": "khasiRegionDone"
+    },
+    "khasiGateOpen154": {
+     "__sentinel": "khasiGateOpen154"
+    },
+    "khasiPact": {
+     "__sentinel": "khasiPact"
+    },
+    "khasiRiteDone154": {
+     "__sentinel": "khasiRiteDone154"
+    },
+    "uzbekRegionDone": {
+     "__sentinel": "uzbekRegionDone"
+    },
+    "uzbekGateOpen153": {
+     "__sentinel": "uzbekGateOpen153"
+    },
+    "uzbekPact": {
+     "__sentinel": "uzbekPact"
+    },
+    "uzbekRiteDone153": {
+     "__sentinel": "uzbekRiteDone153"
+    },
+    "malayRegionDone": {
+     "__sentinel": "malayRegionDone"
+    },
+    "malayGateOpen152": {
+     "__sentinel": "malayGateOpen152"
+    },
+    "malayPact": {
+     "__sentinel": "malayPact"
+    },
+    "malayRiteDone152": {
+     "__sentinel": "malayRiteDone152"
+    },
+    "meiteiRegionDone": {
+     "__sentinel": "meiteiRegionDone"
+    },
+    "meiteiGateOpen151": {
+     "__sentinel": "meiteiGateOpen151"
+    },
+    "meiteiPact": {
+     "__sentinel": "meiteiPact"
+    },
+    "meiteiRiteDone151": {
+     "__sentinel": "meiteiRiteDone151"
+    },
+    "mixtecRegionDone": {
+     "__sentinel": "mixtecRegionDone"
+    },
+    "mixtecGateOpen150": {
+     "__sentinel": "mixtecGateOpen150"
+    },
+    "mixtecPact": {
+     "__sentinel": "mixtecPact"
+    },
+    "mixtecRiteDone150": {
+     "__sentinel": "mixtecRiteDone150"
+    },
+    "tatarRegionDone": {
+     "__sentinel": "tatarRegionDone"
+    },
+    "tatarGateOpen149": {
+     "__sentinel": "tatarGateOpen149"
+    },
+    "tatarPact": {
+     "__sentinel": "tatarPact"
+    },
+    "tatarRiteDone149": {
+     "__sentinel": "tatarRiteDone149"
+    },
+    "kurdRegionDone": {
+     "__sentinel": "kurdRegionDone"
+    },
+    "kurdGateOpen148": {
+     "__sentinel": "kurdGateOpen148"
+    },
+    "kurdPact": {
+     "__sentinel": "kurdPact"
+    },
+    "kurdRiteDone148": {
+     "__sentinel": "kurdRiteDone148"
+    },
+    "chiloeRegionDone": {
+     "__sentinel": "chiloeRegionDone"
+    },
+    "chiloeGateOpen147": {
+     "__sentinel": "chiloeGateOpen147"
+    },
+    "chiloePact": {
+     "__sentinel": "chiloePact"
+    },
+    "chiloeRiteDone147": {
+     "__sentinel": "chiloeRiteDone147"
+    },
+    "taiwanRegionDone": {
+     "__sentinel": "taiwanRegionDone"
+    },
+    "taiwanGateOpen146": {
+     "__sentinel": "taiwanGateOpen146"
+    },
+    "taiwanPact": {
+     "__sentinel": "taiwanPact"
+    },
+    "taiwanRiteDone146": {
+     "__sentinel": "taiwanRiteDone146"
+    },
+    "lithuaniaRegionDone": {
+     "__sentinel": "lithuaniaRegionDone"
+    },
+    "lithuaniaGateOpen145": {
+     "__sentinel": "lithuaniaGateOpen145"
+    },
+    "lithuaniaPact": {
+     "__sentinel": "lithuaniaPact"
+    },
+    "lithuaniaRiteDone145": {
+     "__sentinel": "lithuaniaRiteDone145"
+    },
+    "dahomeyRegionDone": {
+     "__sentinel": "dahomeyRegionDone"
+    },
+    "dahomeyGateOpen144": {
+     "__sentinel": "dahomeyGateOpen144"
+    },
+    "dahomeyPact": {
+     "__sentinel": "dahomeyPact"
+    },
+    "dahomeyRiteDone144": {
+     "__sentinel": "dahomeyRiteDone144"
+    },
+    "olmecRegionDone": {
+     "__sentinel": "olmecRegionDone"
+    },
+    "olmecGateOpen143": {
+     "__sentinel": "olmecGateOpen143"
+    },
+    "olmecPact": {
+     "__sentinel": "olmecPact"
+    },
+    "olmecRiteDone143": {
+     "__sentinel": "olmecRiteDone143"
+    },
+    "huaxiaRegionDone": {
+     "__sentinel": "huaxiaRegionDone"
+    },
+    "huaxiaGateOpen142": {
+     "__sentinel": "huaxiaGateOpen142"
+    },
+    "huaxiaPact": {
+     "__sentinel": "huaxiaPact"
+    },
+    "cherokeeRegionDone": {
+     "__sentinel": "cherokeeRegionDone"
+    },
+    "cherokeeGateOpen141": {
+     "__sentinel": "cherokeeGateOpen141"
+    },
+    "cherokeePact": {
+     "__sentinel": "cherokeePact"
+    },
+    "trinidadRegionDone": {
+     "__sentinel": "trinidadRegionDone"
+    },
+    "trinidadGateOpen140": {
+     "__sentinel": "trinidadGateOpen140"
+    },
+    "trinidadPact": {
+     "__sentinel": "trinidadPact"
+    },
+    "apacheRegionDone": {
+     "__sentinel": "apacheRegionDone"
+    },
+    "apacheGateOpen139": {
+     "__sentinel": "apacheGateOpen139"
+    },
+    "apachePact": {
+     "__sentinel": "apachePact"
+    },
+    "jewishRegionDone": {
+     "__sentinel": "jewishRegionDone"
+    },
+    "jewishGateOpen138": {
+     "__sentinel": "jewishGateOpen138"
+    },
+    "jewishPact": {
+     "__sentinel": "jewishPact"
+    },
+    "sererRegionDone": {
+     "__sentinel": "sererRegionDone"
+    },
+    "sererGateOpen137": {
+     "__sentinel": "sererGateOpen137"
+    },
+    "sererPact": {
+     "__sentinel": "sererPact"
+    },
+    "bagandaRegionDone": {
+     "__sentinel": "bagandaRegionDone"
+    },
+    "bagandaGateOpen136": {
+     "__sentinel": "bagandaGateOpen136"
+    },
+    "bagandaPact": {
+     "__sentinel": "bagandaPact"
+    },
+    "franceRegionDone": {
+     "__sentinel": "franceRegionDone"
+    },
+    "franceGateOpen135": {
+     "__sentinel": "franceGateOpen135"
+    },
+    "francePact": {
+     "__sentinel": "francePact"
+    },
+    "maasaiRegionDone": {
+     "__sentinel": "maasaiRegionDone"
+    },
+    "maasaiGateOpen134": {
+     "__sentinel": "maasaiGateOpen134"
+    },
+    "maasaiPact": {
+     "__sentinel": "maasaiPact"
+    },
+    "llanosRegionDone": {
+     "__sentinel": "llanosRegionDone"
+    },
+    "llanosGateOpen133": {
+     "__sentinel": "llanosGateOpen133"
+    },
+    "llanosPact": {
+     "__sentinel": "llanosPact"
     },
     "iroquoisRegionDone": {
      "__sentinel": "iroquoisRegionDone"
