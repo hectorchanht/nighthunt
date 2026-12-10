@@ -1,1 +1,0 @@
-import{CanvasFilterSystem as e,FilterPipe as t,FilterSystem as n,extensions as r}from"./lib-DNeh7Ys4.js";r.add(n,e),r.add(t);
