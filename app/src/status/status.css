@@ -1,0 +1,54 @@
+/* 夜獵 icon status mapping — the glyph (data-nh-si, from src/status/table.ts) is the first cue; the
+   per-state rules below are the second cue (colour / fill / border / motion). One rule per state name;
+   app/test/icon-status.test.mjs fails if a state in the table has none. */
+[data-nh-look="badge"]{ position:relative; }
+[data-nh-look="badge"]::after{
+  content:attr(data-nh-si); position:absolute; top:-4px; right:-4px; z-index:2; pointer-events:none;
+  min-width:1.05rem; height:1.05rem; padding:0 .15rem; border-radius:999px; box-sizing:border-box;
+  display:grid; place-items:center; font:900 .66rem/1 system-ui, sans-serif; letter-spacing:0;
+  background:#0d0a08; border:1.5px solid currentColor; color:var(--ink-dim, #b8a98a);
+}
+[data-nh-look="prefix"]::before{ content:attr(data-nh-si) "\00a0"; font-weight:900; letter-spacing:0; }
+
+/* on / picked / current — jade or gold, solid */
+[data-nh-st="on"]::before, [data-nh-st="picked"]::before{ color:var(--jade-hi, #46e0a0); }
+[data-nh-st="current"]::after{ color:var(--gold, #f2c94c); }
+/* off / open / other — dim, dashed */
+[data-nh-st="off"]::before, [data-nh-st="open"]::before{ color:var(--ink-dim, #8a7d66); opacity:.75; }
+[data-nh-st="other"]::after{ opacity:.55; border-style:dashed; }
+/* ready — gold, solid; charging / cooling — dim dashed; running — cyan pulse */
+[data-nh-st="ready"]::after, [data-nh-st="charged"]::after{ color:var(--gold, #f2c94c); }
+[data-nh-st="cooling"]::after, [data-nh-st="charging"]::after, [data-nh-st="empty"]::after, [data-nh-st="spent"]::after{ opacity:.7; border-style:dashed; }
+[data-nh-st="running"]::after{ color:#9adbe8; animation:nh-si-pulse 1s ease-in-out infinite; }
+[data-nh-st="idle"]::after{ opacity:.6; border-style:dashed; }
+/* locked / unlearned / poor — red-brown */
+[data-nh-st="locked"]::after, [data-nh-st="unlearned"]::after{ color:#c9634e; }
+[data-nh-st="poor"]::before{ color:#c9634e; }
+/* stance: two hues */
+[data-nh-st="spread"]::after{ color:#e0b56a; }
+[data-nh-st="pierce"]::after{ color:#9adbe8; }
+/* HP — jade ok, gold mid, red pulsing low */
+[data-nh-st="ok"]::after{ color:var(--jade-hi, #46e0a0); }
+[data-nh-st="mid"]::after{ color:#f2c94c; }
+[data-nh-st="low"]::after{ color:#ff8a7a; background:#3a120e; animation:nh-si-pulse .8s ease-in-out infinite; }
+/* boss break */
+[data-nh-st="holding"]::before{ color:#c9b8f0; }
+[data-nh-st="broken"]::before{ color:#f2c94c; }
+/* shop / unlock / cards */
+[data-nh-st="buy"]::before, [data-nh-st="offer"]::after{ color:var(--jade-hi, #46e0a0); }
+[data-nh-st="maxed"]::before, [data-nh-st="done"]::before, [data-nh-st="owned"]::after{ color:var(--gold, #f2c94c); }
+[data-nh-st="kept"]::after{ color:var(--gold, #f2c94c); background:#2a2110; }
+/* codex tiers: fill grows with knowledge */
+[data-nh-st="unseen"]::before{ color:#5a5142; }
+[data-nh-st="seen"]::before{ color:#9adbe8; }
+[data-nh-st="tamed"]::before{ color:var(--jade-hi, #46e0a0); }
+[data-nh-st="mastered"]::before{ color:var(--gold, #f2c94c); }
+/* death legacy (planned rows) */
+[data-nh-st="unknown"]::after, [data-nh-st="dark"]::after{ opacity:.55; border-style:dashed; }
+[data-nh-st="identity"]::after{ color:#9adbe8; }
+[data-nh-st="skills"]::after{ color:var(--jade-hi, #46e0a0); }
+[data-nh-st="full"]::after, [data-nh-st="lit"]::after{ color:var(--gold, #f2c94c); }
+/* co-op seats (the pills keep their own hue + border style from Coop.svelte) */
+[data-nh-st="ai"]::before, [data-nh-st="wait"]::before, [data-nh-st="in"]::before, [data-nh-st="todo"]::before{ opacity:.9; }
+@keyframes nh-si-pulse{ 50%{ opacity:.45; } }
+@media (prefers-reduced-motion: reduce){ [data-nh-st]::after{ animation:none !important; } }

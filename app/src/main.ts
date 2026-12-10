@@ -7,6 +7,9 @@ import meta from './host-meta.json'
 import type { WorldBoot } from './world/renderer'
 import { mountSettlement, type SettlementStatus } from './settlement/mount.svelte'
 import { mountCoop, type CoopStatus } from './coop/mount.svelte'
+import { mountStatusIcons, type StatusReport } from './status/apply'
+import { STATUS } from './status/table'
+import './status/status.css'
 
 export interface NhClient {
   shell: 'svelte'
@@ -18,6 +21,8 @@ export interface NhClient {
   world: Omit<WorldBoot<unknown>, 'renderer'> | null
   /** 結算 settlement: native Svelte grid (strangler slice 2) or the engine's own (seam missing) */
   settlement: SettlementStatus | null
+  /** icon status mapping: one glyph per state on every status-bearing control (src/status/table.ts) */
+  status: StatusReport | null
   /** 組隊 co-op: ?room=<signed token>&coop=<room server> (slice 2 client seam); inactive = solo */
   coop: CoopStatus | null
 }
@@ -32,6 +37,7 @@ const client: NhClient = {
   engineRenderer: w.PIXI?.VERSION ? 'pixi ' + w.PIXI.VERSION : 'pending',
   world: null,
   settlement: null,
+  status: null,
   coop: null,
 }
 w.__nhClient = client
@@ -42,3 +48,4 @@ if (!target) throw new Error('nh-shell mount point missing — host generator ou
 mount(App, { target, props: { client, debug } })
 client.settlement = mountSettlement()
 client.coop = mountCoop()
+client.status = mountStatusIcons(STATUS)
