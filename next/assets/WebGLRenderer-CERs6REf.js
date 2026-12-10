@@ -1,0 +1,1 @@
+export{WebGLRenderer}from"./lib-BGMFDc-6.js";

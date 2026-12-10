@@ -1,0 +1,34 @@
+// Svelte shell entry. Runs after the hosted prototype engine (module scripts are deferred, the
+// engine is a classic script in the prototype's own slot), mounts the shell into #nh-shell and
+// publishes window.__nhClient so gates can prove they ran on the Svelte build, not the prototype.
+import { mount } from 'svelte'
+import App from './shell/App.svelte'
+import meta from './host-meta.json'
+import type { WorldBoot } from './world/renderer'
+
+export interface NhClient {
+  shell: 'svelte'
+  build: string
+  protoMd5: string
+  engineMd5: string
+  engine: string
+  engineRenderer: string
+  world: Omit<WorldBoot<unknown>, 'renderer'> | null
+}
+
+const w = window as unknown as { PIXI?: { VERSION?: string }; __nhClient?: NhClient }
+const client: NhClient = {
+  shell: 'svelte',
+  build: meta.buildId,
+  protoMd5: meta.protoMd5,
+  engineMd5: meta.engineMd5,
+  engine: meta.engine,
+  engineRenderer: w.PIXI?.VERSION ? 'pixi ' + w.PIXI.VERSION : 'pending',
+  world: null,
+}
+w.__nhClient = client
+
+const debug = new URLSearchParams(location.search).has('nhdebug')
+const target = document.getElementById('nh-shell')
+if (!target) throw new Error('nh-shell mount point missing — host generator out of sync')
+mount(App, { target, props: { client, debug } })

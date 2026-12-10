@@ -1,0 +1,1 @@
+export{WebGPURenderer}from"./lib-BGMFDc-6.js";

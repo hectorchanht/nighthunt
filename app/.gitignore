@@ -1,2 +1,5 @@
 node_modules/
 dist/
+/index.html
+/public/legacy/
+/src/host-meta.json

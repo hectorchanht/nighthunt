@@ -8,10 +8,13 @@
     "drift": "node tools/extract-proto.mjs --check",
     "test": "node --test test/",
     "check": "svelte-check --tsconfig ./tsconfig.json",
-    "build": "vite build && node tools/stamp-sw.mjs",
+    "build": "node tools/host-proto.mjs && vite build && node tools/stamp-sw.mjs",
     "dev": "vite",
     "probe:legacy-gate": "node tools/legacy-gate-probe.mjs harness/gate-selfcheck.f44f795-parent.js",
-    "gate": "node tools/legacy-gate-probe.mjs harness/gate-selfcheck.f44f795-parent.js --check fixtures/legacy-gate-probe.json"
+    "gate": "node tools/legacy-gate-probe.mjs harness/gate-selfcheck.f44f795-parent.js --check fixtures/legacy-gate-probe.json",
+    "host": "node tools/host-proto.mjs",
+    "preview:dir": "node tools/publish-preview.mjs",
+    "gate:client": "node tools/legacy-gate-probe.mjs harness/gate-selfcheck.f44f795-parent.js --check fixtures/legacy-gate-probe.json --root dist --path /?nhdebug=1"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "7.3.2",
