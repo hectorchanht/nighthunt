@@ -1,1 +1,0 @@
-export{BitmapFont}from"./lib-Qj9Q2vap.js";
