@@ -1,1 +1,0 @@
-import{AccessibilitySystem as e,Container as t,DOMPipe as n,EventSystem as r,FederatedContainer as i,accessibilityTarget as a,extensions as o}from"./lib-BGMFDc-6.js";import"./init-CC8CDYnr.js";o.add(e),o.mixin(t,a),o.add(n),o.add(r),o.mixin(t,i);

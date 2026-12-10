@@ -1,7 +1,7 @@
 // Live-verify a deployed client:  node tools/live-verify.mjs https://svelte-mvp.nighthunt.pages.dev/next/ [shot.png]
 // Fails (exit 1) unless: build.json engine = engine in local play/index.html; the served engine bytes hash to it;
 // sw.js carries the build's cache name; in headless Chrome the page boots the Svelte shell over the engine
-// (window.__nhClient.shell, normalizeSave defined), the Pixi v8 probe draws, the client worker registers in
+// (window.__nhClient.shell, normalizeSave defined, native settlement hooked), the Pixi v8 probe draws, the client worker registers in
 // its own scope, and no uncaught page error fires.
 import fs from 'node:fs'
 import path from 'node:path'
@@ -31,10 +31,11 @@ try {
   if (c.shell !== 'svelte') fail.push('no Svelte shell')
   if (c.build !== build.buildId) fail.push('page build ' + c.build + ' ≠ build.json ' + build.buildId)
   if (!c.world || c.world.kind === 'none') fail.push('Pixi v8 probe drew nothing')
+  if (!c.settlement || !c.settlement.native) fail.push('native settlement not hooked: ' + (c.settlement && c.settlement.reason))
   if (!scope || !scope.startsWith(base.href)) fail.push('client worker scope ' + scope + ' (want ' + base.href + ')')
   if (page.errors.length) fail.push('page errors: ' + page.errors.slice(0, 3).join(' | '))
   if (process.argv[3]) await page.screenshot(process.argv[3])
-  console.log(JSON.stringify({ url: base.href, build: build.buildId, engineMd5: build.engineMd5, engineRenderer: c.engineRenderer, world: c.world?.kind, swScope: scope, pageErrors: page.errors.length }, null, 1))
+  console.log(JSON.stringify({ url: base.href, build: build.buildId, engineMd5: build.engineMd5, engineRenderer: c.engineRenderer, world: c.world?.kind, settlement: c.settlement?.native ? 'native' : 'engine', swScope: scope, pageErrors: page.errors.length }, null, 1))
 } catch (e) { fail.push(String(e.message || e)) } finally { await page.close() }
 if (fail.length) { console.error('live-verify: RED\n- ' + fail.join('\n- ')); process.exit(1) }
 console.log('live-verify: green')

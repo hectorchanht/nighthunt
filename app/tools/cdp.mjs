@@ -55,3 +55,14 @@ export async function openPage (url, { width = 430, height = 932 } = {}) {
   }
   return { evaluate, waitFor, screenshot, close, errors, send }
 }
+
+// Static file server for a built client dir (127.0.0.1, random port). → { url, close() }
+export async function serveDir (root) {
+  const http = await import('node:http')
+  const srv = await new Promise(res => { const s = http.createServer((req, rsp) => {
+    let f = path.join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname)); if (f.endsWith('/')) f += 'index.html'
+    if (!f.startsWith(root) || !fs.existsSync(f)) { rsp.writeHead(404); return rsp.end() }
+    rsp.writeHead(200, { 'content-type': f.endsWith('.html') ? 'text/html; charset=utf-8' : /\.m?js$/.test(f) ? 'text/javascript; charset=utf-8' : f.endsWith('.css') ? 'text/css' : f.endsWith('.json') ? 'application/json' : f.endsWith('.svg') ? 'image/svg+xml' : 'application/octet-stream' }); fs.createReadStream(f).pipe(rsp)
+  }).listen(0, '127.0.0.1', () => res(s)) })
+  return { url: `http://127.0.0.1:${srv.address().port}/`, close: () => srv.close() }
+}
