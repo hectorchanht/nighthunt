@@ -70,6 +70,11 @@ function bot (token, name, rules) {
   return c
 }
 
+if (arg('--url') && !COOP) {
+  // a deployed (public https) page may not open sockets to a localhost room (Chrome Private Network Access)
+  console.error('coop seam: --url needs --coop <deployed room server>; a public page cannot reach a local workerd room')
+  process.exit(2)
+}
 const srv = arg('--url') ? null : await serveDir(path.resolve(APP, arg('--root') || 'dist'))
 const base = arg('--url') || srv.url
 if (!COOP) await startCoop()
