@@ -1,0 +1,20 @@
+{
+  "$schema-note": "Props for the ONE shared Dawn chrome (https://dawnstudio.app/lib/dawn-chrome/v1/dawn-chrome.mjs). Edit here, then `node scripts/dawn-chrome.mjs sync`; CI runs `check`.",
+  "brand": {
+    "name": "玉降・夜獵 Night Hunt",
+    "logo": "/favicon-32.png",
+    "href": "/"
+  },
+  "accent": "#e8c268",
+  "line": "var(--line)",
+  "maxWidth": "840px",
+  "inset": "0",
+  "header": false,
+  "footer": {
+    "tagline": "<strong>玉降・夜獵 Night Hunt</strong> — a Dawn Studio game ・ 玉降宇宙 JadeFall Universe · <a href=\"/play/\">Play</a>",
+    "links": []
+  },
+  "pages": [
+    "index.html"
+  ]
+}
