@@ -9,6 +9,7 @@ import { mountSettlement, type SettlementStatus } from './settlement/mount.svelt
 import { mountCoop, type CoopStatus } from './coop/mount.svelte'
 import { mountStatusIcons, type StatusReport } from './status/apply'
 import { STATUS } from './status/table'
+import { mountFx, type FxStatus } from './fx/mount'
 import './status/status.css'
 
 export interface NhClient {
@@ -25,6 +26,8 @@ export interface NhClient {
   status: StatusReport | null
   /** 組隊 co-op: ?room=<signed token>&coop=<room server> (slice 2 client seam); inactive = solo */
   coop: CoopStatus | null
+  /** pixelfx attack effects: cast / hit / kill / skill / hurt over the engine world (src/fx/) */
+  fx: FxStatus | null
 }
 
 const w = window as unknown as { PIXI?: { VERSION?: string }; __nhClient?: NhClient }
@@ -39,6 +42,7 @@ const client: NhClient = {
   settlement: null,
   status: null,
   coop: null,
+  fx: null,
 }
 w.__nhClient = client
 
@@ -49,3 +53,4 @@ mount(App, { target, props: { client, debug } })
 client.settlement = mountSettlement()
 client.coop = mountCoop()
 client.status = mountStatusIcons(STATUS)
+client.fx = mountFx()

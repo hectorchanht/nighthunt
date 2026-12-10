@@ -10,8 +10,11 @@
     "isolatedModules": true,
     "skipLibCheck": true,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "allowJs": true,
+    "checkJs": false,
     "types": ["svelte"]
   },
   "include": ["src/**/*.ts", "src/**/*.svelte"],
-  "exclude": ["src/core/proto.gen.js"]
+  "exclude": ["src/core/proto.gen.js", "src/vendor/**"]
 }
