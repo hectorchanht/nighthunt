@@ -14,11 +14,15 @@
     "gate": "node tools/legacy-gate-probe.mjs harness/gate-selfcheck.f44f795-parent.js --check fixtures/legacy-gate-probe.json",
     "host": "node tools/host-proto.mjs",
     "preview:dir": "node tools/publish-preview.mjs",
-    "gate:client": "node tools/legacy-gate-probe.mjs harness/gate-selfcheck.f44f795-parent.js --check fixtures/legacy-gate-probe.json --root dist --path /?nhdebug=1 && node tools/settlement-seam.mjs --root dist && node tools/coop-seam.mjs --root dist && node tools/icon-status-seam.mjs --root dist && node tools/pixelfx-seam.mjs --root dist",
+    "gate:client": "node tools/legacy-gate-probe.mjs harness/gate-selfcheck.f44f795-parent.js --check fixtures/legacy-gate-probe.json --root dist --path /?nhdebug=1 && node tools/settlement-seam.mjs --root dist && node tools/coop-seam.mjs --root dist && node tools/icon-status-seam.mjs --root dist && node tools/pixelfx-seam.mjs --root dist && node tools/role-claim-seam.mjs --root dist --path '/?nhdebug=1'",
     "seam:fx": "node tools/pixelfx-seam.mjs --root dist",
     "seam:status": "node tools/icon-status-seam.mjs --root dist",
     "seam:settlement": "node tools/settlement-seam.mjs --root dist",
     "seam:coop": "node tools/coop-seam.mjs --root dist",
+    "gate:roles": "node tools/role-claim-seam.mjs",
+    "gate:roles:live": "node tools/role-claim-seam.mjs --url https://nighthunt.dawnstudio.app/play/",
+    "drill:roles": "node tools/role-claim-seam.mjs --fixture fixtures/role-claim-drill.json",
+    "brief:roles": "node tools/role-claim-brief.mjs",
     "live-verify": "node tools/live-verify.mjs"
   },
   "devDependencies": {

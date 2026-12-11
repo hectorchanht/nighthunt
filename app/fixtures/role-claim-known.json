@@ -1,0 +1,91 @@
+{
+  "_doc": "A31 known role conflicts in shipped data — each is a ticketed finding (agent-board todo nighthunt-role-claim-conflicts-2026-12-11), NOT an allowance. The gate fails on any new/changed/healed entry; shrink this file when a conflict is fixed.",
+  "recordedFrom": "origin/main c834c27 (WAVE-234-PASSAMAQUODDY) play/index.html = live https://nighthunt.dawnstudio.app/play/",
+  "md5": "361e388f31b14d54356f3995eb760217",
+  "conflicts": [
+    {
+      "id": "dovregubben123",
+      "kinds": {
+        "boss": [
+          "boss_lair @ LAIRS.dovre123.boss",
+          "boss_lair @ MONSTER_CORE.dovregubben123.role"
+        ],
+        "npc": [
+          "npc @ LAIRS.dovre123.keeper"
+        ]
+      }
+    },
+    {
+      "id": "enkidu",
+      "kinds": {
+        "npc": [
+          "npc @ LAIRS.abzu.keeper"
+        ],
+        "roster": [
+          "roster @ MONSTER_CORE.enkidu.role"
+        ]
+      }
+    },
+    {
+      "id": "herne114",
+      "kinds": {
+        "elite": [
+          "elite @ MONSTER_CORE.herne114.role"
+        ],
+        "npc": [
+          "npc @ LAIRS.england.keeper"
+        ]
+      }
+    },
+    {
+      "id": "krivan130",
+      "kinds": {
+        "boss": [
+          "boss_lair @ LAIRS.slovak130.boss"
+        ],
+        "elite": [
+          "elite @ MONSTER_CORE.krivan130.role"
+        ]
+      }
+    },
+    {
+      "id": "laima122",
+      "kinds": {
+        "elite": [
+          "elite @ MONSTER_CORE.laima122.role"
+        ],
+        "npc": [
+          "npc @ LAIRS.latvia122.keeper"
+        ]
+      }
+    },
+    {
+      "id": "sgaana127",
+      "kinds": {
+        "boss": [
+          "boss_lair @ LAIRS.haida127.boss",
+          "boss_lair @ MONSTER_CORE.sgaana127.role"
+        ],
+        "npc": [
+          "npc @ LAIRS.haida127.keeper"
+        ]
+      }
+    },
+    {
+      "id": "tupa124",
+      "kinds": {
+        "boss": [
+          "boss_lair @ LAIRS.brazil124.boss",
+          "boss_lair @ MONSTER_CORE.tupa124.role"
+        ],
+        "npc": [
+          "npc @ LAIRS.brazil124.keeper"
+        ]
+      }
+    }
+  ],
+  "dangling": [
+    "cailleach80: npc @ LAIRS.scotland.keeper",
+    "vahagn: npc @ LAIRS.ararat.keeper"
+  ]
+}

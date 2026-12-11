@@ -1,0 +1,9 @@
+{
+  "_doc": "A31 drill: a deliberately dual-role identity (the Wave-179 Belye shape — NPC gatekeeper AND elite). Injected in-page only, never shipped. The role-claim seam run with --fixture this file MUST exit 1 naming drill_dual_a31 with both roles.",
+  "core": {
+    "drill_dual_a31": { "name": "演習・雙角守門", "en": "DRILL DUAL", "element": "wood", "spr": "belyegate179", "role": "elite" }
+  },
+  "lairs": [
+    { "id": "drill_a31_lair", "name": "演習裂境", "boss": "luwu", "x": 0, "y": 0, "respawn": 0, "loot": [], "keeper": "drill_dual_a31" }
+  ]
+}
