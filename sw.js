@@ -1,4 +1,4 @@
-const CACHE = 'nighthunt-v6-20261210-washoe1';
+const CACHE = 'nighthunt-v6-20261211-roleheal1';
 const CORE = ['/', '/play/', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png', '/og.png', '/logo.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
