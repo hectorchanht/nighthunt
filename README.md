@@ -10,3 +10,14 @@ Live site files for https://nighthunt.dawnstudio.app/ — this repo is the deplo
 
 Do NOT direct-upload this project (pages-deploy-dir.py is rejected on git-connected projects).
 Baseline commit = byte-identical snapshot of the live site on 2026-11-30.
+
+## zh-Hant script gate (2026-12-13)
+
+`play/index.html` is a zh-Hant page: a Simplified-only character in its Chinese text (泞 for 濘, 揾 for 搵, …) is a leak.
+
+    cd tests && npm install && npm test        # gate: visible HTML + every Chinese string in the game code
+    node tools/zh-hant-fix.mjs play/index.html # fix: converts exactly what the lint reports
+
+Both use `@dawn-studio/zh-convert` (`findScriptLeaks` / `zh-leak-lint`) over one shared view (`tests/zh-hant-view.mjs`) that leaves Japanese and Korean text alone (体 残 黄 温 静 are correct shinjitai). A false positive is fixed in the lib, never with a local table here.
+
+**Wave exports must run the gate before the mirror push** — a mirror push replaces `play/index.html` wholesale and has deleted `tests/` before (focus-lock, ce46b8a). Run the fixer on the exported file, then the gate, then push; keep `tests/` and `tools/` in the dist mirror.
