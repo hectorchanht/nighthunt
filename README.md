@@ -20,4 +20,6 @@ Baseline commit = byte-identical snapshot of the live site on 2026-11-30.
 
 Both use `@dawn-studio/zh-convert` (`findScriptLeaks` / `zh-leak-lint`) over one shared view (`tests/zh-hant-view.mjs`) that leaves Japanese and Korean text alone (体 残 黄 温 静 are correct shinjitai). A false positive is fixed in the lib, never with a local table here.
 
-**Wave exports must run the gate before the mirror push** — a mirror push replaces `play/index.html` wholesale and has deleted `tests/` before (focus-lock, ce46b8a). Run the fixer on the exported file, then the gate, then push; keep `tests/` and `tools/` in the dist mirror.
+**Wave exports must run the gate before the mirror push** — a mirror push replaces `play/index.html` wholesale and has deleted `tests/` before (focus-lock, ce46b8a). Run the fixer on the exported file, then the gate, then push; keep `tests/` and `tools/` in the dist mirror (and `.github/`).
+
+**Backstop:** `.github/workflows/zh-gate.yml` runs the same gate on every push (wave exports included) and turns red if a leak is back or the gate files were dropped. It cannot stop the push — Cloudflare Pages deploys `main` on its own — so a red run means: run the fixer, push again.
