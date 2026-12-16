@@ -329,20 +329,45 @@ const CLASSVIS={
   hunter:{ scale:0.62, glow:{x:17.5,y:14.5}, projStyle:"bolt", tell:"recoil", nameCol:"#7df0bb" },
   mage:{ scale:0.62, glow:{x:19.2,y:1.4}, projStyle:"orb", tell:"cast", nameCol:"#a9ffd9" },
 };
+/* NH-POLISH2 worn-on-body: equipped weapons/items/runes/boons visibly on the player.
+   Family from glyph-noun when WEAPON_CLASS_OF unmapped (was: most weapons = generic tool).
+   Stat layers read G.upgrades (was: itemsTaken only, so armor/wind/pin layers were dead). */
+const NH_DOLL_FAM={"弓":"bow","弩":"bow","刃":"blade","劍":"blade","刀":"blade","錘":"blunt","鼓":"blunt","符":"talisman","杖":"talisman"};
+function _dollFam(key){ if(WEAPON_CLASS_OF[key]) return WEAPON_CLASS_OF[key];
+  const g=(WEAPONS[key]&&WEAPONS[key].glyph)||""; return NH_DOLL_FAM[g]||"tool"; }
+function _dollElemCol(key){ try{ const e=effElement(key); if(e&&ELEMENTS[e]) return ELEMENTS[e].col; }catch(err){}
+  return (WEAPONS[key]&&WEAPONS[key].color)||"#e8dcc0"; }
+let _dollItemByName=null;
 function dollState(){
   const cls=visClassNow();
   let mw=null; try{ mw=(typeof G!=="undefined"&&G&&G.weapons&&G.weapons.length)?strongestWeapon():null; }catch(e){}
-  const fam=mw?(WEAPON_CLASS_OF[mw.key]||"tool"):"bow";
+  const fam=mw?_dollFam(mw.key):"bow";
   const band=dollTierBand(mw);
   const names=(typeof G!=="undefined"&&G&&G.itemsTaken)?G.itemsTaken.map(i=>i.name):[];
   const has=n=>names.indexOf(n)>=0;
   const cos=(typeof SAVE!=="undefined"&&SAVE.cosmeticDisplay)||"";
-  return { cls:cls, key:mw?mw.key:"", fam:fam, band:band,
-    armor:["玄武甲片","鐵壁符","山神像","應龍鱗佩"].some(has), mist:has("霧行斗篷"),
-    wind:["踏風靴","流雲履"].some(has), pin:has("寒玉簪"),
+  const weapons=(typeof G!=="undefined"&&G&&G.weapons)?G.weapons.map(w=>({key:w.key,fam:_dollFam(w.key),col:_dollElemCol(w.key),tier:w.tier||1,stars:w.stars||0,god:!!w.god})):[];
+  const stats={};
+  try{
+    if(!_dollItemByName&&typeof ITEMS!=="undefined"){ _dollItemByName={}; for(const it of ITEMS) _dollItemByName[it.name]=it; }
+    const ups=(typeof G!=="undefined"&&G&&G.upgrades)?G.upgrades:[];
+    for(const u of ups){ const it=_dollItemByName&&_dollItemByName[u];
+      if(it&&it.stat) stats[it.stat]=(stats[it.stat]||0)+1;
+      if(it&&it.defKind) stats.armor=(stats.armor||0)+1; }
+  }catch(e){}
+  const runes=[]; try{ for(const k of ((typeof G!=="undefined"&&G&&G.runesActive)||[])){ const r=(typeof runeDef==="function")?runeDef(k):null; if(r) runes.push(r.col||"#e8b4d8"); } }catch(e){}
+  const boons=(typeof G!=="undefined"&&G&&G.boons)?G.boons.slice():[];
+  let superCol=""; try{ const so=(typeof G!=="undefined"&&G&&G.superOps)||{}; for(const e in so){ if(so[e]&&ELEMENTS[e]){ superCol=ELEMENTS[e].col; break; } } }catch(e){}
+  return { cls:cls, key:mw?mw.key:"", fam:fam, band:band, weapons:weapons, stats:stats,
+    runes:runes, boons:boons, superCol:superCol,
+    armor:["玄武甲片","鐵壁符","山神像","應龍鱗佩"].some(has)||(stats.armor||0)>0, mist:has("霧行斗篷"),
+    wind:["踏風靴","流雲履"].some(has)||(stats.spd||0)>0, pin:has("寒玉簪")||(stats.crit||0)>0,
     pale:cos==="月白披風", thorn:cos==="荊冠" };
 }
-function dollSignature(){ const s=dollState(); return [s.cls,s.key,s.band,s.armor,s.mist,s.wind,s.pin,s.pale,s.thorn].join("|"); }
+function dollSignature(){ const s=dollState();
+  return [s.cls,s.key,s.band,s.armor,s.mist,s.wind,s.pin,s.pale,s.thorn,
+    s.weapons.map(w=>[w.key,w.tier,w.stars,w.god?1:0].join(":")).join(","),
+    JSON.stringify(s.stats),s.runes.join(","),s.boons.join(","),s.superCol].join("|"); }
 function bakeDoll(){
   const s=dollState();
   const c=document.createElement("canvas"); c.width=22*DOLL_U; c.height=24*DOLL_U;
@@ -355,7 +380,22 @@ function bakeDoll(){
   else if(s.fam==="blunt") wm=DOLL_WPN_BLUNT;
   else if(s.fam==="talisman") wm = s.cls==="mage" ? DOLL_WPN_TALISMAN_MAGE : DOLL_WPN_TALISMAN_HUNTER;
   else wm=DOLL_WPN_TOOL;
-  if(wm) dollDrawMap(g, wm, DOLL_PAL);
+  if(wm){ const mw0=s.weapons[0];
+    const wpal=mw0?Object.assign({},DOLL_PAL,{M:mw0.col,R:mw0.col,l:mw0.col,L:"#ffffff"}):DOLL_PAL;
+    dollDrawMap(g, wm, wpal); }
+  /* NH-POLISH2 worn layers: 2nd weapon on back, 3rd/4th at hip, stat gear, runes, boon, super */
+  const px=(x,y,col)=>{ g.fillStyle=col; g.fillRect(x*DOLL_U,y*DOLL_U,DOLL_U,DOLL_U); };
+  if(s.weapons[1]){ const c2=s.weapons[1].col;
+    [[17,9],[18,10],[18,11],[19,12],[19,13],[18,14]].forEach(pt=>px(pt[0],pt[1],c2)); px(17,8,"#f2c94c"); }
+  s.weapons.slice(2,4).forEach((w,i)=>{ px(4+i*2,19,w.col); px(4+i*2,20,w.col); });
+  if(s.weapons[0]&&s.weapons[0].god){ px(2,9,"#f2c94c"); px(5,9,"#f2c94c"); px(3,8,"#ffe9a0"); }
+  if((s.stats.magnet||0)>0){ px(15,18,"#c9973f"); px(16,18,"#c9973f"); px(15,19,"#8a5a24"); px(16,19,"#8a5a24"); }
+  if((s.stats.maxHp||0)>0||(s.stats.heal||0)>0){ px(13,14,"#e0684a"); px(13,15,"#e0684a"); }
+  if((s.stats.dmg||0)>0||(s.stats.atk||0)>0){ px(4,10,"#dfeaf4"); px(17,10,"#dfeaf4"); }
+  if((s.stats.harvest||0)>0){ px(5,18,"#7a4a21"); px(5,19,"#7a4a21"); }
+  s.runes.slice(0,4).forEach((col,i)=>px(8+i*2,16,col));
+  if(s.boons.length){ [[8,1],[10,0],[12,0],[14,1]].forEach(pt=>px(pt[0],pt[1],"#f2c94c")); }
+  if(s.superCol){ for(let x=4;x<=17;x+=2) px(x,23,s.superCol); }
   /* 衫層：展示外觀 > 甲件 > 霧披 */
   if(s.pale) dollDrawMap(g, DOLL_OUTFIT_PALE, DOLL_PAL);
   if(s.armor) dollDrawMap(g, DOLL_OUTFIT_ARMOR, DOLL_PAL);
@@ -2641,7 +2681,15 @@ hex:'<path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/>',
 leaf:'<path d="M5.5 19.5C5.5 11 11.5 4.8 20 4.3c-.4 8.4-6.3 14.7-14.5 15.2z"/><path d="M5.5 19.5c2.8-5.8 6.8-9.7 11-11.8"/>',
 mount:'<path d="M3 20L10 7l3.5 5.5L16 9l5 11z"/>',
 moon:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/>',
-skull:'<circle cx="12" cy="10" r="7"/><path d="M9 20v-3.5M12 20.5V17M15 20v-3.5"/><circle cx="9.2" cy="10.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="14.8" cy="10.5" r="1.2" fill="currentColor" stroke="none"/>'
+skull:'<circle cx="12" cy="10" r="7"/><path d="M9 20v-3.5M12 20.5V17M15 20v-3.5"/><circle cx="9.2" cy="10.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="14.8" cy="10.5" r="1.2" fill="currentColor" stroke="none"/>',
+  tent:'<path d="M12 3.5L22 20H2z"/><path d="M12 11l4.5 9h-9z"/><circle cx="12" cy="16.5" r="1.2" fill="currentColor" stroke="none"/>',
+  hunter:'<circle cx="9.5" cy="7.5" r="3.6"/><path d="M3.5 21c.4-4.2 2.8-6.5 6-6.5s5.6 2.3 6 6.5"/><path d="M18.5 2.8c2.8 3.4 2.8 15 0 18.4M18.5 2.8v18.4"/>',
+  book:'<path d="M12 6c-2-1.6-5-2.2-8-2.2v14.4c3 0 6 .6 8 2.2 2-1.6 5-2.2 8-2.2V3.8c-3 0-6 .6-8 2.2z"/><path d="M12 6v14.4"/>',
+  grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+  play:'<path d="M7 4.5l13 7.5-13 7.5z"/>',
+  gear:'<circle cx="12" cy="12" r="3.4"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/>',
+  map:'<path d="M4 5.5l5-2 6 2 5-2v14l-5 2-6-2-5 2z"/><path d="M9 3.5v14M15 5.5v14"/>',
+  nodes:'<circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="M10.8 7L6.2 15.8M13.2 7l4.6 8.8M7.4 18h9.2"/>',
 };
 function iconSvg(n, sz){ const p=ICON_PATHS[n]||ICON_PATHS.gem; const s=sz||22; return '<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'; }
 const CONSUM_ICON = { heal:"herb", bomb:"bomb", flask_fire:"flaskfire", flask_water:"flaskwater", flask_metal:"flaskmetal", frostbomb:"frostbomb", tonic:"tonic", bursttal:"talisman", flyorder:"sword", poisondart:"mist", bloodbead:"drop", bloodsmall:"pouch", bloodbig:"pouchbig", revivepill:"pill" };

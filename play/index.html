@@ -396,7 +396,7 @@
       .tab-bar{ flex:0 0 auto; display:flex; border-top:3px solid var(--bronze-lo); margin-top:.55rem; background:#14100a; }
       .tab-bar button{ flex:1 1 0; min-height:3.4rem; padding:.3rem 0 .25rem; background:transparent; border:none; border-right:2px solid #2b2119; color:var(--ink-dim); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.12rem; font-weight:900; font-size:.8rem; letter-spacing:.08em; }
       .tab-bar button:last-child{ border-right:none; }
-      .tab-bar button .ti{ font-size:1.2rem; font-weight:900; line-height:1; color:var(--bronze-hi); }
+      .tab-bar button .ti{ font-size:1.2rem; font-weight:900; line-height:1; color:var(--bronze-hi); display:inline-flex; } .tab-bar button .ti svg{ width:26px; height:26px; display:block; } /* NH-POLISH2 nav icon only, no text */
       .tab-bar button.on{ color:#ffe9b0; background:#2a2110; box-shadow:inset 0 3px 0 var(--gold); }
       .tab-bar button.on .ti{ color:var(--gold); }
       #menuTabBar button.on{ color:#ffe9b0; background:linear-gradient(#3a2c12,#241a08); box-shadow:inset 0 3px 0 var(--gold), inset 0 0 0 2px var(--bronze-lo); }
@@ -1442,11 +1442,11 @@
              <button class="big-btn" id="startBtn"><span data-i18n="start">開始夜獵</span> <span class="kh">[Enter]</span></button>
            </div>
            <nav class="tab-bar" id="menuTabBar">
-             <button type="button" data-mtab="camp"><span class="ti">營</span><span data-i18n="tab_camp">營地</span><span class="tab-dot" id="dotCamp" style="display:none"></span></button>
-             <button type="button" data-mtab="hunt" class="on"><span class="ti">獵</span><span data-i18n="tab_hunt">出獵</span></button>
-             <button type="button" data-mtab="hunter"><span class="ti">手</span><span data-i18n="tab_hunter">獵手</span><span class="tab-dot" id="dotHunter" style="display:none"></span></button>
-             <button type="button" data-mtab="codex"><span class="ti">鑑</span><span data-i18n="tab_codex">圖鑑</span></button>
-             <button type="button" data-mtab="more"><span class="ti">更</span><span data-i18n="tab_more">更多</span><span class="tab-dot" id="dotMore" style="display:none"></span></button>
+             <button type="button" data-mtab="camp" aria-label="營地" data-expr="⛺ 營地 CAMP — 整備・成長"><span class="ti nh-ico" data-icon="tent"></span><span class="tab-dot" id="dotCamp" style="display:none"></span></button>
+             <button type="button" data-mtab="hunt" class="on" aria-label="出獵" data-expr="🏮 出獵 HUNT — 開始夜獵"><span class="ti nh-ico" data-icon="lantern"></span></button>
+             <button type="button" data-mtab="hunter" aria-label="獵手" data-expr="🏹 獵手 HUNTER — 技能配點"><span class="ti nh-ico" data-icon="hunter"></span><span class="tab-dot" id="dotHunter" style="display:none"></span></button>
+             <button type="button" data-mtab="codex" aria-label="圖鑑" data-expr="📖 圖鑑 CODEX — 妖獸・名器・符文"><span class="ti nh-ico" data-icon="book"></span></button>
+             <button type="button" data-mtab="more" aria-label="更多" data-expr="▦ 更多 MORE — 地圖・收藏・設定"><span class="ti nh-ico" data-icon="grid"></span><span class="tab-dot" id="dotMore" style="display:none"></span></button>
            </nav>
           </div>
         </div>
@@ -1593,11 +1593,11 @@
             </div>
            </div>
            <nav class="tab-bar" id="pauseTabBar">
-             <button type="button" data-ptab="main" class="on"><span class="ti">續</span><span data-i18n="tab_continue">繼續</span></button>
-             <button type="button" data-ptab="settings"><span class="ti">設</span><span data-i18n="tab_settings">設定</span></button>
-             <button type="button" data-ptab="map"><span class="ti">圖</span><span data-i18n="tab_map">地圖</span></button>
-             <button type="button" data-ptab="skills"><span class="ti">技</span><span data-i18n="tab_skills">技能</span></button>
-             <button type="button" data-ptab="vault"><span class="ti">藏</span><span data-i18n="tab_vault">收藏</span></button>
+             <button type="button" data-ptab="main" class="on" aria-label="繼續" data-expr="▶ 繼續 CONTINUE"><span class="ti nh-ico" data-icon="play"></span></button>
+             <button type="button" data-ptab="settings" aria-label="設定" data-expr="⚙ 設定 SETTINGS"><span class="ti nh-ico" data-icon="gear"></span></button>
+             <button type="button" data-ptab="map" aria-label="地圖" data-expr="🗺 地圖 MAP"><span class="ti nh-ico" data-icon="map"></span></button>
+             <button type="button" data-ptab="skills" aria-label="技能" data-expr="✦ 技能 SKILLS"><span class="ti nh-ico" data-icon="nodes"></span></button>
+             <button type="button" data-ptab="vault" aria-label="收藏" data-expr="🧰 收藏 VAULT"><span class="ti nh-ico" data-icon="chest"></span></button>
            </nav>
           </div>
         </div>
