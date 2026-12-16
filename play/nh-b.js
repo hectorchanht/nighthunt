@@ -28154,14 +28154,12 @@ function wailaki290Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=liaoPhaseLeftS290();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+liaoLeanArrow290()+" 漂移 "+liaoDriftSpd290()+"/秒・順潮 +"+Math.round((WAILAKI290.liaotide290.withMul-1)*100)+"% 逆潮 −"+Math.round((1-liaoAgainstMul290())*100)+"%・擊殺懷拉基系掉懷拉基珠 +"+WAILAKI290.liaotide290.beadJade+" 玉") : ph==="tele"? ("漻潮預警 "+left.toFixed(1)+"s — 潮向 "+liaoLeanArrow290()+"・潮窗將至（預警 "+liaotideTeleS290()+" 秒）") : ("漻潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinwailakireso290Wrap"), ch=document.getElementById("twinwailakireso290Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・漻裂擊 "+c.blast.t.toFixed(1)+"s・"+WAILAKI290.liaotide290.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftliao290"||e.type==="rightliao290")).length;
     if(tsAlive>=2) parts.push("雙漻共鳴・迴響 "+Math.round(WAILAKI290.twinwailakireso290.echoPct*100)+"%・傷 +"+Math.round((WAILAKI290.twinwailakireso290.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙漻狂怒・攻速 ×"+WAILAKI290.twinwailakireso290.enrageAtkMul);
     if(open && twinwailakiresoLayers290()>0) parts.push("共鳴層 "+twinwailakiresoLayers290()+"/"+twinwailakiresoCap290()+"・傷 +"+Math.round(twinwailakiresoLayers290()*WAILAKI290.twinwailakireso290.perDmg*100)+"%・移速 +"+Math.round(twinwailakiresoLayers290()*WAILAKI290.twinwailakireso290.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -28268,14 +28266,12 @@ function hupa291Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=cuiPhaseLeftS291();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+cuiLeanArrow291()+" 漂移 "+cuiDriftSpd291()+"/秒・順潮 +"+Math.round((HUPA291.cuitide291.withMul-1)*100)+"% 逆潮 −"+Math.round((1-cuiAgainstMul291())*100)+"%・擊殺胡帕系掉胡帕珠 +"+HUPA291.cuitide291.beadJade+" 玉") : ph==="tele"? ("漼潮預警 "+left.toFixed(1)+"s — 潮向 "+cuiLeanArrow291()+"・潮窗將至（預警 "+cuitideTeleS291()+" 秒）") : ("漼潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinhupareso291Wrap"), ch=document.getElementById("twinhupareso291Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・漼裂擊 "+c.blast.t.toFixed(1)+"s・"+HUPA291.cuitide291.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftcui291"||e.type==="rightcui291")).length;
     if(tsAlive>=2) parts.push("雙漼共鳴・迴響 "+Math.round(HUPA291.twinhupareso291.echoPct*100)+"%・傷 +"+Math.round((HUPA291.twinhupareso291.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙漼狂怒・攻速 ×"+HUPA291.twinhupareso291.enrageAtkMul);
     if(open && twinhuparesoLayers291()>0) parts.push("共鳴層 "+twinhuparesoLayers291()+"/"+twinhuparesoCap291()+"・傷 +"+Math.round(twinhuparesoLayers291()*HUPA291.twinhupareso291.perDmg*100)+"%・移速 +"+Math.round(twinhuparesoLayers291()*HUPA291.twinhupareso291.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -28382,14 +28378,12 @@ function karuk292Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=mianPhaseLeftS292();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+mianLeanArrow292()+" 漂移 "+mianDriftSpd292()+"/秒・順潮 +"+Math.round((KARUK292.miantide292.withMul-1)*100)+"% 逆潮 −"+Math.round((1-mianAgainstMul292())*100)+"%・擊殺卡魯克系掉卡魯克珠 +"+KARUK292.miantide292.beadJade+" 玉") : ph==="tele"? ("澠潮預警 "+left.toFixed(1)+"s — 潮向 "+mianLeanArrow292()+"・潮窗將至（預警 "+miantideTeleS292()+" 秒）") : ("澠潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinkarukreso292Wrap"), ch=document.getElementById("twinkarukreso292Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澠裂擊 "+c.blast.t.toFixed(1)+"s・"+KARUK292.miantide292.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftmian292"||e.type==="rightmian292")).length;
     if(tsAlive>=2) parts.push("雙澠共鳴・迴響 "+Math.round(KARUK292.twinkarukreso292.echoPct*100)+"%・傷 +"+Math.round((KARUK292.twinkarukreso292.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澠狂怒・攻速 ×"+KARUK292.twinkarukreso292.enrageAtkMul);
     if(open && twinkarukresoLayers292()>0) parts.push("共鳴層 "+twinkarukresoLayers292()+"/"+twinkarukresoCap292()+"・傷 +"+Math.round(twinkarukresoLayers292()*KARUK292.twinkarukreso292.perDmg*100)+"%・移速 +"+Math.round(twinkarukresoLayers292()*KARUK292.twinkarukreso292.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -28496,14 +28490,12 @@ function yurok293Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=xiePhaseLeftS293();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+xieLeanArrow293()+" 漂移 "+xieDriftSpd293()+"/秒・順潮 +"+Math.round((YUROK293.xietide293.withMul-1)*100)+"% 逆潮 −"+Math.round((1-xieAgainstMul293())*100)+"%・擊殺尤羅克系掉尤羅克珠 +"+YUROK293.xietide293.beadJade+" 玉") : ph==="tele"? ("澥潮預警 "+left.toFixed(1)+"s — 潮向 "+xieLeanArrow293()+"・潮窗將至（預警 "+xietideTeleS293()+" 秒）") : ("澥潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinyurokreso293Wrap"), ch=document.getElementById("twinyurokreso293Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澥裂擊 "+c.blast.t.toFixed(1)+"s・"+YUROK293.xietide293.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftxie293"||e.type==="rightxie293")).length;
     if(tsAlive>=2) parts.push("雙澥共鳴・迴響 "+Math.round(YUROK293.twinyurokreso293.echoPct*100)+"%・傷 +"+Math.round((YUROK293.twinyurokreso293.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澥狂怒・攻速 ×"+YUROK293.twinyurokreso293.enrageAtkMul);
     if(open && twinyurokresoLayers293()>0) parts.push("共鳴層 "+twinyurokresoLayers293()+"/"+twinyurokresoCap293()+"・傷 +"+Math.round(twinyurokresoLayers293()*YUROK293.twinyurokreso293.perDmg*100)+"%・移速 +"+Math.round(twinyurokresoLayers293()*YUROK293.twinyurokreso293.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -28610,14 +28602,12 @@ function tolowa294Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=shiPhaseLeftS294();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+shiLeanArrow294()+" 漂移 "+shiDriftSpd294()+"/秒・順潮 +"+Math.round((TOLOWA294.shitide294.withMul-1)*100)+"% 逆潮 −"+Math.round((1-shiAgainstMul294())*100)+"%・擊殺托洛瓦系掉托洛瓦珠 +"+TOLOWA294.shitide294.beadJade+" 玉") : ph==="tele"? ("澨潮預警 "+left.toFixed(1)+"s — 潮向 "+shiLeanArrow294()+"・潮窗將至（預警 "+shitideTeleS294()+" 秒）") : ("澨潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twintolowareso294Wrap"), ch=document.getElementById("twintolowareso294Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澨裂擊 "+c.blast.t.toFixed(1)+"s・"+TOLOWA294.shitide294.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftshi294"||e.type==="rightshi294")).length;
     if(tsAlive>=2) parts.push("雙澨共鳴・迴響 "+Math.round(TOLOWA294.twintolowareso294.echoPct*100)+"%・傷 +"+Math.round((TOLOWA294.twintolowareso294.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澨狂怒・攻速 ×"+TOLOWA294.twintolowareso294.enrageAtkMul);
     if(open && twintolowaresoLayers294()>0) parts.push("共鳴層 "+twintolowaresoLayers294()+"/"+twintolowaresoCap294()+"・傷 +"+Math.round(twintolowaresoLayers294()*TOLOWA294.twintolowareso294.perDmg*100)+"%・移速 +"+Math.round(twintolowaresoLayers294()*TOLOWA294.twintolowareso294.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -28724,14 +28714,12 @@ function shasta295Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=xuePhaseLeftS295();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+xueLeanArrow295()+" 漂移 "+xueDriftSpd295()+"/秒・順潮 +"+Math.round((SHASTA295.xuetide295.withMul-1)*100)+"% 逆潮 −"+Math.round((1-xueAgainstMul295())*100)+"%・擊殺沙斯塔系掉沙斯塔珠 +"+SHASTA295.xuetide295.beadJade+" 玉") : ph==="tele"? ("澩潮預警 "+left.toFixed(1)+"s — 潮向 "+xueLeanArrow295()+"・潮窗將至（預警 "+xuetideTeleS295()+" 秒）") : ("澩潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinshastareso295Wrap"), ch=document.getElementById("twinshastareso295Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澩裂擊 "+c.blast.t.toFixed(1)+"s・"+SHASTA295.xuetide295.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftxue295"||e.type==="rightxue295")).length;
     if(tsAlive>=2) parts.push("雙澩共鳴・迴響 "+Math.round(SHASTA295.twinshastareso295.echoPct*100)+"%・傷 +"+Math.round((SHASTA295.twinshastareso295.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澩狂怒・攻速 ×"+SHASTA295.twinshastareso295.enrageAtkMul);
     if(open && twinshastaresoLayers295()>0) parts.push("共鳴層 "+twinshastaresoLayers295()+"/"+twinshastaresoCap295()+"・傷 +"+Math.round(twinshastaresoLayers295()*SHASTA295.twinshastareso295.perDmg*100)+"%・移速 +"+Math.round(twinshastaresoLayers295()*SHASTA295.twinshastareso295.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -28840,14 +28828,12 @@ function chimariko296Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=wanPhaseLeftS296();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+wanLeanArrow296()+" 漂移 "+wanDriftSpd296()+"/秒・順潮 +"+Math.round((CHIMARIKO296.wantide296.withMul-1)*100)+"% 逆潮 −"+Math.round((1-wanAgainstMul296())*100)+"%・擊殺奇馬里科系掉奇馬里科珠 +"+CHIMARIKO296.wantide296.beadJade+" 玉") : ph==="tele"? ("澫潮預警 "+left.toFixed(1)+"s — 潮向 "+wanLeanArrow296()+"・潮窗將至（預警 "+wantideTeleS296()+" 秒）") : ("澫潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinchimarikoreso296Wrap"), ch=document.getElementById("twinchimarikoreso296Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澫裂擊 "+c.blast.t.toFixed(1)+"s・"+CHIMARIKO296.wantide296.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftwan296"||e.type==="rightwan296")).length;
     if(tsAlive>=2) parts.push("雙澫共鳴・迴響 "+Math.round(CHIMARIKO296.twinchimarikoreso296.echoPct*100)+"%・傷 +"+Math.round((CHIMARIKO296.twinchimarikoreso296.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澫狂怒・攻速 ×"+CHIMARIKO296.twinchimarikoreso296.enrageAtkMul);
     if(open && twinchimarikoresoLayers296()>0) parts.push("共鳴層 "+twinchimarikoresoLayers296()+"/"+twinchimarikoresoCap296()+"・傷 +"+Math.round(twinchimarikoresoLayers296()*CHIMARIKO296.twinchimarikoreso296.perDmg*100)+"%・移速 +"+Math.round(twinchimarikoresoLayers296()*CHIMARIKO296.twinchimarikoreso296.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -28956,14 +28942,12 @@ function wintu297Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=ziPhaseLeftS297();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+ziLeanArrow297()+" 漂移 "+ziDriftSpd297()+"/秒・順潮 +"+Math.round((WINTU297.zitide297.withMul-1)*100)+"% 逆潮 −"+Math.round((1-ziAgainstMul297())*100)+"%・擊殺溫圖系掉溫圖珠 +"+WINTU297.zitide297.beadJade+" 玉") : ph==="tele"? ("澬潮預警 "+left.toFixed(1)+"s — 潮向 "+ziLeanArrow297()+"・潮窗將至（預警 "+zitideTeleS297()+" 秒）") : ("澬潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinwintureso297Wrap"), ch=document.getElementById("twinwintureso297Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澬裂擊 "+c.blast.t.toFixed(1)+"s・"+WINTU297.zitide297.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftzi297"||e.type==="rightzi297")).length;
     if(tsAlive>=2) parts.push("雙澬共鳴・迴響 "+Math.round(WINTU297.twinwintureso297.echoPct*100)+"%・傷 +"+Math.round((WINTU297.twinwintureso297.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澬狂怒・攻速 ×"+WINTU297.twinwintureso297.enrageAtkMul);
     if(open && twinwinturesoLayers297()>0) parts.push("共鳴層 "+twinwinturesoLayers297()+"/"+twinwinturesoCap297()+"・傷 +"+Math.round(twinwinturesoLayers297()*WINTU297.twinwintureso297.perDmg*100)+"%・移速 +"+Math.round(twinwinturesoLayers297()*WINTU297.twinwintureso297.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -29072,14 +29056,12 @@ function atsugewi298Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=xinPhaseLeftS298();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+xinLeanArrow298()+" 漂移 "+xinDriftSpd298()+"/秒・順潮 +"+Math.round((ATSUGEWI298.xintide298.withMul-1)*100)+"% 逆潮 −"+Math.round((1-xinAgainstMul298())*100)+"%・擊殺阿楚格維系掉阿楚格維珠 +"+ATSUGEWI298.xintide298.beadJade+" 玉") : ph==="tele"? ("澵潮預警 "+left.toFixed(1)+"s — 潮向 "+xinLeanArrow298()+"・潮窗將至（預警 "+xintideTeleS298()+" 秒）") : ("澵潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinatsugewireso298Wrap"), ch=document.getElementById("twinatsugewireso298Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澵裂擊 "+c.blast.t.toFixed(1)+"s・"+ATSUGEWI298.xintide298.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftxin298"||e.type==="rightxin298")).length;
     if(tsAlive>=2) parts.push("雙澵共鳴・迴響 "+Math.round(ATSUGEWI298.twinatsugewireso298.echoPct*100)+"%・傷 +"+Math.round((ATSUGEWI298.twinatsugewireso298.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澵狂怒・攻速 ×"+ATSUGEWI298.twinatsugewireso298.enrageAtkMul);
     if(open && twinatsugewiresoLayers298()>0) parts.push("共鳴層 "+twinatsugewiresoLayers298()+"/"+twinatsugewiresoCap298()+"・傷 +"+Math.round(twinatsugewiresoLayers298()*ATSUGEWI298.twinatsugewireso298.perDmg*100)+"%・移速 +"+Math.round(twinatsugewiresoLayers298()*ATSUGEWI298.twinatsugewireso298.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -29189,14 +29171,12 @@ function cahto299Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=daPhaseLeftS299();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+daLeanArrow299()+" 漂移 "+daDriftSpd299()+"/秒・順潮 +"+Math.round((CAHTO299.datide299.withMul-1)*100)+"% 逆潮 −"+Math.round((1-daAgainstMul299())*100)+"%・擊殺卡托系掉卡托珠 +"+CAHTO299.datide299.beadJade+" 玉") : ph==="tele"? ("澾潮預警 "+left.toFixed(1)+"s — 潮向 "+daLeanArrow299()+"・潮窗將至（預警 "+datideTeleS299()+" 秒）") : ("澾潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twincahtoreso299Wrap"), ch=document.getElementById("twincahtoreso299Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澾裂擊 "+c.blast.t.toFixed(1)+"s・"+CAHTO299.datide299.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftda299"||e.type==="rightda299")).length;
     if(tsAlive>=2) parts.push("雙澾共鳴・迴響 "+Math.round(CAHTO299.twincahtoreso299.echoPct*100)+"%・傷 +"+Math.round((CAHTO299.twincahtoreso299.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澾狂怒・攻速 ×"+CAHTO299.twincahtoreso299.enrageAtkMul);
     if(open && twincahtoresoLayers299()>0) parts.push("共鳴層 "+twincahtoresoLayers299()+"/"+twincahtoresoCap299()+"・傷 +"+Math.round(twincahtoresoLayers299()*CAHTO299.twincahtoreso299.perDmg*100)+"%・移速 +"+Math.round(twincahtoresoLayers299()*CAHTO299.twincahtoreso299.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -29306,14 +29286,12 @@ function tubatulabal300Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=tubPhaseLeftS300();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+tubLeanArrow300()+" 漂移 "+tubDriftSpd300()+"/秒・順潮 +"+Math.round((TUBATULABAL300.tubtide300.withMul-1)*100)+"% 逆潮 −"+Math.round((1-tubAgainstMul300())*100)+"%・擊殺圖巴系掉澿珠 +"+TUBATULABAL300.tubtide300.beadJade+" 玉") : ph==="tele"? ("澿潮預警 "+left.toFixed(1)+"s — 潮向 "+tubLeanArrow300()+"・潮窗將至（預警 "+tubtideTeleS300()+" 秒）") : ("澿潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twintubatulabalreso300Wrap"), ch=document.getElementById("twintubatulabalreso300Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澿裂擊 "+c.blast.t.toFixed(1)+"s・"+TUBATULABAL300.tubtide300.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="lefttub300"||e.type==="righttub300")).length;
     if(tsAlive>=2) parts.push("雙澿共鳴・迴響 "+Math.round(TUBATULABAL300.twintubatulabalreso300.echoPct*100)+"%・傷 +"+Math.round((TUBATULABAL300.twintubatulabalreso300.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澿狂怒・攻速 ×"+TUBATULABAL300.twintubatulabalreso300.enrageAtkMul);
     if(open && twintubatulabalresoLayers300()>0) parts.push("共鳴層 "+twintubatulabalresoLayers300()+"/"+twintubatulabalresoCap300()+"・傷 +"+Math.round(twintubatulabalresoLayers300()*TUBATULABAL300.twintubatulabalreso300.perDmg*100)+"%・移速 +"+Math.round(twintubatulabalresoLayers300()*TUBATULABAL300.twintubatulabalreso300.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -29423,14 +29401,12 @@ function kawaiisu301Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=yiPhaseLeftS301();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+yiLeanArrow301()+" 漂移 "+yiDriftSpd301()+"/秒・順潮 +"+Math.round((KAWAIISU301.yitide301.withMul-1)*100)+"% 逆潮 −"+Math.round((1-yiAgainstMul301())*100)+"%・擊殺卡威蘇系掉澺珠 +"+KAWAIISU301.yitide301.beadJade+" 玉") : ph==="tele"? ("澺潮預警 "+left.toFixed(1)+"s — 潮向 "+yiLeanArrow301()+"・潮窗將至（預警 "+yitideTeleS301()+" 秒）") : ("澺潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinkawaiisureso301Wrap"), ch=document.getElementById("twinkawaiisureso301Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澺裂擊 "+c.blast.t.toFixed(1)+"s・"+KAWAIISU301.yitide301.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftyi301"||e.type==="rightyi301")).length;
     if(tsAlive>=2) parts.push("雙澺共鳴・迴響 "+Math.round(KAWAIISU301.twinkawaiisureso301.echoPct*100)+"%・傷 +"+Math.round((KAWAIISU301.twinkawaiisureso301.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澺狂怒・攻速 ×"+KAWAIISU301.twinkawaiisureso301.enrageAtkMul);
     if(open && twinkawaiisuresoLayers301()>0) parts.push("共鳴層 "+twinkawaiisuresoLayers301()+"/"+twinkawaiisuresoCap301()+"・傷 +"+Math.round(twinkawaiisuresoLayers301()*KAWAIISU301.twinkawaiisureso301.perDmg*100)+"%・移速 +"+Math.round(twinkawaiisuresoLayers301()*KAWAIISU301.twinkawaiisureso301.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -29540,14 +29516,12 @@ function kitanemuk302Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=tanPhaseLeftS302();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+tanLeanArrow302()+" 漂移 "+tanDriftSpd302()+"/秒・順潮 +"+Math.round((KITANEMUK302.tantide302.withMul-1)*100)+"% 逆潮 −"+Math.round((1-tanAgainstMul302())*100)+"%・擊殺基塔系掉澸珠 +"+KITANEMUK302.tantide302.beadJade+" 玉") : ph==="tele"? ("澸潮預警 "+left.toFixed(1)+"s — 潮向 "+tanLeanArrow302()+"・潮窗將至（預警 "+tantideTeleS302()+" 秒）") : ("澸潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinkitanemukreso302Wrap"), ch=document.getElementById("twinkitanemukreso302Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澸裂擊 "+c.blast.t.toFixed(1)+"s・"+KITANEMUK302.tantide302.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="lefttan302"||e.type==="righttan302")).length;
     if(tsAlive>=2) parts.push("雙澸共鳴・迴響 "+Math.round(KITANEMUK302.twinkitanemukreso302.echoPct*100)+"%・傷 +"+Math.round((KITANEMUK302.twinkitanemukreso302.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澸狂怒・攻速 ×"+KITANEMUK302.twinkitanemukreso302.enrageAtkMul);
     if(open && twinkitanemukresoLayers302()>0) parts.push("共鳴層 "+twinkitanemukresoLayers302()+"/"+twinkitanemukresoCap302()+"・傷 +"+Math.round(twinkitanemukresoLayers302()*KITANEMUK302.twinkitanemukreso302.perDmg*100)+"%・移速 +"+Math.round(twinkitanemukresoLayers302()*KITANEMUK302.twinkitanemukreso302.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -29657,14 +29631,12 @@ function tataviam303Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=yongPhaseLeftS303();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+yongLeanArrow303()+" 漂移 "+yongDriftSpd303()+"/秒・順潮 +"+Math.round((TATAVIAM303.yongtide303.withMul-1)*100)+"% 逆潮 −"+Math.round((1-yongAgainstMul303())*100)+"%・擊殺塔塔維亞姆系掉澭珠 +"+TATAVIAM303.yongtide303.beadJade+" 玉") : ph==="tele"? ("澭潮預警 "+left.toFixed(1)+"s — 潮向 "+yongLeanArrow303()+"・潮窗將至（預警 "+yongtideTeleS303()+" 秒）") : ("澭潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twintataviamreso303Wrap"), ch=document.getElementById("twintataviamreso303Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澭裂擊 "+c.blast.t.toFixed(1)+"s・"+TATAVIAM303.yongtide303.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftyong303"||e.type==="rightyong303")).length;
     if(tsAlive>=2) parts.push("雙澭共鳴・迴響 "+Math.round(TATAVIAM303.twintataviamreso303.echoPct*100)+"%・傷 +"+Math.round((TATAVIAM303.twintataviamreso303.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澭狂怒・攻速 ×"+TATAVIAM303.twintataviamreso303.enrageAtkMul);
     if(open && twintataviamresoLayers303()>0) parts.push("共鳴層 "+twintataviamresoLayers303()+"/"+twintataviamresoCap303()+"・傷 +"+Math.round(twintataviamresoLayers303()*TATAVIAM303.twintataviamreso303.perDmg*100)+"%・移速 +"+Math.round(twintataviamresoLayers303()*TATAVIAM303.twintataviamreso303.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -29775,14 +29747,12 @@ function vanyume304Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=yuPhaseLeftS304();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+yuLeanArrow304()+" 漂移 "+yuDriftSpd304()+"/秒・順潮 +"+Math.round((VANYUME304.yutide304.withMul-1)*100)+"% 逆潮 −"+Math.round((1-yuAgainstMul304())*100)+"%・擊殺范尤梅系掉澦珠 +"+VANYUME304.yutide304.beadJade+" 玉") : ph==="tele"? ("澦潮預警 "+left.toFixed(1)+"s — 潮向 "+yuLeanArrow304()+"・潮窗將至（預警 "+yutideTeleS304()+" 秒）") : ("澦潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinvanyumereso304Wrap"), ch=document.getElementById("twinvanyumereso304Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澦裂擊 "+c.blast.t.toFixed(1)+"s・"+VANYUME304.yutide304.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftyu304"||e.type==="rightyu304")).length;
     if(tsAlive>=2) parts.push("雙澦共鳴・迴響 "+Math.round(VANYUME304.twinvanyumereso304.echoPct*100)+"%・傷 +"+Math.round((VANYUME304.twinvanyumereso304.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澦狂怒・攻速 ×"+VANYUME304.twinvanyumereso304.enrageAtkMul);
     if(open && twinvanyumeresoLayers304()>0) parts.push("共鳴層 "+twinvanyumeresoLayers304()+"/"+twinvanyumeresoCap304()+"・傷 +"+Math.round(twinvanyumeresoLayers304()*VANYUME304.twinvanyumereso304.perDmg*100)+"%・移速 +"+Math.round(twinvanyumeresoLayers304()*VANYUME304.twinvanyumereso304.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -29893,14 +29863,12 @@ function chemehuevi305Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=qiuPhaseLeftS305();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+qiuLeanArrow305()+" 漂移 "+qiuDriftSpd305()+"/秒・順潮 +"+Math.round((CHEMEHUEVI305.qiutide305.withMul-1)*100)+"% 逆潮 −"+Math.round((1-qiuAgainstMul305())*100)+"%・擊殺切梅胡維系掉湫珠 +"+CHEMEHUEVI305.qiutide305.beadJade+" 玉") : ph==="tele"? ("湫潮預警 "+left.toFixed(1)+"s — 潮向 "+qiuLeanArrow305()+"・潮窗將至（預警 "+qiutideTeleS305()+" 秒）") : ("湫潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinchemehuevireso305Wrap"), ch=document.getElementById("twinchemehuevireso305Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・湫裂擊 "+c.blast.t.toFixed(1)+"s・"+CHEMEHUEVI305.qiutide305.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftqiu305"||e.type==="rightqiu305")).length;
     if(tsAlive>=2) parts.push("雙湫共鳴・迴響 "+Math.round(CHEMEHUEVI305.twinchemehuevireso305.echoPct*100)+"%・傷 +"+Math.round((CHEMEHUEVI305.twinchemehuevireso305.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙湫狂怒・攻速 ×"+CHEMEHUEVI305.twinchemehuevireso305.enrageAtkMul);
     if(open && twinchemehueviresoLayers305()>0) parts.push("共鳴層 "+twinchemehueviresoLayers305()+"/"+twinchemehueviresoCap305()+"・傷 +"+Math.round(twinchemehueviresoLayers305()*CHEMEHUEVI305.twinchemehuevireso305.perDmg*100)+"%・移速 +"+Math.round(twinchemehueviresoLayers305()*CHEMEHUEVI305.twinchemehuevireso305.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -30010,14 +29978,12 @@ function goshute306Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=shuPhaseLeftS306();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+shuLeanArrow306()+" 漂移 "+shuDriftSpd306()+"/秒・順潮 +"+Math.round((GOSHUTE306.shutide306.withMul-1)*100)+"% 逆潮 −"+Math.round((1-shuAgainstMul306())*100)+"%・擊殺哥休特系掉澻珠 +"+GOSHUTE306.shutide306.beadJade+" 玉") : ph==="tele"? ("澻潮預警 "+left.toFixed(1)+"s — 潮向 "+shuLeanArrow306()+"・潮窗將至（預警 "+shutideTeleS306()+" 秒）") : ("澻潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twingoshutereso306Wrap"), ch=document.getElementById("twingoshutereso306Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澻裂擊 "+c.blast.t.toFixed(1)+"s・"+GOSHUTE306.shutide306.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftshu306"||e.type==="rightshu306")).length;
     if(tsAlive>=2) parts.push("雙澻共鳴・迴響 "+Math.round(GOSHUTE306.twingoshutereso306.echoPct*100)+"%・傷 +"+Math.round((GOSHUTE306.twingoshutereso306.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澻狂怒・攻速 ×"+GOSHUTE306.twingoshutereso306.enrageAtkMul);
     if(open && twingoshuteresoLayers306()>0) parts.push("共鳴層 "+twingoshuteresoLayers306()+"/"+twingoshuteresoCap306()+"・傷 +"+Math.round(twingoshuteresoLayers306()*GOSHUTE306.twingoshutereso306.perDmg*100)+"%・移速 +"+Math.round(twingoshuteresoLayers306()*GOSHUTE306.twingoshutereso306.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -30127,14 +30093,12 @@ function bannock307Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=piPhaseLeftS307();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+piLeanArrow307()+" 漂移 "+piDriftSpd307()+"/秒・順潮 +"+Math.round((BANNOCK307.pitide307.withMul-1)*100)+"% 逆潮 −"+Math.round((1-piAgainstMul307())*100)+"%・擊殺班諾克系掉澼珠 +"+BANNOCK307.pitide307.beadJade+" 玉") : ph==="tele"? ("澼潮預警 "+left.toFixed(1)+"s — 潮向 "+piLeanArrow307()+"・潮窗將至（預警 "+pitideTeleS307()+" 秒）") : ("澼潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinbannockreso307Wrap"), ch=document.getElementById("twinbannockreso307Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澼裂擊 "+c.blast.t.toFixed(1)+"s・"+BANNOCK307.pitide307.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftpi307"||e.type==="rightpi307")).length;
     if(tsAlive>=2) parts.push("雙澼共鳴・迴響 "+Math.round(BANNOCK307.twinbannockreso307.echoPct*100)+"%・傷 +"+Math.round((BANNOCK307.twinbannockreso307.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澼狂怒・攻速 ×"+BANNOCK307.twinbannockreso307.enrageAtkMul);
     if(open && twinbannockresoLayers307()>0) parts.push("共鳴層 "+twinbannockresoLayers307()+"/"+twinbannockresoCap307()+"・傷 +"+Math.round(twinbannockresoLayers307()*BANNOCK307.twinbannockreso307.perDmg*100)+"%・移速 +"+Math.round(twinbannockresoLayers307()*BANNOCK307.twinbannockreso307.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -30244,14 +30208,12 @@ function cayuse308Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=liPhaseLeftS308();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+liLeanArrow308()+" 漂移 "+liDriftSpd308()+"/秒・順潮 +"+Math.round((CAYUSE308.litide308.withMul-1)*100)+"% 逆潮 −"+Math.round((1-liAgainstMul308())*100)+"%・擊殺卡尤斯系掉澧珠 +"+CAYUSE308.litide308.beadJade+" 玉") : ph==="tele"? ("澧潮預警 "+left.toFixed(1)+"s — 潮向 "+liLeanArrow308()+"・潮窗將至（預警 "+litideTeleS308()+" 秒）") : ("澧潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twincayusereso308Wrap"), ch=document.getElementById("twincayusereso308Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澧裂擊 "+c.blast.t.toFixed(1)+"s・"+CAYUSE308.litide308.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftli308"||e.type==="rightli308")).length;
     if(tsAlive>=2) parts.push("雙澧共鳴・迴響 "+Math.round(CAYUSE308.twincayusereso308.echoPct*100)+"%・傷 +"+Math.round((CAYUSE308.twincayusereso308.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澧狂怒・攻速 ×"+CAYUSE308.twincayusereso308.enrageAtkMul);
     if(open && twincayuseresoLayers308()>0) parts.push("共鳴層 "+twincayuseresoLayers308()+"/"+twincayuseresoCap308()+"・傷 +"+Math.round(twincayuseresoLayers308()*CAYUSE308.twincayusereso308.perDmg*100)+"%・移速 +"+Math.round(twincayuseresoLayers308()*CAYUSE308.twincayusereso308.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -30361,14 +30323,12 @@ function palouse309Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=aiPhaseLeftS309();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+aiLeanArrow309()+" 漂移 "+aiDriftSpd309()+"/秒・順潮 +"+Math.round((PALOUSE309.aitide309.withMul-1)*100)+"% 逆潮 −"+Math.round((1-aiAgainstMul309())*100)+"%・擊殺帕盧斯系掉溰珠 +"+PALOUSE309.aitide309.beadJade+" 玉") : ph==="tele"? ("溰潮預警 "+left.toFixed(1)+"s — 潮向 "+aiLeanArrow309()+"・潮窗將至（預警 "+aitideTeleS309()+" 秒）") : ("溰潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinpalousereso309Wrap"), ch=document.getElementById("twinpalousereso309Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・溰裂擊 "+c.blast.t.toFixed(1)+"s・"+PALOUSE309.aitide309.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftai309"||e.type==="rightai309")).length;
     if(tsAlive>=2) parts.push("雙溰共鳴・迴響 "+Math.round(PALOUSE309.twinpalousereso309.echoPct*100)+"%・傷 +"+Math.round((PALOUSE309.twinpalousereso309.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙溰狂怒・攻速 ×"+PALOUSE309.twinpalousereso309.enrageAtkMul);
     if(open && twinpalouseresoLayers309()>0) parts.push("共鳴層 "+twinpalouseresoLayers309()+"/"+twinpalouseresoCap309()+"・傷 +"+Math.round(twinpalouseresoLayers309()*PALOUSE309.twinpalousereso309.perDmg*100)+"%・移速 +"+Math.round(twinpalouseresoLayers309()*PALOUSE309.twinpalousereso309.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -30478,14 +30438,12 @@ function coeurdalene310Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=juePhaseLeftS310();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+jueLeanArrow310()+" 漂移 "+jueDriftSpd310()+"/秒・順潮 +"+Math.round((COEURDALENE310.juetide310.withMul-1)*100)+"% 逆潮 −"+Math.round((1-jueAgainstMul310())*100)+"%・擊殺科達倫系掉潏珠 +"+COEURDALENE310.juetide310.beadJade+" 玉") : ph==="tele"? ("潏潮預警 "+left.toFixed(1)+"s — 潮向 "+jueLeanArrow310()+"・潮窗將至（預警 "+juetideTeleS310()+" 秒）") : ("潏潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twincoeurdalenereso310Wrap"), ch=document.getElementById("twincoeurdalenereso310Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・潏裂擊 "+c.blast.t.toFixed(1)+"s・"+COEURDALENE310.juetide310.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftjue310"||e.type==="rightjue310")).length;
     if(tsAlive>=2) parts.push("雙潏共鳴・迴響 "+Math.round(COEURDALENE310.twincoeurdalenereso310.echoPct*100)+"%・傷 +"+Math.round((COEURDALENE310.twincoeurdalenereso310.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙潏狂怒・攻速 ×"+COEURDALENE310.twincoeurdalenereso310.enrageAtkMul);
     if(open && twincoeurdaleneresoLayers310()>0) parts.push("共鳴層 "+twincoeurdaleneresoLayers310()+"/"+twincoeurdaleneresoCap310()+"・傷 +"+Math.round(twincoeurdaleneresoLayers310()*COEURDALENE310.twincoeurdalenereso310.perDmg*100)+"%・移速 +"+Math.round(twincoeurdaleneresoLayers310()*COEURDALENE310.twincoeurdalenereso310.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -30595,14 +30553,12 @@ function wiyot311Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=xiangPhaseLeftS311();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+xiangLeanArrow311()+" 漂移 "+xiangDriftSpd311()+"/秒・順潮 +"+Math.round((WIYOT311.xiangtide311.withMul-1)*100)+"% 逆潮 −"+Math.round((1-xiangAgainstMul311())*100)+"%・擊殺威約特系掉潒珠 +"+WIYOT311.xiangtide311.beadJade+" 玉") : ph==="tele"? ("潒潮預警 "+left.toFixed(1)+"s — 潮向 "+xiangLeanArrow311()+"・潮窗將至（預警 "+xiangtideTeleS311()+" 秒）") : ("潒潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinwiyotreso311Wrap"), ch=document.getElementById("twinwiyotreso311Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・潒裂擊 "+c.blast.t.toFixed(1)+"s・"+WIYOT311.xiangtide311.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftxiang311"||e.type==="rightxiang311")).length;
     if(tsAlive>=2) parts.push("雙潒共鳴・迴響 "+Math.round(WIYOT311.twinwiyotreso311.echoPct*100)+"%・傷 +"+Math.round((WIYOT311.twinwiyotreso311.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙潒狂怒・攻速 ×"+WIYOT311.twinwiyotreso311.enrageAtkMul);
     if(open && twinwiyotresoLayers311()>0) parts.push("共鳴層 "+twinwiyotresoLayers311()+"/"+twinwiyotresoCap311()+"・傷 +"+Math.round(twinwiyotresoLayers311()*WIYOT311.twinwiyotreso311.perDmg*100)+"%・移速 +"+Math.round(twinwiyotresoLayers311()*WIYOT311.twinwiyotreso311.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -30712,14 +30668,12 @@ function mattole312Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=weiPhaseLeftS312();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+weiLeanArrow312()+" 漂移 "+weiDriftSpd312()+"/秒・順潮 +"+Math.round((MATTOLE312.weitide312.withMul-1)*100)+"% 逆潮 −"+Math.round((1-weiAgainstMul312())*100)+"%・擊殺馬托爾系掉潙珠 +"+MATTOLE312.weitide312.beadJade+" 玉") : ph==="tele"? ("潙潮預警 "+left.toFixed(1)+"s — 潮向 "+weiLeanArrow312()+"・潮窗將至（預警 "+weitideTeleS312()+" 秒）") : ("潙潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinmattolereso312Wrap"), ch=document.getElementById("twinmattolereso312Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・潙裂擊 "+c.blast.t.toFixed(1)+"s・"+MATTOLE312.weitide312.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftwei312"||e.type==="rightwei312")).length;
     if(tsAlive>=2) parts.push("雙潙共鳴・迴響 "+Math.round(MATTOLE312.twinmattolereso312.echoPct*100)+"%・傷 +"+Math.round((MATTOLE312.twinmattolereso312.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙潙狂怒・攻速 ×"+MATTOLE312.twinmattolereso312.enrageAtkMul);
     if(open && twinmattoleresoLayers312()>0) parts.push("共鳴層 "+twinmattoleresoLayers312()+"/"+twinmattoleresoCap312()+"・傷 +"+Math.round(twinmattoleresoLayers312()*MATTOLE312.twinmattolereso312.perDmg*100)+"%・移速 +"+Math.round(twinmattoleresoLayers312()*MATTOLE312.twinmattolereso312.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -30829,14 +30783,12 @@ function takelma313Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=wuiPhaseLeftS313();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+wuiLeanArrow313()+" 漂移 "+wuiDriftSpd313()+"/秒・順潮 +"+Math.round((TAKELMA313.wuitide313.withMul-1)*100)+"% 逆潮 −"+Math.round((1-wuiAgainstMul313())*100)+"%・擊殺塔克爾馬系掉潿珠 +"+TAKELMA313.wuitide313.beadJade+" 玉") : ph==="tele"? ("潿潮預警 "+left.toFixed(1)+"s — 潮向 "+wuiLeanArrow313()+"・潮窗將至（預警 "+wuitideTeleS313()+" 秒）") : ("潿潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twintakelmareso313Wrap"), ch=document.getElementById("twintakelmareso313Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・潿裂擊 "+c.blast.t.toFixed(1)+"s・"+TAKELMA313.wuitide313.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftwui313"||e.type==="rightwui313")).length;
     if(tsAlive>=2) parts.push("雙潿共鳴・迴響 "+Math.round(TAKELMA313.twintakelmareso313.echoPct*100)+"%・傷 +"+Math.round((TAKELMA313.twintakelmareso313.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙潿狂怒・攻速 ×"+TAKELMA313.twintakelmareso313.enrageAtkMul);
     if(open && twintakelmaresoLayers313()>0) parts.push("共鳴層 "+twintakelmaresoLayers313()+"/"+twintakelmaresoCap313()+"・傷 +"+Math.round(twintakelmaresoLayers313()*TAKELMA313.twintakelmareso313.perDmg*100)+"%・移速 +"+Math.round(twintakelmaresoLayers313()*TAKELMA313.twintakelmareso313.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -30946,14 +30898,12 @@ function umpqua314Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=yiPhaseLeftS314();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+yiLeanArrow314()+" 漂移 "+yiDriftSpd314()+"/秒・順潮 +"+Math.round((UMPQUA314.yitide314.withMul-1)*100)+"% 逆潮 −"+Math.round((1-yiAgainstMul314())*100)+"%・擊殺昂普夸系掉潩珠 +"+UMPQUA314.yitide314.beadJade+" 玉") : ph==="tele"? ("潩潮預警 "+left.toFixed(1)+"s — 潮向 "+yiLeanArrow314()+"・潮窗將至（預警 "+yitideTeleS314()+" 秒）") : ("潩潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinumpquareso314Wrap"), ch=document.getElementById("twinumpquareso314Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・潩裂擊 "+c.blast.t.toFixed(1)+"s・"+UMPQUA314.yitide314.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftyi314"||e.type==="rightyi314")).length;
     if(tsAlive>=2) parts.push("雙潩共鳴・迴響 "+Math.round(UMPQUA314.twinumpquareso314.echoPct*100)+"%・傷 +"+Math.round((UMPQUA314.twinumpquareso314.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙潩狂怒・攻速 ×"+UMPQUA314.twinumpquareso314.enrageAtkMul);
     if(open && twinumpquaresoLayers314()>0) parts.push("共鳴層 "+twinumpquaresoLayers314()+"/"+twinumpquaresoCap314()+"・傷 +"+Math.round(twinumpquaresoLayers314()*UMPQUA314.twinumpquareso314.perDmg*100)+"%・移速 +"+Math.round(twinumpquaresoLayers314()*UMPQUA314.twinumpquareso314.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -31064,14 +31014,12 @@ function kalapuya315Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=kalPhaseLeftS315();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("霧窗 "+left.toFixed(1)+"s — 沿霧向 "+kalLeanArrow315()+" 漂移 "+kalDriftSpd315()+"/秒・順霧 +"+Math.round((KALAPUYA315.gumist315.withMul-1)*100)+"% 逆霧 −"+Math.round((1-kalAgainstMul315())*100)+"%・擊殺卡拉普亞系掉潪珠 +"+KALAPUYA315.gumist315.beadJade+" 玉") : ph==="tele"? ("潪霧預警 "+left.toFixed(1)+"s — 霧向 "+kalLeanArrow315()+"・霧窗將至（預警 "+gumistTeleS315()+" 秒）") : ("潪霧壓霧 "+left.toFixed(1)+"s — 霧未起"); } }
   const el=document.getElementById("twinkalapuyareso315Wrap"), ch=document.getElementById("twinkalapuyareso315Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・潪裂擊 "+c.blast.t.toFixed(1)+"s・"+KALAPUYA315.gumist315.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftkal315"||e.type==="rightkal315")).length;
     if(tsAlive>=2) parts.push("雙潪共鳴・迴響 "+Math.round(KALAPUYA315.twinkalapuyareso315.echoPct*100)+"%・傷 +"+Math.round((KALAPUYA315.twinkalapuyareso315.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙潪狂怒・攻速 ×"+KALAPUYA315.twinkalapuyareso315.enrageAtkMul);
     if(open && twinkalapuyaresoLayers315()>0) parts.push("共鳴層 "+twinkalapuyaresoLayers315()+"/"+twinkalapuyaresoCap315()+"・傷 +"+Math.round(twinkalapuyaresoLayers315()*KALAPUYA315.twinkalapuyareso315.perDmg*100)+"%・移速 +"+Math.round(twinkalapuyaresoLayers315()*KALAPUYA315.twinkalapuyareso315.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -31182,14 +31130,12 @@ function siuslaw316Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=siuPhaseLeftS316();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+siuLeanArrow316()+" 漂移 "+siuDriftSpd316()+"/秒・順潮 +"+Math.round((SIUSLAW316.siutide316.withMul-1)*100)+"% 逆潮 −"+Math.round((1-siuAgainstMul316())*100)+"%・擊殺西烏斯勞系掉瀞珠 +"+SIUSLAW316.siutide316.beadJade+" 玉") : ph==="tele"? ("瀞潮預警 "+left.toFixed(1)+"s — 潮向 "+siuLeanArrow316()+"・潮窗將至（預警 "+siutideTeleS316()+" 秒）") : ("瀞潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinsiuslawreso316Wrap"), ch=document.getElementById("twinsiuslawreso316Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・瀞裂擊 "+c.blast.t.toFixed(1)+"s・"+SIUSLAW316.siutide316.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftsiu316"||e.type==="rightsiu316")).length;
     if(tsAlive>=2) parts.push("雙瀞共鳴・迴響 "+Math.round(SIUSLAW316.twinsiuslawreso316.echoPct*100)+"%・傷 +"+Math.round((SIUSLAW316.twinsiuslawreso316.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙瀞狂怒・攻速 ×"+SIUSLAW316.twinsiuslawreso316.enrageAtkMul);
     if(open && twinsiuslawresoLayers316()>0) parts.push("共鳴層 "+twinsiuslawresoLayers316()+"/"+twinsiuslawresoCap316()+"・傷 +"+Math.round(twinsiuslawresoLayers316()*SIUSLAW316.twinsiuslawreso316.perDmg*100)+"%・移速 +"+Math.round(twinsiuslawresoLayers316()*SIUSLAW316.twinsiuslawreso316.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -31300,14 +31246,12 @@ function alsea317Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=alsPhaseLeftS317();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+alsLeanArrow317()+" 漂移 "+alsDriftSpd317()+"/秒・順潮 +"+Math.round((ALSEA317.alstide317.withMul-1)*100)+"% 逆潮 −"+Math.round((1-alsAgainstMul317())*100)+"%・擊殺瀡口系掉瀡珠 +"+ALSEA317.alstide317.beadJade+" 玉") : ph==="tele"? ("瀡潮預警 "+left.toFixed(1)+"s — 潮向 "+alsLeanArrow317()+"・潮窗將至（預警 "+alstideTeleS317()+" 秒）") : ("瀡潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinalseareso317Wrap"), ch=document.getElementById("twinalseareso317Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・瀡裂擊 "+c.blast.t.toFixed(1)+"s・"+ALSEA317.alstide317.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftals317"||e.type==="rightals317")).length;
     if(tsAlive>=2) parts.push("雙瀡共鳴・迴響 "+Math.round(ALSEA317.twinalseareso317.echoPct*100)+"%・傷 +"+Math.round((ALSEA317.twinalseareso317.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙瀡狂怒・攻速 ×"+ALSEA317.twinalseareso317.enrageAtkMul);
     if(open && twinalsearesoLayers317()>0) parts.push("共鳴層 "+twinalsearesoLayers317()+"/"+twinalsearesoCap317()+"・傷 +"+Math.round(twinalsearesoLayers317()*ALSEA317.twinalseareso317.perDmg*100)+"%・移速 +"+Math.round(twinalsearesoLayers317()*ALSEA317.twinalseareso317.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -31418,14 +31362,12 @@ function coquille318Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=coqPhaseLeftS318();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+coqLeanArrow318()+" 漂移 "+coqDriftSpd318()+"/秒・順潮 +"+Math.round((COQUILLE318.coqtide318.withMul-1)*100)+"% 逆潮 −"+Math.round((1-coqAgainstMul318())*100)+"%・擊殺澯灣系掉澯珠 +"+COQUILLE318.coqtide318.beadJade+" 玉") : ph==="tele"? ("澯潮預警 "+left.toFixed(1)+"s — 潮向 "+coqLeanArrow318()+"・潮窗將至（預警 "+coqtideTeleS318()+" 秒）") : ("澯潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twincoquillereso318Wrap"), ch=document.getElementById("twincoquillereso318Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澯裂擊 "+c.blast.t.toFixed(1)+"s・"+COQUILLE318.coqtide318.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftcoq318"||e.type==="rightcoq318")).length;
     if(tsAlive>=2) parts.push("雙澯共鳴・迴響 "+Math.round(COQUILLE318.twincoquillereso318.echoPct*100)+"%・傷 +"+Math.round((COQUILLE318.twincoquillereso318.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澯狂怒・攻速 ×"+COQUILLE318.twincoquillereso318.enrageAtkMul);
     if(open && twincoquilleresoLayers318()>0) parts.push("共鳴層 "+twincoquilleresoLayers318()+"/"+twincoquilleresoCap318()+"・傷 +"+Math.round(twincoquilleresoLayers318()*COQUILLE318.twincoquillereso318.perDmg*100)+"%・移速 +"+Math.round(twincoquilleresoLayers318()*COQUILLE318.twincoquillereso318.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -31536,14 +31478,12 @@ function chetco319Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=chePhaseLeftS319();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+cheLeanArrow319()+" 漂移 "+cheDriftSpd319()+"/秒・順潮 +"+Math.round((CHETCO319.chetide319.withMul-1)*100)+"% 逆潮 −"+Math.round((1-cheAgainstMul319())*100)+"%・擊殺濈灣系掉濈珠 +"+CHETCO319.chetide319.beadJade+" 玉") : ph==="tele"? ("濈潮預警 "+left.toFixed(1)+"s — 潮向 "+cheLeanArrow319()+"・潮窗將至（預警 "+chetideTeleS319()+" 秒）") : ("濈潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinchetcoreso319Wrap"), ch=document.getElementById("twinchetcoreso319Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・濈裂擊 "+c.blast.t.toFixed(1)+"s・"+CHETCO319.chetide319.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftche319"||e.type==="rightche319")).length;
     if(tsAlive>=2) parts.push("雙濈共鳴・迴響 "+Math.round(CHETCO319.twinchetcoreso319.echoPct*100)+"%・傷 +"+Math.round((CHETCO319.twinchetcoreso319.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙濈狂怒・攻速 ×"+CHETCO319.twinchetcoreso319.enrageAtkMul);
     if(open && twinchetcoresoLayers319()>0) parts.push("共鳴層 "+twinchetcoresoLayers319()+"/"+twinchetcoresoCap319()+"・傷 +"+Math.round(twinchetcoresoLayers319()*CHETCO319.twinchetcoreso319.perDmg*100)+"%・移速 +"+Math.round(twinchetcoresoLayers319()*CHETCO319.twinchetcoreso319.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -31654,14 +31594,12 @@ function mohave320Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=mohPhaseLeftS320();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+mohLeanArrow320()+" 漂移 "+mohDriftSpd320()+"/秒・順潮 +"+Math.round((MOHAVE320.mohtide320.withMul-1)*100)+"% 逆潮 −"+Math.round((1-mohAgainstMul320())*100)+"%・擊殺漷灣系掉漷珠 +"+MOHAVE320.mohtide320.beadJade+" 玉") : ph==="tele"? ("漷潮預警 "+left.toFixed(1)+"s — 潮向 "+mohLeanArrow320()+"・潮窗將至（預警 "+mohtideTeleS320()+" 秒）") : ("漷潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinmohavereso320Wrap"), ch=document.getElementById("twinmohavereso320Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・漷裂擊 "+c.blast.t.toFixed(1)+"s・"+MOHAVE320.mohtide320.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftmoh320"||e.type==="rightmoh320")).length;
     if(tsAlive>=2) parts.push("雙漷共鳴・迴響 "+Math.round(MOHAVE320.twinmohavereso320.echoPct*100)+"%・傷 +"+Math.round((MOHAVE320.twinmohavereso320.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙漷狂怒・攻速 ×"+MOHAVE320.twinmohavereso320.enrageAtkMul);
     if(open && twinmohaveresoLayers320()>0) parts.push("共鳴層 "+twinmohaveresoLayers320()+"/"+twinmohaveresoCap320()+"・傷 +"+Math.round(twinmohaveresoLayers320()*MOHAVE320.twinmohavereso320.perDmg*100)+"%・移速 +"+Math.round(twinmohaveresoLayers320()*MOHAVE320.twinmohavereso320.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -31772,14 +31710,12 @@ function chinook321Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=chiPhaseLeftS321();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+chiLeanArrow321()+" 漂移 "+chiDriftSpd321()+"/秒・順潮 +"+Math.round((CHINOOK321.chitide321.withMul-1)*100)+"% 逆潮 −"+Math.round((1-chiAgainstMul321())*100)+"%・擊殺潾灣系掉潾珠 +"+CHINOOK321.chitide321.beadJade+" 玉") : ph==="tele"? ("潾潮預警 "+left.toFixed(1)+"s — 潮向 "+chiLeanArrow321()+"・潮窗將至（預警 "+chitideTeleS321()+" 秒）") : ("潾潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinchinookreso321Wrap"), ch=document.getElementById("twinchinookreso321Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・潾裂擊 "+c.blast.t.toFixed(1)+"s・"+CHINOOK321.chitide321.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftchi321"||e.type==="rightchi321")).length;
     if(tsAlive>=2) parts.push("雙潾共鳴・迴響 "+Math.round(CHINOOK321.twinchinookreso321.echoPct*100)+"%・傷 +"+Math.round((CHINOOK321.twinchinookreso321.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙潾狂怒・攻速 ×"+CHINOOK321.twinchinookreso321.enrageAtkMul);
     if(open && twinchinookresoLayers321()>0) parts.push("共鳴層 "+twinchinookresoLayers321()+"/"+twinchinookresoCap321()+"・傷 +"+Math.round(twinchinookresoLayers321()*CHINOOK321.twinchinookreso321.perDmg*100)+"%・移速 +"+Math.round(twinchinookresoLayers321()*CHINOOK321.twinchinookreso321.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -31890,14 +31826,12 @@ function clatsop322Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=zhuoPhaseLeftS322();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+zhuoLeanArrow322()+" 漂移 "+zhuoDriftSpd322()+"/秒・順潮 +"+Math.round((CLATSOP322.zhuotide322.withMul-1)*100)+"% 逆潮 −"+Math.round((1-zhuoAgainstMul322())*100)+"%・擊殺濯灣系掉濯珠 +"+CLATSOP322.zhuotide322.beadJade+" 玉") : ph==="tele"? ("濯潮預警 "+left.toFixed(1)+"s — 潮向 "+zhuoLeanArrow322()+"・潮窗將至（預警 "+zhuotideTeleS322()+" 秒）") : ("濯潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinclatsopreso322Wrap"), ch=document.getElementById("twinclatsopreso322Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・濯裂擊 "+c.blast.t.toFixed(1)+"s・"+CLATSOP322.zhuotide322.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftzhuo322"||e.type==="rightzhuo322")).length;
     if(tsAlive>=2) parts.push("雙濯共鳴・迴響 "+Math.round(CLATSOP322.twinclatsopreso322.echoPct*100)+"%・傷 +"+Math.round((CLATSOP322.twinclatsopreso322.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙濯狂怒・攻速 ×"+CLATSOP322.twinclatsopreso322.enrageAtkMul);
     if(open && twinclatsopresoLayers322()>0) parts.push("共鳴層 "+twinclatsopresoLayers322()+"/"+twinclatsopresoCap322()+"・傷 +"+Math.round(twinclatsopresoLayers322()*CLATSOP322.twinclatsopreso322.perDmg*100)+"%・移速 +"+Math.round(twinclatsopresoLayers322()*CLATSOP322.twinclatsopreso322.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -32008,14 +31942,12 @@ function tillamook323Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=binPhaseLeftS323();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+binLeanArrow323()+" 漂移 "+binDriftSpd323()+"/秒・順潮 +"+Math.round((TILLAMOOK323.bintide323.withMul-1)*100)+"% 逆潮 −"+Math.round((1-binAgainstMul323())*100)+"%・擊殺濱灣系掉濱珠 +"+TILLAMOOK323.bintide323.beadJade+" 玉") : ph==="tele"? ("濱潮預警 "+left.toFixed(1)+"s — 潮向 "+binLeanArrow323()+"・潮窗將至（預警 "+bintideTeleS323()+" 秒）") : ("濱潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twintillamookreso323Wrap"), ch=document.getElementById("twintillamookreso323Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・濱裂擊 "+c.blast.t.toFixed(1)+"s・"+TILLAMOOK323.bintide323.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftbin323"||e.type==="rightbin323")).length;
     if(tsAlive>=2) parts.push("雙濱共鳴・迴響 "+Math.round(TILLAMOOK323.twintillamookreso323.echoPct*100)+"%・傷 +"+Math.round((TILLAMOOK323.twintillamookreso323.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙濱狂怒・攻速 ×"+TILLAMOOK323.twintillamookreso323.enrageAtkMul);
     if(open && twintillamookresoLayers323()>0) parts.push("共鳴層 "+twintillamookresoLayers323()+"/"+twintillamookresoCap323()+"・傷 +"+Math.round(twintillamookresoLayers323()*TILLAMOOK323.twintillamookreso323.perDmg*100)+"%・移速 +"+Math.round(twintillamookresoLayers323()*TILLAMOOK323.twintillamookreso323.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -32126,14 +32058,12 @@ function molala324Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=xuPhaseLeftS324();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+xuLeanArrow324()+" 漂移 "+xuDriftSpd324()+"/秒・順潮 +"+Math.round((MOLALA324.xutide324.withMul-1)*100)+"% 逆潮 −"+Math.round((1-xuAgainstMul324())*100)+"%・擊殺溆灣系掉溆珠 +"+MOLALA324.xutide324.beadJade+" 玉") : ph==="tele"? ("溆潮預警 "+left.toFixed(1)+"s — 潮向 "+xuLeanArrow324()+"・潮窗將至（預警 "+xutideTeleS324()+" 秒）") : ("溆潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinmolalareso324Wrap"), ch=document.getElementById("twinmolalareso324Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・溆裂擊 "+c.blast.t.toFixed(1)+"s・"+MOLALA324.xutide324.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftxu324"||e.type==="rightxu324")).length;
     if(tsAlive>=2) parts.push("雙溆共鳴・迴響 "+Math.round(MOLALA324.twinmolalareso324.echoPct*100)+"%・傷 +"+Math.round((MOLALA324.twinmolalareso324.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙溆狂怒・攻速 ×"+MOLALA324.twinmolalareso324.enrageAtkMul);
     if(open && twinmolalaresoLayers324()>0) parts.push("共鳴層 "+twinmolalaresoLayers324()+"/"+twinmolalaresoCap324()+"・傷 +"+Math.round(twinmolalaresoLayers324()*MOLALA324.twinmolalareso324.perDmg*100)+"%・移速 +"+Math.round(twinmolalaresoLayers324()*MOLALA324.twinmolalareso324.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -32244,14 +32174,12 @@ function klickitat325Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=lianPhaseLeftS325();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+lianLeanArrow325()+" 漂移 "+lianDriftSpd325()+"/秒・順潮 +"+Math.round((KLICKITAT325.liantide325.withMul-1)*100)+"% 逆潮 −"+Math.round((1-lianAgainstMul325())*100)+"%・擊殺瀲灣系掉瀲珠 +"+KLICKITAT325.liantide325.beadJade+" 玉") : ph==="tele"? ("瀲潮預警 "+left.toFixed(1)+"s — 潮向 "+lianLeanArrow325()+"・潮窗將至（預警 "+liantideTeleS325()+" 秒）") : ("瀲潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinklickitatreso325Wrap"), ch=document.getElementById("twinklickitatreso325Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・瀲裂擊 "+c.blast.t.toFixed(1)+"s・"+KLICKITAT325.liantide325.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftlian325"||e.type==="rightlian325")).length;
     if(tsAlive>=2) parts.push("雙瀲共鳴・迴響 "+Math.round(KLICKITAT325.twinklickitatreso325.echoPct*100)+"%・傷 +"+Math.round((KLICKITAT325.twinklickitatreso325.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙瀲狂怒・攻速 ×"+KLICKITAT325.twinklickitatreso325.enrageAtkMul);
     if(open && twinklickitatresoLayers325()>0) parts.push("共鳴層 "+twinklickitatresoLayers325()+"/"+twinklickitatresoCap325()+"・傷 +"+Math.round(twinklickitatresoLayers325()*KLICKITAT325.twinklickitatreso325.perDmg*100)+"%・移速 +"+Math.round(twinklickitatresoLayers325()*KLICKITAT325.twinklickitatreso325.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -32362,14 +32290,12 @@ function kalispel326Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=mengPhaseLeftS326();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+mengLeanArrow326()+" 漂移 "+mengDriftSpd326()+"/秒・順潮 +"+Math.round((KALISPEL326.mengtide326.withMul-1)*100)+"% 逆潮 −"+Math.round((1-mengAgainstMul326())*100)+"%・擊殺濛灣系掉濛珠 +"+KALISPEL326.mengtide326.beadJade+" 玉") : ph==="tele"? ("濛潮預警 "+left.toFixed(1)+"s — 潮向 "+mengLeanArrow326()+"・潮窗將至（預警 "+mengtideTeleS326()+" 秒）") : ("濛潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinkalispelreso326Wrap"), ch=document.getElementById("twinkalispelreso326Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・濛裂擊 "+c.blast.t.toFixed(1)+"s・"+KALISPEL326.mengtide326.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftmeng326"||e.type==="rightmeng326")).length;
     if(tsAlive>=2) parts.push("雙濛共鳴・迴響 "+Math.round(KALISPEL326.twinkalispelreso326.echoPct*100)+"%・傷 +"+Math.round((KALISPEL326.twinkalispelreso326.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙濛狂怒・攻速 ×"+KALISPEL326.twinkalispelreso326.enrageAtkMul);
     if(open && twinkalispelresoLayers326()>0) parts.push("共鳴層 "+twinkalispelresoLayers326()+"/"+twinkalispelresoCap326()+"・傷 +"+Math.round(twinkalispelresoLayers326()*KALISPEL326.twinkalispelreso326.perDmg*100)+"%・移速 +"+Math.round(twinkalispelresoLayers326()*KALISPEL326.twinkalispelreso326.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -32480,14 +32406,12 @@ function kootenai327Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=zhanPhaseLeftS327();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+zhanLeanArrow327()+" 漂移 "+zhanDriftSpd327()+"/秒・順潮 +"+Math.round((KOOTENAI327.zhantide327.withMul-1)*100)+"% 逆潮 −"+Math.round((1-zhanAgainstMul327())*100)+"%・擊殺湛灣系掉湛珠 +"+KOOTENAI327.zhantide327.beadJade+" 玉") : ph==="tele"? ("湛潮預警 "+left.toFixed(1)+"s — 潮向 "+zhanLeanArrow327()+"・潮窗將至（預警 "+zhantideTeleS327()+" 秒）") : ("湛潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinkootenaireso327Wrap"), ch=document.getElementById("twinkootenaireso327Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・湛裂擊 "+c.blast.t.toFixed(1)+"s・"+KOOTENAI327.zhantide327.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftzhan327"||e.type==="rightzhan327")).length;
     if(tsAlive>=2) parts.push("雙湛共鳴・迴響 "+Math.round(KOOTENAI327.twinkootenaireso327.echoPct*100)+"%・傷 +"+Math.round((KOOTENAI327.twinkootenaireso327.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙湛狂怒・攻速 ×"+KOOTENAI327.twinkootenaireso327.enrageAtkMul);
     if(open && twinkootenairesoLayers327()>0) parts.push("共鳴層 "+twinkootenairesoLayers327()+"/"+twinkootenairesoCap327()+"・傷 +"+Math.round(twinkootenairesoLayers327()*KOOTENAI327.twinkootenaireso327.perDmg*100)+"%・移速 +"+Math.round(twinkootenairesoLayers327()*KOOTENAI327.twinkootenaireso327.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -32598,14 +32522,12 @@ function secwepemc328Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=miaoPhaseLeftS328();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+miaoLeanArrow328()+" 漂移 "+miaoDriftSpd328()+"/秒・順潮 +"+Math.round((SECWEPEMC328.miaotide328.withMul-1)*100)+"% 逆潮 −"+Math.round((1-miaoAgainstMul328())*100)+"%・擊殺渺灣系掉渺珠 +"+SECWEPEMC328.miaotide328.beadJade+" 玉") : ph==="tele"? ("渺潮預警 "+left.toFixed(1)+"s — 潮向 "+miaoLeanArrow328()+"・潮窗將至（預警 "+miaotideTeleS328()+" 秒）") : ("渺潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinsecwepemcreso328Wrap"), ch=document.getElementById("twinsecwepemcreso328Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・渺裂擊 "+c.blast.t.toFixed(1)+"s・"+SECWEPEMC328.miaotide328.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftmiao328"||e.type==="rightmiao328")).length;
     if(tsAlive>=2) parts.push("雙渺共鳴・迴響 "+Math.round(SECWEPEMC328.twinsecwepemcreso328.echoPct*100)+"%・傷 +"+Math.round((SECWEPEMC328.twinsecwepemcreso328.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙渺狂怒・攻速 ×"+SECWEPEMC328.twinsecwepemcreso328.enrageAtkMul);
     if(open && twinsecwepemcresoLayers328()>0) parts.push("共鳴層 "+twinsecwepemcresoLayers328()+"/"+twinsecwepemcresoCap328()+"・傷 +"+Math.round(twinsecwepemcresoLayers328()*SECWEPEMC328.twinsecwepemcreso328.perDmg*100)+"%・移速 +"+Math.round(twinsecwepemcresoLayers328()*SECWEPEMC328.twinsecwepemcreso328.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -32716,14 +32638,12 @@ function syilx329Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=xiaoPhaseLeftS329();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+xiaoLeanArrow329()+" 漂移 "+xiaoDriftSpd329()+"/秒・順潮 +"+Math.round((SYILX329.xiaotide329.withMul-1)*100)+"% 逆潮 −"+Math.round((1-xiaoAgainstMul329())*100)+"%・擊殺瀟灣系掉瀟珠 +"+SYILX329.xiaotide329.beadJade+" 玉") : ph==="tele"? ("瀟潮預警 "+left.toFixed(1)+"s — 潮向 "+xiaoLeanArrow329()+"・潮窗將至（預警 "+xiaotideTeleS329()+" 秒）") : ("瀟潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinsyilxreso329Wrap"), ch=document.getElementById("twinsyilxreso329Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・瀟裂擊 "+c.blast.t.toFixed(1)+"s・"+SYILX329.xiaotide329.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftxiao329"||e.type==="rightxiao329")).length;
     if(tsAlive>=2) parts.push("雙瀟共鳴・迴響 "+Math.round(SYILX329.twinsyilxreso329.echoPct*100)+"%・傷 +"+Math.round((SYILX329.twinsyilxreso329.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙瀟狂怒・攻速 ×"+SYILX329.twinsyilxreso329.enrageAtkMul);
     if(open && twinsyilxresoLayers329()>0) parts.push("共鳴層 "+twinsyilxresoLayers329()+"/"+twinsyilxresoCap329()+"・傷 +"+Math.round(twinsyilxresoLayers329()*SYILX329.twinsyilxreso329.perDmg*100)+"%・移速 +"+Math.round(twinsyilxresoLayers329()*SYILX329.twinsyilxreso329.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -32834,14 +32754,12 @@ function gitxsan330Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=yanPhaseLeftS330();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+yanLeanArrow330()+" 漂移 "+yanDriftSpd330()+"/秒・順潮 +"+Math.round((GITXSAN330.yantide330.withMul-1)*100)+"% 逆潮 −"+Math.round((1-yanAgainstMul330())*100)+"%・擊殺灩灣系掉灩珠 +"+GITXSAN330.yantide330.beadJade+" 玉") : ph==="tele"? ("灩潮預警 "+left.toFixed(1)+"s — 潮向 "+yanLeanArrow330()+"・潮窗將至（預警 "+yantideTeleS330()+" 秒）") : ("灩潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twingitxsanreso330Wrap"), ch=document.getElementById("twingitxsanreso330Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・灩裂擊 "+c.blast.t.toFixed(1)+"s・"+GITXSAN330.yantide330.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftyan330"||e.type==="rightyan330")).length;
     if(tsAlive>=2) parts.push("雙灩共鳴・迴響 "+Math.round(GITXSAN330.twingitxsanreso330.echoPct*100)+"%・傷 +"+Math.round((GITXSAN330.twingitxsanreso330.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙灩狂怒・攻速 ×"+GITXSAN330.twingitxsanreso330.enrageAtkMul);
     if(open && twingitxsanresoLayers330()>0) parts.push("共鳴層 "+twingitxsanresoLayers330()+"/"+twingitxsanresoCap330()+"・傷 +"+Math.round(twingitxsanresoLayers330()*GITXSAN330.twingitxsanreso330.perDmg*100)+"%・移速 +"+Math.round(twingitxsanresoLayers330()*GITXSAN330.twingitxsanreso330.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -32952,14 +32870,12 @@ function nisga331Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=tanPhaseLeftS331();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+tanLeanArrow331()+" 漂移 "+tanDriftSpd331()+"/秒・順潮 +"+Math.round((NISGA331.tantide331.withMul-1)*100)+"% 逆潮 −"+Math.round((1-tanAgainstMul331())*100)+"%・擊殺灙灣系掉灙珠 +"+NISGA331.tantide331.beadJade+" 玉") : ph==="tele"? ("灙潮預警 "+left.toFixed(1)+"s — 潮向 "+tanLeanArrow331()+"・潮窗將至（預警 "+tantideTeleS331()+" 秒）") : ("灙潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinnisgareso331Wrap"), ch=document.getElementById("twinnisgareso331Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・灙裂擊 "+c.blast.t.toFixed(1)+"s・"+NISGA331.tantide331.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="lefttan331"||e.type==="righttan331")).length;
     if(tsAlive>=2) parts.push("雙灙共鳴・迴響 "+Math.round(NISGA331.twinnisgareso331.echoPct*100)+"%・傷 +"+Math.round((NISGA331.twinnisgareso331.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙灙狂怒・攻速 ×"+NISGA331.twinnisgareso331.enrageAtkMul);
     if(open && twinnisgaresoLayers331()>0) parts.push("共鳴層 "+twinnisgaresoLayers331()+"/"+twinnisgaresoCap331()+"・傷 +"+Math.round(twinnisgaresoLayers331()*NISGA331.twinnisgareso331.perDmg*100)+"%・移速 +"+Math.round(twinnisgaresoLayers331()*NISGA331.twinnisgareso331.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -33070,14 +32986,12 @@ function haisla332Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=pangPhaseLeftS332();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+pangLeanArrow332()+" 漂移 "+pangDriftSpd332()+"/秒・順潮 +"+Math.round((HAISLA332.pangtide332.withMul-1)*100)+"% 逆潮 −"+Math.round((1-pangAgainstMul332())*100)+"%・擊殺滂灣系掉滂珠 +"+HAISLA332.pangtide332.beadJade+" 玉") : ph==="tele"? ("滂潮預警 "+left.toFixed(1)+"s — 潮向 "+pangLeanArrow332()+"・潮窗將至（預警 "+pangtideTeleS332()+" 秒）") : ("滂潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinhaislareso332Wrap"), ch=document.getElementById("twinhaislareso332Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・滂裂擊 "+c.blast.t.toFixed(1)+"s・"+HAISLA332.pangtide332.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftpang332"||e.type==="rightpang332")).length;
     if(tsAlive>=2) parts.push("雙滂共鳴・迴響 "+Math.round(HAISLA332.twinhaislareso332.echoPct*100)+"%・傷 +"+Math.round((HAISLA332.twinhaislareso332.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙滂狂怒・攻速 ×"+HAISLA332.twinhaislareso332.enrageAtkMul);
     if(open && twinhaislaresoLayers332()>0) parts.push("共鳴層 "+twinhaislaresoLayers332()+"/"+twinhaislaresoCap332()+"・傷 +"+Math.round(twinhaislaresoLayers332()*HAISLA332.twinhaislareso332.perDmg*100)+"%・移速 +"+Math.round(twinhaislaresoLayers332()*HAISLA332.twinhaislareso332.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -33188,14 +33102,12 @@ function heiltsuk333Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=paiPhaseLeftS333();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+paiLeanArrow333()+" 漂移 "+paiDriftSpd333()+"/秒・順潮 +"+Math.round((HEILTSUK333.paitide333.withMul-1)*100)+"% 逆潮 −"+Math.round((1-paiAgainstMul333())*100)+"%・擊殺湃灣系掉湃珠 +"+HEILTSUK333.paitide333.beadJade+" 玉") : ph==="tele"? ("湃潮預警 "+left.toFixed(1)+"s — 潮向 "+paiLeanArrow333()+"・潮窗將至（預警 "+paitideTeleS333()+" 秒）") : ("湃潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinheiltsukreso333Wrap"), ch=document.getElementById("twinheiltsukreso333Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・湃裂擊 "+c.blast.t.toFixed(1)+"s・"+HEILTSUK333.paitide333.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftpai333"||e.type==="rightpai333")).length;
     if(tsAlive>=2) parts.push("雙湃共鳴・迴響 "+Math.round(HEILTSUK333.twinheiltsukreso333.echoPct*100)+"%・傷 +"+Math.round((HEILTSUK333.twinheiltsukreso333.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙湃狂怒・攻速 ×"+HEILTSUK333.twinheiltsukreso333.enrageAtkMul);
     if(open && twinheiltsukresoLayers333()>0) parts.push("共鳴層 "+twinheiltsukresoLayers333()+"/"+twinheiltsukresoCap333()+"・傷 +"+Math.round(twinheiltsukresoLayers333()*HEILTSUK333.twinheiltsukreso333.perDmg*100)+"%・移速 +"+Math.round(twinheiltsukresoLayers333()*HEILTSUK333.twinheiltsukreso333.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -33306,14 +33218,12 @@ function makah334Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=taoPhaseLeftS334();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+taoLeanArrow334()+" 漂移 "+taoDriftSpd334()+"/秒・順潮 +"+Math.round((MAKAH334.taotide334.withMul-1)*100)+"% 逆潮 −"+Math.round((1-taoAgainstMul334())*100)+"%・擊殺滔灣系掉滔珠 +"+MAKAH334.taotide334.beadJade+" 玉") : ph==="tele"? ("滔潮預警 "+left.toFixed(1)+"s — 潮向 "+taoLeanArrow334()+"・潮窗將至（預警 "+taotideTeleS334()+" 秒）") : ("滔潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinmakahreso334Wrap"), ch=document.getElementById("twinmakahreso334Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・滔裂擊 "+c.blast.t.toFixed(1)+"s・"+MAKAH334.taotide334.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="lefttao334"||e.type==="righttao334")).length;
     if(tsAlive>=2) parts.push("雙滔共鳴・迴響 "+Math.round(MAKAH334.twinmakahreso334.echoPct*100)+"%・傷 +"+Math.round((MAKAH334.twinmakahreso334.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙滔狂怒・攻速 ×"+MAKAH334.twinmakahreso334.enrageAtkMul);
     if(open && twinmakahresoLayers334()>0) parts.push("共鳴層 "+twinmakahresoLayers334()+"/"+twinmakahresoCap334()+"・傷 +"+Math.round(twinmakahresoLayers334()*MAKAH334.twinmakahreso334.perDmg*100)+"%・移速 +"+Math.round(twinmakahresoLayers334()*MAKAH334.twinmakahreso334.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -33424,14 +33334,12 @@ function quileute335Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=haoPhaseLeftS335();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+haoLeanArrow335()+" 漂移 "+haoDriftSpd335()+"/秒・順潮 +"+Math.round((QUILEUTE335.haotide335.withMul-1)*100)+"% 逆潮 −"+Math.round((1-haoAgainstMul335())*100)+"%・擊殺灝灣系掉灝珠 +"+QUILEUTE335.haotide335.beadJade+" 玉") : ph==="tele"? ("灝潮預警 "+left.toFixed(1)+"s — 潮向 "+haoLeanArrow335()+"・潮窗將至（預警 "+haotideTeleS335()+" 秒）") : ("灝潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinquileutereso335Wrap"), ch=document.getElementById("twinquileutereso335Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・灝裂擊 "+c.blast.t.toFixed(1)+"s・"+QUILEUTE335.haotide335.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="lefthao335"||e.type==="righthao335")).length;
     if(tsAlive>=2) parts.push("雙灝共鳴・迴響 "+Math.round(QUILEUTE335.twinquileutereso335.echoPct*100)+"%・傷 +"+Math.round((QUILEUTE335.twinquileutereso335.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙灝狂怒・攻速 ×"+QUILEUTE335.twinquileutereso335.enrageAtkMul);
     if(open && twinquileuteresoLayers335()>0) parts.push("共鳴層 "+twinquileuteresoLayers335()+"/"+twinquileuteresoCap335()+"・傷 +"+Math.round(twinquileuteresoLayers335()*QUILEUTE335.twinquileutereso335.perDmg*100)+"%・移速 +"+Math.round(twinquileuteresoLayers335()*QUILEUTE335.twinquileutereso335.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -33542,14 +33450,12 @@ function quinault336Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=haoPhaseLeftS336();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+haoLeanArrow336()+" 漂移 "+haoDriftSpd336()+"/秒・順潮 +"+Math.round((QUINAULT336.haotide336.withMul-1)*100)+"% 逆潮 −"+Math.round((1-haoAgainstMul336())*100)+"%・擊殺澔灣系掉澔珠 +"+QUINAULT336.haotide336.beadJade+" 玉") : ph==="tele"? ("澔潮預警 "+left.toFixed(1)+"s — 潮向 "+haoLeanArrow336()+"・潮窗將至（預警 "+haotideTeleS336()+" 秒）") : ("澔潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinquinaultreso336Wrap"), ch=document.getElementById("twinquinaultreso336Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澔裂擊 "+c.blast.t.toFixed(1)+"s・"+QUINAULT336.haotide336.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="lefthao336"||e.type==="righthao336")).length;
     if(tsAlive>=2) parts.push("雙澔共鳴・迴響 "+Math.round(QUINAULT336.twinquinaultreso336.echoPct*100)+"%・傷 +"+Math.round((QUINAULT336.twinquinaultreso336.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澔狂怒・攻速 ×"+QUINAULT336.twinquinaultreso336.enrageAtkMul);
     if(open && twinquinaultresoLayers336()>0) parts.push("共鳴層 "+twinquinaultresoLayers336()+"/"+twinquinaultresoCap336()+"・傷 +"+Math.round(twinquinaultresoLayers336()*QUINAULT336.twinquinaultreso336.perDmg*100)+"%・移速 +"+Math.round(twinquinaultresoLayers336()*QUINAULT336.twinquinaultreso336.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -33660,14 +33566,12 @@ function chehalis337Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=shanPhaseLeftS337();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+shanLeanArrow337()+" 漂移 "+shanDriftSpd337()+"/秒・順潮 +"+Math.round((CHEHALIS337.shantide337.withMul-1)*100)+"% 逆潮 −"+Math.round((1-shanAgainstMul337())*100)+"%・擊殺潸灣系掉潸珠 +"+CHEHALIS337.shantide337.beadJade+" 玉") : ph==="tele"? ("潸潮預警 "+left.toFixed(1)+"s — 潮向 "+shanLeanArrow337()+"・潮窗將至（預警 "+shantideTeleS337()+" 秒）") : ("潸潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinchehalisreso337Wrap"), ch=document.getElementById("twinchehalisreso337Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・潸裂擊 "+c.blast.t.toFixed(1)+"s・"+CHEHALIS337.shantide337.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftshan337"||e.type==="rightshan337")).length;
     if(tsAlive>=2) parts.push("雙潸共鳴・迴響 "+Math.round(CHEHALIS337.twinchehalisreso337.echoPct*100)+"%・傷 +"+Math.round((CHEHALIS337.twinchehalisreso337.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙潸狂怒・攻速 ×"+CHEHALIS337.twinchehalisreso337.enrageAtkMul);
     if(open && twinchehalisresoLayers337()>0) parts.push("共鳴層 "+twinchehalisresoLayers337()+"/"+twinchehalisresoCap337()+"・傷 +"+Math.round(twinchehalisresoLayers337()*CHEHALIS337.twinchehalisreso337.perDmg*100)+"%・移速 +"+Math.round(twinchehalisresoLayers337()*CHEHALIS337.twinchehalisreso337.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -33778,14 +33682,12 @@ function skokomish338Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=tongPhaseLeftS338();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+tongLeanArrow338()+" 漂移 "+tongDriftSpd338()+"/秒・順潮 +"+Math.round((SKOKOMISH338.tongtide338.withMul-1)*100)+"% 逆潮 −"+Math.round((1-tongAgainstMul338())*100)+"%・擊殺潼灣系掉潼珠 +"+SKOKOMISH338.tongtide338.beadJade+" 玉") : ph==="tele"? ("潼潮預警 "+left.toFixed(1)+"s — 潮向 "+tongLeanArrow338()+"・潮窗將至（預警 "+tongtideTeleS338()+" 秒）") : ("潼潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinskokomishreso338Wrap"), ch=document.getElementById("twinskokomishreso338Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・潼裂擊 "+c.blast.t.toFixed(1)+"s・"+SKOKOMISH338.tongtide338.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="lefttong338"||e.type==="righttong338")).length;
     if(tsAlive>=2) parts.push("雙潼共鳴・迴響 "+Math.round(SKOKOMISH338.twinskokomishreso338.echoPct*100)+"%・傷 +"+Math.round((SKOKOMISH338.twinskokomishreso338.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙潼狂怒・攻速 ×"+SKOKOMISH338.twinskokomishreso338.enrageAtkMul);
     if(open && twinskokomishresoLayers338()>0) parts.push("共鳴層 "+twinskokomishresoLayers338()+"/"+twinskokomishresoCap338()+"・傷 +"+Math.round(twinskokomishresoLayers338()*SKOKOMISH338.twinskokomishreso338.perDmg*100)+"%・移速 +"+Math.round(twinskokomishresoLayers338()*SKOKOMISH338.twinskokomishreso338.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -33895,14 +33797,12 @@ function squaxin339Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=haoPhaseLeftS339();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+haoLeanArrow339()+" 漂移 "+haoDriftSpd339()+"/秒・順潮 +"+Math.round((SQUAXIN339.haotide339.withMul-1)*100)+"% 逆潮 −"+Math.round((1-haoAgainstMul339())*100)+"%・擊殺濠灣系掉濠珠 +"+SQUAXIN339.haotide339.beadJade+" 玉") : ph==="tele"? ("濠潮預警 "+left.toFixed(1)+"s — 潮向 "+haoLeanArrow339()+"・潮窗將至（預警 "+haotideTeleS339()+" 秒）") : ("濠潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinsquaxinreso339Wrap"), ch=document.getElementById("twinsquaxinreso339Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・濠裂擊 "+c.blast.t.toFixed(1)+"s・"+SQUAXIN339.haotide339.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="lefthao339"||e.type==="righthao339")).length;
     if(tsAlive>=2) parts.push("雙濠共鳴・迴響 "+Math.round(SQUAXIN339.twinsquaxinreso339.echoPct*100)+"%・傷 +"+Math.round((SQUAXIN339.twinsquaxinreso339.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙濠狂怒・攻速 ×"+SQUAXIN339.twinsquaxinreso339.enrageAtkMul);
     if(open && twinsquaxinresoLayers339()>0) parts.push("共鳴層 "+twinsquaxinresoLayers339()+"/"+twinsquaxinresoCap339()+"・傷 +"+Math.round(twinsquaxinresoLayers339()*SQUAXIN339.twinsquaxinreso339.perDmg*100)+"%・移速 +"+Math.round(twinsquaxinresoLayers339()*SQUAXIN339.twinsquaxinreso339.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -34012,14 +33912,12 @@ function nisqually340Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=yingPhaseLeftS340();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+yingLeanArrow340()+" 漂移 "+yingDriftSpd340()+"/秒・順潮 +"+Math.round((NISQUALLY340.yingtide340.withMul-1)*100)+"% 逆潮 −"+Math.round((1-yingAgainstMul340())*100)+"%・擊殺瀛灣系掉瀛珠 +"+NISQUALLY340.yingtide340.beadJade+" 玉") : ph==="tele"? ("瀛潮預警 "+left.toFixed(1)+"s — 潮向 "+yingLeanArrow340()+"・潮窗將至（預警 "+yingtideTeleS340()+" 秒）") : ("瀛潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinnisquallyreso340Wrap"), ch=document.getElementById("twinnisquallyreso340Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・瀛裂擊 "+c.blast.t.toFixed(1)+"s・"+NISQUALLY340.yingtide340.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftying340"||e.type==="rightying340")).length;
     if(tsAlive>=2) parts.push("雙瀛共鳴・迴響 "+Math.round(NISQUALLY340.twinnisquallyreso340.echoPct*100)+"%・傷 +"+Math.round((NISQUALLY340.twinnisquallyreso340.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙瀛狂怒・攻速 ×"+NISQUALLY340.twinnisquallyreso340.enrageAtkMul);
     if(open && twinnisquallyresoLayers340()>0) parts.push("共鳴層 "+twinnisquallyresoLayers340()+"/"+twinnisquallyresoCap340()+"・傷 +"+Math.round(twinnisquallyresoLayers340()*NISQUALLY340.twinnisquallyreso340.perDmg*100)+"%・移速 +"+Math.round(twinnisquallyresoLayers340()*NISQUALLY340.twinnisquallyreso340.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -34130,14 +34028,12 @@ function puyallup341Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=tingPhaseLeftS341();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+tingLeanArrow341()+" 漂移 "+tingDriftSpd341()+"/秒・順潮 +"+Math.round((PUYALLUP341.tingtide341.withMul-1)*100)+"% 逆潮 −"+Math.round((1-tingAgainstMul341())*100)+"%・擊殺渟灣系掉渟珠 +"+PUYALLUP341.tingtide341.beadJade+" 玉") : ph==="tele"? ("渟潮預警 "+left.toFixed(1)+"s — 潮向 "+tingLeanArrow341()+"・潮窗將至（預警 "+tingtideTeleS341()+" 秒）") : ("渟潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinpuyallupreso341Wrap"), ch=document.getElementById("twinpuyallupreso341Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・渟裂擊 "+c.blast.t.toFixed(1)+"s・"+PUYALLUP341.tingtide341.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftting341"||e.type==="rightting341")).length;
     if(tsAlive>=2) parts.push("雙渟共鳴・迴響 "+Math.round(PUYALLUP341.twinpuyallupreso341.echoPct*100)+"%・傷 +"+Math.round((PUYALLUP341.twinpuyallupreso341.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙渟狂怒・攻速 ×"+PUYALLUP341.twinpuyallupreso341.enrageAtkMul);
     if(open && twinpuyallupresoLayers341()>0) parts.push("共鳴層 "+twinpuyallupresoLayers341()+"/"+twinpuyallupresoCap341()+"・傷 +"+Math.round(twinpuyallupresoLayers341()*PUYALLUP341.twinpuyallupreso341.perDmg*100)+"%・移速 +"+Math.round(twinpuyallupresoLayers341()*PUYALLUP341.twinpuyallupreso341.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -34248,14 +34144,12 @@ function snoqualmie342Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=liaoPhaseLeftS342();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+liaoLeanArrow342()+" 漂移 "+liaoDriftSpd342()+"/秒・順潮 +"+Math.round((SNOQUALMIE342.liaotide342.withMul-1)*100)+"% 逆潮 −"+Math.round((1-liaoAgainstMul342())*100)+"%・擊殺潦灣系掉潦珠 +"+SNOQUALMIE342.liaotide342.beadJade+" 玉") : ph==="tele"? ("潦潮預警 "+left.toFixed(1)+"s — 潮向 "+liaoLeanArrow342()+"・潮窗將至（預警 "+liaotideTeleS342()+" 秒）") : ("潦潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinsnoqualmiereso342Wrap"), ch=document.getElementById("twinsnoqualmiereso342Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・潦裂擊 "+c.blast.t.toFixed(1)+"s・"+SNOQUALMIE342.liaotide342.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftliao342"||e.type==="rightliao342")).length;
     if(tsAlive>=2) parts.push("雙潦共鳴・迴響 "+Math.round(SNOQUALMIE342.twinsnoqualmiereso342.echoPct*100)+"%・傷 +"+Math.round((SNOQUALMIE342.twinsnoqualmiereso342.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙潦狂怒・攻速 ×"+SNOQUALMIE342.twinsnoqualmiereso342.enrageAtkMul);
     if(open && twinsnoqualmieresoLayers342()>0) parts.push("共鳴層 "+twinsnoqualmieresoLayers342()+"/"+twinsnoqualmieresoCap342()+"・傷 +"+Math.round(twinsnoqualmieresoLayers342()*SNOQUALMIE342.twinsnoqualmiereso342.perDmg*100)+"%・移速 +"+Math.round(twinsnoqualmieresoLayers342()*SNOQUALMIE342.twinsnoqualmiereso342.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -34366,14 +34260,12 @@ function tulalip343Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=shuPhaseLeftS343();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+shuLeanArrow343()+" 漂移 "+shuDriftSpd343()+"/秒・順潮 +"+Math.round((TULALIP343.shutide343.withMul-1)*100)+"% 逆潮 −"+Math.round((1-shuAgainstMul343())*100)+"%・擊殺漱灣系掉漱珠 +"+TULALIP343.shutide343.beadJade+" 玉") : ph==="tele"? ("漱潮預警 "+left.toFixed(1)+"s — 潮向 "+shuLeanArrow343()+"・潮窗將至（預警 "+shutideTeleS343()+" 秒）") : ("漱潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twintulalipreso343Wrap"), ch=document.getElementById("twintulalipreso343Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・漱裂擊 "+c.blast.t.toFixed(1)+"s・"+TULALIP343.shutide343.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftshu343"||e.type==="rightshu343")).length;
     if(tsAlive>=2) parts.push("雙漱共鳴・迴響 "+Math.round(TULALIP343.twintulalipreso343.echoPct*100)+"%・傷 +"+Math.round((TULALIP343.twintulalipreso343.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙漱狂怒・攻速 ×"+TULALIP343.twintulalipreso343.enrageAtkMul);
     if(open && twintulalipresoLayers343()>0) parts.push("共鳴層 "+twintulalipresoLayers343()+"/"+twintulalipresoCap343()+"・傷 +"+Math.round(twintulalipresoLayers343()*TULALIP343.twintulalipreso343.perDmg*100)+"%・移速 +"+Math.round(twintulalipresoLayers343()*TULALIP343.twintulalipreso343.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -34484,14 +34376,12 @@ function swinomish344Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=boPhaseLeftS344();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+boLeanArrow344()+" 漂移 "+boDriftSpd344()+"/秒・順潮 +"+Math.round((SWINOMISH344.botide344.withMul-1)*100)+"% 逆潮 −"+Math.round((1-boAgainstMul344())*100)+"%・擊殺渤灣系掉渤珠 +"+SWINOMISH344.botide344.beadJade+" 玉") : ph==="tele"? ("渤潮預警 "+left.toFixed(1)+"s — 潮向 "+boLeanArrow344()+"・潮窗將至（預警 "+botideTeleS344()+" 秒）") : ("渤潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinswinomishreso344Wrap"), ch=document.getElementById("twinswinomishreso344Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・渤裂擊 "+c.blast.t.toFixed(1)+"s・"+SWINOMISH344.botide344.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftbo344"||e.type==="rightbo344")).length;
     if(tsAlive>=2) parts.push("雙渤共鳴・迴響 "+Math.round(SWINOMISH344.twinswinomishreso344.echoPct*100)+"%・傷 +"+Math.round((SWINOMISH344.twinswinomishreso344.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙渤狂怒・攻速 ×"+SWINOMISH344.twinswinomishreso344.enrageAtkMul);
     if(open && twinswinomishresoLayers344()>0) parts.push("共鳴層 "+twinswinomishresoLayers344()+"/"+twinswinomishresoCap344()+"・傷 +"+Math.round(twinswinomishresoLayers344()*SWINOMISH344.twinswinomishreso344.perDmg*100)+"%・移速 +"+Math.round(twinswinomishresoLayers344()*SWINOMISH344.twinswinomishreso344.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -34602,14 +34492,12 @@ function lummi345Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=longPhaseLeftS345();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+longLeanArrow345()+" 漂移 "+longDriftSpd345()+"/秒・順潮 +"+Math.round((LUMMI345.longtide345.withMul-1)*100)+"% 逆潮 −"+Math.round((1-longAgainstMul345())*100)+"%・擊殺瀧灣系掉瀧珠 +"+LUMMI345.longtide345.beadJade+" 玉") : ph==="tele"? ("瀧潮預警 "+left.toFixed(1)+"s — 潮向 "+longLeanArrow345()+"・潮窗將至（預警 "+longtideTeleS345()+" 秒）") : ("瀧潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinlummireso345Wrap"), ch=document.getElementById("twinlummireso345Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・瀧裂擊 "+c.blast.t.toFixed(1)+"s・"+LUMMI345.longtide345.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftlong345"||e.type==="rightlong345")).length;
     if(tsAlive>=2) parts.push("雙瀧共鳴・迴響 "+Math.round(LUMMI345.twinlummireso345.echoPct*100)+"%・傷 +"+Math.round((LUMMI345.twinlummireso345.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙瀧狂怒・攻速 ×"+LUMMI345.twinlummireso345.enrageAtkMul);
     if(open && twinlummiresoLayers345()>0) parts.push("共鳴層 "+twinlummiresoLayers345()+"/"+twinlummiresoCap345()+"・傷 +"+Math.round(twinlummiresoLayers345()*LUMMI345.twinlummireso345.perDmg*100)+"%・移速 +"+Math.round(twinlummiresoLayers345()*LUMMI345.twinlummireso345.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -34716,14 +34604,12 @@ function achomawi289Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=shuangPhaseLeftS289();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+shuangLeanArrow289()+" 漂移 "+shuangDriftSpd289()+"/秒・順潮 +"+Math.round((ACHOMAWI289.shuangtide289.withMul-1)*100)+"% 逆潮 −"+Math.round((1-shuangAgainstMul289())*100)+"%・擊殺阿喬馬維系掉阿喬馬維珠 +"+ACHOMAWI289.shuangtide289.beadJade+" 玉") : ph==="tele"? ("漺潮預警 "+left.toFixed(1)+"s — 潮向 "+shuangLeanArrow289()+"・潮窗將至（預警 "+shuangtideTeleS289()+" 秒）") : ("漺潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinachomawireso289Wrap"), ch=document.getElementById("twinachomawireso289Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・漺裂擊 "+c.blast.t.toFixed(1)+"s・"+ACHOMAWI289.shuangtide289.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftshuang289"||e.type==="rightshuang289")).length;
     if(tsAlive>=2) parts.push("雙漺共鳴・迴響 "+Math.round(ACHOMAWI289.twinachomawireso289.echoPct*100)+"%・傷 +"+Math.round((ACHOMAWI289.twinachomawireso289.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙漺狂怒・攻速 ×"+ACHOMAWI289.twinachomawireso289.enrageAtkMul);
     if(open && twinachomawiresoLayers289()>0) parts.push("共鳴層 "+twinachomawiresoLayers289()+"/"+twinachomawiresoCap289()+"・傷 +"+Math.round(twinachomawiresoLayers289()*ACHOMAWI289.twinachomawireso289.perDmg*100)+"%・移速 +"+Math.round(twinachomawiresoLayers289()*ACHOMAWI289.twinachomawireso289.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -34830,14 +34716,12 @@ function nisenan288Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=yanPhaseLeftS288();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+yanLeanArrow288()+" 漂移 "+yanDriftSpd288()+"/秒・順潮 +"+Math.round((NISENAN288.yantide288.withMul-1)*100)+"% 逆潮 −"+Math.round((1-yanAgainstMul288())*100)+"%・擊殺尼塞南系掉尼塞南珠 +"+NISENAN288.yantide288.beadJade+" 玉") : ph==="tele"? ("漹潮預警 "+left.toFixed(1)+"s — 潮向 "+yanLeanArrow288()+"・潮窗將至（預警 "+yantideTeleS288()+" 秒）") : ("漹潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinnisenanreso288Wrap"), ch=document.getElementById("twinnisenanreso288Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・漹裂擊 "+c.blast.t.toFixed(1)+"s・"+NISENAN288.yantide288.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftyan288"||e.type==="rightyan288")).length;
     if(tsAlive>=2) parts.push("雙漹共鳴・迴響 "+Math.round(NISENAN288.twinnisenanreso288.echoPct*100)+"%・傷 +"+Math.round((NISENAN288.twinnisenanreso288.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙漹狂怒・攻速 ×"+NISENAN288.twinnisenanreso288.enrageAtkMul);
     if(open && twinnisenanresoLayers288()>0) parts.push("共鳴層 "+twinnisenanresoLayers288()+"/"+twinnisenanresoCap288()+"・傷 +"+Math.round(twinnisenanresoLayers288()*NISENAN288.twinnisenanreso288.perDmg*100)+"%・移速 +"+Math.round(twinnisenanresoLayers288()*NISENAN288.twinnisenanreso288.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -34944,14 +34828,12 @@ function konkow287Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=waPhaseLeftS287();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+waLeanArrow287()+" 漂移 "+waDriftSpd287()+"/秒・順潮 +"+Math.round((KONKOW287.watide287.withMul-1)*100)+"% 逆潮 −"+Math.round((1-waAgainstMul287())*100)+"%・擊殺孔科系掉孔科珠 +"+KONKOW287.watide287.beadJade+" 玉") : ph==="tele"? ("漥潮預警 "+left.toFixed(1)+"s — 潮向 "+waLeanArrow287()+"・潮窗將至（預警 "+watideTeleS287()+" 秒）") : ("漥潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinkonkowreso287Wrap"), ch=document.getElementById("twinkonkowreso287Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・漥裂擊 "+c.blast.t.toFixed(1)+"s・"+KONKOW287.watide287.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftwa287"||e.type==="rightwa287")).length;
     if(tsAlive>=2) parts.push("雙漥共鳴・迴響 "+Math.round(KONKOW287.twinkonkowreso287.echoPct*100)+"%・傷 +"+Math.round((KONKOW287.twinkonkowreso287.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙漥狂怒・攻速 ×"+KONKOW287.twinkonkowreso287.enrageAtkMul);
     if(open && twinkonkowresoLayers287()>0) parts.push("共鳴層 "+twinkonkowresoLayers287()+"/"+twinkonkowresoCap287()+"・傷 +"+Math.round(twinkonkowresoLayers287()*KONKOW287.twinkonkowreso287.perDmg*100)+"%・移速 +"+Math.round(twinkonkowresoLayers287()*KONKOW287.twinkonkowreso287.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -35058,14 +34940,12 @@ function nomlaki286Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=zhenPhaseLeftS286();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+zhenLeanArrow286()+" 漂移 "+zhenDriftSpd286()+"/秒・順潮 +"+Math.round((NOMLAKI286.zhentide286.withMul-1)*100)+"% 逆潮 −"+Math.round((1-zhenAgainstMul286())*100)+"%・擊殺諾姆拉基系掉諾姆拉基珠 +"+NOMLAKI286.zhentide286.beadJade+" 玉") : ph==="tele"? ("溱潮預警 "+left.toFixed(1)+"s — 潮向 "+zhenLeanArrow286()+"・潮窗將至（預警 "+zhentideTeleS286()+" 秒）") : ("溱潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinnomlakireso286Wrap"), ch=document.getElementById("twinnomlakireso286Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・溱裂擊 "+c.blast.t.toFixed(1)+"s・"+NOMLAKI286.zhentide286.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftzhen286"||e.type==="rightzhen286")).length;
     if(tsAlive>=2) parts.push("雙溱共鳴・迴響 "+Math.round(NOMLAKI286.twinnomlakireso286.echoPct*100)+"%・傷 +"+Math.round((NOMLAKI286.twinnomlakireso286.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙溱狂怒・攻速 ×"+NOMLAKI286.twinnomlakireso286.enrageAtkMul);
     if(open && twinnomlakiresoLayers286()>0) parts.push("共鳴層 "+twinnomlakiresoLayers286()+"/"+twinnomlakiresoCap286()+"・傷 +"+Math.round(twinnomlakiresoLayers286()*NOMLAKI286.twinnomlakireso286.perDmg*100)+"%・移速 +"+Math.round(twinnomlakiresoLayers286()*NOMLAKI286.twinnomlakireso286.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -35172,14 +35052,12 @@ function patwin285Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=xunPhaseLeftS285();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+xunLeanArrow285()+" 漂移 "+xunDriftSpd285()+"/秒・順潮 +"+Math.round((PATWIN285.xuntide285.withMul-1)*100)+"% 逆潮 −"+Math.round((1-xunAgainstMul285())*100)+"%・擊殺帕特溫系掉帕特溫珠 +"+PATWIN285.xuntide285.beadJade+" 玉") : ph==="tele"? ("潯潮預警 "+left.toFixed(1)+"s — 潮向 "+xunLeanArrow285()+"・潮窗將至（預警 "+xuntideTeleS285()+" 秒）") : ("潯潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinpatwinreso285Wrap"), ch=document.getElementById("twinpatwinreso285Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・潯裂擊 "+c.blast.t.toFixed(1)+"s・"+PATWIN285.xuntide285.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftxun285"||e.type==="rightxun285")).length;
     if(tsAlive>=2) parts.push("雙潯共鳴・迴響 "+Math.round(PATWIN285.twinpatwinreso285.echoPct*100)+"%・傷 +"+Math.round((PATWIN285.twinpatwinreso285.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙潯狂怒・攻速 ×"+PATWIN285.twinpatwinreso285.enrageAtkMul);
     if(open && twinpatwinresoLayers285()>0) parts.push("共鳴層 "+twinpatwinresoLayers285()+"/"+twinpatwinresoCap285()+"・傷 +"+Math.round(twinpatwinresoLayers285()*PATWIN285.twinpatwinreso285.perDmg*100)+"%・移速 +"+Math.round(twinpatwinresoLayers285()*PATWIN285.twinpatwinreso285.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -35286,14 +35164,12 @@ function wappo284Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=hanPhaseLeftS284();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+hanLeanArrow284()+" 漂移 "+hanDriftSpd284()+"/秒・順潮 +"+Math.round((WAPPO284.hantide284.withMul-1)*100)+"% 逆潮 −"+Math.round((1-hanAgainstMul284())*100)+"%・擊殺瓦波系掉瓦波珠 +"+WAPPO284.hantide284.beadJade+" 玉") : ph==="tele"? ("澏潮預警 "+left.toFixed(1)+"s — 潮向 "+hanLeanArrow284()+"・潮窗將至（預警 "+hantideTeleS284()+" 秒）") : ("澏潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinwapporeso284Wrap"), ch=document.getElementById("twinwapporeso284Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澏裂擊 "+c.blast.t.toFixed(1)+"s・"+WAPPO284.hantide284.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="lefthan284"||e.type==="righthan284")).length;
     if(tsAlive>=2) parts.push("雙澏共鳴・迴響 "+Math.round(WAPPO284.twinwapporeso284.echoPct*100)+"%・傷 +"+Math.round((WAPPO284.twinwapporeso284.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澏狂怒・攻速 ×"+WAPPO284.twinwapporeso284.enrageAtkMul);
     if(open && twinwapporesoLayers284()>0) parts.push("共鳴層 "+twinwapporesoLayers284()+"/"+twinwapporesoCap284()+"・傷 +"+Math.round(twinwapporesoLayers284()*WAPPO284.twinwapporeso284.perDmg*100)+"%・移速 +"+Math.round(twinwapporesoLayers284()*WAPPO284.twinwapporeso284.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -35400,14 +35276,12 @@ function pomo283Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=pengPhaseLeftS283();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+pengLeanArrow283()+" 漂移 "+pengDriftSpd283()+"/秒・順潮 +"+Math.round((POMO283.pengtide283.withMul-1)*100)+"% 逆潮 −"+Math.round((1-pengAgainstMul283())*100)+"%・擊殺波莫系掉波莫珠 +"+POMO283.pengtide283.beadJade+" 玉") : ph==="tele"? ("澎潮預警 "+left.toFixed(1)+"s — 潮向 "+pengLeanArrow283()+"・潮窗將至（預警 "+pengtideTeleS283()+" 秒）") : ("澎潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinpomoreso283Wrap"), ch=document.getElementById("twinpomoreso283Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澎裂擊 "+c.blast.t.toFixed(1)+"s・"+POMO283.pengtide283.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftpeng283"||e.type==="rightpeng283")).length;
     if(tsAlive>=2) parts.push("雙澎共鳴・迴響 "+Math.round(POMO283.twinpomoreso283.echoPct*100)+"%・傷 +"+Math.round((POMO283.twinpomoreso283.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澎狂怒・攻速 ×"+POMO283.twinpomoreso283.enrageAtkMul);
     if(open && twinpomoresoLayers283()>0) parts.push("共鳴層 "+twinpomoresoLayers283()+"/"+twinpomoresoCap283()+"・傷 +"+Math.round(twinpomoresoLayers283()*POMO283.twinpomoreso283.perDmg*100)+"%・移速 +"+Math.round(twinpomoresoLayers283()*POMO283.twinpomoreso283.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -35514,14 +35388,12 @@ function payomkawichum282Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=jingPhaseLeftS282();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+jingLeanArrow282()+" 漂移 "+jingDriftSpd282()+"/秒・順潮 +"+Math.round((PAYOMKAWICHUM282.jingtide282.withMul-1)*100)+"% 逆潮 −"+Math.round((1-jingAgainstMul282())*100)+"%・擊殺派尤姆卡維楚姆系掉派尤姆卡維楚姆珠 +"+PAYOMKAWICHUM282.jingtide282.beadJade+" 玉") : ph==="tele"? ("澋潮預警 "+left.toFixed(1)+"s — 潮向 "+jingLeanArrow282()+"・潮窗將至（預警 "+jingtideTeleS282()+" 秒）") : ("澋潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinpayomkawichumreso282Wrap"), ch=document.getElementById("twinpayomkawichumreso282Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澋裂擊 "+c.blast.t.toFixed(1)+"s・"+PAYOMKAWICHUM282.jingtide282.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftjing282"||e.type==="rightjing282")).length;
     if(tsAlive>=2) parts.push("雙澋共鳴・迴響 "+Math.round(PAYOMKAWICHUM282.twinpayomkawichumreso282.echoPct*100)+"%・傷 +"+Math.round((PAYOMKAWICHUM282.twinpayomkawichumreso282.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澋狂怒・攻速 ×"+PAYOMKAWICHUM282.twinpayomkawichumreso282.enrageAtkMul);
     if(open && twinpayomkawichumresoLayers282()>0) parts.push("共鳴層 "+twinpayomkawichumresoLayers282()+"/"+twinpayomkawichumresoCap282()+"・傷 +"+Math.round(twinpayomkawichumresoLayers282()*PAYOMKAWICHUM282.twinpayomkawichumreso282.perDmg*100)+"%・移速 +"+Math.round(twinpayomkawichumresoLayers282()*PAYOMKAWICHUM282.twinpayomkawichumreso282.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -35628,14 +35500,12 @@ function acjachemen281Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=ganPhaseLeftS281();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+ganLeanArrow281()+" 漂移 "+ganDriftSpd281()+"/秒・順潮 +"+Math.round((ACJACHEMEN281.gantide281.withMul-1)*100)+"% 逆潮 −"+Math.round((1-ganAgainstMul281())*100)+"%・擊殺阿哈切門系掉阿哈切門珠 +"+ACJACHEMEN281.gantide281.beadJade+" 玉") : ph==="tele"? ("澉潮預警 "+left.toFixed(1)+"s — 潮向 "+ganLeanArrow281()+"・潮窗將至（預警 "+gantideTeleS281()+" 秒）") : ("澉潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinacjachemenreso281Wrap"), ch=document.getElementById("twinacjachemenreso281Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澉裂擊 "+c.blast.t.toFixed(1)+"s・"+ACJACHEMEN281.gantide281.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftgan281"||e.type==="rightgan281")).length;
     if(tsAlive>=2) parts.push("雙澉共鳴・迴響 "+Math.round(ACJACHEMEN281.twinacjachemenreso281.echoPct*100)+"%・傷 +"+Math.round((ACJACHEMEN281.twinacjachemenreso281.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澉狂怒・攻速 ×"+ACJACHEMEN281.twinacjachemenreso281.enrageAtkMul);
     if(open && twinacjachemenresoLayers281()>0) parts.push("共鳴層 "+twinacjachemenresoLayers281()+"/"+twinacjachemenresoCap281()+"・傷 +"+Math.round(twinacjachemenresoLayers281()*ACJACHEMEN281.twinacjachemenreso281.perDmg*100)+"%・移速 +"+Math.round(twinacjachemenresoLayers281()*ACJACHEMEN281.twinacjachemenreso281.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -35742,14 +35612,12 @@ function tongva280Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=rangPhaseLeftS280();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+rangLeanArrow280()+" 漂移 "+rangDriftSpd280()+"/秒・順潮 +"+Math.round((TONGVA280.rangtide280.withMul-1)*100)+"% 逆潮 −"+Math.round((1-rangAgainstMul280())*100)+"%・擊殺東格瓦系掉東格瓦珠 +"+TONGVA280.rangtide280.beadJade+" 玉") : ph==="tele"? ("瀼潮預警 "+left.toFixed(1)+"s — 潮向 "+rangLeanArrow280()+"・潮窗將至（預警 "+rangtideTeleS280()+" 秒）") : ("瀼潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twintongvareso280Wrap"), ch=document.getElementById("twintongvareso280Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・瀼裂擊 "+c.blast.t.toFixed(1)+"s・"+TONGVA280.rangtide280.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftrang280"||e.type==="rightrang280")).length;
     if(tsAlive>=2) parts.push("雙瀼共鳴・迴響 "+Math.round(TONGVA280.twintongvareso280.echoPct*100)+"%・傷 +"+Math.round((TONGVA280.twintongvareso280.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙瀼狂怒・攻速 ×"+TONGVA280.twintongvareso280.enrageAtkMul);
     if(open && twintongvaresoLayers280()>0) parts.push("共鳴層 "+twintongvaresoLayers280()+"/"+twintongvaresoCap280()+"・傷 +"+Math.round(twintongvaresoLayers280()*TONGVA280.twintongvareso280.perDmg*100)+"%・移速 +"+Math.round(twintongvaresoLayers280()*TONGVA280.twintongvareso280.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -35856,14 +35724,12 @@ function serrano279Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=yingPhaseLeftS279();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+yingLeanArrow279()+" 漂移 "+yingDriftSpd279()+"/秒・順潮 +"+Math.round((SERRANO279.yingtide279.withMul-1)*100)+"% 逆潮 −"+Math.round((1-yingAgainstMul279())*100)+"%・擊殺塞拉諾系掉塞拉諾珠 +"+SERRANO279.yingtide279.beadJade+" 玉") : ph==="tele"? ("瀅潮預警 "+left.toFixed(1)+"s — 潮向 "+yingLeanArrow279()+"・潮窗將至（預警 "+yingtideTeleS279()+" 秒）") : ("瀅潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinserranoreso279Wrap"), ch=document.getElementById("twinserranoreso279Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・瀅裂擊 "+c.blast.t.toFixed(1)+"s・"+SERRANO279.yingtide279.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftying279"||e.type==="rightying279")).length;
     if(tsAlive>=2) parts.push("雙瀅共鳴・迴響 "+Math.round(SERRANO279.twinserranoreso279.echoPct*100)+"%・傷 +"+Math.round((SERRANO279.twinserranoreso279.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙瀅狂怒・攻速 ×"+SERRANO279.twinserranoreso279.enrageAtkMul);
     if(open && twinserranoresoLayers279()>0) parts.push("共鳴層 "+twinserranoresoLayers279()+"/"+twinserranoresoCap279()+"・傷 +"+Math.round(twinserranoresoLayers279()*SERRANO279.twinserranoreso279.perDmg*100)+"%・移速 +"+Math.round(twinserranoresoLayers279()*SERRANO279.twinserranoreso279.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -35970,14 +35836,12 @@ function cahuilla278Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=lianPhaseLeftS278();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+lianLeanArrow278()+" 漂移 "+lianDriftSpd278()+"/秒・順潮 +"+Math.round((CAHUILLA278.liantide278.withMul-1)*100)+"% 逆潮 −"+Math.round((1-lianAgainstMul278())*100)+"%・擊殺卡惠亞系掉卡惠亞珠 +"+CAHUILLA278.liantide278.beadJade+" 玉") : ph==="tele"? ("澰潮預警 "+left.toFixed(1)+"s — 潮向 "+lianLeanArrow278()+"・潮窗將至（預警 "+liantideTeleS278()+" 秒）") : ("澰潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twincahuillareso278Wrap"), ch=document.getElementById("twincahuillareso278Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澰裂擊 "+c.blast.t.toFixed(1)+"s・"+CAHUILLA278.liantide278.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftlian278"||e.type==="rightlian278")).length;
     if(tsAlive>=2) parts.push("雙澰共鳴・迴響 "+Math.round(CAHUILLA278.twincahuillareso278.echoPct*100)+"%・傷 +"+Math.round((CAHUILLA278.twincahuillareso278.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澰狂怒・攻速 ×"+CAHUILLA278.twincahuillareso278.enrageAtkMul);
     if(open && twincahuillaresoLayers278()>0) parts.push("共鳴層 "+twincahuillaresoLayers278()+"/"+twincahuillaresoCap278()+"・傷 +"+Math.round(twincahuillaresoLayers278()*CAHUILLA278.twincahuillareso278.perDmg*100)+"%・移速 +"+Math.round(twincahuillaresoLayers278()*CAHUILLA278.twincahuillareso278.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -36084,14 +35948,12 @@ function yokuts277Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=kaiPhaseLeftS277();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+kaiLeanArrow277()+" 漂移 "+kaiDriftSpd277()+"/秒・順潮 +"+Math.round((YOKUTS277.kaitide277.withMul-1)*100)+"% 逆潮 −"+Math.round((1-kaiAgainstMul277())*100)+"%・擊殺尤庫特系掉尤庫特珠 +"+YOKUTS277.kaitide277.beadJade+" 玉") : ph==="tele"? ("濭潮預警 "+left.toFixed(1)+"s — 潮向 "+kaiLeanArrow277()+"・潮窗將至（預警 "+kaitideTeleS277()+" 秒）") : ("濭潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinyokutsreso277Wrap"), ch=document.getElementById("twinyokutsreso277Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・濭裂擊 "+c.blast.t.toFixed(1)+"s・"+YOKUTS277.kaitide277.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftkai277"||e.type==="rightkai277")).length;
     if(tsAlive>=2) parts.push("雙濭共鳴・迴響 "+Math.round(YOKUTS277.twinyokutsreso277.echoPct*100)+"%・傷 +"+Math.round((YOKUTS277.twinyokutsreso277.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙濭狂怒・攻速 ×"+YOKUTS277.twinyokutsreso277.enrageAtkMul);
     if(open && twinyokutsresoLayers277()>0) parts.push("共鳴層 "+twinyokutsresoLayers277()+"/"+twinyokutsresoCap277()+"・傷 +"+Math.round(twinyokutsresoLayers277()*YOKUTS277.twinyokutsreso277.perDmg*100)+"%・移速 +"+Math.round(twinyokutsresoLayers277()*YOKUTS277.twinyokutsreso277.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -36198,14 +36060,12 @@ function ohlone276Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=huiPhaseLeftS276();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+huiLeanArrow276()+" 漂移 "+huiDriftSpd276()+"/秒・順潮 +"+Math.round((OHLONE276.huitide276.withMul-1)*100)+"% 逆潮 −"+Math.round((1-huiAgainstMul276())*100)+"%・擊殺奧洛尼系掉奧洛尼珠 +"+OHLONE276.huitide276.beadJade+" 玉") : ph==="tele"? ("濊潮預警 "+left.toFixed(1)+"s — 潮向 "+huiLeanArrow276()+"・潮窗將至（預警 "+huitideTeleS276()+" 秒）") : ("濊潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinohlonereso276Wrap"), ch=document.getElementById("twinohlonereso276Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・濊裂擊 "+c.blast.t.toFixed(1)+"s・"+OHLONE276.huitide276.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="lefthui276"||e.type==="righthui276")).length;
     if(tsAlive>=2) parts.push("雙濊共鳴・迴響 "+Math.round(OHLONE276.twinohlonereso276.echoPct*100)+"%・傷 +"+Math.round((OHLONE276.twinohlonereso276.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙濊狂怒・攻速 ×"+OHLONE276.twinohlonereso276.enrageAtkMul);
     if(open && twinohloneresoLayers276()>0) parts.push("共鳴層 "+twinohloneresoLayers276()+"/"+twinohloneresoCap276()+"・傷 +"+Math.round(twinohloneresoLayers276()*OHLONE276.twinohlonereso276.perDmg*100)+"%・移速 +"+Math.round(twinohloneresoLayers276()*OHLONE276.twinohlonereso276.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -36312,14 +36172,12 @@ function esselen275Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=chongPhaseLeftS275();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+chongLeanArrow275()+" 漂移 "+chongDriftSpd275()+"/秒・順潮 +"+Math.round((ESSELEN275.chongtide275.withMul-1)*100)+"% 逆潮 −"+Math.round((1-chongAgainstMul275())*100)+"%・擊殺埃塞倫系掉埃塞倫珠 +"+ESSELEN275.chongtide275.beadJade+" 玉") : ph==="tele"? ("漴潮預警 "+left.toFixed(1)+"s — 潮向 "+chongLeanArrow275()+"・潮窗將至（預警 "+chongtideTeleS275()+" 秒）") : ("漴潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinesselenreso275Wrap"), ch=document.getElementById("twinesselenreso275Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・漴裂擊 "+c.blast.t.toFixed(1)+"s・"+ESSELEN275.chongtide275.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftchong275"||e.type==="rightchong275")).length;
     if(tsAlive>=2) parts.push("雙漴共鳴・迴響 "+Math.round(ESSELEN275.twinesselenreso275.echoPct*100)+"%・傷 +"+Math.round((ESSELEN275.twinesselenreso275.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙漴狂怒・攻速 ×"+ESSELEN275.twinesselenreso275.enrageAtkMul);
     if(open && twinesselenresoLayers275()>0) parts.push("共鳴層 "+twinesselenresoLayers275()+"/"+twinesselenresoCap275()+"・傷 +"+Math.round(twinesselenresoLayers275()*ESSELEN275.twinesselenreso275.perDmg*100)+"%・移速 +"+Math.round(twinesselenresoLayers275()*ESSELEN275.twinesselenreso275.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -36426,14 +36284,12 @@ function salinan274Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=jinPhaseLeftS274();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+jinLeanArrow274()+" 漂移 "+jinDriftSpd274()+"/秒・順潮 +"+Math.round((SALINAN274.jintide274.withMul-1)*100)+"% 逆潮 −"+Math.round((1-jinAgainstMul274())*100)+"%・擊殺薩利南系掉薩利南珠 +"+SALINAN274.jintide274.beadJade+" 玉") : ph==="tele"? ("濜潮預警 "+left.toFixed(1)+"s — 潮向 "+jinLeanArrow274()+"・潮窗將至（預警 "+jintideTeleS274()+" 秒）") : ("濜潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinsalinanreso274Wrap"), ch=document.getElementById("twinsalinanreso274Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・濜裂擊 "+c.blast.t.toFixed(1)+"s・"+SALINAN274.jintide274.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftjin274"||e.type==="rightjin274")).length;
     if(tsAlive>=2) parts.push("雙濜共鳴・迴響 "+Math.round(SALINAN274.twinsalinanreso274.echoPct*100)+"%・傷 +"+Math.round((SALINAN274.twinsalinanreso274.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙濜狂怒・攻速 ×"+SALINAN274.twinsalinanreso274.enrageAtkMul);
     if(open && twinsalinanresoLayers274()>0) parts.push("共鳴層 "+twinsalinanresoLayers274()+"/"+twinsalinanresoCap274()+"・傷 +"+Math.round(twinsalinanresoLayers274()*SALINAN274.twinsalinanreso274.perDmg*100)+"%・移速 +"+Math.round(twinsalinanresoLayers274()*SALINAN274.twinsalinanreso274.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -36540,14 +36396,12 @@ function chumash273Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=juPhaseLeftS273();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+juLeanArrow273()+" 漂移 "+juDriftSpd273()+"/秒・順潮 +"+Math.round((CHUMASH273.jutide273.withMul-1)*100)+"% 逆潮 −"+Math.round((1-juAgainstMul273())*100)+"%・擊殺丘馬什系掉丘馬什珠 +"+CHUMASH273.jutide273.beadJade+" 玉") : ph==="tele"? ("澽潮預警 "+left.toFixed(1)+"s — 潮向 "+juLeanArrow273()+"・潮窗將至（預警 "+jutideTeleS273()+" 秒）") : ("澽潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinjureso273Wrap"), ch=document.getElementById("twinjureso273Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澽裂擊 "+c.blast.t.toFixed(1)+"s・"+CHUMASH273.jutide273.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftju273"||e.type==="rightju273")).length;
     if(tsAlive>=2) parts.push("雙澽共鳴・迴響 "+Math.round(CHUMASH273.twinjureso273.echoPct*100)+"%・傷 +"+Math.round((CHUMASH273.twinjureso273.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澽狂怒・攻速 ×"+CHUMASH273.twinjureso273.enrageAtkMul);
     if(open && twinjuresoLayers273()>0) parts.push("共鳴層 "+twinjuresoLayers273()+"/"+twinjuresoCap273()+"・傷 +"+Math.round(twinjuresoLayers273()*CHUMASH273.twinjureso273.perDmg*100)+"%・移速 +"+Math.round(twinjuresoLayers273()*CHUMASH273.twinjureso273.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -36654,14 +36508,12 @@ function miwok272Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=yuPhaseLeftS272();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+yuLeanArrow272()+" 漂移 "+yuDriftSpd272()+"/秒・順潮 +"+Math.round((MIWOK272.yutide272.withMul-1)*100)+"% 逆潮 −"+Math.round((1-yuAgainstMul272())*100)+"%・擊殺米沃克系掉米沃克珠 +"+MIWOK272.yutide272.beadJade+" 玉") : ph==="tele"? ("澞潮預警 "+left.toFixed(1)+"s — 潮向 "+yuLeanArrow272()+"・潮窗將至（預警 "+yutideTeleS272()+" 秒）") : ("澞潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinyureso272Wrap"), ch=document.getElementById("twinyureso272Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澞裂擊 "+c.blast.t.toFixed(1)+"s・"+MIWOK272.yutide272.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftyu272"||e.type==="rightyu272")).length;
     if(tsAlive>=2) parts.push("雙澞共鳴・迴響 "+Math.round(MIWOK272.twinyureso272.echoPct*100)+"%・傷 +"+Math.round((MIWOK272.twinyureso272.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澞狂怒・攻速 ×"+MIWOK272.twinyureso272.enrageAtkMul);
     if(open && twinyuresoLayers272()>0) parts.push("共鳴層 "+twinyuresoLayers272()+"/"+twinyuresoCap272()+"・傷 +"+Math.round(twinyuresoLayers272()*MIWOK272.twinyureso272.perDmg*100)+"%・移速 +"+Math.round(twinyuresoLayers272()*MIWOK272.twinyureso272.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -36768,14 +36620,12 @@ function kumeyaay271Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=shuPhaseLeftS271();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+shuLeanArrow271()+" 漂移 "+shuDriftSpd271()+"/秒・順潮 +"+Math.round((KUMEYAAY271.shutide271.withMul-1)*100)+"% 逆潮 −"+Math.round((1-shuAgainstMul271())*100)+"%・擊殺庫梅亞伊系掉庫梅亞伊珠 +"+KUMEYAAY271.shutide271.beadJade+" 玉") : ph==="tele"? ("澍潮預警 "+left.toFixed(1)+"s — 潮向 "+shuLeanArrow271()+"・潮窗將至（預警 "+shutideTeleS271()+" 秒）") : ("澍潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinshureso271Wrap"), ch=document.getElementById("twinshureso271Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澍裂擊 "+c.blast.t.toFixed(1)+"s・"+KUMEYAAY271.shutide271.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftshu271"||e.type==="rightshu271")).length;
     if(tsAlive>=2) parts.push("雙澍共鳴・迴響 "+Math.round(KUMEYAAY271.twinshureso271.echoPct*100)+"%・傷 +"+Math.round((KUMEYAAY271.twinshureso271.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澍狂怒・攻速 ×"+KUMEYAAY271.twinshureso271.enrageAtkMul);
     if(open && twinshuresoLayers271()>0) parts.push("共鳴層 "+twinshuresoLayers271()+"/"+twinshuresoCap271()+"・傷 +"+Math.round(twinshuresoLayers271()*KUMEYAAY271.twinshureso271.perDmg*100)+"%・移速 +"+Math.round(twinshuresoLayers271()*KUMEYAAY271.twinshureso271.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -36882,14 +36732,12 @@ function quechan270Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=yunPhaseLeftS270();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+yunLeanArrow270()+" 漂移 "+yunDriftSpd270()+"/秒・順潮 +"+Math.round((QUECHAN270.yuntide270.withMul-1)*100)+"% 逆潮 −"+Math.round((1-yunAgainstMul270())*100)+"%・擊殺克昌系掉克昌珠 +"+QUECHAN270.yuntide270.beadJade+" 玉") : ph==="tele"? ("澐潮預警 "+left.toFixed(1)+"s — 潮向 "+yunLeanArrow270()+"・潮窗將至（預警 "+yuntideTeleS270()+" 秒）") : ("澐潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinyunreso270Wrap"), ch=document.getElementById("twinyunreso270Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澐裂擊 "+c.blast.t.toFixed(1)+"s・"+QUECHAN270.yuntide270.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftyun270"||e.type==="rightyun270")).length;
     if(tsAlive>=2) parts.push("雙澐共鳴・迴響 "+Math.round(QUECHAN270.twinyunreso270.echoPct*100)+"%・傷 +"+Math.round((QUECHAN270.twinyunreso270.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澐狂怒・攻速 ×"+QUECHAN270.twinyunreso270.enrageAtkMul);
     if(open && twinyunresoLayers270()>0) parts.push("共鳴層 "+twinyunresoLayers270()+"/"+twinyunresoCap270()+"・傷 +"+Math.round(twinyunresoLayers270()*QUECHAN270.twinyunreso270.perDmg*100)+"%・移速 +"+Math.round(twinyunresoLayers270()*QUECHAN270.twinyunreso270.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -36996,14 +36844,12 @@ function yavapai269Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=luoPhaseLeftS269();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+luoLeanArrow269()+" 漂移 "+luoDriftSpd269()+"/秒・順潮 +"+Math.round((YAVAPAI269.luotide269.withMul-1)*100)+"% 逆潮 −"+Math.round((1-luoAgainstMul269())*100)+"%・擊殺亞瓦派系掉亞瓦派珠 +"+YAVAPAI269.luotide269.beadJade+" 玉") : ph==="tele"? ("濼潮預警 "+left.toFixed(1)+"s — 潮向 "+luoLeanArrow269()+"・潮窗將至（預警 "+luotideTeleS269()+" 秒）") : ("濼潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinluoreso269Wrap"), ch=document.getElementById("twinluoreso269Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・濼裂擊 "+c.blast.t.toFixed(1)+"s・"+YAVAPAI269.luotide269.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftluo269"||e.type==="rightluo269")).length;
     if(tsAlive>=2) parts.push("雙濼共鳴・迴響 "+Math.round(YAVAPAI269.twinluoreso269.echoPct*100)+"%・傷 +"+Math.round((YAVAPAI269.twinluoreso269.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙濼狂怒・攻速 ×"+YAVAPAI269.twinluoreso269.enrageAtkMul);
     if(open && twinluoresoLayers269()>0) parts.push("共鳴層 "+twinluoresoLayers269()+"/"+twinluoresoCap269()+"・傷 +"+Math.round(twinluoresoLayers269()*YAVAPAI269.twinluoreso269.perDmg*100)+"%・移速 +"+Math.round(twinluoresoLayers269()*YAVAPAI269.twinluoreso269.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -37110,14 +36956,12 @@ function havasupai268Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=huiPhaseLeftS268();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+huiLeanArrow268()+" 漂移 "+huiDriftSpd268()+"/秒・順潮 +"+Math.round((HAVASUPAI268.huitide268.withMul-1)*100)+"% 逆潮 −"+Math.round((1-huiAgainstMul268())*100)+"%・擊殺哈瓦蘇派系掉哈瓦蘇派珠 +"+HAVASUPAI268.huitide268.beadJade+" 玉") : ph==="tele"? ("澮潮預警 "+left.toFixed(1)+"s — 潮向 "+huiLeanArrow268()+"・潮窗將至（預警 "+huitideTeleS268()+" 秒）") : ("澮潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinhuireso268Wrap"), ch=document.getElementById("twinhuireso268Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澮裂擊 "+c.blast.t.toFixed(1)+"s・"+HAVASUPAI268.huitide268.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="lefthui268"||e.type==="righthui268")).length;
     if(tsAlive>=2) parts.push("雙澮共鳴・迴響 "+Math.round(HAVASUPAI268.twinhuireso268.echoPct*100)+"%・傷 +"+Math.round((HAVASUPAI268.twinhuireso268.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澮狂怒・攻速 ×"+HAVASUPAI268.twinhuireso268.enrageAtkMul);
     if(open && twinhuiresoLayers268()>0) parts.push("共鳴層 "+twinhuiresoLayers268()+"/"+twinhuiresoCap268()+"・傷 +"+Math.round(twinhuiresoLayers268()*HAVASUPAI268.twinhuireso268.perDmg*100)+"%・移速 +"+Math.round(twinhuiresoLayers268()*HAVASUPAI268.twinhuireso268.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -37224,14 +37068,12 @@ function hualapai267Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=langPhaseLeftS267();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+langLeanArrow267()+" 漂移 "+langDriftSpd267()+"/秒・順潮 +"+Math.round((HUALAPAI267.langtide267.withMul-1)*100)+"% 逆潮 −"+Math.round((1-langAgainstMul267())*100)+"%・擊殺華拉派系掉華拉派珠 +"+HUALAPAI267.langtide267.beadJade+" 玉") : ph==="tele"? ("漟潮預警 "+left.toFixed(1)+"s — 潮向 "+langLeanArrow267()+"・潮窗將至（預警 "+langtideTeleS267()+" 秒）") : ("漟潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinlangreso267Wrap"), ch=document.getElementById("twinlangreso267Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・漟裂擊 "+c.blast.t.toFixed(1)+"s・"+HUALAPAI267.langtide267.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftlang267"||e.type==="rightlang267")).length;
     if(tsAlive>=2) parts.push("雙漟共鳴・迴響 "+Math.round(HUALAPAI267.twinlangreso267.echoPct*100)+"%・傷 +"+Math.round((HUALAPAI267.twinlangreso267.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙漟狂怒・攻速 ×"+HUALAPAI267.twinlangreso267.enrageAtkMul);
     if(open && twinlangresoLayers267()>0) parts.push("共鳴層 "+twinlangresoLayers267()+"/"+twinlangresoCap267()+"・傷 +"+Math.round(twinlangresoLayers267()*HUALAPAI267.twinlangreso267.perDmg*100)+"%・移速 +"+Math.round(twinlangresoLayers267()*HUALAPAI267.twinlangreso267.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -37338,14 +37180,12 @@ function mojave266Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=linPhaseLeftS266();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+linLeanArrow266()+" 漂移 "+linDriftSpd266()+"/秒・順潮 +"+Math.round((MOJAVE266.lintide266.withMul-1)*100)+"% 逆潮 −"+Math.round((1-linAgainstMul266())*100)+"%・擊殺莫哈維系掉莫哈維珠 +"+MOJAVE266.lintide266.beadJade+" 玉") : ph==="tele"? ("澟潮預警 "+left.toFixed(1)+"s — 潮向 "+linLeanArrow266()+"・潮窗將至（預警 "+lintideTeleS266()+" 秒）") : ("澟潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinlinreso266Wrap"), ch=document.getElementById("twinlinreso266Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澟裂擊 "+c.blast.t.toFixed(1)+"s・"+MOJAVE266.lintide266.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftlin266"||e.type==="rightlin266")).length;
     if(tsAlive>=2) parts.push("雙澟共鳴・迴響 "+Math.round(MOJAVE266.twinlinreso266.echoPct*100)+"%・傷 +"+Math.round((MOJAVE266.twinlinreso266.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澟狂怒・攻速 ×"+MOJAVE266.twinlinreso266.enrageAtkMul);
     if(open && twinlinresoLayers266()>0) parts.push("共鳴層 "+twinlinresoLayers266()+"/"+twinlinresoCap266()+"・傷 +"+Math.round(twinlinresoLayers266()*MOJAVE266.twinlinreso266.perDmg*100)+"%・移速 +"+Math.round(twinlinresoLayers266()*MOJAVE266.twinlinreso266.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -37452,14 +37292,12 @@ function cocopa265Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=yingPhaseLeftS265();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+yingLeanArrow265()+" 漂移 "+yingDriftSpd265()+"/秒・順潮 +"+Math.round((COCOPA265.yingtide265.withMul-1)*100)+"% 逆潮 −"+Math.round((1-yingAgainstMul265())*100)+"%・擊殺科科帕系掉科科帕珠 +"+COCOPA265.yingtide265.beadJade+" 玉") : ph==="tele"? ("濙潮預警 "+left.toFixed(1)+"s — 潮向 "+yingLeanArrow265()+"・潮窗將至（預警 "+yingtideTeleS265()+" 秒）") : ("濙潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinyingreso265Wrap"), ch=document.getElementById("twinyingreso265Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・濙裂擊 "+c.blast.t.toFixed(1)+"s・"+COCOPA265.yingtide265.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftying265"||e.type==="rightying265")).length;
     if(tsAlive>=2) parts.push("雙濙共鳴・迴響 "+Math.round(COCOPA265.twinyingreso265.echoPct*100)+"%・傷 +"+Math.round((COCOPA265.twinyingreso265.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙濙狂怒・攻速 ×"+COCOPA265.twinyingreso265.enrageAtkMul);
     if(open && twinyingresoLayers265()>0) parts.push("共鳴層 "+twinyingresoLayers265()+"/"+twinyingresoCap265()+"・傷 +"+Math.round(twinyingresoLayers265()*COCOPA265.twinyingreso265.perDmg*100)+"%・移速 +"+Math.round(twinyingresoLayers265()*COCOPA265.twinyingreso265.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -37566,14 +37404,12 @@ function pima264Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=lianPhaseLeftS264();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+lianLeanArrow264()+" 漂移 "+lianDriftSpd264()+"/秒・順潮 +"+Math.round((PIMA264.liantide264.withMul-1)*100)+"% 逆潮 −"+Math.round((1-lianAgainstMul264())*100)+"%・擊殺皮馬系掉皮馬珠 +"+PIMA264.liantide264.beadJade+" 玉") : ph==="tele"? ("濂潮預警 "+left.toFixed(1)+"s — 潮向 "+lianLeanArrow264()+"・潮窗將至（預警 "+liantideTeleS264()+" 秒）") : ("濂潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinlianreso264Wrap"), ch=document.getElementById("twinlianreso264Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・濂裂擊 "+c.blast.t.toFixed(1)+"s・"+PIMA264.liantide264.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftlian264"||e.type==="rightlian264")).length;
     if(tsAlive>=2) parts.push("雙濂共鳴・迴響 "+Math.round(PIMA264.twinlianreso264.echoPct*100)+"%・傷 +"+Math.round((PIMA264.twinlianreso264.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙濂狂怒・攻速 ×"+PIMA264.twinlianreso264.enrageAtkMul);
     if(open && twinlianresoLayers264()>0) parts.push("共鳴層 "+twinlianresoLayers264()+"/"+twinlianresoCap264()+"・傷 +"+Math.round(twinlianresoLayers264()*PIMA264.twinlianreso264.perDmg*100)+"%・移速 +"+Math.round(twinlianresoLayers264()*PIMA264.twinlianreso264.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -37680,14 +37516,12 @@ function yaqui263Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=diPhaseLeftS263();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+diLeanArrow263()+" 漂移 "+diDriftSpd263()+"/秒・順潮 +"+Math.round((YAQUI263.ditide263.withMul-1)*100)+"% 逆潮 −"+Math.round((1-diAgainstMul263())*100)+"%・擊殺雅基系掉雅基珠 +"+YAQUI263.ditide263.beadJade+" 玉") : ph==="tele"? ("滌潮預警 "+left.toFixed(1)+"s — 潮向 "+diLeanArrow263()+"・潮窗將至（預警 "+ditideTeleS263()+" 秒）") : ("滌潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twindireso263Wrap"), ch=document.getElementById("twindireso263Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・滌裂擊 "+c.blast.t.toFixed(1)+"s・"+YAQUI263.ditide263.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftdi263"||e.type==="rightdi263")).length;
     if(tsAlive>=2) parts.push("雙滌共鳴・迴響 "+Math.round(YAQUI263.twindireso263.echoPct*100)+"%・傷 +"+Math.round((YAQUI263.twindireso263.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙滌狂怒・攻速 ×"+YAQUI263.twindireso263.enrageAtkMul);
     if(open && twindiresoLayers263()>0) parts.push("共鳴層 "+twindiresoLayers263()+"/"+twindiresoCap263()+"・傷 +"+Math.round(twindiresoLayers263()*YAQUI263.twindireso263.perDmg*100)+"%・移速 +"+Math.round(twindiresoLayers263()*YAQUI263.twindireso263.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -37794,14 +37628,12 @@ function tarahumara262Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=chengPhaseLeftS262();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+chengLeanArrow262()+" 漂移 "+chengDriftSpd262()+"/秒・順潮 +"+Math.round((TARAHUMARA262.chengtide262.withMul-1)*100)+"% 逆潮 −"+Math.round((1-chengAgainstMul262())*100)+"%・擊殺塔拉烏馬拉系掉塔拉烏馬拉珠 +"+TARAHUMARA262.chengtide262.beadJade+" 玉") : ph==="tele"? ("澂潮預警 "+left.toFixed(1)+"s — 潮向 "+chengLeanArrow262()+"・潮窗將至（預警 "+chengtideTeleS262()+" 秒）") : ("澂潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinchengreso262Wrap"), ch=document.getElementById("twinchengreso262Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澂裂擊 "+c.blast.t.toFixed(1)+"s・"+TARAHUMARA262.chengtide262.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftcheng262"||e.type==="rightcheng262")).length;
     if(tsAlive>=2) parts.push("雙澂共鳴・迴響 "+Math.round(TARAHUMARA262.twinchengreso262.echoPct*100)+"%・傷 +"+Math.round((TARAHUMARA262.twinchengreso262.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澂狂怒・攻速 ×"+TARAHUMARA262.twinchengreso262.enrageAtkMul);
     if(open && twinchengresoLayers262()>0) parts.push("共鳴層 "+twinchengresoLayers262()+"/"+twinchengresoCap262()+"・傷 +"+Math.round(twinchengresoLayers262()*TARAHUMARA262.twinchengreso262.perDmg*100)+"%・移速 +"+Math.round(twinchengresoLayers262()*TARAHUMARA262.twinchengreso262.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -37908,14 +37740,12 @@ function opata261Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=shuiPhaseLeftS261();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+shuiLeanArrow261()+" 漂移 "+shuiDriftSpd261()+"/秒・順潮 +"+Math.round((OPATA261.shuitide261.withMul-1)*100)+"% 逆潮 −"+Math.round((1-shuiAgainstMul261())*100)+"%・擊殺奧帕塔系掉奧帕塔珠 +"+OPATA261.shuitide261.beadJade+" 玉") : ph==="tele"? ("涗潮預警 "+left.toFixed(1)+"s — 潮向 "+shuiLeanArrow261()+"・潮窗將至（預警 "+shuitideTeleS261()+" 秒）") : ("涗潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinshuireso261Wrap"), ch=document.getElementById("twinshuireso261Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・涗裂擊 "+c.blast.t.toFixed(1)+"s・"+OPATA261.shuitide261.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftshui261"||e.type==="rightshui261")).length;
     if(tsAlive>=2) parts.push("雙涗共鳴・迴響 "+Math.round(OPATA261.twinshuireso261.echoPct*100)+"%・傷 +"+Math.round((OPATA261.twinshuireso261.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙涗狂怒・攻速 ×"+OPATA261.twinshuireso261.enrageAtkMul);
     if(open && twinshuiresoLayers261()>0) parts.push("共鳴層 "+twinshuiresoLayers261()+"/"+twinshuiresoCap261()+"・傷 +"+Math.round(twinshuiresoLayers261()*OPATA261.twinshuireso261.perDmg*100)+"%・移速 +"+Math.round(twinshuiresoLayers261()*OPATA261.twinshuireso261.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -38022,14 +37852,12 @@ function janos260Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=chenPhaseLeftS260();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+chenLeanArrow260()+" 漂移 "+chenDriftSpd260()+"/秒・順潮 +"+Math.round((JANOS260.chentide260.withMul-1)*100)+"% 逆潮 −"+Math.round((1-chenAgainstMul260())*100)+"%・擊殺哈諾斯系掉哈諾斯珠 +"+JANOS260.chentide260.beadJade+" 玉") : ph==="tele"? ("涔潮預警 "+left.toFixed(1)+"s — 潮向 "+chenLeanArrow260()+"・潮窗將至（預警 "+chentideTeleS260()+" 秒）") : ("涔潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinchenreso260Wrap"), ch=document.getElementById("twinchenreso260Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・涔裂擊 "+c.blast.t.toFixed(1)+"s・"+JANOS260.chentide260.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftchen260"||e.type==="rightchen260")).length;
     if(tsAlive>=2) parts.push("雙涔共鳴・迴響 "+Math.round(JANOS260.twinchenreso260.echoPct*100)+"%・傷 +"+Math.round((JANOS260.twinchenreso260.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙涔狂怒・攻速 ×"+JANOS260.twinchenreso260.enrageAtkMul);
     if(open && twinchenresoLayers260()>0) parts.push("共鳴層 "+twinchenresoLayers260()+"/"+twinchenresoCap260()+"・傷 +"+Math.round(twinchenresoLayers260()*JANOS260.twinchenreso260.perDmg*100)+"%・移速 +"+Math.round(twinchenresoLayers260()*JANOS260.twinchenreso260.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -38136,14 +37964,12 @@ function suma259Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=juanPhaseLeftS259();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+juanLeanArrow259()+" 漂移 "+juanDriftSpd259()+"/秒・順潮 +"+Math.round((SUMA259.juantide259.withMul-1)*100)+"% 逆潮 −"+Math.round((1-juanAgainstMul259())*100)+"%・擊殺蘇馬系掉蘇馬珠 +"+SUMA259.juantide259.beadJade+" 玉") : ph==="tele"? ("涓潮預警 "+left.toFixed(1)+"s — 潮向 "+juanLeanArrow259()+"・潮窗將至（預警 "+juantideTeleS259()+" 秒）") : ("涓潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinjuanreso259Wrap"), ch=document.getElementById("twinjuanreso259Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・涓裂擊 "+c.blast.t.toFixed(1)+"s・"+SUMA259.juantide259.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftjuan259"||e.type==="rightjuan259")).length;
     if(tsAlive>=2) parts.push("雙涓共鳴・迴響 "+Math.round(SUMA259.twinjuanreso259.echoPct*100)+"%・傷 +"+Math.round((SUMA259.twinjuanreso259.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙涓狂怒・攻速 ×"+SUMA259.twinjuanreso259.enrageAtkMul);
     if(open && twinjuanresoLayers259()>0) parts.push("共鳴層 "+twinjuanresoLayers259()+"/"+twinjuanresoCap259()+"・傷 +"+Math.round(twinjuanresoLayers259()*SUMA259.twinjuanreso259.perDmg*100)+"%・移速 +"+Math.round(twinjuanresoLayers259()*SUMA259.twinjuanreso259.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -38250,14 +38076,12 @@ function manso258Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=chePhaseLeftS258();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+cheLeanArrow258()+" 漂移 "+cheDriftSpd258()+"/秒・順潮 +"+Math.round((MANSO258.chetide258.withMul-1)*100)+"% 逆潮 −"+Math.round((1-cheAgainstMul258())*100)+"%・擊殺曼索系掉曼索珠 +"+MANSO258.chetide258.beadJade+" 玉") : ph==="tele"? ("澈潮預警 "+left.toFixed(1)+"s — 潮向 "+cheLeanArrow258()+"・潮窗將至（預警 "+chetideTeleS258()+" 秒）") : ("澈潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinchereso258Wrap"), ch=document.getElementById("twinchereso258Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澈裂擊 "+c.blast.t.toFixed(1)+"s・"+MANSO258.chetide258.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftche258"||e.type==="rightche258")).length;
     if(tsAlive>=2) parts.push("雙澈共鳴・迴響 "+Math.round(MANSO258.twinchereso258.echoPct*100)+"%・傷 +"+Math.round((MANSO258.twinchereso258.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澈狂怒・攻速 ×"+MANSO258.twinchereso258.enrageAtkMul);
     if(open && twincheresoLayers258()>0) parts.push("共鳴層 "+twincheresoLayers258()+"/"+twincheresoCap258()+"・傷 +"+Math.round(twincheresoLayers258()*MANSO258.twinchereso258.perDmg*100)+"%・移速 +"+Math.round(twincheresoLayers258()*MANSO258.twinchereso258.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -38364,14 +38188,12 @@ function jumano257Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=ruPhaseLeftS257();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+ruLeanArrow257()+" 漂移 "+ruDriftSpd257()+"/秒・順潮 +"+Math.round((JUMANO257.rutide257.withMul-1)*100)+"% 逆潮 −"+Math.round((1-ruAgainstMul257())*100)+"%・擊殺胡馬諾系掉胡馬諾珠 +"+JUMANO257.rutide257.beadJade+" 玉") : ph==="tele"? ("濡潮預警 "+left.toFixed(1)+"s — 潮向 "+ruLeanArrow257()+"・潮窗將至（預警 "+rutideTeleS257()+" 秒）") : ("濡潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinrureso257Wrap"), ch=document.getElementById("twinrureso257Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・濡裂擊 "+c.blast.t.toFixed(1)+"s・"+JUMANO257.rutide257.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftru257"||e.type==="rightru257")).length;
     if(tsAlive>=2) parts.push("雙濡共鳴・迴響 "+Math.round(JUMANO257.twinrureso257.echoPct*100)+"%・傷 +"+Math.round((JUMANO257.twinrureso257.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙濡狂怒・攻速 ×"+JUMANO257.twinrureso257.enrageAtkMul);
     if(open && twinruresoLayers257()>0) parts.push("共鳴層 "+twinruresoLayers257()+"/"+twinruresoCap257()+"・傷 +"+Math.round(twinruresoLayers257()*JUMANO257.twinrureso257.perDmg*100)+"%・移速 +"+Math.round(twinruresoLayers257()*JUMANO257.twinrureso257.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -38478,14 +38300,12 @@ function coahuiltecan256Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=jianPhaseLeftS256();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+jianLeanArrow256()+" 漂移 "+jianDriftSpd256()+"/秒・順潮 +"+Math.round((COAHUILTECAN256.jiantide256.withMul-1)*100)+"% 逆潮 −"+Math.round((1-jianAgainstMul256())*100)+"%・擊殺科阿韋爾特克系掉科阿韋爾特克珠 +"+COAHUILTECAN256.jiantide256.beadJade+" 玉") : ph==="tele"? ("鹼潮預警 "+left.toFixed(1)+"s — 潮向 "+jianLeanArrow256()+"・潮窗將至（預警 "+jiantideTeleS256()+" 秒）") : ("鹼潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinjianreso256Wrap"), ch=document.getElementById("twinjianreso256Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・鹼裂擊 "+c.blast.t.toFixed(1)+"s・"+COAHUILTECAN256.jiantide256.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftjian256"||e.type==="rightjian256")).length;
     if(tsAlive>=2) parts.push("雙鹼共鳴・迴響 "+Math.round(COAHUILTECAN256.twinjianreso256.echoPct*100)+"%・傷 +"+Math.round((COAHUILTECAN256.twinjianreso256.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙鹼狂怒・攻速 ×"+COAHUILTECAN256.twinjianreso256.enrageAtkMul);
     if(open && twinjianresoLayers256()>0) parts.push("共鳴層 "+twinjianresoLayers256()+"/"+twinjianresoCap256()+"・傷 +"+Math.round(twinjianresoLayers256()*COAHUILTECAN256.twinjianreso256.perDmg*100)+"%・移速 +"+Math.round(twinjianresoLayers256()*COAHUILTECAN256.twinjianreso256.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -38591,14 +38411,12 @@ function akokisa255Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=ningPhaseLeftS255();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+ningLeanArrow255()+" 漂移 "+ningDriftSpd255()+"/秒・順潮 +"+Math.round((AKOKISA255.ningtide255.withMul-1)*100)+"% 逆潮 −"+Math.round((1-ningAgainstMul255())*100)+"%・擊殺阿科基薩系掉阿科基薩珠 +"+AKOKISA255.ningtide255.beadJade+" 玉") : ph==="tele"? ("濘潮預警 "+left.toFixed(1)+"s — 潮向 "+ningLeanArrow255()+"・潮窗將至（預警 "+ningtideTeleS255()+" 秒）") : ("濘潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinningreso255Wrap"), ch=document.getElementById("twinningreso255Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・濘裂擊 "+c.blast.t.toFixed(1)+"s・"+AKOKISA255.ningtide255.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftning255"||e.type==="rightning255")).length;
     if(tsAlive>=2) parts.push("雙濘共鳴・迴響 "+Math.round(AKOKISA255.twinningreso255.echoPct*100)+"%・傷 +"+Math.round((AKOKISA255.twinningreso255.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙濘狂怒・攻速 ×"+AKOKISA255.twinningreso255.enrageAtkMul);
     if(open && twinningresoLayers255()>0) parts.push("共鳴層 "+twinningresoLayers255()+"/"+twinningresoCap255()+"・傷 +"+Math.round(twinningresoLayers255()*AKOKISA255.twinningreso255.perDmg*100)+"%・移速 +"+Math.round(twinningresoLayers255()*AKOKISA255.twinningreso255.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -38704,14 +38522,12 @@ function bidai254Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=yingPhaseLeftS254();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+yingLeanArrow254()+" 漂移 "+yingDriftSpd254()+"/秒・順潮 +"+Math.round((BIDAI254.yingtide254.withMul-1)*100)+"% 逆潮 −"+Math.round((1-yingAgainstMul254())*100)+"%・擊殺比代系掉比代珠 +"+BIDAI254.yingtide254.beadJade+" 玉") : ph==="tele"? ("濚潮預警 "+left.toFixed(1)+"s — 潮向 "+yingLeanArrow254()+"・潮窗將至（預警 "+yingtideTeleS254()+" 秒）") : ("濚潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinyingreso254Wrap"), ch=document.getElementById("twinyingreso254Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・濚裂擊 "+c.blast.t.toFixed(1)+"s・"+BIDAI254.yingtide254.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftying254"||e.type==="rightying254")).length;
     if(tsAlive>=2) parts.push("雙濚共鳴・迴響 "+Math.round(BIDAI254.twinyingreso254.echoPct*100)+"%・傷 +"+Math.round((BIDAI254.twinyingreso254.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙濚狂怒・攻速 ×"+BIDAI254.twinyingreso254.enrageAtkMul);
     if(open && twinyingresoLayers254()>0) parts.push("共鳴層 "+twinyingresoLayers254()+"/"+twinyingresoCap254()+"・傷 +"+Math.round(twinyingresoLayers254()*BIDAI254.twinyingreso254.perDmg*100)+"%・移速 +"+Math.round(twinyingresoLayers254()*BIDAI254.twinyingreso254.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -38817,14 +38633,12 @@ function aran253Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=chanPhaseLeftS253();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+chanLeanArrow253()+" 漂移 "+chanDriftSpd253()+"/秒・順潮 +"+Math.round((ARANAMA253.chantide253.withMul-1)*100)+"% 逆潮 −"+Math.round((1-chanAgainstMul253())*100)+"%・擊殺阿拉納馬系掉阿拉納馬珠 +"+ARANAMA253.chantide253.beadJade+" 玉") : ph==="tele"? ("澶潮預警 "+left.toFixed(1)+"s — 潮向 "+chanLeanArrow253()+"・潮窗將至（預警 "+chantideTeleS253()+" 秒）") : ("澶潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinchanreso253Wrap"), ch=document.getElementById("twinchanreso253Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澶裂擊 "+c.blast.t.toFixed(1)+"s・"+ARANAMA253.chantide253.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftchan253"||e.type==="rightchan253")).length;
     if(tsAlive>=2) parts.push("雙澶共鳴・迴響 "+Math.round(ARANAMA253.twinchanreso253.echoPct*100)+"%・傷 +"+Math.round((ARANAMA253.twinchanreso253.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澶狂怒・攻速 ×"+ARANAMA253.twinchanreso253.enrageAtkMul);
     if(open && twinchanresoLayers253()>0) parts.push("共鳴層 "+twinchanresoLayers253()+"/"+twinchanresoCap253()+"・傷 +"+Math.round(twinchanresoLayers253()*ARANAMA253.twinchanreso253.perDmg*100)+"%・移速 +"+Math.round(twinchanresoLayers253()*ARANAMA253.twinchanreso253.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -38930,14 +38744,12 @@ function kara252Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=xuanPhaseLeftS252();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+xuanLeanArrow252()+" 漂移 "+xuanDriftSpd252()+"/秒・順潮 +"+Math.round((KARANKAWA252.xuantide252.withMul-1)*100)+"% 逆潮 −"+Math.round((1-xuanAgainstMul252())*100)+"%・擊殺卡蘭卡瓦系掉卡蘭卡瓦珠 +"+KARANKAWA252.xuantide252.beadJade+" 玉") : ph==="tele"? ("泫潮預警 "+left.toFixed(1)+"s — 潮向 "+xuanLeanArrow252()+"・潮窗將至（預警 "+xuantideTeleS252()+" 秒）") : ("泫潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinxuanreso252Wrap"), ch=document.getElementById("twinxuanreso252Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・泫裂擊 "+c.blast.t.toFixed(1)+"s・"+KARANKAWA252.xuantide252.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftxuan252"||e.type==="rightxuan252")).length;
     if(tsAlive>=2) parts.push("雙泫共鳴・迴響 "+Math.round(KARANKAWA252.twinxuanreso252.echoPct*100)+"%・傷 +"+Math.round((KARANKAWA252.twinxuanreso252.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙泫狂怒・攻速 ×"+KARANKAWA252.twinxuanreso252.enrageAtkMul);
     if(open && twinxuanresoLayers252()>0) parts.push("共鳴層 "+twinxuanresoLayers252()+"/"+twinxuanresoCap252()+"・傷 +"+Math.round(twinxuanresoLayers252()*KARANKAWA252.twinxuanreso252.perDmg*100)+"%・移速 +"+Math.round(twinxuanresoLayers252()*KARANKAWA252.twinxuanreso252.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -39043,14 +38855,12 @@ function atak251Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=ningPhaseLeftS251();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+ningLeanArrow251()+" 漂移 "+ningDriftSpd251()+"/秒・順潮 +"+Math.round((ATAKAPA251.ningtide251.withMul-1)*100)+"% 逆潮 −"+Math.round((1-ningAgainstMul251())*100)+"%・擊殺阿塔卡帕系掉阿塔卡帕珠 +"+ATAKAPA251.ningtide251.beadJade+" 玉") : ph==="tele"? ("濘潮預警 "+left.toFixed(1)+"s — 潮向 "+ningLeanArrow251()+"・潮窗將至（預警 "+ningtideTeleS251()+" 秒）") : ("濘潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinningreso251Wrap"), ch=document.getElementById("twinningreso251Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・濘裂擊 "+c.blast.t.toFixed(1)+"s・"+ATAKAPA251.ningtide251.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftning251"||e.type==="rightning251")).length;
     if(tsAlive>=2) parts.push("雙濘共鳴・迴響 "+Math.round(ATAKAPA251.twinningreso251.echoPct*100)+"%・傷 +"+Math.round((ATAKAPA251.twinningreso251.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙濘狂怒・攻速 ×"+ATAKAPA251.twinningreso251.enrageAtkMul);
     if(open && twinningresoLayers251()>0) parts.push("共鳴層 "+twinningresoLayers251()+"/"+twinningresoCap251()+"・傷 +"+Math.round(twinningresoLayers251()*ATAKAPA251.twinningreso251.perDmg*100)+"%・移速 +"+Math.round(twinningresoLayers251()*ATAKAPA251.twinningreso251.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -39156,14 +38966,12 @@ function tonk250Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=luoPhaseLeftS250();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+luoLeanArrow250()+" 漂移 "+luoDriftSpd250()+"/秒・順潮 +"+Math.round((TONKAWA250.luotide250.withMul-1)*100)+"% 逆潮 −"+Math.round((1-luoAgainstMul250())*100)+"%・擊殺通卡瓦系掉通卡瓦珠 +"+TONKAWA250.luotide250.beadJade+" 玉") : ph==="tele"? ("濼潮預警 "+left.toFixed(1)+"s — 潮向 "+luoLeanArrow250()+"・潮窗將至（預警 "+luotideTeleS250()+" 秒）") : ("濼潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinluoreso250Wrap"), ch=document.getElementById("twinluoreso250Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・濼裂擊 "+c.blast.t.toFixed(1)+"s・"+TONKAWA250.luotide250.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftluo250"||e.type==="rightluo250")).length;
     if(tsAlive>=2) parts.push("雙濼共鳴・迴響 "+Math.round(TONKAWA250.twinluoreso250.echoPct*100)+"%・傷 +"+Math.round((TONKAWA250.twinluoreso250.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙濼狂怒・攻速 ×"+TONKAWA250.twinluoreso250.enrageAtkMul);
     if(open && twinluoresoLayers250()>0) parts.push("共鳴層 "+twinluoresoLayers250()+"/"+twinluoresoCap250()+"・傷 +"+Math.round(twinluoresoLayers250()*TONKAWA250.twinluoreso250.perDmg*100)+"%・移速 +"+Math.round(twinluoresoLayers250()*TONKAWA250.twinluoreso250.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -39269,14 +39077,12 @@ function wich249Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=ganPhaseLeftS249();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+ganLeanArrow249()+" 漂移 "+ganDriftSpd249()+"/秒・順潮 +"+Math.round((WICHITA249.gantide249.withMul-1)*100)+"% 逆潮 −"+Math.round((1-ganAgainstMul249())*100)+"%・擊殺威奇塔系掉威奇塔珠 +"+WICHITA249.gantide249.beadJade+" 玉") : ph==="tele"? ("泔潮預警 "+left.toFixed(1)+"s — 潮向 "+ganLeanArrow249()+"・潮窗將至（預警 "+gantideTeleS249()+" 秒）") : ("泔潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinganreso249Wrap"), ch=document.getElementById("twinganreso249Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・泔裂擊 "+c.blast.t.toFixed(1)+"s・"+WICHITA249.gantide249.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftgan249"||e.type==="rightgan249")).length;
     if(tsAlive>=2) parts.push("雙泔共鳴・迴響 "+Math.round(WICHITA249.twinganreso249.echoPct*100)+"%・傷 +"+Math.round((WICHITA249.twinganreso249.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙泔狂怒・攻速 ×"+WICHITA249.twinganreso249.enrageAtkMul);
     if(open && twinganresoLayers249()>0) parts.push("共鳴層 "+twinganresoLayers249()+"/"+twinganresoCap249()+"・傷 +"+Math.round(twinganresoLayers249()*WICHITA249.twinganreso249.perDmg*100)+"%・移速 +"+Math.round(twinganresoLayers249()*WICHITA249.twinganreso249.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -39382,14 +39188,12 @@ function cadd248Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=guPhaseLeftS248();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+guLeanArrow248()+" 漂移 "+guDriftSpd248()+"/秒・順潮 +"+Math.round((CADDO248.gutide248.withMul-1)*100)+"% 逆潮 −"+Math.round((1-guAgainstMul248())*100)+"%・擊殺卡多系掉卡多珠 +"+CADDO248.gutide248.beadJade+" 玉") : ph==="tele"? ("泒潮預警 "+left.toFixed(1)+"s — 潮向 "+guLeanArrow248()+"・潮窗將至（預警 "+gutideTeleS248()+" 秒）") : ("泒潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twingureso248Wrap"), ch=document.getElementById("twingureso248Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・泒裂擊 "+c.blast.t.toFixed(1)+"s・"+CADDO248.gutide248.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftgu248"||e.type==="rightgu248")).length;
     if(tsAlive>=2) parts.push("雙泒共鳴・迴響 "+Math.round(CADDO248.twingureso248.echoPct*100)+"%・傷 +"+Math.round((CADDO248.twingureso248.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙泒狂怒・攻速 ×"+CADDO248.twingureso248.enrageAtkMul);
     if(open && twinguresoLayers248()>0) parts.push("共鳴層 "+twinguresoLayers248()+"/"+twinguresoCap248()+"・傷 +"+Math.round(twinguresoLayers248()*CADDO248.twingureso248.perDmg*100)+"%・移速 +"+Math.round(twinguresoLayers248()*CADDO248.twingureso248.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -39495,14 +39299,12 @@ function bilo247Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=miPhaseLeftS247();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+miLeanArrow247()+" 漂移 "+miDriftSpd247()+"/秒・順潮 +"+Math.round((BILOXI247.mitide247.withMul-1)*100)+"% 逆潮 −"+Math.round((1-miAgainstMul247())*100)+"%・擊殺比洛克西系掉比洛克西珠 +"+BILOXI247.mitide247.beadJade+" 玉") : ph==="tele"? ("泌潮預警 "+left.toFixed(1)+"s — 潮向 "+miLeanArrow247()+"・潮窗將至（預警 "+mitideTeleS247()+" 秒）") : ("泌潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinmireso247Wrap"), ch=document.getElementById("twinmireso247Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・泌裂擊 "+c.blast.t.toFixed(1)+"s・"+BILOXI247.mitide247.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftmi247"||e.type==="rightmi247")).length;
     if(tsAlive>=2) parts.push("雙泌共鳴・迴響 "+Math.round(BILOXI247.twinmireso247.echoPct*100)+"%・傷 +"+Math.round((BILOXI247.twinmireso247.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙泌狂怒・攻速 ×"+BILOXI247.twinmireso247.enrageAtkMul);
     if(open && twinmiresoLayers247()>0) parts.push("共鳴層 "+twinmiresoLayers247()+"/"+twinmiresoCap247()+"・傷 +"+Math.round(twinmiresoLayers247()*BILOXI247.twinmireso247.perDmg*100)+"%・移速 +"+Math.round(twinmiresoLayers247()*BILOXI247.twinmireso247.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -39608,14 +39410,12 @@ function tuni246Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=jiaPhaseLeftS246();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+jiaLeanArrow246()+" 漂移 "+jiaDriftSpd246()+"/秒・順潮 +"+Math.round((TUNICA246.jiatide246.withMul-1)*100)+"% 逆潮 −"+Math.round((1-jiaAgainstMul246())*100)+"%・擊殺圖尼卡系掉圖尼卡珠 +"+TUNICA246.jiatide246.beadJade+" 玉") : ph==="tele"? ("泇潮預警 "+left.toFixed(1)+"s — 潮向 "+jiaLeanArrow246()+"・潮窗將至（預警 "+jiatideTeleS246()+" 秒）") : ("泇潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinjiareso246Wrap"), ch=document.getElementById("twinjiareso246Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・泇裂擊 "+c.blast.t.toFixed(1)+"s・"+TUNICA246.jiatide246.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftjia246"||e.type==="rightjia246")).length;
     if(tsAlive>=2) parts.push("雙泇共鳴・迴響 "+Math.round(TUNICA246.twinjiareso246.echoPct*100)+"%・傷 +"+Math.round((TUNICA246.twinjiareso246.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙泇狂怒・攻速 ×"+TUNICA246.twinjiareso246.enrageAtkMul);
     if(open && twinjiaresoLayers246()>0) parts.push("共鳴層 "+twinjiaresoLayers246()+"/"+twinjiaresoCap246()+"・傷 +"+Math.round(twinjiaresoLayers246()*TUNICA246.twinjiareso246.perDmg*100)+"%・移速 +"+Math.round(twinjiaresoLayers246()*TUNICA246.twinjiareso246.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -39721,14 +39521,12 @@ function natc245Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=jiongPhaseLeftS245();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+jiongLeanArrow245()+" 漂移 "+jiongDriftSpd245()+"/秒・順潮 +"+Math.round((NATCHEZ245.jiongtide245.withMul-1)*100)+"% 逆潮 −"+Math.round((1-jiongAgainstMul245())*100)+"%・擊殺納奇茲系掉納奇茲珠 +"+NATCHEZ245.jiongtide245.beadJade+" 玉") : ph==="tele"? ("泂潮預警 "+left.toFixed(1)+"s — 潮向 "+jiongLeanArrow245()+"・潮窗將至（預警 "+jiongtideTeleS245()+" 秒）") : ("泂潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinjiongreso245Wrap"), ch=document.getElementById("twinjiongreso245Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・泂裂擊 "+c.blast.t.toFixed(1)+"s・"+NATCHEZ245.jiongtide245.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftjiong245"||e.type==="rightjiong245")).length;
     if(tsAlive>=2) parts.push("雙泂共鳴・迴響 "+Math.round(NATCHEZ245.twinjiongreso245.echoPct*100)+"%・傷 +"+Math.round((NATCHEZ245.twinjiongreso245.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙泂狂怒・攻速 ×"+NATCHEZ245.twinjiongreso245.enrageAtkMul);
     if(open && twinjiongresoLayers245()>0) parts.push("共鳴層 "+twinjiongresoLayers245()+"/"+twinjiongresoCap245()+"・傷 +"+Math.round(twinjiongresoLayers245()*NATCHEZ245.twinjiongreso245.perDmg*100)+"%・移速 +"+Math.round(twinjiongresoLayers245()*NATCHEZ245.twinjiongreso245.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -39834,14 +39632,12 @@ function yuch244Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=siPhaseLeftS244();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+siLeanArrow244()+" 漂移 "+siDriftSpd244()+"/秒・順潮 +"+Math.round((YUCHI244.sitide244.withMul-1)*100)+"% 逆潮 −"+Math.round((1-siAgainstMul244())*100)+"%・擊殺尤奇系掉尤奇珠 +"+YUCHI244.sitide244.beadJade+" 玉") : ph==="tele"? ("泀潮預警 "+left.toFixed(1)+"s — 潮向 "+siLeanArrow244()+"・潮窗將至（預警 "+sitideTeleS244()+" 秒）") : ("泀潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinsireso244Wrap"), ch=document.getElementById("twinsireso244Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・泀裂擊 "+c.blast.t.toFixed(1)+"s・"+YUCHI244.sitide244.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftsi244"||e.type==="rightsi244")).length;
     if(tsAlive>=2) parts.push("雙泀共鳴・迴響 "+Math.round(YUCHI244.twinsireso244.echoPct*100)+"%・傷 +"+Math.round((YUCHI244.twinsireso244.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙泀狂怒・攻速 ×"+YUCHI244.twinsireso244.enrageAtkMul);
     if(open && twinsiresoLayers244()>0) parts.push("共鳴層 "+twinsiresoLayers244()+"/"+twinsiresoCap244()+"・傷 +"+Math.round(twinsiresoLayers244()*YUCHI244.twinsireso244.perDmg*100)+"%・移速 +"+Math.round(twinsiresoLayers244()*YUCHI244.twinsireso244.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -39947,14 +39743,12 @@ function tusc243Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=tuoPhaseLeftS243();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+tuoLeanArrow243()+" 漂移 "+tuoDriftSpd243()+"/秒・順潮 +"+Math.round((TUSCARORA243.tuotide243.withMul-1)*100)+"% 逆潮 −"+Math.round((1-tuoAgainstMul243())*100)+"%・擊殺圖斯卡羅拉系掉圖斯卡羅拉珠 +"+TUSCARORA243.tuotide243.beadJade+" 玉") : ph==="tele"? ("沲潮預警 "+left.toFixed(1)+"s — 潮向 "+tuoLeanArrow243()+"・潮窗將至（預警 "+tuotideTeleS243()+" 秒）") : ("沲潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twintuoreso243Wrap"), ch=document.getElementById("twintuoreso243Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・沲裂擊 "+c.blast.t.toFixed(1)+"s・"+TUSCARORA243.tuotide243.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="lefttuo243"||e.type==="righttuo243")).length;
     if(tsAlive>=2) parts.push("雙沲共鳴・迴響 "+Math.round(TUSCARORA243.twintuoreso243.echoPct*100)+"%・傷 +"+Math.round((TUSCARORA243.twintuoreso243.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙沲狂怒・攻速 ×"+TUSCARORA243.twintuoreso243.enrageAtkMul);
     if(open && twintuoresoLayers243()>0) parts.push("共鳴層 "+twintuoresoLayers243()+"/"+twintuoresoCap243()+"・傷 +"+Math.round(twintuoresoLayers243()*TUSCARORA243.twintuoreso243.perDmg*100)+"%・移速 +"+Math.round(twintuoresoLayers243()*TUSCARORA243.twintuoreso243.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -40060,14 +39854,12 @@ function catw242Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=juPhaseLeftS242();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+juLeanArrow242()+" 漂移 "+juDriftSpd242()+"/秒・順潮 +"+Math.round((CATAWBA242.jutide242.withMul-1)*100)+"% 逆潮 −"+Math.round((1-juAgainstMul242())*100)+"%・擊殺卡托巴系掉卡托巴珠 +"+CATAWBA242.jutide242.beadJade+" 玉") : ph==="tele"? ("沮潮預警 "+left.toFixed(1)+"s — 潮向 "+juLeanArrow242()+"・潮窗將至（預警 "+jutideTeleS242()+" 秒）") : ("沮潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinjureso242Wrap"), ch=document.getElementById("twinjureso242Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・沮裂擊 "+c.blast.t.toFixed(1)+"s・"+CATAWBA242.jutide242.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftju242"||e.type==="rightju242")).length;
     if(tsAlive>=2) parts.push("雙沮共鳴・迴響 "+Math.round(CATAWBA242.twinjureso242.echoPct*100)+"%・傷 +"+Math.round((CATAWBA242.twinjureso242.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙沮狂怒・攻速 ×"+CATAWBA242.twinjureso242.enrageAtkMul);
     if(open && twinjuresoLayers242()>0) parts.push("共鳴層 "+twinjuresoLayers242()+"/"+twinjuresoCap242()+"・傷 +"+Math.round(twinjuresoLayers242()*CATAWBA242.twinjureso242.perDmg*100)+"%・移速 +"+Math.round(twinjuresoLayers242()*CATAWBA242.twinjureso242.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -40172,14 +39964,12 @@ function musc241Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=shuPhaseLeftS241();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+shuLeanArrow241()+" 漂移 "+shuDriftSpd241()+"/秒・順潮 +"+Math.round((MUSCOGEE241.shutide241.withMul-1)*100)+"% 逆潮 −"+Math.round((1-shuAgainstMul241())*100)+"%・擊殺馬斯科吉系掉馬斯科吉珠 +"+MUSCOGEE241.shutide241.beadJade+" 玉") : ph==="tele"? ("沭潮預警 "+left.toFixed(1)+"s — 潮向 "+shuLeanArrow241()+"・潮窗將至（預警 "+shutideTeleS241()+" 秒）") : ("沭潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinshureso241Wrap"), ch=document.getElementById("twinshureso241Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・沭裂擊 "+c.blast.t.toFixed(1)+"s・"+MUSCOGEE241.shutide241.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftshu241"||e.type==="rightshu241")).length;
     if(tsAlive>=2) parts.push("雙沭共鳴・迴響 "+Math.round(MUSCOGEE241.twinshureso241.echoPct*100)+"%・傷 +"+Math.round((MUSCOGEE241.twinshureso241.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙沭狂怒・攻速 ×"+MUSCOGEE241.twinshureso241.enrageAtkMul);
     if(open && twinshuresoLayers241()>0) parts.push("共鳴層 "+twinshuresoLayers241()+"/"+twinshuresoCap241()+"・傷 +"+Math.round(twinshuresoLayers241()*MUSCOGEE241.twinshureso241.perDmg*100)+"%・移速 +"+Math.round(twinshuresoLayers241()*MUSCOGEE241.twinshureso241.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -40284,14 +40074,12 @@ function shwn240Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=meiPhaseLeftS240();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+meiLeanArrow240()+" 漂移 "+meiDriftSpd240()+"/秒・順潮 +"+Math.round((SHAWNEE240.meitide240.withMul-1)*100)+"% 逆潮 −"+Math.round((1-meiAgainstMul240())*100)+"%・擊殺沙瓦尼系掉沙瓦尼珠 +"+SHAWNEE240.meitide240.beadJade+" 玉") : ph==="tele"? ("沬潮預警 "+left.toFixed(1)+"s — 潮向 "+meiLeanArrow240()+"・潮窗將至（預警 "+meitideTeleS240()+" 秒）") : ("沬潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinmeireso240Wrap"), ch=document.getElementById("twinmeireso240Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・沬裂擊 "+c.blast.t.toFixed(1)+"s・"+SHAWNEE240.meitide240.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftmei240"||e.type==="rightmei240")).length;
     if(tsAlive>=2) parts.push("雙沬共鳴・迴響 "+Math.round(SHAWNEE240.twinmeireso240.echoPct*100)+"%・傷 +"+Math.round((SHAWNEE240.twinmeireso240.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙沬狂怒・攻速 ×"+SHAWNEE240.twinmeireso240.enrageAtkMul);
     if(open && twinmeiresoLayers240()>0) parts.push("共鳴層 "+twinmeiresoLayers240()+"/"+twinmeiresoCap240()+"・傷 +"+Math.round(twinmeiresoLayers240()*SHAWNEE240.twinmeireso240.perDmg*100)+"%・移速 +"+Math.round(twinmeiresoLayers240()*SHAWNEE240.twinmeireso240.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -40396,14 +40184,12 @@ function wndt239Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=biPhaseLeftS239();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+biLeanArrow239()+" 漂移 "+biDriftSpd239()+"/秒・順潮 +"+Math.round((WENDAT239.bitide239.withMul-1)*100)+"% 逆潮 −"+Math.round((1-biAgainstMul239())*100)+"%・擊殺溫達特系掉溫達特珠 +"+WENDAT239.bitide239.beadJade+" 玉") : ph==="tele"? ("沘潮預警 "+left.toFixed(1)+"s — 潮向 "+biLeanArrow239()+"・潮窗將至（預警 "+bitideTeleS239()+" 秒）") : ("沘潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinbireso239Wrap"), ch=document.getElementById("twinbireso239Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・沘裂擊 "+c.blast.t.toFixed(1)+"s・"+WENDAT239.bitide239.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftbi239"||e.type==="rightbi239")).length;
     if(tsAlive>=2) parts.push("雙沘共鳴・迴響 "+Math.round(WENDAT239.twinbireso239.echoPct*100)+"%・傷 +"+Math.round((WENDAT239.twinbireso239.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙沘狂怒・攻速 ×"+WENDAT239.twinbireso239.enrageAtkMul);
     if(open && twinbiresoLayers239()>0) parts.push("共鳴層 "+twinbiresoLayers239()+"/"+twinbiresoCap239()+"・傷 +"+Math.round(twinbiresoLayers239()*WENDAT239.twinbireso239.perDmg*100)+"%・移速 +"+Math.round(twinbiresoLayers239()*WENDAT239.twinbireso239.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -40508,14 +40294,12 @@ function atkm238Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=wenPhaseLeftS238();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+wenLeanArrow238()+" 漂移 "+wenDriftSpd238()+"/秒・順潮 +"+Math.round((ATIKAMEKW238.wentide238.withMul-1)*100)+"% 逆潮 −"+Math.round((1-wenAgainstMul238())*100)+"%・擊殺阿蒂卡梅克系掉阿蒂卡梅克珠 +"+ATIKAMEKW238.wentide238.beadJade+" 玉") : ph==="tele"? ("汄潮預警 "+left.toFixed(1)+"s — 潮向 "+wenLeanArrow238()+"・潮窗將至（預警 "+wentideTeleS238()+" 秒）") : ("汄潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinwenreso238Wrap"), ch=document.getElementById("twinwenreso238Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・汄裂擊 "+c.blast.t.toFixed(1)+"s・"+ATIKAMEKW238.wentide238.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftwen238"||e.type==="rightwen238")).length;
     if(tsAlive>=2) parts.push("雙汄共鳴・迴響 "+Math.round(ATIKAMEKW238.twinwenreso238.echoPct*100)+"%・傷 +"+Math.round((ATIKAMEKW238.twinwenreso238.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙汄狂怒・攻速 ×"+ATIKAMEKW238.twinwenreso238.enrageAtkMul);
     if(open && twinwenresoLayers238()>0) parts.push("共鳴層 "+twinwenresoLayers238()+"/"+twinwenresoCap238()+"・傷 +"+Math.round(twinwenresoLayers238()*ATIKAMEKW238.twinwenreso238.perDmg*100)+"%・移速 +"+Math.round(twinwenresoLayers238()*ATIKAMEKW238.twinwenreso238.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -40620,14 +40404,12 @@ function nsk237Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=yiPhaseLeftS237();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+yiLeanArrow237()+" 漂移 "+yiDriftSpd237()+"/秒・順潮 +"+Math.round((NASKAPI237.yitide237.withMul-1)*100)+"% 逆潮 −"+Math.round((1-yiAgainstMul237())*100)+"%・擊殺納斯卡皮系掉納斯卡皮珠 +"+NASKAPI237.yitide237.beadJade+" 玉") : ph==="tele"? ("沂潮預警 "+left.toFixed(1)+"s — 潮向 "+yiLeanArrow237()+"・潮窗將至（預警 "+yitideTeleS237()+" 秒）") : ("沂潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinyireso237Wrap"), ch=document.getElementById("twinyireso237Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・沂裂擊 "+c.blast.t.toFixed(1)+"s・"+NASKAPI237.yitide237.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftyi237"||e.type==="rightyi237")).length;
     if(tsAlive>=2) parts.push("雙沂共鳴・迴響 "+Math.round(NASKAPI237.twinyireso237.echoPct*100)+"%・傷 +"+Math.round((NASKAPI237.twinyireso237.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙沂狂怒・攻速 ×"+NASKAPI237.twinyireso237.enrageAtkMul);
     if(open && twinyiresoLayers237()>0) parts.push("共鳴層 "+twinyiresoLayers237()+"/"+twinyiresoCap237()+"・傷 +"+Math.round(twinyiresoLayers237()*NASKAPI237.twinyireso237.perDmg*100)+"%・移速 +"+Math.round(twinyiresoLayers237()*NASKAPI237.twinyireso237.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -40732,14 +40514,12 @@ function mkm236Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=yuanPhaseLeftS236();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+yuanLeanArrow236()+" 漂移 "+yuanDriftSpd236()+"/秒・順潮 +"+Math.round((MIKMAQ236.yuantide236.withMul-1)*100)+"% 逆潮 −"+Math.round((1-yuanAgainstMul236())*100)+"%・擊殺米克馬克系掉米克馬克珠 +"+MIKMAQ236.yuantide236.beadJade+" 玉") : ph==="tele"? ("沅潮預警 "+left.toFixed(1)+"s — 潮向 "+yuanLeanArrow236()+"・潮窗將至（預警 "+yuantideTeleS236()+" 秒）") : ("沅潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinyuanreso236Wrap"), ch=document.getElementById("twinyuanreso236Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・沅裂擊 "+c.blast.t.toFixed(1)+"s・"+MIKMAQ236.yuantide236.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftyuan236"||e.type==="rightyuan236")).length;
     if(tsAlive>=2) parts.push("雙沅共鳴・迴響 "+Math.round(MIKMAQ236.twinyuanreso236.echoPct*100)+"%・傷 +"+Math.round((MIKMAQ236.twinyuanreso236.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙沅狂怒・攻速 ×"+MIKMAQ236.twinyuanreso236.enrageAtkMul);
     if(open && twinyuanresoLayers236()>0) parts.push("共鳴層 "+twinyuanresoLayers236()+"/"+twinyuanresoCap236()+"・傷 +"+Math.round(twinyuanresoLayers236()*MIKMAQ236.twinyuanreso236.perDmg*100)+"%・移速 +"+Math.round(twinyuanresoLayers236()*MIKMAQ236.twinyuanreso236.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -40844,14 +40624,12 @@ function mls235Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=yunPhaseLeftS235();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+yunLeanArrow235()+" 漂移 "+yunDriftSpd235()+"/秒・順潮 +"+Math.round((MALISEET235.yuntide235.withMul-1)*100)+"% 逆潮 −"+Math.round((1-yunAgainstMul235())*100)+"%・擊殺馬利西特系掉馬利西特珠 +"+MALISEET235.yuntide235.beadJade+" 玉") : ph==="tele"? ("澐潮預警 "+left.toFixed(1)+"s — 潮向 "+yunLeanArrow235()+"・潮窗將至（預警 "+yuntideTeleS235()+" 秒）") : ("澐潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinyunreso235Wrap"), ch=document.getElementById("twinyunreso235Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澐裂擊 "+c.blast.t.toFixed(1)+"s・"+MALISEET235.yuntide235.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftyun235"||e.type==="rightyun235")).length;
     if(tsAlive>=2) parts.push("雙澐共鳴・迴響 "+Math.round(MALISEET235.twinyunreso235.echoPct*100)+"%・傷 +"+Math.round((MALISEET235.twinyunreso235.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澐狂怒・攻速 ×"+MALISEET235.twinyunreso235.enrageAtkMul);
     if(open && twinyunresoLayers235()>0) parts.push("共鳴層 "+twinyunresoLayers235()+"/"+twinyunresoCap235()+"・傷 +"+Math.round(twinyunresoLayers235()*MALISEET235.twinyunreso235.perDmg*100)+"%・移速 +"+Math.round(twinyunresoLayers235()*MALISEET235.twinyunreso235.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -40956,14 +40734,12 @@ function psq234Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=mingPhaseLeftS234();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+mingLeanArrow234()+" 漂移 "+mingDriftSpd234()+"/秒・順潮 +"+Math.round((PASSAMAQUODDY234.mingtide234.withMul-1)*100)+"% 逆潮 −"+Math.round((1-mingAgainstMul234())*100)+"%・擊殺帕薩馬科迪系掉帕薩馬科迪珠 +"+PASSAMAQUODDY234.mingtide234.beadJade+" 玉") : ph==="tele"? ("洺潮預警 "+left.toFixed(1)+"s — 潮向 "+mingLeanArrow234()+"・潮窗將至（預警 "+mingtideTeleS234()+" 秒）") : ("洺潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinmingreso234Wrap"), ch=document.getElementById("twinmingreso234Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・洺裂擊 "+c.blast.t.toFixed(1)+"s・"+PASSAMAQUODDY234.mingtide234.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftming234"||e.type==="rightming234")).length;
     if(tsAlive>=2) parts.push("雙洺共鳴・迴響 "+Math.round(PASSAMAQUODDY234.twinmingreso234.echoPct*100)+"%・傷 +"+Math.round((PASSAMAQUODDY234.twinmingreso234.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙洺狂怒・攻速 ×"+PASSAMAQUODDY234.twinmingreso234.enrageAtkMul);
     if(open && twinmingresoLayers234()>0) parts.push("共鳴層 "+twinmingresoLayers234()+"/"+twinmingresoCap234()+"・傷 +"+Math.round(twinmingresoLayers234()*PASSAMAQUODDY234.twinmingreso234.perDmg*100)+"%・移速 +"+Math.round(twinmingresoLayers234()*PASSAMAQUODDY234.twinmingreso234.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -41068,14 +40844,12 @@ function pnb233Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=lingPhaseLeftS233();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+lingLeanArrow233()+" 漂移 "+lingDriftSpd233()+"/秒・順潮 +"+Math.round((PENOBSCOT233.lingtide233.withMul-1)*100)+"% 逆潮 −"+Math.round((1-lingAgainstMul233())*100)+"%・擊殺佩諾布斯科特系掉佩諾布斯科特珠 +"+PENOBSCOT233.lingtide233.beadJade+" 玉") : ph==="tele"? ("泠潮預警 "+left.toFixed(1)+"s — 潮向 "+lingLeanArrow233()+"・潮窗將至（預警 "+lingtideTeleS233()+" 秒）") : ("泠潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinlingreso233Wrap"), ch=document.getElementById("twinlingreso233Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・泠裂擊 "+c.blast.t.toFixed(1)+"s・"+PENOBSCOT233.lingtide233.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftling233"||e.type==="rightling233")).length;
     if(tsAlive>=2) parts.push("雙泠共鳴・迴響 "+Math.round(PENOBSCOT233.twinlingreso233.echoPct*100)+"%・傷 +"+Math.round((PENOBSCOT233.twinlingreso233.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙泠狂怒・攻速 ×"+PENOBSCOT233.twinlingreso233.enrageAtkMul);
     if(open && twinlingresoLayers233()>0) parts.push("共鳴層 "+twinlingresoLayers233()+"/"+twinlingresoCap233()+"・傷 +"+Math.round(twinlingresoLayers233()*PENOBSCOT233.twinlingreso233.perDmg*100)+"%・移速 +"+Math.round(twinlingresoLayers233()*PENOBSCOT233.twinlingreso233.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -41180,14 +40954,12 @@ function pen232Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=yingPhaseLeftS232();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+yingLeanArrow232()+" 漂移 "+yingDriftSpd232()+"/秒・順潮 +"+Math.round((PENNACOOK232.yingtide232.withMul-1)*100)+"% 逆潮 −"+Math.round((1-yingAgainstMul232())*100)+"%・擊殺佩納庫克系掉佩納庫克珠 +"+PENNACOOK232.yingtide232.beadJade+" 玉") : ph==="tele"? ("瀠潮預警 "+left.toFixed(1)+"s — 潮向 "+yingLeanArrow232()+"・潮窗將至（預警 "+yingtideTeleS232()+" 秒）") : ("瀠潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinyingreso232Wrap"), ch=document.getElementById("twinyingreso232Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・瀠裂擊 "+c.blast.t.toFixed(1)+"s・"+PENNACOOK232.yingtide232.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftying232"||e.type==="rightying232")).length;
     if(tsAlive>=2) parts.push("雙瀠共鳴・迴響 "+Math.round(PENNACOOK232.twinyingreso232.echoPct*100)+"%・傷 +"+Math.round((PENNACOOK232.twinyingreso232.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙瀠狂怒・攻速 ×"+PENNACOOK232.twinyingreso232.enrageAtkMul);
     if(open && twinyingresoLayers232()>0) parts.push("共鳴層 "+twinyingresoLayers232()+"/"+twinyingresoCap232()+"・傷 +"+Math.round(twinyingresoLayers232()*PENNACOOK232.twinyingreso232.perDmg*100)+"%・移速 +"+Math.round(twinyingresoLayers232()*PENNACOOK232.twinyingreso232.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -41292,14 +41064,12 @@ function ab231Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=congPhaseLeftS231();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+congLeanArrow231()+" 漂移 "+congDriftSpd231()+"/秒・順潮 +"+Math.round((ABENAKI231.congtide231.withMul-1)*100)+"% 逆潮 −"+Math.round((1-congAgainstMul231())*100)+"%・擊殺阿貝納基系掉阿貝納基珠 +"+ABENAKI231.congtide231.beadJade+" 玉") : ph==="tele"? ("淙潮預警 "+left.toFixed(1)+"s — 潮向 "+congLeanArrow231()+"・潮窗將至（預警 "+congtideTeleS231()+" 秒）") : ("淙潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twincongreso231Wrap"), ch=document.getElementById("twincongreso231Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・淙裂擊 "+c.blast.t.toFixed(1)+"s・"+ABENAKI231.congtide231.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftcong231"||e.type==="rightcong231")).length;
     if(tsAlive>=2) parts.push("雙淙共鳴・迴響 "+Math.round(ABENAKI231.twincongreso231.echoPct*100)+"%・傷 +"+Math.round((ABENAKI231.twincongreso231.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙淙狂怒・攻速 ×"+ABENAKI231.twincongreso231.enrageAtkMul);
     if(open && twincongresoLayers231()>0) parts.push("共鳴層 "+twincongresoLayers231()+"/"+twincongresoCap231()+"・傷 +"+Math.round(twincongresoLayers231()*ABENAKI231.twincongreso231.perDmg*100)+"%・移速 +"+Math.round(twincongresoLayers231()*ABENAKI231.twincongreso231.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -41404,14 +41174,12 @@ function ms230Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=siPhaseLeftS230();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+siLeanArrow230()+" 漂移 "+siDriftSpd230()+"/秒・順潮 +"+Math.round((MASSACHUSETT230.sitide230.withMul-1)*100)+"% 逆潮 −"+Math.round((1-siAgainstMul230())*100)+"%・擊殺馬薩諸塞系掉馬薩諸塞珠 +"+MASSACHUSETT230.sitide230.beadJade+" 玉") : ph==="tele"? ("澌潮預警 "+left.toFixed(1)+"s — 潮向 "+siLeanArrow230()+"・潮窗將至（預警 "+sitideTeleS230()+" 秒）") : ("澌潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinsireso230Wrap"), ch=document.getElementById("twinsireso230Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澌裂擊 "+c.blast.t.toFixed(1)+"s・"+MASSACHUSETT230.sitide230.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftsi230"||e.type==="rightsi230")).length;
     if(tsAlive>=2) parts.push("雙澌共鳴・迴響 "+Math.round(MASSACHUSETT230.twinsireso230.echoPct*100)+"%・傷 +"+Math.round((MASSACHUSETT230.twinsireso230.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澌狂怒・攻速 ×"+MASSACHUSETT230.twinsireso230.enrageAtkMul);
     if(open && twinsiresoLayers230()>0) parts.push("共鳴層 "+twinsiresoLayers230()+"/"+twinsiresoCap230()+"・傷 +"+Math.round(twinsiresoLayers230()*MASSACHUSETT230.twinsireso230.perDmg*100)+"%・移速 +"+Math.round(twinsiresoLayers230()*MASSACHUSETT230.twinsireso230.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -41516,14 +41284,12 @@ function np229Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=chanPhaseLeftS229();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+chanLeanArrow229()+" 漂移 "+chanDriftSpd229()+"/秒・順潮 +"+Math.round((NIPMUC229.chantide229.withMul-1)*100)+"% 逆潮 −"+Math.round((1-chanAgainstMul229())*100)+"%・擊殺尼普穆克系掉尼普穆克珠 +"+NIPMUC229.chantide229.beadJade+" 玉") : ph==="tele"? ("潺潮預警 "+left.toFixed(1)+"s — 潮向 "+chanLeanArrow229()+"・潮窗將至（預警 "+chantideTeleS229()+" 秒）") : ("潺潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinchanreso229Wrap"), ch=document.getElementById("twinchanreso229Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・潺裂擊 "+c.blast.t.toFixed(1)+"s・"+NIPMUC229.chantide229.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftchan229"||e.type==="rightchan229")).length;
     if(tsAlive>=2) parts.push("雙潺共鳴・迴響 "+Math.round(NIPMUC229.twinchanreso229.echoPct*100)+"%・傷 +"+Math.round((NIPMUC229.twinchanreso229.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙潺狂怒・攻速 ×"+NIPMUC229.twinchanreso229.enrageAtkMul);
     if(open && twinchanresoLayers229()>0) parts.push("共鳴層 "+twinchanresoLayers229()+"/"+twinchanresoCap229()+"・傷 +"+Math.round(twinchanresoLayers229()*NIPMUC229.twinchanreso229.perDmg*100)+"%・移速 +"+Math.round(twinchanresoLayers229()*NIPMUC229.twinchanreso229.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -41628,14 +41394,12 @@ function mh228Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=huanPhaseLeftS228();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+huanLeanArrow228()+" 漂移 "+huanDriftSpd228()+"/秒・順潮 +"+Math.round((MOHEGAN228.huantide228.withMul-1)*100)+"% 逆潮 −"+Math.round((1-huanAgainstMul228())*100)+"%・擊殺莫希干系掉莫希干珠 +"+MOHEGAN228.huantide228.beadJade+" 玉") : ph==="tele"? ("漶潮預警 "+left.toFixed(1)+"s — 潮向 "+huanLeanArrow228()+"・潮窗將至（預警 "+huantideTeleS228()+" 秒）") : ("漶潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinhuanreso228Wrap"), ch=document.getElementById("twinhuanreso228Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・漶裂擊 "+c.blast.t.toFixed(1)+"s・"+MOHEGAN228.huantide228.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="lefthuan228"||e.type==="righthuan228")).length;
     if(tsAlive>=2) parts.push("雙漶共鳴・迴響 "+Math.round(MOHEGAN228.twinhuanreso228.echoPct*100)+"%・傷 +"+Math.round((MOHEGAN228.twinhuanreso228.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙漶狂怒・攻速 ×"+MOHEGAN228.twinhuanreso228.enrageAtkMul);
     if(open && twinhuanresoLayers228()>0) parts.push("共鳴層 "+twinhuanresoLayers228()+"/"+twinhuanresoCap228()+"・傷 +"+Math.round(twinhuanresoLayers228()*MOHEGAN228.twinhuanreso228.perDmg*100)+"%・移速 +"+Math.round(twinhuanresoLayers228()*MOHEGAN228.twinhuanreso228.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -41740,14 +41504,12 @@ function pq227Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=junPhaseLeftS227();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+junLeanArrow227()+" 漂移 "+junDriftSpd227()+"/秒・順潮 +"+Math.round((PEQUOT227.juntide227.withMul-1)*100)+"% 逆潮 −"+Math.round((1-junAgainstMul227())*100)+"%・擊殺佩科特系掉佩科特珠 +"+PEQUOT227.juntide227.beadJade+" 玉") : ph==="tele"? ("濬潮預警 "+left.toFixed(1)+"s — 潮向 "+junLeanArrow227()+"・潮窗將至（預警 "+juntideTeleS227()+" 秒）") : ("濬潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinjunreso227Wrap"), ch=document.getElementById("twinjunreso227Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・濬裂擊 "+c.blast.t.toFixed(1)+"s・"+PEQUOT227.juntide227.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftjun227"||e.type==="rightjun227")).length;
     if(tsAlive>=2) parts.push("雙濬共鳴・迴響 "+Math.round(PEQUOT227.twinjunreso227.echoPct*100)+"%・傷 +"+Math.round((PEQUOT227.twinjunreso227.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙濬狂怒・攻速 ×"+PEQUOT227.twinjunreso227.enrageAtkMul);
     if(open && twinjunresoLayers227()>0) parts.push("共鳴層 "+twinjunresoLayers227()+"/"+twinjunresoCap227()+"・傷 +"+Math.round(twinjunresoLayers227()*PEQUOT227.twinjunreso227.perDmg*100)+"%・移速 +"+Math.round(twinjunresoLayers227()*PEQUOT227.twinjunreso227.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -41852,14 +41614,12 @@ function nr226Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=danPhaseLeftS226();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+danLeanArrow226()+" 漂移 "+danDriftSpd226()+"/秒・順潮 +"+Math.round((NARRAGANSETT226.dantide226.withMul-1)*100)+"% 逆潮 −"+Math.round((1-danAgainstMul226())*100)+"%・擊殺納拉甘塞特系掉納拉甘塞特珠 +"+NARRAGANSETT226.dantide226.beadJade+" 玉") : ph==="tele"? ("澹潮預警 "+left.toFixed(1)+"s — 潮向 "+danLeanArrow226()+"・潮窗將至（預警 "+dantideTeleS226()+" 秒）") : ("澹潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twindanreso226Wrap"), ch=document.getElementById("twindanreso226Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澹裂擊 "+c.blast.t.toFixed(1)+"s・"+NARRAGANSETT226.dantide226.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftdan226"||e.type==="rightdan226")).length;
     if(tsAlive>=2) parts.push("雙澹共鳴・迴響 "+Math.round(NARRAGANSETT226.twindanreso226.echoPct*100)+"%・傷 +"+Math.round((NARRAGANSETT226.twindanreso226.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澹狂怒・攻速 ×"+NARRAGANSETT226.twindanreso226.enrageAtkMul);
     if(open && twindanresoLayers226()>0) parts.push("共鳴層 "+twindanresoLayers226()+"/"+twindanresoCap226()+"・傷 +"+Math.round(twindanresoLayers226()*NARRAGANSETT226.twindanreso226.perDmg*100)+"%・移速 +"+Math.round(twindanresoLayers226()*NARRAGANSETT226.twindanreso226.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -41964,14 +41724,12 @@ function ln225Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=yangPhaseLeftS225();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+yangLeanArrow225()+" 漂移 "+yangDriftSpd225()+"/秒・順潮 +"+Math.round((LENAPE225.yangtide225.withMul-1)*100)+"% 逆潮 −"+Math.round((1-yangAgainstMul225())*100)+"%・擊殺勒納佩系掉勒納佩珠 +"+LENAPE225.yangtide225.beadJade+" 玉") : ph==="tele"? ("漾潮預警 "+left.toFixed(1)+"s — 潮向 "+yangLeanArrow225()+"・潮窗將至（預警 "+yangtideTeleS225()+" 秒）") : ("漾潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinyangreso225Wrap"), ch=document.getElementById("twinyangreso225Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・漾裂擊 "+c.blast.t.toFixed(1)+"s・"+LENAPE225.yangtide225.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftyang225"||e.type==="rightyang225")).length;
     if(tsAlive>=2) parts.push("雙漾共鳴・迴響 "+Math.round(LENAPE225.twinyangreso225.echoPct*100)+"%・傷 +"+Math.round((LENAPE225.twinyangreso225.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙漾狂怒・攻速 ×"+LENAPE225.twinyangreso225.enrageAtkMul);
     if(open && twinyangresoLayers225()>0) parts.push("共鳴層 "+twinyangresoLayers225()+"/"+twinyangresoCap225()+"・傷 +"+Math.round(twinyangresoLayers225()*LENAPE225.twinyangreso225.perDmg*100)+"%・移速 +"+Math.round(twinyangresoLayers225()*LENAPE225.twinyangreso225.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -42076,14 +41834,12 @@ function mk224Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=kangPhaseLeftS224();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+kangLeanArrow224()+" 漂移 "+kangDriftSpd224()+"/秒・順潮 +"+Math.round((MESKWAKI224.kangtide224.withMul-1)*100)+"% 逆潮 −"+Math.round((1-kangAgainstMul224())*100)+"%・擊殺梅斯夸基系掉梅斯夸基珠 +"+MESKWAKI224.kangtide224.beadJade+" 玉") : ph==="tele"? ("漮潮預警 "+left.toFixed(1)+"s — 潮向 "+kangLeanArrow224()+"・潮窗將至（預警 "+kangtideTeleS224()+" 秒）") : ("漮潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinkangreso224Wrap"), ch=document.getElementById("twinkangreso224Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・漮裂擊 "+c.blast.t.toFixed(1)+"s・"+MESKWAKI224.kangtide224.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftkang224"||e.type==="rightkang224")).length;
     if(tsAlive>=2) parts.push("雙漮共鳴・迴響 "+Math.round(MESKWAKI224.twinkangreso224.echoPct*100)+"%・傷 +"+Math.round((MESKWAKI224.twinkangreso224.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙漮狂怒・攻速 ×"+MESKWAKI224.twinkangreso224.enrageAtkMul);
     if(open && twinkangresoLayers224()>0) parts.push("共鳴層 "+twinkangresoLayers224()+"/"+twinkangresoCap224()+"・傷 +"+Math.round(twinkangresoLayers224()*MESKWAKI224.twinkangreso224.perDmg*100)+"%・移速 +"+Math.round(twinkangresoLayers224()*MESKWAKI224.twinkangreso224.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -42188,14 +41944,12 @@ function mi223Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=huanPhaseLeftS223();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+huanLeanArrow223()+" 漂移 "+huanDriftSpd223()+"/秒・順潮 +"+Math.round((MIAMI223.huantide223.withMul-1)*100)+"% 逆潮 −"+Math.round((1-huanAgainstMul223())*100)+"%・擊殺邁阿密系掉邁阿密珠 +"+MIAMI223.huantide223.beadJade+" 玉") : ph==="tele"? ("澴潮預警 "+left.toFixed(1)+"s — 潮向 "+huanLeanArrow223()+"・潮窗將至（預警 "+huantideTeleS223()+" 秒）") : ("澴潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinhuanreso223Wrap"), ch=document.getElementById("twinhuanreso223Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澴裂擊 "+c.blast.t.toFixed(1)+"s・"+MIAMI223.huantide223.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="lefthuan223"||e.type==="righthuan223")).length;
     if(tsAlive>=2) parts.push("雙澴共鳴・迴響 "+Math.round(MIAMI223.twinhuanreso223.echoPct*100)+"%・傷 +"+Math.round((MIAMI223.twinhuanreso223.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澴狂怒・攻速 ×"+MIAMI223.twinhuanreso223.enrageAtkMul);
     if(open && twinhuanresoLayers223()>0) parts.push("共鳴層 "+twinhuanresoLayers223()+"/"+twinhuanresoCap223()+"・傷 +"+Math.round(twinhuanresoLayers223()*MIAMI223.twinhuanreso223.perDmg*100)+"%・移速 +"+Math.round(twinhuanresoLayers223()*MIAMI223.twinhuanreso223.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -42300,14 +42054,12 @@ function sk222Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=ruiPhaseLeftS222();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+ruiLeanArrow222()+" 漂移 "+ruiDriftSpd222()+"/秒・順潮 +"+Math.round((SAUK222.ruitide222.withMul-1)*100)+"% 逆潮 −"+Math.round((1-ruiAgainstMul222())*100)+"%・擊殺索克系掉索克珠 +"+SAUK222.ruitide222.beadJade+" 玉") : ph==="tele"? ("汭潮預警 "+left.toFixed(1)+"s — 潮向 "+ruiLeanArrow222()+"・潮窗將至（預警 "+ruitideTeleS222()+" 秒）") : ("汭潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinruireso222Wrap"), ch=document.getElementById("twinruireso222Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・汭裂擊 "+c.blast.t.toFixed(1)+"s・"+SAUK222.ruitide222.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftrui222"||e.type==="rightrui222")).length;
     if(tsAlive>=2) parts.push("雙汭共鳴・迴響 "+Math.round(SAUK222.twinruireso222.echoPct*100)+"%・傷 +"+Math.round((SAUK222.twinruireso222.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙汭狂怒・攻速 ×"+SAUK222.twinruireso222.enrageAtkMul);
     if(open && twinruiresoLayers222()>0) parts.push("共鳴層 "+twinruiresoLayers222()+"/"+twinruiresoCap222()+"・傷 +"+Math.round(twinruiresoLayers222()*SAUK222.twinruireso222.perDmg*100)+"%・移速 +"+Math.round(twinruiresoLayers222()*SAUK222.twinruireso222.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -42412,14 +42164,12 @@ function hc221Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=chihPhaseLeftS221();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+chihLeanArrow221()+" 漂移 "+chihDriftSpd221()+"/秒・順潮 +"+Math.round((HOCHUNK221.chihtide221.withMul-1)*100)+"% 逆潮 −"+Math.round((1-chihAgainstMul221())*100)+"%・擊殺霍昌克系掉霍昌克珠 +"+HOCHUNK221.chihtide221.beadJade+" 玉") : ph==="tele"? ("沚潮預警 "+left.toFixed(1)+"s — 潮向 "+chihLeanArrow221()+"・潮窗將至（預警 "+chihtideTeleS221()+" 秒）") : ("沚潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinchihreso221Wrap"), ch=document.getElementById("twinchihreso221Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・沚裂擊 "+c.blast.t.toFixed(1)+"s・"+HOCHUNK221.chihtide221.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftchih221"||e.type==="rightchih221")).length;
     if(tsAlive>=2) parts.push("雙沚共鳴・迴響 "+Math.round(HOCHUNK221.twinchihreso221.echoPct*100)+"%・傷 +"+Math.round((HOCHUNK221.twinchihreso221.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙沚狂怒・攻速 ×"+HOCHUNK221.twinchihreso221.enrageAtkMul);
     if(open && twinchihresoLayers221()>0) parts.push("共鳴層 "+twinchihresoLayers221()+"/"+twinchihresoCap221()+"・傷 +"+Math.round(twinchihresoLayers221()*HOCHUNK221.twinchihreso221.perDmg*100)+"%・移速 +"+Math.round(twinchihresoLayers221()*HOCHUNK221.twinchihreso221.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -42524,14 +42274,12 @@ function od220Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=hongPhaseLeftS220();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+hongLeanArrow220()+" 漂移 "+hongDriftSpd220()+"/秒・順潮 +"+Math.round((ODAWA220.hongtide220.withMul-1)*100)+"% 逆潮 −"+Math.round((1-hongAgainstMul220())*100)+"%・擊殺奧達瓦系掉奧達瓦珠 +"+ODAWA220.hongtide220.beadJade+" 玉") : ph==="tele"? ("泓潮預警 "+left.toFixed(1)+"s — 潮向 "+hongLeanArrow220()+"・潮窗將至（預警 "+hongtideTeleS220()+" 秒）") : ("泓潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinhongreso220Wrap"), ch=document.getElementById("twinhongreso220Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・泓裂擊 "+c.blast.t.toFixed(1)+"s・"+ODAWA220.hongtide220.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="lefthong220"||e.type==="righthong220")).length;
     if(tsAlive>=2) parts.push("雙泓共鳴・迴響 "+Math.round(ODAWA220.twinhongreso220.echoPct*100)+"%・傷 +"+Math.round((ODAWA220.twinhongreso220.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙泓狂怒・攻速 ×"+ODAWA220.twinhongreso220.enrageAtkMul);
     if(open && twinhongresoLayers220()>0) parts.push("共鳴層 "+twinhongresoLayers220()+"/"+twinhongresoCap220()+"・傷 +"+Math.round(twinhongresoLayers220()*ODAWA220.twinhongreso220.perDmg*100)+"%・移速 +"+Math.round(twinhongresoLayers220()*ODAWA220.twinhongreso220.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -42636,14 +42384,12 @@ function po219Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=guangPhaseLeftS219();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+guangLeanArrow219()+" 漂移 "+guangDriftSpd219()+"/秒・順潮 +"+Math.round((POTAWATOMI219.guangtide219.withMul-1)*100)+"% 逆潮 −"+Math.round((1-guangAgainstMul219())*100)+"%・擊殺波塔瓦托米系掉波塔瓦托米珠 +"+POTAWATOMI219.guangtide219.beadJade+" 玉") : ph==="tele"? ("洸潮預警 "+left.toFixed(1)+"s — 潮向 "+guangLeanArrow219()+"・潮窗將至（預警 "+guangtideTeleS219()+" 秒）") : ("洸潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinguangreso219Wrap"), ch=document.getElementById("twinguangreso219Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・洸裂擊 "+c.blast.t.toFixed(1)+"s・"+POTAWATOMI219.guangtide219.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftguang219"||e.type==="rightguang219")).length;
     if(tsAlive>=2) parts.push("雙洸共鳴・迴響 "+Math.round(POTAWATOMI219.twinguangreso219.echoPct*100)+"%・傷 +"+Math.round((POTAWATOMI219.twinguangreso219.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙洸狂怒・攻速 ×"+POTAWATOMI219.twinguangreso219.enrageAtkMul);
     if(open && twinguangresoLayers219()>0) parts.push("共鳴層 "+twinguangresoLayers219()+"/"+twinguangresoCap219()+"・傷 +"+Math.round(twinguangresoLayers219()*POTAWATOMI219.twinguangreso219.perDmg*100)+"%・移速 +"+Math.round(twinguangresoLayers219()*POTAWATOMI219.twinguangreso219.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -42748,14 +42494,12 @@ function me218Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=mianPhaseLeftS218();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+mianLeanArrow218()+" 漂移 "+mianDriftSpd218()+"/秒・順潮 +"+Math.round((MENOMINEE218.miantide218.withMul-1)*100)+"% 逆潮 −"+Math.round((1-mianAgainstMul218())*100)+"%・擊殺梅諾米尼系掉梅諾米尼珠 +"+MENOMINEE218.miantide218.beadJade+" 玉") : ph==="tele"? ("沔潮預警 "+left.toFixed(1)+"s — 潮向 "+mianLeanArrow218()+"・潮窗將至（預警 "+miantideTeleS218()+" 秒）") : ("沔潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinmianreso218Wrap"), ch=document.getElementById("twinmianreso218Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・沔裂擊 "+c.blast.t.toFixed(1)+"s・"+MENOMINEE218.miantide218.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftmian218"||e.type==="rightmian218")).length;
     if(tsAlive>=2) parts.push("雙沔共鳴・迴響 "+Math.round(MENOMINEE218.twinmianreso218.echoPct*100)+"%・傷 +"+Math.round((MENOMINEE218.twinmianreso218.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙沔狂怒・攻速 ×"+MENOMINEE218.twinmianreso218.enrageAtkMul);
     if(open && twinmianresoLayers218()>0) parts.push("共鳴層 "+twinmianresoLayers218()+"/"+twinmianresoCap218()+"・傷 +"+Math.round(twinmianresoLayers218()*MENOMINEE218.twinmianreso218.perDmg*100)+"%・移速 +"+Math.round(twinmianresoLayers218()*MENOMINEE218.twinmianreso218.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -42860,14 +42604,12 @@ function ki217Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=lingPhaseLeftS217();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+lingLeanArrow217()+" 漂移 "+lingDriftSpd217()+"/秒・順潮 +"+Math.round((KICKAPOO217.lingtide217.withMul-1)*100)+"% 逆潮 −"+Math.round((1-lingAgainstMul217())*100)+"%・擊殺基卡普系掉基卡普珠 +"+KICKAPOO217.lingtide217.beadJade+" 玉") : ph==="tele"? ("澪潮預警 "+left.toFixed(1)+"s — 潮向 "+lingLeanArrow217()+"・潮窗將至（預警 "+lingtideTeleS217()+" 秒）") : ("澪潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinlingreso217Wrap"), ch=document.getElementById("twinlingreso217Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澪裂擊 "+c.blast.t.toFixed(1)+"s・"+KICKAPOO217.lingtide217.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftling217"||e.type==="rightling217")).length;
     if(tsAlive>=2) parts.push("雙澪共鳴・迴響 "+Math.round(KICKAPOO217.twinlingreso217.echoPct*100)+"%・傷 +"+Math.round((KICKAPOO217.twinlingreso217.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澪狂怒・攻速 ×"+KICKAPOO217.twinlingreso217.enrageAtkMul);
     if(open && twinlingresoLayers217()>0) parts.push("共鳴層 "+twinlingresoLayers217()+"/"+twinlingresoCap217()+"・傷 +"+Math.round(twinlingresoLayers217()*KICKAPOO217.twinlingreso217.perDmg*100)+"%・移速 +"+Math.round(twinlingresoLayers217()*KICKAPOO217.twinlingreso217.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -42972,14 +42714,12 @@ function qu216Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=zhiPhaseLeftS216();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+zhiLeanArrow216()+" 漂移 "+zhiDriftSpd216()+"/秒・順潮 +"+Math.round((QUAPAW216.zhitide216.withMul-1)*100)+"% 逆潮 −"+Math.round((1-zhiAgainstMul216())*100)+"%・擊殺瓜波系掉瓜波珠 +"+QUAPAW216.zhitide216.beadJade+" 玉") : ph==="tele"? ("泜潮預警 "+left.toFixed(1)+"s — 潮向 "+zhiLeanArrow216()+"・潮窗將至（預警 "+zhitideTeleS216()+" 秒）") : ("泜潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinzhireso216Wrap"), ch=document.getElementById("twinzhireso216Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・泜裂擊 "+c.blast.t.toFixed(1)+"s・"+QUAPAW216.zhitide216.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftzhi216"||e.type==="rightzhi216")).length;
     if(tsAlive>=2) parts.push("雙泜共鳴・迴響 "+Math.round(QUAPAW216.twinzhireso216.echoPct*100)+"%・傷 +"+Math.round((QUAPAW216.twinzhireso216.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙泜狂怒・攻速 ×"+QUAPAW216.twinzhireso216.enrageAtkMul);
     if(open && twinzhiresoLayers216()>0) parts.push("共鳴層 "+twinzhiresoLayers216()+"/"+twinzhiresoCap216()+"・傷 +"+Math.round(twinzhiresoLayers216()*QUAPAW216.twinzhireso216.perDmg*100)+"%・移速 +"+Math.round(twinzhiresoLayers216()*QUAPAW216.twinzhireso216.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -43084,14 +42824,12 @@ function ka215Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=siPhaseLeftS215();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+siLeanArrow215()+" 漂移 "+siDriftSpd215()+"/秒・順潮 +"+Math.round((KANSA215.sitide215.withMul-1)*100)+"% 逆潮 −"+Math.round((1-siAgainstMul215())*100)+"%・擊殺坎薩系掉坎薩珠 +"+KANSA215.sitide215.beadJade+" 玉") : ph==="tele"? ("汜潮預警 "+left.toFixed(1)+"s — 潮向 "+siLeanArrow215()+"・潮窗將至（預警 "+sitideTeleS215()+" 秒）") : ("汜潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinsireso215Wrap"), ch=document.getElementById("twinsireso215Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・汜裂擊 "+c.blast.t.toFixed(1)+"s・"+KANSA215.sitide215.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftsi215"||e.type==="rightsi215")).length;
     if(tsAlive>=2) parts.push("雙汜共鳴・迴響 "+Math.round(KANSA215.twinsireso215.echoPct*100)+"%・傷 +"+Math.round((KANSA215.twinsireso215.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙汜狂怒・攻速 ×"+KANSA215.twinsireso215.enrageAtkMul);
     if(open && twinsiresoLayers215()>0) parts.push("共鳴層 "+twinsiresoLayers215()+"/"+twinsiresoCap215()+"・傷 +"+Math.round(twinsiresoLayers215()*KANSA215.twinsireso215.perDmg*100)+"%・移速 +"+Math.round(twinsiresoLayers215()*KANSA215.twinsireso215.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -43196,14 +42934,12 @@ function io214Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=yiPhaseLeftS214();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+yiLeanArrow214()+" 漂移 "+yiDriftSpd214()+"/秒・順潮 +"+Math.round((IOWA214.yitide214.withMul-1)*100)+"% 逆潮 −"+Math.round((1-yiAgainstMul214())*100)+"%・擊殺愛荷華系掉愛荷華珠 +"+IOWA214.yitide214.beadJade+" 玉") : ph==="tele"? ("漪潮預警 "+left.toFixed(1)+"s — 潮向 "+yiLeanArrow214()+"・潮窗將至（預警 "+yitideTeleS214()+" 秒）") : ("漪潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinyireso214Wrap"), ch=document.getElementById("twinyireso214Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・漪裂擊 "+c.blast.t.toFixed(1)+"s・"+IOWA214.yitide214.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftyi214"||e.type==="rightyi214")).length;
     if(tsAlive>=2) parts.push("雙漪共鳴・迴響 "+Math.round(IOWA214.twinyireso214.echoPct*100)+"%・傷 +"+Math.round((IOWA214.twinyireso214.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙漪狂怒・攻速 ×"+IOWA214.twinyireso214.enrageAtkMul);
     if(open && twinyiresoLayers214()>0) parts.push("共鳴層 "+twinyiresoLayers214()+"/"+twinyiresoCap214()+"・傷 +"+Math.round(twinyiresoLayers214()*IOWA214.twinyireso214.perDmg*100)+"%・移速 +"+Math.round(twinyiresoLayers214()*IOWA214.twinyireso214.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -43308,14 +43044,12 @@ function om213Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=tuoPhaseLeftS213();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+tuoLeanArrow213()+" 漂移 "+tuoDriftSpd213()+"/秒・順潮 +"+Math.round((OMAHA213.tuotide213.withMul-1)*100)+"% 逆潮 −"+Math.round((1-tuoAgainstMul213())*100)+"%・擊殺奧馬哈系掉奧馬哈珠 +"+OMAHA213.tuotide213.beadJade+" 玉") : ph==="tele"? ("沱潮預警 "+left.toFixed(1)+"s — 潮向 "+tuoLeanArrow213()+"・潮窗將至（預警 "+tuotideTeleS213()+" 秒）") : ("沱潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twintuoreso213Wrap"), ch=document.getElementById("twintuoreso213Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・沱裂擊 "+c.blast.t.toFixed(1)+"s・"+OMAHA213.tuotide213.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="lefttuo213"||e.type==="righttuo213")).length;
     if(tsAlive>=2) parts.push("雙沱共鳴・迴響 "+Math.round(OMAHA213.twintuoreso213.echoPct*100)+"%・傷 +"+Math.round((OMAHA213.twintuoreso213.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙沱狂怒・攻速 ×"+OMAHA213.twintuoreso213.enrageAtkMul);
     if(open && twintuoresoLayers213()>0) parts.push("共鳴層 "+twintuoresoLayers213()+"/"+twintuoresoCap213()+"・傷 +"+Math.round(twintuoresoLayers213()*OMAHA213.twintuoreso213.perDmg*100)+"%・移速 +"+Math.round(twintuoresoLayers213()*OMAHA213.twintuoreso213.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -43420,14 +43154,12 @@ function po212Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=zhuPhaseLeftS212();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+zhuLeanArrow212()+" 漂移 "+zhuDriftSpd212()+"/秒・順潮 +"+Math.round((PONCA212.zhutide212.withMul-1)*100)+"% 逆潮 −"+Math.round((1-zhuAgainstMul212())*100)+"%・擊殺龐卡系掉龐卡珠 +"+PONCA212.zhutide212.beadJade+" 玉") : ph==="tele"? ("渚潮預警 "+left.toFixed(1)+"s — 潮向 "+zhuLeanArrow212()+"・潮窗將至（預警 "+zhutideTeleS212()+" 秒）") : ("渚潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinzhureso212Wrap"), ch=document.getElementById("twinzhureso212Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・渚裂擊 "+c.blast.t.toFixed(1)+"s・"+PONCA212.zhutide212.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftzhu212"||e.type==="rightzhu212")).length;
     if(tsAlive>=2) parts.push("雙渚共鳴・迴響 "+Math.round(PONCA212.twinzhureso212.echoPct*100)+"%・傷 +"+Math.round((PONCA212.twinzhureso212.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙渚狂怒・攻速 ×"+PONCA212.twinzhureso212.enrageAtkMul);
     if(open && twinzhuresoLayers212()>0) parts.push("共鳴層 "+twinzhuresoLayers212()+"/"+twinzhuresoCap212()+"・傷 +"+Math.round(twinzhuresoLayers212()*PONCA212.twinzhureso212.perDmg*100)+"%・移速 +"+Math.round(twinzhuresoLayers212()*PONCA212.twinzhureso212.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -43532,14 +43264,12 @@ function os211Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=shuPhaseLeftS211();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+shuLeanArrow211()+" 漂移 "+shuDriftSpd211()+"/秒・順潮 +"+Math.round((OSAGE211.shutide211.withMul-1)*100)+"% 逆潮 −"+Math.round((1-shuAgainstMul211())*100)+"%・擊殺奧塞奇系掉奧塞奇珠 +"+OSAGE211.shutide211.beadJade+" 玉") : ph==="tele"? ("曙潮預警 "+left.toFixed(1)+"s — 潮向 "+shuLeanArrow211()+"・潮窗將至（預警 "+shutideTeleS211()+" 秒）") : ("曙潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinshureso211Wrap"), ch=document.getElementById("twinshureso211Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・曙裂擊 "+c.blast.t.toFixed(1)+"s・"+OSAGE211.shutide211.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftshu211"||e.type==="rightshu211")).length;
     if(tsAlive>=2) parts.push("雙曙共鳴・迴響 "+Math.round(OSAGE211.twinshureso211.echoPct*100)+"%・傷 +"+Math.round((OSAGE211.twinshureso211.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙曙狂怒・攻速 ×"+OSAGE211.twinshureso211.enrageAtkMul);
     if(open && twinshuresoLayers211()>0) parts.push("共鳴層 "+twinshuresoLayers211()+"/"+twinshuresoCap211()+"・傷 +"+Math.round(twinshuresoLayers211()*OSAGE211.twinshureso211.perDmg*100)+"%・移速 +"+Math.round(twinshuresoLayers211()*OSAGE211.twinshureso211.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -43645,14 +43375,12 @@ function um210Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=tuanPhaseLeftS210();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+tuanLeanArrow210()+" 漂移 "+tuanDriftSpd210()+"/秒・順潮 +"+Math.round((UMATILLA210.tuantide210.withMul-1)*100)+"% 逆潮 −"+Math.round((1-tuanAgainstMul210())*100)+"%・擊殺烏馬蒂拉系掉烏馬蒂拉珠 +"+UMATILLA210.tuantide210.beadJade+" 玉") : ph==="tele"? ("湍潮預警 "+left.toFixed(1)+"s — 潮向 "+tuanLeanArrow210()+"・潮窗將至（預警 "+tuantideTeleS210()+" 秒）") : ("湍潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twintuanreso210Wrap"), ch=document.getElementById("twintuanreso210Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・湍裂擊 "+c.blast.t.toFixed(1)+"s・"+UMATILLA210.tuantide210.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="lefttuan210"||e.type==="righttuan210")).length;
     if(tsAlive>=2) parts.push("雙湍共鳴・迴響 "+Math.round(UMATILLA210.twintuanreso210.echoPct*100)+"%・傷 +"+Math.round((UMATILLA210.twintuanreso210.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙湍狂怒・攻速 ×"+UMATILLA210.twintuanreso210.enrageAtkMul);
     if(open && twintuanresoLayers210()>0) parts.push("共鳴層 "+twintuanresoLayers210()+"/"+twintuanresoCap210()+"・傷 +"+Math.round(twintuanresoLayers210()*UMATILLA210.twintuanreso210.perDmg*100)+"%・移速 +"+Math.round(twintuanresoLayers210()*UMATILLA210.twintuanreso210.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -43758,14 +43486,12 @@ function sp209Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=jiPhaseLeftS209();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+jiLeanArrow209()+" 漂移 "+jiDriftSpd209()+"/秒・順潮 +"+Math.round((SPOKANE209.jitide209.withMul-1)*100)+"% 逆潮 −"+Math.round((1-jiAgainstMul209())*100)+"%・擊殺斯波坎系掉斯波坎珠 +"+SPOKANE209.jitide209.beadJade+" 玉") : ph==="tele"? ("磧潮預警 "+left.toFixed(1)+"s — 潮向 "+jiLeanArrow209()+"・潮窗將至（預警 "+jitideTeleS209()+" 秒）") : ("磧潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinjireso209Wrap"), ch=document.getElementById("twinjireso209Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・磧裂擊 "+c.blast.t.toFixed(1)+"s・"+SPOKANE209.jitide209.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftji209"||e.type==="rightji209")).length;
     if(tsAlive>=2) parts.push("雙磧共鳴・迴響 "+Math.round(SPOKANE209.twinjireso209.echoPct*100)+"%・傷 +"+Math.round((SPOKANE209.twinjireso209.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙磧狂怒・攻速 ×"+SPOKANE209.twinjireso209.enrageAtkMul);
     if(open && twinjiresoLayers209()>0) parts.push("共鳴層 "+twinjiresoLayers209()+"/"+twinjiresoCap209()+"・傷 +"+Math.round(twinjiresoLayers209()*SPOKANE209.twinjireso209.perDmg*100)+"%・移速 +"+Math.round(twinjiresoLayers209()*SPOKANE209.twinjireso209.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -43871,14 +43597,12 @@ function ya208Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=jianPhaseLeftS208();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+jianLeanArrow208()+" 漂移 "+jianDriftSpd208()+"/秒・順潮 +"+Math.round((YAKAMA208.jiantide208.withMul-1)*100)+"% 逆潮 −"+Math.round((1-jianAgainstMul208())*100)+"%・擊殺雅卡馬系掉雅卡馬珠 +"+YAKAMA208.jiantide208.beadJade+" 玉") : ph==="tele"? ("澗潮預警 "+left.toFixed(1)+"s — 潮向 "+jianLeanArrow208()+"・潮窗將至（預警 "+jiantideTeleS208()+" 秒）") : ("澗潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinjianreso208Wrap"), ch=document.getElementById("twinjianreso208Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・澗裂擊 "+c.blast.t.toFixed(1)+"s・"+YAKAMA208.jiantide208.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftjian208"||e.type==="rightjian208")).length;
     if(tsAlive>=2) parts.push("雙澗共鳴・迴響 "+Math.round(YAKAMA208.twinjianreso208.echoPct*100)+"%・傷 +"+Math.round((YAKAMA208.twinjianreso208.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙澗狂怒・攻速 ×"+YAKAMA208.twinjianreso208.enrageAtkMul);
     if(open && twinjianresoLayers208()>0) parts.push("共鳴層 "+twinjianresoLayers208()+"/"+twinjianresoCap208()+"・傷 +"+Math.round(twinjianresoLayers208()*YAKAMA208.twinjianreso208.perDmg*100)+"%・移速 +"+Math.round(twinjianresoLayers208()*YAKAMA208.twinjianreso208.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -43984,14 +43708,12 @@ function np207Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=tanPhaseLeftS207();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+tanLeanArrow207()+" 漂移 "+tanDriftSpd207()+"/秒・順潮 +"+Math.round((NEZPERCE207.tantide207.withMul-1)*100)+"% 逆潮 −"+Math.round((1-tanAgainstMul207())*100)+"%・擊殺內茲珀斯系掉內茲珀斯珠 +"+NEZPERCE207.tantide207.beadJade+" 玉") : ph==="tele"? ("潭潮預警 "+left.toFixed(1)+"s — 潮向 "+tanLeanArrow207()+"・潮窗將至（預警 "+tantideTeleS207()+" 秒）") : ("潭潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twintanreso207Wrap"), ch=document.getElementById("twintanreso207Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・潭裂擊 "+c.blast.t.toFixed(1)+"s・"+NEZPERCE207.tantide207.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="lefttan207"||e.type==="righttan207")).length;
     if(tsAlive>=2) parts.push("雙潭共鳴・迴響 "+Math.round(NEZPERCE207.twintanreso207.echoPct*100)+"%・傷 +"+Math.round((NEZPERCE207.twintanreso207.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙潭狂怒・攻速 ×"+NEZPERCE207.twintanreso207.enrageAtkMul);
     if(open && twintanresoLayers207()>0) parts.push("共鳴層 "+twintanresoLayers207()+"/"+twintanresoCap207()+"・傷 +"+Math.round(twintanresoLayers207()*NEZPERCE207.twintanreso207.perDmg*100)+"%・移速 +"+Math.round(twintanresoLayers207()*NEZPERCE207.twintanreso207.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -44097,14 +43819,12 @@ function mo206Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=tingPhaseLeftS206();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+tingLeanArrow206()+" 漂移 "+tingDriftSpd206()+"/秒・順潮 +"+Math.round((MODOC206.tingtide206.withMul-1)*100)+"% 逆潮 −"+Math.round((1-tingAgainstMul206())*100)+"%・擊殺莫多克系掉莫多克珠 +"+MODOC206.tingtide206.beadJade+" 玉") : ph==="tele"? ("汀潮預警 "+left.toFixed(1)+"s — 潮向 "+tingLeanArrow206()+"・潮窗將至（預警 "+tingtideTeleS206()+" 秒）") : ("汀潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twintingreso206Wrap"), ch=document.getElementById("twintingreso206Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・汀裂擊 "+c.blast.t.toFixed(1)+"s・"+MODOC206.tingtide206.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftting206"||e.type==="rightting206")).length;
     if(tsAlive>=2) parts.push("雙汀共鳴・迴響 "+Math.round(MODOC206.twintingreso206.echoPct*100)+"%・傷 +"+Math.round((MODOC206.twintingreso206.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙汀狂怒・攻速 ×"+MODOC206.twintingreso206.enrageAtkMul);
     if(open && twintingresoLayers206()>0) parts.push("共鳴層 "+twintingresoLayers206()+"/"+twintingresoCap206()+"・傷 +"+Math.round(twintingresoLayers206()*MODOC206.twintingreso206.perDmg*100)+"%・移速 +"+Math.round(twintingresoLayers206()*MODOC206.twintingreso206.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -44210,14 +43930,12 @@ function wa205Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=huiPhaseLeftS205();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+huiLeanArrow205()+" 漂移 "+huiDriftSpd205()+"/秒・順潮 +"+Math.round((WASHOE205.huitide205.withMul-1)*100)+"% 逆潮 −"+Math.round((1-huiAgainstMul205())*100)+"%・擊殺瓦肖系掉瓦肖珠 +"+WASHOE205.huitide205.beadJade+" 玉") : ph==="tele"? ("檜潮預警 "+left.toFixed(1)+"s — 潮向 "+huiLeanArrow205()+"・潮窗將至（預警 "+huitideTeleS205()+" 秒）") : ("檜潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinhuireso205Wrap"), ch=document.getElementById("twinhuireso205Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・檜裂擊 "+c.blast.t.toFixed(1)+"s・"+WASHOE205.huitide205.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="lefthui205"||e.type==="righthui205")).length;
     if(tsAlive>=2) parts.push("雙檜共鳴・迴響 "+Math.round(WASHOE205.twinhuireso205.echoPct*100)+"%・傷 +"+Math.round((WASHOE205.twinhuireso205.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙檜狂怒・攻速 ×"+WASHOE205.twinhuireso205.enrageAtkMul);
     if(open && twinhuiresoLayers205()>0) parts.push("共鳴層 "+twinhuiresoLayers205()+"/"+twinhuiresoCap205()+"・傷 +"+Math.round(twinhuiresoLayers205()*WASHOE205.twinhuireso205.perDmg*100)+"%・移速 +"+Math.round(twinhuiresoLayers205()*WASHOE205.twinhuireso205.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -44323,14 +44041,12 @@ function pa204Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=reedPhaseLeftS204();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+reedLeanArrow204()+" 漂移 "+reedDriftSpd204()+"/秒・順潮 +"+Math.round((PAIUTE204.reedtide204.withMul-1)*100)+"% 逆潮 −"+Math.round((1-reedAgainstMul204())*100)+"%・擊殺派尤特系掉派尤特珠 +"+PAIUTE204.reedtide204.beadJade+" 玉") : ph==="tele"? ("葦潮預警 "+left.toFixed(1)+"s — 潮向 "+reedLeanArrow204()+"・潮窗將至（預警 "+reedtideTeleS204()+" 秒）") : ("葦潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinreedreso204Wrap"), ch=document.getElementById("twinreedreso204Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・葦裂擊 "+c.blast.t.toFixed(1)+"s・"+PAIUTE204.reedtide204.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftreed204"||e.type==="rightreed204")).length;
     if(tsAlive>=2) parts.push("雙葦共鳴・迴響 "+Math.round(PAIUTE204.twinreedreso204.echoPct*100)+"%・傷 +"+Math.round((PAIUTE204.twinreedreso204.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙葦狂怒・攻速 ×"+PAIUTE204.twinreedreso204.enrageAtkMul);
     if(open && twinreedresoLayers204()>0) parts.push("共鳴層 "+twinreedresoLayers204()+"/"+twinreedresoCap204()+"・傷 +"+Math.round(twinreedresoLayers204()*PAIUTE204.twinreedreso204.perDmg*100)+"%・移速 +"+Math.round(twinreedresoLayers204()*PAIUTE204.twinreedreso204.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -44436,14 +44152,12 @@ function sh203Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=sagePhaseLeftS203();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+sageLeanArrow203()+" 漂移 "+sageDriftSpd203()+"/秒・順潮 +"+Math.round((SHOSHONE203.sagetide203.withMul-1)*100)+"% 逆潮 −"+Math.round((1-sageAgainstMul203())*100)+"%・擊殺肖肖尼系掉肖肖尼珠 +"+SHOSHONE203.sagetide203.beadJade+" 玉") : ph==="tele"? ("蒿潮預警 "+left.toFixed(1)+"s — 潮向 "+sageLeanArrow203()+"・潮窗將至（預警 "+sagetideTeleS203()+" 秒）") : ("蒿潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinsagereso203Wrap"), ch=document.getElementById("twinsagereso203Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・蒿裂擊 "+c.blast.t.toFixed(1)+"s・"+SHOSHONE203.sagetide203.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftsage203"||e.type==="rightsage203")).length;
     if(tsAlive>=2) parts.push("雙蒿共鳴・迴響 "+Math.round(SHOSHONE203.twinsagereso203.echoPct*100)+"%・傷 +"+Math.round((SHOSHONE203.twinsagereso203.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙蒿狂怒・攻速 ×"+SHOSHONE203.twinsagereso203.enrageAtkMul);
     if(open && twinsageresoLayers203()>0) parts.push("共鳴層 "+twinsageresoLayers203()+"/"+twinsageresoCap203()+"・傷 +"+Math.round(twinsageresoLayers203()*SHOSHONE203.twinsagereso203.perDmg*100)+"%・移速 +"+Math.round(twinsageresoLayers203()*SHOSHONE203.twinsagereso203.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -44549,14 +44263,12 @@ function bf202Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=hoofPhaseLeftS202();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+hoofLeanArrow202()+" 漂移 "+hoofDriftSpd202()+"/秒・順潮 +"+Math.round((BLACKFOOT202.hooftide202.withMul-1)*100)+"% 逆潮 −"+Math.round((1-hoofAgainstMul202())*100)+"%・擊殺黑腳系掉黑腳珠 +"+BLACKFOOT202.hooftide202.beadJade+" 玉") : ph==="tele"? ("蹄潮預警 "+left.toFixed(1)+"s — 潮向 "+hoofLeanArrow202()+"・潮窗將至（預警 "+hooftideTeleS202()+" 秒）") : ("蹄潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinhoofreso202Wrap"), ch=document.getElementById("twinhoofreso202Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・吞原重踏 "+c.blast.t.toFixed(1)+"s・"+BLACKFOOT202.hooftide202.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="lefthoof202"||e.type==="righthoof202")).length;
     if(tsAlive>=2) parts.push("雙蹄共鳴・迴響 "+Math.round(BLACKFOOT202.twinhoofreso202.echoPct*100)+"%・傷 +"+Math.round((BLACKFOOT202.twinhoofreso202.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙蹄狂怒・攻速 ×"+BLACKFOOT202.twinhoofreso202.enrageAtkMul);
     if(open && twinhoofresoLayers202()>0) parts.push("共鳴層 "+twinhoofresoLayers202()+"/"+twinhoofresoCap202()+"・傷 +"+Math.round(twinhoofresoLayers202()*BLACKFOOT202.twinhoofreso202.perDmg*100)+"%・移速 +"+Math.round(twinhoofresoLayers202()*BLACKFOOT202.twinhoofreso202.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -44662,14 +44374,12 @@ function com201Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=gallopPhaseLeftS201();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+gallopLeanArrow201()+" 漂移 "+gallopDriftSpd201()+"/秒・順潮 +"+Math.round((COMANCHE201.galloptide201.withMul-1)*100)+"% 逆潮 −"+Math.round((1-gallopAgainstMul201())*100)+"%・擊殺科曼奇系掉科曼奇珠 +"+COMANCHE201.galloptide201.beadJade+" 玉") : ph==="tele"? ("馳潮預警 "+left.toFixed(1)+"s — 潮向 "+gallopLeanArrow201()+"・潮窗將至（預警 "+galloptideTeleS201()+" 秒）") : ("馳潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("twinsteedreso201Wrap"), ch=document.getElementById("twinsteedreso201Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・噬原裂擊 "+c.blast.t.toFixed(1)+"s・"+COMANCHE201.galloptide201.blastDmg+" 傷・錐外安全");
     const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftsteed201"||e.type==="rightsteed201")).length;
     if(tsAlive>=2) parts.push("雙駿共鳴・迴響 "+Math.round(COMANCHE201.twinsteedreso201.echoPct*100)+"%・傷 +"+Math.round((COMANCHE201.twinsteedreso201.twinDmgMul-1)*100)+"%");
     else if(tsAlive===1) parts.push("⚠雙駿狂怒・攻速 ×"+COMANCHE201.twinsteedreso201.enrageAtkMul);
     if(open && twinsteedresoLayers201()>0) parts.push("共鳴層 "+twinsteedresoLayers201()+"/"+twinsteedresoCap201()+"・傷 +"+Math.round(twinsteedresoLayers201()*COMANCHE201.twinsteedreso201.perDmg*100)+"%・移速 +"+Math.round(twinsteedresoLayers201()*COMANCHE201.twinsteedreso201.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -44775,14 +44485,12 @@ function ara200Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=pipePhaseLeftS200();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+pipeLeanArrow200()+" 漂移 "+pipeDriftSpd200()+"/秒・順潮 +"+Math.round((ARAPAHO200.flatpipetide200.withMul-1)*100)+"% 逆潮 −"+Math.round((1-pipeAgainstMul200())*100)+"%・擊殺阿拉帕霍系掉阿拉帕霍珠 +"+ARAPAHO200.flatpipetide200.beadJade+" 玉") : ph==="tele"? ("扁管潮預警 "+left.toFixed(1)+"s — 潮向 "+pipeLeanArrow200()+"・潮窗將至（預警 "+flatpipetideTeleS200()+" 秒）") : ph==="ebb"? ("扁管潮退潮 "+left.toFixed(1)+"s — 潮水退緊") : ("扁管潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
   const el=document.getElementById("turtleduckreso200Wrap"), ch=document.getElementById("turtleduckreso200Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・潛淵裂擊 "+c.blast.t.toFixed(1)+"s・"+ARAPAHO200.flatpipetide200.blastDmg+" 傷・錐外安全");
     const tdAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="diveturtle200"||e.type==="redduck200")).length;
     if(tdAlive>=2) parts.push("龜鴨共鳴・迴響 "+Math.round(ARAPAHO200.turtleduckreso200.echoPct*100)+"%・傷 +"+Math.round((ARAPAHO200.turtleduckreso200.twinDmgMul-1)*100)+"%");
     else if(tdAlive===1) parts.push("⚠龜鴨狂怒・攻速 ×"+ARAPAHO200.turtleduckreso200.enrageAtkMul);
     if(open && turtleduckresoLayers200()>0) parts.push("共鳴層 "+turtleduckresoLayers200()+"/"+turtleduckresoCap200()+"・傷 +"+Math.round(turtleduckresoLayers200()*ARAPAHO200.turtleduckreso200.perDmg*100)+"%・移速 +"+Math.round(turtleduckresoLayers200()*ARAPAHO200.turtleduckreso200.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -44890,14 +44598,12 @@ function kio199Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=sunPhaseLeftS199();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("舞圈窗 "+left.toFixed(1)+"s — 沿舞圈漂移 "+sunDriftSpd199()+"/秒・順舞 +"+Math.round((KIOWA199.sundancetide199.withMul-1)*100)+"% 逆舞 −"+Math.round((1-sunAgainstMul199())*100)+"%・擊殺凱奧瓦系掉凱奧瓦珠 +"+KIOWA199.sundancetide199.beadJade+" 玉") : ph==="tele"? ("太陽舞潮預警 "+left.toFixed(1)+"s — 舞圈窗將至（預警 "+sundancetideTeleS199()+" 秒）") : ("太陽舞潮平靜 "+left.toFixed(1)+"s — 舞圈未起"); } }
   const el=document.getElementById("splitreso199Wrap"), ch=document.getElementById("splitreso199Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・吞日裂擊 "+c.blast.t.toFixed(1)+"s・"+KIOWA199.sundancetide199.blastDmg+" 傷・錐外安全");
     const splitAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="splitl199"||e.type==="splitr199")).length;
     if(splitAlive>=2) parts.push("裂子共鳴・迴響 "+Math.round(KIOWA199.splitreso199.echoPct*100)+"%・傷 +"+Math.round((KIOWA199.splitreso199.twinDmgMul-1)*100)+"%");
     else if(splitAlive===1) parts.push("⚠裂子狂怒・攻速 ×"+KIOWA199.splitreso199.enrageAtkMul);
     if(open && splitresoLayers199()>0) parts.push("共鳴層 "+splitresoLayers199()+"/"+splitresoCap199()+"・傷 +"+Math.round(splitresoLayers199()*KIOWA199.splitreso199.perDmg*100)+"%・移速 +"+Math.round(splitresoLayers199()*KIOWA199.splitreso199.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -45003,14 +44709,12 @@ function che198Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=arrowPhaseLeftS198();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("遷徙窗 "+left.toFixed(1)+"s — 箭傾 "+arrowLeanArrow198()+"・地面敵漂移 "+arrowDriftSpd198()+"/秒・順傾 +"+Math.round((CHEYENNE198.arrowtide198.withMul-1)*100)+"% 逆行 −"+Math.round((1-arrowAgainstMul198())*100)+"%・擊殺夏安系掉夏安珠 +"+CHEYENNE198.arrowtide198.beadJade+" 玉") : ph==="tele"? ("四箭潮預警 "+left.toFixed(1)+"s — 箭傾 "+arrowLeanArrow198()+"・遷徙窗將至（預警 "+arrowtideTeleS198()+" 秒）") : ("四箭潮平靜 "+left.toFixed(1)+"s — 桿未傾"); } }
   const el=document.getElementById("buffaloreso198Wrap"), ch=document.getElementById("buffaloreso198Chep");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・四箭裂擊 "+c.blast.t.toFixed(1)+"s・"+CHEYENNE198.arrowtide198.blastDmg+" 傷・錐外安全");
     const buffaloAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="hatguardl198"||e.type==="hatguardr198")).length;
     if(buffaloAlive>=2) parts.push("聖帽共鳴・迴響 "+Math.round(CHEYENNE198.buffaloreso198.echoPct*100)+"%・傷 +"+Math.round((CHEYENNE198.buffaloreso198.twinDmgMul-1)*100)+"%");
     else if(buffaloAlive===1) parts.push("⚠雙衛狂怒・攻速 ×"+CHEYENNE198.buffaloreso198.enrageAtkMul);
     if(open && buffaloresoLayers198()>0) parts.push("共鳴層 "+buffaloresoLayers198()+"/"+buffaloresoCap198()+"・傷 +"+Math.round(buffaloresoLayers198()*CHEYENNE198.buffaloreso198.perDmg*100)+"%・移速 +"+Math.round(buffaloresoLayers198()*CHEYENNE198.buffaloreso198.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -45116,14 +44820,12 @@ function chi197Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=polePhaseLeftS197();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("遷徙窗 "+left.toFixed(1)+"s — 桿傾 "+poleLeanArrow197()+"・地面敵漂移 "+poleDriftSpd197()+"/秒・順傾 +"+Math.round((CHICKASAW197.poletide197.withMul-1)*100)+"% 逆行 −"+Math.round((1-poleAgainstMul197())*100)+"%・擊殺奇克索系掉奇克索珠 +"+CHICKASAW197.poletide197.beadJade+" 玉") : ph==="tele"? ("聖桿潮預警 "+left.toFixed(1)+"s — 桿傾 "+poleLeanArrow197()+"・遷徙窗將至（預警 "+poletideTeleS197()+" 秒）") : ("聖桿潮平靜 "+left.toFixed(1)+"s — 桿未傾"); } }
   const el=document.getElementById("twinreso197Wrap"), ch=document.getElementById("twinreso197Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・聖桿裂擊 "+c.blast.t.toFixed(1)+"s・"+CHICKASAW197.poletide197.blastDmg+" 傷・錐外安全");
     const twinAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="chata197"||e.type==="chiksa197")).length;
     if(twinAlive>=2) parts.push("雙子共鳴・迴響 "+Math.round(CHICKASAW197.twinreso197.echoPct*100)+"%・傷 +"+Math.round((CHICKASAW197.twinreso197.twinDmgMul-1)*100)+"%");
     else if(twinAlive===1) parts.push("⚠雙子狂怒・攻速 ×"+CHICKASAW197.twinreso197.enrageAtkMul);
     if(open && twinresoLayers197()>0) parts.push("共鳴層 "+twinresoLayers197()+"/"+twinresoCap197()+"・傷 +"+Math.round(twinresoLayers197()*CHICKASAW197.twinreso197.perDmg*100)+"%・移速 +"+Math.round(twinresoLayers197()*CHICKASAW197.twinreso197.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -45217,11 +44919,9 @@ function paw196Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=pawPawneetidePhase196(), left=pawneetidePhaseLeftS196();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺波尼系掉波尼珠 +"+PAWNEE196.pawneetide196.beadJade+" 玉・潮壓 0") : ph==="tele"? ("波尼潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+pawneetideTeleS196()+" 秒）") : ("波尼潮壓 "+left.toFixed(1)+"s — 窗外 "+pawneetideDps196()+"/秒"); } }
   const el=document.getElementById("pawneereso196Wrap"), ch=document.getElementById("pawneereso196Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・波尼裂擊 "+c.blast.t.toFixed(1)+"s・"+PAWNEE196.pawneetide196.blastDmg+" 傷・錐外安全");
     if(open && pawneeresoLayers196()>0) parts.push("共鳴層 "+pawneeresoLayers196()+"/"+pawneeresoCap196()+"・傷 +"+Math.round(pawneeresoLayers196()*PAWNEE196.pawneereso196.perDmg*100)+"%・移速 +"+Math.round(pawneeresoLayers196()*PAWNEE196.pawneereso196.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -45314,11 +45014,9 @@ function zun195Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=zunZunitidePhase195(), left=zunitidePhaseLeftS195();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺祖尼系掉祖尼珠 +"+ZUNI195.zunitide195.beadJade+" 玉・潮壓 0") : ph==="tele"? ("祖尼潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+zunitideTeleS195()+" 秒）") : ("祖尼潮壓 "+left.toFixed(1)+"s — 窗外 "+zunitideDps195()+"/秒"); } }
   const el=document.getElementById("zunireso195Wrap"), ch=document.getElementById("zunireso195Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・祖尼裂擊 "+c.blast.t.toFixed(1)+"s・"+ZUNI195.zunitide195.blastDmg+" 傷・錐外安全");
     if(open && zuniresoLayers195()>0) parts.push("共鳴層 "+zuniresoLayers195()+"/"+zuniresoCap195()+"・傷 +"+Math.round(zuniresoLayers195()*ZUNI195.zunireso195.perDmg*100)+"%・移速 +"+Math.round(zuniresoLayers195()*ZUNI195.zunireso195.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -45415,11 +45113,9 @@ function pur194Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=purCoppertidePhase194(), left=coppertidePhaseLeftS194();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("銅火窗 "+left.toFixed(1)+"s — 擊殺普雷佩查系掉普雷佩查珠 +"+PUREPECHA194.coppertide194.beadJade+" 玉・銅火壓 0") : ph==="tele"? ("銅火潮預警 "+left.toFixed(1)+"s — 銅火窗將至（預警 "+coppertideTeleS194()+" 秒）") : ("銅火壓 "+left.toFixed(1)+"s — 窗外 "+coppertideDps194()+"/秒"); } }
   const el=document.getElementById("fishfire194Wrap"), ch=document.getElementById("fishfire194Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・銅火裂擊 "+c.blast.t.toFixed(1)+"s・"+PUREPECHA194.coppertide194.blastDmg+" 傷・錐外安全");
     if(open && fishfireLayers194()>0) parts.push("漁火層 "+fishfireLayers194()+"/"+fishfireCap194()+"・傷 +"+Math.round(fishfireLayers194()*PUREPECHA194.fishfire194.perDmg*100)+"%・移速 +"+Math.round(fishfireLayers194()*PUREPECHA194.fishfire194.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -45516,11 +45212,9 @@ function che193Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=cheFiretidePhase193(), left=firetidePhaseLeftS193();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("火窗 "+left.toFixed(1)+"s — 擊殺車臣系掉車臣珠 +"+CHECHEN193.firetide193.beadJade+" 玉・盜火壓 0") : ph==="tele"? ("盜火潮預警 "+left.toFixed(1)+"s — 火窗將至（預警 "+firetideTeleS193()+" 秒）") : ("盜火壓 "+left.toFixed(1)+"s — 窗外 "+firetideDps193()+"/秒"); } }
   const el=document.getElementById("fireseed193Wrap"), ch=document.getElementById("fireseed193Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・巴什拉姆裂擊 "+c.blast.t.toFixed(1)+"s・"+CHECHEN193.firetide193.blastDmg+" 傷・錐外安全");
     if(open && fireseedLayers193()>0) parts.push("火層 "+fireseedLayers193()+"/"+fireseedCap193()+"・傷 +"+Math.round(fireseedLayers193()*CHECHEN193.fireseed193.perDmg*100)+"%・移速 +"+Math.round(fireseedLayers193()*CHECHEN193.fireseed193.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -45617,11 +45311,9 @@ function abk192Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=abkBlacktidePhase192(), left=blacktidePhaseLeftS192();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺阿布哈茲系掉阿布哈茲珠 +"+ABKHAZ192.blacktide192.beadJade+" 玉・黑海壓 0") : ph==="tele"? ("黑海潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+blacktideTeleS192()+" 秒）") : ("黑海壓 "+left.toFixed(1)+"s — 窗外 "+blacktideDps192()+"/秒"); } }
   const el=document.getElementById("abkreso192Wrap"), ch=document.getElementById("abkreso192Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・縛山裂擊 "+c.blast.t.toFixed(1)+"s・"+ABKHAZ192.blacktide192.blastDmg+" 傷・錐外安全");
     if(open && abkresoLayers192()>0) parts.push("沫層 "+abkresoLayers192()+"/"+abkresoCap192()+"・傷 +"+Math.round(abkresoLayers192()*ABKHAZ192.abkreso192.perDmg*100)+"%・移速 +"+Math.round(abkresoLayers192()*ABKHAZ192.abkreso192.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -45717,11 +45409,9 @@ function kyr191Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=kyrWartidePhase191(), left=wartidePhaseLeftS191();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺吉爾吉斯系掉瑪納斯珠 +"+KYRGYZ191.wartide191.beadJade+" 玉・戰潮壓 0") : ph==="tele"? ("戰潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+wartideTeleS191()+" 秒）") : ("戰潮壓 "+left.toFixed(1)+"s — 窗外 "+wartideDps191()+"/秒"); } }
   const el=document.getElementById("eaglereso191Wrap"), ch=document.getElementById("eaglereso191Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・天山裂擊 "+c.blast.t.toFixed(1)+"s・"+KYRGYZ191.wartide191.blastDmg+" 傷・錐外安全");
     if(open && eagleresoLayers191()>0) parts.push("鷹層 "+eagleresoLayers191()+"/"+eagleresoCap191()+"・傷 +"+Math.round(eagleresoLayers191()*KYRGYZ191.eaglereso191.perDmg*100)+"%・移速 +"+Math.round(eagleresoLayers191()*KYRGYZ191.eaglereso191.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -45814,11 +45504,9 @@ function nuu190Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=nuuMingtidePhase190(), left=mingtidePhaseLeftS190();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺努查系掉溟珠 +"+NUUCHAHNULTH190.mingtide190.beadJade+" 玉・溟潮壓 0") : ph==="tele"? ("溟潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+mingtideTeleS190()+" 秒）") : ("溟潮壓 "+left.toFixed(1)+"s — 窗外 "+mingtideDps190()+"/秒"); } }
   const el=document.getElementById("mingling190Wrap"), ch=document.getElementById("mingling190Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・化形溟瞳 "+c.blast.t.toFixed(1)+"s・"+NUUCHAHNULTH190.mingtide190.blastDmg+" 傷・錐外安全");
     if(open && minglingLayers190()>0) parts.push("溟層 "+minglingLayers190()+"/"+minglingCap190()+"・傷 +"+Math.round(minglingLayers190()*NUUCHAHNULTH190.mingling190.perDmg*100)+"%・移速 +"+Math.round(minglingLayers190()*NUUCHAHNULTH190.mingling190.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -45911,11 +45599,9 @@ function kwak189Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=kwakDualtidePhase189(), left=dualtidePhaseLeftS189();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺夸夸系掉銅珠 +"+KWAK189.dualtide189.beadJade+" 玉・雙首潮壓 0") : ph==="tele"? ("雙首潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+dualtideTeleS189()+" 秒）") : ("雙首潮壓 "+left.toFixed(1)+"s — 窗外 "+dualtideDps189()+"/秒"); } }
   const el=document.getElementById("thunderling189Wrap"), ch=document.getElementById("thunderling189Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・雙首石瞳 "+c.blast.t.toFixed(1)+"s・"+KWAK189.dualtide189.blastDmg+" 傷・錐外安全");
     if(open && thunderlingLayers189()>0) parts.push("雷層 "+thunderlingLayers189()+"/"+thunderlingCap189()+"・傷 +"+Math.round(thunderlingLayers189()*KWAK189.thunderling189.perDmg*100)+"%・移速 +"+Math.round(thunderlingLayers189()*KWAK189.thunderling189.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -46007,11 +45693,9 @@ function tlingit188Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=tlingitTotemtidePhase188(), left=totemtidePhaseLeftS188();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺特林吉特系掉圖騰珠 +"+TLINGIT188.totemtide188.beadJade+" 玉・圖騰潮壓 0") : ph==="tele"? ("圖騰潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+totemtideTeleS188()+" 秒）") : ("圖騰潮壓 "+left.toFixed(1)+"s — 窗外 "+totemtideDps188()+"/秒"); } }
   const el=document.getElementById("whaleling188Wrap"), ch=document.getElementById("whaleling188Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・庫什達卡重墜 "+c.blast.t.toFixed(1)+"s・"+TLINGIT188.totemtide188.blastDmg+" 傷・環外安全");
     if(open && whalelingLayers188()>0) parts.push("鯨層 "+whalelingLayers188()+"/"+whalelingCap188()+"・傷 +"+Math.round(whalelingLayers188()*TLINGIT188.whaleling188.perDmg*100)+"%・移速 +"+Math.round(whalelingLayers188()*TLINGIT188.whaleling188.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -46103,11 +45787,9 @@ function yupik187Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=yupikDrifticePhase187(), left=drifticePhaseLeftS187();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("浮冰窗 "+left.toFixed(1)+"s — 擊殺尤皮克系掉浮冰珠 +"+YUPIK187.driftice187.beadJade+" 玉・冰壓 0") : ph==="tele"? ("浮冰潮預警 "+left.toFixed(1)+"s — 浮冰窗將至（預警 "+drifticeTeleS187()+" 秒）") : ("冰壓 "+left.toFixed(1)+"s — 窗外 "+drifticeDps187()+"/秒"); } }
   const el=document.getElementById("tuunling187Wrap"), ch=document.getElementById("tuunling187Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・浮冰重墜 "+c.blast.t.toFixed(1)+"s・"+YUPIK187.driftice187.blastDmg+" 傷・環外安全");
     if(open && tuunlingLayers187()>0) parts.push("圖恩層 "+tuunlingLayers187()+"/"+tuunlingCap187()+"・傷 +"+Math.round(tuunlingLayers187()*YUPIK187.tuunling187.perDmg*100)+"%・移速 +"+Math.round(tuunlingLayers187()*YUPIK187.tuunling187.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -46199,11 +45881,9 @@ function itelmen186Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=itelmenEruptionPhase186(), left=eruptionPhaseLeftS186();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("靜窗 "+left.toFixed(1)+"s — 擊殺伊捷爾緬系掉熔珠 +"+ITELMEN186.eruption186.beadJade+" 玉・熔壓 0") : ph==="tele"? ("噴發預警 "+left.toFixed(1)+"s — 靜窗將至（預警 "+eruptionTeleS186()+" 秒）") : ("熔壓 "+left.toFixed(1)+"s — 窗外 "+eruptionDps186()+"/秒"); } }
   const el=document.getElementById("salmonling186Wrap"), ch=document.getElementById("salmonling186Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・熔岩重墜 "+c.blast.t.toFixed(1)+"s・"+ITELMEN186.eruption186.blastDmg+" 傷・環外安全");
     if(open && salmonlingLayers186()>0) parts.push("鮭層 "+salmonlingLayers186()+"/"+salmonlingCap186()+"・傷 +"+Math.round(salmonlingLayers186()*ITELMEN186.salmonling186.perDmg*100)+"%・移速 +"+Math.round(salmonlingLayers186()*ITELMEN186.salmonling186.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -46294,11 +45974,9 @@ function aleut185Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=aleutFogtidePhase185(), left=fogtidePhaseLeftS185();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺阿留申系掉霧潮珠 +"+ALEUT185.fogtide185.beadJade+" 玉・霧潮壓 0") : ph==="tele"? ("霧潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+fogtideTeleS185()+" 秒）") : ("霧潮壓 "+left.toFixed(1)+"s — 窗外 "+fogtideDps185()+"/秒"); } }
   const el=document.getElementById("fogling185Wrap"), ch=document.getElementById("fogling185Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・霧潮重墜 "+c.blast.t.toFixed(1)+"s・"+ALEUT185.fogtide185.blastDmg+" 傷・環外安全");
     if(open && foglingLayers185()>0) parts.push("霧層 "+foglingLayers185()+"/"+foglingCap185()+"・傷 +"+Math.round(foglingLayers185()*ALEUT185.fogling185.perDmg*100)+"%・移速 +"+Math.round(foglingLayers185()*ALEUT185.fogling185.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -46389,11 +46067,9 @@ function koryak184Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=koryakVolcanotidePhase184(), left=volcanotidePhaseLeftS184();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺科里亞克系掉火山珠 +"+KORYAK184.volcanotide184.beadJade+" 玉・火山潮壓 0") : ph==="tele"? ("火山潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+volcanotideTeleS184()+" 秒）") : ("火山潮壓 "+left.toFixed(1)+"s — 窗外 "+volcanotideDps184()+"/秒"); } }
   const el=document.getElementById("ravenling184Wrap"), ch=document.getElementById("ravenling184Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・奎金納庫重墜 "+c.blast.t.toFixed(1)+"s・"+KORYAK184.volcanotide184.blastDmg+" 傷・環外安全");
     if(open && ravenlingLayers184()>0) parts.push("鴉靈層 "+ravenlingLayers184()+"/"+ravenlingCap184()+"・傷 +"+Math.round(ravenlingLayers184()*KORYAK184.ravenling184.perDmg*100)+"%・移速 +"+Math.round(ravenlingLayers184()*KORYAK184.ravenling184.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -46484,11 +46160,9 @@ function selkup183Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=selkupForesttidePhase183(), left=foresttidePhaseLeftS183();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺塞爾庫普系掉塞珠 +"+SELKUP183.foresttide183.beadJade+" 玉・林潮壓 0") : ph==="tele"? ("林潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+foresttideTeleS183()+" 秒）") : ("林潮壓 "+left.toFixed(1)+"s — 窗外 "+foresttideDps183()+"/秒"); } }
   const el=document.getElementById("riverling183Wrap"), ch=document.getElementById("riverling183Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・塔茲重湧 "+c.blast.t.toFixed(1)+"s・"+SELKUP183.foresttide183.blastDmg+" 傷・環外安全");
     if(open && riverlingLayers183()>0) parts.push("河靈層 "+riverlingLayers183()+"/"+riverlingCap183()+"・傷 +"+Math.round(riverlingLayers183()*SELKUP183.riverling183.perDmg*100)+"%・移速 +"+Math.round(riverlingLayers183()*SELKUP183.riverling183.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -46579,11 +46253,9 @@ function nenets182Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=nenetsIcetidePhase182(), left=icetidePhaseLeftS182();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺涅涅茨系掉冰原珠 +"+NENETS182.icetide182.beadJade+" 玉・冰原潮壓 0") : ph==="tele"? ("冰原潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+icetideTeleS182()+" 秒）") : ("冰原潮壓 "+left.toFixed(1)+"s — 窗外 "+icetideDps182()+"/秒"); } }
   const el=document.getElementById("iceling182Wrap"), ch=document.getElementById("iceling182Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・亞馬爾重湧 "+c.blast.t.toFixed(1)+"s・"+NENETS182.icetide182.blastDmg+" 傷・環外安全");
     if(open && icelingLayers182()>0) parts.push("冰靈層 "+icelingLayers182()+"/"+icelingCap182()+"・傷 +"+Math.round(icelingLayers182()*NENETS182.iceling182.perDmg*100)+"%・移速 +"+Math.round(icelingLayers182()*NENETS182.iceling182.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -46674,11 +46346,9 @@ function nganasan181Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=nganasanTundratidePhase181(), left=tundratidePhaseLeftS181();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺恩加納桑系掉苔原珠 +"+NGANASAN181.tundratide181.beadJade+" 玉・苔原潮壓 0") : ph==="tele"? ("苔原潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+tundratideTeleS181()+" 秒）") : ("苔原潮壓 "+left.toFixed(1)+"s — 窗外 "+tundratideDps181()+"/秒"); } }
   const el=document.getElementById("tailing181Wrap"), ch=document.getElementById("tailing181Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・日母重湧 "+c.blast.t.toFixed(1)+"s・"+NGANASAN181.tundratide181.blastDmg+" 傷・環外安全");
     if(open && tailingLayers181()>0) parts.push("苔靈層 "+tailingLayers181()+"/"+tailingCap181()+"・傷 +"+Math.round(tailingLayers181()*NGANASAN181.tailing181.perDmg*100)+"%・移速 +"+Math.round(tailingLayers181()*NGANASAN181.tailing181.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -46769,11 +46439,9 @@ function uilta180Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=uiltaSeatidePhase180(), left=seatidePhaseLeftS180();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺烏伊爾塔系掉鯨珠 +"+UILTA180.seatide180.beadJade+" 玉・海主潮壓 0") : ph==="tele"? ("海主潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+seatideTeleS180()+" 秒）") : ("海主潮壓 "+left.toFixed(1)+"s — 窗外 "+seatideDps180()+"/秒"); } }
   const el=document.getElementById("deerling180Wrap"), ch=document.getElementById("deerling180Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・海主重湧 "+c.blast.t.toFixed(1)+"s・"+UILTA180.seatide180.blastDmg+" 傷・環外安全");
     if(open && deerlingLayers180()>0) parts.push("鹿靈層 "+deerlingLayers180()+"/"+deerlingCap180()+"・傷 +"+Math.round(deerlingLayers180()*UILTA180.deerling180.perDmg*100)+"%・移速 +"+Math.round(deerlingLayers180()*UILTA180.deerling180.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -46864,11 +46532,9 @@ function udege179Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=udegeBikintidePhase179(), left=bikintidePhaseLeftS179();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺烏德蓋系掉比金珠 +"+UDEGE179.bikintide179.beadJade+" 玉・比金潮壓 0") : ph==="tele"? ("比金潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+bikintideTeleS179()+" 秒）") : ("比金潮壓 "+left.toFixed(1)+"s — 窗外 "+bikintideDps179()+"/秒"); } }
   const el=document.getElementById("bearanc179Wrap"), ch=document.getElementById("bearanc179Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・雙日重射 "+c.blast.t.toFixed(1)+"s・"+UDEGE179.bikintide179.blastDmg+" 傷・環外安全");
     if(open && bearancLayers179()>0) parts.push("熊祖層 "+bearancLayers179()+"/"+bearancCap179()+"・傷 +"+Math.round(bearancLayers179()*UDEGE179.bearanc179.perDmg*100)+"%・移速 +"+Math.round(bearancLayers179()*UDEGE179.bearanc179.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -46959,11 +46625,9 @@ function negidal178Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=negidalAmguntidePhase178(), left=amguntidePhaseLeftS178();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺尼格達爾系掉阿姆貢珠 +"+NEGIDAL178.amguntide178.beadJade+" 玉・阿姆貢潮壓 0") : ph==="tele"? ("阿姆貢潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+amguntideTeleS178()+" 秒）") : ("阿姆貢潮壓 "+left.toFixed(1)+"s — 窗外 "+amguntideDps178()+"/秒"); } }
   const el=document.getElementById("sunmoon178Wrap"), ch=document.getElementById("sunmoon178Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・虎韁重撲 "+c.blast.t.toFixed(1)+"s・"+NEGIDAL178.amguntide178.blastDmg+" 傷・環外安全");
     if(open && sunmoonLayers178()>0) parts.push("日月層 "+sunmoonLayers178()+"/"+sunmoonCap178()+"・傷 +"+Math.round(sunmoonLayers178()*NEGIDAL178.sunmoon178.perDmg*100)+"%・移速 +"+Math.round(sunmoonLayers178()*NEGIDAL178.sunmoon178.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -47053,11 +46717,9 @@ function evenki177Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=evenkiXuntiaoPhase177(), left=xuntiaoPhaseLeftS177();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺鄂溫克系掉馴珠 +"+EVENKI177.xuntiao177.beadJade+" 玉・馴潮壓 0") : ph==="tele"? ("馴潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+xuntiaoTeleS177()+" 秒）") : ("馴潮壓 "+left.toFixed(1)+"s — 窗外 "+xuntiaoDps177()+"/秒"); } }
   const el=document.getElementById("xunling177Wrap"), ch=document.getElementById("xunling177Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・下世重撲 "+c.blast.t.toFixed(1)+"s・"+EVENKI177.xuntiao177.blastDmg+" 傷・環外安全");
     if(open && xunlingLayers177()>0) parts.push("馴靈層 "+xunlingLayers177()+"/"+xunlingCap177()+"・傷 +"+Math.round(xunlingLayers177()*EVENKI177.xunling177.perDmg*100)+"%・移速 +"+Math.round(xunlingLayers177()*EVENKI177.xunling177.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -47147,11 +46809,9 @@ function oroqen176Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=oroqenShoutiaoPhase176(), left=shoutiaoPhaseLeftS176();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺鄂倫春系掉狩珠 +"+OROQEN176.shoutiao176.beadJade+" 玉・狩潮壓 0") : ph==="tele"? ("狩潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+shoutiaoTeleS176()+" 秒）") : ("狩潮壓 "+left.toFixed(1)+"s — 窗外 "+shoutiaoDps176()+"/秒"); } }
   const el=document.getElementById("shouling176Wrap"), ch=document.getElementById("shouling176Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・虎騎重撲 "+c.blast.t.toFixed(1)+"s・"+OROQEN176.shoutiao176.blastDmg+" 傷・環外安全");
     if(open && shoulingLayers176()>0) parts.push("狩靈層 "+shoulingLayers176()+"/"+shoulingCap176()+"・傷 +"+Math.round(shoulingLayers176()*OROQEN176.shouling176.perDmg*100)+"%・移速 +"+Math.round(shoulingLayers176()*OROQEN176.shouling176.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -47241,11 +46901,9 @@ function ulchi175Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=ulchiHuangtiaoPhase175(), left=huangtiaoPhaseLeftS175();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺烏爾奇系掉鰉珠 +"+ULCHI175.huangtiao175.beadJade+" 玉・鰉潮壓 0") : ph==="tele"? ("鰉潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+huangtiaoTeleS175()+" 秒）") : ("鰉潮壓 "+left.toFixed(1)+"s — 窗外 "+huangtiaoDps175()+"/秒"); } }
   const el=document.getElementById("huangling175Wrap"), ch=document.getElementById("huangling175Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・鰉河重撲 "+c.blast.t.toFixed(1)+"s・"+ULCHI175.huangtiao175.blastDmg+" 傷・環外安全");
     if(open && huanglingLayers175()>0) parts.push("鰉靈層 "+huanglingLayers175()+"/"+huanglingCap175()+"・傷 +"+Math.round(huanglingLayers175()*ULCHI175.huangling175.perDmg*100)+"%・移速 +"+Math.round(huanglingLayers175()*ULCHI175.huangling175.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -47335,11 +46993,9 @@ function nanai174Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=nanaiGuitiaoPhase174(), left=jintiaoPhaseLeftS174();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺赫哲系掉錦珠 +"+NANAI174.jintiao174.beadJade+" 玉・錦潮壓 0") : ph==="tele"? ("錦潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+jintiaoTeleS174()+" 秒）") : ("錦潮壓 "+left.toFixed(1)+"s — 窗外 "+jintiaoDps174()+"/秒"); } }
   const el=document.getElementById("jinling174Wrap"), ch=document.getElementById("jinling174Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・蛇河重撲 "+c.blast.t.toFixed(1)+"s・"+NANAI174.jintiao174.blastDmg+" 傷・環外安全");
     if(open && jinlingLayers174()>0) parts.push("錦靈層 "+jinlingLayers174()+"/"+jinlingCap174()+"・傷 +"+Math.round(jinlingLayers174()*NANAI174.jinling174.perDmg*100)+"%・移速 +"+Math.round(jinlingLayers174()*NANAI174.jinling174.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -47429,11 +47085,9 @@ function nivkh173Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=nivkhGuitiaoPhase173(), left=guitiaoPhaseLeftS173();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺尼夫赫系掉鮭珠 +"+NIVKH173.guitiao173.beadJade+" 玉・鮭潮壓 0") : ph==="tele"? ("鮭潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+guitiaoTeleS173()+" 秒）") : ("鮭潮壓 "+left.toFixed(1)+"s — 窗外 "+guitiaoDps173()+"/秒"); } }
   const el=document.getElementById("xiongke173Wrap"), ch=document.getElementById("xiongke173Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・山主重撲 "+c.blast.t.toFixed(1)+"s・"+NIVKH173.guitiao173.blastDmg+" 傷・環外安全");
     if(open && xiongkeLayers173()>0) parts.push("熊客層 "+xiongkeLayers173()+"/"+xiongkeCap173()+"・傷 +"+Math.round(xiongkeLayers173()*NIVKH173.xiongke173.perDmg*100)+"%・移速 +"+Math.round(xiongkeLayers173()*NIVKH173.xiongke173.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -47523,11 +47177,9 @@ function buryat172Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=buryatBeichaoPhase172(), left=beichaoPhaseLeftS172();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺布里亞特系掉貝珠 +"+BURYAT172.beichao172.beadJade+" 玉・貝潮壓 0") : ph==="tele"? ("貝潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+beichaoTeleS172()+" 秒）") : ("貝潮壓 "+left.toFixed(1)+"s — 窗外 "+beichaoDps172()+"/秒"); } }
   const el=document.getElementById("bailing172Wrap"), ch=document.getElementById("bailing172Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・天女重撲 "+c.blast.t.toFixed(1)+"s・"+BURYAT172.beichao172.blastDmg+" 傷・環外安全");
     if(open && bailingLayers172()>0) parts.push("白靈層 "+bailingLayers172()+"/"+bailingCap172()+"・傷 +"+Math.round(bailingLayers172()*BURYAT172.bailing172.perDmg*100)+"%・移速 +"+Math.round(bailingLayers172()*BURYAT172.bailing172.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -47617,11 +47269,9 @@ function chukchi171Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=chukchiYayuPhase171(), left=yayuPhaseLeftS171();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺楚科奇系掉鴉羽珠 +"+CHUKCHI171.yayu171.beadJade+" 玉・鴉羽壓 0") : ph==="tele"? ("鴉羽潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+yayuTeleS171()+" 秒）") : ("鴉羽壓 "+left.toFixed(1)+"s — 窗外 "+yayuDps171()+"/秒"); } }
   const el=document.getElementById("jixing171Wrap"), ch=document.getElementById("jixing171Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・鴉翼重撲 "+c.blast.t.toFixed(1)+"s・"+CHUKCHI171.yayu171.blastDmg+" 傷・環外安全");
     if(open && jixingLayers171()>0) parts.push("極星層 "+jixingLayers171()+"/"+jixingCap171()+"・傷 +"+Math.round(jixingLayers171()*CHUKCHI171.jixing171.perDmg*100)+"%・移速 +"+Math.round(jixingLayers171()*CHUKCHI171.jixing171.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -47711,11 +47361,9 @@ function khanty170Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=khantyBaimaPhase170(), left=baimaPhaseLeftS170();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺漢特系掉白馬珠 +"+KHANTY170.baima170.beadJade+" 玉・潮壓 0") : ph==="tele"? ("白馬潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+baimaTeleS170()+" 秒）") : ("潮壓 "+left.toFixed(1)+"s — 窗外 "+baimaDps170()+"/秒"); } }
   const el=document.getElementById("eling170Wrap"), ch=document.getElementById("eling170Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・白馬重踏 "+c.blast.t.toFixed(1)+"s・"+KHANTY170.baima170.blastDmg+" 傷・環外安全");
     if(open && elingLayers170()>0) parts.push("鄂靈層 "+elingLayers170()+"/"+elingCap170()+"・傷 +"+Math.round(elingLayers170()*KHANTY170.eling170.perDmg*100)+"%・移速 +"+Math.round(elingLayers170()*KHANTY170.eling170.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -47805,11 +47453,9 @@ function udmurt169Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=udmurtSongchaoPhase169(), left=songchaoPhaseLeftS169();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺烏德穆爾特系掉松珠 +"+UDMURT169.songchao169.beadJade+" 玉・松壓 0") : ph==="tele"? ("烏德穆爾特潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+songchaoTeleS169()+" 秒）") : ("松壓 "+left.toFixed(1)+"s — 窗外 "+songchaoDps169()+"/秒"); } }
   const el=document.getElementById("linxin169Wrap"), ch=document.getElementById("linxin169Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・基爾德辛重爆 "+c.blast.t.toFixed(1)+"s・"+UDMURT169.songchao169.blastDmg+" 傷・環外安全");
     if(open && linxinLayers169()>0) parts.push("林心層 "+linxinLayers169()+"/"+linxinCap169()+"・傷 +"+Math.round(linxinLayers169()*UDMURT169.linxin169.perDmg*100)+"%・移速 +"+Math.round(linxinLayers169()*UDMURT169.linxin169.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -47900,11 +47546,9 @@ function mordvin168Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=mordvinJuehuaPhase168(), left=juehuaPhaseLeftS168();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("花窗 "+left.toFixed(1)+"s — 擊殺莫爾多瓦系掉蕨花珠 +"+MORDVIN168.juehua168.beadJade+" 玉・蕨花壓 0") : ph==="tele"? ("蕨花潮預警 "+left.toFixed(1)+"s — 花窗將至（預警 "+juehuaTeleS168()+" 秒）") : ("蕨花壓 "+left.toFixed(1)+"s — 窗外 "+juehuaDps168()+"/秒"); } }
   const el=document.getElementById("jueling168Wrap"), ch=document.getElementById("jueling168Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・維爾阿瓦重爆 "+c.blast.t.toFixed(1)+"s・"+MORDVIN168.juehua168.blastDmg+" 傷・環外安全");
     if(open && juelingLayers168()>0) parts.push("蕨靈層 "+juelingLayers168()+"/"+juelingCap168()+"・傷 +"+Math.round(juelingLayers168()*MORDVIN168.jueling168.perDmg*100)+"%・移速 +"+Math.round(juelingLayers168()*MORDVIN168.jueling168.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -47995,11 +47639,9 @@ function chuvash167Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=chuvashMengchaoPhase167(), left=mengchaoPhaseLeftS167();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("夢窗 "+left.toFixed(1)+"s — 擊殺楚瓦什系掉夢魘珠 +"+CHUVASH167.mengchao167.beadJade+" 玉・夢魘壓 0") : ph==="tele"? ("夢魘潮預警 "+left.toFixed(1)+"s — 夢窗將至（預警 "+mengchaoTeleS167()+" 秒）") : ("夢魘壓 "+left.toFixed(1)+"s — 窗外 "+mengchaoDps167()+"/秒"); } }
   const el=document.getElementById("linling167Wrap"), ch=document.getElementById("linling167Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・阿爾舒里重爆 "+c.blast.t.toFixed(1)+"s・"+CHUVASH167.mengchao167.blastDmg+" 傷・環外安全");
     if(open && linlingLayers167()>0) parts.push("林靈層 "+linlingLayers167()+"/"+linlingCap167()+"・傷 +"+Math.round(linlingLayers167()*CHUVASH167.linling167.perDmg*100)+"%・移速 +"+Math.round(linlingLayers167()*CHUVASH167.linling167.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -48090,11 +47732,9 @@ function manchu166Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=manchuTianchiPhase166(), left=tianchiPhaseLeftS166();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("池窗 "+left.toFixed(1)+"s — 擊殺滿洲系掉紅果珠 +"+MANCHU166.tianchi166.beadJade+" 玉・天池寒壓 0") : ph==="tele"? ("天池潮預警 "+left.toFixed(1)+"s — 池窗將至（預警 "+tianchiTeleS166()+" 秒）") : ("天池寒壓 "+left.toFixed(1)+"s — 窗外 "+tianchiDps166()+"/秒"); } }
   const el=document.getElementById("magpie166Wrap"), ch=document.getElementById("magpie166Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・伊爾門重爆 "+c.blast.t.toFixed(1)+"s・"+MANCHU166.tianchi166.blastDmg+" 傷・環外安全");
     if(open && magpieLayers166()>0) parts.push("鵲靈層 "+magpieLayers166()+"/"+magpieCap166()+"・傷 +"+Math.round(magpieLayers166()*MANCHU166.magpie166.perDmg*100)+"%・移速 +"+Math.round(magpieLayers166()*MANCHU166.magpie166.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -48185,11 +47825,9 @@ function ojibwe165Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=ojibweLakePhase165(), left=lakePhaseLeftS165();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("湖窗 "+left.toFixed(1)+"s — 擊殺奧吉布瓦系掉湖珠 +"+OJIBWE165.lake165.beadJade+" 玉・湖水壓力 0") : ph==="tele"? ("大湖潮預警 "+left.toFixed(1)+"s — 湖窗將至（預警 "+lakeTeleS165()+" 秒）") : ("湖水壓力 "+left.toFixed(1)+"s — 窗外 "+lakeDps165()+"/秒"); } }
   const el=document.getElementById("panther165Wrap"), ch=document.getElementById("panther165Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・湖嘯重爆 "+c.blast.t.toFixed(1)+"s・"+OJIBWE165.lake165.blastDmg+" 傷・環外安全");
     if(open && pantherLayers165()>0) parts.push("豹魂層 "+pantherLayers165()+"/"+pantherCap165()+"・傷 +"+Math.round(pantherLayers165()*OJIBWE165.panther165.perDmg*100)+"%・移速 +"+Math.round(pantherLayers165()*OJIBWE165.panther165.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -48284,12 +47922,10 @@ function thracian164Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=thracianOrpheusPhase164(), left=orpheusPhaseLeftS164();
     fEl.style.display=""; fCh.textContent= ph==="window"? ("歌窗 "+left.toFixed(1)+"s — 擊殺色雷斯系掉琴珠 +"+THRACIAN164.orpheus164.scaleJade+" 玉・思慕傷 0") : ph==="tele"? ("預警 "+left.toFixed(1)+"s — 歌窗將至（預警 "+orpheusTeleS164()+" 秒）") : ("歌壓 "+left.toFixed(1)+"s — 色雷斯系被魅惑接觸傷害 0・思慕傷 "+orpheusLongingDps164()+"/秒"); } }
   const el=document.getElementById("bendis164Wrap"), ch=document.getElementById("bendis164Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.blast) parts.push("⚠重擊・琴音重爆 "+c.blast.t.toFixed(1)+"s・"+THRACIAN164.orpheus164.blastDmg+" 傷・環外安全");
     if(open && c.mark) parts.push("月獵物 "+Math.max(0,c.markLeft).toFixed(1)+"s・擊殺 +"+bendisMarkJade164()+" 玉");
     if(open && bendisLayers164()>0) parts.push("月狩層 "+bendisLayers164()+"/"+bendisCap164()+"・傷 +"+Math.round(bendisLayers164()*THRACIAN164.bendis164.perDmg*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -48373,11 +48009,9 @@ function phrygia163Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=phrygiaGoldtouchPhase163(), left=goldtouchPhaseLeftS163();
     fEl.style.display=""; fCh.textContent= ph==="goldtouch"? ("點金窗 "+left.toFixed(1)+"s — 擊殺弗里吉亞系掉金珠 +"+PHRYGIA163.goldtouch163.scaleJade+" 玉・壓力 0") : ph==="tele"? ("點金預警 "+left.toFixed(1)+"s — 點金窗將至（預警 "+goldtouchTeleS163()+" 秒）") : ("金壓 "+left.toFixed(1)+"s — 受金壓傷 "+goldtouchDps163()+"/秒・移速 ×"+goldtouchSpdMul163()); } }
   const el=document.getElementById("knot163Wrap"), ch=document.getElementById("knot163Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.slam) parts.push("⚠重擊・金掌重砸 "+c.slam.t.toFixed(1)+"s・"+PHRYGIA163.goldtouch163.slamDmg+" 傷・環外安全");
     if(open && knotStacks163()>0) parts.push("結層 "+knotStacks163()+"/"+knotCap163()+"・傷 +"+Math.round(knotStacks163()*PHRYGIA163.knot163.perDmg*100)+"%・移速 −"+Math.round(knotStacks163()*PHRYGIA163.knot163.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -48459,11 +48093,9 @@ function fiji162Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=fijiSharktidePhase162(), left=sharktidePhaseLeftS162();
     fEl.style.display=""; fCh.textContent= ph==="sharktide"? ("鯊潮窗 "+left.toFixed(1)+"s — 擊殺斐濟系掉鯊珠 +"+FIJI162.sharktide162.scaleJade+" 玉・壓力 0") : ph==="tele"? ("鯊潮預警 "+left.toFixed(1)+"s — 鯊潮窗將至（預警 "+sharktideTeleS162()+" 秒）") : ("鯊壓 "+left.toFixed(1)+"s — 受鯊壓傷 "+sharktideDps162()+"/秒"); } }
   const el=document.getElementById("sharksoul162Wrap"), ch=document.getElementById("sharksoul162Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.slam) parts.push("⚠重擊・鯊潮重砸 "+c.slam.t.toFixed(1)+"s・"+FIJI162.sharktide162.slamDmg+" 傷・環外安全");
     if(open && sharksoulStacks162()>0) parts.push("鯊魂層 "+sharksoulStacks162()+"/"+sharksoulCap162()+"・傷 +"+Math.round(sharksoulStacks162()*FIJI162.sharksoul162.perDmg*100)+"%・移速 +"+Math.round(sharksoulStacks162()*FIJI162.sharksoul162.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -48544,11 +48176,9 @@ function samoa161Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=samoaTsunamiPhase161(), left=tsunamiPhaseLeftS161();
     fEl.style.display=""; fCh.textContent= ph==="tsunami"? ("海嘯窗 "+left.toFixed(1)+"s — 擊殺薩摩亞系掉浪珠 +"+SAMOA161.tsunami161.scaleJade+" 玉・壓力 0") : ph==="tele"? ("海嘯預警 "+left.toFixed(1)+"s — 海嘯窗將至（預警 "+tsunamiTeleS161()+" 秒）") : ("浪外壓力 "+left.toFixed(1)+"s — 受浪壓傷 "+tsunamiDps161()+"/秒"); } }
   const el=document.getElementById("aitu161Wrap"), ch=document.getElementById("aitu161Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.slam) parts.push("⚠重擊・海嘯重砸 "+c.slam.t.toFixed(1)+"s・"+SAMOA161.tsunami161.slamDmg+" 傷・環外安全");
     if(open && aituStacks161()>0) parts.push("艾圖層 "+aituStacks161()+"/"+aituCap161()+"・傷 +"+Math.round(aituStacks161()*SAMOA161.aitu161.perDmg*100)+"%・移速 +"+Math.round(aituStacks161()*SAMOA161.aitu161.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -48629,11 +48259,9 @@ function dream160Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=dreamTidePhase160(), left=tidePhaseLeftS160();
     fEl.style.display=""; fCh.textContent= ph==="tide"? ("潮窗 "+left.toFixed(1)+"s — 擊殺澳洲夢時系掉虹珠 +"+DREAM160.tide160.scaleJade+" 玉・壓力 0") : ph==="tele"? ("潮汐預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+tideTeleS160()+" 秒）") : ("潮外壓力 "+left.toFixed(1)+"s — 受潮壓傷 "+tideDps160()+"/秒"); } }
   const el=document.getElementById("rainbow160Wrap"), ch=document.getElementById("rainbow160Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.slam) parts.push("⚠重擊・潮汐重砸 "+c.slam.t.toFixed(1)+"s・"+DREAM160.tide160.slamDmg+" 傷・環外安全");
     if(open && rainbowStacks160()>0) parts.push("彩虹層 "+rainbowStacks160()+"/"+rainbowCap160()+"・傷 +"+Math.round(rainbowStacks160()*DREAM160.rainbow160.perDmg*100)+"%・移速 +"+Math.round(rainbowStacks160()*DREAM160.rainbow160.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -48714,11 +48342,9 @@ function moche159Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=mocheMoonPhase159(), left=moonPhaseLeftS159();
     fEl.style.display=""; fCh.textContent= ph==="moon"? ("祭窗 "+left.toFixed(1)+"s — 擊殺莫切系掉祭血珠 +"+MOCHE159.moon159.scaleJade+" 玉・受祭蝕傷 "+moonDps159()+"/秒") : ph==="tele"? ("月祭預警 "+left.toFixed(1)+"s — 祭窗將至（預警 "+moonTeleS159()+" 秒）") : ("月祭週期・平靜 "+left.toFixed(1)+"s"); } }
   const el=document.getElementById("blood159Wrap"), ch=document.getElementById("blood159Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.slam) parts.push("⚠重擊・月祭重砸 "+c.slam.t.toFixed(1)+"s・"+MOCHE159.moon159.slamDmg+" 傷・環外安全");
     if(open && bloodStacks159()>0) parts.push("祭血層 "+bloodStacks159()+"/"+bloodCap159()+"・傷 +"+Math.round(bloodStacks159()*MOCHE159.blood159.perDmg*100)+"%・移速 +"+Math.round(bloodStacks159()*MOCHE159.blood159.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -48799,11 +48425,9 @@ function choctaw158Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=choctawShadowPhase158(), left=shadowPhaseLeftS158();
     fEl.style.display=""; fCh.textContent= ph==="shadow"? ("蝕窗 "+left.toFixed(1)+"s — 擊殺喬克托系掉影鱗 +"+CHOCTAW158.shadow158.scaleJade+" 玉・受蝕傷 "+shadowDps158()+"/秒") : ph==="tele"? ("影蝕預警 "+left.toFixed(1)+"s — 蝕窗將至（預警 "+shadowTeleS158()+" 秒）") : ("影蝕週期・平靜 "+left.toFixed(1)+"s"); } }
   const el=document.getElementById("mound158Wrap"), ch=document.getElementById("mound158Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.slam) parts.push("⚠重擊・影蝕重砸 "+c.slam.t.toFixed(1)+"s・"+CHOCTAW158.shadow158.slamDmg+" 傷・環外安全");
     if(open && moundStacks158()>0) parts.push("丘靈層 "+moundStacks158()+"/"+moundCap158()+"・傷 +"+Math.round(moundStacks158()*CHOCTAW158.mound158.perDmg*100)+"%・移速 +"+Math.round(moundStacks158()*CHOCTAW158.mound158.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -48883,11 +48507,9 @@ function hmong157Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=hmongJudgePhase157(), left=judgePhaseLeftS157();
     fEl.style.display=""; fCh.textContent= ph==="judge"? ("判魂窗 "+left.toFixed(1)+"s — 擊殺苗族系掉魂秤 +"+HMONG157.judge157.scaleJade+" 玉・受判魂傷 "+judgeDps157()+"/秒") : ph==="tele"? ("判魂預警 "+left.toFixed(1)+"s — 判魂窗將至（預警 "+judgeTeleS157()+" 秒）") : ("判魂週期・平靜 "+left.toFixed(1)+"s"); } }
   const el=document.getElementById("neeb157Wrap"), ch=document.getElementById("neeb157Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.slam) parts.push("⚠重擊・判魂重砸 "+c.slam.t.toFixed(1)+"s・"+HMONG157.judge157.slamDmg+" 傷・環外安全");
     if(open && neebStacks157()>0) parts.push("靈助層 "+neebStacks157()+"/"+neebCap157()+"・傷 +"+Math.round(neebStacks157()*HMONG157.neeb157.perDmg*100)+"%・移速 +"+Math.round(neebStacks157()*HMONG157.neeb157.perSpd*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -48963,11 +48585,9 @@ function seminole156Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=seminoleSwampPhase156(), left=swampPhaseLeftS156();
     fEl.style.display=""; fCh.textContent= ph==="swamp"? ("沼霧窗 "+left.toFixed(1)+"s — 塞米諾爾系怪攻速 ×"+swampAtkMul156({type:"pahhayokee156"})+"・標記傷 ×"+swampMarkMul156({type:"pahhayokee156"})) : ph==="warn"? ("沼霧預警 "+left.toFixed(1)+"s — 沼霧窗將至（預警 "+swampWarnS156()+" 秒）") : ("沼霧週期・平靜 "+left.toFixed(1)+"s"); } }
   const el=document.getElementById("owl156Wrap"), ch=document.getElementById("owl156Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.slam) parts.push("⚠重擊・梟影重砸 "+c.slam.t.toFixed(1)+"s・"+SEMINOLE156.owl156.slamDmg+" 傷・環外安全");
     if(open && owlStacks156()>0) parts.push("梟影疊層 "+owlStacks156()+"/"+SEMINOLE156.owl156.maxStacks+"・每層 +"+Math.round(owlPerStack156()*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -49043,11 +48663,9 @@ function komi155Tick(dt){ try{
   if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=komiForestPhase155(), left=forestPhaseLeftS155();
     fEl.style.display=""; fCh.textContent= ph==="forest"? ("林主窗 "+left.toFixed(1)+"s — 科米系怪攻速 ×"+forestAtkMul155({type:"vorsa155"})+"・標記傷 ×"+forestMarkMul155({type:"vorsa155"})) : ph==="warn"? ("林主預警 "+left.toFixed(1)+"s — 林主窗將至（預警 "+forestWarnS155()+" 秒）") : ("林主週期・平靜 "+left.toFixed(1)+"s"); } }
   const el=document.getElementById("evil155Wrap"), ch=document.getElementById("evil155Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.slam) parts.push("⚠重擊・邪神重砸 "+c.slam.t.toFixed(1)+"s・"+KOMI155.evil155.slamDmg+" 傷・環外安全");
     if(open && evilStacks155()>0) parts.push("邪神疊層 "+evilStacks155()+"/"+KOMI155.evil155.maxStacks+"・每層 +"+Math.round(evilPerStack155()*100)+"%");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -49129,12 +48747,10 @@ function khasi154Tick(dt){ try{
       b.stunT=Math.max(b.stunT||0,KHASI154.rite.stunS);
       if(typeof dmgNum==="function") dmgNum(b.x,b.y-64,"瀑紋式・卡西信物暈巢主 "+KHASI154.rite.stunS+"s","#e8f4f8",true); } }
   const el=document.getElementById("khasi154Wrap"), ch=document.getElementById("khasi154Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.coil) parts.push("⚠重擊・烏斯林絞圈 "+c.coil.t.toFixed(1)+"s・"+KHASI154.coil.dmg+" 傷・圈外安全");
     if(c.falls) parts.push("⚠重擊・瀑落重砸 "+c.falls.t.toFixed(1)+"s・"+KHASI154.falls.dmg+" 傷・環外安全");
     if(c.mist) parts.push("嶺霧疾圈 "+c.mist.t.toFixed(1)+"s・圈外企穩");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -49216,12 +48832,10 @@ function uzbek153Tick(dt){ try{
       b.stunT=Math.max(b.stunT||0,UZBEK153.rite.stunS);
       if(typeof dmgNum==="function") dmgNum(b.x,b.y-64,"駿紋式・烏茲別克信物暈巢主 "+UZBEK153.rite.stunS+"s","#f6ecd8",true); } }
   const el=document.getElementById("uzbek153Wrap"), ch=document.getElementById("uzbek153Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.flame) parts.push("⚠重擊・七首龍焰 "+c.flame.t.toFixed(1)+"s・"+UZBEK153.flame.dmg+" 傷・圈外安全");
     if(c.tail) parts.push("⚠重擊・龍尾橫掃 "+c.tail.t.toFixed(1)+"s・"+UZBEK153.tail.dmg+" 傷・環外安全");
     if(c.dust) parts.push("蹄塵疾圈 "+c.dust.t.toFixed(1)+"s・圈外企穩");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 
@@ -49302,12 +48916,10 @@ function malay152Tick(dt){ try{
       b.stunT=Math.max(b.stunT||0,MALAY152.rite.stunS);
       if(typeof dmgNum==="function") dmgNum(b.x,b.y-64,"蕉紋式・馬來信物暈巢主 "+MALAY152.rite.stunS+"s","#f0f6dc",true); } }
   const el=document.getElementById("malay152Wrap"), ch=document.getElementById("malay152Chip");
-  if(el&&ch){ const genericBoss=G.enemies.find(e=>e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0);
-    const parts=[];
+  if(el&&ch){ const parts=[];
     if(c.petrify) parts.push("⚠重擊・石目凝定 "+c.petrify.t.toFixed(1)+"s・"+MALAY152.petrify.dmg+" 傷・圈外安全");
     if(c.slam) parts.push("⚠重擊・石拳重砸 "+c.slam.t.toFixed(1)+"s・"+MALAY152.slam.dmg+" 傷・環外安全");
     if(c.oil) parts.push("油影滑步 "+c.oil.t.toFixed(1)+"s・圈外企穩");
-    if(!parts.length && genericBoss) parts.push("⚠重擊・砸地 "+genericBoss.slamTele.toFixed(1)+"s・圈外安全");
     if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
 }catch(err){} }
 

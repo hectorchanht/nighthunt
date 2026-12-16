@@ -1,4 +1,67 @@
 "use strict";
+/* NH-P0-HUD (Hector 2026-12-16): HUD 警告洪水 + 多秒無反應 P0。
+   (1) 重擊警告只准一條共享 chip (slamWarnWrap) — 各波次 generic fallback 已全刪，census ABSENT 閘釘死唔准返嚟。
+   (2) HUD chip rows 硬上限 3 (含重擊行)：governor 10Hz 執行，⚠ 行優先，其餘 data-nhcap 收起 (CSS !important，波次 tick 唔可以撐爆)。
+   (3) chip sync 分頻：play 模式下 Wrap/Chip lookup 按 base-name hash 分 6 幀輪更 (~10Hz @60fps，倒數顯示精度 0.1s 啱啱好)，
+       off-frame 回 null 令該波 chip block 成段跳過 (連 enemies scan + DOM write 一齊慳)；gameplay tick 本體唔受影響。
+   (4) getElementById cache (isConnected 驗證，節點換走自動重查)。 */
+const _nhElCache=new Map(); const _nhRealGEBI=document.getElementById.bind(document);
+document.getElementById=function(id){ try{
+  if(typeof id==="string" && /(?:Wrap|Chip)$/.test(id) && id!=="slamWarnWrap" && id!=="slamWarnChip"
+     && typeof G!=="undefined" && G && G.mode==="play" && typeof _nfFrame==="number"){
+    const base=id.replace(/(?:Wrap|Chip)$/,""); let h=0;
+    for(let i=0;i<base.length;i++) h=(h*31+base.charCodeAt(i))>>>0;
+    if(h%6!==_nfFrame%6) return null;
+  }
+  let el=_nhElCache.get(id); if(el&&el.isConnected) return el;
+  el=_nhRealGEBI(id); if(el) _nhElCache.set(id,el); else _nhElCache.delete(id);
+  return el;
+}catch(e){ return _nhRealGEBI(id); } };
+function _nhHudGovern(){ try{
+  /* 畫面第一: battlefield is the hero; info lives where eyes already are (diegetic glyph+number);
+     HUD only what player acts on in next 2s; glyph>number>text(detail only); one glance, no scroll;
+     every pixel of header must earn its space or be deleted. (Hector 2026-12-16) */
+  const hud=_nhRealGEBI("hud"); if(!hud) return;
+  const inPlay=(typeof G!=="undefined"&&G&&G.mode==="play"&&G.enemies);
+  if(document.body.classList.contains("nh-play")!==!!inPlay) document.body.classList.toggle("nh-play",!!inPlay);
+  let slam=null;
+  if(inPlay){ for(const e of G.enemies){ if(e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0){ if(!slam||e.slamTele<slam.slamTele) slam=e; } } }
+  const items=[], seen=new Set();
+  if(slam) items.push({g:"⚠",n:slam.slamTele.toFixed(1)+"s",cls:"nh-g-danger",t:"重擊・砸地・圈外安全"});
+  if(inPlay && G.momentum!==undefined && Math.round(G.momentum)!==50)
+    items.push({g:"🔥",n:String(Math.round(G.momentum)),cls:"",t:"獸勢 "+Math.round(G.momentum)});
+  const rows=[], kids=hud.children;
+  for(let i=0;i<kids.length;i++){ const r=kids[i];
+    if(!r.id||r.id==="hudMain"||r.id==="slamWarnWrap"||r.id==="bossWrap"||r.id==="bossPoiseWrap"||!/Wrap$/.test(r.id)) continue;
+    if(r.style.display==="none") continue;
+    const t=(r.textContent||"").trim(); if(!t||seen.has(t)) continue; seen.add(t); rows.push(t);
+  }
+  rows.sort((a,b)=>((a.indexOf("⚠")>=0?0:1)-(b.indexOf("⚠")>=0?0:1)));
+  for(const t of rows){
+    if(items.length>=6) break;
+    const gm=t.match(/^[^\w\u4e00-\u9fff\s]+|^\S/);
+    const nm=t.match(/×\s*[0-9.]+|[0-9]+(?:\.[0-9]+)?\s*(?:s|%|秒)?/);
+    items.push({g:gm?gm[0]:"•",n:nm?nm[0].replace(/\s+/g,""):"",cls:t.indexOf("⚠")>=0?"nh-g-danger":"",t:t});
+  }
+  let strip=_nhRealGEBI("nhGlyphStrip");
+  if(!strip){ strip=document.createElement("div"); strip.id="nhGlyphStrip";
+    const main=_nhRealGEBI("hudMain"); if(main&&main.parentNode) main.parentNode.insertBefore(strip,main.nextSibling); }
+  const esc=x=>String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+  /* interaction law (Hector 2026-12-16): single press on a glyph triggers its expression;
+     long press only where single press already selects/triggers. No glyph without a way to learn its meaning. */
+  const html=items.map(it=>'<button type="button" class="nh-g '+it.cls+'" data-expr="'+esc(it.t)+'" title="'+esc(it.t)+'">'+esc(it.g)+(it.n?' <b>'+esc(it.n)+"</b>":"")+"</button>").join("");
+  if(strip._nhHtml!==html){ strip._nhHtml=html; strip.innerHTML=html; }
+  strip.style.display=items.length?"flex":"none";
+  if(!strip._nhTap){ strip._nhTap=1; strip.addEventListener("click",ev=>{
+    const btn=ev.target.closest(".nh-g"); if(!btn) return;
+    let ex=_nhRealGEBI("nhGlyphExpr");
+    if(!ex){ ex=document.createElement("div"); ex.id="nhGlyphExpr"; strip.parentNode.insertBefore(ex,strip.nextSibling); }
+    ex.textContent=btn.getAttribute("data-expr")||""; ex.style.display="block";
+    clearTimeout(ex._nhT); ex._nhT=setTimeout(()=>{ ex.style.display="none"; },2600);
+  }); }
+}catch(e){} }
+window.__nhHudGovern=_nhHudGovern;
+setInterval(_nhHudGovern,100);
 /* ============================================================
    玉降・夜獵 JadeFall Arena — Brotato-formula arena roguelite
    One-thumb move, auto-fire, jade = XP + currency, draft + shop.

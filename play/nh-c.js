@@ -20473,8 +20473,8 @@ function updateHUD(){
   if(!G) return;
   const p=G.player;
   updateFeetHp(); /* HP 主讀數喺獵手腳下嘅分格血條（updateHUD 只更新數據，位置由 skillUI 每幀跟） */
-  $("waveText").textContent = G.wave? ("第 "+G.wave+" 波") : "—";
-  $("timerText").textContent = G.bossWave ? "BOSS" : (G.wave? Math.ceil(G.waveT)+"s" : "—");
+  $("waveText").textContent = G.wave? ("波"+G.wave) : "—"; /* NH-P0-HUD glyph+number, zero words in combat header */
+  $("timerText").textContent = G.bossWave ? "👑" : (G.wave? Math.ceil(G.waveT)+"s" : "—");
   $("jadeText").textContent = G.jade;
   $("lvlText").textContent = "Lv."+p.level;
   const acv=$("atkChipVal"); if(acv) acv.textContent = atkMode()==="manual" ? "手動" : "自動";

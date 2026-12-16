@@ -433,6 +433,63 @@
       body.ftue #hint{ animation:hintPulse 1s ease-in-out infinite; border-color:var(--gold); color:var(--gold); }
       @keyframes hintPulse{ 0%,100%{ transform:translateX(-50%) scale(1); } 50%{ transform:translateX(-50%) scale(1.12); } }
       #hud .hud-chip.boss-chip{ border-color:var(--danger); color:#ffb0a0; }
+      /* NH-P0-HUD: chip rows 硬上限 (governor data-nhcap) + NO STRETCH top bar + 長 chip 單行 ellipsis，HUD 高度有界 */
+      #hud .hud-row[data-nhcap="1"]{ display:none !important; }
+      #hudMain{ gap:.35rem; }
+      #hudMain .hud-chip{ min-width:0; overflow:hidden; text-overflow:ellipsis; }
+      #hudMain .hud-chip b{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; padding:0 .32rem; }
+      #hudMain .hud-chip.jade{ flex:1.25 1 0; }
+      #hud .hud-row[id$="Wrap"] .hud-chip{ max-width:100%; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      @media (max-width:400px){
+        #hud{ padding:.45rem .45rem .4rem; }
+        #hudMain{ gap:.3rem; }
+        #hudMain .hud-chip{ font-size:.72rem; padding:.14rem .12rem; }
+        #hudMain .hud-chip b{ font-size:.78rem; padding:0 .24rem; }
+        #pauseBtn{ width:2.35rem; height:2.35rem; min-height:2.35rem; }
+      }
+      /* NH-P0-HUD2 (Hector 2026-12-16): header = ONE compact glyph+number row, zero words.
+         畫面第一 — battlefield hero; glyph>number>text(detail only); one glance, no scroll.
+         All per-wave text chip rows + momentum/均勢 strip are BANNED from header (glyph strip carries glyph+number, cap 6).
+         Combat HUD renders only in play mode — home/menu/draft get full screen. */
+      :root{ --nh-sp:8px; --nh-hdr-h:44px; }
+      body:not(.nh-play) #hud{ display:none !important; }
+      #hud{ padding:6px var(--nh-sp); }
+      #hudMain{ height:var(--nh-hdr-h); max-height:var(--nh-hdr-h); align-items:stretch; }
+      #hudMain .hud-chip{ display:flex; align-items:center; justify-content:center; gap:2px; }
+      #hud .hud-row[id$="Wrap"], #momentumStrip, #zoneStrip{ display:none !important; }
+      #hud #bossWrap.on, #hud #bossPoiseWrap.on{ display:flex !important; margin-top:4px; }
+      #bossPoiseWrap .hud-chip{ display:none !important; }
+      #bossName{ max-width:38%; }
+      #nhGlyphStrip{ display:none; gap:6px; margin-top:4px; height:26px; align-items:center; overflow:hidden; }
+      #nhGlyphStrip .nh-g{ flex:0 0 auto; display:inline-flex; align-items:center; gap:3px; height:24px; padding:0 8px;
+        background:#0d0a08; border:2px solid var(--bronze-lo); border-radius:999px; font-size:.8rem; line-height:1; white-space:nowrap; }
+      #nhGlyphStrip .nh-g b{ font-size:.82rem; }
+      #nhGlyphStrip .nh-g-danger{ border-color:var(--danger); color:#ffb0a0; }
+      #nhGlyphStrip button.nh-g{ font-family:inherit; color:var(--ink); cursor:pointer; min-height:24px; }
+      #tutBar{ top:calc(env(safe-area-inset-top, 0px) + 96px) !important; } /* NH-P0-HUD: tutorial bar never covers header */
+      #nhGlyphExpr{ display:none; margin-top:4px; padding:4px 8px; background:#0d0a08; border:2px solid var(--bronze-lo);
+        font-size:.76rem; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      /* home/menu: one spacing system, no overflow/overlap, centered */
+      #menuHeader{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; min-width:0; }
+      #menuHeader .hdr-chip, #menuHeader .hdr-lang{ min-width:0; flex:0 1 auto; }
+      #menuHeader .hdr-lang{ margin-left:auto; display:inline-flex; gap:2px; }
+      .plaque{ max-width:min(560px,100%); box-sizing:border-box; }
+      .plaque *, .overlay *{ box-sizing:border-box; min-width:0; }
+      .sec-label{ white-space:normal; overflow-wrap:anywhere; }
+      /* draft: one glance, no scroll — all choices fit one screen */
+      #draftOverlay{ padding:var(--nh-sp); align-items:stretch; }
+      #draftOverlay .plaque{ display:flex; flex-direction:column; width:100%; height:100%; max-height:100%; overflow:hidden; margin:auto; padding:12px; }
+      #draftOverlay .px.sub, #draftOverlay p.dim{ display:none; }
+      #draftOverlay h2{ margin:0 0 8px; font-size:1.15rem; text-align:center; }
+      #draftCards{ display:flex; flex-direction:column; gap:8px; flex:1 1 auto; min-height:0; margin-top:0; }
+      #draftCards .card{ flex:1 1 0; min-height:0; overflow:hidden; align-items:center; }
+      #draftOverlay .dc-glyph{ flex-basis:2.6rem; width:2.6rem; height:2.6rem; font-size:1.6rem; }
+      #draftBuildBtn{ flex:0 0 auto; margin-top:8px; min-height:2.2rem; }
+      #draftMeta{ overflow-y:auto; min-height:0; }
+      @media (max-width:400px){
+        #draftOverlay .card .ds{ -webkit-line-clamp:2; }
+        .overlay{ padding:var(--nh-sp); }
+      }
       .tab-bar button:active{ transform:translateY(1px); }
       .tab-bar{ padding-bottom:env(safe-area-inset-bottom); }
       .tab-bar button{ position:relative; }
@@ -689,6 +746,7 @@
           <button class="icon-btn" id="pauseBtn" aria-label="暫停">❚❚</button>
         </div>
         <div id="zoneStrip" aria-hidden="true"><div id="zoneFill"></div></div>
+        <div class="hud-row" id="slamWarnWrap" style="display:none"><div class="hud-chip boss-chip" id="slamWarnChip">⚠重擊</div></div>
         <div class="hud-row" id="polWrap" style="display:none"><div class="hud-chip" id="polChip" style="border-color:#b678e8; color:#d8b0f8">污染澤</div></div>
         <div class="hud-row" id="coilWrap" style="display:none"><div class="hud-chip" id="coilChip" style="border-color:#7ac74f; color:#b8e89a">纏縛</div></div>
         <div class="hud-row" id="mistWrap" style="display:none"><div class="hud-chip" id="mistChip" style="border-color:#9ab8a8; color:#cfe0d4">霧</div></div>
