@@ -23892,10 +23892,7 @@ const MONGOLIA_IDS = ["mangas","almas","chotgor","ada","kharbukha","shulmus","kh
 function mongoliaGateOpen(){ return!!(SAVE.keeper && SAVE.keeper.mongolia) ||!!SAVE.mongoliaGateOpen ||!!(SAVE.zoneClear && SAVE.zoneClear.pohjola);}
 function pairPartnerOf(e){ if(!e) return null; for (const d of PAIR_DEFS){ if (d.a===e.type) return d.b; if (d.b===e.type) return d.a;} return null;}
 function steppeOnField(){ return (G.zoneRun && G.zoneRun.lairId==="erguna") || G.enemies.some(e=>STEPPE_IDS.indexOf(e.type)>=0);}
-function steppeTeleS(){ return STEPPE_WIND.teleS + ((typeof hasOp==="function" && hasOp("cexiang"))? STEPPE_WIND.opTeleS: 0);}
-function steppePhase(){ if (!steppeOnField()) return null; const t = G.time % STEPPE_WIND.cycleS; if (t < STEPPE_WIND.activeS) return "active"; if (t >= STEPPE_WIND.cycleS - steppeTeleS()) return "telegraph"; return "calm";}
 function steppeDirIdx(next){ return (Math.floor(G.time / STEPPE_WIND.cycleS) + (next?1:0)) % STEPPE_WIND.dirs.length;}
-function steppeSpdMul(e){ if (!e || STEPPE_IDS.indexOf(e.type)<0 || steppePhase()!=="active") return 1; const ex = STEPPE_WIND.spdMul - 1; return 1 + ex * ((typeof hasRuneCond==="function" && hasRuneCond("windWard"))? STEPPE_WIND.wardFactor: 1);}
 function windmarkMarkMul(srcKey, e){ if(!srcKey || typeof WEAPONS==="undefined" ||!WEAPONS[srcKey] ||!WEAPONS[srcKey].windmark) return 1; return (e && STEPPE_IDS.indexOf(e.type)>=0 && steppePhase()==="active")? STEPPE_WIND.mark: 1;} /* 逐風弓：windmark 風標武器 — 風起窗口打草原怪 ×1.30 — damageEnemy 消費 */
 function pairmarkMarkMul(srcKey, e){ if(!srcKey || typeof WEAPONS==="undefined" ||!WEAPONS[srcKey] ||!WEAPONS[srcKey].pairmark) return 1; const pid = e? pairPartnerOf(e): null; return (pid && G.enemies.some(x=>x!==e && x.type===pid))? PAIRED_COMBO.mark: 1;} /* 雙生連弩：pairmark 攜標武器 — 打連攜對成員（拍檔在場）×1.30 — damageEnemy 消費 */
 function steppeWindTick(e, dt){ if (e.windBaseSpd==null) e.windBaseSpd = e.spd; e.spd = e.windBaseSpd * steppeSpdMul(e); if (STEPPE_IDS.indexOf(e.type)>=0 && steppePhase()==="active") e.shootT -= dt * (STEPPE_WIND.atkMul - 1);}
@@ -23930,7 +23927,7 @@ function sandstormTeleS(){ return SANDSTORM.teleS + ((typeof hasOp==="function" 
 function sandstormPhase(){ if (!sandstormOnField()) return null; const t = G.time % SANDSTORM.cycleS; if (t < SANDSTORM.activeS) return "active"; if (t >= SANDSTORM.cycleS - sandstormTeleS()) return "telegraph"; return "calm";}
 function sandstormDirIdx(next){ return (Math.floor(G.time / SANDSTORM.cycleS) + (next?1:0)) % SANDSTORM.dirs.length;}
 function sandSpdMul(e){ if (!e || DESERT_IDS.indexOf(e.type)<0 || sandstormPhase()!=="active") return 1; const ex = SANDSTORM.spdMul - 1; return 1 + ex * ((typeof hasRuneCond==="function" && hasRuneCond("sandWard"))? SANDSTORM.wardFactor: 1);}
-function stormmarkMarkMul(srcKey, e){ if(!srcKey || typeof WEAPONS==="undefined" ||!WEAPONS[srcKey] ||!WEAPONS[srcKey].stormmark) return 1; return (e && DESERT_IDS.indexOf(e.type)>=0 && sandstormPhase()==="active")? SANDSTORM.mark: 1;} /* 西蒙之弓：stormmark 沙標武器 — 沙暴窗口打沙漠系怪 ×1.30 — damageEnemy 消費 */
+ /* 西蒙之弓：stormmark 沙標武器 — 沙暴窗口打沙漠系怪 ×1.30 — damageEnemy 消費 */
 function wishmarkMarkMul(srcKey, e){ if(!srcKey || typeof WEAPONS==="undefined" ||!WEAPONS[srcKey] ||!WEAPONS[srcKey].wishmark) return 1; return (e && JINN_IDS.indexOf(e.type)>=0)? WISH.mark: 1;} /* 鎮尼燈杖：wishmark 願標武器 — 打鎮尼系 ×1.30 — damageEnemy 消費 */
 function sandWindTick(e, dt){ if (e.sandBaseSpd==null) e.sandBaseSpd = e.spd; e.spd = e.sandBaseSpd * sandSpdMul(e); if (DESERT_IDS.indexOf(e.type)>=0 && sandstormPhase()==="active") e.shootT -= dt * (SANDSTORM.atkMul - 1);}
 function stormJitterRad(){ return sandstormPhase()==="active" ? (Math.random()-0.5)*2*SANDSTORM.spreadRad : 0;} /* 沙暴窗口：玩家彈道散佈 ±spreadRad — fireWeapon 消費 */
@@ -24658,7 +24655,7 @@ function stormPhaseT(){ const c=STORM_CYCLE.cycleS; return ((stormClock()%c)+c)%
 function stormDurS(){ return (typeof hasOp==="function" && hasOp("bilei"))? STORM_CYCLE.opStormS : STORM_CYCLE.stormS; } /* 避雷算子：雷暴時間 4 秒 → 2 秒（stormDurS 單一出處・印＝計） */
 function stormActive(){ const ph=stormPhaseT(); return ph>=STORM_CYCLE.calmS && ph<STORM_CYCLE.calmS+stormDurS(); }
 function stormTele(){ const ph=stormPhaseT(); return ph>=STORM_CYCLE.calmS-STORM_CYCLE.teleS && ph<STORM_CYCLE.calmS; } /* 雷暴前 2 秒 telegraph（永不隱藏・HUD pill 印明） */
-function stormDmgMul(){ if(!stormActive()) return 1; let m=(typeof gearTier==="function" && gearTier("polei")>0)? STORM_CYCLE.gearDmgMul : STORM_CYCLE.dmgMul; if(typeof hasRuneCond==="function" && hasRuneCond("stormWard")) m=1+(m-1)*STORM_CYCLE.runeHalve; return m; } /* 破雷裝備技：雷暴傷害加成 ×1.30 → ×1.15；祖魯符：加成再減半（stormDmgMul 單一出處・印＝計） */
+ /* 破雷裝備技：雷暴傷害加成 ×1.30 → ×1.15；祖魯符：加成再減半（stormDmgMul 單一出處・印＝計） */
 function stormSpdMul(){ return stormActive()? STORM_CYCLE.spdMul : 1; }
 function mudDurS(){ let d=MUD_POOL.durS; if(typeof hasOp==="function" && hasOp("qingshen")) d=MUD_POOL.opDurS; if(typeof hasRuneCond==="function" && hasRuneCond("mudWard")) d*=MUD_POOL.runeDurMul; return d; } /* 輕身算子：纏身 3 秒 → 1.8 秒；雷鳥符：再減半（mudDurS 單一出處・印＝計） */
 function mudPoolSpdMul(){ const p=(typeof G!=="undefined"&&G)?G.player:null; if(!p||!(p.mudT>0)) return 1; return (typeof gearTier==="function" && gearTier("jingni")>0)? MUD_POOL.gearSlow : MUD_POOL.slow; } /* 淨泥裝備技：泥沼減速 ×0.70 → ×0.85（mudPoolSpdMul 單一出處・印＝計） */

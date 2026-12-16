@@ -9,20 +9,21 @@ const _nhElCache=new Map(); const _nhRealGEBI=document.getElementById.bind(docum
 /* NH-POLISH3 virtual chips: 629 per-wave HUD rows deleted from DOM; wave ticks write to
    virtual {style,textContent} objects, glyph strip reads the registry. Content=data:
    a new wave chip needs no DOM row. */
-const _nhVirtualChips=new Map(), _nhRealIds=new Set();
+const _nhVirtualChips=new Map(), _nhChipMeta=new Map(); /* NH-POLISH4: classify+hash once per id, hot path = 1 Map get */
 document.getElementById=function(id){ try{
-  if(typeof id==="string" && /(?:Wrap|Chip)\d*$/.test(id) && !_nhRealIds.has(id)){
-    if(!_nhVirtualChips.has(id) && _nhRealGEBI(id)){ _nhRealIds.add(id); }
-    else {
-    if(typeof G!=="undefined" && G && G.mode==="play" && typeof _nfFrame==="number"){
+  let m=_nhChipMeta.get(id);
+  if(m===undefined){ m=null;
+    if(typeof id==="string" && /(?:Wrap|Chip)\d*$/.test(id) && !_nhRealGEBI(id)){
       const base=id.replace(/(?:Wrap|Chip)\d*$/,""); let h=0;
       for(let i=0;i<base.length;i++) h=(h*31+base.charCodeAt(i))>>>0;
-      if(h%6!==_nfFrame%6) return null;
+      m={h:h,v:{id:id,style:{display:"none"},textContent:"",isConnected:true,_chip:/Chip\d*$/.test(id),_wrap:id.replace(/Chip(\d*)$/,"Wrap$1")}};
+      _nhVirtualChips.set(id,m.v);
     }
-    let v=_nhVirtualChips.get(id);
-    if(!v){ v={id:id,style:{display:"none"},textContent:"",isConnected:true}; _nhVirtualChips.set(id,v); }
-    return v;
-    }
+    _nhChipMeta.set(id,m);
+  }
+  if(m){ const h=m.h;
+    if(typeof G!=="undefined" && G && G.mode==="play" && typeof _nfFrame==="number" && h%6!==_nfFrame%6) return null;
+    return m.v;
   }
   let el=_nhElCache.get(id); if(el&&el.isConnected) return el;
   el=_nhRealGEBI(id); if(el) _nhElCache.set(id,el); else _nhElCache.delete(id);
@@ -42,9 +43,9 @@ function _nhHudGovern(){ try{
   if(inPlay && G.momentum!==undefined && Math.round(G.momentum)!==50)
     items.push({g:"🔥",n:String(Math.round(G.momentum)),cls:"",t:"獸勢 "+Math.round(G.momentum)});
   const rows=[];
-  for(const [id,chip] of _nhVirtualChips){ /* NH-POLISH3 registry, not DOM rows */
-    if(!/Chip\d*$/.test(id)) continue;
-    const wrap=_nhVirtualChips.get(id.replace(/Chip(\d*)$/,"Wrap$1"));
+  for(const chip of _nhVirtualChips.values()){ /* registry, not DOM rows */
+    if(!chip._chip) continue;
+    const wrap=_nhVirtualChips.get(chip._wrap);
     if(wrap&&wrap.style.display==="none") continue;
     const t=(chip.textContent||"").trim(); if(!t||seen.has(t)) continue; seen.add(t); rows.push(t);
   }

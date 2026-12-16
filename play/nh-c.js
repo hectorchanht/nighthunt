@@ -21033,14 +21033,17 @@ function burrowTick(e, dt, sp, tx, ty){
 /* NH-POLISH3 wave-tick stagger: 296 numbered wave ticks each scan all enemies.
    Under load (>40 enemies) run half per frame with dt*2 (rates preserved,
    resolution 2 frames); small scenes/harness run exact every frame. */
+const _nhDispatchCache=new Map(); /* NH-POLISH4: fn+parity cached, no per-frame window lookup/hash x296 */
 function _nhWaveDispatch(name,dt){
-  const fn=window[name]; if(typeof fn!=="function") return;
-  if(G&&G.enemies&&G.enemies.length>40&&typeof _nfFrame==="number"){
+  let e=_nhDispatchCache.get(name);
+  if(!e){ const fn=window[name]; if(typeof fn!=="function") return;
     let h=0; for(let i=0;i<name.length;i++) h=(h*31+name.charCodeAt(i))>>>0;
-    if(h%2!==_nfFrame%2) return;
-    fn(dt*2); return;
+    e=[fn,h]; _nhDispatchCache.set(name,e); }
+  if(G&&G.enemies&&G.enemies.length>40&&typeof _nfFrame==="number"){
+    if(e[1]%2!==_nfFrame%2) return;
+    e[0](dt*2); return;
   }
-  fn(dt);
+  e[0](dt);
 }
 function update(dt){
   if(G.traceJ){ G.traceJ.t-=dt; if(G.traceJ.t<=0) resolveTrace(false); return; } /* 描形判定：成個世界凍結，淨係倒數行 */
