@@ -2339,7 +2339,6 @@ const SKILL_GRID = [
   { key:"nova", row:"玉術系", name:"爆玉訣", desc:"玉爆半徑 +10% / 點", max:3 },
 ];
 function accountLevel(){ const xp=(SAVE.totals.kills||0)*2+(SAVE.totals.jade||0)*0.5+(SAVE.totals.runs||0)*15; return Math.floor(Math.sqrt(xp/60)); }
-function skillPointsTotal(){ return accountLevel(); }
 function skillPointsSpent(){ const a=SAVE.alloc||{}; return Object.keys(a).reduce((s2,k)=>s2+(a[k]||0),0); }
 for(const u of UNIQUES){ const c=Object.assign({}, u); delete c.effectLine; WEAPONS[u.key]=c; }
 /* ================= WAVE-7-MEIKI — 名器兩段解放（T5・始解形／玉解形） =================
