@@ -6,12 +6,23 @@
        off-frame 回 null 令該波 chip block 成段跳過 (連 enemies scan + DOM write 一齊慳)；gameplay tick 本體唔受影響。
    (4) getElementById cache (isConnected 驗證，節點換走自動重查)。 */
 const _nhElCache=new Map(); const _nhRealGEBI=document.getElementById.bind(document);
+/* NH-POLISH3 virtual chips: 629 per-wave HUD rows deleted from DOM; wave ticks write to
+   virtual {style,textContent} objects, glyph strip reads the registry. Content=data:
+   a new wave chip needs no DOM row. */
+const _nhVirtualChips=new Map(), _nhRealIds=new Set();
 document.getElementById=function(id){ try{
-  if(typeof id==="string" && /(?:Wrap|Chip)$/.test(id) && id!=="slamWarnWrap" && id!=="slamWarnChip"
-     && typeof G!=="undefined" && G && G.mode==="play" && typeof _nfFrame==="number"){
-    const base=id.replace(/(?:Wrap|Chip)$/,""); let h=0;
-    for(let i=0;i<base.length;i++) h=(h*31+base.charCodeAt(i))>>>0;
-    if(h%6!==_nfFrame%6) return null;
+  if(typeof id==="string" && /(?:Wrap|Chip)\d*$/.test(id) && !_nhRealIds.has(id)){
+    if(!_nhVirtualChips.has(id) && _nhRealGEBI(id)){ _nhRealIds.add(id); }
+    else {
+    if(typeof G!=="undefined" && G && G.mode==="play" && typeof _nfFrame==="number"){
+      const base=id.replace(/(?:Wrap|Chip)\d*$/,""); let h=0;
+      for(let i=0;i<base.length;i++) h=(h*31+base.charCodeAt(i))>>>0;
+      if(h%6!==_nfFrame%6) return null;
+    }
+    let v=_nhVirtualChips.get(id);
+    if(!v){ v={id:id,style:{display:"none"},textContent:"",isConnected:true}; _nhVirtualChips.set(id,v); }
+    return v;
+    }
   }
   let el=_nhElCache.get(id); if(el&&el.isConnected) return el;
   el=_nhRealGEBI(id); if(el) _nhElCache.set(id,el); else _nhElCache.delete(id);
@@ -30,11 +41,12 @@ function _nhHudGovern(){ try{
   if(slam) items.push({g:"⚠",n:slam.slamTele.toFixed(1)+"s",cls:"nh-g-danger",t:"重擊・砸地・圈外安全"});
   if(inPlay && G.momentum!==undefined && Math.round(G.momentum)!==50)
     items.push({g:"🔥",n:String(Math.round(G.momentum)),cls:"",t:"獸勢 "+Math.round(G.momentum)});
-  const rows=[], kids=hud.children;
-  for(let i=0;i<kids.length;i++){ const r=kids[i];
-    if(!r.id||r.id==="hudMain"||r.id==="slamWarnWrap"||r.id==="bossWrap"||r.id==="bossPoiseWrap"||!/Wrap$/.test(r.id)) continue;
-    if(r.style.display==="none") continue;
-    const t=(r.textContent||"").trim(); if(!t||seen.has(t)) continue; seen.add(t); rows.push(t);
+  const rows=[];
+  for(const [id,chip] of _nhVirtualChips){ /* NH-POLISH3 registry, not DOM rows */
+    if(!/Chip\d*$/.test(id)) continue;
+    const wrap=_nhVirtualChips.get(id.replace(/Chip(\d*)$/,"Wrap$1"));
+    if(wrap&&wrap.style.display==="none") continue;
+    const t=(chip.textContent||"").trim(); if(!t||seen.has(t)) continue; seen.add(t); rows.push(t);
   }
   rows.sort((a,b)=>((a.indexOf("⚠")>=0?0:1)-(b.indexOf("⚠")>=0?0:1)));
   for(const t of rows){
