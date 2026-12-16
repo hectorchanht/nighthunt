@@ -21045,6 +21045,313 @@ function _nhWaveDispatch(name,dt){
   }
   e[0](dt);
 }
+/* NH-POLISH5: 295 wave ticks as ONE data table + single runner — fn refs
+   resolved once, hot loop zero Map.get/string-hash/window lookup per frame.
+   Stagger preserved: >40 enemies index-parity half/frame dt*2, else all dt. */
+const _NH_WAVE_TICKS=[
+"meso50Tick", /* WAVE-50-MESOPOTAMIA-DEEP 兩河洪源：洪水週期 pill＋神判疊層 pill（DELUGE_CYCLE／DIVINE_VERDICT 單一出處・印＝計） */
+"hittite51Tick", /* WAVE-51-HITTITE 安納托利亞：風暴週期 pill＋石怒疊層 pill（HITTITE_STORM_CYCLE／STONE_WRATH 單一出處・印＝計） */
+"etruscan52Tick", /* WAVE-52-ETRUSCAN 青銅鏡：臟卜預兆 pill＋墓俑爆裂 pill＋神示／羽兆計時（HARUSPEX／TOMB_BURST 單一出處・印＝計） */
+"myanmar53Tick",
+"ainu54Tick",
+"ryukyu55Tick",
+"hawaii56Tick",
+"maya57Tick",
+"maori58Tick",
+"guarani59Tick",
+"navajo60Tick",
+"taino61Tick",
+"akan62Tick",
+"haiti63Tick",
+"igbo64Tick", /* WAVE-64-IGBO：雷霆週期／輪迴餘燼 pills＋伊博系攻速＋餘燼返生結算 */
+"kush65Tick", /* WAVE-65-KUSH：獅吼週期／黃金疊層 pills＋庫施系攻速結算 */
+"madagascar66Tick", /* WAVE-66-MADAGASCAR：季風週期／年輪疊層 pills＋馬達加斯加系攻速結算 */
+"aztec67Tick",
+"mande68Tick",
+"laos69Tick",
+"zapotec70Tick", /* WAVE-70-ZAPOTEC：雨電週期／亡者疊層 pills＋薩波特克系攻速結算 */
+"songhai71Tick", /* WAVE-71-SONGHAI：尼日潮週期／沙丘疊層 pills＋桑海系攻速結算 */
+"shona72Tick", /* WAVE-72-SHONA：姆比拉韻律週期／祖靈疊層 pills＋紹納系攻速結算 */
+"nepal73Tick", /* WAVE-73-NEPAL：雪崩週期／高山疊層 pills＋尼泊爾系攻速結算 */
+"bengal74Tick", /* WAVE-74-BENGAL：潮汐週期／鬼影疊層 pills＋孟加拉系攻速結算 */
+"tamil75Tick", /* WAVE-75-TAMIL：慶典週期／孤魂疊層 pills＋泰米爾系攻速結算 */
+"mapuche76Tick", /* WAVE-76-MAPUCHE：皮延週期／惡靈疊層 pills＋馬普切系攻速結算 */
+"romania77Tick", /* WAVE-77-ROMANIA：血月週期／屍鬼詛咒 pills＋羅馬尼亞系攻速結算 */
+"albania78Tick", /* WAVE-78-ALBANIA：命運週期／夜吸疊層 pills＋阿爾巴尼亞系攻速結算 */
+"wales79Tick", /* WAVE-79-WALES：安努恩週期／獵犬疊層 pills＋威爾斯系攻速結算 */
+"scotland80Tick", /* WAVE-80-SCOTLAND：霧幕週期／薊刺疊層 pills＋蘇格蘭系攻速結算 */
+"ireland81Tick", /* WAVE-81-IRELAND：妖精週期／哀嚎疊層 pills＋愛爾蘭系攻速結算 */
+"poland82Tick", /* WAVE-82-POLAND：維斯瓦週期／利霍疊層 pills＋波蘭系攻速結算 */
+"bulgaria83Tick", /* WAVE-83-BULGARIA：薩莫迪瓦週期／吸血疊層 pills＋保加利亞系攻速結算 */
+"serbia84Tick", /* WAVE-84-SERBIA：科洛舞週期／卜克疊層 pills＋塞爾維亞系攻速結算 */
+"croatia85Tick", /* WAVE-85-CROATIA：布拉風週期／詛咒疊層 pills＋克羅地亞系攻速結算 */
+"slovenia86Tick", /* WAVE-86-SLOVENIA：庫倫特週期／金角疊層 pills＋斯洛文尼亞系攻速結算 */
+"bosnia87Tick", /* 塞夫達週期／鎮尼疊層 pills＋波斯尼亞系攻速結算 */
+"montenegro88Tick",
+"macedonia89Tick", /* WAVE-89-MACEDONIA：佩利斯特風週期／石人疊層 pills＋馬其頓系攻速結算 */
+"galicia90Tick", /* WAVE-90-GALICIA：聖團巡行週期／梅加疊層 pills＋加利西亞系攻速結算 */
+"iceland91Tick", /* WAVE-91-ICELAND：隱民週期／格莉拉疊層 pills＋冰島系攻速結算 */
+"sardinia92Tick", /* WAVE-92-SARDINIA：亞納斯織機週期／瑪穆鈴層 pills＋撒丁島系攻速結算 */
+"sicily93Tick",
+"malta94Tick", /* WAVE-94-MALTA：巨石週期／夜婆疊層 pills＋馬耳他系攻速結算 */
+"catalonia95Tick", /* WAVE-95-CATALONIA：巡遊週期／夢魘疊層 pills＋加泰隆尼亞系攻速結算 */
+"brittany96Tick", /* WAVE-96-BRITTANY：收割週期／舞圈疊層 pills＋布列塔尼系攻速結算 */
+"srilanka97Tick", /* WAVE-97-SRILANKA：科拉面具週期／薩尼疊層 pills＋斯里蘭卡系攻速結算 */
+"cornwall98Tick", /* WAVE-98-CORNWALL：海霧週期／潮汐疊層 pills＋康沃爾系攻速結算 */
+"corsica99Tick", /* WAVE-99-CORSICA：夢獵週期／馬基疊層 pills＋科西嘉系攻速結算 */
+"balearic100Tick", /* WAVE-100-BALEARIC：塔拉約特週期／風疊層 pills＋巴利阿里系攻速結算 */
+"isleofman101Tick", /* WAVE-101-ISLEOFMAN：曼納南霧週期／三足疊層 pills＋曼島系攻速結算 */
+"asturias102Tick", /* WAVE-102-ASTURIAS：努貝魯風暴週期／守寶圈 pills＋阿斯圖里亞斯系攻速結算＋寶藏堆生出 */
+"estonia103Tick", /* WAVE-103-ESTONIA：克拉特勞作週期／普克寶藏 pills＋愛沙尼亞系攻速結算＋寶藏堆生出＋勞作一輪掉材料 */
+"kalunga104Tick", /* WAVE-104-KONGO：界水相獨立時鐘＋淡水痕／釘力 pills */
+"somali105Tick", /* WAVE-105-SOMALIA：蜃景相獨立時鐘＋幻影／長耳聽疊層 pills */
+"dutch116Tick", /* WAVE-116-DUTCH：風車週期／潮汐疊層 pills＋荷蘭系攻速結算 */
+"oroqen176Tick", /* WAVE-176-OROQEN：狩潮／狩靈共鳴／虎騎重撲／鄂倫春式／重擊具名警告結算＋pill 兩行 */
+"wailaki290Tick", /* WAVE-290-WAILAKI：漻潮／雙漻共鳴／漻裂擊／懷拉基式／重擊具名警告結算＋pill 兩行 */
+"hupa291Tick", /* WAVE-291-HUPA：漼潮／雙漼共鳴／漼裂擊／胡帕式／重擊具名警告結算＋pill 兩行 */
+"karuk292Tick", /* WAVE-292-KARUK：澠潮／雙澠共鳴／澠裂擊／卡魯克式／重擊具名警告結算＋pill 兩行 */
+"yurok293Tick", /* WAVE-293-YUROK：澥潮／雙澥共鳴／澥裂擊／尤羅克式／重擊具名警告結算＋pill 兩行 */
+"tolowa294Tick", /* WAVE-294-TOLOWA：澨潮／雙澨共鳴／澨裂擊／托洛瓦式／重擊具名警告結算＋pill 兩行 */
+"shasta295Tick", /* WAVE-295-SHASTA：澩潮／雙澩共鳴／澩裂擊／沙斯塔式／重擊具名警告結算＋pill 兩行 */
+"chimariko296Tick", /* WAVE-296-CHIMARIKO：澫潮／雙澫共鳴／澫裂擊／奇馬里科式／重擊具名警告結算＋pill 兩行 */
+"wintu297Tick", /* WAVE-297-WINTU：澬潮／雙澬共鳴／澬裂擊／溫圖式／重擊具名警告結算＋pill 兩行 */
+"atsugewi298Tick", /* WAVE-298-ATSUGEWI：澵潮／雙澵共鳴／澵裂擊／阿楚格維式／重擊具名警告結算＋pill 兩行 */
+"cahto299Tick", /* WAVE-299-CAHTO：澾潮／雙澾共鳴／澾裂擊／卡托式／重擊具名警告結算＋pill 兩行 */
+"tubatulabal300Tick", /* WAVE-300-TUBATULABAL：澿潮／雙澿共鳴／澿裂擊／圖巴式／重擊具名警告結算＋pill 兩行 */
+"kawaiisu301Tick", /* WAVE-301-KAWAIISU：澺潮／雙澺共鳴／澺裂擊／卡威蘇式／重擊具名警告結算＋pill 兩行 */
+"kitanemuk302Tick", /* WAVE-302-KITANEMUK：澸潮／雙澸共鳴／澸裂擊／基塔式／重擊具名警告結算＋pill 兩行 */
+"tataviam303Tick", /* WAVE-303-TATAVIAM：澭潮／雙澭共鳴／澭裂擊／塔塔維亞姆式／重擊具名警告結算＋pill 兩行 */
+"vanyume304Tick", /* WAVE-304-VANYUME：澦潮／雙澦共鳴／澦裂擊／范尤梅式／重擊具名警告結算＋pill 兩行 */
+"chemehuevi305Tick", /* WAVE-305-CHEMEHUEVI：湫潮／雙湫共鳴／湫裂擊／切梅胡維式／重擊具名警告結算＋pill 兩行 */
+"goshute306Tick", /* WAVE-306-GOSHUTE：澻潮／雙澻共鳴／澻裂擊／哥休特式／重擊具名警告結算＋pill 兩行 */
+"bannock307Tick", /* WAVE-307-BANNOCK：澼潮／雙澼共鳴／澼裂擊／班諾克式／重擊具名警告結算＋pill 兩行 */
+"cayuse308Tick", /* WAVE-308-CAYUSE：澧潮／雙澧共鳴／澧裂擊／卡尤斯式／重擊具名警告結算＋pill 兩行 */
+"palouse309Tick", /* WAVE-309-PALOUSE：溰潮／雙溰共鳴／溰裂擊／帕盧斯式／重擊具名警告結算＋pill 兩行 */
+"coeurdalene310Tick", /* WAVE-310-COEURDALENE：潏潮／雙潏共鳴／潏裂擊／科達倫式／重擊具名警告結算＋pill 兩行 */
+"wiyot311Tick", /* WAVE-311-WIYOT：潒潮／雙潒共鳴／潒裂擊／威約特式／重擊具名警告結算＋pill 兩行 */
+"mattole312Tick", /* WAVE-312-MATTOLE：潙潮／雙潙共鳴／潙裂擊／馬托爾式／重擊具名警告結算＋pill 兩行 */
+"takelma313Tick", /* WAVE-313-TAKELMA：潿潮／雙潿共鳴／潿裂擊／塔克爾馬式／重擊具名警告結算＋pill 兩行 */
+"umpqua314Tick", /* WAVE-314-UMPQUA：潩潮／雙潩共鳴／潩裂擊／昂普夸式／重擊具名警告結算＋pill 兩行 */
+"kalapuya315Tick", /* WAVE-315-KALAPUYA：潪霧／雙潪共鳴／潪裂擊／卡拉普亞式／重擊具名警告結算＋pill 兩行 */
+"siuslaw316Tick", /* WAVE-316-SIUSLAW：瀞潮／雙瀞共鳴／瀞裂擊／西烏斯勞式／重擊具名警告結算＋pill 兩行 */
+"alsea317Tick", /* WAVE-317-ALSEA：瀡潮／雙瀡共鳴／瀡裂擊／瀡口式／重擊具名警告結算＋pill 兩行 */
+"coquille318Tick", /* WAVE-318-COQUILLE：澯潮／雙澯共鳴／澯裂擊／澯灣式／重擊具名警告結算＋pill 兩行 */
+"chetco319Tick", /* WAVE-319-CHETCO：濈潮／雙濈共鳴／濈裂擊／濈灣式／重擊具名警告結算＋pill 兩行 */
+"mohave320Tick", /* WAVE-320-MOHAVE：漷潮／雙漷共鳴／漷裂擊／漷灣式／重擊具名警告結算＋pill 兩行 */
+"chinook321Tick", /* WAVE-321-CHINOOK：潾潮／雙潾共鳴／潾裂擊／潾灣式／重擊具名警告結算＋pill 兩行 */
+"clatsop322Tick", /* WAVE-322-CLATSOP：濯潮／雙濯共鳴／濯裂擊／濯灣式／重擊具名警告結算＋pill 兩行 */
+"tillamook323Tick", /* WAVE-323-TILLAMOOK：濱潮／雙濱共鳴／濱裂擊／濱灣式／重擊具名警告結算＋pill 兩行 */
+"molala324Tick", /* WAVE-324-MOLALA：溆潮／雙溆共鳴／溆裂擊／溆灣式／重擊具名警告結算＋pill 兩行 */
+"klickitat325Tick", /* WAVE-325-KLICKITAT：瀲潮／雙瀲共鳴／瀲裂擊／瀲灣式／重擊具名警告結算＋pill 兩行 */
+"kalispel326Tick", /* WAVE-326-KALISPEL：濛潮／雙濛共鳴／濛裂擊／濛灣式／重擊具名警告結算＋pill 兩行 */
+"kootenai327Tick", /* WAVE-327-KOOTENAI：湛潮／雙湛共鳴／湛裂擊／湛灣式／重擊具名警告結算＋pill 兩行 */
+"secwepemc328Tick", /* WAVE-328-SECWEPEMC：渺潮／雙渺共鳴／渺裂擊／渺灣式／重擊具名警告結算＋pill 兩行 */
+"syilx329Tick", /* WAVE-329-SYILX：瀟潮／雙瀟共鳴／瀟裂擊／瀟灣式／重擊具名警告結算＋pill 兩行 */
+"gitxsan330Tick", /* WAVE-330-GITXSAN：灩潮／雙灩共鳴／灩裂擊／灩灣式／重擊具名警告結算＋pill 兩行 */
+"nisga331Tick", /* WAVE-331-NISGA：灙潮／雙灙共鳴／灙裂擊／灙灣式／重擊具名警告結算＋pill 兩行 */
+"haisla332Tick", /* WAVE-332-HAISLA：滂潮／雙滂共鳴／滂裂擊／滂灣式／重擊具名警告結算＋pill 兩行 */
+"heiltsuk333Tick", /* WAVE-333-HEILTSUK：湃潮／雙湃共鳴／湃裂擊／湃灣式／重擊具名警告結算＋pill 兩行 */
+"makah334Tick", /* WAVE-334-MAKAH：滔潮／雙滔共鳴／滔裂擊／滔灣式／重擊具名警告結算＋pill 兩行 */
+"quileute335Tick", /* WAVE-335-QUILEUTE：灝潮／雙灝共鳴／灝裂擊／灝灣式／重擊具名警告結算＋pill 兩行 */
+"quinault336Tick", /* WAVE-336-QUINAULT：澔潮／雙澔共鳴／澔裂擊／澔灣式／重擊具名警告結算＋pill 兩行 */
+"chehalis337Tick", /* WAVE-337-CHEHALIS：潸潮／雙潸共鳴／潸裂擊／潸灣式／重擊具名警告結算＋pill 兩行 */
+"skokomish338Tick", /* WAVE-338-SKOKOMISH：潼潮／雙潼共鳴／潼裂擊／潼灣式／重擊具名警告結算＋pill 兩行 */
+"squaxin339Tick", /* WAVE-339-SQUAXIN：濠潮／雙濠共鳴／濠裂擊／濠灣式／重擊具名警告結算＋pill 兩行 */
+"nisqually340Tick", /* WAVE-340-NISQUALLY：瀛潮／雙瀛共鳴／瀛裂擊／瀛灣式／重擊具名警告結算＋pill 兩行 */
+"puyallup341Tick", /* WAVE-341-PUYALLUP：渟潮／雙渟共鳴／渟裂擊／渟灣式／重擊具名警告結算＋pill 兩行 */
+"snoqualmie342Tick", /* WAVE-342-SNOQUALMIE：潦潮／雙潦共鳴／潦裂擊／潦灣式／重擊具名警告結算＋pill 兩行 */
+"tulalip343Tick", /* WAVE-343-TULALIP：漱潮／雙漱共鳴／漱裂擊／漱灣式／重擊具名警告結算＋pill 兩行 */
+"swinomish344Tick", /* WAVE-344-SWINOMISH：渤潮／雙渤共鳴／渤裂擊／渤灣式／重擊具名警告結算＋pill 兩行 */
+"lummi345Tick", /* WAVE-345-LUMMI：瀧潮／雙瀧共鳴／瀧裂擊／瀧灣式／重擊具名警告結算＋pill 兩行 */
+"achomawi289Tick", /* WAVE-289-ACHOMAWI：漺潮／雙漺共鳴／漺裂擊／阿喬馬維式／重擊具名警告結算＋pill 兩行 */
+"nisenan288Tick", /* WAVE-288-NISENAN：漹潮／雙漹共鳴／漹裂擊／尼塞南式／重擊具名警告結算＋pill 兩行 */
+"konkow287Tick", /* WAVE-287-KONKOW：漥潮／雙漥共鳴／漥裂擊／孔科式／重擊具名警告結算＋pill 兩行 */
+"nomlaki286Tick", /* WAVE-286-NOMLAKI：溱潮／雙溱共鳴／溱裂擊／諾姆拉基式／重擊具名警告結算＋pill 兩行 */
+"patwin285Tick", /* WAVE-285-PATWIN：潯潮／雙潯共鳴／潯裂擊／帕特溫式／重擊具名警告結算＋pill 兩行 */
+"wappo284Tick", /* WAVE-284-WAPPO：澏潮／雙澏共鳴／澏裂擊／瓦波式／重擊具名警告結算＋pill 兩行 */
+"pomo283Tick", /* WAVE-283-POMO：澎潮／雙澎共鳴／澎裂擊／波莫式／重擊具名警告結算＋pill 兩行 */
+"payomkawichum282Tick", /* WAVE-282-PAYOMKAWICHUM：澋潮／雙澋共鳴／澋裂擊／派尤姆卡維楚姆式／重擊具名警告結算＋pill 兩行 */
+"acjachemen281Tick", /* WAVE-281-ACJACHEMEN：澉潮／雙澉共鳴／澉裂擊／阿哈切門式／重擊具名警告結算＋pill 兩行 */
+"tongva280Tick", /* WAVE-280-TONGVA：瀼潮／雙瀼共鳴／瀼裂擊／東格瓦式／重擊具名警告結算＋pill 兩行 */
+"serrano279Tick", /* WAVE-279-SERRANO：瀅潮／雙瀅共鳴／瀅裂擊／塞拉諾式／重擊具名警告結算＋pill 兩行 */
+"cahuilla278Tick", /* WAVE-278-CAHUILLA：澰潮／雙澰共鳴／澰裂擊／卡惠亞式／重擊具名警告結算＋pill 兩行 */
+"yokuts277Tick", /* WAVE-277-YOKUTS：濭潮／雙濭共鳴／濭裂擊／尤庫特式／重擊具名警告結算＋pill 兩行 */
+"ohlone276Tick", /* WAVE-276-OHLONE：濊潮／雙濊共鳴／濊裂擊／奧洛尼式／重擊具名警告結算＋pill 兩行 */
+"esselen275Tick", /* WAVE-275-ESSELEN：漴潮／雙漴共鳴／漴裂擊／埃塞倫式／重擊具名警告結算＋pill 兩行 */
+"salinan274Tick", /* WAVE-274-SALINAN：濜潮／雙濜共鳴／濜裂擊／薩利南式／重擊具名警告結算＋pill 兩行 */
+"chumash273Tick", /* WAVE-273-CHUMASH：澽潮／雙澽共鳴／澽裂擊／丘馬什式／重擊具名警告結算＋pill 兩行 */
+"miwok272Tick", /* WAVE-272-MIWOK：澞潮／雙澞共鳴／澞裂擊／米沃克式／重擊具名警告結算＋pill 兩行 */
+"kumeyaay271Tick", /* WAVE-271-KUMEYAAY：澍潮／雙澍共鳴／澍裂擊／庫梅亞伊式／重擊具名警告結算＋pill 兩行 */
+"quechan270Tick", /* WAVE-270-QUECHAN：澐潮／雙澐共鳴／澐裂擊／克昌式／重擊具名警告結算＋pill 兩行 */
+"yavapai269Tick", /* WAVE-269-YAVAPAI：濼潮／雙濼共鳴／濼裂擊／亞瓦派式／重擊具名警告結算＋pill 兩行 */
+"havasupai268Tick", /* WAVE-268-HAVASUPAI：澮潮／雙澮共鳴／澮裂擊／哈瓦蘇派式／重擊具名警告結算＋pill 兩行 */
+"hualapai267Tick", /* WAVE-267-HUALAPAI：漟潮／雙漟共鳴／漟裂擊／華拉派式／重擊具名警告結算＋pill 兩行 */
+"mojave266Tick", /* WAVE-266-MOJAVE：澟潮／雙澟共鳴／澟裂擊／莫哈維式／重擊具名警告結算＋pill 兩行 */
+"cocopa265Tick", /* WAVE-265-COCOPA：濙潮／雙濙共鳴／濙裂擊／科科帕式／重擊具名警告結算＋pill 兩行 */
+"pima264Tick", /* WAVE-264-PIMA：濂潮／雙濂共鳴／濂裂擊／皮馬式／重擊具名警告結算＋pill 兩行 */
+"yaqui263Tick", /* WAVE-263-YAQUI：滌潮／雙滌共鳴／滌裂擊／雅基式／重擊具名警告結算＋pill 兩行 */
+"tarahumara262Tick", /* WAVE-262-TARAHUMARA：澂潮／雙澂共鳴／澂裂擊／塔拉烏馬拉式／重擊具名警告結算＋pill 兩行 */
+"opata261Tick", /* WAVE-261-OPATA：涗潮／雙涗共鳴／涗裂擊／奧帕塔式／重擊具名警告結算＋pill 兩行 */
+"janos260Tick", /* WAVE-260-JANOS：涔潮／雙涔共鳴／涔裂擊／哈諾斯式／重擊具名警告結算＋pill 兩行 */
+"suma259Tick", /* WAVE-259-SUMA：涓潮／雙涓共鳴／涓裂擊／蘇馬式／重擊具名警告結算＋pill 兩行 */
+"manso258Tick", /* WAVE-258-MANSO：澈潮／雙澈共鳴／澈裂擊／曼索式／重擊具名警告結算＋pill 兩行 */
+"jumano257Tick", /* WAVE-257-JUMANO：濡潮／雙濡共鳴／濡裂擊／胡馬諾式／重擊具名警告結算＋pill 兩行 */
+"coahuiltecan256Tick", /* WAVE-256-COAHUILTECAN：鹼潮／雙鹼共鳴／鹼裂擊／科阿韋爾特克式／重擊具名警告結算＋pill 兩行 */
+"akokisa255Tick", /* WAVE-255-AKOKISA：濘潮／雙濘共鳴／濘裂擊／阿科基薩式／重擊具名警告結算＋pill 兩行 */
+"bidai254Tick", /* WAVE-254-BIDAI：濚潮／雙濚共鳴／濚裂擊／比代式／重擊具名警告結算＋pill 兩行 */
+"aran253Tick", /* WAVE-253-ARANAMA：澶潮／雙澶共鳴／澶裂擊／阿拉納馬式／重擊具名警告結算＋pill 兩行 */
+"kara252Tick", /* WAVE-252-KARANKAWA：泫潮／雙泫共鳴／泫裂擊／卡蘭卡瓦式／重擊具名警告結算＋pill 兩行 */
+"atak251Tick", /* WAVE-251-ATAKAPA：濘潮／雙濘共鳴／濘裂擊／阿塔卡帕式／重擊具名警告結算＋pill 兩行 */
+"tonk250Tick", /* WAVE-250-TONKAWA：濼潮／雙濼共鳴／濼裂擊／通卡瓦式／重擊具名警告結算＋pill 兩行 */
+"wich249Tick", /* WAVE-249-WICHITA：泔潮／雙泔共鳴／泔裂擊／威奇塔式／重擊具名警告結算＋pill 兩行 */
+"cadd248Tick", /* WAVE-248-CADDO：泒潮／雙泒共鳴／泒裂擊／卡多式／重擊具名警告結算＋pill 兩行 */
+"bilo247Tick", /* WAVE-247-BILOXI：泌潮／雙泌共鳴／泌裂擊／比洛克西式／重擊具名警告結算＋pill 兩行 */
+"tuni246Tick", /* WAVE-246-TUNICA：泇潮／雙泇共鳴／泇裂擊／圖尼卡式／重擊具名警告結算＋pill 兩行 */
+"natc245Tick", /* WAVE-245-NATCHEZ：泂潮／雙泂共鳴／泂裂擊／納奇茲式／重擊具名警告結算＋pill 兩行 */
+"yuch244Tick", /* WAVE-244-YUCHI：泀潮／雙泀共鳴／泀裂擊／尤奇式／重擊具名警告結算＋pill 兩行 */
+"tusc243Tick", /* WAVE-243-TUSCARORA：沲潮／雙沲共鳴／沲裂擊／圖斯卡羅拉式／重擊具名警告結算＋pill 兩行 */
+"catw242Tick", /* WAVE-242-CATAWBA：沮潮／雙沮共鳴／沮裂擊／卡托巴式／重擊具名警告結算＋pill 兩行 */
+"musc241Tick", /* WAVE-241-MUSCOGEE：沭潮／雙沭共鳴／沭裂擊／馬斯科吉式／重擊具名警告結算＋pill 兩行 */
+"shwn240Tick", /* WAVE-240-SHAWNEE：沬潮／雙沬共鳴／沬裂擊／沙瓦尼式／重擊具名警告結算＋pill 兩行 */
+"wndt239Tick", /* WAVE-239-WENDAT：沘潮／雙沘共鳴／沘裂擊／溫達特式／重擊具名警告結算＋pill 兩行 */
+"atkm238Tick", /* WAVE-238-ATIKAMEKW：汄潮／雙汄共鳴／汄裂擊／阿蒂卡梅克式／重擊具名警告結算＋pill 兩行 */
+"nsk237Tick", /* WAVE-237-NASKAPI：沂潮／雙沂共鳴／沂裂擊／納斯卡皮式／重擊具名警告結算＋pill 兩行 */
+"mkm236Tick", /* WAVE-236-MIKMAQ：沅潮／雙沅共鳴／沅裂擊／米克馬克式／重擊具名警告結算＋pill 兩行 */
+"mls235Tick", /* WAVE-235-MALISEET：澐潮／雙澐共鳴／澐裂擊／馬利西特式／重擊具名警告結算＋pill 兩行 */
+"psq234Tick", /* WAVE-234-PASSAMAQUODDY：洺潮／雙洺共鳴／洺裂擊／帕薩馬科迪式／重擊具名警告結算＋pill 兩行 */
+"pnb233Tick", /* WAVE-233-PENOBSCOT：泠潮／雙泠共鳴／泠裂擊／佩諾布斯科特式／重擊具名警告結算＋pill 兩行 */
+"pen232Tick", /* WAVE-232-PENNACOOK：瀠潮／雙瀠共鳴／瀠裂擊／佩納庫克式／重擊具名警告結算＋pill 兩行 */
+"ab231Tick", /* WAVE-231-ABENAKI：淙潮／雙淙共鳴／淙裂擊／阿貝納基式／重擊具名警告結算＋pill 兩行 */
+"ms230Tick", /* WAVE-230-MASSACHUSETT：澌潮／雙澌共鳴／澌裂擊／馬薩諸塞式／重擊具名警告結算＋pill 兩行 */
+"np229Tick", /* WAVE-229-NIPMUC：潺潮／雙潺共鳴／潺裂擊／尼普穆克式／重擊具名警告結算＋pill 兩行 */
+"mh228Tick", /* WAVE-228-MOHEGAN：漶潮／雙漶共鳴／漶裂擊／莫希干式／重擊具名警告結算＋pill 兩行 */
+"pq227Tick", /* WAVE-227-PEQUOT：濬潮／雙濬共鳴／濬裂擊／佩科特式／重擊具名警告結算＋pill 兩行 */
+"nr226Tick", /* WAVE-226-NARRAGANSETT：澹潮／雙澹共鳴／澹裂擊／納拉甘塞特式／重擊具名警告結算＋pill 兩行 */
+"ln225Tick", /* WAVE-225-LENAPE：漾潮／雙漾共鳴／漾裂擊／勒納佩式／重擊具名警告結算＋pill 兩行 */
+"mk224Tick", /* WAVE-224-MESKWAKI：漮潮／雙漮共鳴／漮裂擊／梅斯夸基式／重擊具名警告結算＋pill 兩行 */
+"mi223Tick", /* WAVE-223-MIAMI：澴潮／雙澴共鳴／澴裂擊／邁阿密式／重擊具名警告結算＋pill 兩行 */
+"sk222Tick", /* WAVE-222-SAUK：汭潮／雙汭共鳴／汭裂擊／索克式／重擊具名警告結算＋pill 兩行 */
+"hc221Tick", /* WAVE-221-HOCHUNK：沚潮／雙沚共鳴／沚裂擊／霍昌克式／重擊具名警告結算＋pill 兩行 */
+"od220Tick", /* WAVE-220-ODAWA：泓潮／雙泓共鳴／泓裂擊／奧達瓦式／重擊具名警告結算＋pill 兩行 */
+"po219Tick", /* WAVE-219-POTAWATOMI：洸潮／雙洸共鳴／洸裂擊／波塔瓦托米式／重擊具名警告結算＋pill 兩行 */
+"me218Tick", /* WAVE-218-MENOMINEE：沔潮／雙沔共鳴／沔裂擊／梅諾米尼式／重擊具名警告結算＋pill 兩行 */
+"ki217Tick", /* WAVE-217-KICKAPOO：澪潮／雙澪共鳴／澪裂擊／基卡普式／重擊具名警告結算＋pill 兩行 */
+"qu216Tick", /* WAVE-216-QUAPAW：泜潮／雙泜共鳴／泜裂擊／瓜波式／重擊具名警告結算＋pill 兩行 */
+"ka215Tick", /* WAVE-215-KANSA：汜潮／雙汜共鳴／汜裂擊／坎薩式／重擊具名警告結算＋pill 兩行 */
+"io214Tick", /* WAVE-214-IOWA：漪潮／雙漪共鳴／漪裂擊／愛荷華式／重擊具名警告結算＋pill 兩行 */
+"om213Tick", /* WAVE-213-OMAHA：沱潮／雙沱共鳴／沱裂擊／奧馬哈式／重擊具名警告結算＋pill 兩行 */
+"po212Tick", /* WAVE-212-PONCA：渚潮／雙渚共鳴／渚裂擊／龐卡式／重擊具名警告結算＋pill 兩行 */
+"os211Tick", /* WAVE-211-OSAGE：曙潮／雙曙共鳴／曙裂擊／奧塞奇式／重擊具名警告結算＋pill 兩行 */
+"um210Tick", /* WAVE-210-UMATILLA：湍潮／雙湍共鳴／湍裂擊／烏馬蒂拉式／重擊具名警告結算＋pill 兩行 */
+"sp209Tick", /* WAVE-209-SPOKANE：磧潮／雙磧共鳴／磧裂擊／斯波坎式／重擊具名警告結算＋pill 兩行 */
+"ya208Tick", /* WAVE-208-YAKAMA：澗潮／雙澗共鳴／澗裂擊／雅卡馬式／重擊具名警告結算＋pill 兩行 */
+"np207Tick", /* WAVE-207-NEZPERCE：潭潮／雙潭共鳴／潭裂擊／內茲珀斯式／重擊具名警告結算＋pill 兩行 */
+"mo206Tick", /* WAVE-206-MODOC：汀潮／雙汀共鳴／汀裂擊／莫多克式／重擊具名警告結算＋pill 兩行 */
+"wa205Tick", /* WAVE-205-WASHOE：檜潮／雙檜共鳴／檜裂擊／瓦肖式／重擊具名警告結算＋pill 兩行 */
+"pa204Tick", /* WAVE-204-PAIUTE：葦潮／雙葦共鳴／葦裂擊／派尤特式／重擊具名警告結算＋pill 兩行 */
+"sh203Tick", /* WAVE-203-SHOSHONE：蒿潮／雙蒿共鳴／蒿裂擊／肖肖尼式／重擊具名警告結算＋pill 兩行 */
+"bf202Tick", /* WAVE-202-BLACKFOOT：蹄潮／雙蹄共鳴／吞原重踏／黑腳式／重擊具名警告結算＋pill 兩行 */
+"com201Tick", /* WAVE-201-COMANCHE：馳潮／雙駿共鳴／噬原裂擊／科曼奇式／重擊具名警告結算＋pill 兩行 */
+"ara200Tick", /* WAVE-200-ARAPAHO：扁管潮／龜鴨共鳴／潛淵裂擊／潛水式／重擊具名警告結算＋pill 兩行 */
+"kio199Tick", /* WAVE-199-KIOWA：太陽舞潮／裂子共鳴／吞日裂擊／舞圈式／重擊具名警告結算＋pill 兩行 */
+"che198Tick", /* WAVE-198-CHEYENNE：四箭潮／聖帽共鳴／四箭裂擊／四箭式／重擊具名警告結算＋pill 兩行 */
+"chi197Tick", /* WAVE-197-CHICKASAW：聖桿潮／雙子共鳴／聖桿裂擊／聖桿式／重擊具名警告結算＋pill 兩行 */
+"paw196Tick", /* WAVE-196-PAWNEE：波尼潮／波尼共鳴／波尼裂擊／波尼式／重擊具名警告結算＋pill 兩行 */
+"zun195Tick", /* WAVE-195-ZUNI：祖尼潮／祖尼共鳴／祖尼裂擊／祖尼式／重擊具名警告結算＋pill 兩行 */
+"pur194Tick", /* WAVE-194-PUREPECHA：銅火潮／漁火共鳴／銅火裂擊／普雷佩查式／重擊具名警告結算＋pill 兩行 */
+"che193Tick", /* WAVE-193-CHECHEN：盜火潮／火種共鳴／巴什拉姆裂擊／車臣式／重擊具名警告結算＋pill 兩行 */
+"abk192Tick", /* WAVE-192-ABKHAZ：黑海潮／阿布哈茲共鳴／縛山裂擊／阿布哈茲式／重擊具名警告結算＋pill 兩行 */
+"kyr191Tick", /* WAVE-191-KYRGYZ：瑪納斯戰潮／群鷹共鳴／天山裂擊／瑪納斯式／重擊具名警告結算＋pill 兩行 */
+"nuu190Tick", /* WAVE-190-NUUCHAHNULTH：溟潮／溟靈共鳴／化形溟瞳／溟式／重擊具名警告結算＋pill 兩行 */
+"kwak189Tick", /* WAVE-189-KWAKWAKA：雙首潮／雷鳥共鳴／雙首石瞳／夸夸式／重擊具名警告結算＋pill 兩行 */
+"tlingit188Tick", /* WAVE-188-TLINGIT：圖騰潮／鯨靈共鳴／庫什達卡重墜／特林吉特式／重擊具名警告結算＋pill 兩行 */
+"yupik187Tick", /* WAVE-187-YUPIK：浮冰潮／圖恩共鳴／浮冰重墜／尤皮克式／重擊具名警告結算＋pill 兩行 */
+"itelmen186Tick", /* WAVE-186-ITELMEN：噴發／鮭靈共鳴／熔岩重墜／伊捷爾緬式／重擊具名警告結算＋pill 兩行 */
+"aleut185Tick", /* WAVE-185-ALEUT：霧潮／霧靈共鳴／霧潮重墜／阿留申式／重擊具名警告結算＋pill 兩行 */
+"koryak184Tick", /* WAVE-184-KORYAK：火山潮／鴉靈共鳴／奎金納庫重墜／科里亞克式／重擊具名警告結算＋pill 兩行 */
+"selkup183Tick", /* WAVE-183-SELKUP：林潮／河靈共鳴／塔茲重湧／塞爾庫普式／重擊具名警告結算＋pill 兩行 */
+"nenets182Tick", /* WAVE-182-NENETS：冰原潮／冰靈共鳴／亞馬爾重湧／涅涅茨式／重擊具名警告結算＋pill 兩行 */
+"nganasan181Tick", /* WAVE-181-NGANASAN：苔原潮／苔靈共鳴／日母重湧／恩加納桑式／重擊具名警告結算＋pill 兩行 */
+"uilta180Tick", /* WAVE-180-UILTA：海主潮／鹿靈共鳴／海主重湧／烏伊爾塔式／重擊具名警告結算＋pill 兩行 */
+"udege179Tick", /* WAVE-179-UDEGE：比金潮／熊祖共鳴／雙日重射／烏德蓋式／重擊具名警告結算＋pill 兩行 */
+"negidal178Tick", /* WAVE-178-NEGIDAL：阿姆貢潮／日月共鳴／虎韁重撲／尼格達爾式／重擊具名警告結算＋pill 兩行 */
+"evenki177Tick", /* WAVE-177-EVENKI：馴潮／馴靈共鳴／下世重撲／鄂溫克式／重擊具名警告結算＋pill 兩行 */
+"ulchi175Tick", /* WAVE-175-ULCHI：鰉潮／鰉靈共鳴／鰉河重撲／烏爾奇式／重擊具名警告結算＋pill 兩行 */
+"nanai174Tick", /* WAVE-174-NANAI：錦潮／錦靈共鳴／蛇河重撲／赫哲式／重擊具名警告結算＋pill 兩行 */
+"nivkh173Tick", /* WAVE-173-NIVKH：鮭潮／熊客共鳴／山主重撲／尼夫赫式／重擊具名警告結算＋pill 兩行 */
+"buryat172Tick", /* WAVE-172-BURYAT：貝潮／白靈共鳴／天女重撲／布里亞特式／重擊具名警告結算＋pill 兩行 */
+"chukchi171Tick", /* WAVE-171-CHUKCHI：鴉羽潮／極星共鳴／鴉翼重撲／楚科奇式／重擊具名警告結算＋pill 兩行 */
+"khanty170Tick", /* WAVE-170-KHANTY：白馬潮／鄂靈共鳴／白馬重踏／漢特式／重擊具名警告結算＋pill 兩行 */
+"udmurt169Tick", /* WAVE-169-UDMURT：烏德穆爾特潮／林心共鳴／基爾德辛重爆／烏德穆爾特式／重擊具名警告結算＋pill 兩行 */
+"mordvin168Tick", /* WAVE-168-MORDVIN：蕨花潮／蕨靈共鳴／維爾阿瓦重爆／莫爾多瓦式／重擊具名警告結算＋pill 兩行 */
+"chuvash167Tick", /* WAVE-167-CHUVASH：夢魘潮／林靈共鳴／阿爾舒里重爆／楚瓦什式／重擊具名警告結算＋pill 兩行 */
+"manchu166Tick", /* WAVE-166-MANCHU：天池潮／鵲靈共鳴／伊爾門重爆／滿洲式／重擊具名警告結算＋pill 兩行 */
+"ojibwe165Tick", /* WAVE-165-OJIBWE：大湖潮／豹魂共鳴／湖嘯重爆／水豹式／重擊具名警告結算＋pill 兩行 */
+"thracian164Tick", /* WAVE-164-THRACIAN：俄耳甫斯之琴／月狩／琴音重爆／俄耳甫斯式／重擊具名警告結算＋pill 兩行 */
+"phrygia163Tick", /* WAVE-163-PHRYGIA：點金／戈爾迪烏姆之結／金掌重砸／點金式／重擊具名警告結算＋pill 兩行 */
+"fiji162Tick", /* WAVE-162-FIJI：鯊潮／鯊魂共鳴／鯊潮重砸／貝瑙式／重擊具名警告結算＋pill 兩行 */
+"samoa161Tick", /* WAVE-161-SAMOA：普洛圖海嘯／艾圖共鳴／海嘯重砸／普洛圖式／重擊具名警告結算＋pill 兩行 */
+"dream160Tick", /* WAVE-160-DREAMTIME：夢時潮汐／彩虹共鳴／潮汐重砸／夢時式／重擊具名警告結算＋pill 兩行 */
+"moche159Tick", /* WAVE-159-MOCHE：月祭週期／祭血共鳴／月祭重砸／月祭式／重擊具名警告結算＋pill 兩行 */
+"choctaw158Tick", /* WAVE-158-CHOCTAW：影蝕週期／丘靈共鳴／影蝕重砸／影判式／重擊具名警告結算＋pill 兩行 */
+"hmong157Tick", /* WAVE-157-HMONG：判魂週期／靈助共鳴／判魂重砸／魂判式／重擊具名警告結算＋pill 兩行 */
+"seminole156Tick", /* WAVE-156-SEMINOLE：沼霧週期／梟影疊層／梟影重砸／沼紋式／重擊具名警告結算＋pill 兩行 */
+"komi155Tick", /* WAVE-155-KOMI：林主週期／邪神疊層／邪神重砸／沃紋式／重擊具名警告結算＋pill 兩行 */
+"khasi154Tick", /* WAVE-154-KHASI：烏斯林絞圈／瀑落重砸／嶺霧疾圈／瀑紋式／重擊具名警告結算＋pill 一行 */
+"uzbek153Tick", /* WAVE-153-UZBEK：七首龍焰／龍尾橫掃／蹄塵疾圈／駿紋式／重擊具名警告結算＋pill 一行 */
+"malay152Tick", /* WAVE-152-MALAY：石目凝定／石拳重砸／油影滑步／蕉紋式／重擊具名警告結算＋pill 一行 */
+"meitei151Tick", /* WAVE-151-MEITEI：蛇龍盤環／虎人撲襲／蟒紋式結算＋pill 一行 */
+"mixtec150Tick", /* WAVE-150-MIXTEC：陶紋裂道／金紋落圈／陶紋式結算＋pill 一行 */
+"tatar149Tick", /* WAVE-149-TATAR：濟蘭特翼擊／舒拉萊纏撓／翼影式結算＋pill 一行 */
+"kurd148Tick", /* WAVE-148-KURD：蛇后纏繞／巨魔擲石／鍛火式／boss 階段具名預警結算＋pill 一行 */
+"chiloe147Tick", /* WAVE-147-CHILOE：洞口吞噬／獨角衝刺／封洞式結算＋pill 一行 */
+"taiwan146Tick", /* WAVE-146-TAIWAN：彩橋／潮湧／定橋式結算＋pill 一行 */
+"lithuania145Tick", /* WAVE-145-LITHUANIA：織命／藏火／蛇祭結算＋pill 一行 */
+"dahomey144Tick", /* WAVE-144-DAHOMEY：虹蛇盤繞／雷印追蹤／虹蛇儀式／boss 危險相結算＋pill 一行 */
+"olmec143Tick", /* WAVE-143-OLMEC：潛行撲擊／巨首震地／破首儀式結算＋pill 一行 */
+"huaxia142Tick", /* WAVE-142-HUAXIA：屍氣／換皮／鎮屍儀式／boss 階段預警結算＋pill 一行 */
+"cherokee141Tick", /* WAVE-141-CHEROKEE：竊魂／凝視結算＋pill 一行 */
+"trinidad140Tick", /* WAVE-140-TRINIDAD：蛻皮回血／焚皮儀式／倒足行牽引結算＋pill 一行 */
+"apache139Tick", /* WAVE-139-APACHE：冠舞環／梟鳴俯衝結算＋pill 一行 */
+"jewish138Tick", /* WAVE-138-JEWISH：真名週期／附靈相結算＋pill 一行 */
+"serer137Tick", /* WAVE-137-SERER：鹽潮裂地／星線牽引 telegraph＋擊退／拉力結算＋pill 一行 */
+"baganda136Tick", /* WAVE-136-BAGANDA：地震裂波／湖潮牽引 telegraph＋擊退／拉力結算＋pill 一行 */
+"france135Tick", /* WAVE-135-FRANCE：巨人踐踏／浮火引誘 telegraph＋擊退／拉力結算＋pill 一行 */
+"maasai134Tick", /* WAVE-134-MAASAI：遷徙衝鋒／跳躍撲擊 telegraph＋緩速結算＋pill 一行 */
+"llanos133Tick", /* WAVE-133-LLANOS：哨聲追蹤／塞約娜復仇尖嘯 telegraph＋恐懼結算＋pill 一行 */
+"iroquois132Tick", /* WAVE-132-IROQUOIS：髮纏／石人投石 telegraph＋纏繞／碎石結算＋pill 兩行 */
+"kazakh131Tick", /* WAVE-131-KAZAKH：龍息／天馬衝鋒 telegraph＋燃燒結算＋pill */
+"slovak130Tick", /* WAVE-130-SLOVAKIA：迴響圈倒數觸發／山歌攻速結算＋pill */
+"guanche129Tick", /* WAVE-129-GUANCHE：火山噴發／犬群圍獵 pill＋預警／燃燒／犬群結算 */
+"bhutan128Tick", /* WAVE-128-BHUTAN：雷擊／霧隱 pill＋預警／織霧／蝕傷結算 */
+"haida127Tick", /* WAVE-127-HAIDA：虎鯨潮湧／林野纏握 pill＋預警／拉扯／蝕傷結算 */
+"lakota126Tick", /* WAVE-126-LAKOTA：反向面向／蛛網 pill＋織網／蝕傷／打爛結算 */
+"belarus125Tick", /* WAVE-125-BELARUS：雪盲／沼沉 pill＋預警／白幕／泥沼／定身結算 */
+"brazil124Tick", /* WAVE-124-BRAZIL：逆足／河歌 pill＋腳印／唱歌／魅惑結算 */
+"norway123Tick", /* WAVE-123-NORWAY：瘟疫／邊界 pill＋蝕傷／衰減／穿越結算 */
+"inuit121Tick", /* WAVE-121-INUIT：寒意 pill＋疊層衰減／凍結結算 */
+"nart120Tick", /* WAVE-120-NART：鋼身 pill＋裂紋攻速結算 */
+"japan2119Tick", /* WAVE-119-JAPAN2：百鬼夜行／吹雪場／絲牢 pills＋結算 */
+"greek118Tick", /* WAVE-118-GREECE：石化凝視／塞壬之歌 pills＋疊層／漂移結算 */
+"swiss117Tick", /* WAVE-117-SWISS：達胡等高線／冰鬍結霜 pills＋結霜衰減結算 */
+"swahili115Tick", /* WAVE-115-SWAHILI：蝠襲／霧隱 pills＋落點／撲擊結算＋月升祭事件結算 */
+"england114Tick", /* WAVE-114-ENGLAND：獵號／彈跳襲擊 pills＋加持／落點結算＋溫莎獵號事件結算 */
+"dogon113Tick", /* WAVE-113-DOGON：雙星共命／白狐詭道 pills＋復活窗／詭道結算＋錫吉祭事件結算 */
+"hausa112Tick", /* WAVE-112-HAUSA：bori 附身／庫蘇古井 pills＋井事件結算 */
+"colombia111Tick", /* WAVE-111-COLOMBIA：黃金身窗／金粒＋叢林低語疊層 pills */
+"sweden110Tick", /* WAVE-110-SWEDEN：森霧行移速／受傷＋爐邊燼壽命 pills */
+"bohemia109Tick", /* WAVE-109-BOHEMIA：午時鐘攻速＋魂壺壽命 pills */
+"denmark108Tick", /* WAVE-108-DENMARK：尼瑟巡迴攻速＋夜魘疊層 pills */
+"portugal107Tick", /* WAVE-107-PORTUGAL：變行觸發／預告／轉屬攻速＋pill */
+"ukraine106Tick",
+];
+let _nhWaveFns=null;
+function _nhWaveRun(dt){
+  if(!_nhWaveFns){ _nhWaveFns=[]; for(const n of _NH_WAVE_TICKS){ const f=window[n]; if(typeof f==="function") _nhWaveFns.push(f); } }
+  const F=_nhWaveFns;
+  if(G&&G.enemies&&G.enemies.length>40&&typeof _nfFrame==="number"){ const d2=dt*2; for(let k=_nfFrame%2;k<F.length;k+=2) F[k](d2); return; }
+  for(let k=0;k<F.length;k++) F[k](dt);
+}
 function update(dt){
   if(G.traceJ){ G.traceJ.t-=dt; if(G.traceJ.t<=0) resolveTrace(false); return; } /* 描形判定：成個世界凍結，淨係倒數行 */
   /* NH-JIT（Hector 2026-11-30 22:10 裁決）：教學凍結閘成套廢除 — update() 永不因教學早退，世界任何時刻照行；
@@ -21715,10 +22022,7 @@ twinTick(e, dt);
   berberTick(dt);
   phoeniciaTick(dt); /* WAVE-48-PHOENICIA 腓尼基：紫潮 pill＋亞姆回血 pill（TYRIAN_TIDE／YAM_REGEN 單一出處・印＝計） */
   minoanTick(dt); /* WAVE-49-MINOAN 克里特：迷宮迴廊 pill＋牛頭衝鋒 pill（LABYRINTH_MAZE／MINOTAUR_CHARGE 單一出處・印＝計） */
-  _nhWaveDispatch("meso50Tick",dt); /* WAVE-50-MESOPOTAMIA-DEEP 兩河洪源：洪水週期 pill＋神判疊層 pill（DELUGE_CYCLE／DIVINE_VERDICT 單一出處・印＝計） */
-  _nhWaveDispatch("hittite51Tick",dt); /* WAVE-51-HITTITE 安納托利亞：風暴週期 pill＋石怒疊層 pill（HITTITE_STORM_CYCLE／STONE_WRATH 單一出處・印＝計） */
-  _nhWaveDispatch("etruscan52Tick",dt); /* WAVE-52-ETRUSCAN 青銅鏡：臟卜預兆 pill＋墓俑爆裂 pill＋神示／羽兆計時（HARUSPEX／TOMB_BURST 單一出處・印＝計） */
-  _nhWaveDispatch("myanmar53Tick",dt); _nhWaveDispatch("ainu54Tick",dt); _nhWaveDispatch("ryukyu55Tick",dt); _nhWaveDispatch("hawaii56Tick",dt); _nhWaveDispatch("maya57Tick",dt); _nhWaveDispatch("maori58Tick",dt); _nhWaveDispatch("guarani59Tick",dt); _nhWaveDispatch("navajo60Tick",dt); _nhWaveDispatch("taino61Tick",dt); _nhWaveDispatch("akan62Tick",dt); _nhWaveDispatch("haiti63Tick",dt); _nhWaveDispatch("igbo64Tick",dt); /* WAVE-64-IGBO：雷霆週期／輪迴餘燼 pills＋伊博系攻速＋餘燼返生結算 */ _nhWaveDispatch("kush65Tick",dt); /* WAVE-65-KUSH：獅吼週期／黃金疊層 pills＋庫施系攻速結算 */ _nhWaveDispatch("madagascar66Tick",dt); /* WAVE-66-MADAGASCAR：季風週期／年輪疊層 pills＋馬達加斯加系攻速結算 */ _nhWaveDispatch("aztec67Tick",dt); _nhWaveDispatch("mande68Tick",dt); _nhWaveDispatch("laos69Tick",dt); _nhWaveDispatch("zapotec70Tick",dt); /* WAVE-70-ZAPOTEC：雨電週期／亡者疊層 pills＋薩波特克系攻速結算 */ _nhWaveDispatch("songhai71Tick",dt); /* WAVE-71-SONGHAI：尼日潮週期／沙丘疊層 pills＋桑海系攻速結算 */ _nhWaveDispatch("shona72Tick",dt); /* WAVE-72-SHONA：姆比拉韻律週期／祖靈疊層 pills＋紹納系攻速結算 */ _nhWaveDispatch("nepal73Tick",dt); /* WAVE-73-NEPAL：雪崩週期／高山疊層 pills＋尼泊爾系攻速結算 */ _nhWaveDispatch("bengal74Tick",dt); /* WAVE-74-BENGAL：潮汐週期／鬼影疊層 pills＋孟加拉系攻速結算 */ _nhWaveDispatch("tamil75Tick",dt); /* WAVE-75-TAMIL：慶典週期／孤魂疊層 pills＋泰米爾系攻速結算 */ _nhWaveDispatch("mapuche76Tick",dt); /* WAVE-76-MAPUCHE：皮延週期／惡靈疊層 pills＋馬普切系攻速結算 */ _nhWaveDispatch("romania77Tick",dt); /* WAVE-77-ROMANIA：血月週期／屍鬼詛咒 pills＋羅馬尼亞系攻速結算 */ _nhWaveDispatch("albania78Tick",dt); /* WAVE-78-ALBANIA：命運週期／夜吸疊層 pills＋阿爾巴尼亞系攻速結算 */ _nhWaveDispatch("wales79Tick",dt); /* WAVE-79-WALES：安努恩週期／獵犬疊層 pills＋威爾斯系攻速結算 */ _nhWaveDispatch("scotland80Tick",dt); /* WAVE-80-SCOTLAND：霧幕週期／薊刺疊層 pills＋蘇格蘭系攻速結算 */ _nhWaveDispatch("ireland81Tick",dt); /* WAVE-81-IRELAND：妖精週期／哀嚎疊層 pills＋愛爾蘭系攻速結算 */ _nhWaveDispatch("poland82Tick",dt); /* WAVE-82-POLAND：維斯瓦週期／利霍疊層 pills＋波蘭系攻速結算 */ _nhWaveDispatch("bulgaria83Tick",dt); /* WAVE-83-BULGARIA：薩莫迪瓦週期／吸血疊層 pills＋保加利亞系攻速結算 */ _nhWaveDispatch("serbia84Tick",dt); /* WAVE-84-SERBIA：科洛舞週期／卜克疊層 pills＋塞爾維亞系攻速結算 */ _nhWaveDispatch("croatia85Tick",dt); /* WAVE-85-CROATIA：布拉風週期／詛咒疊層 pills＋克羅地亞系攻速結算 */ _nhWaveDispatch("slovenia86Tick",dt); /* WAVE-86-SLOVENIA：庫倫特週期／金角疊層 pills＋斯洛文尼亞系攻速結算 */ _nhWaveDispatch("bosnia87Tick",dt); /* 塞夫達週期／鎮尼疊層 pills＋波斯尼亞系攻速結算 */ _nhWaveDispatch("montenegro88Tick",dt); _nhWaveDispatch("macedonia89Tick",dt); /* WAVE-89-MACEDONIA：佩利斯特風週期／石人疊層 pills＋馬其頓系攻速結算 */ _nhWaveDispatch("galicia90Tick",dt); /* WAVE-90-GALICIA：聖團巡行週期／梅加疊層 pills＋加利西亞系攻速結算 */ _nhWaveDispatch("iceland91Tick",dt); /* WAVE-91-ICELAND：隱民週期／格莉拉疊層 pills＋冰島系攻速結算 */ _nhWaveDispatch("sardinia92Tick",dt); /* WAVE-92-SARDINIA：亞納斯織機週期／瑪穆鈴層 pills＋撒丁島系攻速結算 */ _nhWaveDispatch("sicily93Tick",dt); _nhWaveDispatch("malta94Tick",dt); /* WAVE-94-MALTA：巨石週期／夜婆疊層 pills＋馬耳他系攻速結算 */ _nhWaveDispatch("catalonia95Tick",dt); /* WAVE-95-CATALONIA：巡遊週期／夢魘疊層 pills＋加泰隆尼亞系攻速結算 */ _nhWaveDispatch("brittany96Tick",dt); /* WAVE-96-BRITTANY：收割週期／舞圈疊層 pills＋布列塔尼系攻速結算 */ _nhWaveDispatch("srilanka97Tick",dt); /* WAVE-97-SRILANKA：科拉面具週期／薩尼疊層 pills＋斯里蘭卡系攻速結算 */ _nhWaveDispatch("cornwall98Tick",dt); /* WAVE-98-CORNWALL：海霧週期／潮汐疊層 pills＋康沃爾系攻速結算 */ _nhWaveDispatch("corsica99Tick",dt); /* WAVE-99-CORSICA：夢獵週期／馬基疊層 pills＋科西嘉系攻速結算 */ _nhWaveDispatch("balearic100Tick",dt); /* WAVE-100-BALEARIC：塔拉約特週期／風疊層 pills＋巴利阿里系攻速結算 */ _nhWaveDispatch("isleofman101Tick",dt); /* WAVE-101-ISLEOFMAN：曼納南霧週期／三足疊層 pills＋曼島系攻速結算 */ _nhWaveDispatch("asturias102Tick",dt); /* WAVE-102-ASTURIAS：努貝魯風暴週期／守寶圈 pills＋阿斯圖里亞斯系攻速結算＋寶藏堆生出 */ _nhWaveDispatch("estonia103Tick",dt); /* WAVE-103-ESTONIA：克拉特勞作週期／普克寶藏 pills＋愛沙尼亞系攻速結算＋寶藏堆生出＋勞作一輪掉材料 */ _nhWaveDispatch("kalunga104Tick",dt); /* WAVE-104-KONGO：界水相獨立時鐘＋淡水痕／釘力 pills */ _nhWaveDispatch("somali105Tick",dt); /* WAVE-105-SOMALIA：蜃景相獨立時鐘＋幻影／長耳聽疊層 pills */ _nhWaveDispatch("dutch116Tick",dt); /* WAVE-116-DUTCH：風車週期／潮汐疊層 pills＋荷蘭系攻速結算 */ _nhWaveDispatch("oroqen176Tick",dt); /* WAVE-176-OROQEN：狩潮／狩靈共鳴／虎騎重撲／鄂倫春式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("wailaki290Tick",dt); /* WAVE-290-WAILAKI：漻潮／雙漻共鳴／漻裂擊／懷拉基式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("hupa291Tick",dt); /* WAVE-291-HUPA：漼潮／雙漼共鳴／漼裂擊／胡帕式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("karuk292Tick",dt); /* WAVE-292-KARUK：澠潮／雙澠共鳴／澠裂擊／卡魯克式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("yurok293Tick",dt); /* WAVE-293-YUROK：澥潮／雙澥共鳴／澥裂擊／尤羅克式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("tolowa294Tick",dt); /* WAVE-294-TOLOWA：澨潮／雙澨共鳴／澨裂擊／托洛瓦式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("shasta295Tick",dt); /* WAVE-295-SHASTA：澩潮／雙澩共鳴／澩裂擊／沙斯塔式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("chimariko296Tick",dt); /* WAVE-296-CHIMARIKO：澫潮／雙澫共鳴／澫裂擊／奇馬里科式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("wintu297Tick",dt); /* WAVE-297-WINTU：澬潮／雙澬共鳴／澬裂擊／溫圖式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("atsugewi298Tick",dt); /* WAVE-298-ATSUGEWI：澵潮／雙澵共鳴／澵裂擊／阿楚格維式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("cahto299Tick",dt); /* WAVE-299-CAHTO：澾潮／雙澾共鳴／澾裂擊／卡托式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("tubatulabal300Tick",dt); /* WAVE-300-TUBATULABAL：澿潮／雙澿共鳴／澿裂擊／圖巴式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("kawaiisu301Tick",dt); /* WAVE-301-KAWAIISU：澺潮／雙澺共鳴／澺裂擊／卡威蘇式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("kitanemuk302Tick",dt); /* WAVE-302-KITANEMUK：澸潮／雙澸共鳴／澸裂擊／基塔式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("tataviam303Tick",dt); /* WAVE-303-TATAVIAM：澭潮／雙澭共鳴／澭裂擊／塔塔維亞姆式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("vanyume304Tick",dt); /* WAVE-304-VANYUME：澦潮／雙澦共鳴／澦裂擊／范尤梅式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("chemehuevi305Tick",dt); /* WAVE-305-CHEMEHUEVI：湫潮／雙湫共鳴／湫裂擊／切梅胡維式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("goshute306Tick",dt); /* WAVE-306-GOSHUTE：澻潮／雙澻共鳴／澻裂擊／哥休特式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("bannock307Tick",dt); /* WAVE-307-BANNOCK：澼潮／雙澼共鳴／澼裂擊／班諾克式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("cayuse308Tick",dt); /* WAVE-308-CAYUSE：澧潮／雙澧共鳴／澧裂擊／卡尤斯式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("palouse309Tick",dt); /* WAVE-309-PALOUSE：溰潮／雙溰共鳴／溰裂擊／帕盧斯式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("coeurdalene310Tick",dt); /* WAVE-310-COEURDALENE：潏潮／雙潏共鳴／潏裂擊／科達倫式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("wiyot311Tick",dt); /* WAVE-311-WIYOT：潒潮／雙潒共鳴／潒裂擊／威約特式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("mattole312Tick",dt); /* WAVE-312-MATTOLE：潙潮／雙潙共鳴／潙裂擊／馬托爾式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("takelma313Tick",dt); /* WAVE-313-TAKELMA：潿潮／雙潿共鳴／潿裂擊／塔克爾馬式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("umpqua314Tick",dt); /* WAVE-314-UMPQUA：潩潮／雙潩共鳴／潩裂擊／昂普夸式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("kalapuya315Tick",dt); /* WAVE-315-KALAPUYA：潪霧／雙潪共鳴／潪裂擊／卡拉普亞式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("siuslaw316Tick",dt); /* WAVE-316-SIUSLAW：瀞潮／雙瀞共鳴／瀞裂擊／西烏斯勞式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("alsea317Tick",dt); /* WAVE-317-ALSEA：瀡潮／雙瀡共鳴／瀡裂擊／瀡口式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("coquille318Tick",dt); /* WAVE-318-COQUILLE：澯潮／雙澯共鳴／澯裂擊／澯灣式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("chetco319Tick",dt); /* WAVE-319-CHETCO：濈潮／雙濈共鳴／濈裂擊／濈灣式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("mohave320Tick",dt); /* WAVE-320-MOHAVE：漷潮／雙漷共鳴／漷裂擊／漷灣式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("chinook321Tick",dt); /* WAVE-321-CHINOOK：潾潮／雙潾共鳴／潾裂擊／潾灣式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("clatsop322Tick",dt); /* WAVE-322-CLATSOP：濯潮／雙濯共鳴／濯裂擊／濯灣式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("tillamook323Tick",dt); /* WAVE-323-TILLAMOOK：濱潮／雙濱共鳴／濱裂擊／濱灣式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("molala324Tick",dt); /* WAVE-324-MOLALA：溆潮／雙溆共鳴／溆裂擊／溆灣式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("klickitat325Tick",dt); /* WAVE-325-KLICKITAT：瀲潮／雙瀲共鳴／瀲裂擊／瀲灣式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("kalispel326Tick",dt); /* WAVE-326-KALISPEL：濛潮／雙濛共鳴／濛裂擊／濛灣式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("kootenai327Tick",dt); /* WAVE-327-KOOTENAI：湛潮／雙湛共鳴／湛裂擊／湛灣式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("secwepemc328Tick",dt); /* WAVE-328-SECWEPEMC：渺潮／雙渺共鳴／渺裂擊／渺灣式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("syilx329Tick",dt); /* WAVE-329-SYILX：瀟潮／雙瀟共鳴／瀟裂擊／瀟灣式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("gitxsan330Tick",dt); /* WAVE-330-GITXSAN：灩潮／雙灩共鳴／灩裂擊／灩灣式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("nisga331Tick",dt); /* WAVE-331-NISGA：灙潮／雙灙共鳴／灙裂擊／灙灣式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("haisla332Tick",dt); /* WAVE-332-HAISLA：滂潮／雙滂共鳴／滂裂擊／滂灣式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("heiltsuk333Tick",dt); /* WAVE-333-HEILTSUK：湃潮／雙湃共鳴／湃裂擊／湃灣式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("makah334Tick",dt); /* WAVE-334-MAKAH：滔潮／雙滔共鳴／滔裂擊／滔灣式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("quileute335Tick",dt); /* WAVE-335-QUILEUTE：灝潮／雙灝共鳴／灝裂擊／灝灣式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("quinault336Tick",dt); /* WAVE-336-QUINAULT：澔潮／雙澔共鳴／澔裂擊／澔灣式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("chehalis337Tick",dt); /* WAVE-337-CHEHALIS：潸潮／雙潸共鳴／潸裂擊／潸灣式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("skokomish338Tick",dt); /* WAVE-338-SKOKOMISH：潼潮／雙潼共鳴／潼裂擊／潼灣式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("squaxin339Tick",dt); /* WAVE-339-SQUAXIN：濠潮／雙濠共鳴／濠裂擊／濠灣式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("nisqually340Tick",dt); /* WAVE-340-NISQUALLY：瀛潮／雙瀛共鳴／瀛裂擊／瀛灣式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("puyallup341Tick",dt); /* WAVE-341-PUYALLUP：渟潮／雙渟共鳴／渟裂擊／渟灣式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("snoqualmie342Tick",dt); /* WAVE-342-SNOQUALMIE：潦潮／雙潦共鳴／潦裂擊／潦灣式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("tulalip343Tick",dt); /* WAVE-343-TULALIP：漱潮／雙漱共鳴／漱裂擊／漱灣式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("swinomish344Tick",dt); /* WAVE-344-SWINOMISH：渤潮／雙渤共鳴／渤裂擊／渤灣式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("lummi345Tick",dt); /* WAVE-345-LUMMI：瀧潮／雙瀧共鳴／瀧裂擊／瀧灣式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("achomawi289Tick",dt); /* WAVE-289-ACHOMAWI：漺潮／雙漺共鳴／漺裂擊／阿喬馬維式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("nisenan288Tick",dt); /* WAVE-288-NISENAN：漹潮／雙漹共鳴／漹裂擊／尼塞南式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("konkow287Tick",dt); /* WAVE-287-KONKOW：漥潮／雙漥共鳴／漥裂擊／孔科式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("nomlaki286Tick",dt); /* WAVE-286-NOMLAKI：溱潮／雙溱共鳴／溱裂擊／諾姆拉基式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("patwin285Tick",dt); /* WAVE-285-PATWIN：潯潮／雙潯共鳴／潯裂擊／帕特溫式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("wappo284Tick",dt); /* WAVE-284-WAPPO：澏潮／雙澏共鳴／澏裂擊／瓦波式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("pomo283Tick",dt); /* WAVE-283-POMO：澎潮／雙澎共鳴／澎裂擊／波莫式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("payomkawichum282Tick",dt); /* WAVE-282-PAYOMKAWICHUM：澋潮／雙澋共鳴／澋裂擊／派尤姆卡維楚姆式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("acjachemen281Tick",dt); /* WAVE-281-ACJACHEMEN：澉潮／雙澉共鳴／澉裂擊／阿哈切門式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("tongva280Tick",dt); /* WAVE-280-TONGVA：瀼潮／雙瀼共鳴／瀼裂擊／東格瓦式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("serrano279Tick",dt); /* WAVE-279-SERRANO：瀅潮／雙瀅共鳴／瀅裂擊／塞拉諾式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("cahuilla278Tick",dt); /* WAVE-278-CAHUILLA：澰潮／雙澰共鳴／澰裂擊／卡惠亞式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("yokuts277Tick",dt); /* WAVE-277-YOKUTS：濭潮／雙濭共鳴／濭裂擊／尤庫特式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("ohlone276Tick",dt); /* WAVE-276-OHLONE：濊潮／雙濊共鳴／濊裂擊／奧洛尼式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("esselen275Tick",dt); /* WAVE-275-ESSELEN：漴潮／雙漴共鳴／漴裂擊／埃塞倫式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("salinan274Tick",dt); /* WAVE-274-SALINAN：濜潮／雙濜共鳴／濜裂擊／薩利南式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("chumash273Tick",dt); /* WAVE-273-CHUMASH：澽潮／雙澽共鳴／澽裂擊／丘馬什式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("miwok272Tick",dt); /* WAVE-272-MIWOK：澞潮／雙澞共鳴／澞裂擊／米沃克式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("kumeyaay271Tick",dt); /* WAVE-271-KUMEYAAY：澍潮／雙澍共鳴／澍裂擊／庫梅亞伊式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("quechan270Tick",dt); /* WAVE-270-QUECHAN：澐潮／雙澐共鳴／澐裂擊／克昌式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("yavapai269Tick",dt); /* WAVE-269-YAVAPAI：濼潮／雙濼共鳴／濼裂擊／亞瓦派式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("havasupai268Tick",dt); /* WAVE-268-HAVASUPAI：澮潮／雙澮共鳴／澮裂擊／哈瓦蘇派式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("hualapai267Tick",dt); /* WAVE-267-HUALAPAI：漟潮／雙漟共鳴／漟裂擊／華拉派式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("mojave266Tick",dt); /* WAVE-266-MOJAVE：澟潮／雙澟共鳴／澟裂擊／莫哈維式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("cocopa265Tick",dt); /* WAVE-265-COCOPA：濙潮／雙濙共鳴／濙裂擊／科科帕式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("pima264Tick",dt); /* WAVE-264-PIMA：濂潮／雙濂共鳴／濂裂擊／皮馬式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("yaqui263Tick",dt); /* WAVE-263-YAQUI：滌潮／雙滌共鳴／滌裂擊／雅基式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("tarahumara262Tick",dt); /* WAVE-262-TARAHUMARA：澂潮／雙澂共鳴／澂裂擊／塔拉烏馬拉式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("opata261Tick",dt); /* WAVE-261-OPATA：涗潮／雙涗共鳴／涗裂擊／奧帕塔式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("janos260Tick",dt); /* WAVE-260-JANOS：涔潮／雙涔共鳴／涔裂擊／哈諾斯式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("suma259Tick",dt); /* WAVE-259-SUMA：涓潮／雙涓共鳴／涓裂擊／蘇馬式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("manso258Tick",dt); /* WAVE-258-MANSO：澈潮／雙澈共鳴／澈裂擊／曼索式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("jumano257Tick",dt); /* WAVE-257-JUMANO：濡潮／雙濡共鳴／濡裂擊／胡馬諾式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("coahuiltecan256Tick",dt); /* WAVE-256-COAHUILTECAN：鹼潮／雙鹼共鳴／鹼裂擊／科阿韋爾特克式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("akokisa255Tick",dt); /* WAVE-255-AKOKISA：濘潮／雙濘共鳴／濘裂擊／阿科基薩式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("bidai254Tick",dt); /* WAVE-254-BIDAI：濚潮／雙濚共鳴／濚裂擊／比代式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("aran253Tick",dt); /* WAVE-253-ARANAMA：澶潮／雙澶共鳴／澶裂擊／阿拉納馬式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("kara252Tick",dt); /* WAVE-252-KARANKAWA：泫潮／雙泫共鳴／泫裂擊／卡蘭卡瓦式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("atak251Tick",dt); /* WAVE-251-ATAKAPA：濘潮／雙濘共鳴／濘裂擊／阿塔卡帕式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("tonk250Tick",dt); /* WAVE-250-TONKAWA：濼潮／雙濼共鳴／濼裂擊／通卡瓦式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("wich249Tick",dt); /* WAVE-249-WICHITA：泔潮／雙泔共鳴／泔裂擊／威奇塔式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("cadd248Tick",dt); /* WAVE-248-CADDO：泒潮／雙泒共鳴／泒裂擊／卡多式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("bilo247Tick",dt); /* WAVE-247-BILOXI：泌潮／雙泌共鳴／泌裂擊／比洛克西式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("tuni246Tick",dt); /* WAVE-246-TUNICA：泇潮／雙泇共鳴／泇裂擊／圖尼卡式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("natc245Tick",dt); /* WAVE-245-NATCHEZ：泂潮／雙泂共鳴／泂裂擊／納奇茲式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("yuch244Tick",dt); /* WAVE-244-YUCHI：泀潮／雙泀共鳴／泀裂擊／尤奇式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("tusc243Tick",dt); /* WAVE-243-TUSCARORA：沲潮／雙沲共鳴／沲裂擊／圖斯卡羅拉式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("catw242Tick",dt); /* WAVE-242-CATAWBA：沮潮／雙沮共鳴／沮裂擊／卡托巴式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("musc241Tick",dt); /* WAVE-241-MUSCOGEE：沭潮／雙沭共鳴／沭裂擊／馬斯科吉式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("shwn240Tick",dt); /* WAVE-240-SHAWNEE：沬潮／雙沬共鳴／沬裂擊／沙瓦尼式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("wndt239Tick",dt); /* WAVE-239-WENDAT：沘潮／雙沘共鳴／沘裂擊／溫達特式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("atkm238Tick",dt); /* WAVE-238-ATIKAMEKW：汄潮／雙汄共鳴／汄裂擊／阿蒂卡梅克式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("nsk237Tick",dt); /* WAVE-237-NASKAPI：沂潮／雙沂共鳴／沂裂擊／納斯卡皮式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("mkm236Tick",dt); /* WAVE-236-MIKMAQ：沅潮／雙沅共鳴／沅裂擊／米克馬克式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("mls235Tick",dt); /* WAVE-235-MALISEET：澐潮／雙澐共鳴／澐裂擊／馬利西特式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("psq234Tick",dt); /* WAVE-234-PASSAMAQUODDY：洺潮／雙洺共鳴／洺裂擊／帕薩馬科迪式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("pnb233Tick",dt); /* WAVE-233-PENOBSCOT：泠潮／雙泠共鳴／泠裂擊／佩諾布斯科特式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("pen232Tick",dt); /* WAVE-232-PENNACOOK：瀠潮／雙瀠共鳴／瀠裂擊／佩納庫克式／重擊具名警告結算＋pill 兩行 */_nhWaveDispatch("ab231Tick",dt); /* WAVE-231-ABENAKI：淙潮／雙淙共鳴／淙裂擊／阿貝納基式／重擊具名警告結算＋pill 兩行 */_nhWaveDispatch("ms230Tick",dt); /* WAVE-230-MASSACHUSETT：澌潮／雙澌共鳴／澌裂擊／馬薩諸塞式／重擊具名警告結算＋pill 兩行 */_nhWaveDispatch("np229Tick",dt); /* WAVE-229-NIPMUC：潺潮／雙潺共鳴／潺裂擊／尼普穆克式／重擊具名警告結算＋pill 兩行 */_nhWaveDispatch("mh228Tick",dt); /* WAVE-228-MOHEGAN：漶潮／雙漶共鳴／漶裂擊／莫希干式／重擊具名警告結算＋pill 兩行 */_nhWaveDispatch("pq227Tick",dt); /* WAVE-227-PEQUOT：濬潮／雙濬共鳴／濬裂擊／佩科特式／重擊具名警告結算＋pill 兩行 */_nhWaveDispatch("nr226Tick",dt); /* WAVE-226-NARRAGANSETT：澹潮／雙澹共鳴／澹裂擊／納拉甘塞特式／重擊具名警告結算＋pill 兩行 */_nhWaveDispatch("ln225Tick",dt); /* WAVE-225-LENAPE：漾潮／雙漾共鳴／漾裂擊／勒納佩式／重擊具名警告結算＋pill 兩行 */_nhWaveDispatch("mk224Tick",dt); /* WAVE-224-MESKWAKI：漮潮／雙漮共鳴／漮裂擊／梅斯夸基式／重擊具名警告結算＋pill 兩行 */_nhWaveDispatch("mi223Tick",dt); /* WAVE-223-MIAMI：澴潮／雙澴共鳴／澴裂擊／邁阿密式／重擊具名警告結算＋pill 兩行 */_nhWaveDispatch("sk222Tick",dt); /* WAVE-222-SAUK：汭潮／雙汭共鳴／汭裂擊／索克式／重擊具名警告結算＋pill 兩行 */_nhWaveDispatch("hc221Tick",dt); /* WAVE-221-HOCHUNK：沚潮／雙沚共鳴／沚裂擊／霍昌克式／重擊具名警告結算＋pill 兩行 */_nhWaveDispatch("od220Tick",dt); /* WAVE-220-ODAWA：泓潮／雙泓共鳴／泓裂擊／奧達瓦式／重擊具名警告結算＋pill 兩行 */_nhWaveDispatch("po219Tick",dt); /* WAVE-219-POTAWATOMI：洸潮／雙洸共鳴／洸裂擊／波塔瓦托米式／重擊具名警告結算＋pill 兩行 */_nhWaveDispatch("me218Tick",dt); /* WAVE-218-MENOMINEE：沔潮／雙沔共鳴／沔裂擊／梅諾米尼式／重擊具名警告結算＋pill 兩行 */_nhWaveDispatch("ki217Tick",dt); /* WAVE-217-KICKAPOO：澪潮／雙澪共鳴／澪裂擊／基卡普式／重擊具名警告結算＋pill 兩行 */_nhWaveDispatch("qu216Tick",dt); /* WAVE-216-QUAPAW：泜潮／雙泜共鳴／泜裂擊／瓜波式／重擊具名警告結算＋pill 兩行 */_nhWaveDispatch("ka215Tick",dt); /* WAVE-215-KANSA：汜潮／雙汜共鳴／汜裂擊／坎薩式／重擊具名警告結算＋pill 兩行 */_nhWaveDispatch("io214Tick",dt); /* WAVE-214-IOWA：漪潮／雙漪共鳴／漪裂擊／愛荷華式／重擊具名警告結算＋pill 兩行 */_nhWaveDispatch("om213Tick",dt); /* WAVE-213-OMAHA：沱潮／雙沱共鳴／沱裂擊／奧馬哈式／重擊具名警告結算＋pill 兩行 */_nhWaveDispatch("po212Tick",dt); /* WAVE-212-PONCA：渚潮／雙渚共鳴／渚裂擊／龐卡式／重擊具名警告結算＋pill 兩行 */_nhWaveDispatch("os211Tick",dt); /* WAVE-211-OSAGE：曙潮／雙曙共鳴／曙裂擊／奧塞奇式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("um210Tick",dt); /* WAVE-210-UMATILLA：湍潮／雙湍共鳴／湍裂擊／烏馬蒂拉式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("sp209Tick",dt); /* WAVE-209-SPOKANE：磧潮／雙磧共鳴／磧裂擊／斯波坎式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("ya208Tick",dt); /* WAVE-208-YAKAMA：澗潮／雙澗共鳴／澗裂擊／雅卡馬式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("np207Tick",dt); /* WAVE-207-NEZPERCE：潭潮／雙潭共鳴／潭裂擊／內茲珀斯式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("mo206Tick",dt); /* WAVE-206-MODOC：汀潮／雙汀共鳴／汀裂擊／莫多克式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("wa205Tick",dt); /* WAVE-205-WASHOE：檜潮／雙檜共鳴／檜裂擊／瓦肖式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("pa204Tick",dt); /* WAVE-204-PAIUTE：葦潮／雙葦共鳴／葦裂擊／派尤特式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("sh203Tick",dt); /* WAVE-203-SHOSHONE：蒿潮／雙蒿共鳴／蒿裂擊／肖肖尼式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("bf202Tick",dt); /* WAVE-202-BLACKFOOT：蹄潮／雙蹄共鳴／吞原重踏／黑腳式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("com201Tick",dt); /* WAVE-201-COMANCHE：馳潮／雙駿共鳴／噬原裂擊／科曼奇式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("ara200Tick",dt); /* WAVE-200-ARAPAHO：扁管潮／龜鴨共鳴／潛淵裂擊／潛水式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("kio199Tick",dt); /* WAVE-199-KIOWA：太陽舞潮／裂子共鳴／吞日裂擊／舞圈式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("che198Tick",dt); /* WAVE-198-CHEYENNE：四箭潮／聖帽共鳴／四箭裂擊／四箭式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("chi197Tick",dt); /* WAVE-197-CHICKASAW：聖桿潮／雙子共鳴／聖桿裂擊／聖桿式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("paw196Tick",dt); /* WAVE-196-PAWNEE：波尼潮／波尼共鳴／波尼裂擊／波尼式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("zun195Tick",dt); /* WAVE-195-ZUNI：祖尼潮／祖尼共鳴／祖尼裂擊／祖尼式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("pur194Tick",dt); /* WAVE-194-PUREPECHA：銅火潮／漁火共鳴／銅火裂擊／普雷佩查式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("che193Tick",dt); /* WAVE-193-CHECHEN：盜火潮／火種共鳴／巴什拉姆裂擊／車臣式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("abk192Tick",dt); /* WAVE-192-ABKHAZ：黑海潮／阿布哈茲共鳴／縛山裂擊／阿布哈茲式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("kyr191Tick",dt); /* WAVE-191-KYRGYZ：瑪納斯戰潮／群鷹共鳴／天山裂擊／瑪納斯式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("nuu190Tick",dt); /* WAVE-190-NUUCHAHNULTH：溟潮／溟靈共鳴／化形溟瞳／溟式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("kwak189Tick",dt); /* WAVE-189-KWAKWAKA：雙首潮／雷鳥共鳴／雙首石瞳／夸夸式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("tlingit188Tick",dt); /* WAVE-188-TLINGIT：圖騰潮／鯨靈共鳴／庫什達卡重墜／特林吉特式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("yupik187Tick",dt); /* WAVE-187-YUPIK：浮冰潮／圖恩共鳴／浮冰重墜／尤皮克式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("itelmen186Tick",dt); /* WAVE-186-ITELMEN：噴發／鮭靈共鳴／熔岩重墜／伊捷爾緬式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("aleut185Tick",dt); /* WAVE-185-ALEUT：霧潮／霧靈共鳴／霧潮重墜／阿留申式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("koryak184Tick",dt); /* WAVE-184-KORYAK：火山潮／鴉靈共鳴／奎金納庫重墜／科里亞克式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("selkup183Tick",dt); /* WAVE-183-SELKUP：林潮／河靈共鳴／塔茲重湧／塞爾庫普式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("nenets182Tick",dt); /* WAVE-182-NENETS：冰原潮／冰靈共鳴／亞馬爾重湧／涅涅茨式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("nganasan181Tick",dt); /* WAVE-181-NGANASAN：苔原潮／苔靈共鳴／日母重湧／恩加納桑式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("uilta180Tick",dt); /* WAVE-180-UILTA：海主潮／鹿靈共鳴／海主重湧／烏伊爾塔式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("udege179Tick",dt); /* WAVE-179-UDEGE：比金潮／熊祖共鳴／雙日重射／烏德蓋式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("negidal178Tick",dt); /* WAVE-178-NEGIDAL：阿姆貢潮／日月共鳴／虎韁重撲／尼格達爾式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("evenki177Tick",dt); /* WAVE-177-EVENKI：馴潮／馴靈共鳴／下世重撲／鄂溫克式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("ulchi175Tick",dt); /* WAVE-175-ULCHI：鰉潮／鰉靈共鳴／鰉河重撲／烏爾奇式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("nanai174Tick",dt); /* WAVE-174-NANAI：錦潮／錦靈共鳴／蛇河重撲／赫哲式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("nivkh173Tick",dt); /* WAVE-173-NIVKH：鮭潮／熊客共鳴／山主重撲／尼夫赫式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("buryat172Tick",dt); /* WAVE-172-BURYAT：貝潮／白靈共鳴／天女重撲／布里亞特式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("chukchi171Tick",dt); /* WAVE-171-CHUKCHI：鴉羽潮／極星共鳴／鴉翼重撲／楚科奇式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("khanty170Tick",dt); /* WAVE-170-KHANTY：白馬潮／鄂靈共鳴／白馬重踏／漢特式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("udmurt169Tick",dt); /* WAVE-169-UDMURT：烏德穆爾特潮／林心共鳴／基爾德辛重爆／烏德穆爾特式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("mordvin168Tick",dt); /* WAVE-168-MORDVIN：蕨花潮／蕨靈共鳴／維爾阿瓦重爆／莫爾多瓦式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("chuvash167Tick",dt); /* WAVE-167-CHUVASH：夢魘潮／林靈共鳴／阿爾舒里重爆／楚瓦什式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("manchu166Tick",dt); /* WAVE-166-MANCHU：天池潮／鵲靈共鳴／伊爾門重爆／滿洲式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("ojibwe165Tick",dt); /* WAVE-165-OJIBWE：大湖潮／豹魂共鳴／湖嘯重爆／水豹式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("thracian164Tick",dt); /* WAVE-164-THRACIAN：俄耳甫斯之琴／月狩／琴音重爆／俄耳甫斯式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("phrygia163Tick",dt); /* WAVE-163-PHRYGIA：點金／戈爾迪烏姆之結／金掌重砸／點金式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("fiji162Tick",dt); /* WAVE-162-FIJI：鯊潮／鯊魂共鳴／鯊潮重砸／貝瑙式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("samoa161Tick",dt); /* WAVE-161-SAMOA：普洛圖海嘯／艾圖共鳴／海嘯重砸／普洛圖式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("dream160Tick",dt); /* WAVE-160-DREAMTIME：夢時潮汐／彩虹共鳴／潮汐重砸／夢時式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("moche159Tick",dt); /* WAVE-159-MOCHE：月祭週期／祭血共鳴／月祭重砸／月祭式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("choctaw158Tick",dt); /* WAVE-158-CHOCTAW：影蝕週期／丘靈共鳴／影蝕重砸／影判式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("hmong157Tick",dt); /* WAVE-157-HMONG：判魂週期／靈助共鳴／判魂重砸／魂判式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("seminole156Tick",dt); /* WAVE-156-SEMINOLE：沼霧週期／梟影疊層／梟影重砸／沼紋式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("komi155Tick",dt); /* WAVE-155-KOMI：林主週期／邪神疊層／邪神重砸／沃紋式／重擊具名警告結算＋pill 兩行 */ _nhWaveDispatch("khasi154Tick",dt); /* WAVE-154-KHASI：烏斯林絞圈／瀑落重砸／嶺霧疾圈／瀑紋式／重擊具名警告結算＋pill 一行 */ _nhWaveDispatch("uzbek153Tick",dt); /* WAVE-153-UZBEK：七首龍焰／龍尾橫掃／蹄塵疾圈／駿紋式／重擊具名警告結算＋pill 一行 */ _nhWaveDispatch("malay152Tick",dt); /* WAVE-152-MALAY：石目凝定／石拳重砸／油影滑步／蕉紋式／重擊具名警告結算＋pill 一行 */ _nhWaveDispatch("meitei151Tick",dt); /* WAVE-151-MEITEI：蛇龍盤環／虎人撲襲／蟒紋式結算＋pill 一行 */ _nhWaveDispatch("mixtec150Tick",dt); /* WAVE-150-MIXTEC：陶紋裂道／金紋落圈／陶紋式結算＋pill 一行 */ _nhWaveDispatch("tatar149Tick",dt); /* WAVE-149-TATAR：濟蘭特翼擊／舒拉萊纏撓／翼影式結算＋pill 一行 */ _nhWaveDispatch("kurd148Tick",dt); /* WAVE-148-KURD：蛇后纏繞／巨魔擲石／鍛火式／boss 階段具名預警結算＋pill 一行 */ _nhWaveDispatch("chiloe147Tick",dt); /* WAVE-147-CHILOE：洞口吞噬／獨角衝刺／封洞式結算＋pill 一行 */ _nhWaveDispatch("taiwan146Tick",dt); /* WAVE-146-TAIWAN：彩橋／潮湧／定橋式結算＋pill 一行 */ _nhWaveDispatch("lithuania145Tick",dt); /* WAVE-145-LITHUANIA：織命／藏火／蛇祭結算＋pill 一行 */ _nhWaveDispatch("dahomey144Tick",dt); /* WAVE-144-DAHOMEY：虹蛇盤繞／雷印追蹤／虹蛇儀式／boss 危險相結算＋pill 一行 */ _nhWaveDispatch("olmec143Tick",dt); /* WAVE-143-OLMEC：潛行撲擊／巨首震地／破首儀式結算＋pill 一行 */ _nhWaveDispatch("huaxia142Tick",dt); /* WAVE-142-HUAXIA：屍氣／換皮／鎮屍儀式／boss 階段預警結算＋pill 一行 */ _nhWaveDispatch("cherokee141Tick",dt); /* WAVE-141-CHEROKEE：竊魂／凝視結算＋pill 一行 */ _nhWaveDispatch("trinidad140Tick",dt); /* WAVE-140-TRINIDAD：蛻皮回血／焚皮儀式／倒足行牽引結算＋pill 一行 */ _nhWaveDispatch("apache139Tick",dt); /* WAVE-139-APACHE：冠舞環／梟鳴俯衝結算＋pill 一行 */ _nhWaveDispatch("jewish138Tick",dt); /* WAVE-138-JEWISH：真名週期／附靈相結算＋pill 一行 */ _nhWaveDispatch("serer137Tick",dt); /* WAVE-137-SERER：鹽潮裂地／星線牽引 telegraph＋擊退／拉力結算＋pill 一行 */ _nhWaveDispatch("baganda136Tick",dt); /* WAVE-136-BAGANDA：地震裂波／湖潮牽引 telegraph＋擊退／拉力結算＋pill 一行 */ _nhWaveDispatch("france135Tick",dt); /* WAVE-135-FRANCE：巨人踐踏／浮火引誘 telegraph＋擊退／拉力結算＋pill 一行 */ _nhWaveDispatch("maasai134Tick",dt); /* WAVE-134-MAASAI：遷徙衝鋒／跳躍撲擊 telegraph＋緩速結算＋pill 一行 */ _nhWaveDispatch("llanos133Tick",dt); /* WAVE-133-LLANOS：哨聲追蹤／塞約娜復仇尖嘯 telegraph＋恐懼結算＋pill 一行 */ _nhWaveDispatch("iroquois132Tick",dt); /* WAVE-132-IROQUOIS：髮纏／石人投石 telegraph＋纏繞／碎石結算＋pill 兩行 */ _nhWaveDispatch("kazakh131Tick",dt); /* WAVE-131-KAZAKH：龍息／天馬衝鋒 telegraph＋燃燒結算＋pill */ _nhWaveDispatch("slovak130Tick",dt); /* WAVE-130-SLOVAKIA：迴響圈倒數觸發／山歌攻速結算＋pill */ _nhWaveDispatch("guanche129Tick",dt); /* WAVE-129-GUANCHE：火山噴發／犬群圍獵 pill＋預警／燃燒／犬群結算 */ _nhWaveDispatch("bhutan128Tick",dt); /* WAVE-128-BHUTAN：雷擊／霧隱 pill＋預警／織霧／蝕傷結算 */ _nhWaveDispatch("haida127Tick",dt); /* WAVE-127-HAIDA：虎鯨潮湧／林野纏握 pill＋預警／拉扯／蝕傷結算 */ _nhWaveDispatch("lakota126Tick",dt); /* WAVE-126-LAKOTA：反向面向／蛛網 pill＋織網／蝕傷／打爛結算 */ _nhWaveDispatch("belarus125Tick",dt); /* WAVE-125-BELARUS：雪盲／沼沉 pill＋預警／白幕／泥沼／定身結算 */ _nhWaveDispatch("brazil124Tick",dt); /* WAVE-124-BRAZIL：逆足／河歌 pill＋腳印／唱歌／魅惑結算 */ _nhWaveDispatch("norway123Tick",dt); /* WAVE-123-NORWAY：瘟疫／邊界 pill＋蝕傷／衰減／穿越結算 */ _nhWaveDispatch("inuit121Tick",dt); /* WAVE-121-INUIT：寒意 pill＋疊層衰減／凍結結算 */ _nhWaveDispatch("nart120Tick",dt); /* WAVE-120-NART：鋼身 pill＋裂紋攻速結算 */ _nhWaveDispatch("japan2119Tick",dt); /* WAVE-119-JAPAN2：百鬼夜行／吹雪場／絲牢 pills＋結算 */ _nhWaveDispatch("greek118Tick",dt); /* WAVE-118-GREECE：石化凝視／塞壬之歌 pills＋疊層／漂移結算 */ _nhWaveDispatch("swiss117Tick",dt); /* WAVE-117-SWISS：達胡等高線／冰鬍結霜 pills＋結霜衰減結算 */ _nhWaveDispatch("swahili115Tick",dt); /* WAVE-115-SWAHILI：蝠襲／霧隱 pills＋落點／撲擊結算＋月升祭事件結算 */ _nhWaveDispatch("england114Tick",dt); /* WAVE-114-ENGLAND：獵號／彈跳襲擊 pills＋加持／落點結算＋溫莎獵號事件結算 */ _nhWaveDispatch("dogon113Tick",dt); /* WAVE-113-DOGON：雙星共命／白狐詭道 pills＋復活窗／詭道結算＋錫吉祭事件結算 */ _nhWaveDispatch("hausa112Tick",dt); /* WAVE-112-HAUSA：bori 附身／庫蘇古井 pills＋井事件結算 */ _nhWaveDispatch("colombia111Tick",dt); /* WAVE-111-COLOMBIA：黃金身窗／金粒＋叢林低語疊層 pills */ _nhWaveDispatch("sweden110Tick",dt); /* WAVE-110-SWEDEN：森霧行移速／受傷＋爐邊燼壽命 pills */ _nhWaveDispatch("bohemia109Tick",dt); /* WAVE-109-BOHEMIA：午時鐘攻速＋魂壺壽命 pills */ _nhWaveDispatch("denmark108Tick",dt); /* WAVE-108-DENMARK：尼瑟巡迴攻速＋夜魘疊層 pills */ _nhWaveDispatch("portugal107Tick",dt); /* WAVE-107-PORTUGAL：變行觸發／預告／轉屬攻速＋pill */ _nhWaveDispatch("ukraine106Tick",dt); /* WAVE-106-UKRAINE：正午相攻速＋迷途徑疊層 pills */ /* WAVE-93-SICILY：埃特納火山週期／摩根娜疊層 pills＋西西里系攻速結算 */ /* WAVE-88-MONTENEGRO：奧羅舞週期／詛咒疊層 pills＋黑山系攻速結算 */ /* WAVE-68-MANDE：史詩週期／尼亞瑪疊層 pills＋曼德系攻速結算 */ /* WAVE-69-LAOS：湄公潮週期／披靈疊層 pills＋寮國系攻速結算 */ /* WAVE-67-AZTEC：太陽週期／羽蛇盤旋 pills＋阿茲特克系攻速＋黑夜回血結算 */ /* WAVE-63-HAITI：盧阿週期／薩麥迪疊層 pills＋海地系攻速結算 */ /* WAVE-62-AKAN：蜘蛛網週期／故事疊層 pills */ /* WAVE-61-TAINO：颶風週期／潮湧 pills＋風推＋潮湧結算 */ /* WAVE-60-NAVAJO：沙暴週期／四峰輪轉 pills＋西峰回血 */ /* WAVE-59-GUARANI：圖帕雷霆週期／凱拉娜詛咒 pills＋圖帕恩賜代劈 */ /* WAVE-58-MAORI 風暴：風暴週期 pill＋怒吼 pill（TAWHIRI_STORM／HAKA_ROAR 單一出處・印＝計） */ /* WAVE-56-HAWAII 火山：火山週期 pill＋夜行者列 pill＋橫掃傷結算（PELE_CYCLE／NIGHT_MARCH 單一出處・印＝計） */ /* WAVE-57-MAYA 冥界：冥界週期 pill＋巴拉姆疊層 pill（XIBALBA_CYCLE／BALAM_STACK 單一出處・印＝計） */ /* WAVE-55-RYUKYU 龍宮：龍宮潮週期 pill＋龍鱗疊層 pill（RYUGU_CYCLE／DRAGONSCALE_STACK 單一出處・印＝計） */ /* WAVE-54-AINU 神居：神威週期 pill＋熊怒疊層 pill（KAMUY_CYCLE／BEAR_WRATH 單一出處・印＝計） */ /* WAVE-53-MYANMAR 納特：靈附週期 pill＋怒靈疊層 pill（NAT_CYCLE／NAT_WRATH 單一出處・印＝計） */ /* WAVE-47-BERBER 柏柏爾：沙暴 pill＋大地回血 pill（SANDSTORM／EARTHBOND 單一出處・印＝計） */
+  _nhWaveRun(dt); /* WAVE-106-UKRAINE：正午相攻速＋迷途徑疊層 pills */ /* WAVE-93-SICILY：埃特納火山週期／摩根娜疊層 pills＋西西里系攻速結算 */ /* WAVE-88-MONTENEGRO：奧羅舞週期／詛咒疊層 pills＋黑山系攻速結算 */ /* WAVE-68-MANDE：史詩週期／尼亞瑪疊層 pills＋曼德系攻速結算 */ /* WAVE-69-LAOS：湄公潮週期／披靈疊層 pills＋寮國系攻速結算 */ /* WAVE-67-AZTEC：太陽週期／羽蛇盤旋 pills＋阿茲特克系攻速＋黑夜回血結算 */ /* WAVE-63-HAITI：盧阿週期／薩麥迪疊層 pills＋海地系攻速結算 */ /* WAVE-62-AKAN：蜘蛛網週期／故事疊層 pills */ /* WAVE-61-TAINO：颶風週期／潮湧 pills＋風推＋潮湧結算 */ /* WAVE-60-NAVAJO：沙暴週期／四峰輪轉 pills＋西峰回血 */ /* WAVE-59-GUARANI：圖帕雷霆週期／凱拉娜詛咒 pills＋圖帕恩賜代劈 */ /* WAVE-58-MAORI 風暴：風暴週期 pill＋怒吼 pill（TAWHIRI_STORM／HAKA_ROAR 單一出處・印＝計） */ /* WAVE-56-HAWAII 火山：火山週期 pill＋夜行者列 pill＋橫掃傷結算（PELE_CYCLE／NIGHT_MARCH 單一出處・印＝計） */ /* WAVE-57-MAYA 冥界：冥界週期 pill＋巴拉姆疊層 pill（XIBALBA_CYCLE／BALAM_STACK 單一出處・印＝計） */ /* WAVE-55-RYUKYU 龍宮：龍宮潮週期 pill＋龍鱗疊層 pill（RYUGU_CYCLE／DRAGONSCALE_STACK 單一出處・印＝計） */ /* WAVE-54-AINU 神居：神威週期 pill＋熊怒疊層 pill（KAMUY_CYCLE／BEAR_WRATH 單一出處・印＝計） */ /* WAVE-53-MYANMAR 納特：靈附週期 pill＋怒靈疊層 pill（NAT_CYCLE／NAT_WRATH 單一出處・印＝計） */ /* WAVE-47-BERBER 柏柏爾：沙暴 pill＋大地回血 pill（SANDSTORM／EARTHBOND 單一出處・印＝計） */
   if(G.mires){ for(const mz of G.mires) mz.t-=dt; G.mires=G.mires.filter(mz=>mz.t>0); }
   if(G.elemChain){ G.elemChain.t-=dt; if(G.elemChain.t<=0){ G.elemChain.steps=0; G.elemChain.last=null; } }
   if(G.trauma>0) G.trauma=Math.max(0, G.trauma - dt*1.7);
