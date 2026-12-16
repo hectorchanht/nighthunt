@@ -10,6 +10,7 @@ import { mountCoop, type CoopStatus } from './coop/mount.svelte'
 import { mountStatusIcons, type StatusReport } from './status/apply'
 import { STATUS } from './status/table'
 import { mountFx, type FxStatus } from './fx/mount'
+import { mountChrome, type ChromeStatus } from './chrome/mount'
 import './status/status.css'
 
 export interface NhClient {
@@ -28,6 +29,8 @@ export interface NhClient {
   coop: CoopStatus | null
   /** pixelfx attack effects: cast / hit / kill / skill / hurt over the engine world (src/fx/) */
   fx: FxStatus | null
+  /** Dawn game chrome (design lint T21): shared header + footer tabs on #stage (src/chrome/); null = still loading */
+  chrome: ChromeStatus | null
 }
 
 const w = window as unknown as { PIXI?: { VERSION?: string }; __nhClient?: NhClient }
@@ -43,6 +46,7 @@ const client: NhClient = {
   status: null,
   coop: null,
   fx: null,
+  chrome: null,
 }
 w.__nhClient = client
 
@@ -54,3 +58,4 @@ client.settlement = mountSettlement()
 client.coop = mountCoop()
 client.status = mountStatusIcons(STATUS)
 client.fx = mountFx()
+mountChrome().then(st => { client.chrome = st })

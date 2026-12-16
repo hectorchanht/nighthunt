@@ -1,0 +1,1 @@
+import{AccessibilitySystem as e,Container as t,DOMPipe as n,EventSystem as r,FederatedContainer as i,accessibilityTarget as a,extensions as o}from"./lib-D5fJvXg6.js";import"./init-BBceVAQh.js";o.add(e),o.mixin(t,a),o.add(n),o.add(r),o.mixin(t,i);
