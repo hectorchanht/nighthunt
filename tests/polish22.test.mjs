@@ -12,7 +12,7 @@ const c = readFileSync(join(play, "nh-c.js"), "utf8");
 const all = ["index.html", "nh-a.js", "nh-b.js", "nh-c.js"]
   .map((f) => readFileSync(join(play, f), "utf8")).join("\n");
 
-const seg = c.slice(c.indexOf("/* NH-POLISH22:"), c.indexOf("function codexEntries(){"));
+const seg = c.slice(c.indexOf("/* NH-POLISH22:"), c.indexOf("/* NH-POLISH29:"));
 const rowLines = seg.slice(seg.indexOf("Object.entries({\n") + 17, seg.indexOf("\n  }));")).split("\n");
 const rows = rowLines.map((l) => {
   const m = l.trim().match(/^([A-Za-z_$][\w$]*):\[([A-Za-z_$][\w$]*),([01])(?:,([A-Za-z_$][\w$]*),([01])(?:,"([^"]*)")?)?\],?$/);
@@ -38,12 +38,12 @@ test("table: 63 rows, form breakdown, sentinels, unique, resolve", () => {
   }
 });
 
-test("chain gone, runner call in place, STEPPE segment kept after", () => {
+test("chain gone, runner call in place, mid call kept after (NH-POLISH29)", () => {
   assert.ok(!c.includes('if(k==="xiangliu") tag+=" ・ "+pollutionRuleLine(LANG)'));
   assert.ok(!c.includes('if(k==="louhi") tag+=" ・ "+songRuleLine(LANG)'));
   const call = c.indexOf("tag=_nhHeadRuleTag(tag,k); /* NH-POLISH22 */");
-  const steppe = c.indexOf('if(typeof STEPPE_IDS!=="undefined"');
-  assert.ok(call > 0 && steppe > call);
+  const mid = c.indexOf("tag=_nhCodexMidTag(tag,k,d); /* NH-POLISH29 */");
+  assert.ok(call > 0 && mid > call);
 });
 
 test("runner: order, args, separators, unknown/inherited miss vs oracle", () => {

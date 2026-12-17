@@ -11,7 +11,7 @@ const c = readFileSync(join(play, "nh-c.js"), "utf8");
 const all = ["index.html", "nh-a.js", "nh-b.js", "nh-c.js"]
   .map((f) => readFileSync(join(play, f), "utf8")).join("\n");
 
-const seg = c.slice(c.indexOf("/* NH-POLISH21:"), c.indexOf("function codexEntries(){"));
+const seg = c.slice(c.indexOf("/* NH-POLISH21:"), c.indexOf("/* NH-POLISH22:"));
 const rowLines = seg.slice(seg.indexOf("const R=[\n") + 10, seg.indexOf("\n  ];")).split("\n");
 const S = String.raw`"(?:[^"\\]|\\.)*"`;
 const rows = rowLines.map((l) => {
