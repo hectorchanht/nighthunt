@@ -24019,6 +24019,254 @@ function setMenuTab(t2){ const prevTab=menuTab; menuTab=t2; dotSeen[t2]=true; do
   const dm={hunter:"dotHunter",camp:"dotCamp",more:"dotMore"}; const de=$(dm[t2]||""); if(de) de.style.display="none"; if(t2==="camp") daTrack("shop_view",{shop_tab:"camp"}); if(t2==="codex") daScreen("codex"); }
 /* ---------- codex （圖鑑）: folder tabs + search + sort, state shown by chips ---------- */
 let codexFolder="all", codexSortName=true;
+/* NH-POLISH21: 223 codex rule-line segments + 4 boss legends -> data table + lazy id map (was ~55KB typeof/indexOf chain evaluated per enemy in codexEntries) */
+let _NH_CODEX_RULE_MAP=null,_NH_CODEX_LEGENDS=null;
+function _nhCodexRuleTag(tag,k,d){
+ if(!_NH_CODEX_RULE_MAP){
+  const R=[
+[WAILAKI290_IDS,liaotideRuleLine290,twinwailakiresoRuleLine290],
+[HUPA291_IDS,cuitideRuleLine291,twinhuparesoRuleLine291],
+[KARUK292_IDS,miantideRuleLine292,twinkarukresoRuleLine292],
+[YUROK293_IDS,xietideRuleLine293,twinyurokresoRuleLine293],
+[TOLOWA294_IDS,shitideRuleLine294,twintolowaresoRuleLine294],
+[SHASTA295_IDS,xuetideRuleLine295,twinshastaresoRuleLine295],
+[CHIMARIKO296_IDS,wantideRuleLine296,twinchimarikoresoRuleLine296],
+[WINTU297_IDS,zitideRuleLine297,twinwinturesoRuleLine297],
+[ATSUGEWI298_IDS,xintideRuleLine298,twinatsugewiresoRuleLine298],
+[CAHTO299_IDS,datideRuleLine299,twincahtoresoRuleLine299],
+[TUBATULABAL300_IDS,tubtideRuleLine300,twintubatulabalresoRuleLine300],
+[KAWAIISU301_IDS,yitideRuleLine301,twinkawaiisuresoRuleLine301],
+[KITANEMUK302_IDS,tantideRuleLine302,twinkitanemukresoRuleLine302],
+[TATAVIAM303_IDS,yongtideRuleLine303,twintataviamresoRuleLine303],
+[VANYUME304_IDS,yutideRuleLine304,twinvanyumeresoRuleLine304],
+[CHEMEHUEVI305_IDS,qiutideRuleLine305,twinchemehueviresoRuleLine305],
+[GOSHUTE306_IDS,shutideRuleLine306,twingoshuteresoRuleLine306],
+[BANNOCK307_IDS,pitideRuleLine307,twinbannockresoRuleLine307],
+[CAYUSE308_IDS,litideRuleLine308,twincayuseresoRuleLine308],
+[PALOUSE309_IDS,aitideRuleLine309,twinpalouseresoRuleLine309],
+[COEURDALENE310_IDS,juetideRuleLine310,twincoeurdaleneresoRuleLine310],
+[WIYOT311_IDS,xiangtideRuleLine311,twinwiyotresoRuleLine311],
+[MATTOLE312_IDS,weitideRuleLine312,twinmattoleresoRuleLine312],
+[TAKELMA313_IDS,wuitideRuleLine313,twintakelmaresoRuleLine313],
+[UMPQUA314_IDS,yitideRuleLine314,twinumpquaresoRuleLine314],
+[KALAPUYA315_IDS,gumistRuleLine315,twinkalapuyaresoRuleLine315],
+[SIUSLAW316_IDS,siutideRuleLine316,twinsiuslawresoRuleLine316],
+[ALSEA317_IDS,alstideRuleLine317,twinalsearesoRuleLine317],
+[COQUILLE318_IDS,coqtideRuleLine318,twincoquilleresoRuleLine318],
+[CHETCO319_IDS,chetideRuleLine319,twinchetcoresoRuleLine319],
+[MOHAVE320_IDS,mohtideRuleLine320,twinmohaveresoRuleLine320],
+[CHINOOK321_IDS,chitideRuleLine321,twinchinookresoRuleLine321],
+[CLATSOP322_IDS,zhuotideRuleLine322,twinclatsopresoRuleLine322],
+[TILLAMOOK323_IDS,bintideRuleLine323,twintillamookresoRuleLine323],
+[MOLALA324_IDS,xutideRuleLine324,twinmolalaresoRuleLine324],
+[KLICKITAT325_IDS,liantideRuleLine325,twinklickitatresoRuleLine325],
+[KALISPEL326_IDS,mengtideRuleLine326,twinkalispelresoRuleLine326],
+[KOOTENAI327_IDS,zhantideRuleLine327,twinkootenairesoRuleLine327],
+[SECWEPEMC328_IDS,miaotideRuleLine328,twinsecwepemcresoRuleLine328],
+[SYILX329_IDS,xiaotideRuleLine329,twinsyilxresoRuleLine329],
+[GITXSAN330_IDS,yantideRuleLine330,twingitxsanresoRuleLine330],
+[NISGA331_IDS,tantideRuleLine331,twinnisgaresoRuleLine331],
+[HAISLA332_IDS,pangtideRuleLine332,twinhaislaresoRuleLine332],
+[HEILTSUK333_IDS,paitideRuleLine333,twinheiltsukresoRuleLine333],
+[MAKAH334_IDS,taotideRuleLine334,twinmakahresoRuleLine334],
+[QUILEUTE335_IDS,haotideRuleLine335,twinquileuteresoRuleLine335],
+[QUINAULT336_IDS,haotideRuleLine336,twinquinaultresoRuleLine336],
+[CHEHALIS337_IDS,shantideRuleLine337,twinchehalisresoRuleLine337],
+[SKOKOMISH338_IDS,tongtideRuleLine338,twinskokomishresoRuleLine338],
+[SQUAXIN339_IDS,haotideRuleLine339,twinsquaxinresoRuleLine339],
+[NISQUALLY340_IDS,yingtideRuleLine340,twinnisquallyresoRuleLine340],
+[PUYALLUP341_IDS,tingtideRuleLine341,twinpuyallupresoRuleLine341],
+[SNOQUALMIE342_IDS,liaotideRuleLine342,twinsnoqualmieresoRuleLine342],
+[TULALIP343_IDS,shutideRuleLine343,twintulalipresoRuleLine343],
+[SWINOMISH344_IDS,botideRuleLine344,twinswinomishresoRuleLine344],
+[LUMMI345_IDS,longtideRuleLine345,twinlummiresoRuleLine345],
+[ACHOMAWI289_IDS,shuangtideRuleLine289,twinachomawiresoRuleLine289],
+[NISENAN288_IDS,yantideRuleLine288,twinnisenanresoRuleLine288],
+[KONKOW287_IDS,watideRuleLine287,twinkonkowresoRuleLine287],
+[NOMLAKI286_IDS,zhentideRuleLine286,twinnomlakiresoRuleLine286],
+[PATWIN285_IDS,xuntideRuleLine285,twinpatwinresoRuleLine285],
+[WAPPO284_IDS,hantideRuleLine284,twinwapporesoRuleLine284],
+[POMO283_IDS,pengtideRuleLine283,twinpomoresoRuleLine283],
+[PAYOMKAWICHUM282_IDS,jingtideRuleLine282,twinpayomkawichumresoRuleLine282],
+[ACJACHEMEN281_IDS,gantideRuleLine281,twinacjachemenresoRuleLine281],
+[TONGVA280_IDS,rangtideRuleLine280,twintongvaresoRuleLine280],
+[SERRANO279_IDS,yingtideRuleLine279,twinserranoresoRuleLine279],
+[CAHUILLA278_IDS,liantideRuleLine278,twincahuillaresoRuleLine278],
+[YOKUTS277_IDS,kaitideRuleLine277,twinyokutsresoRuleLine277],
+[OHLONE276_IDS,huitideRuleLine276,twinohloneresoRuleLine276],
+[ESSELEN275_IDS,chongtideRuleLine275,twinesselenresoRuleLine275],
+[SALINAN274_IDS,jintideRuleLine274,twinsalinanresoRuleLine274],
+[CHUMASH273_IDS,jutideRuleLine273,twinjuresoRuleLine273],
+[MIWOK272_IDS,yutideRuleLine272,twinyuresoRuleLine272],
+[KUMEYAAY271_IDS,shutideRuleLine271,twinshuresoRuleLine271],
+[QUECHAN270_IDS,yuntideRuleLine270,twinyunresoRuleLine270],
+[YAVAPAI269_IDS,luotideRuleLine269,twinluoresoRuleLine269],
+[HAVASUPAI268_IDS,huitideRuleLine268,twinhuiresoRuleLine268],
+[HUALAPAI267_IDS,langtideRuleLine267,twinlangresoRuleLine267],
+[MOJAVE266_IDS,lintideRuleLine266,twinlinresoRuleLine266],
+[COCOPA265_IDS,yingtideRuleLine265,twinyingresoRuleLine265],
+[PIMA264_IDS,liantideRuleLine264,twinlianresoRuleLine264],
+[YAQUI263_IDS,ditideRuleLine263,twindiresoRuleLine263],
+[TARAHUMARA262_IDS,chengtideRuleLine262,twinchengresoRuleLine262],
+[OPATA261_IDS,shuitideRuleLine261,twinshuiresoRuleLine261],
+[JANOS260_IDS,chentideRuleLine260,twinchenresoRuleLine260],
+[SUMA259_IDS,juantideRuleLine259,twinjuanresoRuleLine259],
+[MANSO258_IDS,chetideRuleLine258,twincheresoRuleLine258],
+[JUMANO257_IDS,rutideRuleLine257,twinruresoRuleLine257],
+[COAHUILTECAN256_IDS,jiantideRuleLine256,twinjianresoRuleLine256],
+[AKOKISA255_IDS,ningtideRuleLine255,twinningresoRuleLine255],
+[BIDAI254_IDS,yingtideRuleLine254,twinyingresoRuleLine254],
+[ARANAMA253_IDS,chantideRuleLine253,twinchanresoRuleLine253],
+[KARANKAWA252_IDS,xuantideRuleLine252,twinxuanresoRuleLine252],
+[ATAKAPA251_IDS,ningtideRuleLine251,twinningresoRuleLine251],
+[TONKAWA250_IDS,luotideRuleLine250,twinluoresoRuleLine250],
+[WICHITA249_IDS,gantideRuleLine249,twinganresoRuleLine249],
+[CADDO248_IDS,gutideRuleLine248,twinguresoRuleLine248],
+[BILOXI247_IDS,mitideRuleLine247,twinmiresoRuleLine247],
+[TUNICA246_IDS,jiatideRuleLine246,twinjiaresoRuleLine246],
+[NATCHEZ245_IDS,jiongtideRuleLine245,twinjiongresoRuleLine245],
+[YUCHI244_IDS,sitideRuleLine244,twinsiresoRuleLine244],
+[TUSCARORA243_IDS,tuotideRuleLine243,twintuoresoRuleLine243],
+[CATAWBA242_IDS,jutideRuleLine242,twinjuresoRuleLine242],
+[MUSCOGEE241_IDS,shutideRuleLine241,twinshuresoRuleLine241],
+[SHAWNEE240_IDS,meitideRuleLine240,twinmeiresoRuleLine240],
+[WENDAT239_IDS,bitideRuleLine239,twinbiresoRuleLine239],
+[ATIKAMEKW238_IDS,wentideRuleLine238,twinwenresoRuleLine238],
+[NASKAPI237_IDS,yitideRuleLine237,twinyiresoRuleLine237],
+[MIKMAQ236_IDS,yuantideRuleLine236,twinyuanresoRuleLine236],
+[MALISEET235_IDS,yuntideRuleLine235,twinyunresoRuleLine235],
+[PASSAMAQUODDY234_IDS,mingtideRuleLine234,twinmingresoRuleLine234],
+[PENOBSCOT233_IDS,lingtideRuleLine233,twinlingresoRuleLine233],
+[PENNACOOK232_IDS,yingtideRuleLine232,twinyingresoRuleLine232],
+[ABENAKI231_IDS,congtideRuleLine231,twincongresoRuleLine231],
+[MASSACHUSETT230_IDS,sitideRuleLine230,twinsiresoRuleLine230],
+[NIPMUC229_IDS,chantideRuleLine229,twinchanresoRuleLine229],
+[MOHEGAN228_IDS,huantideRuleLine228,twinhuanresoRuleLine228],
+[PEQUOT227_IDS,juntideRuleLine227,twinjunresoRuleLine227],
+[NARRAGANSETT226_IDS,dantideRuleLine226,twindanresoRuleLine226],
+[LENAPE225_IDS,yangtideRuleLine225,twinyangresoRuleLine225],
+[MESKWAKI224_IDS,kangtideRuleLine224,twinkangresoRuleLine224],
+[MIAMI223_IDS,huantideRuleLine223,twinhuanresoRuleLine223],
+[SAUK222_IDS,ruitideRuleLine222,twinruiresoRuleLine222],
+[HOCHUNK221_IDS,chihtideRuleLine221,twinchihresoRuleLine221],
+[ODAWA220_IDS,hongtideRuleLine220,twinhongresoRuleLine220],
+[POTAWATOMI219_IDS,guangtideRuleLine219,twinguangresoRuleLine219],
+[MENOMINEE218_IDS,miantideRuleLine218,twinmianresoRuleLine218],
+[KICKAPOO217_IDS,lingtideRuleLine217,twinlingresoRuleLine217],
+[QUAPAW216_IDS,zhitideRuleLine216,twinzhiresoRuleLine216],
+[KANSA215_IDS,sitideRuleLine215,twinsiresoRuleLine215],
+[IOWA214_IDS,yitideRuleLine214,twinyiresoRuleLine214],
+[OMAHA213_IDS,tuotideRuleLine213,twintuoresoRuleLine213],
+[PONCA212_IDS,zhutideRuleLine212,twinzhuresoRuleLine212],
+[OSAGE211_IDS,shutideRuleLine211,twinshuresoRuleLine211],
+[UMATILLA210_IDS,tuantideRuleLine210,twintuanresoRuleLine210],
+[SPOKANE209_IDS,jitideRuleLine209,twinjiresoRuleLine209],
+[YAKAMA208_IDS,jiantideRuleLine208,twinjianresoRuleLine208],
+[NEZPERCE207_IDS,tantideRuleLine207,twintanresoRuleLine207],
+[MODOC206_IDS,tingtideRuleLine206,twintingresoRuleLine206],
+[WASHOE205_IDS,huitideRuleLine205,twinhuiresoRuleLine205],
+[PAIUTE204_IDS,reedtideRuleLine204,twinreedresoRuleLine204],
+[SHOSHONE203_IDS,sagetideRuleLine203,twinsageresoRuleLine203],
+[BLACKFOOT202_IDS,hooftideRuleLine202,twinhoofresoRuleLine202],
+[COMANCHE201_IDS,galloptideRuleLine201,twinsteedresoRuleLine201],
+[ARAPAHO200_IDS,flatpipetideRuleLine200,turtleduckresoRuleLine200],
+[KIOWA199_IDS,sundancetideRuleLine199,splitresoRuleLine199],
+[CHEYENNE198_IDS,arrowtideRuleLine198,buffaloresoRuleLine198],
+[CHICKASAW197_IDS,poletideRuleLine197,twinresoRuleLine197],
+[PAWNEE196_IDS,pawneetideRuleLine196,pawneeresoRuleLine196],
+[ZUNI195_IDS,zunitideRuleLine195,zuniresoRuleLine195],
+[PUREPECHA194_IDS,coppertideRuleLine194,fishfireRuleLine194],
+[CHECHEN193_IDS,firetideRuleLine193,fireseedRuleLine193],
+[ABKHAZ192_IDS,blacktideRuleLine192,abkresoRuleLine192],
+[KYRGYZ191_IDS,wartideRuleLine191,eagleresoRuleLine191],
+[NUUCHAHNULTH190_IDS,mingtideRuleLine190,minglingRuleLine190],
+[KWAK189_IDS,dualtideRuleLine189,thunderlingRuleLine189],
+[TLINGIT188_IDS,totemtideRuleLine188,whalelingRuleLine188],
+[YUPIK187_IDS,drifticeRuleLine187,tuunlingRuleLine187],
+[ITELMEN186_IDS,eruptionRuleLine186,salmonlingRuleLine186],
+[ALEUT185_IDS,fogtideRuleLine185,foglingRuleLine185],
+[KORYAK184_IDS,volcanotideRuleLine184,ravenlingRuleLine184],
+[SELKUP183_IDS,foresttideRuleLine183,riverlingRuleLine183],
+[NENETS182_IDS,icetideRuleLine182,icelingRuleLine182],
+[NGANASAN181_IDS,tundratideRuleLine181,tailingRuleLine181],
+[UILTA180_IDS,seatideRuleLine180,deerlingRuleLine180],
+[UDEGE179_IDS,bikintideRuleLine179,bearancRuleLine179],
+[NEGIDAL178_IDS,amguntideRuleLine178,sunmoonRuleLine178],
+[EVENKI177_IDS,xuntiaoRuleLine177,xunlingRuleLine177],
+[OROQEN176_IDS,shoutiaoRuleLine176,shoulingRuleLine176],
+[ULCHI175_IDS,huangtiaoRuleLine175,huanglingRuleLine175],
+[NANAI174_IDS,jintiaoRuleLine174,jinlingRuleLine174],
+[NIVKH173_IDS,guitiaoRuleLine173,xiongkeRuleLine173],
+[BURYAT172_IDS,beichaoRuleLine172,bailingRuleLine172],
+[CHUKCHI171_IDS,yayuRuleLine171,jixingRuleLine171],
+[KHANTY170_IDS,baimaRuleLine170,elingRuleLine170],
+[UDMURT169_IDS,songchaoRuleLine169,linxinRuleLine169],
+[MORDVIN168_IDS,juehuaRuleLine168,juelingRuleLine168],
+[CHUVASH167_IDS,mengchaoRuleLine167,linlingRuleLine167],
+[MANCHU166_IDS,tianchiRuleLine166,magpieRuleLine166],
+[OJIBWE165_IDS,lakeRuleLine165,pantherRuleLine165],
+[THRACIAN164_IDS,orpheusRuleLine164,bendisRuleLine164],
+[PHRYGIA163_IDS,goldtouchRuleLine163,knotRuleLine163],
+[FIJI162_IDS,sharktideRuleLine162,sharksoulRuleLine162],
+[SAMOA161_IDS,tsunamiRuleLine161,aituRuleLine161],
+[DREAM160_IDS,tideRuleLine160,rainbowRuleLine160],
+[MOCHE159_IDS,moonRuleLine159,bloodRuleLine159],
+[CHOCTAW158_IDS,shadowRuleLine158,moundRuleLine158],
+[HMONG157_IDS,judgeRuleLine157,neebRuleLine157],
+[SEMINOLE156_IDS,swampRuleLine156,owlRuleLine156],
+[KOMI155_IDS,forestRuleLine155,evilRuleLine155],
+[KHASI154_IDS,coilRuleLine154,mistRuleLine154],
+[UZBEK153_IDS,flameRuleLine153,dustRuleLine153],
+[MALAY152_IDS,petrifyRuleLine152,oilRuleLine152],
+[MEITEI151_IDS,coilRuleLine151,pounceRuleLine151],
+[MIXTEC150_IDS,shardRuleLine150,goldringRuleLine150],
+[TATAR149_IDS,wingRuleLine149,tickleRuleLine149],
+[KURD148_IDS,coilRuleLine148,boulderRuleLine148],
+[0,bossPhaseLegend148],
+[CHILOE147_IDS,mawRuleLine147,chargeRuleLine147],
+[TAIWAN146_IDS,bridgeRuleLine146,tideRuleLine146],
+[LITHUANIA145_IDS,weaveRuleLine145,emberRuleLine145],
+[DAHOMEY144_IDS,coilRuleLine144,thunderRuleLine144],
+[OLMEC143_IDS,pounceRuleLine143,slamRuleLine143,["sanlorenzo143", "laventa143"]," ・ 額外名冊，唔入奧爾梅克裂境 10 格。"],
+[HUAXIA142_IDS,corpseRuleLine142,shedRuleLine142,["diaosigui142", "huangxian142"]," ・ 額外名冊，唔入華夏裂境 10 格。"],
+[0,bossPhaseLegend142],
+[0,bossDangerLegend144],
+[CHEROKEE141_IDS,soulRuleLine141,gazeRuleLine141],
+[0,intentLegend141],
+[TRINIDAD140_IDS,skinRuleLine140,backRuleLine140,["buck140", "jumbie140"]," ・ 額外名冊，唔入特立尼達裂境 10 格。"],
+[APACHE139_IDS,crownRuleLine139,owlRuleLine139,["whitegaan139", "redgaan139"]," ・ 額外名冊，唔入阿帕奇裂境 10 格。"],
+[JEWISH138_IDS,shemRuleLine138,dybbukRuleLine138,["rahab138", "azazel138"]," ・ 額外名冊，唔入布拉格裂境 10 格。"],
+[SERER137_IDS,saltRuleLine137,starRuleLine137,["saloum137", "fatick137"]," ・ 額外名冊，唔入塞雷爾裂境 10 格。"],
+[BAGANDA136_IDS,quakeRuleLine136,tideRuleLine136,["kaikuzi136", "wanema136"]," ・ 額外名冊，唔入布干達裂境 10 格。"],
+[FRANCE135_IDS,stompRuleLine135,lureRuleLine135,["vouivre135", "carabosse135"]," ・ 額外名冊，唔入熱沃丹裂境 10 格。"],
+[MAASAI134_IDS,migrationRuleLine134,leapRuleLine134,["beadweaver134", "acacia134"]," ・ 額外名冊，唔入塞倫蓋蒂裂境 10 格。"],
+[LLANOS133_IDS,silbonRuleLine133,sayonaRuleLine133,["madreagua133", "animasola133"]," ・ 額外名冊，唔入奧里諾科裂境 10 格。"],
+[IROQUOIS132_IDS,hairRuleLine132,boulderRuleLine132,["jigonhsasee132"]," ・ 額外名冊，唔入飛首裂境 11 格。"],
+[KAZAKH131_IDS,breathRuleLine131,chargeRuleLine131,["zherana131", "jyn131"]," ・ 額外名冊，唔入七河裂境 10 格。"],
+[SLOVAK130_IDS,echoRuleLine130,songRuleLine130,["detva130"]," ・ 額外名冊，唔入克里萬裂境圖鑑格。"],
+[GUANCHE129_IDS,eruptionRuleLine129,packRuleLine129,["acoran129", "idafe129"]," ・ 額外名冊，唔入泰德裂境 10 格。"],
+[BHUTAN128_IDS,thunderRuleLine128,veilRuleLine128,["durdag128", "rolang128"]," ・ 額外名冊，唔入雷龍裂境 10 格。"],
+[HAIDA127_IDS,tideRuleLine127,gripRuleLine127,["mousewoman127", "eagle127"]," ・ 額外名冊，唔入海達瓜依 10 格。"],
+[LAKOTA126_IDS,reverseRuleLine126,webRuleLine126,["ptesanwin126"]," ・ 白牛犢女子只做 NPC 守門者兼契主，唔入 10 格，永不 spawn。",["gnaskinyan126", "wanagi126"]," ・ 額外名冊，唔入北風荒原 10 格。"],
+[BELARUS125_IDS,snowblindRuleLine125,mireRuleLine125,["dzedka125"]," ・ 傑德卡只做 NPC 守門者，永不 spawn。",["bajka125"]," ・ 巴伊卡只做 NPC 講古者，唔入 11 格。"],
+[BRAZIL124_IDS,trailRuleLine124,songRuleLine124,["tupa124"]," ・ 圖皮雷相同既有 npc_god 圖帕本尊分開入冊。",["lobisomem124", "jaci124"]," ・ 額外名冊，唔入圖皮聖林 10 格。"],
+[NORWAY123_IDS,plagueRuleLine123,boundaryRuleLine123,["draugen123"]," ・ 海亡者同 Wave 8 Draugr（墳塚不死者）係兩個唔同傳說形，分開入冊。"],
+  ];
+  _NH_CODEX_RULE_MAP=new Map(); _NH_CODEX_LEGENDS=[];
+  for(const r of R){
+   if(r[0]===0){ _NH_CODEX_LEGENDS.push(r); for(const acts of _NH_CODEX_RULE_MAP.values()) acts.push(r); continue; }
+   for(const id of new Set(r[0])){ let acts=_NH_CODEX_RULE_MAP.get(id); if(!acts){ acts=_NH_CODEX_LEGENDS.slice(); _NH_CODEX_RULE_MAP.set(id,acts); } acts.push(r); }
+  }
+ }
+ const acts=_NH_CODEX_RULE_MAP.get(k)||_NH_CODEX_LEGENDS;
+ for(const r of acts){
+  if(r[0]===0){ if(d.role==="boss_lair"||d.role==="elite"||d.role==="boss") tag+=" ・ "+r[1](); continue; }
+  tag+=" ・ "+r[1]()+" "+r[2]();
+  if(r[3]&&r[3].indexOf(k)>=0) tag+=r[4];
+  if(r[5]&&r[5].indexOf(k)>=0) tag+=r[6];
+ }
+ return tag;
+}
 function codexEntries(){
   const out=[];
   for(const k in ENEMIES){ const d=ENEMIES[k]; if(k==="mini"||k==="lingmu"||k==="rival") continue;
@@ -24096,127 +24344,7 @@ function codexEntries(){
     if(k==="barong") tag+=" ・ "+danceRuleLine(LANG)+" ・ "+nightRuleLine(LANG)+" ・ "+mazeRuleLine(LANG); /* WAVE-17：守門者巴龍卡 — 舞框＋夜行＋迷路規則印喺守門者本人張圖鑑卡（單一出處・四語） */
     if(d.motifChain==="world_serpent") tag+=" ・ "+garudaRuleLine(LANG); /* WAVE-12：世界蛇鏈怪卡 — 迦樓羅克蛇規則印喺俾克嗰方張卡（garudaRuleLine 單一出處・四語） */
     if(k==="tiamat") tag+=" ・ 災變母題第一格（斷裂）— 對照：盤古身死成世界／女媧補天（圖鑑專題頁）"; /* WAVE-11：提亞馬特巢主卡 — 災變母題登記印喺巢主本人張卡 */
-        if(typeof WAILAKI290_IDS!=="undefined" && WAILAKI290_IDS.indexOf(k)>=0){ tag+=" ・ "+liaotideRuleLine290()+" "+twinwailakiresoRuleLine290(); } /* WAVE-290-WAILAKI：漻潮／雙漻共鳴規則印喺懷拉基系本人張圖鑑卡 */
-if(typeof HUPA291_IDS!=="undefined" && HUPA291_IDS.indexOf(k)>=0){ tag+=" ・ "+cuitideRuleLine291()+" "+twinhuparesoRuleLine291(); } /* WAVE-291-HUPA：漼潮／雙漼共鳴規則印喺胡帕系本人張圖鑑卡 */
-if(typeof KARUK292_IDS!=="undefined" && KARUK292_IDS.indexOf(k)>=0){ tag+=" ・ "+miantideRuleLine292()+" "+twinkarukresoRuleLine292(); } /* WAVE-292-KARUK：澠潮／雙澠共鳴規則印喺卡魯克系本人張圖鑑卡 */
-if(typeof YUROK293_IDS!=="undefined" && YUROK293_IDS.indexOf(k)>=0){ tag+=" ・ "+xietideRuleLine293()+" "+twinyurokresoRuleLine293(); } /* WAVE-293-YUROK：澥潮／雙澥共鳴規則印喺尤羅克系本人張圖鑑卡 */
-if(typeof TOLOWA294_IDS!=="undefined" && TOLOWA294_IDS.indexOf(k)>=0){ tag+=" ・ "+shitideRuleLine294()+" "+twintolowaresoRuleLine294(); } /* WAVE-294-TOLOWA：澨潮／雙澨共鳴規則印喺托洛瓦系本人張圖鑑卡 */
-if(typeof SHASTA295_IDS!=="undefined" && SHASTA295_IDS.indexOf(k)>=0){ tag+=" ・ "+xuetideRuleLine295()+" "+twinshastaresoRuleLine295(); } /* WAVE-295-SHASTA：澩潮／雙澩共鳴規則印喺沙斯塔系本人張圖鑑卡 */
-if(typeof CHIMARIKO296_IDS!=="undefined" && CHIMARIKO296_IDS.indexOf(k)>=0){ tag+=" ・ "+wantideRuleLine296()+" "+twinchimarikoresoRuleLine296(); } /* WAVE-296-CHIMARIKO：澫潮／雙澫共鳴規則印喺奇馬里科系本人張圖鑑卡 */
-if(typeof WINTU297_IDS!=="undefined" && WINTU297_IDS.indexOf(k)>=0){ tag+=" ・ "+zitideRuleLine297()+" "+twinwinturesoRuleLine297(); } /* WAVE-297-WINTU：澬潮／雙澬共鳴規則印喺溫圖系本人張圖鑑卡 */
-if(typeof ATSUGEWI298_IDS!=="undefined" && ATSUGEWI298_IDS.indexOf(k)>=0){ tag+=" ・ "+xintideRuleLine298()+" "+twinatsugewiresoRuleLine298(); } /* WAVE-298-ATSUGEWI：澵潮／雙澵共鳴規則印喺阿楚格維系本人張圖鑑卡 */
-if(typeof CAHTO299_IDS!=="undefined" && CAHTO299_IDS.indexOf(k)>=0){ tag+=" ・ "+datideRuleLine299()+" "+twincahtoresoRuleLine299(); } /* WAVE-299-CAHTO：澾潮／雙澾共鳴規則印喺卡托系本人張圖鑑卡 */
-if(typeof TUBATULABAL300_IDS!=="undefined" && TUBATULABAL300_IDS.indexOf(k)>=0){ tag+=" ・ "+tubtideRuleLine300()+" "+twintubatulabalresoRuleLine300(); } /* WAVE-300-TUBATULABAL：澿潮／雙澿共鳴規則印喺圖巴系本人張圖鑑卡 */
-if(typeof KAWAIISU301_IDS!=="undefined" && KAWAIISU301_IDS.indexOf(k)>=0){ tag+=" ・ "+yitideRuleLine301()+" "+twinkawaiisuresoRuleLine301(); } /* WAVE-301-KAWAIISU：澺潮／雙澺共鳴規則印喺卡威蘇系本人張圖鑑卡 */
-if(typeof KITANEMUK302_IDS!=="undefined" && KITANEMUK302_IDS.indexOf(k)>=0){ tag+=" ・ "+tantideRuleLine302()+" "+twinkitanemukresoRuleLine302(); } /* WAVE-302-KITANEMUK：澸潮／雙澸共鳴規則印喺基塔系本人張圖鑑卡 */
-if(typeof TATAVIAM303_IDS!=="undefined" && TATAVIAM303_IDS.indexOf(k)>=0){ tag+=" ・ "+yongtideRuleLine303()+" "+twintataviamresoRuleLine303(); } /* WAVE-303-TATAVIAM：澭潮／雙澭共鳴規則印喺塔塔維亞姆系本人張圖鑑卡 */
-if(typeof VANYUME304_IDS!=="undefined" && VANYUME304_IDS.indexOf(k)>=0){ tag+=" ・ "+yutideRuleLine304()+" "+twinvanyumeresoRuleLine304(); } /* WAVE-304-VANYUME：澦潮／雙澦共鳴規則印喺范尤梅系本人張圖鑑卡 */
-if(typeof CHEMEHUEVI305_IDS!=="undefined" && CHEMEHUEVI305_IDS.indexOf(k)>=0){ tag+=" ・ "+qiutideRuleLine305()+" "+twinchemehueviresoRuleLine305(); } /* WAVE-305-CHEMEHUEVI：湫潮／雙湫共鳴規則印喺切梅胡維系本人張圖鑑卡 */
-if(typeof GOSHUTE306_IDS!=="undefined" && GOSHUTE306_IDS.indexOf(k)>=0){ tag+=" ・ "+shutideRuleLine306()+" "+twingoshuteresoRuleLine306(); } /* WAVE-306-GOSHUTE：澻潮／雙澻共鳴規則印喺哥休特系本人張圖鑑卡 */
-if(typeof BANNOCK307_IDS!=="undefined" && BANNOCK307_IDS.indexOf(k)>=0){ tag+=" ・ "+pitideRuleLine307()+" "+twinbannockresoRuleLine307(); } /* WAVE-307-BANNOCK：澼潮／雙澼共鳴規則印喺班諾克系本人張圖鑑卡 */
-if(typeof CAYUSE308_IDS!=="undefined" && CAYUSE308_IDS.indexOf(k)>=0){ tag+=" ・ "+litideRuleLine308()+" "+twincayuseresoRuleLine308(); } /* WAVE-308-CAYUSE：澧潮／雙澧共鳴規則印喺卡尤斯系本人張圖鑑卡 */
-if(typeof PALOUSE309_IDS!=="undefined" && PALOUSE309_IDS.indexOf(k)>=0){ tag+=" ・ "+aitideRuleLine309()+" "+twinpalouseresoRuleLine309(); } /* WAVE-309-PALOUSE：溰潮／雙溰共鳴規則印喺帕盧斯系本人張圖鑑卡 */
-if(typeof COEURDALENE310_IDS!=="undefined" && COEURDALENE310_IDS.indexOf(k)>=0){ tag+=" ・ "+juetideRuleLine310()+" "+twincoeurdaleneresoRuleLine310(); } /* WAVE-310-COEURDALENE：潏潮／雙潏共鳴規則印喺科達倫系本人張圖鑑卡 */
-if(typeof WIYOT311_IDS!=="undefined" && WIYOT311_IDS.indexOf(k)>=0){ tag+=" ・ "+xiangtideRuleLine311()+" "+twinwiyotresoRuleLine311(); } /* WAVE-311-WIYOT：潒潮／雙潒共鳴規則印喺威約特系本人張圖鑑卡 */
-if(typeof MATTOLE312_IDS!=="undefined" && MATTOLE312_IDS.indexOf(k)>=0){ tag+=" ・ "+weitideRuleLine312()+" "+twinmattoleresoRuleLine312(); } /* WAVE-312-MATTOLE：潙潮／雙潙共鳴規則印喺馬托爾系本人張圖鑑卡 */
-if(typeof TAKELMA313_IDS!=="undefined" && TAKELMA313_IDS.indexOf(k)>=0){ tag+=" ・ "+wuitideRuleLine313()+" "+twintakelmaresoRuleLine313(); } /* WAVE-313-TAKELMA：潿潮／雙潿共鳴規則印喺塔克爾馬系本人張圖鑑卡 */
-if(typeof UMPQUA314_IDS!=="undefined" && UMPQUA314_IDS.indexOf(k)>=0){ tag+=" ・ "+yitideRuleLine314()+" "+twinumpquaresoRuleLine314(); } /* WAVE-314-UMPQUA：潩潮／雙潩共鳴規則印喺昂普夸系本人張圖鑑卡 */
-if(typeof KALAPUYA315_IDS!=="undefined" && KALAPUYA315_IDS.indexOf(k)>=0){ tag+=" ・ "+gumistRuleLine315()+" "+twinkalapuyaresoRuleLine315(); } /* WAVE-315-KALAPUYA：潪霧／雙潪共鳴規則印喺卡拉普亞系本人張圖鑑卡 */
-if(typeof SIUSLAW316_IDS!=="undefined" && SIUSLAW316_IDS.indexOf(k)>=0){ tag+=" ・ "+siutideRuleLine316()+" "+twinsiuslawresoRuleLine316(); } /* WAVE-316-SIUSLAW：瀞潮／雙瀞共鳴規則印喺西烏斯勞系本人張圖鑑卡 */
-if(typeof ALSEA317_IDS!=="undefined" && ALSEA317_IDS.indexOf(k)>=0){ tag+=" ・ "+alstideRuleLine317()+" "+twinalsearesoRuleLine317(); } /* WAVE-317-ALSEA：瀡潮／雙瀡共鳴規則印喺瀡口系本人張圖鑑卡 */
-if(typeof COQUILLE318_IDS!=="undefined" && COQUILLE318_IDS.indexOf(k)>=0){ tag+=" ・ "+coqtideRuleLine318()+" "+twincoquilleresoRuleLine318(); } /* WAVE-318-COQUILLE：澯潮／雙澯共鳴規則印喺澯灣系本人張圖鑑卡 */
-if(typeof CHETCO319_IDS!=="undefined" && CHETCO319_IDS.indexOf(k)>=0){ tag+=" ・ "+chetideRuleLine319()+" "+twinchetcoresoRuleLine319(); } /* WAVE-319-CHETCO：濈潮／雙濈共鳴規則印喺濈灣系本人張圖鑑卡 */
-if(typeof MOHAVE320_IDS!=="undefined" && MOHAVE320_IDS.indexOf(k)>=0){ tag+=" ・ "+mohtideRuleLine320()+" "+twinmohaveresoRuleLine320(); } /* WAVE-320-MOHAVE：漷潮／雙漷共鳴規則印喺漷灣系本人張圖鑑卡 */
-if(typeof CHINOOK321_IDS!=="undefined" && CHINOOK321_IDS.indexOf(k)>=0){ tag+=" ・ "+chitideRuleLine321()+" "+twinchinookresoRuleLine321(); } /* WAVE-321-CHINOOK：潾潮／雙潾共鳴規則印喺潾灣系本人張圖鑑卡 */
-if(typeof CLATSOP322_IDS!=="undefined" && CLATSOP322_IDS.indexOf(k)>=0){ tag+=" ・ "+zhuotideRuleLine322()+" "+twinclatsopresoRuleLine322(); } /* WAVE-322-CLATSOP：濯潮／雙濯共鳴規則印喺濯灣系本人張圖鑑卡 */
-if(typeof TILLAMOOK323_IDS!=="undefined" && TILLAMOOK323_IDS.indexOf(k)>=0){ tag+=" ・ "+bintideRuleLine323()+" "+twintillamookresoRuleLine323(); } /* WAVE-323-TILLAMOOK：濱潮／雙濱共鳴規則印喺濱灣系本人張圖鑑卡 */
-if(typeof MOLALA324_IDS!=="undefined" && MOLALA324_IDS.indexOf(k)>=0){ tag+=" ・ "+xutideRuleLine324()+" "+twinmolalaresoRuleLine324(); } /* WAVE-324-MOLALA：溆潮／雙溆共鳴規則印喺溆灣系本人張圖鑑卡 */
-if(typeof KLICKITAT325_IDS!=="undefined" && KLICKITAT325_IDS.indexOf(k)>=0){ tag+=" ・ "+liantideRuleLine325()+" "+twinklickitatresoRuleLine325(); } /* WAVE-325-KLICKITAT：瀲潮／雙瀲共鳴規則印喺瀲灣系本人張圖鑑卡 */
-if(typeof KALISPEL326_IDS!=="undefined" && KALISPEL326_IDS.indexOf(k)>=0){ tag+=" ・ "+mengtideRuleLine326()+" "+twinkalispelresoRuleLine326(); } /* WAVE-326-KALISPEL：濛潮／雙濛共鳴規則印喺濛灣系本人張圖鑑卡 */
-if(typeof KOOTENAI327_IDS!=="undefined" && KOOTENAI327_IDS.indexOf(k)>=0){ tag+=" ・ "+zhantideRuleLine327()+" "+twinkootenairesoRuleLine327(); } /* WAVE-327-KOOTENAI：湛潮／雙湛共鳴規則印喺湛灣系本人張圖鑑卡 */
-if(typeof SECWEPEMC328_IDS!=="undefined" && SECWEPEMC328_IDS.indexOf(k)>=0){ tag+=" ・ "+miaotideRuleLine328()+" "+twinsecwepemcresoRuleLine328(); } /* WAVE-328-SECWEPEMC：渺潮／雙渺共鳴規則印喺渺灣系本人張圖鑑卡 */
-if(typeof SYILX329_IDS!=="undefined" && SYILX329_IDS.indexOf(k)>=0){ tag+=" ・ "+xiaotideRuleLine329()+" "+twinsyilxresoRuleLine329(); } /* WAVE-329-SYILX：瀟潮／雙瀟共鳴規則印喺瀟灣系本人張圖鑑卡 */
-if(typeof GITXSAN330_IDS!=="undefined" && GITXSAN330_IDS.indexOf(k)>=0){ tag+=" ・ "+yantideRuleLine330()+" "+twingitxsanresoRuleLine330(); } /* WAVE-330-GITXSAN：灩潮／雙灩共鳴規則印喺灩灣系本人張圖鑑卡 */
-if(typeof NISGA331_IDS!=="undefined" && NISGA331_IDS.indexOf(k)>=0){ tag+=" ・ "+tantideRuleLine331()+" "+twinnisgaresoRuleLine331(); } /* WAVE-331-NISGA：灙潮／雙灙共鳴規則印喺灙灣系本人張圖鑑卡 */
-if(typeof HAISLA332_IDS!=="undefined" && HAISLA332_IDS.indexOf(k)>=0){ tag+=" ・ "+pangtideRuleLine332()+" "+twinhaislaresoRuleLine332(); } /* WAVE-332-HAISLA：滂潮／雙滂共鳴規則印喺滂灣系本人張圖鑑卡 */
-if(typeof HEILTSUK333_IDS!=="undefined" && HEILTSUK333_IDS.indexOf(k)>=0){ tag+=" ・ "+paitideRuleLine333()+" "+twinheiltsukresoRuleLine333(); } /* WAVE-333-HEILTSUK：湃潮／雙湃共鳴規則印喺湃灣系本人張圖鑑卡 */
-if(typeof MAKAH334_IDS!=="undefined" && MAKAH334_IDS.indexOf(k)>=0){ tag+=" ・ "+taotideRuleLine334()+" "+twinmakahresoRuleLine334(); } /* WAVE-334-MAKAH：滔潮／雙滔共鳴規則印喺滔灣系本人張圖鑑卡 */
-if(typeof QUILEUTE335_IDS!=="undefined" && QUILEUTE335_IDS.indexOf(k)>=0){ tag+=" ・ "+haotideRuleLine335()+" "+twinquileuteresoRuleLine335(); } /* WAVE-335-QUILEUTE：灝潮／雙灝共鳴規則印喺灝灣系本人張圖鑑卡 */
-if(typeof QUINAULT336_IDS!=="undefined" && QUINAULT336_IDS.indexOf(k)>=0){ tag+=" ・ "+haotideRuleLine336()+" "+twinquinaultresoRuleLine336(); } /* WAVE-336-QUINAULT：澔潮／雙澔共鳴規則印喺澔灣系本人張圖鑑卡 */
-if(typeof CHEHALIS337_IDS!=="undefined" && CHEHALIS337_IDS.indexOf(k)>=0){ tag+=" ・ "+shantideRuleLine337()+" "+twinchehalisresoRuleLine337(); } /* WAVE-337-CHEHALIS：潸潮／雙潸共鳴規則印喺潸灣系本人張圖鑑卡 */
-if(typeof SKOKOMISH338_IDS!=="undefined" && SKOKOMISH338_IDS.indexOf(k)>=0){ tag+=" ・ "+tongtideRuleLine338()+" "+twinskokomishresoRuleLine338(); } /* WAVE-338-SKOKOMISH：潼潮／雙潼共鳴規則印喺潼灣系本人張圖鑑卡 */
-if(typeof SQUAXIN339_IDS!=="undefined" && SQUAXIN339_IDS.indexOf(k)>=0){ tag+=" ・ "+haotideRuleLine339()+" "+twinsquaxinresoRuleLine339(); } /* WAVE-339-SQUAXIN：濠潮／雙濠共鳴規則印喺濠灣系本人張圖鑑卡 */
-if(typeof NISQUALLY340_IDS!=="undefined" && NISQUALLY340_IDS.indexOf(k)>=0){ tag+=" ・ "+yingtideRuleLine340()+" "+twinnisquallyresoRuleLine340(); } /* WAVE-340-NISQUALLY：瀛潮／雙瀛共鳴規則印喺瀛灣系本人張圖鑑卡 */
-if(typeof PUYALLUP341_IDS!=="undefined" && PUYALLUP341_IDS.indexOf(k)>=0){ tag+=" ・ "+tingtideRuleLine341()+" "+twinpuyallupresoRuleLine341(); } /* WAVE-341-PUYALLUP：渟潮／雙渟共鳴規則印喺渟灣系本人張圖鑑卡 */
-if(typeof SNOQUALMIE342_IDS!=="undefined" && SNOQUALMIE342_IDS.indexOf(k)>=0){ tag+=" ・ "+liaotideRuleLine342()+" "+twinsnoqualmieresoRuleLine342(); } /* WAVE-342-SNOQUALMIE：潦潮／雙潦共鳴規則印喺潦灣系本人張圖鑑卡 */
-if(typeof TULALIP343_IDS!=="undefined" && TULALIP343_IDS.indexOf(k)>=0){ tag+=" ・ "+shutideRuleLine343()+" "+twintulalipresoRuleLine343(); } /* WAVE-343-TULALIP：漱潮／雙漱共鳴規則印喺漱灣系本人張圖鑑卡 */
-if(typeof SWINOMISH344_IDS!=="undefined" && SWINOMISH344_IDS.indexOf(k)>=0){ tag+=" ・ "+botideRuleLine344()+" "+twinswinomishresoRuleLine344(); } /* WAVE-344-SWINOMISH：渤潮／雙渤共鳴規則印喺渤灣系本人張圖鑑卡 */
-if(typeof LUMMI345_IDS!=="undefined" && LUMMI345_IDS.indexOf(k)>=0){ tag+=" ・ "+longtideRuleLine345()+" "+twinlummiresoRuleLine345(); } /* WAVE-345-LUMMI：瀧潮／雙瀧共鳴規則印喺瀧灣系本人張圖鑑卡 */
-if(typeof ACHOMAWI289_IDS!=="undefined" && ACHOMAWI289_IDS.indexOf(k)>=0){ tag+=" ・ "+shuangtideRuleLine289()+" "+twinachomawiresoRuleLine289(); } /* WAVE-289-ACHOMAWI：漺潮／雙漺共鳴規則印喺阿喬馬維系本人張圖鑑卡 */
-if(typeof NISENAN288_IDS!=="undefined" && NISENAN288_IDS.indexOf(k)>=0){ tag+=" ・ "+yantideRuleLine288()+" "+twinnisenanresoRuleLine288(); } /* WAVE-288-NISENAN：漹潮／雙漹共鳴規則印喺尼塞南系本人張圖鑑卡 */
-    if(typeof KONKOW287_IDS!=="undefined" && KONKOW287_IDS.indexOf(k)>=0){ tag+=" ・ "+watideRuleLine287()+" "+twinkonkowresoRuleLine287(); } /* WAVE-287-KONKOW：漥潮／雙漥共鳴規則印喺孔科系本人張圖鑑卡 */
-    if(typeof NOMLAKI286_IDS!=="undefined" && NOMLAKI286_IDS.indexOf(k)>=0){ tag+=" ・ "+zhentideRuleLine286()+" "+twinnomlakiresoRuleLine286(); } /* WAVE-286-NOMLAKI：溱潮／雙溱共鳴規則印喺諾姆拉基系本人張圖鑑卡 */
-    if(typeof PATWIN285_IDS!=="undefined" && PATWIN285_IDS.indexOf(k)>=0){ tag+=" ・ "+xuntideRuleLine285()+" "+twinpatwinresoRuleLine285(); } /* WAVE-285-PATWIN：潯潮／雙潯共鳴規則印喺帕特溫系本人張圖鑑卡 */
-    if(typeof WAPPO284_IDS!=="undefined" && WAPPO284_IDS.indexOf(k)>=0){ tag+=" ・ "+hantideRuleLine284()+" "+twinwapporesoRuleLine284(); } /* WAVE-284-WAPPO：澏潮／雙澏共鳴規則印喺瓦波系本人張圖鑑卡 */
-    if(typeof POMO283_IDS!=="undefined" && POMO283_IDS.indexOf(k)>=0){ tag+=" ・ "+pengtideRuleLine283()+" "+twinpomoresoRuleLine283(); } /* WAVE-283-POMO：澎潮／雙澎共鳴規則印喺波莫系本人張圖鑑卡 */
-    if(typeof PAYOMKAWICHUM282_IDS!=="undefined" && PAYOMKAWICHUM282_IDS.indexOf(k)>=0){ tag+=" ・ "+jingtideRuleLine282()+" "+twinpayomkawichumresoRuleLine282(); } /* WAVE-282-PAYOMKAWICHUM：澋潮／雙澋共鳴規則印喺派尤姆卡維楚姆系本人張圖鑑卡 */
-    if(typeof ACJACHEMEN281_IDS!=="undefined" && ACJACHEMEN281_IDS.indexOf(k)>=0){ tag+=" ・ "+gantideRuleLine281()+" "+twinacjachemenresoRuleLine281(); } /* WAVE-281-ACJACHEMEN：澉潮／雙澉共鳴規則印喺阿哈切門系本人張圖鑑卡 */
-if(typeof TONGVA280_IDS!=="undefined" && TONGVA280_IDS.indexOf(k)>=0){ tag+=" ・ "+rangtideRuleLine280()+" "+twintongvaresoRuleLine280(); } /* WAVE-280-TONGVA：瀼潮／雙瀼共鳴規則印喺東格瓦系本人張圖鑑卡 */
-    if(typeof SERRANO279_IDS!=="undefined" && SERRANO279_IDS.indexOf(k)>=0){ tag+=" ・ "+yingtideRuleLine279()+" "+twinserranoresoRuleLine279(); } /* WAVE-279-SERRANO：瀅潮／雙瀅共鳴規則印喺塞拉諾系本人張圖鑑卡 */
-    if(typeof CAHUILLA278_IDS!=="undefined" && CAHUILLA278_IDS.indexOf(k)>=0){ tag+=" ・ "+liantideRuleLine278()+" "+twincahuillaresoRuleLine278(); } /* WAVE-278-CAHUILLA：澰潮／雙澰共鳴規則印喺卡惠亞系本人張圖鑑卡 */
-    if(typeof YOKUTS277_IDS!=="undefined" && YOKUTS277_IDS.indexOf(k)>=0){ tag+=" ・ "+kaitideRuleLine277()+" "+twinyokutsresoRuleLine277(); } /* WAVE-277-YOKUTS：濭潮／雙濭共鳴規則印喺尤庫特系本人張圖鑑卡 */
-    if(typeof OHLONE276_IDS!=="undefined" && OHLONE276_IDS.indexOf(k)>=0){ tag+=" ・ "+huitideRuleLine276()+" "+twinohloneresoRuleLine276(); } /* WAVE-276-OHLONE：濊潮／雙濊共鳴規則印喺奧洛尼系本人張圖鑑卡 */
-    if(typeof ESSELEN275_IDS!=="undefined" && ESSELEN275_IDS.indexOf(k)>=0){ tag+=" ・ "+chongtideRuleLine275()+" "+twinesselenresoRuleLine275(); } /* WAVE-275-ESSELEN：漴潮／雙漴共鳴規則印喺埃塞倫系本人張圖鑑卡 */
-    if(typeof SALINAN274_IDS!=="undefined" && SALINAN274_IDS.indexOf(k)>=0){ tag+=" ・ "+jintideRuleLine274()+" "+twinsalinanresoRuleLine274(); } /* WAVE-274-SALINAN：濜潮／雙濜共鳴規則印喺薩利南系本人張圖鑑卡 */
-    if(typeof CHUMASH273_IDS!=="undefined" && CHUMASH273_IDS.indexOf(k)>=0){ tag+=" ・ "+jutideRuleLine273()+" "+twinjuresoRuleLine273(); } /* WAVE-273-CHUMASH：澽潮／雙澽共鳴規則印喺丘馬什系本人張圖鑑卡 */
-    if(typeof MIWOK272_IDS!=="undefined" && MIWOK272_IDS.indexOf(k)>=0){ tag+=" ・ "+yutideRuleLine272()+" "+twinyuresoRuleLine272(); } /* WAVE-272-MIWOK：澞潮／雙澞共鳴規則印喺米沃克系本人張圖鑑卡 */
-    if(typeof KUMEYAAY271_IDS!=="undefined" && KUMEYAAY271_IDS.indexOf(k)>=0){ tag+=" ・ "+shutideRuleLine271()+" "+twinshuresoRuleLine271(); } /* WAVE-271-KUMEYAAY：澍潮／雙澍共鳴規則印喺庫梅亞伊系本人張圖鑑卡 */
-    if(typeof QUECHAN270_IDS!=="undefined" && QUECHAN270_IDS.indexOf(k)>=0){ tag+=" ・ "+yuntideRuleLine270()+" "+twinyunresoRuleLine270(); } /* WAVE-270-QUECHAN：澐潮／雙澐共鳴規則印喺克昌系本人張圖鑑卡 */
-    if(typeof YAVAPAI269_IDS!=="undefined" && YAVAPAI269_IDS.indexOf(k)>=0){ tag+=" ・ "+luotideRuleLine269()+" "+twinluoresoRuleLine269(); } /* WAVE-269-YAVAPAI：濼潮／雙濼共鳴規則印喺亞瓦派系本人張圖鑑卡 */
-        if(typeof HAVASUPAI268_IDS!=="undefined" && HAVASUPAI268_IDS.indexOf(k)>=0){ tag+=" ・ "+huitideRuleLine268()+" "+twinhuiresoRuleLine268(); } /* WAVE-268-HAVASUPAI：澮潮／雙澮共鳴規則印喺哈瓦蘇派系本人張圖鑑卡 */
-    if(typeof HUALAPAI267_IDS!=="undefined" && HUALAPAI267_IDS.indexOf(k)>=0){ tag+=" ・ "+langtideRuleLine267()+" "+twinlangresoRuleLine267(); } /* WAVE-267-HUALAPAI：漟潮／雙漟共鳴規則印喺華拉派系本人張圖鑑卡 */
-    if(typeof MOJAVE266_IDS!=="undefined" && MOJAVE266_IDS.indexOf(k)>=0){ tag+=" ・ "+lintideRuleLine266()+" "+twinlinresoRuleLine266(); } /* WAVE-266-MOJAVE：澟潮／雙澟共鳴規則印喺莫哈維系本人張圖鑑卡 */
-    if(typeof COCOPA265_IDS!=="undefined" && COCOPA265_IDS.indexOf(k)>=0){ tag+=" ・ "+yingtideRuleLine265()+" "+twinyingresoRuleLine265(); } /* WAVE-265-COCOPA：濙潮／雙濙共鳴規則印喺科科帕系本人張圖鑑卡 */
-    if(typeof PIMA264_IDS!=="undefined" && PIMA264_IDS.indexOf(k)>=0){ tag+=" ・ "+liantideRuleLine264()+" "+twinlianresoRuleLine264(); } /* WAVE-264-PIMA：濂潮／雙濂共鳴規則印喺皮馬系本人張圖鑑卡 */
-    if(typeof YAQUI263_IDS!=="undefined" && YAQUI263_IDS.indexOf(k)>=0){ tag+=" ・ "+ditideRuleLine263()+" "+twindiresoRuleLine263(); } /* WAVE-263-YAQUI：滌潮／雙滌共鳴規則印喺雅基系本人張圖鑑卡 */
-    if(typeof TARAHUMARA262_IDS!=="undefined" && TARAHUMARA262_IDS.indexOf(k)>=0){ tag+=" ・ "+chengtideRuleLine262()+" "+twinchengresoRuleLine262(); } /* WAVE-262-TARAHUMARA：澂潮／雙澂共鳴規則印喺塔拉烏馬拉系本人張圖鑑卡 */
-    if(typeof OPATA261_IDS!=="undefined" && OPATA261_IDS.indexOf(k)>=0){ tag+=" ・ "+shuitideRuleLine261()+" "+twinshuiresoRuleLine261(); } /* WAVE-261-OPATA：涗潮／雙涗共鳴規則印喺奧帕塔系本人張圖鑑卡 */
-    if(typeof JANOS260_IDS!=="undefined" && JANOS260_IDS.indexOf(k)>=0){ tag+=" ・ "+chentideRuleLine260()+" "+twinchenresoRuleLine260(); } /* WAVE-260-JANOS：涔潮／雙涔共鳴規則印喺哈諾斯系本人張圖鑑卡 */
-    if(typeof SUMA259_IDS!=="undefined" && SUMA259_IDS.indexOf(k)>=0){ tag+=" ・ "+juantideRuleLine259()+" "+twinjuanresoRuleLine259(); } /* WAVE-259-SUMA：涓潮／雙涓共鳴規則印喺蘇馬系本人張圖鑑卡 */
-    if(typeof MANSO258_IDS!=="undefined" && MANSO258_IDS.indexOf(k)>=0){ tag+=" ・ "+chetideRuleLine258()+" "+twincheresoRuleLine258(); } /* WAVE-258-MANSO：澈潮／雙澈共鳴規則印喺曼索系本人張圖鑑卡 */
-    if(typeof JUMANO257_IDS!=="undefined" && JUMANO257_IDS.indexOf(k)>=0){ tag+=" ・ "+rutideRuleLine257()+" "+twinruresoRuleLine257(); } /* WAVE-257-JUMANO：濡潮／雙濡共鳴規則印喺胡馬諾系本人張圖鑑卡 */
-    if(typeof COAHUILTECAN256_IDS!=="undefined" && COAHUILTECAN256_IDS.indexOf(k)>=0){ tag+=" ・ "+jiantideRuleLine256()+" "+twinjianresoRuleLine256(); } /* WAVE-256-COAHUILTECAN：鹼潮／雙鹼共鳴規則印喺科阿韋爾特克系本人張圖鑑卡 */
-    if(typeof AKOKISA255_IDS!=="undefined" && AKOKISA255_IDS.indexOf(k)>=0){ tag+=" ・ "+ningtideRuleLine255()+" "+twinningresoRuleLine255(); } /* WAVE-255-AKOKISA：濘潮／雙濘共鳴規則印喺阿科基薩系本人張圖鑑卡 */
-    if(typeof BIDAI254_IDS!=="undefined" && BIDAI254_IDS.indexOf(k)>=0){ tag+=" ・ "+yingtideRuleLine254()+" "+twinyingresoRuleLine254(); } /* WAVE-254-BIDAI：濚潮／雙濚共鳴規則印喺比代系本人張圖鑑卡 */
-    if(typeof ARANAMA253_IDS!=="undefined" && ARANAMA253_IDS.indexOf(k)>=0){ tag+=" ・ "+chantideRuleLine253()+" "+twinchanresoRuleLine253(); } /* WAVE-253-ARANAMA：澶潮／雙澶共鳴規則印喺阿拉納馬系本人張圖鑑卡 */
-    if(typeof KARANKAWA252_IDS!=="undefined" && KARANKAWA252_IDS.indexOf(k)>=0){ tag+=" ・ "+xuantideRuleLine252()+" "+twinxuanresoRuleLine252(); } /* WAVE-252-KARANKAWA：泫潮／雙泫共鳴規則印喺卡蘭卡瓦系本人張圖鑑卡 */
-    if(typeof ATAKAPA251_IDS!=="undefined" && ATAKAPA251_IDS.indexOf(k)>=0){ tag+=" ・ "+ningtideRuleLine251()+" "+twinningresoRuleLine251(); } /* WAVE-251-ATAKAPA：濘潮／雙濘共鳴規則印喺阿塔卡帕系本人張圖鑑卡 */
-    if(typeof TONKAWA250_IDS!=="undefined" && TONKAWA250_IDS.indexOf(k)>=0){ tag+=" ・ "+luotideRuleLine250()+" "+twinluoresoRuleLine250(); } /* WAVE-250-TONKAWA：濼潮／雙濼共鳴規則印喺通卡瓦系本人張圖鑑卡 */
-    if(typeof WICHITA249_IDS!=="undefined" && WICHITA249_IDS.indexOf(k)>=0){ tag+=" ・ "+gantideRuleLine249()+" "+twinganresoRuleLine249(); } /* WAVE-249-WICHITA：泔潮／雙泔共鳴規則印喺威奇塔系本人張圖鑑卡 */
-    if(typeof CADDO248_IDS!=="undefined" && CADDO248_IDS.indexOf(k)>=0){ tag+=" ・ "+gutideRuleLine248()+" "+twinguresoRuleLine248(); } /* WAVE-248-CADDO：泒潮／雙泒共鳴規則印喺卡多系本人張圖鑑卡 */
-    if(typeof BILOXI247_IDS!=="undefined" && BILOXI247_IDS.indexOf(k)>=0){ tag+=" ・ "+mitideRuleLine247()+" "+twinmiresoRuleLine247(); } /* WAVE-247-BILOXI：泌潮／雙泌共鳴規則印喺比洛克西系本人張圖鑑卡 */
-    if(typeof TUNICA246_IDS!=="undefined" && TUNICA246_IDS.indexOf(k)>=0){ tag+=" ・ "+jiatideRuleLine246()+" "+twinjiaresoRuleLine246(); } /* WAVE-246-TUNICA：泇潮／雙泇共鳴規則印喺圖尼卡系本人張圖鑑卡 */
-    if(typeof NATCHEZ245_IDS!=="undefined" && NATCHEZ245_IDS.indexOf(k)>=0){ tag+=" ・ "+jiongtideRuleLine245()+" "+twinjiongresoRuleLine245(); } /* WAVE-245-NATCHEZ：泂潮／雙泂共鳴規則印喺納奇茲系本人張圖鑑卡 */
-    if(typeof YUCHI244_IDS!=="undefined" && YUCHI244_IDS.indexOf(k)>=0){ tag+=" ・ "+sitideRuleLine244()+" "+twinsiresoRuleLine244(); } /* WAVE-244-YUCHI：泀潮／雙泀共鳴規則印喺尤奇系本人張圖鑑卡 */
-    if(typeof TUSCARORA243_IDS!=="undefined" && TUSCARORA243_IDS.indexOf(k)>=0){ tag+=" ・ "+tuotideRuleLine243()+" "+twintuoresoRuleLine243(); } /* WAVE-243-TUSCARORA：沲潮／雙沲共鳴規則印喺圖斯卡羅拉系本人張圖鑑卡 */
-    if(typeof CATAWBA242_IDS!=="undefined" && CATAWBA242_IDS.indexOf(k)>=0){ tag+=" ・ "+jutideRuleLine242()+" "+twinjuresoRuleLine242(); } /* WAVE-242-CATAWBA：沮潮／雙沮共鳴規則印喺卡托巴系本人張圖鑑卡 */
-    if(typeof MUSCOGEE241_IDS!=="undefined" && MUSCOGEE241_IDS.indexOf(k)>=0){ tag+=" ・ "+shutideRuleLine241()+" "+twinshuresoRuleLine241(); } /* WAVE-241-MUSCOGEE：沭潮／雙沭共鳴規則印喺馬斯科吉系本人張圖鑑卡 */
-    if(typeof SHAWNEE240_IDS!=="undefined" && SHAWNEE240_IDS.indexOf(k)>=0){ tag+=" ・ "+meitideRuleLine240()+" "+twinmeiresoRuleLine240(); } /* WAVE-240-SHAWNEE：沬潮／雙沬共鳴規則印喺沙瓦尼系本人張圖鑑卡 */
-    if(typeof WENDAT239_IDS!=="undefined" && WENDAT239_IDS.indexOf(k)>=0){ tag+=" ・ "+bitideRuleLine239()+" "+twinbiresoRuleLine239(); } /* WAVE-239-WENDAT：沘潮／雙沘共鳴規則印喺溫達特系本人張圖鑑卡 */
-    if(typeof ATIKAMEKW238_IDS!=="undefined" && ATIKAMEKW238_IDS.indexOf(k)>=0){ tag+=" ・ "+wentideRuleLine238()+" "+twinwenresoRuleLine238(); } /* WAVE-238-ATIKAMEKW：汄潮／雙汄共鳴規則印喺阿蒂卡梅克系本人張圖鑑卡 */
-    if(typeof NASKAPI237_IDS!=="undefined" && NASKAPI237_IDS.indexOf(k)>=0){ tag+=" ・ "+yitideRuleLine237()+" "+twinyiresoRuleLine237(); } /* WAVE-237-NASKAPI：沂潮／雙沂共鳴規則印喺納斯卡皮系本人張圖鑑卡 */
-    if(typeof MIKMAQ236_IDS!=="undefined" && MIKMAQ236_IDS.indexOf(k)>=0){ tag+=" ・ "+yuantideRuleLine236()+" "+twinyuanresoRuleLine236(); } /* WAVE-236-MIKMAQ：沅潮／雙沅共鳴規則印喺米克馬克系本人張圖鑑卡 */
-    if(typeof MALISEET235_IDS!=="undefined" && MALISEET235_IDS.indexOf(k)>=0){ tag+=" ・ "+yuntideRuleLine235()+" "+twinyunresoRuleLine235(); } /* WAVE-235-MALISEET：澐潮／雙澐共鳴規則印喺馬利西特系本人張圖鑑卡 */
-    if(typeof PASSAMAQUODDY234_IDS!=="undefined" && PASSAMAQUODDY234_IDS.indexOf(k)>=0){ tag+=" ・ "+mingtideRuleLine234()+" "+twinmingresoRuleLine234(); } /* WAVE-234-PASSAMAQUODDY：洺潮／雙洺共鳴規則印喺帕薩馬科迪系本人張圖鑑卡 */
-    if(typeof PENOBSCOT233_IDS!=="undefined" && PENOBSCOT233_IDS.indexOf(k)>=0){ tag+=" ・ "+lingtideRuleLine233()+" "+twinlingresoRuleLine233(); } /* WAVE-233-PENOBSCOT：泠潮／雙泠共鳴規則印喺佩諾布斯科特系本人張圖鑑卡 */
-    if(typeof PENNACOOK232_IDS!=="undefined" && PENNACOOK232_IDS.indexOf(k)>=0){ tag+=" ・ "+yingtideRuleLine232()+" "+twinyingresoRuleLine232(); } /* WAVE-232-PENNACOOK：瀠潮／雙瀠共鳴規則印喺佩納庫克系本人張圖鑑卡 */if(typeof ABENAKI231_IDS!=="undefined" && ABENAKI231_IDS.indexOf(k)>=0){ tag+=" ・ "+congtideRuleLine231()+" "+twincongresoRuleLine231(); } /* WAVE-231-ABENAKI：淙潮／雙淙共鳴規則印喺阿貝納基系本人張圖鑑卡 */if(typeof MASSACHUSETT230_IDS!=="undefined" && MASSACHUSETT230_IDS.indexOf(k)>=0){ tag+=" ・ "+sitideRuleLine230()+" "+twinsiresoRuleLine230(); } /* WAVE-230-MASSACHUSETT：澌潮／雙澌共鳴規則印喺馬薩諸塞系本人張圖鑑卡 */if(typeof NIPMUC229_IDS!=="undefined" && NIPMUC229_IDS.indexOf(k)>=0){ tag+=" ・ "+chantideRuleLine229()+" "+twinchanresoRuleLine229(); } /* WAVE-229-NIPMUC：潺潮／雙潺共鳴規則印喺尼普穆克系本人張圖鑑卡 */if(typeof MOHEGAN228_IDS!=="undefined" && MOHEGAN228_IDS.indexOf(k)>=0){ tag+=" ・ "+huantideRuleLine228()+" "+twinhuanresoRuleLine228(); } /* WAVE-228-MOHEGAN：漶潮／雙漶共鳴規則印喺莫希干系本人張圖鑑卡 */if(typeof PEQUOT227_IDS!=="undefined" && PEQUOT227_IDS.indexOf(k)>=0){ tag+=" ・ "+juntideRuleLine227()+" "+twinjunresoRuleLine227(); } /* WAVE-227-PEQUOT：濬潮／雙濬共鳴規則印喺佩科特系本人張圖鑑卡 */if(typeof NARRAGANSETT226_IDS!=="undefined" && NARRAGANSETT226_IDS.indexOf(k)>=0){ tag+=" ・ "+dantideRuleLine226()+" "+twindanresoRuleLine226(); } /* WAVE-226-NARRAGANSETT：澹潮／雙澹共鳴規則印喺納拉甘塞特系本人張圖鑑卡 */if(typeof LENAPE225_IDS!=="undefined" && LENAPE225_IDS.indexOf(k)>=0){ tag+=" ・ "+yangtideRuleLine225()+" "+twinyangresoRuleLine225(); } /* WAVE-225-LENAPE：漾潮／雙漾共鳴規則印喺勒納佩系本人張圖鑑卡 */if(typeof MESKWAKI224_IDS!=="undefined" && MESKWAKI224_IDS.indexOf(k)>=0){ tag+=" ・ "+kangtideRuleLine224()+" "+twinkangresoRuleLine224(); } /* WAVE-224-MESKWAKI：漮潮／雙漮共鳴規則印喺梅斯夸基系本人張圖鑑卡 */if(typeof MIAMI223_IDS!=="undefined" && MIAMI223_IDS.indexOf(k)>=0){ tag+=" ・ "+huantideRuleLine223()+" "+twinhuanresoRuleLine223(); } /* WAVE-223-MIAMI：澴潮／雙澴共鳴規則印喺邁阿密系本人張圖鑑卡 */if(typeof SAUK222_IDS!=="undefined" && SAUK222_IDS.indexOf(k)>=0){ tag+=" ・ "+ruitideRuleLine222()+" "+twinruiresoRuleLine222(); } /* WAVE-222-SAUK：汭潮／雙汭共鳴規則印喺索克系本人張圖鑑卡 */if(typeof HOCHUNK221_IDS!=="undefined" && HOCHUNK221_IDS.indexOf(k)>=0){ tag+=" ・ "+chihtideRuleLine221()+" "+twinchihresoRuleLine221(); } /* WAVE-221-HOCHUNK：沚潮／雙沚共鳴規則印喺霍昌克系本人張圖鑑卡 */if(typeof ODAWA220_IDS!=="undefined" && ODAWA220_IDS.indexOf(k)>=0){ tag+=" ・ "+hongtideRuleLine220()+" "+twinhongresoRuleLine220(); } /* WAVE-220-ODAWA：泓潮／雙泓共鳴規則印喺奧達瓦系本人張圖鑑卡 */if(typeof POTAWATOMI219_IDS!=="undefined" && POTAWATOMI219_IDS.indexOf(k)>=0){ tag+=" ・ "+guangtideRuleLine219()+" "+twinguangresoRuleLine219(); } /* WAVE-219-POTAWATOMI：洸潮／雙洸共鳴規則印喺波塔瓦托米系本人張圖鑑卡 */if(typeof MENOMINEE218_IDS!=="undefined" && MENOMINEE218_IDS.indexOf(k)>=0){ tag+=" ・ "+miantideRuleLine218()+" "+twinmianresoRuleLine218(); } /* WAVE-218-MENOMINEE：沔潮／雙沔共鳴規則印喺梅諾米尼系本人張圖鑑卡 */if(typeof KICKAPOO217_IDS!=="undefined" && KICKAPOO217_IDS.indexOf(k)>=0){ tag+=" ・ "+lingtideRuleLine217()+" "+twinlingresoRuleLine217(); } /* WAVE-217-KICKAPOO：澪潮／雙澪共鳴規則印喺基卡普系本人張圖鑑卡 */if(typeof QUAPAW216_IDS!=="undefined" && QUAPAW216_IDS.indexOf(k)>=0){ tag+=" ・ "+zhitideRuleLine216()+" "+twinzhiresoRuleLine216(); } /* WAVE-216-QUAPAW：泜潮／雙泜共鳴規則印喺瓜波系本人張圖鑑卡 */if(typeof KANSA215_IDS!=="undefined" && KANSA215_IDS.indexOf(k)>=0){ tag+=" ・ "+sitideRuleLine215()+" "+twinsiresoRuleLine215(); } /* WAVE-215-KANSA：汜潮／雙汜共鳴規則印喺坎薩系本人張圖鑑卡 */if(typeof IOWA214_IDS!=="undefined" && IOWA214_IDS.indexOf(k)>=0){ tag+=" ・ "+yitideRuleLine214()+" "+twinyiresoRuleLine214(); } /* WAVE-214-IOWA：漪潮／雙漪共鳴規則印喺愛荷華系本人張圖鑑卡 */if(typeof OMAHA213_IDS!=="undefined" && OMAHA213_IDS.indexOf(k)>=0){ tag+=" ・ "+tuotideRuleLine213()+" "+twintuoresoRuleLine213(); } /* WAVE-213-OMAHA：沱潮／雙沱共鳴規則印喺奧馬哈系本人張圖鑑卡 */if(typeof PONCA212_IDS!=="undefined" && PONCA212_IDS.indexOf(k)>=0){ tag+=" ・ "+zhutideRuleLine212()+" "+twinzhuresoRuleLine212(); } /* WAVE-212-PONCA：渚潮／雙渚共鳴規則印喺龐卡系本人張圖鑑卡 */if(typeof OSAGE211_IDS!=="undefined" && OSAGE211_IDS.indexOf(k)>=0){ tag+=" ・ "+shutideRuleLine211()+" "+twinshuresoRuleLine211(); } /* WAVE-211-OSAGE：曙潮／雙曙共鳴規則印喺奧塞奇系本人張圖鑑卡 */     if(typeof UMATILLA210_IDS!=="undefined" && UMATILLA210_IDS.indexOf(k)>=0){ tag+=" ・ "+tuantideRuleLine210()+" "+twintuanresoRuleLine210(); } /* WAVE-210-UMATILLA：湍潮／雙湍共鳴規則印喺烏馬蒂拉系本人張圖鑑卡 */     if(typeof SPOKANE209_IDS!=="undefined" && SPOKANE209_IDS.indexOf(k)>=0){ tag+=" ・ "+jitideRuleLine209()+" "+twinjiresoRuleLine209(); } /* WAVE-209-SPOKANE：磧潮／雙磧共鳴規則印喺斯波坎系本人張圖鑑卡 */     if(typeof YAKAMA208_IDS!=="undefined" && YAKAMA208_IDS.indexOf(k)>=0){ tag+=" ・ "+jiantideRuleLine208()+" "+twinjianresoRuleLine208(); } /* WAVE-208-YAKAMA：澗潮／雙澗共鳴規則印喺雅卡馬系本人張圖鑑卡 */     if(typeof NEZPERCE207_IDS!=="undefined" && NEZPERCE207_IDS.indexOf(k)>=0){ tag+=" ・ "+tantideRuleLine207()+" "+twintanresoRuleLine207(); } /* WAVE-207-NEZPERCE：潭潮／雙潭共鳴規則印喺內茲珀斯系本人張圖鑑卡 */     if(typeof MODOC206_IDS!=="undefined" && MODOC206_IDS.indexOf(k)>=0){ tag+=" ・ "+tingtideRuleLine206()+" "+twintingresoRuleLine206(); } /* WAVE-206-MODOC：汀潮／雙汀共鳴規則印喺莫多克系本人張圖鑑卡 */     if(typeof WASHOE205_IDS!=="undefined" && WASHOE205_IDS.indexOf(k)>=0){ tag+=" ・ "+huitideRuleLine205()+" "+twinhuiresoRuleLine205(); } /* WAVE-205-WASHOE：檜潮／雙檜共鳴規則印喺瓦肖系本人張圖鑑卡 */     if(typeof PAIUTE204_IDS!=="undefined" && PAIUTE204_IDS.indexOf(k)>=0){ tag+=" ・ "+reedtideRuleLine204()+" "+twinreedresoRuleLine204(); } /* WAVE-204-PAIUTE：葦潮／雙葦共鳴規則印喺派尤特系本人張圖鑑卡 */     if(typeof SHOSHONE203_IDS!=="undefined" && SHOSHONE203_IDS.indexOf(k)>=0){ tag+=" ・ "+sagetideRuleLine203()+" "+twinsageresoRuleLine203(); } /* WAVE-203-SHOSHONE：蒿潮／雙蒿共鳴規則印喺肖肖尼系本人張圖鑑卡 */     if(typeof BLACKFOOT202_IDS!=="undefined" && BLACKFOOT202_IDS.indexOf(k)>=0){ tag+=" ・ "+hooftideRuleLine202()+" "+twinhoofresoRuleLine202(); } /* WAVE-202-BLACKFOOT：蹄潮／雙蹄共鳴規則印喺黑腳系本人張圖鑑卡 */     if(typeof COMANCHE201_IDS!=="undefined" && COMANCHE201_IDS.indexOf(k)>=0){ tag+=" ・ "+galloptideRuleLine201()+" "+twinsteedresoRuleLine201(); } /* WAVE-201-COMANCHE：馳潮／雙駿共鳴規則印喺科曼奇系本人張圖鑑卡 */     if(typeof ARAPAHO200_IDS!=="undefined" && ARAPAHO200_IDS.indexOf(k)>=0){ tag+=" ・ "+flatpipetideRuleLine200()+" "+turtleduckresoRuleLine200(); } /* WAVE-200-ARAPAHO：扁管潮／龜鴨共鳴規則印喺阿拉帕霍系本人張圖鑑卡 */     if(typeof KIOWA199_IDS!=="undefined" && KIOWA199_IDS.indexOf(k)>=0){ tag+=" ・ "+sundancetideRuleLine199()+" "+splitresoRuleLine199(); } /* WAVE-199-KIOWA：太陽舞潮／裂子共鳴規則印喺凱奧瓦系本人張圖鑑卡 */     if(typeof CHEYENNE198_IDS!=="undefined" && CHEYENNE198_IDS.indexOf(k)>=0){ tag+=" ・ "+arrowtideRuleLine198()+" "+buffaloresoRuleLine198(); } /* WAVE-198-CHEYENNE：四箭潮／聖帽共鳴規則印喺夏安系本人張圖鑑卡 */     if(typeof CHICKASAW197_IDS!=="undefined" && CHICKASAW197_IDS.indexOf(k)>=0){ tag+=" ・ "+poletideRuleLine197()+" "+twinresoRuleLine197(); } /* WAVE-197-CHICKASAW：聖桿潮／雙子共鳴規則印喺奇克索系本人張圖鑑卡 */     if(typeof PAWNEE196_IDS!=="undefined" && PAWNEE196_IDS.indexOf(k)>=0){ tag+=" ・ "+pawneetideRuleLine196()+" "+pawneeresoRuleLine196(); } /* WAVE-196-PAWNEE：波尼潮／波尼共鳴規則印喺波尼系本人張圖鑑卡 */     if(typeof ZUNI195_IDS!=="undefined" && ZUNI195_IDS.indexOf(k)>=0){ tag+=" ・ "+zunitideRuleLine195()+" "+zuniresoRuleLine195(); } /* WAVE-195-ZUNI：祖尼潮／祖尼共鳴規則印喺祖尼系本人張圖鑑卡 */     if(typeof PUREPECHA194_IDS!=="undefined" && PUREPECHA194_IDS.indexOf(k)>=0){ tag+=" ・ "+coppertideRuleLine194()+" "+fishfireRuleLine194(); } /* WAVE-194-PUREPECHA：銅火潮／漁火共鳴規則印喺普雷佩查系本人張圖鑑卡 */     if(typeof CHECHEN193_IDS!=="undefined" && CHECHEN193_IDS.indexOf(k)>=0){ tag+=" ・ "+firetideRuleLine193()+" "+fireseedRuleLine193(); } /* WAVE-193-CHECHEN：盜火潮／火種共鳴規則印喺車臣系本人張圖鑑卡 */     if(typeof ABKHAZ192_IDS!=="undefined" && ABKHAZ192_IDS.indexOf(k)>=0){ tag+=" ・ "+blacktideRuleLine192()+" "+abkresoRuleLine192(); } /* WAVE-192-ABKHAZ：黑海潮／阿布哈茲共鳴規則印喺阿布哈茲系本人張圖鑑卡 */     if(typeof KYRGYZ191_IDS!=="undefined" && KYRGYZ191_IDS.indexOf(k)>=0){ tag+=" ・ "+wartideRuleLine191()+" "+eagleresoRuleLine191(); } /* WAVE-191-KYRGYZ：瑪納斯戰潮／群鷹共鳴規則印喺吉爾吉斯系本人張圖鑑卡 */     if(typeof NUUCHAHNULTH190_IDS!=="undefined" && NUUCHAHNULTH190_IDS.indexOf(k)>=0){ tag+=" ・ "+mingtideRuleLine190()+" "+minglingRuleLine190(); } /* WAVE-190-NUUCHAHNULTH：溟潮／溟靈共鳴規則印喺努查系本人張圖鑑卡 */     if(typeof KWAK189_IDS!=="undefined" && KWAK189_IDS.indexOf(k)>=0){ tag+=" ・ "+dualtideRuleLine189()+" "+thunderlingRuleLine189(); } /* WAVE-189-KWAKWAKA：雙首潮／雷鳥共鳴規則印喺夸夸系本人張圖鑑卡 */     if(typeof TLINGIT188_IDS!=="undefined" && TLINGIT188_IDS.indexOf(k)>=0){ tag+=" ・ "+totemtideRuleLine188()+" "+whalelingRuleLine188(); } /* WAVE-188-TLINGIT：圖騰潮／鯨靈共鳴規則印喺特林吉特系本人張圖鑑卡 */     if(typeof YUPIK187_IDS!=="undefined" && YUPIK187_IDS.indexOf(k)>=0){ tag+=" ・ "+drifticeRuleLine187()+" "+tuunlingRuleLine187(); } /* WAVE-187-YUPIK：浮冰潮／圖恩共鳴規則印喺尤皮克系本人張圖鑑卡 */     if(typeof ITELMEN186_IDS!=="undefined" && ITELMEN186_IDS.indexOf(k)>=0){ tag+=" ・ "+eruptionRuleLine186()+" "+salmonlingRuleLine186(); } /* WAVE-186-ITELMEN：噴發／鮭靈共鳴規則印喺伊捷爾緬系本人張圖鑑卡 */     if(typeof ALEUT185_IDS!=="undefined" && ALEUT185_IDS.indexOf(k)>=0){ tag+=" ・ "+fogtideRuleLine185()+" "+foglingRuleLine185(); } /* WAVE-185-ALEUT：霧潮／霧靈共鳴規則印喺阿留申系本人張圖鑑卡 */     if(typeof KORYAK184_IDS!=="undefined" && KORYAK184_IDS.indexOf(k)>=0){ tag+=" ・ "+volcanotideRuleLine184()+" "+ravenlingRuleLine184(); } /* WAVE-184-KORYAK：火山潮／鴉靈共鳴規則印喺科里亞克系本人張圖鑑卡 */     if(typeof SELKUP183_IDS!=="undefined" && SELKUP183_IDS.indexOf(k)>=0){ tag+=" ・ "+foresttideRuleLine183()+" "+riverlingRuleLine183(); } /* WAVE-183-SELKUP：林潮／河靈共鳴規則印喺塞爾庫普系本人張圖鑑卡 */     if(typeof NENETS182_IDS!=="undefined" && NENETS182_IDS.indexOf(k)>=0){ tag+=" ・ "+icetideRuleLine182()+" "+icelingRuleLine182(); } /* WAVE-182-NENETS：冰原潮／冰靈共鳴規則印喺涅涅茨系本人張圖鑑卡 */     if(typeof NGANASAN181_IDS!=="undefined" && NGANASAN181_IDS.indexOf(k)>=0){ tag+=" ・ "+tundratideRuleLine181()+" "+tailingRuleLine181(); } /* WAVE-181-NGANASAN：苔原潮／苔靈共鳴規則印喺恩加納桑系本人張圖鑑卡 */     if(typeof UILTA180_IDS!=="undefined" && UILTA180_IDS.indexOf(k)>=0){ tag+=" ・ "+seatideRuleLine180()+" "+deerlingRuleLine180(); } /* WAVE-180-UILTA：海主潮／鹿靈共鳴規則印喺烏伊爾塔系本人張圖鑑卡 */     if(typeof UDEGE179_IDS!=="undefined" && UDEGE179_IDS.indexOf(k)>=0){ tag+=" ・ "+bikintideRuleLine179()+" "+bearancRuleLine179(); } /* WAVE-179-UDEGE：比金潮／熊祖共鳴規則印喺烏德蓋系本人張圖鑑卡 */     if(typeof NEGIDAL178_IDS!=="undefined" && NEGIDAL178_IDS.indexOf(k)>=0){ tag+=" ・ "+amguntideRuleLine178()+" "+sunmoonRuleLine178(); } /* WAVE-178-NEGIDAL：阿姆貢潮／日月共鳴規則印喺尼格達爾系本人張圖鑑卡 */     if(typeof EVENKI177_IDS!=="undefined" && EVENKI177_IDS.indexOf(k)>=0){ tag+=" ・ "+xuntiaoRuleLine177()+" "+xunlingRuleLine177(); } /* WAVE-177-EVENKI：馴潮／馴靈共鳴規則印喺鄂溫克系本人張圖鑑卡 */     if(typeof OROQEN176_IDS!=="undefined" && OROQEN176_IDS.indexOf(k)>=0){ tag+=" ・ "+shoutiaoRuleLine176()+" "+shoulingRuleLine176(); } /* WAVE-176-OROQEN：狩潮／狩靈共鳴規則印喺鄂倫春系本人張圖鑑卡 */     if(typeof ULCHI175_IDS!=="undefined" && ULCHI175_IDS.indexOf(k)>=0){ tag+=" ・ "+huangtiaoRuleLine175()+" "+huanglingRuleLine175(); } /* WAVE-175-ULCHI：鰉潮／鰉靈共鳴規則印喺烏爾奇系本人張圖鑑卡 */     if(typeof NANAI174_IDS!=="undefined" && NANAI174_IDS.indexOf(k)>=0){ tag+=" ・ "+jintiaoRuleLine174()+" "+jinlingRuleLine174(); } /* WAVE-174-NANAI：錦潮／錦靈共鳴規則印喺赫哲系本人張圖鑑卡 */     if(typeof NIVKH173_IDS!=="undefined" && NIVKH173_IDS.indexOf(k)>=0){ tag+=" ・ "+guitiaoRuleLine173()+" "+xiongkeRuleLine173(); } /* WAVE-173-NIVKH：鮭潮／熊客共鳴規則印喺尼夫赫系本人張圖鑑卡 */     if(typeof BURYAT172_IDS!=="undefined" && BURYAT172_IDS.indexOf(k)>=0){ tag+=" ・ "+beichaoRuleLine172()+" "+bailingRuleLine172(); } /* WAVE-172-BURYAT：貝潮／白靈共鳴規則印喺布里亞特系本人張圖鑑卡 */     if(typeof CHUKCHI171_IDS!=="undefined" && CHUKCHI171_IDS.indexOf(k)>=0){ tag+=" ・ "+yayuRuleLine171()+" "+jixingRuleLine171(); } /* WAVE-171-CHUKCHI：鴉羽潮／極星共鳴規則印喺楚科奇系本人張圖鑑卡 */     if(typeof KHANTY170_IDS!=="undefined" && KHANTY170_IDS.indexOf(k)>=0){ tag+=" ・ "+baimaRuleLine170()+" "+elingRuleLine170(); } /* WAVE-170-KHANTY：白馬潮／鄂靈共鳴規則印喺漢特系本人張圖鑑卡 */ if(typeof UDMURT169_IDS!=="undefined" && UDMURT169_IDS.indexOf(k)>=0){ tag+=" ・ "+songchaoRuleLine169()+" "+linxinRuleLine169(); } /* WAVE-169-UDMURT：烏德穆爾特潮／林心共鳴規則印喺烏德穆爾特系本人張圖鑑卡 */ if(typeof MORDVIN168_IDS!=="undefined" && MORDVIN168_IDS.indexOf(k)>=0){ tag+=" ・ "+juehuaRuleLine168()+" "+juelingRuleLine168(); } /* WAVE-168-MORDVIN：蕨花潮／蕨靈共鳴規則印喺莫爾多瓦系本人張圖鑑卡 */ if(typeof CHUVASH167_IDS!=="undefined" && CHUVASH167_IDS.indexOf(k)>=0){ tag+=" ・ "+mengchaoRuleLine167()+" "+linlingRuleLine167(); } /* WAVE-167-CHUVASH：夢魘潮／林靈共鳴規則印喺楚瓦什系本人張圖鑑卡 */ if(typeof MANCHU166_IDS!=="undefined" && MANCHU166_IDS.indexOf(k)>=0){ tag+=" ・ "+tianchiRuleLine166()+" "+magpieRuleLine166(); } /* WAVE-166-MANCHU：天池潮／鵲靈共鳴規則印喺滿洲系本人張圖鑑卡 */ if(typeof OJIBWE165_IDS!=="undefined" && OJIBWE165_IDS.indexOf(k)>=0){ tag+=" ・ "+lakeRuleLine165()+" "+pantherRuleLine165(); } /* WAVE-165-OJIBWE：大湖潮／豹魂共鳴規則印喺奧吉布瓦系本人張圖鑑卡 */ if(typeof THRACIAN164_IDS!=="undefined" && THRACIAN164_IDS.indexOf(k)>=0){ tag+=" ・ "+orpheusRuleLine164()+" "+bendisRuleLine164(); } /* WAVE-164-THRACIAN：俄耳甫斯之琴／月狩規則印喺色雷斯系本人張圖鑑卡 */ if(typeof PHRYGIA163_IDS!=="undefined" && PHRYGIA163_IDS.indexOf(k)>=0){ tag+=" ・ "+goldtouchRuleLine163()+" "+knotRuleLine163(); } /* WAVE-163-PHRYGIA：點金／戈爾迪烏姆之結規則印喺弗里吉亞系本人張圖鑑卡 */ if(typeof FIJI162_IDS!=="undefined" && FIJI162_IDS.indexOf(k)>=0){ tag+=" ・ "+sharktideRuleLine162()+" "+sharksoulRuleLine162(); } /* WAVE-162-FIJI：鯊潮／鯊魂共鳴規則印喺斐濟系本人張圖鑑卡 */ if(typeof SAMOA161_IDS!=="undefined" && SAMOA161_IDS.indexOf(k)>=0){ tag+=" ・ "+tsunamiRuleLine161()+" "+aituRuleLine161(); } /* WAVE-161-SAMOA：普洛圖海嘯／艾圖共鳴規則印喺薩摩亞系本人張圖鑑卡 */ if(typeof DREAM160_IDS!=="undefined" && DREAM160_IDS.indexOf(k)>=0){ tag+=" ・ "+tideRuleLine160()+" "+rainbowRuleLine160(); } /* WAVE-160-DREAMTIME：夢時潮汐／彩虹共鳴規則印喺澳洲夢時系本人張圖鑑卡 */ if(typeof MOCHE159_IDS!=="undefined" && MOCHE159_IDS.indexOf(k)>=0){ tag+=" ・ "+moonRuleLine159()+" "+bloodRuleLine159(); } /* WAVE-159-MOCHE：月祭週期／祭血共鳴規則印喺莫切系本人張圖鑑卡 */ if(typeof CHOCTAW158_IDS!=="undefined" && CHOCTAW158_IDS.indexOf(k)>=0){ tag+=" ・ "+shadowRuleLine158()+" "+moundRuleLine158(); } /* WAVE-158-CHOCTAW：影蝕週期／丘靈共鳴規則印喺喬克托系本人張圖鑑卡 */ if(typeof HMONG157_IDS!=="undefined" && HMONG157_IDS.indexOf(k)>=0){ tag+=" ・ "+judgeRuleLine157()+" "+neebRuleLine157(); } /* WAVE-157-HMONG：判魂週期／靈助共鳴規則印喺苗族系本人張圖鑑卡 */ if(typeof SEMINOLE156_IDS!=="undefined" && SEMINOLE156_IDS.indexOf(k)>=0){ tag+=" ・ "+swampRuleLine156()+" "+owlRuleLine156(); } /* WAVE-156-SEMINOLE：沼霧週期／梟影疊層規則印喺塞米諾爾系本人張圖鑑卡 */ if(typeof KOMI155_IDS!=="undefined" && KOMI155_IDS.indexOf(k)>=0){ tag+=" ・ "+forestRuleLine155()+" "+evilRuleLine155(); } /* WAVE-155-KOMI：林主週期／邪神疊層規則印喺科米系本人張圖鑑卡 */ if(typeof KHASI154_IDS!=="undefined" && KHASI154_IDS.indexOf(k)>=0){ tag+=" ・ "+coilRuleLine154()+" "+mistRuleLine154(); } /* WAVE-154-KHASI：烏斯林絞圈／嶺霧疾圈規則印喺卡西系本人張圖鑑卡 */ if(typeof UZBEK153_IDS!=="undefined" && UZBEK153_IDS.indexOf(k)>=0){ tag+=" ・ "+flameRuleLine153()+" "+dustRuleLine153(); } /* WAVE-153-UZBEK：七首龍焰／蹄塵疾圈規則印喺烏茲別克系本人張圖鑑卡 */ if(typeof MALAY152_IDS!=="undefined" && MALAY152_IDS.indexOf(k)>=0){ tag+=" ・ "+petrifyRuleLine152()+" "+oilRuleLine152(); } /* WAVE-152-MALAY：石目凝定／油影滑步規則印喺馬來系本人張圖鑑卡 */ if(typeof MEITEI151_IDS!=="undefined" && MEITEI151_IDS.indexOf(k)>=0){ tag+=" ・ "+coilRuleLine151()+" "+pounceRuleLine151(); } /* WAVE-151-MEITEI：蛇龍盤環／虎人撲襲規則印喺梅泰系本人張圖鑑卡 */ if(typeof MIXTEC150_IDS!=="undefined" && MIXTEC150_IDS.indexOf(k)>=0){ tag+=" ・ "+shardRuleLine150()+" "+goldringRuleLine150(); } /* WAVE-150-MIXTEC：陶紋裂道／金紋落圈規則印喺米斯特克系本人張圖鑑卡 */ if(typeof TATAR149_IDS!=="undefined" && TATAR149_IDS.indexOf(k)>=0){ tag+=" ・ "+wingRuleLine149()+" "+tickleRuleLine149(); } /* WAVE-149-TATAR：濟蘭特翼擊／舒拉萊纏撓規則印喺韃靼系本人張圖鑑卡 */ if(typeof KURD148_IDS!=="undefined" && KURD148_IDS.indexOf(k)>=0){ tag+=" ・ "+coilRuleLine148()+" "+boulderRuleLine148(); } /* WAVE-148-KURD：蛇后纏繞／巨魔擲石規則印喺庫爾德系本人張圖鑑卡 */ if(d.role==="boss_lair"||d.role==="elite"||d.role==="boss") tag+=" ・ "+bossPhaseLegend148(); /* WAVE-148-KURD BOSS_PHASE148：階段刻度圖例印喺 boss／精英圖鑑卡 */ if(typeof CHILOE147_IDS!=="undefined" && CHILOE147_IDS.indexOf(k)>=0){ tag+=" ・ "+mawRuleLine147()+" "+chargeRuleLine147(); } /* WAVE-147-CHILOE：洞口吞噬／獨角衝刺規則印喺奇洛埃系本人張圖鑑卡 */ if(typeof TAIWAN146_IDS!=="undefined" && TAIWAN146_IDS.indexOf(k)>=0){ tag+=" ・ "+bridgeRuleLine146()+" "+tideRuleLine146(); } /* WAVE-146-TAIWAN：彩橋／潮湧規則印喺台灣系本人張圖鑑卡 */ if(typeof LITHUANIA145_IDS!=="undefined" && LITHUANIA145_IDS.indexOf(k)>=0){ tag+=" ・ "+weaveRuleLine145()+" "+emberRuleLine145(); } /* WAVE-145-LITHUANIA：織命／藏火規則印喺立陶宛系本人張圖鑑卡 */ if(typeof DAHOMEY144_IDS!=="undefined" && DAHOMEY144_IDS.indexOf(k)>=0){ tag+=" ・ "+coilRuleLine144()+" "+thunderRuleLine144(); } /* WAVE-144-DAHOMEY：虹蛇盤繞／雷印追蹤規則印喺達荷美系本人張圖鑑卡 */ if(typeof OLMEC143_IDS!=="undefined" && OLMEC143_IDS.indexOf(k)>=0){ tag+=" ・ "+pounceRuleLine143()+" "+slamRuleLine143(); if(k==="sanlorenzo143"||k==="laventa143") tag+=" ・ 額外名冊，唔入奧爾梅克裂境 10 格。"; } /* WAVE-143-OLMEC：潛行撲擊／巨首震地規則印喺奧爾梅克系本人張圖鑑卡 */ if(typeof HUAXIA142_IDS!=="undefined" && HUAXIA142_IDS.indexOf(k)>=0){ tag+=" ・ "+corpseRuleLine142()+" "+shedRuleLine142(); if(k==="diaosigui142"||k==="huangxian142") tag+=" ・ 額外名冊，唔入華夏裂境 10 格。"; } /* WAVE-142-HUAXIA：屍氣／換皮規則印喺華夏系本人張圖鑑卡 */ if(d.role==="boss_lair"||d.role==="elite"||d.role==="boss") tag+=" ・ "+bossPhaseLegend142(); /* WAVE-142-HUAXIA BOSS_PHASE142：階段預警圖例印喺 boss／精英圖鑑卡 */ if(d.role==="boss_lair"||d.role==="elite"||d.role==="boss") tag+=" ・ "+bossDangerLegend144(); /* WAVE-144-DAHOMEY BOSS_DANGER144：危險相圖例印喺 boss／精英圖鑑卡 */ if(typeof CHEROKEE141_IDS!=="undefined" && CHEROKEE141_IDS.indexOf(k)>=0){ tag+=" ・ "+soulRuleLine141()+" "+gazeRuleLine141(); } /* WAVE-141-CHEROKEE：竊魂／凝視規則印喺切羅基系本人張圖鑑卡 */ if(d.role==="boss_lair"||d.role==="elite"||d.role==="boss") tag+=" ・ "+intentLegend141(); /* WAVE-141-CHEROKEE INTENT141：意圖圖例印喺 boss／精英圖鑑卡 */     if(typeof TRINIDAD140_IDS!=="undefined" && TRINIDAD140_IDS.indexOf(k)>=0){ tag+=" ・ "+skinRuleLine140()+" "+backRuleLine140(); if(k==="buck140"||k==="jumbie140") tag+=" ・ 額外名冊，唔入特立尼達裂境 10 格。"; } /* WAVE-140-TRINIDAD：蛻皮／倒足行規則印喺特立尼達系本人張圖鑑卡 */     if(typeof APACHE139_IDS!=="undefined" && APACHE139_IDS.indexOf(k)>=0){ tag+=" ・ "+crownRuleLine139()+" "+owlRuleLine139(); if(k==="whitegaan139"||k==="redgaan139") tag+=" ・ 額外名冊，唔入阿帕奇裂境 10 格。"; } /* WAVE-139-APACHE：冠舞／梟鳴俯衝規則印喺阿帕奇系本人張圖鑑卡 */     if(typeof JEWISH138_IDS!=="undefined" && JEWISH138_IDS.indexOf(k)>=0){ tag+=" ・ "+shemRuleLine138()+" "+dybbukRuleLine138(); if(k==="rahab138"||k==="azazel138") tag+=" ・ 額外名冊，唔入布拉格裂境 10 格。"; } /* WAVE-138-JEWISH：真名週期／附靈相規則印喺猶太系本人張圖鑑卡 */     if(typeof SERER137_IDS!=="undefined" && SERER137_IDS.indexOf(k)>=0){ tag+=" ・ "+saltRuleLine137()+" "+starRuleLine137(); if(k==="saloum137"||k==="fatick137") tag+=" ・ 額外名冊，唔入塞雷爾裂境 10 格。"; } /* WAVE-137-SERER：鹽潮裂地／星線牽引規則印喺塞雷爾系本人張圖鑑卡（SERER137 單一出處） */     if(typeof BAGANDA136_IDS!=="undefined" && BAGANDA136_IDS.indexOf(k)>=0){ tag+=" ・ "+quakeRuleLine136()+" "+tideRuleLine136(); if(k==="kaikuzi136"||k==="wanema136") tag+=" ・ 額外名冊，唔入布干達裂境 10 格。"; } /* WAVE-136-BAGANDA：地震裂波／湖潮牽引規則印喺布干達系本人張圖鑑卡（BAGANDA136 單一出處） */     if(typeof FRANCE135_IDS!=="undefined" && FRANCE135_IDS.indexOf(k)>=0){ tag+=" ・ "+stompRuleLine135()+" "+lureRuleLine135(); if(k==="vouivre135"||k==="carabosse135") tag+=" ・ 額外名冊，唔入熱沃丹裂境 10 格。"; } /* WAVE-135-FRANCE：巨人踐踏／浮火引誘規則印喺法國系本人張圖鑑卡（FRANCE135 單一出處） */     if(typeof MAASAI134_IDS!=="undefined" && MAASAI134_IDS.indexOf(k)>=0){ tag+=" ・ "+migrationRuleLine134()+" "+leapRuleLine134(); if(k==="beadweaver134"||k==="acacia134") tag+=" ・ 額外名冊，唔入塞倫蓋蒂裂境 10 格。"; } /* WAVE-134-MAASAI：遷徙衝鋒／跳躍撲擊規則印喺馬賽系本人張圖鑑卡（MAASAI134 單一出處） */     if(typeof LLANOS133_IDS!=="undefined" && LLANOS133_IDS.indexOf(k)>=0){ tag+=" ・ "+silbonRuleLine133()+" "+sayonaRuleLine133(); if(k==="madreagua133"||k==="animasola133") tag+=" ・ 額外名冊，唔入奧里諾科裂境 10 格。"; } /* WAVE-133-LLANOS：哨聲追蹤／塞約娜復仇尖嘯規則印喺平原系本人張圖鑑卡（LLANOS133 單一出處） */     if(typeof IROQUOIS132_IDS!=="undefined" && IROQUOIS132_IDS.indexOf(k)>=0){ tag+=" ・ "+hairRuleLine132()+" "+boulderRuleLine132(); if(k==="jigonhsasee132") tag+=" ・ 額外名冊，唔入飛首裂境 11 格。"; } /* WAVE-132-IROQUOIS：髮纏／石人投石規則印喺易洛魁系本人張圖鑑卡（IROQUOIS132 單一出處） */
-    if(typeof KAZAKH131_IDS!=="undefined" && KAZAKH131_IDS.indexOf(k)>=0){ tag+=" ・ "+breathRuleLine131()+" "+chargeRuleLine131(); if(k==="zherana131"||k==="jyn131") tag+=" ・ 額外名冊，唔入七河裂境 10 格。"; } /* WAVE-131-KAZAKH：龍息／天馬衝鋒規則印喺哈薩克系本人張圖鑑卡（KAZAKH131 單一出處） */
-    if(typeof SLOVAK130_IDS!=="undefined" && SLOVAK130_IDS.indexOf(k)>=0){ tag+=" ・ "+echoRuleLine130()+" "+songRuleLine130(); if(k==="detva130") tag+=" ・ 額外名冊，唔入克里萬裂境圖鑑格。"; } /* WAVE-130-SLOVAKIA：迴響／山歌規則印喺斯洛伐克系本人張圖鑑卡（SLOVAK130 單一出處） */
-    if(typeof GUANCHE129_IDS!=="undefined" && GUANCHE129_IDS.indexOf(k)>=0){ tag+=" ・ "+eruptionRuleLine129()+" "+packRuleLine129(); if(k==="acoran129"||k==="idafe129") tag+=" ・ 額外名冊，唔入泰德裂境 10 格。"; } /* WAVE-129-GUANCHE：火山噴發／犬群圍獵規則印喺關切系本人張圖鑑卡（GUANCHE129 單一出處） */
-    if(typeof BHUTAN128_IDS!=="undefined" && BHUTAN128_IDS.indexOf(k)>=0){ tag+=" ・ "+thunderRuleLine128()+" "+veilRuleLine128(); if(k==="durdag128"||k==="rolang128") tag+=" ・ 額外名冊，唔入雷龍裂境 10 格。"; } /* WAVE-128-BHUTAN：雷擊／霧隱規則印喺不丹系本人張圖鑑卡（BHUTAN128 單一出處） */
-    if(typeof HAIDA127_IDS!=="undefined" && HAIDA127_IDS.indexOf(k)>=0){ tag+=" ・ "+tideRuleLine127()+" "+gripRuleLine127(); if(k==="mousewoman127"||k==="eagle127") tag+=" ・ 額外名冊，唔入海達瓜依 10 格。"; } /* WAVE-127-HAIDA：虎鯨潮湧／林野纏握規則印喺海達系本人張圖鑑卡（HAIDA127 單一出處） */
-    if(typeof LAKOTA126_IDS!=="undefined" && LAKOTA126_IDS.indexOf(k)>=0){ tag+=" ・ "+reverseRuleLine126()+" "+webRuleLine126(); if(k==="ptesanwin126") tag+=" ・ 白牛犢女子只做 NPC 守門者兼契主，唔入 10 格，永不 spawn。"; if(k==="gnaskinyan126"||k==="wanagi126") tag+=" ・ 額外名冊，唔入北風荒原 10 格。"; } /* WAVE-126-LAKOTA：反向／蛛網規則印喺拉科塔系本人張圖鑑卡（LAKOTA126 單一出處） */
-    if(typeof BELARUS125_IDS!=="undefined" && BELARUS125_IDS.indexOf(k)>=0){ tag+=" ・ "+snowblindRuleLine125()+" "+mireRuleLine125(); if(k==="dzedka125") tag+=" ・ 傑德卡只做 NPC 守門者，永不 spawn。"; if(k==="bajka125") tag+=" ・ 巴伊卡只做 NPC 講古者，唔入 11 格。"; } /* WAVE-125-BELARUS：雪盲／沼沉規則印喺白俄系本人張圖鑑卡（BELARUS125 單一出處） */ if(typeof BRAZIL124_IDS!=="undefined" && BRAZIL124_IDS.indexOf(k)>=0){ tag+=" ・ "+trailRuleLine124()+" "+songRuleLine124(); if(k==="tupa124") tag+=" ・ 圖皮雷相同既有 npc_god 圖帕本尊分開入冊。"; if(k==="lobisomem124"||k==="jaci124") tag+=" ・ 額外名冊，唔入圖皮聖林 10 格。"; } /* WAVE-124-BRAZIL：逆足迷蹤／河妖之歌規則印喺巴西系本人張圖鑑卡（BRAZIL124 單一出處・四語） */ if(typeof NORWAY123_IDS!=="undefined" && NORWAY123_IDS.indexOf(k)>=0){ tag+=" ・ "+plagueRuleLine123()+" "+boundaryRuleLine123(); if(k==="draugen123") tag+=" ・ 海亡者同 Wave 8 Draugr（墳塚不死者）係兩個唔同傳說形，分開入冊。"; } /* WAVE-123-NORWAY：瘟疫蔓延／邊界怨念規則印喺挪威系本人張圖鑑卡（NORWAY123 單一出處・四語） */
+    tag=_nhCodexRuleTag(tag,k,d); /* NH-POLISH21 */
     if(typeof LATVIA122_IDS!=="undefined" && LATVIA122_IDS.indexOf(k)>=0){ tag+=" ・ "+twinRuleLine122()+" "+thunderRuleLine122(); const ts122=twinStats122(k); if(ts122 && LATVIA122_ELITE_IDS.indexOf(k)>=0) tag+=" ・ 雙生體（core 本體計）："+ts122.count+" 隻・每隻血 "+ts122.hp+"・攻擊 "+ts122.dmg; } /* WAVE-122-LATVIA：雙生／雷霆印記規則＋雙生數值印喺拉脫維亞系本人張圖鑑卡（LATVIA122 單一出處・四語） */
     if(d.tradition && d.tradition!=="huaxia") tag+=" ・ 出處層："+(d.sourceLayer||"—")+(d.motifChain?(" ・ 母題鏈："+d.motifChain):"")+(d.nameFull?(" ・ 全名："+d.nameFull+(d.nameReading?("（"+d.nameReading+"）"):"")):"")+" ・ 入界註：天漏裂嘅係各地神話嘅「界」— 嚟到呢個世界，就要跟呢個世界嘅物理（五行）"+(d.elementNote?(" ・ "+d.elementNote):"");
     tag+=" ・ "+RACES[d.race]+"族・圖鑑等級 "+d.dexLv+"・合靈邊數 "+fusionEdgesOf(k)+(fusionOf()&&fusionOf().reg[k]?"・已入譜":"")+"・持有 instance "+instanceAvailable(k); /* WAVE-6-FUSION：怪卡印族／圖鑑等級／合靈邊數／入譜 — 圖鑑邊度出現本體，邊度有邊數 */
