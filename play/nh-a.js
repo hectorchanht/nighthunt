@@ -2869,7 +2869,7 @@ function rollDefence(dmg, canDodge){ /* printed chance defence: dodge full-avoid
   const p=G.player; if(!p || dmg<=0) return { dmg:dmg, dodged:false };
   if(typeof corpseQiVulnMul142==="function") dmg*=corpseQiVulnMul142(); /* WAVE-142-HUAXIA CORPSE_QI142：屍毒承傷（HUAXIA142.corpse 單一出處，印＝計） */
   const mf2=(typeof meikiForm2Factor==="function")?meikiForm2Factor():1; /* WAVE-7-MEIKI：玉解形期間閃避／格擋同食 defMul（絕境自在閃避係另一機制，唔入呢本帳） */
-  const effDodge=Math.min(DODGE_CAP, (p.dodge||0) + 0.03*((typeof gearTier==="function")?gearTier("yufeng"):0)) * mf2; /* 裝備技能・御風：+3%／級 */
+  const effDodge=Math.min(DODGE_CAP, (p.dodge||0) + 0.03*(gearTier("yufeng"))) * mf2; /* 裝備技能・御風：+3%／級 */
   if(canDodge !== false && typeof desperateTier==="function" && desperateTier()===2 && Math.random() < DESPERATE.grace){ dmgNum(p.x, p.y-52, "自在閃避！", "#ffe9a0", true); buzz("parry"); return { dmg:0, dodged:true }; } /* FULLNESS 絕境逆轉・自在閃避：絕境（HP ≤18%）額外 35% 自動閃避 — 同仁慈無敵（受擊後 800ms）分開印、分開計 */
   if(canDodge !== false && effDodge>0 && Math.random() < effDodge){ dmgNum(p.x, p.y-46, "閃避！", "#cfe8dd", true); spawnImpact("dodge_clean", p.x, p.y-28); return { dmg:0, dodged:true }; }
   if((p.block||0)>0 && Math.random() < Math.min(BLOCK_CAP, p.block)*mf2){ dmg=Math.max(1, Math.ceil(dmg/2)); dmgNum(p.x, p.y-46, "格擋！傷害減半", "#9adbe8", false); spawnImpact("block", p.x, p.y-28); if(typeof hasBoon==="function" && hasBoon("reso_ath_dem") && p.hp>0) p.hp=Math.min(p.maxHp, p.hp+1); } /* 共鳴・盾園：格擋成功嗰下回復 1（餵回復環） */
