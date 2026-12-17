@@ -5,12 +5,12 @@
   "play/nh-b.js",
   "play/nh-c.js"
  ],
- "md5": "eb4029aeea29e07ad7a4c603318d862f",
+ "md5": "7af9ce8c9bed4be86ddeea37a562fec3",
  "files": {
   "play/index.html": "bdbd302df8b3c81a306dc0790f41b3e4",
   "play/nh-a.js": "d0fcdfcf8cca3bde13d55a50fc65dd91",
   "play/nh-b.js": "95709cd555253180dbd851de8bf8f8db",
-  "play/nh-c.js": "4384537a92a44e83155ff2338ab3538a"
+  "play/nh-c.js": "a1bdb861f46bbcc4d2c0a426fe0a115a"
  },
  "shop": {
   "priceInflation": 0.1

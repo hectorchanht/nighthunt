@@ -6,7 +6,7 @@
 // as printed multipliers on these base values (shared-numbers doctrine).
 //
 //   node tools/extract-canon.mjs          write src/canon.gen.json
-//   node tools/extract-canon.mjs --check  fail (exit 1) if the prototype moved since the last extract
+//   node tools/extract-canon.mjs --check  fail (exit 1) if the prototype's numbers moved since the last extract
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -84,12 +84,16 @@ if (isMain) {
   const out = extract(readPlay());
   const text = JSON.stringify(out, null, 1) + '\n';
   if (process.argv.includes('--check')) {
-    let cur = '';
-    try { cur = readFileSync(OUT, 'utf8'); } catch {}
-    if (cur !== text) {
-      console.error(`drift: src/canon.gen.json is stale vs play/ (md5 ${out.md5}). Run npm run extract.`);
+    // Drift = the NUMBERS moved, not the bytes: play/ ships many waves a day that
+    // never touch these tables; md5s stay in the file as provenance only.
+    const nums = (o) => JSON.stringify({ shop: o.shop, weapons: o.weapons, monsters: o.monsters });
+    let cur = null;
+    try { cur = JSON.parse(readFileSync(OUT, 'utf8')); } catch {}
+    if (!cur || nums(cur) !== nums(out)) {
+      console.error(`drift: src/canon.gen.json numbers are stale vs play/ (md5 ${out.md5}). Run npm run extract.`);
       process.exit(1);
     }
+    if (cur.md5 !== out.md5) console.log(`note: play/ bytes moved (${cur.md5} → ${out.md5}), canon numbers unchanged`);
     console.log(`drift ok: canon.gen.json = play/ ${out.md5} [${out.source.join(', ')}] (${Object.keys(out.weapons).length} weapons, ${Object.keys(out.monsters).length} monsters)`);
   } else {
     writeFileSync(OUT, text);
