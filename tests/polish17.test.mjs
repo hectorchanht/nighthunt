@@ -39,10 +39,10 @@ test("table: 181 rows (148 lean + 33 blast-only), sentinels, unique states, all 
 test("chain gone, kio bespoke verbatim, segments in order", () => {
   assert.ok(!c.includes('if(typeof wailakiState290==="function")'));
   assert.ok(!c.includes('if(typeof thracianState164==="function")'));
-  assert.ok(c.includes('if(typeof kioState199==="function")'));
+  assert.ok(c.includes('kioState199()')); // NH-POLISH26 guard stripped
   assert.ok(c.includes("sunPole199()"));
   const s1 = c.indexOf("_nhBlastDrawRun(0,146)");
-  const kio = c.indexOf('if(typeof kioState199==="function")');
+  const kio = c.indexOf('kioState199()');
   const s2 = c.indexOf("_nhBlastDrawRun(146,181)");
   assert.ok(s1 > 0 && s1 < kio && kio < s2);
 });

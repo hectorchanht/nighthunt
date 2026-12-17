@@ -36,8 +36,8 @@ test("3 segment calls in exact positions, old chain gone", () => {
   assert.ok(c.includes("dmg*=_nhContactMulRun(149,232,e);"));
   assert.ok(c.includes("dmg*=_nhContactMulRun(232,235,e);"));
   const iB = c.indexOf("dmg*=_nhContactMulRun(149,232,e);");
-  const iAdd1 = c.indexOf("dmg+=(typeof tupaCycleStrikeBonus");
-  const iAdd2 = c.indexOf("dmg+=(typeof igboThunderChainBonus64");
+  const iAdd1 = c.indexOf("dmg+=tupaCycleStrikeBonus");
+  const iAdd2 = c.indexOf("dmg+=igboThunderChainBonus64");
   const iC = c.indexOf("dmg*=_nhContactMulRun(232,235,e);");
   const iResist = c.indexOf("HERO_RESIST[G.heroId]", iC);
   assert.ok(iB < iAdd1 && iAdd1 < iAdd2 && iAdd2 < iC && iC < iResist);

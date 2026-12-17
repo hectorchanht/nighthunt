@@ -36,7 +36,7 @@ test("table: 213 heads, sentinels, unique guards, all resolve, marker", () => {
 
 test("chain head gone, orphan 158 rejoined", () => {
   assert.ok(!a.includes('typeof godContractsAll218==="function"? godContractsAll218(): (('));
-  assert.ok(a.includes('function godContractsAll159(){ return (typeof godContractsAll158==="function"? godContractsAll158()'));
+  assert.ok(a.includes('function godContractsAll159(){ return godContractsAll158()')); // NH-POLISH26 guard stripped
 });
 
 test("lookup: first-defined wins, tail fallback, cache only when head resolves", () => {
