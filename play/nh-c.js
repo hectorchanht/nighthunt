@@ -6954,6 +6954,53 @@ function _nhPhitProjRun(src,dmg){
   if(!_nhPhitProjFns) _nhPhitProjFns=_NH_PHIT_PROJ_HOOKS.map(n=>typeof window[n]==="function"?window[n]:null);
   for(const f of _nhPhitProjFns) if(f) f(src,dmg);
 }
+/* NH-POLISH30: damageEnemy mark-mul 26 + gear/op-mul 26 bespoke factor
+   segments = two data tables + segmented runners (was per-wave if-blocks
+   evaluated per hit). Order/gates/args exact; bespoke segments between
+   groups verbatim. Mark kinds: 0=(e,srcKey)>1 1=(srcKey,e)>1 2=(srcKey)>1
+   3=(e)>1 4=()>1 5=(e,srcKey)!==1 6=()!==1. Gear/op kinds: 0=gear 1=op. */
+const _NH_MARK_MULS=[
+[garudaMulFor,1],[mistWeaponMul,3],[geasWeaponMul,2],[eshuMarkMul,2],[anansiMarkMul,2],[taleBossMul,4],
+[mistmarkMarkMul,0],[guardmarkMarkMul,0],
+[eclipsemarkMarkMul,0],[shadowmarkMarkMul,0],[budamarkMarkMul,0],[trancemarkMarkMul,0],
+[chaosmarkMarkMul,0],[sealmarkMarkMul,0],[galemarkMarkMul,0],[chainmarkMarkMul,0],
+[scaleHitMul,5],[scalemarkMarkMul,0],[howlmarkMarkMul,0],[beatPlMul,6],
+[leakmarkMarkMul,0],[flameMarkWeaponMul,1],[drumMarkWeaponMul,1],[warmMarkWeaponMul,1],[apsaraRingDmgMul,4],
+[twinMarkMul,2]];
+function _nhMarkMulRun(a,b,srcKey,e){ let m=1; for(let i=a;i<b;i++){ const r=_NH_MARK_MULS[i],f=r[0],k=r[1];
+  const v=k===0||k===5?f(e,srcKey):k===1?f(srcKey,e):k===2?f(srcKey):k===3?f(e):f();
+  if(k>=5?v!==1:v>1) m*=v; } return m; }
+const _NH_GEAR_OP_MULS=[
+[e=>e.nightForm,"nightseye",NIGHT_FORM,0],
+[e=>e.nightForm,"nightseal",NIGHT_FORM,1],
+[e=>e.ascended,"dragoneye",ASCEND,0],
+[e=>e.ascended,"ascendseal",ASCEND,1],
+[e=>e.phantom,"trueeye",PHANTOM,0],
+[e=>e.phantom,"truthseal",PHANTOM,1],
+[e=>VENOM_SOURCES.indexOf(e.type)>=0,"serpenteye",VENOM,0],
+[e=>VENOM_SOURCES.indexOf(e.type)>=0,"duheng",VENOM,1],
+[e=>STEPPE_IDS.indexOf(e.type)>=0&&steppePhase()==="active","windbane",STEPPE_WIND,0],
+[e=>pairPartnerOf(e)&&G.enemies.some(x=>x!==e&&x.type===pairPartnerOf(e)),"pairbane",PAIRED_COMBO,0],
+[e=>e.packOn,"packbreak",PACK_HUNT,0],
+[e=>VIETNAM_IDS.indexOf(e.type)>=0&&floodPhase()==="flood","pohong",FLOOD_TIDE,0],
+[e=>VIETNAM_IDS.indexOf(e.type)>=0,"longxian",FLOOD_TIDE,1],
+[e=>INUIT_IDS.indexOf(e.type)>=0&&auroraPhase()==="active","guanguang",AURORA,0],
+[e=>PHIL_IDS.indexOf(e.type)>=0&&eclipsePhase()==="eclipse","poshi",ECLIPSE,0],
+[e=>e.budaPackOn,"liepo",BUDA_PACK,0],
+[e=>e.tranceOn&&ZAR_TYPES.indexOf(e.type)>=0,"duanling",ZAR_TRANCE,0],
+[e=>e.chaosOn,"duanchao",CHAOS_TIDE,0],
+[e=>e.sealOn&&CHAOS_IDS.indexOf(e.type)>=0,"poyin",TABLET_SEAL,0],
+[e=>e.galeOn,"fengpo",KAJI_GALE,0],
+[e=>e.chainOn&&GEORGIA_IDS.indexOf(e.type)>=0,"duanlian",AMIRANI_CHAIN,0],
+[(e,srcKey)=>e.scaleElem&&VISHAP_KIN.indexOf(e.type)>=0&&srcKey&&WEAPONS[srcKey]&&effElement(srcKey)===e.scaleElem,"polin",VISHAP_SCALE,0],
+[e=>e.howlTele&&e.type==="aralez","duanhao",ARALEZ_HOWL,0],
+[e=>DESERT_IDS.indexOf(e.type)>=0&&sandstormPhase()==="active","stormbane",SANDSTORM,0],
+[e=>JINN_IDS.indexOf(e.type)>=0,"wishbane",WISH,0],
+[e=>SONG_SOURCES.indexOf(e.type)>=0,"songbane",RUNE_SONG,0]];
+function _nhGearOpMulRun(a,b,e,srcKey){ let m=1; for(let i=a;i<b;i++){ const r=_NH_GEAR_OP_MULS[i];
+  if(!r[0](e,srcKey)) continue;
+  if(r[3]===0){ const t=gearTier(r[1]); if(t>0) m*=1+r[2].gearPct*t; }
+  else if(hasOp(r[1])) m*=1+r[2].opPct; } return m; }
 function damageEnemy(e, raw, crit, srcKey, hvx, hvy, hz){
   /* WAVE-ZONE-DEMO7 EXP-005 R2：傷害挑釁沉睡守衛（未入預警）= 即時甦醒，嗰一擊照著陸（R3 ×2 見下面）；DoT 唔挑釁，照舊俾閘擋。
      挑釁成立條件：玩家本人喺戰鬥半徑（LAIR_LEASH_R）之內 — 即閘自己對「入戰」嘅定義；圈外流彈（自動武器 homing 誤中）唔算挑釁，照舊俾 dormant 閘擋走，唔會無端喚醒守衛走嚟營地 */
@@ -6983,70 +7030,44 @@ function damageEnemy(e, raw, crit, srcKey, hvx, hvy, hz){
   if(gearTier("zhuizang")>0 && e.bag && e.bag.length) dmg*=1+0.15*gearTier("zhuizang"); /* WAVE-11 裝備技能・追贓：打帶贓嘅安祖 +15%／級（讀 thiefTick 寫入嘅贓袋狀態 — 袋空即冇加成） */
   if(gearTier("qiwen")>0 && G.bargain) dmg*=1+0.06*gearTier("qiwen"); 
  if(gearTier("twinbond")>0 && e.type==="herotwins") dmg*=1+TWIN.bondPct*gearTier("twinbond"); /* WAVE-16 裝備技能・連心紋：打英雄雙生 +20%／級（TWIN.bondPct 單一出處，印＝計） *//* WAVE-15 裝備技能・契紋：立契嗰局全部傷害 +6%／級（讀 newGame 寫入嘅 G.bargain 契狀態 — 冇契即冇加成） */
-  { const gm12=garudaMulFor(srcKey, e); if(gm12>1) dmg*=gm12; } /* WAVE-12 迦樓羅克蛇：garuda 標記來源打世界蛇母題鏈 ×1.5（跨區有效 — garudaMulFor 單一出處，印＝計） */
-  if(srcKey && WEAPONS[srcKey] && WEAPONS[srcKey].mist){ const mm13=mistWeaponMul(e); if(mm13>1) dmg*=mm13; } /* WAVE-13 霧行者鐮：mist 標記武器打霧中敵人 ×1.3（mistWeaponMul 單一出處，印＝計） */
-  { const gw13=geasWeaponMul(srcKey); if(gw13>1) dmg*=gw13; } /* WAVE-13 誓約之劍：geas 標記武器 — 立誓未破 ×1.15（geasWeaponMul 單一出處，印＝計） */
-  { const em15=eshuMarkMul(srcKey); if(em15>1) dmg*=em15; } /* WAVE-15 十字路標鏢：eshu 契標武器 — 立契嗰局 ×1.25（eshuMarkMul 單一出處，印＝計） */
-  { const am15=anansiMarkMul(srcKey); if(am15>1) dmg*=am15; } /* WAVE-15 織話蛛網鈴：anansi 故事標武器 — 故事生效嗰局 ×1.20（anansiMarkMul 單一出處，印＝計） */
-  if(e.boss ){ const tb15=taleBossMul(); if(tb15>1) dmg*=tb15; } 
+  dmg*=_nhMarkMulRun(0,1,srcKey,e); if(srcKey && WEAPONS[srcKey] && WEAPONS[srcKey].mist) dmg*=_nhMarkMulRun(1,2,srcKey,e); dmg*=_nhMarkMulRun(2,5,srcKey,e); if(e.boss) dmg*=_nhMarkMulRun(5,6,srcKey,e); /* NH-POLISH30 */
  dmg*=_nhDmgMulRun(10,22,srcKey,e); /* WAVE-64-IGBO：雷霆矛雷霆標（THUNDER_CYCLE 單一出處，印＝計） */ /* WAVE-62-AKAN：絲牙刃網標／講古鈴杖故標／故事疊層傷害加成（WEB_CYCLE／TALE_STACK 單一出處，印＝計） */ /* WAVE-61-TAINO：風眼標／潮湧標武器（eyemarkMul／surgemarkMul 單一出處，印＝計） */ /* WAVE-60-NAVAJO：破沙標／聖山標武器（sandbreakMarkMul／peakmarkMul 單一出處，印＝計） */ /* WAVE-17 巴龍聖劍：barong 巴龍標武器 — 打蘭達／萊亞克 x1.30（barongMarkMul 單一出處，印＝計） */
- if(e.nightForm && gearTier("nightseye")>0) dmg*=1+NIGHT_FORM.gearPct*gearTier("nightseye"); dmg*=_nhDmgMulRun(22,101,srcKey,e); if(e.type==="vanapagan103" ) vanapaganHornHit103(e, dmg); /* WAVE-103-ESTONIA：守寶標／勞作標／普克寶藏圈承傷／萬納帕甘雙角破位（PUUK_HOARD／KRATT_CYCLE／VANAPAGAN_HORNS 單一出處，印＝計） */ dmg*=_nhDmgMulRun(101,104,srcKey,e); if(!(G && G._nkondiBurst104)){ nkondiNailHit104(e); } /* WAVE-104-KONGO：界水標／釘標／界水相承傷／受擊疊釘（KALUNGA_PHASE／NKONDI_NAILS 單一出處，印＝計） */ dmg*=_nhDmgMulRun(104,723,srcKey,e); skinHit140(e, srcKey); /* WAVE-140-TRINIDAD：特立尼達標／特立尼達符／破皮（TRINIDAD140 單一出處，印＝計） */ dmg*=_nhDmgMulRun(723,757,srcKey,e); dmg*=reverseHitMul126(e, hvx, hvy); /* WAVE-126-LAKOTA：逆背標／拉科塔標／拉科塔符／反向正面背後（LAKOTA126 單一出處，印＝計） */ dmg*=_nhDmgMulRun(757,793,srcKey,e); if(e.type==="nunda115" ) nundaRingHit115(e, dmg); /* WAVE-115-SWAHILI：蝠襲標／霧隱標武器＋斯瓦希里符／霧隱符＋努恩達雙顎環破位（SWAHILI115 單一出處，印＝計） */ dmg*=_nhDmgMulRun(793,797,srcKey,e); if(e.type==="lambton114" ) lambtonRingHit114(e, dmg); /* WAVE-114-ENGLAND：獵號標／彈跳標武器＋英格蘭符／彈跳符＋蘭姆頓巨蟲雙蟲環破位（ENGLAND114 單一出處，印＝計） */ dmg*=_nhDmgMulRun(797,801,srcKey,e); if(e.type==="lebe113" ) lebeRingHit113(e, dmg); /* WAVE-113-DOGON：雙星標／狐火標武器＋天狼符／白狐符＋勒貝雙蛇環破位（DOGON113 單一出處，印＝計） */ dmg*=_nhDmgMulRun(801,803,srcKey,e); if(e.type==="sarkiwell112" ) sarkiWellHit112(e, dmg); /* WAVE-112-HAUSA：附身標／井標武器＋薩爾基井蛇雙井環破位（HAUSA112 單一出處，印＝計） */ dmg*=_nhDmgMulRun(803,810,srcKey,e); /* WAVE-107-PORTUGAL：變行標／生潮標武器（BOSS_SHIFT107 單一出處，印＝計） */ /* WAVE-106-UKRAINE：正午標／迷途標武器（NOON_PHASE／BLUD_PATH 單一出處，印＝計） */ /* WAVE-94-MALTA：巨石標／夜婆標武器巨石窗打馬耳他系 ×1.30（GGANTIJA_CYCLE 單一出處，印＝計） */ /* WAVE-93-SICILY：埃特納熔核彈埃特納標／摩根娜蜃影刃摩根娜標（ETNA_CYCLE 單一出處，印＝計） */ /* WAVE-91-ICELAND：格莉拉爐鉤格莉拉標（HULDU_CYCLE 單一出處，印＝計） */ /* WAVE-17 裝備技能・夜瞳：打夜形飛頭 +20%／級（NIGHT_FORM.gearPct 單一出處，印＝計） */
- if(e.nightForm && hasOp("nightseal")) dmg*=1+NIGHT_FORM.opPct; /* WAVE-17 算子・夜行算子：打夜形飛頭 +25%（NIGHT_FORM.opPct 單一出處，印＝計） */
+ dmg*=_nhGearOpMulRun(0,1,e,srcKey); dmg*=_nhDmgMulRun(22,101,srcKey,e); if(e.type==="vanapagan103" ) vanapaganHornHit103(e, dmg); /* WAVE-103-ESTONIA：守寶標／勞作標／普克寶藏圈承傷／萬納帕甘雙角破位（PUUK_HOARD／KRATT_CYCLE／VANAPAGAN_HORNS 單一出處，印＝計） */ dmg*=_nhDmgMulRun(101,104,srcKey,e); if(!(G && G._nkondiBurst104)){ nkondiNailHit104(e); } /* WAVE-104-KONGO：界水標／釘標／界水相承傷／受擊疊釘（KALUNGA_PHASE／NKONDI_NAILS 單一出處，印＝計） */ dmg*=_nhDmgMulRun(104,723,srcKey,e); skinHit140(e, srcKey); /* WAVE-140-TRINIDAD：特立尼達標／特立尼達符／破皮（TRINIDAD140 單一出處，印＝計） */ dmg*=_nhDmgMulRun(723,757,srcKey,e); dmg*=reverseHitMul126(e, hvx, hvy); /* WAVE-126-LAKOTA：逆背標／拉科塔標／拉科塔符／反向正面背後（LAKOTA126 單一出處，印＝計） */ dmg*=_nhDmgMulRun(757,793,srcKey,e); if(e.type==="nunda115" ) nundaRingHit115(e, dmg); /* WAVE-115-SWAHILI：蝠襲標／霧隱標武器＋斯瓦希里符／霧隱符＋努恩達雙顎環破位（SWAHILI115 單一出處，印＝計） */ dmg*=_nhDmgMulRun(793,797,srcKey,e); if(e.type==="lambton114" ) lambtonRingHit114(e, dmg); /* WAVE-114-ENGLAND：獵號標／彈跳標武器＋英格蘭符／彈跳符＋蘭姆頓巨蟲雙蟲環破位（ENGLAND114 單一出處，印＝計） */ dmg*=_nhDmgMulRun(797,801,srcKey,e); if(e.type==="lebe113" ) lebeRingHit113(e, dmg); /* WAVE-113-DOGON：雙星標／狐火標武器＋天狼符／白狐符＋勒貝雙蛇環破位（DOGON113 單一出處，印＝計） */ dmg*=_nhDmgMulRun(801,803,srcKey,e); if(e.type==="sarkiwell112" ) sarkiWellHit112(e, dmg); /* WAVE-112-HAUSA：附身標／井標武器＋薩爾基井蛇雙井環破位（HAUSA112 單一出處，印＝計） */ dmg*=_nhDmgMulRun(803,810,srcKey,e); /* WAVE-107-PORTUGAL：變行標／生潮標武器（BOSS_SHIFT107 單一出處，印＝計） */ /* WAVE-106-UKRAINE：正午標／迷途標武器（NOON_PHASE／BLUD_PATH 單一出處，印＝計） */ /* WAVE-94-MALTA：巨石標／夜婆標武器巨石窗打馬耳他系 ×1.30（GGANTIJA_CYCLE 單一出處，印＝計） */ /* WAVE-93-SICILY：埃特納熔核彈埃特納標／摩根娜蜃影刃摩根娜標（ETNA_CYCLE 單一出處，印＝計） */ /* WAVE-91-ICELAND：格莉拉爐鉤格莉拉標（HULDU_CYCLE 單一出處，印＝計） */ /* WAVE-17 裝備技能・夜瞳：打夜形飛頭 +20%／級（NIGHT_FORM.gearPct 單一出處，印＝計） */
+  dmg*=_nhGearOpMulRun(1,2,e,srcKey);
  dmg*=_nhDmgMulRun(810,812,srcKey,e); /* WAVE-18 鬼怪金棒：ghostclub 鬼怪標武器 — 打鬼怪（真身＋幻影）x1.30（ghostclubMarkMul 單一出處，印＝計） */
- if(e.ascended && gearTier("dragoneye")>0) dmg*=1+ASCEND.gearPct*gearTier("dragoneye"); /* WAVE-18 裝備技能・龍瞳：打已升龍螭龍 +20%／級（ASCEND.gearPct 單一出處，印＝計） */
- if(e.ascended && hasOp("ascendseal")) dmg*=1+ASCEND.opPct; /* WAVE-18 算子・升龍算子：打已升龍螭龍 +25%（ASCEND.opPct 單一出處，印＝計） */
- if(e.phantom && gearTier("trueeye")>0) dmg*=1+PHANTOM.gearPct*gearTier("trueeye"); /* WAVE-18 裝備技能・真瞳：打鬼怪幻影 +20%／級（PHANTOM.gearPct 單一出處，印＝計） */
- if(e.phantom && hasOp("truthseal")) dmg*=1+PHANTOM.opPct; /* WAVE-18 算子・破幻算子：打鬼怪幻影 +25%（PHANTOM.opPct 單一出處，印＝計） */
+  dmg*=_nhGearOpMulRun(2,6,e,srcKey);
  dmg*=_nhDmgMulRun(812,814,srcKey,e); /* WAVE-19 神鳥羽弓：featherbow 神鳥標武器 — 打羽源（波斯精英／巢主）x1.30（featherMarkMul 單一出處，印＝計） */
- if(VENOM_SOURCES.indexOf(e.type)>=0 && gearTier("serpenteye")>0) dmg*=1+VENOM.gearPct*gearTier("serpenteye"); /* WAVE-19 裝備技能・蛇瞳：打蛇毒線 +20%／級（VENOM.gearPct 單一出處，印＝計） */
- if(VENOM_SOURCES.indexOf(e.type)>=0 && hasOp("duheng")) dmg*=1+VENOM.opPct; /* WAVE-19 算子・毒衡算子：打蛇毒線 +25%（VENOM.opPct 單一出處，印＝計） */
+  dmg*=_nhGearOpMulRun(6,8,e,srcKey);
  dmg*=_nhDmgMulRun(814,820,srcKey,e); /* WAVE-22 雙生連弩：pairmark 攜標武器 — 打連攜對成員（拍檔在場）x1.30（pairmarkMarkMul 單一出處，印＝計） */
-if(STEPPE_IDS.indexOf(e.type)>=0 && steppePhase()==="active" && gearTier("windbane")>0) dmg*=1+STEPPE_WIND.gearPct*gearTier("windbane"); /* WAVE-22 裝備技能・破風：風起窗口打草原怪 +20%／級（STEPPE_WIND.gearPct 單一出處，印＝計） */
-if(pairPartnerOf(e) && G.enemies.some(x=>x!==e && x.type===pairPartnerOf(e)) && gearTier("pairbane")>0) dmg*=1+PAIRED_COMBO.gearPct*gearTier("pairbane"); /* WAVE-22 裝備技能・破攜：打連攜對成員（拍檔在場）+20%／級（PAIRED_COMBO.gearPct 單一出處，印＝計） */
+dmg*=_nhGearOpMulRun(8,10,e,srcKey);
 dmg*=_nhDmgMulRun(820,824,srcKey,e); /* WAVE-25 群獵標：packmark 群獵標武器 — 打群獵加成中嘅郊狼系 ×1.30（packmarkMarkMul 單一出處，印＝計） */
-if(e.packOn && gearTier("packbreak")>0) dmg*=1+PACK_HUNT.gearPct*gearTier("packbreak"); /* WAVE-25 裝備技能・散群：打群獵成員 +20%／級（PACK_HUNT.gearPct 單一出處，印＝計） */
+dmg*=_nhGearOpMulRun(10,11,e,srcKey);
 dmg*=_nhDmgMulRun(824,828,srcKey,e); /* WAVE-27 破浪錘：seamark 破浪標武器 — 打越南系 ×1.30（FLOOD_TIDE.mark 單一出處，印＝計） */
-if(typeof VIETNAM_IDS!=="undefined" && VIETNAM_IDS.indexOf(e.type)>=0 && floodPhase()==="flood" && gearTier("pohong")>0) dmg*=1+FLOOD_TIDE.gearPct*gearTier("pohong"); /* WAVE-27 裝備技能・破洪：洪窗內打越南系 +20%／級（FLOOD_TIDE.gearPct 單一出處，印＝計） */
-if(typeof VIETNAM_IDS!=="undefined" && VIETNAM_IDS.indexOf(e.type)>=0 && hasOp("longxian")) dmg*=1+FLOOD_TIDE.opPct; /* WAVE-27 算子・龍仙算子：打越南系 +25%（FLOOD_TIDE.opPct 單一出處，印＝計） */
-{ const mm28=mistmarkMarkMul(e, srcKey); if(mm28>1) dmg*=mm28;} /* WAVE-28 金翅弓／喜瑪潘金羽：mistmark 霧標武器 — 霧窗內打泰系 ×1.30（HIMMAPAN_MIST.mark 單一出處，印＝計） */
-{ const gm28=guardmarkMarkMul(e, srcKey); if(gm28>1) dmg*=gm28;} /* WAVE-28 夜叉杵：guardmark 守護標武器 — 打受守護嘅泰系 ×1.30（印＝計） */
+dmg*=_nhGearOpMulRun(11,13,e,srcKey);
+  dmg*=_nhMarkMulRun(6,8,srcKey,e);
 { const ag28=auraGuardMulNow(e); if(ag28<1){ let m28=ag28; if(gearTier("guardbane")>0) m28=1-(1-m28)*(1-YAKSHA_AURA.gearPct*gearTier("guardbane")); dmg*=m28; } } /* WAVE-28 夜叉守護：圈內泰系受傷 ×0.7（YAKSHA_AURA.guardMul 單一出處）＋喜瑪潘符削弱（wardMul）＋破守裝備技打折（gearPct／級）（印＝計） */
 if(typeof YAKSHA_TYPES!=="undefined" && YAKSHA_TYPES.indexOf(e.type)>=0 && yakshaGuarding(e)){ let pm28=YAKSHA_AURA.priceMul; if(hasOp("shoupo")) pm28=1+(pm28-1)*(1+YAKSHA_AURA.opPct); dmg*=pm28; } /* WAVE-28 守護之價：守護中嘅夜叉受傷 ×1.3（YAKSHA_AURA.priceMul 單一出處）＋守破算子加深（opPct）（印＝計） */
-if(typeof INUIT_IDS!=="undefined" && INUIT_IDS.indexOf(e.type)>=0 && auroraPhase()==="active" && gearTier("guanguang")>0) dmg*=1+AURORA.gearPct*gearTier("guanguang"); /* WAVE-26 裝備技能・觀光：極光大盛窗口內打因紐特系 +20%／級（AURORA.gearPct 單一出處，印＝計） */
-if(typeof PHIL_IDS!=="undefined" && PHIL_IDS.indexOf(e.type)>=0 && eclipsePhase()==="eclipse" && gearTier("poshi")>0) dmg*=1+ECLIPSE.gearPct*gearTier("poshi"); /* WAVE-29 裝備技能・破蝕：月蝕窗內打菲律賓系 +20%／級（ECLIPSE.gearPct 單一出處，印＝計） */
-{ const em29=eclipsemarkMarkMul(e, srcKey); if(em29>1) dmg*=em29; } /* WAVE-29 蝕標：月蝕窗內打菲系怪 ×1.30（ECLIPSE.mark 單一出處） */
-{ const sm29=shadowmarkMarkMul(e, srcKey); if(sm29>1) dmg*=sm29; } /* WAVE-29 影標：打影行系 ×1.30（SHADOW_WALK.mark 單一出處） */
-{ const bm30=budamarkMarkMul(e, srcKey); if(bm30>1) dmg*=bm30; } /* WAVE-30 鬣標：打群勢中嘅布達系 ×1.30（BUDA_PACK.mark 單一出處） */
-{ const tm30=trancemarkMarkMul(e, srcKey); if(tm30>1) dmg*=tm30; } /* WAVE-30 靈標：打附靈中嘅扎爾系 ×1.30（ZAR_TRANCE.mark 單一出處） */
-if(e.budaPackOn && gearTier("liepo")>0) dmg*=1+BUDA_PACK.gearPct*gearTier("liepo"); /* WAVE-30 裝備技能・破鬣：打群勢中嘅布達系 +20%／級（BUDA_PACK.gearPct 單一出處，印＝計） */
-if(e.tranceOn && typeof ZAR_TYPES!=="undefined" && ZAR_TYPES.indexOf(e.type)>=0 && gearTier("duanling")>0) dmg*=1+ZAR_TRANCE.gearPct*gearTier("duanling"); /* WAVE-30 裝備技能・斷靈：打附靈中嘅扎爾系 +20%／級（ZAR_TRANCE.gearPct 單一出處，印＝計） */
+dmg*=_nhGearOpMulRun(13,15,e,srcKey);
+  dmg*=_nhMarkMulRun(8,12,srcKey,e);
+dmg*=_nhGearOpMulRun(15,17,e,srcKey);
 if(srcKey && WEAPONS[srcKey] && effElement(srcKey)==="fire" && typeof ZAR_TYPES!=="undefined" && ZAR_TYPES.indexOf(e.type)>=0 && e.tranceOn){ e.tranceOn=false; e.tranceTele=false; e.tranceClock=0; if(e.tranceBaseSpd!==undefined) e.spd=e.tranceBaseSpd; { try{ floatNote(e.x, e.y-24, "附靈斷", "#e0684a"); }catch(_){ } } } /* WAVE-30 附靈中斷：火行命中即斷扎爾附靈 — 時計由零再行（ZAR_TRANCE 單一出處・印＝計） */
-{ const cm31=chaosmarkMarkMul(e, srcKey); if(cm31>1) dmg*=cm31; } /* WAVE-31 潮標：打潮勢中嘅提亞瑪特系 ×1.30（CHAOS_TIDE.mark 單一出處） */
+  dmg*=_nhMarkMulRun(12,13,srcKey,e);
 if(typeof JANUS_FACE!=="undefined" ) dmg *= faceTakenMul(e); /* WAVE-32 雙面相：戰面防禦 ×warDef（受傷 ×1.25）／守面防禦 ×guardDef（受傷 ×0.8）— JANUS_FACE 單一出處・faceTickEnemy 寫面、呢度消費 */
 if(typeof JANUS_FACE!=="undefined" ) dmg *= faceGearMul(e); /* WAVE-32 雙面相：破面裝備技對戰面羅馬怪 +%／級（JANUS_FACE.gearPct・faceGearMul 單一出處） */
-{ const sm31=sealmarkMarkMul(e, srcKey); if(sm31>1) dmg*=sm31; } /* WAVE-31 印標：打刻印中嘅提亞瑪特系 ×1.30（TABLET_SEAL.mark 單一出處） */
-if(e.chaosOn && gearTier("duanchao")>0) dmg*=1+CHAOS_TIDE.gearPct*gearTier("duanchao"); /* WAVE-31 裝備技能・斷潮：打潮勢中嘅提亞瑪特系 +20%／級（CHAOS_TIDE.gearPct 單一出處，印＝計） */
-if(e.sealOn && typeof CHAOS_IDS!=="undefined" && CHAOS_IDS.indexOf(e.type)>=0 && gearTier("poyin")>0) dmg*=1+TABLET_SEAL.gearPct*gearTier("poyin"); /* WAVE-31 裝備技能・破印：打刻印中嘅提亞瑪特系 +20%／級（TABLET_SEAL.gearPct 單一出處，印＝計） */
+  dmg*=_nhMarkMulRun(13,14,srcKey,e);
+dmg*=_nhGearOpMulRun(17,19,e,srcKey);
 if(srcKey && WEAPONS[srcKey] && effElement(srcKey)==="earth" && typeof CHAOS_IDS!=="undefined" && CHAOS_IDS.indexOf(e.type)>=0 && e.sealOn){ e.sealOn=false; e.sealTele=false; e.sealClock=0; e.sealHp=0; { try{ floatNote(e.x, e.y-24, "印碎", "#c9a227"); }catch(_){ } } } /* WAVE-31 刻印中斷：土行命中即碎泥板護印 — 時計由零再行（TABLET_SEAL 單一出處・印＝計） */
-{ const gm33=galemarkMarkMul(e, srcKey); if(gm33>1) dmg*=gm33; } /* WAVE-33 風標：打風勢中嘅格魯吉亞系 ×1.30（KAJI_GALE.mark 單一出處） */
-{ const cm33=chainmarkMarkMul(e, srcKey); if(cm33>1) dmg*=cm33; } /* WAVE-33 鏈標：打鎖鏈中嘅格魯吉亞系 ×1.30（AMIRANI_CHAIN.mark 單一出處） */
-if(e.galeOn && gearTier("fengpo")>0) dmg*=1+KAJI_GALE.gearPct*gearTier("fengpo"); /* WAVE-33 裝備技能・破風：打風勢中嘅格魯吉亞系 +20%／級（KAJI_GALE.gearPct 單一出處，印＝計） */
-if(e.chainOn && typeof GEORGIA_IDS!=="undefined" && GEORGIA_IDS.indexOf(e.type)>=0 && gearTier("duanlian")>0) dmg*=1+AMIRANI_CHAIN.gearPct*gearTier("duanlian"); /* WAVE-33 裝備技能・斷鏈：打鎖鏈中嘅格魯吉亞系 +20%／級（AMIRANI_CHAIN.gearPct 單一出處，印＝計） */
+  dmg*=_nhMarkMulRun(14,16,srcKey,e);
+dmg*=_nhGearOpMulRun(19,21,e,srcKey);
 if(srcKey && WEAPONS[srcKey] && effElement(srcKey)==="fire" && typeof GEORGIA_IDS!=="undefined" && GEORGIA_IDS.indexOf(e.type)>=0 && e.chainOn){ breakChainAll(); e.chainOn=false; e.chainTele=false; e.chainClock=0; { try{ floatNote(e.x, e.y-24, "鏈斷", "#e0684a"); }catch(_){ } } } /* WAVE-33 鎖鏈中斷：火行命中即斷阿米拉尼鎖鏈 — 全鏈時計由零再行（AMIRANI_CHAIN 單一出處・印＝計） */
-{ const sc34=scaleHitMul(e, srcKey); if(sc34!==1) dmg*=sc34; } /* WAVE-34 龍鱗輪轉：同行命中 ×0.5（罰深俾龍鱗算子／亞美尼亞符減半）・剋行命中 ×1.30（VISHAP_SCALE 單一出處・scaleHitMul 消費） */
-{ const sm34=scalemarkMarkMul(e, srcKey); if(sm34>1) dmg*=sm34; } /* WAVE-34 鱗標：剋行命中嗰陣鱗標武器再 ×1.30（VISHAP_SCALE.mark 單一出處） */
-{ const hm34=howlmarkMarkMul(e, srcKey); if(hm34>1) dmg*=hm34; } /* WAVE-34 嚎標：打嚎喚 telegraph 中嘅阿拉雷茲 ×1.30（ARALEZ_HOWL.mark 單一出處） */
-if(e.scaleElem && typeof VISHAP_KIN!=="undefined" && VISHAP_KIN.indexOf(e.type)>=0 && srcKey && WEAPONS[srcKey] && effElement(srcKey)===e.scaleElem && gearTier("polin")>0) dmg*=1+VISHAP_SCALE.gearPct*gearTier("polin"); /* WAVE-34 裝備技能・破鱗：打鱗同行中嘅維沙普系 +20%／級（VISHAP_SCALE.gearPct 單一出處，印＝計） */
-if(e.howlTele && e.type==="aralez" && gearTier("duanhao")>0) dmg*=1+ARALEZ_HOWL.gearPct*gearTier("duanhao"); /* WAVE-34 裝備技能・斷嚎：打嚎喚 telegraph 中嘅阿拉雷茲 +20%／級（ARALEZ_HOWL.gearPct 單一出處，印＝計） */
-if(srcKey && WEAPONS[srcKey] ){ const bm35=beatPlMul(); if(bm35!==1) dmg*=bm35; } /* WAVE-35 甘美蘭節拍：玩家真武器攻擊落喺拍點窗口內 ×1.20（甘美蘭符 → ×1.35・GAMELAN_BEAT 單一出處，印＝計） */
-{ const lm35=leakmarkMarkMul(e, srcKey); if(lm35>1) dmg*=lm35; } /* WAVE-35 利亞克標：克里斯劍／南海珠打利亞克系 ×1.30（LEAK_PACK.mark 單一出處，印＝計） */
-{ const fm38=flameMarkWeaponMul(srcKey, e); if(fm38>1) dmg*=fm38; } { const dm39=drumMarkWeaponMul(srcKey, e); if(dm39>1) dmg*=dm39; } /* WAVE-39 鼓標：薩滿骨刀／凍土之心鼓點窗內打雅庫特系 ×1.30（SHAMAN_DRUM.mark 單一出處，印＝計） */ { const wm39=warmMarkWeaponMul(srcKey, e); if(wm39>1) dmg*=wm39; } /* WAVE-39 暖標：凍土長矛打雅庫特系 ×1.30（FROSTBITE.mark 單一出處，印＝計） */ { const am40=apsaraRingDmgMul(); if(am40>1) dmg*=am40; } /* WAVE-40 舞環：阿普莎拉舞窗內企入舞環出手 ×1.20（高棉符 → ×1.35・APSARA_DANCE 單一出處，印＝計） */ /* WAVE-38 火標：叢林彎刀幻火窗內打亞馬遜獸 ×1.30（BOITATA_FIRE.mark 單一出處，印＝計） */
+  dmg*=_nhMarkMulRun(16,19,srcKey,e);
+dmg*=_nhGearOpMulRun(21,23,e,srcKey);
+  if(srcKey && WEAPONS[srcKey]) dmg*=_nhMarkMulRun(19,20,srcKey,e);
+  dmg*=_nhMarkMulRun(20,25,srcKey,e);
 if(srcKey && WEAPONS[srcKey] && effElement(srcKey)==="fire" ) chillFireClear(); /* WAVE-26 寒氣清除路二：火行武器命中 → 寒氣全清（CHILL 單一出處・讀 effElement） */
-if(DESERT_IDS.indexOf(e.type)>=0 && sandstormPhase()==="active" && gearTier("stormbane")>0) dmg*=1+SANDSTORM.gearPct*gearTier("stormbane"); /* WAVE-23 裝備技能・破沙：沙暴窗口打沙漠系怪 +20%／級（SANDSTORM.gearPct 單一出處，印＝計） */
-if(JINN_IDS.indexOf(e.type)>=0 && gearTier("wishbane")>0) dmg*=1+WISH.gearPct*gearTier("wishbane"); /* WAVE-23 裝備技能・願獵：打鎮尼系 +20%／級（WISH.gearPct 單一出處，印＝計） */
- if(SONG_SOURCES.indexOf(e.type)>=0 && gearTier("songbane")>0) dmg*=1+RUNE_SONG.gearPct*gearTier("songbane"); /* WAVE-21 裝備技能・破歌：打歌者 +20%／級（RUNE_SONG.gearPct 單一出處，印＝計） */
+dmg*=_nhGearOpMulRun(23,26,e,srcKey);
  if(terraceActive() && G.player){ const _tlP=terraceLevelAt(G.player.x, G.player.y), _tlE=terraceLevelAt(e.x, e.y); if(_tlP>_tlE){ dmg*=1+terraceBonusPct(); if(gearTier("highground")>0) dmg*=1+TERRACE_STEPS.gearPct*gearTier("highground"); if(hasOp("jugao")) dmg*=1+TERRACE_STEPS.opPct; } } /* WAVE-20 梯田高地：企高過敵人嗰級 — 基礎加成（梯田符加深）＋裝備技能・踞高 +20%／級＋算子・踞高算子 +25%（TERRACE_STEPS 單一出處，印＝計） */
- if(e.type==="herotwins" ){ const tm16=twinMarkMul(srcKey); if(tm16>1) dmg*=tm16;} /* WAVE-16 黑曜木劍：twin 雙生標武器 — 打英雄雙生 x1.30（twinMarkMul 單一出處，印＝計） *//* WAVE-15 戰鬥故事：打首領 +15%（taleBossMul 單一出處，印＝計） */
+  if(e.type==="herotwins") dmg*=_nhMarkMulRun(25,26,srcKey,e);
   { if(hasBoon("zeu_wrath")&&(e.elite||e.boss)) dmg*=1.15; /* 恩賜・天罰：精英／首領 +15%（破陣接口） */
     if(srcKey&&WEAPONS[srcKey]){ if(hasBoon("ath_expose")){ e.expose=Math.min(3,(e.expose||0)+1); e.exposeT=5; if(e.expose>1) dmg*=1+0.06*(e.expose-1); } /* 恩賜・暴露之瞳：疊層破甲變體 — 每層 +6%（第二層起計） */
       if(hasBoon("zeu_jolt")){ e.jolt=Math.min(3,(e.jolt||0)+1); e.joltT=5; if(e.jolt>=3){ e.jolt=0; e.joltBurst=(e.joltBurst||0)+25; } } } } /* 恩賜・震盪印記：滿 3 層爆 25（扣血後結算） */

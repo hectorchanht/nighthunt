@@ -42,7 +42,7 @@ test("16 segment calls in damageEnemy, contiguous coverage 0..828", () => {
 
 test("runner: order, args, >1-only kinds, missing skipped, product exact", () => {
   const runnerSrc = c.slice(c.indexOf("let _nhDmgFns=null;"),
-    c.indexOf("function damageEnemy("));
+    c.indexOf("/* NH-POLISH30"));
   const calls = [];
   const win = {};
   for (const e of entries) {
