@@ -47,7 +47,7 @@ test("3 segment calls in exact positions, old chain gone", () => {
 
 test("runner: order, args, missing skipped, product exact", () => {
   const runnerSrc = c.slice(c.indexOf("let _nhContactFns=null;"),
-    c.indexOf("function damageEnemy("));
+    c.indexOf("/* NH-POLISH30"));
   const calls = [];
   const win = {};
   for (const e of entries) {
