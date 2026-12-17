@@ -24267,6 +24267,80 @@ function _nhCodexRuleTag(tag,k,d){
  }
  return tag;
 }
+/* NH-POLISH22: codexEntries head rule lines — 60 segments (58 single-id + 2 multi-id, 63 ids,
+   xiangliu..louhi) -> data table + runner; only matching id fns called, order/args/separators exact. */
+let _nhHeadMap=null;
+function _nhHeadRuleTag(tag,k){
+  if(!_nhHeadMap){ _nhHeadMap=new Map(Object.entries({
+    xiangliu:[pollutionRuleLine,1],
+    anzu:[stealRuleLine,1],
+    naga:[nagaCoilRuleLine,1],
+    morrigan:[mistRuleLine,1,geasRuleLine,1],
+    balor:[mistRuleLine,1],
+    koschei:[phylacteryRuleLine,1],
+    babayaga:[hutWalkRuleLine,1],
+    veles:[hutWalkRuleLine,1],
+    adze:[adzeRuleLine,1],
+    eshu:[bargainRuleLine,1],
+    anansi:[taleRuleLine,1],
+    camazotz:[echoRuleLine,1],
+    herotwins:[twinRuleLine,1],
+    ibeji:[ibejiRuleLine,0],
+    orunmila:[omenRuleLine,0],
+    boitata:[fireRuleLine,0],
+    curupira:[trailRuleLine,0],
+    tupa:[fireRuleLine,0,trailRuleLine,0," "],
+    apsara:[apsaraDanceRuleLine,0],
+    neak:[khmerCoilRuleLine,0],
+    preahpisnukar:[apsaraDanceRuleLine,0,khmerCoilRuleLine,0],
+    lamiak:[lamiakCharmRuleLine,0],
+    mari:[mariStormRuleLine,0,lamiakCharmRuleLine,0],
+    klu:[hypoxiaRuleLine,0],
+    gesar:[blizzardRuleLine,0,hypoxiaRuleLine,0],
+    boszorkany:[curseRuleLine,0],
+    vasorru:[curseRuleLine,0],
+    turul:[steppeFireRuleLine,0,curseRuleLine,0],
+    nibelung:[cursedGoldRuleLine,0],
+    alberich:[cursedGoldRuleLine,0],
+    fafnir:[cursedGoldRuleLine,0],
+    nerthus:[wildHuntRuleLine,0,cursedGoldRuleLine,0],
+    alkarisi:[alkarisiCurseRuleLine,0],
+    tengri:[karabasanPressRuleLine,0,alkarisiCurseRuleLine,0],
+    stallo:[stalloGripRuleLine,0],
+    stallo_king:[stalloGripRuleLine,0],
+    beaivi:[polarNightRuleLine,0,stalloGripRuleLine,0],
+    guabancex:[tainoHurricaneRuleLine,0,tainoMutationRuleLine,0],
+    maquetaurie:[tainoHurricaneRuleLine,0],
+    juracan:[tainoMutationRuleLine,0],
+    sasabonsam:[akanWebRuleLine62,0,akanTaleRuleLine62,0],
+    kalfu:[haitiLoaRuleLine63,0,haitiSamediRuleLine63,0],
+    mmuoking:[igboThunderRuleLine64,0,igboRebirthRuleLine64,0],
+    meroelion:[kushLionRuleLine65,0,kushGoldRuleLine65,0],
+    tano:[akanWebRuleLine62,0],
+    anansi62:[akanTaleRuleLine62,0],
+    quetzalcoatl:[echoRuleLine,1,twinRuleLine,1],
+    krasue:[nightRuleLine,1],
+    penanggalan:[nightRuleLine,1],
+    manananggal:[nightRuleLine,1],
+    tikbalang:[mazeRuleLine,1],
+    imugi:[ascendRuleLine,1],
+    dokkaebi:[phantomRuleLine,1],
+    bulgasari:[ascendRuleLine,1,phantomRuleLine,1],
+    zahhak:[venomRuleLine,1,featherRuleLine,1],
+    azhdaha:[venomRuleLine,1],
+    akvan:[featherRuleLine,1],
+    simurgh:[featherRuleLine,1],
+    kuntur:[diveRuleLine,1],
+    amaru_great:[terraceRuleLine,1],
+    nakki:[songRuleLine,1],
+    joukahainen:[songRuleLine,1],
+    louhi:[songRuleLine,1,sampoRuleLine,1]
+  })); }
+  const r=_nhHeadMap.get(k); if(!r) return tag;
+  tag+=" ・ "+(r[1]?r[0](LANG):r[0]());
+  if(r[2]) tag+=(r[4]||" ・ ")+(r[3]?r[2](LANG):r[2]());
+  return tag;
+}
 function codexEntries(){
   const out=[];
   for(const k in ENEMIES){ const d=ENEMIES[k]; if(k==="mini"||k==="lingmu"||k==="rival") continue;
@@ -24274,64 +24348,7 @@ function codexEntries(){
     let tag=""; if(d.role==="npc_god") tag=" ・ 神・NPC（永不做怪／寵）"; else if(d.role==="npc") tag=" ・ 異邦來客 NPC（唔係獵物）"; else if(d.boss) tag=" ・ 首領"; else if(d.auspicious) tag=" ・ 瑞獸"; else if(d.eliteOnly) tag=" ・ 精英限定";
     if(d.lore) tag+=" ・ "+d.lore.tradition+"（"+d.lore.origin+"）";
     if(d.axes) tag+=" ・ "+t("tag_axes")+" "+axesLine(k)+((d.traits&&d.traits.indexOf("swift")>=0)?" ・ "+t("tag_swift"):"")+((d.named&&d.named.length)?(" ・ "+t("tag_named").replace("{s}",d.named.join("／"))):""); /* WAVE 1D：怪卡印六軸／疾行抗性／名招靜格 — 印＝計 */
-    if(k==="xiangliu") tag+=" ・ "+pollutionRuleLine(LANG); /* WAVE-10：相柳守澤卡 — 污染規則印喺守澤本人張圖鑑卡（pollutionRuleLine 單一出處） */
-    if(k==="anzu") tag+=" ・ "+stealRuleLine(LANG); /* WAVE-11：安祖精英卡 — 偷取規則印喺偷取者本人張圖鑑卡（stealRuleLine 單一出處） */
-    if(k==="naga") tag+=" ・ "+nagaCoilRuleLine(LANG); /* WAVE-12：那伽名冊卡 — 纏縛規則印喺纏縛者本人張圖鑑卡（nagaCoilRuleLine 單一出處・四語） */
-    if(k==="morrigan") tag+=" ・ "+mistRuleLine(LANG)+" ・ "+geasRuleLine(LANG); /* WAVE-13：摩莉甘守門卡 — 霧行＋誓約規則印喺守門者本人張圖鑑卡（mistRuleLine／geasRuleLine 單一出處・四語） */
-    if(k==="balor") tag+=" ・ "+mistRuleLine(LANG); /* WAVE-13：巴羅爾巢主卡 — 霧行規則印喺霧之裂境巢主本人張卡（mistRuleLine 單一出處・四語） */
-    if(k==="koschei") tag+=" ・ "+phylacteryRuleLine(LANG); /* WAVE-14：科謝伊精英卡 — 不死魂匣規則印喺不死者本人張卡（phylacteryRuleLine 單一出處・四語） */
-    if(k==="babayaga") tag+=" ・ "+hutWalkRuleLine(LANG); /* WAVE-14：芭芭雅嘎巢主卡 — 雞腳屋行規則印喺黑森林巢主本人張卡（hutWalkRuleLine 單一出處・四語） */
-    if(k==="veles") tag+=" ・ "+hutWalkRuleLine(LANG); /* WAVE-14：維列斯守門卡 — 雞腳屋行規則印喺守門者本人張卡（hutWalkRuleLine 單一出處・四語） */
-    if(k==="adze") tag+=" ・ "+adzeRuleLine(LANG); /* WAVE-15：阿澤名冊卡 — 雙形規則印喺雙形者本人張卡（adzeRuleLine 單一出處・四語） */
-    if(k==="eshu") tag+=" ・ "+bargainRuleLine(LANG); /* WAVE-15：埃舒守門卡 — 埃舒之契規則印喺契之經紀本人張卡（bargainRuleLine 單一出處・四語） */
-    if(k==="anansi") tag+=" ・ "+taleRuleLine(LANG); 
- if(k==="camazotz") tag+=" ・ "+echoRuleLine(LANG); /* WAVE-16：迴聲規則印喺迴聲者本人張圖鑑卡（echoRuleLine 單一出處・四語） */
- if(k==="herotwins") tag+=" ・ "+twinRuleLine(LANG);
- if(k==="ibeji") tag+=" ・ "+ibejiRuleLine(); /* WAVE-37：雙生連結規則印喺伊貝吉本人張圖鑑卡（ibejiRuleLine 單一出處・四語） */
- if(k==="orunmila") tag+=" ・ "+omenRuleLine(); /* WAVE-37：神諭規則印喺守門者奧倫米拉張圖鑑卡（omenRuleLine 單一出處・四語） */ /* WAVE-16：連結規則印喺雙生本人張圖鑑卡（twinRuleLine 單一出處・四語） */
- if(k==="boitata") tag+=" ・ "+fireRuleLine(); /* WAVE-38：幻火規則印喺博伊塔塔本人張圖鑑卡（fireRuleLine 單一出處・四語） */
- if(k==="curupira") tag+=" ・ "+trailRuleLine(); /* WAVE-38：倒足迷蹤規則印喺庫魯皮拉本人張圖鑑卡（trailRuleLine 單一出處・四語） */
- if(k==="tupa") tag+=" ・ "+fireRuleLine()+" "+trailRuleLine(); /* WAVE-38：幻火＋迷蹤規則印喺守門者圖帕張圖鑑卡（單一出處・四語） */
- if(k==="apsara") tag+=" ・ "+apsaraDanceRuleLine(); /* WAVE-40：阿普莎拉舞規則印喺阿普莎拉本人張圖鑑卡（apsaraDanceRuleLine 單一出處・四語） */
- if(k==="neak") tag+=" ・ "+khmerCoilRuleLine(); /* WAVE-40：那伽盤縛規則印喺那伽・涅克本人張圖鑑卡（khmerCoilRuleLine 單一出處・四語） */
- if(k==="preahpisnukar") tag+=" ・ "+apsaraDanceRuleLine()+" ・ "+khmerCoilRuleLine(); /* WAVE-40：舞＋盤縛規則印喺守門者普雷皮斯努卡張圖鑑卡（單一出處・四語） */
- if(k==="lamiak") tag+=" ・ "+lamiakCharmRuleLine(); /* WAVE-41：金梳魅惑規則印喺拉米亞克本人張圖鑑卡（lamiakCharmRuleLine 單一出處・四語） */
- if(k==="mari") tag+=" ・ "+mariStormRuleLine()+" ・ "+lamiakCharmRuleLine(); /* WAVE-41：風暴＋魅惑規則印喺守門者瑪麗張圖鑑卡（單一出處・四語） */
- if(k==="klu") tag+=" ・ "+hypoxiaRuleLine(); /* WAVE-42：缺氧規則印喺魯本人張圖鑑卡（hypoxiaRuleLine 單一出處・四語） */
- if(k==="gesar") tag+=" ・ "+blizzardRuleLine()+" ・ "+hypoxiaRuleLine(); /* WAVE-42：雪暴＋缺氧規則印喺守門者格薩爾王張圖鑑卡（單一出處・四語） */
- if(k==="boszorkany") tag+=" ・ "+curseRuleLine(); /* WAVE-43：詛咒規則印喺女巫本人張圖鑑卡（curseRuleLine 單一出處・四語） */
- if(k==="vasorru") tag+=" ・ "+curseRuleLine(); /* WAVE-43：詛咒規則印喺鐵鼻婆婆本人張圖鑑卡（curseRuleLine 單一出處・四語） */
- if(k==="turul") tag+=" ・ "+steppeFireRuleLine()+" ・ "+curseRuleLine(); /* WAVE-43：烈火＋詛咒規則印喺守門者圖魯爾張圖鑑卡（單一出處・四語） */
- if(k==="nibelung") tag+=" ・ "+cursedGoldRuleLine(); /* WAVE-44：金咒規則印喺尼伯龍矮人本人張圖鑑卡（cursedGoldRuleLine 單一出處・四語） */
- if(k==="alberich") tag+=" ・ "+cursedGoldRuleLine(); /* WAVE-44：金咒規則印喺阿爾貝里希本人張圖鑑卡（單一出處・四語） */
- if(k==="fafnir") tag+=" ・ "+cursedGoldRuleLine(); /* WAVE-44：金咒規則印喺法夫尼爾本人張圖鑑卡（單一出處・四語） */
- if(k==="nerthus") tag+=" ・ "+wildHuntRuleLine()+" ・ "+cursedGoldRuleLine(); /* WAVE-44：獵行＋金咒規則印喺守門者涅爾圖斯張圖鑑卡（單一出處・四語） */
-  if(k==="alkarisi") tag+=" ・ "+alkarisiCurseRuleLine(); /* WAVE-45：紅咒規則印喺紅衣女妖本人張圖鑑卡（alkarisiCurseRuleLine 單一出處・四語） */
-  if(k==="tengri") tag+=" ・ "+karabasanPressRuleLine()+" ・ "+alkarisiCurseRuleLine(); /* WAVE-45：夢魘壓＋紅衣咒規則印喺守門者騰格里張圖鑑卡（單一出處・四語） */
-  if(k==="stallo") tag+=" ・ "+stalloGripRuleLine(); /* WAVE-46：巨人握規則印喺斯塔洛本人張圖鑑卡（stalloGripRuleLine 單一出處・四語） */
-  if(k==="stallo_king") tag+=" ・ "+stalloGripRuleLine(); /* WAVE-46：巨人握規則印喺斯塔洛王本人張圖鑑卡（單一出處・四語） */
-  if(k==="beaivi") tag+=" ・ "+polarNightRuleLine()+" ・ "+stalloGripRuleLine(); /* WAVE-46：極夜＋巨人握規則印喺守門者貝雅薇張圖鑑卡（單一出處・四語） */
- if(k==="guabancex") tag+=" ・ "+tainoHurricaneRuleLine()+" ・ "+tainoMutationRuleLine(); /* WAVE-61-TAINO：颶風週期＋變異對規則印喺巢主瓜班塞克斯本人張圖鑑卡（單一出處・四語） */
- if(k==="maquetaurie") tag+=" ・ "+tainoHurricaneRuleLine(); /* WAVE-61-TAINO：颶風週期規則印喺守門者死者之主本人張圖鑑卡（單一出處・四語） */
- if(k==="juracan") tag+=" ・ "+tainoMutationRuleLine(); /* WAVE-61-TAINO：變異對規則印喺颶風精本人張圖鑑卡（單一出處・四語） */
- if(k==="sasabonsam") tag+=" ・ "+akanWebRuleLine62()+" ・ "+akanTaleRuleLine62(); /* WAVE-62-AKAN：蜘蛛網週期＋故事疊層 */ if(k==="kalfu") tag+=" ・ "+haitiLoaRuleLine63()+" ・ "+haitiSamediRuleLine63(); /* WAVE-63-HAITI：盧阿週期＋薩麥迪疊層規則印喺巢主卡爾富惡面本人張圖鑑卡（單一出處・四語） */ if(k==="mmuoking") tag+=" ・ "+igboThunderRuleLine64()+" ・ "+igboRebirthRuleLine64(); /* WAVE-64-IGBO：雷霆週期＋輪迴餘燼規則印喺巢主姆莫王本人張圖鑑卡（單一出處・四語） */
- if(k==="meroelion") tag+=" ・ "+kushLionRuleLine65()+" ・ "+kushGoldRuleLine65(); /* WAVE-65-KUSH：獅吼週期＋黃金疊層規則印喺巢主梅羅埃巨獅本人張圖鑑卡（單一出處・四語） */
- if(k==="tano") tag+=" ・ "+akanWebRuleLine62(); /* WAVE-62-AKAN：蜘蛛網週期規則印喺守門者塔諾本人張圖鑑卡（單一出處・四語） */
- if(k==="anansi62") tag+=" ・ "+akanTaleRuleLine62(); /* WAVE-62-AKAN：故事疊層規則印喺阿南西裂境詭形本人張圖鑑卡（單一出處・四語） */
- if(k==="quetzalcoatl") tag+=" ・ "+echoRuleLine(LANG)+" ・ "+twinRuleLine(LANG); /* WAVE-16：迴聲＋雙生規則印喺守門者本人張圖鑑卡（單一出處・四語） *//* WAVE-15：安南西故事攤主卡 — 故事線規則印喺攤主本人張卡（taleRuleLine 單一出處・四語） */
-    if(k==="krasue"||k==="penanggalan"||k==="manananggal") tag+=" ・ "+nightRuleLine(LANG); /* WAVE-17：飛頭夜行規則印喺飛頭三形本人張圖鑑卡（nightRuleLine 單一出處・四語） */
-    if(k==="tikbalang") tag+=" ・ "+mazeRuleLine(LANG); /* WAVE-17：迷路規則印喺迷路者本人張圖鑑卡（mazeRuleLine 單一出處・四語） */
-    if(k==="imugi") tag+=" ・ "+ascendRuleLine(LANG); /* WAVE-18：升龍規則印喺螭龍本人張圖鑑卡（ascendRuleLine 單一出處・四語） */
-    if(k==="dokkaebi") tag+=" ・ "+phantomRuleLine(LANG); /* WAVE-18：幻影分身規則印喺鬼怪本人張圖鑑卡（phantomRuleLine 單一出處・四語） */
-    if(k==="bulgasari") tag+=" ・ "+ascendRuleLine(LANG)+" ・ "+phantomRuleLine(LANG); /* WAVE-18：巢主不可殺卡 — 升龍／幻影規則印喺巢主本人張圖鑑卡（單一出處・四語） */
-    if(k==="zahhak") tag+=" ・ "+venomRuleLine(LANG)+" ・ "+featherRuleLine(LANG); /* WAVE-19：巢主扎哈克卡 — 蛇毒／神鳥之羽規則印喺巢主本人張圖鑑卡（單一出處・四語） */
-    if(k==="azhdaha") tag+=" ・ "+venomRuleLine(LANG); /* WAVE-19：蛇毒規則印喺阿茲達哈卡本人張圖鑑卡（蛇毒線精英・單一出處・四語） */
-    if(k==="akvan") tag+=" ・ "+featherRuleLine(LANG); /* WAVE-19：神鳥之羽規則印喺阿克萬魔本人張圖鑑卡（羽源精英・單一出處・四語） */
-    if(k==="simurgh") tag+=" ・ "+featherRuleLine(LANG); /* WAVE-19：神鳥之羽規則印喺西穆爾格本人張圖鑑卡（羽之出處・單一出處・四語） */
-    if(k==="kuntur") tag+=" ・ "+diveRuleLine(LANG); /* WAVE-20：神鷹俯衝規則印喺坤圖爾本人張圖鑑卡（俯衝線出處・單一出處・四語） */
-    if(k==="amaru_great") tag+=" ・ "+terraceRuleLine(LANG); /* WAVE-20：梯田規則印喺原初阿馬魯本人張圖鑑卡（梯田場巢主・單一出處・四語） */
-    if(k==="nakki"||k==="joukahainen") tag+=" ・ "+songRuleLine(LANG); /* WAVE-21：盧恩歌規則印喺歌者本人張圖鑑卡（歌者・單一出處・四語） */
-    if(k==="louhi") tag+=" ・ "+songRuleLine(LANG)+" ・ "+sampoRuleLine(LANG); /* WAVE-21：巢主洛希卡 — 盧恩歌／三星磨輪規則印喺巢主本人張圖鑑卡（單一出處・四語） */
+    tag=_nhHeadRuleTag(tag,k); /* NH-POLISH22 */
     if(typeof STEPPE_IDS!=="undefined" && STEPPE_IDS.indexOf(k)>=0) tag+=" ・ "+windRuleLine(LANG); /* WAVE-22：草原風規則印喺草原怪本人張圖鑑卡（草原怪・單一出處・四語） */
     if(k==="chotgor"||k==="ada"||k==="khangaride"||k==="almas") tag+=" ・ "+pairRuleLine(LANG); /* WAVE-22：雙生連攜規則印喺連攜對成員本人張圖鑑卡（連攜對・單一出處・四語） */
     if(k==="erlik") tag+=" ・ "+pairRuleLine(LANG); /* WAVE-22：巢主額爾利克卡 — 雙生連攜規則印喺巢主本人張圖鑑卡（佢個巢行連攜・單一出處・四語） */
