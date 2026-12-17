@@ -13,7 +13,7 @@ const all = ["index.html", "nh-a.js", "nh-b.js", "nh-c.js"]
   .map((f) => readFileSync(join(play, f), "utf8")).join("\n");
 
 const seg = c.slice(c.indexOf("/* NH-POLISH23:"), c.indexOf("\nfunction renderMenu(){"));
-const rowLines = seg.slice(seg.indexOf("Object.entries({\n") + 17, seg.indexOf("\n  }));")).split("\n");
+const rowLines = seg.slice(seg.indexOf("Object.entries({\n") + 17, seg.indexOf("\n  }));")).split("\n").slice(0, 67); // NH-POLISH24 appended 33 rows
 const rows = rowLines.map((l) => {
   const id = l.match(/^([A-Za-z_$][\w$]*):\[/)[1];
   const tail = l.match(/,([A-Za-z_$][\w$]*),([01])(?:,([A-Za-z_$][\w$]*),([01])(?:,"([^"]*)")?)?\],?$/);
@@ -43,7 +43,7 @@ test("chain gone, runner call + ararat fallback in place, kalunga kept", () => {
   assert.ok(!c.includes('+(l.id==="croatia"?'));
   assert.ok(c.includes('const keeperRule = _nhKeeperRule(l.id) || (l.id==="ararat" ?'));
   assert.ok(c.includes('scaleElemName(vishapScaleNowElem())+"</b></b>"'));
-  assert.ok(c.includes('+keeperRule /* NH-POLISH23 */ +(l.id==="kalunga"?'));
+  assert.ok(c.includes("+keeperRule /* NH-POLISH23 */ +_nhBreakHtml(l.id)")); // NH-POLISH24: kalunga segment tabled
 });
 
 test("runner: template, order, args, unknown/inherited miss", () => {
@@ -53,10 +53,12 @@ test("runner: template, order, args, unknown/inherited miss", () => {
     log.push(n + "(" + a.join(",") + ")");
     return /GateOpen/.test(n) ? i % 2 === 0 : "<" + n + (a.length ? ":" + a.join(",") : "") + ">";
   });
+  const constNames = [...new Set([...seg.matchAll(/,([A-Z][A-Z0-9_]{3,}),"/g)].map((m) => m[1]))];
+  const consts = constNames.map(() => ({ codex: { offering: 200 } }));
   let checks = 0;
   for (const LANG of ["zh", "en"]) {
-    const run = new Function("LANG", ...fnNames, seg + "\nreturn _nhKeeperRule;")(LANG, ...stubs);
-    for (const id of [...rows.map((r) => r.id), "unknownId", "constructor", "__proto__", "toString", "", "ararat", "kalunga"]) {
+    const run = new Function("LANG", ...fnNames, ...constNames, seg + "\nreturn _nhKeeperRule;")(LANG, ...stubs, ...consts);
+    for (const id of [...rows.map((r) => r.id), "unknownId", "constructor", "__proto__", "toString", "", "ararat"]) { // kalunga tabled NH-POLISH24
       log.length = 0;
       const out = run(id);
       const r = rows.find((x) => x.id === id);
