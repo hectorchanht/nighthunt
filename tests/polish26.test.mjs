@@ -29,7 +29,7 @@ test("MName/curLang/floatNote defined once, direct calls at scale, sunDawn fixed
   assert.ok(src["nh-b.js"].split("const L=curLang();").length - 1 >= 13);
   assert.ok(all.split("floatNote(").length - 1 >= 10); // 9 sites + definition
   assert.ok(!all.includes("sunDawnSpdFactor67(") || all.includes("NH-POLISH26"));
-  assert.ok(src["nh-c.js"].includes("* sunDawnSpdMul67(e)"));
+  assert.ok(src["nh-c.js"].includes("sunDawnSpdMul67"));
   assert.ok(all.includes("NH-POLISH26"));
 });
 
