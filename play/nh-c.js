@@ -4480,6 +4480,9 @@ const WAVE_EVENTS = [
   { id:"sigui113", name:"錫吉祭・天狼星升", icon:"貢", sub:"天狼星升 — 錫吉祭意象 12 秒；天狼星升起嗰刻，全場妖獸震懾 2 秒＋玉 8", spawn:0, sigui113:true }, /* WAVE-113-DOGON 地區事件：錫吉祭・天狼星升（DOGON113.event 單一出處・開多貢門先入池・儀式永不模擬只借名） */
   { id:"kusugu112", name:"庫蘇古井", icon:"井", sub:"井蛇守水 — 庫蘇古井水被守 12 秒；放水嗰刻，全場妖獸震懾 2 秒＋玉 8（聽井算子玉 14）", spawn:0, kusugu112:true }, /* WAVE-112-HAUSA 地區事件：庫蘇古井（HAUSA112.event 單一出處・開豪薩門先入池） */
 ];
+/* NH-POLISH13: event-pool gates one data table + runner (was 2x .concat typeof chains; gate order/count + base pools verbatim). */
+const _NH_EVENT_GATES=[["hausaGateOpen112","kusugu112"],["belarusGateOpen125","kupala125"],["swahiliGateOpen115","moonrise115"],["englandGateOpen114","windsorhorn114"],["dogonGateOpen113","sigui113"]];
+function _nhEventPool(base){ const p=base.slice(); for(const _eg of _NH_EVENT_GATES){ if(typeof globalThis[_eg[0]]==="function" && globalThis[_eg[0]]()) p.push(_eg[1]); } return p; }
 function waveEventPool(wv){
   const row=waveRow(wv);
   if(row.name==="獸潮") return ["horde","pack"];
@@ -4487,8 +4490,8 @@ function waveEventPool(wv){
   if(row.name==="圍獵") return ["pack","elite"];
   if(row.name==="麟跡") return ["wander","jaderain"];
   if(wv%4===0) return ["elite","horde"];
-  if(wv%3===0) return ["jaderain","fog","wander","rift","bloodmoon","iwato"].concat((typeof hausaGateOpen112==="function"&&hausaGateOpen112())?["kusugu112"]:[]).concat((typeof belarusGateOpen125==="function"&&belarusGateOpen125())?["kupala125"]:[]).concat((typeof swahiliGateOpen115==="function"&&swahiliGateOpen115())?["moonrise115"]:[]).concat((typeof englandGateOpen114==="function"&&englandGateOpen114())?["windsorhorn114"]:[]).concat((typeof dogonGateOpen113==="function"&&dogonGateOpen113())?["sigui113"]:[]); /* WAVE-113-DOGON：錫吉祭・天狼星升事件開門先入池 */ /* WAVE-112-HAUSA：庫蘇古井事件開門先入池 */
-  return ["horde","pack","elite","rift","bloodmoon","iwato"].concat((typeof hausaGateOpen112==="function"&&hausaGateOpen112())?["kusugu112"]:[]).concat((typeof belarusGateOpen125==="function"&&belarusGateOpen125())?["kupala125"]:[]).concat((typeof swahiliGateOpen115==="function"&&swahiliGateOpen115())?["moonrise115"]:[]).concat((typeof englandGateOpen114==="function"&&englandGateOpen114())?["windsorhorn114"]:[]).concat((typeof dogonGateOpen113==="function"&&dogonGateOpen113())?["sigui113"]:[]); /* WAVE-113-DOGON：錫吉祭・天狼星升事件開門先入池 */
+  if(wv%3===0) return _nhEventPool(["jaderain","fog","wander","rift","bloodmoon","iwato"]); /* WAVE-113-DOGON：錫吉祭・天狼星升事件開門先入池 */ /* WAVE-112-HAUSA：庫蘇古井事件開門先入池 */
+  return _nhEventPool(["horde","pack","elite","rift","bloodmoon","iwato"]); /* WAVE-113-DOGON：錫吉祭・天狼星升事件開門先入池 */
 }
 const BOSS_THEATRE = {
   luwu:{ drop:"uniq_gong", bark:"金光裂背 — 陸吾怒相！", phase:"怒相" },
