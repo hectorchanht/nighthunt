@@ -22,7 +22,7 @@ document.getElementById=function(id){ try{
     _nhChipMeta.set(id,m);
   }
   if(m){ const h=m.h;
-    if(typeof G!=="undefined" && G && G.mode==="play" && typeof _nfFrame==="number" && h%6!==_nfFrame%6) return null;
+    if(G && G.mode==="play" && typeof _nfFrame==="number" && h%6!==_nfFrame%6) return null;
     return m.v;
   }
   let el=_nhElCache.get(id); if(el&&el.isConnected) return el;
@@ -34,7 +34,7 @@ function _nhHudGovern(){ try{
      HUD only what player acts on in next 2s; glyph>number>text(detail only); one glance, no scroll;
      every pixel of header must earn its space or be deleted. (Hector 2026-12-16) */
   const hud=_nhRealGEBI("hud"); if(!hud) return;
-  const inPlay=(typeof G!=="undefined"&&G&&G.mode==="play"&&G.enemies);
+  const inPlay=(G&&G.mode==="play"&&G.enemies);
   if(document.body.classList.contains("nh-play")!==!!inPlay) document.body.classList.toggle("nh-play",!!inPlay);
   let slam=null;
   if(inPlay){ for(const e of G.enemies){ if(e&&!e.dead&&(e.boss||e.elite)&&(e.slamTele||0)>0){ if(!slam||e.slamTele<slam.slamTele) slam=e; } } }
@@ -336,7 +336,7 @@ function dollDrawMap(g, map, pal){
 function dollTierBand(w){ if(!w) return 1; if(w.god || (w.tier||1)>=3) return 3; if((w.tier||1)>=2 || (w.lv||1)>=4) return 2; return 1; }
 let VISCLASS_OVERRIDE = null;
 try{ const q=new URLSearchParams(location.search).get("class"); if(q==="mage"||q==="hunter") VISCLASS_OVERRIDE=q; }catch(e){}
-function visClassNow(){ if(VISCLASS_OVERRIDE) return VISCLASS_OVERRIDE; const h=(typeof G!=="undefined"&&G)?G.heroId:null; return h==="fushi"?"mage":"hunter"; }
+function visClassNow(){ if(VISCLASS_OVERRIDE) return VISCLASS_OVERRIDE; const h=(G)?G.heroId:null; return h==="fushi"?"mage":"hunter"; }
 window.__setVisClass=function(c){ if(c==="mage"||c==="hunter"||c===null) VISCLASS_OVERRIDE=c; };
 const CLASSVIS={
   hunter:{ scale:0.62, glow:{x:17.5,y:14.5}, projStyle:"bolt", tell:"recoil", nameCol:"#7df0bb" },
@@ -353,24 +353,24 @@ function _dollElemCol(key){ try{ const e=effElement(key); if(e&&ELEMENTS[e]) ret
 let _dollItemByName=null;
 function dollState(){
   const cls=visClassNow();
-  let mw=null; try{ mw=(typeof G!=="undefined"&&G&&G.weapons&&G.weapons.length)?strongestWeapon():null; }catch(e){}
+  let mw=null; try{ mw=(G&&G.weapons&&G.weapons.length)?strongestWeapon():null; }catch(e){}
   const fam=mw?_dollFam(mw.key):"bow";
   const band=dollTierBand(mw);
-  const names=(typeof G!=="undefined"&&G&&G.itemsTaken)?G.itemsTaken.map(i=>i.name):[];
+  const names=(G&&G.itemsTaken)?G.itemsTaken.map(i=>i.name):[];
   const has=n=>names.indexOf(n)>=0;
-  const cos=(typeof SAVE!=="undefined"&&SAVE.cosmeticDisplay)||"";
-  const weapons=(typeof G!=="undefined"&&G&&G.weapons)?G.weapons.map(w=>({key:w.key,fam:_dollFam(w.key),col:_dollElemCol(w.key),tier:w.tier||1,stars:w.stars||0,god:!!w.god})):[];
+  const cos=(SAVE.cosmeticDisplay)||"";
+  const weapons=(G&&G.weapons)?G.weapons.map(w=>({key:w.key,fam:_dollFam(w.key),col:_dollElemCol(w.key),tier:w.tier||1,stars:w.stars||0,god:!!w.god})):[];
   const stats={};
   try{
-    if(!_dollItemByName&&typeof ITEMS!=="undefined"){ _dollItemByName={}; for(const it of ITEMS) _dollItemByName[it.name]=it; }
-    const ups=(typeof G!=="undefined"&&G&&G.upgrades)?G.upgrades:[];
+    if(!_dollItemByName){ _dollItemByName={}; for(const it of ITEMS) _dollItemByName[it.name]=it; }
+    const ups=(G&&G.upgrades)?G.upgrades:[];
     for(const u of ups){ const it=_dollItemByName&&_dollItemByName[u];
       if(it&&it.stat) stats[it.stat]=(stats[it.stat]||0)+1;
       if(it&&it.defKind) stats.armor=(stats.armor||0)+1; }
   }catch(e){}
-  const runes=[]; try{ for(const k of ((typeof G!=="undefined"&&G&&G.runesActive)||[])){ const r=runeDef(k); if(r) runes.push(r.col||"#e8b4d8"); } }catch(e){}
-  const boons=(typeof G!=="undefined"&&G&&G.boons)?G.boons.slice():[];
-  let superCol=""; try{ const so=(typeof G!=="undefined"&&G&&G.superOps)||{}; for(const e in so){ if(so[e]&&ELEMENTS[e]){ superCol=ELEMENTS[e].col; break; } } }catch(e){}
+  const runes=[]; try{ for(const k of ((G&&G.runesActive)||[])){ const r=runeDef(k); if(r) runes.push(r.col||"#e8b4d8"); } }catch(e){}
+  const boons=(G&&G.boons)?G.boons.slice():[];
+  let superCol=""; try{ const so=(G&&G.superOps)||{}; for(const e in so){ if(so[e]&&ELEMENTS[e]){ superCol=ELEMENTS[e].col; break; } } }catch(e){}
   return { cls:cls, key:mw?mw.key:"", fam:fam, band:band, weapons:weapons, stats:stats,
     runes:runes, boons:boons, superCol:superCol,
     armor:["玄武甲片","鐵壁符","山神像","應龍鱗佩"].some(has)||(stats.armor||0)>0, mist:has("霧行斗篷"),
@@ -430,7 +430,7 @@ SPR.guardian=(function(){ const pal=Object.assign({}, DOLL_PAL, {L:"#3d7a5e", l:
   const c=document.createElement("canvas"); c.width=22*DOLL_U; c.height=24*DOLL_U; const g=c.getContext("2d"); dollDrawMap(g, HUNTER_BASE, pal); return c; })();
 SPR.hunter=(function(){ const c=document.createElement("canvas"); c.width=22*DOLL_U; c.height=24*DOLL_U; const g=c.getContext("2d"); dollDrawMap(g, HUNTER_BASE, DOLL_PAL); return c; })();
 /* 攻擊 tell 記帳：fireWeapon 每條成功路徑 call 一次（純視覺，唔掂數值） */
-function noteShot(a){ const p=(typeof G!=="undefined"&&G)?G.player:null; if(p){ p.atkT=0.18; p.atkA=a||0; } }
+function noteShot(a){ const p=(G)?G.player:null; if(p){ p.atkT=0.18; p.atkA=a||0; } }
 SPR.rival = bake([
 "....rrrr....",
 "...rwwwwr...",
@@ -980,20 +980,20 @@ const FUSION_ELEMENTS = {
 const FUSION_WEAPON_ELEM = { fw_liao:"liao", fw_rong:"rong", fw_ci:"ci", fw_lei:"lei", fw_wuzhang:"wuzhang" };
 const FUSION_WEAPON_OF_ELEM = { liao:"fw_liao", rong:"fw_rong", ci:"fw_ci", lei:"fw_lei", wuzhang:"fw_wuzhang" };
 function isFusionWeaponKey(key){ return !!FUSION_WEAPON_ELEM[key]; }
-function fusionElemOf(srcKey){ if(!srcKey) return null; if(FUSION_WEAPON_ELEM[srcKey]) return FUSION_WEAPON_ELEM[srcKey]; if(typeof SAVE!=="undefined" && SAVE && SAVE.fusionSockets && SAVE.fusionSockets[srcKey]) return SAVE.fusionSockets[srcKey]; return null; }
+function fusionElemOf(srcKey){ if(!srcKey) return null; if(FUSION_WEAPON_ELEM[srcKey]) return FUSION_WEAPON_ELEM[srcKey]; if(SAVE && SAVE.fusionSockets && SAVE.fusionSockets[srcKey]) return SAVE.fusionSockets[srcKey]; return null; }
 function fusionParentsOf(srcKey){ const f=fusionElemOf(srcKey); return f? FUSION_ELEMENTS[f].parents : null; }
-function parentsSocketedEver(parents){ const se=(typeof SAVE!=="undefined"&&SAVE&&SAVE.socketedEver)||[]; return parents.every(p=>se.includes(p)); }
+function parentsSocketedEver(parents){ const se=(SAVE&&SAVE.socketedEver)||[]; return parents.every(p=>se.includes(p)); }
 /* 陰陽 Stage D — badges are FIXED per weapon key / pet species / monster type (hash, never rolled, never farmable) */
 function yyHash(s){ let h=0; for(let i=0;i<String(s).length;i++) h=(h*31+String(s).charCodeAt(i))>>>0; return h%2===0?"yang":"yin"; }
-function yyActive(){ return typeof SAVE!=="undefined" && SAVE && (SAVE.nightsCleared||0)>=1; }
-function yyBadgeWeapon(key){ if(typeof SAVE!=="undefined"&&SAVE&&SAVE.yyAttune&&SAVE.yyAttune[key]) return SAVE.yyAttune[key]; return yyHash("w:"+key); }
+function yyActive(){ return SAVE && (SAVE.nightsCleared||0)>=1; }
+function yyBadgeWeapon(key){ if(SAVE&&SAVE.yyAttune&&SAVE.yyAttune[key]) return SAVE.yyAttune[key]; return yyHash("w:"+key); }
 function yyBadgePet(id){ return yyHash("p:"+id); }
 function yyBadgeMon(e){ return yyHash("m:"+(e?e.type:"")); }
 function yyGlyph(b){ return b==="yang"?"☀日":"☾月"; }
 function yyMulFor(srcKey, e){ if(!yyActive()) return 1; let b=null; if(srcKey&&WEAPONS[srcKey]) b=yyBadgeWeapon(srcKey); else if(srcKey==="pet"&&G&&G.pet) b=yyBadgePet(G.pet.id); else if(srcKey==="helperPet"&&G&&G.helper) b=yyHash("p:helper"); if(!b) return 1; return b!==yyBadgeMon(e)?1.2:0.9; }
 /* 地脈精通 — per-biome track, NEVER transfers (the printed cost) */
 const BIOME_MASTERY_PER_LV = 120;
-function biomeMastery(id){ if(typeof SAVE==="undefined"||!SAVE) return {kills:0,hunts:0}; if(!SAVE.biomeMastery) SAVE.biomeMastery={}; if(!SAVE.biomeMastery[id]) SAVE.biomeMastery[id]={kills:0,hunts:0}; return SAVE.biomeMastery[id]; }
+function biomeMastery(id){ if(!SAVE) return {kills:0,hunts:0}; if(!SAVE.biomeMastery) SAVE.biomeMastery={}; if(!SAVE.biomeMastery[id]) SAVE.biomeMastery[id]={kills:0,hunts:0}; return SAVE.biomeMastery[id]; }
 function biomeMasteryLv(id){ return Math.min(5, Math.floor(biomeMastery(id).kills/BIOME_MASTERY_PER_LV)); }
 function biomeMasteryHtml(){ return BIOMES.map(b=>{ const m=biomeMastery(b.id), lv=biomeMasteryLv(b.id); return b.icon+" <b>"+b.name+"</b> 精通 <span class='pill sm'>Lv."+lv+"/5</span> 擊殺 "+m.kills+"（下一級 "+(lv>=5?"已滿":(BIOME_MASTERY_PER_LV-m.kills%BIOME_MASTERY_PER_LV)+" 殺")+"）・ 出獵 "+(m.hunts||0)+" 次"; }).join("<br/>")+"<br/><span style='color:var(--ink-dim)'>精通唔過戶：每區各自計 — 企喺嗰區作戰傷害 +"+Math.round((0.02+civLeyDmgPerLv())*100)+"%/級（疊地形契合 +10%"+((civLeyDmgPerLv()>0)?"・含文明層地脈「行脈」":"")+"）。</span>"; }
 /* 疾風身份 — dash styles as school traits, chosen at camp like stance; each prints its cost (the other two are off) */
@@ -1003,7 +1003,7 @@ const DASH_STYLES = [
   { id:"decoy", name:"疾風・留影", glyph:"影", ds:"衝刺原地留低幻影 2 秒：附近敵人會改打幻影，幻影散嗰陣爆開（半徑 90・40 傷）", cost:"代價：幻影唔識走，Boss 只會望一望（唔受嘲諷）", unlock:()=>(SAVE.nightsCleared||0)>=1, unlockLine:"通夜 1 次解鎖" },
   { id:"froststep", name:"疾風・踏霜", glyph:"霜", ds:"衝刺後 1.2 秒踩地形陷阱無傷，身後留低寒霜（敵人緩速）— 寒原出身嘅腳法", cost:"代價：只保地形，唔保敵人攻擊", unlock:()=>biomeMasteryLv("frost")>=1, unlockLine:"寒原精通 Lv.1 解鎖" },
 ];
-function dashStyleDef(){ const id=(typeof SAVE!=="undefined"&&SAVE&&SAVE.dashStyle)||"base"; return DASH_STYLES.find(d=>d.id===id)||DASH_STYLES[0]; }
+function dashStyleDef(){ const id=(SAVE&&SAVE.dashStyle)||"base"; return DASH_STYLES.find(d=>d.id===id)||DASH_STYLES[0]; }
 /* ---------- RATCHET WEB teeth + STAGE CHALLENGE IDENTITY (all data) ---------- */
 const FLYING_BEASTS = ["fenghuang","gudiao","bifang","guiche","yingzhao","jiuwei","jingwei","suanyu","tuofei"]; /* WAVE-10：精衛／酸與／橐蜚（flap 步態）同列 — 風紋料・羽同一 hook */
 const LORE_SET_OF = { luwu:["kunlun"], kaiming:["tianmen"], xingtian:["duanshou"], taowu:["qionglin"], hundun:["hundunyuan"], guiche:["jiushou"], soulmirror:["hundunyuan","jiushou"] };
@@ -1608,7 +1608,7 @@ for(const k in WEAPONS){ const m=WMETA[k]||["ranged","wood","homing",[],3,0], d=
   }
 }
 function effTargets(d){ return d.cls==="melee" ? 2.0 : (d.aoePulse?2.4:(d.chain?1.9:(d.aoe?1.45:((d.pierce||0)>=2?1.3:1)))); }
-function baseElement(key){ if(!key||!WEAPONS[key]) return null; const cv=SAVE&&SAVE.converted?SAVE.converted[key]:null; return (cv&&ELEMENTS[cv])?cv:(WEAPONS[key].element || (typeof WMETA!=="undefined"?(WMETA[key]||[])[1]:null) || null); } /* 部分名器（uniq_liejia 等）WEAPONS 行冇 element 欄，元素喺 WMETA[1] — 唔補呢個 fallback，effElement 會返 undefined，卡面／雙行行會 throw（pilot 實測捉到） */
+function baseElement(key){ if(!key||!WEAPONS[key]) return null; const cv=SAVE&&SAVE.converted?SAVE.converted[key]:null; return (cv&&ELEMENTS[cv])?cv:(WEAPONS[key].element || (WMETA[key]||[])[1] || null); } /* 部分名器（uniq_liejia 等）WEAPONS 行冇 element 欄，元素喺 WMETA[1] — 唔補呢個 fallback，effElement 會返 undefined，卡面／雙行行會 throw（pilot 實測捉到） */
 function effElement(key){ if(!key||!WEAPONS[key]) return null; const sk=SAVE&&SAVE.sockets?SAVE.sockets[key]:null; return sk||baseElement(key); }
 function dualElement(key, inst){ if(key&&DUAL_INHERENT[key]) return DUAL_INHERENT[key]; if(inst&&inst.dual) return inst.dual; const dv=SAVE&&SAVE.dualWep?SAVE.dualWep[key]:null; return dv||null; }
 function genBonusMul(key){ /* 相生： socketed element GENERATES the weapon's base element → +15% damage, printed on the card */
@@ -1652,8 +1652,8 @@ function scoreOf(key, tier, stars, god){ const d=WEAPONS[key]; if(!d) return 0;
 function scorePill(key, tier, stars, god){ const m=materialOf(key); return '<span class="matpill mat-'+m+'">評分 '+scoreOf(key,tier,stars,god)+'</span>'; }
 function equippedScore(){ const sw=strongestWeapon(); return sw?scoreOf(sw.key, sw.tier||1, sw.stars||0, sw.god||null):0; }
 function rollInstance(w){ if(w.stars===undefined){ w.stars = Math.random()<0.45?0:(Math.random()<0.6?1:(Math.random()<0.7?2:3)); w.god = Math.random()<0.06 ? GOD_AFFIXES[Math.floor(Math.random()*GOD_AFFIXES.length)].id : null;
-    if(!w.god && typeof SAVE!=="undefined" && SAVE.weaponGodPerm && SAVE.weaponGodPerm[w.key]) w.god=SAVE.weaponGodPerm[w.key]; /* WAVE 5 貼紋：提取返嚟嘅神級詞綴 */
-    if(typeof SAVE!=="undefined" && SAVE.permMods && SAVE.permMods[w.key]) w.mods=Object.assign({}, SAVE.permMods[w.key]); /* WAVE 5 玉淬：永久形態 */
+    if(!w.god && SAVE.weaponGodPerm && SAVE.weaponGodPerm[w.key]) w.god=SAVE.weaponGodPerm[w.key]; /* WAVE 5 貼紋：提取返嚟嘅神級詞綴 */
+    if(SAVE.permMods && SAVE.permMods[w.key]) w.mods=Object.assign({}, SAVE.permMods[w.key]); /* WAVE 5 玉淬：永久形態 */
     /* Stage B dual-element: 18% of rolled weapons carry a second line (60/40, ×0.90 tax applied at damage) */
     if(w.dual===undefined && Math.random()<0.18 && WEAPONS[w.key]){ const others=Object.keys(ELEMENTS).filter(e=>e!==WEAPONS[w.key].element); w.dual=others[Math.floor(Math.random()*others.length)]; }
     if(w.stance===undefined) w.stance=0;
@@ -1669,7 +1669,7 @@ function weaponIdentityLine(key){ const d=WEAPONS[key]; if(!d) return "";
 function weaponCardExtra(key){ const d=WEAPONS[key]; if(!d) return "";
   const myScore=scoreOf(key,1,0,null), eqS=equippedScore(), sd=myScore-eqS;
   let h=((SAVE.flags&&SAVE.flags.score)?("<br/>"+scorePill(key,1,0,null)):"")+(G&&G.weapons&&G.weapons.length?(' <span class="pill sm" style="'+(sd>=0?"border-color:var(--jade-lo);color:var(--jade-hi)":"border-color:#9c3d31;color:#ffb0a0")+'">對現裝 '+(sd>=0?"▲ +":"▼ ")+sd+'</span>'):"")
-    +"<br/>"+weaponIdentityLine(key)+" ・ 特性："+(((d.tags||(typeof WMETA!=="undefined"?(WMETA[key]||[])[3]:null)||[]).join("／"))||"—");
+    +"<br/>"+weaponIdentityLine(key)+" ・ 特性："+(((d.tags||(WMETA[key]||[])[3]||[]).join("／"))||"—");
   h+="<br/>"+dmgTypePill(key)+" <span style='color:var(--ink-dim);font-size:.74rem'>"+DMG_TYPES[dmgTypeOfKey(key)].line+"</span>";
   if(d.sweet) h+="<br/><span style='color:#8ae0c0;font-weight:900'>"+sweetLineOf(key)+"</span>"; /* WAVE-10 刃部甜區：卡面距離數由 cleaveR 現計（印＝計） */
   h+=" ・ 材質 "+matPill(key)+" ・ 擊退 <span class='pill sm'>"+d.knock+"</span>"+(d.targeting==="homing"?" ・ 穩定・中段輸出":" ・ 上限高・要技術");
@@ -1733,8 +1733,8 @@ const LAIR_LEASH_R = 320; /* 戰鬥半徑（印＝計）= 320（EXP-001 實測�
 const CAMP_SAFE_R = 140; /* 營火安全半徑（印＝計）：世界中心營火呢個範圍內永不觸發 wake */
 const BOSS_STUCK_S = 8; /* 無敵位偵測（印＝計）：engaged boss 連續 8 秒冇攻擊動作落喺玩家附近、但期間有受傷 → 判定地形異常，teleport 返巢 reset */
 let lastBossBlock = null; /* 傷害總閘最近一次攔截 {reason:"sealed"|"dormant"|"warning"|"outofarena"|"resetting"|"spawning", t} — harness／真 loop 讀呢度斷言 */
-function lairUnlocked(lair){ if(!lair) return false; if(typeof G!=="undefined" && G && G.zoneRun && G.zoneRun.lairId===lair.id) return true; /* WAVE-ZONE-DEMO7：zone 遠征跟通關鏈解鎖，唔受主地圖波次封印 */ return (((typeof G!=="undefined" && G && G.wave)||1) >= (LAIR_WAVE[lair.id]||1)); }
-function lairById(id){ return (typeof G!=="undefined" && G && G.lairs) ? (G.lairs.find(l=>l.id===id)||null) : null; }
+function lairUnlocked(lair){ if(!lair) return false; if(G && G.zoneRun && G.zoneRun.lairId===lair.id) return true; /* WAVE-ZONE-DEMO7：zone 遠征跟通關鏈解鎖，唔受主地圖波次封印 */ return (((G && G.wave)||1) >= (LAIR_WAVE[lair.id]||1)); }
+function lairById(id){ return (G && G.lairs) ? (G.lairs.find(l=>l.id===id)||null) : null; }
 const LAIRS = [
   { id:"kunlun", name:"崑崙墟", boss:"luwu", x:815, y:205, respawn:240, loot:["uniq_jian"] },
   { id:"tianmen", name:"天門台", boss:"kaiming", x:540, y:85, respawn:300, loot:["uniq_gong"] },
@@ -2076,10 +2076,10 @@ segments:[ {at:0.30, group:[["xana102",2],["trasgu102",2]]}, {at:0.58, group:[["
 function zoneRadius(z){ return Math.max(500, z.threatR+80) + (z.keeperBonus||0); } /* zone 半徑公式（印＝計）：max(500, 威脅射程+80)，召喚／keeper +60 */
 function zoneDef(id){ return ZONES.find(z=>z.id===id)||null; }
 function zoneByLair(lairId){ return ZONES.find(z=>z.lair===lairId)||null; }
-function provokeRange(lair){ const zr=(typeof G!=="undefined"&&G)?G.zoneRun:null; if(zr && zr.lairId===lair.id){ const zd=zoneByLair(lair.id); if(zd) return zoneRadius(zd); } return LAIR_LEASH_R; } /* 挑釁／入戰半徑：主地圖 = LAIR_LEASH_R；喺嗰隻守衛自己嘅 zone 入面 = zone 半徑（F：zone 邊界即 containment，成個 zone 就係 arena） */
-function zoneCleared(id){ return !!((typeof SAVE!=="undefined" && SAVE.zoneClear) && SAVE.zoneClear[id]); }
+function provokeRange(lair){ const zr=(G)?G.zoneRun:null; if(zr && zr.lairId===lair.id){ const zd=zoneByLair(lair.id); if(zd) return zoneRadius(zd); } return LAIR_LEASH_R; } /* 挑釁／入戰半徑：主地圖 = LAIR_LEASH_R；喺嗰隻守衛自己嘅 zone 入面 = zone 半徑（F：zone 邊界即 containment，成個 zone 就係 arena） */
+function zoneCleared(id){ return !!((SAVE.zoneClear) && SAVE.zoneClear[id]); }
 function zoneUnlocked(z){ const i=ZONES.indexOf(z); if(i<=0) return true; return zoneCleared(ZONES[i-1].id); } /* Hades ladder：通關上一 zone 先開下一 zone；牆喺中段（天門） */
-function zoneFailMarks(id){ return Math.min(5, ((typeof SAVE!=="undefined" && SAVE.zoneFails) && SAVE.zoneFails[id])||0); } /* G(1)：失敗獵次 glyph 痕跡（data only，唔影響數值） */
+function zoneFailMarks(id){ return Math.min(5, ((SAVE.zoneFails) && SAVE.zoneFails[id])||0); } /* G(1)：失敗獵次 glyph 痕跡（data only，唔影響數值） */
 /* 備戰 counter-item（研究 G(7)：一行一格，效果全部有引擎 hook — 印＝計） */
 const ZONE_PREP_ITEMS = [
   { id:"none", glyph:"—", name:"空格", ds:"唔帶" },
@@ -2087,7 +2087,7 @@ const ZONE_PREP_ITEMS = [
   { id:"jifeng", glyph:"風", name:"疾風符", ds:"疾風冷卻 ×0.82（zone 內）" },
   { id:"keyou", glyph:"剋", name:"剋行油", ds:"剋制守巢者五行嘅武器傷害 +20%（zone 內）" },
 ];
-function wakeRageMul(e){ if(!e || !e.rageHitReady) return 1; if(typeof G==="undefined" || !G || (G.time||0)>(e.rageUntil||0)){ if(e) e.rageHitReady=false; return 1; } e.rageHitReady=false; return DORMANT.rage_hit_mul; } /* EXP-005 R4：初醒狂暴 — 甦醒後 2 秒內第一下命中 ×2，食一次即止 */
+function wakeRageMul(e){ if(!e || !e.rageHitReady) return 1; if(!G || (G.time||0)>(e.rageUntil||0)){ if(e) e.rageHitReady=false; return 1; } e.rageHitReady=false; return DORMANT.rage_hit_mul; } /* EXP-005 R4：初醒狂暴 — 甦醒後 2 秒內第一下命中 ×2，食一次即止 */
 /* 名器表 — 首領專屬掉落（unique = 專屬效果動詞，一行一件） */
 const UNIQUES = [
   { key:"uniq_jian", name:"裁玉・誅仙劍", en:"JADEJUDGE", glyph:"裁", color:"#aef2d0", cd:0.44, dmg:34, spd:620, range:440, pierce:3, price:0, effect:"orbit", effectLine:"行為名器：彈丸先環繞獵手 1.6 秒，先再飛向敵人（旋刃流）" },
@@ -2437,7 +2437,7 @@ const MEIKI_TXT = {
   trialReact:{zht:"認可試煉：以此器觸發【{g}】反應 {n}／{need}", en:"Approval trial: trigger the [{g}] reaction with this weapon {n}/{need}", ja:"認可試練：この武器で【{g}】反応 {n}／{need}", ko:"인정 시련: 이 무기로 [{g}] 반응 촉발 {n}/{need}"},
   approved:{zht:"認可 ✓", en:"APPROVED ✓", ja:"認可 ✓", ko:"인정 ✓"},
 };
-function meikiTxt(k){ const o=MEIKI_TXT[k]; if(!o) return ""; const L=(typeof LANG!=="undefined"&&LANG)||"zht"; return o[L]||o.zht; }
+function meikiTxt(k){ const o=MEIKI_TXT[k]; if(!o) return ""; const L=(LANG)||"zht"; return o[L]||o.zht; }
 function meikiRevealed(){ try{ return !!((SAVE.vault||[]).some(k=>k.indexOf("evo_")===0)||Object.keys(SAVE.weaponPerm||{}).some(k=>k.indexOf("evo_")===0)); }catch(e){ return false; } } /* Stage C：第一次名器蛻變之後先揭幕（同 pathOwned wpnEvo 同一判定） */
 function meikiTrialState(key){ if(!SAVE.meikiTrial) SAVE.meikiTrial={}; if(!SAVE.meikiTrial[key]) SAVE.meikiTrial[key]={n:0,done:false}; return SAVE.meikiTrial[key]; }
 function meikiTrialDone(key){ return !!(MEIKI[key] && SAVE.meikiTrial && SAVE.meikiTrial[key] && SAVE.meikiTrial[key].done); }
@@ -2446,20 +2446,20 @@ function meikiTrialReact(key, glyph){ /* 反應試煉入賬：只計「嗰件武
   const r=MEIKI[key]; if(r.trial.kind!=="react" || r.trial.glyph!==glyph) return;
   const st=meikiTrialState(key); if(st.done) return;
   st.n=Math.min(r.trial.n, (st.n||0)+1);
-  if(st.n>=r.trial.n){ st.done=true; persistSave(); if(typeof G!=="undefined"&&G&&G.player) dmgNum(G.player.x, G.player.y-58, WEAPONS[key].name+" "+meikiTxt("approved"), "#f2c94c", true); }
+  if(st.n>=r.trial.n){ st.done=true; persistSave(); if(G&&G.player) dmgNum(G.player.x, G.player.y-58, WEAPONS[key].name+" "+meikiTxt("approved"), "#f2c94c", true); }
   else if(st.n%5===0) persistSave();
 }
 function meikiTrialGrade(lairId){ /* 獵評試煉入賬：攜試煉武器喺嗰個巢穴打出甲級（killEnemy grade 點呼叫） */
-  if(!lairId || !meikiRevealed() || typeof G==="undefined" || !G || !G.weapons) return;
+  if(!lairId || !meikiRevealed() || !G || !G.weapons) return;
   for(const w of G.weapons){ const r=MEIKI[w.key]; if(r && r.trial.kind==="grade" && r.trial.lair===lairId){ const st=meikiTrialState(w.key); if(!st.done){ st.done=true; st.n=1; persistSave(); if(G.player) dmgNum(G.player.x, G.player.y-58, WEAPONS[w.key].name+" "+meikiTxt("approved"), "#f2c94c", true); } } }
 }
-function meikiForm2ActiveFor(key){ return !!(typeof G!=="undefined" && G && G.form2 && G.form2.t>0 && key && G.form2.key===key); }
+function meikiForm2ActiveFor(key){ return !!(G && G.form2 && G.form2.t>0 && key && G.form2.key===key); }
 function meikiForm2Factor(){ /* 玉解形代價常數：防禦／回復一律食呢個（卡面 defMul 同一出處） */
-  if(typeof G==="undefined" || !G || !G.form2 || !(G.form2.t>0)) return 1;
+  if(!G || !G.form2 || !(G.form2.t>0)) return 1;
   const r=MEIKI[G.form2.key]; return r? r.defMul : 1;
 }
 function meikiEnterForm2(){ /* 入玉解形：玉降滿＋已認可名器在手（ZONE 手勢家族長撳分工呼叫；唔加掣唔加手勢） */
-  if(typeof G==="undefined" || !G || G.mode!=="play" || !G.player) return false;
+  if(!G || G.mode!=="play" || !G.player) return false;
   if(G.form2 && G.form2.t>0) return false;
   if((G.zone||0)<100) return false;
   if(!meikiRevealed()) return false;
@@ -2471,10 +2471,10 @@ function meikiEnterForm2(){ /* 入玉解形：玉降滿＋已認可名器在手�
   G.rings.push({x:p.x,y:p.y,r:16,life:0.6,max:0.6});
   dmgNum(p.x, p.y-58, meikiTxt("form2Tag")+"【"+locName(r.form2)+"】", WEAPONS[w.key].color||"#f2c94c", true);
   fwCutin(locName(r.form2), meikiTxt("form2Tag"), WEAPONS[w.key].color||"#f2c94c", WEAPONS[w.key].glyph);
-  if(typeof sfx!=="undefined" && sfx && sfx.level) sfx.level();
+  if(sfx && sfx.level) sfx.level();
   return true;
 }
-function tickMeikiForm2(dt){ if(typeof G==="undefined" || !G || !G.form2) return; if(!(G.form2.t>0)) return; const key=G.form2.key, p=G.player;
+function tickMeikiForm2(dt){ if(!G || !G.form2) return; if(!(G.form2.t>0)) return; const key=G.form2.key, p=G.player;
   G.form2.t-=dt;
   if(p && Math.random()<dt*22) partPush({x:p.x+(Math.random()*38-19), y:p.y+(Math.random()*26-13), vx:0, vy:-26, life:0.35, max:0.35, col:(WEAPONS[key]||{}).color||"#f2c94c", size:2.5, grav:0});
   if(G.form2.t<=0){ G.form2=null; if(p) dmgNum(p.x, p.y-52, locName(MEIKI[key].form2), (WEAPONS[key]||{}).color||"#f2c94c", false); }
@@ -2903,7 +2903,7 @@ function gradeParForType(type, def){ if(def&&def.eliteOnly) return GRADE_PAR_ELI
 function gradeCardHtml(type, par){
   if(!par) return "";
   let h='<span class="pill sm gold">獵評 PAR '+par+'s</span> '+gradeRewardLine();
-  const best=(typeof SAVE!=="undefined"&&SAVE.gradeBest)?SAVE.gradeBest[type]:null;
+  const best=(SAVE.gradeBest)?SAVE.gradeBest[type]:null;
   if(best&&GRADE_DEFS[best]) h+=' ・ <span class="pill sm" style="border-color:'+GRADE_DEFS[best].col+';color:'+GRADE_DEFS[best].col+'">最佳獵評 '+GRADE_DEFS[best].name+'</span>';
   return h; }
 /* defence items — same draft/shop pool, competing for the same slots as offence */
@@ -3094,7 +3094,7 @@ function statPillOf(it){ if(!it) return "";
   const ds=String(it.ds||""); return ds.split("。")[0]||ds; }
 function findChipsHtml(f){ const ps=[];
   if(f.kind==="weapon"){ const d=WEAPONS[f.key]; if(!d) return "";
-    const wm=(typeof WMETA!=="undefined"&&WMETA[f.key])||[]; const cls=d.cls||wm[0], tg=d.targeting||wm[2];
+    const wm=(WMETA[f.key])||[]; const cls=d.cls||wm[0], tg=d.targeting||wm[2];
     const ep=elemPillHtml(f.key); if(ep) ps.push(ep);
     ps.push('<span class="pill sm">傷 '+d.dmg+'</span>');
     ps.push('<span class="pill sm">'+(1/d.cd).toFixed(1)+'/s</span>');
@@ -3103,9 +3103,9 @@ function findChipsHtml(f){ const ps=[];
     if(f.god) ps.push('<span class="pill sm gold">神・'+(godName(f.god)||f.god)+'</span>');
     if(f.key.indexOf("uniq_")===0) ps.push('<span class="pill sm gold">名器</span>');
     if(f.key.indexOf("evo_")===0) ps.push('<span class="pill sm gold">蛻變</span>');
-  } else if(f.kind==="gear"){ const it=(typeof ITEMS!=="undefined")?ITEMS.find(x=>x.name===f.key):null; if(!it) return "";
+  } else if(f.kind==="gear"){ const it=ITEMS.find(x=>x.name===f.key); if(!it) return "";
     ps.push('<span class="pill sm">'+escHtml(statPillOf(it))+'</span>');
-    const gid=(typeof GEAR_SKILL_OF!=="undefined")?GEAR_SKILL_OF[it.name]:null;
+    const gid=GEAR_SKILL_OF[it.name];
     if(gid && typeof GEAR_SKILLS!=="undefined" && GEAR_SKILLS[gid]) ps.push('<span class="pill sm">裝備技能【'+GEAR_SKILLS[gid].name+'】</span>');
     ps.push('<span class="pill sm gold">'+it.price+' 玉</span>');
   } else if(f.kind==="book"){ const b=(typeof SKILL_BOOKS!=="undefined")?SKILL_BOOKS.find(x=>x.skill===f.key):null; if(!b) return "";
@@ -3121,7 +3121,7 @@ function findDetailHtml(f, idx){ if(!f) return "";
   h+=findAttrRow("類別", '<span class="pill sm">'+kindName+'</span> '+(f.sealed?'<span class="pill sm">已封存 ✓ 永久</span>':'<span class="pill sm red">未封存 — 死亡／完局即失</span>'));
   h+=findAttrRow("封存價", '<span class="pill sm gold">封存 '+cost+' 玉</span>');
   if(f.kind==="weapon"){ const d=WEAPONS[f.key];
-    if(d){ const wm=(typeof WMETA!=="undefined"&&WMETA[f.key])||[];
+    if(d){ const wm=(WMETA[f.key])||[];
       h+=findAttrRow("單發傷害", '<span class="pill sm">'+d.dmg+'</span>');
       h+=findAttrRow("射速", '<span class="pill sm">'+(1/d.cd).toFixed(2)+'/s</span> <span style="color:var(--ink-dim);font-size:.74rem">冷卻 '+d.cd+'s</span>');
       h+=findAttrRow("射程", '<span class="pill sm">'+(d.range>=9999?"全屏":d.range)+'</span>');
@@ -3152,13 +3152,13 @@ function findDetailHtml(f, idx){ if(!f) return "";
       if(f.dual && ELEMENTS[f.dual] && elKey && ELEMENTS[elKey]) h+=findAttrRow("雙行", '<span style="font-size:.84rem">主 '+ELEMENTS[elKey].name+' <span class="pill sm">60%</span> ＋ 副 '+ELEMENTS[f.dual].name+' <span class="pill sm">40%</span></span>');
       h+=findAttrRow("評分", scorePill(f.key, 1, f.stars||0, f.god||null));
     }
-  } else if(f.kind==="gear"){ const it=(typeof ITEMS!=="undefined")?ITEMS.find(x=>x.name===f.key):null;
+  } else if(f.kind==="gear"){ const it=ITEMS.find(x=>x.name===f.key);
     if(it){
       h+='<div class="find-glyph" style="color:'+(it.col||"var(--gold)")+'">'+escHtml(it.glyph||"")+'</div>';
       h+='<div class="find-ds">'+escHtml(it.ds||"")+'</div>';
       h+=findAttrRow("效果", '<span class="pill sm">'+escHtml(statPillOf(it))+'</span>');
       h+=findAttrRow("價錢", '<span class="pill sm gold">'+it.price+' 玉</span>');
-      const gid=(typeof GEAR_SKILL_OF!=="undefined")?GEAR_SKILL_OF[it.name]:null;
+      const gid=GEAR_SKILL_OF[it.name];
       if(gid && typeof GEAR_SKILLS!=="undefined" && GEAR_SKILLS[gid]) h+='<div class="find-block"><b>裝備技能【'+escHtml(GEAR_SKILLS[gid].name)+'】</b><br/>'+escHtml(GEAR_SKILLS[gid].line)+'</div>';
       const cc=capCostOf(it); if(cc>0) h+=findAttrRow("負重", '<span class="pill sm">'+cc+'</span>');
     }
@@ -3173,7 +3173,7 @@ function findDetailHtml(f, idx){ if(!f) return "";
     if(wa){ h+='<div class="find-radar-wrap"><canvas class="find-radar" width="148" height="148" style="position:relative;width:148px;height:148px;display:block"></canvas></div>';
       h+='<div class="find-radar-cap">'+escHtml(wa.caption)+'</div>'; } }
   if(f.sealed) h+='<div class="find-sealed-line">已封存 ✓ 永久</div>';
-  else { const afford=(((typeof SAVE!=="undefined"&&SAVE&&SAVE.bank)||0)+((typeof G!=="undefined"&&G&&G.jade)||0))>=cost;
+  else { const afford=(((SAVE&&SAVE.bank)||0)+((G&&G.jade)||0))>=cost;
     h+='<button type="button" class="big-btn find-seal-btn" data-seal-detail="'+idx+'" '+(afford?"":"disabled")+'>封存 '+cost+' 玉</button>'; }
   return h; }
 function sealFind(i){ if(!G||!G.runFinds||!G.runFinds[i]||G.runFinds[i].sealed) return; const f=G.runFinds[i], cost=sealCostFor(f.kind,f.key); let left=cost; const fromRun=Math.min(G.jade||0,left); G.jade-=fromRun; left-=fromRun; if(left>0){ if((SAVE.bank||0)<left) { G.jade+=fromRun; return; } SAVE.bank-=left; }
