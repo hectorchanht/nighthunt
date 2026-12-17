@@ -10,6 +10,7 @@
     "test": "node tools/extract-canon.mjs --check && vitest run test/unit",
     "e2e": "node test/e2e/run.mjs",
     "dev": "wrangler dev --local --port 8799",
+    "predeploy:preview": "npm test && tsc --noEmit",
     "deploy:preview": "wrangler deploy --env preview"
   },
   "devDependencies": {

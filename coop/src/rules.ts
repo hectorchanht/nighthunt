@@ -1,11 +1,11 @@
 // Co-op slice 1 rules. Every number here is a PRINTED MULTIPLIER or count on the
-// prototype's canon values (canon.gen.json, extracted from play/index.html) —
+// prototype's canon values (canon.gen.json, extracted from play/index.html + the play/nh-*.js bundles it loads) —
 // the shared-numbers doctrine: a game's tuning is a declared multiplier, never a
 // private copy of the table. GET /api/coop/rules prints all of it.
 import canon from './canon.gen.json';
 
 export const CANON = canon as {
-  source: string; md5: string;
+  source: string[]; md5: string; files: Record<string, string>;
   shop: { priceInflation: number };
   weapons: Record<string, { name: string; en: string; glyph: string; dmg: number; cd: number; price: number }>;
   monsters: Record<string, { name: string; en: string; element: string; hp: number; dmg: number; armor: number; jade: number; score: number; boss: boolean; behaviour: string | null }>;

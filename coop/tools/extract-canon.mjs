@@ -1,28 +1,48 @@
 #!/usr/bin/env node
 // Pull the co-op server's numbers out of the prototype — never hand-copied.
-// One owner per fact: play/index.html (WEAPONS, MONSTER_CORE, MONSTER_GAME, SHOP_RULES).
+// One owner per fact: the live prototype play/ — index.html inline scripts plus the
+// play/nh-*.js bundles it loads (WEAPONS, MONSTER_CORE, MONSTER_GAME, SHOP_RULES).
 // The server only reads the fields it needs; co-op tuning lives in src/rules.ts
 // as printed multipliers on these base values (shared-numbers doctrine).
 //
 //   node tools/extract-canon.mjs          write src/canon.gen.json
 //   node tools/extract-canon.mjs --check  fail (exit 1) if the prototype moved since the last extract
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import * as acorn from 'acorn';
 
 const here = (p) => fileURLToPath(new URL(p, import.meta.url));
-const SRC = here('../../play/index.html');
+const PLAY = here('../../play/');
 const OUT = here('../src/canon.gen.json');
 const WANT = ['WEAPONS', 'MONSTER_CORE', 'MONSTER_GAME', 'SHOP_RULES'];
 
-export function extract(html) {
-  const md5 = createHash('md5').update(html).digest('hex');
+// Every script the live page runs: inline <script> blocks of index.html, then the
+// external play/*.js bundles it references by src=, in page order.
+export function readPlay(dir = PLAY) {
+  const html = readFileSync(dir + 'index.html', 'utf8');
+  const files = [{ path: 'play/index.html', text: html }];
+  const srcs = [...html.matchAll(/<script[^>]*\bsrc=["']?([^"' >]+)/g)].map((m) => m[1].replace(/^(\.\/|\/play\/)/, '').split('?')[0]);
+  const local = new Set(readdirSync(dir).filter((f) => f.endsWith('.js')));
+  for (const s of srcs) if (local.has(s)) files.push({ path: 'play/' + s, text: readFileSync(dir + s, 'utf8') });
+  return files;
+}
+
+export function extract(input) {
+  const files = typeof input === 'string' ? [{ path: 'play/index.html', text: input }] : input;
+  const h = createHash('md5');
+  const md5s = {};
+  const codes = [];
+  for (const f of files) {
+    h.update(f.path + '\0' + f.text + '\0');
+    md5s[f.path] = createHash('md5').update(f.text).digest('hex');
+    if (f.path.endsWith('.js')) codes.push(f.text);
+    else for (const m of f.text.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)) codes.push(m[1]);
+  }
+  const md5 = h.digest('hex');
   const found = {};
-  const re = /<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g;
-  for (let m; (m = re.exec(html)); ) {
-    const code = m[1];
+  for (const code of codes) {
     if (!WANT.some((n) => code.includes(`const ${n}`))) continue;
     let ast;
     try { ast = acorn.parse(code, { ecmaVersion: 'latest', sourceType: 'script' }); } catch { continue; }
@@ -36,7 +56,7 @@ export function extract(html) {
       }
     }
   }
-  for (const n of WANT) if (!found[n]) throw new Error(`extract-canon: ${n} not found in play/index.html — prototype changed shape`);
+  for (const n of WANT) if (!found[n]) throw new Error(`extract-canon: ${n} not found in ${files.map((f) => f.path).join(' + ')} — prototype changed shape`);
 
   const weapons = {};
   for (const [id, w] of Object.entries(found.WEAPONS)) {
@@ -56,23 +76,23 @@ export function extract(html) {
   }
   const shop = { priceInflation: found.SHOP_RULES.priceInflation };
   if (typeof shop.priceInflation !== 'number') throw new Error('extract-canon: SHOP_RULES.priceInflation missing');
-  return { source: 'play/index.html', md5, shop, weapons, monsters };
+  return { source: files.map((f) => f.path), md5, files: md5s, shop, weapons, monsters };
 }
 
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
 if (isMain) {
-  const out = extract(readFileSync(SRC, 'utf8'));
+  const out = extract(readPlay());
   const text = JSON.stringify(out, null, 1) + '\n';
   if (process.argv.includes('--check')) {
     let cur = '';
     try { cur = readFileSync(OUT, 'utf8'); } catch {}
     if (cur !== text) {
-      console.error(`drift: src/canon.gen.json is stale vs play/index.html (md5 ${out.md5}). Run npm run extract.`);
+      console.error(`drift: src/canon.gen.json is stale vs play/ (md5 ${out.md5}). Run npm run extract.`);
       process.exit(1);
     }
-    console.log(`drift ok: canon.gen.json = play/index.html ${out.md5} (${Object.keys(out.weapons).length} weapons, ${Object.keys(out.monsters).length} monsters)`);
+    console.log(`drift ok: canon.gen.json = play/ ${out.md5} [${out.source.join(', ')}] (${Object.keys(out.weapons).length} weapons, ${Object.keys(out.monsters).length} monsters)`);
   } else {
     writeFileSync(OUT, text);
-    console.log(`wrote src/canon.gen.json from play/index.html ${out.md5}: ${Object.keys(out.weapons).length} weapons, ${Object.keys(out.monsters).length} monsters`);
+    console.log(`wrote src/canon.gen.json from play/ ${out.md5} [${out.source.join(', ')}]: ${Object.keys(out.weapons).length} weapons, ${Object.keys(out.monsters).length} monsters`);
   }
 }
