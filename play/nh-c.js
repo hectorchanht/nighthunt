@@ -21201,6 +21201,13 @@ function _nhWaveDispatch(name,dt){
    resolved once, hot loop zero Map.get/string-hash/window lookup per frame.
    Stagger preserved: >40 enemies index-parity half/frame dt*2, else all dt. */
 const _NH_WAVE_TICKS=[
+/* NH-POLISH14: 36 early direct ticks (pollution..minoan) = unstaggered head segment; exact order/dt/position, 295 wave ticks keep stagger+parity */
+"pollutionTick","nagaCoilTick","mistTick","seasiaTick","koreaTick","persiaTick",
+"andesTick","kalevalaTick","mongoliaTick","arabiaTick","balticTick","namericaTick",
+"auroraTick","floodTick","himmapanTick","philippinesTick","ethiopiaTick","mesopotamiaTick",
+"romanTick","georgiaTick","armeniaTick","indonesiaTick","zuluTick","yorubaTick",
+"amazonTick","yakutTick","khmerTick","basqueTick","tibetTick","hungaryTick",
+"germanicTick","turkicTick","samiTick","berberTick","phoeniciaTick","minoanTick",
 "meso50Tick", /* WAVE-50-MESOPOTAMIA-DEEP 兩河洪源：洪水週期 pill＋神判疊層 pill（DELUGE_CYCLE／DIVINE_VERDICT 單一出處・印＝計） */
 "hittite51Tick", /* WAVE-51-HITTITE 安納托利亞：風暴週期 pill＋石怒疊層 pill（HITTITE_STORM_CYCLE／STONE_WRATH 單一出處・印＝計） */
 "etruscan52Tick", /* WAVE-52-ETRUSCAN 青銅鏡：臟卜預兆 pill＋墓俑爆裂 pill＋神示／羽兆計時（HARUSPEX／TOMB_BURST 單一出處・印＝計） */
@@ -21497,12 +21504,13 @@ const _NH_WAVE_TICKS=[
 "portugal107Tick", /* WAVE-107-PORTUGAL：變行觸發／預告／轉屬攻速＋pill */
 "ukraine106Tick",
 ];
-let _nhWaveFns=null;
+let _nhWaveFns=null,_nhWaveEarly=0;
 function _nhWaveRun(dt){
-  if(!_nhWaveFns){ _nhWaveFns=[]; for(const n of _NH_WAVE_TICKS){ const f=window[n]; if(typeof f==="function") _nhWaveFns.push(f); } }
-  const F=_nhWaveFns;
-  if(G&&G.enemies&&G.enemies.length>40&&typeof _nfFrame==="number"){ const d2=dt*2; for(let k=_nfFrame%2;k<F.length;k+=2) F[k](d2); return; }
-  for(let k=0;k<F.length;k++) F[k](dt);
+  if(!_nhWaveFns){ _nhWaveFns=[]; _nhWaveEarly=0; for(let i=0;i<_NH_WAVE_TICKS.length;i++){ const f=window[_NH_WAVE_TICKS[i]]; if(typeof f==="function"){ _nhWaveFns.push(f); if(i<36) _nhWaveEarly++; } } }
+  const F=_nhWaveFns,E=_nhWaveEarly;
+  for(let k=0;k<E;k++) F[k](dt);
+  if(G&&G.enemies&&G.enemies.length>40&&typeof _nfFrame==="number"){ const d2=dt*2; for(let k=E+(_nfFrame%2);k<F.length;k+=2) F[k](d2); return; }
+  for(let k=E;k<F.length;k++) F[k](dt);
 }
 /* NH-POLISH6: 537 movement SpdMul factors = one data table + single runner (was 79.9KB typeof+call chain per frame; order/args exact, @=plain factor; goldtouch163/panther165 splice bug fixed — both printed effects were dead x1) */
 const _NH_SPD_MULS=[
@@ -22205,42 +22213,6 @@ twinTick(e, dt);
   G.burns=G.burns||[];
   for(const bz of G.burns){ bz.t-=dt; bz.tick=(bz.tick||0)-dt; if(bz.tick<=0){ bz.tick=0.4; for(const e of G.enemies.slice()){ if(!e.dead&&Math.hypot(e.x-bz.x,e.y-bz.y)<bz.r) damageEnemy(e,5,false,"burn",undefined,undefined,true); } } }
   G.burns=G.burns.filter(bz=>bz.t>0);
-  pollutionTick(dt); /* WAVE-10 相柳污染：毒澤老化／sink 吸毒／玩家污染 tick（同地效同一節奏） */
-  nagaCoilTick(dt); /* WAVE-12 那伽纏縛：層數時限衰減／HUD pill（同地效同一節奏） */
-  mistTick(dt); /* WAVE-13 霧行：霧團生成／漂移／老化＋霧中 HUD pill＋破誓詛咒 pill（同地效同一節奏） */
-  seasiaTick(dt); /* WAVE-17 東南亞：飛頭夜行形態 tick＋夜窗 pill／迷路計時＋pill（同地效同一節奏） */
-  koreaTick(dt); /* WAVE-18 韓國：螭龍升龍 tick＋升龍預告 pill／鬼怪幻影分身 tick（同地效同一節奏） */
-  persiaTick(dt); /* WAVE-19 波斯：蛇毒 tick（蝕血／聖火淨化）＋蛇毒・神鳥之羽 pill（同地效同一節奏） */
-  andesTick(dt); /* WAVE-20 安第斯：坤圖爾俯衝 tick＋俯衝・梯田 pill（同地效同一節奏） */
-  kalevalaTick(dt); /* WAVE-21 卡勒瓦拉：歌者盧恩歌 tick＋歌層・三星磨 pill（同地效同一節奏） */
-  mongoliaTick(dt); /* WAVE-22 蒙古：雙生連攜 tick＋草原風・連攜 pill（同地效同一節奏） */
-  arabiaTick(dt); /* WAVE-23 阿拉伯：沙暴 tick＋沙暴・願片 pill（同地效同一節奏） */
-  balticTick(dt); /* WAVE-24 波羅的海：雷印 tick（層數窗口／喚雷冷卻）＋聖林回復＋雷印・聖林 pill（同地效同一節奏） */
-  namericaTick(dt); /* WAVE-25 北美：靈界相位 tick（相位閘／重返衝擊）＋群獵重算＋相位・群獵 pill（同地效同一節奏） */
-  auroraTick(dt); /* WAVE-26 因紐特：極光週期 tick（大盛加成／攻速）＋寒氣凍結・冷卻倒數＋極光・寒氣 pill（同地效同一節奏） */
-  floodTick(dt); /* WAVE-27 越南：洪水週期 tick（洪窗低地蝕傷／山之子高地回復）＋洪水・血脈 pill（同地效同一節奏） */
-  himmapanTick(dt); /* WAVE-28 泰國：喜瑪潘霧 pill＋夜叉守護 pill／守護圈環（同地效同一節奏） */
-  philippinesTick(dt); /* WAVE-29 菲律賓：月蝕 pill＋影行 pill／蝕窗加速・影時計（同地效同一節奏） */
-  ethiopiaTick(dt); /* WAVE-30 埃塞俄比亞：鬣群 pill＋附靈 pill／群勢時計・附靈時計（同地效同一節奏） */
-  mesopotamiaTick(dt); /* WAVE-31 美索不達米亞：混沌潮 pill＋泥板印 pill／潮勢時計・刻印時計（同地效同一節奏） */
-  romanTick(dt); /* WAVE-32 羅馬：雙面相 pill＋亡者復返 pill／面相時計・升起時計（同地效同一節奏） */
-  georgiaTick(dt); /* WAVE-33 格魯吉亞：卡吉風群 pill＋阿米拉尼鎖鏈 pill／風勢時計・鎖鏈時計（同地效同一節奏） */
-  armeniaTick(dt); /* WAVE-34 亞美尼亞：龍鱗輪轉 pill＋嚎喚 pill／鱗時計・嚎時計・巢主名牌鱗行（同地效同一節奏） */
-  indonesiaTick(dt); /* WAVE-35 印尼：甘美蘭節拍 pill＋利亞克群 pill／破群時計・群勢 tick（同地效同一節奏） */
-  zuluTick(dt);
-  yorubaTick(dt); /* WAVE-37 約魯巴：神諭 pill＋雙生 pill／約魯巴獸神諭・狂怒重算（IFA_OMEN／IBEJI_LINK 單一出處・印＝計） */
-  amazonTick(dt); /* WAVE-38 亞馬遜：幻火 pill＋迷蹤 pill／亞馬遜獸幻火・迷蹤重算（BOITATA_FIRE／BACKWARD_TRAIL 單一出處・印＝計） */
-  yakutTick(dt); /* WAVE-39 雅庫特：鼓點 pill＋凍傷 pill／雅庫特系怪鼓點攻速加速・凍傷凍結時計（SHAMAN_DRUM／FROSTBITE 單一出處・印＝計） */
-  khmerTick(dt); /* WAVE-40 高棉：舞 pill＋盤縛 pill／高棉系怪舞窗攻速加速・盤縛定身時計（APSARA_DANCE／KHMER_COIL 單一出處・印＝計） */ /* WAVE-36 祖魯：雷暴周期 pill＋泥沼 pill／祖魯獸雷暴重算・曼拉姆博泥沼池 tick（同地效同一節奏） */
- basqueTick(dt); /* WAVE-41 巴斯克：風暴 pill＋魅惑 pill／雷擊預警圈結算（MARI_STORM／LAMIAK_CHARM 單一出處・印＝計） */
-  tibetTick(dt); /* WAVE-42 西藏：雪暴 pill＋缺氧 pill（SNOW_BLIZZARD／HYPOXIA 單一出處・印＝計） */
-  hungaryTick(dt); /* WAVE-43 匈牙利：烈火 pill＋詛咒 pill（STEPPE_FIRE／WITCH_CURSE 單一出處・印＝計） */
-  germanicTick(dt); /* WAVE-44 日耳曼：獵行 pill＋金咒 pill（WILD_HUNT／CURSED_GOLD 單一出處・印＝計） */
-  turkicTick(dt); /* WAVE-45 突厥：夢魘壓 pill＋紅衣咒 pill（KARABASAN_PRESS／ALKARISI_CURSE 單一出處・印＝計） */
-  samiTick(dt); /* WAVE-46 薩米：極夜 pill＋巨人握 pill（POLAR_NIGHT／STALLO_GRIP 單一出處・印＝計） */
-  berberTick(dt);
-  phoeniciaTick(dt); /* WAVE-48-PHOENICIA 腓尼基：紫潮 pill＋亞姆回血 pill（TYRIAN_TIDE／YAM_REGEN 單一出處・印＝計） */
-  minoanTick(dt); /* WAVE-49-MINOAN 克里特：迷宮迴廊 pill＋牛頭衝鋒 pill（LABYRINTH_MAZE／MINOTAUR_CHARGE 單一出處・印＝計） */
   _nhWaveRun(dt); /* WAVE-106-UKRAINE：正午相攻速＋迷途徑疊層 pills */ /* WAVE-93-SICILY：埃特納火山週期／摩根娜疊層 pills＋西西里系攻速結算 */ /* WAVE-88-MONTENEGRO：奧羅舞週期／詛咒疊層 pills＋黑山系攻速結算 */ /* WAVE-68-MANDE：史詩週期／尼亞瑪疊層 pills＋曼德系攻速結算 */ /* WAVE-69-LAOS：湄公潮週期／披靈疊層 pills＋寮國系攻速結算 */ /* WAVE-67-AZTEC：太陽週期／羽蛇盤旋 pills＋阿茲特克系攻速＋黑夜回血結算 */ /* WAVE-63-HAITI：盧阿週期／薩麥迪疊層 pills＋海地系攻速結算 */ /* WAVE-62-AKAN：蜘蛛網週期／故事疊層 pills */ /* WAVE-61-TAINO：颶風週期／潮湧 pills＋風推＋潮湧結算 */ /* WAVE-60-NAVAJO：沙暴週期／四峰輪轉 pills＋西峰回血 */ /* WAVE-59-GUARANI：圖帕雷霆週期／凱拉娜詛咒 pills＋圖帕恩賜代劈 */ /* WAVE-58-MAORI 風暴：風暴週期 pill＋怒吼 pill（TAWHIRI_STORM／HAKA_ROAR 單一出處・印＝計） */ /* WAVE-56-HAWAII 火山：火山週期 pill＋夜行者列 pill＋橫掃傷結算（PELE_CYCLE／NIGHT_MARCH 單一出處・印＝計） */ /* WAVE-57-MAYA 冥界：冥界週期 pill＋巴拉姆疊層 pill（XIBALBA_CYCLE／BALAM_STACK 單一出處・印＝計） */ /* WAVE-55-RYUKYU 龍宮：龍宮潮週期 pill＋龍鱗疊層 pill（RYUGU_CYCLE／DRAGONSCALE_STACK 單一出處・印＝計） */ /* WAVE-54-AINU 神居：神威週期 pill＋熊怒疊層 pill（KAMUY_CYCLE／BEAR_WRATH 單一出處・印＝計） */ /* WAVE-53-MYANMAR 納特：靈附週期 pill＋怒靈疊層 pill（NAT_CYCLE／NAT_WRATH 單一出處・印＝計） */ /* WAVE-47-BERBER 柏柏爾：沙暴 pill＋大地回血 pill（SANDSTORM／EARTHBOND 單一出處・印＝計） */
   if(G.mires){ for(const mz of G.mires) mz.t-=dt; G.mires=G.mires.filter(mz=>mz.t>0); }
   if(G.elemChain){ G.elemChain.t-=dt; if(G.elemChain.t<=0){ G.elemChain.steps=0; G.elemChain.last=null; } }
