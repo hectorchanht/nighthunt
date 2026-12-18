@@ -31,7 +31,7 @@ test("tables: 251 contact + 12 projectile, unique, all resolve, sentinels", () =
   assert.equal(proj.entries[11], "khmerCoilOnPlayerHit");
   for (const t of [contact, proj]) {
     assert.equal(new Set(t.entries).size, t.entries.length);
-    for (const n of t.entries) assert.ok(all.includes(`function ${n}(`), n);
+    for (const n of t.entries) assert.ok(all.includes(`function ${n}(`) || all.includes(`const ${n}=`), n); // NH-POLISH33 alias form
   }
 });
 

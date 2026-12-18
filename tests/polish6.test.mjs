@@ -25,7 +25,7 @@ test("table: 537 unique factors, 149 v-arg, 4 sentinels in place, all resolve", 
   assert.deepEqual(entries.filter((e) => e.startsWith("@")),
     ["@mag", "@mud", "@jixing", "@zone"]);
   assert.equal(entries.indexOf("@mag"), 495); // 494 chain factors + reinserted goldtouch163
-  for (const n of names) assert.ok(all.includes(`function ${n}(`), n);
+  for (const n of names) assert.ok(all.includes(`function ${n}(`) || all.includes(`const ${n}=`), n); // NH-POLISH33 alias form
   // splice-bug pair are normal adjacent entries now
   assert.equal(entries.indexOf("pantherSpdMul165"),
     entries.indexOf("goldtouchSpdMul163") + 1);
