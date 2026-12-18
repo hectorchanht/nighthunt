@@ -29,7 +29,7 @@ test("L defined once; direct L()/curLang() picks at scale; declarations intact",
   assert.equal(all.split("function L(o)").length - 1, 1);
   assert.ok(src["nh-b.js"].split("L(").length - 1 >= 72, "nh-b L sites");
   assert.ok(src["nh-c.js"].split("L(").length - 1 >= 80, "nh-c L sites");
-  assert.ok(all.split("const lg=curLang();").length - 1 >= 76, "YUN picks -> curLang");
+  assert.ok(all.split("const lg=curLang();").length - 1 === 1 && all.split("return _nhPickCur(o);").length - 1 === 76, "YUN picks -> curLang (NH-POLISH35 helper)");
   assert.ok(all.split('const L=LANG||"zht";').length - 1 >= 28, "lang picks -> LANG");
   for (const decl of ["let G = null", "let SAVE=loadSave()", "const MONSTER_CORE = {",
     "let selContracts = []", "let LANG=", "const WEAPONS", "const WORLD"]) {
