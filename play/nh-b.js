@@ -3,6 +3,13 @@
 function _nhGatePath(a,b,c){ if(!SAVE) return false; if(SAVE[a]) return true; if(SAVE.keeper && SAVE.keeper[b]) return true; return !!((SAVE.zoneClear||{})[c]); }
 function _nhPickLang(o){ const lg=(LANG)||"zht"; return o[lg]||o.zh; }
 function _nhPickCur(o){ const lg=curLang(); return o[lg]||o.zh; }
+/* NH-POLISH36: 203 BreakTable + 16 BreakFmt + 231 CellDone-special + 33 CellDone-plain + 49 Str-table + 374 isType uniform bodies -> 6 shared helpers (_nhBreakTable/_nhBreakFmt/_nhCellDone/_nhSeen/_nhStr/_nhIn; names/call sites/strings/order verbatim, bespoke variants untouched) */
+function _nhBreakTable(vc,jade,a,b,c,d){ const wp=vc?vc.weakPart:null; return a+(wp?wp.hpFrac:"?")+b+(vc?vc.base.hp:"?")+c+jade()+d; }
+function _nhBreakFmt(vc,a,b,c,d){ const wp=vc?vc.weakPart:null; return a+(wp?wp.hpFrac:"?")+b+(vc?vc.base.hp:"?")+c+(wp?fmtMul(wp.breakDmgMul):"?")+d; }
+function _nhCellDone(k,key,gate){ if(k===key) return globalThis[gate](); return !!(SAVE.seen && SAVE.seen[k]); }
+function _nhSeen(k){ return !!(SAVE.seen && SAVE.seen[k]); }
+function _nhStr(t,k){ const s=t[k]; return s? (s[LANG]||s.en||s.zht): k; }
+function _nhIn(a,x){ return a.indexOf(x)>=0; }
 /* WAVE-18-KOREA 韓國組 sprites（12×12・bake 同一出處；升龍形係螭龍 instance 形態 sprite — ASCEND 切 sprOverride） */
 /* NH-POLISH31: 3862 SPR bake assigns -> data table + loop (order/dups/palette/rows verbatim) */
 const _NH_SPR_B=[["dokkaebi",[
@@ -24268,7 +24275,7 @@ const YAKSHA_AURA = { radius: 120, guardMul: 0.7, priceMul: 1.3, wardMul: 0.85, 
 const THAI_IDS = ["thaiyaksha","khrut","kinnari","krasue","preta","phayanak","sueasaming","yakshaking","nagaking","thotsakan"];
 const THAI_POOL_IDS = ["thaiyaksha","khrut","kinnari","preta","phayanak","sueasaming","yakshaking","nagaking"];
 const YAKSHA_TYPES = ["thaiyaksha","yakshaking"];
-function isThaiType(t){ return THAI_IDS.indexOf(t)>=0; }
+function isThaiType(t){ return _nhIn(THAI_IDS,t); }
 function thailandGateOpen(){ if(!SAVE) return false; if(SAVE.thailandGateOpen) return true; if(SAVE.keeper && SAVE.keeper.phraindra) return true; return !!(SAVE.zoneClear && SAVE.zoneClear.longtien); }
 function mistOnField(){ return !!G && G.mode==="play" && (G.lairId==="himmapan" || (G.enemies||[]).some(function(e){ return e.hp>0 && isThaiType(e.type); })); }
 function mistTeleS(){ return HIMMAPAN_MIST.teleS + ((hasOp("guanwu")) ? HIMMAPAN_MIST.opTeleBonusS : 0); }
@@ -24316,7 +24323,7 @@ const SHADOW_WALK = { solidS: 6, shadowS: 3, teleS: 1.0, wardTeleBonusS: 1, hitM
 const PHIL_IDS = ["kapre","sigbin","tiyanak","duwende","sirena","bungisngis","diwata","sarimanok","santelmo","minokawa","aswang","tikbalang","bakunawa","manananggal"];
 const PHIL_POOL_IDS = ["kapre","sigbin","tiyanak","duwende","sirena","bungisngis","diwata","sarimanok","santelmo"];
 const SHADOW_TYPES = ["sigbin","tiyanak"];
-function isPhilType(t){ return PHIL_IDS.indexOf(t)>=0; }
+function isPhilType(t){ return _nhIn(PHIL_IDS,t); }
 function philippinesGateOpen(){ if(!SAVE) return false; if(SAVE.philippinesGateOpen) return true; if(SAVE.keeper && SAVE.keeper.bathala) return true; return !!(SAVE.zoneClear && SAVE.zoneClear.himmapan); }
 function eclipseOnField(){ return !!G && G.mode==="play" && (G.lairId==="mooneater" || (G.enemies||[]).some(function(e){ return e.hp>0 && isPhilType(e.type); })); }
 function eclipseTeleS(){ return ECLIPSE.teleS + ((hasOp("wangyue")) ? ECLIPSE.opTeleBonusS : 0); }
@@ -24370,7 +24377,7 @@ const ETH_IDS = ["buda","zar","anbessa","adbar","walia","tikur","shifta","budaal
 const ETH_POOL_IDS = ["buda","zar","anbessa","adbar","walia","tikur","shifta","budaalpha","zarking"];
 const BUDA_TYPES = ["buda","budaalpha","greatbuda"];
 const ZAR_TYPES = ["zar","zarking"];
-function isEthType(t){ return ETH_IDS.indexOf(t)>=0; }
+function isEthType(t){ return _nhIn(ETH_IDS,t); }
 function ethiopiaGateOpen(){ if(!SAVE) return false; if(SAVE.ethiopiaGateOpen) return true; if(SAVE.keeper && SAVE.keeper.makeda) return true; return !!(SAVE.zoneClear && SAVE.zoneClear.mooneater); }
 function budaPackFactor(){ let f=1; if(hasOp("sanlie")) f*=1-BUDA_PACK.opCut; if(hasRuneCond("aksumWard")) f*=BUDA_PACK.wardFactor; return f; } /* 散鬣算子削一半・阿克蘇姆符再減半（各自單一出處・印＝計） */
 function packTickEnemy(e, dt){ if(!e || BUDA_TYPES.indexOf(e.type)<0) return; if(e.packBaseSpd===undefined){ e.packBaseSpd=e.spd; e.packBaseDmg=e.dmg; } let n=0; if(G && G.enemies){ for(const o of G.enemies){ if(o!==e && !o.dead && o.hp>0 && BUDA_TYPES.indexOf(o.type)>=0 && Math.hypot(o.x-e.x, o.y-e.y)<=BUDA_PACK.radius) n++; } } const broken = G && (G.budaPackBreakT||0)>0; e.budaPackN = broken?0:n; e.budaPackOn = !broken && n>0; const f = e.budaPackOn? budaPackFactor(): 0; e.spd = e.packBaseSpd * (1 + Math.min(BUDA_PACK.capPct, n*BUDA_PACK.spdPct) * f); e.dmg = Math.round(e.packBaseDmg * (1 + Math.min(BUDA_PACK.capPct, n*BUDA_PACK.atkPct) * f)); }
@@ -24459,7 +24466,7 @@ const JANUS_FACE = { faceS: 12, teleS: 2, opTeleBonus: 2, warAtk: 1.25, warDef: 
 const LEMURES_RISE = { riseHpPct: 0.5, gearHpPct: 0.25, riseTeleS: 1.5, opTeleS: 2.5, wardDmgMul: 0.5 };
 const ROMAN_IDS = ["faunus","strix","larva","caladrius","crocotta","amphisbaena","bonnacon","cacus","alecto","orcus"];
 const ROMAN_POOL_IDS = ["faunus","strix","larva","caladrius","crocotta","amphisbaena","bonnacon","cacus","alecto"];
-function isRomanType(t){ return ROMAN_IDS.indexOf(t)>=0; }
+function isRomanType(t){ return _nhIn(ROMAN_IDS,t); }
 function romanGateOpen(){ if(!SAVE) return false; if(SAVE.romanGateOpen) return true; if(SAVE.keeper && SAVE.keeper.janus) return true; if(SAVE.zoneClear && SAVE.zoneClear.tworivers) return true; return false; }
 function faceTeleS(){ return JANUS_FACE.teleS + ((hasOp("shuangmian")) ? JANUS_FACE.opTeleBonus : 0); }
 function faceWarAtkMul(){ return (hasRuneCond("romanWard")) ? 1+(JANUS_FACE.warAtk-1)*JANUS_FACE.wardFactor : JANUS_FACE.warAtk; }
@@ -24517,7 +24524,7 @@ const KAJI_GALE = { radius: 150, spdPct: 0.15, atkPct: 0.10, capPct: 0.30, break
 const AMIRANI_CHAIN = { cycleS: 14, chainS: 3, teleS: 2, sharePct: 0.25, spdMul: 1.20, opCut: 0.4, wardFactor: 0.5, gearPct: 0.20, mark: 1.30 };
 const GEORGIA_IDS = ["devi","kaji","ali","kudiani","gveleshapi","paskunji","qursha","ochokochi","devi_khan","amirani"];
 const GEORGIA_POOL_IDS = ["devi","kaji","ali","kudiani","gveleshapi","paskunji","qursha","ochokochi","devi_khan"];
-function isGeorgiaType(t){ return GEORGIA_IDS.indexOf(t)>=0; }
+function isGeorgiaType(t){ return _nhIn(GEORGIA_IDS,t); }
 function georgiaGateOpen(){ if(!SAVE) return false; if(SAVE.georgiaGateOpen) return true; if(SAVE.keeper && SAVE.keeper.dali) return true; if(SAVE.zoneClear && SAVE.zoneClear.tworivers) return true; return false; }
 function galeFactor(){ let f=1; if(hasOp("sanfeng")) f*=1-KAJI_GALE.opCut; if(hasRuneCond("galeWard")) f*=KAJI_GALE.wardFactor; return f; } /* 散風算子削一半・高加索符再減半（各自單一出處・印＝計） */
 function galeTickEnemy(e, dt){ if(!e || GEORGIA_IDS.indexOf(e.type)<0) return; if(e.galeBaseSpd===undefined){ e.galeBaseSpd=e.spd; e.galeBaseDmg=e.dmg; } let n=0; if(G && G.enemies){ for(const o of G.enemies){ if(o!==e && !o.dead && o.hp>0 && GEORGIA_IDS.indexOf(o.type)>=0 && Math.hypot(o.x-e.x, o.y-e.y)<=KAJI_GALE.radius) n++; } } const broken = G && (G.galeBreakT||0)>0; e.galeN = broken?0:n; e.galeOn = !broken && n>0; const f = e.galeOn? galeFactor(): 0; e.spd = e.galeBaseSpd * (1 + Math.min(KAJI_GALE.capPct, n*KAJI_GALE.spdPct) * f) * (e.chainOn? AMIRANI_CHAIN.spdMul: 1); e.dmg = Math.round(e.galeBaseDmg * (1 + Math.min(KAJI_GALE.capPct, n*KAJI_GALE.atkPct) * f)); }
@@ -24562,7 +24569,7 @@ const ARALEZ_HOWL = { intervalS: 18, teleS: 2, reviveHpPct: 0.5, radius: 300, ge
 const ARMENIA_IDS = ["armkaji","dev","al","nhang","shahapet","aralez","tsovinar","tork","mher","vishap"];
 const ARMENIA_POOL_IDS = ["armkaji","dev","al","nhang","shahapet","aralez","tsovinar","tork","mher"];
 const VISHAP_KIN = ["vishap","nhang","tsovinar"];
-function isArmeniaType(t){ return ARMENIA_IDS.indexOf(t)>=0; }
+function isArmeniaType(t){ return _nhIn(ARMENIA_IDS,t); }
 function isVishapKin(t){ return VISHAP_KIN.indexOf(t)>=0; }
 function armeniaGateOpen(){ if(!SAVE) return false; if(SAVE.armeniaGateOpen) return true; if(SAVE.keeper && SAVE.keeper.vahagn) return true; if(SAVE.zoneClear && SAVE.zoneClear.caucasus) return true; return false; }
 function scaleCounterOf(el){ for(const k in COUNTERS){ if(COUNTERS[k]===el) return k; } return null; } /* 剋鱗嗰行：COUNTERS 反查（金剋木・木剋土・土剋水・水剋火・火剋金 — 同全域相剋表同一出處） */
@@ -24610,8 +24617,8 @@ const LEAK_PACK = { radius: 150, spdPct: 0.15, atkPct: 0.10, capPct: 0.30, break
 const INDONESIA_IDS = ["kuntilanak","pocong","genderuwo","wewe","tuyul","leak","sundel","calonarang","batarakala","rangda"];
 const INDONESIA_POOL_IDS = ["kuntilanak","pocong","genderuwo","wewe","tuyul","leak","sundel","calonarang","batarakala"];
 const LEAK_TYPES = ["leak","leyak","rangda"];
-function isIndonesiaType(t){ return INDONESIA_IDS.indexOf(t)>=0; }
-function isLeakType(t){ return LEAK_TYPES.indexOf(t)>=0; }
+function isIndonesiaType(t){ return _nhIn(INDONESIA_IDS,t); }
+function isLeakType(t){ return _nhIn(LEAK_TYPES,t); }
 function indonesiaGateOpen(){ if(!SAVE) return false; if(SAVE.indonesiaGateOpen) return true; if(SAVE.keeper && SAVE.keeper.barongid) return true; if(SAVE.zoneClear && SAVE.zoneClear.ararat) return true; return false; }
 function beatClock(){ return (G&&typeof G.time==="number")? G.time : 0; }
 function beatPhase(){ const c=GAMELAN_BEAT.cycleS; return ((beatClock()%c)+c)%c; }
@@ -24654,7 +24661,7 @@ const STORM_CYCLE = { cycleS: 12, calmS: 8, stormS: 4, teleS: 2, dmgMul: 1.30, s
 const MUD_POOL = { radius: 70, teleS: 0.8, lifeS: 6, dropEveryS: 4, maxPools: 12, slow: 0.70, gearSlow: 0.85, durS: 3, opDurS: 1.8, runeDurMul: 0.5 };
 const ZULU_IDS = ["tokoloshe","inkanyamba","mamlambo","impundulu","hlakanyana","umkhovu","grootslang","indlovu","umamba","inkanyamba-great"];
 const ZULU_POOL_IDS = ["tokoloshe","inkanyamba","mamlambo","impundulu","hlakanyana","umkhovu","grootslang","indlovu","umamba"];
-function isZuluType(t){ return ZULU_IDS.indexOf(t)>=0; }
+function isZuluType(t){ return _nhIn(ZULU_IDS,t); }
 function zuluGateOpen(){ if(!SAVE) return false; if(SAVE.zuluGateOpen) return true; if(SAVE.keeper && SAVE.keeper.nomkhubulwane) return true; if(SAVE.zoneClear && SAVE.zoneClear.nusantara) return true; return false; }
 function stormClock(){ return (G&&typeof G.time==="number")? G.time : 0; }
 function stormPhaseT(){ const c=STORM_CYCLE.cycleS; return ((stormClock()%c)+c)%c; }
@@ -24715,7 +24722,7 @@ const IFA_OMEN_TABLE = [
 const IBEJI_LINK = { enrageMul: 1.30, enrageSpdMul: 1.15, runeEnrageMul: 1.15, mark: 1.30, opPoolMul: 1.25 };
 const YORUBA_IDS = ["ibeji","shangoram","ogunhound","oshunmaid","adaba","ifaape","shango-form","oya-form","babaluaye"];
 const YORUBA_POOL_IDS = ["ibeji","shangoram","ogunhound","oshunmaid","adaba","ifaape","shango-form","oya-form"];
-function isYorubaType(t){ return YORUBA_IDS.indexOf(t)>=0; }
+function isYorubaType(t){ return _nhIn(YORUBA_IDS,t); }
 function yorubaGateOpen(){ if(!SAVE) return false; if(SAVE.yorubaGateOpen) return true; if(SAVE.keeper && SAVE.keeper.orunmila) return true; if(SAVE.zoneClear && SAVE.zoneClear.zulu) return true; return false; }
 function omenActive(){ return !!((G&&G.omen&&G.omen.wave===G.wave)); }
 function rollOmen(excludeId){ const t=IFA_OMEN_TABLE.filter(o=>o.id!==excludeId); return t[Math.floor(rng()*t.length)]; }
@@ -24775,7 +24782,7 @@ const BOITATA_FIRE = { cycleS:14, idleS:8, teleS:2, flameS:4, atkMul:1.25, markM
 const BACKWARD_TRAIL = { cycleS:18, idleS:10, teleS:2, trailS:6, evade:0.20, gearEvade:0.10, runeHitMul:0.90, spdMul:1.10, opTeleS:4 };
 const AMAZON_IDS = ["curupira","mapinguari","boitata","iara","saci","cuca","corposeco","mula","anhangan","boiuna"];
 const AMAZON_POOL_IDS = ["curupira","mapinguari","boitata","iara","saci","cuca","corposeco","mula","anhangan"];
-function isAmazonType(t){ return AMAZON_IDS.indexOf(t)>=0; }
+function isAmazonType(t){ return _nhIn(AMAZON_IDS,t); }
 function amazonGateOpen(){ if(!SAVE) return false; if(SAVE.amazonGateOpen) return true; if(SAVE.keeper && SAVE.keeper.tupa) return true; if(SAVE.zoneClear && SAVE.zoneClear.yoruba) return true; return false; }
 function fireTeleS(){ return (hasOp("guanhuo"))? BOITATA_FIRE.opTeleS : BOITATA_FIRE.teleS; } /* 觀火算子：幻火預警 2 秒→4 秒（食靜默段・窗口位置唔郁 — firePhase 單一出處・印＝計） */
 function trailTeleS(){ return (hasOp("xunzong"))? BACKWARD_TRAIL.opTeleS : BACKWARD_TRAIL.teleS; } /* 尋蹤算子：迷蹤預警 2 秒→4 秒（同上 — trailPhase 單一出處・印＝計） */
@@ -24825,7 +24832,7 @@ const SHAMAN_DRUM = { cycleS:16, idleS:10, teleS:2, beatS:4, atkMul:1.25, coldMu
 const FROSTBITE = { maxStacks:5, gearMaxStacks:3, slowPct:0.05, wardSlowPct:0.03, freezeS:1.0, opFreezeS:0.5, mark:1.30 };
 const YAKUT_IDS = ["abaasy","baaybayanay","syulyukyun","ichchi","chyskhaan","udagan","arsandualai","ersogotokh","nurgunbotur","uluutoyon"];
 const YAKUT_POOL_IDS = ["abaasy","baaybayanay","syulyukyun","ichchi","chyskhaan","udagan","arsandualai","ersogotokh","nurgunbotur"];
-function isYakutType(t){ return YAKUT_IDS.indexOf(t)>=0; }
+function isYakutType(t){ return _nhIn(YAKUT_IDS,t); }
 function yakutGateOpen(){ if(!SAVE) return false; if(SAVE.yakutGateOpen) return true; if(SAVE.keeper && SAVE.keeper.yuryungaityytoyon) return true; if(SAVE.zoneClear && SAVE.zoneClear.amazon) return true; return false; }
 function drumTeleS(){ return (hasOp("tinggu"))? SHAMAN_DRUM.opTeleS : SHAMAN_DRUM.teleS; } /* 聽鼓算子：鼓點預警 2 秒→4 秒（食閒段・窗口位置唔郁 — drumPhase 單一出處・印＝計） */
 function drumPhase(){ if(!G||!yakutGateOpen()) return "idle"; const t=(G.time||0)%SHAMAN_DRUM.cycleS; const w0=SHAMAN_DRUM.idleS+SHAMAN_DRUM.teleS; if(t>=w0) return "beat"; if(t>=w0-drumTeleS()) return "telegraph"; return "idle"; }
@@ -24886,7 +24893,7 @@ const APSARA_DANCE = { cycleS:10, idleS:6, teleS:1, danceS:3, atkMul:1.25, gearA
 const KHMER_COIL = { maxStacks:6, gearMaxStacks:3, slowPct:0.04, wardSlowPct:0.02, rootS:1.0, opRootS:0.5 };
 const KHMER_IDS = ["apsara","neak","preahko","kenar","mrenhkongveal","hanuman","sovanmachha","kumbhakarna","ahp","krongreap"];
 const KHMER_POOL_IDS = ["apsara","neak","preahko","kenar","mrenhkongveal","hanuman","sovanmachha","kumbhakarna","ahp"];
-function isKhmerType(t){ return KHMER_IDS.indexOf(t)>=0; }
+function isKhmerType(t){ return _nhIn(KHMER_IDS,t); }
 function khmerGateOpen(){ if(!SAVE) return false; if(SAVE.khmerGateOpen) return true; if(SAVE.keeper && SAVE.keeper.preahpisnukar) return true; if(SAVE.zoneClear && SAVE.zoneClear.yakut) return true; return false; }
 function danceTeleS(){ return (hasOp("kanwu"))? APSARA_DANCE.opTeleS : APSARA_DANCE.teleS; } /* 觀舞算子（key kanwu — guanwu 俾 WAVE-28 觀霧算子用咗，照 brief 改名規則分開）：舞預警 1 秒→2 秒（食閒段・窗口位置唔郁 — dancePhase 單一出處・印＝計） */
 function dancePhase(){ if(!G||!khmerGateOpen()) return "idle"; const t=(G.time||0)%APSARA_DANCE.cycleS; const w0=APSARA_DANCE.idleS+APSARA_DANCE.teleS; if(t>=w0) return "dance"; if(t>=w0-danceTeleS()) return "telegraph"; return "idle"; }
@@ -24943,7 +24950,7 @@ const MARI_STORM = { cycleS:16, calmS:10, teleS:2, stormS:4, atkMul:1.25, gearAt
 const LAMIAK_CHARM = { cycleS:20, idleS:15, teleS:2, charmS:3, opCharmS:1.5, miss:0.30, gearMiss:0.15, hitMul:0.70, sigilHitMul:0.85 };
 const BASQUE_IDS = ["basajaun","akerbeltz","lamiak","mamarro","inguma","sorgina","olentzero","tartalo","gaueko","herensuge"];
 const BASQUE_POOL_IDS = ["basajaun","akerbeltz","lamiak","mamarro","inguma","sorgina","olentzero"];
-function isBasqueType(t){ return BASQUE_IDS.indexOf(t)>=0; }
+function isBasqueType(t){ return _nhIn(BASQUE_IDS,t); }
 function basqueGateOpen(){ if(!SAVE) return false; if(SAVE.basqueGateOpen) return true; if(SAVE.keeper && SAVE.keeper.mari) return true; if(SAVE.zoneClear && SAVE.zoneClear.khmer) return true; return false; }
 function stormTeleS(){ return (hasOp("bilan"))? MARI_STORM.opTeleS : MARI_STORM.teleS; } /* 避嵐算子：風暴預警 2 秒→4 秒（食平靜段・窗口位置唔郁 — stormPhase 單一出處・印＝計） */
 function stormPhase(){ if(!G||!basqueGateOpen()) return "calm"; const t=(G.time||0)%MARI_STORM.cycleS; const w0=MARI_STORM.calmS+MARI_STORM.teleS; if(t>=w0) return "storm"; if(t>=w0-stormTeleS()) return "telegraph"; return "calm"; }
@@ -25003,7 +25010,7 @@ const SNOW_BLIZZARD = { cycleS:18, calmS:12, teleS:2, blizzardS:4, atkMul:1.25, 
 const HYPOXIA = { maxStacks:6, gearMaxStacks:4, slowPct:0.04, wardSlowPct:0.025, missPct:0.03, wardMissPct:0.02, stunS:1.2, opStunS:0.6 };
 const TIBET_IDS = ["srinpo","klu","mamo","theurang","sengge","migoi","dre","gurkar","shelkar","lutsen"];
 const TIBET_POOL_IDS = ["srinpo","klu","mamo","theurang","sengge","migoi","dre"];
-function isTibetType(t){ return TIBET_IDS.indexOf(t)>=0; }
+function isTibetType(t){ return _nhIn(TIBET_IDS,t); }
 function tibetGateOpen(){ if(!SAVE) return false; if(SAVE.tibetGateOpen) return true; if(SAVE.keeper && SAVE.keeper.gesar) return true; if(SAVE.zoneClear && SAVE.zoneClear.basque) return true; return false; }
 function blizzardTeleS(){ return (hasOp("houfeng"))? SNOW_BLIZZARD.opTeleS : SNOW_BLIZZARD.teleS; } /* 候風算子：雪暴預警 2 秒→4 秒（食平靜段・窗口位置唔郁 — blizzardPhase 單一出處・印＝計） */
 function blizzardPhase(){ if(!G||!tibetGateOpen()) return "calm"; const t=(G.time||0)%SNOW_BLIZZARD.cycleS; const w0=SNOW_BLIZZARD.calmS+SNOW_BLIZZARD.teleS; if(t>=w0) return "blizzard"; if(t>=w0-blizzardTeleS()) return "telegraph"; return "calm"; }
@@ -25064,8 +25071,8 @@ const WITCH_CURSE = { maxStacks:6, gearMaxStacks:4, atkCutPct:0.05, wardAtkCutPc
 const HUNGARY_IDS = ["liderc","boszorkany","garaboncias","ordog","vasorru","szepasszony","markolab","taltos","csodaszarvas","sarkany"];
 const HUNGARY_POOL_IDS = ["liderc","boszorkany","garaboncias","ordog","vasorru","szepasszony","markolab"];
 const CURSE_SRC_IDS = ["boszorkany","vasorru"];
-function isHungaryType(t){ return HUNGARY_IDS.indexOf(t)>=0; }
-function isCurseType(t){ return CURSE_SRC_IDS.indexOf(t)>=0; }
+function isHungaryType(t){ return _nhIn(HUNGARY_IDS,t); }
+function isCurseType(t){ return _nhIn(CURSE_SRC_IDS,t); }
 function hungaryGateOpen(){ if(!SAVE) return false; if(SAVE.hungaryGateOpen) return true; if(SAVE.keeper && SAVE.keeper.turul) return true; if(SAVE.zoneClear && SAVE.zoneClear.tibet) return true; return false; }
 function steppeTeleS(){ return (hasOp("wanghuo"))? STEPPE_FIRE.opTeleS : STEPPE_FIRE.teleS; } /* 望火算子：烈火預警 2 秒→4 秒（食平靜段・窗口位置唔郁 — steppePhase 單一出處・印＝計） */
 function steppePhase(){ if(!G||!hungaryGateOpen()) return "calm"; const t=(G.time||0)%STEPPE_FIRE.cycleS; const w0=STEPPE_FIRE.calmS+STEPPE_FIRE.teleS; if(t>=w0) return "fire"; if(t>=w0-steppeTeleS()) return "telegraph"; return "calm"; }
@@ -25123,8 +25130,8 @@ const CURSED_GOLD = { maxStacks:6, gearMaxStacks:4, atkCutPct:0.05, spdCutPct:0.
 const GERMANIC_IDS = ["lindworm","nibelung","krampus","lorelei","ruebezahl","changeling","wildrider","alberich","erlking","fafnir"];
 const GERMANIC_POOL_IDS = ["lindworm","nibelung","krampus","lorelei","ruebezahl","changeling","wildrider"];
 const GOLD_SRC_IDS = ["nibelung","alberich","fafnir"];
-function isGermanicType(t){ return GERMANIC_IDS.indexOf(t)>=0; }
-function isGoldType(t){ return GOLD_SRC_IDS.indexOf(t)>=0; }
+function isGermanicType(t){ return _nhIn(GERMANIC_IDS,t); }
+function isGoldType(t){ return _nhIn(GOLD_SRC_IDS,t); }
 function germanicGateOpen(){ if(!SAVE) return false; if(SAVE.germanicGateOpen) return true; if(SAVE.keeper && SAVE.keeper.nerthus) return true; if(SAVE.zoneClear && SAVE.zoneClear.hungary) return true; return false; }
 function huntTeleS(){ return (hasOp("wanglie"))? WILD_HUNT.opTeleS : WILD_HUNT.teleS; } /* 望獵算子：獵行預警 2 秒→4 秒（食閒段・窗口位置唔郁 — huntPhase 單一出處・印＝計） */
 function huntPhase(){ if(!G||!germanicGateOpen()) return "idle"; const t=(G.time||0)%WILD_HUNT.cycleS; const w0=WILD_HUNT.idleS+WILD_HUNT.teleS; if(t>=w0) return "hunt"; if(t>=w0-huntTeleS()) return "telegraph"; return "idle"; }
@@ -25185,8 +25192,8 @@ const ALKARISI_CURSE = { maxStacks:6, gearMaxStacks:4, atkCutPct:0.05, wardAtkCu
 const TURKIC_IDS = ["karabasan","alkarisi","gulyabani","peri","dev","cin","hortlak","sahmeran","karakoncolos","tepegoz"];
 const TURKIC_POOL_IDS = ["karabasan","alkarisi","gulyabani","peri","dev","cin","hortlak"];
 const REDCURSE_SRC_IDS = ["alkarisi"];
-function isTurkicType(t){ return TURKIC_IDS.indexOf(t)>=0; }
-function isRedcurseType(t){ return REDCURSE_SRC_IDS.indexOf(t)>=0; }
+function isTurkicType(t){ return _nhIn(TURKIC_IDS,t); }
+function isRedcurseType(t){ return _nhIn(REDCURSE_SRC_IDS,t); }
 function turkicGateOpen(){ if(!SAVE) return false; if(SAVE.turkicGateOpen) return true; if(SAVE.keeper && SAVE.keeper.tengri) return true; if(SAVE.zoneClear && SAVE.zoneClear.germanic) return true; return false; }
 function pressTeleS(){ return (hasOp("wangmeng"))? KARABASAN_PRESS.opTeleS : KARABASAN_PRESS.teleS; } /* 望夢算子：夢魘壓預警 2 秒→4 秒（食靜段・窗口位置唔郁 — pressPhase 單一出處・印＝計） */
 function pressPhase(){ if(!G||!turkicGateOpen()) return "calm"; const t=(G.time||0)%KARABASAN_PRESS.cycleS; const w0=KARABASAN_PRESS.calmS+KARABASAN_PRESS.teleS; if(t>=w0) return "press"; if(t>=w0-pressTeleS()) return "telegraph"; return "calm"; }
@@ -25246,8 +25253,8 @@ const STALLO_GRIP = { maxStacks:6, gearMaxStacks:4, spdCutPct:0.04, dmgTakenPct:
 const SAMI_IDS = ["stallo","ulda","eahpadus","saivo","cahceravga","gand","bieggolmai","stallo_king","ulda_queen","ruohtta"];
 const SAMI_POOL_IDS = ["stallo","ulda","eahpadus","saivo","cahceravga","gand","bieggolmai"];
 const GRIP_SRC_IDS = ["stallo","stallo_king"];
-function isSamiType(t){ return SAMI_IDS.indexOf(t)>=0; }
-function isGripType(t){ return GRIP_SRC_IDS.indexOf(t)>=0; }
+function isSamiType(t){ return _nhIn(SAMI_IDS,t); }
+function isGripType(t){ return _nhIn(GRIP_SRC_IDS,t); }
 function samiGateOpen(){ if(!SAVE) return false; if(SAVE.samiGateOpen) return true; if(SAVE.keeper && SAVE.keeper.beaivi) return true; if(SAVE.zoneClear && SAVE.zoneClear.turkic) return true; return false; }
 function polarTeleS(){ return (hasOp("wangye"))? POLAR_NIGHT.opTeleS : POLAR_NIGHT.teleS; } /* 望夜算子：極夜預警 2 秒→4 秒（食靜段・窗口位置唔郁 — polarPhase 單一出處・印＝計） */
 function polarPhase(){ if(!G||!samiGateOpen()) return "calm"; const t=(G.time||0)%POLAR_NIGHT.cycleS; const w0=POLAR_NIGHT.calmS+POLAR_NIGHT.teleS; if(t>=w0) return "night"; if(t>=w0-polarTeleS()) return "telegraph"; return "calm"; }
@@ -25308,8 +25315,8 @@ const EARTHBOND = { regenPct:0.02, gearRegenPct:0.008, sigilRegenPct:0.01, opAir
 const BERBER_IDS = ["anzarling","gurzil","antaios","ifri","aisha","tassili","sahara","antaios_king","aisha_queen","anzar"];
 const BERBER_POOL_IDS = ["anzarling","gurzil","antaios","ifri","aisha","tassili","sahara"];
 const EARTHBOND_SRC_IDS = ["antaios","antaios_king"];
-function isBerberType(t){ return BERBER_IDS.indexOf(t)>=0; }
-function isEarthbondType(t){ return EARTHBOND_SRC_IDS.indexOf(t)>=0; }
+function isBerberType(t){ return _nhIn(BERBER_IDS,t); }
+function isEarthbondType(t){ return _nhIn(EARTHBOND_SRC_IDS,t); }
 function berberGateOpen(){ if(!SAVE) return false; if(SAVE.berberGateOpen) return true; if(SAVE.keeper && SAVE.keeper.atlas) return true; if(SAVE.zoneClear && SAVE.zoneClear.sami) return true; return false; }
 function sandTeleS(){ return (hasOp("guansha"))? BERBER_SANDSTORM.opTeleS : BERBER_SANDSTORM.teleS; } /* 觀沙算子：沙暴預警 3 秒→4 秒（食靜段・窗口位置唔郁 — sandPhase 單一出處・印＝計） */
 function sandPhase(){ if(!G||!berberGateOpen()) return "calm"; const t=(G.time||0)%BERBER_SANDSTORM.cycleS; const w0=BERBER_SANDSTORM.calmS+BERBER_SANDSTORM.teleS; if(t>=w0) return "storm"; if(t>=w0-sandTeleS()) return "telegraph"; return "calm"; }
@@ -25359,8 +25366,8 @@ const YAM_REGEN = { regenPct:0.02, gearRegenPct:0.008, sigilRegenPct:0.01, opDry
 const PHOENICIA_IDS = ["anakim","tannin","resheph","dagonling","baalbeast","motshade","melqartlion","lotan","ogking","yam"];
 const PHOENICIA_POOL_IDS = ["anakim","tannin","resheph","dagonling","baalbeast","motshade","melqartlion"];
 const YAM_REGEN_SRC_IDS = ["tannin","yam"];
-function isPhoeniciaType(t){ return PHOENICIA_IDS.indexOf(t)>=0; }
-function isYamRegenType(t){ return YAM_REGEN_SRC_IDS.indexOf(t)>=0; }
+function isPhoeniciaType(t){ return _nhIn(PHOENICIA_IDS,t); }
+function isYamRegenType(t){ return _nhIn(YAM_REGEN_SRC_IDS,t); }
 function phoeniciaGateOpen(){ if(!SAVE) return false; if(SAVE.phoeniciaGateOpen) return true; if(SAVE.keeper && SAVE.keeper.baal) return true; if(SAVE.zoneClear && SAVE.zoneClear.berber) return true; return false; }
 function tideTeleS(){ return (hasOp("guanchao"))? TYRIAN_TIDE.opTeleS : TYRIAN_TIDE.teleS; } /* 觀潮算子：紫潮預警 3 秒→4 秒（食靜段・窗口位置唔郁 — tidePhase 單一出處・印＝計） */
 function tidePhase(){ if(!G||!phoeniciaGateOpen()) return "calm"; const t=(G.time||0)%TYRIAN_TIDE.cycleS; const w0=TYRIAN_TIDE.calmS+TYRIAN_TIDE.teleS; if(t>=w0) return "tide"; if(t>=w0-tideTeleS()) return "telegraph"; return "calm"; }
@@ -25413,8 +25420,8 @@ const MINOTAUR_CHARGE = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, takenP
 const MINOAN_IDS = ["bullleaper","labrysguard","snakepriestess","kouretes","griffin","whitebull","dolphinspirit","minos","icarus","minotaur"];
 const MINOAN_POOL_IDS = ["bullleaper","labrysguard","snakepriestess","kouretes","griffin","whitebull","dolphinspirit"];
 const BULL_IDS = ["minotaur","whitebull","bullleaper"];
-function isMinoanType(t){ return MINOAN_IDS.indexOf(t)>=0; }
-function isBullType(t){ return BULL_IDS.indexOf(t)>=0; }
+function isMinoanType(t){ return _nhIn(MINOAN_IDS,t); }
+function isBullType(t){ return _nhIn(BULL_IDS,t); }
 function minoanGateOpen(){ if(!SAVE) return false; if(SAVE.minoanGateOpen) return true; if(SAVE.keeper && SAVE.keeper.europa) return true; if(SAVE.zoneClear && SAVE.zoneClear.phoenicia) return true; return false; }
 function mazeTeleS(){ return (hasOp("xunlu"))? LABYRINTH_MAZE.opTeleS : LABYRINTH_MAZE.teleS; } /* 尋路算子：迷宮預警 3 秒→4 秒（食靜段・窗口位置唔郁 — mazePhase 單一出處・印＝計） */
 function mazePhase(){ if(!G||!minoanGateOpen()) return "calm"; const t=(G.time||0)%LABYRINTH_MAZE.cycleS; const w0=LABYRINTH_MAZE.calmS+LABYRINTH_MAZE.teleS; if(t>=w0) return "maze"; if(t>=w0-mazeTeleS()) return "telegraph"; return "calm"; }
@@ -25477,7 +25484,7 @@ const DELUGE_CYCLE = { cycleS:25, calmS:15, teleS:3, floodS:7, atkMul:1.25, gear
 const DIVINE_VERDICT = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, takenPerStack:0.02, sigilSpdPerStack:0.02, sigilTakenPerStack:0.01, rootS:1.2, opRootS:0.6 };
 const MESO50_IDS = ["utukku","lamashtu","rabisu","ekimmu","asag","gugalanna","sebitti","ereshkigal","nergal","tiamatflood"];
 const MESO50_POOL_IDS = ["utukku","lamashtu","rabisu","ekimmu","asag","gugalanna","sebitti"];
-function isMeso50Type(t){ return MESO50_IDS.indexOf(t)>=0; }
+function isMeso50Type(t){ return _nhIn(MESO50_IDS,t); }
 function delugeGateOpen(){ if(!SAVE) return false; if(SAVE.delugeGateOpen) return true; if(SAVE.keeper && SAVE.keeper.enkidu) return true; if(SAVE.zoneClear && SAVE.zoneClear.minoan) return true; return false; }
 function delugeTeleS(){ return (hasOp("guanhong"))? DELUGE_CYCLE.opTeleS : DELUGE_CYCLE.teleS; } /* 觀洪算子：洪水預警 3 秒→4 秒（食靜段・窗口位置唔郁 — delugePhase 單一出處・印＝計） */
 function delugePhase(){ if(!G||!delugeGateOpen()) return "calm"; const t=(G.time||0)%DELUGE_CYCLE.cycleS; const w0=DELUGE_CYCLE.calmS+DELUGE_CYCLE.teleS; if(t>=w0) return "flood"; if(t>=w0-delugeTeleS()) return "telegraph"; return "calm"; }
@@ -25535,7 +25542,7 @@ const HITTITE_STORM_CYCLE = { cycleS:25, calmS:15, teleS:3, stormS:7, atkMul:1.2
 const STONE_WRATH = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, takenPerStack:0.02, sigilSpdPerStack:0.02, sigilTakenPerStack:0.01, rootS:1.2, opRootS:0.6 };
 const HITTITE_IDS = ["ullikummi","liongate","stormeagle","charioteer","templepriest","hound","divinebee","illuyanka","telipinu","kumarbi"];
 const HITTITE_POOL_IDS = ["ullikummi","liongate","stormeagle","charioteer","templepriest","hound","divinebee"];
-function isHittiteType(t){ return HITTITE_IDS.indexOf(t)>=0; }
+function isHittiteType(t){ return _nhIn(HITTITE_IDS,t); }
 function hittiteGateOpen(){ if(!SAVE) return false; if(SAVE.hittiteGateOpen) return true; if(SAVE.keeper && SAVE.keeper.teshub) return true; if(SAVE.zoneClear && SAVE.zoneClear.abzu) return true; return false; }
 function hittiteTeleS(){ return (hasOp("guanlei"))? HITTITE_STORM_CYCLE.opTeleS : HITTITE_STORM_CYCLE.teleS; } /* 觀雷算子：風暴預警 3 秒→4 秒（食靜段・窗口位置唔郁 — hittiteStormPhase 單一出處・印＝計） */
 function hittiteStormPhase(){ if(!G||!hittiteGateOpen()) return "calm"; const t=(G.time||0)%HITTITE_STORM_CYCLE.cycleS; const w0=HITTITE_STORM_CYCLE.calmS+HITTITE_STORM_CYCLE.teleS; if(t>=w0) return "storm"; if(t>=w0-hittiteTeleS()) return "telegraph"; return "calm"; }
@@ -25592,7 +25599,7 @@ const HARUSPEX = { dropChance:0.25, gearDropChance:0.40, kinds:["hepar","cor","p
 const TOMB_BURST = { chance:0.30, teleS:2, opTeleS:3, burstR:120, burstDmg:26, effigyHp:20, gearDmgMul:0.5, sigilDmgMul:0.5 };
 const ETRUSCAN_IDS = ["lasa","maris","hinthial","phersu","vetis","calu","culsu","charun","vanth","tuchulcha"];
 const ETRUSCAN_POOL_IDS = ["lasa","maris","hinthial","phersu","vetis","calu","culsu"];
-function isEtruscanType(t){ return ETRUSCAN_IDS.indexOf(t)>=0; }
+function isEtruscanType(t){ return _nhIn(ETRUSCAN_IDS,t); }
 function etruscanGateOpen(){ if(!SAVE) return false; if(SAVE.etruscanGateOpen) return true; if(SAVE.keeper && SAVE.keeper.tinia) return true; if(SAVE.zoneClear && SAVE.zoneClear.hittite) return true; return false; }
 function haruspexDropChance(){ return (gearTier("buzhe")>0)? HARUSPEX.gearDropChance : HARUSPEX.dropChance; } /* 臟卜掉率現值：卜者 → 40%（印＝計） */
 function haruspexRevealS(){ return (hasOp("zhanbu"))? HARUSPEX.opRevealS : HARUSPEX.revealS; } /* 神示秒數現值：占卜算子 → 15 秒（印＝計） */
@@ -25649,7 +25656,7 @@ const NAT_WRATH = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, takenPerStac
 function fmtMul(v){ const r3=Math.round(v*1000); return (r3%10===0)? (r3/1000).toFixed(2) : (r3/1000).toFixed(3); } /* WAVE-53-MYANMAR 倍率印法：照常數表原樣印 — 兩位小數為常態（1.10→「1.10」・1.20→「1.20」），第三位小數非零先印三位（1.125→「1.125」）；唔用裸 String()，免 JS 食走尾零（1.10 誤印「1.1」）。所有 WAVE-53 倍率印位（規則行／HUD pill）一律經呢度，讀表值唔重打字（印＝計） */
 const MYANMAR_IDS = ["shwehpyingyi","shwehpyinlay","minkyawzwa","thonbanhla","kogyikyaw","shwekyunpin","yunbayin","mahagiri","popamedaw","thagyamin"];
 const MYANMAR_POOL_IDS = ["shwehpyingyi","shwehpyinlay","minkyawzwa","thonbanhla","kogyikyaw","shwekyunpin","yunbayin"];
-function isMyanmarType(t){ return MYANMAR_IDS.indexOf(t)>=0; }
+function isMyanmarType(t){ return _nhIn(MYANMAR_IDS,t); }
 function myanmarGateOpen(){ if(!SAVE) return false; if(SAVE.myanmarGateOpen) return true; if(SAVE.keeper && SAVE.keeper.nagaraja) return true; if(SAVE.zoneClear && SAVE.zoneClear.etruscan) return true; return false; }
 function natTeleS(){ return (hasOp("guanling"))? NAT_CYCLE.opTeleS : NAT_CYCLE.teleS; } /* 靈附預警秒數現值：觀靈算子 → 4 秒（食平靜段・窗口位置唔郁 — natCyclePhase 單一出處・印＝計） */
 function natCyclePhase(){ if(!G||!myanmarGateOpen()) return "calm"; const t=(G.time||0)%NAT_CYCLE.cycleS; const w0=NAT_CYCLE.calmS+NAT_CYCLE.teleS; if(t>=w0 && t<w0+NAT_CYCLE.possS) return "possession"; if(t>=w0-natTeleS() && t<w0) return "telegraph"; return "calm"; }
@@ -25698,7 +25705,7 @@ const KAMUY_CYCLE = { cycleS:25, calmS:15, teleS:3, winS:7, atkMul:1.25, gearAtk
 const BEAR_WRATH = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, takenPerStack:0.02, sigilSpdPerStack:0.02, sigilTakenPerStack:0.01, stunS:1.2, opStunS:0.6 };
 const AINU_IDS = ["kamuychep","yukkamuy","reppunkamuy","wenkamuy","inaukamuy","cisekamuy","kimuncub","kannakamuy","kotankor","kimunkamuy"];
 const AINU_POOL_IDS = ["kamuychep","yukkamuy","reppunkamuy","wenkamuy","inaukamuy","cisekamuy","kimuncub"];
-function isAinuType(t){ return AINU_IDS.indexOf(t)>=0; }
+function isAinuType(t){ return _nhIn(AINU_IDS,t); }
 function ainuGateOpen(){ if(!SAVE) return false; if(SAVE.ainuGateOpen) return true; if(SAVE.keeper && SAVE.keeper.apefuchi) return true; if(SAVE.zoneClear && SAVE.zoneClear.myanmar) return true; return false; }
 function kamuyTeleS(){ return (hasOp("guanshenwei"))? KAMUY_CYCLE.opTeleS : KAMUY_CYCLE.teleS; } /* 神威預警秒數現值：觀神威算子 → 4 秒（食平靜段・窗口位置唔郁 — kamuyCyclePhase 單一出處・印＝計） */
 function kamuyCyclePhase(){ if(!G||!ainuGateOpen()) return "calm"; const t=(G.time||0)%KAMUY_CYCLE.cycleS; const w0=KAMUY_CYCLE.calmS+KAMUY_CYCLE.teleS; if(t>=w0 && t<w0+KAMUY_CYCLE.winS) return "kamuy"; if(t>=w0-kamuyTeleS() && t<w0) return "telegraph"; return "calm"; }
@@ -25747,7 +25754,7 @@ const RYUGU_CYCLE = { cycleS:25, calmS:15, teleS:3, winS:7, atkMul:1.25, gearAtk
 const DRAGONSCALE_STACK = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, takenPerStack:0.02, sigilSpdPerStack:0.02, sigilTakenPerStack:0.01, stunS:1.2, opStunS:0.6 };
 const RYUKYU_IDS = ["shisa","kijimuna","habu","mabuiwraith","umihabu","majimun","sangorei","akamataa","bunagaya","ryujin"];
 const RYUKYU_POOL_IDS = ["shisa","kijimuna","habu","mabuiwraith","umihabu","majimun","sangorei"];
-function isRyukyuType(t){ return RYUKYU_IDS.indexOf(t)>=0; }
+function isRyukyuType(t){ return _nhIn(RYUKYU_IDS,t); }
 function ryukyuGateOpen(){ if(!SAVE) return false; if(SAVE.ryukyuGateOpen) return true; if(SAVE.keeper && SAVE.keeper.unjami) return true; if(SAVE.zoneClear && SAVE.zoneClear.ainu) return true; return false; }
 function ryuguTeleS(){ return (hasOp("guanchao55"))? RYUGU_CYCLE.opTeleS : RYUGU_CYCLE.teleS; } /* 龍宮潮預警秒數現值：觀潮算子 → 4 秒（食平靜段・窗口位置唔郁 — ryuguCyclePhase 單一出處・印＝計） */
 function ryuguCyclePhase(){ if(!G||!ryukyuGateOpen()) return "calm"; const t=(G.time||0)%RYUGU_CYCLE.cycleS; const w0=RYUGU_CYCLE.calmS+RYUGU_CYCLE.teleS; if(t>=w0 && t<w0+RYUGU_CYCLE.winS) return "tide"; if(t>=w0-ryuguTeleS() && t<w0) return "telegraph"; return "calm"; }
@@ -25798,7 +25805,7 @@ const PELE_CYCLE = { cycleS:25, calmS:15, teleS:3, winS:7, atkMul:1.25, gearAtkM
 const NIGHT_MARCH = { cycleS:40, teleS:3, sweepS:5, dmg:16, tickS:0.5, bandHalf:70, spdBonus:0.25, gearDmgMul:0.5, opTeleS:5, sigilSpdMul:0.5 };
 const HAWAII_IDS = ["menehune","moo","mano","pueo","huakai","pohaku","alae","kamapuaa","hiiaka","namaka"];
 const HAWAII_POOL_IDS = ["menehune","moo","mano","pueo","huakai","pohaku","alae"];
-function isHawaiiType(t){ return HAWAII_IDS.indexOf(t)>=0; }
+function isHawaiiType(t){ return _nhIn(HAWAII_IDS,t); }
 function hawaiiGateOpen(){ if(!SAVE) return false; if(SAVE.hawaiiGateOpen) return true; if(SAVE.keeper && SAVE.keeper.pele) return true; if(SAVE.zoneClear && SAVE.zoneClear.ryukyu) return true; return false; }
 function peleTeleS(){ return (hasOp("guanhuoshan"))? PELE_CYCLE.opTeleS : PELE_CYCLE.teleS; } /* 火山預警秒數現值：觀火山算子 → 4 秒（食平靜段・窗口位置唔郁 — peleCyclePhase 單一出處・印＝計） */
 function peleCyclePhase(){ if(!G||!hawaiiGateOpen()) return "calm"; const t=(G.time||0)%PELE_CYCLE.cycleS; const w0=PELE_CYCLE.calmS+PELE_CYCLE.teleS; if(t>=w0 && t<w0+PELE_CYCLE.winS) return "eruption"; if(t>=w0-peleTeleS() && t<w0) return "telegraph"; return "calm"; }
@@ -25854,7 +25861,7 @@ const XIBALBA_CYCLE = { cycleS:25, calmS:15, teleS:3, winS:7, atkMul:1.25, gearA
 const BALAM_STACK = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, takenPerStack:0.02, sigilSpdPerStack:0.02, sigilTakenPerStack:0.01, stunS:1.2, opStunS:0.6 };
 const MAYA_IDS = ["camazotz57","alux","balam","zipacna","cabrakan","xtabay","kisin","hun-came","vucub-came","ahpuch"];
 const MAYA_POOL_IDS = ["camazotz57","alux","balam","zipacna","cabrakan","xtabay","kisin"];
-function isMayaType(t){ return MAYA_IDS.indexOf(t)>=0; }
+function isMayaType(t){ return _nhIn(MAYA_IDS,t); }
 function mayaGateOpen(){ if(!SAVE) return false; if(SAVE.mayaGateOpen) return true; if(SAVE.keeper && SAVE.keeper.kukulkan) return true; if(SAVE.zoneClear && SAVE.zoneClear.hawaii) return true; return false; }
 function xibalbaTeleS(){ return (hasOp("guanming"))? XIBALBA_CYCLE.opTeleS : XIBALBA_CYCLE.teleS; } /* 冥界預警秒數現值：觀冥算子 → 4 秒（食平靜段・窗口位置唔郁 — xibalbaCyclePhase 單一出處・印＝計） */
 function xibalbaCyclePhase(){ if(!G||!mayaGateOpen()) return "calm"; const t=(G.time||0)%XIBALBA_CYCLE.cycleS; const w0=XIBALBA_CYCLE.calmS+XIBALBA_CYCLE.teleS; if(t>=w0 && t<w0+XIBALBA_CYCLE.winS) return "trial"; if(t>=w0-xibalbaTeleS() && t<w0) return "telegraph"; return "calm"; }
@@ -25903,7 +25910,7 @@ const TAWHIRI_STORM = { cycleS:20, calmS:12, teleS:3, winS:5, dmgMul:1.25, gearD
 const HAKA_ROAR = { cycleS:24, idleS:19, teleS:2, winS:3, miss:0.25, gearMiss:0.12, opWinS:1.5, sigilHitMul:0.88 };
 const MAORI_IDS = ["taniwha","patupaiarehe","moa","tuatara","wheke","kuri","pekapeka","pouakai","muturangi","tawhirimatea"];
 const MAORI_POOL_IDS = ["taniwha","patupaiarehe","moa","tuatara","wheke","kuri","pekapeka"];
-function isMaoriType(t){ return MAORI_IDS.indexOf(t)>=0; }
+function isMaoriType(t){ return _nhIn(MAORI_IDS,t); }
 function maoriGateOpen(){ if(!SAVE) return false; if(SAVE.maoriGateOpen) return true; if(SAVE.keeper && SAVE.keeper.maui) return true; if(SAVE.zoneClear && SAVE.zoneClear.xibalba) return true; return false; }
 function tawhiriTeleS(){ return (hasOp("stormwatch"))? TAWHIRI_STORM.opTeleS : TAWHIRI_STORM.teleS; } /* 風暴預警秒數現值：觀風算子 → 5 秒（食平靜段・窗口位置唔郁 — tawhiriStormPhase 單一出處・印＝計） */
 function tawhiriStormPhase(){ if(!G||!maoriGateOpen()) return "calm"; const t=(G.time||0)%TAWHIRI_STORM.cycleS; const w0=TAWHIRI_STORM.calmS+TAWHIRI_STORM.teleS; if(t>=w0 && t<w0+TAWHIRI_STORM.winS) return "storm"; if(t>=w0-tawhiriTeleS() && t<w0) return "telegraph"; return "calm"; }
@@ -25951,7 +25958,7 @@ const TUPA_VISIT = { appearS:10, blessTickS:2, blessDmg:24, blessRange:460, tria
 const GUARANI_IDS = ["teju","mboitui","monai","jasyjatere","kurupi","aoao","luison","tau"];
 const SEVEN_IDS = ["teju","mboitui","monai","jasyjatere","kurupi","aoao","luison"];
 const GUARANI_POOL_IDS = ["teju","mboitui","monai","jasyjatere","kurupi","aoao","luison"];
-function isGuaraniType(t){ return GUARANI_IDS.indexOf(t)>=0; }
+function isGuaraniType(t){ return _nhIn(GUARANI_IDS,t); }
 function isSevenChild(t){ return SEVEN_IDS.indexOf(t)>=0; }
 function guaraniGateOpen(){ return _nhGatePath("guaraniGateOpen","pombero","maori"); }
 function tupaTeleS(){ return (hasOp("tinglei")) ? TUPA_CYCLE.opTeleS : TUPA_CYCLE.teleS; }
@@ -26011,7 +26018,7 @@ const SANDSTORM_CYCLE = { cycleS:25, calmS:15, teleS:3, opTeleS:4, winS:7, atkMu
 const FOUR_PEAKS = { cycleS:20, peakS:5, atkBonus:0.15, defBonus:0.15, regenPct:0.02, spdBonus:0.15, gearFactor:0.5, sigilFactor:0.5 };
 const NAVAJO_IDS = ["tsenahale","binaayee","maii","rattlesnake","gilamonster","seego","dustdevil","deelgeed","teehooltsodii","yeeitsoh"];
 const NAVAJO_POOL_IDS = ["tsenahale","binaayee","maii","rattlesnake","gilamonster","seego","dustdevil"];
-function isNavajoType(x){ return NAVAJO_IDS.indexOf(x)>=0; }
+function isNavajoType(x){ return _nhIn(NAVAJO_IDS,x); }
 function navajoGateOpen(){ return _nhGatePath("navajoGateOpen","naayee","guarani"); }
 function navajoSandstormTeleS(){ return (hasOp("guansha60")) ? SANDSTORM_CYCLE.opTeleS : SANDSTORM_CYCLE.teleS; }
 function navajoSandstormPhase(){ if(!G||!navajoGateOpen()) return "calm"; const x=(G.time||0)%SANDSTORM_CYCLE.cycleS; if(x<SANDSTORM_CYCLE.calmS) return "calm"; if(x<SANDSTORM_CYCLE.calmS+navajoSandstormTeleS()) return "telegraph"; return "storm"; }
@@ -26067,7 +26074,7 @@ const STORM_MARK = { spdMul:1.30, dmgMul:1.20, sigilSpdMul:1.15, sigilDmgMul:1.1
 const SURGE_BODY = { kbMul:0.5, sigilKbMul:0.8 };
 const TAINO_IDS = ["maboya","jupia","cemi","juracan","guatauba","bayamanaco","caracaracol","opiyelguabiran","guabancex"];
 const TAINO_POOL_IDS = ["maboya","jupia","cemi","juracan","guatauba","bayamanaco","caracaracol"];
-function isTainoType(x){ return TAINO_IDS.indexOf(x)>=0; }
+function isTainoType(x){ return _nhIn(TAINO_IDS,x); }
 function tainoGateOpen(){ return _nhGatePath("tainoGateOpen","maquetaurie","navajo"); }
 function hurricanePhaseAt(x){ if(x<HURRICANE_CYCLE.calmS) return "calm"; if(x<HURRICANE_CYCLE.calmS+HURRICANE_CYCLE.gatherS) return "gather"; return "landfall"; }
 function tainoHurricanePhase(){ if(!G||!tainoGateOpen()) return "calm"; return hurricanePhaseAt((G.time||0)%HURRICANE_CYCLE.cycleS); }
@@ -26125,7 +26132,7 @@ const WEB_CYCLE = { cycleS:24, calmS:14, warnS:3, opWarnS:4.5, webS:7, spdMul:1.
 const TALE_STACK = { maxStacks:7, dmgPerStack:0.03, spdPerStack:0.02, gearDmgPerStack:0.04, stunS:1.4, sigilStunS:0.7, markStacks:4 };
 const AKAN_IDS = ["mmoatia","adze62","obayifo62","abonsam","sankofa","bosomtwe","akyekyedea","anansi62","asanbosam62","sasabonsam"];
 const AKAN_POOL_IDS = ["mmoatia","adze62","obayifo62","abonsam","sankofa","bosomtwe","akyekyedea"];
-function isAkanType(x){ return AKAN_IDS.indexOf(x)>=0; }
+function isAkanType(x){ return _nhIn(AKAN_IDS,x); }
 function akanGateOpen(){ return _nhGatePath("akanGateOpen","tano","taino"); }
 function webWarnS62(){ return (hasOp("guanwang62")) ? WEB_CYCLE.opWarnS : WEB_CYCLE.warnS; }
 function webCycleS62(){ return WEB_CYCLE.calmS + webWarnS62() + WEB_CYCLE.webS; }
@@ -26178,7 +26185,7 @@ const LOA_CYCLE = { cycleS:25, calmS:15, warnS:3, opWarnS:4, loaS:7, atkMul:1.25
 const SAMEDI_STACK = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, atkPerStack:0.03, runeSpdPerStack:0.02, runeAtkPerStack:0.02, stunS:1.2, opStunS:0.6 };
 const HAITI_IDS = ["zombi","baka","lougarou","gede","simbi","damballa","drumspirit","zombilord","swampmambo","kalfu"];
 const HAITI_POOL_IDS = ["zombi","baka","lougarou","gede","simbi","damballa","drumspirit"];
-function isHaitiType(x){ return HAITI_IDS.indexOf(x)>=0; }
+function isHaitiType(x){ return _nhIn(HAITI_IDS,x); }
 function haitiGateOpen(){ return _nhGatePath("haitiGateOpen","legba","akan"); }
 function loaWarnS63(){ return (hasOp("guanlua63")) ? LOA_CYCLE.opWarnS : LOA_CYCLE.warnS; }
 function loaCycleS63(){ return LOA_CYCLE.calmS + loaWarnS63() + LOA_CYCLE.loaS; }
@@ -26232,7 +26239,7 @@ const THUNDER_CYCLE = { cycleS:30, calmS:18, warnS:4, opWarnS:6, thunderS:8, atk
 const REBIRTH_WISP = { lifeS:5, gearLifeS:3, hpFrac:0.50, runeHpFrac:0.25, maxRebirth:1 };
 const IGBO_IDS = ["ogbanje","ekpo","mmuo","agwu","ogbunabali","idemili","ijele","ekwensu","thunderherald","mmuoking"];
 const IGBO_POOL_IDS = ["ogbanje","ekpo","mmuo","agwu","ogbunabali","idemili","ijele"];
-function isIgboType(x){ return IGBO_IDS.indexOf(x)>=0; }
+function isIgboType(x){ return _nhIn(IGBO_IDS,x); }
 function igboGateOpen(){ return _nhGatePath("igboGateOpen","amadioha","crossroads"); }
 function igboThunderWarnS64(){ return (hasOp("guanlei64")) ? THUNDER_CYCLE.opWarnS : THUNDER_CYCLE.warnS; }
 function igboThunderCycleS64(){ return THUNDER_CYCLE.calmS + igboThunderWarnS64() + THUNDER_CYCLE.thunderS; }
@@ -26288,7 +26295,7 @@ const LION_CYCLE = { cycleS:26, calmS:15, warnS:4, opWarnS:6, roarS:7, atkMul:1.
 const GOLD_STACK = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, atkPerStack:0.03, runeSpdPerStack:0.02, runeAtkPerStack:0.02, stunS:1.2, opStunS:0.6, markStacks:4 };
 const KUSH_IDS = ["sandlion","nilecroc","goldscorpion","sandwraith","tombguard","nilespirit","desertviper","lionguard","goldcroc","meroelion"];
 const KUSH_POOL_IDS = ["sandlion","nilecroc","goldscorpion","sandwraith","tombguard","nilespirit","desertviper"];
-function isKushType(x){ return KUSH_IDS.indexOf(x)>=0; }
+function isKushType(x){ return _nhIn(KUSH_IDS,x); }
 function kushGateOpen(){ return _nhGatePath("kushGateOpen","apedemak","igbo"); }
 function lionWarnS65(){ return (hasOp("guanhou65")) ? LION_CYCLE.opWarnS : LION_CYCLE.warnS; }
 function lionCycleS65(){ return LION_CYCLE.calmS + lionWarnS65() + LION_CYCLE.roarS; }
@@ -26335,7 +26342,7 @@ const MONSOON_CYCLE = { cycleS:26, calmS:15, warnS:4, opWarnS:6, windowS:7, atkM
 const RING_STACK = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, atkPerStack:0.03, runeSpdPerStack:0.02, runeAtkPerStack:0.02, stunS:1.2, opStunS:0.6 };
 const MADAGASCAR_IDS = ["fosa","tretretre","kalanoro","vazimba","fanany","shadowaye","tenrec","fosaking","baobabguard","baobablord"];
 const MADAGASCAR_POOL_IDS = ["fosa","tretretre","kalanoro","vazimba","fanany","shadowaye","tenrec"];
-function isMadagascarType66(x){ return MADAGASCAR_IDS.indexOf(x)>=0; }
+function isMadagascarType66(x){ return _nhIn(MADAGASCAR_IDS,x); }
 function madagascarGateOpen(){ return _nhGatePath("madagascarGateOpen","zanahary","igbo"); }
 function monsoonWarnS66(){ return (hasOp("guanfeng66")) ? MONSOON_CYCLE.opWarnS : MONSOON_CYCLE.warnS; }
 function monsoonCycleS66(){ return MONSOON_CYCLE.calmS + monsoonWarnS66() + MONSOON_CYCLE.windowS; }
@@ -26383,7 +26390,7 @@ const SUN_CYCLE = { cycleS:26, dawnS:8, noonS:8, duskS:5, nightS:5, teleS:2, opT
 const SERPENT_COIL = { radius:120, minLinked:3, gearMinLinked:4, shareFrac:0.20, opShareFrac:0.10, dmgBonus:0.10, sigilDmgBonus:0.05, breakS:4 };
 const AZTEC_IDS = ["ahuizotl67","cipactli67","tzitzimitl67","nagual67","cihuateteo","tlalocspirit","quetzalyoung","obsidianwarrior","serpentpriest","mictlanlord67"];
 const AZTEC_POOL_IDS = ["ahuizotl67","cipactli67","tzitzimitl67","nagual67","cihuateteo","tlalocspirit","quetzalyoung"];
-function isAztecType67(x){ return AZTEC_IDS.indexOf(x)>=0; }
+function isAztecType67(x){ return _nhIn(AZTEC_IDS,x); }
 function aztecGateOpen(){ return _nhGatePath("aztecGateOpen","tezcatlipoca","baobab"); }
 function sunPhaseAt67(x){ if(x<SUN_CYCLE.dawnS) return "dawn"; if(x<SUN_CYCLE.dawnS+SUN_CYCLE.noonS) return "noon"; if(x<SUN_CYCLE.dawnS+SUN_CYCLE.noonS+SUN_CYCLE.duskS) return "dusk"; return "night"; }
 function aztecSunPhase67(){ if(!G||!aztecGateOpen()) return "shut"; return sunPhaseAt67((G.time||0)%SUN_CYCLE.cycleS); }
@@ -26433,7 +26440,7 @@ const EPIC_CYCLE = { cycleS:26, calmS:15, warnS:4, opWarnS:6, windowS:7, atkMul:
 const NYAMA_STACK = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, atkPerStack:0.03, runeSpdPerStack:0.02, runeAtkPerStack:0.02, stunS:1.2, opStunS:0.6 };
 const MANDE_IDS = ["doso","komo","bida","nyama","jinni","hyena68","kono","sogolon","soumaoro","sundiata"];
 const MANDE_POOL_IDS = ["doso","komo","bida","nyama","jinni","hyena68","kono"];
-function isMandeType68(x){ return MANDE_IDS.indexOf(x)>=0; }
+function isMandeType68(x){ return _nhIn(MANDE_IDS,x); }
 function mandeGateOpen(){ return _nhGatePath("mandeGateOpen","maangala","mictlan"); }
 function epicWarnS68(){ return (hasOp("guanshi68")) ? EPIC_CYCLE.opWarnS : EPIC_CYCLE.warnS; }
 function epicCycleS68(){ return EPIC_CYCLE.calmS + epicWarnS68() + EPIC_CYCLE.windowS; }
@@ -26482,7 +26489,7 @@ const MEKONG_CYCLE = { cycleS:26, calmS:15, warnS:4, opWarnS:6, windowS:7, atkMu
 const PHI_STACK = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, atkPerStack:0.03, runeSpdPerStack:0.02, runeAtkPerStack:0.02, stunS:1.2, opStunS:0.6 };
 const LAOS_IDS = ["phipop","phikongkoi","kinnari69","kinnala","hongsa","yaksha69","nagawhelp","siho","nagaqueen","phayanaga"];
 const LAOS_POOL_IDS = ["phipop","phikongkoi","kinnari69","kinnala","hongsa","yaksha69","nagawhelp"];
-function isLaosType69(x){ return LAOS_IDS.indexOf(x)>=0; }
+function isLaosType69(x){ return _nhIn(LAOS_IDS,x); }
 function laosGateOpen(){ return _nhGatePath("laosGateOpen","phayain","mande"); }
 function mekongWarnS69(){ return (hasOp("guanchao69")) ? MEKONG_CYCLE.opWarnS : MEKONG_CYCLE.warnS; }
 function mekongCycleS69(){ return MEKONG_CYCLE.calmS + mekongWarnS69() + MEKONG_CYCLE.windowS; }
@@ -26532,7 +26539,7 @@ const RAIN_CYCLE = { cycleS:26, calmS:15, warnS:4, opWarnS:6, windowS:7, atkMul:
 const DEAD_STACK = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, atkPerStack:0.03, runeSpdPerStack:0.02, runeAtkPerStack:0.02, stunS:1.2, opStunS:0.6 };
 const ZAPOTEC_IDS = ["beedxe","tlacuache","tecolote","cenzontle","matlacihua","guajolote","alacran","guenda70","greca70","bezelao"];
 const ZAPOTEC_POOL_IDS = ["beedxe","tlacuache","tecolote","cenzontle","matlacihua","guajolote","alacran"];
-function isZapotecType70(x){ return ZAPOTEC_IDS.indexOf(x)>=0; }
+function isZapotecType70(x){ return _nhIn(ZAPOTEC_IDS,x); }
 function zapotecGateOpen70(){ return _nhGatePath("zapotecGateOpen","cocijo","lanxang"); }
 function rainWarnS70(){ return (hasOp("guanyu70")) ? RAIN_CYCLE.opWarnS : RAIN_CYCLE.warnS; }
 function rainCycleS70(){ return RAIN_CYCLE.calmS + rainWarnS70() + RAIN_CYCLE.windowS; }
@@ -26581,7 +26588,7 @@ const NIGER_CYCLE = { cycleS:26, calmS:15, warnS:4, opWarnS:6, windowS:7, atkMul
 const DUNE_STACK = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, atkPerStack:0.03, runeSpdPerStack:0.02, runeAtkPerStack:0.02, stunS:1.2, opStunS:0.6 };
 const SONGHAI_IDS = ["zin71","holey71","niger71","timbuktu71","sahelhawk71","askiaguard71","croc71","dongo71","nigertide71","harakoy71"];
 const SONGHAI_POOL_IDS = ["zin71","holey71","niger71","timbuktu71","sahelhawk71","askiaguard71","croc71"];
-function isSonghaiType71(x){ return SONGHAI_IDS.indexOf(x)>=0; }
+function isSonghaiType71(x){ return _nhIn(SONGHAI_IDS,x); }
 function songhaiGateOpen71(){ return _nhGatePath("songhaiGateOpen","dongo","mitla"); }
 function nigerWarnS71(){ return (hasOp("guanchao71")) ? NIGER_CYCLE.opWarnS : NIGER_CYCLE.warnS; }
 function nigerCycleS71(){ return NIGER_CYCLE.calmS + nigerWarnS71() + NIGER_CYCLE.windowS; }
@@ -26630,7 +26637,7 @@ const MBIRA_CYCLE = { cycleS:26, calmS:15, warnS:4, opWarnS:6, windowS:7, atkMul
 const ANCESTOR_STACK = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, atkPerStack:0.03, runeSpdPerStack:0.02, runeAtkPerStack:0.02, stunS:1.2, opStunS:0.6 };
 const SHONA_IDS = ["njuzu72","nyami72","shavi72","ngozi72","shumba72","zimba72","hosho72","mhondoro72","mbiraenvoy72","mwari72"];
 const SHONA_POOL_IDS = ["njuzu72","nyami72","shavi72","ngozi72","shumba72","zimba72","hosho72"];
-function isShonaType72(x){ return SHONA_IDS.indexOf(x)>=0; }
+function isShonaType72(x){ return _nhIn(SHONA_IDS,x); }
 function shonaGateOpen72(){ return _nhGatePath("shonaGateOpen","mwari","songhai"); }
 function mbiraWarnS72(){ return (hasOp("guanyun72")) ? MBIRA_CYCLE.opWarnS : MBIRA_CYCLE.warnS; }
 function mbiraCycleS72(){ return MBIRA_CYCLE.calmS + mbiraWarnS72() + MBIRA_CYCLE.windowS; }
@@ -26679,7 +26686,7 @@ const AVALANCHE_CYCLE = { cycleS:26, calmS:15, warnS:4, opWarnS:6, windowS:7, at
 const ALTITUDE_STACK = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, atkPerStack:0.03, runeSpdPerStack:0.02, runeAtkPerStack:0.02, stunS:1.2, opStunS:0.6 };
 const NEPAL_IDS = ["yeti73","lakhe73","khyah73","banjhakri73","kichkanya73","gurumapa73","pisach73","greatyeti73","lakheking73","yetiking73"];
 const NEPAL_POOL_IDS = ["yeti73","lakhe73","khyah73","banjhakri73","kichkanya73","gurumapa73","pisach73"];
-function isNepalType73(x){ return NEPAL_IDS.indexOf(x)>=0; }
+function isNepalType73(x){ return _nhIn(NEPAL_IDS,x); }
 function nepalGateOpen73(){ return _nhGatePath("nepalGateOpen","bhairab73","mwari"); }
 function avalancheWarnS73(){ return (hasOp("guanxue73")) ? AVALANCHE_CYCLE.opWarnS : AVALANCHE_CYCLE.warnS; }
 function avalancheCycleS73(){ return AVALANCHE_CYCLE.calmS + avalancheWarnS73() + AVALANCHE_CYCLE.windowS; }
@@ -26728,7 +26735,7 @@ const TIDE_CYCLE = { cycleS:26, calmS:15, warnS:4, opWarnS:6, windowS:7, atkMul:
 const GHOST_STACK = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, atkPerStack:0.03, runeSpdPerStack:0.02, runeAtkPerStack:0.02, stunS:1.2, opStunS:0.6 };
 const BENGAL_IDS = ["bhoot74","shakchunni74","petni74","mechho74","gechho74","brahmadaitya74","nishir74","kanabhuto74","baghrai74","bhootraja74"];
 const BENGAL_POOL_IDS = ["bhoot74","shakchunni74","petni74","mechho74","gechho74","brahmadaitya74","nishir74"];
-function isBengalType74(x){ return BENGAL_IDS.indexOf(x)>=0; }
+function isBengalType74(x){ return _nhIn(BENGAL_IDS,x); }
 function bengalGateOpen74(){ return _nhGatePath("bengalGateOpen","dakshinrai74","himalaya"); }
 function tideWarnS74(){ return (hasOp("guanchao74")) ? TIDE_CYCLE.opWarnS : TIDE_CYCLE.warnS; }
 function tideCycleS74(){ return TIDE_CYCLE.calmS + tideWarnS74() + TIDE_CYCLE.windowS; }
@@ -26778,7 +26785,7 @@ const THIRUVIZHA_CYCLE = { cycleS:26, calmS:15, warnS:4, opWarnS:6, windowS:7, a
 const PEY_STACK = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, atkPerStack:0.03, runeSpdPerStack:0.02, runeAtkPerStack:0.02, stunS:1.2, opStunS:0.6 };
 const TAMIL_IDS = ["pey75","katteri75","mohini75","kuttichathan75","pisaasu75","ayyanar75","karuppu75","katteriqueen75","neeli75","peyking75"];
 const TAMIL_POOL_IDS = ["pey75","katteri75","mohini75","kuttichathan75","pisaasu75","ayyanar75","karuppu75"];
-function isTamilType75(x){ return TAMIL_IDS.indexOf(x)>=0; }
+function isTamilType75(x){ return _nhIn(TAMIL_IDS,x); }
 function tamilGateOpen75(){ return _nhGatePath("tamilGateOpen","murugan75","sundarban"); }
 function festWarnS75(){ return (hasOp("guanfest75")) ? THIRUVIZHA_CYCLE.opWarnS : THIRUVIZHA_CYCLE.warnS; }
 function festCycleS75(){ return THIRUVIZHA_CYCLE.calmS + festWarnS75() + THIRUVIZHA_CYCLE.windowS; }
@@ -26827,7 +26834,7 @@ const PILLAN_CYCLE = { cycleS:26, calmS:15, warnS:4, opWarnS:6, windowS:7, atkMu
 const WEKUFE_STACK = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, atkPerStack:0.03, runeSpdPerStack:0.02, runeAtkPerStack:0.02, stunS:1.2, opStunS:0.6 };
 const MAPUCHE_IDS = ["chonchon76","peuchen76","nguruvilu76","wekufe76","kalku76","alepue76","piwichen76","trentren76","cherrufe76","caicai76"];
 const MAPUCHE_POOL_IDS = ["chonchon76","peuchen76","nguruvilu76","wekufe76","kalku76","alepue76","piwichen76"];
-function isMapucheType76(x){ return MAPUCHE_IDS.indexOf(x)>=0; }
+function isMapucheType76(x){ return _nhIn(MAPUCHE_IDS,x); }
 function mapucheGateOpen76(){ return _nhGatePath("mapucheGateOpen","ngenechen76","tamil"); }
 function pillanWarnS76(){ return (hasOp("guanstorm76")) ? PILLAN_CYCLE.opWarnS : PILLAN_CYCLE.warnS; }
 function pillanCycleS76(){ return PILLAN_CYCLE.calmS + pillanWarnS76() + PILLAN_CYCLE.windowS; }
@@ -26876,7 +26883,7 @@ const BLOODMOON_CYCLE = { cycleS:30, calmS:18, warnS:5, opWarnS:7, windowS:7, at
 const STRIGOI_CURSE = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, atkPerStack:0.03, runeSpdPerStack:0.02, runeAtkPerStack:0.02, stunS:1.2, opStunS:0.6 };
 const ROMANIA_IDS = ["strigoi77","varcolac77","iele77","pricolici77","moroi77","solomonari77","samca77","zmeu77","muma77","balaur77"];
 const ROMANIA_POOL_IDS = ["strigoi77","varcolac77","iele77","pricolici77","moroi77","solomonari77","samca77"];
-function isRomaniaType77(x){ return ROMANIA_IDS.indexOf(x)>=0; }
+function isRomaniaType77(x){ return _nhIn(ROMANIA_IDS,x); }
 function romaniaGateOpen77(){ return _nhGatePath("transylvaniaGateOpen77","zalmoxis77","mapuche"); }
 function bloodmoonWarnS77(){ return (hasOp("guanyue77")) ? BLOODMOON_CYCLE.opWarnS : BLOODMOON_CYCLE.warnS; }
 function bloodmoonCycleS77(){ return BLOODMOON_CYCLE.calmS + bloodmoonWarnS77() + BLOODMOON_CYCLE.windowS; }
@@ -26925,7 +26932,7 @@ const ORA_CYCLE = { cycleS:26, calmS:15, warnS:4, opWarnS:6, windowS:7, atkMul:1
 const LUGAT_STACK = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, atkPerStack:0.03, runeSpdPerStack:0.02, runeAtkPerStack:0.02, stunS:1.2, opStunS:0.6 };
 const ALBANIA_IDS = ["zana78","shtriga78","lugat78","bolla78","xhindi78","shtojzovalle78","lubia78","bukura78","karkanxhol78","kulshedra78"];
 const ALBANIA_POOL_IDS = ["zana78","shtriga78","lugat78","bolla78","xhindi78","shtojzovalle78","lubia78"];
-function isAlbaniaType78(x){ return ALBANIA_IDS.indexOf(x)>=0; }
+function isAlbaniaType78(x){ return _nhIn(ALBANIA_IDS,x); }
 function albaniaGateOpen78(){ return _nhGatePath("albaniaGateOpen78","perendi78","transylvania"); }
 function oraWarnS78(){ return (hasOp("guanfate78")) ? ORA_CYCLE.opWarnS : ORA_CYCLE.warnS; }
 function oraCycleS78(){ return ORA_CYCLE.calmS + oraWarnS78() + ORA_CYCLE.windowS; }
@@ -26973,7 +26980,7 @@ const ANNWN_CYCLE = { cycleS:26, calmS:15, warnS:4, opWarnS:6, windowS:7, atkMul
 const HOUND_STACK = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, atkPerStack:0.03, runeSpdPerStack:0.02, runeAtkPerStack:0.02, stunS:1.2, opStunS:0.6 };
 const WALES_IDS = ["cwnannwn79","afanc79","tylwyth79","bwbach79","pwca79","gwyllion79","knockers79","blodeuwedd79","ceffyl79","arawn79"];
 const WALES_POOL_IDS = ["cwnannwn79","afanc79","tylwyth79","bwbach79","pwca79","gwyllion79","knockers79"];
-function isWalesType79(x){ return WALES_IDS.indexOf(x)>=0; }
+function isWalesType79(x){ return _nhIn(WALES_IDS,x); }
 function walesGateOpen79(){ return _nhGatePath("walesGateOpen79","rhiannon79","albania"); }
 function annwnWarnS79(){ return (hasOp("guanannwn79")) ? ANNWN_CYCLE.opWarnS : ANNWN_CYCLE.warnS; }
 function annwnCycleS79(){ return ANNWN_CYCLE.calmS + annwnWarnS79() + ANNWN_CYCLE.windowS; }
@@ -27021,7 +27028,7 @@ const MIST_CYCLE = { cycleS:26, calmS:15, warnS:4, opWarnS:6, windowS:7, atkMul:
 const THISTLE_STACK = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, atkPerStack:0.03, runeSpdPerStack:0.02, runeAtkPerStack:0.02, rootS:1.2, opRootS:0.6 };
 const SCOT_IDS = ["wulver80","glaistig80","beannighe80","brownie80","ghilliedhu80","fuath80","finfolk80","bluemen80","catsith80","nessie80","redcap80","nuckelavee80"];
 const SCOT_POOL_IDS = ["wulver80","glaistig80","beannighe80","brownie80","ghilliedhu80","fuath80","finfolk80","bluemen80","catsith80"];
-function isScotType80(x){ return SCOT_IDS.indexOf(x)>=0; }
+function isScotType80(x){ return _nhIn(SCOT_IDS,x); }
 function scotGateOpen80(){ return _nhGatePath("scotGateOpen80","cailleach80","wales"); }
 function mistWarnS80(){ return (hasOp("guanmist80")) ? MIST_CYCLE.opWarnS : MIST_CYCLE.warnS; }
 function mistCycleS80(){ return MIST_CYCLE.calmS + mistWarnS80() + MIST_CYCLE.windowS; }
@@ -27070,7 +27077,7 @@ const SIDHE_CYCLE = { cycleS:26, calmS:15, warnS:4, opWarnS:6, windowS:7, atkMul
 const WAIL_STACK = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, atkPerStack:0.03, runeSpdPerStack:0.02, runeAtkPerStack:0.02, rootS:1.2, opRootS:0.6 };
 const IRE_IDS = ["merrow81","clurichaun81","fardarrig81","deargdue81","feargorta81","leannansidhe81","gruagach81","dobharchu81","abhartach81","aillen81","crom81"];
 const IRE_POOL_IDS = ["merrow81","clurichaun81","fardarrig81","deargdue81","feargorta81","leannansidhe81","gruagach81","dobharchu81"];
-function isIrelandType81(x){ return IRE_IDS.indexOf(x)>=0; }
+function isIrelandType81(x){ return _nhIn(IRE_IDS,x); }
 function irelandGateOpen81(){ return _nhGatePath("irelandGateOpen81","brigid81","scotland"); }
 function sidheWarnS81(){ return (hasOp("guansidhe81")) ? SIDHE_CYCLE.opWarnS : SIDHE_CYCLE.warnS; }
 function sidheCycleS81(){ return SIDHE_CYCLE.calmS + sidheWarnS81() + SIDHE_CYCLE.windowS; }
@@ -27120,7 +27127,7 @@ const VISTULA_CYCLE = { cycleS:26, calmS:15, warnS:4, opWarnS:6, windowS:7, atkM
 const LICHO_STACK = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, atkPerStack:0.03, runeSpdPerStack:0.02, runeAtkPerStack:0.02, rootS:1.2, opRootS:0.6 };
 const POL_IDS = ["strzyga82","poludnica82","topielec82","zmora82","planetnik82","wila82","licho82","wisla82","boruta82","basilisk82","smok82"];
 const POL_POOL_IDS = ["strzyga82","poludnica82","topielec82","zmora82","planetnik82","wila82","licho82","wisla82"];
-function isPolandType82(x){ return POL_IDS.indexOf(x)>=0; }
+function isPolandType82(x){ return _nhIn(POL_IDS,x); }
 function polandGateOpen82(){ return _nhGatePath("polandGateOpen82","krakus82","ireland"); }
 function vistulaWarnS82(){ return (hasOp("guan-vistula82")) ? VISTULA_CYCLE.opWarnS : VISTULA_CYCLE.warnS; }
 function vistulaCycleS82(){ return VISTULA_CYCLE.calmS + vistulaWarnS82() + VISTULA_CYCLE.windowS; }
@@ -27169,7 +27176,7 @@ const SAMODIVA_CYCLE = { cycleS:26, calmS:15, warnS:4, opWarnS:6, windowS:7, atk
 const VAMPIR_STACK = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, atkPerStack:0.03, runeSpdPerStack:0.02, runeAtkPerStack:0.02, rootS:1.2, opRootS:0.6 };
 const BG_IDS = ["samodiva83","karakondjul83","talasam83","orisnitsa83","vampir83","yuda83","navi83","rila83","lamya83","hala83","zmeytsar83"];
 const BG_POOL_IDS = ["samodiva83","karakondjul83","talasam83","orisnitsa83","vampir83","yuda83","navi83","rila83"];
-function isBulgariaType83(x){ return BG_IDS.indexOf(x)>=0; }
+function isBulgariaType83(x){ return _nhIn(BG_IDS,x); }
 function bulgariaGateOpen83(){ return _nhGatePath("bulgariaGateOpen83","marko83","poland"); }
 function samodivaWarnS83(){ return (hasOp("guan-samodiva83")) ? SAMODIVA_CYCLE.opWarnS : SAMODIVA_CYCLE.warnS; }
 function samodivaCycleS83(){ return SAMODIVA_CYCLE.calmS + samodivaWarnS83() + SAMODIVA_CYCLE.windowS; }
@@ -27220,7 +27227,7 @@ const KOLO_CYCLE = { cycleS:26, calmS:15, warnS:4, opWarnS:6, windowS:7, atkMul:
 const BAUK_STACK = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, atkPerStack:0.03, runeSpdPerStack:0.02, runeAtkPerStack:0.02, rootS:1.2, opRootS:0.6 };
 const SR_IDS = ["zmaj84","vila84","vukodlak84","bauk84","drekavac84","psoglav84","bukavac84","morava84","ala84","babaroga84","zmajkralj84"];
 const SR_POOL_IDS = ["zmaj84","vila84","vukodlak84","bauk84","drekavac84","psoglav84","bukavac84","morava84"];
-function isSerbiaType84(x){ return SR_IDS.indexOf(x)>=0; }
+function isSerbiaType84(x){ return _nhIn(SR_IDS,x); }
 function serbiaGateOpen84(){ return _nhGatePath("serbiaGateOpen84","svetovid84","bulgaria"); }
 function koloWarnS84(){ return (hasOp("guan-kolo84")) ? KOLO_CYCLE.opWarnS : KOLO_CYCLE.warnS; }
 function koloCycleS84(){ return KOLO_CYCLE.calmS + koloWarnS84() + KOLO_CYCLE.windowS; }
@@ -27271,7 +27278,7 @@ const BURA_CYCLE = { cycleS:26, calmS:15, warnS:4, opWarnS:6, windowS:7, atkMul:
 const STRIGA_STACK = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, atkPerStack:0.03, runeSpdPerStack:0.02, runeAtkPerStack:0.02, rootS:1.2, opRootS:0.6 };
 const CR_IDS = ["krsnik85","orko85","striga85","vodenjak85","macic85","kudlak85","crnivuk85","jadran85","juregrando85","bies85","burakralj85"];
 const CR_POOL_IDS = ["krsnik85","orko85","striga85","vodenjak85","macic85","kudlak85","crnivuk85","jadran85"];
-function isCroatiaType85(x){ return CR_IDS.indexOf(x)>=0; }
+function isCroatiaType85(x){ return _nhIn(CR_IDS,x); }
 function croatiaGateOpen85(){ return _nhGatePath("croatiaGateOpen85","jarilo85","serbia"); }
 function buraWarnS85(){ return (hasOp("guan-bura85")) ? BURA_CYCLE.opWarnS : BURA_CYCLE.warnS; }
 function buraCycleS85(){ return BURA_CYCLE.calmS + buraWarnS85() + BURA_CYCLE.windowS; }
@@ -27320,7 +27327,7 @@ const KURENT_CYCLE = { cycleS:26, calmS:15, warnS:4, opWarnS:6, windowS:7, atkMu
 const ZLATOROG_STACK = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, atkPerStack:0.03, runeSpdPerStack:0.02, runeAtkPerStack:0.02, rootS:1.2, opRootS:0.6 };
 const SL_IDS = ["skrat86","povodni86","kurent86","mora86","vedomec86","lintvern86","parkelj86","soca86","zlatorog86","sojenica86","triglav86"];
 const SL_POOL_IDS = ["skrat86","povodni86","kurent86","mora86","vedomec86","lintvern86","parkelj86","soca86"];
-function isSloveniaType86(x){ return SL_IDS.indexOf(x)>=0; }
+function isSloveniaType86(x){ return _nhIn(SL_IDS,x); }
 function sloveniaGateOpen86(){ return _nhGatePath("sloveniaGateOpen86","vesna86","croatia"); }
 function kurentWarnS86(){ return (hasOp("guan-kurent86")) ? KURENT_CYCLE.opWarnS : KURENT_CYCLE.warnS; }
 function kurentCycleS86(){ return KURENT_CYCLE.calmS + kurentWarnS86() + KURENT_CYCLE.windowS; }
@@ -27368,7 +27375,7 @@ const SEVDAH_CYCLE = { cycleS:26, calmS:15, warnS:4, opWarnS:6, windowS:7, atkMu
 const DZIN_STACK = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, atkPerStack:0.03, runeSpdPerStack:0.02, runeAtkPerStack:0.02, rootS:1.2, opRootS:0.6 };
 const BN_IDS = ["dzin87","karakondzula87","zduhac87","div87","cuma87","sablast87","planinka87","bosna87","sejtan87","gromovnik87","azdajakralj87"];
 const BN_POOL_IDS = ["dzin87","karakondzula87","zduhac87","div87","cuma87","sablast87","planinka87","bosna87"];
-function isBosniaType87(x){ return BN_IDS.indexOf(x)>=0; }
+function isBosniaType87(x){ return _nhIn(BN_IDS,x); }
 function bosniaGateOpen87(){ return _nhGatePath("bosniaGateOpen87","dazbog87","slovenia"); }
 function sevdaWarnS87(){ return (hasOp("guan-sevdah87")) ? SEVDAH_CYCLE.opWarnS : SEVDAH_CYCLE.warnS; }
 function sevdaCycleS87(){ return SEVDAH_CYCLE.calmS + sevdaWarnS87() + SEVDAH_CYCLE.windowS; }
@@ -27416,7 +27423,7 @@ const ORO_CYCLE = { cycleS:26, calmS:15, warnS:4, opWarnS:6, windowS:7, atkMul:1
 const PROKLETIJE_STACK = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, atkPerStack:0.03, runeSpdPerStack:0.02, runeAtkPerStack:0.02, rootS:1.2, opRootS:0.6 };
 const MN_IDS = ["lovcenvila88","zetazmaj88","durmitorvila88","orjen88","rumija88","prokletije88","kotor88","tara88","lovcenzmaj88","balshic88","crnagorakralj88"];
 const MN_POOL_IDS = ["lovcenvila88","zetazmaj88","durmitorvila88","orjen88","rumija88","prokletije88","kotor88","tara88"];
-function isMontenegroType88(x){ return MN_IDS.indexOf(x)>=0; }
+function isMontenegroType88(x){ return _nhIn(MN_IDS,x); }
 function montenegroGateOpen88(){ return _nhGatePath("montenegroGateOpen88","perun88","bosnia"); }
 function oroWarnS88(){ return (hasOp("guan-oro88")) ? ORO_CYCLE.opWarnS : ORO_CYCLE.warnS; }
 function oroCycleS88(){ return ORO_CYCLE.calmS + oroWarnS88() + ORO_CYCLE.windowS; }
@@ -27466,7 +27473,7 @@ const PELISTER_CYCLE = { cycleS:28, calmS:16, warnS:4, opWarnS:6, windowS:8, atk
 const KUKLICA_STACK = { maxStacks:7, gearMaxStacks:4, spdPerStack:0.04, atkPerStack:0.02, runeSpdPerStack:0.02, runeAtkPerStack:0.01, rootS:1.0, opRootS:0.5 };
 const MK_IDS = ["samovila89","lamia89","karakondzul89","vampir89","drekavac89","bauk89","sarplaninac89","talasum89","zmaj89","orisnica89","ohridkralj89"];
 const MK_POOL_IDS = ["samovila89","lamia89","karakondzul89","vampir89","drekavac89","bauk89","sarplaninac89","talasum89"];
-function isMacedoniaType89(x){ return MK_IDS.indexOf(x)>=0; }
+function isMacedoniaType89(x){ return _nhIn(MK_IDS,x); }
 function macedoniaGateOpen89(){ return _nhGatePath("macedoniaGateOpen89","svetinaum89","montenegro"); }
 function pelisterWarnS89(){ return (hasOp("guan-pelister89")) ? PELISTER_CYCLE.opWarnS : PELISTER_CYCLE.warnS; }
 function pelisterCycleS89(){ return PELISTER_CYCLE.calmS + pelisterWarnS89() + PELISTER_CYCLE.windowS; }
@@ -27515,7 +27522,7 @@ const COMPANA_CYCLE = { cycleS:26, calmS:15, warnS:4, opWarnS:6, windowS:7, atkM
 const MEIGA_STACK = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, atkPerStack:0.03, runeSpdPerStack:0.02, runeAtkPerStack:0.02, rootS:1.2, opRootS:0.6 };
 const GA_IDS = ["meiga90","trasno90","moura90","lobishome90","nubeiro90","coca90","lavandeira90","mino90","compana90","sacauntos90","companarey90"];
 const GA_POOL_IDS = ["meiga90","trasno90","moura90","lobishome90","nubeiro90","coca90","lavandeira90","mino90"];
-function isGaliciaType90(x){ return GA_IDS.indexOf(x)>=0; }
+function isGaliciaType90(x){ return _nhIn(GA_IDS,x); }
 function galiciaGateOpen90(){ return _nhGatePath("galiciaGateOpen90","breogan90","macedonia"); }
 function companaWarnS90(){ return (hasOp("guan-compana90")) ? COMPANA_CYCLE.opWarnS : COMPANA_CYCLE.warnS; }
 function companaCycleS90(){ return COMPANA_CYCLE.calmS + companaWarnS90() + COMPANA_CYCLE.windowS; }
@@ -27565,7 +27572,7 @@ const HULDU_CYCLE = { cycleS:28, calmS:16, warnS:4, opWarnS:6, windowS:8, atkMul
 const GRYLA_STACK = { maxStacks:7, gearMaxStacks:5, spdPerStack:0.04, atkPerStack:0.02, runeSpdPerStack:0.02, runeAtkPerStack:0.02, rootS:1.0, opRootS:0.6 };
 const IC_IDS = ["huldafolk91","troll91","alfar91","yulelad91","nykur91","hafgufa91","landvaettir91","gryla91","yulecat91","huldakralj91","aegir91"];
 const IC_POOL_IDS = ["huldafolk91","troll91","alfar91","yulelad91","nykur91","hafgufa91","landvaettir91","jokul91"];
-function isIcelandType91(x){ return IC_IDS.indexOf(x)>=0; }
+function isIcelandType91(x){ return _nhIn(IC_IDS,x); }
 function icelandGateOpen91(){ return _nhGatePath("icelandGateOpen91","aegir91","galicia"); }
 function hulduWarnS91(){ return (hasOp("guan-huldu91")) ? HULDU_CYCLE.opWarnS : HULDU_CYCLE.warnS; }
 function hulduCycleS91(){ return HULDU_CYCLE.calmS + hulduWarnS91() + HULDU_CYCLE.windowS; }
@@ -27615,7 +27622,7 @@ const JANAS_CYCLE = { cycleS:27, calmS:15, warnS:4, opWarnS:6, windowS:8, atkMul
 const MAMU_STACK = { maxStacks:6, gearMaxStacks:4, spdPerStack:0.03, atkPerStack:0.04, runeSpdPerStack:0.02, runeAtkPerStack:0.02, rootS:1.0, opRootS:0.6 };
 const SD_IDS = ["janas92","erchitu92","panas92","ammuntadore92","coga92","issohadores92","luxia92","mamuthones92","accabadora92","nuragigante92","maimone92"];
 const SD_POOL_IDS = ["janas92","erchitu92","panas92","ammuntadore92","coga92","issohadores92","luxia92","musca92"];
-function isSardiniaType92(x){ return SD_IDS.indexOf(x)>=0; }
+function isSardiniaType92(x){ return _nhIn(SD_IDS,x); }
 function sardiniaGateOpen92(){ return _nhGatePath("sardiniaGateOpen92","maimone92","iceland"); }
 function janasWarnS92(){ return (hasOp("guan-janas92")) ? JANAS_CYCLE.opWarnS : JANAS_CYCLE.warnS; }
 function janasCycleS92(){ return JANAS_CYCLE.calmS + janasWarnS92() + JANAS_CYCLE.windowS; }
@@ -27665,7 +27672,7 @@ const ETNA_CYCLE = { cycleS:28, calmS:16, warnS:4, opWarnS:6, windowS:8, atkMul:
 const FATA_STACK = { maxStacks:7, gearMaxStacks:5, spdPerStack:0.04, atkPerStack:0.02, runeSpdPerStack:0.02, runeAtkPerStack:0.01, rootS:1.0, opRootS:0.6 };
 const SC_IDS = ["donni93","mammuca93","pupi93","fatamorgana93","lupamannara93","monacieddu93","scazzamurreddu93","polifemo93","marabecca93","enceladus93","colapesce93"];
 const SC_POOL_IDS = ["donni93","mammuca93","pupi93","fatamorgana93","lupamannara93","monacieddu93","scazzamurreddu93","focuetna93"];
-function isSicilyType93(x){ return SC_IDS.indexOf(x)>=0; }
+function isSicilyType93(x){ return _nhIn(SC_IDS,x); }
 function sicilyGateOpen93(){ return _nhGatePath("sicilyGateOpen93","colapesce93","sardinia"); }
 function etnaWarnS93(){ return (hasOp("guan-etna93")) ? ETNA_CYCLE.opWarnS : ETNA_CYCLE.warnS; }
 function etnaCycleS93(){ return ETNA_CYCLE.calmS + etnaWarnS93() + ETNA_CYCLE.windowS; }
@@ -27716,7 +27723,7 @@ const GGANTIJA_CYCLE = { cycleS:28, calmS:15, warnS:5, opWarnS:7, windowS:8, atk
 const HABBA_STACK = { maxStacks:6, gearMaxStacks:4, spdPerStack:0.04, atkPerStack:0.03, runeSpdPerStack:0.02, runeAtkPerStack:0.02, rootS:1.0, opRootS:0.6 };
 const MT_IDS = ["ggant94","imhabba94","belliegha94","kuntrad94","ghonella94","gharusa94","babaw94","maqluba94","sahhara94","ggantking94","pawl94"];
 const MT_POOL_IDS = ["ggant94","imhabba94","belliegha94","kuntrad94","ghonella94","gharusa94","babaw94","katakomba94"];
-function isMaltaType94(x){ return MT_IDS.indexOf(x)>=0; }
+function isMaltaType94(x){ return _nhIn(MT_IDS,x); }
 function maltaGateOpen94(){ return _nhGatePath("maltaGateOpen94","pawl94","sicily"); }
 function ggantWarnS94(){ return (hasOp("guan-ggant94")) ? GGANTIJA_CYCLE.opWarnS : GGANTIJA_CYCLE.warnS; }
 function ggantCycleS94(){ return GGANTIJA_CYCLE.calmS + ggantWarnS94() + GGANTIJA_CYCLE.windowS; }
@@ -27767,7 +27774,7 @@ const FESTA_CYCLE = { cycleS:28, calmS:15, warnS:5, opWarnS:7, windowS:8, atkMul
 const SOMNI_STACK = { maxStacks:6, gearMaxStacks:4, spdPerStack:0.04, atkPerStack:0.03, runeSpdPerStack:0.02, runeAtkPerStack:0.02, rootS:1.0, opRootS:0.6 };
 const CT_IDS = ["drac95","gegant95","cucafera95","pesanta95","nassos95","minairons95","fada95","tarasca95","bruixa95","follet95","aliga95","dimoni95","tio95","dracmajor95","jordi95"];
 const CT_POOL_IDS = ["gegant95","cucafera95","pesanta95","nassos95","minairons95","fada95","bruixa95","follet95","aliga95","dimoni95","tio95","focfesta95"];
-function isCataloniaType95(x){ return CT_IDS.indexOf(x)>=0; }
+function isCataloniaType95(x){ return _nhIn(CT_IDS,x); }
 function cataloniaGateOpen95(){ return _nhGatePath("cataloniaGateOpen95","jordi95","malta"); }
 function festaWarnS95(){ return (hasOp("guan-festa95")) ? FESTA_CYCLE.opWarnS : FESTA_CYCLE.warnS; }
 function festaCycleS95(){ return FESTA_CYCLE.calmS + festaWarnS95() + FESTA_CYCLE.windowS; }
@@ -27817,7 +27824,7 @@ const ANKOU_CYCLE = { cycleS:30, calmS:16, warnS:5, opWarnS:7, windowS:9, atkMul
 const DANS_STACK = { maxStacks:7, gearMaxStacks:5, spdPerStack:0.03, atkPerStack:0.04, runeSpdPerStack:0.02, runeAtkPerStack:0.02, rootS:1.2, opRootS:0.7 };
 const BT_IDS = ["korrking96","korrigan96","morgen96","bugulnoz96","kannerezed96","groach96","teuz96","lutin96","dameblanche96","viviane96","ankou96","merlin96"];
 const BT_POOL_IDS = ["korrigan96","morgen96","bugulnoz96","kannerezed96","groach96","teuz96","lutin96","dameblanche96","brocemist96"];
-function isBrittanyType96(x){ return BT_IDS.indexOf(x)>=0; }
+function isBrittanyType96(x){ return _nhIn(BT_IDS,x); }
 function brittanyGateOpen96(){ return _nhGatePath("brittanyGateOpen96","merlin96","catalonia"); }
 function ankouWarnS96(){ return (hasOp("guan-ankou96")) ? ANKOU_CYCLE.opWarnS : ANKOU_CYCLE.warnS; }
 function ankouCycleS96(){ return ANKOU_CYCLE.calmS + ankouWarnS96() + ANKOU_CYCLE.windowS; }
@@ -27868,7 +27875,7 @@ const KOLA_CYCLE = { cycleS:29, calmS:15, warnS:5, opWarnS:7, windowS:9, atkMul:
 const SANNI_STACK = { maxStacks:8, gearMaxStacks:6, spdPerStack:0.03, atkPerStack:0.03, runeSpdPerStack:0.02, runeAtkPerStack:0.01, rootS:1.3, opRootS:0.8 };
 const LK_IDS = ["kolasanni97","sanni97","yaksha97","rakshasa97","naga97","garuda97","bahirava97","ririyaka97","ravana97","maru97","kataragama97","peretha97"];
 const LK_POOL_IDS = ["sanni97","yaksha97","rakshasa97","naga97","garuda97","bahirava97","ririyaka97","peretha97"];
-function isSrilankaType97(x){ return LK_IDS.indexOf(x)>=0; }
+function isSrilankaType97(x){ return _nhIn(LK_IDS,x); }
 function srilankaGateOpen97(){ return _nhGatePath("srilankaGateOpen97","kataragama97","brittany"); }
 function kolaWarnS97(){ return (hasOp("guan-kola97")) ? KOLA_CYCLE.opWarnS : KOLA_CYCLE.warnS; }
 function kolaCycleS97(){ return KOLA_CYCLE.calmS + kolaWarnS97() + KOLA_CYCLE.windowS; }
@@ -27918,7 +27925,7 @@ const FOG_CYCLE = { cycleS:29, calmS:15, warnS:5, opWarnS:7, windowS:9, atkMul:1
 const TIDE_STACK = { maxStacks:8, gearMaxStacks:6, spdPerStack:0.03, atkPerStack:0.03, runeSpdPerStack:0.02, runeAtkPerStack:0.01, rootS:1.3, opRootS:0.8 };
 const CW_IDS = ["morgawr98","piskie98","spriggan98","bucca98","tommyknocker98","zennor98","bodmin98","chough98","blunderbore98","cormoran98","piran98","piskieecho98"];
 const CW_POOL_IDS = ["piskie98","spriggan98","bucca98","tommyknocker98","zennor98","bodmin98","chough98","piskieecho98"];
-function isCornwallType98(x){ return CW_IDS.indexOf(x)>=0; }
+function isCornwallType98(x){ return _nhIn(CW_IDS,x); }
 function cornwallGateOpen98(){ return _nhGatePath("cornwallGateOpen98","piran98","brittany"); }
 function fogWarnS98(){ return (hasOp("guan-fog98")) ? FOG_CYCLE.opWarnS : FOG_CYCLE.warnS; }
 function fogCycleS98(){ return FOG_CYCLE.calmS + fogWarnS98() + FOG_CYCLE.windowS; }
@@ -27968,7 +27975,7 @@ const DREAM_CYCLE = { cycleS:29, calmS:15, warnS:5, opWarnS:7, windowS:9, atkMul
 const MAQUIS_STACK = { maxStacks:8, gearMaxStacks:6, spdPerStack:0.03, atkPerStack:0.03, runeSpdPerStack:0.02, runeAtkPerStack:0.01, rootS:1.3, opRootS:0.8 };
 const CS_IDS = ["mazzeru99","mazzeri99","streghe99","lupumannaru99","dragu99","ochju99","fullettu99","stantari99","strega99","dragure99","devota99","mazzeriecho99"];
 const CS_POOL_IDS = ["mazzeri99","streghe99","lupumannaru99","dragu99","ochju99","fullettu99","stantari99","mazzeriecho99"];
-function isCorsicaType99(x){ return CS_IDS.indexOf(x)>=0; }
+function isCorsicaType99(x){ return _nhIn(CS_IDS,x); }
 function corsicaGateOpen99(){ return _nhGatePath("corsicaGateOpen99","devota99","cornwall"); }
 function dreamWarnS99(){ return (hasOp("guan-dream99")) ? DREAM_CYCLE.opWarnS : DREAM_CYCLE.warnS; }
 function dreamCycleS99(){ return DREAM_CYCLE.calmS + dreamWarnS99() + DREAM_CYCLE.windowS; }
@@ -28018,7 +28025,7 @@ const TALAIOT_CYCLE = { cycleS:29, calmS:15, warnS:5, opWarnS:7, windowS:9, atkM
 const WIND_STACK = { maxStacks:8, gearMaxStacks:6, spdPerStack:0.03, atkPerStack:0.03, runeSpdPerStack:0.02, runeAtkPerStack:0.01, rootS:1.3, opRootS:0.8 };
 const BAL_IDS = ["granfoner100","foner100","talaiot100","naveta100","dimoni100","drac100","tramuntana100","cova100","grandimoni100","talaiotking100","catalina100","fonerecho100"];
 const BAL_POOL_IDS = ["foner100","talaiot100","naveta100","dimoni100","drac100","tramuntana100","cova100","fonerecho100"];
-function isBalearicType100(x){ return BAL_IDS.indexOf(x)>=0; }
+function isBalearicType100(x){ return _nhIn(BAL_IDS,x); }
 function balearicGateOpen100(){ return _nhGatePath("balearicGateOpen100","catalina100","corsica"); }
 function talaiotWarnS100(){ return (hasOp("guan-stone100")) ? TALAIOT_CYCLE.opWarnS : TALAIOT_CYCLE.warnS; }
 function talaiotCycleS100(){ return TALAIOT_CYCLE.calmS + talaiotWarnS100() + TALAIOT_CYCLE.windowS; }
@@ -28066,7 +28073,7 @@ w289 regression（同 harness 重跑）：w289.shuangtide.phase／blast、w289.t
 const WAILAKI290_IDS = ["devourliao290","leftliao290","rightliao290","liaothicket290","grassliao290","hillliao290","creekliao290","rockliao290","windliao290","frostliao290"];
 const WAILAKI290_POOL_IDS = ["liaothicket290","grassliao290","hillliao290","creekliao290","rockliao290","windliao290","frostliao290"];
 const WAILAKI290_ELITE_IDS = ["leftliao290","rightliao290"];
-function isWailaki290Type(x){ return WAILAKI290_IDS.indexOf(x)>=0; }
+function isWailaki290Type(x){ return _nhIn(WAILAKI290_IDS,x); }
 /* NH-POLISH34: ContractSigned/Other/bossMoveListHtml uniform bodies = 3 shared helpers (184+149+189 defs keep names/call sites; 5 radius bossMove variants verbatim) */
 function _nhContractSigned(a,b){ const sel=(Array.isArray(selContracts))?selContracts:[]; const saved=(SAVE&&SAVE.settings&&Array.isArray(SAVE.settings.contracts))?SAVE.settings.contracts:[]; return sel.indexOf(a)>=0||sel.indexOf(b)>=0||saved.indexOf(a)>=0||saved.indexOf(b)>=0; }
 function _nhTwinOther(e,a,b){ if(!G||!G.enemies||!e) return null; const want=(e.type===a)? b : (e.type===b)? a : null; if(!want) return null; return G.enemies.find(x=>x&&!x.dead&&x.type===want)||null; }
@@ -28136,8 +28143,7 @@ function wailakiBodyPill290(e){ if(!e||e.dead) return null; const c=(G)?G.wailak
   if(isWailaki290Type(e.type)&&liaoPhase290()==="window") return "潮窗・沿潮向 "+liaoLeanArrow290()+" 漂移 "+liaoDriftSpd290()+"/秒・擊殺掉懷拉基珠 +"+WAILAKI290.liaotide290.beadJade+" 玉";
   if(isWailaki290Type(e.type)&&liaoPhase290()==="tele") return "漻潮預警・潮向 "+liaoLeanArrow290()+"・潮窗將至";
   return null; }
-function wailakiBreakTable290(){ const vc=MONSTER_CORE.devourliao290; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞漻巨人相三處 — 漻原鎖（外殼部位，唔入袋）、漻原紋（可破弱點部位）、漻原紋（外殼部位，唔入袋）；漻原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物懷拉基珠歸漻原裂境巢穴，圖鑑完成獎勵 +"+WAILAKI290.codex.jade+" 玉＋懷拉基符歸懷拉基區域頁。"; }
+function wailakiBreakTable290(){ return _nhBreakTable(MONSTER_CORE.devourliao290,()=>WAILAKI290.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞漻巨人相三處 — 漻原鎖（外殼部位，唔入袋）、漻原紋（可破弱點部位）、漻原紋（外殼部位，唔入袋）；漻原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物懷拉基珠歸漻原裂境巢穴，圖鑑完成獎勵 +"," 玉＋懷拉基符歸懷拉基區域頁。"); }
 function wailaki290Tick(dt){ try{
   if(!G||!G.enemies) return; const c=wailakiState290(); if(!c) return;
   const p=G.player; const open=wailakiGateOpen290(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -28182,7 +28188,7 @@ w290 regression（同 harness 重跑）：w290.liaotide.phase／blast、w290.twi
 const HUPA291_IDS = ["devourcui291","leftcui291","rightcui291","cuithicket291","grasscui291","hillcui291","creekcui291","rockcui291","windcui291","frostcui291"];
 const HUPA291_POOL_IDS = ["cuithicket291","grasscui291","hillcui291","creekcui291","rockcui291","windcui291","frostcui291"];
 const HUPA291_ELITE_IDS = ["leftcui291","rightcui291"];
-function isHupa291Type(x){ return HUPA291_IDS.indexOf(x)>=0; }
+function isHupa291Type(x){ return _nhIn(HUPA291_IDS,x); }
 function hupaContractSigned291(){ return _nhContractSigned("cuiplain_pact291","twincui_pact291"); } /* WAVE-291-HUPA：漼原契／雙漼契簽一契係開門前提 */
 function hupaGatePath291(){ return _nhGatePath("hupaGateOpen291","cuispeaker291","wailaki290"); }
 function hupaGateOpen291(){ return hupaGatePath291() && hupaContractSigned291(); } /* WAVE-291-HUPA：通關漻原裂境／獻納 200 玉／試煉討伐 左漼衛 精英相三路＋先簽漼原契或雙漼契先開門，通關漼原裂境 */
@@ -28248,8 +28254,7 @@ function hupaBodyPill291(e){ if(!e||e.dead) return null; const c=(G)?G.hupa291:n
   if(isHupa291Type(e.type)&&cuiPhase291()==="window") return "潮窗・沿潮向 "+cuiLeanArrow291()+" 漂移 "+cuiDriftSpd291()+"/秒・擊殺掉胡帕珠 +"+HUPA291.cuitide291.beadJade+" 玉";
   if(isHupa291Type(e.type)&&cuiPhase291()==="tele") return "漼潮預警・潮向 "+cuiLeanArrow291()+"・潮窗將至";
   return null; }
-function hupaBreakTable291(){ const vc=MONSTER_CORE.devourcui291; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞漼巨人相三處 — 漼原鎖（外殼部位，唔入袋）、漼原紋（可破弱點部位）、漼原紋（外殼部位，唔入袋）；漼原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物胡帕珠歸漼原裂境巢穴，圖鑑完成獎勵 +"+HUPA291.codex.jade+" 玉＋胡帕符歸胡帕區域頁。"; }
+function hupaBreakTable291(){ return _nhBreakTable(MONSTER_CORE.devourcui291,()=>HUPA291.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞漼巨人相三處 — 漼原鎖（外殼部位，唔入袋）、漼原紋（可破弱點部位）、漼原紋（外殼部位，唔入袋）；漼原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物胡帕珠歸漼原裂境巢穴，圖鑑完成獎勵 +"," 玉＋胡帕符歸胡帕區域頁。"); }
 function hupa291Tick(dt){ try{
   if(!G||!G.enemies) return; const c=hupaState291(); if(!c) return;
   const p=G.player; const open=hupaGateOpen291(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -28294,7 +28299,7 @@ w291 regression（同 harness 重跑）：w291.cuitide.phase／blast、w291.twin
 const KARUK292_IDS = ["devourmian292","leftmian292","rightmian292","mianthicket292","grassmian292","hillmian292","creekmian292","rockmian292","windmian292","frostmian292"];
 const KARUK292_POOL_IDS = ["mianthicket292","grassmian292","hillmian292","creekmian292","rockmian292","windmian292","frostmian292"];
 const KARUK292_ELITE_IDS = ["leftmian292","rightmian292"];
-function isKaruk292Type(x){ return KARUK292_IDS.indexOf(x)>=0; }
+function isKaruk292Type(x){ return _nhIn(KARUK292_IDS,x); }
 function karukContractSigned292(){ return _nhContractSigned("mianplain_pact292","twinmian_pact292"); } /* WAVE-292-KARUK：澠原契／雙澠契簽一契係開門前提 */
 function karukGatePath292(){ return _nhGatePath("karukGateOpen292","mianspeaker292","hupa291"); }
 function karukGateOpen292(){ return karukGatePath292() && karukContractSigned292(); } /* WAVE-292-KARUK：通關漼原裂境／獻納 200 玉／試煉討伐 左澠衛 精英相三路＋先簽澠原契或雙澠契先開門，通關澠原裂境 */
@@ -28360,8 +28365,7 @@ function karukBodyPill292(e){ if(!e||e.dead) return null; const c=(G)?G.karuk292
   if(isKaruk292Type(e.type)&&mianPhase292()==="window") return "潮窗・沿潮向 "+mianLeanArrow292()+" 漂移 "+mianDriftSpd292()+"/秒・擊殺掉卡魯克珠 +"+KARUK292.miantide292.beadJade+" 玉";
   if(isKaruk292Type(e.type)&&mianPhase292()==="tele") return "澠潮預警・潮向 "+mianLeanArrow292()+"・潮窗將至";
   return null; }
-function karukBreakTable292(){ const vc=MONSTER_CORE.devourmian292; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澠巨人相三處 — 澠原鎖（外殼部位，唔入袋）、澠原紋（可破弱點部位）、澠原紋（外殼部位，唔入袋）；澠原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物卡魯克珠歸澠原裂境巢穴，圖鑑完成獎勵 +"+KARUK292.codex.jade+" 玉＋卡魯克符歸卡魯克區域頁。"; }
+function karukBreakTable292(){ return _nhBreakTable(MONSTER_CORE.devourmian292,()=>KARUK292.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澠巨人相三處 — 澠原鎖（外殼部位，唔入袋）、澠原紋（可破弱點部位）、澠原紋（外殼部位，唔入袋）；澠原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物卡魯克珠歸澠原裂境巢穴，圖鑑完成獎勵 +"," 玉＋卡魯克符歸卡魯克區域頁。"); }
 function karuk292Tick(dt){ try{
   if(!G||!G.enemies) return; const c=karukState292(); if(!c) return;
   const p=G.player; const open=karukGateOpen292(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -28406,7 +28410,7 @@ w292 regression（同 harness 重跑）：w292.miantide.phase／blast、w292.twi
 const YUROK293_IDS = ["devourxie293","leftxie293","rightxie293","xiethicket293","grassxie293","hillxie293","creekxie293","rockxie293","windxie293","frostxie293"];
 const YUROK293_POOL_IDS = ["xiethicket293","grassxie293","hillxie293","creekxie293","rockxie293","windxie293","frostxie293"];
 const YUROK293_ELITE_IDS = ["leftxie293","rightxie293"];
-function isYurok293Type(x){ return YUROK293_IDS.indexOf(x)>=0; }
+function isYurok293Type(x){ return _nhIn(YUROK293_IDS,x); }
 function yurokContractSigned293(){ return _nhContractSigned("xieplain_pact293","twinxie_pact293"); } /* WAVE-293-YUROK：澥原契／雙澥契簽一契係開門前提 */
 function yurokGatePath293(){ return _nhGatePath("yurokGateOpen293","xiespeaker293","karuk292"); }
 function yurokGateOpen293(){ return yurokGatePath293() && yurokContractSigned293(); } /* WAVE-293-YUROK：通關澠原裂境／獻納 200 玉／試煉討伐 左澥衛 精英相三路＋先簽澥原契或雙澥契先開門，通關澥原裂境 */
@@ -28472,8 +28476,7 @@ function yurokBodyPill293(e){ if(!e||e.dead) return null; const c=(G)?G.yurok293
   if(isYurok293Type(e.type)&&xiePhase293()==="window") return "潮窗・沿潮向 "+xieLeanArrow293()+" 漂移 "+xieDriftSpd293()+"/秒・擊殺掉尤羅克珠 +"+YUROK293.xietide293.beadJade+" 玉";
   if(isYurok293Type(e.type)&&xiePhase293()==="tele") return "澥潮預警・潮向 "+xieLeanArrow293()+"・潮窗將至";
   return null; }
-function yurokBreakTable293(){ const vc=MONSTER_CORE.devourxie293; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澥巨人相三處 — 澥原鎖（外殼部位，唔入袋）、澥原紋（可破弱點部位）、澥原紋（外殼部位，唔入袋）；澥原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物尤羅克珠歸澥原裂境巢穴，圖鑑完成獎勵 +"+YUROK293.codex.jade+" 玉＋尤羅克符歸尤羅克區域頁。"; }
+function yurokBreakTable293(){ return _nhBreakTable(MONSTER_CORE.devourxie293,()=>YUROK293.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澥巨人相三處 — 澥原鎖（外殼部位，唔入袋）、澥原紋（可破弱點部位）、澥原紋（外殼部位，唔入袋）；澥原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物尤羅克珠歸澥原裂境巢穴，圖鑑完成獎勵 +"," 玉＋尤羅克符歸尤羅克區域頁。"); }
 function yurok293Tick(dt){ try{
   if(!G||!G.enemies) return; const c=yurokState293(); if(!c) return;
   const p=G.player; const open=yurokGateOpen293(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -28518,7 +28521,7 @@ w293 regression（同 harness 重跑）：w293.xietide.phase／blast、w293.twin
 const TOLOWA294_IDS = ["devourshi294","leftshi294","rightshi294","shithicket294","grassshi294","hillshi294","creekshi294","rockshi294","windshi294","frostshi294"];
 const TOLOWA294_POOL_IDS = ["shithicket294","grassshi294","hillshi294","creekshi294","rockshi294","windshi294","frostshi294"];
 const TOLOWA294_ELITE_IDS = ["leftshi294","rightshi294"];
-function isTolowa294Type(x){ return TOLOWA294_IDS.indexOf(x)>=0; }
+function isTolowa294Type(x){ return _nhIn(TOLOWA294_IDS,x); }
 function tolowaContractSigned294(){ return _nhContractSigned("shiplain_pact294","twinshi_pact294"); } /* WAVE-294-TOLOWA：澨原契／雙澨契簽一契係開門前提 */
 function tolowaGatePath294(){ return _nhGatePath("tolowaGateOpen294","shispeaker294","yurok293"); }
 function tolowaGateOpen294(){ return tolowaGatePath294() && tolowaContractSigned294(); } /* WAVE-294-TOLOWA：通關澥原裂境／獻納 200 玉／試煉討伐 左澨衛 精英相三路＋先簽澨原契或雙澨契先開門，通關澨原裂境 */
@@ -28584,8 +28587,7 @@ function tolowaBodyPill294(e){ if(!e||e.dead) return null; const c=(G)?G.tolowa2
   if(isTolowa294Type(e.type)&&shiPhase294()==="window") return "潮窗・沿潮向 "+shiLeanArrow294()+" 漂移 "+shiDriftSpd294()+"/秒・擊殺掉托洛瓦珠 +"+TOLOWA294.shitide294.beadJade+" 玉";
   if(isTolowa294Type(e.type)&&shiPhase294()==="tele") return "澨潮預警・潮向 "+shiLeanArrow294()+"・潮窗將至";
   return null; }
-function tolowaBreakTable294(){ const vc=MONSTER_CORE.devourshi294; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澨巨人相三處 — 澨原鎖（外殼部位，唔入袋）、澨原紋（可破弱點部位）、澨原紋（外殼部位，唔入袋）；澨原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物托洛瓦珠歸澨原裂境巢穴，圖鑑完成獎勵 +"+TOLOWA294.codex.jade+" 玉＋托洛瓦符歸托洛瓦區域頁。"; }
+function tolowaBreakTable294(){ return _nhBreakTable(MONSTER_CORE.devourshi294,()=>TOLOWA294.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澨巨人相三處 — 澨原鎖（外殼部位，唔入袋）、澨原紋（可破弱點部位）、澨原紋（外殼部位，唔入袋）；澨原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物托洛瓦珠歸澨原裂境巢穴，圖鑑完成獎勵 +"," 玉＋托洛瓦符歸托洛瓦區域頁。"); }
 function tolowa294Tick(dt){ try{
   if(!G||!G.enemies) return; const c=tolowaState294(); if(!c) return;
   const p=G.player; const open=tolowaGateOpen294(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -28630,7 +28632,7 @@ w294 regression（同 harness 重跑）：w294.shitide.phase／blast、w294.twin
 const SHASTA295_IDS = ["devourxue295","leftxue295","rightxue295","xuethicket295","grassxue295","hillxue295","creekxue295","rockxue295","windxue295","frostxue295"];
 const SHASTA295_POOL_IDS = ["xuethicket295","grassxue295","hillxue295","creekxue295","rockxue295","windxue295","frostxue295"];
 const SHASTA295_ELITE_IDS = ["leftxue295","rightxue295"];
-function isShasta295Type(x){ return SHASTA295_IDS.indexOf(x)>=0; }
+function isShasta295Type(x){ return _nhIn(SHASTA295_IDS,x); }
 function shastaContractSigned295(){ return _nhContractSigned("xueplain_pact295","twinxue_pact295"); } /* WAVE-295-SHASTA：澩原契／雙澩契簽一契係開門前提 */
 function shastaGatePath295(){ return _nhGatePath("shastaGateOpen295","xuespeaker295","tolowa294"); }
 function shastaGateOpen295(){ return shastaGatePath295() && shastaContractSigned295(); } /* WAVE-295-SHASTA：通關澨原裂境／獻納 200 玉／試煉討伐 左澩衛 精英相三路＋先簽澩原契或雙澩契先開門，通關澩原裂境 */
@@ -28696,8 +28698,7 @@ function shastaBodyPill295(e){ if(!e||e.dead) return null; const c=(G)?G.shasta2
   if(isShasta295Type(e.type)&&xuePhase295()==="window") return "潮窗・沿潮向 "+xueLeanArrow295()+" 漂移 "+xueDriftSpd295()+"/秒・擊殺掉沙斯塔珠 +"+SHASTA295.xuetide295.beadJade+" 玉";
   if(isShasta295Type(e.type)&&xuePhase295()==="tele") return "澩潮預警・潮向 "+xueLeanArrow295()+"・潮窗將至";
   return null; }
-function shastaBreakTable295(){ const vc=MONSTER_CORE.devourxue295; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澩巨人相三處 — 澩原鎖（外殼部位，唔入袋）、澩原紋（可破弱點部位）、澩原紋（外殼部位，唔入袋）；澩原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物沙斯塔珠歸澩原裂境巢穴，圖鑑完成獎勵 +"+SHASTA295.codex.jade+" 玉＋沙斯塔符歸沙斯塔區域頁。"; }
+function shastaBreakTable295(){ return _nhBreakTable(MONSTER_CORE.devourxue295,()=>SHASTA295.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澩巨人相三處 — 澩原鎖（外殼部位，唔入袋）、澩原紋（可破弱點部位）、澩原紋（外殼部位，唔入袋）；澩原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物沙斯塔珠歸澩原裂境巢穴，圖鑑完成獎勵 +"," 玉＋沙斯塔符歸沙斯塔區域頁。"); }
 function shasta295Tick(dt){ try{
   if(!G||!G.enemies) return; const c=shastaState295(); if(!c) return;
   const p=G.player; const open=shastaGateOpen295(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -28742,7 +28743,7 @@ w295 regression（同 harness 重跑）：w295.xuetide.phase／blast、w295.twin
 const CHIMARIKO296_IDS = ["devourwan296","leftwan296","rightwan296","wanthicket296","grasswan296","hillwan296","creekwan296","rockwan296","windwan296","frostwan296"];
 const CHIMARIKO296_POOL_IDS = ["wanthicket296","grasswan296","hillwan296","creekwan296","rockwan296","windwan296","frostwan296"];
 const CHIMARIKO296_ELITE_IDS = ["leftwan296","rightwan296"];
-function isChimariko296Type(x){ return CHIMARIKO296_IDS.indexOf(x)>=0; }
+function isChimariko296Type(x){ return _nhIn(CHIMARIKO296_IDS,x); }
 function chimarikoContractSigned296(){ return _nhContractSigned("wanplain_pact296","twinwan_pact296"); } /* WAVE-296-CHIMARIKO：澫原契／雙澫契簽一契係開門前提 */
 function chimarikoGatePath296(){ return _nhGatePath("chimarikoGateOpen296","wanspeaker296","shasta295"); }
 function chimarikoGateOpen296(){ return chimarikoGatePath296() && chimarikoContractSigned296(); } /* WAVE-296-CHIMARIKO：通關澩原裂境／獻納 200 玉／試煉討伐 左澫衛 精英相三路＋先簽澫原契或雙澫契先開門，通關澫原裂境 */
@@ -28810,8 +28811,7 @@ function chimarikoBodyPill296(e){ if(!e||e.dead) return null; const c=(G)?G.chim
   if(isChimariko296Type(e.type)&&wanPhase296()==="window") return "潮窗・沿潮向 "+wanLeanArrow296()+" 漂移 "+wanDriftSpd296()+"/秒・擊殺掉奇馬里科珠 +"+CHIMARIKO296.wantide296.beadJade+" 玉";
   if(isChimariko296Type(e.type)&&wanPhase296()==="tele") return "澫潮預警・潮向 "+wanLeanArrow296()+"・潮窗將至";
   return null; }
-function chimarikoBreakTable296(){ const vc=MONSTER_CORE.devourwan296; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澫巨人相三處 — 澫原鎖（外殼部位，唔入袋）、澫原紋（可破弱點部位）、澫原紋（外殼部位，唔入袋）；澫原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物奇馬里科珠歸澫原裂境巢穴，圖鑑完成獎勵 +"+CHIMARIKO296.codex.jade+" 玉＋奇馬里科符歸奇馬里科區域頁。"; }
+function chimarikoBreakTable296(){ return _nhBreakTable(MONSTER_CORE.devourwan296,()=>CHIMARIKO296.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澫巨人相三處 — 澫原鎖（外殼部位，唔入袋）、澫原紋（可破弱點部位）、澫原紋（外殼部位，唔入袋）；澫原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物奇馬里科珠歸澫原裂境巢穴，圖鑑完成獎勵 +"," 玉＋奇馬里科符歸奇馬里科區域頁。"); }
 function chimariko296Tick(dt){ try{
   if(!G||!G.enemies) return; const c=chimarikoState296(); if(!c) return;
   const p=G.player; const open=chimarikoGateOpen296(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -28856,7 +28856,7 @@ w296 regression（同 harness 重跑）：w296.wantide.phase／blast、w296.twin
 const WINTU297_IDS = ["devourzi297","leftzi297","rightzi297","zithicket297","grasszi297","hillzi297","creekzi297","rockzi297","windzi297","frostzi297"];
 const WINTU297_POOL_IDS = ["zithicket297","grasszi297","hillzi297","creekzi297","rockzi297","windzi297","frostzi297"];
 const WINTU297_ELITE_IDS = ["leftzi297","rightzi297"];
-function isWintu297Type(x){ return WINTU297_IDS.indexOf(x)>=0; }
+function isWintu297Type(x){ return _nhIn(WINTU297_IDS,x); }
 function wintuContractSigned297(){ return _nhContractSigned("ziplain_pact297","twinzi_pact297"); } /* WAVE-297-WINTU：澬原契／雙澬契簽一契係開門前提 */
 function wintuGatePath297(){ return _nhGatePath("wintuGateOpen297","zispeaker297","chimariko296"); }
 function wintuGateOpen297(){ return wintuGatePath297() && wintuContractSigned297(); } /* WAVE-297-WINTU：通關澫原裂境／獻納 200 玉／試煉討伐 左澬衛 精英相三路＋先簽澬原契或雙澬契先開門，通關澬原裂境 */
@@ -28924,8 +28924,7 @@ function wintuBodyPill297(e){ if(!e||e.dead) return null; const c=(G)?G.wintu297
   if(isWintu297Type(e.type)&&ziPhase297()==="window") return "潮窗・沿潮向 "+ziLeanArrow297()+" 漂移 "+ziDriftSpd297()+"/秒・擊殺掉溫圖珠 +"+WINTU297.zitide297.beadJade+" 玉";
   if(isWintu297Type(e.type)&&ziPhase297()==="tele") return "澬潮預警・潮向 "+ziLeanArrow297()+"・潮窗將至";
   return null; }
-function wintuBreakTable297(){ const vc=MONSTER_CORE.devourzi297; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澬巨人相三處 — 澬原鎖（外殼部位，唔入袋）、澬原紋（可破弱點部位）、澬原紋（外殼部位，唔入袋）；澬原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物溫圖珠歸澬原裂境巢穴，圖鑑完成獎勵 +"+WINTU297.codex.jade+" 玉＋溫圖符歸溫圖區域頁。"; }
+function wintuBreakTable297(){ return _nhBreakTable(MONSTER_CORE.devourzi297,()=>WINTU297.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澬巨人相三處 — 澬原鎖（外殼部位，唔入袋）、澬原紋（可破弱點部位）、澬原紋（外殼部位，唔入袋）；澬原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物溫圖珠歸澬原裂境巢穴，圖鑑完成獎勵 +"," 玉＋溫圖符歸溫圖區域頁。"); }
 function wintu297Tick(dt){ try{
   if(!G||!G.enemies) return; const c=wintuState297(); if(!c) return;
   const p=G.player; const open=wintuGateOpen297(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -28970,7 +28969,7 @@ w297 regression（同 harness 重跑）：w297.zitide.phase／blast、w297.twinw
 const ATSUGEWI298_IDS = ["devourxin298","leftxin298","rightxin298","xinthicket298","grassxin298","hillxin298","creekxin298","rockxin298","windxin298","frostxin298"];
 const ATSUGEWI298_POOL_IDS = ["xinthicket298","grassxin298","hillxin298","creekxin298","rockxin298","windxin298","frostxin298"];
 const ATSUGEWI298_ELITE_IDS = ["leftxin298","rightxin298"];
-function isAtsugewi298Type(x){ return ATSUGEWI298_IDS.indexOf(x)>=0; }
+function isAtsugewi298Type(x){ return _nhIn(ATSUGEWI298_IDS,x); }
 function atsugewiContractSigned298(){ return _nhContractSigned("xinplain_pact298","twinxin_pact298"); } /* WAVE-298-ATSUGEWI：澵原契／雙澵契簽一契係開門前提 */
 function atsugewiGatePath298(){ return _nhGatePath("atsugewiGateOpen298","xinspeaker298","wintu297"); }
 function atsugewiGateOpen298(){ return atsugewiGatePath298() && atsugewiContractSigned298(); } /* WAVE-298-ATSUGEWI：通關澬原裂境／獻納 200 玉／試煉討伐 左澵衛 精英相三路＋先簽澵原契或雙澵契先開門，通關澵原裂境 */
@@ -29038,8 +29037,7 @@ function atsugewiBodyPill298(e){ if(!e||e.dead) return null; const c=(G)?G.atsug
   if(isAtsugewi298Type(e.type)&&xinPhase298()==="window") return "潮窗・沿潮向 "+xinLeanArrow298()+" 漂移 "+xinDriftSpd298()+"/秒・擊殺掉阿楚格維珠 +"+ATSUGEWI298.xintide298.beadJade+" 玉";
   if(isAtsugewi298Type(e.type)&&xinPhase298()==="tele") return "澵潮預警・潮向 "+xinLeanArrow298()+"・潮窗將至";
   return null; }
-function atsugewiBreakTable298(){ const vc=MONSTER_CORE.devourxin298; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澵巨人相三處 — 澵原鎖（外殼部位，唔入袋）、澵原紋（可破弱點部位）、澵原紋（外殼部位，唔入袋）；澵原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物阿楚格維珠歸澵原裂境巢穴，圖鑑完成獎勵 +"+ATSUGEWI298.codex.jade+" 玉＋阿楚格維符歸阿楚格維區域頁。"; }
+function atsugewiBreakTable298(){ return _nhBreakTable(MONSTER_CORE.devourxin298,()=>ATSUGEWI298.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澵巨人相三處 — 澵原鎖（外殼部位，唔入袋）、澵原紋（可破弱點部位）、澵原紋（外殼部位，唔入袋）；澵原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物阿楚格維珠歸澵原裂境巢穴，圖鑑完成獎勵 +"," 玉＋阿楚格維符歸阿楚格維區域頁。"); }
 function atsugewi298Tick(dt){ try{
   if(!G||!G.enemies) return; const c=atsugewiState298(); if(!c) return;
   const p=G.player; const open=atsugewiGateOpen298(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -29085,7 +29083,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const CAHTO299_IDS = ["devourda299","leftda299","rightda299","dathicket299","grassda299","hillda299","creekda299","rockda299","windda299","frostda299"];
 const CAHTO299_POOL_IDS = ["dathicket299","grassda299","hillda299","creekda299","rockda299","windda299","frostda299"];
 const CAHTO299_ELITE_IDS = ["leftda299","rightda299"];
-function isCahto299Type(x){ return CAHTO299_IDS.indexOf(x)>=0; }
+function isCahto299Type(x){ return _nhIn(CAHTO299_IDS,x); }
 function cahtoContractSigned299(){ return _nhContractSigned("daplain_pact299","twinda_pact299"); } /* WAVE-299-CAHTO：澾原契／雙澾契簽一契係開門前提 */
 function cahtoGatePath299(){ return _nhGatePath("cahtoGateOpen299","daspeaker299","atsugewi298"); }
 function cahtoGateOpen299(){ return cahtoGatePath299() && cahtoContractSigned299(); } /* WAVE-299-CAHTO：通關澵原裂境／獻納 200 玉／試煉討伐 左澾衛 精英相三路＋先簽澾原契或雙澾契先開門，通關澾原裂境 */
@@ -29153,8 +29151,7 @@ function cahtoBodyPill299(e){ if(!e||e.dead) return null; const c=(G)?G.cahto299
   if(isCahto299Type(e.type)&&daPhase299()==="window") return "潮窗・沿潮向 "+daLeanArrow299()+" 漂移 "+daDriftSpd299()+"/秒・擊殺掉卡托珠 +"+CAHTO299.datide299.beadJade+" 玉";
   if(isCahto299Type(e.type)&&daPhase299()==="tele") return "澾潮預警・潮向 "+daLeanArrow299()+"・潮窗將至";
   return null; }
-function cahtoBreakTable299(){ const vc=MONSTER_CORE.devourda299; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澾巨人相三處 — 澾原鎖（外殼部位，唔入袋）、澾原紋（可破弱點部位）、澾原紋（外殼部位，唔入袋）；澾原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物卡托珠歸澾原裂境巢穴，圖鑑完成獎勵 +"+CAHTO299.codex.jade+" 玉＋卡托符歸卡托區域頁。"; }
+function cahtoBreakTable299(){ return _nhBreakTable(MONSTER_CORE.devourda299,()=>CAHTO299.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澾巨人相三處 — 澾原鎖（外殼部位，唔入袋）、澾原紋（可破弱點部位）、澾原紋（外殼部位，唔入袋）；澾原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物卡托珠歸澾原裂境巢穴，圖鑑完成獎勵 +"," 玉＋卡托符歸卡托區域頁。"); }
 function cahto299Tick(dt){ try{
   if(!G||!G.enemies) return; const c=cahtoState299(); if(!c) return;
   const p=G.player; const open=cahtoGateOpen299(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -29200,7 +29197,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const TUBATULABAL300_IDS = ["devourtub300","lefttub300","righttub300","tubthicket300","grasstub300","hilltub300","creektub300","rocktub300","windtub300","frosttub300"];
 const TUBATULABAL300_POOL_IDS = ["tubthicket300","grasstub300","hilltub300","creektub300","rocktub300","windtub300","frosttub300"];
 const TUBATULABAL300_ELITE_IDS = ["lefttub300","righttub300"];
-function isTubatulabal300Type(x){ return TUBATULABAL300_IDS.indexOf(x)>=0; }
+function isTubatulabal300Type(x){ return _nhIn(TUBATULABAL300_IDS,x); }
 function tubatulabalContractSigned300(){ return _nhContractSigned("tubvalley_pact300","twintub_pact300"); } /* WAVE-300-TUBATULABAL：澿谷契／雙澿契簽一契係開門前提 */
 function tubatulabalGatePath300(){ return _nhGatePath("tubatulabalGateOpen300","tubspeaker300","cahto299"); }
 function tubatulabalGateOpen300(){ return tubatulabalGatePath300() && tubatulabalContractSigned300(); } /* WAVE-300-TUBATULABAL：通關澾原裂境／獻納 200 玉／試煉討伐 左澿衛 精英相三路＋先簽澿谷契或雙澿契先開門，通關澿谷裂境 */
@@ -29268,8 +29265,7 @@ function tubatulabalBodyPill300(e){ if(!e||e.dead) return null; const c=(G)?G.tu
   if(isTubatulabal300Type(e.type)&&tubPhase300()==="window") return "潮窗・沿潮向 "+tubLeanArrow300()+" 漂移 "+tubDriftSpd300()+"/秒・擊殺掉澿珠 +"+TUBATULABAL300.tubtide300.beadJade+" 玉";
   if(isTubatulabal300Type(e.type)&&tubPhase300()==="tele") return "澿潮預警・潮向 "+tubLeanArrow300()+"・潮窗將至";
   return null; }
-function tubatulabalBreakTable300(){ const vc=MONSTER_CORE.devourtub300; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澿巨人相三處 — 澿谷鎖（外殼部位，唔入袋）、澿谷紋（可破弱點部位）、澿谷紋（外殼部位，唔入袋）；澿谷紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物澿珠歸澿谷裂境巢穴，圖鑑完成獎勵 +"+TUBATULABAL300.codex.jade+" 玉＋圖巴符歸圖巴圖拉巴爾區域頁。"; }
+function tubatulabalBreakTable300(){ return _nhBreakTable(MONSTER_CORE.devourtub300,()=>TUBATULABAL300.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澿巨人相三處 — 澿谷鎖（外殼部位，唔入袋）、澿谷紋（可破弱點部位）、澿谷紋（外殼部位，唔入袋）；澿谷紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物澿珠歸澿谷裂境巢穴，圖鑑完成獎勵 +"," 玉＋圖巴符歸圖巴圖拉巴爾區域頁。"); }
 function tubatulabal300Tick(dt){ try{
   if(!G||!G.enemies) return; const c=tubatulabalState300(); if(!c) return;
   const p=G.player; const open=tubatulabalGateOpen300(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -29315,7 +29311,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const KAWAIISU301_IDS = ["devouryi301","leftyi301","rightyi301","yithicket301","grassyi301","hillyi301","creekyi301","rockyi301","windyi301","frostyi301"];
 const KAWAIISU301_POOL_IDS = ["yithicket301","grassyi301","hillyi301","creekyi301","rockyi301","windyi301","frostyi301"];
 const KAWAIISU301_ELITE_IDS = ["leftyi301","rightyi301"];
-function isKawaiisu301Type(x){ return KAWAIISU301_IDS.indexOf(x)>=0; }
+function isKawaiisu301Type(x){ return _nhIn(KAWAIISU301_IDS,x); }
 function kawaiisuContractSigned301(){ return _nhContractSigned("yiridge_pact301","twinyi_pact301"); } /* WAVE-301-KAWAIISU：澺嶺契／雙澺契簽一契係開門前提 */
 function kawaiisuGatePath301(){ return _nhGatePath("kawaiisuGateOpen301","yispeaker301","tubatulabal300"); }
 function kawaiisuGateOpen301(){ return kawaiisuGatePath301() && kawaiisuContractSigned301(); } /* WAVE-301-KAWAIISU：通關澿谷裂境／獻納 200 玉／試煉討伐 左澺衛 精英相三路＋先簽澺嶺契或雙澺契先開門，通關澺嶺裂境 */
@@ -29383,8 +29379,7 @@ function kawaiisuBodyPill301(e){ if(!e||e.dead) return null; const c=(G)?G.kawai
   if(isKawaiisu301Type(e.type)&&yiPhase301()==="window") return "潮窗・沿潮向 "+yiLeanArrow301()+" 漂移 "+yiDriftSpd301()+"/秒・擊殺掉澺珠 +"+KAWAIISU301.yitide301.beadJade+" 玉";
   if(isKawaiisu301Type(e.type)&&yiPhase301()==="tele") return "澺潮預警・潮向 "+yiLeanArrow301()+"・潮窗將至";
   return null; }
-function kawaiisuBreakTable301(){ const vc=MONSTER_CORE.devouryi301; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澺巨人相三處 — 澺嶺鎖（外殼部位，唔入袋）、澺嶺紋（可破弱點部位）、澺嶺紋（外殼部位，唔入袋）；澺嶺紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物澺珠歸澺嶺裂境巢穴，圖鑑完成獎勵 +"+KAWAIISU301.codex.jade+" 玉＋卡威蘇符歸卡威蘇區域頁。"; }
+function kawaiisuBreakTable301(){ return _nhBreakTable(MONSTER_CORE.devouryi301,()=>KAWAIISU301.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澺巨人相三處 — 澺嶺鎖（外殼部位，唔入袋）、澺嶺紋（可破弱點部位）、澺嶺紋（外殼部位，唔入袋）；澺嶺紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物澺珠歸澺嶺裂境巢穴，圖鑑完成獎勵 +"," 玉＋卡威蘇符歸卡威蘇區域頁。"); }
 function kawaiisu301Tick(dt){ try{
   if(!G||!G.enemies) return; const c=kawaiisuState301(); if(!c) return;
   const p=G.player; const open=kawaiisuGateOpen301(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -29430,7 +29425,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const KITANEMUK302_IDS = ["devourtan302","lefttan302","righttan302","tanthicket302","grasstan302","hilltan302","creektan302","rocktan302","windtan302","frosttan302"];
 const KITANEMUK302_POOL_IDS = ["tanthicket302","grasstan302","hilltan302","creektan302","rocktan302","windtan302","frosttan302"];
 const KITANEMUK302_ELITE_IDS = ["lefttan302","righttan302"];
-function isKitanemuk302Type(x){ return KITANEMUK302_IDS.indexOf(x)>=0; }
+function isKitanemuk302Type(x){ return _nhIn(KITANEMUK302_IDS,x); }
 function kitanemukContractSigned302(){ return _nhContractSigned("tanhill_pact302","twintan_pact302"); } /* WAVE-302-KITANEMUK：澸丘契／雙澸契簽一契係開門前提 */
 function kitanemukGatePath302(){ return _nhGatePath("kitanemukGateOpen302","tanspeaker302","kawaiisu301"); }
 function kitanemukGateOpen302(){ return kitanemukGatePath302() && kitanemukContractSigned302(); } /* WAVE-302-KITANEMUK：通關澺嶺裂境／獻納 200 玉／試煉討伐 左澸衛 精英相三路＋先簽澸丘契或雙澸契先開門，通關澸丘裂境 */
@@ -29498,8 +29493,7 @@ function kitanemukBodyPill302(e){ if(!e||e.dead) return null; const c=(G)?G.kita
   if(isKitanemuk302Type(e.type)&&tanPhase302()==="window") return "潮窗・沿潮向 "+tanLeanArrow302()+" 漂移 "+tanDriftSpd302()+"/秒・擊殺掉澸珠 +"+KITANEMUK302.tantide302.beadJade+" 玉";
   if(isKitanemuk302Type(e.type)&&tanPhase302()==="tele") return "澸潮預警・潮向 "+tanLeanArrow302()+"・潮窗將至";
   return null; }
-function kitanemukBreakTable302(){ const vc=MONSTER_CORE.devourtan302; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澸巨人相三處 — 澸丘鎖（外殼部位，唔入袋）、澸丘紋（可破弱點部位）、澸丘紋（外殼部位，唔入袋）；澸丘紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物澸珠歸澸丘裂境巢穴，圖鑑完成獎勵 +"+KITANEMUK302.codex.jade+" 玉＋基塔符歸基塔區域頁。"; }
+function kitanemukBreakTable302(){ return _nhBreakTable(MONSTER_CORE.devourtan302,()=>KITANEMUK302.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澸巨人相三處 — 澸丘鎖（外殼部位，唔入袋）、澸丘紋（可破弱點部位）、澸丘紋（外殼部位，唔入袋）；澸丘紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物澸珠歸澸丘裂境巢穴，圖鑑完成獎勵 +"," 玉＋基塔符歸基塔區域頁。"); }
 function kitanemuk302Tick(dt){ try{
   if(!G||!G.enemies) return; const c=kitanemukState302(); if(!c) return;
   const p=G.player; const open=kitanemukGateOpen302(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -29545,7 +29539,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const TATAVIAM303_IDS = ["devouryong303","leftyong303","rightyong303","yongthicket303","grassyong303","hillyong303","creekyong303","rockyong303","windyong303","frostyong303"];
 const TATAVIAM303_POOL_IDS = ["yongthicket303","grassyong303","hillyong303","creekyong303","rockyong303","windyong303","frostyong303"];
 const TATAVIAM303_ELITE_IDS = ["leftyong303","rightyong303"];
-function isTataviam303Type(x){ return TATAVIAM303_IDS.indexOf(x)>=0; }
+function isTataviam303Type(x){ return _nhIn(TATAVIAM303_IDS,x); }
 function tataviamContractSigned303(){ return _nhContractSigned("yongcreek_pact303","twinyong_pact303"); } /* WAVE-303-TATAVIAM：澭溪契／雙澭契簽一契係開門前提 */
 function tataviamGatePath303(){ return _nhGatePath("tataviamGateOpen303","yongspeaker303","kitanemuk302"); }
 function tataviamGateOpen303(){ return tataviamGatePath303() && tataviamContractSigned303(); } /* WAVE-303-TATAVIAM：通關澸丘裂境／獻納 200 玉／試煉討伐 左澭衛 精英相三路＋先簽澭溪契或雙澭契先開門，通關澭溪裂境 */
@@ -29613,8 +29607,7 @@ function tataviamBodyPill303(e){ if(!e||e.dead) return null; const c=(G)?G.tatav
   if(isTataviam303Type(e.type)&&yongPhase303()==="window") return "潮窗・沿潮向 "+yongLeanArrow303()+" 漂移 "+yongDriftSpd303()+"/秒・擊殺掉澭珠 +"+TATAVIAM303.yongtide303.beadJade+" 玉";
   if(isTataviam303Type(e.type)&&yongPhase303()==="tele") return "澭潮預警・潮向 "+yongLeanArrow303()+"・潮窗將至";
   return null; }
-function tataviamBreakTable303(){ const vc=MONSTER_CORE.devouryong303; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澭巨人相三處 — 澭溪鎖（外殼部位，唔入袋）、澭溪紋（可破弱點部位）、澭溪紋（外殼部位，唔入袋）；澭溪紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物澭珠歸澭溪裂境巢穴，圖鑑完成獎勵 +"+TATAVIAM303.codex.jade+" 玉＋塔塔維亞姆符歸塔塔維亞姆區域頁。"; }
+function tataviamBreakTable303(){ return _nhBreakTable(MONSTER_CORE.devouryong303,()=>TATAVIAM303.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澭巨人相三處 — 澭溪鎖（外殼部位，唔入袋）、澭溪紋（可破弱點部位）、澭溪紋（外殼部位，唔入袋）；澭溪紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物澭珠歸澭溪裂境巢穴，圖鑑完成獎勵 +"," 玉＋塔塔維亞姆符歸塔塔維亞姆區域頁。"); }
 function tataviam303Tick(dt){ try{
   if(!G||!G.enemies) return; const c=tataviamState303(); if(!c) return;
   const p=G.player; const open=tataviamGateOpen303(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -29661,7 +29654,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const VANYUME304_IDS = ["devouryu304","leftyu304","rightyu304","yuthicket304","grassyu304","hillyu304","creekyu304","rockyu304","windyu304","frostyu304"];
 const VANYUME304_POOL_IDS = ["yuthicket304","grassyu304","hillyu304","creekyu304","rockyu304","windyu304","frostyu304"];
 const VANYUME304_ELITE_IDS = ["leftyu304","rightyu304"];
-function isVanyume304Type(x){ return VANYUME304_IDS.indexOf(x)>=0; }
+function isVanyume304Type(x){ return _nhIn(VANYUME304_IDS,x); }
 function vanyumeContractSigned304(){ return _nhContractSigned("yuriver_pact304","twinyu_pact304"); } /* WAVE-304-VANYUME：澦河契／雙澦契簽一契係開門前提 */
 function vanyumeGatePath304(){ return _nhGatePath("vanyumeGateOpen304","yuspeaker304","tataviam303"); }
 function vanyumeGateOpen304(){ return vanyumeGatePath304() && vanyumeContractSigned304(); } /* WAVE-304-VANYUME：通關澭溪裂境／獻納 200 玉／試煉討伐 左澦衛 精英相三路＋先簽澦河契或雙澦契先開門，通關澦河裂境 */
@@ -29729,8 +29722,7 @@ function vanyumeBodyPill304(e){ if(!e||e.dead) return null; const c=(G)?G.vanyum
   if(isVanyume304Type(e.type)&&yuPhase304()==="window") return "潮窗・沿潮向 "+yuLeanArrow304()+" 漂移 "+yuDriftSpd304()+"/秒・擊殺掉澦珠 +"+VANYUME304.yutide304.beadJade+" 玉";
   if(isVanyume304Type(e.type)&&yuPhase304()==="tele") return "澦潮預警・潮向 "+yuLeanArrow304()+"・潮窗將至";
   return null; }
-function vanyumeBreakTable304(){ const vc=MONSTER_CORE.devouryu304; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澦巨人相三處 — 澦河鎖（外殼部位，唔入袋）、澦河紋（可破弱點部位）、澦河紋（外殼部位，唔入袋）；澦河紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物澦珠歸澦河裂境巢穴，圖鑑完成獎勵 +"+VANYUME304.codex.jade+" 玉＋澦河符歸范尤梅區域頁。"; }
+function vanyumeBreakTable304(){ return _nhBreakTable(MONSTER_CORE.devouryu304,()=>VANYUME304.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澦巨人相三處 — 澦河鎖（外殼部位，唔入袋）、澦河紋（可破弱點部位）、澦河紋（外殼部位，唔入袋）；澦河紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物澦珠歸澦河裂境巢穴，圖鑑完成獎勵 +"," 玉＋澦河符歸范尤梅區域頁。"); }
 function vanyume304Tick(dt){ try{
   if(!G||!G.enemies) return; const c=vanyumeState304(); if(!c) return;
   const p=G.player; const open=vanyumeGateOpen304(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -29777,7 +29769,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const CHEMEHUEVI305_IDS = ["devourqiu305","leftqiu305","rightqiu305","qiuthicket305","grassqiu305","hillqiu305","creekqiu305","rockqiu305","windqiu305","frostqiu305"];
 const CHEMEHUEVI305_POOL_IDS = ["qiuthicket305","grassqiu305","hillqiu305","creekqiu305","rockqiu305","windqiu305","frostqiu305"];
 const CHEMEHUEVI305_ELITE_IDS = ["leftqiu305","rightqiu305"];
-function isChemehuevi305Type(x){ return CHEMEHUEVI305_IDS.indexOf(x)>=0; }
+function isChemehuevi305Type(x){ return _nhIn(CHEMEHUEVI305_IDS,x); }
 function chemehueviContractSigned305(){ return _nhContractSigned("qiuriver_pact305","twinqiu_pact305"); } /* WAVE-305-CHEMEHUEVI：湫河契／雙湫契簽一契係開門前提 */
 function chemehueviGatePath305(){ return _nhGatePath("chemehueviGateOpen305","qiuspeaker305","vanyume304"); }
 function chemehueviGateOpen305(){ return chemehueviGatePath305() && chemehueviContractSigned305(); } /* WAVE-305-CHEMEHUEVI：通關澦河裂境／獻納 200 玉／試煉討伐 左湫衛 精英相三路＋先簽湫河契或雙湫契先開門，通關湫河裂境 */
@@ -29845,8 +29837,7 @@ function chemehueviBodyPill305(e){ if(!e||e.dead) return null; const c=(G)?G.che
   if(isChemehuevi305Type(e.type)&&qiuPhase305()==="window") return "潮窗・沿潮向 "+qiuLeanArrow305()+" 漂移 "+qiuDriftSpd305()+"/秒・擊殺掉湫珠 +"+CHEMEHUEVI305.qiutide305.beadJade+" 玉";
   if(isChemehuevi305Type(e.type)&&qiuPhase305()==="tele") return "湫潮預警・潮向 "+qiuLeanArrow305()+"・潮窗將至";
   return null; }
-function chemehueviBreakTable305(){ const vc=MONSTER_CORE.devourqiu305; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞湫巨人相三處 — 湫河鎖（外殼部位，唔入袋）、湫河紋（可破弱點部位）、湫河紋（外殼部位，唔入袋）；湫河紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物湫珠歸湫河裂境巢穴，圖鑑完成獎勵 +"+CHEMEHUEVI305.codex.jade+" 玉＋湫河符歸切梅胡維區域頁。"; }
+function chemehueviBreakTable305(){ return _nhBreakTable(MONSTER_CORE.devourqiu305,()=>CHEMEHUEVI305.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞湫巨人相三處 — 湫河鎖（外殼部位，唔入袋）、湫河紋（可破弱點部位）、湫河紋（外殼部位，唔入袋）；湫河紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物湫珠歸湫河裂境巢穴，圖鑑完成獎勵 +"," 玉＋湫河符歸切梅胡維區域頁。"); }
 function chemehuevi305Tick(dt){ try{
   if(!G||!G.enemies) return; const c=chemehueviState305(); if(!c) return;
   const p=G.player; const open=chemehueviGateOpen305(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -29892,7 +29883,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const GOSHUTE306_IDS = ["devourshu306","leftshu306","rightshu306","shuthicket306","grassshu306","hillshu306","creekshu306","rockshu306","windshu306","frostshu306"];
 const GOSHUTE306_POOL_IDS = ["shuthicket306","grassshu306","hillshu306","creekshu306","rockshu306","windshu306","frostshu306"];
 const GOSHUTE306_ELITE_IDS = ["leftshu306","rightshu306"];
-function isGoshute306Type(x){ return GOSHUTE306_IDS.indexOf(x)>=0; }
+function isGoshute306Type(x){ return _nhIn(GOSHUTE306_IDS,x); }
 function goshuteContractSigned306(){ return _nhContractSigned("shuplain_pact306","twinshu_pact306"); } /* WAVE-306-GOSHUTE：澻原契／雙澻契簽一契係開門前提 */
 function goshuteGatePath306(){ return _nhGatePath("goshuteGateOpen306","shuspeaker306","chemehuevi305"); }
 function goshuteGateOpen306(){ return goshuteGatePath306() && goshuteContractSigned306(); } /* WAVE-306-GOSHUTE：通關湫河裂境／獻納 200 玉／試煉討伐 左澻衛 精英相三路＋先簽澻原契或雙澻契先開門，通關澻原裂境 */
@@ -29960,8 +29951,7 @@ function goshuteBodyPill306(e){ if(!e||e.dead) return null; const c=(G)?G.goshut
   if(isGoshute306Type(e.type)&&shuPhase306()==="window") return "潮窗・沿潮向 "+shuLeanArrow306()+" 漂移 "+shuDriftSpd306()+"/秒・擊殺掉澻珠 +"+GOSHUTE306.shutide306.beadJade+" 玉";
   if(isGoshute306Type(e.type)&&shuPhase306()==="tele") return "澻潮預警・潮向 "+shuLeanArrow306()+"・潮窗將至";
   return null; }
-function goshuteBreakTable306(){ const vc=MONSTER_CORE.devourshu306; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澻巨人相三處 — 澻原鎖（外殼部位，唔入袋）、澻原紋（可破弱點部位）、澻原紋（外殼部位，唔入袋）；澻原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物澻珠歸澻原裂境巢穴，圖鑑完成獎勵 +"+GOSHUTE306.codex.jade+" 玉＋澻原符歸哥休特區域頁。"; }
+function goshuteBreakTable306(){ return _nhBreakTable(MONSTER_CORE.devourshu306,()=>GOSHUTE306.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澻巨人相三處 — 澻原鎖（外殼部位，唔入袋）、澻原紋（可破弱點部位）、澻原紋（外殼部位，唔入袋）；澻原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物澻珠歸澻原裂境巢穴，圖鑑完成獎勵 +"," 玉＋澻原符歸哥休特區域頁。"); }
 function goshute306Tick(dt){ try{
   if(!G||!G.enemies) return; const c=goshuteState306(); if(!c) return;
   const p=G.player; const open=goshuteGateOpen306(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -30007,7 +29997,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const BANNOCK307_IDS = ["devourpi307","leftpi307","rightpi307","pithicket307","grasspi307","hillpi307","creekpi307","rockpi307","windpi307","frostpi307"];
 const BANNOCK307_POOL_IDS = ["pithicket307","grasspi307","hillpi307","creekpi307","rockpi307","windpi307","frostpi307"];
 const BANNOCK307_ELITE_IDS = ["leftpi307","rightpi307"];
-function isBannock307Type(x){ return BANNOCK307_IDS.indexOf(x)>=0; }
+function isBannock307Type(x){ return _nhIn(BANNOCK307_IDS,x); }
 function bannockContractSigned307(){ return _nhContractSigned("piplain_pact307","twinpi_pact307"); } /* WAVE-307-BANNOCK：澼原契／雙澼契簽一契係開門前提 */
 function bannockGatePath307(){ return _nhGatePath("bannockGateOpen307","pispeaker307","goshute306"); }
 function bannockGateOpen307(){ return bannockGatePath307() && bannockContractSigned307(); } /* WAVE-307-BANNOCK：通關澻原裂境／獻納 200 玉／試煉討伐 左澼衛 精英相三路＋先簽澼原契或雙澼契先開門，通關澼原裂境 */
@@ -30075,8 +30065,7 @@ function bannockBodyPill307(e){ if(!e||e.dead) return null; const c=(G)?G.bannoc
   if(isBannock307Type(e.type)&&piPhase307()==="window") return "潮窗・沿潮向 "+piLeanArrow307()+" 漂移 "+piDriftSpd307()+"/秒・擊殺掉澼珠 +"+BANNOCK307.pitide307.beadJade+" 玉";
   if(isBannock307Type(e.type)&&piPhase307()==="tele") return "澼潮預警・潮向 "+piLeanArrow307()+"・潮窗將至";
   return null; }
-function bannockBreakTable307(){ const vc=MONSTER_CORE.devourpi307; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澼巨人相三處 — 澼原鎖（外殼部位，唔入袋）、澼原紋（可破弱點部位）、澼原紋（外殼部位，唔入袋）；澼原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物澼珠歸澼原裂境巢穴，圖鑑完成獎勵 +"+BANNOCK307.codex.jade+" 玉＋澼原符歸班諾克區域頁。"; }
+function bannockBreakTable307(){ return _nhBreakTable(MONSTER_CORE.devourpi307,()=>BANNOCK307.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澼巨人相三處 — 澼原鎖（外殼部位，唔入袋）、澼原紋（可破弱點部位）、澼原紋（外殼部位，唔入袋）；澼原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物澼珠歸澼原裂境巢穴，圖鑑完成獎勵 +"," 玉＋澼原符歸班諾克區域頁。"); }
 function bannock307Tick(dt){ try{
   if(!G||!G.enemies) return; const c=bannockState307(); if(!c) return;
   const p=G.player; const open=bannockGateOpen307(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -30122,7 +30111,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const CAYUSE308_IDS = ["devourli308","leftli308","rightli308","lithicket308","grassli308","hillli308","creekli308","rockli308","windli308","frostli308"];
 const CAYUSE308_POOL_IDS = ["lithicket308","grassli308","hillli308","creekli308","rockli308","windli308","frostli308"];
 const CAYUSE308_ELITE_IDS = ["leftli308","rightli308"];
-function isCayuse308Type(x){ return CAYUSE308_IDS.indexOf(x)>=0; }
+function isCayuse308Type(x){ return _nhIn(CAYUSE308_IDS,x); }
 function cayuseContractSigned308(){ return _nhContractSigned("liplain_pact308","twinli_pact308"); } /* WAVE-308-CAYUSE：澧原契／雙澧契簽一契係開門前提 */
 function cayuseGatePath308(){ return _nhGatePath("cayuseGateOpen308","lispeaker308","bannock307"); }
 function cayuseGateOpen308(){ return cayuseGatePath308() && cayuseContractSigned308(); } /* WAVE-308-CAYUSE：通關澼原裂境／獻納 200 玉／試煉討伐 左澧衛 精英相三路＋先簽澧原契或雙澧契先開門，通關澧原裂境 */
@@ -30190,8 +30179,7 @@ function cayuseBodyPill308(e){ if(!e||e.dead) return null; const c=(G)?G.cayuse3
   if(isCayuse308Type(e.type)&&liPhase308()==="window") return "潮窗・沿潮向 "+liLeanArrow308()+" 漂移 "+liDriftSpd308()+"/秒・擊殺掉澧珠 +"+CAYUSE308.litide308.beadJade+" 玉";
   if(isCayuse308Type(e.type)&&liPhase308()==="tele") return "澧潮預警・潮向 "+liLeanArrow308()+"・潮窗將至";
   return null; }
-function cayuseBreakTable308(){ const vc=MONSTER_CORE.devourli308; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澧巨人相三處 — 澧原鎖（外殼部位，唔入袋）、澧原紋（可破弱點部位）、澧原紋（外殼部位，唔入袋）；澧原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物澧珠歸澧原裂境巢穴，圖鑑完成獎勵 +"+CAYUSE308.codex.jade+" 玉＋澧原符歸卡尤斯區域頁。"; }
+function cayuseBreakTable308(){ return _nhBreakTable(MONSTER_CORE.devourli308,()=>CAYUSE308.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澧巨人相三處 — 澧原鎖（外殼部位，唔入袋）、澧原紋（可破弱點部位）、澧原紋（外殼部位，唔入袋）；澧原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物澧珠歸澧原裂境巢穴，圖鑑完成獎勵 +"," 玉＋澧原符歸卡尤斯區域頁。"); }
 function cayuse308Tick(dt){ try{
   if(!G||!G.enemies) return; const c=cayuseState308(); if(!c) return;
   const p=G.player; const open=cayuseGateOpen308(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -30237,7 +30225,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const PALOUSE309_IDS = ["devourai309","leftai309","rightai309","aithicket309","grassai309","hillai309","creekai309","rockai309","windai309","frostai309"];
 const PALOUSE309_POOL_IDS = ["aithicket309","grassai309","hillai309","creekai309","rockai309","windai309","frostai309"];
 const PALOUSE309_ELITE_IDS = ["leftai309","rightai309"];
-function isPalouse309Type(x){ return PALOUSE309_IDS.indexOf(x)>=0; }
+function isPalouse309Type(x){ return _nhIn(PALOUSE309_IDS,x); }
 function palouseContractSigned309(){ return _nhContractSigned("aiplain_pact309","twinai_pact309"); } /* WAVE-309-PALOUSE：溰原契／雙溰契簽一契係開門前提 */
 function palouseGatePath309(){ return _nhGatePath("palouseGateOpen309","aispeaker309","cayuse308"); }
 function palouseGateOpen309(){ return palouseGatePath309() && palouseContractSigned309(); } /* WAVE-309-PALOUSE：通關澧原裂境／獻納 200 玉／試煉討伐 左溰衛 精英相三路＋先簽溰原契或雙溰契先開門，通關溰原裂境 */
@@ -30305,8 +30293,7 @@ function palouseBodyPill309(e){ if(!e||e.dead) return null; const c=(G)?G.palous
   if(isPalouse309Type(e.type)&&aiPhase309()==="window") return "潮窗・沿潮向 "+aiLeanArrow309()+" 漂移 "+aiDriftSpd309()+"/秒・擊殺掉溰珠 +"+PALOUSE309.aitide309.beadJade+" 玉";
   if(isPalouse309Type(e.type)&&aiPhase309()==="tele") return "溰潮預警・潮向 "+aiLeanArrow309()+"・潮窗將至";
   return null; }
-function palouseBreakTable309(){ const vc=MONSTER_CORE.devourai309; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞溰巨人相三處 — 溰原鎖（外殼部位，唔入袋）、溰原紋（可破弱點部位）、溰原紋（外殼部位，唔入袋）；溰原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物溰珠歸溰原裂境巢穴，圖鑑完成獎勵 +"+PALOUSE309.codex.jade+" 玉＋溰原符歸帕盧斯區域頁。"; }
+function palouseBreakTable309(){ return _nhBreakTable(MONSTER_CORE.devourai309,()=>PALOUSE309.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞溰巨人相三處 — 溰原鎖（外殼部位，唔入袋）、溰原紋（可破弱點部位）、溰原紋（外殼部位，唔入袋）；溰原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物溰珠歸溰原裂境巢穴，圖鑑完成獎勵 +"," 玉＋溰原符歸帕盧斯區域頁。"); }
 function palouse309Tick(dt){ try{
   if(!G||!G.enemies) return; const c=palouseState309(); if(!c) return;
   const p=G.player; const open=palouseGateOpen309(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -30352,7 +30339,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const COEURDALENE310_IDS = ["devourjue310","leftjue310","rightjue310","juethicket310","grassjue310","hilljue310","creekjue310","rockjue310","windjue310","frostjue310"];
 const COEURDALENE310_POOL_IDS = ["juethicket310","grassjue310","hilljue310","creekjue310","rockjue310","windjue310","frostjue310"];
 const COEURDALENE310_ELITE_IDS = ["leftjue310","rightjue310"];
-function isCoeurdalene310Type(x){ return COEURDALENE310_IDS.indexOf(x)>=0; }
+function isCoeurdalene310Type(x){ return _nhIn(COEURDALENE310_IDS,x); }
 function coeurdaleneContractSigned310(){ return _nhContractSigned("jueplain_pact310","twinjue_pact310"); } /* WAVE-310-COEURDALENE：潏原契／雙潏契簽一契係開門前提 */
 function coeurdaleneGatePath310(){ return _nhGatePath("coeurdaleneGateOpen310","juespeaker310","palouse309"); }
 function coeurdaleneGateOpen310(){ return coeurdaleneGatePath310() && coeurdaleneContractSigned310(); } /* WAVE-310-COEURDALENE：通關溰原裂境／獻納 200 玉／試煉討伐 左潏衛 精英相三路＋先簽潏原契或雙潏契先開門，通關潏原裂境 */
@@ -30420,8 +30407,7 @@ function coeurdaleneBodyPill310(e){ if(!e||e.dead) return null; const c=(G)?G.co
   if(isCoeurdalene310Type(e.type)&&juePhase310()==="window") return "潮窗・沿潮向 "+jueLeanArrow310()+" 漂移 "+jueDriftSpd310()+"/秒・擊殺掉潏珠 +"+COEURDALENE310.juetide310.beadJade+" 玉";
   if(isCoeurdalene310Type(e.type)&&juePhase310()==="tele") return "潏潮預警・潮向 "+jueLeanArrow310()+"・潮窗將至";
   return null; }
-function coeurdaleneBreakTable310(){ const vc=MONSTER_CORE.devourjue310; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞潏巨人相三處 — 潏原鎖（外殼部位，唔入袋）、潏原紋（可破弱點部位）、潏原紋（外殼部位，唔入袋）；潏原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物潏珠歸潏原裂境巢穴，圖鑑完成獎勵 +"+COEURDALENE310.codex.jade+" 玉＋潏原符歸科達倫區域頁。"; }
+function coeurdaleneBreakTable310(){ return _nhBreakTable(MONSTER_CORE.devourjue310,()=>COEURDALENE310.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞潏巨人相三處 — 潏原鎖（外殼部位，唔入袋）、潏原紋（可破弱點部位）、潏原紋（外殼部位，唔入袋）；潏原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物潏珠歸潏原裂境巢穴，圖鑑完成獎勵 +"," 玉＋潏原符歸科達倫區域頁。"); }
 function coeurdalene310Tick(dt){ try{
   if(!G||!G.enemies) return; const c=coeurdaleneState310(); if(!c) return;
   const p=G.player; const open=coeurdaleneGateOpen310(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -30467,7 +30453,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const WIYOT311_IDS = ["devourxiang311","leftxiang311","rightxiang311","xiangthicket311","grassxiang311","hillxiang311","creekxiang311","rockxiang311","windxiang311","frostxiang311"];
 const WIYOT311_POOL_IDS = ["xiangthicket311","grassxiang311","hillxiang311","creekxiang311","rockxiang311","windxiang311","frostxiang311"];
 const WIYOT311_ELITE_IDS = ["leftxiang311","rightxiang311"];
-function isWiyot311Type(x){ return WIYOT311_IDS.indexOf(x)>=0; }
+function isWiyot311Type(x){ return _nhIn(WIYOT311_IDS,x); }
 function wiyotContractSigned311(){ return _nhContractSigned("xiangplain_pact311","twinxiang_pact311"); } /* WAVE-311-WIYOT：潒原契／雙潒契簽一契係開門前提 */
 function wiyotGatePath311(){ return _nhGatePath("wiyotGateOpen311","xiangspeaker311","coeurdalene310"); }
 function wiyotGateOpen311(){ return wiyotGatePath311() && wiyotContractSigned311(); } /* WAVE-311-WIYOT：通關潏原裂境／獻納 200 玉／試煉討伐 左潒衛 精英相三路＋先簽潒原契或雙潒契先開門，通關潒原裂境 */
@@ -30535,8 +30521,7 @@ function wiyotBodyPill311(e){ if(!e||e.dead) return null; const c=(G)?G.wiyot311
   if(isWiyot311Type(e.type)&&xiangPhase311()==="window") return "潮窗・沿潮向 "+xiangLeanArrow311()+" 漂移 "+xiangDriftSpd311()+"/秒・擊殺掉潒珠 +"+WIYOT311.xiangtide311.beadJade+" 玉";
   if(isWiyot311Type(e.type)&&xiangPhase311()==="tele") return "潒潮預警・潮向 "+xiangLeanArrow311()+"・潮窗將至";
   return null; }
-function wiyotBreakTable311(){ const vc=MONSTER_CORE.devourxiang311; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞潒巨人相三處 — 潒原鎖（外殼部位，唔入袋）、潒原紋（可破弱點部位）、潒原紋（外殼部位，唔入袋）；潒原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物潒珠歸潒原裂境巢穴，圖鑑完成獎勵 +"+WIYOT311.codex.jade+" 玉＋潒原符歸威約特區域頁。"; }
+function wiyotBreakTable311(){ return _nhBreakTable(MONSTER_CORE.devourxiang311,()=>WIYOT311.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞潒巨人相三處 — 潒原鎖（外殼部位，唔入袋）、潒原紋（可破弱點部位）、潒原紋（外殼部位，唔入袋）；潒原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物潒珠歸潒原裂境巢穴，圖鑑完成獎勵 +"," 玉＋潒原符歸威約特區域頁。"); }
 function wiyot311Tick(dt){ try{
   if(!G||!G.enemies) return; const c=wiyotState311(); if(!c) return;
   const p=G.player; const open=wiyotGateOpen311(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -30582,7 +30567,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const MATTOLE312_IDS = ["devourwei312","leftwei312","rightwei312","weithicket312","grasswei312","hillwei312","creekwei312","rockwei312","windwei312","frostwei312"];
 const MATTOLE312_POOL_IDS = ["weithicket312","grasswei312","hillwei312","creekwei312","rockwei312","windwei312","frostwei312"];
 const MATTOLE312_ELITE_IDS = ["leftwei312","rightwei312"];
-function isMattole312Type(x){ return MATTOLE312_IDS.indexOf(x)>=0; }
+function isMattole312Type(x){ return _nhIn(MATTOLE312_IDS,x); }
 function mattoleContractSigned312(){ return _nhContractSigned("weiplain_pact312","twinwei_pact312"); } /* WAVE-312-MATTOLE：潙原契／雙潙契簽一契係開門前提 */
 function mattoleGatePath312(){ return _nhGatePath("mattoleGateOpen312","weispeaker312","wiyot311"); }
 function mattoleGateOpen312(){ return mattoleGatePath312() && mattoleContractSigned312(); } /* WAVE-312-MATTOLE：通關潒原裂境／獻納 200 玉／試煉討伐 左潙衛 精英相三路＋先簽潙原契或雙潙契先開門，通關潙原裂境 */
@@ -30650,8 +30635,7 @@ function mattoleBodyPill312(e){ if(!e||e.dead) return null; const c=(G)?G.mattol
   if(isMattole312Type(e.type)&&weiPhase312()==="window") return "潮窗・沿潮向 "+weiLeanArrow312()+" 漂移 "+weiDriftSpd312()+"/秒・擊殺掉潙珠 +"+MATTOLE312.weitide312.beadJade+" 玉";
   if(isMattole312Type(e.type)&&weiPhase312()==="tele") return "潙潮預警・潮向 "+weiLeanArrow312()+"・潮窗將至";
   return null; }
-function mattoleBreakTable312(){ const vc=MONSTER_CORE.devourwei312; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞潙巨人相三處 — 潙原鎖（外殼部位，唔入袋）、潙原紋（可破弱點部位）、潙原紋（外殼部位，唔入袋）；潙原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物潙珠歸潙原裂境巢穴，圖鑑完成獎勵 +"+MATTOLE312.codex.jade+" 玉＋潙原符歸馬托爾區域頁。"; }
+function mattoleBreakTable312(){ return _nhBreakTable(MONSTER_CORE.devourwei312,()=>MATTOLE312.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞潙巨人相三處 — 潙原鎖（外殼部位，唔入袋）、潙原紋（可破弱點部位）、潙原紋（外殼部位，唔入袋）；潙原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物潙珠歸潙原裂境巢穴，圖鑑完成獎勵 +"," 玉＋潙原符歸馬托爾區域頁。"); }
 function mattole312Tick(dt){ try{
   if(!G||!G.enemies) return; const c=mattoleState312(); if(!c) return;
   const p=G.player; const open=mattoleGateOpen312(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -30697,7 +30681,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const TAKELMA313_IDS = ["devourwui313","leftwui313","rightwui313","wuithicket313","grasswui313","hillwui313","creekwui313","rockwui313","windwui313","frostwui313"];
 const TAKELMA313_POOL_IDS = ["wuithicket313","grasswui313","hillwui313","creekwui313","rockwui313","windwui313","frostwui313"];
 const TAKELMA313_ELITE_IDS = ["leftwui313","rightwui313"];
-function isTakelma313Type(x){ return TAKELMA313_IDS.indexOf(x)>=0; }
+function isTakelma313Type(x){ return _nhIn(TAKELMA313_IDS,x); }
 function takelmaContractSigned313(){ return _nhContractSigned("wuiplain_pact313","twinwui_pact313"); } /* WAVE-313-TAKELMA：潿原契／雙潿契簽一契係開門前提 */
 function takelmaGatePath313(){ return _nhGatePath("takelmaGateOpen313","wuispeaker313","mattole312"); }
 function takelmaGateOpen313(){ return takelmaGatePath313() && takelmaContractSigned313(); } /* WAVE-313-TAKELMA：通關潙原裂境／獻納 200 玉／試煉討伐 左潿衛 精英相三路＋先簽潿原契或雙潿契先開門，通關潿原裂境 */
@@ -30765,8 +30749,7 @@ function takelmaBodyPill313(e){ if(!e||e.dead) return null; const c=(G)?G.takelm
   if(isTakelma313Type(e.type)&&wuiPhase313()==="window") return "潮窗・沿潮向 "+wuiLeanArrow313()+" 漂移 "+wuiDriftSpd313()+"/秒・擊殺掉潿珠 +"+TAKELMA313.wuitide313.beadJade+" 玉";
   if(isTakelma313Type(e.type)&&wuiPhase313()==="tele") return "潿潮預警・潮向 "+wuiLeanArrow313()+"・潮窗將至";
   return null; }
-function takelmaBreakTable313(){ const vc=MONSTER_CORE.devourwui313; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞潿巨人相三處 — 潿原鎖（外殼部位，唔入袋）、潿原紋（可破弱點部位）、潿原紋（外殼部位，唔入袋）；潿原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物潿珠歸潿原裂境巢穴，圖鑑完成獎勵 +"+TAKELMA313.codex.jade+" 玉＋潿原符歸塔克爾馬區域頁。"; }
+function takelmaBreakTable313(){ return _nhBreakTable(MONSTER_CORE.devourwui313,()=>TAKELMA313.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞潿巨人相三處 — 潿原鎖（外殼部位，唔入袋）、潿原紋（可破弱點部位）、潿原紋（外殼部位，唔入袋）；潿原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物潿珠歸潿原裂境巢穴，圖鑑完成獎勵 +"," 玉＋潿原符歸塔克爾馬區域頁。"); }
 function takelma313Tick(dt){ try{
   if(!G||!G.enemies) return; const c=takelmaState313(); if(!c) return;
   const p=G.player; const open=takelmaGateOpen313(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -30812,7 +30795,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const UMPQUA314_IDS = ["devouryi314","leftyi314","rightyi314","yithicket314","grassyi314","hillyi314","creekyi314","rockyi314","windyi314","frostyi314"];
 const UMPQUA314_POOL_IDS = ["yithicket314","grassyi314","hillyi314","creekyi314","rockyi314","windyi314","frostyi314"];
 const UMPQUA314_ELITE_IDS = ["leftyi314","rightyi314"];
-function isUmpqua314Type(x){ return UMPQUA314_IDS.indexOf(x)>=0; }
+function isUmpqua314Type(x){ return _nhIn(UMPQUA314_IDS,x); }
 function umpquaContractSigned314(){ return _nhContractSigned("yiplain_pact314","twinyi_pact314"); } /* WAVE-314-UMPQUA：潩原契／雙潩契簽一契係開門前提 */
 function umpquaGatePath314(){ return _nhGatePath("umpquaGateOpen314","yispeaker314","takelma313"); }
 function umpquaGateOpen314(){ return umpquaGatePath314() && umpquaContractSigned314(); } /* WAVE-314-UMPQUA：通關潿原裂境／獻納 200 玉／試煉討伐 左潩衛 精英相三路＋先簽潩原契或雙潩契先開門，通關潩原裂境 */
@@ -30880,8 +30863,7 @@ function umpquaBodyPill314(e){ if(!e||e.dead) return null; const c=(G)?G.umpqua3
   if(isUmpqua314Type(e.type)&&yiPhase314()==="window") return "潮窗・沿潮向 "+yiLeanArrow314()+" 漂移 "+yiDriftSpd314()+"/秒・擊殺掉潩珠 +"+UMPQUA314.yitide314.beadJade+" 玉";
   if(isUmpqua314Type(e.type)&&yiPhase314()==="tele") return "潩潮預警・潮向 "+yiLeanArrow314()+"・潮窗將至";
   return null; }
-function umpquaBreakTable314(){ const vc=MONSTER_CORE.devouryi314; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞潩巨人相三處 — 潩原鎖（外殼部位，唔入袋）、潩原紋（可破弱點部位）、潩原紋（外殼部位，唔入袋）；潩原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物潩珠歸潩原裂境巢穴，圖鑑完成獎勵 +"+UMPQUA314.codex.jade+" 玉＋潩原符歸昂普夸區域頁。"; }
+function umpquaBreakTable314(){ return _nhBreakTable(MONSTER_CORE.devouryi314,()=>UMPQUA314.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞潩巨人相三處 — 潩原鎖（外殼部位，唔入袋）、潩原紋（可破弱點部位）、潩原紋（外殼部位，唔入袋）；潩原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物潩珠歸潩原裂境巢穴，圖鑑完成獎勵 +"," 玉＋潩原符歸昂普夸區域頁。"); }
 function umpqua314Tick(dt){ try{
   if(!G||!G.enemies) return; const c=umpquaState314(); if(!c) return;
   const p=G.player; const open=umpquaGateOpen314(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -30928,7 +30910,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const KALAPUYA315_IDS = ["devourkal315","leftkal315","rightkal315","kalthicket315","grasskal315","hillkal315","creekkal315","rockkal315","windkal315","frostkal315"];
 const KALAPUYA315_POOL_IDS = ["kalthicket315","grasskal315","hillkal315","creekkal315","rockkal315","windkal315","frostkal315"];
 const KALAPUYA315_ELITE_IDS = ["leftkal315","rightkal315"];
-function isKalapuya315Type(x){ return KALAPUYA315_IDS.indexOf(x)>=0; }
+function isKalapuya315Type(x){ return _nhIn(KALAPUYA315_IDS,x); }
 function kalapuyaContractSigned315(){ return _nhContractSigned("kalgu_pact315","twinkal_pact315"); } /* WAVE-315-KALAPUYA：潪谷契／雙潪契簽一契係開門前提 */
 function kalapuyaGatePath315(){ return _nhGatePath("kalapuyaGateOpen315","kalspeaker315","umpqua314"); }
 function kalapuyaGateOpen315(){ return kalapuyaGatePath315() && kalapuyaContractSigned315(); } /* WAVE-315-KALAPUYA：通關潩原裂境／獻納 200 玉／試煉討伐 左潪衛 精英相三路＋先簽潪谷契或雙潪契先開門，通關潪谷裂境 */
@@ -30996,8 +30978,7 @@ function kalapuyaBodyPill315(e){ if(!e||e.dead) return null; const c=(G)?G.kalap
   if(isKalapuya315Type(e.type)&&kalPhase315()==="window") return "霧窗・沿霧向 "+kalLeanArrow315()+" 漂移 "+kalDriftSpd315()+"/秒・擊殺掉潪珠 +"+KALAPUYA315.gumist315.beadJade+" 玉";
   if(isKalapuya315Type(e.type)&&kalPhase315()==="tele") return "潪霧預警・霧向 "+kalLeanArrow315()+"・霧窗將至";
   return null; }
-function kalapuyaBreakTable315(){ const vc=MONSTER_CORE.devourkal315; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞潪巨人相三處 — 潪谷鎖（外殼部位，唔入袋）、潪谷紋（可破弱點部位）、潪谷紋（外殼部位，唔入袋）；潪谷紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物潪珠歸潪谷裂境巢穴，圖鑑完成獎勵 +"+KALAPUYA315.codex.jade+" 玉＋潪谷符歸卡拉普亞區域頁。"; }
+function kalapuyaBreakTable315(){ return _nhBreakTable(MONSTER_CORE.devourkal315,()=>KALAPUYA315.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞潪巨人相三處 — 潪谷鎖（外殼部位，唔入袋）、潪谷紋（可破弱點部位）、潪谷紋（外殼部位，唔入袋）；潪谷紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物潪珠歸潪谷裂境巢穴，圖鑑完成獎勵 +"," 玉＋潪谷符歸卡拉普亞區域頁。"); }
 function kalapuya315Tick(dt){ try{
   if(!G||!G.enemies) return; const c=kalapuyaState315(); if(!c) return;
   const p=G.player; const open=kalapuyaGateOpen315(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -31044,7 +31025,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const SIUSLAW316_IDS = ["devoursiu316","leftsiu316","rightsiu316","siuthicket316","grasssiu316","hillsiu316","creeksiu316","rocksiu316","windsiu316","frostsiu316"];
 const SIUSLAW316_POOL_IDS = ["siuthicket316","grasssiu316","hillsiu316","creeksiu316","rocksiu316","windsiu316","frostsiu316"];
 const SIUSLAW316_ELITE_IDS = ["leftsiu316","rightsiu316"];
-function isSiuslaw316Type(x){ return SIUSLAW316_IDS.indexOf(x)>=0; }
+function isSiuslaw316Type(x){ return _nhIn(SIUSLAW316_IDS,x); }
 function siuslawContractSigned316(){ return _nhContractSigned("siubay_pact316","twisiu_pact316"); } /* WAVE-316-SIUSLAW：瀞灣契／雙瀞契簽一契係開門前提 */
 function siuslawGatePath316(){ return _nhGatePath("siuslawGateOpen316","siuspeaker316","kalapuya315"); }
 function siuslawGateOpen316(){ return siuslawGatePath316() && siuslawContractSigned316(); } /* WAVE-316-SIUSLAW：通關潪谷裂境／獻納 200 玉／試煉討伐 左瀞衛 精英相三路＋先簽瀞灣契或雙瀞契先開門，通關瀞灣裂境 */
@@ -31112,8 +31093,7 @@ function siuslawBodyPill316(e){ if(!e||e.dead) return null; const c=(G)?G.siusla
   if(isSiuslaw316Type(e.type)&&siuPhase316()==="window") return "潮窗・沿潮向 "+siuLeanArrow316()+" 漂移 "+siuDriftSpd316()+"/秒・擊殺掉瀞珠 +"+SIUSLAW316.siutide316.beadJade+" 玉";
   if(isSiuslaw316Type(e.type)&&siuPhase316()==="tele") return "瀞潮預警・潮向 "+siuLeanArrow316()+"・潮窗將至";
   return null; }
-function siuslawBreakTable316(){ const vc=MONSTER_CORE.devoursiu316; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞瀞巨人相三處 — 瀞灣鎖（外殼部位，唔入袋）、瀞灣紋（可破弱點部位）、瀞灣紋（外殼部位，唔入袋）；瀞灣紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物瀞珠歸瀞灣裂境巢穴，圖鑑完成獎勵 +"+SIUSLAW316.codex.jade+" 玉＋瀞灣符歸西烏斯勞區域頁。"; }
+function siuslawBreakTable316(){ return _nhBreakTable(MONSTER_CORE.devoursiu316,()=>SIUSLAW316.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞瀞巨人相三處 — 瀞灣鎖（外殼部位，唔入袋）、瀞灣紋（可破弱點部位）、瀞灣紋（外殼部位，唔入袋）；瀞灣紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物瀞珠歸瀞灣裂境巢穴，圖鑑完成獎勵 +"," 玉＋瀞灣符歸西烏斯勞區域頁。"); }
 function siuslaw316Tick(dt){ try{
   if(!G||!G.enemies) return; const c=siuslawState316(); if(!c) return;
   const p=G.player; const open=siuslawGateOpen316(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -31160,7 +31140,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const ALSEA317_IDS = ["devourals317","leftals317","rightals317","alsthicket317","grassals317","hillals317","creekals317","rockals317","windals317","frostals317"];
 const ALSEA317_POOL_IDS = ["alsthicket317","grassals317","hillals317","creekals317","rockals317","windals317","frostals317"];
 const ALSEA317_ELITE_IDS = ["leftals317","rightals317"];
-function isAlsea317Type(x){ return ALSEA317_IDS.indexOf(x)>=0; }
+function isAlsea317Type(x){ return _nhIn(ALSEA317_IDS,x); }
 function alseaContractSigned317(){ return _nhContractSigned("alsmouth_pact317","twials_pact317"); } /* WAVE-317-ALSEA：瀡口契／雙瀡契簽一契係開門前提 */
 function alseaGatePath317(){ return _nhGatePath("alseaGateOpen317","alseaspeaker317","siuslaw316"); }
 function alseaGateOpen317(){ return alseaGatePath317() && alseaContractSigned317(); } /* WAVE-317-ALSEA：通關瀞灣裂境／獻納 200 玉／試煉討伐 左瀡衛 精英相三路＋先簽瀡口契或雙瀡契先開門，通關瀡口裂境 */
@@ -31228,8 +31208,7 @@ function alseaBodyPill317(e){ if(!e||e.dead) return null; const c=(G)?G.alsea317
   if(isAlsea317Type(e.type)&&alsPhase317()==="window") return "潮窗・沿潮向 "+alsLeanArrow317()+" 漂移 "+alsDriftSpd317()+"/秒・擊殺掉瀡珠 +"+ALSEA317.alstide317.beadJade+" 玉";
   if(isAlsea317Type(e.type)&&alsPhase317()==="tele") return "瀡潮預警・潮向 "+alsLeanArrow317()+"・潮窗將至";
   return null; }
-function alseaBreakTable317(){ const vc=MONSTER_CORE.devourals317; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞瀡巨人相三處 — 瀡口鎖（外殼部位，唔入袋）、瀡口紋（可破弱點部位）、瀡口紋（外殼部位，唔入袋）；瀡口紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物瀡珠歸瀡口裂境巢穴，圖鑑完成獎勵 +"+ALSEA317.codex.jade+" 玉＋瀡口符歸Alsea 區域頁。"; }
+function alseaBreakTable317(){ return _nhBreakTable(MONSTER_CORE.devourals317,()=>ALSEA317.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞瀡巨人相三處 — 瀡口鎖（外殼部位，唔入袋）、瀡口紋（可破弱點部位）、瀡口紋（外殼部位，唔入袋）；瀡口紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物瀡珠歸瀡口裂境巢穴，圖鑑完成獎勵 +"," 玉＋瀡口符歸Alsea 區域頁。"); }
 function alsea317Tick(dt){ try{
   if(!G||!G.enemies) return; const c=alseaState317(); if(!c) return;
   const p=G.player; const open=alseaGateOpen317(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -31276,7 +31255,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const COQUILLE318_IDS = ["devourcoq318","leftcoq318","rightcoq318","coqthicket318","grasscoq318","hillcoq318","creekcoq318","rockcoq318","windcoq318","frostcoq318"];
 const COQUILLE318_POOL_IDS = ["coqthicket318","grasscoq318","hillcoq318","creekcoq318","rockcoq318","windcoq318","frostcoq318"];
 const COQUILLE318_ELITE_IDS = ["leftcoq318","rightcoq318"];
-function isCoquille318Type(x){ return COQUILLE318_IDS.indexOf(x)>=0; }
+function isCoquille318Type(x){ return _nhIn(COQUILLE318_IDS,x); }
 function coquilleContractSigned318(){ return _nhContractSigned("coqbay_pact318","twicoq_pact318"); } /* WAVE-318-COQUILLE：澯灣契／雙澯契簽一契係開門前提 */
 function coquilleGatePath318(){ return _nhGatePath("coquilleGateOpen318","coquillespeaker318","alsea317"); }
 function coquilleGateOpen318(){ return coquilleGatePath318() && coquilleContractSigned318(); } /* WAVE-318-COQUILLE：通關瀡口裂境／獻納 200 玉／試煉討伐 左澯衛 精英相三路＋先簽澯灣契或雙澯契先開門，通關澯灣裂境 */
@@ -31344,8 +31323,7 @@ function coquilleBodyPill318(e){ if(!e||e.dead) return null; const c=(G)?G.coqui
   if(isCoquille318Type(e.type)&&coqPhase318()==="window") return "潮窗・沿潮向 "+coqLeanArrow318()+" 漂移 "+coqDriftSpd318()+"/秒・擊殺掉澯珠 +"+COQUILLE318.coqtide318.beadJade+" 玉";
   if(isCoquille318Type(e.type)&&coqPhase318()==="tele") return "澯潮預警・潮向 "+coqLeanArrow318()+"・潮窗將至";
   return null; }
-function coquilleBreakTable318(){ const vc=MONSTER_CORE.devourcoq318; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澯巨人相三處 — 澯灣鎖（外殼部位，唔入袋）、澯灣紋（可破弱點部位）、澯灣紋（外殼部位，唔入袋）；澯灣紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物澯珠歸澯灣裂境巢穴，圖鑑完成獎勵 +"+COQUILLE318.codex.jade+" 玉＋澯灣符歸Coquille 區域頁。"; }
+function coquilleBreakTable318(){ return _nhBreakTable(MONSTER_CORE.devourcoq318,()=>COQUILLE318.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澯巨人相三處 — 澯灣鎖（外殼部位，唔入袋）、澯灣紋（可破弱點部位）、澯灣紋（外殼部位，唔入袋）；澯灣紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物澯珠歸澯灣裂境巢穴，圖鑑完成獎勵 +"," 玉＋澯灣符歸Coquille 區域頁。"); }
 function coquille318Tick(dt){ try{
   if(!G||!G.enemies) return; const c=coquilleState318(); if(!c) return;
   const p=G.player; const open=coquilleGateOpen318(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -31392,7 +31370,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const CHETCO319_IDS = ["devourche319","leftche319","rightche319","chethicket319","grassche319","hillche319","creekche319","rockche319","windche319","frostche319"];
 const CHETCO319_POOL_IDS = ["chethicket319","grassche319","hillche319","creekche319","rockche319","windche319","frostche319"];
 const CHETCO319_ELITE_IDS = ["leftche319","rightche319"];
-function isChetco319Type(x){ return CHETCO319_IDS.indexOf(x)>=0; }
+function isChetco319Type(x){ return _nhIn(CHETCO319_IDS,x); }
 function chetcoContractSigned319(){ return _nhContractSigned("chebay_pact319","twiche_pact319"); } /* WAVE-319-CHETCO：濈灣契／雙濈契簽一契係開門前提 */
 function chetcoGatePath319(){ return _nhGatePath("chetcoGateOpen319","chetcospeaker319","coquille318"); }
 function chetcoGateOpen319(){ return chetcoGatePath319() && chetcoContractSigned319(); } /* WAVE-319-CHETCO：通關澯灣裂境／獻納 200 玉／試煉討伐 左濈衛 精英相三路＋先簽濈灣契或雙濈契先開門，通關濈灣裂境 */
@@ -31460,8 +31438,7 @@ function chetcoBodyPill319(e){ if(!e||e.dead) return null; const c=(G)?G.chetco3
   if(isChetco319Type(e.type)&&chePhase319()==="window") return "潮窗・沿潮向 "+cheLeanArrow319()+" 漂移 "+cheDriftSpd319()+"/秒・擊殺掉濈珠 +"+CHETCO319.chetide319.beadJade+" 玉";
   if(isChetco319Type(e.type)&&chePhase319()==="tele") return "濈潮預警・潮向 "+cheLeanArrow319()+"・潮窗將至";
   return null; }
-function chetcoBreakTable319(){ const vc=MONSTER_CORE.devourche319; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞濈巨人相三處 — 濈灣鎖（外殼部位，唔入袋）、濈灣紋（可破弱點部位）、濈灣紋（外殼部位，唔入袋）；濈灣紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物濈珠歸濈灣裂境巢穴，圖鑑完成獎勵 +"+CHETCO319.codex.jade+" 玉＋濈灣符歸Chetco 區域頁。"; }
+function chetcoBreakTable319(){ return _nhBreakTable(MONSTER_CORE.devourche319,()=>CHETCO319.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞濈巨人相三處 — 濈灣鎖（外殼部位，唔入袋）、濈灣紋（可破弱點部位）、濈灣紋（外殼部位，唔入袋）；濈灣紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物濈珠歸濈灣裂境巢穴，圖鑑完成獎勵 +"," 玉＋濈灣符歸Chetco 區域頁。"); }
 function chetco319Tick(dt){ try{
   if(!G||!G.enemies) return; const c=chetcoState319(); if(!c) return;
   const p=G.player; const open=chetcoGateOpen319(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -31508,7 +31485,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const MOHAVE320_IDS = ["devourmoh320","leftmoh320","rightmoh320","mohthicket320","grassmoh320","hillmoh320","creekmoh320","rockmoh320","windmoh320","frostmoh320"];
 const MOHAVE320_POOL_IDS = ["mohthicket320","grassmoh320","hillmoh320","creekmoh320","rockmoh320","windmoh320","frostmoh320"];
 const MOHAVE320_ELITE_IDS = ["leftmoh320","rightmoh320"];
-function isMohave320Type(x){ return MOHAVE320_IDS.indexOf(x)>=0; }
+function isMohave320Type(x){ return _nhIn(MOHAVE320_IDS,x); }
 function mohaveContractSigned320(){ return _nhContractSigned("mohbay_pact320","twimoh_pact320"); } /* WAVE-320-MOHAVE：漷灣契／雙漷契簽一契係開門前提 */
 function mohaveGatePath320(){ return _nhGatePath("mohaveGateOpen320","mohavespeaker320","chetco319"); }
 function mohaveGateOpen320(){ return mohaveGatePath320() && mohaveContractSigned320(); } /* WAVE-320-MOHAVE：通關濈灣裂境／獻納 200 玉／試煉討伐 左漷衛 精英相三路＋先簽漷灣契或雙漷契先開門，通關漷灣裂境 */
@@ -31576,8 +31553,7 @@ function mohaveBodyPill320(e){ if(!e||e.dead) return null; const c=(G)?G.mohave3
   if(isMohave320Type(e.type)&&mohPhase320()==="window") return "潮窗・沿潮向 "+mohLeanArrow320()+" 漂移 "+mohDriftSpd320()+"/秒・擊殺掉漷珠 +"+MOHAVE320.mohtide320.beadJade+" 玉";
   if(isMohave320Type(e.type)&&mohPhase320()==="tele") return "漷潮預警・潮向 "+mohLeanArrow320()+"・潮窗將至";
   return null; }
-function mohaveBreakTable320(){ const vc=MONSTER_CORE.devourmoh320; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞漷巨人相三處 — 漷灣鎖（外殼部位，唔入袋）、漷灣紋（可破弱點部位）、漷灣紋（外殼部位，唔入袋）；漷灣紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物漷珠歸漷灣裂境巢穴，圖鑑完成獎勵 +"+MOHAVE320.codex.jade+" 玉＋漷灣符歸Mohave 區域頁。"; }
+function mohaveBreakTable320(){ return _nhBreakTable(MONSTER_CORE.devourmoh320,()=>MOHAVE320.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞漷巨人相三處 — 漷灣鎖（外殼部位，唔入袋）、漷灣紋（可破弱點部位）、漷灣紋（外殼部位，唔入袋）；漷灣紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物漷珠歸漷灣裂境巢穴，圖鑑完成獎勵 +"," 玉＋漷灣符歸Mohave 區域頁。"); }
 function mohave320Tick(dt){ try{
   if(!G||!G.enemies) return; const c=mohaveState320(); if(!c) return;
   const p=G.player; const open=mohaveGateOpen320(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -31624,7 +31600,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const CHINOOK321_IDS = ["devourchi321","leftchi321","rightchi321","chithicket321","grasschi321","hillchi321","creekchi321","rockchi321","windchi321","frostchi321"];
 const CHINOOK321_POOL_IDS = ["chithicket321","grasschi321","hillchi321","creekchi321","rockchi321","windchi321","frostchi321"];
 const CHINOOK321_ELITE_IDS = ["leftchi321","rightchi321"];
-function isChinook321Type(x){ return CHINOOK321_IDS.indexOf(x)>=0; }
+function isChinook321Type(x){ return _nhIn(CHINOOK321_IDS,x); }
 function chinookContractSigned321(){ return _nhContractSigned("chibay_pact321","twichi_pact321"); } /* WAVE-321-CHINOOK：潾灣契／雙潾契簽一契係開門前提 */
 function chinookGatePath321(){ return _nhGatePath("chinookGateOpen321","chinookspeaker321","mohave320"); }
 function chinookGateOpen321(){ return chinookGatePath321() && chinookContractSigned321(); } /* WAVE-321-CHINOOK：通關漷灣裂境／獻納 200 玉／試煉討伐 左潾衛 精英相三路＋先簽潾灣契或雙潾契先開門，通關潾灣裂境 */
@@ -31692,8 +31668,7 @@ function chinookBodyPill321(e){ if(!e||e.dead) return null; const c=(G)?G.chinoo
   if(isChinook321Type(e.type)&&chiPhase321()==="window") return "潮窗・沿潮向 "+chiLeanArrow321()+" 漂移 "+chiDriftSpd321()+"/秒・擊殺掉潾珠 +"+CHINOOK321.chitide321.beadJade+" 玉";
   if(isChinook321Type(e.type)&&chiPhase321()==="tele") return "潾潮預警・潮向 "+chiLeanArrow321()+"・潮窗將至";
   return null; }
-function chinookBreakTable321(){ const vc=MONSTER_CORE.devourchi321; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞潾巨人相三處 — 潾灣鎖（外殼部位，唔入袋）、潾灣紋（可破弱點部位）、潾灣紋（外殼部位，唔入袋）；潾灣紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物潾珠歸潾灣裂境巢穴，圖鑑完成獎勵 +"+CHINOOK321.codex.jade+" 玉＋潾灣符歸Chinook 區域頁。"; }
+function chinookBreakTable321(){ return _nhBreakTable(MONSTER_CORE.devourchi321,()=>CHINOOK321.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞潾巨人相三處 — 潾灣鎖（外殼部位，唔入袋）、潾灣紋（可破弱點部位）、潾灣紋（外殼部位，唔入袋）；潾灣紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物潾珠歸潾灣裂境巢穴，圖鑑完成獎勵 +"," 玉＋潾灣符歸Chinook 區域頁。"); }
 function chinook321Tick(dt){ try{
   if(!G||!G.enemies) return; const c=chinookState321(); if(!c) return;
   const p=G.player; const open=chinookGateOpen321(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -31740,7 +31715,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const CLATSOP322_IDS = ["devourzhuo322","leftzhuo322","rightzhuo322","zhuothicket322","grasszhuo322","hillzhuo322","creekzhuo322","rockzhuo322","windzhuo322","frostzhuo322"];
 const CLATSOP322_POOL_IDS = ["zhuothicket322","grasszhuo322","hillzhuo322","creekzhuo322","rockzhuo322","windzhuo322","frostzhuo322"];
 const CLATSOP322_ELITE_IDS = ["leftzhuo322","rightzhuo322"];
-function isClatsop322Type(x){ return CLATSOP322_IDS.indexOf(x)>=0; }
+function isClatsop322Type(x){ return _nhIn(CLATSOP322_IDS,x); }
 function clatsopContractSigned322(){ return _nhContractSigned("zhuobay_pact322","twizhuo_pact322"); } /* WAVE-322-CLATSOP：濯灣契／雙濯契簽一契係開門前提 */
 function clatsopGatePath322(){ return _nhGatePath("clatsopGateOpen322","clatsopspeaker322","chinook321"); }
 function clatsopGateOpen322(){ return clatsopGatePath322() && clatsopContractSigned322(); } /* WAVE-322-CLATSOP：通關潾灣裂境／獻納 200 玉／試煉討伐 左濯衛 精英相三路＋先簽濯灣契或雙濯契先開門，通關濯灣裂境 */
@@ -31808,8 +31783,7 @@ function clatsopBodyPill322(e){ if(!e||e.dead) return null; const c=(G)?G.clatso
   if(isClatsop322Type(e.type)&&zhuoPhase322()==="window") return "潮窗・沿潮向 "+zhuoLeanArrow322()+" 漂移 "+zhuoDriftSpd322()+"/秒・擊殺掉濯珠 +"+CLATSOP322.zhuotide322.beadJade+" 玉";
   if(isClatsop322Type(e.type)&&zhuoPhase322()==="tele") return "濯潮預警・潮向 "+zhuoLeanArrow322()+"・潮窗將至";
   return null; }
-function clatsopBreakTable322(){ const vc=MONSTER_CORE.devourzhuo322; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞濯巨人相三處 — 濯灣鎖（外殼部位，唔入袋）、濯灣紋（可破弱點部位）、濯灣紋（外殼部位，唔入袋）；濯灣紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物濯珠歸濯灣裂境巢穴，圖鑑完成獎勵 +"+CLATSOP322.codex.jade+" 玉＋濯灣符歸Clatsop 區域頁。"; }
+function clatsopBreakTable322(){ return _nhBreakTable(MONSTER_CORE.devourzhuo322,()=>CLATSOP322.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞濯巨人相三處 — 濯灣鎖（外殼部位，唔入袋）、濯灣紋（可破弱點部位）、濯灣紋（外殼部位，唔入袋）；濯灣紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物濯珠歸濯灣裂境巢穴，圖鑑完成獎勵 +"," 玉＋濯灣符歸Clatsop 區域頁。"); }
 function clatsop322Tick(dt){ try{
   if(!G||!G.enemies) return; const c=clatsopState322(); if(!c) return;
   const p=G.player; const open=clatsopGateOpen322(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -31856,7 +31830,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const TILLAMOOK323_IDS = ["devourbin323","leftbin323","rightbin323","binthicket323","grassbin323","hillbin323","creekbin323","rockbin323","windbin323","frostbin323"];
 const TILLAMOOK323_POOL_IDS = ["binthicket323","grassbin323","hillbin323","creekbin323","rockbin323","windbin323","frostbin323"];
 const TILLAMOOK323_ELITE_IDS = ["leftbin323","rightbin323"];
-function isTillamook323Type(x){ return TILLAMOOK323_IDS.indexOf(x)>=0; }
+function isTillamook323Type(x){ return _nhIn(TILLAMOOK323_IDS,x); }
 function tillamookContractSigned323(){ return _nhContractSigned("binbay_pact323","twibin_pact323"); } /* WAVE-323-TILLAMOOK：濱灣契／雙濱契簽一契係開門前提 */
 function tillamookGatePath323(){ return _nhGatePath("tillamookGateOpen323","tillamookspeaker323","clatsop322"); }
 function tillamookGateOpen323(){ return tillamookGatePath323() && tillamookContractSigned323(); } /* WAVE-323-TILLAMOOK：通關濯灣裂境／獻納 200 玉／試煉討伐 左濱衛 精英相三路＋先簽濱灣契或雙濱契先開門，通關濱灣裂境 */
@@ -31924,8 +31898,7 @@ function tillamookBodyPill323(e){ if(!e||e.dead) return null; const c=(G)?G.till
   if(isTillamook323Type(e.type)&&binPhase323()==="window") return "潮窗・沿潮向 "+binLeanArrow323()+" 漂移 "+binDriftSpd323()+"/秒・擊殺掉濱珠 +"+TILLAMOOK323.bintide323.beadJade+" 玉";
   if(isTillamook323Type(e.type)&&binPhase323()==="tele") return "濱潮預警・潮向 "+binLeanArrow323()+"・潮窗將至";
   return null; }
-function tillamookBreakTable323(){ const vc=MONSTER_CORE.devourbin323; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞濱巨人相三處 — 濱灣鎖（外殼部位，唔入袋）、濱灣紋（可破弱點部位）、濱灣紋（外殼部位，唔入袋）；濱灣紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物濱珠歸濱灣裂境巢穴，圖鑑完成獎勵 +"+TILLAMOOK323.codex.jade+" 玉＋濱灣符歸Tillamook 區域頁。"; }
+function tillamookBreakTable323(){ return _nhBreakTable(MONSTER_CORE.devourbin323,()=>TILLAMOOK323.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞濱巨人相三處 — 濱灣鎖（外殼部位，唔入袋）、濱灣紋（可破弱點部位）、濱灣紋（外殼部位，唔入袋）；濱灣紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物濱珠歸濱灣裂境巢穴，圖鑑完成獎勵 +"," 玉＋濱灣符歸Tillamook 區域頁。"); }
 function tillamook323Tick(dt){ try{
   if(!G||!G.enemies) return; const c=tillamookState323(); if(!c) return;
   const p=G.player; const open=tillamookGateOpen323(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -31972,7 +31945,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const MOLALA324_IDS = ["devourxu324","leftxu324","rightxu324","xuthicket324","grassxu324","hillxu324","creekxu324","rockxu324","windxu324","frostxu324"];
 const MOLALA324_POOL_IDS = ["xuthicket324","grassxu324","hillxu324","creekxu324","rockxu324","windxu324","frostxu324"];
 const MOLALA324_ELITE_IDS = ["leftxu324","rightxu324"];
-function isMolala324Type(x){ return MOLALA324_IDS.indexOf(x)>=0; }
+function isMolala324Type(x){ return _nhIn(MOLALA324_IDS,x); }
 function molalaContractSigned324(){ return _nhContractSigned("xubay_pact324","twixu_pact324"); } /* WAVE-324-MOLALA：溆灣契／雙溆契簽一契係開門前提 */
 function molalaGatePath324(){ return _nhGatePath("molalaGateOpen324","molalaspeaker324","tillamook323"); }
 function molalaGateOpen324(){ return molalaGatePath324() && molalaContractSigned324(); } /* WAVE-324-MOLALA：通關濱灣裂境／獻納 200 玉／試煉討伐 左溆衛 精英相三路＋先簽溆灣契或雙溆契先開門，通關溆灣裂境 */
@@ -32040,8 +32013,7 @@ function molalaBodyPill324(e){ if(!e||e.dead) return null; const c=(G)?G.molala3
   if(isMolala324Type(e.type)&&xuPhase324()==="window") return "潮窗・沿潮向 "+xuLeanArrow324()+" 漂移 "+xuDriftSpd324()+"/秒・擊殺掉溆珠 +"+MOLALA324.xutide324.beadJade+" 玉";
   if(isMolala324Type(e.type)&&xuPhase324()==="tele") return "溆潮預警・潮向 "+xuLeanArrow324()+"・潮窗將至";
   return null; }
-function molalaBreakTable324(){ const vc=MONSTER_CORE.devourxu324; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞溆巨人相三處 — 溆灣鎖（外殼部位，唔入袋）、溆灣紋（可破弱點部位）、溆灣紋（外殼部位，唔入袋）；溆灣紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物溆珠歸溆灣裂境巢穴，圖鑑完成獎勵 +"+MOLALA324.codex.jade+" 玉＋溆灣符歸Molala 區域頁。"; }
+function molalaBreakTable324(){ return _nhBreakTable(MONSTER_CORE.devourxu324,()=>MOLALA324.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞溆巨人相三處 — 溆灣鎖（外殼部位，唔入袋）、溆灣紋（可破弱點部位）、溆灣紋（外殼部位，唔入袋）；溆灣紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物溆珠歸溆灣裂境巢穴，圖鑑完成獎勵 +"," 玉＋溆灣符歸Molala 區域頁。"); }
 function molala324Tick(dt){ try{
   if(!G||!G.enemies) return; const c=molalaState324(); if(!c) return;
   const p=G.player; const open=molalaGateOpen324(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -32088,7 +32060,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const KLICKITAT325_IDS = ["devourlian325","leftlian325","rightlian325","lianthicket325","grasslian325","hilllian325","creeklian325","rocklian325","windlian325","frostlian325"];
 const KLICKITAT325_POOL_IDS = ["lianthicket325","grasslian325","hilllian325","creeklian325","rocklian325","windlian325","frostlian325"];
 const KLICKITAT325_ELITE_IDS = ["leftlian325","rightlian325"];
-function isKlickitat325Type(x){ return KLICKITAT325_IDS.indexOf(x)>=0; }
+function isKlickitat325Type(x){ return _nhIn(KLICKITAT325_IDS,x); }
 function klickitatContractSigned325(){ return _nhContractSigned("lianbay_pact325","twilian_pact325"); } /* WAVE-325-KLICKITAT：瀲灣契／雙瀲契簽一契係開門前提 */
 function klickitatGatePath325(){ return _nhGatePath("klickitatGateOpen325","klickitatspeaker325","molala324"); }
 function klickitatGateOpen325(){ return klickitatGatePath325() && klickitatContractSigned325(); } /* WAVE-325-KLICKITAT：通關溆灣裂境／獻納 200 玉／試煉討伐 左瀲衛 精英相三路＋先簽瀲灣契或雙瀲契先開門，通關瀲灣裂境 */
@@ -32156,8 +32128,7 @@ function klickitatBodyPill325(e){ if(!e||e.dead) return null; const c=(G)?G.klic
   if(isKlickitat325Type(e.type)&&lianPhase325()==="window") return "潮窗・沿潮向 "+lianLeanArrow325()+" 漂移 "+lianDriftSpd325()+"/秒・擊殺掉瀲珠 +"+KLICKITAT325.liantide325.beadJade+" 玉";
   if(isKlickitat325Type(e.type)&&lianPhase325()==="tele") return "瀲潮預警・潮向 "+lianLeanArrow325()+"・潮窗將至";
   return null; }
-function klickitatBreakTable325(){ const vc=MONSTER_CORE.devourlian325; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞瀲巨人相三處 — 瀲灣鎖（外殼部位，唔入袋）、瀲灣紋（可破弱點部位）、瀲灣紋（外殼部位，唔入袋）；瀲灣紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物瀲珠歸瀲灣裂境巢穴，圖鑑完成獎勵 +"+KLICKITAT325.codex.jade+" 玉＋瀲灣符歸Klickitat 區域頁。"; }
+function klickitatBreakTable325(){ return _nhBreakTable(MONSTER_CORE.devourlian325,()=>KLICKITAT325.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞瀲巨人相三處 — 瀲灣鎖（外殼部位，唔入袋）、瀲灣紋（可破弱點部位）、瀲灣紋（外殼部位，唔入袋）；瀲灣紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物瀲珠歸瀲灣裂境巢穴，圖鑑完成獎勵 +"," 玉＋瀲灣符歸Klickitat 區域頁。"); }
 function klickitat325Tick(dt){ try{
   if(!G||!G.enemies) return; const c=klickitatState325(); if(!c) return;
   const p=G.player; const open=klickitatGateOpen325(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -32204,7 +32175,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const KALISPEL326_IDS = ["devourmeng326","leftmeng326","rightmeng326","mengthicket326","grassmeng326","hillmeng326","creekmeng326","rockmeng326","windmeng326","frostmeng326"];
 const KALISPEL326_POOL_IDS = ["mengthicket326","grassmeng326","hillmeng326","creekmeng326","rockmeng326","windmeng326","frostmeng326"];
 const KALISPEL326_ELITE_IDS = ["leftmeng326","rightmeng326"];
-function isKalispel326Type(x){ return KALISPEL326_IDS.indexOf(x)>=0; }
+function isKalispel326Type(x){ return _nhIn(KALISPEL326_IDS,x); }
 function kalispelContractSigned326(){ return _nhContractSigned("mengbay_pact326","twimeng_pact326"); } /* WAVE-326-KALISPEL：濛灣契／雙濛契簽一契係開門前提 */
 function kalispelGatePath326(){ return _nhGatePath("kalispelGateOpen326","kalispelspeaker326","klickitat325"); }
 function kalispelGateOpen326(){ return kalispelGatePath326() && kalispelContractSigned326(); } /* WAVE-326-KALISPEL：通關瀲灣裂境／獻納 200 玉／試煉討伐 左濛衛 精英相三路＋先簽濛灣契或雙濛契先開門，通關濛灣裂境 */
@@ -32272,8 +32243,7 @@ function kalispelBodyPill326(e){ if(!e||e.dead) return null; const c=(G)?G.kalis
   if(isKalispel326Type(e.type)&&mengPhase326()==="window") return "潮窗・沿潮向 "+mengLeanArrow326()+" 漂移 "+mengDriftSpd326()+"/秒・擊殺掉濛珠 +"+KALISPEL326.mengtide326.beadJade+" 玉";
   if(isKalispel326Type(e.type)&&mengPhase326()==="tele") return "濛潮預警・潮向 "+mengLeanArrow326()+"・潮窗將至";
   return null; }
-function kalispelBreakTable326(){ const vc=MONSTER_CORE.devourmeng326; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞濛巨人相三處 — 濛灣鎖（外殼部位，唔入袋）、濛灣紋（可破弱點部位）、濛灣紋（外殼部位，唔入袋）；濛灣紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物濛珠歸濛灣裂境巢穴，圖鑑完成獎勵 +"+KALISPEL326.codex.jade+" 玉＋濛灣符歸Kalispel 區域頁。"; }
+function kalispelBreakTable326(){ return _nhBreakTable(MONSTER_CORE.devourmeng326,()=>KALISPEL326.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞濛巨人相三處 — 濛灣鎖（外殼部位，唔入袋）、濛灣紋（可破弱點部位）、濛灣紋（外殼部位，唔入袋）；濛灣紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物濛珠歸濛灣裂境巢穴，圖鑑完成獎勵 +"," 玉＋濛灣符歸Kalispel 區域頁。"); }
 function kalispel326Tick(dt){ try{
   if(!G||!G.enemies) return; const c=kalispelState326(); if(!c) return;
   const p=G.player; const open=kalispelGateOpen326(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -32320,7 +32290,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const KOOTENAI327_IDS = ["devourzhan327","leftzhan327","rightzhan327","zhanthicket327","grasszhan327","hillzhan327","creekzhan327","rockzhan327","windzhan327","frostzhan327"];
 const KOOTENAI327_POOL_IDS = ["zhanthicket327","grasszhan327","hillzhan327","creekzhan327","rockzhan327","windzhan327","frostzhan327"];
 const KOOTENAI327_ELITE_IDS = ["leftzhan327","rightzhan327"];
-function isKootenai327Type(x){ return KOOTENAI327_IDS.indexOf(x)>=0; }
+function isKootenai327Type(x){ return _nhIn(KOOTENAI327_IDS,x); }
 function kootenaiContractSigned327(){ return _nhContractSigned("zhanbay_pact327","twizhan_pact327"); } /* WAVE-327-KOOTENAI：湛灣契／雙湛契簽一契係開門前提 */
 function kootenaiGatePath327(){ return _nhGatePath("kootenaiGateOpen327","kootenaispeaker327","kalispel326"); }
 function kootenaiGateOpen327(){ return kootenaiGatePath327() && kootenaiContractSigned327(); } /* WAVE-327-KOOTENAI：通關濛灣裂境／獻納 200 玉／試煉討伐 左湛衛 精英相三路＋先簽湛灣契或雙湛契先開門，通關湛灣裂境 */
@@ -32388,8 +32358,7 @@ function kootenaiBodyPill327(e){ if(!e||e.dead) return null; const c=(G)?G.koote
   if(isKootenai327Type(e.type)&&zhanPhase327()==="window") return "潮窗・沿潮向 "+zhanLeanArrow327()+" 漂移 "+zhanDriftSpd327()+"/秒・擊殺掉湛珠 +"+KOOTENAI327.zhantide327.beadJade+" 玉";
   if(isKootenai327Type(e.type)&&zhanPhase327()==="tele") return "湛潮預警・潮向 "+zhanLeanArrow327()+"・潮窗將至";
   return null; }
-function kootenaiBreakTable327(){ const vc=MONSTER_CORE.devourzhan327; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞湛巨人相三處 — 湛灣鎖（外殼部位，唔入袋）、湛灣紋（可破弱點部位）、湛灣紋（外殼部位，唔入袋）；湛灣紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物湛珠歸湛灣裂境巢穴，圖鑑完成獎勵 +"+KOOTENAI327.codex.jade+" 玉＋湛灣符歸Kootenai 區域頁。"; }
+function kootenaiBreakTable327(){ return _nhBreakTable(MONSTER_CORE.devourzhan327,()=>KOOTENAI327.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞湛巨人相三處 — 湛灣鎖（外殼部位，唔入袋）、湛灣紋（可破弱點部位）、湛灣紋（外殼部位，唔入袋）；湛灣紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物湛珠歸湛灣裂境巢穴，圖鑑完成獎勵 +"," 玉＋湛灣符歸Kootenai 區域頁。"); }
 function kootenai327Tick(dt){ try{
   if(!G||!G.enemies) return; const c=kootenaiState327(); if(!c) return;
   const p=G.player; const open=kootenaiGateOpen327(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -32436,7 +32405,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const SECWEPEMC328_IDS = ["devourmiao328","leftmiao328","rightmiao328","miaothicket328","grassmiao328","hillmiao328","creekmiao328","rockmiao328","windmiao328","frostmiao328"];
 const SECWEPEMC328_POOL_IDS = ["miaothicket328","grassmiao328","hillmiao328","creekmiao328","rockmiao328","windmiao328","frostmiao328"];
 const SECWEPEMC328_ELITE_IDS = ["leftmiao328","rightmiao328"];
-function isSecwepemc328Type(x){ return SECWEPEMC328_IDS.indexOf(x)>=0; }
+function isSecwepemc328Type(x){ return _nhIn(SECWEPEMC328_IDS,x); }
 function secwepemcContractSigned328(){ return _nhContractSigned("miaobay_pact328","twimiao_pact328"); } /* WAVE-328-SECWEPEMC：渺灣契／雙渺契簽一契係開門前提 */
 function secwepemcGatePath328(){ return _nhGatePath("secwepemcGateOpen328","secwepemcspeaker328","kootenai327"); }
 function secwepemcGateOpen328(){ return secwepemcGatePath328() && secwepemcContractSigned328(); } /* WAVE-328-SECWEPEMC：通關湛灣裂境／獻納 200 玉／試煉討伐 左渺衛 精英相三路＋先簽渺灣契或雙渺契先開門，通關渺灣裂境 */
@@ -32504,8 +32473,7 @@ function secwepemcBodyPill328(e){ if(!e||e.dead) return null; const c=(G)?G.secw
   if(isSecwepemc328Type(e.type)&&miaoPhase328()==="window") return "潮窗・沿潮向 "+miaoLeanArrow328()+" 漂移 "+miaoDriftSpd328()+"/秒・擊殺掉渺珠 +"+SECWEPEMC328.miaotide328.beadJade+" 玉";
   if(isSecwepemc328Type(e.type)&&miaoPhase328()==="tele") return "渺潮預警・潮向 "+miaoLeanArrow328()+"・潮窗將至";
   return null; }
-function secwepemcBreakTable328(){ const vc=MONSTER_CORE.devourmiao328; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞渺巨人相三處 — 渺灣鎖（外殼部位，唔入袋）、渺灣紋（可破弱點部位）、渺灣紋（外殼部位，唔入袋）；渺灣紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物渺珠歸渺灣裂境巢穴，圖鑑完成獎勵 +"+SECWEPEMC328.codex.jade+" 玉＋渺灣符歸Secwepemc 區域頁。"; }
+function secwepemcBreakTable328(){ return _nhBreakTable(MONSTER_CORE.devourmiao328,()=>SECWEPEMC328.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞渺巨人相三處 — 渺灣鎖（外殼部位，唔入袋）、渺灣紋（可破弱點部位）、渺灣紋（外殼部位，唔入袋）；渺灣紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物渺珠歸渺灣裂境巢穴，圖鑑完成獎勵 +"," 玉＋渺灣符歸Secwepemc 區域頁。"); }
 function secwepemc328Tick(dt){ try{
   if(!G||!G.enemies) return; const c=secwepemcState328(); if(!c) return;
   const p=G.player; const open=secwepemcGateOpen328(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -32552,7 +32520,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const SYILX329_IDS = ["devourxiao329","leftxiao329","rightxiao329","xiaothicket329","grassxiao329","hillxiao329","creekxiao329","rockxiao329","windxiao329","frostxiao329"];
 const SYILX329_POOL_IDS = ["xiaothicket329","grassxiao329","hillxiao329","creekxiao329","rockxiao329","windxiao329","frostxiao329"];
 const SYILX329_ELITE_IDS = ["leftxiao329","rightxiao329"];
-function isSyilx329Type(x){ return SYILX329_IDS.indexOf(x)>=0; }
+function isSyilx329Type(x){ return _nhIn(SYILX329_IDS,x); }
 function syilxContractSigned329(){ return _nhContractSigned("xiaobay_pact329","twixiao_pact329"); } /* WAVE-329-SYILX：瀟灣契／雙瀟契簽一契係開門前提 */
 function syilxGatePath329(){ return _nhGatePath("syilxGateOpen329","syilxspeaker329","secwepemc328"); }
 function syilxGateOpen329(){ return syilxGatePath329() && syilxContractSigned329(); } /* WAVE-329-SYILX：通關渺灣裂境／獻納 200 玉／試煉討伐 左瀟衛 精英相三路＋先簽瀟灣契或雙瀟契先開門，通關瀟灣裂境 */
@@ -32620,8 +32588,7 @@ function syilxBodyPill329(e){ if(!e||e.dead) return null; const c=(G)?G.syilx329
   if(isSyilx329Type(e.type)&&xiaoPhase329()==="window") return "潮窗・沿潮向 "+xiaoLeanArrow329()+" 漂移 "+xiaoDriftSpd329()+"/秒・擊殺掉瀟珠 +"+SYILX329.xiaotide329.beadJade+" 玉";
   if(isSyilx329Type(e.type)&&xiaoPhase329()==="tele") return "瀟潮預警・潮向 "+xiaoLeanArrow329()+"・潮窗將至";
   return null; }
-function syilxBreakTable329(){ const vc=MONSTER_CORE.devourxiao329; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞瀟巨人相三處 — 瀟灣鎖（外殼部位，唔入袋）、瀟灣紋（可破弱點部位）、瀟灣紋（外殼部位，唔入袋）；瀟灣紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物瀟珠歸瀟灣裂境巢穴，圖鑑完成獎勵 +"+SYILX329.codex.jade+" 玉＋瀟灣符歸Syilx 區域頁。"; }
+function syilxBreakTable329(){ return _nhBreakTable(MONSTER_CORE.devourxiao329,()=>SYILX329.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞瀟巨人相三處 — 瀟灣鎖（外殼部位，唔入袋）、瀟灣紋（可破弱點部位）、瀟灣紋（外殼部位，唔入袋）；瀟灣紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物瀟珠歸瀟灣裂境巢穴，圖鑑完成獎勵 +"," 玉＋瀟灣符歸Syilx 區域頁。"); }
 function syilx329Tick(dt){ try{
   if(!G||!G.enemies) return; const c=syilxState329(); if(!c) return;
   const p=G.player; const open=syilxGateOpen329(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -32668,7 +32635,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const GITXSAN330_IDS = ["devouryan330","leftyan330","rightyan330","yanthicket330","grassyan330","hillyan330","creekyan330","rockyan330","windyan330","frostyan330"];
 const GITXSAN330_POOL_IDS = ["yanthicket330","grassyan330","hillyan330","creekyan330","rockyan330","windyan330","frostyan330"];
 const GITXSAN330_ELITE_IDS = ["leftyan330","rightyan330"];
-function isGitxsan330Type(x){ return GITXSAN330_IDS.indexOf(x)>=0; }
+function isGitxsan330Type(x){ return _nhIn(GITXSAN330_IDS,x); }
 function gitxsanContractSigned330(){ return _nhContractSigned("yanbay_pact330","twiyan_pact330"); } /* WAVE-330-GITXSAN：灩灣契／雙灩契簽一契係開門前提 */
 function gitxsanGatePath330(){ return _nhGatePath("gitxsanGateOpen330","gitxsanspeaker330","syilx329"); }
 function gitxsanGateOpen330(){ return gitxsanGatePath330() && gitxsanContractSigned330(); } /* WAVE-330-GITXSAN：通關瀟灣裂境／獻納 200 玉／試煉討伐 左灩衛 精英相三路＋先簽灩灣契或雙灩契先開門，通關灩灣裂境 */
@@ -32736,8 +32703,7 @@ function gitxsanBodyPill330(e){ if(!e||e.dead) return null; const c=(G)?G.gitxsa
   if(isGitxsan330Type(e.type)&&yanPhase330()==="window") return "潮窗・沿潮向 "+yanLeanArrow330()+" 漂移 "+yanDriftSpd330()+"/秒・擊殺掉灩珠 +"+GITXSAN330.yantide330.beadJade+" 玉";
   if(isGitxsan330Type(e.type)&&yanPhase330()==="tele") return "灩潮預警・潮向 "+yanLeanArrow330()+"・潮窗將至";
   return null; }
-function gitxsanBreakTable330(){ const vc=MONSTER_CORE.devouryan330; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞灩巨人相三處 — 灩灣鎖（外殼部位，唔入袋）、灩灣紋（可破弱點部位）、灩灣紋（外殼部位，唔入袋）；灩灣紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物灩珠歸灩灣裂境巢穴，圖鑑完成獎勵 +"+GITXSAN330.codex.jade+" 玉＋灩灣符歸Gitxsan 區域頁。"; }
+function gitxsanBreakTable330(){ return _nhBreakTable(MONSTER_CORE.devouryan330,()=>GITXSAN330.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞灩巨人相三處 — 灩灣鎖（外殼部位，唔入袋）、灩灣紋（可破弱點部位）、灩灣紋（外殼部位，唔入袋）；灩灣紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物灩珠歸灩灣裂境巢穴，圖鑑完成獎勵 +"," 玉＋灩灣符歸Gitxsan 區域頁。"); }
 function gitxsan330Tick(dt){ try{
   if(!G||!G.enemies) return; const c=gitxsanState330(); if(!c) return;
   const p=G.player; const open=gitxsanGateOpen330(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -32784,7 +32750,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const NISGA331_IDS = ["devourtan331","lefttan331","righttan331","tanthicket331","grasstan331","hilltan331","creektan331","rocktan331","windtan331","frosttan331"];
 const NISGA331_POOL_IDS = ["tanthicket331","grasstan331","hilltan331","creektan331","rocktan331","windtan331","frosttan331"];
 const NISGA331_ELITE_IDS = ["lefttan331","righttan331"];
-function isNisga331Type(x){ return NISGA331_IDS.indexOf(x)>=0; }
+function isNisga331Type(x){ return _nhIn(NISGA331_IDS,x); }
 function nisgaContractSigned331(){ return _nhContractSigned("tanbay_pact331","twitan_pact331"); } /* WAVE-331-NISGA：灙灣契／雙灙契簽一契係開門前提 */
 function nisgaGatePath331(){ return _nhGatePath("nisgaGateOpen331","nisgaspeaker331","gitxsan330"); }
 function nisgaGateOpen331(){ return nisgaGatePath331() && nisgaContractSigned331(); } /* WAVE-331-NISGA：通關灩灣裂境／獻納 200 玉／試煉討伐 左灙衛 精英相三路＋先簽灙灣契或雙灙契先開門，通關灙灣裂境 */
@@ -32852,8 +32818,7 @@ function nisgaBodyPill331(e){ if(!e||e.dead) return null; const c=(G)?G.nisga331
   if(isNisga331Type(e.type)&&tanPhase331()==="window") return "潮窗・沿潮向 "+tanLeanArrow331()+" 漂移 "+tanDriftSpd331()+"/秒・擊殺掉灙珠 +"+NISGA331.tantide331.beadJade+" 玉";
   if(isNisga331Type(e.type)&&tanPhase331()==="tele") return "灙潮預警・潮向 "+tanLeanArrow331()+"・潮窗將至";
   return null; }
-function nisgaBreakTable331(){ const vc=MONSTER_CORE.devourtan331; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞灙巨人相三處 — 灙灣鎖（外殼部位，唔入袋）、灙灣紋（可破弱點部位）、灙灣紋（外殼部位，唔入袋）；灙灣紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物灙珠歸灙灣裂境巢穴，圖鑑完成獎勵 +"+NISGA331.codex.jade+" 玉＋灙灣符歸Nisga'a 區域頁。"; }
+function nisgaBreakTable331(){ return _nhBreakTable(MONSTER_CORE.devourtan331,()=>NISGA331.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞灙巨人相三處 — 灙灣鎖（外殼部位，唔入袋）、灙灣紋（可破弱點部位）、灙灣紋（外殼部位，唔入袋）；灙灣紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物灙珠歸灙灣裂境巢穴，圖鑑完成獎勵 +"," 玉＋灙灣符歸Nisga'a 區域頁。"); }
 function nisga331Tick(dt){ try{
   if(!G||!G.enemies) return; const c=nisgaState331(); if(!c) return;
   const p=G.player; const open=nisgaGateOpen331(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -32900,7 +32865,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const HAISLA332_IDS = ["devourpang332","leftpang332","rightpang332","pangthicket332","grasspang332","hillpang332","creekpang332","rockpang332","windpang332","frostpang332"];
 const HAISLA332_POOL_IDS = ["pangthicket332","grasspang332","hillpang332","creekpang332","rockpang332","windpang332","frostpang332"];
 const HAISLA332_ELITE_IDS = ["leftpang332","rightpang332"];
-function isHaisla332Type(x){ return HAISLA332_IDS.indexOf(x)>=0; }
+function isHaisla332Type(x){ return _nhIn(HAISLA332_IDS,x); }
 function haislaContractSigned332(){ return _nhContractSigned("pangbay_pact332","twipang_pact332"); } /* WAVE-332-HAISLA：滂灣契／雙滂契簽一契係開門前提 */
 function haislaGatePath332(){ return _nhGatePath("haislaGateOpen332","haislaspeaker332","nisga331"); }
 function haislaGateOpen332(){ return haislaGatePath332() && haislaContractSigned332(); } /* WAVE-332-HAISLA：通關灙灣裂境／獻納 200 玉／試煉討伐 左滂衛 精英相三路＋先簽滂灣契或雙滂契先開門，通關滂灣裂境 */
@@ -32968,8 +32933,7 @@ function haislaBodyPill332(e){ if(!e||e.dead) return null; const c=(G)?G.haisla3
   if(isHaisla332Type(e.type)&&pangPhase332()==="window") return "潮窗・沿潮向 "+pangLeanArrow332()+" 漂移 "+pangDriftSpd332()+"/秒・擊殺掉滂珠 +"+HAISLA332.pangtide332.beadJade+" 玉";
   if(isHaisla332Type(e.type)&&pangPhase332()==="tele") return "滂潮預警・潮向 "+pangLeanArrow332()+"・潮窗將至";
   return null; }
-function haislaBreakTable332(){ const vc=MONSTER_CORE.devourpang332; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞滂巨人相三處 — 滂灣鎖（外殼部位，唔入袋）、滂灣紋（可破弱點部位）、滂灣紋（外殼部位，唔入袋）；滂灣紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物滂珠歸滂灣裂境巢穴，圖鑑完成獎勵 +"+HAISLA332.codex.jade+" 玉＋滂灣符歸Haisla 區域頁。"; }
+function haislaBreakTable332(){ return _nhBreakTable(MONSTER_CORE.devourpang332,()=>HAISLA332.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞滂巨人相三處 — 滂灣鎖（外殼部位，唔入袋）、滂灣紋（可破弱點部位）、滂灣紋（外殼部位，唔入袋）；滂灣紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物滂珠歸滂灣裂境巢穴，圖鑑完成獎勵 +"," 玉＋滂灣符歸Haisla 區域頁。"); }
 function haisla332Tick(dt){ try{
   if(!G||!G.enemies) return; const c=haislaState332(); if(!c) return;
   const p=G.player; const open=haislaGateOpen332(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -33016,7 +32980,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const HEILTSUK333_IDS = ["devourpai333","leftpai333","rightpai333","paithicket333","grasspai333","hillpai333","creekpai333","rockpai333","windpai333","frostpai333"];
 const HEILTSUK333_POOL_IDS = ["paithicket333","grasspai333","hillpai333","creekpai333","rockpai333","windpai333","frostpai333"];
 const HEILTSUK333_ELITE_IDS = ["leftpai333","rightpai333"];
-function isHeiltsuk333Type(x){ return HEILTSUK333_IDS.indexOf(x)>=0; }
+function isHeiltsuk333Type(x){ return _nhIn(HEILTSUK333_IDS,x); }
 function heiltsukContractSigned333(){ return _nhContractSigned("paibay_pact333","twipai_pact333"); } /* WAVE-333-HEILTSUK：湃灣契／雙湃契簽一契係開門前提 */
 function heiltsukGatePath333(){ return _nhGatePath("heiltsukGateOpen333","heiltsukspeaker333","haisla332"); }
 function heiltsukGateOpen333(){ return heiltsukGatePath333() && heiltsukContractSigned333(); } /* WAVE-333-HEILTSUK：通關滂灣裂境／獻納 200 玉／試煉討伐 左湃衛 精英相三路＋先簽湃灣契或雙湃契先開門，通關湃灣裂境 */
@@ -33084,8 +33048,7 @@ function heiltsukBodyPill333(e){ if(!e||e.dead) return null; const c=(G)?G.heilt
   if(isHeiltsuk333Type(e.type)&&paiPhase333()==="window") return "潮窗・沿潮向 "+paiLeanArrow333()+" 漂移 "+paiDriftSpd333()+"/秒・擊殺掉湃珠 +"+HEILTSUK333.paitide333.beadJade+" 玉";
   if(isHeiltsuk333Type(e.type)&&paiPhase333()==="tele") return "湃潮預警・潮向 "+paiLeanArrow333()+"・潮窗將至";
   return null; }
-function heiltsukBreakTable333(){ const vc=MONSTER_CORE.devourpai333; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞湃巨人相三處 — 湃灣鎖（外殼部位，唔入袋）、湃灣紋（可破弱點部位）、湃灣紋（外殼部位，唔入袋）；湃灣紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物湃珠歸湃灣裂境巢穴，圖鑑完成獎勵 +"+HEILTSUK333.codex.jade+" 玉＋湃灣符歸Heiltsuk 區域頁。"; }
+function heiltsukBreakTable333(){ return _nhBreakTable(MONSTER_CORE.devourpai333,()=>HEILTSUK333.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞湃巨人相三處 — 湃灣鎖（外殼部位，唔入袋）、湃灣紋（可破弱點部位）、湃灣紋（外殼部位，唔入袋）；湃灣紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物湃珠歸湃灣裂境巢穴，圖鑑完成獎勵 +"," 玉＋湃灣符歸Heiltsuk 區域頁。"); }
 function heiltsuk333Tick(dt){ try{
   if(!G||!G.enemies) return; const c=heiltsukState333(); if(!c) return;
   const p=G.player; const open=heiltsukGateOpen333(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -33132,7 +33095,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const MAKAH334_IDS = ["devourtao334","lefttao334","righttao334","taothicket334","grasstao334","hilltao334","creektao334","rocktao334","windtao334","frosttao334"];
 const MAKAH334_POOL_IDS = ["taothicket334","grasstao334","hilltao334","creektao334","rocktao334","windtao334","frosttao334"];
 const MAKAH334_ELITE_IDS = ["lefttao334","righttao334"];
-function isMakah334Type(x){ return MAKAH334_IDS.indexOf(x)>=0; }
+function isMakah334Type(x){ return _nhIn(MAKAH334_IDS,x); }
 function makahContractSigned334(){ return _nhContractSigned("taobay_pact334","twitao_pact334"); } /* WAVE-334-MAKAH：滔灣契／雙滔契簽一契係開門前提 */
 function makahGatePath334(){ return _nhGatePath("makahGateOpen334","makahspeaker334","heiltsuk333"); }
 function makahGateOpen334(){ return makahGatePath334() && makahContractSigned334(); } /* WAVE-334-MAKAH：通關湃灣裂境／獻納 200 玉／試煉討伐 左滔衛 精英相三路＋先簽滔灣契或雙滔契先開門，通關滔灣裂境 */
@@ -33200,8 +33163,7 @@ function makahBodyPill334(e){ if(!e||e.dead) return null; const c=(G)?G.makah334
   if(isMakah334Type(e.type)&&taoPhase334()==="window") return "潮窗・沿潮向 "+taoLeanArrow334()+" 漂移 "+taoDriftSpd334()+"/秒・擊殺掉滔珠 +"+MAKAH334.taotide334.beadJade+" 玉";
   if(isMakah334Type(e.type)&&taoPhase334()==="tele") return "滔潮預警・潮向 "+taoLeanArrow334()+"・潮窗將至";
   return null; }
-function makahBreakTable334(){ const vc=MONSTER_CORE.devourtao334; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞滔巨人相三處 — 滔灣鎖（外殼部位，唔入袋）、滔灣紋（可破弱點部位）、滔灣紋（外殼部位，唔入袋）；滔灣紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物滔珠歸滔灣裂境巢穴，圖鑑完成獎勵 +"+MAKAH334.codex.jade+" 玉＋滔灣符歸Makah 區域頁。"; }
+function makahBreakTable334(){ return _nhBreakTable(MONSTER_CORE.devourtao334,()=>MAKAH334.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞滔巨人相三處 — 滔灣鎖（外殼部位，唔入袋）、滔灣紋（可破弱點部位）、滔灣紋（外殼部位，唔入袋）；滔灣紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物滔珠歸滔灣裂境巢穴，圖鑑完成獎勵 +"," 玉＋滔灣符歸Makah 區域頁。"); }
 function makah334Tick(dt){ try{
   if(!G||!G.enemies) return; const c=makahState334(); if(!c) return;
   const p=G.player; const open=makahGateOpen334(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -33248,7 +33210,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const QUILEUTE335_IDS = ["devourhao335","lefthao335","righthao335","haothicket335","grasshao335","hillhao335","creekhao335","rockhao335","windhao335","frosthao335"];
 const QUILEUTE335_POOL_IDS = ["haothicket335","grasshao335","hillhao335","creekhao335","rockhao335","windhao335","frosthao335"];
 const QUILEUTE335_ELITE_IDS = ["lefthao335","righthao335"];
-function isQuileute335Type(x){ return QUILEUTE335_IDS.indexOf(x)>=0; }
+function isQuileute335Type(x){ return _nhIn(QUILEUTE335_IDS,x); }
 function quileuteContractSigned335(){ return _nhContractSigned("haobay_pact335","twihao_pact335"); } /* WAVE-335-QUILEUTE：灝灣契／雙灝契簽一契係開門前提 */
 function quileuteGatePath335(){ return _nhGatePath("quileuteGateOpen335","quileutespeaker335","makah334"); }
 function quileuteGateOpen335(){ return quileuteGatePath335() && quileuteContractSigned335(); } /* WAVE-335-QUILEUTE：通關滔灣裂境／獻納 200 玉／試煉討伐 左灝衛 精英相三路＋先簽灝灣契或雙灝契先開門，通關灝灣裂境 */
@@ -33316,8 +33278,7 @@ function quileuteBodyPill335(e){ if(!e||e.dead) return null; const c=(G)?G.quile
   if(isQuileute335Type(e.type)&&haoPhase335()==="window") return "潮窗・沿潮向 "+haoLeanArrow335()+" 漂移 "+haoDriftSpd335()+"/秒・擊殺掉灝珠 +"+QUILEUTE335.haotide335.beadJade+" 玉";
   if(isQuileute335Type(e.type)&&haoPhase335()==="tele") return "灝潮預警・潮向 "+haoLeanArrow335()+"・潮窗將至";
   return null; }
-function quileuteBreakTable335(){ const vc=MONSTER_CORE.devourhao335; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞灝巨人相三處 — 灝灣鎖（外殼部位，唔入袋）、灝灣紋（可破弱點部位）、灝灣紋（外殼部位，唔入袋）；灝灣紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物灝珠歸灝灣裂境巢穴，圖鑑完成獎勵 +"+QUILEUTE335.codex.jade+" 玉＋灝灣符歸Quileute 區域頁。"; }
+function quileuteBreakTable335(){ return _nhBreakTable(MONSTER_CORE.devourhao335,()=>QUILEUTE335.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞灝巨人相三處 — 灝灣鎖（外殼部位，唔入袋）、灝灣紋（可破弱點部位）、灝灣紋（外殼部位，唔入袋）；灝灣紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物灝珠歸灝灣裂境巢穴，圖鑑完成獎勵 +"," 玉＋灝灣符歸Quileute 區域頁。"); }
 function quileute335Tick(dt){ try{
   if(!G||!G.enemies) return; const c=quileuteState335(); if(!c) return;
   const p=G.player; const open=quileuteGateOpen335(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -33364,7 +33325,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const QUINAULT336_IDS = ["devourhao336","lefthao336","righthao336","haothicket336","grasshao336","hillhao336","creekhao336","rockhao336","windhao336","frosthao336"];
 const QUINAULT336_POOL_IDS = ["haothicket336","grasshao336","hillhao336","creekhao336","rockhao336","windhao336","frosthao336"];
 const QUINAULT336_ELITE_IDS = ["lefthao336","righthao336"];
-function isQuinault336Type(x){ return QUINAULT336_IDS.indexOf(x)>=0; }
+function isQuinault336Type(x){ return _nhIn(QUINAULT336_IDS,x); }
 function quinaultContractSigned336(){ return _nhContractSigned("haobay_pact336","twihao_pact336"); } /* WAVE-336-QUINAULT：澔灣契／雙澔契簽一契係開門前提 */
 function quinaultGatePath336(){ return _nhGatePath("quinaultGateOpen336","quinaultspeaker336","quileute335"); }
 function quinaultGateOpen336(){ return quinaultGatePath336() && quinaultContractSigned336(); } /* WAVE-336-QUINAULT：通關灝灣裂境／獻納 200 玉／試煉討伐 左澔衛 精英相三路＋先簽澔灣契或雙澔契先開門，通關澔灣裂境 */
@@ -33432,8 +33393,7 @@ function quinaultBodyPill336(e){ if(!e||e.dead) return null; const c=(G)?G.quina
   if(isQuinault336Type(e.type)&&haoPhase336()==="window") return "潮窗・沿潮向 "+haoLeanArrow336()+" 漂移 "+haoDriftSpd336()+"/秒・擊殺掉澔珠 +"+QUINAULT336.haotide336.beadJade+" 玉";
   if(isQuinault336Type(e.type)&&haoPhase336()==="tele") return "澔潮預警・潮向 "+haoLeanArrow336()+"・潮窗將至";
   return null; }
-function quinaultBreakTable336(){ const vc=MONSTER_CORE.devourhao336; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澔巨人相三處 — 澔灣鎖（外殼部位，唔入袋）、澔灣紋（可破弱點部位）、澔灣紋（外殼部位，唔入袋）；澔灣紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物澔珠歸澔灣裂境巢穴，圖鑑完成獎勵 +"+QUINAULT336.codex.jade+" 玉＋澔灣符歸Quinault 區域頁。"; }
+function quinaultBreakTable336(){ return _nhBreakTable(MONSTER_CORE.devourhao336,()=>QUINAULT336.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澔巨人相三處 — 澔灣鎖（外殼部位，唔入袋）、澔灣紋（可破弱點部位）、澔灣紋（外殼部位，唔入袋）；澔灣紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物澔珠歸澔灣裂境巢穴，圖鑑完成獎勵 +"," 玉＋澔灣符歸Quinault 區域頁。"); }
 function quinault336Tick(dt){ try{
   if(!G||!G.enemies) return; const c=quinaultState336(); if(!c) return;
   const p=G.player; const open=quinaultGateOpen336(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -33480,7 +33440,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const CHEHALIS337_IDS = ["devourshan337","leftshan337","rightshan337","shanthicket337","grassshan337","hillshan337","creekshan337","rockshan337","windshan337","frostshan337"];
 const CHEHALIS337_POOL_IDS = ["shanthicket337","grassshan337","hillshan337","creekshan337","rockshan337","windshan337","frostshan337"];
 const CHEHALIS337_ELITE_IDS = ["leftshan337","rightshan337"];
-function isChehalis337Type(x){ return CHEHALIS337_IDS.indexOf(x)>=0; }
+function isChehalis337Type(x){ return _nhIn(CHEHALIS337_IDS,x); }
 function chehalisContractSigned337(){ return _nhContractSigned("shanbay_pact337","twishan_pact337"); } /* WAVE-337-CHEHALIS：潸灣契／雙潸契簽一契係開門前提 */
 function chehalisGatePath337(){ return _nhGatePath("chehalisGateOpen337","chehalisspeaker337","quinault336"); }
 function chehalisGateOpen337(){ return chehalisGatePath337() && chehalisContractSigned337(); } /* WAVE-337-CHEHALIS：通關澔灣裂境／獻納 200 玉／試煉討伐 左潸衛 精英相三路＋先簽潸灣契或雙潸契先開門，通關潸灣裂境 */
@@ -33548,8 +33508,7 @@ function chehalisBodyPill337(e){ if(!e||e.dead) return null; const c=(G)?G.cheha
   if(isChehalis337Type(e.type)&&shanPhase337()==="window") return "潮窗・沿潮向 "+shanLeanArrow337()+" 漂移 "+shanDriftSpd337()+"/秒・擊殺掉潸珠 +"+CHEHALIS337.shantide337.beadJade+" 玉";
   if(isChehalis337Type(e.type)&&shanPhase337()==="tele") return "潸潮預警・潮向 "+shanLeanArrow337()+"・潮窗將至";
   return null; }
-function chehalisBreakTable337(){ const vc=MONSTER_CORE.devourshan337; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞潸巨人相三處 — 潸灣鎖（外殼部位，唔入袋）、潸灣紋（可破弱點部位）、潸灣紋（外殼部位，唔入袋）；潸灣紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物潸珠歸潸灣裂境巢穴，圖鑑完成獎勵 +"+CHEHALIS337.codex.jade+" 玉＋潸灣符歸Chehalis 區域頁。"; }
+function chehalisBreakTable337(){ return _nhBreakTable(MONSTER_CORE.devourshan337,()=>CHEHALIS337.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞潸巨人相三處 — 潸灣鎖（外殼部位，唔入袋）、潸灣紋（可破弱點部位）、潸灣紋（外殼部位，唔入袋）；潸灣紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物潸珠歸潸灣裂境巢穴，圖鑑完成獎勵 +"," 玉＋潸灣符歸Chehalis 區域頁。"); }
 function chehalis337Tick(dt){ try{
   if(!G||!G.enemies) return; const c=chehalisState337(); if(!c) return;
   const p=G.player; const open=chehalisGateOpen337(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -33596,7 +33555,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const SKOKOMISH338_IDS = ["devourtong338","lefttong338","righttong338","tongthicket338","grasstong338","hilltong338","creektong338","rocktong338","windtong338","frosttong338"];
 const SKOKOMISH338_POOL_IDS = ["tongthicket338","grasstong338","hilltong338","creektong338","rocktong338","windtong338","frosttong338"];
 const SKOKOMISH338_ELITE_IDS = ["lefttong338","righttong338"];
-function isSkokomish338Type(x){ return SKOKOMISH338_IDS.indexOf(x)>=0; }
+function isSkokomish338Type(x){ return _nhIn(SKOKOMISH338_IDS,x); }
 function skokomishContractSigned338(){ return _nhContractSigned("tongbay_pact338","twitong_pact338"); } /* WAVE-338-SKOKOMISH：潼灣契／雙潼契簽一契係開門前提 */
 function skokomishGatePath338(){ return _nhGatePath("skokomishGateOpen338","skokomishspeaker338","chehalis337"); }
 function skokomishGateOpen338(){ return skokomishGatePath338() && skokomishContractSigned338(); } /* WAVE-338-SKOKOMISH：通關潸灣裂境／獻納 200 玉／試煉討伐 左潼衛 精英相三路＋先簽潼灣契或雙潼契先開門，通關潼灣裂境 */
@@ -33664,8 +33623,7 @@ function skokomishBodyPill338(e){ if(!e||e.dead) return null; const c=(G)?G.skok
   if(isSkokomish338Type(e.type)&&tongPhase338()==="window") return "潮窗・沿潮向 "+tongLeanArrow338()+" 漂移 "+tongDriftSpd338()+"/秒・擊殺掉潼珠 +"+SKOKOMISH338.tongtide338.beadJade+" 玉";
   if(isSkokomish338Type(e.type)&&tongPhase338()==="tele") return "潼潮預警・潮向 "+tongLeanArrow338()+"・潮窗將至";
   return null; }
-function skokomishBreakTable338(){ const vc=MONSTER_CORE.devourtong338; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞潼巨人相三處 — 潼灣鎖（外殼部位，唔入袋）、潼灣紋（可破弱點部位）、潼灣紋（外殼部位，唔入袋）；潼灣紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物潼珠歸潼灣裂境巢穴，圖鑑完成獎勵 +"+SKOKOMISH338.codex.jade+" 玉＋潼灣符歸Skokomish 區域頁。"; }
+function skokomishBreakTable338(){ return _nhBreakTable(MONSTER_CORE.devourtong338,()=>SKOKOMISH338.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞潼巨人相三處 — 潼灣鎖（外殼部位，唔入袋）、潼灣紋（可破弱點部位）、潼灣紋（外殼部位，唔入袋）；潼灣紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物潼珠歸潼灣裂境巢穴，圖鑑完成獎勵 +"," 玉＋潼灣符歸Skokomish 區域頁。"); }
 function skokomish338Tick(dt){ try{
   if(!G||!G.enemies) return; const c=skokomishState338(); if(!c) return;
   const p=G.player; const open=skokomishGateOpen338(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -33711,7 +33669,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const SQUAXIN339_IDS = ["devourhao339","lefthao339","righthao339","haothicket339","grasshao339","hillhao339","creekhao339","rockhao339","windhao339","frosthao339"];
 const SQUAXIN339_POOL_IDS = ["haothicket339","grasshao339","hillhao339","creekhao339","rockhao339","windhao339","frosthao339"];
 const SQUAXIN339_ELITE_IDS = ["lefthao339","righthao339"];
-function isSquaxin339Type(x){ return SQUAXIN339_IDS.indexOf(x)>=0; }
+function isSquaxin339Type(x){ return _nhIn(SQUAXIN339_IDS,x); }
 function squaxinContractSigned339(){ return _nhContractSigned("haobay_pact339","twihao_pact339"); } /* WAVE-339-SQUAXIN：濠灣契／雙濠契簽一契係開門前提 */
 function squaxinGatePath339(){ return _nhGatePath("squaxinGateOpen339","squaxinspeaker339","skokomish338"); }
 function squaxinGateOpen339(){ return squaxinGatePath339() && squaxinContractSigned339(); } /* WAVE-339-SQUAXIN：通關潼灣裂境／獻納 200 玉／試煉討伐 左濠衛 精英相三路＋先簽濠灣契或雙濠契先開門，通關濠灣裂境 */
@@ -33779,8 +33737,7 @@ function squaxinBodyPill339(e){ if(!e||e.dead) return null; const c=(G)?G.squaxi
   if(isSquaxin339Type(e.type)&&haoPhase339()==="window") return "潮窗・沿潮向 "+haoLeanArrow339()+" 漂移 "+haoDriftSpd339()+"/秒・擊殺掉濠珠 +"+SQUAXIN339.haotide339.beadJade+" 玉";
   if(isSquaxin339Type(e.type)&&haoPhase339()==="tele") return "濠潮預警・潮向 "+haoLeanArrow339()+"・潮窗將至";
   return null; }
-function squaxinBreakTable339(){ const vc=MONSTER_CORE.devourhao339; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞濠巨人相三處 — 濠灣鎖（外殼部位，唔入袋）、濠灣紋（可破弱點部位）、濠灣紋（外殼部位，唔入袋）；濠灣紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物濠珠歸濠灣裂境巢穴，圖鑑完成獎勵 +"+SQUAXIN339.codex.jade+" 玉＋濠灣符歸Squaxin 區域頁。"; }
+function squaxinBreakTable339(){ return _nhBreakTable(MONSTER_CORE.devourhao339,()=>SQUAXIN339.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞濠巨人相三處 — 濠灣鎖（外殼部位，唔入袋）、濠灣紋（可破弱點部位）、濠灣紋（外殼部位，唔入袋）；濠灣紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物濠珠歸濠灣裂境巢穴，圖鑑完成獎勵 +"," 玉＋濠灣符歸Squaxin 區域頁。"); }
 function squaxin339Tick(dt){ try{
   if(!G||!G.enemies) return; const c=squaxinState339(); if(!c) return;
   const p=G.player; const open=squaxinGateOpen339(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -33826,7 +33783,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const NISQUALLY340_IDS = ["devourying340","leftying340","rightying340","yingthicket340","grassying340","hillying340","creekying340","rockying340","windying340","frostying340"];
 const NISQUALLY340_POOL_IDS = ["yingthicket340","grassying340","hillying340","creekying340","rockying340","windying340","frostying340"];
 const NISQUALLY340_ELITE_IDS = ["leftying340","rightying340"];
-function isNisqually340Type(x){ return NISQUALLY340_IDS.indexOf(x)>=0; }
+function isNisqually340Type(x){ return _nhIn(NISQUALLY340_IDS,x); }
 function nisquallyContractSigned340(){ return _nhContractSigned("yingbay_pact340","twiying_pact340"); } /* WAVE-340-NISQUALLY：瀛灣契／雙瀛契簽一契係開門前提 */
 function nisquallyGatePath340(){ return _nhGatePath("nisquallyGateOpen340","nisquallyspeaker340","squaxin339"); }
 function nisquallyGateOpen340(){ return nisquallyGatePath340() && nisquallyContractSigned340(); } /* WAVE-340-NISQUALLY：通關濠灣裂境／獻納 200 玉／試煉討伐 左瀛衛 精英相三路＋先簽瀛灣契或雙瀛契先開門，通關瀛灣裂境 */
@@ -33894,8 +33851,7 @@ function nisquallyBodyPill340(e){ if(!e||e.dead) return null; const c=(G)?G.nisq
   if(isNisqually340Type(e.type)&&yingPhase340()==="window") return "潮窗・沿潮向 "+yingLeanArrow340()+" 漂移 "+yingDriftSpd340()+"/秒・擊殺掉瀛珠 +"+NISQUALLY340.yingtide340.beadJade+" 玉";
   if(isNisqually340Type(e.type)&&yingPhase340()==="tele") return "瀛潮預警・潮向 "+yingLeanArrow340()+"・潮窗將至";
   return null; }
-function nisquallyBreakTable340(){ const vc=MONSTER_CORE.devourying340; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞瀛巨人相三處 — 瀛灣鎖（外殼部位，唔入袋）、瀛灣紋（可破弱點部位）、瀛灣紋（外殼部位，唔入袋）；瀛灣紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物瀛珠歸瀛灣裂境巢穴，圖鑑完成獎勵 +"+NISQUALLY340.codex.jade+" 玉＋瀛灣符歸Nisqually 區域頁。"; }
+function nisquallyBreakTable340(){ return _nhBreakTable(MONSTER_CORE.devourying340,()=>NISQUALLY340.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞瀛巨人相三處 — 瀛灣鎖（外殼部位，唔入袋）、瀛灣紋（可破弱點部位）、瀛灣紋（外殼部位，唔入袋）；瀛灣紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物瀛珠歸瀛灣裂境巢穴，圖鑑完成獎勵 +"," 玉＋瀛灣符歸Nisqually 區域頁。"); }
 function nisqually340Tick(dt){ try{
   if(!G||!G.enemies) return; const c=nisquallyState340(); if(!c) return;
   const p=G.player; const open=nisquallyGateOpen340(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -33942,7 +33898,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const PUYALLUP341_IDS = ["devourting341","leftting341","rightting341","tingthicket341","grassting341","hillting341","creekting341","rockting341","windting341","frostting341"];
 const PUYALLUP341_POOL_IDS = ["tingthicket341","grassting341","hillting341","creekting341","rockting341","windting341","frostting341"];
 const PUYALLUP341_ELITE_IDS = ["leftting341","rightting341"];
-function isPuyallup341Type(x){ return PUYALLUP341_IDS.indexOf(x)>=0; }
+function isPuyallup341Type(x){ return _nhIn(PUYALLUP341_IDS,x); }
 function puyallupContractSigned341(){ return _nhContractSigned("tingbay_pact341","twiting_pact341"); } /* WAVE-341-PUYALLUP：渟灣契／雙渟契簽一契係開門前提 */
 function puyallupGatePath341(){ return _nhGatePath("puyallupGateOpen341","puyallupspeaker341","nisqually340"); }
 function puyallupGateOpen341(){ return puyallupGatePath341() && puyallupContractSigned341(); } /* WAVE-341-PUYALLUP：通關瀛灣裂境／獻納 200 玉／試煉討伐 左渟衛 精英相三路＋先簽渟灣契或雙渟契先開門，通關渟灣裂境 */
@@ -34010,8 +33966,7 @@ function puyallupBodyPill341(e){ if(!e||e.dead) return null; const c=(G)?G.puyal
   if(isPuyallup341Type(e.type)&&tingPhase341()==="window") return "潮窗・沿潮向 "+tingLeanArrow341()+" 漂移 "+tingDriftSpd341()+"/秒・擊殺掉渟珠 +"+PUYALLUP341.tingtide341.beadJade+" 玉";
   if(isPuyallup341Type(e.type)&&tingPhase341()==="tele") return "渟潮預警・潮向 "+tingLeanArrow341()+"・潮窗將至";
   return null; }
-function puyallupBreakTable341(){ const vc=MONSTER_CORE.devourting341; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞渟巨人相三處 — 渟灣鎖（外殼部位，唔入袋）、渟灣紋（可破弱點部位）、渟灣紋（外殼部位，唔入袋）；渟灣紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物渟珠歸渟灣裂境巢穴，圖鑑完成獎勵 +"+PUYALLUP341.codex.jade+" 玉＋渟灣符歸Puyallup 區域頁。"; }
+function puyallupBreakTable341(){ return _nhBreakTable(MONSTER_CORE.devourting341,()=>PUYALLUP341.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞渟巨人相三處 — 渟灣鎖（外殼部位，唔入袋）、渟灣紋（可破弱點部位）、渟灣紋（外殼部位，唔入袋）；渟灣紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物渟珠歸渟灣裂境巢穴，圖鑑完成獎勵 +"," 玉＋渟灣符歸Puyallup 區域頁。"); }
 function puyallup341Tick(dt){ try{
   if(!G||!G.enemies) return; const c=puyallupState341(); if(!c) return;
   const p=G.player; const open=puyallupGateOpen341(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -34058,7 +34013,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const SNOQUALMIE342_IDS = ["devourliao342","leftliao342","rightliao342","liaothicket342","grassliao342","hillliao342","creekliao342","rockliao342","windliao342","frostliao342"];
 const SNOQUALMIE342_POOL_IDS = ["liaothicket342","grassliao342","hillliao342","creekliao342","rockliao342","windliao342","frostliao342"];
 const SNOQUALMIE342_ELITE_IDS = ["leftliao342","rightliao342"];
-function isSnoqualmie342Type(x){ return SNOQUALMIE342_IDS.indexOf(x)>=0; }
+function isSnoqualmie342Type(x){ return _nhIn(SNOQUALMIE342_IDS,x); }
 function snoqualmieContractSigned342(){ return _nhContractSigned("liaobay_pact342","twiliao_pact342"); } /* WAVE-342-SNOQUALMIE：潦灣契／雙潦契簽一契係開門前提 */
 function snoqualmieGatePath342(){ return _nhGatePath("snoqualmieGateOpen342","snoqualmiespeaker342","puyallup341"); }
 function snoqualmieGateOpen342(){ return snoqualmieGatePath342() && snoqualmieContractSigned342(); } /* WAVE-342-SNOQUALMIE：通關渟灣裂境／獻納 200 玉／試煉討伐 左潦衛 精英相三路＋先簽潦灣契或雙潦契先開門，通關潦灣裂境 */
@@ -34126,8 +34081,7 @@ function snoqualmieBodyPill342(e){ if(!e||e.dead) return null; const c=(G)?G.sno
   if(isSnoqualmie342Type(e.type)&&liaoPhase342()==="window") return "潮窗・沿潮向 "+liaoLeanArrow342()+" 漂移 "+liaoDriftSpd342()+"/秒・擊殺掉潦珠 +"+SNOQUALMIE342.liaotide342.beadJade+" 玉";
   if(isSnoqualmie342Type(e.type)&&liaoPhase342()==="tele") return "潦潮預警・潮向 "+liaoLeanArrow342()+"・潮窗將至";
   return null; }
-function snoqualmieBreakTable342(){ const vc=MONSTER_CORE.devourliao342; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞潦巨人相三處 — 潦灣鎖（外殼部位，唔入袋）、潦灣紋（可破弱點部位）、潦灣紋（外殼部位，唔入袋）；潦灣紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物潦珠歸潦灣裂境巢穴，圖鑑完成獎勵 +"+SNOQUALMIE342.codex.jade+" 玉＋潦灣符歸Snoqualmie 區域頁。"; }
+function snoqualmieBreakTable342(){ return _nhBreakTable(MONSTER_CORE.devourliao342,()=>SNOQUALMIE342.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞潦巨人相三處 — 潦灣鎖（外殼部位，唔入袋）、潦灣紋（可破弱點部位）、潦灣紋（外殼部位，唔入袋）；潦灣紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物潦珠歸潦灣裂境巢穴，圖鑑完成獎勵 +"," 玉＋潦灣符歸Snoqualmie 區域頁。"); }
 function snoqualmie342Tick(dt){ try{
   if(!G||!G.enemies) return; const c=snoqualmieState342(); if(!c) return;
   const p=G.player; const open=snoqualmieGateOpen342(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -34174,7 +34128,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const TULALIP343_IDS = ["devourshu343","leftshu343","rightshu343","shuthicket343","grassshu343","hillshu343","creekshu343","rockshu343","windshu343","frostshu343"];
 const TULALIP343_POOL_IDS = ["shuthicket343","grassshu343","hillshu343","creekshu343","rockshu343","windshu343","frostshu343"];
 const TULALIP343_ELITE_IDS = ["leftshu343","rightshu343"];
-function isTulalip343Type(x){ return TULALIP343_IDS.indexOf(x)>=0; }
+function isTulalip343Type(x){ return _nhIn(TULALIP343_IDS,x); }
 function tulalipContractSigned343(){ return _nhContractSigned("shubay_pact343","twishu_pact343"); } /* WAVE-343-TULALIP：漱灣契／雙漱契簽一契係開門前提 */
 function tulalipGatePath343(){ return _nhGatePath("tulalipGateOpen343","tulalipspeaker343","snoqualmie342"); }
 function tulalipGateOpen343(){ return tulalipGatePath343() && tulalipContractSigned343(); } /* WAVE-343-TULALIP：通關潦灣裂境／獻納 200 玉／試煉討伐 左漱衛 精英相三路＋先簽漱灣契或雙漱契先開門，通關漱灣裂境 */
@@ -34242,8 +34196,7 @@ function tulalipBodyPill343(e){ if(!e||e.dead) return null; const c=(G)?G.tulali
   if(isTulalip343Type(e.type)&&shuPhase343()==="window") return "潮窗・沿潮向 "+shuLeanArrow343()+" 漂移 "+shuDriftSpd343()+"/秒・擊殺掉漱珠 +"+TULALIP343.shutide343.beadJade+" 玉";
   if(isTulalip343Type(e.type)&&shuPhase343()==="tele") return "漱潮預警・潮向 "+shuLeanArrow343()+"・潮窗將至";
   return null; }
-function tulalipBreakTable343(){ const vc=MONSTER_CORE.devourshu343; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞漱巨人相三處 — 漱灣鎖（外殼部位，唔入袋）、漱灣紋（可破弱點部位）、漱灣紋（外殼部位，唔入袋）；漱灣紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物漱珠歸漱灣裂境巢穴，圖鑑完成獎勵 +"+TULALIP343.codex.jade+" 玉＋漱灣符歸Tulalip 區域頁。"; }
+function tulalipBreakTable343(){ return _nhBreakTable(MONSTER_CORE.devourshu343,()=>TULALIP343.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞漱巨人相三處 — 漱灣鎖（外殼部位，唔入袋）、漱灣紋（可破弱點部位）、漱灣紋（外殼部位，唔入袋）；漱灣紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物漱珠歸漱灣裂境巢穴，圖鑑完成獎勵 +"," 玉＋漱灣符歸Tulalip 區域頁。"); }
 function tulalip343Tick(dt){ try{
   if(!G||!G.enemies) return; const c=tulalipState343(); if(!c) return;
   const p=G.player; const open=tulalipGateOpen343(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -34290,7 +34243,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const SWINOMISH344_IDS = ["devourbo344","leftbo344","rightbo344","bothicket344","grassbo344","hillbo344","creekbo344","rockbo344","windbo344","frostbo344"];
 const SWINOMISH344_POOL_IDS = ["bothicket344","grassbo344","hillbo344","creekbo344","rockbo344","windbo344","frostbo344"];
 const SWINOMISH344_ELITE_IDS = ["leftbo344","rightbo344"];
-function isSwinomish344Type(x){ return SWINOMISH344_IDS.indexOf(x)>=0; }
+function isSwinomish344Type(x){ return _nhIn(SWINOMISH344_IDS,x); }
 function swinomishContractSigned344(){ return _nhContractSigned("bobay_pact344","twibo_pact344"); } /* WAVE-344-SWINOMISH：渤灣契／雙渤契簽一契係開門前提 */
 function swinomishGatePath344(){ return _nhGatePath("swinomishGateOpen344","swinomishspeaker344","tulalip343"); }
 function swinomishGateOpen344(){ return swinomishGatePath344() && swinomishContractSigned344(); } /* WAVE-344-SWINOMISH：通關漱灣裂境／獻納 200 玉／試煉討伐 左渤衛 精英相三路＋先簽渤灣契或雙渤契先開門，通關渤灣裂境 */
@@ -34358,8 +34311,7 @@ function swinomishBodyPill344(e){ if(!e||e.dead) return null; const c=(G)?G.swin
   if(isSwinomish344Type(e.type)&&boPhase344()==="window") return "潮窗・沿潮向 "+boLeanArrow344()+" 漂移 "+boDriftSpd344()+"/秒・擊殺掉渤珠 +"+SWINOMISH344.botide344.beadJade+" 玉";
   if(isSwinomish344Type(e.type)&&boPhase344()==="tele") return "渤潮預警・潮向 "+boLeanArrow344()+"・潮窗將至";
   return null; }
-function swinomishBreakTable344(){ const vc=MONSTER_CORE.devourbo344; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞渤巨人相三處 — 渤灣鎖（外殼部位，唔入袋）、渤灣紋（可破弱點部位）、渤灣紋（外殼部位，唔入袋）；渤灣紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物渤珠歸渤灣裂境巢穴，圖鑑完成獎勵 +"+SWINOMISH344.codex.jade+" 玉＋渤灣符歸Swinomish 區域頁。"; }
+function swinomishBreakTable344(){ return _nhBreakTable(MONSTER_CORE.devourbo344,()=>SWINOMISH344.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞渤巨人相三處 — 渤灣鎖（外殼部位，唔入袋）、渤灣紋（可破弱點部位）、渤灣紋（外殼部位，唔入袋）；渤灣紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物渤珠歸渤灣裂境巢穴，圖鑑完成獎勵 +"," 玉＋渤灣符歸Swinomish 區域頁。"); }
 function swinomish344Tick(dt){ try{
   if(!G||!G.enemies) return; const c=swinomishState344(); if(!c) return;
   const p=G.player; const open=swinomishGateOpen344(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -34406,7 +34358,7 @@ pack 騎手 harness（dry-run/local capture，唔入生產 analytics 隊列）�
 const LUMMI345_IDS = ["devourlong345","leftlong345","rightlong345","longthicket345","grasslong345","hilllong345","creeklong345","rocklong345","windlong345","frostlong345"];
 const LUMMI345_POOL_IDS = ["longthicket345","grasslong345","hilllong345","creeklong345","rocklong345","windlong345","frostlong345"];
 const LUMMI345_ELITE_IDS = ["leftlong345","rightlong345"];
-function isLummi345Type(x){ return LUMMI345_IDS.indexOf(x)>=0; }
+function isLummi345Type(x){ return _nhIn(LUMMI345_IDS,x); }
 function lummiContractSigned345(){ return _nhContractSigned("longbay_pact345","twilong_pact345"); } /* WAVE-345-LUMMI：瀧灣契／雙瀧契簽一契係開門前提 */
 function lummiGatePath345(){ return _nhGatePath("lummiGateOpen345","lummispeaker345","swinomish344"); }
 function lummiGateOpen345(){ return lummiGatePath345() && lummiContractSigned345(); } /* WAVE-345-LUMMI：通關渤灣裂境／獻納 200 玉／試煉討伐 左瀧衛 精英相三路＋先簽瀧灣契或雙瀧契先開門，通關瀧灣裂境 */
@@ -34474,8 +34426,7 @@ function lummiBodyPill345(e){ if(!e||e.dead) return null; const c=(G)?G.lummi345
   if(isLummi345Type(e.type)&&longPhase345()==="window") return "潮窗・沿潮向 "+longLeanArrow345()+" 漂移 "+longDriftSpd345()+"/秒・擊殺掉瀧珠 +"+LUMMI345.longtide345.beadJade+" 玉";
   if(isLummi345Type(e.type)&&longPhase345()==="tele") return "瀧潮預警・潮向 "+longLeanArrow345()+"・潮窗將至";
   return null; }
-function lummiBreakTable345(){ const vc=MONSTER_CORE.devourlong345; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞瀧巨人相三處 — 瀧灣鎖（外殼部位，唔入袋）、瀧灣紋（可破弱點部位）、瀧灣紋（外殼部位，唔入袋）；瀧灣紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物瀧珠歸瀧灣裂境巢穴，圖鑑完成獎勵 +"+LUMMI345.codex.jade+" 玉＋瀧灣符歸Lummi 區域頁。"; }
+function lummiBreakTable345(){ return _nhBreakTable(MONSTER_CORE.devourlong345,()=>LUMMI345.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞瀧巨人相三處 — 瀧灣鎖（外殼部位，唔入袋）、瀧灣紋（可破弱點部位）、瀧灣紋（外殼部位，唔入袋）；瀧灣紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物瀧珠歸瀧灣裂境巢穴，圖鑑完成獎勵 +"," 玉＋瀧灣符歸Lummi 區域頁。"); }
 function lummi345Tick(dt){ try{
   if(!G||!G.enemies) return; const c=lummiState345(); if(!c) return;
   const p=G.player; const open=lummiGateOpen345(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -34520,7 +34471,7 @@ w288 regression（同 harness 重跑）：w288.yantide.phase／blast、w288.twin
 const ACHOMAWI289_IDS = ["devourshuang289","leftshuang289","rightshuang289","shuangthicket289","grassshuang289","hillshuang289","creekshuang289","rockshuang289","windshuang289","frostshuang289"];
 const ACHOMAWI289_POOL_IDS = ["shuangthicket289","grassshuang289","hillshuang289","creekshuang289","rockshuang289","windshuang289","frostshuang289"];
 const ACHOMAWI289_ELITE_IDS = ["leftshuang289","rightshuang289"];
-function isAchomawi289Type(x){ return ACHOMAWI289_IDS.indexOf(x)>=0; }
+function isAchomawi289Type(x){ return _nhIn(ACHOMAWI289_IDS,x); }
 function achomawiContractSigned289(){ return _nhContractSigned("shuangplain_pact289","twinshuang_pact289"); } /* WAVE-289-ACHOMAWI：漺原契／雙漺契簽一契係開門前提 */
 function achomawiGatePath289(){ return _nhGatePath("achomawiGateOpen289","shuangspeaker289","nisenan288"); }
 function achomawiGateOpen289(){ return achomawiGatePath289() && achomawiContractSigned289(); } /* WAVE-289-ACHOMAWI：通關漹原裂境／獻納 200 玉／試煉討伐 左漺衛 精英相三路＋先簽漺原契或雙漺契先開門，通關漺原裂境 */
@@ -34586,8 +34537,7 @@ function achomawiBodyPill289(e){ if(!e||e.dead) return null; const c=(G)?G.achom
   if(isAchomawi289Type(e.type)&&shuangPhase289()==="window") return "潮窗・沿潮向 "+shuangLeanArrow289()+" 漂移 "+shuangDriftSpd289()+"/秒・擊殺掉阿喬馬維珠 +"+ACHOMAWI289.shuangtide289.beadJade+" 玉";
   if(isAchomawi289Type(e.type)&&shuangPhase289()==="tele") return "漺潮預警・潮向 "+shuangLeanArrow289()+"・潮窗將至";
   return null; }
-function achomawiBreakTable289(){ const vc=MONSTER_CORE.devourshuang289; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞漺巨人相三處 — 漺原鎖（外殼部位，唔入袋）、漺原紋（可破弱點部位）、漺原紋（外殼部位，唔入袋）；漺原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物阿喬馬維珠歸漺原裂境巢穴，圖鑑完成獎勵 +"+ACHOMAWI289.codex.jade+" 玉＋阿喬馬維符歸阿喬馬維區域頁。"; }
+function achomawiBreakTable289(){ return _nhBreakTable(MONSTER_CORE.devourshuang289,()=>ACHOMAWI289.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞漺巨人相三處 — 漺原鎖（外殼部位，唔入袋）、漺原紋（可破弱點部位）、漺原紋（外殼部位，唔入袋）；漺原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物阿喬馬維珠歸漺原裂境巢穴，圖鑑完成獎勵 +"," 玉＋阿喬馬維符歸阿喬馬維區域頁。"); }
 function achomawi289Tick(dt){ try{
   if(!G||!G.enemies) return; const c=achomawiState289(); if(!c) return;
   const p=G.player; const open=achomawiGateOpen289(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -34632,7 +34582,7 @@ w287 regression（同 harness 重跑）：w287.watide.phase／blast、w287.twink
 const NISENAN288_IDS = ["devouryan288","leftyan288","rightyan288","yanthicket288","grassyan288","hillyan288","creekyan288","rockyan288","windyan288","frostyan288"];
 const NISENAN288_POOL_IDS = ["yanthicket288","grassyan288","hillyan288","creekyan288","rockyan288","windyan288","frostyan288"];
 const NISENAN288_ELITE_IDS = ["leftyan288","rightyan288"];
-function isNisenan288Type(x){ return NISENAN288_IDS.indexOf(x)>=0; }
+function isNisenan288Type(x){ return _nhIn(NISENAN288_IDS,x); }
 function nisenanContractSigned288(){ return _nhContractSigned("yanplain_pact288","twinyan_pact288"); } /* WAVE-288-NISENAN：漹原契／雙漹契簽一契係開門前提 */
 function nisenanGatePath288(){ return _nhGatePath("nisenanGateOpen288","yanspeaker288","konkow287"); }
 function nisenanGateOpen288(){ return nisenanGatePath288() && nisenanContractSigned288(); } /* WAVE-288-NISENAN：通關漥原裂境／獻納 200 玉／試煉討伐 左漹衛 精英相三路＋先簽漹原契或雙漹契先開門，通關漹原裂境 */
@@ -34698,8 +34648,7 @@ function nisenanBodyPill288(e){ if(!e||e.dead) return null; const c=(G)?G.nisena
   if(isNisenan288Type(e.type)&&yanPhase288()==="window") return "潮窗・沿潮向 "+yanLeanArrow288()+" 漂移 "+yanDriftSpd288()+"/秒・擊殺掉尼塞南珠 +"+NISENAN288.yantide288.beadJade+" 玉";
   if(isNisenan288Type(e.type)&&yanPhase288()==="tele") return "漹潮預警・潮向 "+yanLeanArrow288()+"・潮窗將至";
   return null; }
-function nisenanBreakTable288(){ const vc=MONSTER_CORE.devouryan288; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞漹巨人相三處 — 漹原鎖（外殼部位，唔入袋）、漹原紋（可破弱點部位）、漹原紋（外殼部位，唔入袋）；漹原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物尼塞南珠歸漹原裂境巢穴，圖鑑完成獎勵 +"+NISENAN288.codex.jade+" 玉＋尼塞南符歸尼塞南區域頁。"; }
+function nisenanBreakTable288(){ return _nhBreakTable(MONSTER_CORE.devouryan288,()=>NISENAN288.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞漹巨人相三處 — 漹原鎖（外殼部位，唔入袋）、漹原紋（可破弱點部位）、漹原紋（外殼部位，唔入袋）；漹原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物尼塞南珠歸漹原裂境巢穴，圖鑑完成獎勵 +"," 玉＋尼塞南符歸尼塞南區域頁。"); }
 function nisenan288Tick(dt){ try{
   if(!G||!G.enemies) return; const c=nisenanState288(); if(!c) return;
   const p=G.player; const open=nisenanGateOpen288(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -34744,7 +34693,7 @@ w286 regression（同 harness 重跑）：w286.zhentide.phase／blast、w286.twi
 const KONKOW287_IDS = ["devourwa287","leftwa287","rightwa287","wathicket287","grasswa287","hillwa287","creekwa287","rockwa287","windwa287","frostwa287"];
 const KONKOW287_POOL_IDS = ["wathicket287","grasswa287","hillwa287","creekwa287","rockwa287","windwa287","frostwa287"];
 const KONKOW287_ELITE_IDS = ["leftwa287","rightwa287"];
-function isKonkow287Type(x){ return KONKOW287_IDS.indexOf(x)>=0; }
+function isKonkow287Type(x){ return _nhIn(KONKOW287_IDS,x); }
 function konkowContractSigned287(){ return _nhContractSigned("waplain_pact287","twinwa_pact287"); } /* WAVE-287-KONKOW：漥原契／雙漥契簽一契係開門前提 */
 function konkowGatePath287(){ return _nhGatePath("konkowGateOpen287","waspeaker287","nomlaki286"); }
 function konkowGateOpen287(){ return konkowGatePath287() && konkowContractSigned287(); } /* WAVE-287-KONKOW：通關溱原裂境／獻納 200 玉／試煉討伐 左漥衛 精英相三路＋先簽漥原契或雙漥契先開門，通關漥原裂境 */
@@ -34810,8 +34759,7 @@ function konkowBodyPill287(e){ if(!e||e.dead) return null; const c=(G)?G.konkow2
   if(isKonkow287Type(e.type)&&waPhase287()==="window") return "潮窗・沿潮向 "+waLeanArrow287()+" 漂移 "+waDriftSpd287()+"/秒・擊殺掉孔科珠 +"+KONKOW287.watide287.beadJade+" 玉";
   if(isKonkow287Type(e.type)&&waPhase287()==="tele") return "漥潮預警・潮向 "+waLeanArrow287()+"・潮窗將至";
   return null; }
-function konkowBreakTable287(){ const vc=MONSTER_CORE.devourwa287; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞漥巨人相三處 — 漥原鎖（外殼部位，唔入袋）、漥原紋（可破弱點部位）、漥原紋（外殼部位，唔入袋）；漥原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物孔科珠歸漥原裂境巢穴，圖鑑完成獎勵 +"+KONKOW287.codex.jade+" 玉＋孔科符歸孔科區域頁。"; }
+function konkowBreakTable287(){ return _nhBreakTable(MONSTER_CORE.devourwa287,()=>KONKOW287.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞漥巨人相三處 — 漥原鎖（外殼部位，唔入袋）、漥原紋（可破弱點部位）、漥原紋（外殼部位，唔入袋）；漥原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物孔科珠歸漥原裂境巢穴，圖鑑完成獎勵 +"," 玉＋孔科符歸孔科區域頁。"); }
 function konkow287Tick(dt){ try{
   if(!G||!G.enemies) return; const c=konkowState287(); if(!c) return;
   const p=G.player; const open=konkowGateOpen287(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -34856,7 +34804,7 @@ w285 regression（同 harness 重跑）：w285.xuntide.phase／blast、w285.twin
 const NOMLAKI286_IDS = ["devourzhen286","leftzhen286","rightzhen286","zhenthicket286","grasszhen286","hillzhen286","creekzhen286","rockzhen286","windzhen286","frostzhen286"];
 const NOMLAKI286_POOL_IDS = ["zhenthicket286","grasszhen286","hillzhen286","creekzhen286","rockzhen286","windzhen286","frostzhen286"];
 const NOMLAKI286_ELITE_IDS = ["leftzhen286","rightzhen286"];
-function isNomlaki286Type(x){ return NOMLAKI286_IDS.indexOf(x)>=0; }
+function isNomlaki286Type(x){ return _nhIn(NOMLAKI286_IDS,x); }
 function nomlakiContractSigned286(){ return _nhContractSigned("zhenplain_pact286","twinzhen_pact286"); } /* WAVE-286-NOMLAKI：溱原契／雙溱契簽一契係開門前提 */
 function nomlakiGatePath286(){ return _nhGatePath("nomlakiGateOpen286","zhenspeaker286","patwin285"); }
 function nomlakiGateOpen286(){ return nomlakiGatePath286() && nomlakiContractSigned286(); } /* WAVE-286-NOMLAKI：通關潯原裂境／獻納 200 玉／試煉討伐 左溱衛 精英相三路＋先簽溱原契或雙溱契先開門，通關溱原裂境 */
@@ -34922,8 +34870,7 @@ function nomlakiBodyPill286(e){ if(!e||e.dead) return null; const c=(G)?G.nomlak
   if(isNomlaki286Type(e.type)&&zhenPhase286()==="window") return "潮窗・沿潮向 "+zhenLeanArrow286()+" 漂移 "+zhenDriftSpd286()+"/秒・擊殺掉諾姆拉基珠 +"+NOMLAKI286.zhentide286.beadJade+" 玉";
   if(isNomlaki286Type(e.type)&&zhenPhase286()==="tele") return "溱潮預警・潮向 "+zhenLeanArrow286()+"・潮窗將至";
   return null; }
-function nomlakiBreakTable286(){ const vc=MONSTER_CORE.devourzhen286; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞溱巨人相三處 — 溱原鎖（外殼部位，唔入袋）、溱原紋（可破弱點部位）、溱原紋（外殼部位，唔入袋）；溱原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物諾姆拉基珠歸溱原裂境巢穴，圖鑑完成獎勵 +"+NOMLAKI286.codex.jade+" 玉＋諾姆拉基符歸諾姆拉基區域頁。"; }
+function nomlakiBreakTable286(){ return _nhBreakTable(MONSTER_CORE.devourzhen286,()=>NOMLAKI286.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞溱巨人相三處 — 溱原鎖（外殼部位，唔入袋）、溱原紋（可破弱點部位）、溱原紋（外殼部位，唔入袋）；溱原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物諾姆拉基珠歸溱原裂境巢穴，圖鑑完成獎勵 +"," 玉＋諾姆拉基符歸諾姆拉基區域頁。"); }
 function nomlaki286Tick(dt){ try{
   if(!G||!G.enemies) return; const c=nomlakiState286(); if(!c) return;
   const p=G.player; const open=nomlakiGateOpen286(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -34968,7 +34915,7 @@ w285 regression（同 harness 重跑）：w285.xuntide.phase／blast、w285.twin
 const PATWIN285_IDS = ["devourxun285","leftxun285","rightxun285","xunthicket285","grassxun285","hillxun285","creekxun285","rockxun285","windxun285","frostxun285"];
 const PATWIN285_POOL_IDS = ["xunthicket285","grassxun285","hillxun285","creekxun285","rockxun285","windxun285","frostxun285"];
 const PATWIN285_ELITE_IDS = ["leftxun285","rightxun285"];
-function isPatwin285Type(x){ return PATWIN285_IDS.indexOf(x)>=0; }
+function isPatwin285Type(x){ return _nhIn(PATWIN285_IDS,x); }
 function patwinContractSigned285(){ return _nhContractSigned("xunplain_pact285","twinxun_pact285"); } /* WAVE-285-PATWIN：潯原契／雙潯契簽一契係開門前提 */
 function patwinGatePath285(){ return _nhGatePath("patwinGateOpen285","xunspeaker285","wappo284"); }
 function patwinGateOpen285(){ return patwinGatePath285() && patwinContractSigned285(); } /* WAVE-285-PATWIN：通關澏原裂境／獻納 200 玉／試煉討伐 左潯衛 精英相三路＋先簽潯原契或雙潯契先開門，通關潯原裂境 */
@@ -35034,8 +34981,7 @@ function patwinBodyPill285(e){ if(!e||e.dead) return null; const c=(G)?G.patwin2
   if(isPatwin285Type(e.type)&&xunPhase285()==="window") return "潮窗・沿潮向 "+xunLeanArrow285()+" 漂移 "+xunDriftSpd285()+"/秒・擊殺掉帕特溫珠 +"+PATWIN285.xuntide285.beadJade+" 玉";
   if(isPatwin285Type(e.type)&&xunPhase285()==="tele") return "潯潮預警・潮向 "+xunLeanArrow285()+"・潮窗將至";
   return null; }
-function patwinBreakTable285(){ const vc=MONSTER_CORE.devourxun285; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞潯巨人相三處 — 潯原鎖（外殼部位，唔入袋）、潯原紋（可破弱點部位）、潯原紋（外殼部位，唔入袋）；潯原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物帕特溫珠歸潯原裂境巢穴，圖鑑完成獎勵 +"+PATWIN285.codex.jade+" 玉＋帕特溫符歸帕特溫區域頁。"; }
+function patwinBreakTable285(){ return _nhBreakTable(MONSTER_CORE.devourxun285,()=>PATWIN285.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞潯巨人相三處 — 潯原鎖（外殼部位，唔入袋）、潯原紋（可破弱點部位）、潯原紋（外殼部位，唔入袋）；潯原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物帕特溫珠歸潯原裂境巢穴，圖鑑完成獎勵 +"," 玉＋帕特溫符歸帕特溫區域頁。"); }
 function patwin285Tick(dt){ try{
   if(!G||!G.enemies) return; const c=patwinState285(); if(!c) return;
   const p=G.player; const open=patwinGateOpen285(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -35080,7 +35026,7 @@ w283 regression（同 harness 重跑）：w283.pengtide.phase／blast、w283.twi
 const WAPPO284_IDS = ["devourhan284","lefthan284","righthan284","hanthicket284","grasshan284","hillhan284","creekhan284","rockhan284","windhan284","frosthan284"];
 const WAPPO284_POOL_IDS = ["hanthicket284","grasshan284","hillhan284","creekhan284","rockhan284","windhan284","frosthan284"];
 const WAPPO284_ELITE_IDS = ["lefthan284","righthan284"];
-function isWappo284Type(x){ return WAPPO284_IDS.indexOf(x)>=0; }
+function isWappo284Type(x){ return _nhIn(WAPPO284_IDS,x); }
 function wappoContractSigned284(){ return _nhContractSigned("hanplain_pact284","twinhan_pact284"); } /* WAVE-284-WAPPO：澏原契／雙澏契簽一契係開門前提 */
 function wappoGatePath284(){ return _nhGatePath("wappoGateOpen284","hanspeaker284","pomo283"); }
 function wappoGateOpen284(){ return wappoGatePath284() && wappoContractSigned284(); } /* WAVE-284-WAPPO：通關澎原裂境／獻納 200 玉／試煉討伐 左澏衛 精英相三路＋先簽澏原契或雙澏契先開門，通關澏原裂境 */
@@ -35146,8 +35092,7 @@ function wappoBodyPill284(e){ if(!e||e.dead) return null; const c=(G)?G.wappo284
   if(isWappo284Type(e.type)&&hanPhase284()==="window") return "潮窗・沿潮向 "+hanLeanArrow284()+" 漂移 "+hanDriftSpd284()+"/秒・擊殺掉瓦波珠 +"+WAPPO284.hantide284.beadJade+" 玉";
   if(isWappo284Type(e.type)&&hanPhase284()==="tele") return "澏潮預警・潮向 "+hanLeanArrow284()+"・潮窗將至";
   return null; }
-function wappoBreakTable284(){ const vc=MONSTER_CORE.devourhan284; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澏巨人相三處 — 澏原鎖（外殼部位，唔入袋）、澏原紋（可破弱點部位）、澏原紋（外殼部位，唔入袋）；澏原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物瓦波珠歸澏原裂境巢穴，圖鑑完成獎勵 +"+WAPPO284.codex.jade+" 玉＋瓦波符歸瓦波區域頁。"; }
+function wappoBreakTable284(){ return _nhBreakTable(MONSTER_CORE.devourhan284,()=>WAPPO284.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澏巨人相三處 — 澏原鎖（外殼部位，唔入袋）、澏原紋（可破弱點部位）、澏原紋（外殼部位，唔入袋）；澏原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物瓦波珠歸澏原裂境巢穴，圖鑑完成獎勵 +"," 玉＋瓦波符歸瓦波區域頁。"); }
 function wappo284Tick(dt){ try{
   if(!G||!G.enemies) return; const c=wappoState284(); if(!c) return;
   const p=G.player; const open=wappoGateOpen284(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -35192,7 +35137,7 @@ w282 regression（同 harness 重跑）：w282.jingtide.phase／blast、w282.twi
 const POMO283_IDS = ["devourpeng283","leftpeng283","rightpeng283","pengthicket283","grasspeng283","hillpeng283","creekpeng283","rockpeng283","windpeng283","frostpeng283"];
 const POMO283_POOL_IDS = ["pengthicket283","grasspeng283","hillpeng283","creekpeng283","rockpeng283","windpeng283","frostpeng283"];
 const POMO283_ELITE_IDS = ["leftpeng283","rightpeng283"];
-function isPomo283Type(x){ return POMO283_IDS.indexOf(x)>=0; }
+function isPomo283Type(x){ return _nhIn(POMO283_IDS,x); }
 function pomoContractSigned283(){ return _nhContractSigned("pengplain_pact283","twinpeng_pact283"); } /* WAVE-283-POMO：澎原契／雙澎契簽一契係開門前提 */
 function pomoGatePath283(){ return _nhGatePath("pomoGateOpen283","pengspeaker283","payomkawichum282"); }
 function pomoGateOpen283(){ return pomoGatePath283() && pomoContractSigned283(); } /* WAVE-283-POMO：通關澋原裂境／獻納 200 玉／試煉討伐 左澎衛 精英相三路＋先簽澎原契或雙澎契先開門，通關澎原裂境 */
@@ -35258,8 +35203,7 @@ function pomoBodyPill283(e){ if(!e||e.dead) return null; const c=(G)?G.pomo283:n
   if(isPomo283Type(e.type)&&pengPhase283()==="window") return "潮窗・沿潮向 "+pengLeanArrow283()+" 漂移 "+pengDriftSpd283()+"/秒・擊殺掉波莫珠 +"+POMO283.pengtide283.beadJade+" 玉";
   if(isPomo283Type(e.type)&&pengPhase283()==="tele") return "澎潮預警・潮向 "+pengLeanArrow283()+"・潮窗將至";
   return null; }
-function pomoBreakTable283(){ const vc=MONSTER_CORE.devourpeng283; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澎巨人相三處 — 澎原鎖（外殼部位，唔入袋）、澎原紋（可破弱點部位）、澎原紋（外殼部位，唔入袋）；澎原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物波莫珠歸澎原裂境巢穴，圖鑑完成獎勵 +"+POMO283.codex.jade+" 玉＋波莫符歸波莫區域頁。"; }
+function pomoBreakTable283(){ return _nhBreakTable(MONSTER_CORE.devourpeng283,()=>POMO283.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澎巨人相三處 — 澎原鎖（外殼部位，唔入袋）、澎原紋（可破弱點部位）、澎原紋（外殼部位，唔入袋）；澎原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物波莫珠歸澎原裂境巢穴，圖鑑完成獎勵 +"," 玉＋波莫符歸波莫區域頁。"); }
 function pomo283Tick(dt){ try{
   if(!G||!G.enemies) return; const c=pomoState283(); if(!c) return;
   const p=G.player; const open=pomoGateOpen283(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -35304,7 +35248,7 @@ w281 regression（同 harness 重跑）：w281.gantide.phase／blast、w281.twin
 const PAYOMKAWICHUM282_IDS = ["devourjing282","leftjing282","rightjing282","jingthicket282","grassjing282","hilljing282","creekjing282","rockjing282","windjing282","frostjing282"];
 const PAYOMKAWICHUM282_POOL_IDS = ["jingthicket282","grassjing282","hilljing282","creekjing282","rockjing282","windjing282","frostjing282"];
 const PAYOMKAWICHUM282_ELITE_IDS = ["leftjing282","rightjing282"];
-function isPayomkawichum282Type(x){ return PAYOMKAWICHUM282_IDS.indexOf(x)>=0; }
+function isPayomkawichum282Type(x){ return _nhIn(PAYOMKAWICHUM282_IDS,x); }
 function payomkawichumContractSigned282(){ return _nhContractSigned("jingplain_pact282","twinjing_pact282"); } /* WAVE-282-PAYOMKAWICHUM：澋原契／雙澋契簽一契係開門前提 */
 function payomkawichumGatePath282(){ return _nhGatePath("payomkawichumGateOpen282","jingspeaker282","acjachemen281"); }
 function payomkawichumGateOpen282(){ return payomkawichumGatePath282() && payomkawichumContractSigned282(); } /* WAVE-282-PAYOMKAWICHUM：通關澉原裂境／獻納 200 玉／試煉討伐 左澋衛 精英相三路＋先簽澋原契或雙澋契先開門，通關澋原裂境 */
@@ -35370,8 +35314,7 @@ function payomkawichumBodyPill282(e){ if(!e||e.dead) return null; const c=(G)?G.
   if(isPayomkawichum282Type(e.type)&&jingPhase282()==="window") return "潮窗・沿潮向 "+jingLeanArrow282()+" 漂移 "+jingDriftSpd282()+"/秒・擊殺掉派尤姆卡維楚姆珠 +"+PAYOMKAWICHUM282.jingtide282.beadJade+" 玉";
   if(isPayomkawichum282Type(e.type)&&jingPhase282()==="tele") return "澋潮預警・潮向 "+jingLeanArrow282()+"・潮窗將至";
   return null; }
-function payomkawichumBreakTable282(){ const vc=MONSTER_CORE.devourjing282; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澋巨人相三處 — 澋原鎖（外殼部位，唔入袋）、澋原紋（可破弱點部位）、澋原紋（外殼部位，唔入袋）；澋原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物派尤姆卡維楚姆珠歸澋原裂境巢穴，圖鑑完成獎勵 +"+PAYOMKAWICHUM282.codex.jade+" 玉＋派尤姆卡維楚姆符歸派尤姆卡維楚姆區域頁。"; }
+function payomkawichumBreakTable282(){ return _nhBreakTable(MONSTER_CORE.devourjing282,()=>PAYOMKAWICHUM282.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澋巨人相三處 — 澋原鎖（外殼部位，唔入袋）、澋原紋（可破弱點部位）、澋原紋（外殼部位，唔入袋）；澋原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物派尤姆卡維楚姆珠歸澋原裂境巢穴，圖鑑完成獎勵 +"," 玉＋派尤姆卡維楚姆符歸派尤姆卡維楚姆區域頁。"); }
 function payomkawichum282Tick(dt){ try{
   if(!G||!G.enemies) return; const c=payomkawichumState282(); if(!c) return;
   const p=G.player; const open=payomkawichumGateOpen282(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -35416,7 +35359,7 @@ w280 regression（同 harness 重跑）：w280.rangtide.phase／blast、w280.twi
 const ACJACHEMEN281_IDS = ["devourgan281","leftgan281","rightgan281","ganthicket281","grassgan281","hillgan281","creekgan281","rockgan281","windgan281","frostgan281"];
 const ACJACHEMEN281_POOL_IDS = ["ganthicket281","grassgan281","hillgan281","creekgan281","rockgan281","windgan281","frostgan281"];
 const ACJACHEMEN281_ELITE_IDS = ["leftgan281","rightgan281"];
-function isAcjachemen281Type(x){ return ACJACHEMEN281_IDS.indexOf(x)>=0; }
+function isAcjachemen281Type(x){ return _nhIn(ACJACHEMEN281_IDS,x); }
 function acjachemenContractSigned281(){ return _nhContractSigned("ganplain_pact281","twingan_pact281"); } /* WAVE-281-ACJACHEMEN：澉原契／雙澉契簽一契係開門前提 */
 function acjachemenGatePath281(){ return _nhGatePath("acjachemenGateOpen281","ganspeaker281","tongva280"); }
 function acjachemenGateOpen281(){ return acjachemenGatePath281() && acjachemenContractSigned281(); } /* WAVE-281-ACJACHEMEN：通關瀼原裂境／獻納 200 玉／試煉討伐 左澉衛 精英相三路＋先簽澉原契或雙澉契先開門，通關澉原裂境 */
@@ -35482,8 +35425,7 @@ function acjachemenBodyPill281(e){ if(!e||e.dead) return null; const c=(G)?G.acj
   if(isAcjachemen281Type(e.type)&&ganPhase281()==="window") return "潮窗・沿潮向 "+ganLeanArrow281()+" 漂移 "+ganDriftSpd281()+"/秒・擊殺掉阿哈切門珠 +"+ACJACHEMEN281.gantide281.beadJade+" 玉";
   if(isAcjachemen281Type(e.type)&&ganPhase281()==="tele") return "澉潮預警・潮向 "+ganLeanArrow281()+"・潮窗將至";
   return null; }
-function acjachemenBreakTable281(){ const vc=MONSTER_CORE.devourgan281; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澉巨人相三處 — 澉原鎖（外殼部位，唔入袋）、澉原紋（可破弱點部位）、澉原紋（外殼部位，唔入袋）；澉原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物阿哈切門珠歸澉原裂境巢穴，圖鑑完成獎勵 +"+ACJACHEMEN281.codex.jade+" 玉＋阿哈切門符歸阿哈切門區域頁。"; }
+function acjachemenBreakTable281(){ return _nhBreakTable(MONSTER_CORE.devourgan281,()=>ACJACHEMEN281.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澉巨人相三處 — 澉原鎖（外殼部位，唔入袋）、澉原紋（可破弱點部位）、澉原紋（外殼部位，唔入袋）；澉原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物阿哈切門珠歸澉原裂境巢穴，圖鑑完成獎勵 +"," 玉＋阿哈切門符歸阿哈切門區域頁。"); }
 function acjachemen281Tick(dt){ try{
   if(!G||!G.enemies) return; const c=acjachemenState281(); if(!c) return;
   const p=G.player; const open=acjachemenGateOpen281(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -35528,7 +35470,7 @@ w279 regression（同 harness 重跑）：w279.rangtide.phase／blast、w279.twi
 const TONGVA280_IDS = ["devourrang280","leftrang280","rightrang280","rangthicket280","grassrang280","hillrang280","creekrang280","rockrang280","windrang280","frostrang280"];
 const TONGVA280_POOL_IDS = ["rangthicket280","grassrang280","hillrang280","creekrang280","rockrang280","windrang280","frostrang280"];
 const TONGVA280_ELITE_IDS = ["leftrang280","rightrang280"];
-function isTongva280Type(x){ return TONGVA280_IDS.indexOf(x)>=0; }
+function isTongva280Type(x){ return _nhIn(TONGVA280_IDS,x); }
 function tongvaContractSigned280(){ return _nhContractSigned("rangplain_pact280","twinrang_pact280"); } /* WAVE-280-TONGVA：瀼原契／雙瀼契簽一契係開門前提 */
 function tongvaGatePath280(){ return _nhGatePath("tongvaGateOpen280","rangspeaker280","serrano279"); }
 function tongvaGateOpen280(){ return tongvaGatePath280() && tongvaContractSigned280(); } /* WAVE-280-TONGVA：通關瀅原裂境／獻納 200 玉／試煉討伐 左瀼衛 精英相三路＋先簽瀼原契或雙瀼契先開門，通關瀼原裂境 */
@@ -35594,8 +35536,7 @@ function tongvaBodyPill280(e){ if(!e||e.dead) return null; const c=(G)?G.tongva2
   if(isTongva280Type(e.type)&&rangPhase280()==="window") return "潮窗・沿潮向 "+rangLeanArrow280()+" 漂移 "+rangDriftSpd280()+"/秒・擊殺掉東格瓦珠 +"+TONGVA280.rangtide280.beadJade+" 玉";
   if(isTongva280Type(e.type)&&rangPhase280()==="tele") return "瀼潮預警・潮向 "+rangLeanArrow280()+"・潮窗將至";
   return null; }
-function tongvaBreakTable280(){ const vc=MONSTER_CORE.devourrang280; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞瀼巨人相三處 — 瀼原鎖（外殼部位，唔入袋）、瀼原紋（可破弱點部位）、瀼原紋（外殼部位，唔入袋）；瀼原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物東格瓦珠歸瀼原裂境巢穴，圖鑑完成獎勵 +"+TONGVA280.codex.jade+" 玉＋東格瓦符歸東格瓦區域頁。"; }
+function tongvaBreakTable280(){ return _nhBreakTable(MONSTER_CORE.devourrang280,()=>TONGVA280.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞瀼巨人相三處 — 瀼原鎖（外殼部位，唔入袋）、瀼原紋（可破弱點部位）、瀼原紋（外殼部位，唔入袋）；瀼原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物東格瓦珠歸瀼原裂境巢穴，圖鑑完成獎勵 +"," 玉＋東格瓦符歸東格瓦區域頁。"); }
 function tongva280Tick(dt){ try{
   if(!G||!G.enemies) return; const c=tongvaState280(); if(!c) return;
   const p=G.player; const open=tongvaGateOpen280(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -35640,7 +35581,7 @@ w278 regression（同 harness 重跑）：w278.liantide.phase／blast、w278.twi
 const SERRANO279_IDS = ["devourying279","leftying279","rightying279","yingthicket279","grassying279","hillying279","creekying279","rockying279","windying279","frostying279"];
 const SERRANO279_POOL_IDS = ["yingthicket279","grassying279","hillying279","creekying279","rockying279","windying279","frostying279"];
 const SERRANO279_ELITE_IDS = ["leftying279","rightying279"];
-function isSerrano279Type(x){ return SERRANO279_IDS.indexOf(x)>=0; }
+function isSerrano279Type(x){ return _nhIn(SERRANO279_IDS,x); }
 function serranoContractSigned279(){ return _nhContractSigned("yingplain_pact279","twinying_pact279"); } /* WAVE-279-SERRANO：瀅原契／雙瀅契簽一契係開門前提 */
 function serranoGatePath279(){ return _nhGatePath("serranoGateOpen279","yingspeaker279","cahuilla278"); }
 function serranoGateOpen279(){ return serranoGatePath279() && serranoContractSigned279(); } /* WAVE-279-SERRANO：通關澰原裂境／獻納 200 玉／試煉討伐 左瀅衛 精英相三路＋先簽瀅原契或雙瀅契先開門，通關瀅原裂境 */
@@ -35706,8 +35647,7 @@ function serranoBodyPill279(e){ if(!e||e.dead) return null; const c=(G)?G.serran
   if(isSerrano279Type(e.type)&&yingPhase279()==="window") return "潮窗・沿潮向 "+yingLeanArrow279()+" 漂移 "+yingDriftSpd279()+"/秒・擊殺掉塞拉諾珠 +"+SERRANO279.yingtide279.beadJade+" 玉";
   if(isSerrano279Type(e.type)&&yingPhase279()==="tele") return "瀅潮預警・潮向 "+yingLeanArrow279()+"・潮窗將至";
   return null; }
-function serranoBreakTable279(){ const vc=MONSTER_CORE.devourying279; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞瀅巨人相三處 — 瀅原鎖（外殼部位，唔入袋）、瀅原紋（可破弱點部位）、瀅原紋（外殼部位，唔入袋）；瀅原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物塞拉諾珠歸瀅原裂境巢穴，圖鑑完成獎勵 +"+SERRANO279.codex.jade+" 玉＋塞拉諾符歸塞拉諾區域頁。"; }
+function serranoBreakTable279(){ return _nhBreakTable(MONSTER_CORE.devourying279,()=>SERRANO279.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞瀅巨人相三處 — 瀅原鎖（外殼部位，唔入袋）、瀅原紋（可破弱點部位）、瀅原紋（外殼部位，唔入袋）；瀅原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物塞拉諾珠歸瀅原裂境巢穴，圖鑑完成獎勵 +"," 玉＋塞拉諾符歸塞拉諾區域頁。"); }
 function serrano279Tick(dt){ try{
   if(!G||!G.enemies) return; const c=serranoState279(); if(!c) return;
   const p=G.player; const open=serranoGateOpen279(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -35752,7 +35692,7 @@ w277 regression（同 harness 重跑）：w277.kaitide.phase／blast、w277.twin
 const CAHUILLA278_IDS = ["devourlian278","leftlian278","rightlian278","lianthicket278","grasslian278","hilllian278","creeklian278","rocklian278","windlian278","frostlian278"];
 const CAHUILLA278_POOL_IDS = ["lianthicket278","grasslian278","hilllian278","creeklian278","rocklian278","windlian278","frostlian278"];
 const CAHUILLA278_ELITE_IDS = ["leftlian278","rightlian278"];
-function isCahuilla278Type(x){ return CAHUILLA278_IDS.indexOf(x)>=0; }
+function isCahuilla278Type(x){ return _nhIn(CAHUILLA278_IDS,x); }
 function cahuillaContractSigned278(){ return _nhContractSigned("lianplain_pact278","twinlian_pact278"); } /* WAVE-278-CAHUILLA：澰原契／雙澰契簽一契係開門前提 */
 function cahuillaGatePath278(){ return _nhGatePath("cahuillaGateOpen278","lianspeaker278","yokuts277"); }
 function cahuillaGateOpen278(){ return cahuillaGatePath278() && cahuillaContractSigned278(); } /* WAVE-278-CAHUILLA：通關濭原裂境／獻納 200 玉／試煉討伐 左澰衛 精英相三路＋先簽澰原契或雙澰契先開門，通關澰原裂境 */
@@ -35818,8 +35758,7 @@ function cahuillaBodyPill278(e){ if(!e||e.dead) return null; const c=(G)?G.cahui
   if(isCahuilla278Type(e.type)&&lianPhase278()==="window") return "潮窗・沿潮向 "+lianLeanArrow278()+" 漂移 "+lianDriftSpd278()+"/秒・擊殺掉卡惠亞珠 +"+CAHUILLA278.liantide278.beadJade+" 玉";
   if(isCahuilla278Type(e.type)&&lianPhase278()==="tele") return "澰潮預警・潮向 "+lianLeanArrow278()+"・潮窗將至";
   return null; }
-function cahuillaBreakTable278(){ const vc=MONSTER_CORE.devourlian278; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澰巨人相三處 — 澰原鎖（外殼部位，唔入袋）、澰原紋（可破弱點部位）、澰原紋（外殼部位，唔入袋）；澰原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物卡惠亞珠歸澰原裂境巢穴，圖鑑完成獎勵 +"+CAHUILLA278.codex.jade+" 玉＋卡惠亞符歸卡惠亞區域頁。"; }
+function cahuillaBreakTable278(){ return _nhBreakTable(MONSTER_CORE.devourlian278,()=>CAHUILLA278.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澰巨人相三處 — 澰原鎖（外殼部位，唔入袋）、澰原紋（可破弱點部位）、澰原紋（外殼部位，唔入袋）；澰原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物卡惠亞珠歸澰原裂境巢穴，圖鑑完成獎勵 +"," 玉＋卡惠亞符歸卡惠亞區域頁。"); }
 function cahuilla278Tick(dt){ try{
   if(!G||!G.enemies) return; const c=cahuillaState278(); if(!c) return;
   const p=G.player; const open=cahuillaGateOpen278(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -35864,7 +35803,7 @@ w276 regression（同 harness 重跑）：w276.huitide.phase／blast、w276.twin
 const YOKUTS277_IDS = ["devourkai277","leftkai277","rightkai277","kaithicket277","grasskai277","hillkai277","creekkai277","rockkai277","windkai277","frostkai277"];
 const YOKUTS277_POOL_IDS = ["kaithicket277","grasskai277","hillkai277","creekkai277","rockkai277","windkai277","frostkai277"];
 const YOKUTS277_ELITE_IDS = ["leftkai277","rightkai277"];
-function isYokuts277Type(x){ return YOKUTS277_IDS.indexOf(x)>=0; }
+function isYokuts277Type(x){ return _nhIn(YOKUTS277_IDS,x); }
 function yokutsContractSigned277(){ return _nhContractSigned("kaiplain_pact277","twinkai_pact277"); } /* WAVE-277-YOKUTS：濭原契／雙濭契簽一契係開門前提 */
 function yokutsGatePath277(){ return _nhGatePath("yokutsGateOpen277","kaispeaker277","ohlone276"); }
 function yokutsGateOpen277(){ return yokutsGatePath277() && yokutsContractSigned277(); } /* WAVE-277-YOKUTS：通關濊原裂境／獻納 200 玉／試煉討伐 左濭衛 精英相三路＋先簽濭原契或雙濭契先開門，通關濭原裂境 */
@@ -35930,8 +35869,7 @@ function yokutsBodyPill277(e){ if(!e||e.dead) return null; const c=(G)?G.yokuts2
   if(isYokuts277Type(e.type)&&kaiPhase277()==="window") return "潮窗・沿潮向 "+kaiLeanArrow277()+" 漂移 "+kaiDriftSpd277()+"/秒・擊殺掉尤庫特珠 +"+YOKUTS277.kaitide277.beadJade+" 玉";
   if(isYokuts277Type(e.type)&&kaiPhase277()==="tele") return "濭潮預警・潮向 "+kaiLeanArrow277()+"・潮窗將至";
   return null; }
-function yokutsBreakTable277(){ const vc=MONSTER_CORE.devourkai277; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞濭巨人相三處 — 濭原鎖（外殼部位，唔入袋）、濭原紋（可破弱點部位）、濭原紋（外殼部位，唔入袋）；濭原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物尤庫特珠歸濭原裂境巢穴，圖鑑完成獎勵 +"+YOKUTS277.codex.jade+" 玉＋尤庫特符歸尤庫特區域頁。"; }
+function yokutsBreakTable277(){ return _nhBreakTable(MONSTER_CORE.devourkai277,()=>YOKUTS277.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞濭巨人相三處 — 濭原鎖（外殼部位，唔入袋）、濭原紋（可破弱點部位）、濭原紋（外殼部位，唔入袋）；濭原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物尤庫特珠歸濭原裂境巢穴，圖鑑完成獎勵 +"," 玉＋尤庫特符歸尤庫特區域頁。"); }
 function yokuts277Tick(dt){ try{
   if(!G||!G.enemies) return; const c=yokutsState277(); if(!c) return;
   const p=G.player; const open=yokutsGateOpen277(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -35976,7 +35914,7 @@ w275 regression（同 harness 重跑）：w275.chongtide.phase／blast、w275.tw
 const OHLONE276_IDS = ["devourhui276","lefthui276","righthui276","huithicket276","grasshui276","hillhui276","creekhui276","rockhui276","windhui276","frosthui276"];
 const OHLONE276_POOL_IDS = ["huithicket276","grasshui276","hillhui276","creekhui276","rockhui276","windhui276","frosthui276"];
 const OHLONE276_ELITE_IDS = ["lefthui276","righthui276"];
-function isOhlone276Type(x){ return OHLONE276_IDS.indexOf(x)>=0; }
+function isOhlone276Type(x){ return _nhIn(OHLONE276_IDS,x); }
 function ohloneContractSigned276(){ return _nhContractSigned("huiplain_pact276","twinhui_pact276"); } /* WAVE-276-OHLONE：濊原契／雙濊契簽一契係開門前提 */
 function ohloneGatePath276(){ return _nhGatePath("ohloneGateOpen276","huispeaker276","esselen275"); }
 function ohloneGateOpen276(){ return ohloneGatePath276() && ohloneContractSigned276(); } /* WAVE-276-OHLONE：通關漴原裂境／獻納 200 玉／試煉討伐 左濊衛 精英相三路＋先簽濊原契或雙濊契先開門，通關濊原裂境 */
@@ -36042,8 +35980,7 @@ function ohloneBodyPill276(e){ if(!e||e.dead) return null; const c=(G)?G.ohlone2
   if(isOhlone276Type(e.type)&&huiPhase276()==="window") return "潮窗・沿潮向 "+huiLeanArrow276()+" 漂移 "+huiDriftSpd276()+"/秒・擊殺掉奧洛尼珠 +"+OHLONE276.huitide276.beadJade+" 玉";
   if(isOhlone276Type(e.type)&&huiPhase276()==="tele") return "濊潮預警・潮向 "+huiLeanArrow276()+"・潮窗將至";
   return null; }
-function ohloneBreakTable276(){ const vc=MONSTER_CORE.devourhui276; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞濊巨人相三處 — 濊原鎖（外殼部位，唔入袋）、濊原紋（可破弱點部位）、濊原紋（外殼部位，唔入袋）；濊原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物奧洛尼珠歸濊原裂境巢穴，圖鑑完成獎勵 +"+OHLONE276.codex.jade+" 玉＋奧洛尼符歸奧洛尼區域頁。"; }
+function ohloneBreakTable276(){ return _nhBreakTable(MONSTER_CORE.devourhui276,()=>OHLONE276.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞濊巨人相三處 — 濊原鎖（外殼部位，唔入袋）、濊原紋（可破弱點部位）、濊原紋（外殼部位，唔入袋）；濊原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物奧洛尼珠歸濊原裂境巢穴，圖鑑完成獎勵 +"," 玉＋奧洛尼符歸奧洛尼區域頁。"); }
 function ohlone276Tick(dt){ try{
   if(!G||!G.enemies) return; const c=ohloneState276(); if(!c) return;
   const p=G.player; const open=ohloneGateOpen276(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -36088,7 +36025,7 @@ w274 regression（同 harness 重跑）：w274.jintide.phase／blast、w274.twin
 const ESSELEN275_IDS = ["devourchong275","leftchong275","rightchong275","chongthicket275","grasschong275","hillchong275","creekchong275","rockchong275","windchong275","frostchong275"];
 const ESSELEN275_POOL_IDS = ["chongthicket275","grasschong275","hillchong275","creekchong275","rockchong275","windchong275","frostchong275"];
 const ESSELEN275_ELITE_IDS = ["leftchong275","rightchong275"];
-function isEsselen275Type(x){ return ESSELEN275_IDS.indexOf(x)>=0; }
+function isEsselen275Type(x){ return _nhIn(ESSELEN275_IDS,x); }
 function esselenContractSigned275(){ return _nhContractSigned("chongplain_pact275","twinchong_pact275"); } /* WAVE-275-ESSELEN：漴原契／雙漴契簽一契係開門前提 */
 function esselenGatePath275(){ return _nhGatePath("esselenGateOpen275","chongspeaker275","salinan274"); }
 function esselenGateOpen275(){ return esselenGatePath275() && esselenContractSigned275(); } /* WAVE-275-ESSELEN：通關濜原裂境／獻納 200 玉／試煉討伐 左漴衛 精英相三路＋先簽漴原契或雙漴契先開門，通關漴原裂境 */
@@ -36154,8 +36091,7 @@ function esselenBodyPill275(e){ if(!e||e.dead) return null; const c=(G)?G.essele
   if(isEsselen275Type(e.type)&&chongPhase275()==="window") return "潮窗・沿潮向 "+chongLeanArrow275()+" 漂移 "+chongDriftSpd275()+"/秒・擊殺掉埃塞倫珠 +"+ESSELEN275.chongtide275.beadJade+" 玉";
   if(isEsselen275Type(e.type)&&chongPhase275()==="tele") return "漴潮預警・潮向 "+chongLeanArrow275()+"・潮窗將至";
   return null; }
-function esselenBreakTable275(){ const vc=MONSTER_CORE.devourchong275; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞漴巨人相三處 — 漴原鎖（外殼部位，唔入袋）、漴原紋（可破弱點部位）、漴原紋（外殼部位，唔入袋）；漴原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物埃塞倫珠歸漴原裂境巢穴，圖鑑完成獎勵 +"+ESSELEN275.codex.jade+" 玉＋埃塞倫符歸埃塞倫區域頁。"; }
+function esselenBreakTable275(){ return _nhBreakTable(MONSTER_CORE.devourchong275,()=>ESSELEN275.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞漴巨人相三處 — 漴原鎖（外殼部位，唔入袋）、漴原紋（可破弱點部位）、漴原紋（外殼部位，唔入袋）；漴原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物埃塞倫珠歸漴原裂境巢穴，圖鑑完成獎勵 +"," 玉＋埃塞倫符歸埃塞倫區域頁。"); }
 function esselen275Tick(dt){ try{
   if(!G||!G.enemies) return; const c=esselenState275(); if(!c) return;
   const p=G.player; const open=esselenGateOpen275(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -36200,7 +36136,7 @@ w273 regression（同 harness 重跑）：w273.jutide.phase／blast、w273.twinj
 const SALINAN274_IDS = ["devourjin274","leftjin274","rightjin274","jinthicket274","grassjin274","hilljin274","creekjin274","rockjin274","windjin274","frostjin274"];
 const SALINAN274_POOL_IDS = ["jinthicket274","grassjin274","hilljin274","creekjin274","rockjin274","windjin274","frostjin274"];
 const SALINAN274_ELITE_IDS = ["leftjin274","rightjin274"];
-function isSalinan274Type(x){ return SALINAN274_IDS.indexOf(x)>=0; }
+function isSalinan274Type(x){ return _nhIn(SALINAN274_IDS,x); }
 function salinanContractSigned274(){ return _nhContractSigned("jinplain_pact274","twinjin_pact274"); } /* WAVE-274-SALINAN：濜原契／雙濜契簽一契係開門前提 */
 function salinanGatePath274(){ return _nhGatePath("salinanGateOpen274","jinspeaker274","chumash273"); }
 function salinanGateOpen274(){ return salinanGatePath274() && salinanContractSigned274(); } /* WAVE-274-SALINAN：通關澽原裂境／獻納 200 玉／試煉討伐 左濜衛 精英相三路＋先簽濜原契或雙濜契先開門，通關濜原裂境 */
@@ -36266,8 +36202,7 @@ function salinanBodyPill274(e){ if(!e||e.dead) return null; const c=(G)?G.salina
   if(isSalinan274Type(e.type)&&jinPhase274()==="window") return "潮窗・沿潮向 "+jinLeanArrow274()+" 漂移 "+jinDriftSpd274()+"/秒・擊殺掉薩利南珠 +"+SALINAN274.jintide274.beadJade+" 玉";
   if(isSalinan274Type(e.type)&&jinPhase274()==="tele") return "濜潮預警・潮向 "+jinLeanArrow274()+"・潮窗將至";
   return null; }
-function salinanBreakTable274(){ const vc=MONSTER_CORE.devourjin274; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞濜巨人相三處 — 濜原鎖（外殼部位，唔入袋）、濜原紋（可破弱點部位）、濜原紋（外殼部位，唔入袋）；濜原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物薩利南珠歸濜原裂境巢穴，圖鑑完成獎勵 +"+SALINAN274.codex.jade+" 玉＋薩利南符歸薩利南區域頁。"; }
+function salinanBreakTable274(){ return _nhBreakTable(MONSTER_CORE.devourjin274,()=>SALINAN274.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞濜巨人相三處 — 濜原鎖（外殼部位，唔入袋）、濜原紋（可破弱點部位）、濜原紋（外殼部位，唔入袋）；濜原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物薩利南珠歸濜原裂境巢穴，圖鑑完成獎勵 +"," 玉＋薩利南符歸薩利南區域頁。"); }
 function salinan274Tick(dt){ try{
   if(!G||!G.enemies) return; const c=salinanState274(); if(!c) return;
   const p=G.player; const open=salinanGateOpen274(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -36312,7 +36247,7 @@ w272 regression（同 harness 重跑）：w272.yutide.phase／blast、w272.twiny
 const CHUMASH273_IDS = ["devourju273","leftju273","rightju273","juthicket273","grassju273","hillju273","creekju273","rockju273","windju273","frostju273"];
 const CHUMASH273_POOL_IDS = ["juthicket273","grassju273","hillju273","creekju273","rockju273","windju273","frostju273"];
 const CHUMASH273_ELITE_IDS = ["leftju273","rightju273"];
-function isChumash273Type(x){ return CHUMASH273_IDS.indexOf(x)>=0; }
+function isChumash273Type(x){ return _nhIn(CHUMASH273_IDS,x); }
 function chumashContractSigned273(){ return _nhContractSigned("juplain_pact273","twinju_pact273"); } /* WAVE-273-CHUMASH：澽原契／雙澽契簽一契係開門前提 */
 function chumashGatePath273(){ return _nhGatePath("chumashGateOpen273","juspeaker273","miwok272"); }
 function chumashGateOpen273(){ return chumashGatePath273() && chumashContractSigned273(); } /* WAVE-273-CHUMASH：通關澞原裂境／獻納 200 玉／試煉討伐 左澽衛 精英相三路＋先簽澽原契或雙澽契先開門，通關澽原裂境 */
@@ -36378,8 +36313,7 @@ function chumashBodyPill273(e){ if(!e||e.dead) return null; const c=(G)?G.chumas
   if(isChumash273Type(e.type)&&juPhase273()==="window") return "潮窗・沿潮向 "+juLeanArrow273()+" 漂移 "+juDriftSpd273()+"/秒・擊殺掉丘馬什珠 +"+CHUMASH273.jutide273.beadJade+" 玉";
   if(isChumash273Type(e.type)&&juPhase273()==="tele") return "澽潮預警・潮向 "+juLeanArrow273()+"・潮窗將至";
   return null; }
-function chumashBreakTable273(){ const vc=MONSTER_CORE.devourju273; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澽巨人相三處 — 澽原鎖（外殼部位，唔入袋）、澽原紋（可破弱點部位）、澽原紋（外殼部位，唔入袋）；澽原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物丘馬什珠歸澽原裂境巢穴，圖鑑完成獎勵 +"+CHUMASH273.codex.jade+" 玉＋丘馬什符歸丘馬什區域頁。"; }
+function chumashBreakTable273(){ return _nhBreakTable(MONSTER_CORE.devourju273,()=>CHUMASH273.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澽巨人相三處 — 澽原鎖（外殼部位，唔入袋）、澽原紋（可破弱點部位）、澽原紋（外殼部位，唔入袋）；澽原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物丘馬什珠歸澽原裂境巢穴，圖鑑完成獎勵 +"," 玉＋丘馬什符歸丘馬什區域頁。"); }
 function chumash273Tick(dt){ try{
   if(!G||!G.enemies) return; const c=chumashState273(); if(!c) return;
   const p=G.player; const open=chumashGateOpen273(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -36424,7 +36358,7 @@ w271 regression（同 harness 重跑）：w271.shutide.phase／blast、w271.twin
 const MIWOK272_IDS = ["devouryu272","leftyu272","rightyu272","yuthicket272","grassyu272","hillyu272","creekyu272","rockyu272","windyu272","frostyu272"];
 const MIWOK272_POOL_IDS = ["yuthicket272","grassyu272","hillyu272","creekyu272","rockyu272","windyu272","frostyu272"];
 const MIWOK272_ELITE_IDS = ["leftyu272","rightyu272"];
-function isMiwok272Type(x){ return MIWOK272_IDS.indexOf(x)>=0; }
+function isMiwok272Type(x){ return _nhIn(MIWOK272_IDS,x); }
 function miwokContractSigned272(){ return _nhContractSigned("yuplain_pact272","twinyu_pact272"); } /* WAVE-272-MIWOK：澞原契／雙澞契簽一契係開門前提 */
 function miwokGatePath272(){ return _nhGatePath("miwokGateOpen272","yuspeaker272","kumeyaay271"); }
 function miwokGateOpen272(){ return miwokGatePath272() && miwokContractSigned272(); } /* WAVE-272-MIWOK：通關澍原裂境／獻納 200 玉／試煉討伐 左澞衛 精英相三路＋先簽澞原契或雙澞契先開門，通關澞原裂境 */
@@ -36490,8 +36424,7 @@ function miwokBodyPill272(e){ if(!e||e.dead) return null; const c=(G)?G.miwok272
   if(isMiwok272Type(e.type)&&yuPhase272()==="window") return "潮窗・沿潮向 "+yuLeanArrow272()+" 漂移 "+yuDriftSpd272()+"/秒・擊殺掉米沃克珠 +"+MIWOK272.yutide272.beadJade+" 玉";
   if(isMiwok272Type(e.type)&&yuPhase272()==="tele") return "澞潮預警・潮向 "+yuLeanArrow272()+"・潮窗將至";
   return null; }
-function miwokBreakTable272(){ const vc=MONSTER_CORE.devouryu272; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澞巨人相三處 — 澞原鎖（外殼部位，唔入袋）、澞原紋（可破弱點部位）、澞原紋（外殼部位，唔入袋）；澞原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物米沃克珠歸澞原裂境巢穴，圖鑑完成獎勵 +"+MIWOK272.codex.jade+" 玉＋米沃克符歸米沃克區域頁。"; }
+function miwokBreakTable272(){ return _nhBreakTable(MONSTER_CORE.devouryu272,()=>MIWOK272.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澞巨人相三處 — 澞原鎖（外殼部位，唔入袋）、澞原紋（可破弱點部位）、澞原紋（外殼部位，唔入袋）；澞原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物米沃克珠歸澞原裂境巢穴，圖鑑完成獎勵 +"," 玉＋米沃克符歸米沃克區域頁。"); }
 function miwok272Tick(dt){ try{
   if(!G||!G.enemies) return; const c=miwokState272(); if(!c) return;
   const p=G.player; const open=miwokGateOpen272(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -36536,7 +36469,7 @@ w270 regression（同 harness 重跑）：w270.yuntide.phase／blast、w270.twin
 const KUMEYAAY271_IDS = ["devourshu271","leftshu271","rightshu271","shuthicket271","grassshu271","hillshu271","creekshu271","rockshu271","windshu271","frostshu271"];
 const KUMEYAAY271_POOL_IDS = ["shuthicket271","grassshu271","hillshu271","creekshu271","rockshu271","windshu271","frostshu271"];
 const KUMEYAAY271_ELITE_IDS = ["leftshu271","rightshu271"];
-function isKumeyaay271Type(x){ return KUMEYAAY271_IDS.indexOf(x)>=0; }
+function isKumeyaay271Type(x){ return _nhIn(KUMEYAAY271_IDS,x); }
 function kumeyaayContractSigned271(){ return _nhContractSigned("shuplain_pact271","twinshu_pact271"); } /* WAVE-271-KUMEYAAY：澍原契／雙澍契簽一契係開門前提 */
 function kumeyaayGatePath271(){ return _nhGatePath("kumeyaayGateOpen271","shuspeaker271","quechan270"); }
 function kumeyaayGateOpen271(){ return kumeyaayGatePath271() && kumeyaayContractSigned271(); } /* WAVE-271-KUMEYAAY：通關澐原裂境／獻納 200 玉／試煉討伐 左澍衛 精英相三路＋先簽澍原契或雙澍契先開門，通關澍原裂境 */
@@ -36602,8 +36535,7 @@ function kumeyaayBodyPill271(e){ if(!e||e.dead) return null; const c=(G)?G.kumey
   if(isKumeyaay271Type(e.type)&&shuPhase271()==="window") return "潮窗・沿潮向 "+shuLeanArrow271()+" 漂移 "+shuDriftSpd271()+"/秒・擊殺掉庫梅亞伊珠 +"+KUMEYAAY271.shutide271.beadJade+" 玉";
   if(isKumeyaay271Type(e.type)&&shuPhase271()==="tele") return "澍潮預警・潮向 "+shuLeanArrow271()+"・潮窗將至";
   return null; }
-function kumeyaayBreakTable271(){ const vc=MONSTER_CORE.devourshu271; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澍巨人相三處 — 澍原鎖（外殼部位，唔入袋）、澍原紋（可破弱點部位）、澍原紋（外殼部位，唔入袋）；澍原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物庫梅亞伊珠歸澍原裂境巢穴，圖鑑完成獎勵 +"+KUMEYAAY271.codex.jade+" 玉＋庫梅亞伊符歸庫梅亞伊區域頁。"; }
+function kumeyaayBreakTable271(){ return _nhBreakTable(MONSTER_CORE.devourshu271,()=>KUMEYAAY271.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澍巨人相三處 — 澍原鎖（外殼部位，唔入袋）、澍原紋（可破弱點部位）、澍原紋（外殼部位，唔入袋）；澍原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物庫梅亞伊珠歸澍原裂境巢穴，圖鑑完成獎勵 +"," 玉＋庫梅亞伊符歸庫梅亞伊區域頁。"); }
 function kumeyaay271Tick(dt){ try{
   if(!G||!G.enemies) return; const c=kumeyaayState271(); if(!c) return;
   const p=G.player; const open=kumeyaayGateOpen271(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -36648,7 +36580,7 @@ w269 regression（同 harness 重跑）：w269.luotide.phase／blast、w269.twin
 const QUECHAN270_IDS = ["devouryun270","leftyun270","rightyun270","yunthicket270","grassyun270","hillyun270","creekyun270","rockyun270","windyun270","frostyun270"];
 const QUECHAN270_POOL_IDS = ["yunthicket270","grassyun270","hillyun270","creekyun270","rockyun270","windyun270","frostyun270"];
 const QUECHAN270_ELITE_IDS = ["leftyun270","rightyun270"];
-function isQuechan270Type(x){ return QUECHAN270_IDS.indexOf(x)>=0; }
+function isQuechan270Type(x){ return _nhIn(QUECHAN270_IDS,x); }
 function quechanContractSigned270(){ return _nhContractSigned("yunplain_pact270","twinyun_pact270"); } /* WAVE-270-QUECHAN：澐原契／雙澐契簽一契係開門前提 */
 function quechanGatePath270(){ return _nhGatePath("quechanGateOpen270","yunspeaker270","yavapai269"); }
 function quechanGateOpen270(){ return quechanGatePath270() && quechanContractSigned270(); } /* WAVE-270-QUECHAN：通關濼原裂境／獻納 200 玉／試煉討伐 左澐衛 精英相三路＋先簽澐原契或雙澐契先開門，通關澐原裂境 */
@@ -36714,8 +36646,7 @@ function quechanBodyPill270(e){ if(!e||e.dead) return null; const c=(G)?G.quecha
   if(isQuechan270Type(e.type)&&yunPhase270()==="window") return "潮窗・沿潮向 "+yunLeanArrow270()+" 漂移 "+yunDriftSpd270()+"/秒・擊殺掉克昌珠 +"+QUECHAN270.yuntide270.beadJade+" 玉";
   if(isQuechan270Type(e.type)&&yunPhase270()==="tele") return "澐潮預警・潮向 "+yunLeanArrow270()+"・潮窗將至";
   return null; }
-function quechanBreakTable270(){ const vc=MONSTER_CORE.devouryun270; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澐巨人相三處 — 澐原鎖（外殼部位，唔入袋）、澐原紋（可破弱點部位）、澐原紋（外殼部位，唔入袋）；澐原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物克昌珠歸澐原裂境巢穴，圖鑑完成獎勵 +"+QUECHAN270.codex.jade+" 玉＋克昌符歸克昌區域頁。"; }
+function quechanBreakTable270(){ return _nhBreakTable(MONSTER_CORE.devouryun270,()=>QUECHAN270.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澐巨人相三處 — 澐原鎖（外殼部位，唔入袋）、澐原紋（可破弱點部位）、澐原紋（外殼部位，唔入袋）；澐原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物克昌珠歸澐原裂境巢穴，圖鑑完成獎勵 +"," 玉＋克昌符歸克昌區域頁。"); }
 function quechan270Tick(dt){ try{
   if(!G||!G.enemies) return; const c=quechanState270(); if(!c) return;
   const p=G.player; const open=quechanGateOpen270(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -36760,7 +36691,7 @@ w268 regression（同 harness 重跑）：w268.huitide.phase／blast、w268.twin
 const YAVAPAI269_IDS = ["devourluo269","leftluo269","rightluo269","luothicket269","grassluo269","hillluo269","creekluo269","rockluo269","windluo269","frostluo269"];
 const YAVAPAI269_POOL_IDS = ["luothicket269","grassluo269","hillluo269","creekluo269","rockluo269","windluo269","frostluo269"];
 const YAVAPAI269_ELITE_IDS = ["leftluo269","rightluo269"];
-function isYavapai269Type(x){ return YAVAPAI269_IDS.indexOf(x)>=0; }
+function isYavapai269Type(x){ return _nhIn(YAVAPAI269_IDS,x); }
 function yavapaiContractSigned269(){ return _nhContractSigned("luoplain_pact269","twinluo_pact269"); } /* WAVE-269-YAVAPAI：濼原契／雙濼契簽一契係開門前提 */
 function yavapaiGatePath269(){ return _nhGatePath("yavapaiGateOpen269","luospeaker269","havasupai268"); }
 function yavapaiGateOpen269(){ return yavapaiGatePath269() && yavapaiContractSigned269(); } /* WAVE-269-YAVAPAI：通關澮原裂境／獻納 200 玉／試煉討伐 左濼衛 精英相三路＋先簽濼原契或雙濼契先開門，通關濼原裂境 */
@@ -36826,8 +36757,7 @@ function yavapaiBodyPill269(e){ if(!e||e.dead) return null; const c=(G)?G.yavapa
   if(isYavapai269Type(e.type)&&luoPhase269()==="window") return "潮窗・沿潮向 "+luoLeanArrow269()+" 漂移 "+luoDriftSpd269()+"/秒・擊殺掉亞瓦派珠 +"+YAVAPAI269.luotide269.beadJade+" 玉";
   if(isYavapai269Type(e.type)&&luoPhase269()==="tele") return "濼潮預警・潮向 "+luoLeanArrow269()+"・潮窗將至";
   return null; }
-function yavapaiBreakTable269(){ const vc=MONSTER_CORE.devourluo269; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞濼巨人相三處 — 濼原鎖（外殼部位，唔入袋）、濼原紋（可破弱點部位）、濼原紋（外殼部位，唔入袋）；濼原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物亞瓦派珠歸濼原裂境巢穴，圖鑑完成獎勵 +"+YAVAPAI269.codex.jade+" 玉＋亞瓦派符歸亞瓦派區域頁。"; }
+function yavapaiBreakTable269(){ return _nhBreakTable(MONSTER_CORE.devourluo269,()=>YAVAPAI269.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞濼巨人相三處 — 濼原鎖（外殼部位，唔入袋）、濼原紋（可破弱點部位）、濼原紋（外殼部位，唔入袋）；濼原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物亞瓦派珠歸濼原裂境巢穴，圖鑑完成獎勵 +"," 玉＋亞瓦派符歸亞瓦派區域頁。"); }
 function yavapai269Tick(dt){ try{
   if(!G||!G.enemies) return; const c=yavapaiState269(); if(!c) return;
   const p=G.player; const open=yavapaiGateOpen269(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -36872,7 +36802,7 @@ w267 regression（同 harness 重跑）：w267.langtide.phase／blast、w267.twi
 const HAVASUPAI268_IDS = ["devourhui268","lefthui268","righthui268","huithicket268","grasshui268","hillhui268","creekhui268","rockhui268","windhui268","frosthui268"];
 const HAVASUPAI268_POOL_IDS = ["huithicket268","grasshui268","hillhui268","creekhui268","rockhui268","windhui268","frosthui268"];
 const HAVASUPAI268_ELITE_IDS = ["lefthui268","righthui268"];
-function isHavasupai268Type(x){ return HAVASUPAI268_IDS.indexOf(x)>=0; }
+function isHavasupai268Type(x){ return _nhIn(HAVASUPAI268_IDS,x); }
 function havasupaiContractSigned268(){ return _nhContractSigned("huiplain_pact268","twinhui_pact268"); } /* WAVE-268-HAVASUPAI：澮原契／雙澮契簽一契係開門前提 */
 function havasupaiGatePath268(){ return _nhGatePath("havasupaiGateOpen268","huispeaker268","hualapai267"); }
 function havasupaiGateOpen268(){ return havasupaiGatePath268() && havasupaiContractSigned268(); } /* WAVE-268-HAVASUPAI：通關漟原裂境／獻納 200 玉／試煉討伐 左澮衛 精英相三路＋先簽澮原契或雙澮契先開門，通關澮原裂境 */
@@ -36938,8 +36868,7 @@ function havasupaiBodyPill268(e){ if(!e||e.dead) return null; const c=(G)?G.hava
   if(isHavasupai268Type(e.type)&&huiPhase268()==="window") return "潮窗・沿潮向 "+huiLeanArrow268()+" 漂移 "+huiDriftSpd268()+"/秒・擊殺掉哈瓦蘇派珠 +"+HAVASUPAI268.huitide268.beadJade+" 玉";
   if(isHavasupai268Type(e.type)&&huiPhase268()==="tele") return "澮潮預警・潮向 "+huiLeanArrow268()+"・潮窗將至";
   return null; }
-function havasupaiBreakTable268(){ const vc=MONSTER_CORE.devourhui268; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澮巨人相三處 — 澮原鎖（外殼部位，唔入袋）、澮原紋（可破弱點部位）、澮原紋（外殼部位，唔入袋）；澮原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物哈瓦蘇派珠歸澮原裂境巢穴，圖鑑完成獎勵 +"+HAVASUPAI268.codex.jade+" 玉＋哈瓦蘇派符歸哈瓦蘇派區域頁。"; }
+function havasupaiBreakTable268(){ return _nhBreakTable(MONSTER_CORE.devourhui268,()=>HAVASUPAI268.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澮巨人相三處 — 澮原鎖（外殼部位，唔入袋）、澮原紋（可破弱點部位）、澮原紋（外殼部位，唔入袋）；澮原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物哈瓦蘇派珠歸澮原裂境巢穴，圖鑑完成獎勵 +"," 玉＋哈瓦蘇派符歸哈瓦蘇派區域頁。"); }
 function havasupai268Tick(dt){ try{
   if(!G||!G.enemies) return; const c=havasupaiState268(); if(!c) return;
   const p=G.player; const open=havasupaiGateOpen268(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -36984,7 +36913,7 @@ w266 regression（同 harness 重跑）：w266.lintide.phase／blast、w266.twin
 const HUALAPAI267_IDS = ["devourlang267","leftlang267","rightlang267","langthicket267","grasslang267","hilllang267","creeklang267","rocklang267","windlang267","frostlang267"];
 const HUALAPAI267_POOL_IDS = ["langthicket267","grasslang267","hilllang267","creeklang267","rocklang267","windlang267","frostlang267"];
 const HUALAPAI267_ELITE_IDS = ["leftlang267","rightlang267"];
-function isHualapai267Type(x){ return HUALAPAI267_IDS.indexOf(x)>=0; }
+function isHualapai267Type(x){ return _nhIn(HUALAPAI267_IDS,x); }
 function hualapaiContractSigned267(){ return _nhContractSigned("langplain_pact267","twinlang_pact267"); } /* WAVE-267-HUALAPAI：漟原契／雙漟契簽一契係開門前提 */
 function hualapaiGatePath267(){ return _nhGatePath("hualapaiGateOpen267","langspeaker267","mojave266"); }
 function hualapaiGateOpen267(){ return hualapaiGatePath267() && hualapaiContractSigned267(); } /* WAVE-267-HUALAPAI：通關澟原裂境／獻納 200 玉／試煉討伐 左漟衛 精英相三路＋先簽漟原契或雙漟契先開門，通關漟原裂境 */
@@ -37050,8 +36979,7 @@ function hualapaiBodyPill267(e){ if(!e||e.dead) return null; const c=(G)?G.huala
   if(isHualapai267Type(e.type)&&langPhase267()==="window") return "潮窗・沿潮向 "+langLeanArrow267()+" 漂移 "+langDriftSpd267()+"/秒・擊殺掉華拉派珠 +"+HUALAPAI267.langtide267.beadJade+" 玉";
   if(isHualapai267Type(e.type)&&langPhase267()==="tele") return "漟潮預警・潮向 "+langLeanArrow267()+"・潮窗將至";
   return null; }
-function hualapaiBreakTable267(){ const vc=MONSTER_CORE.devourlang267; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞漟巨人相三處 — 漟原鎖（外殼部位，唔入袋）、漟原紋（可破弱點部位）、漟原紋（外殼部位，唔入袋）；漟原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物華拉派珠歸漟原裂境巢穴，圖鑑完成獎勵 +"+HUALAPAI267.codex.jade+" 玉＋華拉派符歸華拉派區域頁。"; }
+function hualapaiBreakTable267(){ return _nhBreakTable(MONSTER_CORE.devourlang267,()=>HUALAPAI267.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞漟巨人相三處 — 漟原鎖（外殼部位，唔入袋）、漟原紋（可破弱點部位）、漟原紋（外殼部位，唔入袋）；漟原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物華拉派珠歸漟原裂境巢穴，圖鑑完成獎勵 +"," 玉＋華拉派符歸華拉派區域頁。"); }
 function hualapai267Tick(dt){ try{
   if(!G||!G.enemies) return; const c=hualapaiState267(); if(!c) return;
   const p=G.player; const open=hualapaiGateOpen267(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -37096,7 +37024,7 @@ w265 regression（同 harness 重跑）：w265.yingtide.phase／blast、w265.twi
 const MOJAVE266_IDS = ["devourlin266","leftlin266","rightlin266","linthicket266","grasslin266","hilllin266","creeklin266","rocklin266","windlin266","frostlin266"];
 const MOJAVE266_POOL_IDS = ["linthicket266","grasslin266","hilllin266","creeklin266","rocklin266","windlin266","frostlin266"];
 const MOJAVE266_ELITE_IDS = ["leftlin266","rightlin266"];
-function isMojave266Type(x){ return MOJAVE266_IDS.indexOf(x)>=0; }
+function isMojave266Type(x){ return _nhIn(MOJAVE266_IDS,x); }
 function mojaveContractSigned266(){ return _nhContractSigned("linplain_pact266","twinlin_pact266"); } /* WAVE-266-MOJAVE：澟原契／雙澟契簽一契係開門前提 */
 function mojaveGatePath266(){ return _nhGatePath("mojaveGateOpen266","linspeaker266","cocopa265"); }
 function mojaveGateOpen266(){ return mojaveGatePath266() && mojaveContractSigned266(); } /* WAVE-266-MOJAVE：通關濙原裂境／獻納 200 玉／試煉討伐 左澟衛 精英相三路＋先簽澟原契或雙澟契先開門，通關澟原裂境 */
@@ -37162,8 +37090,7 @@ function mojaveBodyPill266(e){ if(!e||e.dead) return null; const c=(G)?G.mojave2
   if(isMojave266Type(e.type)&&linPhase266()==="window") return "潮窗・沿潮向 "+linLeanArrow266()+" 漂移 "+linDriftSpd266()+"/秒・擊殺掉莫哈維珠 +"+MOJAVE266.lintide266.beadJade+" 玉";
   if(isMojave266Type(e.type)&&linPhase266()==="tele") return "澟潮預警・潮向 "+linLeanArrow266()+"・潮窗將至";
   return null; }
-function mojaveBreakTable266(){ const vc=MONSTER_CORE.devourlin266; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澟巨人相三處 — 澟原鎖（外殼部位，唔入袋）、澟原紋（可破弱點部位）、澟原紋（外殼部位，唔入袋）；澟原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物莫哈維珠歸澟原裂境巢穴，圖鑑完成獎勵 +"+MOJAVE266.codex.jade+" 玉＋莫哈維符歸莫哈維區域頁。"; }
+function mojaveBreakTable266(){ return _nhBreakTable(MONSTER_CORE.devourlin266,()=>MOJAVE266.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澟巨人相三處 — 澟原鎖（外殼部位，唔入袋）、澟原紋（可破弱點部位）、澟原紋（外殼部位，唔入袋）；澟原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物莫哈維珠歸澟原裂境巢穴，圖鑑完成獎勵 +"," 玉＋莫哈維符歸莫哈維區域頁。"); }
 function mojave266Tick(dt){ try{
   if(!G||!G.enemies) return; const c=mojaveState266(); if(!c) return;
   const p=G.player; const open=mojaveGateOpen266(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -37208,7 +37135,7 @@ w264 regression（同 harness 重跑）：w264.liantide.phase／blast、w264.twi
 const COCOPA265_IDS = ["devourying265","leftying265","rightying265","yingthicket265","grassying265","hillying265","creekying265","rockying265","windying265","frostying265"];
 const COCOPA265_POOL_IDS = ["yingthicket265","grassying265","hillying265","creekying265","rockying265","windying265","frostying265"];
 const COCOPA265_ELITE_IDS = ["leftying265","rightying265"];
-function isCocopa265Type(x){ return COCOPA265_IDS.indexOf(x)>=0; }
+function isCocopa265Type(x){ return _nhIn(COCOPA265_IDS,x); }
 function cocopaContractSigned265(){ return _nhContractSigned("yingplain_pact265","twinying_pact265"); } /* WAVE-265-COCOPA：濙原契／雙濙契簽一契係開門前提 */
 function cocopaGatePath265(){ return _nhGatePath("cocopaGateOpen265","yingspeaker265","pima264"); }
 function cocopaGateOpen265(){ return cocopaGatePath265() && cocopaContractSigned265(); } /* WAVE-265-COCOPA：通關濂原裂境／獻納 200 玉／試煉討伐 左濙衛 精英相三路＋先簽濙原契或雙濙契先開門，通關濙原裂境 */
@@ -37274,8 +37201,7 @@ function cocopaBodyPill265(e){ if(!e||e.dead) return null; const c=(G)?G.cocopa2
   if(isCocopa265Type(e.type)&&yingPhase265()==="window") return "潮窗・沿潮向 "+yingLeanArrow265()+" 漂移 "+yingDriftSpd265()+"/秒・擊殺掉科科帕珠 +"+COCOPA265.yingtide265.beadJade+" 玉";
   if(isCocopa265Type(e.type)&&yingPhase265()==="tele") return "濙潮預警・潮向 "+yingLeanArrow265()+"・潮窗將至";
   return null; }
-function cocopaBreakTable265(){ const vc=MONSTER_CORE.devourying265; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞濙巨人相三處 — 濙原鎖（外殼部位，唔入袋）、濙原紋（可破弱點部位）、濙原紋（外殼部位，唔入袋）；濙原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物科科帕珠歸濙原裂境巢穴，圖鑑完成獎勵 +"+COCOPA265.codex.jade+" 玉＋科科帕符歸科科帕區域頁。"; }
+function cocopaBreakTable265(){ return _nhBreakTable(MONSTER_CORE.devourying265,()=>COCOPA265.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞濙巨人相三處 — 濙原鎖（外殼部位，唔入袋）、濙原紋（可破弱點部位）、濙原紋（外殼部位，唔入袋）；濙原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物科科帕珠歸濙原裂境巢穴，圖鑑完成獎勵 +"," 玉＋科科帕符歸科科帕區域頁。"); }
 function cocopa265Tick(dt){ try{
   if(!G||!G.enemies) return; const c=cocopaState265(); if(!c) return;
   const p=G.player; const open=cocopaGateOpen265(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -37320,7 +37246,7 @@ w262 regression（同 harness 重跑）：w263.ditide.phase／blast、w263.twind
 const PIMA264_IDS = ["devourlian264","leftlian264","rightlian264","lianthicket264","grasslian264","hilllian264","creeklian264","rocklian264","windlian264","frostlian264"];
 const PIMA264_POOL_IDS = ["lianthicket264","grasslian264","hilllian264","creeklian264","rocklian264","windlian264","frostlian264"];
 const PIMA264_ELITE_IDS = ["leftlian264","rightlian264"];
-function isPima264Type(x){ return PIMA264_IDS.indexOf(x)>=0; }
+function isPima264Type(x){ return _nhIn(PIMA264_IDS,x); }
 function pimaContractSigned264(){ return _nhContractSigned("lianplain_pact264","twinlian_pact264"); } /* WAVE-264-PIMA：濂原契／雙濂契簽一契係開門前提 */
 function pimaGatePath264(){ return _nhGatePath("pimaGateOpen264","lianspeaker264","yaqui263"); }
 function pimaGateOpen264(){ return pimaGatePath264() && pimaContractSigned264(); } /* WAVE-264-PIMA：通關滌原裂境／獻納 200 玉／試煉討伐 左濂衛 精英相三路＋先簽濂原契或雙濂契先開門，通關濂原裂境 */
@@ -37386,8 +37312,7 @@ function pimaBodyPill264(e){ if(!e||e.dead) return null; const c=(G)?G.pima264:n
   if(isPima264Type(e.type)&&lianPhase264()==="window") return "潮窗・沿潮向 "+lianLeanArrow264()+" 漂移 "+lianDriftSpd264()+"/秒・擊殺掉皮馬珠 +"+PIMA264.liantide264.beadJade+" 玉";
   if(isPima264Type(e.type)&&lianPhase264()==="tele") return "濂潮預警・潮向 "+lianLeanArrow264()+"・潮窗將至";
   return null; }
-function pimaBreakTable264(){ const vc=MONSTER_CORE.devourlian264; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞濂巨人相三處 — 濂原鎖（外殼部位，唔入袋）、濂原紋（可破弱點部位）、濂原紋（外殼部位，唔入袋）；濂原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物皮馬珠歸濂原裂境巢穴，圖鑑完成獎勵 +"+PIMA264.codex.jade+" 玉＋皮馬符歸皮馬區域頁。"; }
+function pimaBreakTable264(){ return _nhBreakTable(MONSTER_CORE.devourlian264,()=>PIMA264.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞濂巨人相三處 — 濂原鎖（外殼部位，唔入袋）、濂原紋（可破弱點部位）、濂原紋（外殼部位，唔入袋）；濂原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物皮馬珠歸濂原裂境巢穴，圖鑑完成獎勵 +"," 玉＋皮馬符歸皮馬區域頁。"); }
 function pima264Tick(dt){ try{
   if(!G||!G.enemies) return; const c=pimaState264(); if(!c) return;
   const p=G.player; const open=pimaGateOpen264(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -37432,7 +37357,7 @@ w261 regression（同 harness 重跑）：w262.chengtide.phase／blast、w262.tw
 const YAQUI263_IDS = ["devourdi263","leftdi263","rightdi263","dithicket263","grassdi263","hilldi263","creekdi263","rockdi263","winddi263","frostdi263"];
 const YAQUI263_POOL_IDS = ["dithicket263","grassdi263","hilldi263","creekdi263","rockdi263","winddi263","frostdi263"];
 const YAQUI263_ELITE_IDS = ["leftdi263","rightdi263"];
-function isYaqui263Type(x){ return YAQUI263_IDS.indexOf(x)>=0; }
+function isYaqui263Type(x){ return _nhIn(YAQUI263_IDS,x); }
 function yaquiContractSigned263(){ return _nhContractSigned("diplain_pact263","twindi_pact263"); } /* WAVE-263-YAQUI：滌原契／雙滌契簽一契係開門前提 */
 function yaquiGatePath263(){ return _nhGatePath("yaquiGateOpen263","dispeaker263","tarahumara262"); }
 function yaquiGateOpen263(){ return yaquiGatePath263() && yaquiContractSigned263(); } /* WAVE-263-YAQUI：通關澂原裂境／獻納 200 玉／試煉討伐 左滌衛 精英相三路＋先簽滌原契或雙滌契先開門，通關滌原裂境 */
@@ -37498,8 +37423,7 @@ function yaquiBodyPill263(e){ if(!e||e.dead) return null; const c=(G)?G.yaqui263
   if(isYaqui263Type(e.type)&&diPhase263()==="window") return "潮窗・沿潮向 "+diLeanArrow263()+" 漂移 "+diDriftSpd263()+"/秒・擊殺掉雅基珠 +"+YAQUI263.ditide263.beadJade+" 玉";
   if(isYaqui263Type(e.type)&&diPhase263()==="tele") return "滌潮預警・潮向 "+diLeanArrow263()+"・潮窗將至";
   return null; }
-function yaquiBreakTable263(){ const vc=MONSTER_CORE.devourdi263; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞滌巨人相三處 — 滌原鎖（外殼部位，唔入袋）、滌原紋（可破弱點部位）、滌原紋（外殼部位，唔入袋）；滌原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物雅基珠歸滌原裂境巢穴，圖鑑完成獎勵 +"+YAQUI263.codex.jade+" 玉＋雅基符歸雅基區域頁。"; }
+function yaquiBreakTable263(){ return _nhBreakTable(MONSTER_CORE.devourdi263,()=>YAQUI263.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞滌巨人相三處 — 滌原鎖（外殼部位，唔入袋）、滌原紋（可破弱點部位）、滌原紋（外殼部位，唔入袋）；滌原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物雅基珠歸滌原裂境巢穴，圖鑑完成獎勵 +"," 玉＋雅基符歸雅基區域頁。"); }
 function yaqui263Tick(dt){ try{
   if(!G||!G.enemies) return; const c=yaquiState263(); if(!c) return;
   const p=G.player; const open=yaquiGateOpen263(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -37544,7 +37468,7 @@ w261 regression（同 harness 重跑）：w261.shuitide.phase／blast、w261.twi
 const TARAHUMARA262_IDS = ["devourcheng262","leftcheng262","rightcheng262","chengthicket262","grasscheng262","hillcheng262","creekcheng262","rockcheng262","windcheng262","frostcheng262"];
 const TARAHUMARA262_POOL_IDS = ["chengthicket262","grasscheng262","hillcheng262","creekcheng262","rockcheng262","windcheng262","frostcheng262"];
 const TARAHUMARA262_ELITE_IDS = ["leftcheng262","rightcheng262"];
-function isTarahumara262Type(x){ return TARAHUMARA262_IDS.indexOf(x)>=0; }
+function isTarahumara262Type(x){ return _nhIn(TARAHUMARA262_IDS,x); }
 function tarahumaraContractSigned262(){ return _nhContractSigned("chengplain_pact262","twincheng_pact262"); } /* WAVE-262-TARAHUMARA：澂原契／雙澂契簽一契係開門前提 */
 function tarahumaraGatePath262(){ return _nhGatePath("tarahumaraGateOpen262","chengspeaker262","opata261"); }
 function tarahumaraGateOpen262(){ return tarahumaraGatePath262() && tarahumaraContractSigned262(); } /* WAVE-262-TARAHUMARA：通關涗原裂境／獻納 200 玉／試煉討伐 左澂衛 精英相三路＋先簽澂原契或雙澂契先開門，通關澂原裂境 */
@@ -37610,8 +37534,7 @@ function tarahumaraBodyPill262(e){ if(!e||e.dead) return null; const c=(G)?G.tar
   if(isTarahumara262Type(e.type)&&chengPhase262()==="window") return "潮窗・沿潮向 "+chengLeanArrow262()+" 漂移 "+chengDriftSpd262()+"/秒・擊殺掉塔拉烏馬拉珠 +"+TARAHUMARA262.chengtide262.beadJade+" 玉";
   if(isTarahumara262Type(e.type)&&chengPhase262()==="tele") return "澂潮預警・潮向 "+chengLeanArrow262()+"・潮窗將至";
   return null; }
-function tarahumaraBreakTable262(){ const vc=MONSTER_CORE.devourcheng262; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澂巨人相三處 — 澂原鎖（外殼部位，唔入袋）、澂原紋（可破弱點部位）、澂原紋（外殼部位，唔入袋）；澂原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物塔拉烏馬拉珠歸澂原裂境巢穴，圖鑑完成獎勵 +"+TARAHUMARA262.codex.jade+" 玉＋塔拉烏馬拉符歸塔拉烏馬拉區域頁。"; }
+function tarahumaraBreakTable262(){ return _nhBreakTable(MONSTER_CORE.devourcheng262,()=>TARAHUMARA262.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澂巨人相三處 — 澂原鎖（外殼部位，唔入袋）、澂原紋（可破弱點部位）、澂原紋（外殼部位，唔入袋）；澂原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物塔拉烏馬拉珠歸澂原裂境巢穴，圖鑑完成獎勵 +"," 玉＋塔拉烏馬拉符歸塔拉烏馬拉區域頁。"); }
 function tarahumara262Tick(dt){ try{
   if(!G||!G.enemies) return; const c=tarahumaraState262(); if(!c) return;
   const p=G.player; const open=tarahumaraGateOpen262(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -37656,7 +37579,7 @@ w260 regression（同 harness 重跑）：w260.chentide.phase／blast、w260.twi
 const OPATA261_IDS = ["devourshui261","leftshui261","rightshui261","shuithicket261","grassshui261","hillshui261","creekshui261","rockshui261","windshui261","frostshui261"];
 const OPATA261_POOL_IDS = ["shuithicket261","grassshui261","hillshui261","creekshui261","rockshui261","windshui261","frostshui261"];
 const OPATA261_ELITE_IDS = ["leftshui261","rightshui261"];
-function isOpata261Type(x){ return OPATA261_IDS.indexOf(x)>=0; }
+function isOpata261Type(x){ return _nhIn(OPATA261_IDS,x); }
 function opataContractSigned261(){ return _nhContractSigned("shuiplain_pact261","twinshui_pact261"); } /* WAVE-261-OPATA：涗原契／雙涗契簽一契係開門前提 */
 function opataGatePath261(){ return _nhGatePath("opataGateOpen261","shuispeaker261","janos260"); }
 function opataGateOpen261(){ return opataGatePath261() && opataContractSigned261(); } /* WAVE-261-OPATA：通關涔原裂境／獻納 200 玉／試煉討伐 左涗衛 精英相三路＋先簽涗原契或雙涗契先開門，通關涗原裂境 */
@@ -37722,8 +37645,7 @@ function opataBodyPill261(e){ if(!e||e.dead) return null; const c=(G)?G.opata261
   if(isOpata261Type(e.type)&&shuiPhase261()==="window") return "潮窗・沿潮向 "+shuiLeanArrow261()+" 漂移 "+shuiDriftSpd261()+"/秒・擊殺掉奧帕塔珠 +"+OPATA261.shuitide261.beadJade+" 玉";
   if(isOpata261Type(e.type)&&shuiPhase261()==="tele") return "涗潮預警・潮向 "+shuiLeanArrow261()+"・潮窗將至";
   return null; }
-function opataBreakTable261(){ const vc=MONSTER_CORE.devourshui261; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞涗巨人相三處 — 涗原鎖（外殼部位，唔入袋）、涗原紋（可破弱點部位）、涗原紋（外殼部位，唔入袋）；涗原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物奧帕塔珠歸涗原裂境巢穴，圖鑑完成獎勵 +"+OPATA261.codex.jade+" 玉＋奧帕塔符歸奧帕塔區域頁。"; }
+function opataBreakTable261(){ return _nhBreakTable(MONSTER_CORE.devourshui261,()=>OPATA261.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞涗巨人相三處 — 涗原鎖（外殼部位，唔入袋）、涗原紋（可破弱點部位）、涗原紋（外殼部位，唔入袋）；涗原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物奧帕塔珠歸涗原裂境巢穴，圖鑑完成獎勵 +"," 玉＋奧帕塔符歸奧帕塔區域頁。"); }
 function opata261Tick(dt){ try{
   if(!G||!G.enemies) return; const c=opataState261(); if(!c) return;
   const p=G.player; const open=opataGateOpen261(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -37768,7 +37690,7 @@ w259 regression（同 harness 重跑）：w259.juantide.phase／blast、w259.twi
 const JANOS260_IDS = ["devourchen260","leftchen260","rightchen260","chenthicket260","grasschen260","hillchen260","creekchen260","rockchen260","windchen260","frostchen260"];
 const JANOS260_POOL_IDS = ["chenthicket260","grasschen260","hillchen260","creekchen260","rockchen260","windchen260","frostchen260"];
 const JANOS260_ELITE_IDS = ["leftchen260","rightchen260"];
-function isJanos260Type(x){ return JANOS260_IDS.indexOf(x)>=0; }
+function isJanos260Type(x){ return _nhIn(JANOS260_IDS,x); }
 function janosContractSigned260(){ return _nhContractSigned("chenplain_pact260","twinchen_pact260"); } /* WAVE-260-JANOS：涔原契／雙涔契簽一契係開門前提 */
 function janosGatePath260(){ return _nhGatePath("janosGateOpen260","chenspeaker260","suma259"); }
 function janosGateOpen260(){ return janosGatePath260() && janosContractSigned260(); } /* WAVE-260-JANOS：通關涓原裂境／獻納 200 玉／試煉討伐 左涔衛 精英相三路＋先簽涔原契或雙涔契先開門，通關涔原裂境 */
@@ -37834,8 +37756,7 @@ function janosBodyPill260(e){ if(!e||e.dead) return null; const c=(G)?G.janos260
   if(isJanos260Type(e.type)&&chenPhase260()==="window") return "潮窗・沿潮向 "+chenLeanArrow260()+" 漂移 "+chenDriftSpd260()+"/秒・擊殺掉哈諾斯珠 +"+JANOS260.chentide260.beadJade+" 玉";
   if(isJanos260Type(e.type)&&chenPhase260()==="tele") return "涔潮預警・潮向 "+chenLeanArrow260()+"・潮窗將至";
   return null; }
-function janosBreakTable260(){ const vc=MONSTER_CORE.devourchen260; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞涔巨人相三處 — 涔原鎖（外殼部位，唔入袋）、涔原紋（可破弱點部位）、涔原紋（外殼部位，唔入袋）；涔原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物哈諾斯珠歸涔原裂境巢穴，圖鑑完成獎勵 +"+JANOS260.codex.jade+" 玉＋哈諾斯符歸哈諾斯區域頁。"; }
+function janosBreakTable260(){ return _nhBreakTable(MONSTER_CORE.devourchen260,()=>JANOS260.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞涔巨人相三處 — 涔原鎖（外殼部位，唔入袋）、涔原紋（可破弱點部位）、涔原紋（外殼部位，唔入袋）；涔原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物哈諾斯珠歸涔原裂境巢穴，圖鑑完成獎勵 +"," 玉＋哈諾斯符歸哈諾斯區域頁。"); }
 function janos260Tick(dt){ try{
   if(!G||!G.enemies) return; const c=janosState260(); if(!c) return;
   const p=G.player; const open=janosGateOpen260(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -37880,7 +37801,7 @@ w258 regression（同 harness 重跑）：w258.chetide.phase／blast、w258.twin
 const SUMA259_IDS = ["devourjuan259","leftjuan259","rightjuan259","juanthicket259","grassjuan259","hilljuan259","creekjuan259","rockjuan259","windjuan259","frostjuan259"];
 const SUMA259_POOL_IDS = ["juanthicket259","grassjuan259","hilljuan259","creekjuan259","rockjuan259","windjuan259","frostjuan259"];
 const SUMA259_ELITE_IDS = ["leftjuan259","rightjuan259"];
-function isSuma259Type(x){ return SUMA259_IDS.indexOf(x)>=0; }
+function isSuma259Type(x){ return _nhIn(SUMA259_IDS,x); }
 function sumaContractSigned259(){ return _nhContractSigned("juanplain_pact259","twinjuan_pact259"); } /* WAVE-259-SUMA：涓原契／雙涓契簽一契係開門前提 */
 function sumaGatePath259(){ return _nhGatePath("sumaGateOpen259","juanspeaker259","manso258"); }
 function sumaGateOpen259(){ return sumaGatePath259() && sumaContractSigned259(); } /* WAVE-259-SUMA：通關澈原裂境／獻納 200 玉／試煉討伐 左涓衛 精英相三路＋先簽涓原契或雙涓契先開門，通關涓原裂境 */
@@ -37946,8 +37867,7 @@ function sumaBodyPill259(e){ if(!e||e.dead) return null; const c=(G)?G.suma259:n
   if(isSuma259Type(e.type)&&juanPhase259()==="window") return "潮窗・沿潮向 "+juanLeanArrow259()+" 漂移 "+juanDriftSpd259()+"/秒・擊殺掉蘇馬珠 +"+SUMA259.juantide259.beadJade+" 玉";
   if(isSuma259Type(e.type)&&juanPhase259()==="tele") return "涓潮預警・潮向 "+juanLeanArrow259()+"・潮窗將至";
   return null; }
-function sumaBreakTable259(){ const vc=MONSTER_CORE.devourjuan259; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞涓巨人相三處 — 涓原鎖（外殼部位，唔入袋）、涓原紋（可破弱點部位）、涓原紋（外殼部位，唔入袋）；涓原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物蘇馬珠歸涓原裂境巢穴，圖鑑完成獎勵 +"+SUMA259.codex.jade+" 玉＋蘇馬符歸蘇馬區域頁。"; }
+function sumaBreakTable259(){ return _nhBreakTable(MONSTER_CORE.devourjuan259,()=>SUMA259.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞涓巨人相三處 — 涓原鎖（外殼部位，唔入袋）、涓原紋（可破弱點部位）、涓原紋（外殼部位，唔入袋）；涓原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物蘇馬珠歸涓原裂境巢穴，圖鑑完成獎勵 +"," 玉＋蘇馬符歸蘇馬區域頁。"); }
 function suma259Tick(dt){ try{
   if(!G||!G.enemies) return; const c=sumaState259(); if(!c) return;
   const p=G.player; const open=sumaGateOpen259(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -37992,7 +37912,7 @@ w257 regression（同 harness 重跑）：w257.rutide.phase／blast、w257.twinr
 const MANSO258_IDS = ["devourche258","leftche258","rightche258","chethicket258","grassche258","hillche258","creekche258","rockche258","windche258","frostche258"];
 const MANSO258_POOL_IDS = ["chethicket258","grassche258","hillche258","creekche258","rockche258","windche258","frostche258"];
 const MANSO258_ELITE_IDS = ["leftche258","rightche258"];
-function isManso258Type(x){ return MANSO258_IDS.indexOf(x)>=0; }
+function isManso258Type(x){ return _nhIn(MANSO258_IDS,x); }
 function mansoContractSigned258(){ return _nhContractSigned("cheplain_pact258","twinche_pact258"); } /* WAVE-258-MANSO：澈原契／雙澈契簽一契係開門前提 */
 function mansoGatePath258(){ return _nhGatePath("mansoGateOpen258","chespeaker258","jumano257"); }
 function mansoGateOpen258(){ return mansoGatePath258() && mansoContractSigned258(); } /* WAVE-258-MANSO：通關濡原裂境／獻納 200 玉／試煉討伐 左澈衛 精英相三路＋先簽澈原契或雙澈契先開門，通關澈原裂境 */
@@ -38058,8 +37978,7 @@ function mansoBodyPill258(e){ if(!e||e.dead) return null; const c=(G)?G.manso258
   if(isManso258Type(e.type)&&chePhase258()==="window") return "潮窗・沿潮向 "+cheLeanArrow258()+" 漂移 "+cheDriftSpd258()+"/秒・擊殺掉曼索珠 +"+MANSO258.chetide258.beadJade+" 玉";
   if(isManso258Type(e.type)&&chePhase258()==="tele") return "澈潮預警・潮向 "+cheLeanArrow258()+"・潮窗將至";
   return null; }
-function mansoBreakTable258(){ const vc=MONSTER_CORE.devourche258; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澈巨人相三處 — 澈原鎖（外殼部位，唔入袋）、澈原紋（可破弱點部位）、澈原紋（外殼部位，唔入袋）；澈原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物曼索珠歸澈原裂境巢穴，圖鑑完成獎勵 +"+MANSO258.codex.jade+" 玉＋曼索符歸曼索區域頁。"; }
+function mansoBreakTable258(){ return _nhBreakTable(MONSTER_CORE.devourche258,()=>MANSO258.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澈巨人相三處 — 澈原鎖（外殼部位，唔入袋）、澈原紋（可破弱點部位）、澈原紋（外殼部位，唔入袋）；澈原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物曼索珠歸澈原裂境巢穴，圖鑑完成獎勵 +"," 玉＋曼索符歸曼索區域頁。"); }
 function manso258Tick(dt){ try{
   if(!G||!G.enemies) return; const c=mansoState258(); if(!c) return;
   const p=G.player; const open=mansoGateOpen258(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -38104,7 +38023,7 @@ w256 regression（同 harness 重跑）：w256.jiantide.phase／blast、w256.twi
 const JUMANO257_IDS = ["devourru257","leftru257","rightru257","ruthicket257","grassru257","hillru257","creekru257","rockru257","windru257","frostru257"];
 const JUMANO257_POOL_IDS = ["ruthicket257","grassru257","hillru257","creekru257","rockru257","windru257","frostru257"];
 const JUMANO257_ELITE_IDS = ["leftru257","rightru257"];
-function isJumano257Type(x){ return JUMANO257_IDS.indexOf(x)>=0; }
+function isJumano257Type(x){ return _nhIn(JUMANO257_IDS,x); }
 function jumanoContractSigned257(){ return _nhContractSigned("ruplain_pact257","twinru_pact257"); } /* WAVE-257-JUMANO：濡原契／雙濡契簽一契係開門前提 */
 function jumanoGatePath257(){ return _nhGatePath("jumanoGateOpen257","ruspeaker257","coahuiltecan256"); }
 function jumanoGateOpen257(){ return jumanoGatePath257() && jumanoContractSigned257(); } /* WAVE-257-JUMANO：通關鹼原裂境／獻納 200 玉／試煉討伐 左濡衛 精英相三路＋先簽濡原契或雙濡契先開門，通關濡原裂境 */
@@ -38170,8 +38089,7 @@ function jumanoBodyPill257(e){ if(!e||e.dead) return null; const c=(G)?G.jumano2
   if(isJumano257Type(e.type)&&ruPhase257()==="window") return "潮窗・沿潮向 "+ruLeanArrow257()+" 漂移 "+ruDriftSpd257()+"/秒・擊殺掉胡馬諾珠 +"+JUMANO257.rutide257.beadJade+" 玉";
   if(isJumano257Type(e.type)&&ruPhase257()==="tele") return "濡潮預警・潮向 "+ruLeanArrow257()+"・潮窗將至";
   return null; }
-function jumanoBreakTable257(){ const vc=MONSTER_CORE.devourru257; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞濡巨人相三處 — 濡原鎖（外殼部位，唔入袋）、濡原紋（可破弱點部位）、濡原紋（外殼部位，唔入袋）；濡原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物胡馬諾珠歸濡原裂境巢穴，圖鑑完成獎勵 +"+JUMANO257.codex.jade+" 玉＋胡馬諾符歸胡馬諾區域頁。"; }
+function jumanoBreakTable257(){ return _nhBreakTable(MONSTER_CORE.devourru257,()=>JUMANO257.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞濡巨人相三處 — 濡原鎖（外殼部位，唔入袋）、濡原紋（可破弱點部位）、濡原紋（外殼部位，唔入袋）；濡原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物胡馬諾珠歸濡原裂境巢穴，圖鑑完成獎勵 +"," 玉＋胡馬諾符歸胡馬諾區域頁。"); }
 function jumano257Tick(dt){ try{
   if(!G||!G.enemies) return; const c=jumanoState257(); if(!c) return;
   const p=G.player; const open=jumanoGateOpen257(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -38216,7 +38134,7 @@ w255 regression（同 harness 重跑）：w255.ningtide.phase／blast、w255.twi
 const COAHUILTECAN256_IDS = ["devouralkali256","leftjian256","rightjian256","jianthicket256","grassjian256","hilljian256","creekjian256","rockjian256","windjian256","frostjian256"];
 const COAHUILTECAN256_POOL_IDS = ["jianthicket256","grassjian256","hilljian256","creekjian256","rockjian256","windjian256","frostjian256"];
 const COAHUILTECAN256_ELITE_IDS = ["leftjian256","rightjian256"];
-function isCoahuiltecan256Type(x){ return COAHUILTECAN256_IDS.indexOf(x)>=0; }
+function isCoahuiltecan256Type(x){ return _nhIn(COAHUILTECAN256_IDS,x); }
 function coahuiltecanContractSigned256(){ return _nhContractSigned("jianplain_pact256","twinjian_pact256"); } /* WAVE-256-COAHUILTECAN：鹼原契／雙鹼契簽一契係開門前提 */
 function coahuiltecanGatePath256(){ return _nhGatePath("coahuiltecanGateOpen256","jianspeaker256","akokisa255"); }
 function coahuiltecanGateOpen256(){ return coahuiltecanGatePath256() && coahuiltecanContractSigned256(); } /* WAVE-256-COAHUILTECAN：通關濘原裂境／獻納 200 玉／試煉討伐 左鹼衛 精英相三路＋先簽鹼原契或雙鹼契先開門，通關鹼原裂境 */
@@ -38282,8 +38200,7 @@ function coahuiltecanBodyPill256(e){ if(!e||e.dead) return null; const c=(G)?G.c
   if(isCoahuiltecan256Type(e.type)&&jianPhase256()==="window") return "潮窗・沿潮向 "+jianLeanArrow256()+" 漂移 "+jianDriftSpd256()+"/秒・擊殺掉科阿韋爾特克珠 +"+COAHUILTECAN256.jiantide256.beadJade+" 玉";
   if(isCoahuiltecan256Type(e.type)&&jianPhase256()==="tele") return "鹼潮預警・潮向 "+jianLeanArrow256()+"・潮窗將至";
   return null; }
-function coahuiltecanBreakTable256(){ const vc=MONSTER_CORE.devouralkali256; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞鹼巨人相三處 — 鹼原鎖（外殼部位，唔入袋）、鹼原紋（可破弱點部位）、鹼原紋（外殼部位，唔入袋）；鹼原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物科阿韋爾特克珠歸鹼原裂境巢穴，圖鑑完成獎勵 +"+COAHUILTECAN256.codex.jade+" 玉＋科阿韋爾特克符歸科阿韋爾特克區域頁。"; }
+function coahuiltecanBreakTable256(){ return _nhBreakTable(MONSTER_CORE.devouralkali256,()=>COAHUILTECAN256.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞鹼巨人相三處 — 鹼原鎖（外殼部位，唔入袋）、鹼原紋（可破弱點部位）、鹼原紋（外殼部位，唔入袋）；鹼原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物科阿韋爾特克珠歸鹼原裂境巢穴，圖鑑完成獎勵 +"," 玉＋科阿韋爾特克符歸科阿韋爾特克區域頁。"); }
 function coahuiltecan256Tick(dt){ try{
   if(!G||!G.enemies) return; const c=coahuiltecanState256(); if(!c) return;
   const p=G.player; const open=coahuiltecanGateOpen256(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -38327,7 +38244,7 @@ harness w255.* effect-vs-control（builder sandbox，唔入生產）：w255.ning
 const AKOKISA255_IDS = ["devourning255","leftning255","rightning255","ningthicket255","grassning255","hillning255","creekning255","rockning255","windning255","frostning255"];
 const AKOKISA255_POOL_IDS = ["ningthicket255","grassning255","hillning255","creekning255","rockning255","windning255","frostning255"];
 const AKOKISA255_ELITE_IDS = ["leftning255","rightning255"];
-function isAkokisa255Type(x){ return AKOKISA255_IDS.indexOf(x)>=0; }
+function isAkokisa255Type(x){ return _nhIn(AKOKISA255_IDS,x); }
 function akokisaContractSigned255(){ return _nhContractSigned("ningplain_pact255","twinning_pact255"); } /* WAVE-255-AKOKISA：濘原契／雙濘契簽一契係開門前提 */
 function akokisaGatePath255(){ return _nhGatePath("akokisaGateOpen255","ningspeaker255","bidai254"); }
 function akokisaGateOpen255(){ return akokisaGatePath255() && akokisaContractSigned255(); } /* WAVE-255-AKOKISA：通關濚原裂境／獻納 200 玉／試煉討伐 左濘衛 精英相三路＋先簽濘原契或雙濘契先開門，通關濘原裂境 */
@@ -38393,8 +38310,7 @@ function akokisaBodyPill255(e){ if(!e||e.dead) return null; const c=(G)?G.akokis
   if(isAkokisa255Type(e.type)&&ningPhase255()==="window") return "潮窗・沿潮向 "+ningLeanArrow255()+" 漂移 "+ningDriftSpd255()+"/秒・擊殺掉阿科基薩珠 +"+AKOKISA255.ningtide255.beadJade+" 玉";
   if(isAkokisa255Type(e.type)&&ningPhase255()==="tele") return "濘潮預警・潮向 "+ningLeanArrow255()+"・潮窗將至";
   return null; }
-function akokisaBreakTable255(){ const vc=MONSTER_CORE.devourning255; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞濘巨人相三處 — 濘原鎖（外殼部位，唔入袋）、濘原紋（可破弱點部位）、濘原紋（外殼部位，唔入袋）；濘原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物阿科基薩珠歸濘原裂境巢穴，圖鑑完成獎勵 +"+AKOKISA255.codex.jade+" 玉＋阿科基薩符歸阿科基薩區域頁。"; }
+function akokisaBreakTable255(){ return _nhBreakTable(MONSTER_CORE.devourning255,()=>AKOKISA255.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞濘巨人相三處 — 濘原鎖（外殼部位，唔入袋）、濘原紋（可破弱點部位）、濘原紋（外殼部位，唔入袋）；濘原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物阿科基薩珠歸濘原裂境巢穴，圖鑑完成獎勵 +"," 玉＋阿科基薩符歸阿科基薩區域頁。"); }
 function akokisa255Tick(dt){ try{
   if(!G||!G.enemies) return; const c=akokisaState255(); if(!c) return;
   const p=G.player; const open=akokisaGateOpen255(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -38438,7 +38354,7 @@ harness w254.* effect-vs-control（builder sandbox，唔入生產）：w254.ying
 const BIDAI254_IDS = ["devourying254","leftying254","rightying254","yingthicket254","grassying254","hillying254","creekying254","rockying254","windying254","frostying254"];
 const BIDAI254_POOL_IDS = ["yingthicket254","grassying254","hillying254","creekying254","rockying254","windying254","frostying254"];
 const BIDAI254_ELITE_IDS = ["leftying254","rightying254"];
-function isBidai254Type(x){ return BIDAI254_IDS.indexOf(x)>=0; }
+function isBidai254Type(x){ return _nhIn(BIDAI254_IDS,x); }
 function bidaiContractSigned254(){ return _nhContractSigned("yingplain_pact254","twinying_pact254"); } /* WAVE-254-BIDAI：濚原契／雙濚契簽一契係開門前提 */
 function bidaiGatePath254(){ return _nhGatePath("bidaiGateOpen254","yingspeaker254","aranama253"); }
 function bidaiGateOpen254(){ return bidaiGatePath254() && bidaiContractSigned254(); } /* WAVE-254-BIDAI：通關澶原裂境／獻納 200 玉／試煉討伐 左濚衛 精英相三路＋先簽濚原契或雙濚契先開門，通關濚原裂境 */
@@ -38504,8 +38420,7 @@ function bidaiBodyPill254(e){ if(!e||e.dead) return null; const c=(G)?G.bidai254
   if(isBidai254Type(e.type)&&yingPhase254()==="window") return "潮窗・沿潮向 "+yingLeanArrow254()+" 漂移 "+yingDriftSpd254()+"/秒・擊殺掉比代珠 +"+BIDAI254.yingtide254.beadJade+" 玉";
   if(isBidai254Type(e.type)&&yingPhase254()==="tele") return "濚潮預警・潮向 "+yingLeanArrow254()+"・潮窗將至";
   return null; }
-function bidaiBreakTable254(){ const vc=MONSTER_CORE.devourying254; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞濚巨人相三處 — 濚原鎖（外殼部位，唔入袋）、濚原紋（可破弱點部位）、濚原紋（外殼部位，唔入袋）；濚原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物比代珠歸濚原裂境巢穴，圖鑑完成獎勵 +"+BIDAI254.codex.jade+" 玉＋比代符歸比代區域頁。"; }
+function bidaiBreakTable254(){ return _nhBreakTable(MONSTER_CORE.devourying254,()=>BIDAI254.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞濚巨人相三處 — 濚原鎖（外殼部位，唔入袋）、濚原紋（可破弱點部位）、濚原紋（外殼部位，唔入袋）；濚原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物比代珠歸濚原裂境巢穴，圖鑑完成獎勵 +"," 玉＋比代符歸比代區域頁。"); }
 function bidai254Tick(dt){ try{
   if(!G||!G.enemies) return; const c=bidaiState254(); if(!c) return;
   const p=G.player; const open=bidaiGateOpen254(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -38549,7 +38464,7 @@ harness w253.* effect-vs-control（builder sandbox，唔入生產）：w253.chan
 const ARANAMA253_IDS = ["devourchan253","leftchan253","rightchan253","chanthicket253","grasschan253","hillchan253","creekchan253","rockchan253","windchan253","frostchan253"];
 const ARANAMA253_POOL_IDS = ["chanthicket253","grasschan253","hillchan253","creekchan253","rockchan253","windchan253","frostchan253"];
 const ARANAMA253_ELITE_IDS = ["leftchan253","rightchan253"];
-function isAran253Type(x){ return ARANAMA253_IDS.indexOf(x)>=0; }
+function isAran253Type(x){ return _nhIn(ARANAMA253_IDS,x); }
 function aranContractSigned253(){ return _nhContractSigned("chanplain_pact253","twinchan_pact253"); } /* WAVE-253-ARANAMA：澶原契／雙澶契簽一契係開門前提 */
 function aranGatePath253(){ return _nhGatePath("aranamaGateOpen253","chanspeaker253","karankawa252"); }
 function aranamaGateOpen253(){ return aranGatePath253() && aranContractSigned253(); } /* WAVE-253-ARANAMA：通關泫原裂境／獻納 200 玉／試煉討伐 左澶衛 精英相三路＋先簽澶原契或雙澶契先開門，通關澶原裂境 */
@@ -38615,8 +38530,7 @@ function aranBodyPill253(e){ if(!e||e.dead) return null; const c=(G)?G.aran253:n
   if(isAran253Type(e.type)&&chanPhase253()==="window") return "潮窗・沿潮向 "+chanLeanArrow253()+" 漂移 "+chanDriftSpd253()+"/秒・擊殺掉阿拉納馬珠 +"+ARANAMA253.chantide253.beadJade+" 玉";
   if(isAran253Type(e.type)&&chanPhase253()==="tele") return "澶潮預警・潮向 "+chanLeanArrow253()+"・潮窗將至";
   return null; }
-function aranBreakTable253(){ const vc=MONSTER_CORE.devourchan253; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澶巨人相三處 — 澶原鎖（外殼部位，唔入袋）、澶原紋（可破弱點部位）、澶原紋（外殼部位，唔入袋）；澶原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物阿拉納馬珠歸澶原裂境巢穴，圖鑑完成獎勵 +"+ARANAMA253.codex.jade+" 玉＋阿拉納馬符歸阿拉納馬區域頁。"; }
+function aranBreakTable253(){ return _nhBreakTable(MONSTER_CORE.devourchan253,()=>ARANAMA253.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澶巨人相三處 — 澶原鎖（外殼部位，唔入袋）、澶原紋（可破弱點部位）、澶原紋（外殼部位，唔入袋）；澶原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物阿拉納馬珠歸澶原裂境巢穴，圖鑑完成獎勵 +"," 玉＋阿拉納馬符歸阿拉納馬區域頁。"); }
 function aran253Tick(dt){ try{
   if(!G||!G.enemies) return; const c=aranState253(); if(!c) return;
   const p=G.player; const open=aranamaGateOpen253(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -38660,7 +38574,7 @@ harness w252.* effect-vs-control（builder sandbox，唔入生產）：w252.xuan
 const KARANKAWA252_IDS = ["devourxuan252","leftxuan252","rightxuan252","xuanthicket252","grassxuan252","hillxuan252","creekxuan252","rockxuan252","windxuan252","frostxuan252"];
 const KARANKAWA252_POOL_IDS = ["xuanthicket252","grassxuan252","hillxuan252","creekxuan252","rockxuan252","windxuan252","frostxuan252"];
 const KARANKAWA252_ELITE_IDS = ["leftxuan252","rightxuan252"];
-function isKara252Type(x){ return KARANKAWA252_IDS.indexOf(x)>=0; }
+function isKara252Type(x){ return _nhIn(KARANKAWA252_IDS,x); }
 function karaContractSigned252(){ return _nhContractSigned("xuanplain_pact252","twinxuan_pact252"); } /* WAVE-252-KARANKAWA：泫原契／雙泫契簽一契係開門前提 */
 function karaGatePath252(){ return _nhGatePath("karankawaGateOpen252","xuanspeaker252","atakapa251"); }
 function karankawaGateOpen252(){ return karaGatePath252() && karaContractSigned252(); } /* WAVE-252-KARANKAWA：通關濘原裂境／獻納 200 玉／試煉討伐 左泫衛 精英相三路＋先簽泫原契或雙泫契先開門，通關泫原裂境 */
@@ -38726,8 +38640,7 @@ function karaBodyPill252(e){ if(!e||e.dead) return null; const c=(G)?G.kara252:n
   if(isKara252Type(e.type)&&xuanPhase252()==="window") return "潮窗・沿潮向 "+xuanLeanArrow252()+" 漂移 "+xuanDriftSpd252()+"/秒・擊殺掉卡蘭卡瓦珠 +"+KARANKAWA252.xuantide252.beadJade+" 玉";
   if(isKara252Type(e.type)&&xuanPhase252()==="tele") return "泫潮預警・潮向 "+xuanLeanArrow252()+"・潮窗將至";
   return null; }
-function karaBreakTable252(){ const vc=MONSTER_CORE.devourxuan252; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞泫巨人相三處 — 泫原鎖（外殼部位，唔入袋）、泫原紋（可破弱點部位）、泫原紋（外殼部位，唔入袋）；泫原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物卡蘭卡瓦珠歸泫原裂境巢穴，圖鑑完成獎勵 +"+KARANKAWA252.codex.jade+" 玉＋卡蘭卡瓦符歸卡蘭卡瓦區域頁。"; }
+function karaBreakTable252(){ return _nhBreakTable(MONSTER_CORE.devourxuan252,()=>KARANKAWA252.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞泫巨人相三處 — 泫原鎖（外殼部位，唔入袋）、泫原紋（可破弱點部位）、泫原紋（外殼部位，唔入袋）；泫原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物卡蘭卡瓦珠歸泫原裂境巢穴，圖鑑完成獎勵 +"," 玉＋卡蘭卡瓦符歸卡蘭卡瓦區域頁。"); }
 function kara252Tick(dt){ try{
   if(!G||!G.enemies) return; const c=karaState252(); if(!c) return;
   const p=G.player; const open=karankawaGateOpen252(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -38771,7 +38684,7 @@ harness w251.* effect-vs-control（builder sandbox，唔入生產）：w251.ning
 const ATAKAPA251_IDS = ["devourning251","leftning251","rightning251","ningthicket251","grassning251","hillning251","creekning251","rockning251","windning251","frostning251"];
 const ATAKAPA251_POOL_IDS = ["ningthicket251","grassning251","hillning251","creekning251","rockning251","windning251","frostning251"];
 const ATAKAPA251_ELITE_IDS = ["leftning251","rightning251"];
-function isAtak251Type(x){ return ATAKAPA251_IDS.indexOf(x)>=0; }
+function isAtak251Type(x){ return _nhIn(ATAKAPA251_IDS,x); }
 function atakContractSigned251(){ return _nhContractSigned("ningplain_pact251","twinning_pact251"); } /* WAVE-251-ATAKAPA：濘原契／雙濘契簽一契係開門前提 */
 function atakGatePath251(){ return _nhGatePath("atakapaGateOpen251","ningspeaker251","tonkawa250"); }
 function atakapaGateOpen251(){ return atakGatePath251() && atakContractSigned251(); } /* WAVE-251-ATAKAPA：通關濼原裂境／獻納 200 玉／試煉討伐 左濘衛 精英相三路＋先簽濘原契或雙濘契先開門，通關濘原裂境 */
@@ -38837,8 +38750,7 @@ function atakBodyPill251(e){ if(!e||e.dead) return null; const c=(G)?G.atak251:n
   if(isAtak251Type(e.type)&&ningPhase251()==="window") return "潮窗・沿潮向 "+ningLeanArrow251()+" 漂移 "+ningDriftSpd251()+"/秒・擊殺掉阿塔卡帕珠 +"+ATAKAPA251.ningtide251.beadJade+" 玉";
   if(isAtak251Type(e.type)&&ningPhase251()==="tele") return "濘潮預警・潮向 "+ningLeanArrow251()+"・潮窗將至";
   return null; }
-function atakBreakTable251(){ const vc=MONSTER_CORE.devourning251; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞濘巨人相三處 — 濘原鎖（外殼部位，唔入袋）、濘原紋（可破弱點部位）、濘原紋（外殼部位，唔入袋）；濘原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物阿塔卡帕珠歸濘原裂境巢穴，圖鑑完成獎勵 +"+ATAKAPA251.codex.jade+" 玉＋阿塔卡帕符歸阿塔卡帕區域頁。"; }
+function atakBreakTable251(){ return _nhBreakTable(MONSTER_CORE.devourning251,()=>ATAKAPA251.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞濘巨人相三處 — 濘原鎖（外殼部位，唔入袋）、濘原紋（可破弱點部位）、濘原紋（外殼部位，唔入袋）；濘原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物阿塔卡帕珠歸濘原裂境巢穴，圖鑑完成獎勵 +"," 玉＋阿塔卡帕符歸阿塔卡帕區域頁。"); }
 function atak251Tick(dt){ try{
   if(!G||!G.enemies) return; const c=atakState251(); if(!c) return;
   const p=G.player; const open=atakapaGateOpen251(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -38882,7 +38794,7 @@ harness w250.* effect-vs-control（builder sandbox，唔入生產）：w250.luot
 const TONKAWA250_IDS = ["devourluo250","leftluo250","rightluo250","luothicket250","grassluo250","hillluo250","creekluo250","rockluo250","windluo250","frostluo250"];
 const TONKAWA250_POOL_IDS = ["luothicket250","grassluo250","hillluo250","creekluo250","rockluo250","windluo250","frostluo250"];
 const TONKAWA250_ELITE_IDS = ["leftluo250","rightluo250"];
-function isTonk250Type(x){ return TONKAWA250_IDS.indexOf(x)>=0; }
+function isTonk250Type(x){ return _nhIn(TONKAWA250_IDS,x); }
 function tonkContractSigned250(){ return _nhContractSigned("luoplain_pact250","twinluo_pact250"); } /* WAVE-250-TONKAWA：濼原契／雙濼契簽一契係開門前提 */
 function tonkGatePath250(){ return _nhGatePath("tonkawaGateOpen250","luospeaker250","wichita249"); }
 function tonkawaGateOpen250(){ return tonkGatePath250() && tonkContractSigned250(); } /* WAVE-250-TONKAWA：通關泔原裂境／獻納 200 玉／試煉討伐 左濼衛 精英相三路＋先簽濼原契或雙濼契先開門，通關濼原裂境 */
@@ -38948,8 +38860,7 @@ function tonkBodyPill250(e){ if(!e||e.dead) return null; const c=(G)?G.tonk250:n
   if(isTonk250Type(e.type)&&luoPhase250()==="window") return "潮窗・沿潮向 "+luoLeanArrow250()+" 漂移 "+luoDriftSpd250()+"/秒・擊殺掉通卡瓦珠 +"+TONKAWA250.luotide250.beadJade+" 玉";
   if(isTonk250Type(e.type)&&luoPhase250()==="tele") return "濼潮預警・潮向 "+luoLeanArrow250()+"・潮窗將至";
   return null; }
-function tonkBreakTable250(){ const vc=MONSTER_CORE.devourluo250; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞濼巨人相三處 — 濼原鎖（外殼部位，唔入袋）、濼原紋（可破弱點部位）、濼原紋（外殼部位，唔入袋）；濼原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物通卡瓦珠歸濼原裂境巢穴，圖鑑完成獎勵 +"+TONKAWA250.codex.jade+" 玉＋通卡瓦符歸通卡瓦區域頁。"; }
+function tonkBreakTable250(){ return _nhBreakTable(MONSTER_CORE.devourluo250,()=>TONKAWA250.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞濼巨人相三處 — 濼原鎖（外殼部位，唔入袋）、濼原紋（可破弱點部位）、濼原紋（外殼部位，唔入袋）；濼原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物通卡瓦珠歸濼原裂境巢穴，圖鑑完成獎勵 +"," 玉＋通卡瓦符歸通卡瓦區域頁。"); }
 function tonk250Tick(dt){ try{
   if(!G||!G.enemies) return; const c=tonkState250(); if(!c) return;
   const p=G.player; const open=tonkawaGateOpen250(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -38993,7 +38904,7 @@ harness w249.* effect-vs-control（builder sandbox，唔入生產）：w249.gant
 const WICHITA249_IDS = ["devourgan249","leftgan249","rightgan249","ganthicket249","grassgan249","hillgan249","creekgan249","rockgan249","windgan249","frostgan249"];
 const WICHITA249_POOL_IDS = ["ganthicket249","grassgan249","hillgan249","creekgan249","rockgan249","windgan249","frostgan249"];
 const WICHITA249_ELITE_IDS = ["leftgan249","rightgan249"];
-function isWich249Type(x){ return WICHITA249_IDS.indexOf(x)>=0; }
+function isWich249Type(x){ return _nhIn(WICHITA249_IDS,x); }
 function wichContractSigned249(){ return _nhContractSigned("ganplain_pact249","twingan_pact249"); } /* WAVE-249-WICHITA：泔原契／雙泔契簽一契係開門前提 */
 function wichGatePath249(){ return _nhGatePath("wichitaGateOpen249","ganspeaker249","caddo248"); }
 function wichitaGateOpen249(){ return wichGatePath249() && wichContractSigned249(); } /* WAVE-249-WICHITA：通關泒原裂境／獻納 200 玉／試煉討伐 左泔衛 精英相三路＋先簽泔原契或雙泔契先開門，通關泔原裂境 */
@@ -39059,8 +38970,7 @@ function wichBodyPill249(e){ if(!e||e.dead) return null; const c=(G)?G.wich249:n
   if(isWich249Type(e.type)&&ganPhase249()==="window") return "潮窗・沿潮向 "+ganLeanArrow249()+" 漂移 "+ganDriftSpd249()+"/秒・擊殺掉威奇塔珠 +"+WICHITA249.gantide249.beadJade+" 玉";
   if(isWich249Type(e.type)&&ganPhase249()==="tele") return "泔潮預警・潮向 "+ganLeanArrow249()+"・潮窗將至";
   return null; }
-function wichBreakTable249(){ const vc=MONSTER_CORE.devourgan249; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞泔巨人相三處 — 泔原鎖（外殼部位，唔入袋）、泔原紋（可破弱點部位）、泔原紋（外殼部位，唔入袋）；泔原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物威奇塔珠歸泔原裂境巢穴，圖鑑完成獎勵 +"+WICHITA249.codex.jade+" 玉＋威奇塔符歸威奇塔區域頁。"; }
+function wichBreakTable249(){ return _nhBreakTable(MONSTER_CORE.devourgan249,()=>WICHITA249.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞泔巨人相三處 — 泔原鎖（外殼部位，唔入袋）、泔原紋（可破弱點部位）、泔原紋（外殼部位，唔入袋）；泔原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物威奇塔珠歸泔原裂境巢穴，圖鑑完成獎勵 +"," 玉＋威奇塔符歸威奇塔區域頁。"); }
 function wich249Tick(dt){ try{
   if(!G||!G.enemies) return; const c=wichState249(); if(!c) return;
   const p=G.player; const open=wichitaGateOpen249(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -39104,7 +39014,7 @@ harness w248.* effect-vs-control（builder sandbox，唔入生產）：w248.guti
 const CADDO248_IDS = ["devourgu248","leftgu248","rightgu248","guthicket248","grassgu248","hillgu248","creekgu248","rockgu248","windgu248","frostgu248"];
 const CADDO248_POOL_IDS = ["guthicket248","grassgu248","hillgu248","creekgu248","rockgu248","windgu248","frostgu248"];
 const CADDO248_ELITE_IDS = ["leftgu248","rightgu248"];
-function isCadd248Type(x){ return CADDO248_IDS.indexOf(x)>=0; }
+function isCadd248Type(x){ return _nhIn(CADDO248_IDS,x); }
 function caddContractSigned248(){ return _nhContractSigned("guplain_pact248","twingu_pact248"); } /* WAVE-248-CADDO：泒原契／雙泒契簽一契係開門前提 */
 function caddGatePath248(){ return _nhGatePath("caddoGateOpen248","guspeaker248","biloxi247"); }
 function caddoGateOpen248(){ return caddGatePath248() && caddContractSigned248(); } /* WAVE-248-CADDO：通關泌原裂境／獻納 200 玉／試煉討伐 左泒衛 精英相三路＋先簽泒原契或雙泒契先開門，通關泒原裂境 */
@@ -39170,8 +39080,7 @@ function caddBodyPill248(e){ if(!e||e.dead) return null; const c=(G)?G.cadd248:n
   if(isCadd248Type(e.type)&&guPhase248()==="window") return "潮窗・沿潮向 "+guLeanArrow248()+" 漂移 "+guDriftSpd248()+"/秒・擊殺掉卡多珠 +"+CADDO248.gutide248.beadJade+" 玉";
   if(isCadd248Type(e.type)&&guPhase248()==="tele") return "泒潮預警・潮向 "+guLeanArrow248()+"・潮窗將至";
   return null; }
-function caddBreakTable248(){ const vc=MONSTER_CORE.devourgu248; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞泒巨人相三處 — 泒原鎖（外殼部位，唔入袋）、泒原紋（可破弱點部位）、泒原紋（外殼部位，唔入袋）；泒原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物卡多珠歸泒原裂境巢穴，圖鑑完成獎勵 +"+CADDO248.codex.jade+" 玉＋卡多符歸卡多區域頁。"; }
+function caddBreakTable248(){ return _nhBreakTable(MONSTER_CORE.devourgu248,()=>CADDO248.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞泒巨人相三處 — 泒原鎖（外殼部位，唔入袋）、泒原紋（可破弱點部位）、泒原紋（外殼部位，唔入袋）；泒原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物卡多珠歸泒原裂境巢穴，圖鑑完成獎勵 +"," 玉＋卡多符歸卡多區域頁。"); }
 function cadd248Tick(dt){ try{
   if(!G||!G.enemies) return; const c=caddState248(); if(!c) return;
   const p=G.player; const open=caddoGateOpen248(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -39215,7 +39124,7 @@ harness w247.* effect-vs-control（builder sandbox，唔入生產）：w247.miti
 const BILOXI247_IDS = ["devourmi247","leftmi247","rightmi247","mithicket247","grassmi247","hillmi247","creekmi247","rockmi247","windmi247","frostmi247"];
 const BILOXI247_POOL_IDS = ["mithicket247","grassmi247","hillmi247","creekmi247","rockmi247","windmi247","frostmi247"];
 const BILOXI247_ELITE_IDS = ["leftmi247","rightmi247"];
-function isBilo247Type(x){ return BILOXI247_IDS.indexOf(x)>=0; }
+function isBilo247Type(x){ return _nhIn(BILOXI247_IDS,x); }
 function biloContractSigned247(){ return _nhContractSigned("miplain_pact247","twinmi_pact247"); } /* WAVE-247-BILOXI：泌原契／雙泌契簽一契係開門前提 */
 function biloGatePath247(){ return _nhGatePath("biloxiGateOpen247","mispeaker247","tunica246"); }
 function biloxiGateOpen247(){ return biloGatePath247() && biloContractSigned247(); } /* WAVE-247-BILOXI：通關泇原裂境／獻納 200 玉／試煉討伐 左泌衛 精英相三路＋先簽泌原契或雙泌契先開門，通關泌原裂境 */
@@ -39281,8 +39190,7 @@ function biloBodyPill247(e){ if(!e||e.dead) return null; const c=(G)?G.bilo247:n
   if(isBilo247Type(e.type)&&miPhase247()==="window") return "潮窗・沿潮向 "+miLeanArrow247()+" 漂移 "+miDriftSpd247()+"/秒・擊殺掉比洛克西珠 +"+BILOXI247.mitide247.beadJade+" 玉";
   if(isBilo247Type(e.type)&&miPhase247()==="tele") return "泌潮預警・潮向 "+miLeanArrow247()+"・潮窗將至";
   return null; }
-function biloBreakTable247(){ const vc=MONSTER_CORE.devourmi247; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞泌巨人相三處 — 泌原鎖（外殼部位，唔入袋）、泌原紋（可破弱點部位）、泌原紋（外殼部位，唔入袋）；泌原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物比洛克西珠歸泌原裂境巢穴，圖鑑完成獎勵 +"+BILOXI247.codex.jade+" 玉＋比洛克西符歸比洛克西區域頁。"; }
+function biloBreakTable247(){ return _nhBreakTable(MONSTER_CORE.devourmi247,()=>BILOXI247.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞泌巨人相三處 — 泌原鎖（外殼部位，唔入袋）、泌原紋（可破弱點部位）、泌原紋（外殼部位，唔入袋）；泌原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物比洛克西珠歸泌原裂境巢穴，圖鑑完成獎勵 +"," 玉＋比洛克西符歸比洛克西區域頁。"); }
 function bilo247Tick(dt){ try{
   if(!G||!G.enemies) return; const c=biloState247(); if(!c) return;
   const p=G.player; const open=biloxiGateOpen247(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -39326,7 +39234,7 @@ harness w246.* effect-vs-control（builder sandbox，唔入生產）：w246.jiat
 const TUNICA246_IDS = ["devourjia246","leftjia246","rightjia246","jiathicket246","grassjia246","hilljia246","creekjia246","rockjia246","windjia246","frostjia246"];
 const TUNICA246_POOL_IDS = ["jiathicket246","grassjia246","hilljia246","creekjia246","rockjia246","windjia246","frostjia246"];
 const TUNICA246_ELITE_IDS = ["leftjia246","rightjia246"];
-function isTuni246Type(x){ return TUNICA246_IDS.indexOf(x)>=0; }
+function isTuni246Type(x){ return _nhIn(TUNICA246_IDS,x); }
 function tuniContractSigned246(){ return _nhContractSigned("jiaplain_pact246","twinjia_pact246"); } /* WAVE-246-TUNICA：泇原契／雙泇契簽一契係開門前提 */
 function tuniGatePath246(){ return _nhGatePath("tunicaGateOpen246","jiaspeaker246","natchez245"); }
 function tunicaGateOpen246(){ return tuniGatePath246() && tuniContractSigned246(); } /* WAVE-246-TUNICA：通關泂原裂境／獻納 200 玉／試煉討伐 左泇衛 精英相三路＋先簽泇原契或雙泇契先開門，通關泇原裂境 */
@@ -39392,8 +39300,7 @@ function tuniBodyPill246(e){ if(!e||e.dead) return null; const c=(G)?G.tuni246:n
   if(isTuni246Type(e.type)&&jiaPhase246()==="window") return "潮窗・沿潮向 "+jiaLeanArrow246()+" 漂移 "+jiaDriftSpd246()+"/秒・擊殺掉圖尼卡珠 +"+TUNICA246.jiatide246.beadJade+" 玉";
   if(isTuni246Type(e.type)&&jiaPhase246()==="tele") return "泇潮預警・潮向 "+jiaLeanArrow246()+"・潮窗將至";
   return null; }
-function tuniBreakTable246(){ const vc=MONSTER_CORE.devourjia246; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞泇巨人相三處 — 泇原鎖（外殼部位，唔入袋）、泇原紋（可破弱點部位）、泇原紋（外殼部位，唔入袋）；泇原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物圖尼卡珠歸泇原裂境巢穴，圖鑑完成獎勵 +"+TUNICA246.codex.jade+" 玉＋圖尼卡符歸圖尼卡區域頁。"; }
+function tuniBreakTable246(){ return _nhBreakTable(MONSTER_CORE.devourjia246,()=>TUNICA246.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞泇巨人相三處 — 泇原鎖（外殼部位，唔入袋）、泇原紋（可破弱點部位）、泇原紋（外殼部位，唔入袋）；泇原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物圖尼卡珠歸泇原裂境巢穴，圖鑑完成獎勵 +"," 玉＋圖尼卡符歸圖尼卡區域頁。"); }
 function tuni246Tick(dt){ try{
   if(!G||!G.enemies) return; const c=tuniState246(); if(!c) return;
   const p=G.player; const open=tunicaGateOpen246(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -39437,7 +39344,7 @@ harness w245.* effect-vs-control（builder sandbox，唔入生產）：w245.jion
 const NATCHEZ245_IDS = ["devourjiong245","leftjiong245","rightjiong245","jiongthicket245","grassjiong245","hilljiong245","creekjiong245","rockjiong245","windjiong245","frostjiong245"];
 const NATCHEZ245_POOL_IDS = ["jiongthicket245","grassjiong245","hilljiong245","creekjiong245","rockjiong245","windjiong245","frostjiong245"];
 const NATCHEZ245_ELITE_IDS = ["leftjiong245","rightjiong245"];
-function isNatc245Type(x){ return NATCHEZ245_IDS.indexOf(x)>=0; }
+function isNatc245Type(x){ return _nhIn(NATCHEZ245_IDS,x); }
 function natcContractSigned245(){ return _nhContractSigned("jiongplain_pact245","twinjiong_pact245"); } /* WAVE-245-NATCHEZ：泂原契／雙泂契簽一契係開門前提 */
 function natcGatePath245(){ return _nhGatePath("natchezGateOpen245","jiongspeaker245","yuchi244"); }
 function natchezGateOpen245(){ return natcGatePath245() && natcContractSigned245(); } /* WAVE-245-NATCHEZ：通關泀原裂境／獻納 200 玉／試煉討伐 左泂衛 精英相三路＋先簽泂原契或雙泂契先開門，通關泂原裂境 */
@@ -39503,8 +39410,7 @@ function natcBodyPill245(e){ if(!e||e.dead) return null; const c=(G)?G.natc245:n
   if(isNatc245Type(e.type)&&jiongPhase245()==="window") return "潮窗・沿潮向 "+jiongLeanArrow245()+" 漂移 "+jiongDriftSpd245()+"/秒・擊殺掉納奇茲珠 +"+NATCHEZ245.jiongtide245.beadJade+" 玉";
   if(isNatc245Type(e.type)&&jiongPhase245()==="tele") return "泂潮預警・潮向 "+jiongLeanArrow245()+"・潮窗將至";
   return null; }
-function natcBreakTable245(){ const vc=MONSTER_CORE.devourjiong245; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞泂巨人相三處 — 泂原鎖（外殼部位，唔入袋）、泂原紋（可破弱點部位）、泂原紋（外殼部位，唔入袋）；泂原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物納奇茲珠歸泂原裂境巢穴，圖鑑完成獎勵 +"+NATCHEZ245.codex.jade+" 玉＋納奇茲符歸納奇茲區域頁。"; }
+function natcBreakTable245(){ return _nhBreakTable(MONSTER_CORE.devourjiong245,()=>NATCHEZ245.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞泂巨人相三處 — 泂原鎖（外殼部位，唔入袋）、泂原紋（可破弱點部位）、泂原紋（外殼部位，唔入袋）；泂原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物納奇茲珠歸泂原裂境巢穴，圖鑑完成獎勵 +"," 玉＋納奇茲符歸納奇茲區域頁。"); }
 function natc245Tick(dt){ try{
   if(!G||!G.enemies) return; const c=natcState245(); if(!c) return;
   const p=G.player; const open=natchezGateOpen245(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -39548,7 +39454,7 @@ harness w244.* effect-vs-control（builder sandbox，唔入生產）：w244.siti
 const YUCHI244_IDS = ["devoursi244","leftsi244","rightsi244","sithicket244","grasssi244","hillsi244","creeksi244","rocksi244","windsi244","frostsi244"];
 const YUCHI244_POOL_IDS = ["sithicket244","grasssi244","hillsi244","creeksi244","rocksi244","windsi244","frostsi244"];
 const YUCHI244_ELITE_IDS = ["leftsi244","rightsi244"];
-function isYuch244Type(x){ return YUCHI244_IDS.indexOf(x)>=0; }
+function isYuch244Type(x){ return _nhIn(YUCHI244_IDS,x); }
 function yuchContractSigned244(){ return _nhContractSigned("siplain_pact244","twinsi_pact244"); } /* WAVE-244-YUCHI：泀原契／雙泀契簽一契係開門前提 */
 function yuchGatePath244(){ return _nhGatePath("yuchiGateOpen244","sispeaker244","tuscarora243"); }
 function yuchiGateOpen244(){ return yuchGatePath244() && yuchContractSigned244(); } /* WAVE-244-YUCHI：通關沲原裂境／獻納 200 玉／試煉討伐 左泀衛 精英相三路＋先簽泀原契或雙泀契先開門，通關泀原裂境 */
@@ -39614,8 +39520,7 @@ function yuchBodyPill244(e){ if(!e||e.dead) return null; const c=(G)?G.yuch244:n
   if(isYuch244Type(e.type)&&siPhase244()==="window") return "潮窗・沿潮向 "+siLeanArrow244()+" 漂移 "+siDriftSpd244()+"/秒・擊殺掉尤奇珠 +"+YUCHI244.sitide244.beadJade+" 玉";
   if(isYuch244Type(e.type)&&siPhase244()==="tele") return "泀潮預警・潮向 "+siLeanArrow244()+"・潮窗將至";
   return null; }
-function yuchBreakTable244(){ const vc=MONSTER_CORE.devoursi244; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞泀巨人相三處 — 泀原鎖（外殼部位，唔入袋）、泀原紋（可破弱點部位）、泀原紋（外殼部位，唔入袋）；泀原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物尤奇珠歸泀原裂境巢穴，圖鑑完成獎勵 +"+YUCHI244.codex.jade+" 玉＋尤奇符歸尤奇區域頁。"; }
+function yuchBreakTable244(){ return _nhBreakTable(MONSTER_CORE.devoursi244,()=>YUCHI244.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞泀巨人相三處 — 泀原鎖（外殼部位，唔入袋）、泀原紋（可破弱點部位）、泀原紋（外殼部位，唔入袋）；泀原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物尤奇珠歸泀原裂境巢穴，圖鑑完成獎勵 +"," 玉＋尤奇符歸尤奇區域頁。"); }
 function yuch244Tick(dt){ try{
   if(!G||!G.enemies) return; const c=yuchState244(); if(!c) return;
   const p=G.player; const open=yuchiGateOpen244(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -39659,7 +39564,7 @@ harness w243.* effect-vs-control（builder sandbox，唔入生產）：w243.tuot
 const TUSCARORA243_IDS = ["devourtuo243","lefttuo243","righttuo243","tuothicket243","grasstuo243","hilltuo243","creektuo243","rocktuo243","windtuo243","frosttuo243"];
 const TUSCARORA243_POOL_IDS = ["tuothicket243","grasstuo243","hilltuo243","creektuo243","rocktuo243","windtuo243","frosttuo243"];
 const TUSCARORA243_ELITE_IDS = ["lefttuo243","righttuo243"];
-function isTusc243Type(x){ return TUSCARORA243_IDS.indexOf(x)>=0; }
+function isTusc243Type(x){ return _nhIn(TUSCARORA243_IDS,x); }
 function tuscContractSigned243(){ return _nhContractSigned("tuoplain_pact243","twintuo_pact243"); } /* WAVE-243-TUSCARORA：沲原契／雙沲契簽一契係開門前提 */
 function tuscGatePath243(){ return _nhGatePath("tuscaroraGateOpen243","tuospeaker243","catawba242"); }
 function tuscaroraGateOpen243(){ return tuscGatePath243() && tuscContractSigned243(); } /* WAVE-243-TUSCARORA：通關沮原裂境／獻納 200 玉／試煉討伐 左沲衛 精英相三路＋先簽沲原契或雙沲契先開門，通關沲原裂境 */
@@ -39725,8 +39630,7 @@ function tuscBodyPill243(e){ if(!e||e.dead) return null; const c=(G)?G.tusc243:n
   if(isTusc243Type(e.type)&&tuoPhase243()==="window") return "潮窗・沿潮向 "+tuoLeanArrow243()+" 漂移 "+tuoDriftSpd243()+"/秒・擊殺掉圖斯卡羅拉珠 +"+TUSCARORA243.tuotide243.beadJade+" 玉";
   if(isTusc243Type(e.type)&&tuoPhase243()==="tele") return "沲潮預警・潮向 "+tuoLeanArrow243()+"・潮窗將至";
   return null; }
-function tuscBreakTable243(){ const vc=MONSTER_CORE.devourtuo243; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞沲巨人相三處 — 沲原鎖（外殼部位，唔入袋）、沲原紋（可破弱點部位）、沲原紋（外殼部位，唔入袋）；沲原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物圖斯卡羅拉珠歸沲原裂境巢穴，圖鑑完成獎勵 +"+TUSCARORA243.codex.jade+" 玉＋圖斯卡羅拉符歸圖斯卡羅拉區域頁。"; }
+function tuscBreakTable243(){ return _nhBreakTable(MONSTER_CORE.devourtuo243,()=>TUSCARORA243.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞沲巨人相三處 — 沲原鎖（外殼部位，唔入袋）、沲原紋（可破弱點部位）、沲原紋（外殼部位，唔入袋）；沲原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物圖斯卡羅拉珠歸沲原裂境巢穴，圖鑑完成獎勵 +"," 玉＋圖斯卡羅拉符歸圖斯卡羅拉區域頁。"); }
 function tusc243Tick(dt){ try{
   if(!G||!G.enemies) return; const c=tuscState243(); if(!c) return;
   const p=G.player; const open=tuscaroraGateOpen243(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -39770,7 +39674,7 @@ harness w242.* effect-vs-control（builder sandbox，唔入生產）：w242.juti
 const CATAWBA242_IDS = ["devourju242","leftju242","rightju242","juthicket242","grassju242","hillju242","creekju242","rockju242","windju242","frostju242"];
 const CATAWBA242_POOL_IDS = ["juthicket242","grassju242","hillju242","creekju242","rockju242","windju242","frostju242"];
 const CATAWBA242_ELITE_IDS = ["leftju242","rightju242"];
-function isCatw242Type(x){ return CATAWBA242_IDS.indexOf(x)>=0; }
+function isCatw242Type(x){ return _nhIn(CATAWBA242_IDS,x); }
 function catwContractSigned242(){ return _nhContractSigned("juplain_pact242","twinju_pact242"); } /* WAVE-242-CATAWBA：沮原契／雙沮契簽一契係開門前提 */
 function catwGatePath242(){ return _nhGatePath("catawbaGateOpen242","juspeaker242","muscogee241"); }
 function catawbaGateOpen242(){ return catwGatePath242() && catwContractSigned242(); } /* WAVE-242-CATAWBA：通關沭原裂境／獻納 200 玉／試煉討伐 左沮衛 精英相三路＋先簽沮原契或雙沮契先開門，通關沮原裂境 */
@@ -39836,8 +39740,7 @@ function catwBodyPill242(e){ if(!e||e.dead) return null; const c=(G)?G.catw242:n
   if(isCatw242Type(e.type)&&juPhase242()==="window") return "潮窗・沿潮向 "+juLeanArrow242()+" 漂移 "+juDriftSpd242()+"/秒・擊殺掉卡托巴珠 +"+CATAWBA242.jutide242.beadJade+" 玉";
   if(isCatw242Type(e.type)&&juPhase242()==="tele") return "沮潮預警・潮向 "+juLeanArrow242()+"・潮窗將至";
   return null; }
-function catwBreakTable242(){ const vc=MONSTER_CORE.devourju242; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞沮巨人相三處 — 沮原鎖（外殼部位，唔入袋）、沮原紋（可破弱點部位）、沮原紋（外殼部位，唔入袋）；沮原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物卡托巴珠歸沮原裂境巢穴，圖鑑完成獎勵 +"+CATAWBA242.codex.jade+" 玉＋卡托巴符歸卡托巴區域頁。"; }
+function catwBreakTable242(){ return _nhBreakTable(MONSTER_CORE.devourju242,()=>CATAWBA242.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞沮巨人相三處 — 沮原鎖（外殼部位，唔入袋）、沮原紋（可破弱點部位）、沮原紋（外殼部位，唔入袋）；沮原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物卡托巴珠歸沮原裂境巢穴，圖鑑完成獎勵 +"," 玉＋卡托巴符歸卡托巴區域頁。"); }
 function catw242Tick(dt){ try{
   if(!G||!G.enemies) return; const c=catwState242(); if(!c) return;
   const p=G.player; const open=catawbaGateOpen242(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -39880,7 +39783,7 @@ harness w241.* effect-vs-control（builder sandbox，唔入生產）：w241.shut
 const MUSCOGEE241_IDS = ["devourshu241","leftshu241","rightshu241","shuthicket241","grassshu241","hillshu241","creekshu241","rockshu241","windshu241","frostshu241"];
 const MUSCOGEE241_POOL_IDS = ["shuthicket241","grassshu241","hillshu241","creekshu241","rockshu241","windshu241","frostshu241"];
 const MUSCOGEE241_ELITE_IDS = ["leftshu241","rightshu241"];
-function isMusc241Type(x){ return MUSCOGEE241_IDS.indexOf(x)>=0; }
+function isMusc241Type(x){ return _nhIn(MUSCOGEE241_IDS,x); }
 function muscContractSigned241(){ return _nhContractSigned("shuplain_pact241","twinshu_pact241"); } /* WAVE-241-MUSCOGEE：沭原契／雙沭契簽一契係開門前提 */
 function muscGatePath241(){ return _nhGatePath("muscogeeGateOpen241","shuspeaker241","shawnee240"); }
 function muscogeeGateOpen241(){ return muscGatePath241() && muscContractSigned241(); } /* WAVE-241-MUSCOGEE：通關沬原裂境／獻納 200 玉／試煉討伐 左沭衛 精英相三路＋先簽沭原契或雙沭契先開門，通關沭原裂境 */
@@ -39946,8 +39849,7 @@ function muscBodyPill241(e){ if(!e||e.dead) return null; const c=(G)?G.musc241:n
   if(isMusc241Type(e.type)&&shuPhase241()==="window") return "潮窗・沿潮向 "+shuLeanArrow241()+" 漂移 "+shuDriftSpd241()+"/秒・擊殺掉馬斯科吉珠 +"+MUSCOGEE241.shutide241.beadJade+" 玉";
   if(isMusc241Type(e.type)&&shuPhase241()==="tele") return "沭潮預警・潮向 "+shuLeanArrow241()+"・潮窗將至";
   return null; }
-function muscBreakTable241(){ const vc=MONSTER_CORE.devourshu241; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞沭巨人相三處 — 沭原鎖（外殼部位，唔入袋）、沭原紋（可破弱點部位）、沭原紋（外殼部位，唔入袋）；沭原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物馬斯科吉珠歸沭原裂境巢穴，圖鑑完成獎勵 +"+MUSCOGEE241.codex.jade+" 玉＋馬斯科吉符歸馬斯科吉區域頁。"; }
+function muscBreakTable241(){ return _nhBreakTable(MONSTER_CORE.devourshu241,()=>MUSCOGEE241.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞沭巨人相三處 — 沭原鎖（外殼部位，唔入袋）、沭原紋（可破弱點部位）、沭原紋（外殼部位，唔入袋）；沭原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物馬斯科吉珠歸沭原裂境巢穴，圖鑑完成獎勵 +"," 玉＋馬斯科吉符歸馬斯科吉區域頁。"); }
 function musc241Tick(dt){ try{
   if(!G||!G.enemies) return; const c=muscState241(); if(!c) return;
   const p=G.player; const open=muscogeeGateOpen241(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -39990,7 +39892,7 @@ harness w240.* effect-vs-control（builder sandbox，唔入生產）：w240.meit
 const SHAWNEE240_IDS = ["devourmei240","leftmei240","rightmei240","meithicket240","grassmei240","hillmei240","creekmei240","rockmei240","windmei240","frostmei240"];
 const SHAWNEE240_POOL_IDS = ["meithicket240","grassmei240","hillmei240","creekmei240","rockmei240","windmei240","frostmei240"];
 const SHAWNEE240_ELITE_IDS = ["leftmei240","rightmei240"];
-function isShwn240Type(x){ return SHAWNEE240_IDS.indexOf(x)>=0; }
+function isShwn240Type(x){ return _nhIn(SHAWNEE240_IDS,x); }
 function shwnContractSigned240(){ return _nhContractSigned("meiplain_pact240","twinmei_pact240"); } /* WAVE-240-SHAWNEE：沬原契／雙沬契簽一契係開門前提 */
 function shwnGatePath240(){ return _nhGatePath("shawneeGateOpen240","meispeaker240","wendat239"); }
 function shawneeGateOpen240(){ return shwnGatePath240() && shwnContractSigned240(); } /* WAVE-240-SHAWNEE：通關沘原裂境／獻納 200 玉／試煉討伐 左沬衛 精英相三路＋先簽沬原契或雙沬契先開門，通關沬原裂境 */
@@ -40056,8 +39958,7 @@ function shwnBodyPill240(e){ if(!e||e.dead) return null; const c=(G)?G.shwn240:n
   if(isShwn240Type(e.type)&&meiPhase240()==="window") return "潮窗・沿潮向 "+meiLeanArrow240()+" 漂移 "+meiDriftSpd240()+"/秒・擊殺掉沙瓦尼珠 +"+SHAWNEE240.meitide240.beadJade+" 玉";
   if(isShwn240Type(e.type)&&meiPhase240()==="tele") return "沬潮預警・潮向 "+meiLeanArrow240()+"・潮窗將至";
   return null; }
-function shwnBreakTable240(){ const vc=MONSTER_CORE.devourmei240; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞沬巨人相三處 — 沬原鎖（外殼部位，唔入袋）、沬原紋（可破弱點部位）、沬原紋（外殼部位，唔入袋）；沬原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物沙瓦尼珠歸沬原裂境巢穴，圖鑑完成獎勵 +"+SHAWNEE240.codex.jade+" 玉＋沙瓦尼符歸沙瓦尼區域頁。"; }
+function shwnBreakTable240(){ return _nhBreakTable(MONSTER_CORE.devourmei240,()=>SHAWNEE240.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞沬巨人相三處 — 沬原鎖（外殼部位，唔入袋）、沬原紋（可破弱點部位）、沬原紋（外殼部位，唔入袋）；沬原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物沙瓦尼珠歸沬原裂境巢穴，圖鑑完成獎勵 +"," 玉＋沙瓦尼符歸沙瓦尼區域頁。"); }
 function shwn240Tick(dt){ try{
   if(!G||!G.enemies) return; const c=shwnState240(); if(!c) return;
   const p=G.player; const open=shawneeGateOpen240(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -40100,7 +40001,7 @@ harness w239.* effect-vs-control（builder sandbox，唔入生產）：w239.biti
 const WENDAT239_IDS = ["devourbi239","leftbi239","rightbi239","bithicket239","grassbi239","hillbi239","creekbi239","rockbi239","windbi239","frostbi239"];
 const WENDAT239_POOL_IDS = ["bithicket239","grassbi239","hillbi239","creekbi239","rockbi239","windbi239","frostbi239"];
 const WENDAT239_ELITE_IDS = ["leftbi239","rightbi239"];
-function isWndt239Type(x){ return WENDAT239_IDS.indexOf(x)>=0; }
+function isWndt239Type(x){ return _nhIn(WENDAT239_IDS,x); }
 function wndtContractSigned239(){ return _nhContractSigned("biplain_pact239","twinbi_pact239"); } /* WAVE-239-WENDAT：沘原契／雙沘契簽一契係開門前提 */
 function wndtGatePath239(){ return _nhGatePath("wendatGateOpen239","bispeaker239","atikamekw238"); }
 function wendatGateOpen239(){ return wndtGatePath239() && wndtContractSigned239(); } /* WAVE-239-WENDAT：通關汄原裂境／獻納 200 玉／試煉討伐 左沘衛 精英相三路＋先簽沘原契或雙沘契先開門，通關沘原裂境 */
@@ -40166,8 +40067,7 @@ function wndtBodyPill239(e){ if(!e||e.dead) return null; const c=(G)?G.wndt239:n
   if(isWndt239Type(e.type)&&biPhase239()==="window") return "潮窗・沿潮向 "+biLeanArrow239()+" 漂移 "+biDriftSpd239()+"/秒・擊殺掉溫達特珠 +"+WENDAT239.bitide239.beadJade+" 玉";
   if(isWndt239Type(e.type)&&biPhase239()==="tele") return "沘潮預警・潮向 "+biLeanArrow239()+"・潮窗將至";
   return null; }
-function wndtBreakTable239(){ const vc=MONSTER_CORE.devourbi239; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞沘巨人相三處 — 沘原鎖（外殼部位，唔入袋）、沘原紋（可破弱點部位）、沘原紋（外殼部位，唔入袋）；沘原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物溫達特珠歸沘原裂境巢穴，圖鑑完成獎勵 +"+WENDAT239.codex.jade+" 玉＋溫達特符歸溫達特區域頁。"; }
+function wndtBreakTable239(){ return _nhBreakTable(MONSTER_CORE.devourbi239,()=>WENDAT239.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞沘巨人相三處 — 沘原鎖（外殼部位，唔入袋）、沘原紋（可破弱點部位）、沘原紋（外殼部位，唔入袋）；沘原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物溫達特珠歸沘原裂境巢穴，圖鑑完成獎勵 +"," 玉＋溫達特符歸溫達特區域頁。"); }
 function wndt239Tick(dt){ try{
   if(!G||!G.enemies) return; const c=wndtState239(); if(!c) return;
   const p=G.player; const open=wendatGateOpen239(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -40210,7 +40110,7 @@ harness w238.* effect-vs-control（builder sandbox，唔入生產）：w238.went
 const ATIKAMEKW238_IDS = ["devourwen238","leftwen238","rightwen238","wenthicket238","grasswen238","hillwen238","creekwen238","rockwen238","windwen238","frostwen238"];
 const ATIKAMEKW238_POOL_IDS = ["wenthicket238","grasswen238","hillwen238","creekwen238","rockwen238","windwen238","frostwen238"];
 const ATIKAMEKW238_ELITE_IDS = ["leftwen238","rightwen238"];
-function isAtkm238Type(x){ return ATIKAMEKW238_IDS.indexOf(x)>=0; }
+function isAtkm238Type(x){ return _nhIn(ATIKAMEKW238_IDS,x); }
 function atkmContractSigned238(){ return _nhContractSigned("wenplain_pact238","twinwen_pact238"); } /* WAVE-238-ATIKAMEKW：汄原契／雙汄契簽一契係開門前提 */
 function atkmGatePath238(){ return _nhGatePath("atikamekwGateOpen238","wenspeaker238","naskapi237"); }
 function atikamekwGateOpen238(){ return atkmGatePath238() && atkmContractSigned238(); } /* WAVE-238-ATIKAMEKW：通關沂原裂境／獻納 200 玉／試煉討伐 左汄衛 精英相三路＋先簽汄原契或雙汄契先開門，通關汄原裂境 */
@@ -40276,8 +40176,7 @@ function atkmBodyPill238(e){ if(!e||e.dead) return null; const c=(G)?G.atkm238:n
   if(isAtkm238Type(e.type)&&wenPhase238()==="window") return "潮窗・沿潮向 "+wenLeanArrow238()+" 漂移 "+wenDriftSpd238()+"/秒・擊殺掉阿蒂卡梅克珠 +"+ATIKAMEKW238.wentide238.beadJade+" 玉";
   if(isAtkm238Type(e.type)&&wenPhase238()==="tele") return "汄潮預警・潮向 "+wenLeanArrow238()+"・潮窗將至";
   return null; }
-function atkmBreakTable238(){ const vc=MONSTER_CORE.devourwen238; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞汄巨人相三處 — 汄原鎖（外殼部位，唔入袋）、汄原紋（可破弱點部位）、汄原紋（外殼部位，唔入袋）；汄原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物阿蒂卡梅克珠歸汄原裂境巢穴，圖鑑完成獎勵 +"+ATIKAMEKW238.codex.jade+" 玉＋阿蒂卡梅克符歸阿蒂卡梅克區域頁。"; }
+function atkmBreakTable238(){ return _nhBreakTable(MONSTER_CORE.devourwen238,()=>ATIKAMEKW238.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞汄巨人相三處 — 汄原鎖（外殼部位，唔入袋）、汄原紋（可破弱點部位）、汄原紋（外殼部位，唔入袋）；汄原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物阿蒂卡梅克珠歸汄原裂境巢穴，圖鑑完成獎勵 +"," 玉＋阿蒂卡梅克符歸阿蒂卡梅克區域頁。"); }
 function atkm238Tick(dt){ try{
   if(!G||!G.enemies) return; const c=atkmState238(); if(!c) return;
   const p=G.player; const open=atikamekwGateOpen238(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -40320,7 +40219,7 @@ harness w237.* effect-vs-control（builder sandbox，唔入生產）：w237.yiti
 const NASKAPI237_IDS = ["devouryi237","leftyi237","rightyi237","yithicket237","grassyi237","hillyi237","creekyi237","rockyi237","windyi237","frostyi237"];
 const NASKAPI237_POOL_IDS = ["yithicket237","grassyi237","hillyi237","creekyi237","rockyi237","windyi237","frostyi237"];
 const NASKAPI237_ELITE_IDS = ["leftyi237","rightyi237"];
-function isNsk237Type(x){ return NASKAPI237_IDS.indexOf(x)>=0; }
+function isNsk237Type(x){ return _nhIn(NASKAPI237_IDS,x); }
 function nskContractSigned237(){ return _nhContractSigned("yiplain_pact237","twinyi_pact237"); } /* WAVE-237-NASKAPI：沂原契／雙沂契簽一契係開門前提 */
 function nskGatePath237(){ return _nhGatePath("naskapiGateOpen237","yispeaker237","mikmaq236"); }
 function naskapiGateOpen237(){ return nskGatePath237() && nskContractSigned237(); } /* WAVE-237-NASKAPI：通關沅原裂境／獻納 200 玉／試煉討伐 左沂衛 精英相三路＋先簽沂原契或雙沂契先開門，通關沂原裂境 */
@@ -40386,8 +40285,7 @@ function nskBodyPill237(e){ if(!e||e.dead) return null; const c=(G)?G.nsk237:nul
   if(isNsk237Type(e.type)&&yiPhase237()==="window") return "潮窗・沿潮向 "+yiLeanArrow237()+" 漂移 "+yiDriftSpd237()+"/秒・擊殺掉納斯卡皮珠 +"+NASKAPI237.yitide237.beadJade+" 玉";
   if(isNsk237Type(e.type)&&yiPhase237()==="tele") return "沂潮預警・潮向 "+yiLeanArrow237()+"・潮窗將至";
   return null; }
-function nskBreakTable237(){ const vc=MONSTER_CORE.devouryi237; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞沂巨人相三處 — 沂原鎖（外殼部位，唔入袋）、沂原紋（可破弱點部位）、沂原紋（外殼部位，唔入袋）；沂原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物納斯卡皮珠歸沂原裂境巢穴，圖鑑完成獎勵 +"+NASKAPI237.codex.jade+" 玉＋納斯卡皮符歸納斯卡皮區域頁。"; }
+function nskBreakTable237(){ return _nhBreakTable(MONSTER_CORE.devouryi237,()=>NASKAPI237.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞沂巨人相三處 — 沂原鎖（外殼部位，唔入袋）、沂原紋（可破弱點部位）、沂原紋（外殼部位，唔入袋）；沂原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物納斯卡皮珠歸沂原裂境巢穴，圖鑑完成獎勵 +"," 玉＋納斯卡皮符歸納斯卡皮區域頁。"); }
 function nsk237Tick(dt){ try{
   if(!G||!G.enemies) return; const c=nskState237(); if(!c) return;
   const p=G.player; const open=naskapiGateOpen237(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -40430,7 +40328,7 @@ harness w236.* effect-vs-control（builder sandbox，唔入生產）：w236.yuan
 const MIKMAQ236_IDS = ["devouryuan236","leftyuan236","rightyuan236","yuanthicket236","grassyuan236","hillyuan236","creekyuan236","rockyuan236","windyuan236","frostyuan236"];
 const MIKMAQ236_POOL_IDS = ["yuanthicket236","grassyuan236","hillyuan236","creekyuan236","rockyuan236","windyuan236","frostyuan236"];
 const MIKMAQ236_ELITE_IDS = ["leftyuan236","rightyuan236"];
-function isMkm236Type(x){ return MIKMAQ236_IDS.indexOf(x)>=0; }
+function isMkm236Type(x){ return _nhIn(MIKMAQ236_IDS,x); }
 function mkmContractSigned236(){ return _nhContractSigned("yuanplain_pact236","twinyuan_pact236"); } /* WAVE-236-MIKMAQ：沅原契／雙沅契簽一契係開門前提 */
 function mkmGatePath236(){ return _nhGatePath("mikmaqGateOpen236","yuanspeaker236","maliseet235"); }
 function mikmaqGateOpen236(){ return mkmGatePath236() && mkmContractSigned236(); } /* WAVE-236-MIKMAQ：通關澐原裂境／獻納 200 玉／試煉討伐 左沅衛 精英相三路＋先簽沅原契或雙沅契先開門，通關沅原裂境 */
@@ -40496,8 +40394,7 @@ function mkmBodyPill236(e){ if(!e||e.dead) return null; const c=(G)?G.mkm236:nul
   if(isMkm236Type(e.type)&&yuanPhase236()==="window") return "潮窗・沿潮向 "+yuanLeanArrow236()+" 漂移 "+yuanDriftSpd236()+"/秒・擊殺掉米克馬克珠 +"+MIKMAQ236.yuantide236.beadJade+" 玉";
   if(isMkm236Type(e.type)&&yuanPhase236()==="tele") return "沅潮預警・潮向 "+yuanLeanArrow236()+"・潮窗將至";
   return null; }
-function mkmBreakTable236(){ const vc=MONSTER_CORE.devouryuan236; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞沅巨人相三處 — 沅原鎖（外殼部位，唔入袋）、沅原紋（可破弱點部位）、沅原紋（外殼部位，唔入袋）；沅原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物米克馬克珠歸沅原裂境巢穴，圖鑑完成獎勵 +"+MIKMAQ236.codex.jade+" 玉＋米克馬克符歸米克馬克區域頁。"; }
+function mkmBreakTable236(){ return _nhBreakTable(MONSTER_CORE.devouryuan236,()=>MIKMAQ236.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞沅巨人相三處 — 沅原鎖（外殼部位，唔入袋）、沅原紋（可破弱點部位）、沅原紋（外殼部位，唔入袋）；沅原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物米克馬克珠歸沅原裂境巢穴，圖鑑完成獎勵 +"," 玉＋米克馬克符歸米克馬克區域頁。"); }
 function mkm236Tick(dt){ try{
   if(!G||!G.enemies) return; const c=mkmState236(); if(!c) return;
   const p=G.player; const open=mikmaqGateOpen236(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -40540,7 +40437,7 @@ harness w235.* effect-vs-control（builder sandbox，唔入生產）：w235.yunt
 const MALISEET235_IDS = ["devouryun235","leftyun235","rightyun235","yunthicket235","grassyun235","hillyun235","creekyun235","rockyun235","windyun235","frostyun235"];
 const MALISEET235_POOL_IDS = ["yunthicket235","grassyun235","hillyun235","creekyun235","rockyun235","windyun235","frostyun235"];
 const MALISEET235_ELITE_IDS = ["leftyun235","rightyun235"];
-function isMls235Type(x){ return MALISEET235_IDS.indexOf(x)>=0; }
+function isMls235Type(x){ return _nhIn(MALISEET235_IDS,x); }
 function mlsContractSigned235(){ return _nhContractSigned("yunplain_pact235","twinyun_pact235"); } /* WAVE-235-MALISEET：澐原契／雙澐契簽一契係開門前提 */
 function mlsGatePath235(){ return _nhGatePath("maliseetGateOpen235","yunspeaker235","passamaquoddy234"); }
 function maliseetGateOpen235(){ return mlsGatePath235() && mlsContractSigned235(); } /* WAVE-235-MALISEET：通關洺原裂境／獻納 200 玉／試煉討伐 左澐衛 精英相三路＋先簽澐原契或雙澐契先開門，通關澐原裂境 */
@@ -40606,8 +40503,7 @@ function mlsBodyPill235(e){ if(!e||e.dead) return null; const c=(G)?G.mls235:nul
   if(isMls235Type(e.type)&&yunPhase235()==="window") return "潮窗・沿潮向 "+yunLeanArrow235()+" 漂移 "+yunDriftSpd235()+"/秒・擊殺掉馬利西特珠 +"+MALISEET235.yuntide235.beadJade+" 玉";
   if(isMls235Type(e.type)&&yunPhase235()==="tele") return "澐潮預警・潮向 "+yunLeanArrow235()+"・潮窗將至";
   return null; }
-function mlsBreakTable235(){ const vc=MONSTER_CORE.devouryun235; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澐巨人相三處 — 澐原鎖（外殼部位，唔入袋）、澐原紋（可破弱點部位）、澐原紋（外殼部位，唔入袋）；澐原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物馬利西特珠歸澐原裂境巢穴，圖鑑完成獎勵 +"+MALISEET235.codex.jade+" 玉＋馬利西特符歸馬利西特區域頁。"; }
+function mlsBreakTable235(){ return _nhBreakTable(MONSTER_CORE.devouryun235,()=>MALISEET235.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澐巨人相三處 — 澐原鎖（外殼部位，唔入袋）、澐原紋（可破弱點部位）、澐原紋（外殼部位，唔入袋）；澐原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物馬利西特珠歸澐原裂境巢穴，圖鑑完成獎勵 +"," 玉＋馬利西特符歸馬利西特區域頁。"); }
 function mls235Tick(dt){ try{
   if(!G||!G.enemies) return; const c=mlsState235(); if(!c) return;
   const p=G.player; const open=maliseetGateOpen235(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -40650,7 +40546,7 @@ harness w234.* effect-vs-control（builder sandbox，唔入生產）：w234.ming
 const PASSAMAQUODDY234_IDS = ["devourming234","leftming234","rightming234","mingthicket234","grassming234","hillming234","creekming234","rockming234","windming234","frostming234"];
 const PASSAMAQUODDY234_POOL_IDS = ["mingthicket234","grassming234","hillming234","creekming234","rockming234","windming234","frostming234"];
 const PASSAMAQUODDY234_ELITE_IDS = ["leftming234","rightming234"];
-function isPsq234Type(x){ return PASSAMAQUODDY234_IDS.indexOf(x)>=0; }
+function isPsq234Type(x){ return _nhIn(PASSAMAQUODDY234_IDS,x); }
 function psqContractSigned234(){ return _nhContractSigned("mingplain_pact234","twinming_pact234"); } /* WAVE-234-PASSAMAQUODDY：洺原契／雙洺契簽一契係開門前提 */
 function psqGatePath234(){ return _nhGatePath("passamaquoddyGateOpen234","mingspeaker234","penobscot233"); }
 function passamaquoddyGateOpen234(){ return psqGatePath234() && psqContractSigned234(); } /* WAVE-234-PASSAMAQUODDY：通關泠原裂境／獻納 200 玉／試煉討伐 左洺衛 精英相三路＋先簽洺原契或雙洺契先開門，通關洺原裂境 */
@@ -40716,8 +40612,7 @@ function psqBodyPill234(e){ if(!e||e.dead) return null; const c=(G)?G.psq234:nul
   if(isPsq234Type(e.type)&&mingPhase234()==="window") return "潮窗・沿潮向 "+mingLeanArrow234()+" 漂移 "+mingDriftSpd234()+"/秒・擊殺掉帕薩馬科迪珠 +"+PASSAMAQUODDY234.mingtide234.beadJade+" 玉";
   if(isPsq234Type(e.type)&&mingPhase234()==="tele") return "洺潮預警・潮向 "+mingLeanArrow234()+"・潮窗將至";
   return null; }
-function psqBreakTable234(){ const vc=MONSTER_CORE.devourming234; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞洺巨人相三處 — 洺原鎖（外殼部位，唔入袋）、洺原紋（可破弱點部位）、洺原紋（外殼部位，唔入袋）；洺原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物帕薩馬科迪珠歸洺原裂境巢穴，圖鑑完成獎勵 +"+PASSAMAQUODDY234.codex.jade+" 玉＋帕薩馬科迪符歸帕薩馬科迪區域頁。"; }
+function psqBreakTable234(){ return _nhBreakTable(MONSTER_CORE.devourming234,()=>PASSAMAQUODDY234.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞洺巨人相三處 — 洺原鎖（外殼部位，唔入袋）、洺原紋（可破弱點部位）、洺原紋（外殼部位，唔入袋）；洺原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物帕薩馬科迪珠歸洺原裂境巢穴，圖鑑完成獎勵 +"," 玉＋帕薩馬科迪符歸帕薩馬科迪區域頁。"); }
 function psq234Tick(dt){ try{
   if(!G||!G.enemies) return; const c=psqState234(); if(!c) return;
   const p=G.player; const open=passamaquoddyGateOpen234(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -40760,7 +40655,7 @@ harness w233.* effect-vs-control（builder sandbox，唔入生產）：w233.ling
 const PENOBSCOT233_IDS = ["devourling233","leftling233","rightling233","lingthicket233","grassling233","hillling233","creekling233","rockling233","windling233","frostling233"];
 const PENOBSCOT233_POOL_IDS = ["lingthicket233","grassling233","hillling233","creekling233","rockling233","windling233","frostling233"];
 const PENOBSCOT233_ELITE_IDS = ["leftling233","rightling233"];
-function isPnb233Type(x){ return PENOBSCOT233_IDS.indexOf(x)>=0; }
+function isPnb233Type(x){ return _nhIn(PENOBSCOT233_IDS,x); }
 function pnbContractSigned233(){ return _nhContractSigned("lingplain_pact233","twinling_pact233"); } /* WAVE-233-PENOBSCOT：泠原契／雙泠契簽一契係開門前提 */
 function pnbGatePath233(){ return _nhGatePath("penobscotGateOpen233","lingspeaker233","pennacook232"); }
 function penobscotGateOpen233(){ return pnbGatePath233() && pnbContractSigned233(); } /* WAVE-233-PENOBSCOT：通關瀠原裂境／獻納 200 玉／試煉討伐 左泠衛 精英相三路＋先簽泠原契或雙泠契先開門，通關泠原裂境 */
@@ -40826,8 +40721,7 @@ function pnbBodyPill233(e){ if(!e||e.dead) return null; const c=(G)?G.pnb233:nul
   if(isPnb233Type(e.type)&&lingPhase233()==="window") return "潮窗・沿潮向 "+lingLeanArrow233()+" 漂移 "+lingDriftSpd233()+"/秒・擊殺掉佩諾布斯科特珠 +"+PENOBSCOT233.lingtide233.beadJade+" 玉";
   if(isPnb233Type(e.type)&&lingPhase233()==="tele") return "泠潮預警・潮向 "+lingLeanArrow233()+"・潮窗將至";
   return null; }
-function pnbBreakTable233(){ const vc=MONSTER_CORE.devourling233; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞泠巨人相三處 — 泠原鎖（外殼部位，唔入袋）、泠原紋（可破弱點部位）、泠原紋（外殼部位，唔入袋）；泠原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物佩諾布斯科特珠歸泠原裂境巢穴，圖鑑完成獎勵 +"+PENOBSCOT233.codex.jade+" 玉＋佩諾布斯科特符歸佩諾布斯科特區域頁。"; }
+function pnbBreakTable233(){ return _nhBreakTable(MONSTER_CORE.devourling233,()=>PENOBSCOT233.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞泠巨人相三處 — 泠原鎖（外殼部位，唔入袋）、泠原紋（可破弱點部位）、泠原紋（外殼部位，唔入袋）；泠原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物佩諾布斯科特珠歸泠原裂境巢穴，圖鑑完成獎勵 +"," 玉＋佩諾布斯科特符歸佩諾布斯科特區域頁。"); }
 function pnb233Tick(dt){ try{
   if(!G||!G.enemies) return; const c=pnbState233(); if(!c) return;
   const p=G.player; const open=penobscotGateOpen233(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -40870,7 +40764,7 @@ harness w232.* effect-vs-control（builder sandbox，唔入生產）：w232.ying
 const PENNACOOK232_IDS = ["devourying232","leftying232","rightying232","yingthicket232","grassying232","hillying232","creekying232","rockying232","windying232","frostying232"];
 const PENNACOOK232_POOL_IDS = ["yingthicket232","grassying232","hillying232","creekying232","rockying232","windying232","frostying232"];
 const PENNACOOK232_ELITE_IDS = ["leftying232","rightying232"];
-function isPen232Type(x){ return PENNACOOK232_IDS.indexOf(x)>=0; }
+function isPen232Type(x){ return _nhIn(PENNACOOK232_IDS,x); }
 function penContractSigned232(){ return _nhContractSigned("yingplain_pact232","twinying_pact232"); } /* WAVE-232-PENNACOOK：瀠原契／雙瀠契簽一契係開門前提 */
 function penGatePath232(){ return _nhGatePath("pennacookGateOpen232","yingspeaker232","abenaki231"); }
 function pennacookGateOpen232(){ return penGatePath232() && penContractSigned232(); } /* WAVE-232-PENNACOOK：通關淙原裂境／獻納 200 玉／試煉討伐 左瀠衛 精英相三路＋先簽瀠原契或雙瀠契先開門，通關瀠原裂境 */
@@ -40936,8 +40830,7 @@ function penBodyPill232(e){ if(!e||e.dead) return null; const c=(G)?G.pen232:nul
   if(isPen232Type(e.type)&&yingPhase232()==="window") return "潮窗・沿潮向 "+yingLeanArrow232()+" 漂移 "+yingDriftSpd232()+"/秒・擊殺掉佩納庫克珠 +"+PENNACOOK232.yingtide232.beadJade+" 玉";
   if(isPen232Type(e.type)&&yingPhase232()==="tele") return "瀠潮預警・潮向 "+yingLeanArrow232()+"・潮窗將至";
   return null; }
-function penBreakTable232(){ const vc=MONSTER_CORE.devourying232; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞瀠巨人相三處 — 瀠原鎖（外殼部位，唔入袋）、瀠原紋（可破弱點部位）、瀠原紋（外殼部位，唔入袋）；瀠原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物佩納庫克珠歸瀠原裂境巢穴，圖鑑完成獎勵 +"+PENNACOOK232.codex.jade+" 玉＋佩納庫克符歸佩納庫克區域頁。"; }
+function penBreakTable232(){ return _nhBreakTable(MONSTER_CORE.devourying232,()=>PENNACOOK232.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞瀠巨人相三處 — 瀠原鎖（外殼部位，唔入袋）、瀠原紋（可破弱點部位）、瀠原紋（外殼部位，唔入袋）；瀠原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物佩納庫克珠歸瀠原裂境巢穴，圖鑑完成獎勵 +"," 玉＋佩納庫克符歸佩納庫克區域頁。"); }
 function pen232Tick(dt){ try{
   if(!G||!G.enemies) return; const c=penState232(); if(!c) return;
   const p=G.player; const open=pennacookGateOpen232(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -40980,7 +40873,7 @@ harness w231.* effect-vs-control（builder sandbox，唔入生產）：w231.cong
 const ABENAKI231_IDS = ["devourcong231","leftcong231","rightcong231","congthicket231","grasscong231","hillcong231","creekcong231","rockcong231","windcong231","frostcong231"];
 const ABENAKI231_POOL_IDS = ["congthicket231","grasscong231","hillcong231","creekcong231","rockcong231","windcong231","frostcong231"];
 const ABENAKI231_ELITE_IDS = ["leftcong231","rightcong231"];
-function isAb231Type(x){ return ABENAKI231_IDS.indexOf(x)>=0; }
+function isAb231Type(x){ return _nhIn(ABENAKI231_IDS,x); }
 function abContractSigned231(){ return _nhContractSigned("congplain_pact231","twincong_pact231"); } /* WAVE-231-ABENAKI：淙原契／雙淙契簽一契係開門前提 */
 function abGatePath231(){ return _nhGatePath("abenakiGateOpen231","congspeaker231","massachusett230"); }
 function abenakiGateOpen231(){ return abGatePath231() && abContractSigned231(); } /* WAVE-231-ABENAKI：通關澌原裂境／獻納 200 玉／試煉討伐 左淙衛 精英相三路＋先簽淙原契或雙淙契先開門，通關淙原裂境 */
@@ -41046,8 +40939,7 @@ function abBodyPill231(e){ if(!e||e.dead) return null; const c=(G)?G.ab231:null;
   if(isAb231Type(e.type)&&congPhase231()==="window") return "潮窗・沿潮向 "+congLeanArrow231()+" 漂移 "+congDriftSpd231()+"/秒・擊殺掉阿貝納基珠 +"+ABENAKI231.congtide231.beadJade+" 玉";
   if(isAb231Type(e.type)&&congPhase231()==="tele") return "淙潮預警・潮向 "+congLeanArrow231()+"・潮窗將至";
   return null; }
-function abBreakTable231(){ const vc=MONSTER_CORE.devourcong231; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞淙巨人相三處 — 淙原鎖（外殼部位，唔入袋）、淙原紋（可破弱點部位）、淙原紋（外殼部位，唔入袋）；淙原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物阿貝納基珠歸淙原裂境巢穴，圖鑑完成獎勵 +"+ABENAKI231.codex.jade+" 玉＋阿貝納基符歸阿貝納基區域頁。"; }
+function abBreakTable231(){ return _nhBreakTable(MONSTER_CORE.devourcong231,()=>ABENAKI231.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞淙巨人相三處 — 淙原鎖（外殼部位，唔入袋）、淙原紋（可破弱點部位）、淙原紋（外殼部位，唔入袋）；淙原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物阿貝納基珠歸淙原裂境巢穴，圖鑑完成獎勵 +"," 玉＋阿貝納基符歸阿貝納基區域頁。"); }
 function ab231Tick(dt){ try{
   if(!G||!G.enemies) return; const c=abState231(); if(!c) return;
   const p=G.player; const open=abenakiGateOpen231(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -41090,7 +40982,7 @@ harness w230.* effect-vs-control（builder sandbox，唔入生產）：w230.siti
 const MASSACHUSETT230_IDS = ["devoursi230","leftsi230","rightsi230","sithicket230","grasssi230","hillsi230","creeksi230","rocksi230","windsi230","frostsi230"];
 const MASSACHUSETT230_POOL_IDS = ["sithicket230","grasssi230","hillsi230","creeksi230","rocksi230","windsi230","frostsi230"];
 const MASSACHUSETT230_ELITE_IDS = ["leftsi230","rightsi230"];
-function isMs230Type(x){ return MASSACHUSETT230_IDS.indexOf(x)>=0; }
+function isMs230Type(x){ return _nhIn(MASSACHUSETT230_IDS,x); }
 function msContractSigned230(){ return _nhContractSigned("siplain_pact230","twinsi_pact230"); } /* WAVE-230-MASSACHUSETT：澌原契／雙澌契簽一契係開門前提 */
 function msGatePath230(){ return _nhGatePath("massachusettGateOpen230","sispeaker230","nipmuc229"); }
 function massachusettGateOpen230(){ return msGatePath230() && msContractSigned230(); } /* WAVE-230-MASSACHUSETT：通關潺原裂境／獻納 200 玉／試煉討伐 左澌衛 精英相三路＋先簽澌原契或雙澌契先開門，通關澌原裂境 */
@@ -41156,8 +41048,7 @@ function msBodyPill230(e){ if(!e||e.dead) return null; const c=(G)?G.ms230:null;
   if(isMs230Type(e.type)&&siPhase230()==="window") return "潮窗・沿潮向 "+siLeanArrow230()+" 漂移 "+siDriftSpd230()+"/秒・擊殺掉馬薩諸塞珠 +"+MASSACHUSETT230.sitide230.beadJade+" 玉";
   if(isMs230Type(e.type)&&siPhase230()==="tele") return "澌潮預警・潮向 "+siLeanArrow230()+"・潮窗將至";
   return null; }
-function msBreakTable230(){ const vc=MONSTER_CORE.devoursi230; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澌巨人相三處 — 澌原鎖（外殼部位，唔入袋）、澌原紋（可破弱點部位）、澌原紋（外殼部位，唔入袋）；澌原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物馬薩諸塞珠歸澌原裂境巢穴，圖鑑完成獎勵 +"+MASSACHUSETT230.codex.jade+" 玉＋馬薩諸塞符歸馬薩諸塞區域頁。"; }
+function msBreakTable230(){ return _nhBreakTable(MONSTER_CORE.devoursi230,()=>MASSACHUSETT230.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澌巨人相三處 — 澌原鎖（外殼部位，唔入袋）、澌原紋（可破弱點部位）、澌原紋（外殼部位，唔入袋）；澌原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物馬薩諸塞珠歸澌原裂境巢穴，圖鑑完成獎勵 +"," 玉＋馬薩諸塞符歸馬薩諸塞區域頁。"); }
 function ms230Tick(dt){ try{
   if(!G||!G.enemies) return; const c=msState230(); if(!c) return;
   const p=G.player; const open=massachusettGateOpen230(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -41200,7 +41091,7 @@ harness w229.* effect-vs-control（builder sandbox，唔入生產）：w229.chan
 const NIPMUC229_IDS = ["devourchan229","leftchan229","rightchan229","chanthicket229","grasschan229","hillchan229","creekchan229","rockchan229","windchan229","frostchan229"];
 const NIPMUC229_POOL_IDS = ["chanthicket229","grasschan229","hillchan229","creekchan229","rockchan229","windchan229","frostchan229"];
 const NIPMUC229_ELITE_IDS = ["leftchan229","rightchan229"];
-function isNp229Type(x){ return NIPMUC229_IDS.indexOf(x)>=0; }
+function isNp229Type(x){ return _nhIn(NIPMUC229_IDS,x); }
 function npContractSigned229(){ return _nhContractSigned("chanplain_pact229","twinchan_pact229"); } /* WAVE-229-NIPMUC：潺原契／雙潺契簽一契係開門前提 */
 function npGatePath229(){ return _nhGatePath("nipmucGateOpen229","chanspeaker229","mohegan228"); }
 function nipmucGateOpen229(){ return npGatePath229() && npContractSigned229(); } /* WAVE-229-NIPMUC：通關漶原裂境／獻納 200 玉／試煉討伐 左潺衛 精英相三路＋先簽潺原契或雙潺契先開門，通關潺原裂境 */
@@ -41266,8 +41157,7 @@ function npBodyPill229(e){ if(!e||e.dead) return null; const c=(G)?G.np229:null;
   if(isNp229Type(e.type)&&chanPhase229()==="window") return "潮窗・沿潮向 "+chanLeanArrow229()+" 漂移 "+chanDriftSpd229()+"/秒・擊殺掉尼普穆克珠 +"+NIPMUC229.chantide229.beadJade+" 玉";
   if(isNp229Type(e.type)&&chanPhase229()==="tele") return "潺潮預警・潮向 "+chanLeanArrow229()+"・潮窗將至";
   return null; }
-function npBreakTable229(){ const vc=MONSTER_CORE.devourchan229; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞潺巨人相三處 — 潺原鎖（外殼部位，唔入袋）、潺原紋（可破弱點部位）、潺原紋（外殼部位，唔入袋）；潺原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物尼普穆克珠歸潺原裂境巢穴，圖鑑完成獎勵 +"+NIPMUC229.codex.jade+" 玉＋尼普穆克符歸尼普穆克區域頁。"; }
+function npBreakTable229(){ return _nhBreakTable(MONSTER_CORE.devourchan229,()=>NIPMUC229.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞潺巨人相三處 — 潺原鎖（外殼部位，唔入袋）、潺原紋（可破弱點部位）、潺原紋（外殼部位，唔入袋）；潺原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物尼普穆克珠歸潺原裂境巢穴，圖鑑完成獎勵 +"," 玉＋尼普穆克符歸尼普穆克區域頁。"); }
 function np229Tick(dt){ try{
   if(!G||!G.enemies) return; const c=npState229(); if(!c) return;
   const p=G.player; const open=nipmucGateOpen229(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -41310,7 +41200,7 @@ harness w228.* effect-vs-control（builder sandbox，唔入生產）：w228.huan
 const MOHEGAN228_IDS = ["devourhuan228","lefthuan228","righthuan228","huanthicket228","grasshuan228","hillhuan228","creekhuan228","rockhuan228","windhuan228","frosthuan228"];
 const MOHEGAN228_POOL_IDS = ["huanthicket228","grasshuan228","hillhuan228","creekhuan228","rockhuan228","windhuan228","frosthuan228"];
 const MOHEGAN228_ELITE_IDS = ["lefthuan228","righthuan228"];
-function isMh228Type(x){ return MOHEGAN228_IDS.indexOf(x)>=0; }
+function isMh228Type(x){ return _nhIn(MOHEGAN228_IDS,x); }
 function mhContractSigned228(){ return _nhContractSigned("huanplain_pact228","twinhuan_pact228"); } /* WAVE-228-MOHEGAN：漶原契／雙漶契簽一契係開門前提 */
 function mhGatePath228(){ return _nhGatePath("moheganGateOpen228","huanspeaker228","pequot227"); }
 function moheganGateOpen228(){ return mhGatePath228() && mhContractSigned228(); } /* WAVE-228-MOHEGAN：通關濬原裂境／獻納 200 玉／試煉討伐 左漶衛 精英相三路＋先簽漶原契或雙漶契先開門，通關漶原裂境 */
@@ -41376,8 +41266,7 @@ function mhBodyPill228(e){ if(!e||e.dead) return null; const c=(G)?G.mh228:null;
   if(isMh228Type(e.type)&&huanPhase228()==="window") return "潮窗・沿潮向 "+huanLeanArrow228()+" 漂移 "+huanDriftSpd228()+"/秒・擊殺掉莫希干珠 +"+MOHEGAN228.huantide228.beadJade+" 玉";
   if(isMh228Type(e.type)&&huanPhase228()==="tele") return "漶潮預警・潮向 "+huanLeanArrow228()+"・潮窗將至";
   return null; }
-function mhBreakTable228(){ const vc=MONSTER_CORE.devourhuan228; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞漶巨人相三處 — 漶原鎖（外殼部位，唔入袋）、漶原紋（可破弱點部位）、漶原紋（外殼部位，唔入袋）；漶原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物莫希干珠歸漶原裂境巢穴，圖鑑完成獎勵 +"+MOHEGAN228.codex.jade+" 玉＋莫希干符歸莫希干區域頁。"; }
+function mhBreakTable228(){ return _nhBreakTable(MONSTER_CORE.devourhuan228,()=>MOHEGAN228.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞漶巨人相三處 — 漶原鎖（外殼部位，唔入袋）、漶原紋（可破弱點部位）、漶原紋（外殼部位，唔入袋）；漶原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物莫希干珠歸漶原裂境巢穴，圖鑑完成獎勵 +"," 玉＋莫希干符歸莫希干區域頁。"); }
 function mh228Tick(dt){ try{
   if(!G||!G.enemies) return; const c=mhState228(); if(!c) return;
   const p=G.player; const open=moheganGateOpen228(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -41420,7 +41309,7 @@ harness w227.* effect-vs-control（builder sandbox，唔入生產）：w227.junt
 const PEQUOT227_IDS = ["devourjun227","leftjun227","rightjun227","junthicket227","grassjun227","hilljun227","creekjun227","rockjun227","windjun227","frostjun227"];
 const PEQUOT227_POOL_IDS = ["junthicket227","grassjun227","hilljun227","creekjun227","rockjun227","windjun227","frostjun227"];
 const PEQUOT227_ELITE_IDS = ["leftjun227","rightjun227"];
-function isPq227Type(x){ return PEQUOT227_IDS.indexOf(x)>=0; }
+function isPq227Type(x){ return _nhIn(PEQUOT227_IDS,x); }
 function pqContractSigned227(){ return _nhContractSigned("junplain_pact227","twinjun_pact227"); } /* WAVE-227-PEQUOT：濬原契／雙濬契簽一契係開門前提 */
 function pqGatePath227(){ return _nhGatePath("pequotGateOpen227","junspeaker227","narragansett226"); }
 function pequotGateOpen227(){ return pqGatePath227() && pqContractSigned227(); } /* WAVE-227-PEQUOT：通關澹原裂境／獻納 200 玉／試煉討伐 左濬衛 精英相三路＋先簽濬原契或雙濬契先開門，通關濬原裂境 */
@@ -41486,8 +41375,7 @@ function pqBodyPill227(e){ if(!e||e.dead) return null; const c=(G)?G.pq227:null;
   if(isPq227Type(e.type)&&junPhase227()==="window") return "潮窗・沿潮向 "+junLeanArrow227()+" 漂移 "+junDriftSpd227()+"/秒・擊殺掉佩科特珠 +"+PEQUOT227.juntide227.beadJade+" 玉";
   if(isPq227Type(e.type)&&junPhase227()==="tele") return "濬潮預警・潮向 "+junLeanArrow227()+"・潮窗將至";
   return null; }
-function pqBreakTable227(){ const vc=MONSTER_CORE.devourjun227; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞濬巨人相三處 — 濬原鎖（外殼部位，唔入袋）、濬原紋（可破弱點部位）、濬原紋（外殼部位，唔入袋）；濬原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物佩科特珠歸濬原裂境巢穴，圖鑑完成獎勵 +"+PEQUOT227.codex.jade+" 玉＋佩科特符歸佩科特區域頁。"; }
+function pqBreakTable227(){ return _nhBreakTable(MONSTER_CORE.devourjun227,()=>PEQUOT227.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞濬巨人相三處 — 濬原鎖（外殼部位，唔入袋）、濬原紋（可破弱點部位）、濬原紋（外殼部位，唔入袋）；濬原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物佩科特珠歸濬原裂境巢穴，圖鑑完成獎勵 +"," 玉＋佩科特符歸佩科特區域頁。"); }
 function pq227Tick(dt){ try{
   if(!G||!G.enemies) return; const c=pqState227(); if(!c) return;
   const p=G.player; const open=pequotGateOpen227(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -41530,7 +41418,7 @@ harness w226.* effect-vs-control（builder sandbox，唔入生產）：w226.dant
 const NARRAGANSETT226_IDS = ["devourdan226","leftdan226","rightdan226","danthicket226","grassdan226","hilldan226","creekdan226","rockdan226","winddan226","frostdan226"];
 const NARRAGANSETT226_POOL_IDS = ["danthicket226","grassdan226","hilldan226","creekdan226","rockdan226","winddan226","frostdan226"];
 const NARRAGANSETT226_ELITE_IDS = ["leftdan226","rightdan226"];
-function isNr226Type(x){ return NARRAGANSETT226_IDS.indexOf(x)>=0; }
+function isNr226Type(x){ return _nhIn(NARRAGANSETT226_IDS,x); }
 function nrContractSigned226(){ return _nhContractSigned("danplain_pact226","twindan_pact226"); } /* WAVE-226-NARRAGANSETT：澹原契／雙澹契簽一契係開門前提 */
 function nrGatePath226(){ return _nhGatePath("narragansettGateOpen226","danspeaker226","lenape225"); }
 function narragansettGateOpen226(){ return nrGatePath226() && nrContractSigned226(); } /* WAVE-226-NARRAGANSETT：通關漾原裂境／獻納 200 玉／試煉討伐 左澹衛 精英相三路＋先簽澹原契或雙澹契先開門，通關澹原裂境 */
@@ -41596,8 +41484,7 @@ function nrBodyPill226(e){ if(!e||e.dead) return null; const c=(G)?G.nr226:null;
   if(isNr226Type(e.type)&&danPhase226()==="window") return "潮窗・沿潮向 "+danLeanArrow226()+" 漂移 "+danDriftSpd226()+"/秒・擊殺掉納拉甘塞特珠 +"+NARRAGANSETT226.dantide226.beadJade+" 玉";
   if(isNr226Type(e.type)&&danPhase226()==="tele") return "澹潮預警・潮向 "+danLeanArrow226()+"・潮窗將至";
   return null; }
-function nrBreakTable226(){ const vc=MONSTER_CORE.devourdan226; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澹巨人相三處 — 澹原鎖（外殼部位，唔入袋）、澹原紋（可破弱點部位）、澹原紋（外殼部位，唔入袋）；澹原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物納拉甘塞特珠歸澹原裂境巢穴，圖鑑完成獎勵 +"+NARRAGANSETT226.codex.jade+" 玉＋納拉甘塞特符歸納拉甘塞特區域頁。"; }
+function nrBreakTable226(){ return _nhBreakTable(MONSTER_CORE.devourdan226,()=>NARRAGANSETT226.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澹巨人相三處 — 澹原鎖（外殼部位，唔入袋）、澹原紋（可破弱點部位）、澹原紋（外殼部位，唔入袋）；澹原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物納拉甘塞特珠歸澹原裂境巢穴，圖鑑完成獎勵 +"," 玉＋納拉甘塞特符歸納拉甘塞特區域頁。"); }
 function nr226Tick(dt){ try{
   if(!G||!G.enemies) return; const c=nrState226(); if(!c) return;
   const p=G.player; const open=narragansettGateOpen226(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -41640,7 +41527,7 @@ harness w225.* effect-vs-control（builder sandbox，唔入生產）：w225.yang
 const LENAPE225_IDS = ["devouryang225","leftyang225","rightyang225","yangthicket225","grassyang225","hillyang225","creekyang225","rockyang225","windyang225","frostyang225"];
 const LENAPE225_POOL_IDS = ["yangthicket225","grassyang225","hillyang225","creekyang225","rockyang225","windyang225","frostyang225"];
 const LENAPE225_ELITE_IDS = ["leftyang225","rightyang225"];
-function isLn225Type(x){ return LENAPE225_IDS.indexOf(x)>=0; }
+function isLn225Type(x){ return _nhIn(LENAPE225_IDS,x); }
 function lnContractSigned225(){ return _nhContractSigned("yangplain_pact225","twinyang_pact225"); } /* WAVE-225-LENAPE：漾原契／雙漾契簽一契係開門前提 */
 function lnGatePath225(){ return _nhGatePath("lenapeGateOpen225","yangspeaker225","meskwaki224"); }
 function lenapeGateOpen225(){ return lnGatePath225() && lnContractSigned225(); } /* WAVE-225-LENAPE：通關漮原裂境／獻納 200 玉／試煉討伐 左漾衛 精英相三路＋先簽漾原契或雙漾契先開門，通關漾原裂境 */
@@ -41706,8 +41593,7 @@ function lnBodyPill225(e){ if(!e||e.dead) return null; const c=(G)?G.ln225:null;
   if(isLn225Type(e.type)&&yangPhase225()==="window") return "潮窗・沿潮向 "+yangLeanArrow225()+" 漂移 "+yangDriftSpd225()+"/秒・擊殺掉勒納佩珠 +"+LENAPE225.yangtide225.beadJade+" 玉";
   if(isLn225Type(e.type)&&yangPhase225()==="tele") return "漾潮預警・潮向 "+yangLeanArrow225()+"・潮窗將至";
   return null; }
-function lnBreakTable225(){ const vc=MONSTER_CORE.devouryang225; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞漾巨人相三處 — 漾原鎖（外殼部位，唔入袋）、漾原紋（可破弱點部位）、漾原紋（外殼部位，唔入袋）；漾原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物勒納佩珠歸漾原裂境巢穴，圖鑑完成獎勵 +"+LENAPE225.codex.jade+" 玉＋勒納佩符歸勒納佩區域頁。"; }
+function lnBreakTable225(){ return _nhBreakTable(MONSTER_CORE.devouryang225,()=>LENAPE225.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞漾巨人相三處 — 漾原鎖（外殼部位，唔入袋）、漾原紋（可破弱點部位）、漾原紋（外殼部位，唔入袋）；漾原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物勒納佩珠歸漾原裂境巢穴，圖鑑完成獎勵 +"," 玉＋勒納佩符歸勒納佩區域頁。"); }
 function ln225Tick(dt){ try{
   if(!G||!G.enemies) return; const c=lnState225(); if(!c) return;
   const p=G.player; const open=lenapeGateOpen225(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -41750,7 +41636,7 @@ harness w224.* effect-vs-control（builder sandbox，唔入生產）：w224.kang
 const MESKWAKI224_IDS = ["devourkang224","leftkang224","rightkang224","kangthicket224","grasskang224","hillkang224","creekkang224","rockkang224","windkang224","frostkang224"];
 const MESKWAKI224_POOL_IDS = ["kangthicket224","grasskang224","hillkang224","creekkang224","rockkang224","windkang224","frostkang224"];
 const MESKWAKI224_ELITE_IDS = ["leftkang224","rightkang224"];
-function isMk224Type(x){ return MESKWAKI224_IDS.indexOf(x)>=0; }
+function isMk224Type(x){ return _nhIn(MESKWAKI224_IDS,x); }
 function mkContractSigned224(){ return _nhContractSigned("kangplain_pact224","twinkang_pact224"); } /* WAVE-224-MESKWAKI：漮原契／雙漮契簽一契係開門前提 */
 function mkGatePath224(){ return _nhGatePath("meskwakiGateOpen224","kangspeaker224","miami223"); }
 function meskwakiGateOpen224(){ return mkGatePath224() && mkContractSigned224(); } /* WAVE-224-MESKWAKI：通關澴原裂境／獻納 200 玉／試煉討伐 左漮衛 精英相三路＋先簽漮原契或雙漮契先開門，通關漮原裂境 */
@@ -41816,8 +41702,7 @@ function mkBodyPill224(e){ if(!e||e.dead) return null; const c=(G)?G.mk224:null;
   if(isMk224Type(e.type)&&kangPhase224()==="window") return "潮窗・沿潮向 "+kangLeanArrow224()+" 漂移 "+kangDriftSpd224()+"/秒・擊殺掉梅斯夸基珠 +"+MESKWAKI224.kangtide224.beadJade+" 玉";
   if(isMk224Type(e.type)&&kangPhase224()==="tele") return "漮潮預警・潮向 "+kangLeanArrow224()+"・潮窗將至";
   return null; }
-function mkBreakTable224(){ const vc=MONSTER_CORE.devourkang224; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞漮巨人相三處 — 漮原鎖（外殼部位，唔入袋）、漮原紋（可破弱點部位）、漮原紋（外殼部位，唔入袋）；漮原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物梅斯夸基珠歸漮原裂境巢穴，圖鑑完成獎勵 +"+MESKWAKI224.codex.jade+" 玉＋梅斯夸基符歸梅斯夸基區域頁。"; }
+function mkBreakTable224(){ return _nhBreakTable(MONSTER_CORE.devourkang224,()=>MESKWAKI224.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞漮巨人相三處 — 漮原鎖（外殼部位，唔入袋）、漮原紋（可破弱點部位）、漮原紋（外殼部位，唔入袋）；漮原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物梅斯夸基珠歸漮原裂境巢穴，圖鑑完成獎勵 +"," 玉＋梅斯夸基符歸梅斯夸基區域頁。"); }
 function mk224Tick(dt){ try{
   if(!G||!G.enemies) return; const c=mkState224(); if(!c) return;
   const p=G.player; const open=meskwakiGateOpen224(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -41860,7 +41745,7 @@ harness w223.* effect-vs-control（builder sandbox，唔入生產）：w223.huan
 const MIAMI223_IDS = ["devourhuan223","lefthuan223","righthuan223","huanthicket223","grasshuan223","hillhuan223","creekhuan223","rockhuan223","windhuan223","frosthuan223"];
 const MIAMI223_POOL_IDS = ["huanthicket223","grasshuan223","hillhuan223","creekhuan223","rockhuan223","windhuan223","frosthuan223"];
 const MIAMI223_ELITE_IDS = ["lefthuan223","righthuan223"];
-function isMi223Type(x){ return MIAMI223_IDS.indexOf(x)>=0; }
+function isMi223Type(x){ return _nhIn(MIAMI223_IDS,x); }
 function miContractSigned223(){ return _nhContractSigned("huanplain_pact223","twinhuan_pact223"); } /* WAVE-223-MIAMI：澴原契／雙澴契簽一契係開門前提 */
 function miGatePath223(){ return _nhGatePath("miamiGateOpen223","huanspeaker223","sauk222"); }
 function miamiGateOpen223(){ return miGatePath223() && miContractSigned223(); } /* WAVE-223-MIAMI：通關汭原裂境／獻納 200 玉／試煉討伐 左澴衛 精英相三路＋先簽澴原契或雙澴契先開門，通關澴原裂境 */
@@ -41926,8 +41811,7 @@ function miBodyPill223(e){ if(!e||e.dead) return null; const c=(G)?G.mi223:null;
   if(isMi223Type(e.type)&&huanPhase223()==="window") return "潮窗・沿潮向 "+huanLeanArrow223()+" 漂移 "+huanDriftSpd223()+"/秒・擊殺掉邁阿密珠 +"+MIAMI223.huantide223.beadJade+" 玉";
   if(isMi223Type(e.type)&&huanPhase223()==="tele") return "澴潮預警・潮向 "+huanLeanArrow223()+"・潮窗將至";
   return null; }
-function miBreakTable223(){ const vc=MONSTER_CORE.devourhuan223; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澴巨人相三處 — 澴原鎖（外殼部位，唔入袋）、澴原紋（可破弱點部位）、澴原紋（外殼部位，唔入袋）；澴原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物邁阿密珠歸澴原裂境巢穴，圖鑑完成獎勵 +"+MIAMI223.codex.jade+" 玉＋邁阿密符歸邁阿密區域頁。"; }
+function miBreakTable223(){ return _nhBreakTable(MONSTER_CORE.devourhuan223,()=>MIAMI223.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澴巨人相三處 — 澴原鎖（外殼部位，唔入袋）、澴原紋（可破弱點部位）、澴原紋（外殼部位，唔入袋）；澴原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物邁阿密珠歸澴原裂境巢穴，圖鑑完成獎勵 +"," 玉＋邁阿密符歸邁阿密區域頁。"); }
 function mi223Tick(dt){ try{
   if(!G||!G.enemies) return; const c=miState223(); if(!c) return;
   const p=G.player; const open=miamiGateOpen223(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -41970,7 +41854,7 @@ harness w222.* effect-vs-control（builder sandbox，唔入生產）：w222.ruit
 const SAUK222_IDS = ["devourrui222","leftrui222","rightrui222","ruithicket222","grassrui222","hillrui222","creekrui222","rockrui222","windrui222","frostrui222"];
 const SAUK222_POOL_IDS = ["ruithicket222","grassrui222","hillrui222","creekrui222","rockrui222","windrui222","frostrui222"];
 const SAUK222_ELITE_IDS = ["leftrui222","rightrui222"];
-function isSk222Type(x){ return SAUK222_IDS.indexOf(x)>=0; }
+function isSk222Type(x){ return _nhIn(SAUK222_IDS,x); }
 function skContractSigned222(){ return _nhContractSigned("ruiplain_pact222","twinrui_pact222"); } /* WAVE-222-SAUK：汭原契／雙汭契簽一契係開門前提 */
 function skGatePath222(){ return _nhGatePath("saukGateOpen222","ruispeaker222","hochunk221"); }
 function saukGateOpen222(){ return skGatePath222() && skContractSigned222(); } /* WAVE-222-SAUK：通關沚原裂境／獻納 200 玉／試煉討伐 左汭衛 精英相三路＋先簽汭原契或雙汭契先開門，通關汭原裂境 */
@@ -42036,8 +41920,7 @@ function skBodyPill222(e){ if(!e||e.dead) return null; const c=(G)?G.sk222:null;
   if(isSk222Type(e.type)&&ruiPhase222()==="window") return "潮窗・沿潮向 "+ruiLeanArrow222()+" 漂移 "+ruiDriftSpd222()+"/秒・擊殺掉索克珠 +"+SAUK222.ruitide222.beadJade+" 玉";
   if(isSk222Type(e.type)&&ruiPhase222()==="tele") return "汭潮預警・潮向 "+ruiLeanArrow222()+"・潮窗將至";
   return null; }
-function skBreakTable222(){ const vc=MONSTER_CORE.devourrui222; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞汭巨人相三處 — 汭原鎖（外殼部位，唔入袋）、汭原紋（可破弱點部位）、汭原紋（外殼部位，唔入袋）；汭原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物索克珠歸汭原裂境巢穴，圖鑑完成獎勵 +"+SAUK222.codex.jade+" 玉＋索克符歸索克區域頁。"; }
+function skBreakTable222(){ return _nhBreakTable(MONSTER_CORE.devourrui222,()=>SAUK222.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞汭巨人相三處 — 汭原鎖（外殼部位，唔入袋）、汭原紋（可破弱點部位）、汭原紋（外殼部位，唔入袋）；汭原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物索克珠歸汭原裂境巢穴，圖鑑完成獎勵 +"," 玉＋索克符歸索克區域頁。"); }
 function sk222Tick(dt){ try{
   if(!G||!G.enemies) return; const c=skState222(); if(!c) return;
   const p=G.player; const open=saukGateOpen222(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -42080,7 +41963,7 @@ harness w221.* effect-vs-control（builder sandbox，唔入生產）：w221.chih
 const HOCHUNK221_IDS = ["devourchih221","leftchih221","rightchih221","chihthicket221","grasschih221","hillchih221","creekchih221","rockchih221","windchih221","frostchih221"];
 const HOCHUNK221_POOL_IDS = ["chihthicket221","grasschih221","hillchih221","creekchih221","rockchih221","windchih221","frostchih221"];
 const HOCHUNK221_ELITE_IDS = ["leftchih221","rightchih221"];
-function isHc221Type(x){ return HOCHUNK221_IDS.indexOf(x)>=0; }
+function isHc221Type(x){ return _nhIn(HOCHUNK221_IDS,x); }
 function hcContractSigned221(){ return _nhContractSigned("chihplain_pact221","twinchih_pact221"); } /* WAVE-221-HOCHUNK：沚原契／雙沚契簽一契係開門前提 */
 function hcGatePath221(){ return _nhGatePath("hochunkGateOpen221","chihspeaker221","odawa220"); }
 function hochunkGateOpen221(){ return hcGatePath221() && hcContractSigned221(); } /* WAVE-221-HOCHUNK：通關泓原裂境／獻納 200 玉／試煉討伐 左沚衛 精英相三路＋先簽沚原契或雙沚契先開門，通關沚原裂境 */
@@ -42146,8 +42029,7 @@ function hcBodyPill221(e){ if(!e||e.dead) return null; const c=(G)?G.hc221:null;
   if(isHc221Type(e.type)&&chihPhase221()==="window") return "潮窗・沿潮向 "+chihLeanArrow221()+" 漂移 "+chihDriftSpd221()+"/秒・擊殺掉霍昌克珠 +"+HOCHUNK221.chihtide221.beadJade+" 玉";
   if(isHc221Type(e.type)&&chihPhase221()==="tele") return "沚潮預警・潮向 "+chihLeanArrow221()+"・潮窗將至";
   return null; }
-function hcBreakTable221(){ const vc=MONSTER_CORE.devourchih221; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞沚巨人相三處 — 沚原鎖（外殼部位，唔入袋）、沚原紋（可破弱點部位）、沚原紋（外殼部位，唔入袋）；沚原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物霍昌克珠歸沚原裂境巢穴，圖鑑完成獎勵 +"+HOCHUNK221.codex.jade+" 玉＋霍昌克符歸霍昌克區域頁。"; }
+function hcBreakTable221(){ return _nhBreakTable(MONSTER_CORE.devourchih221,()=>HOCHUNK221.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞沚巨人相三處 — 沚原鎖（外殼部位，唔入袋）、沚原紋（可破弱點部位）、沚原紋（外殼部位，唔入袋）；沚原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物霍昌克珠歸沚原裂境巢穴，圖鑑完成獎勵 +"," 玉＋霍昌克符歸霍昌克區域頁。"); }
 function hc221Tick(dt){ try{
   if(!G||!G.enemies) return; const c=hcState221(); if(!c) return;
   const p=G.player; const open=hochunkGateOpen221(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -42190,7 +42072,7 @@ harness w220.* effect-vs-control（builder sandbox，唔入生產）：w220.hong
 const ODAWA220_IDS = ["devourhong220","lefthong220","righthong220","hongthicket220","grasshong220","hillhong220","creekhong220","rockhong220","windhong220","frosthong220"];
 const ODAWA220_POOL_IDS = ["hongthicket220","grasshong220","hillhong220","creekhong220","rockhong220","windhong220","frosthong220"];
 const ODAWA220_ELITE_IDS = ["lefthong220","righthong220"];
-function isOd220Type(x){ return ODAWA220_IDS.indexOf(x)>=0; }
+function isOd220Type(x){ return _nhIn(ODAWA220_IDS,x); }
 function odContractSigned220(){ return _nhContractSigned("hongplain_pact220","twinhong_pact220"); } /* WAVE-220-ODAWA：泓原契／雙泓契簽一契係開門前提 */
 function odGatePath220(){ return _nhGatePath("odawaGateOpen220","hongspeaker220","potawatomi219"); }
 function odawaGateOpen220(){ return odGatePath220() && odContractSigned220(); } /* WAVE-220-ODAWA：通關洸原裂境／獻納 200 玉／試煉討伐 左泓衛 精英相三路＋先簽泓原契或雙泓契先開門，通關泓原裂境 */
@@ -42256,8 +42138,7 @@ function odBodyPill220(e){ if(!e||e.dead) return null; const c=(G)?G.od220:null;
   if(isOd220Type(e.type)&&hongPhase220()==="window") return "潮窗・沿潮向 "+hongLeanArrow220()+" 漂移 "+hongDriftSpd220()+"/秒・擊殺掉奧達瓦珠 +"+ODAWA220.hongtide220.beadJade+" 玉";
   if(isOd220Type(e.type)&&hongPhase220()==="tele") return "泓潮預警・潮向 "+hongLeanArrow220()+"・潮窗將至";
   return null; }
-function odBreakTable220(){ const vc=MONSTER_CORE.devourhong220; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞泓巨人相三處 — 泓原鎖（外殼部位，唔入袋）、泓原紋（可破弱點部位）、泓原紋（外殼部位，唔入袋）；泓原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物奧達瓦珠歸泓原裂境巢穴，圖鑑完成獎勵 +"+ODAWA220.codex.jade+" 玉＋奧達瓦符歸奧達瓦區域頁。"; }
+function odBreakTable220(){ return _nhBreakTable(MONSTER_CORE.devourhong220,()=>ODAWA220.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞泓巨人相三處 — 泓原鎖（外殼部位，唔入袋）、泓原紋（可破弱點部位）、泓原紋（外殼部位，唔入袋）；泓原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物奧達瓦珠歸泓原裂境巢穴，圖鑑完成獎勵 +"," 玉＋奧達瓦符歸奧達瓦區域頁。"); }
 function od220Tick(dt){ try{
   if(!G||!G.enemies) return; const c=odState220(); if(!c) return;
   const p=G.player; const open=odawaGateOpen220(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -42300,7 +42181,7 @@ harness w219.* effect-vs-control（builder sandbox，唔入生產）：w219.guan
 const POTAWATOMI219_IDS = ["devourguang219","leftguang219","rightguang219","guangthicket219","grassguang219","hillguang219","creekguang219","rockguang219","windguang219","frostguang219"];
 const POTAWATOMI219_POOL_IDS = ["guangthicket219","grassguang219","hillguang219","creekguang219","rockguang219","windguang219","frostguang219"];
 const POTAWATOMI219_ELITE_IDS = ["leftguang219","rightguang219"];
-function isPo219Type(x){ return POTAWATOMI219_IDS.indexOf(x)>=0; }
+function isPo219Type(x){ return _nhIn(POTAWATOMI219_IDS,x); }
 function poContractSigned219(){ return _nhContractSigned("guangplain_pact219","twinguang_pact219"); } /* WAVE-219-POTAWATOMI：洸原契／雙洸契簽一契係開門前提 */
 function poGatePath219(){ return _nhGatePath("poGateOpen219","guangspeaker219","menominee218"); }
 function poGateOpen219(){ return poGatePath219() && poContractSigned219(); } /* WAVE-219-POTAWATOMI：通關沔原裂境／獻納 200 玉／試煉討伐 左洸衛 精英相三路＋先簽洸原契或雙洸契先開門，通關洸原裂境 */
@@ -42366,8 +42247,7 @@ function poBodyPill219(e){ if(!e||e.dead) return null; const c=(G)?G.po219:null;
   if(isPo219Type(e.type)&&guangPhase219()==="window") return "潮窗・沿潮向 "+guangLeanArrow219()+" 漂移 "+guangDriftSpd219()+"/秒・擊殺掉波塔瓦托米珠 +"+POTAWATOMI219.guangtide219.beadJade+" 玉";
   if(isPo219Type(e.type)&&guangPhase219()==="tele") return "洸潮預警・潮向 "+guangLeanArrow219()+"・潮窗將至";
   return null; }
-function poBreakTable219(){ const vc=MONSTER_CORE.devourguang219; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞洸巨人相三處 — 洸原鎖（外殼部位，唔入袋）、洸原紋（可破弱點部位）、洸原紋（外殼部位，唔入袋）；洸原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物波塔瓦托米珠歸洸原裂境巢穴，圖鑑完成獎勵 +"+POTAWATOMI219.codex.jade+" 玉＋波塔瓦托米符歸波塔瓦托米區域頁。"; }
+function poBreakTable219(){ return _nhBreakTable(MONSTER_CORE.devourguang219,()=>POTAWATOMI219.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞洸巨人相三處 — 洸原鎖（外殼部位，唔入袋）、洸原紋（可破弱點部位）、洸原紋（外殼部位，唔入袋）；洸原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物波塔瓦托米珠歸洸原裂境巢穴，圖鑑完成獎勵 +"," 玉＋波塔瓦托米符歸波塔瓦托米區域頁。"); }
 function po219Tick(dt){ try{
   if(!G||!G.enemies) return; const c=poState219(); if(!c) return;
   const p=G.player; const open=poGateOpen219(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -42410,7 +42290,7 @@ harness w218.* effect-vs-control（builder sandbox，唔入生產）：w218.mian
 const MENOMINEE218_IDS = ["devourmian218","leftmian218","rightmian218","mianthicket218","grassmian218","hillmian218","creekmian218","rockmian218","windmian218","frostmian218"];
 const MENOMINEE218_POOL_IDS = ["mianthicket218","grassmian218","hillmian218","creekmian218","rockmian218","windmian218","frostmian218"];
 const MENOMINEE218_ELITE_IDS = ["leftmian218","rightmian218"];
-function isMe218Type(x){ return MENOMINEE218_IDS.indexOf(x)>=0; }
+function isMe218Type(x){ return _nhIn(MENOMINEE218_IDS,x); }
 function meContractSigned218(){ return _nhContractSigned("mianplain_pact218","twinmian_pact218"); } /* WAVE-218-MENOMINEE：沔原契／雙沔契簽一契係開門前提 */
 function meGatePath218(){ return _nhGatePath("meGateOpen218","mianspeaker218","kickapoo217"); }
 function meGateOpen218(){ return meGatePath218() && meContractSigned218(); } /* WAVE-218-MENOMINEE：通關澪原裂境／獻納 200 玉／試煉討伐 左沔衛 精英相三路＋先簽沔原契或雙沔契先開門，通關沔原裂境 */
@@ -42476,8 +42356,7 @@ function meBodyPill218(e){ if(!e||e.dead) return null; const c=(G)?G.me218:null;
   if(isMe218Type(e.type)&&mianPhase218()==="window") return "潮窗・沿潮向 "+mianLeanArrow218()+" 漂移 "+mianDriftSpd218()+"/秒・擊殺掉梅諾米尼珠 +"+MENOMINEE218.miantide218.beadJade+" 玉";
   if(isMe218Type(e.type)&&mianPhase218()==="tele") return "沔潮預警・潮向 "+mianLeanArrow218()+"・潮窗將至";
   return null; }
-function meBreakTable218(){ const vc=MONSTER_CORE.devourmian218; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞沔巨人相三處 — 沔原鎖（外殼部位，唔入袋）、沔原紋（可破弱點部位）、沔原紋（外殼部位，唔入袋）；沔原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物梅諾米尼珠歸沔原裂境巢穴，圖鑑完成獎勵 +"+MENOMINEE218.codex.jade+" 玉＋梅諾米尼符歸梅諾米尼區域頁。"; }
+function meBreakTable218(){ return _nhBreakTable(MONSTER_CORE.devourmian218,()=>MENOMINEE218.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞沔巨人相三處 — 沔原鎖（外殼部位，唔入袋）、沔原紋（可破弱點部位）、沔原紋（外殼部位，唔入袋）；沔原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物梅諾米尼珠歸沔原裂境巢穴，圖鑑完成獎勵 +"," 玉＋梅諾米尼符歸梅諾米尼區域頁。"); }
 function me218Tick(dt){ try{
   if(!G||!G.enemies) return; const c=meState218(); if(!c) return;
   const p=G.player; const open=meGateOpen218(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -42520,7 +42399,7 @@ harness w217.* effect-vs-control（builder sandbox，唔入生產）：w217.ling
 const KICKAPOO217_IDS = ["devourling217","leftling217","rightling217","lingthicket217","grassling217","hillling217","creekling217","rockling217","windling217","frostling217"];
 const KICKAPOO217_POOL_IDS = ["lingthicket217","grassling217","hillling217","creekling217","rockling217","windling217","frostling217"];
 const KICKAPOO217_ELITE_IDS = ["leftling217","rightling217"];
-function isKi217Type(x){ return KICKAPOO217_IDS.indexOf(x)>=0; }
+function isKi217Type(x){ return _nhIn(KICKAPOO217_IDS,x); }
 function kiContractSigned217(){ return _nhContractSigned("lingplain_pact217","twinling_pact217"); } /* WAVE-217-KICKAPOO：澪原契／雙澪契簽一契係開門前提 */
 function kiGatePath217(){ return _nhGatePath("kiGateOpen217","lingspeaker217","quapaw216"); }
 function kiGateOpen217(){ return kiGatePath217() && kiContractSigned217(); } /* WAVE-217-KICKAPOO：通關泜原裂境／獻納 200 玉／試煉討伐 左澪衛 精英相三路＋先簽澪原契或雙澪契先開門，通關澪原裂境 */
@@ -42586,8 +42465,7 @@ function kiBodyPill217(e){ if(!e||e.dead) return null; const c=(G)?G.ki217:null;
   if(isKi217Type(e.type)&&lingPhase217()==="window") return "潮窗・沿潮向 "+lingLeanArrow217()+" 漂移 "+lingDriftSpd217()+"/秒・擊殺掉基卡普珠 +"+KICKAPOO217.lingtide217.beadJade+" 玉";
   if(isKi217Type(e.type)&&lingPhase217()==="tele") return "澪潮預警・潮向 "+lingLeanArrow217()+"・潮窗將至";
   return null; }
-function kiBreakTable217(){ const vc=MONSTER_CORE.devourling217; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澪巨人相三處 — 澪原鎖（外殼部位，唔入袋）、澪原紋（可破弱點部位）、澪原紋（外殼部位，唔入袋）；澪原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物基卡普珠歸澪原裂境巢穴，圖鑑完成獎勵 +"+KICKAPOO217.codex.jade+" 玉＋基卡普符歸基卡普區域頁。"; }
+function kiBreakTable217(){ return _nhBreakTable(MONSTER_CORE.devourling217,()=>KICKAPOO217.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澪巨人相三處 — 澪原鎖（外殼部位，唔入袋）、澪原紋（可破弱點部位）、澪原紋（外殼部位，唔入袋）；澪原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物基卡普珠歸澪原裂境巢穴，圖鑑完成獎勵 +"," 玉＋基卡普符歸基卡普區域頁。"); }
 function ki217Tick(dt){ try{
   if(!G||!G.enemies) return; const c=kiState217(); if(!c) return;
   const p=G.player; const open=kiGateOpen217(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -42630,7 +42508,7 @@ harness w216.* effect-vs-control（builder sandbox，唔入生產）：w216.zhit
 const QUAPAW216_IDS = ["devourzhi216","leftzhi216","rightzhi216","zhithicket216","grasszhi216","hillzhi216","creekzhi216","rockzhi216","windzhi216","frostzhi216"];
 const QUAPAW216_POOL_IDS = ["zhithicket216","grasszhi216","hillzhi216","creekzhi216","rockzhi216","windzhi216","frostzhi216"];
 const QUAPAW216_ELITE_IDS = ["leftzhi216","rightzhi216"];
-function isQu216Type(x){ return QUAPAW216_IDS.indexOf(x)>=0; }
+function isQu216Type(x){ return _nhIn(QUAPAW216_IDS,x); }
 function quContractSigned216(){ return _nhContractSigned("zhiplain_pact216","twinzhi_pact216"); } /* WAVE-216-QUAPAW：泜原契／雙泜契簽一契係開門前提 */
 function quGatePath216(){ return _nhGatePath("quGateOpen216","zhispeaker216","kansa215"); }
 function quGateOpen216(){ return quGatePath216() && quContractSigned216(); } /* WAVE-216-QUAPAW：通關汜原裂境／獻納 200 玉／試煉討伐 左泜衛 精英相三路＋先簽泜原契或雙泜契先開門，通關泜原裂境 */
@@ -42696,8 +42574,7 @@ function quBodyPill216(e){ if(!e||e.dead) return null; const c=(G)?G.qu216:null;
   if(isQu216Type(e.type)&&zhiPhase216()==="window") return "潮窗・沿潮向 "+zhiLeanArrow216()+" 漂移 "+zhiDriftSpd216()+"/秒・擊殺掉瓜波珠 +"+QUAPAW216.zhitide216.beadJade+" 玉";
   if(isQu216Type(e.type)&&zhiPhase216()==="tele") return "泜潮預警・潮向 "+zhiLeanArrow216()+"・潮窗將至";
   return null; }
-function quBreakTable216(){ const vc=MONSTER_CORE.devourzhi216; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞泜巨人相三處 — 泜原鎖（外殼部位，唔入袋）、泜原紋（可破弱點部位）、泜原紋（外殼部位，唔入袋）；泜原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物瓜波珠歸泜原裂境巢穴，圖鑑完成獎勵 +"+QUAPAW216.codex.jade+" 玉＋瓜波符歸瓜波區域頁。"; }
+function quBreakTable216(){ return _nhBreakTable(MONSTER_CORE.devourzhi216,()=>QUAPAW216.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞泜巨人相三處 — 泜原鎖（外殼部位，唔入袋）、泜原紋（可破弱點部位）、泜原紋（外殼部位，唔入袋）；泜原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物瓜波珠歸泜原裂境巢穴，圖鑑完成獎勵 +"," 玉＋瓜波符歸瓜波區域頁。"); }
 function qu216Tick(dt){ try{
   if(!G||!G.enemies) return; const c=quState216(); if(!c) return;
   const p=G.player; const open=quGateOpen216(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -42740,7 +42617,7 @@ harness w215.* effect-vs-control（builder sandbox，唔入生產）：w215.siti
 const KANSA215_IDS = ["devoursi215","leftsi215","rightsi215","sithicket215","grasssi215","hillsi215","creeksi215","rocksi215","windsi215","frostsi215"];
 const KANSA215_POOL_IDS = ["sithicket215","grasssi215","hillsi215","creeksi215","rocksi215","windsi215","frostsi215"];
 const KANSA215_ELITE_IDS = ["leftsi215","rightsi215"];
-function isKa215Type(x){ return KANSA215_IDS.indexOf(x)>=0; }
+function isKa215Type(x){ return _nhIn(KANSA215_IDS,x); }
 function kaContractSigned215(){ return _nhContractSigned("siplain_pact215","twinsi_pact215"); } /* WAVE-215-KANSA：汜原契／雙汜契簽一契係開門前提 */
 function kaGatePath215(){ return _nhGatePath("kaGateOpen215","sispeaker215","iowa214"); }
 function kaGateOpen215(){ return kaGatePath215() && kaContractSigned215(); } /* WAVE-215-KANSA：通關漪原裂境／獻納 200 玉／試煉討伐 左汜衛 精英相三路＋先簽汜原契或雙汜契先開門，通關汜原裂境 */
@@ -42806,8 +42683,7 @@ function kaBodyPill215(e){ if(!e||e.dead) return null; const c=(G)?G.ka215:null;
   if(isKa215Type(e.type)&&siPhase215()==="window") return "潮窗・沿潮向 "+siLeanArrow215()+" 漂移 "+siDriftSpd215()+"/秒・擊殺掉坎薩珠 +"+KANSA215.sitide215.beadJade+" 玉";
   if(isKa215Type(e.type)&&siPhase215()==="tele") return "汜潮預警・潮向 "+siLeanArrow215()+"・潮窗將至";
   return null; }
-function kaBreakTable215(){ const vc=MONSTER_CORE.devoursi215; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞汜巨人相三處 — 汜原鎖（外殼部位，唔入袋）、汜原紋（可破弱點部位）、汜原紋（外殼部位，唔入袋）；汜原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物坎薩珠歸汜原裂境巢穴，圖鑑完成獎勵 +"+KANSA215.codex.jade+" 玉＋坎薩符歸坎薩區域頁。"; }
+function kaBreakTable215(){ return _nhBreakTable(MONSTER_CORE.devoursi215,()=>KANSA215.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞汜巨人相三處 — 汜原鎖（外殼部位，唔入袋）、汜原紋（可破弱點部位）、汜原紋（外殼部位，唔入袋）；汜原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物坎薩珠歸汜原裂境巢穴，圖鑑完成獎勵 +"," 玉＋坎薩符歸坎薩區域頁。"); }
 function ka215Tick(dt){ try{
   if(!G||!G.enemies) return; const c=kaState215(); if(!c) return;
   const p=G.player; const open=kaGateOpen215(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -42850,7 +42726,7 @@ harness w214.* effect-vs-control（builder sandbox，唔入生產）：w214.yiti
 const IOWA214_IDS = ["devouryi214","leftyi214","rightyi214","yithicket214","grassyi214","hillyi214","creekyi214","rockyi214","windyi214","frostyi214"];
 const IOWA214_POOL_IDS = ["yithicket214","grassyi214","hillyi214","creekyi214","rockyi214","windyi214","frostyi214"];
 const IOWA214_ELITE_IDS = ["leftyi214","rightyi214"];
-function isIo214Type(x){ return IOWA214_IDS.indexOf(x)>=0; }
+function isIo214Type(x){ return _nhIn(IOWA214_IDS,x); }
 function ioContractSigned214(){ return _nhContractSigned("yiplain_pact214","twinyi_pact214"); } /* WAVE-214-IOWA：漪原契／雙漪契簽一契係開門前提 */
 function ioGatePath214(){ return _nhGatePath("ioGateOpen214","yispeaker214","omaha213"); }
 function ioGateOpen214(){ return ioGatePath214() && ioContractSigned214(); } /* WAVE-214-IOWA：通關沱原裂境／獻納 200 玉／試煉討伐 左漪衛 精英相三路＋先簽漪原契或雙漪契先開門，通關漪原裂境 */
@@ -42916,8 +42792,7 @@ function ioBodyPill214(e){ if(!e||e.dead) return null; const c=(G)?G.io214:null;
   if(isIo214Type(e.type)&&yiPhase214()==="window") return "潮窗・沿潮向 "+yiLeanArrow214()+" 漂移 "+yiDriftSpd214()+"/秒・擊殺掉愛荷華珠 +"+IOWA214.yitide214.beadJade+" 玉";
   if(isIo214Type(e.type)&&yiPhase214()==="tele") return "漪潮預警・潮向 "+yiLeanArrow214()+"・潮窗將至";
   return null; }
-function ioBreakTable214(){ const vc=MONSTER_CORE.devouryi214; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞漪巨人相三處 — 漪原鎖（外殼部位，唔入袋）、漪原紋（可破弱點部位）、漪原紋（外殼部位，唔入袋）；漪原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物愛荷華珠歸漪原裂境巢穴，圖鑑完成獎勵 +"+IOWA214.codex.jade+" 玉＋愛荷華符歸愛荷華區域頁。"; }
+function ioBreakTable214(){ return _nhBreakTable(MONSTER_CORE.devouryi214,()=>IOWA214.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞漪巨人相三處 — 漪原鎖（外殼部位，唔入袋）、漪原紋（可破弱點部位）、漪原紋（外殼部位，唔入袋）；漪原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物愛荷華珠歸漪原裂境巢穴，圖鑑完成獎勵 +"," 玉＋愛荷華符歸愛荷華區域頁。"); }
 function io214Tick(dt){ try{
   if(!G||!G.enemies) return; const c=ioState214(); if(!c) return;
   const p=G.player; const open=ioGateOpen214(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -42960,7 +42835,7 @@ harness w213.* effect-vs-control（builder sandbox，唔入生產）：w213.tuot
 const OMAHA213_IDS = ["devourtuo213","lefttuo213","righttuo213","tuothicket213","grasstuo213","hilltuo213","creektuo213","rocktuo213","windtuo213","frosttuo213"];
 const OMAHA213_POOL_IDS = ["tuothicket213","grasstuo213","hilltuo213","creektuo213","rocktuo213","windtuo213","frosttuo213"];
 const OMAHA213_ELITE_IDS = ["lefttuo213","righttuo213"];
-function isOm213Type(x){ return OMAHA213_IDS.indexOf(x)>=0; }
+function isOm213Type(x){ return _nhIn(OMAHA213_IDS,x); }
 function omContractSigned213(){ return _nhContractSigned("tuoplain_pact213","twintuo_pact213"); } /* WAVE-213-OMAHA：沱原契／雙沱契簽一契係開門前提 */
 function omGatePath213(){ return _nhGatePath("omGateOpen213","tuospeaker213","ponca212"); }
 function omGateOpen213(){ return omGatePath213() && omContractSigned213(); } /* WAVE-213-OMAHA：通關渚原裂境／獻納 200 玉／試煉討伐 左沱衛 精英相三路＋先簽沱原契或雙沱契先開門，通關沱原裂境 */
@@ -43026,8 +42901,7 @@ function omBodyPill213(e){ if(!e||e.dead) return null; const c=(G)?G.om213:null;
   if(isOm213Type(e.type)&&tuoPhase213()==="window") return "潮窗・沿潮向 "+tuoLeanArrow213()+" 漂移 "+tuoDriftSpd213()+"/秒・擊殺掉奧馬哈珠 +"+OMAHA213.tuotide213.beadJade+" 玉";
   if(isOm213Type(e.type)&&tuoPhase213()==="tele") return "沱潮預警・潮向 "+tuoLeanArrow213()+"・潮窗將至";
   return null; }
-function omBreakTable213(){ const vc=MONSTER_CORE.devourtuo213; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞沱巨人相三處 — 沱原鎖（外殼部位，唔入袋）、沱原紋（可破弱點部位）、沱原紋（外殼部位，唔入袋）；沱原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物奧馬哈珠歸沱原裂境巢穴，圖鑑完成獎勵 +"+OMAHA213.codex.jade+" 玉＋奧馬哈符歸奧馬哈區域頁。"; }
+function omBreakTable213(){ return _nhBreakTable(MONSTER_CORE.devourtuo213,()=>OMAHA213.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞沱巨人相三處 — 沱原鎖（外殼部位，唔入袋）、沱原紋（可破弱點部位）、沱原紋（外殼部位，唔入袋）；沱原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物奧馬哈珠歸沱原裂境巢穴，圖鑑完成獎勵 +"," 玉＋奧馬哈符歸奧馬哈區域頁。"); }
 function om213Tick(dt){ try{
   if(!G||!G.enemies) return; const c=omState213(); if(!c) return;
   const p=G.player; const open=omGateOpen213(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -43070,7 +42944,7 @@ harness w212.* effect-vs-control（builder sandbox，唔入生產）：w212.zhut
 const PONCA212_IDS = ["devourzhu212","leftzhu212","rightzhu212","zhuthicket212","grasszhu212","hillzhu212","creekzhu212","rockzhu212","windzhu212","frostzhu212"];
 const PONCA212_POOL_IDS = ["zhuthicket212","grasszhu212","hillzhu212","creekzhu212","rockzhu212","windzhu212","frostzhu212"];
 const PONCA212_ELITE_IDS = ["leftzhu212","rightzhu212"];
-function isPo212Type(x){ return PONCA212_IDS.indexOf(x)>=0; }
+function isPo212Type(x){ return _nhIn(PONCA212_IDS,x); }
 function poContractSigned212(){ return _nhContractSigned("zhuplain_pact212","twinzhu_pact212"); } /* WAVE-212-PONCA：渚原契／雙渚契簽一契係開門前提 */
 function poGatePath212(){ return _nhGatePath("poGateOpen212","zhuspeaker212","osage211"); }
 function poGateOpen212(){ return poGatePath212() && poContractSigned212(); } /* WAVE-212-PONCA：通關曙原裂境／獻納 200 玉／試煉討伐 左渚衛 精英相三路＋先簽渚原契或雙渚契先開門，通關渚原裂境 */
@@ -43136,8 +43010,7 @@ function poBodyPill212(e){ if(!e||e.dead) return null; const c=(G)?G.po212:null;
   if(isPo212Type(e.type)&&zhuPhase212()==="window") return "潮窗・沿潮向 "+zhuLeanArrow212()+" 漂移 "+zhuDriftSpd212()+"/秒・擊殺掉龐卡珠 +"+PONCA212.zhutide212.beadJade+" 玉";
   if(isPo212Type(e.type)&&zhuPhase212()==="tele") return "渚潮預警・潮向 "+zhuLeanArrow212()+"・潮窗將至";
   return null; }
-function poBreakTable212(){ const vc=MONSTER_CORE.devourzhu212; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞渚巨人相三處 — 渚原鎖（外殼部位，唔入袋）、渚原紋（可破弱點部位）、渚原紋（外殼部位，唔入袋）；渚原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物龐卡珠歸渚原裂境巢穴，圖鑑完成獎勵 +"+PONCA212.codex.jade+" 玉＋龐卡符歸龐卡區域頁。"; }
+function poBreakTable212(){ return _nhBreakTable(MONSTER_CORE.devourzhu212,()=>PONCA212.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞渚巨人相三處 — 渚原鎖（外殼部位，唔入袋）、渚原紋（可破弱點部位）、渚原紋（外殼部位，唔入袋）；渚原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物龐卡珠歸渚原裂境巢穴，圖鑑完成獎勵 +"," 玉＋龐卡符歸龐卡區域頁。"); }
 function po212Tick(dt){ try{
   if(!G||!G.enemies) return; const c=poState212(); if(!c) return;
   const p=G.player; const open=poGateOpen212(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -43180,7 +43053,7 @@ harness w211.* effect-vs-control（builder sandbox，唔入生產）：w211.shut
 const OSAGE211_IDS = ["devourshu211","leftshu211","rightshu211","shuthicket211","grassshu211","hillshu211","creekshu211","rockshu211","windshu211","frostshu211"];
 const OSAGE211_POOL_IDS = ["shuthicket211","grassshu211","hillshu211","creekshu211","rockshu211","windshu211","frostshu211"];
 const OSAGE211_ELITE_IDS = ["leftshu211","rightshu211"];
-function isOs211Type(x){ return OSAGE211_IDS.indexOf(x)>=0; }
+function isOs211Type(x){ return _nhIn(OSAGE211_IDS,x); }
 function osContractSigned211(){ return _nhContractSigned("shuplain_pact211","twinshu_pact211"); } /* WAVE-211-OSAGE：曙原契／雙曙契簽一契係開門前提 */
 function osGatePath211(){ return _nhGatePath("osGateOpen211","shuspeaker211","umatilla210"); }
 function osGateOpen211(){ return osGatePath211() && osContractSigned211(); } /* WAVE-211-OSAGE：通關湍原裂境／獻納 200 玉／試煉討伐 左曙衛 精英相三路＋先簽曙原契或雙曙契先開門，通關曙原裂境 */
@@ -43246,8 +43119,7 @@ function osBodyPill211(e){ if(!e||e.dead) return null; const c=(G)?G.os211:null;
   if(isOs211Type(e.type)&&shuPhase211()==="window") return "潮窗・沿潮向 "+shuLeanArrow211()+" 漂移 "+shuDriftSpd211()+"/秒・擊殺掉奧塞奇珠 +"+OSAGE211.shutide211.beadJade+" 玉";
   if(isOs211Type(e.type)&&shuPhase211()==="tele") return "曙潮預警・潮向 "+shuLeanArrow211()+"・潮窗將至";
   return null; }
-function osBreakTable211(){ const vc=MONSTER_CORE.devourshu211; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞曙巨人相三處 — 曙原鎖（外殼部位，唔入袋）、曙原紋（可破弱點部位）、曙原紋（外殼部位，唔入袋）；曙原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物奧塞奇珠歸曙原裂境巢穴，圖鑑完成獎勵 +"+OSAGE211.codex.jade+" 玉＋奧塞奇符歸奧塞奇區域頁。"; }
+function osBreakTable211(){ return _nhBreakTable(MONSTER_CORE.devourshu211,()=>OSAGE211.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞曙巨人相三處 — 曙原鎖（外殼部位，唔入袋）、曙原紋（可破弱點部位）、曙原紋（外殼部位，唔入袋）；曙原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物奧塞奇珠歸曙原裂境巢穴，圖鑑完成獎勵 +"," 玉＋奧塞奇符歸奧塞奇區域頁。"); }
 function os211Tick(dt){ try{
   if(!G||!G.enemies) return; const c=osState211(); if(!c) return;
   const p=G.player; const open=osGateOpen211(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -43291,7 +43163,7 @@ harness w210.* effect-vs-control（builder sandbox，唔入生產）：w210.tuan
 const UMATILLA210_IDS = ["devourtuan210","lefttuan210","righttuan210","tuanthicket210","rivertuan210","grasstuan210","pinetuan210","creektuan210","rocktuan210","frosttuan210"];
 const UMATILLA210_POOL_IDS = ["tuanthicket210","rivertuan210","grasstuan210","pinetuan210","creektuan210","rocktuan210","frosttuan210"];
 const UMATILLA210_ELITE_IDS = ["lefttuan210","righttuan210"];
-function isUm210Type(x){ return UMATILLA210_IDS.indexOf(x)>=0; }
+function isUm210Type(x){ return _nhIn(UMATILLA210_IDS,x); }
 function umContractSigned210(){ return _nhContractSigned("tuanplain_pact210","twintuan_pact210"); } /* WAVE-210-UMATILLA：湍原契／雙湍契簽一契係開門前提 */
 function umGatePath210(){ return _nhGatePath("umGateOpen210","tuanspeaker210","spokane209"); }
 function umGateOpen210(){ return umGatePath210() && umContractSigned210(); } /* WAVE-210-UMATILLA：通關磧原裂境／獻納 200 玉／試煉討伐 左湍衛 精英相三路＋先簽湍原契或雙湍契先開門，通關湍原裂境 */
@@ -43357,8 +43229,7 @@ function umBodyPill210(e){ if(!e||e.dead) return null; const c=(G)?G.um210:null;
   if(isUm210Type(e.type)&&tuanPhase210()==="window") return "潮窗・沿潮向 "+tuanLeanArrow210()+" 漂移 "+tuanDriftSpd210()+"/秒・擊殺掉烏馬蒂拉珠 +"+UMATILLA210.tuantide210.beadJade+" 玉";
   if(isUm210Type(e.type)&&tuanPhase210()==="tele") return "湍潮預警・潮向 "+tuanLeanArrow210()+"・潮窗將至";
   return null; }
-function umBreakTable210(){ const vc=MONSTER_CORE.devourtuan210; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞湍巨人相三處 — 湍原鎖（外殼部位，唔入袋）、湍原紋（可破弱點部位）、湍原紋（外殼部位，唔入袋）；湍原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物烏馬蒂拉珠歸湍原裂境巢穴，圖鑑完成獎勵 +"+UMATILLA210.codex.jade+" 玉＋烏馬蒂拉符歸烏馬蒂拉區域頁。"; }
+function umBreakTable210(){ return _nhBreakTable(MONSTER_CORE.devourtuan210,()=>UMATILLA210.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞湍巨人相三處 — 湍原鎖（外殼部位，唔入袋）、湍原紋（可破弱點部位）、湍原紋（外殼部位，唔入袋）；湍原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物烏馬蒂拉珠歸湍原裂境巢穴，圖鑑完成獎勵 +"," 玉＋烏馬蒂拉符歸烏馬蒂拉區域頁。"); }
 function um210Tick(dt){ try{
   if(!G||!G.enemies) return; const c=umState210(); if(!c) return;
   const p=G.player; const open=umGateOpen210(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -43402,7 +43273,7 @@ harness w209.* effect-vs-control（builder sandbox，唔入生產）：w209.jiti
 const SPOKANE209_IDS = ["devourji209","leftji209","rightji209","jithicket209","riverji209","grassji209","pineji209","creekji209","rockji209","frostji209"];
 const SPOKANE209_POOL_IDS = ["jithicket209","riverji209","grassji209","pineji209","creekji209","rockji209","frostji209"];
 const SPOKANE209_ELITE_IDS = ["leftji209","rightji209"];
-function isSp209Type(x){ return SPOKANE209_IDS.indexOf(x)>=0; }
+function isSp209Type(x){ return _nhIn(SPOKANE209_IDS,x); }
 function spContractSigned209(){ return _nhContractSigned("jiplain_pact209","twinji_pact209"); } /* WAVE-209-SPOKANE：磧原契／雙磧契簽一契係開門前提 */
 function spGatePath209(){ return _nhGatePath("spGateOpen209","jispeaker209","yakama208"); }
 function spGateOpen209(){ return spGatePath209() && spContractSigned209(); } /* WAVE-209-SPOKANE：通關澗原裂境／獻納 200 玉／試煉討伐 左磧衛 精英相三路＋先簽磧原契或雙磧契先開門，通關磧原裂境 */
@@ -43468,8 +43339,7 @@ function spBodyPill209(e){ if(!e||e.dead) return null; const c=(G)?G.sp209:null;
   if(isSp209Type(e.type)&&jiPhase209()==="window") return "潮窗・沿潮向 "+jiLeanArrow209()+" 漂移 "+jiDriftSpd209()+"/秒・擊殺掉斯波坎珠 +"+SPOKANE209.jitide209.beadJade+" 玉";
   if(isSp209Type(e.type)&&jiPhase209()==="tele") return "磧潮預警・潮向 "+jiLeanArrow209()+"・潮窗將至";
   return null; }
-function spBreakTable209(){ const vc=MONSTER_CORE.devourji209; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞磧巨人相三處 — 磧原鎖（外殼部位，唔入袋）、磧原紋（可破弱點部位）、磧原紋（外殼部位，唔入袋）；磧原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物斯波坎珠歸磧原裂境巢穴，圖鑑完成獎勵 +"+SPOKANE209.codex.jade+" 玉＋斯波坎符歸斯波坎區域頁。"; }
+function spBreakTable209(){ return _nhBreakTable(MONSTER_CORE.devourji209,()=>SPOKANE209.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞磧巨人相三處 — 磧原鎖（外殼部位，唔入袋）、磧原紋（可破弱點部位）、磧原紋（外殼部位，唔入袋）；磧原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物斯波坎珠歸磧原裂境巢穴，圖鑑完成獎勵 +"," 玉＋斯波坎符歸斯波坎區域頁。"); }
 function sp209Tick(dt){ try{
   if(!G||!G.enemies) return; const c=spState209(); if(!c) return;
   const p=G.player; const open=spGateOpen209(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -43513,7 +43383,7 @@ harness w208.* effect-vs-control（builder sandbox，唔入生產）：w208.jian
 const YAKAMA208_IDS = ["devourjian208","leftjian208","rightjian208","jianthicket208","rivervalley208","grassjian208","pinejian208","creekjian208","rockjian208","frostjian208"];
 const YAKAMA208_POOL_IDS = ["jianthicket208","rivervalley208","grassjian208","pinejian208","creekjian208","rockjian208","frostjian208"];
 const YAKAMA208_ELITE_IDS = ["leftjian208","rightjian208"];
-function isYa208Type(x){ return YAKAMA208_IDS.indexOf(x)>=0; }
+function isYa208Type(x){ return _nhIn(YAKAMA208_IDS,x); }
 function yaContractSigned208(){ return _nhContractSigned("jianplain_pact208","twinjian_pact208"); } /* WAVE-208-YAKAMA：澗原契／雙澗契簽一契係開門前提 */
 function yaGatePath208(){ return _nhGatePath("yaGateOpen208","jianspeaker208","nezperce207"); }
 function yaGateOpen208(){ return yaGatePath208() && yaContractSigned208(); } /* WAVE-208-YAKAMA：通關潭原裂境／獻納 200 玉／試煉討伐 左澗衛 精英相三路＋先簽澗原契或雙澗契先開門，通關澗原裂境 */
@@ -43579,8 +43449,7 @@ function yaBodyPill208(e){ if(!e||e.dead) return null; const c=(G)?G.ya208:null;
   if(isYa208Type(e.type)&&jianPhase208()==="window") return "潮窗・沿潮向 "+jianLeanArrow208()+" 漂移 "+jianDriftSpd208()+"/秒・擊殺掉雅卡馬珠 +"+YAKAMA208.jiantide208.beadJade+" 玉";
   if(isYa208Type(e.type)&&jianPhase208()==="tele") return "澗潮預警・潮向 "+jianLeanArrow208()+"・潮窗將至";
   return null; }
-function yaBreakTable208(){ const vc=MONSTER_CORE.devourjian208; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞澗巨人相三處 — 澗原鎖（外殼部位，唔入袋）、澗原紋（可破弱點部位）、澗原紋（外殼部位，唔入袋）；澗原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物雅卡馬珠歸澗原裂境巢穴，圖鑑完成獎勵 +"+YAKAMA208.codex.jade+" 玉＋雅卡馬符歸雅卡馬區域頁。"; }
+function yaBreakTable208(){ return _nhBreakTable(MONSTER_CORE.devourjian208,()=>YAKAMA208.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞澗巨人相三處 — 澗原鎖（外殼部位，唔入袋）、澗原紋（可破弱點部位）、澗原紋（外殼部位，唔入袋）；澗原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物雅卡馬珠歸澗原裂境巢穴，圖鑑完成獎勵 +"," 玉＋雅卡馬符歸雅卡馬區域頁。"); }
 function ya208Tick(dt){ try{
   if(!G||!G.enemies) return; const c=yaState208(); if(!c) return;
   const p=G.player; const open=yaGateOpen208(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -43624,7 +43493,7 @@ harness w207.* effect-vs-control（builder sandbox，唔入生產）：w207.tant
 const NEZPERCE207_IDS = ["devourtan207","lefttan207","righttan207","tanthicket207","rivergorge207","grassplain207","pineridge207","creektan207","rocktan207","frosttan207"];
 const NEZPERCE207_POOL_IDS = ["tanthicket207","rivergorge207","grassplain207","pineridge207","creektan207","rocktan207","frosttan207"];
 const NEZPERCE207_ELITE_IDS = ["lefttan207","righttan207"];
-function isNp207Type(x){ return NEZPERCE207_IDS.indexOf(x)>=0; }
+function isNp207Type(x){ return _nhIn(NEZPERCE207_IDS,x); }
 function npContractSigned207(){ return _nhContractSigned("tanplain_pact207","twintan_pact207"); } /* WAVE-207-NEZPERCE：潭原契／雙潭契簽一契係開門前提 */
 function npGatePath207(){ return _nhGatePath("npGateOpen207","tanspeaker207","modoc206"); }
 function npGateOpen207(){ return npGatePath207() && npContractSigned207(); } /* WAVE-207-NEZPERCE：通關汀原裂境／獻納 200 玉／試煉討伐 左潭衛 精英相三路＋先簽潭原契或雙潭契先開門，通關潭原裂境 */
@@ -43690,8 +43559,7 @@ function npBodyPill207(e){ if(!e||e.dead) return null; const c=(G)?G.np207:null;
   if(isNp207Type(e.type)&&tanPhase207()==="window") return "潮窗・沿潮向 "+tanLeanArrow207()+" 漂移 "+tanDriftSpd207()+"/秒・擊殺掉內茲珀斯珠 +"+NEZPERCE207.tantide207.beadJade+" 玉";
   if(isNp207Type(e.type)&&tanPhase207()==="tele") return "潭潮預警・潮向 "+tanLeanArrow207()+"・潮窗將至";
   return null; }
-function npBreakTable207(){ const vc=MONSTER_CORE.devourtan207; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞潭巨人相三處 — 潭原鎖（外殼部位，唔入袋）、潭原紋（可破弱點部位）、潭原紋（外殼部位，唔入袋）；潭原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物內茲珀斯珠歸潭原裂境巢穴，圖鑑完成獎勵 +"+NEZPERCE207.codex.jade+" 玉＋內茲珀斯符歸內茲珀斯區域頁。"; }
+function npBreakTable207(){ return _nhBreakTable(MONSTER_CORE.devourtan207,()=>NEZPERCE207.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞潭巨人相三處 — 潭原鎖（外殼部位，唔入袋）、潭原紋（可破弱點部位）、潭原紋（外殼部位，唔入袋）；潭原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物內茲珀斯珠歸潭原裂境巢穴，圖鑑完成獎勵 +"," 玉＋內茲珀斯符歸內茲珀斯區域頁。"); }
 function np207Tick(dt){ try{
   if(!G||!G.enemies) return; const c=npState207(); if(!c) return;
   const p=G.player; const open=npGateOpen207(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -43735,7 +43603,7 @@ harness w206.* effect-vs-control（builder sandbox，唔入生產）：w206.ting
 const MODOC206_IDS = ["devourting206","leftting206","rightting206","tingthicket206","lavabeast206","swampting206","reedplain206","rockcave206","creekting206","frostting206"];
 const MODOC206_POOL_IDS = ["tingthicket206","lavabeast206","swampting206","reedplain206","rockcave206","creekting206","frostting206"];
 const MODOC206_ELITE_IDS = ["leftting206","rightting206"];
-function isMo206Type(x){ return MODOC206_IDS.indexOf(x)>=0; }
+function isMo206Type(x){ return _nhIn(MODOC206_IDS,x); }
 function moContractSigned206(){ return _nhContractSigned("tingplain_pact206","twinting_pact206"); } /* WAVE-206-MODOC：汀原契／雙汀契簽一契係開門前提 */
 function moGatePath206(){ return _nhGatePath("moGateOpen206","tingspeaker206","washoe205"); }
 function moGateOpen206(){ return moGatePath206() && moContractSigned206(); } /* WAVE-206-MODOC：通關檜原裂境／獻納 200 玉／試煉討伐 左汀衛 精英相三路＋先簽汀原契或雙汀契先開門，通關汀原裂境 */
@@ -43801,8 +43669,7 @@ function moBodyPill206(e){ if(!e||e.dead) return null; const c=(G)?G.mo206:null;
   if(isMo206Type(e.type)&&tingPhase206()==="window") return "潮窗・沿潮向 "+tingLeanArrow206()+" 漂移 "+tingDriftSpd206()+"/秒・擊殺掉莫多克珠 +"+MODOC206.tingtide206.beadJade+" 玉";
   if(isMo206Type(e.type)&&tingPhase206()==="tele") return "汀潮預警・潮向 "+tingLeanArrow206()+"・潮窗將至";
   return null; }
-function moBreakTable206(){ const vc=MONSTER_CORE.devourting206; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞汀巨人相三處 — 汀原鎖（外殼部位，唔入袋）、汀原紋（可破弱點部位）、汀原紋（外殼部位，唔入袋）；汀原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物莫多克珠歸汀原裂境巢穴，圖鑑完成獎勵 +"+MODOC206.codex.jade+" 玉＋莫多克符歸莫多克區域頁。"; }
+function moBreakTable206(){ return _nhBreakTable(MONSTER_CORE.devourting206,()=>MODOC206.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞汀巨人相三處 — 汀原鎖（外殼部位，唔入袋）、汀原紋（可破弱點部位）、汀原紋（外殼部位，唔入袋）；汀原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物莫多克珠歸汀原裂境巢穴，圖鑑完成獎勵 +"," 玉＋莫多克符歸莫多克區域頁。"); }
 function mo206Tick(dt){ try{
   if(!G||!G.enemies) return; const c=moState206(); if(!c) return;
   const p=G.player; const open=moGateOpen206(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -43846,7 +43713,7 @@ harness w205.* effect-vs-control（builder sandbox，唔入生產）：w205.huit
 const WASHOE205_IDS = ["devourhui205","lefthui205","righthui205","huithicket205","snowcreek205","rocklake205","frostplain205","clearcreek205","ridgewind205","laketing205"];
 const WASHOE205_POOL_IDS = ["huithicket205","snowcreek205","rocklake205","frostplain205","clearcreek205","ridgewind205","laketing205"];
 const WASHOE205_ELITE_IDS = ["lefthui205","righthui205"];
-function isWa205Type(x){ return WASHOE205_IDS.indexOf(x)>=0; }
+function isWa205Type(x){ return _nhIn(WASHOE205_IDS,x); }
 function waContractSigned205(){ return _nhContractSigned("huiplain_pact205","twinhui_pact205"); } /* WAVE-205-WASHOE：檜原契／雙檜契簽一契係開門前提 */
 function waGatePath205(){ return _nhGatePath("waGateOpen205","huispeaker205","paiute204"); }
 function waGateOpen205(){ return waGatePath205() && waContractSigned205(); } /* WAVE-205-WASHOE：通關葦原裂境／獻納 200 玉／試煉討伐 左檜衛 精英相三路＋先簽檜原契或雙檜契先開門，通關檜原裂境 */
@@ -43912,8 +43779,7 @@ function waBodyPill205(e){ if(!e||e.dead) return null; const c=(G)?G.wa205:null;
   if(isWa205Type(e.type)&&huiPhase205()==="window") return "潮窗・沿潮向 "+huiLeanArrow205()+" 漂移 "+huiDriftSpd205()+"/秒・擊殺掉瓦肖珠 +"+WASHOE205.huitide205.beadJade+" 玉";
   if(isWa205Type(e.type)&&huiPhase205()==="tele") return "檜潮預警・潮向 "+huiLeanArrow205()+"・潮窗將至";
   return null; }
-function waBreakTable205(){ const vc=MONSTER_CORE.devourhui205; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞檜巨人相三處 — 檜原鎖（外殼部位，唔入袋）、檜原紋（可破弱點部位）、檜原紋（外殼部位，唔入袋）；檜原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物瓦肖珠歸檜原裂境巢穴，圖鑑完成獎勵 +"+WASHOE205.codex.jade+" 玉＋瓦肖符歸瓦肖區域頁。"; }
+function waBreakTable205(){ return _nhBreakTable(MONSTER_CORE.devourhui205,()=>WASHOE205.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞檜巨人相三處 — 檜原鎖（外殼部位，唔入袋）、檜原紋（可破弱點部位）、檜原紋（外殼部位，唔入袋）；檜原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物瓦肖珠歸檜原裂境巢穴，圖鑑完成獎勵 +"," 玉＋瓦肖符歸瓦肖區域頁。"); }
 function wa205Tick(dt){ try{
   if(!G||!G.enemies) return; const c=waState205(); if(!c) return;
   const p=G.player; const open=waGateOpen205(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -43957,7 +43823,7 @@ harness w204.* effect-vs-control（builder sandbox，唔入生產）：w204.reed
 const PAIUTE204_IDS = ["devourreed204","leftreed204","rightreed204","reedthicket204","pinegrove204","lakeshore204","saltflat204","canyon204","creekhead204","highplain204"];
 const PAIUTE204_POOL_IDS = ["reedthicket204","pinegrove204","lakeshore204","saltflat204","canyon204","creekhead204","highplain204"];
 const PAIUTE204_ELITE_IDS = ["leftreed204","rightreed204"];
-function isPa204Type(x){ return PAIUTE204_IDS.indexOf(x)>=0; }
+function isPa204Type(x){ return _nhIn(PAIUTE204_IDS,x); }
 function paContractSigned204(){ return _nhContractSigned("reedplain_pact204","twinreed_pact204"); } /* WAVE-204-PAIUTE：葦原契／雙葦契簽一契係開門前提 */
 function paGatePath204(){ return _nhGatePath("paGateOpen204","reedspeaker204","shoshone203"); }
 function paGateOpen204(){ return paGatePath204() && paContractSigned204(); } /* WAVE-204-PAIUTE：通關蒿原裂境／獻納 200 玉／試煉討伐 左葦衛 精英相三路＋先簽葦原契或雙葦契先開門，通關葦原裂境 */
@@ -44023,8 +43889,7 @@ function paBodyPill204(e){ if(!e||e.dead) return null; const c=(G)?G.pa204:null;
   if(isPa204Type(e.type)&&reedPhase204()==="window") return "潮窗・沿潮向 "+reedLeanArrow204()+" 漂移 "+reedDriftSpd204()+"/秒・擊殺掉派尤特珠 +"+PAIUTE204.reedtide204.beadJade+" 玉";
   if(isPa204Type(e.type)&&reedPhase204()==="tele") return "葦潮預警・潮向 "+reedLeanArrow204()+"・潮窗將至";
   return null; }
-function paBreakTable204(){ const vc=MONSTER_CORE.devourreed204; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞葦巨人相三處 — 葦原鎖（外殼部位，唔入袋）、葦原紋（可破弱點部位）、葦原紋（外殼部位，唔入袋）；葦原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物派尤特珠歸葦原裂境巢穴，圖鑑完成獎勵 +"+PAIUTE204.codex.jade+" 玉＋派尤特符歸派尤特區域頁。"; }
+function paBreakTable204(){ return _nhBreakTable(MONSTER_CORE.devourreed204,()=>PAIUTE204.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞葦巨人相三處 — 葦原鎖（外殼部位，唔入袋）、葦原紋（可破弱點部位）、葦原紋（外殼部位，唔入袋）；葦原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物派尤特珠歸葦原裂境巢穴，圖鑑完成獎勵 +"," 玉＋派尤特符歸派尤特區域頁。"); }
 function pa204Tick(dt){ try{
   if(!G||!G.enemies) return; const c=paState204(); if(!c) return;
   const p=G.player; const open=paGateOpen204(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -44068,7 +43933,7 @@ harness w203.* effect-vs-control（builder sandbox，唔入生產）：w203.sage
 const SHOSHONE203_IDS = ["devoursage203","leftsage203","rightsage203","sagebrush203","pinenut203","springeye203","saltplain203","rockwall203","creekvalley203","basin203"];
 const SHOSHONE203_POOL_IDS = ["sagebrush203","pinenut203","springeye203","saltplain203","rockwall203","creekvalley203","basin203"];
 const SHOSHONE203_ELITE_IDS = ["leftsage203","rightsage203"];
-function isSh203Type(x){ return SHOSHONE203_IDS.indexOf(x)>=0; }
+function isSh203Type(x){ return _nhIn(SHOSHONE203_IDS,x); }
 function shContractSigned203(){ return _nhContractSigned("sageplain_pact203","twinsage_pact203"); } /* WAVE-203-SHOSHONE：蒿原契／雙蒿契簽一契係開門前提 */
 function shGatePath203(){ return _nhGatePath("shGateOpen203","sagespeaker203","blackfoot202"); }
 function shGateOpen203(){ return shGatePath203() && shContractSigned203(); } /* WAVE-203-SHOSHONE：通關蹄原裂境／獻納 200 玉／試煉討伐 左蒿衛 精英相三路＋先簽蒿原契或雙蒿契先開門，通關蒿原裂境 */
@@ -44134,8 +43999,7 @@ function shBodyPill203(e){ if(!e||e.dead) return null; const c=(G)?G.sh203:null;
   if(isSh203Type(e.type)&&sagePhase203()==="window") return "潮窗・沿潮向 "+sageLeanArrow203()+" 漂移 "+sageDriftSpd203()+"/秒・擊殺掉肖肖尼珠 +"+SHOSHONE203.sagetide203.beadJade+" 玉";
   if(isSh203Type(e.type)&&sagePhase203()==="tele") return "蒿潮預警・潮向 "+sageLeanArrow203()+"・潮窗將至";
   return null; }
-function shBreakTable203(){ const vc=MONSTER_CORE.devoursage203; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞蒿巨人相三處 — 蒿原鎖（外殼部位，唔入袋）、蒿原紋（可破弱點部位）、蒿原紋（外殼部位，唔入袋）；蒿原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物肖肖尼珠歸蒿原裂境巢穴，圖鑑完成獎勵 +"+SHOSHONE203.codex.jade+" 玉＋肖肖尼符歸肖肖尼區域頁。"; }
+function shBreakTable203(){ return _nhBreakTable(MONSTER_CORE.devoursage203,()=>SHOSHONE203.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞蒿巨人相三處 — 蒿原鎖（外殼部位，唔入袋）、蒿原紋（可破弱點部位）、蒿原紋（外殼部位，唔入袋）；蒿原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物肖肖尼珠歸蒿原裂境巢穴，圖鑑完成獎勵 +"," 玉＋肖肖尼符歸肖肖尼區域頁。"); }
 function sh203Tick(dt){ try{
   if(!G||!G.enemies) return; const c=shState203(); if(!c) return;
   const p=G.player; const open=shGateOpen203(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -44179,7 +44043,7 @@ harness w202.* effect-vs-control（builder sandbox，唔入生產）：w202.hoof
 const BLACKFOOT202_IDS = ["devourgiant202","lefthoof202","righthoof202","graywolf202","whitetail202","mink202","muskox202","elk202","redfox202","grizzly202"];
 const BLACKFOOT202_POOL_IDS = ["graywolf202","whitetail202","mink202","muskox202","elk202","redfox202","grizzly202"];
 const BLACKFOOT202_ELITE_IDS = ["lefthoof202","righthoof202"];
-function isBf202Type(x){ return BLACKFOOT202_IDS.indexOf(x)>=0; }
+function isBf202Type(x){ return _nhIn(BLACKFOOT202_IDS,x); }
 function bfContractSigned202(){ return _nhContractSigned("hoofplain_pact202","twinhoof_pact202"); } /* WAVE-202-BLACKFOOT：蹄原契／雙蹄契簽一契係開門前提 */
 function bfGatePath202(){ return _nhGatePath("bfGateOpen202","hoofspeaker202","comanche201"); }
 function bfGateOpen202(){ return bfGatePath202() && bfContractSigned202(); } /* WAVE-202-BLACKFOOT：通關馳原裂境／獻納 200 玉／試煉討伐 左蹄衛相 精英相三路＋先簽蹄原契或雙蹄契先開門，通關蹄原裂境 */
@@ -44245,8 +44109,7 @@ function bfBodyPill202(e){ if(!e||e.dead) return null; const c=(G)?G.bf202:null;
   if(isBf202Type(e.type)&&hoofPhase202()==="window") return "潮窗・沿潮向 "+hoofLeanArrow202()+" 漂移 "+hoofDriftSpd202()+"/秒・擊殺掉黑腳珠 +"+BLACKFOOT202.hooftide202.beadJade+" 玉";
   if(isBf202Type(e.type)&&hoofPhase202()==="tele") return "蹄潮預警・潮向 "+hoofLeanArrow202()+"・潮窗將至";
   return null; }
-function bfBreakTable202(){ const vc=MONSTER_CORE.devourgiant202; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞原巨人相三處 — 蹄原鎖（外殼部位，唔入袋）、蹄原紋（可破弱點部位）、蹄原紋（外殼部位，唔入袋）；蹄原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物黑腳盾歸蹄原裂境巢穴，圖鑑完成獎勵 +"+BLACKFOOT202.codex.jade+" 玉＋黑腳符歸黑腳區域頁。"; }
+function bfBreakTable202(){ return _nhBreakTable(MONSTER_CORE.devourgiant202,()=>BLACKFOOT202.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞原巨人相三處 — 蹄原鎖（外殼部位，唔入袋）、蹄原紋（可破弱點部位）、蹄原紋（外殼部位，唔入袋）；蹄原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物黑腳盾歸蹄原裂境巢穴，圖鑑完成獎勵 +"," 玉＋黑腳符歸黑腳區域頁。"); }
 function bf202Tick(dt){ try{
   if(!G||!G.enemies) return; const c=bfState202(); if(!c) return;
   const p=G.player; const open=bfGateOpen202(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -44290,7 +44153,7 @@ harness w201.* effect-vs-control（builder sandbox，唔入生產）：w201.gall
 const COMANCHE201_IDS = ["piamupits201","leftsteed201","rightsteed201","wildhorse201","pronghorn201","redriver201","canyon201","meadow201","gravelplain201","dawnsteed201"];
 const COMANCHE201_POOL_IDS = ["wildhorse201","pronghorn201","redriver201","canyon201","meadow201","gravelplain201","dawnsteed201"];
 const COMANCHE201_ELITE_IDS = ["leftsteed201","rightsteed201"];
-function isCom201Type(x){ return COMANCHE201_IDS.indexOf(x)>=0; }
+function isCom201Type(x){ return _nhIn(COMANCHE201_IDS,x); }
 function comContractSigned201(){ return _nhContractSigned("plains_pact201","twinsteed_pact201"); } /* WAVE-201-COMANCHE：馳原契／雙駿契簽一契係開門前提 */
 function comGatePath201(){ return _nhGatePath("comGateOpen201","plainspeaker201","arapaho200"); }
 function comGateOpen201(){ return comGatePath201() && comContractSigned201(); } /* WAVE-201-COMANCHE：通關扁管裂境／獻納 200 玉／試煉討伐 左駿衛相 精英相三路＋先簽馳原契或雙駿契先開門，通關馳原裂境 */
@@ -44356,8 +44219,7 @@ function comBodyPill201(e){ if(!e||e.dead) return null; const c=(G)?G.com201:nul
   if(isCom201Type(e.type)&&gallopPhase201()==="window") return "潮窗・沿潮向 "+gallopLeanArrow201()+" 漂移 "+gallopDriftSpd201()+"/秒・擊殺掉科曼奇珠 +"+COMANCHE201.galloptide201.beadJade+" 玉";
   if(isCom201Type(e.type)&&gallopPhase201()==="tele") return "馳潮預警・潮向 "+gallopLeanArrow201()+"・潮窗將至";
   return null; }
-function comBreakTable201(){ const vc=MONSTER_CORE.piamupits201; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：Piamupits・噬原巨人相三處 — 馳原鎖（外殼部位，唔入袋）、馳原紋（可破弱點部位）、馳原紋（外殼部位，唔入袋）；馳原紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物科曼奇盾歸馳原裂境巢穴，圖鑑完成獎勵 +"+COMANCHE201.codex.jade+" 玉＋科曼奇符歸科曼奇區域頁。"; }
+function comBreakTable201(){ return _nhBreakTable(MONSTER_CORE.piamupits201,()=>COMANCHE201.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Piamupits・噬原巨人相三處 — 馳原鎖（外殼部位，唔入袋）、馳原紋（可破弱點部位）、馳原紋（外殼部位，唔入袋）；馳原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物科曼奇盾歸馳原裂境巢穴，圖鑑完成獎勵 +"," 玉＋科曼奇符歸科曼奇區域頁。"); }
 function com201Tick(dt){ try{
   if(!G||!G.enemies) return; const c=comState201(); if(!c) return;
   const p=G.player; const open=comGateOpen201(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -44401,7 +44263,7 @@ harness w200.* effect-vs-control（builder sandbox，唔入生產）：w200.flat
 const ARAPAHO200_IDS = ["abyssbeast200","diveturtle200","redduck200","divebird200","kingfisher200","otter200","beaver200","coot200","gartersnake200","whitecrane200"];
 const ARAPAHO200_POOL_IDS = ["divebird200","kingfisher200","otter200","beaver200","coot200","gartersnake200","whitecrane200"];
 const ARAPAHO200_ELITE_IDS = ["diveturtle200","redduck200"];
-function isAra200Type(x){ return ARAPAHO200_IDS.indexOf(x)>=0; }
+function isAra200Type(x){ return _nhIn(ARAPAHO200_IDS,x); }
 function araContractSigned200(){ return _nhContractSigned("flatpipe_pact200","turtleduck_pact200"); } /* WAVE-200-ARAPAHO：扁管契／龜鴨契簽一契係開門前提 */
 function araGatePath200(){ return _nhGatePath("araGateOpen200","seiicooo200","kiowa199"); }
 function araGateOpen200(){ return araGatePath200() && araContractSigned200(); } /* WAVE-200-ARAPAHO：通關太陽舞裂境／獻納 200 玉／試煉討伐 潛水龜 精英相三路＋先簽扁管契或龜鴨契先開門，通關扁管裂境 */
@@ -44467,8 +44329,7 @@ function araBodyPill200(e){ if(!e||e.dead) return null; const c=(G)?G.ara200:nul
   if(isAra200Type(e.type)&&pipePhase200()==="window") return "潮窗・沿潮向 "+pipeLeanArrow200()+" 漂移 "+pipeDriftSpd200()+"/秒・擊殺掉阿拉帕霍珠 +"+ARAPAHO200.flatpipetide200.beadJade+" 玉";
   if(isAra200Type(e.type)&&pipePhase200()==="tele") return "扁管潮預警・潮向 "+pipeLeanArrow200()+"・潮窗將至";
   return null; }
-function araBreakTable200(){ const vc=MONSTER_CORE.abyssbeast200; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：潛淵巨獸三處 — 扁管鎖（外殼部位，唔入袋）、扁管紋（可破弱點部位）、扁管紋（外殼部位，唔入袋）；扁管紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物阿拉帕霍珠歸扁管裂境巢穴，圖鑑完成獎勵 +"+ARAPAHO200.codex.jade+" 玉＋阿拉帕霍符歸阿拉帕霍區域頁。"; }
+function araBreakTable200(){ return _nhBreakTable(MONSTER_CORE.abyssbeast200,()=>ARAPAHO200.codex.jade,"<b style='color:var(--gold)'>破位表</b>：潛淵巨獸三處 — 扁管鎖（外殼部位，唔入袋）、扁管紋（可破弱點部位）、扁管紋（外殼部位，唔入袋）；扁管紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物阿拉帕霍珠歸扁管裂境巢穴，圖鑑完成獎勵 +"," 玉＋阿拉帕霍符歸阿拉帕霍區域頁。"); }
 function ara200Tick(dt){ try{
   if(!G||!G.enemies) return; const c=araState200(); if(!c) return;
   const p=G.player; const open=araGateOpen200(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -44512,7 +44373,7 @@ harness w199.* effect-vs-control（builder sandbox，唔入生產）：w199.sund
 const KIOWA199_IDS = ["suneater199","splitl199","splitr199","hollowwood199","rainmount199","starwoman199","whirlwind199","suncatcher199","coyote199","pleiades199"];
 const KIOWA199_POOL_IDS = ["hollowwood199","rainmount199","starwoman199","whirlwind199","suncatcher199","coyote199","pleiades199"];
 const KIOWA199_ELITE_IDS = ["splitl199","splitr199"];
-function isKio199Type(x){ return KIOWA199_IDS.indexOf(x)>=0; }
+function isKio199Type(x){ return _nhIn(KIOWA199_IDS,x); }
 function kioContractSigned199(){ return _nhContractSigned("maheoo_pact198","issiwun_pact198"); } /* WAVE-199-KIOWA：大靈契／聖帽契簽一契係開門前提 */
 function kioGatePath199(){ return _nhGatePath("kioGateOpen199","saynday199","cheyenne198"); }
 function kioGateOpen199(){ return kioGatePath199() && kioContractSigned199(); } /* WAVE-199-KIOWA：通關四箭裂境／獻納 200 玉／試煉討伐 吞日巨獸 精英相三路＋先簽大靈契或聖帽契先開門，通關太陽舞裂境 */
@@ -44578,8 +44439,7 @@ function kioBodyPill199(e){ if(!e||e.dead) return null; const c=(G)?G.kio199:nul
   if(isKio199Type(e.type)&&sunPhase199()==="window") return "舞圈窗・沿舞圈漂移 "+sunDriftSpd199()+"/秒・擊殺掉凱奧瓦珠 +"+KIOWA199.sundancetide199.beadJade+" 玉";
   if(isKio199Type(e.type)&&sunPhase199()==="tele") return "太陽舞潮預警・舞圈窗將至";
   return null; }
-function kioBreakTable199(){ const vc=MONSTER_CORE.suneater199; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：吞日巨獸三處 — 日鎖（外殼部位，唔入袋）、吞日紋（可破弱點部位）、吞日紋（外殼部位，唔入袋）；吞日紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物凱奧瓦珠歸太陽舞裂境巢穴，圖鑑完成獎勵 +"+KIOWA199.codex.jade+" 玉＋凱奧瓦符歸凱奧瓦區域頁。"; }
+function kioBreakTable199(){ return _nhBreakTable(MONSTER_CORE.suneater199,()=>KIOWA199.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞日巨獸三處 — 日鎖（外殼部位，唔入袋）、吞日紋（可破弱點部位）、吞日紋（外殼部位，唔入袋）；吞日紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物凱奧瓦珠歸太陽舞裂境巢穴，圖鑑完成獎勵 +"," 玉＋凱奧瓦符歸凱奧瓦區域頁。"); }
 function kio199Tick(dt){ try{
   if(!G||!G.enemies) return; const c=kioState199(); if(!c) return;
   const p=G.player; const open=kioGateOpen199(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -44625,7 +44485,7 @@ harness w198.* effect-vs-control（builder sandbox，唔入生產）：w198.arro
 const CHEYENNE198_IDS = ["arrowking198","hatguardl198","hatguardr198","bison198","arrowgrass198","windarrow198","camp198","hill198","huntground198","migration198"];
 const CHEYENNE198_POOL_IDS = ["bison198","arrowgrass198","windarrow198","camp198","hill198","huntground198","migration198"];
 const CHEYENNE198_ELITE_IDS = ["hatguardl198","hatguardr198"];
-function isChe198Type(x){ return CHEYENNE198_IDS.indexOf(x)>=0; }
+function isChe198Type(x){ return _nhIn(CHEYENNE198_IDS,x); }
 function cheContractSigned198(){ return _nhContractSigned("ababinili_pact197","twin_pact197"); } /* WAVE-198-CHEYENNE：天父契／雙子契簽一契係開門前提 */
 function cheGatePath198(){ return _nhGatePath("cheGateOpen198","maheoo198","chickasaw197"); }
 function cheGateOpen198(){ return cheGatePath198() && cheContractSigned198(); } /* WAVE-198-CHEYENNE：通關奇克索裂境／獻納 200 玉／試煉討伐 四箭王 精英相三路＋先簽天父契或雙子契先開門，通關四箭裂境 */
@@ -44691,8 +44551,7 @@ function cheBodyPill198(e){ if(!e||e.dead) return null; const c=(G)?G.che198:nul
   if(isChe198Type(e.type)&&arrowPhase198()==="window") return "遷徙窗・箭傾 "+arrowLeanArrow198()+"・擊殺掉夏安珠 +"+CHEYENNE198.arrowtide198.beadJade+" 玉";
   if(isChe198Type(e.type)&&arrowPhase198()==="tele") return "四箭潮預警・箭傾 "+arrowLeanArrow198()+"・遷徙窗將至";
   return null; }
-function cheBreakTable198(){ const vc=MONSTER_CORE.arrowking198; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：四箭王相三處 — 鎖冠（外殼部位，唔入袋）、箭紋（可破弱點部位）、箭紋（外殼部位，唔入袋）；箭紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物夏安珠歸四箭裂境巢穴，圖鑑完成獎勵 +"+CHEYENNE198.codex.jade+" 玉＋夏安符歸夏安區域頁。"; }
+function cheBreakTable198(){ return _nhBreakTable(MONSTER_CORE.arrowking198,()=>CHEYENNE198.codex.jade,"<b style='color:var(--gold)'>破位表</b>：四箭王相三處 — 鎖冠（外殼部位，唔入袋）、箭紋（可破弱點部位）、箭紋（外殼部位，唔入袋）；箭紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物夏安珠歸四箭裂境巢穴，圖鑑完成獎勵 +"," 玉＋夏安符歸夏安區域頁。"); }
 function che198Tick(dt){ try{
   if(!G||!G.enemies) return; const c=cheState198(); if(!c) return;
   const p=G.player; const open=cheGateOpen198(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -44736,7 +44595,7 @@ harness w197.* effect-vs-control（builder sandbox，唔入生產）：w197.pole
 const CHICKASAW197_IDS = ["sintholo197","chata197","chiksa197","fabussa197","shilombish197","miriver197","mesa197","cornfield197","cliffcave197","highland197"];
 const CHICKASAW197_POOL_IDS = ["fabussa197","shilombish197","miriver197","mesa197","cornfield197","cliffcave197","highland197"];
 const CHICKASAW197_ELITE_IDS = ["chata197","chiksa197"];
-function isChi197Type(x){ return CHICKASAW197_IDS.indexOf(x)>=0; }
+function isChi197Type(x){ return _nhIn(CHICKASAW197_IDS,x); }
 function chiContractSigned197(){ return _nhContractSigned("ababinili_pact197","twin_pact197"); } /* WAVE-197-CHICKASAW：天父契／雙子契簽一契係開門前提 */
 function chiGatePath197(){ return _nhGatePath("chiGateOpen197","ababinili197","pawnee196"); }
 function chiGateOpen197(){ return chiGatePath197() && chiContractSigned197(); } /* WAVE-197-CHICKASAW：通關波尼裂境／獻納 200 玉／試煉討伐 Sint Holo 精英相三路＋先簽天父契或雙子契先開門，通關聖桿裂境 */
@@ -44802,8 +44661,7 @@ function chiBodyPill197(e){ if(!e||e.dead) return null; const c=(G)?G.chi197:nul
   if(isChi197Type(e.type)&&polePhase197()==="window") return "遷徙窗・桿傾 "+poleLeanArrow197()+"・擊殺掉奇克索珠 +"+CHICKASAW197.poletide197.beadJade+" 玉";
   if(isChi197Type(e.type)&&polePhase197()==="tele") return "聖桿潮預警・桿傾 "+poleLeanArrow197()+"・遷徙窗將至";
   return null; }
-function chiBreakTable197(){ const vc=MONSTER_CORE.sintholo197; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：Sint Holo・角蛇三處 — 鎖冠（外殼部位，唔入袋）、桿紋（可破弱點部位）、桿紋（外殼部位，唔入袋）；桿紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物奇克索珠歸聖桿裂境巢穴，圖鑑完成獎勵 +"+CHICKASAW197.codex.jade+" 玉＋奇克索符歸奇克索區域頁。"; }
+function chiBreakTable197(){ return _nhBreakTable(MONSTER_CORE.sintholo197,()=>CHICKASAW197.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Sint Holo・角蛇三處 — 鎖冠（外殼部位，唔入袋）、桿紋（可破弱點部位）、桿紋（外殼部位，唔入袋）；桿紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物奇克索珠歸聖桿裂境巢穴，圖鑑完成獎勵 +"," 玉＋奇克索符歸奇克索區域頁。"); }
 function chi197Tick(dt){ try{
   if(!G||!G.enemies) return; const c=chiState197(); if(!c) return;
   const p=G.player; const open=chiGateOpen197(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -44848,7 +44706,7 @@ harness w196.* effect-vs-control（builder sandbox，唔入生產）：w196.pawn
 const PAWNEE196_IDS = ["oprikata196","tcuperika196","shakuru196","atira196","northstar196","nestar196","sestar196","swstar196","kawas196"];
 const PAWNEE196_POOL_IDS = ["atira196","northstar196","nestar196","sestar196","swstar196","kawas196"];
 const PAWNEE196_ELITE_IDS = ["tcuperika196","shakuru196"];
-function isPaw196Type(x){ return PAWNEE196_IDS.indexOf(x)>=0; }
+function isPaw196Type(x){ return _nhIn(PAWNEE196_IDS,x); }
 function pawContractSigned196(){ return _nhContractSigned("tirawa_pact196","oprikata_pact196"); } /* WAVE-196-PAWNEE：天父契／晨星契簽一契係開門前提 */
 function pawGatePath196(){ return _nhGatePath("pawGateOpen196","tirawa196","zuni195"); }
 function pawGateOpen196(){ return pawGatePath196() && pawContractSigned196(); } /* WAVE-196-PAWNEE：通關祖尼裂境／獻納 200 玉／試煉討伐祖尼 Atahsaia 精英三路＋先簽天父契或晨星契先開門，通關波尼裂境 */
@@ -44904,8 +44762,7 @@ function pawBodyPill196(e){ if(!e||e.dead) return null; const c=(G)?G.paw196:nul
   if(isPaw196Type(e.type)&&pawPawneetidePhase196()==="window") return "潮窗・擊殺掉波尼珠 +"+PAWNEE196.pawneetide196.beadJade+" 玉";
   if(isPaw196Type(e.type)&&pawPawneetidePhase196()==="tele") return "波尼潮預警・潮窗將至";
   return null; }
-function pawBreakTable196(){ const vc=MONSTER_CORE.oprikata196; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：Oprikata・晨星戰神三處 — 鎖冠（外殼部位，唔入袋）、平紋（可破弱點部位）、平紋（外殼部位，唔入袋）；平紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物波尼盾歸波尼裂境巢穴，圖鑑完成獎勵 +"+PAWNEE196.codex.jade+" 玉＋平符歸波尼區域頁。"; }
+function pawBreakTable196(){ return _nhBreakTable(MONSTER_CORE.oprikata196,()=>PAWNEE196.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Oprikata・晨星戰神三處 — 鎖冠（外殼部位，唔入袋）、平紋（可破弱點部位）、平紋（外殼部位，唔入袋）；平紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物波尼盾歸波尼裂境巢穴，圖鑑完成獎勵 +"," 玉＋平符歸波尼區域頁。"); }
 function paw196Tick(dt){ try{
   if(!G||!G.enemies) return; const c=pawState196(); if(!c) return;
   const p=G.player; const open=pawGateOpen196(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -44943,7 +44800,7 @@ harness w195.* effect-vs-control（builder sandbox，唔入生產）：w195.zuni
 const ZUNI195_IDS = ["uyuyewi195","atahsaia195","achiyalatopa195","saltlake195","mesa195","rivervalley195","cornfield195","cliffcave195","highland195"];
 const ZUNI195_POOL_IDS = ["saltlake195","mesa195","rivervalley195","cornfield195","cliffcave195","highland195"];
 const ZUNI195_ELITE_IDS = ["atahsaia195","achiyalatopa195"];
-function isZun195Type(x){ return ZUNI195_IDS.indexOf(x)>=0; }
+function isZun195Type(x){ return _nhIn(ZUNI195_IDS,x); }
 function zunContractSigned195(){ return _nhContractSigned("awonawilona_pact195","uyuyewi_pact195"); } /* WAVE-195-ZUNI：創世日父契／戰雙子契簽一契係開門前提 */
 function zunGatePath195(){ return _nhGatePath("zunGateOpen195","awonawilona195","purepecha194"); }
 function zunGateOpen195(){ return zunGatePath195() && zunContractSigned195(); } /* WAVE-195-ZUNI：通關普雷佩查裂境／獻納 200 玉／試煉討伐普雷佩查 Xaratanga 精英三路＋先簽創世日父契或戰雙子契先開門，通關祖尼裂境 */
@@ -44999,8 +44856,7 @@ function zunBodyPill195(e){ if(!e||e.dead) return null; const c=(G)?G.zun195:nul
   if(isZun195Type(e.type)&&zunZunitidePhase195()==="window") return "潮窗・擊殺掉祖尼珠 +"+ZUNI195.zunitide195.beadJade+" 玉";
   if(isZun195Type(e.type)&&zunZunitidePhase195()==="tele") return "祖尼潮預警・潮窗將至";
   return null; }
-function zunBreakTable195(){ const vc=MONSTER_CORE.uyuyewi195; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：U'yuyewi・戰雙子長兄三處 — 鎖冠（外殼部位，唔入袋）、台紋（可破弱點部位）、台紋（外殼部位，唔入袋）；台紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物祖尼盾歸祖尼裂境巢穴，圖鑑完成獎勵 +"+ZUNI195.codex.jade+" 玉＋台符歸祖尼區域頁。"; }
+function zunBreakTable195(){ return _nhBreakTable(MONSTER_CORE.uyuyewi195,()=>ZUNI195.codex.jade,"<b style='color:var(--gold)'>破位表</b>：U'yuyewi・戰雙子長兄三處 — 鎖冠（外殼部位，唔入袋）、台紋（可破弱點部位）、台紋（外殼部位，唔入袋）；台紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物祖尼盾歸祖尼裂境巢穴，圖鑑完成獎勵 +"," 玉＋台符歸祖尼區域頁。"); }
 function zun195Tick(dt){ try{
   if(!G||!G.enemies) return; const c=zunState195(); if(!c) return;
   const p=G.player; const open=zunGateOpen195(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -45042,7 +44898,7 @@ harness w194.* effect-vs-control（builder sandbox，唔入生產）：w194.copp
 const PUREPECHA194_IDS = ["curicaueri194","xaratanga194","tariacuri194","hiripan194","tangaxoan194","zuangua194","tiripeme194","angamucuracha194","pehuame194"];
 const PUREPECHA194_POOL_IDS = ["hiripan194","tangaxoan194","zuangua194","tiripeme194","angamucuracha194","pehuame194"];
 const PUREPECHA194_ELITE_IDS = ["xaratanga194","tariacuri194"];
-function isPur194Type(x){ return PUREPECHA194_IDS.indexOf(x)>=0; }
+function isPur194Type(x){ return _nhIn(PUREPECHA194_IDS,x); }
 function purContractSigned194(){ return _nhContractSigned("cuerauaperi_pact194","curicaueri_pact194"); } /* WAVE-194-PUREPECHA：創世母神契／聖火契簽一契係開門前提 */
 function purGatePath194(){ return _nhGatePath("purGateOpen194","cuerauaperi194","chechen193"); }
 function purGateOpen194(){ return purGatePath194() && purContractSigned194(); } /* WAVE-194-PUREPECHA：通關車臣裂境／獻納 200 玉／試煉討伐車臣賽拉精英三路＋先簽創世母神契或聖火契先開門，通關普雷佩查裂境 */
@@ -45098,8 +44954,7 @@ function purBodyPill194(e){ if(!e||e.dead) return null; const c=(G)?G.pur194:nul
   if(isPur194Type(e.type)&&purCoppertidePhase194()==="window") return "銅火窗・擊殺掉普雷佩查珠 +"+PUREPECHA194.coppertide194.beadJade+" 玉";
   if(isPur194Type(e.type)&&purCoppertidePhase194()==="tele") return "銅火潮預警・銅火窗將至";
   return null; }
-function purBreakTable194(){ const vc=MONSTER_CORE.curicaueri194; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：Curicaueri・聖火者三處 — 鎖冠（外殼部位，唔入袋）、岫紋（可破弱點部位）、岫紋（外殼部位，唔入袋）；岫紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物普雷佩查盾歸普雷佩查裂境巢穴，圖鑑完成獎勵 +"+PUREPECHA194.codex.jade+" 玉＋岫符歸普雷佩查區域頁。"; }
+function purBreakTable194(){ return _nhBreakTable(MONSTER_CORE.curicaueri194,()=>PUREPECHA194.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Curicaueri・聖火者三處 — 鎖冠（外殼部位，唔入袋）、岫紋（可破弱點部位）、岫紋（外殼部位，唔入袋）；岫紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物普雷佩查盾歸普雷佩查裂境巢穴，圖鑑完成獎勵 +"," 玉＋岫符歸普雷佩查區域頁。"); }
 function pur194Tick(dt){ try{
   if(!G||!G.enemies) return; const c=purState194(); if(!c) return;
   const p=G.player; const open=purGateOpen194(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -45141,7 +44996,7 @@ harness w193.* effect-vs-control（builder sandbox，唔入生產）：w193.fire
 const CHECHEN193_IDS = ["pkharmat193","sela193","uja193","elta193","maetsill193","turpal193","molyzyerdi193","dartsanaana193","mokhnaana193"];
 const CHECHEN193_POOL_IDS = ["elta193","maetsill193","turpal193","molyzyerdi193","dartsanaana193","mokhnaana193"];
 const CHECHEN193_ELITE_IDS = ["sela193","uja193"];
-function isChe193Type(x){ return CHECHEN193_IDS.indexOf(x)>=0; }
+function isChe193Type(x){ return _nhIn(CHECHEN193_IDS,x); }
 function cheContractSigned193(){ return _nhContractSigned("tusholi_pact193","pkharmat_pact193"); } /* WAVE-193-CHECHEN：圖紹莉契／帕哈爾馬特契簽一契係開門前提 */
 function cheGatePath193(){ return _nhGatePath("cheGateOpen193","tusholi193","abkhaz191"); }
 function cheGateOpen193(){ return cheGatePath193() && cheContractSigned193(); } /* WAVE-193-CHECHEN：通關阿布哈茲裂境／獻納 200 玉／試煉討伐賽拉精英三路＋先簽圖紹莉契或帕哈爾馬特契先開門，通關車臣裂境 */
@@ -45197,8 +45052,7 @@ function cheBodyPill193(e){ if(!e||e.dead) return null; const c=(G)?G.che193:nul
   if(isChe193Type(e.type)&&cheFiretidePhase193()==="window") return "火窗・擊殺掉車臣珠 +"+CHECHEN193.firetide193.beadJade+" 玉";
   if(isChe193Type(e.type)&&cheFiretidePhase193()==="tele") return "盜火潮預警・火窗將至";
   return null; }
-function cheBreakTable193(){ const vc=MONSTER_CORE.pkharmat193; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：帕哈爾馬特・盜火者三處 — 鎖冠（外殼部位，唔入袋）、車臣紋（可破弱點部位）、車臣紋（外殼部位，唔入袋）；車臣紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物車臣盾歸車臣裂境巢穴，圖鑑完成獎勵 +"+CHECHEN193.codex.jade+" 玉＋巴什拉姆符歸車臣區域頁。"; }
+function cheBreakTable193(){ return _nhBreakTable(MONSTER_CORE.pkharmat193,()=>CHECHEN193.codex.jade,"<b style='color:var(--gold)'>破位表</b>：帕哈爾馬特・盜火者三處 — 鎖冠（外殼部位，唔入袋）、車臣紋（可破弱點部位）、車臣紋（外殼部位，唔入袋）；車臣紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物車臣盾歸車臣裂境巢穴，圖鑑完成獎勵 +"," 玉＋巴什拉姆符歸車臣區域頁。"); }
 function che193Tick(dt){ try{
   if(!G||!G.enemies) return; const c=cheState193(); if(!c) return;
   const p=G.player; const open=cheGateOpen193(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -45240,7 +45094,7 @@ harness w192.* effect-vs-control（builder sandbox，唔入生產）：w192.blac
 const ABKHAZ192_IDS = ["abrskil192","atsan192","dydrypsh192","aytar192","ayerg192","azhvepshaa192","ananagunda192","dzhadzha192","dzyzlan192"];
 const ABKHAZ192_POOL_IDS = ["aytar192","ayerg192","azhvepshaa192","ananagunda192","dzhadzha192","dzyzlan192"];
 const ABKHAZ192_ELITE_IDS = ["atsan192","dydrypsh192"];
-function isAbk192Type(x){ return ABKHAZ192_IDS.indexOf(x)>=0; }
+function isAbk192Type(x){ return _nhIn(ABKHAZ192_IDS,x); }
 function abkContractSigned192(){ return _nhContractSigned("antswa_pact192","abrskil_pact192"); } /* WAVE-192-ABKHAZ：安茨瓦契／阿布拉斯基爾契簽一契係開門前提 */
 function abkGatePath192(){ return _nhGatePath("abkGateOpen192","antswa192","kyrgyz191"); }
 function abkGateOpen192(){ return abkGatePath192() && abkContractSigned192(); } /* WAVE-192-ABKHAZ：通關天山裂境／獻納 200 玉／試煉討伐阿茨安王精英三路＋先簽安茨瓦契或阿布拉斯基爾契先開門，通關阿布哈茲裂境 */
@@ -45296,8 +45150,7 @@ function abkBodyPill192(e){ if(!e||e.dead) return null; const c=(G)?G.abk192:nul
   if(isAbk192Type(e.type)&&abkBlacktidePhase192()==="window") return "潮窗・擊殺掉阿布哈茲珠 +"+ABKHAZ192.blacktide192.beadJade+" 玉";
   if(isAbk192Type(e.type)&&abkBlacktidePhase192()==="tele") return "黑海潮預警・潮窗將至";
   return null; }
-function abkBreakTable192(){ const vc=MONSTER_CORE.abrskil192; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：阿布拉斯基爾・縛山者三處 — 鎖冠（外殼部位，唔入袋）、阿布哈茲紋（可破弱點部位）、阿布哈茲紋（外殼部位，唔入袋）；阿布哈茲紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物阿布哈茲盾歸阿布哈茲裂境巢穴，圖鑑完成獎勵 +"+ABKHAZ192.codex.jade+" 玉＋黑海符歸阿布哈茲區域頁。"; }
+function abkBreakTable192(){ return _nhBreakTable(MONSTER_CORE.abrskil192,()=>ABKHAZ192.codex.jade,"<b style='color:var(--gold)'>破位表</b>：阿布拉斯基爾・縛山者三處 — 鎖冠（外殼部位，唔入袋）、阿布哈茲紋（可破弱點部位）、阿布哈茲紋（外殼部位，唔入袋）；阿布哈茲紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物阿布哈茲盾歸阿布哈茲裂境巢穴，圖鑑完成獎勵 +"," 玉＋黑海符歸阿布哈茲區域頁。"); }
 function abk192Tick(dt){ try{
   if(!G||!G.enemies) return; const c=abkState192(); if(!c) return;
   const p=G.player; const open=abkGateOpen192(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -45338,7 +45191,7 @@ harness w191.* effect-vs-control（builder sandbox，唔入生產）：w191.wart
 const KYRGYZ191_IDS = ["manas191","almambet191","joloy191","semetey191","kanykei191","aychurek191","toshtuk191","snowleopard191","eagle191"];
 const KYRGYZ191_POOL_IDS = ["semetey191","kanykei191","aychurek191","toshtuk191","snowleopard191","eagle191"];
 const KYRGYZ191_ELITE_IDS = ["almambet191","joloy191"];
-function isKyr191Type(x){ return KYRGYZ191_IDS.indexOf(x)>=0; }
+function isKyr191Type(x){ return _nhIn(KYRGYZ191_IDS,x); }
 function kyrContractSigned191(){ return _nhContractSigned("manaschi_pact191","manas_pact191"); } /* WAVE-191-KYRGYZ：瑪納斯奇契／瑪納斯契簽一契係開門前提 */
 function kyrGatePath191(){ return _nhGatePath("kyrGateOpen191","manaschi191","nuuchahnulth190"); }
 function kyrGateOpen191(){ return kyrGatePath191() && kyrContractSigned191(); } /* WAVE-191-KYRGYZ：通關化形溟裂境／獻納 200 玉／試煉討伐阿爾曼別特精英三路＋先簽瑪納斯奇契或瑪納斯契先開門，通關天山裂境 */
@@ -45394,8 +45247,7 @@ function kyrBodyPill191(e){ if(!e||e.dead) return null; const c=(G)?G.kyr191:nul
   if(isKyr191Type(e.type)&&kyrWartidePhase191()==="window") return "潮窗・擊殺掉瑪納斯珠 +"+KYRGYZ191.wartide191.beadJade+" 玉";
   if(isKyr191Type(e.type)&&kyrWartidePhase191()==="tele") return "戰潮預警・潮窗將至";
   return null; }
-function kyrBreakTable191(){ const vc=MONSTER_CORE.manas191; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：瑪納斯・天山主三處 — 鷹冠（外殼部位，唔入袋）、瑪納斯紋（可破弱點部位）、瑪納斯紋（外殼部位，唔入袋）；瑪納斯紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物瑪納斯盾歸天山裂境巢穴，圖鑑完成獎勵 +"+KYRGYZ191.codex.jade+" 玉＋瑪納斯符歸吉爾吉斯區域頁。"; }
+function kyrBreakTable191(){ return _nhBreakTable(MONSTER_CORE.manas191,()=>KYRGYZ191.codex.jade,"<b style='color:var(--gold)'>破位表</b>：瑪納斯・天山主三處 — 鷹冠（外殼部位，唔入袋）、瑪納斯紋（可破弱點部位）、瑪納斯紋（外殼部位，唔入袋）；瑪納斯紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物瑪納斯盾歸天山裂境巢穴，圖鑑完成獎勵 +"," 玉＋瑪納斯符歸吉爾吉斯區域頁。"); }
 function kyr191Tick(dt){ try{
   if(!G||!G.enemies) return; const c=kyrState191(); if(!c) return;
   const p=G.player; const open=kyrGateOpen191(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -45433,7 +45285,7 @@ harness w190.* effect-vs-control（builder sandbox，唔入生產）：w190.ming
 const NUUCHAHNULTH190_IDS = ["kwatyat190","hiyitlik190","tiickin190","seawolf190","wolf190","salmon190","otter190","mussel190","cedar190"];
 const NUUCHAHNULTH190_POOL_IDS = ["seawolf190","wolf190","salmon190","otter190","mussel190","cedar190"];
 const NUUCHAHNULTH190_ELITE_IDS = ["hiyitlik190","tiickin190"];
-function isNuu190Type(x){ return NUUCHAHNULTH190_IDS.indexOf(x)>=0; }
+function isNuu190Type(x){ return _nhIn(NUUCHAHNULTH190_IDS,x); }
 function nuuContractSigned190(){ return _nhContractSigned("yuquot_pact190","kwatyat_pact190"); } /* WAVE-190-NUUCHAHNULTH：尤夸特契／克瓦提亞特契簽一契係開門前提 */
 function nuuGatePath190(){ return _nhGatePath("nuuGateOpen190","yuquot190","kwakwaka189"); }
 function nuuGateOpen190(){ return nuuGatePath190() && nuuContractSigned190(); } /* WAVE-190-NUUCHAHNULTH：通關雙首海蛇裂境／獻納 200 玉／試煉討伐蒂克因精英三路＋先簽尤夸特契或克瓦提亞特契先開門，通關化形溟裂境 */
@@ -45489,8 +45341,7 @@ function nuuBodyPill190(e){ if(!e||e.dead) return null; const c=(G)?G.nuu190:nul
   if(isNuu190Type(e.type)&&nuuMingtidePhase190()==="window") return "潮窗・擊殺掉溟珠 +"+NUUCHAHNULTH190.mingtide190.beadJade+" 玉";
   if(isNuu190Type(e.type)&&nuuMingtidePhase190()==="tele") return "溟潮預警・潮窗將至";
   return null; }
-function nuuBreakTable190(){ const vc=MONSTER_CORE.kwatyat190; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：克瓦提亞特・化形主三處 — 獺冠（外殼部位，唔入袋）、溟紋（可破弱點部位）、溟紋（外殼部位，唔入袋）；溟紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物溟盾歸化形溟裂境巢穴，圖鑑完成獎勵 +"+NUUCHAHNULTH190.codex.jade+" 玉＋溟潮符歸努查努斯區域頁。"; }
+function nuuBreakTable190(){ return _nhBreakTable(MONSTER_CORE.kwatyat190,()=>NUUCHAHNULTH190.codex.jade,"<b style='color:var(--gold)'>破位表</b>：克瓦提亞特・化形主三處 — 獺冠（外殼部位，唔入袋）、溟紋（可破弱點部位）、溟紋（外殼部位，唔入袋）；溟紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物溟盾歸化形溟裂境巢穴，圖鑑完成獎勵 +"," 玉＋溟潮符歸努查努斯區域頁。"); }
 function nuu190Tick(dt){ try{
   if(!G||!G.enemies) return; const c=nuuState190(); if(!c) return;
   const p=G.player; const open=nuuGateOpen190(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -45528,7 +45379,7 @@ harness w189.* effect-vs-control（builder sandbox，唔入生產）：w189.dual
 const KWAK189_IDS = ["sisiutl189","bakwas189","tseiqami189","pugwis189","kolus189","beaver189","seagull189","crab189","urchin189"];
 const KWAK189_POOL_IDS = ["pugwis189","kolus189","beaver189","seagull189","crab189","urchin189"];
 const KWAK189_ELITE_IDS = ["bakwas189","tseiqami189"];
-function isKwak189Type(x){ return KWAK189_IDS.indexOf(x)>=0; }
+function isKwak189Type(x){ return _nhIn(KWAK189_IDS,x); }
 function kwakContractSigned189(){ return _nhContractSigned("komokwa_pact189","sisiutl_pact189"); } /* WAVE-189-KWAKWAKA：科莫夸契／西西尤特契簽一契係開門前提 */
 function kwakGatePath189(){ return _nhGatePath("kwakGateOpen189","komokwa189","tlingit188"); }
 function kwakGateOpen189(){ return kwakGatePath189() && kwakContractSigned189(); } /* WAVE-189-KWAKWAKA：通關特林吉特裂境／獻納 200 玉／試煉討伐謝卡米精英三路＋先簽科莫夸契或西西尤特契先開門，通關雙首海蛇裂境 */
@@ -45584,8 +45435,7 @@ function kwakBodyPill189(e){ if(!e||e.dead) return null; const c=(G)?G.kwak189:n
   if(isKwak189Type(e.type)&&kwakDualtidePhase189()==="window") return "潮窗・擊殺掉銅珠 +"+KWAK189.dualtide189.beadJade+" 玉";
   if(isKwak189Type(e.type)&&kwakDualtidePhase189()==="tele") return "雙首潮預警・潮窗將至";
   return null; }
-function kwakBreakTable189(){ const vc=MONSTER_CORE.sisiutl189; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：西西尤特・雙首海蛇三處 — 獺冠（外殼部位，唔入袋）、銅紋（可破弱點部位）、雷紋（外殼部位，唔入袋）；銅紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物銅盾歸雙首海蛇裂境巢穴，圖鑑完成獎勵 +"+KWAK189.codex.jade+" 玉＋銅潮符歸夸夸嘉夸克區域頁。"; }
+function kwakBreakTable189(){ return _nhBreakTable(MONSTER_CORE.sisiutl189,()=>KWAK189.codex.jade,"<b style='color:var(--gold)'>破位表</b>：西西尤特・雙首海蛇三處 — 獺冠（外殼部位，唔入袋）、銅紋（可破弱點部位）、雷紋（外殼部位，唔入袋）；銅紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物銅盾歸雙首海蛇裂境巢穴，圖鑑完成獎勵 +"," 玉＋銅潮符歸夸夸嘉夸克區域頁。"); }
 function kwak189Tick(dt){ try{
   if(!G||!G.enemies) return; const c=kwakState189(); if(!c) return;
   const p=G.player; const open=kwakGateOpen189(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
@@ -45623,7 +45473,7 @@ harness w188.* effect-vs-control（builder sandbox，唔入生產）：w188.tote
 const TLINGIT188_IDS = ["kooshdaakaa188","gonaqadet188","keet188","chaatl188","xaat188","taan188","janwu188","wolverineman188","xeix188"];
 const TLINGIT188_POOL_IDS = ["chaatl188","xaat188","taan188","janwu188","wolverineman188","xeix188"];
 const TLINGIT188_ELITE_IDS = ["gonaqadet188","keet188"];
-function isTlingit188Type(x){ return TLINGIT188_IDS.indexOf(x)>=0; }
+function isTlingit188Type(x){ return _nhIn(TLINGIT188_IDS,x); }
 function tlingitContractSigned188(){ return _nhContractSigned("kahasi_pact188","kooshdaakaa_pact188"); } /* WAVE-188-TLINGIT：卡哈西契／庫什達卡契簽一契係開門前提 */
 function tlingitGatePath188(){ return _nhGatePath("tlingitGateOpen188","kahasi188","yupik187"); }
 function tlingitGateOpen188(){ return tlingitGatePath188() && tlingitContractSigned188(); } /* WAVE-188-TLINGIT：通關尤皮克裂境／獻納 200 玉／試煉討伐虎鯨王精英三路＋先簽卡哈西契或庫什達卡契先開門，通關特林吉特裂境 */
@@ -45678,8 +45528,7 @@ function tlingitBodyPill188(e){ if(!e||e.dead) return null; const c=(G)?G.tlingi
   if(isTlingit188Type(e.type)&&tlingitTotemtidePhase188()==="window") return "潮窗・擊殺掉圖騰珠 +"+TLINGIT188.totemtide188.beadJade+" 玉";
   if(isTlingit188Type(e.type)&&tlingitTotemtidePhase188()==="tele") return "圖騰潮預警・潮窗將至";
   return null; }
-function tlingitBreakTable188(){ const vc=MONSTER_CORE.kooshdaakaa188; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：庫什達卡・陸獺人相三處 — 獺冠（外殼部位，唔入袋）、槳紋（可破弱點部位）、鯨紋（外殼部位，唔入袋）；槳紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物聖鯨信物歸特林吉特裂境巢穴，圖鑑完成獎勵 +"+TLINGIT188.codex.jade+" 玉＋鯨靈符歸特林吉特區域頁。"; }
+function tlingitBreakTable188(){ return _nhBreakTable(MONSTER_CORE.kooshdaakaa188,()=>TLINGIT188.codex.jade,"<b style='color:var(--gold)'>破位表</b>：庫什達卡・陸獺人相三處 — 獺冠（外殼部位，唔入袋）、槳紋（可破弱點部位）、鯨紋（外殼部位，唔入袋）；槳紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖鯨信物歸特林吉特裂境巢穴，圖鑑完成獎勵 +"," 玉＋鯨靈符歸特林吉特區域頁。"); }
 function tlingit188Tick(dt){ try{
   if(!G||!G.enemies) return; const c=tlingitState188(); if(!c) return;
   const p=G.player; const open=tlingitGateOpen188();
@@ -45717,7 +45566,7 @@ harness w187.* effect-vs-control（builder sandbox，唔入生產）：w187.drif
 const YUPIK187_IDS = ["palraiyuk187","amikuk187","tuunraq187","maklak187","asveq187","ircinrraq187","itqiirpak187","amixsak187","uiluruyak187"];
 const YUPIK187_POOL_IDS = ["maklak187","asveq187","ircinrraq187","itqiirpak187","amixsak187","uiluruyak187"];
 const YUPIK187_ELITE_IDS = ["amikuk187","tuunraq187"];
-function isYupik187Type(x){ return YUPIK187_IDS.indexOf(x)>=0; }
+function isYupik187Type(x){ return _nhIn(YUPIK187_IDS,x); }
 function yupikContractSigned187(){ return _nhContractSigned("palraiyuk_pact187","sivuqaq_pact187"); } /* WAVE-187-YUPIK：帕拉尤克契／錫武卡克契簽一契係開門前提 */
 function yupikGatePath187(){ return _nhGatePath("yupikGateOpen187","ellamyua187","itelmen186"); }
 function yupikGateOpen187(){ return yupikGatePath187() && yupikContractSigned187(); } /* WAVE-187-YUPIK：通關上一裂境／獻納 200 玉／試煉討伐阿米庫克精英三路＋先簽帕拉尤克契或錫武卡克契先開門，通關尤皮克裂境 */
@@ -45772,8 +45621,7 @@ function yupikBodyPill187(e){ if(!e||e.dead) return null; const c=(G)?G.yupik187
   if(isYupik187Type(e.type)&&yupikDrifticePhase187()==="window") return "浮冰窗・擊殺掉浮冰珠 +"+YUPIK187.driftice187.beadJade+" 玉";
   if(isYupik187Type(e.type)&&yupikDrifticePhase187()==="tele") return "浮冰潮預警・浮冰窗將至";
   return null; }
-function yupikBreakTable187(){ const vc=MONSTER_CORE.palraiyuk187; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：帕拉尤克・巨蛇相三處 — 蛇冠（外殼部位，唔入袋）、浮冰紋（可破弱點部位）、鰭紋（外殼部位，唔入袋）；浮冰紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物聖冰信物歸尤皮克裂境巢穴，圖鑑完成獎勵 +"+YUPIK187.codex.jade+" 玉＋尤皮克符歸尤皮克區域頁。"; }
+function yupikBreakTable187(){ return _nhBreakTable(MONSTER_CORE.palraiyuk187,()=>YUPIK187.codex.jade,"<b style='color:var(--gold)'>破位表</b>：帕拉尤克・巨蛇相三處 — 蛇冠（外殼部位，唔入袋）、浮冰紋（可破弱點部位）、鰭紋（外殼部位，唔入袋）；浮冰紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖冰信物歸尤皮克裂境巢穴，圖鑑完成獎勵 +"," 玉＋尤皮克符歸尤皮克區域頁。"); }
 function yupik187Tick(dt){ try{
   if(!G||!G.enemies) return; const c=yupikState187(); if(!c) return;
   const p=G.player; const open=yupikGateOpen187();
@@ -45811,7 +45659,7 @@ harness w186.* effect-vs-control（builder sandbox，唔入生產）：w186.erup
 const ITELMEN186_IDS = ["kutq186","lavasalmonking186","sable186","brownbear186","snowsheep186","stellereagle186","sockeye186","marmot186","reindeer186"];
 const ITELMEN186_POOL_IDS = ["sable186","brownbear186","snowsheep186","stellereagle186","sockeye186","marmot186","reindeer186"];
 const ITELMEN186_ELITE_IDS = ["lavasalmonking186"];
-function isItelmen186Type(x){ return ITELMEN186_IDS.indexOf(x)>=0; }
+function isItelmen186Type(x){ return _nhIn(ITELMEN186_IDS,x); }
 function itelmenContractSigned186(){ return _nhContractSigned("khakhy_pact186","kamchatka_pact186"); } /* WAVE-186-ITELMEN：哈赫伊契／堪察加契簽一契係開門前提 */
 function itelmenGatePath186(){ return _nhGatePath("itelmenGateOpen186","khakhy186","aleut185"); }
 function itelmenGateOpen186(){ return itelmenGatePath186() && itelmenContractSigned186(); } /* WAVE-186-ITELMEN：通關上一裂境／獻納 200 玉／試煉討伐熔鮭王精英三路＋先簽哈赫伊契或堪察加契先開門，通關伊捷爾緬裂境 */
@@ -45866,8 +45714,7 @@ function itelmenBodyPill186(e){ if(!e||e.dead) return null; const c=(G)?G.itelme
   if(isItelmen186Type(e.type)&&itelmenEruptionPhase186()==="window") return "靜窗・擊殺掉熔珠 +"+ITELMEN186.eruption186.beadJade+" 玉";
   if(isItelmen186Type(e.type)&&itelmenEruptionPhase186()==="tele") return "噴發預警・靜窗將至";
   return null; }
-function itelmenBreakTable186(){ const vc=MONSTER_CORE.kutq186; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：庫特赫・鴉祖相三處 — 鴉冠（外殼部位，唔入袋）、熔紋（可破弱點部位）、鮭紋（外殼部位，唔入袋）；熔紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物聖火信物歸伊捷爾緬裂境巢穴，圖鑑完成獎勵 +"+ITELMEN186.codex.jade+" 玉＋鮭靈符歸伊捷爾緬區域頁。"; }
+function itelmenBreakTable186(){ return _nhBreakTable(MONSTER_CORE.kutq186,()=>ITELMEN186.codex.jade,"<b style='color:var(--gold)'>破位表</b>：庫特赫・鴉祖相三處 — 鴉冠（外殼部位，唔入袋）、熔紋（可破弱點部位）、鮭紋（外殼部位，唔入袋）；熔紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖火信物歸伊捷爾緬裂境巢穴，圖鑑完成獎勵 +"," 玉＋鮭靈符歸伊捷爾緬區域頁。"); }
 function itelmen186Tick(dt){ try{
   if(!G||!G.enemies) return; const c=itelmenState186(); if(!c) return;
   const p=G.player; const open=itelmenGateOpen186();
@@ -45904,7 +45751,7 @@ harness w185.* effect-vs-control（builder sandbox，唔入生產）：w185.fogt
 const ALEUT185_IDS = ["fogtideotter185","stellersealionking185","peltsealking185","seaotter185","furseal185","peltseal185","stellersealion185","auklet185","graywhale185"];
 const ALEUT185_POOL_IDS = ["seaotter185","furseal185","peltseal185","stellersealion185","auklet185","graywhale185"];
 const ALEUT185_ELITE_IDS = ["stellersealionking185","peltsealking185"];
-function isAleut185Type(x){ return ALEUT185_IDS.indexOf(x)>=0; }
+function isAleut185Type(x){ return _nhIn(ALEUT185_IDS,x); }
 function aleutContractSigned185(){ return _nhContractSigned("agdaagux_pact185","unalaska_pact185"); } /* WAVE-185-ALEUT：阿格達古赫契／烏納拉斯卡契簽一契係開門前提 */
 function aleutGatePath185(){ return _nhGatePath("aleutGateOpen185","agdaagux185","koryak184"); }
 function aleutGateOpen185(){ return aleutGatePath185() && aleutContractSigned185(); } /* WAVE-185-ALEUT：通關上一裂境／獻納 200 玉／試煉討伐北海獅王精英三路＋先簽阿格達古赫契或烏納拉斯卡契先開門，通關阿留申裂境 */
@@ -45959,8 +45806,7 @@ function aleutBodyPill185(e){ if(!e||e.dead) return null; const c=(G)?G.aleut185
   if(isAleut185Type(e.type)&&aleutFogtidePhase185()==="window") return "潮窗・擊殺掉霧潮珠 +"+ALEUT185.fogtide185.beadJade+" 玉";
   if(isAleut185Type(e.type)&&aleutFogtidePhase185()==="tele") return "霧潮預警・潮窗將至";
   return null; }
-function aleutBreakTable185(){ const vc=MONSTER_CORE.fogtideotter185; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：霧潮巨獺・阿留申裂境相三處 — 霧冠（外殼部位，唔入袋）、霧紋（可破弱點部位）、潮紋（外殼部位，唔入袋）；霧紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物聖海信物歸阿留申裂境巢穴，圖鑑完成獎勵 +"+ALEUT185.codex.jade+" 玉＋霧靈符歸阿留申區域頁。"; }
+function aleutBreakTable185(){ return _nhBreakTable(MONSTER_CORE.fogtideotter185,()=>ALEUT185.codex.jade,"<b style='color:var(--gold)'>破位表</b>：霧潮巨獺・阿留申裂境相三處 — 霧冠（外殼部位，唔入袋）、霧紋（可破弱點部位）、潮紋（外殼部位，唔入袋）；霧紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖海信物歸阿留申裂境巢穴，圖鑑完成獎勵 +"," 玉＋霧靈符歸阿留申區域頁。"); }
 function aleut185Tick(dt){ try{
   if(!G||!G.enemies) return; const c=aleutState185(); if(!c) return;
   const p=G.player; const open=aleutGateOpen185();
@@ -45997,7 +45843,7 @@ harness w184.* effect-vs-control（builder sandbox，唔入生產）：w184.volc
 const KORYAK184_IDS = ["quikinna184","kalaw184","ememkut184","kamchatkawolf184","xiahu184","volcanobear184","wolverine184","sealspirit184","walrusspirit184"];
 const KORYAK184_POOL_IDS = ["kamchatkawolf184","xiahu184","volcanobear184","wolverine184","sealspirit184","walrusspirit184"];
 const KORYAK184_ELITE_IDS = ["kalaw184","ememkut184"];
-function isKoryak184Type(x){ return KORYAK184_IDS.indexOf(x)>=0; }
+function isKoryak184Type(x){ return _nhIn(KORYAK184_IDS,x); }
 function koryakContractSigned184(){ return _nhContractSigned("kalaw_pact184","quikinna_pact184"); } /* WAVE-184-KORYAK：奎金納庫契／卡勞契簽一契係開門前提 */
 function koryakGatePath184(){ return _nhGatePath("koryakGateOpen184","miti184","selkup183"); }
 function koryakGateOpen184(){ return koryakGatePath184() && koryakContractSigned184(); } /* WAVE-184-KORYAK：通關上一裂境／獻納 200 玉／試煉討伐卡勞精英三路＋先簽奎金納庫契或卡勞契先開門，通關科里亞克裂境 */
@@ -46052,8 +45898,7 @@ function koryakBodyPill184(e){ if(!e||e.dead) return null; const c=(G)?G.koryak1
   if(isKoryak184Type(e.type)&&koryakVolcanotidePhase184()==="window") return "潮窗・擊殺掉火山珠 +"+KORYAK184.volcanotide184.beadJade+" 玉";
   if(isKoryak184Type(e.type)&&koryakVolcanotidePhase184()==="tele") return "火山潮預警・潮窗將至";
   return null; }
-function koryakBreakTable184(){ const vc=MONSTER_CORE.quikinna184; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：奎金納庫・大鴉・科里亞克裂境相三處 — 大鴉冠（外殼部位，唔入袋）、鴉紋（可破弱點部位）、火紋（外殼部位，唔入袋）；鴉紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物聖鴉信物歸科里亞克裂境巢穴，圖鑑完成獎勵 +"+KORYAK184.codex.jade+" 玉＋鴉靈符歸科里亞克區域頁。"; }
+function koryakBreakTable184(){ return _nhBreakTable(MONSTER_CORE.quikinna184,()=>KORYAK184.codex.jade,"<b style='color:var(--gold)'>破位表</b>：奎金納庫・大鴉・科里亞克裂境相三處 — 大鴉冠（外殼部位，唔入袋）、鴉紋（可破弱點部位）、火紋（外殼部位，唔入袋）；鴉紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖鴉信物歸科里亞克裂境巢穴，圖鑑完成獎勵 +"," 玉＋鴉靈符歸科里亞克區域頁。"); }
 function koryak184Tick(dt){ try{
   if(!G||!G.enemies) return; const c=koryakState184(); if(!c) return;
   const p=G.player; const open=koryakGateOpen184();
@@ -46090,7 +45935,7 @@ harness w183.* effect-vs-control（builder sandbox，唔入生產）：w183.fore
 const SELKUP183_IDS = ["taz183","kyzy183","pyune183","lozy183","heidiao183","linwa183","laiya183","songji183","tomsk183"];
 const SELKUP183_POOL_IDS = ["lozy183","heidiao183","linwa183","laiya183","songji183","tomsk183"];
 const SELKUP183_ELITE_IDS = ["kyzy183","pyune183"];
-function isSelkup183Type(x){ return SELKUP183_IDS.indexOf(x)>=0; }
+function isSelkup183Type(x){ return _nhIn(SELKUP183_IDS,x); }
 function selkupContractSigned183(){ return _nhContractSigned("icha_pact183","lozy_pact183"); } /* WAVE-183-SELKUP：洛濟契／伊恰契簽一契係開門前提 */
 function selkupGatePath183(){ return _nhGatePath("selkupGateOpen183","icha183","nenets182"); }
 function selkupGateOpen183(){ return selkupGatePath183() && selkupContractSigned183(); } /* WAVE-183-SELKUP：通關上一裂境／獻納 200 玉／試煉討伐奇濟精英三路＋先簽洛濟契或伊恰契先開門，通關塞爾庫普裂境 */
@@ -46145,8 +45990,7 @@ function selkupBodyPill183(e){ if(!e||e.dead) return null; const c=(G)?G.selkup1
   if(isSelkup183Type(e.type)&&selkupForesttidePhase183()==="window") return "潮窗・擊殺掉塞珠 +"+SELKUP183.foresttide183.beadJade+" 玉";
   if(isSelkup183Type(e.type)&&selkupForesttidePhase183()==="tele") return "林潮預警・潮窗將至";
   return null; }
-function selkupBreakTable183(){ const vc=MONSTER_CORE.taz183; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：塔茲河主・塞爾庫普裂境相三處 — 河主冠（外殼部位，唔入袋）、河紋（可破弱點部位）、林紋（外殼部位，唔入袋）；河紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物聖河信物歸塞爾庫普裂境巢穴，圖鑑完成獎勵 +"+SELKUP183.codex.jade+" 玉＋河靈符歸塞爾庫普區域頁。"; }
+function selkupBreakTable183(){ return _nhBreakTable(MONSTER_CORE.taz183,()=>SELKUP183.codex.jade,"<b style='color:var(--gold)'>破位表</b>：塔茲河主・塞爾庫普裂境相三處 — 河主冠（外殼部位，唔入袋）、河紋（可破弱點部位）、林紋（外殼部位，唔入袋）；河紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖河信物歸塞爾庫普裂境巢穴，圖鑑完成獎勵 +"," 玉＋河靈符歸塞爾庫普區域頁。"); }
 function selkup183Tick(dt){ try{
   if(!G||!G.enemies) return; const c=selkupState183(); if(!c) return;
   const p=G.player; const open=selkupGateOpen183();
@@ -46183,7 +46027,7 @@ harness w182.* effect-vs-control（builder sandbox，唔入生產）：w182.icet
 const NENETS182_IDS = ["yamal182","bingyuanxiong182","sihirtiaking182","sihirtia182","parne182","syadey182","xuanyuanlu182","xuexiao182","beijihu182","bingyuanlang182"];
 const NENETS182_POOL_IDS = ["sihirtia182","parne182","syadey182","xuanyuanlu182","xuexiao182","beijihu182","bingyuanlang182"];
 const NENETS182_ELITE_IDS = ["bingyuanxiong182","sihirtiaking182"];
-function isNenets182Type(x){ return NENETS182_IDS.indexOf(x)>=0; }
+function isNenets182Type(x){ return _nhIn(NENETS182_IDS,x); }
 function nenetsContractSigned182(){ return _nhContractSigned("tadebya_pact182","sihirtia_pact182"); } /* WAVE-182-NENETS：錫希爾蒂亞契／塔德比亞契簽一契係開門前提 */
 function nenetsGatePath182(){ return _nhGatePath("nenetsGateOpen182","tadebya182","nganasan181"); }
 function nenetsGateOpen182(){ return nenetsGatePath182() && nenetsContractSigned182(); } /* WAVE-182-NENETS：通關上一裂境／獻納 200 玉／試煉討伐錫希爾蒂亞王精英三路＋先簽錫希爾蒂亞契或塔德比亞契先開門，通關涅涅茨裂境 */
@@ -46238,8 +46082,7 @@ function nenetsBodyPill182(e){ if(!e||e.dead) return null; const c=(G)?G.nenets1
   if(isNenets182Type(e.type)&&nenetsIcetidePhase182()==="window") return "潮窗・擊殺掉冰原珠 +"+NENETS182.icetide182.beadJade+" 玉";
   if(isNenets182Type(e.type)&&nenetsIcetidePhase182()==="tele") return "冰原潮預警・潮窗將至";
   return null; }
-function nenetsBreakTable182(){ const vc=MONSTER_CORE.yamal182; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：亞馬爾冰主・涅涅茨裂境相三處 — 冰主冠（外殼部位，唔入袋）、冰紋（可破弱點部位）、雪紋（外殼部位，唔入袋）；冰紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物聖冰原信物歸涅涅茨裂境巢穴，圖鑑完成獎勵 +"+NENETS182.codex.jade+" 玉＋涅涅茨符歸涅涅茨區域頁。"; }
+function nenetsBreakTable182(){ return _nhBreakTable(MONSTER_CORE.yamal182,()=>NENETS182.codex.jade,"<b style='color:var(--gold)'>破位表</b>：亞馬爾冰主・涅涅茨裂境相三處 — 冰主冠（外殼部位，唔入袋）、冰紋（可破弱點部位）、雪紋（外殼部位，唔入袋）；冰紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖冰原信物歸涅涅茨裂境巢穴，圖鑑完成獎勵 +"," 玉＋涅涅茨符歸涅涅茨區域頁。"); }
 function nenets182Tick(dt){ try{
   if(!G||!G.enemies) return; const c=nenetsState182(); if(!c) return;
   const p=G.player; const open=nenetsGateOpen182();
@@ -46276,7 +46119,7 @@ harness w181.* effect-vs-control（builder sandbox，唔入生產）：w181.tund
 const NGANASAN181_IDS = ["kou181","barusy181","dyamady181","tuyniami181","byzyniami181","khuaniami181","kocha181","wildreindeer181","arcticfox181"];
 const NGANASAN181_POOL_IDS = ["tuyniami181","byzyniami181","khuaniami181","kocha181","wildreindeer181","arcticfox181"];
 const NGANASAN181_ELITE_IDS = ["barusy181","dyamady181"];
-function isNganasan181Type(x){ return NGANASAN181_IDS.indexOf(x)>=0; }
+function isNganasan181Type(x){ return _nhIn(NGANASAN181_IDS,x); }
 function nganasanContractSigned181(){ return _nhContractSigned("mouniami_pact181","kou_pact181"); } /* WAVE-181-NGANASAN：莫烏尼亞米契／苟烏尼亞米契簽一契係開門前提 */
 function nganasanGatePath181(){ return _nhGatePath("nganasanGateOpen181","mouniami181","uilta180"); }
 function nganasanGateOpen181(){ return nganasanGatePath181() && nganasanContractSigned181(); } /* WAVE-181-NGANASAN：通關烏伊爾塔裂境／獻納 200 玉／試煉討伐佳瑪迪精英三路＋先簽莫烏尼亞米契或苟烏尼亞米契先開門 */
@@ -46331,8 +46174,7 @@ function nganasanBodyPill181(e){ if(!e||e.dead) return null; const c=(G)?G.ngana
   if(isNganasan181Type(e.type)&&nganasanTundratidePhase181()==="window") return "潮窗・擊殺掉苔原珠 +"+NGANASAN181.tundratide181.beadJade+" 玉";
   if(isNganasan181Type(e.type)&&nganasanTundratidePhase181()==="tele") return "苔原潮預警・潮窗將至";
   return null; }
-function nganasanBreakTable181(){ const vc=MONSTER_CORE.kou181; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：Kou-Niami・苟烏尼亞米・日母相三處 — 日母冠（外殼部位，唔入袋）、壤紋（可破弱點部位）、苔紋（外殼部位，唔入袋）；壤紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物聖苔原信物歸恩加納桑裂境巢穴，圖鑑完成獎勵 +"+NGANASAN181.codex.jade+" 玉＋恩加納桑符歸恩加納桑區域頁。"; }
+function nganasanBreakTable181(){ return _nhBreakTable(MONSTER_CORE.kou181,()=>NGANASAN181.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Kou-Niami・苟烏尼亞米・日母相三處 — 日母冠（外殼部位，唔入袋）、壤紋（可破弱點部位）、苔紋（外殼部位，唔入袋）；壤紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖苔原信物歸恩加納桑裂境巢穴，圖鑑完成獎勵 +"," 玉＋恩加納桑符歸恩加納桑區域頁。"); }
 function nganasan181Tick(dt){ try{
   if(!G||!G.enemies) return; const c=nganasanState181(); if(!c) return;
   const p=G.player; const open=nganasanGateOpen181();
@@ -46369,7 +46211,7 @@ harness w180.* effect-vs-control（builder sandbox，唔入生產）：w180.seat
 const UILTA180_IDS = ["teomu180","dooto180","whaleaid180","sleddeer180","huigui180","nerpa180","bearcub180","kaluga180","sable180"];
 const UILTA180_POOL_IDS = ["sleddeer180","huigui180","nerpa180","bearcub180","kaluga180","sable180"];
 const UILTA180_ELITE_IDS = ["dooto180","whaleaid180"];
-function isUilta180Type(x){ return UILTA180_IDS.indexOf(x)>=0; }
+function isUilta180Type(x){ return _nhIn(UILTA180_IDS,x); }
 function uiltaContractSigned180(){ return _nhContractSigned("xaddau_pact180","teomu_pact180"); } /* WAVE-180-UILTA：哈達烏契／特奧穆契簽一契係開門前提 */
 function uiltaGatePath180(){ return _nhGatePath("uiltaGateOpen180","xaddau180","udege179"); }
 function uiltaGateOpen180(){ return uiltaGatePath180() && uiltaContractSigned180(); } /* WAVE-180-UILTA：通關上一裂境／獻納 200 玉／試煉討伐鯨助精英三路＋先簽哈達烏契或特奧穆契先開門 */
@@ -46424,8 +46266,7 @@ function uiltaBodyPill180(e){ if(!e||e.dead) return null; const c=(G)?G.uilta180
   if(isUilta180Type(e.type)&&uiltaSeatidePhase180()==="window") return "潮窗・擊殺掉鯨珠 +"+UILTA180.seatide180.beadJade+" 玉";
   if(isUilta180Type(e.type)&&uiltaSeatidePhase180()==="tele") return "海主潮預警・潮窗將至";
   return null; }
-function uiltaBreakTable180(){ const vc=MONSTER_CORE.teomu180; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：Teomu・特奧穆・海主相三處 — 海主冠（外殼部位，唔入袋）、橇紋（可破弱點部位）、鯨紋（外殼部位，唔入袋）；橇紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物聖烏伊信物歸烏伊爾塔裂境巢穴，圖鑑完成獎勵 +"+UILTA180.codex.jade+" 玉＋烏伊爾塔符歸烏伊爾塔區域頁。"; }
+function uiltaBreakTable180(){ return _nhBreakTable(MONSTER_CORE.teomu180,()=>UILTA180.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Teomu・特奧穆・海主相三處 — 海主冠（外殼部位，唔入袋）、橇紋（可破弱點部位）、鯨紋（外殼部位，唔入袋）；橇紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖烏伊信物歸烏伊爾塔裂境巢穴，圖鑑完成獎勵 +"," 玉＋烏伊爾塔符歸烏伊爾塔區域頁。"); }
 function uilta180Tick(dt){ try{
   if(!G||!G.enemies) return; const c=uiltaState180(); if(!c) return;
   const p=G.player; const open=uiltaGateOpen180();
@@ -46462,7 +46303,7 @@ harness w179.* effect-vs-control（builder sandbox，唔入生產）：w179.biki
 const UDEGE179_IDS = ["yegdiga179","tidespirit179","kandamafa179","emende179","dersu179","kyalundzyuga179","kimonko179","passar179","dunkai179"];
 const UDEGE179_POOL_IDS = ["emende179","dersu179","kyalundzyuga179","kimonko179","passar179","dunkai179"];
 const UDEGE179_ELITE_IDS = ["tidespirit179","kandamafa179"];
-function isUdege179Type(x){ return UDEGE179_IDS.indexOf(x)>=0; }
+function isUdege179Type(x){ return _nhIn(UDEGE179_IDS,x); }
 function udegeContractSigned179(){ return _nhContractSigned("yegdiga_pact179","belyegate_pact179"); } /* WAVE-179-UDEGE：耶格迪加契／別雷耶守門契簽一契係開門前提 */
 function udegeGatePath179(){ return _nhGatePath("udegeGateOpen179","belyegate179","negidal178"); }
 function udegeGateOpen179(){ return udegeGatePath179() && udegeContractSigned179(); } /* WAVE-179-UDEGE：通關尼格達爾裂境／獻納 200 玉／試煉討伐比金潮靈精英三路＋先簽耶格迪加契或別雷耶守門契先開門 */
@@ -46517,8 +46358,7 @@ function udegeBodyPill179(e){ if(!e||e.dead) return null; const c=(G)?G.udege179
   if(isUdege179Type(e.type)&&udegeBikintidePhase179()==="window") return "潮窗・擊殺掉比金珠 +"+UDEGE179.bikintide179.beadJade+" 玉";
   if(isUdege179Type(e.type)&&udegeBikintidePhase179()==="tele") return "比金潮預警・潮窗將至";
   return null; }
-function udegeBreakTable179(){ const vc=MONSTER_CORE.yegdiga179; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：Yegdiga・耶格迪加・獵手相三處 — 獵手冠（外殼部位，唔入袋）、林濤紋（可破弱點部位）、雙日紋（外殼部位，唔入袋）；林濤紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物聖比金信物歸烏德蓋裂境巢穴，圖鑑完成獎勵 +"+UDEGE179.codex.jade+" 玉＋烏德蓋符歸烏德蓋區域頁。"; }
+function udegeBreakTable179(){ return _nhBreakTable(MONSTER_CORE.yegdiga179,()=>UDEGE179.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Yegdiga・耶格迪加・獵手相三處 — 獵手冠（外殼部位，唔入袋）、林濤紋（可破弱點部位）、雙日紋（外殼部位，唔入袋）；林濤紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖比金信物歸烏德蓋裂境巢穴，圖鑑完成獎勵 +"," 玉＋烏德蓋符歸烏德蓋區域頁。"); }
 function udege179Tick(dt){ try{
   if(!G||!G.enemies) return; const c=udegeState179(); if(!c) return;
   const p=G.player; const open=udegeGateOpen179();
@@ -46555,7 +46395,7 @@ harness w178.* effect-vs-control（builder sandbox，唔入生產）：w178.amgu
 const NEGIDAL178_IDS = ["dussy178","rilang178","yueniang178","zhenji178","pinlu178","liaozhu178","sherizhe178","huhunzi178","amugonggui178"];
 const NEGIDAL178_POOL_IDS = ["zhenji178","pinlu178","liaozhu178","sherizhe178","huhunzi178","amugonggui178"];
 const NEGIDAL178_ELITE_IDS = ["rilang178","yueniang178"];
-function isNegidal178Type(x){ return NEGIDAL178_IDS.indexOf(x)>=0; }
+function isNegidal178Type(x){ return _nhIn(NEGIDAL178_IDS,x); }
 function negidalContractSigned178(){ return _nhContractSigned("dussy_pact178","kutymafa_pact178"); } /* WAVE-178-NEGIDAL：杜西契／庫提瑪法契簽一契係開門前提 */
 function negidalGatePath178(){ return _nhGatePath("negidalGateOpen178","kutymafa178","evenki177"); }
 function negidalGateOpen178(){ return negidalGatePath178() && negidalContractSigned178(); } /* WAVE-178-NEGIDAL：通關鄂溫克裂境／獻納 200 玉／試煉討伐日郎精英三路＋先簽杜西契或庫提瑪法契先開門 */
@@ -46610,8 +46450,7 @@ function negidalBodyPill178(e){ if(!e||e.dead) return null; const c=(G)?G.negida
   if(isNegidal178Type(e.type)&&negidalAmguntidePhase178()==="window") return "潮窗・擊殺掉阿姆貢珠 +"+NEGIDAL178.amguntide178.beadJade+" 玉";
   if(isNegidal178Type(e.type)&&negidalAmguntidePhase178()==="tele") return "阿姆貢潮預警・潮窗將至";
   return null; }
-function negidalBreakTable178(){ const vc=MONSTER_CORE.dussy178; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：Dussy・杜西・山主相三處 — 山主冠（外殼部位，唔入袋）、漁紋（可破弱點部位）、虎韁紋（外殼部位，唔入袋）；漁紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物聖阿姆信物歸尼格達爾裂境巢穴，圖鑑完成獎勵 +"+NEGIDAL178.codex.jade+" 玉＋尼格達爾符歸尼格達爾區域頁。"; }
+function negidalBreakTable178(){ return _nhBreakTable(MONSTER_CORE.dussy178,()=>NEGIDAL178.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Dussy・杜西・山主相三處 — 山主冠（外殼部位，唔入袋）、漁紋（可破弱點部位）、虎韁紋（外殼部位，唔入袋）；漁紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖阿姆信物歸尼格達爾裂境巢穴，圖鑑完成獎勵 +"," 玉＋尼格達爾符歸尼格達爾區域頁。"); }
 function negidal178Tick(dt){ try{
   if(!G||!G.enemies) return; const c=negidalState178(); if(!c) return;
   const p=G.player; const open=negidalGateOpen178();
@@ -46647,7 +46486,7 @@ harness w177.* effect-vs-control（builder sandbox，唔入生產）：w177.xunt
 const EVENKI177_IDS = ["khargi177","dzhyabdar177","seli177","mangi177","kheglen177","taimen177","omi177","musun177","engdekit177"];
 const EVENKI177_POOL_IDS = ["mangi177","kheglen177","taimen177","omi177","musun177","engdekit177"];
 const EVENKI177_ELITE_IDS = ["dzhyabdar177","seli177"];
-function isEvenki177Type(x){ return EVENKI177_IDS.indexOf(x)>=0; }
+function isEvenki177Type(x){ return _nhIn(EVENKI177_IDS,x); }
 function evenkiContractSigned177(){ return _nhContractSigned("khargi_pact177","seveki_pact177"); } /* WAVE-177-EVENKI：卡爾吉契／謝韋基契簽一契係開門前提 */
 function evenkiGatePath177(){ return _nhGatePath("evenkiGateOpen177","seveki177","oroqen176"); }
 function evenkiGateOpen177(){ return evenkiGatePath177() && evenkiContractSigned177(); } /* WAVE-177-EVENKI：通關鄂倫春裂境／獻納 200 玉／試煉討伐 Dzhyabdar 精英三路＋先簽卡爾吉契或謝韋基契先開門 */
@@ -46702,8 +46541,7 @@ function evenkiBodyPill177(e){ if(!e||e.dead) return null; const c=(G)?G.evenki1
   if(isEvenki177Type(e.type)&&evenkiXuntiaoPhase177()==="window") return "潮窗・擊殺掉馴珠 +"+EVENKI177.xuntiao177.beadJade+" 玉";
   if(isEvenki177Type(e.type)&&evenkiXuntiaoPhase177()==="tele") return "馴潮預警・潮窗將至";
   return null; }
-function evenkiBreakTable177(){ const vc=MONSTER_CORE.khargi177; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：Khargi・卡爾吉・下世相三處 — 下世冠（外殼部位，唔入袋）、馴紋（可破弱點部位）、下世紋（外殼部位，唔入袋）；馴紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物聖馴信物歸鄂溫克裂境巢穴，圖鑑完成獎勵 +"+EVENKI177.codex.jade+" 玉＋鄂溫克符歸鄂溫克區域頁。"; }
+function evenkiBreakTable177(){ return _nhBreakTable(MONSTER_CORE.khargi177,()=>EVENKI177.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Khargi・卡爾吉・下世相三處 — 下世冠（外殼部位，唔入袋）、馴紋（可破弱點部位）、下世紋（外殼部位，唔入袋）；馴紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖馴信物歸鄂溫克裂境巢穴，圖鑑完成獎勵 +"," 玉＋鄂溫克符歸鄂溫克區域頁。"); }
 function evenki177Tick(dt){ try{
   if(!G||!G.enemies) return; const c=evenkiState177(); if(!c) return;
   const p=G.player; const open=evenkiGateOpen177();
@@ -46739,7 +46577,7 @@ harness w176.* effect-vs-control（builder sandbox，唔入生產）：w176.shou
 const OROQEN176_IDS = ["bainacha176","deleqin176","mukuzhan176","niuniuku176","laomas176","ganhe176","gaixian176","baolu176","baoshan176"];
 const OROQEN176_POOL_IDS = ["niuniuku176","laomas176","ganhe176","gaixian176","baolu176","baoshan176"];
 const OROQEN176_ELITE_IDS = ["deleqin176","mukuzhan176"];
-function isOroqen176Type(x){ return OROQEN176_IDS.indexOf(x)>=0; }
+function isOroqen176Type(x){ return _nhIn(OROQEN176_IDS,x); }
 function oroqenContractSigned176(){ return _nhContractSigned("bainacha_pact176","deleqin_pact176"); } /* WAVE-176-OROQEN：白那查契／德勒欽契簽一契係開門前提 */
 function oroqenGatePath176(){ return _nhGatePath("oroqenGateOpen176","baorikan176","ulchi175"); }
 function oroqenGateOpen176(){ return oroqenGatePath176() && oroqenContractSigned176(); } /* WAVE-176-OROQEN：通關烏爾奇裂境／獻納 200 玉／試煉討伐 Edekhi 精英（或 Deleqin 精英）三路＋先簽白那查契或德勒欽契先開門 */
@@ -46794,8 +46632,7 @@ function oroqenBodyPill176(e){ if(!e||e.dead) return null; const c=(G)?G.oroqen1
   if(isOroqen176Type(e.type)&&oroqenShoutiaoPhase176()==="window") return "潮窗・擊殺掉狩珠 +"+OROQEN176.shoutiao176.beadJade+" 玉";
   if(isOroqen176Type(e.type)&&oroqenShoutiaoPhase176()==="tele") return "狩潮預警・潮窗將至";
   return null; }
-function oroqenBreakTable176(){ const vc=MONSTER_CORE.bainacha176; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：Bainacha・白那查・山相三處 — 虎騎冠（外殼部位，唔入袋）、狩紋（可破弱點部位）、山靈紋（外殼部位，唔入袋）；狩紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物聖狩信物歸鄂倫春裂境巢穴，圖鑑完成獎勵 +"+OROQEN176.codex.jade+" 玉＋鄂倫春符歸鄂倫春區域頁。"; }
+function oroqenBreakTable176(){ return _nhBreakTable(MONSTER_CORE.bainacha176,()=>OROQEN176.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Bainacha・白那查・山相三處 — 虎騎冠（外殼部位，唔入袋）、狩紋（可破弱點部位）、山靈紋（外殼部位，唔入袋）；狩紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖狩信物歸鄂倫春裂境巢穴，圖鑑完成獎勵 +"," 玉＋鄂倫春符歸鄂倫春區域頁。"); }
 function oroqen176Tick(dt){ try{
   if(!G||!G.enemies) return; const c=oroqenState176(); if(!c) return;
   const p=G.player; const open=oroqenGateOpen176();
@@ -46831,7 +46668,7 @@ harness w175.* effect-vs-control（builder sandbox，唔入生產）：w175.huan
 const ULCHI175_IDS = ["temun175","edekhi175","hadau175","kondoliku175","adzhu175","naedeni175","adau175","telungu175","khegte175"];
 const ULCHI175_POOL_IDS = ["kondoliku175","adzhu175","naedeni175","adau175","telungu175","khegte175"];
 const ULCHI175_ELITE_IDS = ["edekhi175","hadau175"];
-function isUlchi175Type(x){ return ULCHI175_IDS.indexOf(x)>=0; }
+function isUlchi175Type(x){ return _nhIn(ULCHI175_IDS,x); }
 function ulchiContractSigned175(){ return _nhContractSigned("temun_pact175","edekhi_pact175"); } /* WAVE-175-ULCHI：特蒙契／埃德希契簽一契係開門前提 */
 function ulchiGatePath175(){ return _nhGatePath("ulchiGateOpen175","khoirakachi175","nanai174"); }
 function ulchiGateOpen175(){ return ulchiGatePath175() && ulchiContractSigned175(); } /* WAVE-175-ULCHI：通關赫哲裂境／獻納 200 玉／試煉討伐 Edekhi 精英三路＋先簽特蒙契或埃德希契先開門 */
@@ -46886,8 +46723,7 @@ function ulchiBodyPill175(e){ if(!e||e.dead) return null; const c=(G)?G.ulchi175
   if(isUlchi175Type(e.type)&&ulchiHuangtiaoPhase175()==="window") return "潮窗・擊殺掉鰉珠 +"+ULCHI175.huangtiao175.beadJade+" 玉";
   if(isUlchi175Type(e.type)&&ulchiHuangtiaoPhase175()==="tele") return "鰉潮預警・潮窗將至";
   return null; }
-function ulchiBreakTable175(){ const vc=MONSTER_CORE.temun175; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：Temun・特蒙・裂境相三處 — 鰉河冠（外殼部位，唔入袋）、鰉紋（可破弱點部位）、守護紋（外殼部位，唔入袋）；鰉紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物聖鰉信物歸烏爾奇裂境巢穴，圖鑑完成獎勵 +"+ULCHI175.codex.jade+" 玉＋烏爾奇符歸烏爾奇區域頁。"; }
+function ulchiBreakTable175(){ return _nhBreakTable(MONSTER_CORE.temun175,()=>ULCHI175.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Temun・特蒙・裂境相三處 — 鰉河冠（外殼部位，唔入袋）、鰉紋（可破弱點部位）、守護紋（外殼部位，唔入袋）；鰉紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖鰉信物歸烏爾奇裂境巢穴，圖鑑完成獎勵 +"," 玉＋烏爾奇符歸烏爾奇區域頁。"); }
 function ulchi175Tick(dt){ try{
   if(!G||!G.enemies) return; const c=ulchiState175(); if(!c) return;
   const p=G.player; const open=ulchiGateOpen175();
@@ -46923,7 +46759,7 @@ harness w174.* effect-vs-control（builder sandbox，唔入生產）：w174.jint
 const NANAI174_IDS = ["mameldi174","jarga174","doonto174","sevhen174","girki174","dzhulin174","kailasu174","panian174","yimakan174"];
 const NANAI174_POOL_IDS = ["sevhen174","girki174","dzhulin174","kailasu174","panian174","yimakan174"];
 const NANAI174_ELITE_IDS = ["jarga174","doonto174"];
-function isNanai174Type(x){ return NANAI174_IDS.indexOf(x)>=0; }
+function isNanai174Type(x){ return _nhIn(NANAI174_IDS,x); }
 function nanaiContractSigned174(){ return _nhContractSigned("mameldi_pact174","jarga_pact174"); } /* WAVE-174-NANAI：瑪梅爾迪契／加爾加契簽一契係開門前提 */
 function nanaiGatePath174(){ return _nhGatePath("nanaiGateOpen174","kasata174","nivkh173"); }
 function nanaiGateOpen174(){ return nanaiGatePath174() && nanaiContractSigned174(); } /* WAVE-174-NANAI：通關尼夫赫裂境／獻納 200 玉／試煉討伐 Jarga 精英三路＋先簽瑪梅爾迪契或加爾加契先開門 */
@@ -46978,8 +46814,7 @@ function nanaiBodyPill174(e){ if(!e||e.dead) return null; const c=(G)?G.nanai174
   if(isNanai174Type(e.type)&&nanaiGuitiaoPhase174()==="window") return "潮窗・擊殺掉錦珠 +"+NANAI174.jintiao174.beadJade+" 玉";
   if(isNanai174Type(e.type)&&nanaiGuitiaoPhase174()==="tele") return "錦潮預警・潮窗將至";
   return null; }
-function nanaiBreakTable174(){ const vc=MONSTER_CORE.mameldi174; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：Mameldi・瑪梅爾迪・裂境相三處 — 蛇河冠（外殼部位，唔入袋）、錦紋（可破弱點部位）、豹紋（外殼部位，唔入袋）；錦紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物聖錦信物歸赫哲裂境巢穴，圖鑑完成獎勵 +"+NANAI174.codex.jade+" 玉＋赫哲符歸赫哲區域頁。"; }
+function nanaiBreakTable174(){ return _nhBreakTable(MONSTER_CORE.mameldi174,()=>NANAI174.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Mameldi・瑪梅爾迪・裂境相三處 — 蛇河冠（外殼部位，唔入袋）、錦紋（可破弱點部位）、豹紋（外殼部位，唔入袋）；錦紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖錦信物歸赫哲裂境巢穴，圖鑑完成獎勵 +"," 玉＋赫哲符歸赫哲區域頁。"); }
 function nanai174Tick(dt){ try{
   if(!G||!G.enemies) return; const c=nanaiState174(); if(!c) return;
   const p=G.player; const open=nanaiGateOpen174();
@@ -47015,7 +46850,7 @@ harness w173.* effect-vs-control（builder sandbox，唔入生產）：w173.guit
 const NIVKH173_IDS = ["palyz173","chkhyv173","tolyz173","leghi173","milk173","kinr173","ghas173","inau173","raf173"];
 const NIVKH173_POOL_IDS = ["leghi173","milk173","kinr173","ghas173","inau173","raf173"];
 const NIVKH173_ELITE_IDS = ["chkhyv173","tolyz173"];
-function isNivkh173Type(x){ return NIVKH173_IDS.indexOf(x)>=0; }
+function isNivkh173Type(x){ return _nhIn(NIVKH173_IDS,x); }
 function nivkhContractSigned173(){ return _nhContractSigned("palyz_pact173","chkhyv_pact173"); } /* WAVE-173-NIVKH：帕利茲契／契希夫契簽一契係開門前提 */
 function nivkhGatePath173(){ return _nhGatePath("nivkhGateOpen173","cham173","buryat172"); }
 function nivkhGateOpen173(){ return nivkhGatePath173() && nivkhContractSigned173(); } /* WAVE-173-NIVKH：通關布里亞特裂境／獻納 200 玉／試煉討伐 Chkhyv 精英三路＋先簽帕利茲契或契希夫契先開門 */
@@ -47070,8 +46905,7 @@ function nivkhBodyPill173(e){ if(!e||e.dead) return null; const c=(G)?G.nivkh173
   if(isNivkh173Type(e.type)&&nivkhGuitiaoPhase173()==="window") return "潮窗・擊殺掉鮭珠 +"+NIVKH173.guitiao173.beadJade+" 玉";
   if(isNivkh173Type(e.type)&&nivkhGuitiaoPhase173()==="tele") return "鮭潮預警・潮窗將至";
   return null; }
-function nivkhBreakTable173(){ const vc=MONSTER_CORE.palyz173; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：Palyzʼ・帕利茲・裂境相三處 — 山主冠（外殼部位，唔入袋）、鮭紋（可破弱點部位）、熊紋（外殼部位，唔入袋）；鮭紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物聖鮭信物歸尼夫赫裂境巢穴，圖鑑完成獎勵 +"+NIVKH173.codex.jade+" 玉＋尼夫赫符歸尼夫赫區域頁。"; }
+function nivkhBreakTable173(){ return _nhBreakTable(MONSTER_CORE.palyz173,()=>NIVKH173.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Palyzʼ・帕利茲・裂境相三處 — 山主冠（外殼部位，唔入袋）、鮭紋（可破弱點部位）、熊紋（外殼部位，唔入袋）；鮭紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖鮭信物歸尼夫赫裂境巢穴，圖鑑完成獎勵 +"," 玉＋尼夫赫符歸尼夫赫區域頁。"); }
 function nivkh173Tick(dt){ try{
   if(!G||!G.enemies) return; const c=nivkhState173(); if(!c) return;
   const p=G.player; const open=nivkhGateOpen173();
@@ -47107,7 +46941,7 @@ harness w172.* effect-vs-control（builder sandbox，唔入生產）：w172.beic
 const BURYAT172_IDS = ["manzangurme172","dayanderkh172","qoqodai172","mangathai172","goloiqun172","sanqalin172","buirsagan172","sagade172","ataiulaan172"];
 const BURYAT172_POOL_IDS = ["mangathai172","goloiqun172","sanqalin172","buirsagan172","sagade172","ataiulaan172"];
 const BURYAT172_ELITE_IDS = ["dayanderkh172","qoqodai172"];
-function isBuryat172Type(x){ return BURYAT172_IDS.indexOf(x)>=0; }
+function isBuryat172Type(x){ return _nhIn(BURYAT172_IDS,x); }
 function buryatContractSigned172(){ return _nhContractSigned("manzangurme_pact172","dayanderkh_pact172"); } /* WAVE-172-BURYAT：曼贊契／達延契簽一契係開門前提 */
 function buryatGatePath172(){ return _nhGatePath("buryatGateOpen172","esegemalaan172","chukchi171"); }
 function buryatGateOpen172(){ return buryatGatePath172() && buryatContractSigned172(); } /* WAVE-172-BURYAT：通關楚科奇裂境／獻納 200 玉／試煉討伐 Dayan Derkh 精英三路＋先簽曼贊契或達延契先開門 */
@@ -47162,8 +46996,7 @@ function buryatBodyPill172(e){ if(!e||e.dead) return null; const c=(G)?G.buryat1
   if(isBuryat172Type(e.type)&&buryatBeichaoPhase172()==="window") return "潮窗・擊殺掉貝珠 +"+BURYAT172.beichao172.beadJade+" 玉";
   if(isBuryat172Type(e.type)&&buryatBeichaoPhase172()==="tele") return "貝潮預警・潮窗將至";
   return null; }
-function buryatBreakTable172(){ const vc=MONSTER_CORE.manzangurme172; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：Manzan Gurme Toodei・曼贊·古爾梅·托代・裂境相三處 — 天女冠（外殼部位，唔入袋）、天紋（可破弱點部位）、貝紋（外殼部位，唔入袋）；天紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物聖天信物歸布里亞特裂境巢穴，圖鑑完成獎勵 +"+BURYAT172.codex.jade+" 玉＋布里亞特符歸布里亞特區域頁。"; }
+function buryatBreakTable172(){ return _nhBreakTable(MONSTER_CORE.manzangurme172,()=>BURYAT172.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Manzan Gurme Toodei・曼贊·古爾梅·托代・裂境相三處 — 天女冠（外殼部位，唔入袋）、天紋（可破弱點部位）、貝紋（外殼部位，唔入袋）；天紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖天信物歸布里亞特裂境巢穴，圖鑑完成獎勵 +"," 玉＋布里亞特符歸布里亞特區域頁。"); }
 function buryat172Tick(dt){ try{
   if(!G||!G.enemies) return; const c=buryatState172(); if(!c) return;
   const p=G.player; const open=buryatGateOpen172();
@@ -47199,7 +47032,7 @@ harness w171.* effect-vs-control（builder sandbox，唔入生產）：w171.yayu
 const CHUKCHI171_IDS = ["kurkil171","keretkun171","qorenvairgin171","ke_let171","cineinew171","unpener171","yagtacvairgin171","yaivacvairgin171","marginen171"];
 const CHUKCHI171_POOL_IDS = ["ke_let171","cineinew171","unpener171","yagtacvairgin171","yaivacvairgin171","marginen171"];
 const CHUKCHI171_ELITE_IDS = ["keretkun171","qorenvairgin171"];
-function isChukchi171Type(x){ return CHUKCHI171_IDS.indexOf(x)>=0; }
+function isChukchi171Type(x){ return _nhIn(CHUKCHI171_IDS,x); }
 function chukchiContractSigned171(){ return _nhContractSigned("kurkil_pact171","keretkun_pact171"); } /* WAVE-171-CHUKCHI：庫爾基爾契／克列特昆契簽一契係開門前提 */
 function chukchiGatePath171(){ return _nhGatePath("chukchiGateOpen171","kanoirgin171","khanty170"); }
 function chukchiGateOpen171(){ return chukchiGatePath171() && chukchiContractSigned171(); } /* WAVE-171-CHUKCHI：通關漢特裂境／獻納 200 玉／試煉討伐 Keretkun 精英三路＋先簽庫爾基爾契或克列特昆契先開門 */
@@ -47254,8 +47087,7 @@ function chukchiBodyPill171(e){ if(!e||e.dead) return null; const c=(G)?G.chukch
   if(isChukchi171Type(e.type)&&chukchiYayuPhase171()==="window") return "潮窗・擊殺掉鴉羽珠 +"+CHUKCHI171.yayu171.beadJade+" 玉";
   if(isChukchi171Type(e.type)&&chukchiYayuPhase171()==="tele") return "鴉羽潮預警・潮窗將至";
   return null; }
-function chukchiBreakTable171(){ const vc=MONSTER_CORE.kurkil171; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：Kurkil・庫爾基爾・裂境相三處 — 鴉喙（外殼部位，唔入袋）、鴉紋（可破弱點部位）、晨紋（外殼部位，唔入袋）；鴉紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物聖晨信物歸楚科奇裂境巢穴，圖鑑完成獎勵 +"+CHUKCHI171.codex.jade+" 玉＋楚科奇符歸楚科奇區域頁。"; }
+function chukchiBreakTable171(){ return _nhBreakTable(MONSTER_CORE.kurkil171,()=>CHUKCHI171.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Kurkil・庫爾基爾・裂境相三處 — 鴉喙（外殼部位，唔入袋）、鴉紋（可破弱點部位）、晨紋（外殼部位，唔入袋）；鴉紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖晨信物歸楚科奇裂境巢穴，圖鑑完成獎勵 +"," 玉＋楚科奇符歸楚科奇區域頁。"); }
 function chukchi171Tick(dt){ try{
   if(!G||!G.enemies) return; const c=chukchiState171(); if(!c) return;
   const p=G.player; const open=chukchiGateOpen171();
@@ -47291,7 +47123,7 @@ harness w170.* effect-vs-control（builder sandbox，唔入生產）：w170.baim
 const KHANTY170_IDS = ["mirsusnekhum170","kaltasekva170","kulotyr170","hotelekva170","etposoika170","nayekva170","menkw170","khiniki170","ulomvertku170"];
 const KHANTY170_POOL_IDS = ["hotelekva170","etposoika170","nayekva170","menkw170","khiniki170","ulomvertku170"];
 const KHANTY170_ELITE_IDS = ["kaltasekva170","kulotyr170"];
-function isKhanty170Type(x){ return KHANTY170_IDS.indexOf(x)>=0; }
+function isKhanty170Type(x){ return _nhIn(KHANTY170_IDS,x); }
 function khantyContractSigned170(){ return _nhContractSigned("mirsusnekhum_pact170","kaltas_pact170"); } /* WAVE-170-KHANTY：米爾蘇斯涅胡姆契／卡爾塔斯契簽一契係開門前提 */
 function khantyGatePath170(){ return _nhGatePath("khantyGateOpen170","numitorum170","udmurt169"); }
 function khantyGateOpen170(){ return khantyGatePath170() && khantyContractSigned170(); } /* WAVE-170-KHANTY：通關烏德穆爾特裂境／獻納 200 玉／試煉討伐 Kaltas-Ekva 精英三路＋先簽米爾蘇斯涅胡姆契或卡爾塔斯契先開門 */
@@ -47346,8 +47178,7 @@ function khantyBodyPill170(e){ if(!e||e.dead) return null; const c=(G)?G.khanty1
   if(isKhanty170Type(e.type)&&khantyBaimaPhase170()==="window") return "潮窗・擊殺掉白馬珠 +"+KHANTY170.baima170.beadJade+" 玉";
   if(isKhanty170Type(e.type)&&khantyBaimaPhase170()==="tele") return "白馬潮預警・潮窗將至";
   return null; }
-function khantyBreakTable170(){ const vc=MONSTER_CORE.mirsusnekhum170; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：Mir-Susne-Khum・米爾蘇斯涅胡姆・裂境相三處 — 白馬角（外殼部位，唔入袋）、白馬紋（可破弱點部位）、鄂紋（外殼部位，唔入袋）；白馬紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物聖鄂信物歸漢特裂境巢穴，圖鑑完成獎勵 +"+KHANTY170.codex.jade+" 玉＋漢特符歸漢特區域頁。"; }
+function khantyBreakTable170(){ return _nhBreakTable(MONSTER_CORE.mirsusnekhum170,()=>KHANTY170.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Mir-Susne-Khum・米爾蘇斯涅胡姆・裂境相三處 — 白馬角（外殼部位，唔入袋）、白馬紋（可破弱點部位）、鄂紋（外殼部位，唔入袋）；白馬紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖鄂信物歸漢特裂境巢穴，圖鑑完成獎勵 +"," 玉＋漢特符歸漢特區域頁。"); }
 function khanty170Tick(dt){ try{
   if(!G||!G.enemies) return; const c=khantyState170(); if(!c) return;
   const p=G.player; const open=khantyGateOpen170();
@@ -47383,7 +47214,7 @@ harness w169.* effect-vs-control（builder sandbox，唔入生產）：w169.song
 const UDMURT169_IDS = ["kyldysin169","kuaz169","nulesmurt169","vorsud169","shundymumy169","vumurt169","tolbabay169","korkamurt169","gondyr169"];
 const UDMURT169_POOL_IDS = ["vorsud169","shundymumy169","vumurt169","tolbabay169","korkamurt169","gondyr169"];
 const UDMURT169_ELITE_IDS = ["kuaz169","nulesmurt169"];
-function isUdmurt169Type(x){ return UDMURT169_IDS.indexOf(x)>=0; }
+function isUdmurt169Type(x){ return _nhIn(UDMURT169_IDS,x); }
 function udmurtContractSigned169(){ return _nhContractSigned("kyldysin_pact169","kuaz_pact169"); } /* WAVE-169-UDMURT：基爾德辛契／庫阿茲契簽一契係開門前提 */
 function udmurtGatePath169(){ return _nhGatePath("udmurtGateOpen169","inmar169","mordvin168"); }
 function udmurtGateOpen169(){ return udmurtGatePath169() && udmurtContractSigned169(); } /* WAVE-169-UDMURT：通關莫爾多瓦裂境／獻納 200 玉／試煉討伐 Kuaz 精英三路＋先簽基爾德辛契或庫阿茲契先開門 */
@@ -47438,8 +47269,7 @@ function udmurtBodyPill169(e){ if(!e||e.dead) return null; const c=(G)?G.udmurt1
   if(isUdmurt169Type(e.type)&&udmurtSongchaoPhase169()==="window") return "潮窗・擊殺掉松珠 +"+UDMURT169.songchao169.beadJade+" 玉";
   if(isUdmurt169Type(e.type)&&udmurtSongchaoPhase169()==="tele") return "烏德穆爾特潮預警・潮窗將至";
   return null; }
-function udmurtBreakTable169(){ const vc=MONSTER_CORE.kyldysin169; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：Kyldysin・基爾德辛・裂境相三處 — 松冠角（外殼部位，唔入袋）、松冠紋（可破弱點部位）、松紋（外殼部位，唔入袋）；松冠紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物聖樹信物歸烏德穆爾特裂境巢穴，圖鑑完成獎勵 +"+UDMURT169.codex.jade+" 玉＋烏德穆爾特符歸烏德穆爾特區域頁。"; }
+function udmurtBreakTable169(){ return _nhBreakTable(MONSTER_CORE.kyldysin169,()=>UDMURT169.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Kyldysin・基爾德辛・裂境相三處 — 松冠角（外殼部位，唔入袋）、松冠紋（可破弱點部位）、松紋（外殼部位，唔入袋）；松冠紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖樹信物歸烏德穆爾特裂境巢穴，圖鑑完成獎勵 +"," 玉＋烏德穆爾特符歸烏德穆爾特區域頁。"); }
 function udmurt169Tick(dt){ try{
   if(!G||!G.enemies) return; const c=udmurtState169(); if(!c) return;
   const p=G.player; const open=udmurtGateOpen169();
@@ -47476,7 +47306,7 @@ harness w168.* effect-vs-control（builder sandbox，唔入生產）：w168.jueh
 const MORDVIN168_IDS = ["virava168","tyushtya168","vedava168","tolava168","kudava168","paksyava168","varmaava168","mastorava168","purginepaz168"];
 const MORDVIN168_POOL_IDS = ["tolava168","kudava168","paksyava168","varmaava168","mastorava168","purginepaz168"];
 const MORDVIN168_ELITE_IDS = ["tyushtya168","vedava168"];
-function isMordvin168Type(x){ return MORDVIN168_IDS.indexOf(x)>=0; }
+function isMordvin168Type(x){ return _nhIn(MORDVIN168_IDS,x); }
 function mordvinContractSigned168(){ return _nhContractSigned("virava_pact168","tyushtya_pact168"); } /* WAVE-168-MORDVIN：維爾阿瓦契／秋什佳契簽一契係開門前提 */
 function mordvinGatePath168(){ return _nhGatePath("mordvinGateOpen168","nishke168","chuvash167"); }
 function mordvinGateOpen168(){ return mordvinGatePath168() && mordvinContractSigned168(); } /* WAVE-168-MORDVIN：通關楚瓦什裂境／獻納 200 玉／試煉討伐 Tyushtya 精英三路＋先簽維爾阿瓦契或秋什佳契先開門 */
@@ -47531,8 +47361,7 @@ function mordvinBodyPill168(e){ if(!e||e.dead) return null; const c=(G)?G.mordvi
   if(isMordvin168Type(e.type)&&mordvinJuehuaPhase168()==="window") return "花窗・擊殺掉蕨花珠 +"+MORDVIN168.juehua168.beadJade+" 玉";
   if(isMordvin168Type(e.type)&&mordvinJuehuaPhase168()==="tele") return "蕨花潮預警・花窗將至";
   return null; }
-function mordvinBreakTable168(){ const vc=MONSTER_CORE.virava168; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：Vir-ava・維爾阿瓦・裂境相三處 — 蕨冠角（外殼部位，唔入袋）、蕨冠紋（可破弱點部位）、蕨紋（外殼部位，唔入袋）；蕨冠紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物聖蕨信物歸莫爾多瓦裂境巢穴，圖鑑完成獎勵 +"+MORDVIN168.codex.jade+" 玉＋莫爾多瓦符歸莫爾多瓦區域頁。"; }
+function mordvinBreakTable168(){ return _nhBreakTable(MONSTER_CORE.virava168,()=>MORDVIN168.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Vir-ava・維爾阿瓦・裂境相三處 — 蕨冠角（外殼部位，唔入袋）、蕨冠紋（可破弱點部位）、蕨紋（外殼部位，唔入袋）；蕨冠紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖蕨信物歸莫爾多瓦裂境巢穴，圖鑑完成獎勵 +"," 玉＋莫爾多瓦符歸莫爾多瓦區域頁。"); }
 function mordvin168Tick(dt){ try{
   if(!G||!G.enemies) return; const c=mordvinState168(); if(!c) return;
   const p=G.player; const open=mordvinGateOpen168();
@@ -47569,7 +47398,7 @@ harness w167.* effect-vs-control（builder sandbox，唔入生產）：w167.meng
 const CHUVASH167_IDS = ["arsuri167","vupar167","vutash167","piresti167","hertsurt167","yereh167","esrel167","vereselen167","iye167"];
 const CHUVASH167_POOL_IDS = ["piresti167","hertsurt167","yereh167","esrel167","vereselen167","iye167"];
 const CHUVASH167_ELITE_IDS = ["vupar167","vutash167"];
-function isChuvash167Type(x){ return CHUVASH167_IDS.indexOf(x)>=0; }
+function isChuvash167Type(x){ return _nhIn(CHUVASH167_IDS,x); }
 function chuvashContractSigned167(){ return _nhContractSigned("arsuri_pact167","vupar_pact167"); } /* WAVE-167-CHUVASH：阿爾舒里契／武帕爾契簽一契係開門前提 */
 function chuvashGatePath167(){ return _nhGatePath("chuvashGateOpen167","keremet167","manchu166"); }
 function chuvashGateOpen167(){ return chuvashGatePath167() && chuvashContractSigned167(); } /* WAVE-167-CHUVASH：通關滿洲裂境／獻納 200 玉／試煉討伐 Vupăr 精英三路＋先簽阿爾舒里契或武帕爾契先開門 */
@@ -47624,8 +47453,7 @@ function chuvashBodyPill167(e){ if(!e||e.dead) return null; const c=(G)?G.chuvas
   if(isChuvash167Type(e.type)&&chuvashMengchaoPhase167()==="window") return "夢窗・擊殺掉夢魘珠 +"+CHUVASH167.mengchao167.beadJade+" 玉";
   if(isChuvash167Type(e.type)&&chuvashMengchaoPhase167()==="tele") return "夢魘潮預警・夢窗將至";
   return null; }
-function chuvashBreakTable167(){ const vc=MONSTER_CORE.arsuri167; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：Arśuri・阿爾舒里・裂境相三處 — 林冠角（外殼部位，唔入袋）、林冠紋（可破弱點部位）、苔紋（外殼部位，唔入袋）；林冠紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物聖林信物歸楚瓦什裂境巢穴，圖鑑完成獎勵 +"+CHUVASH167.codex.jade+" 玉＋楚瓦什符歸楚瓦什區域頁。"; }
+function chuvashBreakTable167(){ return _nhBreakTable(MONSTER_CORE.arsuri167,()=>CHUVASH167.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Arśuri・阿爾舒里・裂境相三處 — 林冠角（外殼部位，唔入袋）、林冠紋（可破弱點部位）、苔紋（外殼部位，唔入袋）；林冠紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖林信物歸楚瓦什裂境巢穴，圖鑑完成獎勵 +"," 玉＋楚瓦什符歸楚瓦什區域頁。"); }
 function chuvash167Tick(dt){ try{
   if(!G||!G.enemies) return; const c=chuvashState167(); if(!c) return;
   const p=G.player; const open=chuvashGateOpen167();
@@ -47662,7 +47490,7 @@ harness w166.* effect-vs-control（builder sandbox，唔入生產）：w166.tian
 const MANCHU166_IDS = ["ilmunhan166","yeluri166","monggoldai166","saksaha166","gaha166","weceku166","fodoho166","tasha166","lefu166"];
 const MANCHU166_POOL_IDS = ["saksaha166","gaha166","weceku166","fodoho166","tasha166","lefu166"];
 const MANCHU166_ELITE_IDS = ["yeluri166","monggoldai166"];
-function isManchu166Type(x){ return MANCHU166_IDS.indexOf(x)>=0; }
+function isManchu166Type(x){ return _nhIn(MANCHU166_IDS,x); }
 function manchuContractSigned166(){ return _nhContractSigned("ilmunhan_pact166","yeluri_pact166"); } /* WAVE-166-MANCHU：伊爾門契／耶路里契簽一契係開門前提 */
 function manchuGatePath166(){ return _nhGatePath("manchuGateOpen166","nishan166","ojibwe165"); }
 function manchuGateOpen166(){ return manchuGatePath166() && manchuContractSigned166(); } /* WAVE-166-MANCHU：通關水下豹裂境／獻納 200 玉／試煉討伐 Yeluri 精英三路＋先簽伊爾門契或耶路里契先開門 */
@@ -47717,8 +47545,7 @@ function manchuBodyPill166(e){ if(!e||e.dead) return null; const c=(G)?G.manchu1
   if(isManchu166Type(e.type)&&manchuTianchiPhase166()==="window") return "池窗・擊殺掉紅果珠 +"+MANCHU166.tianchi166.beadJade+" 玉";
   if(isManchu166Type(e.type)&&manchuTianchiPhase166()==="tele") return "天池潮預警・池窗將至";
   return null; }
-function manchuBreakTable166(){ const vc=MONSTER_CORE.ilmunhan166; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：Ilmunhan・伊爾門汗・裂境相三處 — 冥門角（外殼部位，唔入袋）、冥門紋（可破弱點部位）、池紋（外殼部位，唔入袋）；冥門紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物紅果信物歸滿洲裂境巢穴，圖鑑完成獎勵 +"+MANCHU166.codex.jade+" 玉＋滿洲符歸滿洲區域頁。"; }
+function manchuBreakTable166(){ return _nhBreakTable(MONSTER_CORE.ilmunhan166,()=>MANCHU166.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Ilmunhan・伊爾門汗・裂境相三處 — 冥門角（外殼部位，唔入袋）、冥門紋（可破弱點部位）、池紋（外殼部位，唔入袋）；冥門紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物紅果信物歸滿洲裂境巢穴，圖鑑完成獎勵 +"," 玉＋滿洲符歸滿洲區域頁。"); }
 function manchu166Tick(dt){ try{
   if(!G||!G.enemies) return; const c=manchuState166(); if(!c) return;
   const p=G.player; const open=manchuGateOpen166();
@@ -47755,7 +47582,7 @@ harness w165.* effect-vs-control（builder sandbox，唔入生產）：w165.lake
 const OJIBWE165_IDS = ["mishipeshu165","animikii165","mishiginebig165","memegwesi165","pauguk165","waawaashkeshi165","migizi165","makwa165","aadizookaan165"];
 const OJIBWE165_POOL_IDS = ["memegwesi165","pauguk165","waawaashkeshi165","migizi165","makwa165","aadizookaan165"];
 const OJIBWE165_ELITE_IDS = ["animikii165","mishiginebig165"];
-function isOjibwe165Type(x){ return OJIBWE165_IDS.indexOf(x)>=0; }
+function isOjibwe165Type(x){ return _nhIn(OJIBWE165_IDS,x); }
 function ojibweContractSigned165(){ return _nhContractSigned("mishipeshu_pact165","animikii_pact165"); } /* WAVE-165-OJIBWE：水豹契／雷鳥契簽一契係開門前提 */
 function ojibweGatePath165(){ return _nhGatePath("ojibweGateOpen165","nanabozho165","thracian164"); }
 function ojibweGateOpen165(){ return ojibweGatePath165() && ojibweContractSigned165(); } /* WAVE-165-OJIBWE：通關色雷斯裂境／獻納 200 玉／試煉討伐 Animikii 精英三路＋先簽水豹契或雷鳥契先開門 */
@@ -47810,8 +47637,7 @@ function ojibweBodyPill165(e){ if(!e||e.dead) return null; const c=(G)?G.ojibwe1
   if(isOjibwe165Type(e.type)&&ojibweLakePhase165()==="window") return "湖窗・擊殺掉湖珠 +"+OJIBWE165.lake165.beadJade+" 玉";
   if(isOjibwe165Type(e.type)&&ojibweLakePhase165()==="tele") return "大湖潮預警・湖窗將至";
   return null; }
-function ojibweBreakTable165(){ const vc=MONSTER_CORE.mishipeshu165; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：Mishipeshu・密西皮舒・裂境相三處 — 湖豹角（外殼部位，唔入袋）、湖豹紋（可破弱點部位）、湖紋（外殼部位，唔入袋）；湖豹紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物水豹信物歸水下豹裂境巢穴，圖鑑完成獎勵 +"+OJIBWE165.codex.jade+" 玉＋奧吉布瓦符歸奧吉布瓦區域頁。"; }
+function ojibweBreakTable165(){ return _nhBreakTable(MONSTER_CORE.mishipeshu165,()=>OJIBWE165.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Mishipeshu・密西皮舒・裂境相三處 — 湖豹角（外殼部位，唔入袋）、湖豹紋（可破弱點部位）、湖紋（外殼部位，唔入袋）；湖豹紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物水豹信物歸水下豹裂境巢穴，圖鑑完成獎勵 +"," 玉＋奧吉布瓦符歸奧吉布瓦區域頁。"); }
 function ojibwe165Tick(dt){ try{
   if(!G||!G.enemies) return; const c=ojibweState165(); if(!c) return;
   const p=G.player; const open=ojibweGateOpen165();
@@ -47905,8 +47731,7 @@ function thracianBodyPill164(e){ if(!e||e.dead) return null; const c=(G)?G.thrac
   if(e.moonMark164&&c&&c.mark===e) return "月獵物・"+Math.max(0,c.markLeft).toFixed(1)+"s 內擊殺 +"+bendisMarkJade164()+" 玉";
   if(e.type==="orpheus164"&&thracianOrpheusPhase164()==="charm") return "歌壓・色雷斯系被魅惑・思慕傷 "+orpheusLongingDps164()+"/秒";
   if(isThracian164Type(e.type)&&thracianOrpheusPhase164()==="window") return "歌窗・擊殺掉琴珠 +"+THRACIAN164.orpheus164.scaleJade+" 玉"; return null; }
-function thracianBreakTable164(){ const vc=MONSTER_CORE.orpheus164; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：Orpheus・俄耳甫斯・裂境相三處 — 琴冠（外殼部位，唔入袋）、琴弦紋（可破弱點部位）、月紋（外殼部位，唔入袋）；琴弦紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物俄耳甫斯之琴歸俄耳甫斯裂境相巢穴，圖鑑完成獎勵 +"+THRACIAN164.codex.jade+" 玉＋色雷斯符歸色雷斯裂境地區頁。"; }
+function thracianBreakTable164(){ return _nhBreakTable(MONSTER_CORE.orpheus164,()=>THRACIAN164.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Orpheus・俄耳甫斯・裂境相三處 — 琴冠（外殼部位，唔入袋）、琴弦紋（可破弱點部位）、月紋（外殼部位，唔入袋）；琴弦紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物俄耳甫斯之琴歸俄耳甫斯裂境相巢穴，圖鑑完成獎勵 +"," 玉＋色雷斯符歸色雷斯裂境地區頁。"); }
 function thracian164Tick(dt){ try{
   if(!G||!G.enemies) return; const c=thracianState164(); if(!c) return;
   const p=G.player; const open=thracianGateOpen164();
@@ -47946,7 +47771,7 @@ harness w163.* effect-vs-control（builder sandbox，唔入生產）：w163.gold
 const PHRYGIA163_IDS = ["midas163","marsyas163","attis163","silenus163","pactolus163","sangarius163","corybant163","berecynt163","tmolus163","meander163"];
 const PHRYGIA163_POOL_IDS = ["silenus163","pactolus163","sangarius163","corybant163","berecynt163","tmolus163","meander163"];
 const PHRYGIA163_ELITE_IDS = ["marsyas163","attis163"];
-function isPhrygia163Type(x){ return PHRYGIA163_IDS.indexOf(x)>=0; }
+function isPhrygia163Type(x){ return _nhIn(PHRYGIA163_IDS,x); }
 function phrygiaContractSigned163(){ return _nhContractSigned("cybele_pact163","sabazios_pact163"); } /* WAVE-163-PHRYGIA：西布莉契／薩巴齊奧斯契簽一契係開門前提 */
 function phrygiaGatePath163(){ return _nhGatePath("phrygiaGateOpen163","gordias163","fiji162"); }
 function phrygiaGateOpen163(){ return phrygiaGatePath163() && phrygiaContractSigned163(); } /* WAVE-163-PHRYGIA：通關貝瑙裂境／獻納 200 玉／試煉討伐 Marsyas 精英三路＋先簽西布莉契或薩巴齊奧斯契先開門 */
@@ -47997,8 +47822,7 @@ function phrygiaBodyPill163(e){ if(!e||e.dead) return null; const c=(G)?G.phrygi
   if(e.type==="midas163"&&c&&c.slam) return "⚠重擊・金掌重砸 "+c.slam.t.toFixed(1)+"s・環外安全";
   if(e.type==="midas163"&&phrygiaGoldtouchPhase163()==="pressure") return "金壓 "+goldtouchDps163()+"/秒・移速 ×"+goldtouchSpdMul163()+"・點金窗擊殺掉金珠";
   if(isPhrygia163Type(e.type)&&phrygiaGoldtouchPhase163()==="goldtouch") return "點金窗・擊殺掉金珠 +"+PHRYGIA163.goldtouch163.scaleJade+" 玉"; return null; }
-function phrygiaBreakTable163(){ const vc=MONSTER_CORE.midas163; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：Midas・邁達斯・裂境相三處 — 金冠（外殼部位，唔入袋）、驢耳紋（可破弱點部位）、結紋（外殼部位，唔入袋）；驢耳紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物戈爾迪烏姆信物歸邁達斯裂境相巢穴，圖鑑完成獎勵 +"+PHRYGIA163.codex.jade+" 玉＋弗里吉亞符歸弗里吉亞裂境地區頁。"; }
+function phrygiaBreakTable163(){ return _nhBreakTable(MONSTER_CORE.midas163,()=>PHRYGIA163.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Midas・邁達斯・裂境相三處 — 金冠（外殼部位，唔入袋）、驢耳紋（可破弱點部位）、結紋（外殼部位，唔入袋）；驢耳紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物戈爾迪烏姆信物歸邁達斯裂境相巢穴，圖鑑完成獎勵 +"," 玉＋弗里吉亞符歸弗里吉亞裂境地區頁。"); }
 function phrygia163Tick(dt){ try{
   if(!G||!G.enemies) return; const c=phrygiaState163(); if(!c) return;
   const p=G.player; const open=phrygiaGateOpen163();
@@ -48031,7 +47855,7 @@ harness fiji162.* effect-vs-control（builder sandbox，唔入生產）：fiji16
 const FIJI162_IDS = ["dakuwaqa162","rokola162","ratumai162","nganivatu162","kadavu162","ndauthina162","adimailagu162","tagimoucia162","namuana162"];
 const FIJI162_POOL_IDS = ["nganivatu162","kadavu162","ndauthina162","adimailagu162","tagimoucia162","namuana162"];
 const FIJI162_ELITE_IDS = ["rokola162","ratumai162"];
-function isFiji162Type(x){ return FIJI162_IDS.indexOf(x)>=0; }
+function isFiji162Type(x){ return _nhIn(FIJI162_IDS,x); }
 function fijiContractSigned162(){ return _nhContractSigned("shark_pact162","coral_pact162"); } /* WAVE-162-FIJI：鯊契／珊契簽一契係開門前提 */
 function fijiGatePath162(){ return _nhGatePath("fijiGateOpen162","degei162","samoa161"); }
 function fijiGateOpen162(){ return fijiGatePath162() && fijiContractSigned162(); } /* WAVE-162-FIJI：通關普洛圖裂境／獻納／試煉三路＋先簽鯊契或珊契先開門 */
@@ -48081,8 +47905,7 @@ function fijiBodyPill162(e){ if(!e||e.dead) return null; const c=(G)?G.fiji162:n
   if(e.type==="dakuwaqa162"&&c&&c.slam) return "⚠重擊・鯊潮重砸 "+c.slam.t.toFixed(1)+"s・環外安全";
   if(e.type==="dakuwaqa162"&&fijiSharktidePhase162()==="pressure") return "鯊壓 "+sharktideDps162()+"/秒・鯊潮窗擊殺掉鯊珠";
   if(isFiji162Type(e.type)&&fijiSharktidePhase162()==="sharktide") return "鯊潮窗・擊殺掉鯊珠 +"+FIJI162.sharktide162.scaleJade+" 玉"; return null; }
-function fijiBreakTable162(){ const vc=MONSTER_CORE.dakuwaqa162; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：Dakuwaqa・達庫瓦卡・裂境相三處 — 鯊冠（外殼部位，唔入袋）、鯊紋（可破弱點部位）、貝瑙紋（外殼部位，唔入袋）；鯊紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物塔布阿信物歸達庫瓦卡裂境相巢穴，圖鑑完成獎勵 +"+FIJI162.codex.jade+" 玉＋斐濟符歸貝瑙裂境地區頁。"; }
+function fijiBreakTable162(){ return _nhBreakTable(MONSTER_CORE.dakuwaqa162,()=>FIJI162.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Dakuwaqa・達庫瓦卡・裂境相三處 — 鯊冠（外殼部位，唔入袋）、鯊紋（可破弱點部位）、貝瑙紋（外殼部位，唔入袋）；鯊紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物塔布阿信物歸達庫瓦卡裂境相巢穴，圖鑑完成獎勵 +"," 玉＋斐濟符歸貝瑙裂境地區頁。"); }
 function fiji162Tick(dt){ try{
   if(!G||!G.enemies) return; const c=fijiState162(); if(!c) return;
   const p=G.player; const open=fijiGateOpen162();
@@ -48116,7 +47939,7 @@ harness samoa161.* effect-vs-control（builder sandbox，唔入生產）：samoa
 const SAMOA161_IDS = ["leosia161","tuna161","pili161","teinesa161","nifoloa161","losi161","tinilau161","saumaiafe161","tapuitea161"];
 const SAMOA161_POOL_IDS = ["teinesa161","nifoloa161","losi161","tinilau161","saumaiafe161","tapuitea161"];
 const SAMOA161_ELITE_IDS = ["tuna161","pili161"];
-function isSamoa161Type(x){ return SAMOA161_IDS.indexOf(x)>=0; }
+function isSamoa161Type(x){ return _nhIn(SAMOA161_IDS,x); }
 function samoaGateOpen161(){ return _nhGatePath("samoaGateOpen161","tagaloa161","dreamtime160"); } /* WAVE-161-SAMOA：通關彩虹蛇水塘裂境／獻納／試煉三路開門 */
 function samoaState161(){ if(!G) return null; if(!G.samoa161) G.samoa161={ slam:null, stacks:0, riteDone:0, tsunamiAcc:0 }; return G.samoa161; }
 function tsunamiTeleS161(){ return (hasOp("tinglang161"))? SAMOA161.tsunami161.opTeleS : SAMOA161.tsunami161.teleS; }
@@ -48164,8 +47987,7 @@ function samoaBodyPill161(e){ if(!e||e.dead) return null; const c=(G)?G.samoa161
   if(e.type==="leosia161"&&c&&c.slam) return "⚠重擊・海嘯重砸 "+c.slam.t.toFixed(1)+"s・環外安全";
   if(e.type==="leosia161"&&samoaTsunamiPhase161()==="pressure") return "浪外壓力 "+tsunamiDps161()+"/秒・海嘯窗擊殺掉浪珠";
   if(isSamoa161Type(e.type)&&samoaTsunamiPhase161()==="tsunami") return "海嘯窗・擊殺掉浪珠 +"+SAMOA161.tsunami161.scaleJade+" 玉"; return null; }
-function samoaBreakTable161(){ const vc=MONSTER_CORE.leosia161; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：Leosia・萊奧西亞三處 — 守望冠（外殼部位，唔入袋）、守望紋（可破弱點部位）、普洛圖紋（外殼部位，唔入袋）；守望紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物普洛圖信物歸萊奧西亞巢穴，圖鑑完成獎勵 +"+SAMOA161.codex.jade+" 玉＋薩摩亞符歸普洛圖裂境地區頁。"; }
+function samoaBreakTable161(){ return _nhBreakTable(MONSTER_CORE.leosia161,()=>SAMOA161.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Leosia・萊奧西亞三處 — 守望冠（外殼部位，唔入袋）、守望紋（可破弱點部位）、普洛圖紋（外殼部位，唔入袋）；守望紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物普洛圖信物歸萊奧西亞巢穴，圖鑑完成獎勵 +"," 玉＋薩摩亞符歸普洛圖裂境地區頁。"); }
 function samoa161Tick(dt){ try{
   if(!G||!G.enemies) return; const c=samoaState161(); if(!c) return;
   const p=G.player; const open=samoaGateOpen161();
@@ -48199,7 +48021,7 @@ harness dream160.* effect-vs-control（builder sandbox，唔入生產）：dream
 const DREAM160_IDS = ["rainbowserpent160","bunyip160","wandjina160","tiddalik160","yowie160","daramulum160","uluru160","billabong160","didgeridoo160"];
 const DREAM160_POOL_IDS = ["tiddalik160","yowie160","daramulum160","uluru160","billabong160","didgeridoo160"];
 const DREAM160_ELITE_IDS = ["bunyip160","wandjina160"];
-function isDream160Type(x){ return DREAM160_IDS.indexOf(x)>=0; }
+function isDream160Type(x){ return _nhIn(DREAM160_IDS,x); }
 function dreamGateOpen160(){ return _nhGatePath("dreamGateOpen160","baiame160","moche159"); } /* WAVE-160-DREAMTIME：通關月亮神廟裂境／獻納／試煉三路開門 */
 function dreamState160(){ if(!G) return null; if(!G.dream160) G.dream160={ slam:null, stacks:0, riteDone:0, tideAcc:0 }; return G.dream160; }
 function tideTeleS160(){ return (hasOp("tingchao160"))? DREAM160.tide160.opTeleS : DREAM160.tide160.teleS; }
@@ -48247,8 +48069,7 @@ function dreamBodyPill160(e){ if(!e||e.dead) return null; const c=(G)?G.dream160
   if(e.type==="rainbowserpent160"&&c&&c.slam) return "⚠重擊・潮汐重砸 "+c.slam.t.toFixed(1)+"s・環外安全";
   if(e.type==="rainbowserpent160"&&dreamTidePhase160()==="pressure") return "潮外壓力 "+tideDps160()+"/秒・潮窗擊殺掉虹珠";
   if(isDream160Type(e.type)&&dreamTidePhase160()==="tide") return "潮窗・擊殺掉虹珠 +"+DREAM160.tide160.scaleJade+" 玉"; return null; }
-function dreamBreakTable160(){ const vc=MONSTER_CORE.rainbowserpent160; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：彩虹蛇三處 — 虹冠（外殼部位，唔入袋）、虹紋（可破弱點部位）、水塘紋（外殼部位，唔入袋）；虹紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物夢時信物歸彩虹蛇巢穴，圖鑑完成獎勵 +"+DREAM160.codex.jade+" 玉＋夢時符歸彩虹蛇水塘裂境地區頁。"; }
+function dreamBreakTable160(){ return _nhBreakTable(MONSTER_CORE.rainbowserpent160,()=>DREAM160.codex.jade,"<b style='color:var(--gold)'>破位表</b>：彩虹蛇三處 — 虹冠（外殼部位，唔入袋）、虹紋（可破弱點部位）、水塘紋（外殼部位，唔入袋）；虹紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物夢時信物歸彩虹蛇巢穴，圖鑑完成獎勵 +"," 玉＋夢時符歸彩虹蛇水塘裂境地區頁。"); }
 function dream160Tick(dt){ try{
   if(!G||!G.enemies) return; const c=dreamState160(); if(!c) return;
   const p=G.player; const open=dreamGateOpen160();
@@ -48282,7 +48103,7 @@ harness moche159.* effect-vs-control（builder sandbox，唔入生產）：moche
 const MOCHE159_IDS = ["aiapaec159","sipan159","spidergod159","moonpriest159","bicephalic159","portraitwarrior159","vulture159","scorpion159","pelican159"];
 const MOCHE159_POOL_IDS = ["moonpriest159","bicephalic159","portraitwarrior159","vulture159","scorpion159","pelican159"];
 const MOCHE159_ELITE_IDS = ["sipan159","spidergod159"];
-function isMoche159Type(x){ return MOCHE159_IDS.indexOf(x)>=0; }
+function isMoche159Type(x){ return _nhIn(MOCHE159_IDS,x); }
 function mocheGateOpen159(){ return _nhGatePath("mocheGateOpen159","huacaguard159","choctaw158"); } /* WAVE-159-MOCHE：通關納尼瓦亞裂境／獻納／試煉三路開門 */
 function mocheState159(){ if(!G) return null; if(!G.moche159) G.moche159={ slam:null, stacks:0, riteDone:0, moonAcc:0 }; return G.moche159; }
 function moonTeleS159(){ return (hasOp("biji159"))? MOCHE159.moon159.opTeleS : MOCHE159.moon159.teleS; }
@@ -48330,8 +48151,7 @@ function mocheBodyPill159(e){ if(!e||e.dead) return null; const c=(G)?G.moche159
   if(e.type==="aiapaec159"&&c&&c.slam) return "⚠重擊・月祭重砸 "+c.slam.t.toFixed(1)+"s・環外安全";
   if(e.type==="aiapaec159"&&mocheMoonPhase159()==="moon") return "祭窗・受祭蝕傷 "+moonDps159()+"/秒・擊殺掉祭血珠";
   if(isMoche159Type(e.type)&&mocheMoonPhase159()==="moon") return "祭窗・擊殺掉祭血珠 +"+MOCHE159.moon159.scaleJade+" 玉"; return null; }
-function mocheBreakTable159(){ const vc=MONSTER_CORE.aiapaec159; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：Ai Apaec・艾阿帕克三處 — 祭冠（外殼部位，唔入袋）、祭紋（可破弱點部位）、日輪紋（外殼部位，唔入袋）；祭紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物莫切信物歸 Ai Apaec・艾阿帕克巢穴，圖鑑完成獎勵 +"+MOCHE159.codex.jade+" 玉＋莫切符歸月亮神廟裂境地區頁。"; }
+function mocheBreakTable159(){ return _nhBreakTable(MONSTER_CORE.aiapaec159,()=>MOCHE159.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Ai Apaec・艾阿帕克三處 — 祭冠（外殼部位，唔入袋）、祭紋（可破弱點部位）、日輪紋（外殼部位，唔入袋）；祭紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物莫切信物歸 Ai Apaec・艾阿帕克巢穴，圖鑑完成獎勵 +"," 玉＋莫切符歸月亮神廟裂境地區頁。"); }
 function moche159Tick(dt){ try{
   if(!G||!G.enemies) return; const c=mocheState159(); if(!c) return;
   const p=G.player; const open=mocheGateOpen159();
@@ -48365,7 +48185,7 @@ harness choctaw158.* effect-vs-control（builder sandbox，唔入生產）：cho
 const CHOCTAW158_IDS = ["nulusachito158","kashehotapalo158","ishkitini158","nalusafalaya158","okwanahullo158","hoklonote158","nashoba158","sinti158","chukfi158"];
 const CHOCTAW158_POOL_IDS = ["nalusafalaya158","okwanahullo158","hoklonote158","nashoba158","sinti158","chukfi158"];
 const CHOCTAW158_ELITE_IDS = ["kashehotapalo158","ishkitini158"];
-function isChoctaw158Type(x){ return CHOCTAW158_IDS.indexOf(x)>=0; }
+function isChoctaw158Type(x){ return _nhIn(CHOCTAW158_IDS,x); }
 function choctawGateOpen158(){ return _nhGatePath("choctawGateOpen158","nanihwaiya158","hmong157"); } /* WAVE-158-CHOCTAW：通關苗嶺裂境／獻納／試煉三路開門 */
 function choctawState158(){ if(!G) return null; if(!G.choctaw158) G.choctaw158={ slam:null, stacks:0, riteDone:0, shadowAcc:0 }; return G.choctaw158; }
 function shadowTeleS158(){ return (hasOp("bishi158"))? CHOCTAW158.shadow158.opTeleS : CHOCTAW158.shadow158.teleS; }
@@ -48413,8 +48233,7 @@ function choctawBodyPill158(e){ if(!e||e.dead) return null; const c=(G)?G.chocta
   if(e.type==="nulusachito158"&&c&&c.slam) return "⚠重擊・影蝕重砸 "+c.slam.t.toFixed(1)+"s・環外安全";
   if(e.type==="nulusachito158"&&choctawShadowPhase158()==="shadow") return "蝕窗・受蝕傷 "+shadowDps158()+"/秒・擊殺掉影鱗";
   if(isChoctaw158Type(e.type)&&choctawShadowPhase158()==="shadow") return "蝕窗・擊殺掉影鱗 +"+CHOCTAW158.shadow158.scaleJade+" 玉"; return null; }
-function choctawBreakTable158(){ const vc=MONSTER_CORE.nulusachito158; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：Nalusa Chito・納魯薩・奇托三處 — 蝕冠（外殼部位，唔入袋）、蝕紋（可破弱點部位）、母丘紋（外殼部位，唔入袋）；蝕紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物喬克托信物歸 Nalusa Chito・納魯薩・奇托巢穴，圖鑑完成獎勵 +"+CHOCTAW158.codex.jade+" 玉＋喬克托符歸納尼瓦亞裂境地區頁。"; }
+function choctawBreakTable158(){ return _nhBreakTable(MONSTER_CORE.nulusachito158,()=>CHOCTAW158.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Nalusa Chito・納魯薩・奇托三處 — 蝕冠（外殼部位，唔入袋）、蝕紋（可破弱點部位）、母丘紋（外殼部位，唔入袋）；蝕紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物喬克托信物歸 Nalusa Chito・納魯薩・奇托巢穴，圖鑑完成獎勵 +"," 玉＋喬克托符歸納尼瓦亞裂境地區頁。"); }
 function choctaw158Tick(dt){ try{
   if(!G||!G.enemies) return; const c=choctawState158(); if(!c) return;
   const p=G.player; const open=choctawGateOpen158();
@@ -48447,7 +48266,7 @@ harness hmong157.* effect-vs-control（builder sandbox，唔入生產）：hmong
 const HMONG157_IDS = ["ntxwjnyoog157","pojntxoog157","zajlaug157","dabqus157","txivtsov157","jiyu157","kaabntsig157","plig157","dabneeb157"];
 const HMONG157_POOL_IDS = ["dabqus157","txivtsov157","jiyu157","kaabntsig157","plig157","dabneeb157"];
 const HMONG157_ELITE_IDS = ["pojntxoog157","zajlaug157"];
-function isHmong157Type(x){ return HMONG157_IDS.indexOf(x)>=0; }
+function isHmong157Type(x){ return _nhIn(HMONG157_IDS,x); }
 function hmongGateOpen157(){ return _nhGatePath("hmongGateOpen157","yawmsaub157","seminole156"); } /* WAVE-157-HMONG：通關塞米諾爾裂境／獻納／試煉三路開門 */
 function hmongState157(){ if(!G) return null; if(!G.hmong157) G.hmong157={ slam:null, stacks:0, riteDone:0, judgeAcc:0 }; return G.hmong157; }
 function judgeTeleS157(){ return (hasOp("bipan157"))? HMONG157.judge157.opTeleS : HMONG157.judge157.teleS; }
@@ -48495,8 +48314,7 @@ function hmongBodyPill157(e){ if(!e||e.dead) return null; const c=(G)?G.hmong157
   if(e.type==="ntxwjnyoog157"&&c&&c.slam) return "⚠重擊・判魂重砸 "+c.slam.t.toFixed(1)+"s・環外安全";
   if(e.type==="ntxwjnyoog157"&&hmongJudgePhase157()==="judge") return "判魂窗・受判魂傷 "+judgeDps157()+"/秒・擊殺掉魂秤";
   if(isHmong157Type(e.type)&&hmongJudgePhase157()==="judge") return "判魂窗・擊殺掉魂秤 +"+HMONG157.judge157.scaleJade+" 玉"; return null; }
-function hmongBreakTable157(){ const vc=MONSTER_CORE.ntxwjnyoog157; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：Ntxwj Nyoog・判魂主三處 — 判冠（外殼部位，唔入袋）、判紋（可破弱點部位）、苗紋（外殼部位，唔入袋）；判紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物苗族信物歸 Ntxwj Nyoog・判魂主巢穴，圖鑑完成獎勵 +"+HMONG157.codex.jade+" 玉＋苗族符歸苗嶺裂境地區頁。"; }
+function hmongBreakTable157(){ return _nhBreakTable(MONSTER_CORE.ntxwjnyoog157,()=>HMONG157.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Ntxwj Nyoog・判魂主三處 — 判冠（外殼部位，唔入袋）、判紋（可破弱點部位）、苗紋（外殼部位，唔入袋）；判紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物苗族信物歸 Ntxwj Nyoog・判魂主巢穴，圖鑑完成獎勵 +"," 玉＋苗族符歸苗嶺裂境地區頁。"); }
 function hmong157Tick(dt){ try{
   if(!G||!G.enemies) return; const c=hmongState157(); if(!c) return;
   const p=G.player; const open=hmongGateOpen157();
@@ -48530,8 +48348,8 @@ const SEMINOLE156_IDS = ["stikini156","sintholo156","chufi156","pahhayokee156","
 const SEMINOLE156_POOL_IDS = ["pahhayokee156","lockcha156","opa156","halpati156","wotko156","esti156"];
 const SEMINOLE156_ELITE_IDS = ["sintholo156","chufi156"];
 const EVIL156_IDS = ["stikini156","opa156"];
-function isSeminole156Type(x){ return SEMINOLE156_IDS.indexOf(x)>=0; }
-function isEvil156Type(x){ return EVIL156_IDS.indexOf(x)>=0; }
+function isSeminole156Type(x){ return _nhIn(SEMINOLE156_IDS,x); }
+function isEvil156Type(x){ return _nhIn(EVIL156_IDS,x); }
 function seminoleGateOpen156(){ return _nhGatePath("seminoleGateOpen156","ibofanga156","komi155"); } /* WAVE-156-SEMINOLE：通關科米裂境／獻納／試煉三路開門 */
 function seminoleState156(){ if(!G) return null; if(!G.seminole156) G.seminole156={ slam:null, stacks:0, riteDone:0 }; return G.seminole156; }
 function swampWarnS156(){ return (hasOp("guanzhao156"))? SEMINOLE156.swamp156.opWarnS : SEMINOLE156.swamp156.warnS; }
@@ -48573,8 +48391,7 @@ function seminoleBodyPill156(e){ if(!e||e.dead) return null; const c=(G)?G.semin
   if(e.type==="stikini156"&&c&&c.slam) return "⚠重擊・梟影重砸 "+c.slam.t.toFixed(1)+"s・環外安全";
   if(e.type==="stikini156") return "梟影疊層 "+owlStacks156()+"/"+SEMINOLE156.owl156.maxStacks+"・環外安全";
   if(isSeminole156Type(e.type)&&seminoleSwampPhase156()==="swamp") return "沼霧窗・攻速 ×"+swampAtkMul156(e); return null; }
-function seminoleBreakTable156(){ const vc=MONSTER_CORE.stikini156; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：斯蒂基尼・梟影相三處 — 梟冠（外殼部位，唔入袋）、梟紋（可破弱點部位）、草紋（外殼部位，唔入袋）；梟紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物塞米諾爾信物歸斯蒂基尼・梟影相巢穴，圖鑑完成獎勵 +"+SEMINOLE156.codex.jade+" 玉＋塞米諾爾符歸塞米諾爾裂境地區頁。"; }
+function seminoleBreakTable156(){ return _nhBreakTable(MONSTER_CORE.stikini156,()=>SEMINOLE156.codex.jade,"<b style='color:var(--gold)'>破位表</b>：斯蒂基尼・梟影相三處 — 梟冠（外殼部位，唔入袋）、梟紋（可破弱點部位）、草紋（外殼部位，唔入袋）；梟紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物塞米諾爾信物歸斯蒂基尼・梟影相巢穴，圖鑑完成獎勵 +"," 玉＋塞米諾爾符歸塞米諾爾裂境地區頁。"); }
 function seminole156Tick(dt){ try{
   if(!G||!G.enemies) return; const c=seminoleState156(); if(!c) return;
   const p=G.player; const open=seminoleGateOpen156();
@@ -48608,8 +48425,8 @@ const KOMI155_IDS = ["omol155","yagmort155","yoma155","vorsa155","vasa155","kul1
 const KOMI155_POOL_IDS = ["vorsa155","vasa155","kul155","chud155","gundyr155","voipel155"];
 const KOMI155_ELITE_IDS = ["yagmort155","yoma155"];
 const EVIL155_IDS = ["omol155","kul155"];
-function isKomi155Type(x){ return KOMI155_IDS.indexOf(x)>=0; }
-function isEvil155Type(x){ return EVIL155_IDS.indexOf(x)>=0; }
+function isKomi155Type(x){ return _nhIn(KOMI155_IDS,x); }
+function isEvil155Type(x){ return _nhIn(EVIL155_IDS,x); }
 function komiGateOpen155(){ return _nhGatePath("komiGateOpen155","yen155","khasi154"); } /* WAVE-155-KOMI：通關卡西瀑布裂境／獻納／試煉三路開門 */
 function komiState155(){ if(!G) return null; if(!G.komi155) G.komi155={ slam:null, stacks:0, riteDone:0 }; return G.komi155; }
 function forestWarnS155(){ return (hasOp("guanlin155"))? KOMI155.forest155.opWarnS : KOMI155.forest155.warnS; }
@@ -48651,8 +48468,7 @@ function komiBodyPill155(e){ if(!e||e.dead) return null; const c=(G)?G.komi155:n
   if(e.type==="omol155"&&c&&c.slam) return "⚠重擊・邪神重砸 "+c.slam.t.toFixed(1)+"s・環外安全";
   if(e.type==="omol155") return "邪神疊層 "+evilStacks155()+"/"+KOMI155.evil155.maxStacks+"・環外安全";
   if(isKomi155Type(e.type)&&komiForestPhase155()==="forest") return "林主窗・攻速 ×"+forestAtkMul155(e); return null; }
-function komiBreakTable155(){ const vc=MONSTER_CORE.omol155; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：奧莫爾・邪神相三處 — 邪冠（外殼部位，唔入袋）、邪紋（可破弱點部位）、林紋（外殼部位，唔入袋）；邪紋血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物科米信物歸奧莫爾・邪神相巢穴，圖鑑完成獎勵 +"+KOMI155.codex.jade+" 玉＋科米符歸科米裂境地區頁。"; }
+function komiBreakTable155(){ return _nhBreakTable(MONSTER_CORE.omol155,()=>KOMI155.codex.jade,"<b style='color:var(--gold)'>破位表</b>：奧莫爾・邪神相三處 — 邪冠（外殼部位，唔入袋）、邪紋（可破弱點部位）、林紋（外殼部位，唔入袋）；邪紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物科米信物歸奧莫爾・邪神相巢穴，圖鑑完成獎勵 +"," 玉＋科米符歸科米裂境地區頁。"); }
 function komi155Tick(dt){ try{
   if(!G||!G.enemies) return; const c=komiState155(); if(!c) return;
   const p=G.player; const open=komiGateOpen155();
@@ -48689,7 +48505,7 @@ const KHASI154_POOL_IDS = ["diengiei154","hynroh154","symper154","klew154","khla
 const KHASI154_ELITE_IDS = ["likai154","ksuid154"];
 const THLEN_COIL154_IDS = ["thlen154"];
 const SYMPER_MIST154_IDS = ["symper154"];
-function isKhasi154Type(x){ return KHASI154_IDS.indexOf(x)>=0; }
+function isKhasi154Type(x){ return _nhIn(KHASI154_IDS,x); }
 function khasiGateOpen154(){ return _nhGatePath("khasiGateOpen154","suidnoh154","uzbek153"); } /* WAVE-154-KHASI：通關駿馬裂境／獻納／試煉三路開門 */
 function khasiState154(){ if(!G) return null; if(!G.khasi154) G.khasi154={ coil:null, falls:null, mist:null, slowLeft:0, riteDone:0 }; return G.khasi154; }
 function coilTeleS154(){ return (hasOp("guanpu154"))? KHASI154.coil.opTeleS : KHASI154.coil.teleS; }
@@ -48733,8 +48549,7 @@ function khasiBodyPill154(e){ if(!e||e.dead) return null; const c=(G)?G.khasi154
   if(e.type==="thlen154"&&c&&c.falls) return "⚠重擊・瀑落重砸 "+c.falls.t.toFixed(1)+"s・環外安全";
   if(e.type==="thlen154") return "絞圈待發・圈外／環外安全";
   if(e.type==="symper154"&&c&&c.mist) return "嶺霧疾圈 "+c.mist.t.toFixed(1)+"s・圈外企穩"; return null; }
-function khasiBreakTable154(){ const vc=MONSTER_CORE.thlen154; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：烏斯林・蛇相三處 — 蛇冠（外殼部位，唔入袋）、絞圈痕（可破弱點部位）、瀑紋（外殼部位，唔入袋）；絞圈痕血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物卡西信物歸烏斯林・蛇相巢穴，圖鑑完成獎勵 +"+KHASI154.codex.jade+" 玉＋卡西符歸卡西瀑布裂境地區頁。"; }
+function khasiBreakTable154(){ return _nhBreakTable(MONSTER_CORE.thlen154,()=>KHASI154.codex.jade,"<b style='color:var(--gold)'>破位表</b>：烏斯林・蛇相三處 — 蛇冠（外殼部位，唔入袋）、絞圈痕（可破弱點部位）、瀑紋（外殼部位，唔入袋）；絞圈痕血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物卡西信物歸烏斯林・蛇相巢穴，圖鑑完成獎勵 +"," 玉＋卡西符歸卡西瀑布裂境地區頁。"); }
 function khasi154Tick(dt){ try{
   if(!G||!G.enemies) return; const c=khasiState154(); if(!c) return;
   const p=G.player;
@@ -48774,7 +48589,7 @@ const UZBEK153_POOL_IDS = ["dev153","pari153","maston153","ajina153","arvoh153",
 const UZBEK153_ELITE_IDS = ["yalmogiz153","surkhayil153"];
 const AJDAHO_FLAME153_IDS = ["ajdaho153"];
 const DEV_DUST153_IDS = ["dev153"];
-function isUzbek153Type(x){ return UZBEK153_IDS.indexOf(x)>=0; }
+function isUzbek153Type(x){ return _nhIn(UZBEK153_IDS,x); }
 function uzbekGateOpen153(){ return _nhGatePath("uzbekGateOpen153","alpamysh153","malay152"); } /* WAVE-153-UZBEK：通關石化蕉林裂境／獻納／試煉三路開門 */
 function uzbekState153(){ if(!G) return null; if(!G.uzbek153) G.uzbek153={ flame:null, tail:null, dust:null, slowLeft:0, riteDone:0 }; return G.uzbek153; }
 function flameTeleS153(){ return (hasOp("guanjun153"))? UZBEK153.flame.opTeleS : UZBEK153.flame.teleS; }
@@ -48818,8 +48633,7 @@ function uzbekBodyPill153(e){ if(!e||e.dead) return null; const c=(G)?G.uzbek153
   if(e.type==="ajdaho153"&&c&&c.tail) return "⚠重擊・龍尾橫掃 "+c.tail.t.toFixed(1)+"s・環外安全";
   if(e.type==="ajdaho153") return "龍焰待發・圈外／環外安全";
   if(e.type==="dev153"&&c&&c.dust) return "蹄塵疾圈 "+c.dust.t.toFixed(1)+"s・圈外企穩"; return null; }
-function uzbekBreakTable153(){ const vc=MONSTER_CORE.ajdaho153; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：阿吉達霍・龍焰相三處 — 龍焰冠（外殼部位，唔入袋）、龍焰痕（可破弱點部位）、駿紋（外殼部位，唔入袋）；龍焰痕血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物烏茲別克信物歸阿吉達霍・龍焰相巢穴，圖鑑完成獎勵 +"+UZBEK153.codex.jade+" 玉＋烏茲別克符歸駿馬裂境地區頁。"; }
+function uzbekBreakTable153(){ return _nhBreakTable(MONSTER_CORE.ajdaho153,()=>UZBEK153.codex.jade,"<b style='color:var(--gold)'>破位表</b>：阿吉達霍・龍焰相三處 — 龍焰冠（外殼部位，唔入袋）、龍焰痕（可破弱點部位）、駿紋（外殼部位，唔入袋）；龍焰痕血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物烏茲別克信物歸阿吉達霍・龍焰相巢穴，圖鑑完成獎勵 +"," 玉＋烏茲別克符歸駿馬裂境地區頁。"); }
 function uzbek153Tick(dt){ try{
   if(!G||!G.enemies) return; const c=uzbekState153(); if(!c) return;
   const p=G.player;
@@ -48858,7 +48672,7 @@ const MALAY152_POOL_IDS = ["orangminyak152","hantuair152","pelesit152","hantugal
 const MALAY152_ELITE_IDS = ["hanturaya152","langsuir152"];
 const SANG_PETRIFY152_IDS = ["sangkelembai152"];
 const ORANGMINYAK_OIL152_IDS = ["orangminyak152"];
-function isMalay152Type(x){ return MALAY152_IDS.indexOf(x)>=0; }
+function isMalay152Type(x){ return _nhIn(MALAY152_IDS,x); }
 function malayGateOpen152(){ return _nhGatePath("malayGateOpen152","bananakeeper152","meitei151"); } /* WAVE-152-MALAY：通關康格萊帕裂境／獻納／試煉三路開門 */
 function malayState152(){ if(!G) return null; if(!G.malay152) G.malay152={ petrify:null, slam:null, oil:null, slowLeft:0, riteDone:0 }; return G.malay152; }
 function petrifyTeleS152(){ return (hasOp("guansang152"))? MALAY152.petrify.opTeleS : MALAY152.petrify.teleS; }
@@ -48902,8 +48716,7 @@ function malayBodyPill152(e){ if(!e||e.dead) return null; const c=(G)?G.malay152
   if(e.type==="sangkelembai152"&&c&&c.slam) return "⚠重擊・石拳重砸 "+c.slam.t.toFixed(1)+"s・環外安全";
   if(e.type==="sangkelembai152") return "石目待發・圈外／環外安全";
   if(e.type==="orangminyak152"&&c&&c.oil) return "油影滑步 "+c.oil.t.toFixed(1)+"s・圈外企穩"; return null; }
-function malayBreakTable152(){ const vc=MONSTER_CORE.sangkelembai152; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：桑克倫拜・石化相三處 — 石冠（外殼部位，唔入袋）、石痕（可破弱點部位）、蕉紋（外殼部位，唔入袋）；石痕血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物馬來信物歸桑克倫拜・石化相巢穴，圖鑑完成獎勵 +"+MALAY152.codex.jade+" 玉＋馬來符歸石化蕉林裂境地區頁。"; }
+function malayBreakTable152(){ return _nhBreakTable(MONSTER_CORE.sangkelembai152,()=>MALAY152.codex.jade,"<b style='color:var(--gold)'>破位表</b>：桑克倫拜・石化相三處 — 石冠（外殼部位，唔入袋）、石痕（可破弱點部位）、蕉紋（外殼部位，唔入袋）；石痕血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物馬來信物歸桑克倫拜・石化相巢穴，圖鑑完成獎勵 +"," 玉＋馬來符歸石化蕉林裂境地區頁。"); }
 function malay152Tick(dt){ try{
   if(!G||!G.enemies) return; const c=malayState152(); if(!c) return;
   const p=G.player;
@@ -48942,7 +48755,7 @@ const MEITEI151_POOL_IDS = ["hingchabi151","lamhai151","sarangleima151","yumjaol
 const MEITEI151_ELITE_IDS = ["nongshaba151","keibukeioiba151"];
 const PAKHANGBA_COIL151_IDS = ["pakhangba151"]; /* 蛇龍相名單（蛇龍盤環 PAKHANGBA_COIL151 來源，單一出處） */
 const KEIBU_POUNCE151_IDS = ["keibukeioiba151"]; /* 虎相名單（虎人撲襲 KEIBU_POUNCE151 來源，單一出處） */
-function isMeitei151Type(x){ return MEITEI151_IDS.indexOf(x)>=0; }
+function isMeitei151Type(x){ return _nhIn(MEITEI151_IDS,x); }
 function meiteiGateOpen151(){ return _nhGatePath("meiteiGateOpen151","sanamahi151","mixtec150"); } /* WAVE-151-MEITEI：通關米斯特克裂境（上一波裂境）／獻納／試煉三路開門 */
 function meiteiState151(){ if(!G) return null; if(!G.meitei151) G.meitei151={ coil:null, pounce:null, riteDone:0 }; return G.meitei151; }
 function coilTeleS151(){ return (hasOp("guanmang151"))? MEITEI151.coil.opTeleS : MEITEI151.coil.teleS; } /* 觀蟒對策 */

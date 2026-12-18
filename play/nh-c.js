@@ -4,8 +4,7 @@ function meiteiBodyPill151(e){ if(!e||e.dead) return null; const c=(G)?G.meitei1
   if(e.type==="pakhangba151") return "盤環待發・環帶內先中";
   if(e.type==="keibukeioiba151"&&c&&c.pounce) return "虎人撲襲 "+c.pounce.t.toFixed(1)+"s・圈外安全";
   if(e.type==="keibukeioiba151") return "撲襲待發・圈外安全"; return null; }
-function meiteiBreakTable151(){ const vc=MONSTER_CORE.pakhangba151; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：帕杭巴・蛇龍相三處 — 蛇龍冠（外殼部位，唔入袋）、蛇龍痕（可破弱點部位）、蛇龍紋（外殼部位，唔入袋）；蛇龍痕血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物梅泰信物歸帕杭巴・蛇龍相巢穴，圖鑑完成獎勵 +"+MEITEI151.codex.jade+" 玉＋梅泰符歸康格萊帕裂境地區頁。"; }
+function meiteiBreakTable151(){ return _nhBreakTable(MONSTER_CORE.pakhangba151,()=>MEITEI151.codex.jade,"<b style='color:var(--gold)'>破位表</b>：帕杭巴・蛇龍相三處 — 蛇龍冠（外殼部位，唔入袋）、蛇龍痕（可破弱點部位）、蛇龍紋（外殼部位，唔入袋）；蛇龍痕血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物梅泰信物歸帕杭巴・蛇龍相巢穴，圖鑑完成獎勵 +"," 玉＋梅泰符歸康格萊帕裂境地區頁。"); }
 function meitei151Tick(dt){ try{
   if(!G||!G.enemies) return; const c=meiteiState151(); if(!c) return;
   const p=G.player;
@@ -42,7 +41,7 @@ const MIXTEC150_POOL_IDS = ["polychrome150","turquoise150","featherwork150","dee
 const MIXTEC150_ELITE_IDS = ["goldsmith150","codexdeer150"];
 const YAHUI_SHARD150_IDS = ["yahui150"]; /* 陶相名單（陶紋裂道 YAHUI_SHARD150 來源，單一出處） */
 const GOLDSMITH_RING150_IDS = ["goldsmith150"]; /* 鑄相名單（金紋落圈 GOLDSMITH_RING150 來源，單一出處） */
-function isMixtec150Type(x){ return MIXTEC150_IDS.indexOf(x)>=0; }
+function isMixtec150Type(x){ return _nhIn(MIXTEC150_IDS,x); }
 function mixtecGateOpen150(){ return _nhGatePath("mixtecGateOpen150","dzahui150","tatar149"); } /* WAVE-150-MIXTEC：通關喀山裂境（上一波裂境）／獻納／試煉三路開門 */
 function mixtecState150(){ if(!G) return null; if(!G.mixtec150) G.mixtec150={ shard:null, goldring:null, riteDone:0 }; return G.mixtec150; }
 function shardTeleS150(){ return (hasOp("guantao150"))? MIXTEC150.shard.opTeleS : MIXTEC150.shard.teleS; } /* 觀陶對策 */
@@ -77,8 +76,7 @@ function mixtecBodyPill150(e){ if(!e||e.dead) return null; const c=(G)?G.mixtec1
   if(e.type==="yahui150") return "裂道待發・道內先中";
   if(e.type==="goldsmith150"&&c&&c.goldring) return "金紋落圈 "+c.goldring.t.toFixed(1)+"s・圈外安全";
   if(e.type==="goldsmith150") return "落圈待發・圈外安全"; return null; }
-function mixtecBreakTable150(){ const vc=MONSTER_CORE.yahui150; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：亞胡伊・陶相三處 — 陶紋冠（外殼部位，唔入袋）、陶紋痕（可破弱點部位）、陶紋（外殼部位，唔入袋）；陶紋痕血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物米斯特克信物歸亞胡伊・陶相巢穴，圖鑑完成獎勵 +"+MIXTEC150.codex.jade+" 玉＋米斯特克符歸米斯特克裂境地區頁。"; }
+function mixtecBreakTable150(){ return _nhBreakTable(MONSTER_CORE.yahui150,()=>MIXTEC150.codex.jade,"<b style='color:var(--gold)'>破位表</b>：亞胡伊・陶相三處 — 陶紋冠（外殼部位，唔入袋）、陶紋痕（可破弱點部位）、陶紋（外殼部位，唔入袋）；陶紋痕血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物米斯特克信物歸亞胡伊・陶相巢穴，圖鑑完成獎勵 +"," 玉＋米斯特克符歸米斯特克裂境地區頁。"); }
 function mixtec150Tick(dt){ try{
   if(!G||!G.enemies) return; const c=mixtecState150(); if(!c) return;
   const p=G.player;
@@ -115,7 +113,7 @@ const TATAR149_POOL_IDS = ["yuxa149","ubir149","bichura149","shulgan149","yamlik
 const TATAR149_ELITE_IDS = ["shurale149","yalmauz149"];
 const ZILANT_WING149_IDS = ["zilant149"]; /* 翼相名單（濟蘭特翼擊 ZILANT_WING149 來源，單一出處） */
 const SHURALE_TICKLE149_IDS = ["shurale149"]; /* 林相名單（舒拉萊纏撓 SHURALE_TICKLE149 來源，單一出處） */
-function isTatar149Type(x){ return TATAR149_IDS.indexOf(x)>=0; }
+function isTatar149Type(x){ return _nhIn(TATAR149_IDS,x); }
 function tatarGateOpen149(){ return _nhGatePath("tatarGateOpen149","orman149","kurd148"); } /* WAVE-149-TATAR：通關扎格羅斯蛇宮（上一波裂境）／獻納／試煉三路開門 */
 function tatarState149(){ if(!G) return null; if(!G.tatar149) G.tatar149={ wing:null, tickle:null, riteDone:0 }; return G.tatar149; }
 function wingTeleS149(){ return (hasOp("guanyi149"))? TATAR149.wing.opTeleS : TATAR149.wing.teleS; } /* 觀翼對策 */
@@ -150,8 +148,7 @@ function tatarBodyPill149(e){ if(!e||e.dead) return null; const c=(G)?G.tatar149
   if(e.type==="zilant149") return "翼擊待發・道內先中";
   if(e.type==="shurale149"&&c&&c.tickle) return "舒拉萊纏撓 "+c.tickle.t.toFixed(1)+"s・圈外安全";
   if(e.type==="shurale149") return "纏撓待發・圈外安全"; return null; }
-function tatarBreakTable149(){ const vc=MONSTER_CORE.zilant149; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：濟蘭特・翼相三處 — 翼紋冠（外殼部位，唔入袋）、翼紋痕（可破弱點部位）、翼紋（外殼部位，唔入袋）；翼紋痕血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物喀山信物歸濟蘭特・翼相巢穴，圖鑑完成獎勵 +"+TATAR149.codex.jade+" 玉＋韃靼符歸喀山裂境地區頁。"; }
+function tatarBreakTable149(){ return _nhBreakTable(MONSTER_CORE.zilant149,()=>TATAR149.codex.jade,"<b style='color:var(--gold)'>破位表</b>：濟蘭特・翼相三處 — 翼紋冠（外殼部位，唔入袋）、翼紋痕（可破弱點部位）、翼紋（外殼部位，唔入袋）；翼紋痕血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物喀山信物歸濟蘭特・翼相巢穴，圖鑑完成獎勵 +"," 玉＋韃靼符歸喀山裂境地區頁。"); }
 function tatar149Tick(dt){ try{
   if(!G||!G.enemies) return; const c=tatarState149(); if(!c) return;
   const p=G.player;
@@ -190,7 +187,7 @@ const KURD148_POOL_IDS = ["al148","forgespirit148","anvilspirit148","zagroswind1
 const KURD148_ELITE_IDS = ["div148","pari148"];
 const SHAHMARAN_COIL148_IDS = ["shahmaran148"]; /* 蛇相名單（蛇后纏繞 SHAHMARAN_COIL148 來源，單一出處） */
 const DIV_BOULDER148_IDS = ["div148"]; /* 岩相名單（巨魔擲石 DIV_BOULDER148 來源，單一出處） */
-function isKurd148Type(x){ return KURD148_IDS.indexOf(x)>=0; }
+function isKurd148Type(x){ return _nhIn(KURD148_IDS,x); }
 function kurdGateOpen148(){ return _nhGatePath("kurdGateOpen148","kawa148","chiloe147"); } /* WAVE-148-KURD：通關奇洛埃裂境（上一波裂境）／獻納／試煉三路開門 */
 function kurdState148(){ if(!G) return null; if(!G.kurd148) G.kurd148={ coil:null, boulder:null, riteDone:0 }; return G.kurd148; }
 function coilTeleS148(){ return (hasOp("guanchuan148"))? KURD148.coil.opTeleS : KURD148.coil.teleS; } /* 觀纏對策 */
@@ -259,8 +256,7 @@ function kurdBodyPill148(e){ if(!e||e.dead) return null; const c=(G)?G.kurd148:n
   if(e.type==="shahmaran148") return "纏繞待發・環帶先中";
   if(e.type==="div148"&&c&&c.boulder) return "巨魔擲石 "+c.boulder.t.toFixed(1)+"s・圈外安全";
   if(e.type==="div148") return "擲石待發・圈外安全"; return null; }
-function kurdBreakTable148(){ const vc=MONSTER_CORE.shahmaran148; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：蛇后・蛇相三處 — 蛇紋冠（外殼部位，唔入袋）、蛇紋痕（可破弱點部位）、蛇紋（外殼部位，唔入袋）；蛇紋痕血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物鍛火信物歸蛇后・蛇相巢穴，圖鑑完成獎勵 +"+KURD148.codex.jade+" 玉＋庫爾德符歸庫爾德裂境地區頁。"; }
+function kurdBreakTable148(){ return _nhBreakTable(MONSTER_CORE.shahmaran148,()=>KURD148.codex.jade,"<b style='color:var(--gold)'>破位表</b>：蛇后・蛇相三處 — 蛇紋冠（外殼部位，唔入袋）、蛇紋痕（可破弱點部位）、蛇紋（外殼部位，唔入袋）；蛇紋痕血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物鍛火信物歸蛇后・蛇相巢穴，圖鑑完成獎勵 +"," 玉＋庫爾德符歸庫爾德裂境地區頁。"); }
 function kurd148Tick(dt){ try{
   if(!G||!G.enemies) return; const c=kurdState148(); if(!c) return;
   _nhWaveDispatch("bossPhase148Tick",dt);
@@ -299,7 +295,7 @@ const CHILOE147_POOL_IDS = ["basilisco147","fiura147","caleuchecrew147","tidefie
 const CHILOE147_ELITE_IDS = ["trauco147","camahueto147"];
 const INVUNCHE_MAW147_IDS = ["invunche147"]; /* 洞相名單（洞口吞噬 INVUNCHE_MAW147 來源，單一出處） */
 const CAMAHUETO_CHARGE147_IDS = ["camahueto147"]; /* 角相名單（獨角衝刺 CAMAHUETO_CHARGE147 來源，單一出處） */
-function isChiloe147Type(x){ return CHILOE147_IDS.indexOf(x)>=0; }
+function isChiloe147Type(x){ return _nhIn(CHILOE147_IDS,x); }
 function chiloeGateOpen147(){ return _nhGatePath("chiloeGateOpen147","pincoya147","taiwan146"); } /* WAVE-147-CHILOE：通關台灣裂境（上一波裂境）／獻納／試煉三路開門 */
 function chiloeState147(){ if(!G) return null; if(!G.chiloe147) G.chiloe147={ maw:null, charge:null, tickT:0, riteDone:0 }; return G.chiloe147; }
 function mawTeleS147(){ return (hasOp("guandong147"))? CHILOE147.maw.opTeleS : CHILOE147.maw.teleS; } /* 觀洞對策 */
@@ -333,8 +329,7 @@ function chiloeBodyPill147(e){ if(!e||e.dead) return null; const c=(G)?G.chiloe1
   if(e.type==="invunche147") return "洞口待發・走出掙脫距離掙脫";
   if(e.type==="camahueto147"&&c&&c.charge) return "獨角衝刺 "+c.charge.t.toFixed(1)+"s・側閃避開";
   if(e.type==="camahueto147") return "獨角待發・側閃避開"; return null; }
-function chiloeBreakTable147(){ const vc=MONSTER_CORE.invunche147; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：因溫切・洞相三處 — 洞紋冠（外殼部位，唔入袋）、洞紋痕（可破弱點部位）、洞紋（外殼部位，唔入袋）；洞紋痕血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物幽船信物歸因溫切・洞相巢穴，圖鑑完成獎勵 +"+CHILOE147.codex.jade+" 玉＋奇洛埃符歸奇洛埃裂境地區頁。"; }
+function chiloeBreakTable147(){ return _nhBreakTable(MONSTER_CORE.invunche147,()=>CHILOE147.codex.jade,"<b style='color:var(--gold)'>破位表</b>：因溫切・洞相三處 — 洞紋冠（外殼部位，唔入袋）、洞紋痕（可破弱點部位）、洞紋（外殼部位，唔入袋）；洞紋痕血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物幽船信物歸因溫切・洞相巢穴，圖鑑完成獎勵 +"," 玉＋奇洛埃符歸奇洛埃裂境地區頁。"); }
 function chiloe147Tick(dt){ try{
   if(!G||!G.enemies) return; const c=chiloeState147(); if(!c) return;
   const p=G.player;
@@ -376,7 +371,7 @@ const TAIWAN146_POOL_IDS = ["sambar146","tideoctopus146","cloudleopard146","pang
 const TAIWAN146_ELITE_IDS = ["giantcrab146","boarking146"];
 const RAINBOW_BRIDGE146_IDS = ["sambar146"]; /* 山相名單（彩橋 RAINBOW_BRIDGE146 來源，單一出處） */
 const TIDE_SURGE146_IDS = ["tideoctopus146"]; /* 火相名單（潮湧 TIDE_SURGE146 來源，單一出處） */
-function isTaiwan146Type(x){ return TAIWAN146_IDS.indexOf(x)>=0; }
+function isTaiwan146Type(x){ return _nhIn(TAIWAN146_IDS,x); }
 function taiwanGateOpen146(){ return _nhGatePath("taiwanGateOpen146","utux146","lithuania145"); } /* WAVE-146-TAIWAN：通關立陶宛裂境（上一波裂境）／獻納／試煉三路開門 */
 function taiwanState146(){ if(!G) return null; if(!G.taiwan146) G.taiwan146={ bridge:null, tide:null, stacks:0, tickT:0, decayT:0, riteDone:0 }; return G.taiwan146; }
 function bridgeTeleS146(){ return (hasOp("wangqiao146"))? TAIWAN146.bridge.opTeleS : TAIWAN146.bridge.teleS; } /* 望橋對策 */
@@ -409,8 +404,7 @@ function taiwanBodyPill146(e){ if(!e||e.dead) return null; const c=(G)?G.taiwan1
   if(e.type==="sambar146") return "彩橋待發・離開橋光衰減";
   if(e.type==="tideoctopus146"&&c&&c.tide) return "潮湧 "+c.tide.t.toFixed(1)+"s・圈外安全";
   if(e.type==="tideoctopus146") return "潮湧待發・圈外安全"; return null; }
-function taiwanBreakTable146(){ const vc=MONSTER_CORE.giandeel146; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：巨鰻・洪相三處 — 洪紋冠（外殼部位，唔入袋）、鰻紋痕（可破弱點部位）、洪紋（外殼部位，唔入袋）；鰻紋痕血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物彩橋梭歸巨鰻・洪相巢穴，圖鑑完成獎勵 +"+TAIWAN146.codex.jade+" 玉＋台灣符歸台灣裂境地區頁。"; }
+function taiwanBreakTable146(){ return _nhBreakTable(MONSTER_CORE.giandeel146,()=>TAIWAN146.codex.jade,"<b style='color:var(--gold)'>破位表</b>：巨鰻・洪相三處 — 洪紋冠（外殼部位，唔入袋）、鰻紋痕（可破弱點部位）、洪紋（外殼部位，唔入袋）；鰻紋痕血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物彩橋梭歸巨鰻・洪相巢穴，圖鑑完成獎勵 +"," 玉＋台灣符歸台灣裂境地區頁。"); }
 function taiwan146Tick(dt){ try{
   if(!G||!G.enemies) return; const c=taiwanState146(); if(!c) return;
   const p=G.player;
@@ -454,7 +448,7 @@ const LITHUANIA145_POOL_IDS = ["laume145","aitvaras145","zaltys145","kaukas145",
 const LITHUANIA145_ELITE_IDS = ["ragana145","baubas145"];
 const LAUME_WEAVE145_IDS = ["laume145"]; /* 織相名單（織命 LAUME_WEAVE145 來源，單一出處） */
 const AITVARAS_EMBER145_IDS = ["aitvaras145"]; /* 火相名單（藏火 AITVARAS_EMBER145 來源，單一出處） */
-function isLithuania145Type(x){ return LITHUANIA145_IDS.indexOf(x)>=0; }
+function isLithuania145Type(x){ return _nhIn(LITHUANIA145_IDS,x); }
 function lithuaniaGateOpen145(){ return _nhGatePath("lithuaniaGateOpen145","perkunas145","dahomey144"); } /* WAVE-145-LITHUANIA：通關達荷美裂境（上一波裂境）／獻納／試煉三路開門 */
 function lithuaniaState145(){ if(!G) return null; if(!G.lithuania145) G.lithuania145={ weave:null, ember:null, stacks:0, tickT:0, decayT:0, riteDone:0 }; return G.lithuania145; }
 function weaveTeleS145(){ return (hasOp("zhiyan145"))? LITHUANIA145.weave.opTeleS : LITHUANIA145.weave.teleS; } /* 織眼對策 */
@@ -487,8 +481,7 @@ function lithuaniaBodyPill145(e){ if(!e||e.dead) return null; const c=(G)?G.lith
   if(e.type==="laume145") return "織命待發・離開織線衰減";
   if(e.type==="aitvaras145"&&c&&c.ember) return "藏火 "+c.ember.t.toFixed(1)+"s・圈外安全";
   if(e.type==="aitvaras145") return "藏火待發・圈外安全"; return null; }
-function lithuaniaBreakTable145(){ const vc=MONSTER_CORE.slibinas145; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：斯利比納斯・龍相三處 — 龍角冠（外殼部位，唔入袋）、龍角痕（可破弱點部位）、蛇紋（外殼部位，唔入袋）；龍角痕血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物織命梭歸斯利比納斯・龍相巢穴，圖鑑完成獎勵 +"+LITHUANIA145.codex.jade+" 玉＋立陶宛符歸立陶宛裂境地區頁。"; }
+function lithuaniaBreakTable145(){ return _nhBreakTable(MONSTER_CORE.slibinas145,()=>LITHUANIA145.codex.jade,"<b style='color:var(--gold)'>破位表</b>：斯利比納斯・龍相三處 — 龍角冠（外殼部位，唔入袋）、龍角痕（可破弱點部位）、蛇紋（外殼部位，唔入袋）；龍角痕血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物織命梭歸斯利比納斯・龍相巢穴，圖鑑完成獎勵 +"," 玉＋立陶宛符歸立陶宛裂境地區頁。"); }
 function lithuania145Tick(dt){ try{
   if(!G||!G.enemies) return; const c=lithuaniaState145(); if(!c) return;
   const p=G.player;
@@ -534,7 +527,7 @@ const DAHOMEY144_POOL_IDS = ["zangbeto144","tohossu144","agbe144","gbadu144","gu
 const DAHOMEY144_ELITE_IDS = ["sakpata144","dangbe144"];
 const RAINBOW_COIL144_IDS = ["dangbe144"]; /* 聖蟒系名單（虹蛇盤繞來源，單一出處） */
 const THUNDER_MARK144_IDS = ["hevioso144"]; /* 雷斧系名單（雷印追蹤來源，單一出處） */
-function isDahomey144Type(x){ return DAHOMEY144_IDS.indexOf(x)>=0; }
+function isDahomey144Type(x){ return _nhIn(DAHOMEY144_IDS,x); }
 function dahomeyGateOpen144(){ return _nhGatePath("dahomeyGateOpen144","legba144","olmec143"); } /* WAVE-144-DAHOMEY：通關奧爾梅克裂境（上一波裂境）／獻納／試煉三路開門 */
 function dahomeyState144(){ if(!G) return null; if(!G.dahomey144) G.dahomey144={ coil:null, thunder:null, riteDone:0 }; return G.dahomey144; }
 function coilTeleS144(){ return (hasOp("guanpan144"))? DAHOMEY144.coil.opTeleS : DAHOMEY144.coil.teleS; } /* 觀盤對策 */
@@ -572,8 +565,7 @@ function dahomeyBodyPill144(e){ if(!e||e.dead) return null; const c=(G)?G.dahome
   if(e.type==="dangbe144") return "盤繞待發・環帶先中";
   if(e.type==="hevioso144"&&c&&c.thunder) return "雷印追蹤 "+c.thunder.t.toFixed(1)+"s・移動避開";
   if(e.type==="hevioso144") return "雷印待發・移動避開"; return null; }
-function dahomeyBreakTable144(){ const vc=MONSTER_CORE.hevioso144; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：赫維奧索・雷斧相三處 — 雷斧冠（外殼部位，唔入袋）、雷斧痕（可破弱點部位）、虹紋（外殼部位，唔入袋）；雷斧痕血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物虹蛇信物歸赫維奧索・雷斧相巢穴，圖鑑完成獎勵 +"+DAHOMEY144.codex.jade+" 玉＋達荷美符歸達荷美裂境地區頁。"; }
+function dahomeyBreakTable144(){ return _nhBreakTable(MONSTER_CORE.hevioso144,()=>DAHOMEY144.codex.jade,"<b style='color:var(--gold)'>破位表</b>：赫維奧索・雷斧相三處 — 雷斧冠（外殼部位，唔入袋）、雷斧痕（可破弱點部位）、虹紋（外殼部位，唔入袋）；雷斧痕血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物虹蛇信物歸赫維奧索・雷斧相巢穴，圖鑑完成獎勵 +"," 玉＋達荷美符歸達荷美裂境地區頁。"); }
 function dahomey144Tick(dt){ try{
   if(!G||!G.enemies) return; const c=dahomeyState144(); if(!c) return;
   bossDangerTick144(dt);
@@ -612,7 +604,7 @@ const OLMEC143_POOL_IDS = ["olmecdragon143","sharkmonster143","birdmonster143","
 const OLMEC143_ELITE_IDS = ["werejaguar143","rainchild143"];
 const POUNCE143_IDS = ["werejaguar143"]; /* 人豹系名單（潛行撲擊來源，單一出處） */
 const HEAD_SLAM143_IDS = ["colossalhead143"]; /* 巨首系名單（震地來源，單一出處） */
-function isOlmec143Type(x){ return OLMEC143_IDS.indexOf(x)>=0; }
+function isOlmec143Type(x){ return _nhIn(OLMEC143_IDS,x); }
 function olmecGateOpen143(){ return _nhGatePath("olmecGateOpen143","laventapriest143","huaxia142"); } /* WAVE-143-OLMEC：通關華夏裂境（上一波裂境）／獻納／試煉三路開門 */
 function olmecState143(){ if(!G) return null; if(!G.olmec143) G.olmec143={ pounce:null, slam:null, riteDone:0 }; return G.olmec143; }
 function pounceTeleS143(){ return (hasOp("guanpu143"))? OLMEC143.pounce.opTeleS : OLMEC143.pounce.teleS; } /* 觀撲對策 */
@@ -643,8 +635,7 @@ function olmecBodyPill143(e){ if(!e||e.dead) return null; const c=(G)?G.olmec143
   if(e.type==="werejaguar143") return "潛行待發・圈內靜止先中";
   if(e.type==="colossalhead143"&&c&&c.slam) return "巨首震地 "+c.slam.t.toFixed(1)+"s・圈外安全";
   if(e.type==="colossalhead143") return "巨首震地待發・圈外安全"; return null; }
-function olmecBreakTable143(){ const vc=MONSTER_CORE.colossalhead143; const wp=vc?vc.weakPart:null;
-  return "<b style='color:var(--gold)'>破位表</b>：巨首・拉文塔相三處 — 巨首冠（外殼部位，唔入袋）、玉斧痕（可破弱點部位）、玄武岩紋（外殼部位，唔入袋）；玉斧痕血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"）；獎勵歸屬：巢穴追逐物玉斧信物歸巨首・拉文塔相巢穴，圖鑑完成獎勵 +"+OLMEC143.codex.jade+" 玉＋奧爾梅克符歸奧爾梅克裂境地區頁。"; }
+function olmecBreakTable143(){ return _nhBreakTable(MONSTER_CORE.colossalhead143,()=>OLMEC143.codex.jade,"<b style='color:var(--gold)'>破位表</b>：巨首・拉文塔相三處 — 巨首冠（外殼部位，唔入袋）、玉斧痕（可破弱點部位）、玄武岩紋（外殼部位，唔入袋）；玉斧痕血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物玉斧信物歸巨首・拉文塔相巢穴，圖鑑完成獎勵 +"," 玉＋奧爾梅克符歸奧爾梅克裂境地區頁。"); }
 function olmec143Tick(dt){ try{
   if(!G||!G.enemies) return; const c=olmecState143(); if(!c) return;
   const p=G.player;
@@ -681,7 +672,7 @@ const HUAXIA142_IDS = ["jiangshi142","zhongkui142","huapi142","mengpo142","heiwu
 const HUAXIA142_POOL_IDS = ["mengpo142","heiwuchang142","baiwuchang142","hulijing142","nian142","shanxiao142","shuigui142","diaosigui142","huangxian142"];
 const HUAXIA142_ELITE_IDS = ["zhongkui142","huapi142"];
 const CORPSE_QI142_IDS = ["jiangshi142"]; /* 殭屍系名單（屍氣來源，單一出處） */
-function isHuaxia142Type(x){ return HUAXIA142_IDS.indexOf(x)>=0; }
+function isHuaxia142Type(x){ return _nhIn(HUAXIA142_IDS,x); }
 function huaxiaGateOpen142(){ return _nhGatePath("huaxiaGateOpen142","tudigong142","cherokee141"); } /* WAVE-142-HUAXIA：通關切羅基裂境（上一波裂境）／獻納／試煉三路開門 */
 function huaxiaState142(){ if(!G) return null; if(!G.huaxia142) G.huaxia142={ circles:[], vulnStacks:0, vulnDecayT:0, stackAcc:0, riteDone:0 }; return G.huaxia142; }
 function corpseRadius142(){ return (hasOp("guanshi142"))? HUAXIA142.corpse.opRadius : HUAXIA142.corpse.radius; } /* 觀屍對策 */
@@ -764,7 +755,7 @@ const INTENT141 = { leadS:0.8, icons:{ dash:"»", aoe:"◎", barrage:"✦", mele
 const CHEROKEE141_IDS = ["tlanuwa141","ravenmocker141","aganunitsi141","yunwi141","asgina141","sgili141","dakwa141","wampus141","ewah141","nunnehi141"];
 const CHEROKEE141_POOL_IDS = ["yunwi141","asgina141","sgili141","dakwa141","wampus141","ewah141","nunnehi141"];
 const CHEROKEE141_ELITE_IDS = ["ravenmocker141","aganunitsi141"];
-function isCherokee141Type(x){ return CHEROKEE141_IDS.indexOf(x)>=0; }
+function isCherokee141Type(x){ return _nhIn(CHEROKEE141_IDS,x); }
 function cherokeeGateOpen141(){ return _nhGatePath("cherokeeGateOpen141","selu141","trinidad140"); } /* WAVE-141-CHEROKEE：通關特立尼達裂境（上一波裂境）／獻納／試煉三路開門 */
 function cherokeeState141(){ if(!G) return null; if(!G.cherokee141) G.cherokee141={ soulStacks:0, soulT:0, gazeStacks:0, gazeAcc:0, gazeDecayAcc:0 }; return G.cherokee141; }
 function soulTeleS141(){ return (hasOp("guanhun141"))? CHEROKEE141.soul.opTeleS : CHEROKEE141.soul.teleS; } /* 觀魂對策 */
@@ -839,7 +830,7 @@ const TRINIDAD140 = { codex:{ jade:25, offering:200 }, sigilMul:1.15,
 const TRINIDAD140_IDS = ["papabois140","mamandlo140","ladiablesse140","soucouyant140","douen140","lagahoo140","mokojumbie140","midnightrobber140","damelorraine140","bluedevil140","buck140","jumbie140"];
 const TRINIDAD140_POOL_IDS = ["soucouyant140","douen140","lagahoo140","mokojumbie140","midnightrobber140","damelorraine140","bluedevil140","buck140","jumbie140"];
 const TRINIDAD140_ELITE_IDS = ["mamandlo140","ladiablesse140"];
-function isTrinidad140Type(x){ return TRINIDAD140_IDS.indexOf(x)>=0; }
+function isTrinidad140Type(x){ return _nhIn(TRINIDAD140_IDS,x); }
 function trinidadGateOpen140(){ return _nhGatePath("trinidadGateOpen140","mamaglo140","apache139"); } /* WAVE-140-TRINIDAD：通關阿帕奇裂境（上一波裂境）／獻納／試煉三路開門 */
 function trinidadState140(){ if(!G) return null; if(!G.trinidad140) G.trinidad140={}; return G.trinidad140; }
 function skinRegen140(){ return (hasRuneCond("skinWard140"))? TRINIDAD140.skin.runeRegenPerS : TRINIDAD140.skin.regenPerS; } /* 蛻皮符對策 */
@@ -902,7 +893,7 @@ const APACHE139_IDS = ["gaan139","mochni139","chidin139","owlman139","roadrunner
 const APACHE139_POOL_IDS = ["owlman139","roadrunner139","tarantula139","ghostdog139","hornedtoad139","blackgaan139","bluegaan139","whitegaan139","redgaan139"];
 const APACHE139_ELITE_IDS = ["mochni139","chidin139"];
 const APACHE139_DANCER_IDS = ["blackgaan139","bluegaan139","whitegaan139","redgaan139"];
-function isApache139Type(x){ return APACHE139_IDS.indexOf(x)>=0; }
+function isApache139Type(x){ return _nhIn(APACHE139_IDS,x); }
 function apacheGateOpen139(){ return _nhGatePath("apacheGateOpen139","whiteshell139","jewish138"); } /* WAVE-139-APACHE：通關布拉格裂境（上一波裂境）／獻納／試煉三路開門 */
 function apacheState139(){ if(!G) return null; if(!G.apache139) G.apache139={crownT:0}; return G.apache139; }
 function crownBossMul139(){ return (gearTier("po-crown139")>0)? APACHE139.crown.gearBossMul : APACHE139.crown.bossMul; } /* 裂冠對策（破冠 vs 冠舞） */
@@ -966,7 +957,7 @@ const JEWISH138 = { codex:{ jade:25, offering:200 }, sigilMul:1.15,
 const JEWISH138_IDS = ["golem138","lilith138","dybbuk138","behemoth138","ziz138","samael138","ashmedai138","mazikin138","shedim138","lailah138","rahab138","azazel138"];
 const JEWISH138_POOL_IDS = ["behemoth138","ziz138","samael138","ashmedai138","mazikin138","shedim138","lailah138","rahab138","azazel138"];
 const JEWISH138_ELITE_IDS = ["lilith138","dybbuk138"];
-function isJewish138Type(x){ return JEWISH138_IDS.indexOf(x)>=0; }
+function isJewish138Type(x){ return _nhIn(JEWISH138_IDS,x); }
 function jewishGateOpen138(){ return _nhGatePath("jewishGateOpen138","loew138","serer137"); } /* WAVE-138-JEWISH：通關塞雷爾裂境（上一波裂境）／獻納／試煉三路開門 */
 function jewishState138(){ if(!G) return null; if(!G.jewish138) G.jewish138={}; return G.jewish138; }
 function shemMetS138(){ return (gearTier("po-shem138")>0)? JEWISH138.shem.gearMetS : JEWISH138.shem.metS; } /* 抹名對策 */
@@ -1019,10 +1010,10 @@ const SERER137_POOL_IDS = ["pangool137","stonecircle137","saltpan137","yoonir137
 const SERER137_ELITE_IDS = ["tiurakh137","takhar137"];
 const SERER137_SALT_IDS = ["takhar137"];
 const SERER137_STAR_IDS = ["yoonir137"];
-function isSerer137Type(x){ return SERER137_IDS.indexOf(x)>=0; }
-function isSererElite137Type(x){ return SERER137_ELITE_IDS.indexOf(x)>=0; }
-function isSalt137Type(x){ return SERER137_SALT_IDS.indexOf(x)>=0; }
-function isStar137Type(x){ return SERER137_STAR_IDS.indexOf(x)>=0; }
+function isSerer137Type(x){ return _nhIn(SERER137_IDS,x); }
+function isSererElite137Type(x){ return _nhIn(SERER137_ELITE_IDS,x); }
+function isSalt137Type(x){ return _nhIn(SERER137_SALT_IDS,x); }
+function isStar137Type(x){ return _nhIn(SERER137_STAR_IDS,x); }
 function sererGateOpen137(){ return _nhGatePath("sererGateOpen137","roog137","baganda136"); } /* WAVE-137-SERER：通關布干達裂境（上一波裂境）／獻納／試煉三路開門 */
 function sererState137(){ if(!G) return null; if(!G.serer137) G.serer137={}; return G.serer137; }
 function saltTeleS137(){ return (hasOp("guanyan137"))? SERER137.salt.opTeleS : SERER137.salt.teleS; } /* WAVE-137-SERER：鹽潮 telegraph 秒數（觀鹽 — serer137Tick 消費，印＝計） */
@@ -1050,7 +1041,7 @@ function sererPick137(o){ return _nhPickLang(o); } /* WAVE-137-SERER：四語揀
 function saltRuleLine137(){ const T=SERER137.salt; return sererPick137(SERER137_STR.salt).replace("{every}",String(T.everyS)).replace("{tele}",String(T.teleS)).replace("{otele}",String(T.opTeleS)).replace("{radius}",String(T.radius)).replace("{rradius}",String(T.runeRadius)).replace("{dmg}",String(T.dmg)).replace("{gdmg}",String(T.gearDmg)).replace("{knock}",String(T.knock)).replace("{gknock}",String(T.gearKnock)).replace("{wm}",fmtMul(T.weaponMarkMul)); } /* WAVE-137-SERER：鹽潮裂地規則行（四語・出自 SERER137 單一出處・印＝計） */
 function starRuleLine137(){ const V=SERER137.star; return sererPick137(SERER137_STR.star).replace("{every}",String(V.everyS)).replace("{tele}",String(V.teleS)).replace("{otele}",String(V.opTeleS)).replace("{dist}",String(V.dist)).replace("{gdist}",String(V.gearDist)).replace("{radius}",String(V.radius)).replace("{rradius}",String(V.runeRadius)).replace("{dmg}",String(V.dmg)).replace("{gdmg}",String(V.gearDmg)); } /* WAVE-137-SERER：星線牽引規則行（四語・出自 SERER137 單一出處・印＝計） */
 function sererBodyPill137(e){ if(!e || e.dead) return null; if(isSalt137Type(e.type)) return "🧂鹽潮裂地 每 "+SERER137.salt.everyS+"s・"+SERER137.salt.teleS+"s telegraph・半徑 "+SERER137.salt.radius+"・"+SERER137.salt.dmg+" 傷・擊退 "+SERER137.salt.knock; if(isStar137Type(e.type)) return "✨星線牽引 每 "+SERER137.star.everyS+"s・"+SERER137.star.teleS+"s telegraph・拉 "+SERER137.star.dist+"・半徑 "+SERER137.star.radius+"・"+SERER137.star.dmg+" 傷"; if(isSerer137Type(e.type)) return "◎塞雷爾系 貝塚刃／星引弓 ×"+fmtMul(SERER137.salt.weaponMarkMul); return null; } /* WAVE-137-SERER：怪身 pill（鹽潮／星引數字） */
-function sererBreakTable137(){ const vc=MONSTER_CORE.shellking137; const wp=vc?vc.weakPart:null; return "<b style='color:var(--gold)'>破位表</b>：貝塚・鹽殼相三處 — 貝肩（外殼部位，唔入袋）、貝鹽喉（可破弱點部位）、鹽紋（外殼部位，唔入袋）；貝鹽喉血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"，入巢同步重算）；破口：<b>貝鹽喉 ×1</b>即入袋（歸屬：破口嗰下入 SAVE.materials）、貝塚・鹽殼相攻擊 ×"+(wp?fmtMul(wp.breakDmgMul):"?")+"。巢穴追逐物：貝鹽信物（巢穴 loot 表歸屬）。"; } /* WAVE-137-SERER：塞雷爾裂境巢穴卡破位表（貝肩／貝鹽喉／鹽紋・core weakPart 單一出處・印＝計） */
+function sererBreakTable137(){ return _nhBreakFmt(MONSTER_CORE.shellking137,"<b style='color:var(--gold)'>破位表</b>：貝塚・鹽殼相三處 — 貝肩（外殼部位，唔入袋）、貝鹽喉（可破弱點部位）、鹽紋（外殼部位，唔入袋）；貝鹽喉血＝本體 ×","（core 本體 ","，入巢同步重算）；破口：<b>貝鹽喉 ×1</b>即入袋（歸屬：破口嗰下入 SAVE.materials）、貝塚・鹽殼相攻擊 ×","。巢穴追逐物：貝鹽信物（巢穴 loot 表歸屬）。"); } /* WAVE-137-SERER：塞雷爾裂境巢穴卡破位表（貝肩／貝鹽喉／鹽紋・core weakPart 單一出處・印＝計） */
 function serer137Tick(dt){ try{
   if(!G) return;
   const c=sererState137();
@@ -1088,10 +1079,10 @@ const BAGANDA136_POOL_IDS = ["dungu136","kibuka136","kitaka136","mukasa136","kaw
 const BAGANDA136_ELITE_IDS = ["kiwanuka136","musisi136"];
 const BAGANDA136_QUAKE_IDS = ["musisi136"];
 const BAGANDA136_TIDE_IDS = ["mukasa136"];
-function isBaganda136Type(x){ return BAGANDA136_IDS.indexOf(x)>=0; }
-function isBagandaElite136Type(x){ return BAGANDA136_ELITE_IDS.indexOf(x)>=0; }
-function isQuake136Type(x){ return BAGANDA136_QUAKE_IDS.indexOf(x)>=0; }
-function isTide136Type(x){ return BAGANDA136_TIDE_IDS.indexOf(x)>=0; }
+function isBaganda136Type(x){ return _nhIn(BAGANDA136_IDS,x); }
+function isBagandaElite136Type(x){ return _nhIn(BAGANDA136_ELITE_IDS,x); }
+function isQuake136Type(x){ return _nhIn(BAGANDA136_QUAKE_IDS,x); }
+function isTide136Type(x){ return _nhIn(BAGANDA136_TIDE_IDS,x); }
 function bagandaGateOpen136(){ return _nhGatePath("bagandaGateOpen136","kintu136","france135"); } /* WAVE-136-BAGANDA：通關熱沃丹裂境（上一波裂境）／獻納／試煉三路開門 */
 function bagandaState136(){ if(!G) return null; if(!G.baganda136) G.baganda136={}; return G.baganda136; }
 function quakeTeleS136(){ return (hasOp("guanzhen136"))? BAGANDA136.quake.opTeleS : BAGANDA136.quake.teleS; } /* WAVE-136-BAGANDA：地震 telegraph 秒數（觀震 — baganda136Tick 消費，印＝計） */
@@ -1118,7 +1109,7 @@ function bagandaPick136(o){ return _nhPickLang(o); } /* WAVE-136-BAGANDA：四�
 function quakeRuleLine136(){ const T=BAGANDA136.quake; return bagandaPick136(BAGANDA136_STR.quake).replace("{every}",String(T.everyS)).replace("{tele}",String(T.teleS)).replace("{otele}",String(T.opTeleS)).replace("{radius}",String(T.radius)).replace("{rradius}",String(T.runeRadius)).replace("{dmg}",String(T.dmg)).replace("{gdmg}",String(T.gearDmg)).replace("{knock}",String(T.knock)).replace("{gknock}",String(T.gearKnock)).replace("{wm}",fmtMul(T.weaponMarkMul)); } /* WAVE-136-BAGANDA：地震裂波規則行（四語・出自 BAGANDA136 單一出處・印＝計） */
 function tideRuleLine136(){ const V=BAGANDA136.tide; return bagandaPick136(BAGANDA136_STR.tide).replace("{every}",String(V.everyS)).replace("{tele}",String(V.teleS)).replace("{otele}",String(V.opTeleS)).replace("{dist}",String(V.dist)).replace("{gdist}",String(V.gearDist)).replace("{radius}",String(V.radius)).replace("{rradius}",String(V.runeRadius)).replace("{dmg}",String(V.dmg)).replace("{gdmg}",String(V.gearDmg)); } /* WAVE-136-BAGANDA：湖潮牽引規則行（四語・出自 BAGANDA136 單一出處・印＝計） */
 function bagandaBodyPill136(e){ if(!e || e.dead) return null; if(isQuake136Type(e.type)) return "🌍地震裂波 每 "+BAGANDA136.quake.everyS+"s・"+BAGANDA136.quake.teleS+"s telegraph・半徑 "+BAGANDA136.quake.radius+"・"+BAGANDA136.quake.dmg+" 傷・擊退 "+BAGANDA136.quake.knock; if(isTide136Type(e.type)) return "🌊湖潮牽引 每 "+BAGANDA136.tide.everyS+"s・"+BAGANDA136.tide.teleS+"s telegraph・拉 "+BAGANDA136.tide.dist+"・半徑 "+BAGANDA136.tide.radius+"・"+BAGANDA136.tide.dmg+" 傷"; if(isBaganda136Type(e.type)) return "◎布干達系 瓦倫貝刃／湖潮弓 ×"+fmtMul(BAGANDA136.quake.weaponMarkMul); return null; } /* WAVE-136-BAGANDA：怪身 pill（地震／牽引數字） */
-function bagandaBreakTable136(){ const vc=MONSTER_CORE.walumbe136; const wp=vc?vc.weakPart:null; return "<b style='color:var(--gold)'>破位表</b>：瓦倫貝・死神相三處 — 死肩（外殼部位，唔入袋）、瓦倫貝喉（可破弱點部位）、死紋（外殼部位，唔入袋）；瓦倫貝喉血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"，入巢同步重算）；破口：<b>瓦倫貝喉 ×1</b>即入袋（歸屬：破口嗰下入 SAVE.materials）、瓦倫貝・死神相攻擊 ×"+(wp?fmtMul(wp.breakDmgMul):"?")+"。巢穴追逐物：死神信物（巢穴 loot 表歸屬）。"; } /* WAVE-136-BAGANDA：布干達裂境巢穴卡破位表（死肩／瓦倫貝喉／死紋・core weakPart 單一出處・印＝計） */
+function bagandaBreakTable136(){ return _nhBreakFmt(MONSTER_CORE.walumbe136,"<b style='color:var(--gold)'>破位表</b>：瓦倫貝・死神相三處 — 死肩（外殼部位，唔入袋）、瓦倫貝喉（可破弱點部位）、死紋（外殼部位，唔入袋）；瓦倫貝喉血＝本體 ×","（core 本體 ","，入巢同步重算）；破口：<b>瓦倫貝喉 ×1</b>即入袋（歸屬：破口嗰下入 SAVE.materials）、瓦倫貝・死神相攻擊 ×","。巢穴追逐物：死神信物（巢穴 loot 表歸屬）。"); } /* WAVE-136-BAGANDA：布干達裂境巢穴卡破位表（死肩／瓦倫貝喉／死紋・core weakPart 單一出處・印＝計） */
 function baganda136Tick(dt){ try{
   if(!G) return;
   const c=bagandaState136();
@@ -1155,10 +1146,10 @@ const FRANCE135_POOL_IDS = ["matagot135","cocatrix135","gargouille135","feufolle
 const FRANCE135_ELITE_IDS = ["melusine135","gargantua135"];
 const FRANCE135_STOMP_IDS = ["gargantua135"];
 const FRANCE135_LURE_IDS = ["feufollet135"];
-function isFrance135Type(x){ return FRANCE135_IDS.indexOf(x)>=0; }
-function isFranceElite135Type(x){ return FRANCE135_ELITE_IDS.indexOf(x)>=0; }
-function isStomp135Type(x){ return FRANCE135_STOMP_IDS.indexOf(x)>=0; }
-function isLure135Type(x){ return FRANCE135_LURE_IDS.indexOf(x)>=0; }
+function isFrance135Type(x){ return _nhIn(FRANCE135_IDS,x); }
+function isFranceElite135Type(x){ return _nhIn(FRANCE135_ELITE_IDS,x); }
+function isStomp135Type(x){ return _nhIn(FRANCE135_STOMP_IDS,x); }
+function isLure135Type(x){ return _nhIn(FRANCE135_LURE_IDS,x); }
 function franceGateOpen135(){ return _nhGatePath("franceGateOpen135","perrault135","maasai134"); } /* WAVE-135-FRANCE：通關塞倫蓋蒂裂境（上一波裂境）／獻納／試煉三路開門 */
 function franceState135(){ if(!G) return null; if(!G.france135) G.france135={}; return G.france135; }
 function stompTeleS135(){ return (hasOp("guanjian135"))? FRANCE135.stomp.opTeleS : FRANCE135.stomp.teleS; } /* WAVE-135-FRANCE：踐踏 telegraph 秒數（觀踐 — france135Tick 消費，印＝計） */
@@ -1185,7 +1176,7 @@ function francePick135(o){ return _nhPickLang(o); } /* WAVE-135-FRANCE：四語�
 function stompRuleLine135(){ const T=FRANCE135.stomp; return francePick135(FRANCE135_STR.stomp).replace("{every}",String(T.everyS)).replace("{tele}",String(T.teleS)).replace("{otele}",String(T.opTeleS)).replace("{radius}",String(T.radius)).replace("{rradius}",String(T.runeRadius)).replace("{dmg}",String(T.dmg)).replace("{gdmg}",String(T.gearDmg)).replace("{knock}",String(T.knock)).replace("{gknock}",String(T.gearKnock)).replace("{wm}",fmtMul(T.weaponMarkMul)); } /* WAVE-135-FRANCE：巨人踐踏規則行（四語・出自 FRANCE135 單一出處・印＝計） */
 function lureRuleLine135(){ const V=FRANCE135.lure; return francePick135(FRANCE135_STR.lure).replace("{every}",String(V.everyS)).replace("{tele}",String(V.teleS)).replace("{otele}",String(V.opTeleS)).replace("{dist}",String(V.dist)).replace("{gdist}",String(V.gearDist)).replace("{radius}",String(V.radius)).replace("{rradius}",String(V.runeRadius)).replace("{dmg}",String(V.dmg)).replace("{gdmg}",String(V.gearDmg)); } /* WAVE-135-FRANCE：浮火引誘規則行（四語・出自 FRANCE135 單一出處・印＝計） */
 function franceBodyPill135(e){ if(!e || e.dead) return null; if(isStomp135Type(e.type)) return "👣巨人踐踏 每 "+FRANCE135.stomp.everyS+"s・"+FRANCE135.stomp.teleS+"s telegraph・半徑 "+FRANCE135.stomp.radius+"・"+FRANCE135.stomp.dmg+" 傷・擊退 "+FRANCE135.stomp.knock; if(isLure135Type(e.type)) return "🔥浮火引誘 每 "+FRANCE135.lure.everyS+"s・"+FRANCE135.lure.teleS+"s telegraph・拉 "+FRANCE135.lure.dist+"・半徑 "+FRANCE135.lure.radius+"・"+FRANCE135.lure.dmg+" 傷"; if(isFrance135Type(e.type)) return "◎法國系 熱沃丹刃／浮火弓 ×"+fmtMul(FRANCE135.stomp.weaponMarkMul); return null; } /* WAVE-135-FRANCE：怪身 pill（踐踏／引誘數字） */
-function franceBreakTable135(){ const vc=MONSTER_CORE.gevaudan135; const wp=vc?vc.weakPart:null; return "<b style='color:var(--gold)'>破位表</b>：熱沃丹之獸三處 — 獸肩（外殼部位，唔入袋）、熱沃丹獸喉（可破弱點部位）、獸皮紋（外殼部位，唔入袋）；熱沃丹獸喉血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"，入巢同步重算）；破口：<b>熱沃丹獸喉 ×1</b>即入袋（歸屬：破口嗰下入 SAVE.materials）、熱沃丹之獸攻擊 ×"+(wp?fmtMul(wp.breakDmgMul):"?")+"。巢穴追逐物：獸皮信物（巢穴 loot 表歸屬）。"; } /* WAVE-135-FRANCE：熱沃丹裂境巢穴卡破位表（獸肩／熱沃丹獸喉／獸皮紋・core weakPart 單一出處・印＝計） */
+function franceBreakTable135(){ return _nhBreakFmt(MONSTER_CORE.gevaudan135,"<b style='color:var(--gold)'>破位表</b>：熱沃丹之獸三處 — 獸肩（外殼部位，唔入袋）、熱沃丹獸喉（可破弱點部位）、獸皮紋（外殼部位，唔入袋）；熱沃丹獸喉血＝本體 ×","（core 本體 ","，入巢同步重算）；破口：<b>熱沃丹獸喉 ×1</b>即入袋（歸屬：破口嗰下入 SAVE.materials）、熱沃丹之獸攻擊 ×","。巢穴追逐物：獸皮信物（巢穴 loot 表歸屬）。"); } /* WAVE-135-FRANCE：熱沃丹裂境巢穴卡破位表（獸肩／熱沃丹獸喉／獸皮紋・core weakPart 單一出處・印＝計） */
 function france135Tick(dt){ try{
   if(!G) return;
   const c=franceState135();
@@ -1223,10 +1214,10 @@ const MAASAI134_POOL_IDS = ["wildebeest134","tsavo134","adumu134","ochregiant134
 const MAASAI134_ELITE_IDS = ["lionking134","redwarrior134"];
 const MAASAI134_MIGRATION_IDS = ["wildebeest134"];
 const MAASAI134_LEAP_IDS = ["redwarrior134","adumu134"];
-function isMaasai134Type(x){ return MAASAI134_IDS.indexOf(x)>=0; }
-function isMaasaiElite134Type(x){ return MAASAI134_ELITE_IDS.indexOf(x)>=0; }
-function isMigration134Type(x){ return MAASAI134_MIGRATION_IDS.indexOf(x)>=0; }
-function isLeap134Type(x){ return MAASAI134_LEAP_IDS.indexOf(x)>=0; }
+function isMaasai134Type(x){ return _nhIn(MAASAI134_IDS,x); }
+function isMaasaiElite134Type(x){ return _nhIn(MAASAI134_ELITE_IDS,x); }
+function isMigration134Type(x){ return _nhIn(MAASAI134_MIGRATION_IDS,x); }
+function isLeap134Type(x){ return _nhIn(MAASAI134_LEAP_IDS,x); }
 function maasaiGateOpen134(){ return _nhGatePath("maasaiGateOpen134","enkai134","llanos133"); } /* WAVE-134-MAASAI：通關奧里諾科裂境（上一波裂境）／獻納／試煉三路開門 */
 function maasaiState134(){ if(!G) return null; if(!G.maasai134) G.maasai134={slowLeft:0}; return G.maasai134; }
 function migrationTeleS134(){ return (hasOp("guanqian134"))? MAASAI134.migration.opTeleS : MAASAI134.migration.teleS; } /* WAVE-134-MAASAI：遷徙 telegraph 秒數（觀遷 — maasai134Tick 消費，印＝計） */
@@ -1252,7 +1243,7 @@ function maasaiPick134(o){ return _nhPickLang(o); } /* WAVE-134-MAASAI：四語�
 function migrationRuleLine134(){ const T=MAASAI134.migration; return maasaiPick134(MAASAI134_STR.migration).replace("{every}",String(T.everyS)).replace("{tele}",String(T.teleS)).replace("{otele}",String(T.opTeleS)).replace("{dist}",String(T.dist)).replace("{rdist}",String(T.runeDist)).replace("{dmg}",String(T.dmg)).replace("{gdmg}",String(T.gearDmg)).replace("{wm}",fmtMul(T.weaponMarkMul)); } /* WAVE-134-MAASAI：遷徙衝鋒規則行（四語・出自 MAASAI134 單一出處・印＝計） */
 function leapRuleLine134(){ const V=MAASAI134.leap; return maasaiPick134(MAASAI134_STR.leap).replace("{every}",String(V.everyS)).replace("{tele}",String(V.teleS)).replace("{otele}",String(V.opTeleS)).replace("{radius}",String(V.radius)).replace("{rradius}",String(V.runeRadius)).replace("{dmg}",String(V.dmg)).replace("{gdmg}",String(V.gearDmg)).replace("{slow}",String(V.slowS)).replace("{smul}",fmtMul(V.slowMul)).replace("{gsmul}",fmtMul(V.gearSlowMul)); } /* WAVE-134-MAASAI：跳躍撲擊規則行（四語・出自 MAASAI134 單一出處・印＝計） */
 function maasaiBodyPill134(e){ if(!e || e.dead) return null; if(isMigration134Type(e.type)) return "🦬遷徙衝鋒 每 "+MAASAI134.migration.everyS+"s・"+MAASAI134.migration.teleS+"s telegraph・直線衝刺 "+MAASAI134.migration.dist+"・"+MAASAI134.migration.dmg+" 傷（撞牆停）"; if(isLeap134Type(e.type)) return "🦘跳躍撲擊 每 "+MAASAI134.leap.everyS+"s・"+MAASAI134.leap.teleS+"s telegraph・半徑 "+MAASAI134.leap.radius+"・"+MAASAI134.leap.dmg+" 傷・緩速 "+MAASAI134.leap.slowS+"s ×"+fmtMul(MAASAI134.leap.slowMul); if(isMaasai134Type(e.type)) return "◎馬賽系 赭土刃／遷徙弓 ×"+fmtMul(MAASAI134.migration.weaponMarkMul); return null; } /* WAVE-134-MAASAI：怪身 pill（遷徙／跳躍數字） */
-function maasaiBreakTable134(){ const vc=MONSTER_CORE.lengai134; const wp=vc?vc.weakPart:null; return "<b style='color:var(--gold)'>破位表</b>：倫蓋山靈・火山相三處 — 山肩（外殼部位，唔入袋）、倫蓋火口（可破弱點部位）、熔流（外殼部位，唔入袋）；倫蓋火口血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"，入巢同步重算）；破口：<b>倫蓋火口 ×1</b>即入袋（歸屬：破口嗰下入 SAVE.materials）、倫蓋山靈・火山相攻擊 ×"+(wp?fmtMul(wp.breakDmgMul):"?")+"。巢穴追逐物：獅鬃信物（巢穴 loot 表歸屬）。"; } /* WAVE-134-MAASAI：塞倫蓋蒂裂境巢穴卡破位表（山肩／火口／熔流・core weakPart 單一出處・印＝計） */
+function maasaiBreakTable134(){ return _nhBreakFmt(MONSTER_CORE.lengai134,"<b style='color:var(--gold)'>破位表</b>：倫蓋山靈・火山相三處 — 山肩（外殼部位，唔入袋）、倫蓋火口（可破弱點部位）、熔流（外殼部位，唔入袋）；倫蓋火口血＝本體 ×","（core 本體 ","，入巢同步重算）；破口：<b>倫蓋火口 ×1</b>即入袋（歸屬：破口嗰下入 SAVE.materials）、倫蓋山靈・火山相攻擊 ×","。巢穴追逐物：獅鬃信物（巢穴 loot 表歸屬）。"); } /* WAVE-134-MAASAI：塞倫蓋蒂裂境巢穴卡破位表（山肩／火口／熔流・core weakPart 單一出處・印＝計） */
 function maasai134Tick(dt){ try{
   if(!G) return;
   const c=maasaiState134();
@@ -1291,10 +1282,10 @@ const LLANOS133_POOL_IDS = ["canaima133","boladefuego133","chivato133","aguirre1
 const LLANOS133_ELITE_IDS = ["sayona133","hachador133"];
 const LLANOS133_SILBON_IDS = ["silbon133"];
 const LLANOS133_SAYONA_IDS = ["sayona133"];
-function isLlanos133Type(x){ return LLANOS133_IDS.indexOf(x)>=0; }
-function isLlanosElite133Type(x){ return LLANOS133_ELITE_IDS.indexOf(x)>=0; }
-function isSilbon133Type(x){ return LLANOS133_SILBON_IDS.indexOf(x)>=0; }
-function isSayona133Type(x){ return LLANOS133_SAYONA_IDS.indexOf(x)>=0; }
+function isLlanos133Type(x){ return _nhIn(LLANOS133_IDS,x); }
+function isLlanosElite133Type(x){ return _nhIn(LLANOS133_ELITE_IDS,x); }
+function isSilbon133Type(x){ return _nhIn(LLANOS133_SILBON_IDS,x); }
+function isSayona133Type(x){ return _nhIn(LLANOS133_SAYONA_IDS,x); }
 function llanosGateOpen133(){ return _nhGatePath("llanosGateOpen133","marialionza133","iroquois132"); } /* WAVE-133-LLANOS：通關飛首裂境（上一波裂境）／獻納／試煉三路開門 */
 function llanosState133(){ if(!G) return null; if(!G.llanos133) G.llanos133={fearLeft:0}; return G.llanos133; }
 function silbonTeleS133(){ return (hasOp("guanshao133"))? LLANOS133.silbon.opTeleS : LLANOS133.silbon.teleS; } /* WAVE-133-LLANOS：哨聲 telegraph 秒數（觀哨 — llanos133Tick 消費，印＝計） */
@@ -1321,7 +1312,7 @@ function llanosPick133(o){ return _nhPickLang(o); } /* WAVE-133-LLANOS：四語�
 function silbonRuleLine133(){ const T=LLANOS133.silbon; return llanosPick133(LLANOS133_STR.silbon).replace("{every}",String(T.everyS)).replace("{tele}",String(T.teleS)).replace("{otele}",String(T.opTeleS)).replace("{dist}",String(T.dist)).replace("{rdist}",String(T.runeDist)).replace("{dmg}",String(T.dmg)).replace("{gdmg}",String(T.gearDmg)).replace("{wm}",fmtMul(T.weaponMarkMul)); } /* WAVE-133-LLANOS：哨聲追蹤規則行（四語・出自 LLANOS133 單一出處・印＝計） */
 function sayonaRuleLine133(){ const V=LLANOS133.sayona; return llanosPick133(LLANOS133_STR.sayona).replace("{every}",String(V.everyS)).replace("{tele}",String(V.teleS)).replace("{otele}",String(V.opTeleS)).replace("{radius}",String(V.radius)).replace("{rradius}",String(V.runeRadius)).replace("{dmg}",String(V.dmg)).replace("{gdmg}",String(V.gearDmg)).replace("{fear}",String(V.fearS)).replace("{fmul}",fmtMul(V.fearMul)).replace("{gfmul}",fmtMul(V.gearFearMul)); } /* WAVE-133-LLANOS：塞約娜復仇尖嘯規則行（四語・出自 LLANOS133 單一出處・印＝計） */
 function llanosBodyPill133(e){ if(!e || e.dead) return null; if(isSilbon133Type(e.type)) return "🎵哨聲追蹤 每 "+LLANOS133.silbon.everyS+"s・"+LLANOS133.silbon.teleS+"s telegraph・背後衝刺 "+LLANOS133.silbon.dist+"・"+LLANOS133.silbon.dmg+" 傷（哨聲遠＝人近）"; if(isSayona133Type(e.type)) return "🗣塞約娜復仇尖嘯 每 "+LLANOS133.sayona.everyS+"s・"+LLANOS133.sayona.teleS+"s telegraph・半徑 "+LLANOS133.sayona.radius+"・"+LLANOS133.sayona.dmg+" 傷・恐懼 "+LLANOS133.sayona.fearS+"s ×"+fmtMul(LLANOS133.sayona.fearMul); if(isLlanos133Type(e.type)) return "◎平原系 平原哨刃／平原木弓 ×"+fmtMul(LLANOS133.silbon.weaponMarkMul); return null; } /* WAVE-133-LLANOS：怪身 pill（哨聲／尖嘯數字） */
-function llanosBreakTable133(){ const vc=MONSTER_CORE.silbon133; const wp=vc?vc.weakPart:null; return "<b style='color:var(--gold)'>破位表</b>：El Silbón・哨聲人相哨聲之喉（可破弱點部位）— 哨聲之喉血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"，入巢同步重算）；破喉：<b>哨聲之喉 ×1</b>即入袋（歸屬：破喉嗰下入 SAVE.materials）、El Silbón・哨聲人相攻擊 ×"+(wp?fmtMul(wp.breakDmgMul):"?")+"。巢穴追逐物：哨聲信物（巢穴 loot 表歸屬）。"; } /* WAVE-133-LLANOS：奧里諾科裂境巢穴卡破位表（core weakPart 單一出處・印＝計） */
+function llanosBreakTable133(){ return _nhBreakFmt(MONSTER_CORE.silbon133,"<b style='color:var(--gold)'>破位表</b>：El Silbón・哨聲人相哨聲之喉（可破弱點部位）— 哨聲之喉血＝本體 ×","（core 本體 ","，入巢同步重算）；破喉：<b>哨聲之喉 ×1</b>即入袋（歸屬：破喉嗰下入 SAVE.materials）、El Silbón・哨聲人相攻擊 ×","。巢穴追逐物：哨聲信物（巢穴 loot 表歸屬）。"); } /* WAVE-133-LLANOS：奧里諾科裂境巢穴卡破位表（core weakPart 單一出處・印＝計） */
 function llanos133Tick(dt){ try{
   if(!G) return;
   const c=llanosState133();
@@ -1360,10 +1351,10 @@ const IROQUOIS132_POOL_IDS = ["oshadagea132","jogah132","hadoui132","huskface132
 const IROQUOIS132_ELITE_IDS = ["otneyarheh132","gaasyendietha132"];
 const IROQUOIS132_HAIR_IDS = ["flyinghead132"];
 const IROQUOIS132_BOULDER_IDS = ["otneyarheh132"];
-function isIroquois132Type(x){ return IROQUOIS132_IDS.indexOf(x)>=0; }
-function isIroquoisElite132Type(x){ return IROQUOIS132_ELITE_IDS.indexOf(x)>=0; }
-function isHair132Type(x){ return IROQUOIS132_HAIR_IDS.indexOf(x)>=0; }
-function isBoulder132Type(x){ return IROQUOIS132_BOULDER_IDS.indexOf(x)>=0; }
+function isIroquois132Type(x){ return _nhIn(IROQUOIS132_IDS,x); }
+function isIroquoisElite132Type(x){ return _nhIn(IROQUOIS132_ELITE_IDS,x); }
+function isHair132Type(x){ return _nhIn(IROQUOIS132_HAIR_IDS,x); }
+function isBoulder132Type(x){ return _nhIn(IROQUOIS132_BOULDER_IDS,x); }
 function iroquoisGateOpen132(){ return _nhGatePath("iroquoisGateOpen132","atotarho132","kazakh131"); } /* WAVE-132-IROQUOIS：通關七河裂境（上一波裂境）／獻納／試煉三路開門 */
 function iroquoisState132(){ if(!G) return null; if(!G.iroquois132) G.iroquois132={snareLeft:0, rubble:[]}; return G.iroquois132; }
 function hairTeleS132(){ return (hasOp("guanfa132"))? IROQUOIS132.hair.opTeleS : IROQUOIS132.hair.teleS; } /* WAVE-132-IROQUOIS：髮纏 telegraph 秒數（觀髮 — iroquois132Tick 消費，印＝計） */
@@ -1391,7 +1382,7 @@ function iroquoisPick132(o){ return _nhPickLang(o); } /* WAVE-132-IROQUOIS：四
 function hairRuleLine132(){ const T=IROQUOIS132.hair; return iroquoisPick132(IROQUOIS132_STR.hair).replace("{every}",String(T.everyS)).replace("{tele}",String(T.teleS)).replace("{otele}",String(T.opTeleS)).replace("{radius}",String(T.radius)).replace("{rradius}",String(T.runeRadius)).replace("{slow}",String(T.slowPct)).replace("{gslow}",String(T.gearSlowPct)).replace("{snare}",String(T.snareS)).replace("{vuln}",String(T.vulnPct)).replace("{gvuln}",String(T.gearVulnPct)).replace("{wm}",fmtMul(T.weaponMarkMul)); } /* WAVE-132-IROQUOIS：髮纏規則行（四語・出自 IROQUOIS132 單一出處・印＝計） */
 function boulderRuleLine132(){ const V=IROQUOIS132.boulder; return iroquoisPick132(IROQUOIS132_STR.boulder).replace("{every}",String(V.everyS)).replace("{tele}",String(V.teleS)).replace("{otele}",String(V.opTeleS)).replace("{radius}",String(V.radius)).replace("{rradius}",String(V.runeRadius)).replace("{dmg}",String(V.dmg)).replace("{gdmg}",String(V.gearDmg)).replace("{rubble}",String(V.rubbleS)).replace("{rslow}",String(V.rubbleSlowPct)).replace("{grslow}",String(V.gearRubbleSlowPct)); } /* WAVE-132-IROQUOIS：石人投石規則行（四語・出自 IROQUOIS132 單一出處・印＝計） */
 function iroquoisBodyPill132(e){ if(!e || e.dead) return null; if(isHair132Type(e.type)) return "🪢髮纏 每 "+IROQUOIS132.hair.everyS+"s・"+IROQUOIS132.hair.teleS+"s telegraph・半徑 "+IROQUOIS132.hair.radius+"・減速 "+IROQUOIS132.hair.slowPct+"% 纏 "+IROQUOIS132.hair.snareS+"s・受擊 +"+IROQUOIS132.hair.vulnPct+"%"; if(isBoulder132Type(e.type)) return "🪨石人投石 每 "+IROQUOIS132.boulder.everyS+"s・"+IROQUOIS132.boulder.teleS+"s telegraph・落點半徑 "+IROQUOIS132.boulder.radius+"・"+IROQUOIS132.boulder.dmg+" 傷・碎石 "+IROQUOIS132.boulder.rubbleS+"s 減速 "+IROQUOIS132.boulder.rubbleSlowPct+"%"; if(isIroquois132Type(e.type)) return "◎易洛魁系 隕火刃／露鷹刃 ×"+fmtMul(IROQUOIS132.hair.weaponMarkMul); return null; } /* WAVE-132-IROQUOIS：怪身 pill（髮纏／投石數字） */
-function iroquoisBreakTable132(){ const vc=MONSTER_CORE.flyinghead132; const wp=vc?vc.weakPart:null; return "<b style='color:var(--gold)'>破位表</b>：Kanontsistóntie・飛首相飛首之髮（可破弱點部位）— 飛首之髮血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"，入巢同步重算）；破髮：<b>飛首之髮 ×1</b>即入袋（歸屬：破髮嗰下入 SAVE.materials）、Kanontsistóntie・飛首相攻擊 ×"+(wp?fmtMul(wp.breakDmgMul):"?")+"。巢穴追逐物：飛首信物（巢穴 loot 表歸屬）。"; } /* WAVE-132-IROQUOIS：飛首裂境巢穴卡破位表（core weakPart 單一出處・印＝計） */
+function iroquoisBreakTable132(){ return _nhBreakFmt(MONSTER_CORE.flyinghead132,"<b style='color:var(--gold)'>破位表</b>：Kanontsistóntie・飛首相飛首之髮（可破弱點部位）— 飛首之髮血＝本體 ×","（core 本體 ","，入巢同步重算）；破髮：<b>飛首之髮 ×1</b>即入袋（歸屬：破髮嗰下入 SAVE.materials）、Kanontsistóntie・飛首相攻擊 ×","。巢穴追逐物：飛首信物（巢穴 loot 表歸屬）。"); } /* WAVE-132-IROQUOIS：飛首裂境巢穴卡破位表（core weakPart 單一出處・印＝計） */
 function iroquois132Tick(dt){ try{
   if(!G) return;
   const c=iroquoisState132();
@@ -1436,10 +1427,10 @@ const KAZAKH131_POOL_IDS = ["korkyt131","koblandy131","kyzjhibek131","tulpar131"
 const KAZAKH131_ELITE_IDS = ["alpamys131","zhalmauyz131"];
 const KAZAKH131_BREATH_IDS = ["aydahar131"];
 const KAZAKH131_CHARGE_IDS = ["tulpar131"];
-function isKazakh131Type(x){ return KAZAKH131_IDS.indexOf(x)>=0; }
-function isKazakhElite131Type(x){ return KAZAKH131_ELITE_IDS.indexOf(x)>=0; }
-function isBreath131Type(x){ return KAZAKH131_BREATH_IDS.indexOf(x)>=0; }
-function isCharge131Type(x){ return KAZAKH131_CHARGE_IDS.indexOf(x)>=0; }
+function isKazakh131Type(x){ return _nhIn(KAZAKH131_IDS,x); }
+function isKazakhElite131Type(x){ return _nhIn(KAZAKH131_ELITE_IDS,x); }
+function isBreath131Type(x){ return _nhIn(KAZAKH131_BREATH_IDS,x); }
+function isCharge131Type(x){ return _nhIn(KAZAKH131_CHARGE_IDS,x); }
 function kazakhGateOpen131(){ return _nhGatePath("kazakhGateOpen131","korkytkeeper131","slovak130"); } /* WAVE-131-KAZAKH：通關克里萬裂境（上一波裂境）／獻納／試煉三路開門 */
 function kazakhState131(){ if(!G) return null; if(!G.kazakh131) G.kazakh131={burnLeft:0}; return G.kazakh131; }
 function breathTeleS131(){ return (hasOp("longxi131"))? KAZAKH131.breath.opTeleS : KAZAKH131.breath.teleS; } /* WAVE-131-KAZAKH：龍息 telegraph 秒數（觀龍息 — kazakh131Tick 消費，印＝計） */
@@ -1473,7 +1464,7 @@ function kazakhPick131(o){ return _nhPickLang(o); } /* WAVE-131-KAZAKH：四語�
 function breathRuleLine131(){ const T=KAZAKH131.breath; return kazakhPick131(KAZAKH131_STR.breath).replace("{every}",String(T.everyS)).replace("{tele}",String(T.teleS)).replace("{otele}",String(T.opTeleS)).replace("{angle}",String(T.angleDeg)).replace("{radius}",String(T.radius)).replace("{rradius}",String(T.runeRadius)).replace("{dmg}",String(T.dmg)).replace("{gdmg}",String(T.gearDmg)).replace("{burn}",String(T.burnS)).replace("{bdps}",String(T.burnDps)).replace("{gbdps}",String(T.gearBurnDps)).replace("{wm}",fmtMul(T.weaponMarkMul)); } /* WAVE-131-KAZAKH：龍息規則行（四語・出自 KAZAKH131 單一出處・印＝計） */
 function chargeRuleLine131(){ const V=KAZAKH131.charge; return kazakhPick131(KAZAKH131_STR.charge).replace("{every}",String(V.everyS)).replace("{tele}",String(V.teleS)).replace("{otele}",String(V.opTeleS)).replace("{dist}",String(V.dist)).replace("{rdist}",String(V.runeDist)).replace("{dmg}",String(V.dmg)).replace("{gdmg}",String(V.gearDmg)).replace("{knock}",String(V.knock)).replace("{gknock}",String(V.gearKnock)).replace("{stun}",String(V.stunS)); } /* WAVE-131-KAZAKH：天馬衝鋒規則行（四語・出自 KAZAKH131 單一出處・印＝計） */
 function kazakhBodyPill131(e){ if(!e || e.dead) return null; if(isBreath131Type(e.type)) return "🐉龍息 每 "+KAZAKH131.breath.everyS+"s・"+KAZAKH131.breath.teleS+"s telegraph・錐形 "+KAZAKH131.breath.angleDeg+"° 半徑 "+KAZAKH131.breath.radius+"・"+KAZAKH131.breath.dmg+" 傷＋燃燒 "+KAZAKH131.breath.burnS+"s"; if(isCharge131Type(e.type)) return "🐎天馬衝鋒 每 "+KAZAKH131.charge.everyS+"s・"+KAZAKH131.charge.teleS+"s telegraph・直線 "+KAZAKH131.charge.dist+"・"+KAZAKH131.charge.dmg+" 傷＋擊退・撞牆暈 "+KAZAKH131.charge.stunS+"s"; if(isKazakh131Type(e.type)) return "◎哈薩克系 草原刃／七河弓 ×"+fmtMul(KAZAKH131.breath.weaponMarkMul); return null; } /* WAVE-131-KAZAKH：怪身 pill（龍息／衝鋒數字） */
-function kazakhBreakTable131(){ const vc=MONSTER_CORE.aydahar131; const wp=vc?vc.weakPart:null; return "<b style='color:var(--gold)'>破位表</b>：Aydahar・艾達哈爾龍相龍角（可破弱點部位）— 龍角血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"，入巢同步重算）；破角：<b>龍角 ×1</b>即入袋（歸屬：破角嗰下入 SAVE.materials）、Aydahar・艾達哈爾龍相攻擊 ×"+(wp?fmtMul(wp.breakDmgMul):"?")+"。巢穴追逐物：艾達哈爾之角（巢穴 loot 表歸屬）。"; } /* WAVE-131-KAZAKH：七河裂境巢穴卡破位表（core weakPart 單一出處・印＝計） */
+function kazakhBreakTable131(){ return _nhBreakFmt(MONSTER_CORE.aydahar131,"<b style='color:var(--gold)'>破位表</b>：Aydahar・艾達哈爾龍相龍角（可破弱點部位）— 龍角血＝本體 ×","（core 本體 ","，入巢同步重算）；破角：<b>龍角 ×1</b>即入袋（歸屬：破角嗰下入 SAVE.materials）、Aydahar・艾達哈爾龍相攻擊 ×","。巢穴追逐物：艾達哈爾之角（巢穴 loot 表歸屬）。"); } /* WAVE-131-KAZAKH：七河裂境巢穴卡破位表（core weakPart 單一出處・印＝計） */
 function kazakh131Tick(dt){ try{
   if(!G) return;
   const c=kazakhState131();
@@ -1510,9 +1501,9 @@ const SLOVAK130_IDS = ["bludicka130","cert130","zbojnik130","sarkan130","zmok130
 const SLOVAK130_POOL_IDS = ["bludicka130","cert130","zbojnik130","sarkan130","zmok130","divazena130","bielapani130","turon130","fujara130","detva130"];
 const SLOVAK130_ELITE_IDS = ["krivan130"];
 const SLOVAK130_SINGER_IDS = ["fujara130"];
-function isSlovak130Type(x){ return SLOVAK130_IDS.indexOf(x)>=0; }
-function isSlovakElite130Type(x){ return SLOVAK130_ELITE_IDS.indexOf(x)>=0; }
-function isSinger130Type(x){ return SLOVAK130_SINGER_IDS.indexOf(x)>=0; }
+function isSlovak130Type(x){ return _nhIn(SLOVAK130_IDS,x); }
+function isSlovakElite130Type(x){ return _nhIn(SLOVAK130_ELITE_IDS,x); }
+function isSinger130Type(x){ return _nhIn(SLOVAK130_SINGER_IDS,x); }
 function slovakGateOpen130(){ return _nhGatePath("slovakGateOpen130","janosik130","guanche129"); } /* WAVE-130-SLOVAKIA：通關泰德裂境（上一波裂境）／獻納／試煉三路開門 */
 function slovakState130(){ if(!G) return null; if(!G.slovak130) G.slovak130={echoes:[], songOn:false, singerN:0}; return G.slovak130; }
 function slovakRecordHit130(e, dmg){ if(!e || !isSlovak130Type(e.type)) return 0; e.echo130LastHit=dmg; return dmg; } /* WAVE-130-SLOVAKIA ECHO130：記低最後一擊真傷（接觸傷結算呼叫・單一出處） */
@@ -1530,7 +1521,7 @@ function slovakPick130(o){ return _nhPickLang(o); } /* WAVE-130-SLOVAKIA：四�
 function echoRuleLine130(){ const T=SLOVAK130.echo; return slovakPick130(SLOVAK130_STR.echo).replace("{dur}",String(T.durS)).replace("{radius}",String(T.radius)).replace("{mul}",String(T.mul)).replace("{wm}",fmtMul(T.weaponMarkMul)); } /* WAVE-130-SLOVAKIA：迴響規則行（四語・出自 SLOVAK130 單一出處・印＝計） */
 function songRuleLine130(){ const V=SLOVAK130.song; return slovakPick130(SLOVAK130_STR.song).replace("{radius}",String(V.radius)).replace("{pct}",String(V.atkSpdPct)).replace("{mul}",String(V.atkSpdMul)); } /* WAVE-130-SLOVAKIA：山歌規則行（四語・出自 SLOVAK130 單一出處・印＝計） */
 function slovakBodyPill130(e){ if(!e || e.dead) return null; const c=(G)?G.slovak130:null; if(isSinger130Type(e.type)) return "🎵山歌 耳聞半徑 "+SLOVAK130.song.radius+"・友怪攻速 +"+SLOVAK130.song.atkSpdPct+"%（歌者死即停）"; if(isSlovak130Type(e.type)) return "◎迴響 死後留圈 "+SLOVAK130.echo.durS+"s・半徑 "+SLOVAK130.echo.radius+"・最後一擊 ×"+SLOVAK130.echo.mul+(e.song130On? "・山歌攻速 +"+SLOVAK130.song.atkSpdPct+"%" : ""); return null; } /* WAVE-130-SLOVAKIA：怪身 pill（迴響／山歌數字） */
-function slovakBreakTable130(){ const vc=MONSTER_CORE.krivan130; const wp=vc?vc.weakPart:null; return "<b style='color:var(--gold)'>破位表</b>：Kriváň・山靈相嶺角（可破弱點部位）— 嶺角血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"，入巢同步重算）；破角：<b>嶺角 ×1</b>即入袋（歸屬：破角嗰下入 SAVE.materials）、Kriváň・山靈相攻擊 ×"+(wp?fmtMul(wp.breakDmgMul):"?")+"。巢穴精英擊殺追逐物：克里萬之心（巢穴 loot 表歸屬）。"; } /* WAVE-130-SLOVAKIA：克里萬裂境巢穴卡破位表（core weakPart 單一出處・印＝計） */
+function slovakBreakTable130(){ return _nhBreakFmt(MONSTER_CORE.krivan130,"<b style='color:var(--gold)'>破位表</b>：Kriváň・山靈相嶺角（可破弱點部位）— 嶺角血＝本體 ×","（core 本體 ","，入巢同步重算）；破角：<b>嶺角 ×1</b>即入袋（歸屬：破角嗰下入 SAVE.materials）、Kriváň・山靈相攻擊 ×","。巢穴精英擊殺追逐物：克里萬之心（巢穴 loot 表歸屬）。"); } /* WAVE-130-SLOVAKIA：克里萬裂境巢穴卡破位表（core weakPart 單一出處・印＝計） */
 function slovak130Tick(dt){ try{
   if(!G) return;
   const c=slovakState130();
@@ -1564,10 +1555,10 @@ const GUANCHE129_POOL_IDS = ["tibicena129","xaxo129","tindaya129","silbo129","do
 const GUANCHE129_ELITE_IDS = ["bencomo129","tanausu129"];
 const GUANCHE129_ERUPTION_IDS = ["guayota129","tindaya129","idafe129"];
 const GUANCHE129_PACK_IDS = ["tibicena129"];
-function isGuanche129Type(x){ return GUANCHE129_IDS.indexOf(x)>=0; }
-function isGuancheElite129Type(x){ return GUANCHE129_ELITE_IDS.indexOf(x)>=0; }
-function isEruption129Type(x){ return GUANCHE129_ERUPTION_IDS.indexOf(x)>=0; }
-function isPack129Type(x){ return GUANCHE129_PACK_IDS.indexOf(x)>=0; }
+function isGuanche129Type(x){ return _nhIn(GUANCHE129_IDS,x); }
+function isGuancheElite129Type(x){ return _nhIn(GUANCHE129_ELITE_IDS,x); }
+function isEruption129Type(x){ return _nhIn(GUANCHE129_ERUPTION_IDS,x); }
+function isPack129Type(x){ return _nhIn(GUANCHE129_PACK_IDS,x); }
 function guancheGateOpen129(){ return _nhGatePath("guancheGateOpen129","achaman129","bhutan128"); } /* WAVE-129-GUANCHE：通關雷龍裂境（上一波裂境）／獻納／試煉三路開門 */
 function guancheState129(){ if(!G) return null; if(!G.guanche129) G.guanche129={t:0, eruptionWarn:0, eruptionX:0, eruptionY:0, burnLeft:0, packOn:false, packN:0}; return G.guanche129; }
 function eruptionWarnS129(){ return (hasOp("rongjue129"))? GUANCHE129.eruption.opWarnS : GUANCHE129.eruption.warnS; } /* WAVE-129-GUANCHE：噴發預警秒數（熔絕 — guanche129Tick 消費，印＝計） */
@@ -1592,7 +1583,7 @@ function guanchePick129(o){ return _nhPickLang(o); } /* WAVE-129-GUANCHE：四�
 function eruptionRuleLine129(){ const T=GUANCHE129.eruption; return guanchePick129(GUANCHE129_STR.eruption).replace("{every}",String(T.everyS)).replace("{warn}",String(T.warnS)).replace("{owarn}",String(T.opWarnS)).replace("{radius}",String(T.radius)).replace("{rradius}",String(T.runeRadius)).replace("{dmg}",String(T.dmg)).replace("{gdmg}",String(T.gearDmg)).replace("{burn}",String(T.burnS)).replace("{bdps}",String(T.burnDps)).replace("{gbdps}",String(T.gearBurnDps)).replace("{wm}",fmtMul(T.weaponMarkMul)); } /* WAVE-129-GUANCHE：火山噴發規則行（四語・出自 GUANCHE129 單一出處・印＝計） */
 function packRuleLine129(){ const V=GUANCHE129.pack; return guanchePick129(GUANCHE129_STR.pack).replace(/\{min\}/g,String(V.min)).replace("{spd}",String(V.spdMul)).replace("{ospd}",String(V.opSpdMul)).replace("{atk}",String(V.atkMul)).replace("{oatk}",String(V.opAtkMul)).replace("{mark}",String(V.markMul)).replace("{gmark}",String(V.gearMarkMul)); } /* WAVE-129-GUANCHE：犬群圍獵規則行（四語・出自 GUANCHE129 單一出處・印＝計） */
 function guancheBodyPill129(e){ if(!e || e.dead) return null; const c=(G)?G.guanche129:null; if(isEruption129Type(e.type)) return (c&&c.eruptionWarn>0)? "🌋火山噴發 預警 — 半徑 "+eruptionRadius129()+"・"+eruptionDmg129()+" 傷・燃燒 "+GUANCHE129.eruption.burnS+"s" : "🌋火山噴發 "+GUANCHE129.eruption.everyS+"s 一輪・預警 "+eruptionWarnS129()+"s・半徑 "+eruptionRadius129(); if(isPack129Type(e.type)) return (c&&c.packOn)? "🐕犬群圍獵 成群 "+c.packN+" 隻 — 移速 ×"+packSpdMul129()+"・攻擊 ×"+packAtkMul129()+"・標記 ×"+packMarkMul129(e) : "🐕犬群圍獵 ≥"+GUANCHE129.pack.min+" 隻成群（現 "+(c?c.packN:0)+" 隻）"; return null; } /* WAVE-129-GUANCHE：怪身 pill（噴發相位／犬群數字） */
-function guancheBreakTable129(){ const vc=MONSTER_CORE.guayota129; const wp=vc?vc.weakPart:null; return "<b style='color:var(--gold)'>破位表</b>：Guayota・泰德相魔角（可破弱點部位）— 魔角血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"，入巢同步重算）；破角：<b>魔角 ×1</b>即入袋（歸屬：破角嗰下入 SAVE.materials）、Guayota・泰德相攻擊 ×"+(wp?fmtMul(wp.breakDmgMul):"?")+"。巢主擊殺追逐物：泰德之心（巢穴 loot 表歸屬）。"; } /* WAVE-129-GUANCHE：泰德裂境巢穴卡破位表（core weakPart 單一出處・印＝計） */
+function guancheBreakTable129(){ return _nhBreakFmt(MONSTER_CORE.guayota129,"<b style='color:var(--gold)'>破位表</b>：Guayota・泰德相魔角（可破弱點部位）— 魔角血＝本體 ×","（core 本體 ","，入巢同步重算）；破角：<b>魔角 ×1</b>即入袋（歸屬：破角嗰下入 SAVE.materials）、Guayota・泰德相攻擊 ×","。巢主擊殺追逐物：泰德之心（巢穴 loot 表歸屬）。"); } /* WAVE-129-GUANCHE：泰德裂境巢穴卡破位表（core weakPart 單一出處・印＝計） */
 function guanche129Tick(dt){ try{
   if(!G) return;
   const c=guancheState129();
@@ -1633,10 +1624,10 @@ const BHUTAN128_POOL_IDS = ["lungta128","beyul128","masang128","drala128","atsar
 const BHUTAN128_ELITE_IDS = ["khyung128","tshomen128","gyalpo128"];
 const BHUTAN128_THUNDER_IDS = ["druk128","khyung128","lungta128"];
 const BHUTAN128_VEIL_IDS = ["beyul128","tshomen128"];
-function isBhutan128Type(x){ return BHUTAN128_IDS.indexOf(x)>=0; }
-function isBhutanElite128Type(x){ return BHUTAN128_ELITE_IDS.indexOf(x)>=0; }
-function isThunder128Type(x){ return BHUTAN128_THUNDER_IDS.indexOf(x)>=0; }
-function isVeil128Type(x){ return BHUTAN128_VEIL_IDS.indexOf(x)>=0; }
+function isBhutan128Type(x){ return _nhIn(BHUTAN128_IDS,x); }
+function isBhutanElite128Type(x){ return _nhIn(BHUTAN128_ELITE_IDS,x); }
+function isThunder128Type(x){ return _nhIn(BHUTAN128_THUNDER_IDS,x); }
+function isVeil128Type(x){ return _nhIn(BHUTAN128_VEIL_IDS,x); }
 function bhutanGateOpen128(){ return _nhGatePath("bhutanGateOpen128","chundu128","haida127"); } /* WAVE-128-BHUTAN：通關海達瓜依裂境（上一波裂境）／獻納／試煉三路開門 */
 function bhutanState128(){ if(!G) return null; if(!G.bhutan128) G.bhutan128={t:0, thunderWarn:0, thunderX:0, thunderY:0, veilT:0, veilLeft:0, veilX:0, veilY:0, veilOn:false}; return G.bhutan128; }
 function thunderWarnS128(){ return (hasOp("jueyuan128"))? BHUTAN128.thunder.opWarnS : BHUTAN128.thunder.warnS; } /* WAVE-128-BHUTAN：雷擊預警秒數（絕緣 — bhutan128Tick 消費，印＝計） */
@@ -1661,7 +1652,7 @@ function bhutanPick128(o){ return _nhPickLang(o); } /* WAVE-128-BHUTAN：四語�
 function thunderRuleLine128(){ const T=BHUTAN128.thunder; return bhutanPick128(BHUTAN128_STR.thunder).replace("{every}",String(T.everyS)).replace("{warn}",String(T.warnS)).replace("{owarn}",String(T.opWarnS)).replace("{radius}",String(T.radius)).replace("{rradius}",String(T.runeRadius)).replace("{dmg}",String(T.dmg)).replace("{gdmg}",String(T.gearDmg)).replace("{par}",String(T.paralyzeS)).replace("{gpar}",String(T.gearParalyzeS)).replace("{wm}",fmtMul(T.weaponMarkMul)); } /* WAVE-128-BHUTAN：雷擊規則行（四語・出自 BHUTAN128 單一出處・印＝計） */
 function veilRuleLine128(){ const V=BHUTAN128.veil; return bhutanPick128(BHUTAN128_STR.veil).replace("{every}",String(V.everyS)).replace("{radius}",String(V.radius)).replace("{dur}",String(V.durS)).replace("{spd}",String(V.spdMul)).replace("{ospd}",String(V.opSpdMul)).replace("{dps}",String(V.dps)).replace("{gdps}",String(V.gearDps)); } /* WAVE-128-BHUTAN：霧隱規則行（四語・出自 BHUTAN128 單一出處・印＝計） */
 function bhutanBodyPill128(e){ if(!e || e.dead) return null; const c=(G)?G.bhutan128:null; if(isThunder128Type(e.type)) return (c&&c.thunderWarn>0)? "⚡雷擊 預警 — 半徑 "+thunderRadius128()+"・"+thunderDmg128()+" 傷・麻痺 "+thunderParalyzeS128()+"s" : "⚡雷擊 "+BHUTAN128.thunder.everyS+"s 一輪・預警 "+thunderWarnS128()+"s・半徑 "+thunderRadius128(); if(isVeil128Type(e.type)) return (c&&c.veilLeft>0)? "🌫霧隱 織霧中 — 半徑 "+BHUTAN128.veil.radius+"・移速 ×"+veilSpdMulValue128()+"・蝕 "+veilDps128()+"/s" : "🌫霧隱 "+BHUTAN128.veil.everyS+"s 織霧・半徑 "+BHUTAN128.veil.radius+"・持續 "+BHUTAN128.veil.durS+"s"; return null; } /* WAVE-128-BHUTAN：怪身 pill（雷擊相位／霧隱數字） */
-function bhutanBreakTable128(){ const vc=MONSTER_CORE.druk128; const wp=vc?vc.weakPart:null; return "<b style='color:var(--gold)'>破位表</b>：珠克・雷龍相雷角（可破弱點部位）— 雷角血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"，入巢同步重算）；破角：<b>雷角 ×1</b>即入袋（歸屬：破角嗰下入 SAVE.materials）、珠克・雷龍相攻擊 ×"+(wp?fmtMul(wp.breakDmgMul):"?")+"。巢主擊殺追逐物：不丹之心（巢穴 loot 表歸屬）。"; } /* WAVE-128-BHUTAN：雷龍裂境巢穴卡破位表（core weakPart 單一出處・印＝計） */
+function bhutanBreakTable128(){ return _nhBreakFmt(MONSTER_CORE.druk128,"<b style='color:var(--gold)'>破位表</b>：珠克・雷龍相雷角（可破弱點部位）— 雷角血＝本體 ×","（core 本體 ","，入巢同步重算）；破角：<b>雷角 ×1</b>即入袋（歸屬：破角嗰下入 SAVE.materials）、珠克・雷龍相攻擊 ×","。巢主擊殺追逐物：不丹之心（巢穴 loot 表歸屬）。"); } /* WAVE-128-BHUTAN：雷龍裂境巢穴卡破位表（core weakPart 單一出處・印＝計） */
 function bhutan128Tick(dt){ try{
   if(!G) return;
   const c=bhutanState128();
@@ -1701,10 +1692,10 @@ const HAIDA127_POOL_IDS = ["frogwoman127","bearmother127","gagiit127","salmonboy
 const HAIDA127_ELITE_IDS = ["tsonoqua127","natsilane127","wasco127"];
 const HAIDA127_TIDE_IDS = ["sgaana127"];
 const HAIDA127_GRIP_IDS = ["tsonoqua127"];
-function isHaida127Type(x){ return HAIDA127_IDS.indexOf(x)>=0; }
-function isHaidaElite127Type(x){ return HAIDA127_ELITE_IDS.indexOf(x)>=0; }
-function isTide127Type(x){ return HAIDA127_TIDE_IDS.indexOf(x)>=0; }
-function isGrip127Type(x){ return HAIDA127_GRIP_IDS.indexOf(x)>=0; }
+function isHaida127Type(x){ return _nhIn(HAIDA127_IDS,x); }
+function isHaidaElite127Type(x){ return _nhIn(HAIDA127_ELITE_IDS,x); }
+function isTide127Type(x){ return _nhIn(HAIDA127_TIDE_IDS,x); }
+function isGrip127Type(x){ return _nhIn(HAIDA127_GRIP_IDS,x); }
 function haidaGateOpen127(){ return _nhGatePath("haidaGateOpen127","sgaana127","lakota126"); } /* WAVE-127-HAIDA：通關北風荒原（上一波裂境）／獻納／試煉三路開門 */
 function haidaState127(){ if(!G) return null; if(!G.haida127) G.haida127={t:0, tideWarn:0, tideSrc:null, gripOn:false}; return G.haida127; }
 function tideWarnS127(){ return (hasOp("jingchao127"))? HAIDA127.tide.opWarnS : HAIDA127.tide.warnS; } /* WAVE-127-HAIDA：潮湧預警秒數（淨潮 — haida127Tick 消費，印＝計） */
@@ -1728,7 +1719,7 @@ function haidaPick127(o){ return _nhPickLang(o); } /* WAVE-127-HAIDA：四語揀
 function tideRuleLine127(){ const T=HAIDA127.tide; return haidaPick127(HAIDA127_STR.tide).replace("{every}",String(T.everyS)).replace("{warn}",String(T.warnS)).replace("{owarn}",String(T.opWarnS)).replace("{radius}",String(T.radius)).replace("{pull}",String(T.pull)).replace("{gpull}",String(T.gearPull)).replace("{dmg}",String(T.dmg)).replace("{gdmg}",String(T.gearDmg)).replace("{wm}",fmtMul(T.weaponMarkMul)); } /* WAVE-127-HAIDA：虎鯨潮湧規則行（四語・出自 HAIDA127 單一出處・印＝計） */
 function gripRuleLine127(){ const G2=HAIDA127.grip; return haidaPick127(HAIDA127_STR.grip).replace("{radius}",String(G2.radius)).replace("{spd}",String(G2.spdMul)).replace("{ospd}",String(G2.opSpdMul)).replace("{rspd}",String(G2.runeSpdMul)).replace("{dps}",String(G2.dps)).replace("{gdps}",String(G2.gearDps)); } /* WAVE-127-HAIDA：林野纏握規則行（四語・出自 HAIDA127 單一出處・印＝計） */
 function haidaBodyPill127(e){ if(!e || e.dead) return null; const c=(G)?G.haida127:null; if(isTide127Type(e.type)) return (c&&c.tideWarn>0)? "🌊虎鯨潮湧 預警 — 半徑 "+HAIDA127.tide.radius+"・拉扯 "+tidePull127()+"・"+tideDmg127()+" 傷" : "🌊虎鯨潮湧 "+HAIDA127.tide.everyS+"s 一輪・預警 "+tideWarnS127()+"s・半徑 "+HAIDA127.tide.radius; if(isGrip127Type(e.type)) return "🌲林野纏握 半徑 "+HAIDA127.grip.radius+"・移速 ×"+gripSpdMulValue127()+"・蝕 "+gripDps127()+"/s"; return null; } /* WAVE-127-HAIDA：怪身 pill（潮湧相位／纏握數字） */
-function haidaBreakTable127(){ const vc=MONSTER_CORE.sgaana127; const wp=vc?vc.weakPart:null; return "<b style='color:var(--gold)'>破位表</b>：斯卡納・虎鯨相鯨冠（可破弱點部位）— 鯨冠血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"，入巢同步重算）；破冠：<b>鯨冠 ×1</b>即入袋（歸屬：破冠嗰下入 SAVE.materials）、斯卡納・虎鯨相攻擊 ×"+(wp?fmtMul(wp.breakDmgMul):"?")+"。巢主擊殺追逐物：海達之心（巢穴 loot 表歸屬）。"; } /* WAVE-127-HAIDA：海達瓜依裂境巢穴卡破位表（core weakPart 單一出處・印＝計） */
+function haidaBreakTable127(){ return _nhBreakFmt(MONSTER_CORE.sgaana127,"<b style='color:var(--gold)'>破位表</b>：斯卡納・虎鯨相鯨冠（可破弱點部位）— 鯨冠血＝本體 ×","（core 本體 ","，入巢同步重算）；破冠：<b>鯨冠 ×1</b>即入袋（歸屬：破冠嗰下入 SAVE.materials）、斯卡納・虎鯨相攻擊 ×","。巢主擊殺追逐物：海達之心（巢穴 loot 表歸屬）。"); } /* WAVE-127-HAIDA：海達瓜依裂境巢穴卡破位表（core weakPart 單一出處・印＝計） */
 function haida127Tick(dt){ try{
   if(!G) return;
   const c=haidaState127();
@@ -1762,10 +1753,10 @@ const LAKOTA126_POOL_IDS = ["tatanka126","hinhan126","zintkala126","sunkmanitu12
 const LAKOTA126_ELITE_IDS = ["iktomi126","heyoka126","anogite126"];
 const LAKOTA126_REVERSE_IDS = ["heyoka126"];
 const LAKOTA126_WEB_IDS = ["iktomi126"];
-function isLakota126Type(x){ return LAKOTA126_IDS.indexOf(x)>=0; }
-function isLakotaElite126Type(x){ return LAKOTA126_ELITE_IDS.indexOf(x)>=0; }
-function isReverse126Type(x){ return LAKOTA126_REVERSE_IDS.indexOf(x)>=0; }
-function isWeb126Type(x){ return LAKOTA126_WEB_IDS.indexOf(x)>=0; }
+function isLakota126Type(x){ return _nhIn(LAKOTA126_IDS,x); }
+function isLakotaElite126Type(x){ return _nhIn(LAKOTA126_ELITE_IDS,x); }
+function isReverse126Type(x){ return _nhIn(LAKOTA126_REVERSE_IDS,x); }
+function isWeb126Type(x){ return _nhIn(LAKOTA126_WEB_IDS,x); }
 function lakotaGateOpen126(){ return _nhGatePath("lakotaGateOpen126","ptesanwin126","belarus125"); } /* WAVE-126-LAKOTA：通關白俄羅斯裂境（上一波裂境）／獻納／試煉三路開門 */
 function lakotaState126(){ if(!G) return null; if(!G.lakota126) G.lakota126={webs:[], webSeq:0, webCount:0}; return G.lakota126; }
 function reverseFrontMul126(){ return (gearTier("po-reverse126")>0)? LAKOTA126.reverse.gearFrontMul : LAKOTA126.reverse.frontMul; } /* WAVE-126-LAKOTA：正面命中倍率（正步 — damageEnemy 消費，印＝計） */
@@ -1797,7 +1788,7 @@ function lakotaPick126(o){ return _nhPickLang(o); } /* WAVE-126-LAKOTA：四語�
 function reverseRuleLine126(){ const R=LAKOTA126.reverse; return lakotaPick126(LAKOTA126_STR.reverse).replace("{front}",String(R.frontMul)).replace("{gfront}",String(R.gearFrontMul)).replace("{back}",String(R.backMul)).replace("{oback}",String(R.opBackMul)).replace("{wm}",fmtMul(R.weaponMarkMul)); } /* WAVE-126-LAKOTA：反向規則行（四語・出自 LAKOTA126 單一出處・印＝計） */
 function webRuleLine126(){ const W=LAKOTA126.web; return lakotaPick126(LAKOTA126_STR.web).replace("{every}",String(W.everyS)).replace("{radius}",String(W.radius)).replace("{dur}",String(W.durS)).replace("{rdur}",String(W.runeDurS)).replace("{spd}",String(W.spdMul)).replace("{ospd}",String(W.opSpdMul)).replace("{dps}",String(W.dps)).replace("{gdps}",String(W.gearDps)).replace("{hp}",String(W.hp)); } /* WAVE-126-LAKOTA：蛛網規則行（四語・出自 LAKOTA126 單一出處・印＝計） */
 function lakotaBodyPill126(e){ if(!e || e.dead) return null; if(isReverse126Type(e.type)) return "↩反向 背向移動・正面 ×"+reverseFrontMul126()+"・背後 ×"+reverseBackMul126(); if(isWeb126Type(e.type)){ const c=(G)?G.lakota126:null; const left=Math.max(0, LAKOTA126.web.everyS-(e._webT126||0)); return "🕸蛛網 "+left.toFixed(1)+"s 後織網・場上 "+(c?c.webs.length:0)+" 張・半徑 "+LAKOTA126.web.radius+"・"+webDurS126()+"s・移速 ×"+webSpdMulValue126()+"・蝕 "+webDps126()+"/s・網 "+LAKOTA126.web.hp+" HP"; } return null; } /* WAVE-126-LAKOTA：怪身 pill（反向倍率／蛛網計數狀態） */
-function lakotaBreakTable126(){ const vc=MONSTER_CORE.waziya126; const wp=vc?vc.weakPart:null; return "<b style='color:var(--gold)'>破位表</b>：瓦濟亞・冬巫相冬冠（可破弱點部位）— 冬冠血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"，入巢同步重算）；破冠：<b>冬冠 ×1</b>即入袋（歸屬：破冠嗰下入 SAVE.materials）、瓦濟亞・冬巫相攻擊 ×"+(wp?fmtMul(wp.breakDmgMul):"?")+"。巢主擊殺追逐物：拉科塔之心（巢穴 loot 表歸屬）。"; } /* WAVE-126-LAKOTA：北風荒原巢穴卡破位表（core weakPart 單一出處・印＝計） */
+function lakotaBreakTable126(){ return _nhBreakFmt(MONSTER_CORE.waziya126,"<b style='color:var(--gold)'>破位表</b>：瓦濟亞・冬巫相冬冠（可破弱點部位）— 冬冠血＝本體 ×","（core 本體 ","，入巢同步重算）；破冠：<b>冬冠 ×1</b>即入袋（歸屬：破冠嗰下入 SAVE.materials）、瓦濟亞・冬巫相攻擊 ×","。巢主擊殺追逐物：拉科塔之心（巢穴 loot 表歸屬）。"); } /* WAVE-126-LAKOTA：北風荒原巢穴卡破位表（core weakPart 單一出處・印＝計） */
 function lakota126Tick(dt){ try{
   if(!G) return;
   const c=lakotaState126();
@@ -1833,10 +1824,10 @@ const BELARUS125_POOL_IDS = ["vadzianik125","lesavik125","bolotnik125","polevik1
 const BELARUS125_ELITE_IDS = ["zyuzya125","vurdalak125"];
 const BELARUS125_SNOW_IDS = ["zyuzya125","marzanna125"];
 const BELARUS125_MIRE_IDS = ["bolotnik125"];
-function isBelarus125Type(x){ return BELARUS125_IDS.indexOf(x)>=0; }
-function isBelarusElite125Type(x){ return BELARUS125_ELITE_IDS.indexOf(x)>=0; }
-function isSnowblind125Type(x){ return BELARUS125_SNOW_IDS.indexOf(x)>=0; }
-function isMire125Type(x){ return BELARUS125_MIRE_IDS.indexOf(x)>=0; }
+function isBelarus125Type(x){ return _nhIn(BELARUS125_IDS,x); }
+function isBelarusElite125Type(x){ return _nhIn(BELARUS125_ELITE_IDS,x); }
+function isSnowblind125Type(x){ return _nhIn(BELARUS125_SNOW_IDS,x); }
+function isMire125Type(x){ return _nhIn(BELARUS125_MIRE_IDS,x); }
 function belarusGateOpen125(){ return _nhGatePath("belarusGateOpen125","dzedka125","brazil124"); } /* WAVE-125-BELARUS：通關圖皮聖林裂境（上一波裂境）／獻納／試煉三路開門 */
 function belarusState125(){ if(!G) return null; if(!G.belarus125) G.belarus125={t:0, patches:[], mireT:0, rootT:0, patchSeq:0}; return G.belarus125; }
 function snowblindWarnS125(){ return (hasOp("quhan125"))? BELARUS125.snowblind.opWarnS : BELARUS125.snowblind.warnS; } /* WAVE-125-BELARUS：雪盲預警秒數（驅寒 +0.8 秒 — belarus125Tick 消費，印＝計） */
@@ -1863,7 +1854,7 @@ function belarusPick125(o){ return _nhPickLang(o); } /* WAVE-125-BELARUS：四�
 function snowblindRuleLine125(){ const S=BELARUS125.snowblind; return belarusPick125(BELARUS125_STR.snowblind).replace("{cycle}",String(S.cycleS)).replace("{warn}",String(S.warnS)).replace("{owarn}",String(S.opWarnS)).replace("{white}",String(S.whiteoutS)).replace("{gwhite}",String(S.gearWhiteoutS)).replace("{vision}",String(S.visionMul)).replace("{rvision}",String(S.runeVisionMul)); } /* WAVE-125-BELARUS：雪盲規則行（四語・出自 BELARUS125 單一出處・印＝計） */
 function mireRuleLine125(){ const M=BELARUS125.mire; return belarusPick125(BELARUS125_STR.mire).replace("{drop}",String(M.dropEveryS)).replace("{radius}",String(M.radius)).replace("{dur}",String(M.durS)).replace("{rdur}",String(M.runeDurS)).replace("{slow}",String(Math.round(M.slowPct*100))).replace("{oslow}",String(M.opSlowPct*100)).replace("{rootAfter}",String(M.rootAfterS)).replace("{root}",String(M.rootS)).replace("{wm}",fmtMul(BELARUS125.snowblind.weaponMarkMul)); } /* WAVE-125-BELARUS：沼沉規則行（四語・出自 BELARUS125 單一出處・印＝計） */
 function belarusBodyPill125(e){ if(!e || e.dead) return null; if(isSnowblind125Type(e.type)){ const ph=snowblindPhase125(); return ph==="whiteout"? "❄雪盲 白幕・視野 ×"+snowblindVisionMul125().toFixed(2) : (ph==="warn"? "❄雪盲 預警 — 白幕將至" : "❄雪盲 "+BELARUS125.snowblind.cycleS+"s 一輪・預警 "+snowblindWarnS125()+"s・白幕 "+snowblindWhiteoutS125()+"s"); } if(isMire125Type(e.type)) return "沼沉 半徑 "+BELARUS125.mire.radius+"・"+mireDurS125()+"s・減速 −"+Math.round(mireSlowPct125()*100)+"%"; return null; } /* WAVE-125-BELARUS：怪身 pill（雪盲相位／沼沉數字） */
-function belarusBreakTable125(){ const vc=MONSTER_CORE.marzanna125; const wp=vc?vc.weakPart:null; return "<b style='color:var(--gold)'>破位表</b>：莫爾扎娜・裂境相雪冠（可破弱點部位）— 雪冠血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"，入巢同步重算）；破冠：<b>雪冠 ×1</b>即入袋（歸屬：破冠嗰下入 SAVE.materials）、莫爾扎娜・裂境相攻擊 ×"+(wp?fmtMul(wp.breakDmgMul):"?")+"。巢主擊殺追逐物：白俄羅斯之心（巢穴 loot 表歸屬）。"; } /* WAVE-125-BELARUS：白俄羅斯裂境巢穴卡破位表（core weakPart 單一出處・印＝計） */
+function belarusBreakTable125(){ return _nhBreakFmt(MONSTER_CORE.marzanna125,"<b style='color:var(--gold)'>破位表</b>：莫爾扎娜・裂境相雪冠（可破弱點部位）— 雪冠血＝本體 ×","（core 本體 ","，入巢同步重算）；破冠：<b>雪冠 ×1</b>即入袋（歸屬：破冠嗰下入 SAVE.materials）、莫爾扎娜・裂境相攻擊 ×","。巢主擊殺追逐物：白俄羅斯之心（巢穴 loot 表歸屬）。"); } /* WAVE-125-BELARUS：白俄羅斯裂境巢穴卡破位表（core weakPart 單一出處・印＝計） */
 function belarus125Tick(dt){ try{
   if(!G) return;
   const c=belarusState125();
@@ -1902,10 +1893,10 @@ const BRAZIL124_POOL_IDS = ["iara124","cuca124","mula124","mapinguari124","boto1
 const BRAZIL124_ELITE_IDS = ["tupa124","curupira124","boitata124","saci124"];
 const BRAZIL124_TRAIL_IDS = ["curupira124","anhanga124"];
 const BRAZIL124_SONG_IDS = ["iara124","boto124"];
-function isBrazil124Type(x){ return BRAZIL124_IDS.indexOf(x)>=0; }
-function isBrazilElite124Type(x){ return BRAZIL124_ELITE_IDS.indexOf(x)>=0; }
-function isTrail124Type(x){ return BRAZIL124_TRAIL_IDS.indexOf(x)>=0; }
-function isSong124Type(x){ return BRAZIL124_SONG_IDS.indexOf(x)>=0; }
+function isBrazil124Type(x){ return _nhIn(BRAZIL124_IDS,x); }
+function isBrazilElite124Type(x){ return _nhIn(BRAZIL124_ELITE_IDS,x); }
+function isTrail124Type(x){ return _nhIn(BRAZIL124_TRAIL_IDS,x); }
+function isSong124Type(x){ return _nhIn(BRAZIL124_SONG_IDS,x); }
 function brazilGateOpen124(){ return _nhGatePath("brazilGateOpen124","tupa124","dovre123"); } /* WAVE-124-BRAZIL：通關多夫勒山（上一波裂境）／獻納／試煉三路開門 */
 function brazilState124(){ if(!G) return null; if(!G.brazil124) G.brazil124={charmT:0, charmSrc:null}; return G.brazil124; }
 function trailChance124(){ return (gearTier("po-trail124")>0)? BRAZIL124.trail.gearChance : BRAZIL124.trail.chance; } /* WAVE-124-BRAZIL：逆足換位機會（避蹤壓低 — curupiraOnDamaged124 消費，印＝計） */
@@ -1937,7 +1928,7 @@ function brazilPick124(o){ return _nhPickLang(o); } /* WAVE-124-BRAZIL：四語�
 function trailRuleLine124(){ const T=BRAZIL124.trail; return brazilPick124(BRAZIL124_STR.trail).replace("{chance}",String(Math.round(T.chance*100))).replace("{gchance}",String(Math.round(T.gearChance*100))).replace("{dist}",String(T.maxDist)).replace("{odist}",String(T.opMaxDist)).replace("{cd}",String(T.cdS)); } /* WAVE-124-BRAZIL：逆足規則行（四語・出自 BRAZIL124 單一出處・印＝計） */
 function songRuleLine124(){ const S=BRAZIL124.song; return brazilPick124(BRAZIL124_STR.song).replace("{every}",String(S.everyS)).replace("{sing}",String(S.singS)).replace("{radius}",String(S.radius)).replace("{gradius}",String(S.gearRadius)).replace("{charm}",String(S.charmS)).replace("{gcharm}",String(S.gearCharmS)).replace("{ocharm}",String(S.opCharmS)).replace("{rune}",fmtMul(BRAZIL124.trail.runeMul)).replace("{wm}",fmtMul(BRAZIL124.trail.weaponMarkMul)); } /* WAVE-124-BRAZIL：河歌規則行（四語・出自 BRAZIL124 單一出處・印＝計） */
 function brazilBodyPill124(e){ if(!e || e.dead) return null; if(isTrail124Type(e.type)) return "👣逆足迷蹤 "+Math.round(trailChance124()*100)+"%・≤"+trailMaxDist124()+((e._trailCd124||0)>0? "・冷卻 "+e._trailCd124.toFixed(1)+"s":""); if(isSong124Type(e.type)){ const t=e._songT124||0; return songSinging124(e)? "♪河妖之歌 唱緊・剩 "+(BRAZIL124.song.everyS+BRAZIL124.song.singS-t).toFixed(1)+"s・半徑 "+songRadius124() : "♪河妖之歌 "+Math.max(0,BRAZIL124.song.everyS-t).toFixed(1)+"s 後唱・半徑 "+songRadius124(); } return null; } /* WAVE-124-BRAZIL：怪身 pill（逆足機會／河歌 counter） */
-function brazilBreakTable124(){ const vc=MONSTER_CORE.tupa124; const wp=vc?vc.weakPart:null; return "<b style='color:var(--gold)'>破位表</b>：圖皮雷相雷冠（可破弱點部位）— 雷冠血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"，入巢同步重算）；破冠：<b>雷冠 ×1</b>即入袋（歸屬：破冠嗰下入 SAVE.materials）、圖皮雷相攻擊 ×"+(wp?fmtMul(wp.breakDmgMul):"?")+"。巢主擊殺追逐物：圖皮雷斧（巢穴 loot 表歸屬）。"; } /* WAVE-124-BRAZIL：圖皮聖林巢穴卡破位表（core weakPart 單一出處・印＝計） */
+function brazilBreakTable124(){ return _nhBreakFmt(MONSTER_CORE.tupa124,"<b style='color:var(--gold)'>破位表</b>：圖皮雷相雷冠（可破弱點部位）— 雷冠血＝本體 ×","（core 本體 ","，入巢同步重算）；破冠：<b>雷冠 ×1</b>即入袋（歸屬：破冠嗰下入 SAVE.materials）、圖皮雷相攻擊 ×","。巢主擊殺追逐物：圖皮雷斧（巢穴 loot 表歸屬）。"); } /* WAVE-124-BRAZIL：圖皮聖林巢穴卡破位表（core weakPart 單一出處・印＝計） */
 function brazil124Tick(dt){ try{
   if(!G) return;
   const c=brazilState124();
@@ -1968,8 +1959,8 @@ const NORWAY123 = { codex:{ jade:25, offering:200 }, sigilMul:1.15,
 const NORWAY123_IDS = ["dovregubben123","askeladden123","pesta123","deildegast123","gjenganger123","haugbonde123","vette123","draugen123","myling123","tusse123","bergtroll123","sjoorm123"];
 const NORWAY123_POOL_IDS = ["gjenganger123","haugbonde123","vette123","draugen123","myling123","tusse123","bergtroll123","sjoorm123"];
 const NORWAY123_ELITE_IDS = ["dovregubben123","askeladden123","pesta123","deildegast123"];
-function isNorway123Type(x){ return NORWAY123_IDS.indexOf(x)>=0; }
-function isNorwayElite123Type(x){ return NORWAY123_ELITE_IDS.indexOf(x)>=0; }
+function isNorway123Type(x){ return _nhIn(NORWAY123_IDS,x); }
+function isNorwayElite123Type(x){ return _nhIn(NORWAY123_ELITE_IDS,x); }
 function norwayGateOpen123(){ return _nhGatePath("norwayGateOpen123","dovregubben123","latvia122"); } /* WAVE-123-NORWAY：通關聖橡林（上一波裂境）／獻納／試煉三路開門 */
 function norwayState123(){ if(!G) return null; if(!G.norway123) G.norway123={stacks:0, tickAcc:0, decayT:0, slowT:0}; return G.norway123; }
 function plagueStacks123(){ const c=(G)?G.norway123:null; return c? (c.stacks||0): 0; }
@@ -2005,7 +1996,7 @@ function norwayPick123(o){ return _nhPickLang(o); } /* WAVE-123-NORWAY：四語�
 function plagueRuleLine123(){ const P=NORWAY123.plague; return norwayPick123(NORWAY123_STR.plague).replace("{cap}",String(P.maxStacks)).replace("{gcap}",String(P.gearMaxStacks)).replace("{tick}",String(P.tickS)).replace("{dmg}",String(P.dmgPerStack)).replace("{gdmg}",String(P.gearDmgPerStack)).replace("{dc}",String(P.decayS)).replace("{odc}",String(P.opDecayS)); } /* WAVE-123-NORWAY：瘟疫規則行（四語・出自 NORWAY123 單一出處・印＝計） */
 function boundaryRuleLine123(){ const B=NORWAY123.boundary; return norwayPick123(NORWAY123_STR.boundary).replace("{len}",String(B.len)).replace("{dmg}",String(B.dmg)).replace("{gdmg}",String(B.gearDmg)).replace("{slow}",fmtMul(B.slowMul)).replace("{ss}",String(B.slowS)).replace("{gslow}",fmtMul(B.gearSlowMul)).replace("{oss}",String(B.opSlowS)).replace("{cd}",String(B.cdS)).replace("{rune}",fmtMul(NORWAY123.plague.runeMul)).replace("{wm}",fmtMul(NORWAY123.plague.weaponMarkMul)); } /* WAVE-123-NORWAY：邊界規則行（四語・出自 NORWAY123 單一出處・印＝計） */
 function norwayBodyPill123(e){ if(!e || e.dead) return null; if(e.type==="pesta123") return "☠瘟疫蔓延 "+plagueStacks123()+"／"+plagueCap123()+" 層"; if(e.type==="deildegast123") return "界線怨念 −"+boundaryDmg123()+"・移速 ×"+fmtMul(boundarySlowMul123()); return null; } /* WAVE-123-NORWAY：怪身 pill（瘟疫層數／邊界傷緩） */
-function dovreBreakTable123(){ const vc=MONSTER_CORE.dovregubben123; const wp=vc?vc.weakPart:null; return "<b style='color:var(--gold)'>破位表</b>：多夫勒王山王冠（可破弱點部位）— 山王冠血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"，入巢同步重算）；破冠：<b>山王冠 ×1</b>即入袋（歸屬：破冠嗰下入 SAVE.materials）、多夫勒王攻擊 ×"+(wp?fmtMul(wp.breakDmgMul):"?")+"。巢主擊殺追逐物：挪威之心（巢穴 loot 表歸屬）。"; } /* WAVE-123-NORWAY：多夫勒山巢穴卡破位表（core weakPart 單一出處・印＝計） */
+function dovreBreakTable123(){ return _nhBreakFmt(MONSTER_CORE.dovregubben123,"<b style='color:var(--gold)'>破位表</b>：多夫勒王山王冠（可破弱點部位）— 山王冠血＝本體 ×","（core 本體 ","，入巢同步重算）；破冠：<b>山王冠 ×1</b>即入袋（歸屬：破冠嗰下入 SAVE.materials）、多夫勒王攻擊 ×","。巢主擊殺追逐物：挪威之心（巢穴 loot 表歸屬）。"); } /* WAVE-123-NORWAY：多夫勒山巢穴卡破位表（core weakPart 單一出處・印＝計） */
 function norway123Tick(dt){ try{
   if(!G) return;
   const c=norwayState123();
@@ -2034,8 +2025,8 @@ const LATVIA122 = { codex:{ jade:25, offering:200 }, sigilMul:1.15,
 const LATVIA122_IDS = ["perkons122","laima122","mara122","velnias122","aitvaras122","laume122","usins122","jumis122","ragana122","vilkatis122"];
 const LATVIA122_POOL_IDS = ["aitvaras122","laume122","usins122","jumis122","ragana122","vilkatis122"];
 const LATVIA122_ELITE_IDS = ["perkons122","laima122","mara122","velnias122"];
-function isLatvia122Type(x){ return LATVIA122_IDS.indexOf(x)>=0; }
-function isLatviaElite122Type(x){ return LATVIA122_ELITE_IDS.indexOf(x)>=0; }
+function isLatvia122Type(x){ return _nhIn(LATVIA122_IDS,x); }
+function isLatviaElite122Type(x){ return _nhIn(LATVIA122_ELITE_IDS,x); }
 function latviaGateOpen122(){ return _nhGatePath("latviaGateOpen122","laima122","inuit121"); } /* WAVE-122-LATVIA：通關極北裂境（上一波裂境）／獻納／試煉三路開門 */
 function twinHpFrac122(){ return (gearTier("po-twin122")>0)? LATVIA122.twin.gearHpFrac : LATVIA122.twin.hpFrac; } /* WAVE-122-LATVIA：雙生血比例（破雙生放輕 — latviaOnKill122 消費，印＝計） */
 function twinStats122(type){ const c=MONSTER_CORE[type]; if(!c) return null; return { count:LATVIA122.twin.count, hp:Math.round(c.base.hp*twinHpFrac122()), dmg:Math.round(c.base.dmg*LATVIA122.twin.dmgMul) }; } /* WAVE-122-LATVIA：雙生卡面數值（core 本體計・印＝計） */
@@ -2069,7 +2060,7 @@ function latviaPick122(o){ return _nhPickLang(o); } /* WAVE-122-LATVIA：四語�
 function twinRuleLine122(){ const T=LATVIA122.twin; return latviaPick122(LATVIA122_STR.twin).replace("{count}",String(T.count)).replace("{frac}",fmtMul(T.hpFrac)).replace("{gfrac}",fmtMul(T.gearHpFrac)).replace("{dmul}",fmtMul(T.dmgMul)); } /* WAVE-122-LATVIA：雙生規則行（四語・出自 LATVIA122 單一出處・印＝計） */
 function thunderRuleLine122(){ const T=LATVIA122.thunder; return latviaPick122(LATVIA122_STR.thunder).replace("{hits}",String(T.hits)).replace("{dmg}",String(T.dmg)).replace("{gdmg}",String(T.gearDmg)).replace("{r}",String(T.chainR)).replace("{n}",String(T.chainN)).replace("{on}",String(T.opChainN)).replace("{cdmg}",String(T.chainDmg)).replace("{gcdmg}",String(T.gearChainDmg)).replace("{op}",fmtMul(T.opMul)).replace("{rune}",fmtMul(T.runeMul)).replace("{wm}",fmtMul(T.weaponMarkMul)); } /* WAVE-122-LATVIA：雷霆印記規則行（四語・出自 LATVIA122 單一出處・印＝計） */
 function latviaBodyPill122(e){ if(!e || e.dead || !isLatvia122Type(e.type)) return null; return "⚡雷霆印記 "+(e.thunder122||0)+"/"+LATVIA122.thunder.hits+(e.twin122?"・雙生體":((e.elite||e.boss)?"・死後雙生":"")); } /* WAVE-122-LATVIA：怪身 pill（雷霆印記計數・雙生標記） */
-function perkonsBreakTable122(){ const vc=MONSTER_CORE.perkons122; const wp=vc?vc.weakPart:null; return "<b style='color:var(--gold)'>破位表</b>：佩爾孔斯橡冠（可破弱點部位）— 橡冠血＝本體 ×"+(wp?wp.hpFrac:"?")+"（core 本體 "+(vc?vc.base.hp:"?")+"，入巢同步重算）；破冠：<b>橡冠料 ×1</b>即入袋（歸屬：破冠嗰下入 SAVE.materials）、佩爾孔斯攻擊 ×"+(wp?fmtMul(wp.breakDmgMul):"?")+"。巢主擊殺追逐物：拉脫維亞之心（巢穴 loot 表歸屬）；雙生體冇弱點部位，破位獎勵唔重複歸屬。"; } /* WAVE-122-LATVIA：聖橡林巢穴卡破位表（core weakPart 單一出處・印＝計） */
+function perkonsBreakTable122(){ return _nhBreakFmt(MONSTER_CORE.perkons122,"<b style='color:var(--gold)'>破位表</b>：佩爾孔斯橡冠（可破弱點部位）— 橡冠血＝本體 ×","（core 本體 ","，入巢同步重算）；破冠：<b>橡冠料 ×1</b>即入袋（歸屬：破冠嗰下入 SAVE.materials）、佩爾孔斯攻擊 ×","。巢主擊殺追逐物：拉脫維亞之心（巢穴 loot 表歸屬）；雙生體冇弱點部位，破位獎勵唔重複歸屬。"); } /* WAVE-122-LATVIA：聖橡林巢穴卡破位表（core weakPart 單一出處・印＝計） */
 
 /* ================= WAVE-121-INUIT — 因紐特 Inuit 第二切片「極北裂境」寒意＋破寒變異對（因紐特諸族傳統係活傳統・敬謹處理：賽德娜／納努克本尊 WAVE-26 定版只做 NPC 神聖存在，今波入冊嘅係裂境回聲／相，唔係本尊、唔降格做獵物；托納爾蘇克只做 NPC 守門者（npc_god 行・只取守望形象・冇血條、永不 spawn、永不入戰鬥、永不被捕捉／合靈，唔代表任何真實信仰實踐）；安寧古只做 NPC 講古者（npc_god 行・永不入池／spawn／做寵）；塞德娜・深淵相坐鎮之位屬學術重構嘅遊戲安排，照實標明；來源三層並陳（口傳傳統／學術記錄／後世文學轉述，後世轉述標明學術重構，殖民時期民族誌記錄嘅過濾照直標明）；神聖儀式永不模擬、永不重演；零獻祭機制，獻納只係遊戲貨幣）
 A. FROST121 寒意：極北獸（10 戰鬥體）命中玩家疊 1 層寒意 — 3 層移速 ×spd1；6 層移速 ×spd2＋攻速 ×atk2；9 層凍結 freezeS 秒（凍結期間受擊破冰、層數清零；凍結完層數清零）；層數每 decayS 秒無新增即 −1。怪身／HUD pill 印明層數（印＝計）。
@@ -2082,8 +2073,8 @@ const FROST121 = { codex:{ jade:25, offering:200 }, sigilMul:1.15,
 const INUIT121_IDS = ["sedna121","nanook121","tulugaak121","amarok121","qallupilluit121","ijiraq121","mahaha121","amarokfrost121","nanookaura121","sednaabyss121","tornarssuk121"];
 const INUIT121_POOL_IDS = ["sedna121","nanook121","tulugaak121","amarok121","qallupilluit121","ijiraq121","mahaha121"];
 const INUIT121_FROST_IDS = ["sedna121","nanook121","tulugaak121","amarok121","qallupilluit121","ijiraq121","mahaha121","amarokfrost121","nanookaura121","sednaabyss121"];
-function isInuit121Type(x){ return INUIT121_IDS.indexOf(x)>=0; }
-function isFrost121Type(x){ return INUIT121_FROST_IDS.indexOf(x)>=0; }
+function isInuit121Type(x){ return _nhIn(INUIT121_IDS,x); }
+function isFrost121Type(x){ return _nhIn(INUIT121_FROST_IDS,x); }
 function inuitGateOpen121(){ return _nhGatePath("inuitGateOpen121","tornarssuk121","nart"); } /* WAVE-121-INUIT：通關納爾特裂境（上一波裂境）／獻納／試煉三路開門 */
 function frostState121(){ if(!G) return null; if(!G.frost121) G.frost121={stacks:0, freezeT:0, decayT:0}; return G.frost121; }
 function frostStacks121(){ const c=(G)?G.frost121:null; return c? (c.stacks||0): 0; }
@@ -2132,8 +2123,8 @@ const STEEL120 = { codex:{ jade:25, offering:200 }, sigilMul:1.15,
 const NART_IDS = ["soslan120","uryzmaeg120","syrdon120","khamyts120","atsamaz120","uaig120","donbettyr120","soslansteel120","batrazanvil120","batrazrift120","uastyrdzhi120"];
 const NART_POOL_IDS = ["soslan120","uryzmaeg120","syrdon120","khamyts120","atsamaz120","uaig120","donbettyr120"];
 const NART_STEEL_IDS = ["soslan120","soslansteel120","batrazanvil120","batrazrift120"];
-function isNartType120(x){ return NART_IDS.indexOf(x)>=0; }
-function isSteelType120(x){ return NART_STEEL_IDS.indexOf(x)>=0; }
+function isNartType120(x){ return _nhIn(NART_IDS,x); }
+function isSteelType120(x){ return _nhIn(NART_STEEL_IDS,x); }
 function nartGateOpen120(){ return _nhGatePath("nartGateOpen120","uastyrdzhi120","oeyama"); } /* WAVE-120-NART：通關大江山裂境（上一波裂境）／獻納／試煉三路開門 */
 function steelCrack120(e){ if(!e || !isSteelType120(e.type)) return -1; const f=(e.maxHp>0)? e.hp/e.maxHp : 1; if(f>STEEL120.steel.crack1) return 0; if(f>STEEL120.steel.crack2) return 1; return 2; } /* WAVE-120-NART：鋼身裂紋重數（66%／33% HP 兩道，STEEL120 單一出處） */
 function steelTakenMul120(e){ const c=steelCrack120(e); if(c<0) return 1; const S=STEEL120.steel; const gear=(gearTier("po-steel120")>0); if(c===0) return gear? S.gearIntactMul : S.intactMul; if(c===1) return gear? S.gearCrack1Mul : S.crack1Mul; return S.crack2Mul; } /* WAVE-120-NART：鋼身受傷減免（裂鋼裝備技放輕 — damageEnemy 消費，印＝計） */
@@ -2179,7 +2170,7 @@ const FUBUKI119 = JAPAN2119.fubuki; /* WAVE-119-JAPAN2：吹雪場子表別名�
 const ITOLAO119 = JAPAN2119.itolao; /* WAVE-119-JAPAN2：絲牢子表別名（數字只出 JAPAN2119） */
 const JAPAN2_IDS = ["yukionna119","jorogumo119","tsuchigumo119","rokurokubi119","ushioni119","umibozu119","nurikabe119","yukifubuki119","jorolaolao119","shutenrift119","seimei119"];
 const JAPAN2_POOL_IDS = ["yukionna119","jorogumo119","tsuchigumo119","rokurokubi119","ushioni119","umibozu119","nurikabe119"];
-function isJapan2Type119(x){ return JAPAN2_IDS.indexOf(x)>=0; }
+function isJapan2Type119(x){ return _nhIn(JAPAN2_IDS,x); }
 function japan2GateOpen119(){ return _nhGatePath("japan2GateOpen119","seimei119","tartarus"); } /* WAVE-119-JAPAN2：通關塔爾塔羅斯裂境（上一波裂境）／獻納／試煉三路開門 */
 function hyakkiLinkMul119(){ return (gearTier("po-hyakki119")>0)? HYAKKI119.gearLinkMul : HYAKKI119.linkMul; }
 function fubukiRadius119(){ return (gearTier("po-fubuki119")>0)? FUBUKI119.gearRadius : FUBUKI119.radius; }
@@ -2245,7 +2236,7 @@ const PETRIFY118 = GREECE118.petrify; /* WAVE-118-GREECE：石化凝視子表別
 const SIREN_SONG118 = GREECE118.siren; /* WAVE-118-GREECE：塞壬之歌子表別名（數字只出 GREECE118） */
 const GREEK_IDS = ["sphinx118","siren118","gorgon118","nemeanlion118","lamia118","empusa118","geryon118","sphinxriddle118","gorgonpetrify118","typhonrift118","hecate118"];
 const GREEK_POOL_IDS = ["sphinx118","siren118","gorgon118","nemeanlion118","lamia118","empusa118","geryon118"];
-function isGreekType118(x){ return GREEK_IDS.indexOf(x)>=0; }
+function isGreekType118(x){ return _nhIn(GREEK_IDS,x); }
 function greekGateOpen118(){ return _nhGatePath("greekGateOpen118","hecate118","swiss"); } /* WAVE-118-GREECE：通關瑞士裂境（上一波裂境）／獻納／試煉三路開門 */
 function petrifyBuildPer118(){ return PETRIFY118.buildPerS * ((gearTier("po-petrify118")>0)? PETRIFY118.gearBuildMul : 1); }
 function petrifyDecayPer118(){ return PETRIFY118.decayPerS * ((hasOp("mida118"))? PETRIFY118.opDecayMul : 1); }
@@ -2315,7 +2306,7 @@ const DAHU_CONTOUR = SWISS117.contour; /* WAVE-117-SWISS：達胡等高線子表
 const FROSTBEARD = SWISS117.frost; /* WAVE-117-SWISS：冰鬍結霜子表別名（數字只出 SWISS117） */
 const SWISS_IDS = ["tatzelwurm117","barbegazi117","dahu117","icemaiden117","sennentuntschi117","toggeli117","fanggen117","basel_basilisk117","pilatusdragon117","tatzelrift117","saintbernard117"];
 const SWISS_POOL_IDS = ["tatzelwurm117","barbegazi117","dahu117","icemaiden117","sennentuntschi117","toggeli117","fanggen117"];
-function isSwissType117(x){ return SWISS_IDS.indexOf(x)>=0; }
+function isSwissType117(x){ return _nhIn(SWISS_IDS,x); }
 function swissGateOpen117(){ return _nhGatePath("swissGateOpen117","saintbernard117","dutch"); } /* WAVE-117-SWISS：通關荷蘭裂境（上一波裂境）／獻納／試煉三路開門 */
 function dahuTeleS117(){ return (hasOp("guan-contour117")) ? DAHU_CONTOUR.opTeleS : DAHU_CONTOUR.teleS; }
 function dahuContourMul117(){ let m=DAHU_CONTOUR.contourMul; if(gearTier("po-contour117")>0) m=Math.min(m, DAHU_CONTOUR.gearContourMul); if(hasRuneCond("slopeWard117")) m=Math.min(m, 1+(DAHU_CONTOUR.contourMul-1)*DAHU_CONTOUR.runeBonusFrac); return m; } /* WAVE-117-SWISS：等高加成（破坡裝備技壓到 gearContourMul・破坡符加成減半，齊備取低者） */
@@ -2368,7 +2359,7 @@ const TIDE_STACK116 = { maxStacks:6, gearMaxStacks:4, spdPerStack:0.04, atkPerSt
 const DUTCH116 = { codex:{ jade:25, offering:200 } };
 const DUTCH_IDS = ["wittewieven116","kabouter116","nachtmerrie116","bokkenrijders116","ellert116","brammert116","dwaallicht116","flyingdutchman116","gruttepier116","dutchmanrift116","sinterklaas116","canalmist116"];
 const DUTCH_POOL_IDS = ["wittewieven116","kabouter116","nachtmerrie116","bokkenrijders116","ellert116","brammert116","dwaallicht116","canalmist116"];
-function isDutchType116(x){ return DUTCH_IDS.indexOf(x)>=0; }
+function isDutchType116(x){ return _nhIn(DUTCH_IDS,x); }
 function dutchGateOpen116(){ return _nhGatePath("dutchGateOpen116","sinterklaas116","swahili"); } /* WAVE-116-DUTCH：通關斯瓦希里海岸裂境（上一波裂境）／獻納／試煉三路開門 */
 function windmillWarnS116(){ return (hasOp("guan-windmill116")) ? WINDMILL_CYCLE.opWarnS : WINDMILL_CYCLE.warnS; }
 function windmillCycleS116(){ return WINDMILL_CYCLE.calmS + windmillWarnS116() + WINDMILL_CYCLE.windowS; }
@@ -2423,7 +2414,7 @@ const SWAHILI_POOL_IDS = ["popobawa115","mngwa115","zimwi115","kongamato115","mz
 const SWAHILI_FAMILY_IDS115 = ["popobawa115","mngwa115","zimwi115","kongamato115","mzimu115","jini115","shaitani115","zanzibarleopard115","kongamatostorm115","nunda115"];
 const FLYER_IDS115 = ["popobawa115","kongamato115","kongamatostorm115"];
 const VEIL_IDS115 = ["mngwa115","zanzibarleopard115"];
-function isSwahiliType115(x){ return SWAHILI_IDS.indexOf(x)>=0;}
+function isSwahiliType115(x){ return _nhIn(SWAHILI_IDS,x); }
 function isSwahiliFamily115(x){ return SWAHILI_FAMILY_IDS115.indexOf(x)>=0;}
 function isFlyer115(x){ return FLYER_IDS115.indexOf(x)>=0;}
 function isVeil115(x){ return VEIL_IDS115.indexOf(x)>=0;}
@@ -2499,7 +2490,7 @@ const ENGLAND_IDS = ["greenman114","barghest114","jennygreen114","pegpowler114",
 const ENGLAND_POOL_IDS = ["greenman114","barghest114","jennygreen114","pegpowler114","robingood114","boggart114","pixie114"];
 const ENGLAND_FAMILY_IDS114 = ["greenman114","barghest114","jennygreen114","pegpowler114","robingood114","boggart114","pixie114","shuck114","springjack114","herne114","lambton114"];
 const HOUND_IDS114 = ["shuck114","barghest114"];
-function isEnglandType114(x){ return ENGLAND_IDS.indexOf(x)>=0;}
+function isEnglandType114(x){ return _nhIn(ENGLAND_IDS,x); }
 function isEnglandFamily114(x){ return ENGLAND_FAMILY_IDS114.indexOf(x)>=0;}
 function isHound114(x){ return HOUND_IDS114.indexOf(x)>=0;}
 function englandGateOpen114(){ if(!SAVE) return false; if(SAVE.englandGateOpen114) return true; if(SAVE.keeper && SAVE.keeper.england114) return true; return!!((SAVE.zoneClear||{}).dogon);} /* WAVE-114-ENGLAND：通關多貢裂境（上一波裂境）／獻納／試煉三路開門 */
@@ -2572,7 +2563,7 @@ const DOGON_POOL_IDS = ["nommokin113","tellem113","awaecho113","siguiecho113","c
 const DOGON_FAMILY_IDS113 = ["nommokin113","tellem113","awaecho113","siguiecho113","cliffdust113","cliffeagle113","cliffwell113","yurugu113","nommotwin113","lebe113"];
 const SIRIUS_BOND_IDS113 = ["nommokin113","nommotwin113"];
 const YURUGU_GUILE_IDS113 = ["yurugu113"];
-function isDogonType113(x){ return DOGON_IDS.indexOf(x)>=0;}
+function isDogonType113(x){ return _nhIn(DOGON_IDS,x); }
 function isDogonFamily113(x){ return DOGON_FAMILY_IDS113.indexOf(x)>=0;}
 function isSiriusBond113(x){ return SIRIUS_BOND_IDS113.indexOf(x)>=0;}
 function isYuruguGuile113(x){ return YURUGU_GUILE_IDS113.indexOf(x)>=0;}
@@ -2643,7 +2634,7 @@ const HAUSA112 = { bori:{ chance:0.25, opChance:0.12, hpMul:1.35, gearHpMul:1.17
 const HAUSA_IDS = ["dodo112","dodanniya112","gizo112","doguwa112","sarkinrafi112","kaura112","ayu112","dodoaspect112","gajjimare112","sarkiwell112","daurama112","bayajidda112"];
 const HAUSA_POOL_IDS = ["dodo112","dodanniya112","gizo112","doguwa112","sarkinrafi112","kaura112","ayu112"];
 const HAUSA_FAMILY_IDS112 = ["dodo112","dodanniya112","gizo112","doguwa112","sarkinrafi112","kaura112","ayu112","dodoaspect112","gajjimare112","sarkiwell112"];
-function isHausaType112(x){ return HAUSA_IDS.indexOf(x)>=0;}
+function isHausaType112(x){ return _nhIn(HAUSA_IDS,x); }
 function isHausaFamily112(x){ return HAUSA_FAMILY_IDS112.indexOf(x)>=0;}
 function hausaGateOpen112(){ if(!SAVE) return false; if(SAVE.hausaGateOpen112) return true; if(SAVE.keeper && SAVE.keeper.hausa112) return true; return!!((SAVE.zoneClear||{}).colombia);} /* WAVE-112-HAUSA：通關哥倫比亞裂境（上一波裂境）／獻納／試煉三路開門 */
 function boriChance112(){ return (hasOp("anling112"))? HAUSA112.bori.opChance: HAUSA112.bori.chance;}
@@ -2700,7 +2691,7 @@ const JUNGLE_WHISPER111 = COLOMBIA111.whisper;
 const COLOMBIA_IDS = ["mohan111","madremonte111","patasola111","candileja111","silbon111","sayona111","huitaca111","mohanabyss111","patasolalost111","eldorado111","bochica111","bachue111"];
 const COLOMBIA_POOL_IDS = ["mohan111","madremonte111","patasola111","candileja111","silbon111","sayona111","huitaca111"];
 const COLOMBIA_FAMILY_IDS111 = ["mohan111","madremonte111","patasola111","candileja111","silbon111","sayona111","huitaca111","mohanabyss111","patasolalost111","eldorado111"];
-function isColombiaType111(x){ return COLOMBIA_IDS.indexOf(x)>=0; }
+function isColombiaType111(x){ return _nhIn(COLOMBIA_IDS,x); }
 function isColombiaFamily111(x){ return COLOMBIA_FAMILY_IDS111.indexOf(x)>=0; }
 function colombiaGateOpen111(){ return _nhGatePath("colombiaGateOpen111","colombia111","sweden"); } /* WAVE-111-COLOMBIA：通關瑞典裂境（上一波裂境）／獻納／試煉三路開門 */
 function goldPhaseAt111(t){ const C=GOLD_BODY111; const x=((t%C.cycleS)+C.cycleS)%C.cycleS; return x<C.cycleS-C.warnS-C.windowS? "quiet" : (x<C.cycleS-C.windowS? "warn" : "gold"); }
@@ -2772,9 +2763,9 @@ const SWEDEN_IDS = ["tomte110","skogsra110","huldra110","backahasten110","fosseg
 const SWEDEN_POOL_IDS = ["tomte110","skogsra110","huldra110","backahasten110","fossegrim110","vatte110","skratt110"];
 const SWEDEN_FAMILY_IDS110 = ["tomte110","skogsra110","huldra110","backahasten110","fossegrim110","vatte110","skratt110","tomtehearth110","skogsramist110","bergakungen110"];
 const TOMTE_IDS110 = ["tomte110","tomtehearth110"];
-function isSwedenType110(x){ return SWEDEN_IDS.indexOf(x)>=0; }
+function isSwedenType110(x){ return _nhIn(SWEDEN_IDS,x); }
 function isSwedenFamily110(x){ return SWEDEN_FAMILY_IDS110.indexOf(x)>=0; }
-function isTomteType110(x){ return TOMTE_IDS110.indexOf(x)>=0; }
+function isTomteType110(x){ return _nhIn(TOMTE_IDS110,x); }
 function swedenGateOpen110(){ return _nhGatePath("swedenGateOpen110","sweden110","denmark"); } /* WAVE-110-SWEDEN：通關丹麥裂境／獻納／試煉三路開門 */
 function forestMistWarnS110(){ return (hasOp("hou-mist110")) ? FOREST_MIST110.opWarnS : FOREST_MIST110.warnS; }
 function forestMistPhaseAt110(t, warnS){ const C=FOREST_MIST110, w=(warnS===undefined? C.warnS : warnS); const x=((t%C.cycleS)+C.cycleS)%C.cycleS; return x<C.cycleS-w-C.mistS? "quiet" : (x<C.cycleS-C.mistS? "warn" : "mist"); }
@@ -2844,9 +2835,9 @@ const BOHEMIA_IDS = ["vodnik109","polednice109","hejkal109","melusine109","hastr
 const BOHEMIA_POOL_IDS = ["vodnik109","polednice109","hejkal109","melusine109","hastrman109","blanik109","perchta109"];
 const POLEDNICE_IDS109 = ["polednice109","polednicenoon109"];
 const VODNIK_IDS109 = ["vodnik109","vodniklake109","hastrman109"];
-function isBohemiaType109(x){ return BOHEMIA_IDS.indexOf(x)>=0; }
-function isPoledniceType109(x){ return POLEDNICE_IDS109.indexOf(x)>=0; }
-function isVodnikType109(x){ return VODNIK_IDS109.indexOf(x)>=0; }
+function isBohemiaType109(x){ return _nhIn(BOHEMIA_IDS,x); }
+function isPoledniceType109(x){ return _nhIn(POLEDNICE_IDS109,x); }
+function isVodnikType109(x){ return _nhIn(VODNIK_IDS109,x); }
 function bohemiaGateOpen109(){ return _nhGatePath("bohemiaGateOpen109","bohemia109","denmark"); } /* WAVE-109-BOHEMIA：通關丹麥裂境（上一波裂境）／獻納／試煉三路開門 */
 function noonBellWarnS109(){ return (hasOp("hou-noonbell109")) ? NOON_BELL109.opWarnS : NOON_BELL109.warnS; }
 function noonBellPhaseAt109(t, warnS){ const C=NOON_BELL109, w=(warnS===undefined? C.warnS : warnS); const x=((t%C.cycleS)+C.cycleS)%C.cycleS; return x<C.cycleS-w-C.noonS? "quiet" : (x<C.cycleS-C.noonS? "warn" : "noon"); }
@@ -2916,7 +2907,7 @@ const NISSE_CYCLE = { cycleS:14, quietS:6, roundsS:5, returnS:3, warnS:2, opWarn
 const NIGHTMARE_STACK = { radius:210, stackEveryS:1.6, opStackEveryS:3.2, cap:5, gearCap:3, dmgCutPer:0.03, runeDmgCutPer:0.015, decayEveryS:2.5, weaponMarkMul:1.30 };
 const DENMARK_IDS = ["nisse108","trold108","ellefolk108","nokken108","valravn108","helhest108","kraken108","nissebarn108","troldrock108","krakenrift108","holger108","andersen108"];
 const DENMARK_POOL_IDS = ["nisse108","trold108","ellefolk108","nokken108","valravn108","helhest108","kraken108"];
-function isDenmarkType108(x){ return DENMARK_IDS.indexOf(x)>=0; }
+function isDenmarkType108(x){ return _nhIn(DENMARK_IDS,x); }
 function denmarkGateOpen108(){ return _nhGatePath("denmarkGateOpen108","denmark108","portugal"); } /* WAVE-108-DENMARK：通關葡萄牙裂境（上一波裂境）／獻納／試煉三路開門 */
 function nisseWarnS108(){ return (hasOp("hou-nisse108")) ? NISSE_CYCLE.opWarnS : NISSE_CYCLE.warnS; }
 function nissePhaseAt108(t){ const x=((t%NISSE_CYCLE.cycleS)+NISSE_CYCLE.cycleS)%NISSE_CYCLE.cycleS; return x<NISSE_CYCLE.quietS? "quiet" : (x<NISSE_CYCLE.quietS+NISSE_CYCLE.roundsS? "rounds" : "return"); }
@@ -2976,7 +2967,7 @@ harness w107.counter.* 對策 set：w107.counter.gearShift（破變 shiftAtkMul1
 const BOSS_SHIFT107 = { hpFrac:0.50, telegraphS:3, opTelegraphS:5, atkMul:1.21, gearAtkMul:1.105, runeAtkMul:1.105, markMul:1.17, gearMarkMul:1.085, runeMarkMul:1.085, sigilMarkMul:1.085, opSpdMul:1.08, weaponMarkMul:1.30, fromElem:"water", toElem:"wood" };
 const PORTUGAL_IDS = ["lobisomem107","trasgo107","fradinho107","sereia107","bichopapao107","bruxa107","tardo107","lobisomemmoon107","bichopapaoecho107","adamastor107","restelo107","camoes107"];
 const PORTUGAL_POOL_IDS = ["lobisomem107","trasgo107","fradinho107","sereia107","bichopapao107","bruxa107","tardo107"];
-function isPortugalType107(x){ return PORTUGAL_IDS.indexOf(x)>=0; }
+function isPortugalType107(x){ return _nhIn(PORTUGAL_IDS,x); }
 function portugalGateOpen107(){ return _nhGatePath("portugalGateOpen107","portugal107","ukraine"); } /* WAVE-107-PORTUGAL：通關烏克蘭裂境（上一波裂境）／獻納／試煉三路開門 */
 function shiftNextElem107(elem){ return (typeof GENERATES!=="undefined" && GENERATES[elem]) || BOSS_SHIFT107.toElem; }
 function shiftTelegraphS107(){ return (hasOp("guan-shift107")) ? BOSS_SHIFT107.opTelegraphS : BOSS_SHIFT107.telegraphS; }
@@ -3023,7 +3014,7 @@ const NOON_PHASE = { cycleS:12, dawnS:4, noonS:4, duskS:4, warnS:2, opWarnS:4, a
 const BLUD_PATH = { radius:200, stackEveryS:1.5, opStackEveryS:3, cap:4, gearCap:2, spdCutPer:0.05, runeSpdCutPer:0.025, rotDegPer:6, runeRotDegPer:3, decayEveryS:2 };
 const UKRAINE_IDS = ["poludnitsa106","lisovyk106","mavka106","perelesnyk106","bolotnyk106","blud106","potercha106","zlydni106","zmiy106","poludnitsaecho106","mavkaecho106","viy106","mokosh106","svarog106"];
 const UKRAINE_POOL_IDS = ["poludnitsa106","lisovyk106","mavka106","perelesnyk106","bolotnyk106","blud106","potercha106"];
-function isUkraineType106(x){ return UKRAINE_IDS.indexOf(x)>=0; }
+function isUkraineType106(x){ return _nhIn(UKRAINE_IDS,x); }
 function ukraineGateOpen106(){ return _nhGatePath("ukraineGateOpen106","ukraine106","somali"); } /* WAVE-106-UKRAINE：通關索馬里裂境（上一波裂境）／獻納／試煉三路開門 */
 function noonWarnS106(){ return (hasOp("guan-noon106")) ? NOON_PHASE.opWarnS : NOON_PHASE.warnS; }
 function noonPhaseAt106(t){ const x=((t%NOON_PHASE.cycleS)+NOON_PHASE.cycleS)%NOON_PHASE.cycleS; return x<NOON_PHASE.dawnS? "dawn" : (x<NOON_PHASE.dawnS+NOON_PHASE.noonS? "noon" : "dusk"); }
@@ -3078,7 +3069,7 @@ const MIRAGE_PHASE = { cycleS:12, solidS:8, mirageS:4, warnS:2, opWarnS:4, gearP
 const LONG_EAR = { radius:220, stackEveryS:2, opStackEveryS:4, cap:5, gearCap:3, perStackDmgPct:0.06, runePerStackDmgPct:0.03, decayEveryS:3 };
 const SOMALI_IDS = ["shimbir105","caynab105","ismaris105","wiilwaal105","guled105","xuur105","shimbirking105","xuurking105","ismarisecho105","wiilwaalecho105","caynabecho105","guledking105","dhegdheer105","arawelo105","waaq105"];
 const SOMALI_POOL_IDS = ["shimbir105","caynab105","ismaris105","wiilwaal105","guled105","xuur105"];
-function isSomaliType105(x){ return SOMALI_IDS.indexOf(x)>=0; }
+function isSomaliType105(x){ return _nhIn(SOMALI_IDS,x); }
 function somaliGateOpen105(){ return _nhGatePath("somaliGateOpen105","somali105","kalunga"); } /* WAVE-105-SOMALIA：通關卡倫加裂境（上一波裂境）／獻納／試煉三路開門 */
 function mirageWarnS105(){ return (hasOp("guan-mirage105")) ? MIRAGE_PHASE.opWarnS : MIRAGE_PHASE.warnS; }
 function miragePhaseAt105(t){ const x=((t%MIRAGE_PHASE.cycleS)+MIRAGE_PHASE.cycleS)%MIRAGE_PHASE.cycleS; return x<MIRAGE_PHASE.solidS? "solid" : "mirage"; }
@@ -3135,7 +3126,7 @@ const NKONDI_NAILS = { cap:5, gearCap:3, perNailDmgPct:0.05, burstPerNail:2, bur
 const KONGO_IDS = ["nkisi104","mpungu104","nkita104","mpemba104","funza104","nkuyu104","ndoki104","nkisiecho104","mpembaecho104","nkondi104","kalunga_spirit104","mbumba104","nzambi104","nzambici104","kimpavita104"];
 const KONGO_POOL_IDS = ["nkisi104","mpungu104","nkita104","mpemba104","funza104","nkuyu104","ndoki104","nkisiecho104","mpembaecho104"];
 const NKONDI_IDS = ["nkondi104","nkisi104","nkisiecho104"];
-function isKongoType104(x){ return KONGO_IDS.indexOf(x)>=0; }
+function isKongoType104(x){ return _nhIn(KONGO_IDS,x); }
 function kalungaGateOpen104(){ return _nhGatePath("kalungaGateOpen","kalunga104","estonia"); } /* WAVE-104-KONGO：通關愛沙尼亞裂境（上一波裂境）／獻納／試煉三路開門 */
 function kalungaWarnS104(){ return (hasOp("du-kalunga104")) ? KALUNGA_PHASE.opWarnS : KALUNGA_PHASE.warnS; }
 function kalungaPhaseAt104(t){ const x=((t%KALUNGA_PHASE.cycleS)+KALUNGA_PHASE.cycleS)%KALUNGA_PHASE.cycleS; return x<KALUNGA_PHASE.livingS? "living" : "dead"; }
@@ -3196,7 +3187,7 @@ const PUUK_HOARD = { radius:150, takenMul:0.85, gearTakenMul:0.925, runeTakenMul
 const VANAPAGAN_HORNS = { count:2, hpFrac:0.20, rewardJade:8, matName:"角料", breakDmgMul:0.85 };
 const EST_IDS = ["kratt103","puuk103","nakk103","libahunt103","kodukaija103","tont103","noid103","pisuhand103","hiid103","metsaema103","tuuleema103","veteema103","kalevipoeg103","vanapagan103","taara103"];
 const EST_POOL_IDS = ["kratt103","puuk103","nakk103","libahunt103","kodukaija103","tont103"];
-function isEstoniaType103(x){ return EST_IDS.indexOf(x)>=0; }
+function isEstoniaType103(x){ return _nhIn(EST_IDS,x); }
 function estoniaGateOpen103(){ return _nhGatePath("estoniaGateOpen103","kalevipoeg103","asturias"); } /* WAVE-103-ESTONIA：通關阿斯圖里亞斯裂境（上一波裂境）／獻納／試煉三路開門 */
 function krattWarnS103(){ return (hasOp("guan-kratt103")) ? KRATT_CYCLE.opWarnS : KRATT_CYCLE.warnS; }
 function krattCycleS103(){ return KRATT_CYCLE.workS + krattWarnS103() + KRATT_CYCLE.windowS; }
@@ -3250,7 +3241,7 @@ const NUBERU_CYCLE = { cycleS:24, calmS:12, warnS:4, opWarnS:6, windowS:8, atkMu
 const CUELEBRE_HOARD = { radius:150, takenMul:0.85, gearTakenMul:0.925, runeTakenMul:0.93, dmgPct:0.10, gearDmgPct:0.05, hp:260, lootJade:12, respawnS:18 };
 const AST_IDS = ["grancuelebre102","xana102","cuelebre102","trasgu102","busgosu102","diañu102","guaxa102","guestia102","xanareina102","guestialord102","nuberu102","xanaecho102"];
 const AST_POOL_IDS = ["xana102","cuelebre102","trasgu102","busgosu102","diañu102","guaxa102","guestia102","xanaecho102"];
-function isAsturiasType102(x){ return AST_IDS.indexOf(x)>=0; }
+function isAsturiasType102(x){ return _nhIn(AST_IDS,x); }
 function asturiasGateOpen102(){ return _nhGatePath("asturiasGateOpen102","nuberu102","isleofman"); }
 function stormWarnS102(){ return (hasOp("guan-storm102")) ? NUBERU_CYCLE.opWarnS : NUBERU_CYCLE.warnS; }
 function stormCycleS102(){ return NUBERU_CYCLE.calmS + stormWarnS102() + NUBERU_CYCLE.windowS; }
@@ -3299,7 +3290,7 @@ const MANNANAN_CYCLE = { cycleS:29, calmS:15, warnS:5, opWarnS:7, windowS:9, atk
 const TRISKELION_STACK = { maxStacks:8, gearMaxStacks:6, spdPerStack:0.03, atkPerStack:0.03, runeSpdPerStack:0.02, runeAtkPerStack:0.01, rootS:1.3, opRootS:0.8 };
 const IOM_IDS = ["granbuggane101","buggane101","moddey101","fenodyree101","glashtin101","tarroo101","lhiannan101","phynnodderee101","moddeyking101","kingorry101","manannan101","moddeyecho101"];
 const IOM_POOL_IDS = ["buggane101","moddey101","fenodyree101","glashtin101","tarroo101","lhiannan101","phynnodderee101","moddeyecho101"];
-function isManxType101(x){ return IOM_IDS.indexOf(x)>=0; }
+function isManxType101(x){ return _nhIn(IOM_IDS,x); }
 function isleofmanGateOpen101(){ return _nhGatePath("isleofmanGateOpen101","manannan101","balearic"); }
 function cloakWarnS101(){ return (hasOp("guan-cloak101")) ? MANNANAN_CYCLE.opWarnS : MANNANAN_CYCLE.warnS; }
 function cloakCycleS101(){ return MANNANAN_CYCLE.calmS + cloakWarnS101() + MANNANAN_CYCLE.windowS; }
@@ -9513,7 +9504,7 @@ const FUSION_PANEL_STR = {
   reverse:{zht:"反查",en:"Reverse",ja:"逆引き",ko:"역조회"},
   chart:{zht:"合靈圖・本體邊數（新怪價值 = 佢喺圖上新增嘅邊數：做材料路線＋做結果路線）",en:"The chart — edge counts (a new monster's value = edges it adds: routes as material + routes as result)",ja:"合霊図・辺数（新しい怪の価値 = 図に追加する辺：素材ルート＋結果ルート）",ko:"합령도・간선 수(새 몬스터의 가치 = 도에 추가하는 간선: 소재 루트 + 결과 루트)"}
 };
-function fusionPanelStr(k){ const s=FUSION_PANEL_STR[k]; return s? (s[LANG]||s.en||s.zht) : k; }
+function fusionPanelStr(k){ return _nhStr(FUSION_PANEL_STR,k); }
 function fusionPanelHtml(){
   const L=LANG;
   let h='<span class="px" style="font-size:.52rem;color:#c9b8f0">WAVE-6-FUSION — '+fusionPanelStr("title")+'</span>';
@@ -10250,7 +10241,7 @@ const SHANHAI_STR = {
   runeLine:{ zht:"地區護符：淨澤符（pureseal）— 相柳毒澤招牌可穿戴護符，入符文鑲嵌格：企喺污染澤入面受嘅污染傷害減半。", en:"Region charm: Pureseal — the marsh's signature wearable charm for the rune socket: pollution damage taken while standing in a pool is halved.", ja:"地域の護符：浄澤符（pureseal）— 相柳毒沼の看板護符、ルーンソケット用：毒沼に立っている間の汚染ダメージが半減。", ko:"지역 부적: 정택부(pureseal) — 상류 독늪의 간판 부적, 룬 소켓용: 독 웅덩이에 서 있는 동안 받는 오염 피해가 절반이 된다." },
   kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, keeper:{zht:"守澤",en:"keeper",ja:"守り手",ko:"수호자"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"} }
 };
-function shanhaiStr(k){ const s=SHANHAI_STR[k]; return s ? (s[LANG]||s.en||s.zht) : k; }
+function shanhaiStr(k){ return _nhStr(SHANHAI_STR,k); }
 function shanhaiGodDone(){ const F=fusionOf(); if(!F||!F.reg) return []; return SHANHAI_NEW.concat(["xiangliu"]).filter(id=>F.reg[id]); }
 function shanhaiCellDone(c){ if(c.id==="gods") return shanhaiGodDone().length>0; if(c.id==="yazhi") return ((SAVE.speciesKills||{}).yazhi||0)>=1; return codexStateOf(c.id).st!=="未見聞"; }
 function regionShanhaiState(){ const cells=SHANHAI_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.xiwangmu.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:shanhaiCellDone(c) })); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length }; }
@@ -10304,7 +10295,7 @@ const MESO_STR = {
   runeLine:{ zht:"地區護符：楔文符（wedgeseal）— 原初鹽海招牌可穿戴護符，入符文鑲嵌格：安祖攜贓上限減半（玉 12→6・道具 2→1）。", en:"Region charm: Wedgeseal — the Salt Sea's signature wearable charm for the rune socket: Anzu's carry caps are halved (Jade 12→6, items 2→1).", ja:"地域の護符：楔文符（wedgeseal）— 原初の塩海の看板護符、ルーンソケット用：アンズの携行上限が半減（玉 12→6・アイテム 2→1）。", ko:"지역 부적: 쐐기부(wedgeseal) — 원초 소금바다의 간판 부적, 룬 소켓용: 안주의 소지 상한이 절반(옥 12→6・아이템 2→1)." },
   kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, keeper:{zht:"守門",en:"gate keeper",ja:"守門",ko:"수문"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"} }
 };
-function mesoStr(k){ const s=MESO_STR[k]; return s ? (s[LANG]||s.en||s.zht) : k; }
+function mesoStr(k){ return _nhStr(MESO_STR,k); }
 function mesoGodDone(){ return mardukGateOpen() ? (SAVE.gilgaLesson ? "both" : "gate") : (SAVE.gilgaLesson ? "lesson" : ""); }
 function mesoCellDone(c){ if(c.id==="gods") return !!mesoGodDone(); if(c.id==="tiamat") return ((SAVE.speciesKills||{}).tiamat||0)>=1; return codexStateOf(c.id).st!=="未見聞"; }
 function regionMesoState(){ const cells=MESO_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.marduk.name+"・"+MONSTER_CORE.gilgamesh.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:mesoCellDone(c) })); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length }; }
@@ -10376,7 +10367,7 @@ const INDIA_STR = {
   chainThunder:{ zht:"同源異傳・雷神鏈", en:"Same-source chain — Thunder God", ja:"同源異伝・雷神の連鎖", ko:"동원 이전・뇌신 연쇄" },
   kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, keeper:{zht:"守門",en:"gate keeper",ja:"守門",ko:"수문"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"} }
 };
-function indiaStr(k){ const s=INDIA_STR[k]; return s ? (s[LANG]||s.en||s.zht) : k; }
+function indiaStr(k){ return _nhStr(INDIA_STR,k); }
 function indiaCellDone(c){ if(c.id==="gods") return ganeshaGateOpen(); return codexStateOf(c.id).st!=="未見聞"; }
 function regionIndiaState(){ const cells=INDIA_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.ganesha.name+"・"+MONSTER_CORE.garuda.name+"・"+MONSTER_CORE.indra.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:indiaCellDone(c) })); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length }; }
 /* 世界蛇鏈（world_serpent）：印度格那伽今波登記 — 那伽（印度・本體）↔ 耶夢加得（北歐・參照）↔ 阿佩普（埃及・本體）↔ 巴庫那瓦（東南亞・參照）；蛇豹係埃及第二格（Wave 12 登記）。
@@ -10485,7 +10476,7 @@ const CELTIC_STR = {
   runeLine:{ zht:"地區護符：三葉符（triskele）— 霧之裂境招牌可穿戴護符，入符文鑲嵌格：企喺霧入面視野懲罰減半。誓石符（oathstone）：破誓詛咒懲罰減半。", en:"Region charms: Triskele — the Mist Rift signature wearable charm for the rune socket: halves the in-mist vision penalty. Oathstone: halves the Geas curse penalty.", ja:"地域の護符：三葉符（triskele）— 霧の裂境の看板護符、ルーンソケット用：霧の中の視界ペナルティ半減。誓石符（oathstone）：破誓の呪いのペナルティ半減。", ko:"지역 부적: 삼엽부(triskele) — 안개 열경의 간판 부적, 룬 소켓용: 안개 속 시야 페널티 절반. 서석부(oathstone): 파서 저주 페널티 절반." },
   kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"} }
 };
-function celticStr(k){ const s=CELTIC_STR[k]; return s ? (s[LANG]||s.en||s.zht) : k; }
+function celticStr(k){ return _nhStr(CELTIC_STR,k); }
 function celticCellDone(c){ if(c.id==="gods") return celticGateOpen(); return codexStateOf(c.id).st!=="未見聞"; }
 function regionCelticState(){ const cells=CELTIC_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.morrigan.name+"・"+MONSTER_CORE.dagda.name+"・"+MONSTER_CORE.lugh.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:celticCellDone(c) })); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length }; }
 function regionCelticHtml(){
@@ -10536,7 +10527,7 @@ const SLAVIC_STR = {
   thunderNote:{ zht:"雷神鏈：因陀羅 → 托爾 → 佩倫 → 尚戈 — 佩倫格已開格；尚戈格 WAVE-15 亦已入界（npc_god・十字路口裂境神頁）— 全鏈睇雷神鏈頁（營地・雷神鏈）。", en:"Thunder chain: Indra → Thor → Perun → Shango — the Perun cell is open; the Shango cell also entered in WAVE 15 (npc_god, Crossroads Rift god page) — see the thunder-chain page (camp, Thunder Chain).", ja:"雷神の鎖：インドラ → トール → ペルーン → シャンゴ — ペルーン格は開放済み；シャンゴ格も WAVE-15 で入界した（npc_god・十字路裂境の神ページ）— 全鎖は雷神の鎖ページで（キャンプ・雷神の鎖）。", ko:"뇌신 사슬: 인드라 → 토르 → 페룬 → 샹고 — 페룬 칸은 열렸고, 샹고 칸도 WAVE-15에서 입계했다(npc_god・십자로 열경 신 페이지) — 전체 사슬은 뇌신 사슬 페이지에서(캠프・뇌신 사슬)." },
   kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"} }
 };
-function slavicStr(k){ const s=SLAVIC_STR[k]; return s ? (s[LANG]||s.en||s.zht) : k; }
+function slavicStr(k){ return _nhStr(SLAVIC_STR,k); }
 function slavicCellDone(c){ if(c.id==="gods") return slavicGateOpen(); if(c.id==="birds") return codexStateOf("alkonost").st!=="未見聞" && codexStateOf("sirin").st!=="未見聞"; return codexStateOf(c.id).st!=="未見聞"; }
 function regionSlavicState(){ const cells=SLAVIC_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.veles.name+"・"+MONSTER_CORE.perun.name : (c.id==="birds" ? MONSTER_CORE.alkonost.name+"・"+MONSTER_CORE.sirin.name : (MONSTER_CORE[c.id]||{}).name||c.id)), done:slavicCellDone(c) })); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length }; }
 function regionSlavicHtml(){
@@ -10591,7 +10582,7 @@ const WA_STR = {
   runeLine:{ zht:"地區護符：十字符（crossseal）— 十字路口裂境招牌可穿戴護符，入符文鑲嵌格：埃舒之契代價減半。線符（threadseal）：巢主擊殺故事線 +1（3→4）。", en:"Region charms: Crossseal — the Crossroads Rift signature wearable charm for the rune socket: halves Eshu bargain costs. Threadseal: lair-boss kills drop +1 story thread (3→4).", ja:"地域の護符：十字符（crossseal）— 十字路裂境の看板護符、ルーンソケット用：エシュの契の代価半減。線符（threadseal）：巣主撃破の物語の糸 +1（3→4）。", ko:"지역 부적: 십자부(crossseal) — 십자로 열경의 간판 부적, 룬 소켓용: 에슈 계약 대가 절반. 선부(threadseal): 소굴 주인 처치 시 이야기 실 +1(3→4)." },
   kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"} }
 };
-function waStr(k){ const s=WA_STR[k]; return s ? (s[LANG]||s.en||s.zht) : k; }
+function waStr(k){ return _nhStr(WA_STR,k); }
 function waCellDone(c){ if(c.id==="gods") return westAfricaGateOpen(); return codexStateOf(c.id).st!=="未見聞"; }
 function regionWestAfricaState(){ const cells=WA_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.eshu.name+"・"+MONSTER_CORE.shango.name+"・"+MONSTER_CORE.anansi.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:waCellDone(c) })); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length }; }
 function regionWestAfricaHtml(){
@@ -10647,7 +10638,7 @@ godShut:{ zht:"未開 — 通關十字路口三角洲／獻納 200 玉開門（�
 runeLine:{ zht:"地區護符：迴聲符（echosigil）— 羽蛇裂境招牌可穿戴護符，入符文鑲嵌格：迦馬索茨迴聲域半徑 −25%（兼係地區完成儀式嘅「羽蛇之印」）。雙生符（twinsigil）：雙生連結攤分 50%→25%。", en:"Region charms: Echosigil — the Feathered-Serpent Rift signature wearable charm for the rune socket: Camazotz echo-zone radius −25% (it is also the region-completion 'Feathered-Serpent Seal'). Twinsigil: the twin link's split drops 50% → 25%.", ja:"地域の護符：反響符（echosigil）— 羽蛇裂境の看板護符、ルーンソケット用：カマソッの反響域半径 −25%（地域完成儀式の「羽蛇の印」でもある）。双生符（twinsigil）：双生連結の振分 50%→25%。", ko:"지역 부적: 반향부(echosigil) — 우사 열경의 간판 부적, 룬 소켓용: 카마소츠 반향역 반경 −25%(지역 완성 의식의 '우사의 인'이기도 하다). 쌍생부(twinsigil): 쌍둥이 연결 분담 50%→25%."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function mesoamStr(k){ const s=MESOAM_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function mesoamStr(k){ return _nhStr(MESOAM_STR,k); }
 function mesoamCellDone(c){ if(c.id==="gods") return mesoGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionMesoamericaState(){ const cells=MESOAM_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods"? MONSTER_CORE.quetzalcoatl.name+"・"+MONSTER_CORE.tezcatlipoca.name+"・"+MONSTER_CORE.mictlantecuhtli.name: (MONSTER_CORE[c.id]||{}).name||c.id), done:mesoamCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionMesoamericaHtml(){
@@ -10701,7 +10692,7 @@ godShut:{ zht:"未開 — 通關羽蛇神殿／獻納 200 玉開門（營地神�
 runeLine:{ zht:"地區護符：飛頭符（flightsigil）— 湄公裂境招牌可穿戴護符，入符文鑲嵌格：夜形三頭嘅夜傷減半（兼係地區完成儀式嘅印）。歸路符（mazesigil）：迷路擰轉同餘韻減半。", en:"Region charms: Flightsigil — the Mekong Rift signature wearable charm for the rune socket: halves the flying-head trio's night damage (it is also the region-completion seal). Mazesigil: halves the maze's rotation and linger.", ja:"地域の護符：飛頭符（flightsigil）— メコン裂境の看板護符、ルーンソケット用：飛頭三形の夜ダメージ半減（地域完成儀式の印でもある）。帰路符（mazesigil）：迷いの転回と余韻を半減。", ko:"지역 부적: 비두부(flightsigil) — 메콩 열경의 간판 부적, 룬 소켓용: 비두 삼형의 밤 피해 절반(지역 완성 의식의 인이기도 하다). 귀로부(mazesigil): 미로의 회전과 잔향을 절반으로."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function seasiaStr(k){ const s=SEASIA_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function seasiaStr(k){ return _nhStr(SEASIA_STR,k); }
 function seasiaCellDone(c){ return codexStateOf(c.id).st!=="未見聞";}
 function regionSeasiaState(){ const cells=SEASIA_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(MONSTER_CORE[c.id]||{}).name||c.id, done:seasiaCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionSeasiaHtml(){
@@ -10771,7 +10762,7 @@ godShut:{ zht:"未開 — 通關羽蛇神殿／獻納 200 玉開門（營地神�
 runeLine:{ zht:"地區護符：昇龍符（dragonsigil）— 檀君裂境招牌可穿戴護符，入符文鑲嵌格：升龍後螭龍嘅傷害加成壓低（兼係地區完成儀式嘅印）。破幻符（phantomsigil）：鬼怪幻影鬼火爆傷減半。", en:"Region charms: Dragonsigil — the Dangun Rift signature wearable charm for the rune socket: cuts the ascended Imugi's damage bonus (it is also the region-completion seal). Phantomsigil: halves phantom ghost-fire burst damage.", ja:"地域の護符：昇龍符（dragonsigil）— 檀君裂境の看板護符、ルーンソケット用：昇龍後のイムギのダメージ倍率を下げる（地域完成儀式の印でもある）。破幻符（phantomsigil）：幻影の鬼火爆発ダメージ半減。", ko:"지역 부적: 승룡부(dragonsigil) — 단군 열경의 간판 부적, 룬 소켓용: 승룡한 이무기의 피해 배율을 낮춘다(지역 완성 의식의 인이기도 하다). 파환부(phantomsigil): 환영 귀화 폭발 피해 절반."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function koreaStr(k){ const s=KOREA_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function koreaStr(k){ return _nhStr(KOREA_STR,k); }
 function koreaCellDone(c){ if(c.id==="gods") return koreaGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionKoreaState(){ const cells=KOREA_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.dangun.name+"・"+MONSTER_CORE.hwanung.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:koreaCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionKoreaHtml(){
@@ -10841,7 +10832,7 @@ godShut:{ zht:"未開 — 通關萊亞克之林／獻納 200 玉開門（營地�
 runeLine:{ zht:"地區護符：解毒符（venomsigil）— 蛇毒每秒蝕傷減半，入符文鑲嵌格。神鳥符（feathersigil）：第二風復活 50%→65%。達馬萬德裂境嘅完成印係神鳥之羽（紀念）— 唔係護符，係西穆爾格認你行完呢一界嘅信物。", en:"Region charms: Venomsigil — halves the venom burn per second, for the rune socket. Feathersigil: the Second Wind revives at 65% instead of 50%. The Damavand Rift's completion seal is the Simurgh Feather (keepsake) — not a charm, but the Simurgh's token that you walked this realm to its end.", ja:"地域の護符：解毒符（venomsigil）— 蛇毒の毎秒浸食を半減、ルーンソケット用。神鳥符（feathersigil）：第二の風の復活が 50%→65%。ダマヴァンド裂境の完成の印は神鳥の羽（記念）— 護符ではなく、この界を歩き終えた証としてシームルグが認めた信物。", ko:"지역 부적: 해독부(venomsigil) — 뱀독 초당 침식 절반, 룬 소켓용. 신조부(feathersigil): 제2의 바람 부활 50%→65%. 다마반드 열경의 완성 인은 신조의 깃털(기념) — 부적이 아니라, 이 경계를 끝까지 걸었다고 시무르그가 인정한 신물이다."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function persiaStr(k){ const s=PERSIA_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function persiaStr(k){ return _nhStr(PERSIA_STR,k); }
 function persiaCellDone(c){ if(c.id==="gods") return persiaGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionPersiaState(){ const cells=PERSIA_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.simurgh.name+"・"+MONSTER_CORE.mithra.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:persiaCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionPersiaHtml(){
@@ -10896,7 +10887,7 @@ godShut:{ zht:"未開 — 通關萊亞克之林／獻納 200 玉開門（營地�
 runeLine:{ zht:"地區護符：避鷹符（condorsigil）— 神鷹俯衝落點傷害減半，入符文鑲嵌格。梯田符（terracesigil）：高地傷害加成 15%→25%，兼安第斯裂境完成印 — 因蒂認你行完呢一界嘅信物。", en:"Region charms: Condorsigil — halves Condor Dive landing damage, for the rune socket. Terracesigil: the high-ground bonus rises from 15% to 25%, and it is also the Andean Rift's completion seal — Inti's token that you walked this realm to its end.", ja:"地域の護符：避鷹符（condorsigil）— 神鷹の急降下の着地ダメージを半減、ルーンソケット用。棚田符（terracesigil）：高地ボーナスが 15%→25%、かつアンデス裂境の完成の印 — この界を歩き終えた証としてインティが認めた信物。", ko:"지역 부적: 피응부(condorsigil) — 신응 급강하 착지 피해 절반, 룬 소켓용. 계단밭 부적(terracesigil): 고지 보너스 15%→25%, 안데스 열경의 완성 인 — 이 경계를 끝까지 걸었다고 인티가 인정한 신물이다."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function andesStr(k){ const s=ANDES_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function andesStr(k){ return _nhStr(ANDES_STR,k); }
 function andesCellDone(c){ if(c.id==="gods") return andesGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionAndesState(){ const cells=ANDES_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.inti.name+"・"+MONSTER_CORE.viracocha.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:andesCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionAndesHtml(){
@@ -10950,7 +10941,7 @@ godShut:{ zht:"未開 — 通關安第斯高原／獻納 200 玉開門（營地�
 runeLine:{ zht:"地區護符：歌聲符（songsigil）— 盧恩歌攻速懲罰減半，入符文鑲嵌格。磨符（samposigil）：三星磨金態獲玉 ×1.5→×2.0，兼卡勒瓦拉裂境完成印 — 維納莫寧認你行完呢一界嘅信物。", en:"Region charms: Songsigil — halves the Rune Song attack-speed penalty, for the rune socket. Millsigil: the Sampo's gold state pays jade ×1.5→×2.0, and it is also the Kalevala Rift's completion seal — Väinämöinen's token that you walked this realm to its end.", ja:"地域の護符：歌聲符（songsigil）— ルーンの歌の攻撃速度ペナルティを半減、ルーンソケット用。磨符（samposigil）：サンポの金状態の獲玉が ×1.5→×2.0、かつカレワラ裂境の完成の印 — この界を歩き終えた証としてヴァイナモイネンが認めた信物。", ko:"지역 부적: 가성부(songsigil) — 룬의 노래 공격 속도 페널티 절반, 룬 소켓용. 마부(samposigil): 삼포 금 상태 획득 옥 ×1.5→×2.0, 칼레발라 열경의 완성 인 — 이 경계를 끝까지 걸었다고 바이나모이넨이 인정한 신물이다."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function kalevalaStr(k){ const s=KALEVALA_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function kalevalaStr(k){ return _nhStr(KALEVALA_STR,k); }
 function kalevalaCellDone(c){ if(c.id==="gods") return kalevalaGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionKalevalaState(){ const cells=KALEVALA_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.vainamoinen.name+"・"+MONSTER_CORE.ilmarinen.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:kalevalaCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionKalevalaHtml(){
@@ -11011,7 +11002,7 @@ godShut:{ zht:"未開 — 通關波赫約拉／獻納 200 玉開門（營地神�
 runeLine:{ zht:"地區護符：風符（windsigil）— 草原風對草原怪嘅移速加成減半，入符文鑲嵌格，兼騰格里裂境完成印 — 騰格里認你行完呢一界嘅信物。連攜符（pairsigil）：雙生連攜技傷害再 ×0.5。", en:"Region charms: Windsigil — halves the steppe wind's speed bonus for steppe beasts, for the rune socket, and it is also the Tengri Rift's completion seal — Tengri's token that you walked this realm to its end. Pairsigil: Paired Combo damage ×0.5 again.", ja:"地域の護符：風符（windsigil）— 草原の風が草原の獣に与える移動ボーナスを半減、ルーンソケット用、かつテングリ裂境の完成の印 — この界を歩き終えた証としてテングリが認めた信物。連攜符（pairsigil）：双生連携のダメージがさらに ×0.5。", ko:"지역 부적: 풍부(windsigil) — 초원의 바람이 초원 괴수에게 주는 이동 보너스를 절반으로, 룬 소켓용, 텡그리 열경의 완성 인 — 이 경계를 끝까지 걸었다고 텡그리가 인정한 신물이다. 연계부(pairsigil): 쌍생 연계 피해가 다시 ×0.5."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function mongoliaStr(k){ const s=MONGOLIA_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function mongoliaStr(k){ return _nhStr(MONGOLIA_STR,k); }
 function mongoliaCellDone(c){ if(c.id==="gods") return mongoliaGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionMongoliaState(){ const cells=MONGOLIA_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.tengri.name+"・"+MONSTER_CORE.ulgen.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:mongoliaCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionMongoliaHtml(){
@@ -11072,7 +11063,7 @@ godShut:{ zht:"未開 — 通關額爾古納／獻納 200 玉開門（營地神�
 runeLine:{ zht:"地區護符：願符（wishsigil）— 許願代價減半，入符文鑲嵌格，兼伊拉姆裂境完成印 — 胡巴爾認你行完呢一界嘅信物。沙符（sandsigil）：沙暴對沙漠系怪嘅移速加成減半。", en:"Region charms: Wishsigil — halves the cost of a wish, for the rune socket, and it is also the Iram Rift's completion seal — Hubal's token that you walked this realm to its end. Sandsigil: halves the sandstorm's speed bonus for desert beasts.", ja:"地域の護符：願符（wishsigil）— 願いの代償を半減、ルーンソケット用、かつイラム裂境の完成の印 — この界を歩き終えた証としてフバルが認めた信物。砂符（sandsigil）：砂嵐が砂漠の獣に与える移動ボーナスを半減。", ko:"지역 부적: 원부(wishsigil) — 소원의 대가를 절반으로, 룬 소켓용, 이람 열경의 완성 인 — 이 경계를 끝까지 걸었다고 후발이 인정한 신물이다. 사부(sandsigil): 모래폭풍이 사막 괴수에게 주는 이동 보너스를 절반으로."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function arabiaStr(k){ const s=ARABIA_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function arabiaStr(k){ return _nhStr(ARABIA_STR,k); }
 function arabiaCellDone(c){ if(c.id==="gods") return arabiaGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionArabiaState(){ const cells=ARABIA_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.hubal.name+"・"+MONSTER_CORE.allat.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:arabiaCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionArabiaHtml(){
@@ -11120,7 +11111,7 @@ godShut:{ zht:"未開 — 通關伊拉姆裂境／獻納 200 玉開門（營地�
 runeLine:{ zht:"地區護符：琥珀符（ambersigil）— 聖林回復 +1 命／秒，入符文鑲嵌格，兼琥珀裂境完成印 — 萊瑪認你行完呢一界嘅信物。雷符（thundersigil）：雷印落雷 +30 傷。", en:"Region charms: Ambersigil — Sacred Grove regen +1 HP/s, for the rune socket, and it is also the Amber Rift's completion seal — Laima's token that you walked this realm to its end. Thundersigil: thunder-mark bolts +30 damage.", ja:"地域の護符：琥珀符（ambersigil）— 聖林の回復 +1 HP／秒、ルーンソケット用、かつ琥珀裂境の完成の印 — この界を歩き終えた証としてライマが認めた信物。雷符（thundersigil）：雷印の落雷 +30 ダメージ。", ko:"지역 부적: 호박 부적(ambersigil) — 성림 회복 +1 HP/초, 룬 소켓용, 호박 열경의 완성 인 — 이 경계를 끝까지 걸었다고 라이마가 인정한 신물이다. 뇌부(thundersigil): 뇌인 낙뢰 +30 피해."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function balticStr(k){ const s=BALTIC_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function balticStr(k){ return _nhStr(BALTIC_STR,k); }
 function balticCellDone(c){ if(c.id==="gods") return balticGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionBalticState(){ const cells=BALTIC_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.laima.name+"・"+MONSTER_CORE.perkunas.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:balticCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionBalticHtml(){
@@ -11168,7 +11159,7 @@ godShut:{ zht:"未開 — 通關琥珀深淵／獻納 200 玉開門（營地神�
 runeLine:{ zht:"地區護符：雷鳥符（stormsigil）— 靈界相位重返衝擊傷害減半，入符文鑲嵌格，兼雷鳥裂境完成印 — 渡鴉認你行完呢一界嘅信物。散群符（packsigil）：群獵傷害加成再削一半。", en:"Region charms: Stormsigil — halves Spirit Phase return-shock damage, for the rune socket, and it is also the Thunderbird Rift's completion seal — Raven's token that you walked this realm to its end. Packsigil: halves the Pack Hunt damage bonus again.", ja:"地域の護符：雷鳥符（stormsigil）— 霊界位相の帰還衝撃ダメージ半減、ルーンソケット用、かつ雷鳥裂境の完成の印 — この界を歩き終えた証としてレイヴンが認めた信物。散群符（packsigil）：群れ狩りのダメージボーナスをさらに半分に。", ko:"지역 부적: 뇌조 부적(stormsigil) — 영계 위상 귀환 충격 피해 절반, 룬 소켓용, 뇌조 열경의 완성 인 — 이 경계를 끝까지 걸었다고 레이븐이 인정한 신물이다. 산군 부적(packsigil): 무리 사냥 피해 보너스를 다시 절반으로."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function namericaStr(k){ const s=NAMERICA_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function namericaStr(k){ return _nhStr(NAMERICA_STR,k); }
 function namericaCellDone(c){ if(c.id==="gods") return northAmericaGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionNorthAmericaState(){ const cells=NAMERICA_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.raven.name+"・"+MONSTER_CORE.kokopelli.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:namericaCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionNorthAmericaHtml(){
@@ -11222,7 +11213,7 @@ godShut:{ zht:"未開 — 通關雷鳥峰／獻納 200 玉開門（營地神盤�
 runeLine:{ zht:"地區護符：極光符（aurorasigil）— 極光大盛對因紐特系嘅移速加成減半，入符文鑲嵌格，兼極光裂境完成印 — 賽德娜認你行完呢一界嘅信物。暖符（warmsigil）：寒氣懲罰減半。", en:"Region charms: Aurorasigil — halves the aurora bright-window speed bonus for Inuit beasts, for the rune socket, and it is also the Aurora Rift's completion seal — Sedna's token that you walked this realm to its end. Warmsigil: halves Chill penalties.", ja:"地域の護符：極光符（aurorasigil）— オーロラ大盛のイヌイット系への速度ボーナス半減、ルーンソケット用、かつオーロラ裂境の完成の印 — この界を歩き終えた証としてセドナが認めた信物。暖符（warmsigil）：寒気ペナルティ半減。", ko:"지역 부적: 극광 부적(aurorasigil) — 오로라 대성 시 이누이트계 속도 보너스를 절반으로, 룬 소켓용, 오로라 균열의 완성 인 — 이 경계를 끝까지 걸었다고 세드나가 인정한 신물이다. 난부(warmsigil): 한기 페널티 절반."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function auroraStr(k){ const s=AURORA_CODEX_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function auroraStr(k){ return _nhStr(AURORA_CODEX_STR,k); }
 function auroraCellDone(c){ if(c.id==="gods") return auroraGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionAuroraState(){ const cells=AURORA_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.sedna.name+"・"+MONSTER_CORE.nanook.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:auroraCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionAuroraHtml(){
@@ -11277,7 +11268,7 @@ godShut:{ zht:"未開 — 通關冰海裂口／獻納 200 玉開門（營地神�
 runeLine:{ zht:"地區護符：龍仙符（longtiensigil）— 洪水蝕傷減半，入符文鑲嵌格，兼龍仙裂境完成印 — 雒龍君認你行完呢一界嘅信物。避洪符（floodsigil）：洪窗低地減速懲罰減半。", en:"Region charms: Dragon-Fairy Sigil — halves flood erosion damage, for the rune socket, and it is also the Dragon-Fairy Rift's completion seal — Lac Long Quan's token that you walked this realm to its end. Floodsigil: halves the flood-window low-ground slow penalty.", ja:"地域の護符：龍仙符（longtiensigil）— 洪水の浸食ダメージ半減、ルーンソケット用、かつ龍仙裂境の完成の印 — この界を歩き終えた証として雒龍君が認めた信物。避洪符（floodsigil）：洪水ウィンドウの低地減速ペナルティ半減。", ko:"지역 부적: 용선 부적(longtiensigil) — 홍수 침식 피해를 절반으로, 룬 소켓용, 용선 균열의 완성 인 — 이 경계를 끝까지 걸었다고 락롱꽌이 인정한 신물이다. 피홍 부적(floodsigil): 홍수 창 저지대 감속 페널티 절반."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function vietnamStr(k){ const s=VIETNAM_CODEX_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function vietnamStr(k){ return _nhStr(VIETNAM_CODEX_STR,k); }
 function vietnamCellDone(c){ if(c.id==="gods") return vietnamGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionVietnamState(){ const cells=VIETNAM_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.laclongquan.name+"・"+MONSTER_CORE.auco.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:vietnamCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionVietnamHtml(){
@@ -11333,7 +11324,7 @@ godShut:{ zht:"未開 — 通關龍仙裂境／獻納 200 玉開門（營地神�
 runeLine:{ zht:"地區護符：喜瑪潘符（himmapansigil）— 夜叉守護圈減傷削弱，入符文鑲嵌格，兼喜瑪潘裂境完成印 — 因陀羅認你行完呢一界嘅信物。破霧符（mistbreaksigil）：喜瑪潘霧窗內玩家彈道散佈減半。", en:"Region charms: Himmapan Sigil — weakens the Yaksha guard ring's damage reduction, for the rune socket, and it is also the Himmapan Rift's completion seal — Phra Indra's token that you walked this realm to its end. Mistbreak Sigil: halves player projectile spread inside the Himmapan mist window.", ja:"地域の護符：ヒマパン符（himmapansigil）— ヤクシャ守護圏のダメージ軽減を弱め、ルーンソケット用、かつヒマパン裂境の完成の印 — この界を歩き終えた証としてプラ・インが認めた信物。破霧符（mistbreaksigil）：ヒマパンの霧の窓でプレイヤーの拡散が半減。", ko:"지역 부적: 히마판 부적(himmapansigil) — 야차 수호 원의 피해 경감을 약화시키고, 룬 소켓용이며, 히마판 균열의 완성 인 — 이 경계를 끝까지 걸었다고 프라 인이 인정한 신물이다. 파무 부적(mistbreaksigil): 히마판 안개 창에서 플레이어 확산 절반."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function thailandStr(k){ const s=THAILAND_CODEX_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function thailandStr(k){ return _nhStr(THAILAND_CODEX_STR,k); }
 function thailandCellDone(c){ if(c.id==="gods") return thailandGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 /* ================= WAVE-29-PHILIPPINES 菲律賓地區圖鑑（食月裂境） =================
    11 格 completable：7 新名冊＋2 精英＋巢主＋神頁（巴塔拉開門即收錄）。蘿拉阿嬤係講古者 NPC，唔入格（佢係引路人，唔係圖鑑對象）。
@@ -11367,7 +11358,7 @@ godShut:{ zht:"未開 — 通關喜瑪潘裂境／獻納 200 玉開門（營地�
 runeLine:{ zht:"地區護符：食月符（mooneatersigil）— 月蝕窗治療壓制減半，入符文鑲嵌格，兼食月裂境完成印 — 巴塔拉認你行完呢一界嘅信物。照影符（shadowsigil）：影行現身前嘅影 telegraph +1 秒。", en:"Region charms: Moon-Eater Sigil — halves the eclipse window's healing suppression, for the rune socket, and it is also the Moon-Eater Rift's completion seal — Bathala's token that you walked this realm to its end. Shadow Sigil: the shadow-walk return telegraph lasts +1s.", ja:"地域の護符：食月符（mooneatersigil）— 月蝕の窓の回復抑制を半分にし、ルーンソケット用、かつ食月裂境の完成の印 — この界を歩き終えた証としてバターラが認めた信物。照影符（shadowsigil）：影行の復帰 telegraph が +1 秒。", ko:"지역 부적: 식월 부적(mooneatersigil) — 월식 창의 회복 억제를 절반으로 줄이고, 룬 소켓용이며, 식월 균열의 완성 인 — 이 경계를 끝까지 걸었다고 바탈라가 인정한 신물이다. 조영 부적(shadowsigil): 그림자행 복귀 telegraph +1초."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function philippinesStr(k){ const s=PHILIPPINES_CODEX_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function philippinesStr(k){ return _nhStr(PHILIPPINES_CODEX_STR,k); }
 function philippinesCellDone(c){ if(c.id==="gods") return philippinesGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionPhilippinesState(){ const cells=PHILIPPINES_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.bathala.name+"・"+MONSTER_CORE.mariamakiling.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:philippinesCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionPhilippinesHtml(){
@@ -11416,7 +11407,7 @@ godShut:{ zht:"未開 — 通關食月裂境／獻納 200 玉開門（營地神�
 runeLine:{ zht:"地區護符：阿克蘇姆符（aksumsigil）— 鬣群加成減半，入符文鑲嵌格，兼阿克蘇姆裂境完成印 — 瑪琪達認你行完呢一界嘅信物。鎮靈符（trancesigil）：扎爾附靈治療減半。", en:"Region charms: Aksum Sigil — halves the pack-hunt bonus, for the rune socket, and it is also the Aksum Rift's completion seal — Makeda's token that you walked this realm to its end. Trance Sigil: Zar trance healing halved.", ja:"地域の護符：アクスム符（aksumsigil）— 鬣群ボーナスを半分にし、ルーンソケット用、かつアクスム裂境の完成の印 — この界を歩き終えた証としてマケダが認めた信物。鎮霊符（trancesigil）：ザール附霊の回復が半分。", ko:"지역 부적: 악숨 부적(aksumsigil) — 무리 보너스를 절반으로 줄이고, 룬 소켓용이며, 악숨 균열의 완성 인 — 이 경계를 끝까지 걸었다고 마케다가 인정한 신물이다. 진령 부적(trancesigil): 자르 부령 회복 절반."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function ethiopiaStr(k){ const s=ETHIOPIA_CODEX_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function ethiopiaStr(k){ return _nhStr(ETHIOPIA_CODEX_STR,k); }
 function ethiopiaCellDone(c){ if(c.id==="gods") return ethiopiaGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionEthiopiaState(){ const cells=ETHIOPIA_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.makeda.name+"・"+MONSTER_CORE.ezana.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:ethiopiaCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionEthiopiaHtml(){
@@ -11464,7 +11455,7 @@ godShut:{ zht:"未開 — 通關阿克蘇姆裂境／獻納 200 玉開門（營�
 runeLine:{ zht:"地區護符：兩河符（mesosigil）— 混沌潮加成減半，入符文鑲嵌格，兼兩河裂境完成印 — 吉爾伽美什認你行完呢一界嘅信物。解印符（jieyinsigil）：泥板護印吸收減半。", en:"Region charms: Two-Rivers Sigil — halves the chaos-tide bonus, for the rune socket, and it is also the Two-Rivers Rift's completion seal — Gilgamesh's token that you walked this realm to its end. Seal-loose Sigil: tablet-ward absorb halved.", ja:"地域の護符：両河符（mesosigil）— 混沌潮ボーナスを半分にし、ルーンソケット用、かつ両河裂境の完成の印 — この界を歩き終えた証としてギルガメシュが認めた信物。解印符（jieyinsigil）：泥板護印の吸収が半分。", ko:"지역 부적: 양하 부적(mesosigil) — 혼돈조 보너스를 절반으로 줄이고, 룬 소켓용이며, 양하 균열의 완성 인 — 이 경계를 끝까지 걸었다고 길가메시가 인정한 신물이다. 해인 부적(jieyinsigil): 점토판 호인 흡수 절반."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function mesopotamiaStr(k){ const s=MESOPOTAMIA_CODEX_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function mesopotamiaStr(k){ return _nhStr(MESOPOTAMIA_CODEX_STR,k); }
 function mesopotamiaCellDone(c){ if(c.id==="gods") return mesopotamiaGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionMesopotamiaState(){ const cells=MESOPOTAMIA31_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.gilgamesh.name+"・"+MONSTER_CORE.marduk.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:mesopotamiaCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionMesopotamiaHtml(){
@@ -11512,7 +11503,7 @@ godShut:{ zht:"未開 — 通關兩河裂境／獻納 200 玉開門（營地神�
 runeLine:{ zht:"地區護符：羅馬符（romansigil）— 羅馬怪戰面攻擊加成對你減半，入符文鑲嵌格，兼阿弗納斯裂境完成印 — 雅努斯認你行完呢一界嘅信物。安魂符（anhunsigil）：復返影子傷害 ×0.5。", en:"Region charms: Roman Sigil — halves the War-face attack bonus of Roman beasts against you, for the rune socket, and it is also the Avernus Rift's completion seal — Janus's token that you have walked this realm through. Soulsrest Sigil (anhunsigil): risen-shadow damage ×0.5.", ja:"地域のお守り：ローマの印 — ローマの獣の戦の面の攻撃ボーナスを半減。ルーンソケット用であり、アウェルヌス裂境の完成印でもある — この界を歩き通した証としてヤヌスが認める信物。安魂の印：復返した影のダメージ ×0.5。", ko:"지역 부적: 로마 부적 — 로마 짐승의 전쟁의 면 공격 보너스를 절반으로. 룬 소켓용이며 아베르누스 균열의 완성인이기도 하다 — 이 세계를 끝까지 걸었다는 야누스의 증표. 안혼 부적: 부활한 그림자의 피해 ×0.5."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function romanStr(k){ const s=ROMAN_CODEX_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function romanStr(k){ return _nhStr(ROMAN_CODEX_STR,k); }
 function romanCellDone(c){ if(c.id==="gods") return romanGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionRomanState(){ const cells=ROMAN32_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.janus.name+"・"+MONSTER_CORE.vesta.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:romanCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionRomanHtml(){
@@ -11560,7 +11551,7 @@ godShut:{ zht:"未開 — 通關兩河裂境／獻納 200 玉開門（營地神�
 runeLine:{ zht:"地區護符：高加索符（georgiasigil）— 卡吉風群加成減半，入符文鑲嵌格，兼高加索裂境完成印 — 達莉認你行完呢一界嘅信物。解鏈符（jieliansigil）：阿米拉尼鎖鏈分傷減半。", en:"Region charms: Caucasus Sigil — halves the Kaji-gale bonus, for the rune socket, and it is also the Caucasus Rift's completion seal — Dali's token that you have walked this realm through. Chain-loose Sigil (jieliansigil): Amirani-chain shared damage halved.", ja:"地域のお守り：コーカサス符 — カジ風群ボーナスを半減。ルーンソケット用であり、コーカサス裂境の完成印でもある — この界を歩き通した証としてダリが認める信物。解鎖符：アミラニの鎖の分担ダメージ半分。", ko:"지역 부적: 코카서스 부적 — 카지 풍군 보너스를 절반으로. 룬 소켓용이며 코카서스 균열의 완성인이기도 하다 — 이 세계를 끝까지 걸었다는 달리의 증표. 해쇄 부적: 아미라니 사슬 분담 피해 절반."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function georgiaStr(k){ const s=GEORGIA_CODEX_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function georgiaStr(k){ return _nhStr(GEORGIA_CODEX_STR,k); }
 function georgiaCellDone(c){ if(c.id==="gods") return georgiaGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionGeorgiaState(){ const cells=GEORGIA33_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.dali.name+"・"+MONSTER_CORE.armazi.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:georgiaCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionGeorgiaHtml(){
@@ -11608,7 +11599,7 @@ godShut:{ zht:"未開 — 通關高加索裂境／獻納 200 玉開門（營地�
 runeLine:{ zht:"地區護符：亞美尼亞符（armeniasigil）— 龍鱗輪轉同行罰減半，入符文鑲嵌格，兼亞拉臘裂境完成印 — 瓦哈格恩認你行完呢一界嘅信物。破鱗符（polinsigil）：阿拉雷茲嚎喚復活血量減半。", en:"Region charms: Armenia Sigil — halves the Vishap-scale same-element penalty, for the rune socket, and it is also the Ararat Rift's completion seal — Vahagn's token that you have walked this realm through. Scalebreak Sigil (polinsigil): Aralez-howl revived HP halved.", ja:"地域のお守り：アルメニア符 — 龍鱗輪転の同行ペナルティを半減。ルーンソケット用であり、アララト裂境の完成印でもある — この界を歩き通した証としてヴァハグンが認める信物。破鱗符：アラレズの嚎喚による復活 HP 半分。", ko:"지역 부적: 아르메니아 부적 — 용린 윤전 동행 페널티를 절반으로. 룬 소켓용이며 아라라트 균열의 완성인이기도 하다 — 이 세계를 끝까지 걸었다는 바하근의 증표. 파린부: 아라레즈 호환 복귀 HP 절반."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function armeniaStr(k){ const s=ARMENIA_CODEX_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function armeniaStr(k){ return _nhStr(ARMENIA_CODEX_STR,k); }
 function armeniaCellDone(c){ if(c.id==="gods") return armeniaGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionArmeniaState(){ const cells=ARMENIA34_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.aramazd.name+"・"+MONSTER_CORE.anahit.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:armeniaCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionArmeniaHtml(){
@@ -11658,7 +11649,7 @@ godShut:{ zht:"未開 — 通關亞拉臘裂境／獻納 200 玉開門（營地�
 runeLine:{ zht:"地區護符：努山塔拉符（nusantarasigil）— 利亞克群加成再減半，入符文鑲嵌格，兼努山塔拉裂境完成印 — 巴龍認你行完呢一界嘅信物。甘美蘭符（gamelansigil）：你嘅攻擊拍點加成提升（×1.20→×1.35）。", en:"Region charms: Nusantara Sigil — halves the leak-pack bonus again, for the rune socket, and it is also the Nusantara Rift's completion seal — Barong's token that you have walked this realm through. Gamelan Sigil (gamelansigil): your on-beat attack bonus rises (×1.20 → ×1.35).", ja:"地域のお守り：ヌサンタラ符 — レアク群のボーナスをさらに半減。ルーンソケット用であり、ヌサンタラ裂境の完成印でもある — この界を歩き通した証としてバロンが認める信物。ガムラン符：自分の拍攻撃ボーナス上昇（×1.20→×1.35）。", ko:"지역 부적: 누산타라 부적 — 레악 무리 보너스를 다시 절반으로. 룬 소켓용이며 누산타라 균열의 완성인이기도 하다 — 이 세계를 끝까지 걸었다는 바롱의 증표. 가믈란 부적: 내 박 공격 보너스 상승(×1.20→×1.35)."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function indonesiaStr(k){ const s=INDONESIA_CODEX_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function indonesiaStr(k){ return _nhStr(INDONESIA_CODEX_STR,k); }
 function indonesiaCellDone(c){ if(c.id==="gods") return indonesiaGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionIndonesiaState(){ const cells=INDONESIA35_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.barong.name+"・"+MONSTER_CORE.nyiroro.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:indonesiaCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionIndonesiaHtml(){
@@ -11708,7 +11699,7 @@ godShut:{ zht:"未開 — 通關努山塔拉裂境／獻納 200 玉開門（營�
 runeLine:{ zht:"地區護符：祖魯符（zulusigil）— 雷暴傷害加成減半，入符文鑲嵌格，兼祖魯裂境完成印 — 諾姆庫布爾瓦內認你行完呢一界嘅信物。雷鳥符（impundulusigil）：泥沼纏身時間減半。", en:"Region charms: Zulu Sigil — halves the storm damage bonus, for the rune socket, and it is also the Zulu Rift's completion seal — Nomkhubulwane's token that you have walked this realm through. Impundulu Sigil (impundulusigil): mudbound time halved.", ja:"地域のお守り：ズールー符 — 雷暴ダメージ加成を半減。ルーンソケット用であり、ズールー裂境の完成印でもある — この界を歩き通した証としてノムクブルワネが認める信物。雷鳥符：泥沼の持続時間を半分に。", ko:"지역 부적: 줄루 부적 — 뇌우 피해 보너스를 절반으로. 룬 소켓용이며 줄루 균열의 완성인이기도 하다 — 이 세계를 끝까지 걸었다는 놈쿠불와네의 증표. 뇌조 부적: 진흙 지속 시간 절반."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function zuluStr(k){ const s=ZULU_CODEX_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function zuluStr(k){ return _nhStr(ZULU_CODEX_STR,k); }
 function zuluCellDone(c){ if(c.id==="gods") return zuluGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionZuluState(){ const cells=ZULU36_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.nomkhubulwane.name+"・"+MONSTER_CORE.unkulunkulu.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:zuluCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionZuluHtml(){
@@ -11759,7 +11750,7 @@ godShut:{ zht:"未開 — 通過伊法試煉（通關祖魯裂境）／獻納 20
 runeLine:{ zht:"地區護符：約魯巴符（yorubasigil）— 約魯巴獸嗰邊神諭加成減半，入符文鑲嵌格，兼奧里沙裂境完成印 — 奧倫米拉認你行完呢一界嘅信物。伊法符（ifasigil）：伊貝吉狂怒傷害壓低（×1.30→×1.15）。", en:"Region charms: Yoruba Sigil — halves the beast-side omen bonus, for the rune socket, and it is also the Orisha Rift's completion seal — Orunmila's token that you have walked this realm through. Ifá Sigil (ifasigil): Ibeji rage damage cut (×1.30 → ×1.15).", ja:"地域のお守り：ヨルバ符 — 獣側の神託ボーナスを半減。ルーンソケット用であり、オリシャ裂境の完成印でもある — この界を歩き通した証としてオルンミラが認める信物。イーファ符：イベジの激怒ダメージを圧下（×1.30→×1.15）。", ko:"지역 부적: 요루바 부적 — 짐승측 신탁 보너스를 절반으로. 룬 소켓용이며 오리샤 균열의 완성인이기도 하다 — 이 세계를 끝까지 걸었다는 오룬밀라의 증표. 이파 부적: 이베지 격노 피해 압하(×1.30→×1.15)."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function yorubaStr(k){ const s=YORUBA_CODEX_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function yorubaStr(k){ return _nhStr(YORUBA_CODEX_STR,k); }
 function yorubaCellDone(c){ if(c.id==="gods") return yorubaGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionYorubaState(){ const cells=YORUBA37_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.orunmila.name+"・"+MONSTER_CORE.olodumare.name+"・"+MONSTER_CORE.yemoja.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:yorubaCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionYorubaHtml(){
@@ -11812,7 +11803,7 @@ godShut:{ zht:"未開 — 通關奧里沙裂境／獻納 200 玉開門（營地�
 runeLine:{ zht:"地區護符：亞馬遜符（amazonsigil）— 迷蹤窗入面你嘅命中保底 ×0.90，入符文鑲嵌格，兼綠海裂境完成印 — 圖帕認你行完呢一界嘅信物。幻火符（huanhuosigil）：幻火窗入面亞馬遜獸攻擊加成壓低（×1.25→×1.125）。", en:"Region charms: Amazon Sigil — in the trail window your hit chance is floored at ×0.90, for the rune socket, and it is also the Green-Sea Rift's completion seal — Tupã's token that you have walked this realm through. Phantom-Fire Sigil (huanhuosigil): in the flame window the Amazonian beasts' attack bonus is cut (×1.25 → ×1.125).", ja:"地域のお守り：アマゾン符 — 迷蹤窓であなたの命中を ×0.90 で下支え。ルーンソケット用であり、緑海裂境の完成印でもある — この界を歩き通した証としてトゥパンが認める信物。幻火符：幻火窓でアマゾンの獣の攻撃ボーナスを圧下（×1.25→×1.125）。", ko:"지역 부적: 아마존 부적 — 미종 창에서 당신의 명중을 ×0.90으로 하한 보장. 룬 소켓용이며 녹해 균열의 완성인이기도 하다 — 이 세계를 끝까지 걸었다는 투팡의 증표. 환화 부적: 환화 창에서 아마존 짐승의 공격 보너스 압하(×1.25→×1.125)."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function amazonStr(k){ const s=AMAZON_CODEX_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function amazonStr(k){ return _nhStr(AMAZON_CODEX_STR,k); }
 function amazonCellDone(c){ if(c.id==="gods") return amazonGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionAmazonState(){ const cells=AMAZON38_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.tupa.name+"・"+MONSTER_CORE.jaci.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:amazonCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionAmazonHtml(){
@@ -11863,7 +11854,7 @@ godShut:{ zht:"未開 — 通關綠海裂境／獻納 200 玉開門（營地神�
 runeLine:{ zht:"地區護符：雅庫特符（yakutsigil）— 鼓點窗入面雅庫特系怪傷你嗰份壓低（×1.20→×1.10），入符文鑲嵌格，兼凍土裂境完成印 — 尤倫格·阿伊·托永認你行完呢一界嘅信物。寒霜符（hanshuangsigil）：凍傷每層移速懲罰放輕（−5%→−3%）。", en:"Region charms: Yakut Sigil — in the drum window the damage Yakut-line beasts deal you is cut (×1.20 → ×1.10), for the rune socket, and it is also the Frozen-Earth Rift's completion seal — Ürüng Aiyy Toyon's token that you have walked this realm through. Frost Sigil (hanshuangsigil): each frostbite stack's move-speed penalty lightens (−5% → −3%).", ja:"地域のお守り：ヤクート符 — 鼓点窓でヤクート系の獣があなたに与えるダメージを圧下（×1.20→×1.10）。ルーンソケット用であり、凍土裂境の完成印でもある — この界を歩き通した証としてユリュング・アイユ・トヨンが認める信物。寒霜符：凍傷 1 層ごとの移速懲罰を軽減（−5%→−3%）。", ko:"지역 부적: 야쿠트 부적 — 북소리 창에서 야쿠트계 짐승이 당신에게 입히는 피해 압하(×1.20→×1.10). 룬 소켓용이며 동토 균열의 완성인이기도 하다 — 이 세계를 끝까지 걸었다는 유륭 아이 토용의 증표. 한상 부적: 동상 층당 이속 페널티 완화(−5%→−3%)."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function yakutStr(k){ const s=YAKUT_CODEX_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function yakutStr(k){ return _nhStr(YAKUT_CODEX_STR,k); }
 function yakutCellDone(c){ if(c.id==="gods") return yakutGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionYakutState(){ const cells=YAKUT39_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.yuryungaityytoyon.name+"・"+MONSTER_CORE.aanalakhchyn.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:yakutCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionYakutHtml(){
@@ -11913,7 +11904,7 @@ godShut:{ zht:"未開 — 通關凍土裂境／獻納 200 玉開門（營地神�
 runeLine:{ zht:"地區護符：高棉符（khmersigil）— 阿普莎拉舞窗入面企入舞環出手加成加深（×1.20→×1.35），入符文鑲嵌格，兼高棉裂境完成印 — 普雷皮斯努卡認你行完呢一界嘅信物。蛇符（sheafusigil）：那伽盤縛每層移速懲罰放輕（−4%→−2%）。", en:"Region charms: Khmer Sigil — inside the Apsara dance window, standing in the dance ring deepens your damage bonus (×1.20 → ×1.35), for the rune socket, and it is also the Khmer Rift's completion seal — Preah Pisnukar's token that you have walked this realm through. Snake Sigil (sheafusigil): each Naga Coil stack's move-speed penalty lightens (−4% → −2%).", ja:"地域のお守り：高棉符 — アプサラ舞窓で舞の環に立つと攻撃ボーナスが深まる（×1.20→×1.35）。ルーンソケット用であり、高棉裂境の完成印でもある — この界を歩き通した証としてプレア・ピスヌカルが認める信物。蛇符：ナーガ盤縛 1 層ごとの移速懲罰を軽減（−4%→−2%）。", ko:"지역 부적: 고면 부적 — 압사라 춤 창에서 춤의 고리에 서면 공격 보너스가 깊어진다(×1.20→×1.35). 룬 소켓용이며 고면 균열의 완성인이기도 하다 — 이 세계를 끝까지 걸었다는 프레아 피스누카르의 증표. 사 부적: 나가 반박 층당 이속 페널티 완화(−4%→−2%)."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function khmerStr(k){ const s=KHMER_CODEX_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function khmerStr(k){ return _nhStr(KHMER_CODEX_STR,k); }
 function khmerCellDone(c){ if(c.id==="gods") return khmerGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionKhmerState(){ const cells=KHMER40_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.preahream.name+"・"+MONSTER_CORE.preahpisnukar.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:khmerCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionKhmerHtml(){
@@ -11963,7 +11954,7 @@ godShut:{ zht:"未開 — 通關高棉裂境／獻納 200 玉開門（營地神�
 runeLine:{ zht:"地區護符：巴斯克符（basquesigil）— 瑪麗風暴窗入面巴斯克系怪傷你嗰份壓低（×1.25→×1.125），入符文鑲嵌格，兼巴斯克裂境完成印 — 瑪麗認你行完呢一界嘅信物。金梳符（goldcombsigil）：金梳魅惑窗入面你嘅攻擊命中成數拉高（×0.70→×0.85）。", en:"Region charms: Basque Sigil — inside the Mari storm window, the damage Basque-line beasts deal you is cut (×1.25 → ×1.125), for the rune socket, and it is also the Basque Rift's completion seal — Mari's token that you have walked this realm through. Golden-Comb Sigil (goldcombsigil): inside the charm window, your hit factor rises (×0.70 → ×0.85).", ja:"地域のお守り：巴斯克符 — マリの嵐窓でバスク系の獣があなたに与えるダメージを圧下（×1.25→×1.125）。ルーンソケット用であり、巴斯克裂境の完成印でもある — この界を歩き通した証としてマリが認める信物。金櫛符：魅惑窓であなたの命中係数を引上げ（×0.70→×0.85）。", ko:"지역 부적: 바스크 부적 — 마리 폭풍 창에서 바스크계 짐승이 당신에게 입히는 피해 압하(×1.25→×1.125). 룬 소켓용이며 바스크 균열의 완성인이기도 하다 — 이 세계를 끝까지 걸었다는 마리의 증표. 금빗 부적: 매혹 창에서 당신의 명중 계수 상승(×0.70→×0.85)."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function basqueStr(k){ const s=BASQUE_CODEX_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function basqueStr(k){ return _nhStr(BASQUE_CODEX_STR,k); }
 function basqueCellDone(c){ if(c.id==="gods") return basqueGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionBasqueState(){ const cells=BASQUE41_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.mari.name+"・"+MONSTER_CORE.amalur.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:basqueCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionBasqueHtml(){
@@ -12013,7 +12004,7 @@ godShut:{ zht:"未開 — 通關巴斯克裂境／獻納 200 玉開門（營地�
 runeLine:{ zht:"地區護符：西藏符（tibetsigil）— 雪暴窗入面西藏系怪傷你嗰份壓低（×1.25→×1.125）兼白毛風放輕（移速 ×0.85→×0.925），入符文鑲嵌格，兼雪域裂境完成印 — 格薩爾王認你行完呢一界嘅信物。納氧符（oxysigil）：缺氧每層懲罰放輕（移速 −4%→−2.5%・未中 +3%→+2%）。", en:"Region charms: Tibet Sigil — inside the blizzard window, the damage Tibet-line beasts deal you is cut (×1.25 → ×1.125) and the whiteout eases (move ×0.85 → ×0.925), for the rune socket, and it is also the Snow Rift's completion seal — King Gesar's token that you have walked this realm through. Oxysigil (oxysigil): each hypoxia stack's penalties ease (move −4% → −2.5%, miss +3% → +2%).", ja:"地域のお守り：西蔵符 — 吹雪窓でチベット系の獣があなたに与えるダメージを圧下（×1.25→×1.125）し白毛風も緩和（移動 ×0.85→×0.925）。ルーンソケット用であり、雪域裂境の完成印でもある — この界を歩き通した証としてゲサル王が認める信物。納氧符：酸欠 1 層ごとの懲罰を緩和（移動 −4%→−2.5%・外れ +3%→+2%）。", ko:"지역 부적: 서장 부적 — 눈보라 창에서 티베트계 짐승이 당신에게 입히는 피해 압하(×1.25→×1.125)와 백모풍 완화(이동 ×0.85→×0.925). 룬 소켓용이며 설역 균열의 완성인이기도 하다 — 이 세계를 끝까지 걸었다는 게사르 왕의 증표. 납산 부적: 산소 결핍 층마다 처벌 완화(이동 −4%→−2.5%・빗나감 +3%→+2%)."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function tibetStr(k){ const s=TIBET_CODEX_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function tibetStr(k){ return _nhStr(TIBET_CODEX_STR,k); }
 function tibetCellDone(c){ if(c.id==="gods") return tibetGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionTibetState(){ const cells=TIBET42_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.gesar.name+"・"+MONSTER_CORE.tara.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:tibetCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionTibetHtml(){
@@ -12063,7 +12054,7 @@ godShut:{ zht:"未開 — 通關西藏裂境／獻納 200 玉開門（營地神�
 runeLine:{ zht:"地區護符：匈牙利符（hungarysigil）— 烈火窗入面匈牙利系怪傷你嗰份壓低（×1.25→×1.125）兼野火放輕（移速 ×0.85→×0.925），入符文鑲嵌格，兼草原裂境完成印 — 圖魯爾認你行完呢一界嘅信物。淨咒符（purgesigil）：詛咒每層懲罰放輕（攻速 −5%→−3%）。", en:"Region charms: Hungary Sigil — inside the fire window, the damage Hungary-line beasts deal you is cut (×1.25 → ×1.125) and the wildfire eases (move ×0.85 → ×0.925), for the rune socket, and it is also the Steppe Rift's completion seal — Turul's token that you have walked this realm through. Purgesigil (purgesigil): each curse stack's penalty eases (attack speed −5% → −3%).", ja:"地域のお守り：ハンガリー符 — 烈火窓でハンガリー系の獣があなたに与えるダメージを圧下（×1.25→×1.125）し野火も緩和（移動 ×0.85→×0.925）。ルーンソケット用であり、草原裂境の完成印でもある — この界を歩き通した証としてトゥルルが認める信物。浄呪符：呪い 1 層ごとの懲罰を緩和（攻撃速度 −5%→−3%）。", ko:"지역 부적: 헝가리 부적 — 열화 창에서 헝가리계 짐승이 당신에게 입히는 피해 압하(×1.25→×1.125)와 산불 완화(이동 ×0.85→×0.925). 룬 소켓용이며 초원 균열의 완성인이기도 하다 — 이 세계를 끝까지 걸었다는 투룰의 증표. 정주 부적: 저주 층마다 처벌 완화(공격 속도 −5%→−3%)."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function hungaryStr(k){ const s=HUNGARY_CODEX_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function hungaryStr(k){ return _nhStr(HUNGARY_CODEX_STR,k); }
 function hungaryCellDone(c){ if(c.id==="gods") return hungaryGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionHungaryState(){ const cells=HUNGARY43_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.turul.name+"・"+MONSTER_CORE.hadur.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:hungaryCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionHungaryHtml(){
@@ -12113,7 +12104,7 @@ godShut:{ zht:"未開 — 通關匈牙利裂境／獻納 200 玉開門（營地�
 runeLine:{ zht:"地區護符：日耳曼符（germanicsigil）— 獵行窗入面日耳曼系怪攻速加成減半（×1.25→×1.125）兼標記傷放輕（×1.20→×1.10），入符文鑲嵌格，兼日耳曼裂境完成印 — 涅爾圖斯認你行完呢一界嘅信物。淨金符（puregoldsigil）：金咒每層懲罰放輕（攻速 −5%→−3%・移速 −4%→−2%）。", en:"Region charms: Germanic Sigil — inside the hunt window, Germanic-line beasts' attack-speed bonus is halved (×1.25 → ×1.125) and the hunt-mark eases (×1.20 → ×1.10), for the rune socket, and it is also the Germanic Rift's completion seal — Nerthus's token that you have walked this realm through. Puregold Sigil (puregoldsigil): each gold-curse stack's penalty eases (attack speed −5% → −3%, move speed −4% → −2%).", ja:"地域のお守り：日耳曼符 — 獵行窓で日耳曼系の獣の攻撃速度ボーナスを半減（×1.25→×1.125）し獵行の標も緩和（×1.20→×1.10）。ルーンソケット用であり、日耳曼裂境の完成印でもある — この界を歩き通した証としてネルトゥスが認める信物。浄金符：金の呪い 1 層ごとの懲罰を緩和（攻撃速度 −5%→−3%・移動速度 −4%→−2%）。", ko:"지역 부적: 게르만 부적 — 사냥 창에서 게르만계 짐승의 공격 속도 보너스 절반(×1.25→×1.125)과 사냥 표식 완화(×1.20→×1.10). 룬 소켓용이며 게르만 균열의 완성인이기도 하다 — 이 세계를 끝까지 걸었다는 네르투스의 증표. 정금 부적: 금 저주 층마다 처벌 완화(공격 속도 −5%→−3%・이동 속도 −4%→−2%)."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function germanicStr(k){ const s=GERMANIC_CODEX_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function germanicStr(k){ return _nhStr(GERMANIC_CODEX_STR,k); }
 function germanicCellDone(c){ if(c.id==="gods") return germanicGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionGermanicState(){ const cells=GERMANIC44_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.nerthus.name+"・"+MONSTER_CORE.holle.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:germanicCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionGermanicHtml(){
@@ -12163,7 +12154,7 @@ godShut:{ zht:"未開 — 通關日耳曼裂境／獻納 200 玉開門（營地�
 runeLine:{ zht:"地區護符：突厥符（turkicsigil）— 壓窗入面突厥系怪攻速加成減半（×1.25→×1.125）兼夢魘標記傷放輕（×1.20→×1.10），入符文鑲嵌格，兼突厥裂境完成印 — 騰格里認你行完呢一界嘅信物。淨紅符（pureredsigil）：紅咒每層懲罰放輕（攻速 −5%→−3%）。", en:"Region charms: Turkic Sigil — inside the press window, Turkic-line beasts' attack-speed bonus is halved (×1.25 → ×1.125) and the nightmare-mark eases (×1.20 → ×1.10), for the rune socket, and it is also the Turkic Rift's completion seal — Tengri's token that you have walked this realm through. Pure-Red Sigil (pureredsigil): each red-curse stack's penalty eases (attack speed −5% → −3%).", ja:"地域のお守り：突厥符 — 圧窓で突厥系の獣の攻撃速度ボーナスを半減（×1.25→×1.125）し夢魘の標も緩和（×1.20→×1.10）。ルーンソケット用であり、突厥裂境の完成印でもある — この界を歩き通した証としてテングリが認める信物。浄紅符：赤の呪い 1 層ごとの懲罰を緩和（攻撃速度 −5%→−3%）。", ko:"지역 부적: 튀르크 부적 — 압박 창에서 튀르크계 짐승의 공격 속도 보너스 절반(×1.25→×1.125)과 악몽 표식 완화(×1.20→×1.10). 룬 소켓용이며 튀르크 균열의 완성인이기도 하다 — 이 세계를 끝까지 걸었다는 텡그리의 증표. 정홍 부적: 홍 저주 층마다 처벌 완화(공격 속도 −5%→−3%)."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function turkicStr(k){ const s=TURKIC_CODEX_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function turkicStr(k){ return _nhStr(TURKIC_CODEX_STR,k); }
 function turkicCellDone(c){ if(c.id==="gods") return turkicGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionTurkicState(){ const cells=TURKIC45_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.tengri.name+"・"+MONSTER_CORE.umay.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:turkicCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionTurkicHtml(){
@@ -12213,7 +12204,7 @@ godShut:{ zht:"未開 — 通關突厥裂境／獻納 200 玉開門（營地神�
 runeLine:{ zht:"地區護符：薩米符（samisigil）— 極夜加成減半（攻速 ×1.25→×1.125）兼極夜標記傷放輕（×1.20→×1.10），入符文鑲嵌格，兼薩米裂境完成印 — 貝雅薇認你行完呢一界嘅信物。定根符（dinggensigil）：巨人握每層懲罰放輕（移速 −4%→−2%・受傷 +3%→+2%）。", en:"Region charms: Sami Sigil — the polar-night bonus is halved (attack speed ×1.25 → ×1.125) and the polar-mark eases (×1.20 → ×1.10), for the rune socket, and it is also the Sami Rift's completion seal — Beaivi's token that you have walked this realm through. Root Sigil (dinggensigil): each Stallo-grip stack's penalty eases (move speed −4% → −2%, damage taken +3% → +2%).", ja:"地域のお守り：薩米符 — 極夜ボーナスを半減（攻撃速度 ×1.25→×1.125）し極夜の標も緩和（×1.20→×1.10）。ルーンソケット用であり、サーミ裂境の完成印でもある — この界を歩き通した証としてベアイヴィが認める信物。定根符：巨人の握り 1 層ごとの懲罰を緩和（移動速度 −4%→−2%・被ダメージ +3%→+2%）。", ko:"지역 부적: 사미 부적 — 극야 보너스 절반(공격 속도 ×1.25→×1.125)과 극야 표식 완화(×1.20→×1.10). 룬 소켓용이며 사미 균열의 완성인이기도 하다 — 이 세계를 끝까지 걸었다는 베아이비의 증표. 정근 부적: 거인의 손아귀 층마다 처벌 완화(이동 속도 −4%→−2%・받는 피해 +3%→+2%)."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function samiStr(k){ const s=SAMI_CODEX_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function samiStr(k){ return _nhStr(SAMI_CODEX_STR,k); }
 function samiCellDone(c){ if(c.id==="gods") return samiGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionSamiState(){ const cells=SAMI46_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.beaivi.name+"・"+MONSTER_CORE.horagalles.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:samiCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionSamiHtml(){
@@ -12263,7 +12254,7 @@ godShut:{ zht:"未開 — 通關薩米裂境／獻納 200 玉開門（營地神�
 runeLine:{ zht:"地區護符：柏柏爾符（berbersigil）— 沙暴加成減半（攻速 ×1.25→×1.125）兼沙暴標記傷放輕（×1.20→×1.10），入符文鑲嵌格，兼柏柏爾裂境完成印 — 阿特拉斯認你行完呢一界嘅信物。斷根符（duangensigil）：大地回血放輕（每秒 2%→1%）。", en:"Region charms: Berber Sigil — the sandstorm bonus is halved (attack speed ×1.25 → ×1.125) and the sand-mark eases (×1.20 → ×1.10), for the rune socket, and it is also the Berber Rift's completion seal — Atlas's token that you have walked this realm through. Rootsever Sigil (duangensigil): earthbond healing eases (2% → 1% per second).", ja:"地域のお守り：柏柏爾符 — 砂嵐ボーナスを半減（攻撃速度 ×1.25→×1.125）し砂の標も緩和（×1.20→×1.10）。ルーンソケット用であり、ベルベル裂境の完成印でもある — この界を歩き通した証としてアトラスが認める信物。断根符：大地回復を緩和（毎秒 2%→1%）。", ko:"지역 부적: 베르베르 부적 — 모래폭풍 보너스 절반(공격 속도 ×1.25→×1.125)과 모래 표식 완화(×1.20→×1.10). 룬 소켓용이며 베르베르 균열의 완성인이기도 하다 — 이 세계를 끝까지 걸었다는 아틀라스의 증표. 단근 부적: 대지 회복 완화(매초 2%→1%)."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function berberStr(k){ const s=BERBER_CODEX_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function berberStr(k){ return _nhStr(BERBER_CODEX_STR,k); }
 function berberCellDone(c){ if(c.id==="gods") return berberGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionBerberState(){ const cells=BERBER47_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.atlas.name+"・"+MONSTER_CORE.anzar_god.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:berberCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionBerberHtml(){
@@ -12313,7 +12304,7 @@ godShut:{ zht:"未開 — 通關柏柏爾裂境／獻納 200 玉開門（營地�
 runeLine:{ zht:"地區護符：腓尼基符（phoeniciasigil）— 紫潮加成減半（攻速 ×1.25→×1.125）兼紫潮標記傷放輕（×1.20→×1.10），入符文鑲嵌格，兼腓尼基裂境完成印 — 巴力認你行完呢一界嘅信物。斷潮符（duanchaosigil）：亞姆回血放輕（每秒 2%→1%）。", en:"Region charms: Phoenicia Sigil — the purple-tide bonus is halved (attack speed ×1.25 → ×1.125) and the tide-mark eases (×1.20 → ×1.10), for the rune socket, and it is also the Phoenicia Rift's completion seal — Baal's token that you have walked this realm through. Tidebreak Sigil (duanchaosigil): Yam regen eases (2% → 1% per second).", ja:"地域のお守り：腓尼基符 — 紫潮ボーナスを半減（攻撃速度 ×1.25→×1.125）し紫潮の標も緩和（×1.20→×1.10）。ルーンソケット用であり、腓尼基裂境の完成印でもある — この界を歩き通した証としてバアルが認める品。断潮符（duanchaosigil）：ヤム回復を緩和（毎秒 2%→1%）。", ko:"지역 부적:腓尼基 부적 — 보라 조수 보너스 절반(공격 속도 ×1.25→×1.125)과 보라 조수 표식 완화(×1.20→×1.10). 룬 소켓용이며腓尼基 균열의 완성인이기도 하다 — 이 세계를 걸어 통했다는 바알의 증표. 단조 부적(duanchaosigil): 얌 회복 완화(매초 2%→1%)."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function phoeniciaStr(k){ const s=PHOENICIA_CODEX_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function phoeniciaStr(k){ return _nhStr(PHOENICIA_CODEX_STR,k); }
 function phoeniciaCellDone(c){ if(c.id==="gods") return phoeniciaGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionPhoeniciaState(){ const cells=PHOENICIA48_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.baal.name+"・"+MONSTER_CORE.astarte.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:phoeniciaCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionPhoeniciaHtml(){
@@ -12363,7 +12354,7 @@ godShut:{ zht:"未開 — 通關腓尼基裂境／獻納 200 玉開門（營地�
 runeLine:{ zht:"地區護符：米諾斯符（minoansigil）— 迷宮加成減半（攻速 ×1.25→×1.125）兼迷宮標記傷放輕（×1.20→×1.10），入符文鑲嵌格，兼克里特裂境完成印 — 歐羅巴認你行完呢一界嘅信物。斷角符（duanjiaosigil）：牛頭衝鋒每層加成放輕（移速 +3%→+2%・受傷 +2%→+1%）。", en:"Region charms: Minos Sigil — the maze bonus is halved (attack speed ×1.25 → ×1.125) and the labyrinth mark eases (×1.20 → ×1.10), for the rune socket, and it is also the Crete Rift's completion seal — Europa's token that you have walked this realm through. Hornsever Sigil (duanjiaosigil): each charge stack eases (move speed +3% → +2%, damage taken +2% → +1%).", ja:"地域のお守り：ミノス符 — 迷宮ボーナスを半減（攻撃速度 ×1.25→×1.125）し迷宮の標も緩和（×1.20→×1.10）。ルーンソケット用であり、クレタ裂境の完成印でもある — この界を歩き通した証としてエウローパが認める品。断角符（duanjiaosigil）：突進 1 層の加成を緩和（移動速度 +3%→+2%・被ダメージ +2%→+1%）。", ko:"지역 부적: 미노스 부적 — 미궁 보너스 절반(공격 속도 ×1.25→×1.125)과 미궁 표식 완화(×1.20→×1.10). 룬 소켓용이며 크레타 균열의 완성인이기도 하다 — 이 세계를 걸어 통했다는 에우로파의 증표. 단각 부적(duanjiaosigil): 돌진 층당 보너스 완화(이동 속도 +3%→+2%・받는 피해 +2%→+1%)."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function minoanStr(k){ const s=MINOAN_CODEX_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function minoanStr(k){ return _nhStr(MINOAN_CODEX_STR,k); }
 function minoanCellDone(c){ if(c.id==="gods") return minoanGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionMinoanState(){ const cells=MINOAN49_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.europa.name+"・"+MONSTER_CORE.ariadne.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:minoanCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionMinoanHtml(){
@@ -12413,7 +12404,7 @@ godShut:{ zht:"未開 — 通關克里特裂境／獻納 200 玉開門（營地�
 runeLine:{ zht:"地區護符：兩河符（mesosigil）— 混沌潮加成減半，入符文鑲嵌格，兼兩河之印；洪源全圖鑑完成嗰陣，恩基杜喺同一張符上面加蓋洪源之印（本區完成儀式獎）。洪源符（delugesigil）：洪水加成減半（攻速 ×1.25→×1.125）兼洪水標記傷放輕（×1.20→×1.10）。斷判符（duanpansigil）：神判每層加成放輕（移速 +3%→+2%・受傷 +2%→+1%）。", en:"Region charms: Two Rivers Sigil (mesosigil) — the chaos-tide bonus is halved, for the rune socket, and it is the Two Rivers seal; when the Flood Source codex completes, Enkidu stamps the flood-source seal onto the same sigil (this region's completion reward). Deluge Sigil (delugesigil): the flood bonus is halved (attack speed ×1.25 → ×1.125) and the flood mark eases (×1.20 → ×1.10). Verdictsever Sigil (duanpansigil): each verdict stack eases (move speed +3% → +2%, damage taken +2% → +1%).", ja:"地域のお守り：両河符（mesosigil）— 混沌潮ボーナスを半減、ルーンソケット用であり両河の印でもある；洪源図鑑が完成すると、エンキドゥが同じ符に洪源の印を押す（本地完成儀式の報酬）。洪源符（delugesigil）：洪水ボーナスを半減（攻撃速度 ×1.25→×1.125）し洪水の標も緩和（×1.20→×1.10）。断判符（duanpansigil）：神判 1 層の加成を緩和（移動速度 +3%→+2%・被ダメージ +2%→+1%）。", ko:"지역 부적: 양하 부적(mesosigil) — 혼돈 조수 보너스 절반, 룬 소켓용이며 양하의 인이기도 하다; 홍원 도감이 완성되면 엔키두가 같은 부적에 홍원의 인을 찍는다(본 지역 완성 의식 보상). 홍원 부적(delugesigil): 홍수 보너스 절반(공격 속도 ×1.25→×1.125)과 홍수 표식 완화(×1.20→×1.10). 단판 부적(duanpansigil): 신판 층당 보너스 완화(이동 속도 +3%→+2%・받는 피해 +2%→+1%)."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function delugeStr(k){ const s=DELUGE_CODEX_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function delugeStr(k){ return _nhStr(DELUGE_CODEX_STR,k); }
 function delugeCellDone(c){ if(c.id==="gods") return delugeGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionDelugeState(){ const cells=MESO50_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.inanna.name+"・"+MONSTER_CORE.enki.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:delugeCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionDelugeHtml(){
@@ -12463,7 +12454,7 @@ godShut:{ zht:"未開 — 通關兩河裂境・洪源／獻納 200 玉開門（�
 runeLine:{ zht:"地區護符：赫梯符（hittitesigil）— 風暴標記傷放輕（×1.20→×1.10），入符文鑲嵌格，兼赫梯之印；安納托利亞全圖鑑完成嗰陣，特舒卜喺同一張符上面蓋上赫梯之印（本區完成儀式獎）。風暴符（fengbaosigil）：風暴加成減半（攻速 ×1.25→×1.125）兼風暴標記傷放輕（×1.20→×1.10）。破石符（poshisigil）：石怒每層加成放輕（移速 +3%→+2%・受傷 +2%→+1%）。", en:"Region charms: Hittite Sigil (hittitesigil) — the storm mark eases (×1.20 → ×1.10), for the rune socket, and it is the Hittite seal; when the Anatolia codex completes, Teshub stamps the Hittite seal onto the same sigil (this region's completion reward). Storm Sigil (fengbaosigil): the storm bonus is halved (attack speed ×1.25 → ×1.125) and the storm mark eases (×1.20 → ×1.10). Stonebreak Sigil (poshisigil): each wrath stack eases (move speed +3% → +2%, damage taken +2% → +1%).", ja:"地域のお守り：ヒッタイト符（hittitesigil）— 嵐の標のダメージを緩和（×1.20→×1.10）、ルーンソケット用でありヒッタイトの印でもある；アナトリア図鑑が完成すると、テシュブが同じ符にヒッタイトの印を押す（本地完成儀式の報酬）。風暴符（fengbaosigil）：嵐ボーナスを半減（攻撃速度 ×1.25→×1.125）し嵐の標も緩和（×1.20→×1.10）。破石符（poshisigil）：石怒 1 層の加成を緩和（移動速度 +3%→+2%・被ダメージ +2%→+1%）。", ko:"지역 부적: 히타이트 부적(hittitesigil) — 폭풍 표식 완화(×1.20→×1.10), 룬 소켓용이며 히타이트의 인이기도 하다; 아나톨리아 도감이 완성되면 테슙이 같은 부적에 히타이트의 인을 찍는다(본 지역 완성 의식 보상). 폭풍 부적(fengbaosigil): 폭풍 보너스 절반(공격 속도 ×1.25→×1.125)과 폭풍 표식 완화(×1.20→×1.10). 파석 부적(poshisigil): 석노 층당 보너스 완화(이동 속도 +3%→+2%・받는 피해 +2%→+1%)."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function hittiteStr(k){ const s=HITTITE_CODEX_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function hittiteStr(k){ return _nhStr(HITTITE_CODEX_STR,k); }
 function hittiteCellDone(c){ if(c.id==="gods") return hittiteGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionHittiteState(){ const cells=HITTITE_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.teshub.name+"・"+MONSTER_CORE.arinna.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:hittiteCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionHittiteHtml(){
@@ -12513,7 +12504,7 @@ godShut:{ zht:"未開 — 通關安納托利亞裂境／獻納 200 玉開門（�
 runeLine:{ zht:"地區護符：伊特魯里亞符（etruscansigil）— 墓俑爆傷放輕（×0.5），入符文鑲嵌格，兼伊特魯里亞之印；青銅鏡全圖鑑完成嗰陣，提尼亞喺同一張符上面蓋上伊特魯里亞之印（本區完成儀式獎）。卜符（busigil）：神示加成提升（受傷 +20%→+30%）。鎮俑符（zhenyongsigil）：墓俑爆傷 ×0.5（同伊特魯里亞符齊備只計一次）。", en:"Region charms: Etruscan Sigil (etruscansigil) — the tomb burst eases (×0.5), for the rune socket, and it is the Etruscan seal; when the Bronze Mirror codex completes, Tinia stamps the Etruscan seal onto the same sigil (this region's completion reward). Omen Sigil (busigil): the Divine Reveal bonus rises (damage taken +20% → +30%). Effigyward Sigil (zhenyongsigil): tomb burst damage ×0.5 (with the Etruscan Sigil together it still counts once).", ja:"地域のお守り：エトルリア符（etruscansigil）— 墓俑の爆発を緩和（×0.5）、ルーンソケット用でありエトルリアの印でもある；青銅鏡図鑑が完成すると、ティニアが同じ符にエトルリアの印を押す（本地完成儀式の報酬）。卜符（busigil）：神示ボーナス上昇（被ダメージ +20%→+30%）。鎮俑符（zhenyongsigil）：墓俑の爆発ダメージ ×0.5（エトルリア符と揃っても 1 回だけ計算）。", ko:"지역 부적: 에트루리아 부적(etruscansigil) — 묘용 폭발 완화(×0.5), 룬 소켓용이며 에트루리아의 인이기도 하다; 청동거울 도감이 완성되면 티니아가 같은 부적에 에트루리아의 인을 찍는다(본 지역 완성 의식 보상). 점 부적(busigil): 신시 보너스 상승(받는 피해 +20%→+30%). 진용 부적(zhenyongsigil): 묘용 폭발 피해 ×0.5(에트루리아 부적과 함께 있어도 한 번만 계산)."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function etruscanStr(k){ const s=ETRUSCAN_CODEX_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function etruscanStr(k){ return _nhStr(ETRUSCAN_CODEX_STR,k); }
 function etruscanCellDone(c){ if(c.id==="gods") return etruscanGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionEtruscanState(){ const cells=ETRUSCAN_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.tinia.name+"・"+MONSTER_CORE.uni.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:etruscanCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionEtruscanHtml(){
@@ -12560,7 +12551,7 @@ godShut:{ zht:"未開 — 通關青銅鏡裂境／獻納 200 玉開門（營地�
 runeLine:{ zht:"地區護符：緬甸符（myanmarsigil）— 靈附標記傷放輕（×1.20→×1.10），入符文鑲嵌格，兼緬甸之印；納特全圖鑑完成嗰陣，那伽羅闍喺同一張符上面蓋上緬甸之印（本區完成儀式獎）。驅靈符（qulingsigil）：靈附窗攻速加成放輕（×1.25→×1.125）＋標記傷放輕（×1.20→×1.10）。鎮靈符（zhenlingsigil）：怒靈每層加成壓低（移速 +3%→+2%／受傷 +2%→+1%）。", en:"Region charms: Myanmar Sigil (myanmarsigil) — the possession-mark damage eases (×1.20 → ×1.10), for the rune socket, and it is the Myanmar seal; when the Nat codex completes, Nagaraja stamps the Myanmar seal onto the same sigil (this region's completion reward). Spirit-Drive Sigil (qulingsigil): the possession-window attack bonus eases (×1.25 → ×1.125) and mark damage eases (×1.20 → ×1.10). Spirit-Calm Sigil (zhenlingsigil): each wrath stack is lowered (move speed +3% → +2% / damage taken +2% → +1%).", ja:"地域のお守り：ミャンマー符（myanmarsigil）— 霊附マークダメージを緩和（×1.20→×1.10）、ルーンソケット用でありミャンマーの印でもある；ナット図鑑が完成すると、ナーガラージャが同じ符にミャンマーの印を押す（本地完成儀式の報酬）。駆霊符（qulingsigil）：霊附ウィンドウの攻撃ボーナス緩和（×1.25→×1.125）＋マークダメージ緩和（×1.20→×1.10）。鎮霊符（zhenlingsigil）：怒霊 1 層ごとの加成を低下（移動速度 +3%→+2%／被ダメージ +2%→+1%）。", ko:"지역 부적: 미얀마 부적(myanmarsigil) — 영빙 표식 피해 완화(×1.20→×1.10), 룬 소켓용이며 미얀마의 인이기도 하다; 나트 도감이 완성되면 나가라자가 같은 부적에 미얀마의 인을 찍는다(본 지역 완성 의식 보상). 구령 부적(qulingsigil): 영빙 창 공격 보너스 완화(×1.25→×1.125) + 표식 피해 완화(×1.20→×1.10). 진령 부적(zhenlingsigil): 노령 층마다 가성을 낮춘다(이동 속도 +3%→+2% / 받는 피해 +2%→+1%)."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function myanmarStr(k){ const s=MYANMAR_CODEX_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function myanmarStr(k){ return _nhStr(MYANMAR_CODEX_STR,k); }
 function myanmarCellDone(c){ if(c.id==="gods") return myanmarGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionMyanmarState(){ const cells=MYANMAR_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.nagaraja.name+"・"+MONSTER_CORE.canda.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:myanmarCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionMyanmarHtml(){
@@ -12608,7 +12599,7 @@ godShut:{ zht:"未開 — 通關納特裂境／獻納 200 玉開門（營地神�
 runeLine:{ zht:"地區護符：阿伊努符（ainusigil）— 神威標記傷放輕（×1.20→×1.10），入符文鑲嵌格，兼阿伊努之印；神居全圖鑑完成嗰陣，火祖母喺同一張符上面蓋上阿伊努之印（本區完成儀式獎）。神威符（kamuysigil）：神威窗攻速加成放輕（×1.25→×1.125）＋標記傷放輕（×1.20→×1.10）。破熊符（bearsigil）：熊怒每層加成壓低（移速 +3%→+2%／受傷 +2%→+1%）。", en:"Region charms: Ainu Sigil (ainusigil) — the kamuy-mark damage eases (×1.20 → ×1.10), for the rune socket, and it is the Ainu seal; when the Kamuy codex completes, Ape Fuchi stamps the Ainu seal onto the same sigil (this region completion reward). Kamuy Sigil (kamuysigil): the kamuy-window attack bonus eases (×1.25 → ×1.125) and mark damage eases (×1.20 → ×1.10). Bear Sigil (bearsigil): each wrath stack is lowered (move speed +3% → +2% / damage taken +2% → +1%).", ja:"地域のお守り：アイヌ符（ainusigil）— 神威マークダメージを緩和（×1.20→×1.10）、ルーンソケット用でありアイヌの印でもある；カムイ図鑑が完成すると、アペフチが同じ符にアイヌの印を押す（本地完成儀式の報酬）。神威符（kamuysigil）：神威ウィンドウの攻撃ボーナス緩和（×1.25→×1.125）＋マークダメージ緩和（×1.20→×1.10）。破熊符（bearsigil）：熊怒 1 層ごとの加成を低下（移動速度 +3%→+2%／被ダメージ +2%→+1%）。", ko:"지역 부적: 아이누 부적(ainusigil) — 신위 표식 피해 완화(×1.20→×1.10), 룬 소켓용이며 아이누의 인이기도 하다; 카무이 도감이 완성되면 아페후치가 같은 부적에 아이누의 인을 찍는다(본 지역 완성 의식 보상). 신위 부적(kamuysigil): 신위 창 공격 보너스 완화(×1.25→×1.125) + 표식 피해 완화(×1.20→×1.10). 파웅 부적(bearsigil): 웅노 층마다 가성을 낮춘다(이동 속도 +3%→+2% / 받는 피해 +2%→+1%)."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function ainuStr(k){ const s=AINU_CODEX_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function ainuStr(k){ return _nhStr(AINU_CODEX_STR,k); }
 function ainuCellDone(c){ if(c.id==="gods") return ainuGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionAinuState(){ const cells=AINU_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.apefuchi.name+"・"+MONSTER_CORE.pasekamuy.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:ainuCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionAinuHtml(){
@@ -12656,7 +12647,7 @@ godShut:{ zht:"未開 — 通關神居裂境／獻納 200 玉開門（營地神�
 runeLine:{ zht:"地區護符：琉球符（ryukyusigil）— 龍宮潮標記傷放輕（×1.20→×1.10），入符文鑲嵌格，兼琉球之印；龍宮全圖鑑完成嗰陣，海神喺同一張符上面蓋上琉球之印（本區完成儀式獎）。龍宮符（ryugusigil）：潮窗攻速加成放輕（×1.25→×1.125）＋標記傷放輕（×1.20→×1.10）。破鱗符（scalesigil）：龍鱗每層加成壓低（移速 +3%→+2%／受傷 +2%→+1%）。", en:"Region charms: Ryukyu Sigil (ryukyusigil) — the tide-mark damage eases (×1.20 → ×1.10), for the rune socket, and it is the Ryukyu seal; when the Ryugu codex completes, Unjami stamps the Ryukyu seal onto the same sigil (this region completion reward). Ryugu Sigil (ryugusigil): the tide-window attack bonus eases (×1.25 → ×1.125) and mark damage eases (×1.20 → ×1.10). Scale Sigil (scalesigil): each scale stack is lowered (move speed +3% → +2% / damage taken +2% → +1%).", ja:"地域のお守り：琉球符（ryukyusigil）— 龍宮潮マークダメージを緩和（×1.20→×1.10）、ルーンソケット用であり琉球の印でもある；龍宮図鑑が完成すると、ウンジャミが同じ符に琉球の印を押す（本地完成儀式の報酬）。龍宮符（ryugusigil）：潮ウィンドウの攻撃ボーナス緩和（×1.25→×1.125）＋マークダメージ緩和（×1.20→×1.10）。破鱗符（scalesigil）：龍鱗 1 層ごとの加成を低下（移動速度 +3%→+2%／被ダメージ +2%→+1%）。", ko:"지역 부적: 류큐 부적(ryukyusigil) — 용궁 조수 표식 피해 완화(×1.20→×1.10), 룬 소켓용이며 류큐의 인이기도 하다; 용궁 도감이 완성되면 운자미가 같은 부적에 류큐의 인을 찍는다(본 지역 완성 의식 보상). 용궁 부적(ryugusigil): 조수 창 공격 보너스 완화(×1.25→×1.125) + 표식 피해 완화(×1.20→×1.10). 파린 부적(scalesigil): 용린 층마다 가성을 낮춘다(이동 속도 +3%→+2% / 받는 피해 +2%→+1%)."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function ryukyuStr(k){ const s=RYUKYU_CODEX_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function ryukyuStr(k){ return _nhStr(RYUKYU_CODEX_STR,k); }
 function ryukyuCellDone(c){ if(c.id==="gods") return ryukyuGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionRyukyuState(){ const cells=RYUKYU_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.unjami.name+"・"+MONSTER_CORE.amamikyu.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:ryukyuCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionRyukyuHtml(){
@@ -12704,7 +12695,7 @@ godShut:{ zht:"未開 — 通關龍宮裂境／獻納 200 玉開門（營地神�
 runeLine:{ zht:"地區護符：夏威夷符（hawaiisigil）— 噴發標記傷放輕（×1.20→×1.10），入符文鑲嵌格，兼夏威夷之印；火山全圖鑑完成嗰陣，貝蕾喺同一張符上面蓋上夏威夷之印（本區完成儀式獎）。火山符（volcanosigil）：噴發窗攻速加成放輕（×1.25→×1.125）＋標記傷放輕（×1.20→×1.10）。夜行符（marchsigil）：夜行者列嗰陣夏威夷系怪列行移速加成減半（+25%→+12.5%）。", en:"Region charms: Hawaii Sigil (hawaiisigil) — the eruption-mark damage eases (×1.20 → ×1.10), for the rune socket, and it is the Hawaii seal; when the Volcano codex completes, Pele stamps the Hawaii seal onto the same sigil (this region completion reward). Volcano Sigil (volcanosigil): the eruption-window attack bonus eases (×1.25 → ×1.125) and mark damage eases (×1.20 → ×1.10). March Sigil (marchsigil): the night-march move-speed bonus on Hawaii-line monsters is halved (+25% → +12.5%).", ja:"地域のお守り：ハワイ符（hawaiisigil）— 噴火マークダメージを緩和（×1.20→×1.10）、ルーンソケット用でありハワイの印でもある；火山図鑑が完成すると、ペレが同じ符にハワイの印を押す（本地完成儀式の報酬）。火山符（volcanosigil）：噴火ウィンドウの攻撃ボーナス緩和（×1.25→×1.125）＋マークダメージ緩和（×1.20→×1.10）。夜行符（marchsigil）：夜行者の列の間、ハワイ系モンスターの列行移動ボーナスが半減（+25%→+12.5%）。", ko:"지역 부적: 하와이 부적(hawaiisigil) — 분화 표식 피해 완화(×1.20→×1.10), 룬 소켓용이며 하와이의 인이기도 하다; 화산 도감이 완성되면 펠레가 같은 부적에 하와이의 인을 찍는다(본 지역 완성 의식 보상). 화산 부적(volcanosigil): 분화 창 공격 보너스 완화(×1.25→×1.125) + 표식 피해 완화(×1.20→×1.10). 야행 부적(marchsigil): 야행자 행렬 중 하와이계 몬스터의 행렬 이동 보너스가 절반(+25%→+12.5%)."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function hawaiiStr(k){ const s=HAWAII_CODEX_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function hawaiiStr(k){ return _nhStr(HAWAII_CODEX_STR,k); }
 function hawaiiCellDone(c){ if(c.id==="gods") return hawaiiGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionHawaiiState(){ const cells=HAWAII_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.pele.name+"・"+MONSTER_CORE.kanaloa.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:hawaiiCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionHawaiiHtml(){
@@ -12751,7 +12742,7 @@ godShut:{ zht:"未開 — 通關火山裂境／獻納 200 玉開門（營地神�
 runeLine:{ zht:"地區護符：瑪雅符（mayasigil）— 冥界標記傷放輕（×1.20→×1.10），入符文鑲嵌格，兼瑪雅之印；冥界全圖鑑完成嗰陣，庫庫爾坎喺同一張符上面蓋上瑪雅之印（本區完成儀式獎）。冥界符（xibalbansigil）：試煉窗攻速加成放輕（×1.25→×1.125）＋標記傷放輕（×1.20→×1.10）。破影符（balamsigil）：巴拉姆每層加成壓低（移速 +3%→+2%／受傷 +2%→+1%）。", en:"Region charms: Maya Sigil (mayasigil) — the Xibalba-mark damage eases (×1.20 → ×1.10), for the rune socket, and it is the Maya seal; when the Xibalba codex completes, Kukulkan stamps the Maya seal onto the same sigil (this region completion reward). Xibalba Sigil (xibalbansigil): the trial-window attack bonus eases (×1.25 → ×1.125) and mark damage eases (×1.20 → ×1.10). Balam Sigil (balamsigil): each balam stack is lowered (move speed +3% → +2% / damage taken +2% → +1%).", ja:"地域のお守り：マヤ符（mayasigil）— 冥界マークダメージを緩和（×1.20→×1.10）、ルーンソケット用でありマヤの印でもある；冥界図鑑が完成すると、ククルカンが同じ符にマヤの印を押す（本地完成儀式の報酬）。冥界符（xibalbansigil）：試煉ウィンドウの攻撃ボーナス緩和（×1.25→×1.125）＋マークダメージ緩和（×1.20→×1.10）。破影符（balamsigil）：バラム 1 層ごとの加成を低下（移動速度 +3%→+2%／被ダメージ +2%→+1%）。", ko:"지역 부적: 마야 부적(mayasigil) — 명계 표식 피해 완화(×1.20→×1.10), 룬 소켓용이며 마야의 인이기도 하다; 명계 도감이 완성되면 쿠쿨칸이 같은 부적에 마야의 인을 찍는다(본 지역 완성 의식 보상). 명계 부적(xibalbansigil): 시련 창 공격 보너스 완화(×1.25→×1.125) + 표식 피해 완화(×1.20→×1.10). 파영 부적(balamsigil): 발람 층마다 가성을 낮춘다(이동 속도 +3%→+2% / 받는 피해 +2%→+1%)."},
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
-function mayaStr(k){ const s=MAYA_CODEX_STR[k]; return s? (s[LANG]||s.en||s.zht): k;}
+function mayaStr(k){ return _nhStr(MAYA_CODEX_STR,k); }
 function mayaCellDone(c){ if(c.id==="gods") return mayaGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
 function regionMayaState(){ const cells=MAYA_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.kukulkan.name+"・"+MONSTER_CORE.ixchel.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:mayaCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionMayaHtml(){
@@ -12993,7 +12984,7 @@ const KUSH_CODEX_STR = {
   trialNote:{ zh:"試煉討伐獅面守衛精英（梅羅埃裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Lionguard elite in the Meroë Rift region; the donation is game currency, never an offering.", ja:"試練で獅面守衛精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 사자면 수호자 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다." }
 };
 function kushStr65(o){ return L(o); }
-function kushCellDone65(k){ if(k==="apedemak") return kushGateOpen(); return !!(SAVE.seen && SAVE.seen[k]); }
+function kushCellDone65(k){ return _nhCellDone(k,"apedemak","kushGateOpen"); }
 function regionKushState65(){ const seen=KUSH_CELLS.filter(kushCellDone65).length; const total=KUSH_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionKushHtml65(){ const st=regionKushState65(); let h="<b style='color:#f7e3ba'>"+kushStr65(KUSH_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.kushRegionDone? kushStr65(KUSH_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+kushStr65(KUSH_CODEX_STR.gate)+"</span><br>";
@@ -13017,7 +13008,7 @@ const MADAGASCAR_CODEX_STR = {
   trialNote:{ zh:"試煉討伐獠牙王精英（巴歐巴裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Fosa King elite in the Baobab Rift region; the donation is game currency, never an offering.", ja:"試練でフォッサ王精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 포사왕 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다." }
 };
 function madagascarStr66(o){ return L(o); }
-function madagascarCellDone66(k){ if(k==="zanahary") return madagascarGateOpen(); return !!(SAVE.seen && SAVE.seen[k]); }
+function madagascarCellDone66(k){ return _nhCellDone(k,"zanahary","madagascarGateOpen"); }
 function regionMadagascarState66(){ const seen=MADAGASCAR_CELLS.filter(madagascarCellDone66).length; const total=MADAGASCAR_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionMadagascarHtml66(){ const st=regionMadagascarState66(); let h="<b style='color:#eef2d8'>"+madagascarStr66(MADAGASCAR_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.madagascarRegionDone? madagascarStr66(MADAGASCAR_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+madagascarStr66(MADAGASCAR_CODEX_STR.gate)+"</span><br>";
@@ -13041,7 +13032,7 @@ const AZTEC_CODEX_STR = {
   trialNote:{ zh:"試煉討伐黑曜戰士精英（米克特蘭裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Obsidian Warrior elite in the Mictlan Rift region; the donation is game currency, never an offering.", ja:"試練で黒曜の戦士精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 흑요 전사 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다." }
 };
 function aztecStr67(o){ return L(o); }
-function aztecCellDone67(k){ if(k==="tezcatlipoca") return aztecGateOpen(); return !!(SAVE.seen && SAVE.seen[k]); }
+function aztecCellDone67(k){ return _nhCellDone(k,"tezcatlipoca","aztecGateOpen"); }
 function regionAztecState67(){ const seen=AZTEC_CELLS.filter(aztecCellDone67).length; const total=AZTEC_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionAztecHtml67(){ const st=regionAztecState67(); let h="<b style='color:#f7e8c0'>"+aztecStr67(AZTEC_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.aztecRegionDone? aztecStr67(AZTEC_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+aztecStr67(AZTEC_CODEX_STR.gate)+"</span><br>";
@@ -13065,7 +13056,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐水牛女精英（曼德裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Sogolon elite in the Mande Rift region; the donation is game currency, never an offering.", ja:"試練で水牛女ソゴロンの精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 물소녀 소골론 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function mandeStr68(o){ return L(o);}
-function mandeCellDone68(k){ if(k==="maangala") return mandeGateOpen(); return!!(SAVE.seen && SAVE.seen[k]);}
+function mandeCellDone68(k){ return _nhCellDone(k,"maangala","mandeGateOpen"); }
 function regionMandeState68(){ const seen=MANDE_CELLS.filter(mandeCellDone68).length; const total=MANDE_CELLS.length; return { seen, total, done: seen>=total};}
 function regionMandeHtml68(){ const st=regionMandeState68(); let h="<b style='color:#f2d492'>"+mandeStr68(MANDE_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.mandeRegionDone? mandeStr68(MANDE_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+mandeStr68(MANDE_CODEX_STR.gate)+"</span><br>";
@@ -13090,7 +13081,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐西霍精英（瀾滄裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Siho elite in the Lan Xang Rift region; the donation is game currency, never an offering.", ja:"試練で西霍シーホーの精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 시호 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function laosStr69(o){ return L(o);}
-function laosCellDone69(k){ if(k==="phayain") return laosGateOpen(); return!!(SAVE.seen && SAVE.seen[k]);}
+function laosCellDone69(k){ return _nhCellDone(k,"phayain","laosGateOpen"); }
 function regionLaosState69(){ const seen=LAOS_CELLS.filter(laosCellDone69).length; const total=LAOS_CELLS.length; return { seen, total, done: seen>=total};}
 function regionLaosHtml69(){ const st=regionLaosState69(); let h="<b style='color:#a8e6c8'>"+laosStr69(LAOS_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.laosRegionDone? laosStr69(LAOS_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+laosStr69(LAOS_CODEX_STR.gate)+"</span><br>";
@@ -13114,7 +13105,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐關達巨豹精英（米特拉裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Guenda great-jaguar elite in the Mitla Rift region; the donation is game currency, never an offering.", ja:"試練でグエンダ巨豹の精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 구엔다 거대 재규어 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function zapotecStr70(o){ return L(o);}
-function zapotecCellDone70(k){ if(k==="cocijo") return zapotecGateOpen70(); return!!(SAVE.seen && SAVE.seen[k]);}
+function zapotecCellDone70(k){ return _nhCellDone(k,"cocijo","zapotecGateOpen70"); }
 function regionZapotecState70(){ const seen=ZAPOTEC_CELLS.filter(zapotecCellDone70).length; const total=ZAPOTEC_CELLS.length; return { seen, total, done: seen>=total};}
 function regionZapotecHtml70(){ const st=regionZapotecState70(); let h="<b style='color:#9fc6e8'>"+zapotecStr70(ZAPOTEC_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.zapotecRegionDone? zapotecStr70(ZAPOTEC_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+zapotecStr70(ZAPOTEC_CODEX_STR.gate)+"</span><br>";
@@ -13138,7 +13129,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐東戈雷使精英（桑海裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Thunder Envoy elite in the Songhai Rift region; the donation is game currency, never an offering.", ja:"試練で雷使の精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 뇌사 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function songhaiStr71(o){ return L(o);}
-function songhaiCellDone71(k){ if(k==="dongo") return songhaiGateOpen71(); return!!(SAVE.seen && SAVE.seen[k]);}
+function songhaiCellDone71(k){ return _nhCellDone(k,"dongo","songhaiGateOpen71"); }
 function regionSonghaiState71(){ const seen=SONGHAI_CELLS.filter(songhaiCellDone71).length; const total=SONGHAI_CELLS.length; return { seen, total, done: seen>=total};}
 function regionSonghaiHtml71(){ const st=regionSonghaiState71(); let h="<b style='color:#7fd4bc'>"+songhaiStr71(SONGHAI_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.songhaiRegionDone? songhaiStr71(SONGHAI_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+songhaiStr71(SONGHAI_CODEX_STR.gate)+"</span><br>";
@@ -13162,7 +13153,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐獅祖靈使精英（姆瓦里裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Mhondoro Envoy elite in the Mwari Rift region; the donation is game currency, never an offering.", ja:"試練で獅祖霊使の精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 사자 조령사 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function shonaStr72(o){ return L(o);}
-function shonaCellDone72(k){ if(k==="mwari") return shonaGateOpen72(); return!!(SAVE.seen && SAVE.seen[k]);}
+function shonaCellDone72(k){ return _nhCellDone(k,"mwari","shonaGateOpen72"); }
 function regionShonaState72(){ const seen=SHONA_CELLS.filter(shonaCellDone72).length; const total=SHONA_CELLS.length; return { seen, total, done: seen>=total};}
 function regionShonaHtml72(){ const st=regionShonaState72(); let h="<b style='color:#e0aa6e'>"+shonaStr72(SHONA_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.shonaRegionDone? shonaStr72(SHONA_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+shonaStr72(SHONA_CODEX_STR.gate)+"</span><br>";
@@ -13187,7 +13178,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐巨雪怪精英（喜馬拉雅裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Great Yeti elite in the Himalaya Rift region; the donation is game currency, never an offering.", ja:"試練で大イエティの精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 대예티 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function nepalStr73(o){ return L(o);}
-function nepalCellDone73(k){ if(k==="bhairab73") return nepalGateOpen73(); return!!(SAVE.seen && SAVE.seen[k]);}
+function nepalCellDone73(k){ return _nhCellDone(k,"bhairab73","nepalGateOpen73"); }
 function regionNepalState73(){ const seen=NEPAL_CELLS.filter(nepalCellDone73).length; const total=NEPAL_CELLS.length; return { seen, total, done: seen>=total};}
 function regionNepalHtml73(){ const st=regionNepalState73(); let h="<b style='color:#bcd8ea'>"+nepalStr73(NEPAL_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.nepalRegionDone? nepalStr73(NEPAL_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+nepalStr73(NEPAL_CODEX_STR.gate)+"</span><br>";
@@ -13212,7 +13203,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐拉伊虎靈精英（孫德爾本斯裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Bagh Rai tiger-avatar elite in the Sundarban Rift region; the donation is game currency, never an offering.", ja:"試練でラーイ虎霊の精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 라이 호령 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function bengalStr74(o){ return L(o);}
-function bengalCellDone74(k){ if(k==="dakshinrai74") return bengalGateOpen74(); return!!(SAVE.seen && SAVE.seen[k]);}
+function bengalCellDone74(k){ return _nhCellDone(k,"dakshinrai74","bengalGateOpen74"); }
 function regionBengalState74(){ const seen=BENGAL_CELLS.filter(bengalCellDone74).length; const total=BENGAL_CELLS.length; return { seen, total, done: seen>=total};}
 function regionBengalHtml74(){ const st=regionBengalState74(); let h="<b style='color:#a8dcc4'>"+bengalStr74(BENGAL_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.bengalRegionDone? bengalStr74(BENGAL_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+bengalStr74(BENGAL_CODEX_STR.gate)+"</span><br>";
@@ -13238,7 +13229,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐卡特里女王精英（泰米爾裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Katteri Queen elite in the Tamil Rift region; the donation is game currency, never an offering.", ja:"試練でカッテリ女王の精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 카테리 여왕 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function tamilStr75(o){ return L(o);}
-function tamilCellDone75(k){ if(k==="murugan75") return tamilGateOpen75(); return!!(SAVE.seen && SAVE.seen[k]);}
+function tamilCellDone75(k){ return _nhCellDone(k,"murugan75","tamilGateOpen75"); }
 function regionTamilState75(){ const seen=TAMIL_CELLS.filter(tamilCellDone75).length; const total=TAMIL_CELLS.length; return { seen, total, done: seen>=total};}
 function regionTamilHtml75(){ const st=regionTamilState75(); let h="<b style='color:#f0c8a8'>"+tamilStr75(TAMIL_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.tamilRegionDone? tamilStr75(TAMIL_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+tamilStr75(TAMIL_CODEX_STR.gate)+"</span><br>";
@@ -13263,7 +13254,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐山蛇巨靈精英（馬普切裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Trentren mountain-serpent elite in the Mapuche Rift region; the donation is game currency, never an offering.", ja:"試練で山蛇巨霊の精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 산뱀 거령 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function mapucheStr76(o){ return L(o);}
-function mapucheCellDone76(k){ if(k==="ngenechen76") return mapucheGateOpen76(); return!!(SAVE.seen && SAVE.seen[k]);}
+function mapucheCellDone76(k){ return _nhCellDone(k,"ngenechen76","mapucheGateOpen76"); }
 function regionMapucheState76(){ const seen=MAPUCHE_CELLS.filter(mapucheCellDone76).length; const total=MAPUCHE_CELLS.length; return { seen, total, done: seen>=total};}
 function regionMapucheHtml76(){ const st=regionMapucheState76(); let h="<b style='color:#bfe3f2'>"+mapucheStr76(MAPUCHE_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.mapucheRegionDone? mapucheStr76(MAPUCHE_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+mapucheStr76(MAPUCHE_CODEX_STR.gate)+"</span><br>";
@@ -13288,7 +13279,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐惡龍精英（特蘭西瓦尼亞裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Zmeu dragon elite in the Transylvania Rift region; the donation is game currency, never an offering.", ja:"試練で悪龍の精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 악룡 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function romaniaStr77(o){ return L(o);}
-function romaniaCellDone77(k){ if(k==="zalmoxis77") return romaniaGateOpen77(); return!!(SAVE.seen && SAVE.seen[k]);}
+function romaniaCellDone77(k){ return _nhCellDone(k,"zalmoxis77","romaniaGateOpen77"); }
 function regionRomaniaState77(){ const seen=ROMANIA_CELLS.filter(romaniaCellDone77).length; const total=ROMANIA_CELLS.length; return { seen, total, done: seen>=total};}
 function regionRomaniaHtml77(){ const st=regionRomaniaState77(); let h="<b style='color:#f2c4cc'>"+romaniaStr77(ROMANIA_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.transylvaniaRegionDone? romaniaStr77(ROMANIA_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+romaniaStr77(ROMANIA_CODEX_STR.gate)+"</span><br>";
@@ -13312,7 +13303,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐大地美人精英（阿爾巴尼亞裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Bukura e Dheut earth-beauty elite in the Albania Rift region; the donation is game currency, never an offering.", ja:"試練で大地の美人の精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 대지의 미인 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function albaniaStr78(o){ return L(o);}
-function albaniaCellDone78(k){ if(k==="perendi78") return albaniaGateOpen78(); return!!(SAVE.seen && SAVE.seen[k]);}
+function albaniaCellDone78(k){ return _nhCellDone(k,"perendi78","albaniaGateOpen78"); }
 function regionAlbaniaState78(){ const seen=ALBANIA_CELLS.filter(albaniaCellDone78).length; const total=ALBANIA_CELLS.length; return { seen, total, done: seen>=total};}
 function regionAlbaniaHtml78(){ const st=regionAlbaniaState78(); let h="<b style='color:#ecdcb0'>"+albaniaStr78(ALBANIA_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.albaniaRegionDone? albaniaStr78(ALBANIA_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+albaniaStr78(ALBANIA_CODEX_STR.gate)+"</span><br>";
@@ -13336,7 +13327,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐布洛代薇茲精英（威爾斯裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Blodeuwedd flower-maiden elite in the Wales Rift region; the donation is game currency, never an offering.", ja:"試練でブロデュウェズの精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 블로데우에드 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function walesStr79(o){ return L(o);}
-function walesCellDone79(k){ if(k==="rhiannon79") return walesGateOpen79(); return!!(SAVE.seen && SAVE.seen[k]);}
+function walesCellDone79(k){ return _nhCellDone(k,"rhiannon79","walesGateOpen79"); }
 function regionWalesState79(){ const seen=WALES_CELLS.filter(walesCellDone79).length; const total=WALES_CELLS.length; return { seen, total, done: seen>=total};}
 function regionWalesHtml79(){ const st=regionWalesState79(); let h="<b style='color:#cfe6c8'>"+walesStr79(WALES_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.walesRegionDone? walesStr79(WALES_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+walesStr79(WALES_CODEX_STR.gate)+"</span><br>";
@@ -13384,7 +13375,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐吸血矮人王精英（愛爾蘭裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Abhartach dwarf-king elite in the Ireland Rift region; the donation is game currency, never an offering.", ja:"試練でアヴァルタハの精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 아브하르타흐 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function irelandStr81(o){ return L(o);}
-function irelandCellDone81(k){ if(k==="brigid81") return irelandGateOpen81(); return!!(SAVE.seen && SAVE.seen[k]);}
+function irelandCellDone81(k){ return _nhCellDone(k,"brigid81","irelandGateOpen81"); }
 function regionIrelandState81(){ const seen=IRE_CELLS.filter(irelandCellDone81).length; const total=IRE_CELLS.length; return { seen, total, done: seen>=total};}
 function regionIrelandHtml81(){ const st=regionIrelandState81(); let h="<b style='color:#bfe3cd'>"+irelandStr81(IRE_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.irelandRegionDone? irelandStr81(IRE_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+irelandStr81(IRE_CODEX_STR.gate)+"</span><br>";
@@ -13409,7 +13400,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐博魯塔森林魔王精英（維斯瓦裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Boruta forest-lord elite in the Vistula Rift region; the donation is game currency, never an offering.", ja:"試練でボルタの精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 보루타 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function polandStr82(o){ return L(o);}
-function polandCellDone82(k){ if(k==="krakus82") return polandGateOpen82(); return!!(SAVE.seen && SAVE.seen[k]);}
+function polandCellDone82(k){ return _nhCellDone(k,"krakus82","polandGateOpen82"); }
 function regionPolandState82(){ const seen=POL_CELLS.filter(polandCellDone82).length; const total=POL_CELLS.length; return { seen, total, done: seen>=total};}
 function regionPolandHtml82(){ const st=regionPolandState82(); let h="<b style='color:#cfe0f2'>"+polandStr82(POL_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.polandRegionDone? polandStr82(POL_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+polandStr82(POL_CODEX_STR.gate)+"</span><br>";
@@ -13434,7 +13425,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐拉米亞多首蛇精英（保加利亞裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Lamya many-headed serpent elite in the Bulgaria Rift region; the donation is game currency, never an offering.", ja:"試練でラミヤの精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 라미야 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function bulgariaStr83(o){ return L(o);}
-function bulgariaCellDone83(k){ if(k==="marko83") return bulgariaGateOpen83(); return!!(SAVE.seen && SAVE.seen[k]);}
+function bulgariaCellDone83(k){ return _nhCellDone(k,"marko83","bulgariaGateOpen83"); }
 function regionBulgariaState83(){ const seen=BG_CELLS.filter(bulgariaCellDone83).length; const total=BG_CELLS.length; return { seen, total, done: seen>=total};}
 function regionBulgariaHtml83(){ const st=regionBulgariaState83(); let h="<b style='color:#f2d4da'>"+bulgariaStr83(BG_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.bulgariaRegionDone? bulgariaStr83(BG_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+bulgariaStr83(BG_CODEX_STR.gate)+"</span><br>";
@@ -13460,7 +13451,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐阿拉風暴魔精英（塞爾維亞裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Ala storm-demon elite in the Serbia Rift region; the donation is game currency, never an offering.", ja:"試練でアラの精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 알라 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function serbiaStr84(o){ return L(o);}
-function serbiaCellDone84(k){ if(k==="svetovid84") return serbiaGateOpen84(); return!!(SAVE.seen && SAVE.seen[k]);}
+function serbiaCellDone84(k){ return _nhCellDone(k,"svetovid84","serbiaGateOpen84"); }
 function regionSerbiaState84(){ const seen=SR_CELLS.filter(serbiaCellDone84).length; const total=SR_CELLS.length; return { seen, total, done: seen>=total};}
 function regionSerbiaHtml84(){ const st=regionSerbiaState84(); let h="<b style='color:#f2dcd8'>"+serbiaStr84(SR_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.serbiaRegionDone? serbiaStr84(SR_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+serbiaStr84(SR_CODEX_STR.gate)+"</span><br>";
@@ -13485,7 +13476,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐尤雷·格蘭多精英（克羅地亞裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Jure Grando elite in the Croatia Rift region; the donation is game currency, never an offering.", ja:"試練でユレ・グランドの精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 유레 그란도 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function croatiaStr85(o){ return L(o);}
-function croatiaCellDone85(k){ if(k==="jarilo85") return croatiaGateOpen85(); return!!(SAVE.seen && SAVE.seen[k]);}
+function croatiaCellDone85(k){ return _nhCellDone(k,"jarilo85","croatiaGateOpen85"); }
 function regionCroatiaState85(){ const seen=CR_CELLS.filter(croatiaCellDone85).length; const total=CR_CELLS.length; return { seen, total, done: seen>=total};}
 function regionCroatiaHtml85(){ const st=regionCroatiaState85(); let h="<b style='color:#d8eef2'>"+croatiaStr85(CR_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.croatiaRegionDone? croatiaStr85(CR_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+croatiaStr85(CR_CODEX_STR.gate)+"</span><br>";
@@ -13509,7 +13500,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐金角茲拉托羅格精英（斯洛文尼亞裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Zlatorog elite in the Slovenia Rift region; the donation is game currency, never an offering.", ja:"試練でズラトログの精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 즐라토로그 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function sloveniaStr86(o){ return L(o);}
-function sloveniaCellDone86(k){ if(k==="vesna86") return sloveniaGateOpen86(); return!!(SAVE.seen && SAVE.seen[k]);}
+function sloveniaCellDone86(k){ return _nhCellDone(k,"vesna86","sloveniaGateOpen86"); }
 function regionSloveniaState86(){ const seen=SL_CELLS.filter(sloveniaCellDone86).length; const total=SL_CELLS.length; return { seen, total, done: seen>=total};}
 function regionSloveniaHtml86(){ const st=regionSloveniaState86(); let h="<b style='color:#d8f2e4'>"+sloveniaStr86(SL_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.sloveniaRegionDone? sloveniaStr86(SL_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+sloveniaStr86(SL_CODEX_STR.gate)+"</span><br>";
@@ -13533,7 +13524,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐魔王使者精英（波斯尼亞裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Šejtan elite in the Bosnia Rift region; the donation is game currency, never an offering.", ja:"試練でシェイタンの精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 셰이탄 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function bosniaStr87(o){ return L(o);}
-function bosniaCellDone87(k){ if(k==="dazbog87") return bosniaGateOpen87(); return!!(SAVE.seen && SAVE.seen[k]);}
+function bosniaCellDone87(k){ return _nhCellDone(k,"dazbog87","bosniaGateOpen87"); }
 function regionBosniaState87(){ const seen=BN_CELLS.filter(bosniaCellDone87).length; const total=BN_CELLS.length; return { seen, total, done: seen>=total};}
 function regionBosniaHtml87(){ const st=regionBosniaState87(); let h="<b style='color:#dcebf7'>"+bosniaStr87(BN_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.bosniaRegionDone? bosniaStr87(BN_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+bosniaStr87(BN_CODEX_STR.gate)+"</span><br>";
@@ -13557,7 +13548,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐洛夫琴龍精英（黑山裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Lovćen Dragon elite in the Montenegro Rift region; the donation is game currency, never an offering.", ja:"試練でロヴチェン龍の精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 로브첸 용 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function montenegroStr88(o){ return L(o);}
-function montenegroCellDone88(k){ if(k==="perun88") return montenegroGateOpen88(); return!!(SAVE.seen && SAVE.seen[k]);}
+function montenegroCellDone88(k){ return _nhCellDone(k,"perun88","montenegroGateOpen88"); }
 function regionMontenegroState88(){ const seen=MN_CELLS.filter(montenegroCellDone88).length; const total=MN_CELLS.length; return { seen, total, done: seen>=total};}
 function regionMontenegroHtml88(){ const st=regionMontenegroState88(); let h="<b style='color:#d8f2e6'>"+montenegroStr88(MN_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.montenegroRegionDone? montenegroStr88(MN_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+montenegroStr88(MN_CODEX_STR.gate)+"</span><br>";
@@ -13581,7 +13572,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐茲邁龍精英（馬其頓裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Zmaj elite in the Macedonia Rift region; the donation is game currency, never an offering.", ja:"試練でズマイの精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 즈마이 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function macedoniaStr89(o){ return L(o);}
-function macedoniaCellDone89(k){ if(k==="svetinaum89") return macedoniaGateOpen89(); return!!(SAVE.seen && SAVE.seen[k]);}
+function macedoniaCellDone89(k){ return _nhCellDone(k,"svetinaum89","macedoniaGateOpen89"); }
 function regionMacedoniaState89(){ const seen=MK_CELLS.filter(macedoniaCellDone89).length; const total=MK_CELLS.length; return { seen, total, done: seen>=total};}
 function regionMacedoniaHtml89(){ const st=regionMacedoniaState89(); let h="<b style='color:#f5e3bb'>"+macedoniaStr89(MK_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.macedoniaRegionDone? macedoniaStr89(MK_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+macedoniaStr89(MK_CODEX_STR.gate)+"</span><br>";
@@ -13608,7 +13599,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐亡者巡行聖團精英（加利西亞裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Santa Compaña elite in the Galicia Rift region; the donation is game currency, never an offering.", ja:"試練でサンタ・コンパーニャの精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 산타 콤파냐 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function galiciaStr90(o){ return L(o);}
-function galiciaCellDone90(k){ if(k==="breogan90") return galiciaGateOpen90(); return!!(SAVE.seen && SAVE.seen[k]);}
+function galiciaCellDone90(k){ return _nhCellDone(k,"breogan90","galiciaGateOpen90"); }
 function regionGaliciaState90(){ const seen=GA_CELLS.filter(galiciaCellDone90).length; const total=GA_CELLS.length; return { seen, total, done: seen>=total};}
 function regionGaliciaHtml90(){ const st=regionGaliciaState90(); let h="<b style='color:#cfe6ec'>"+galiciaStr90(GA_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.galiciaRegionDone? galiciaStr90(GA_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+galiciaStr90(GA_CODEX_STR.gate)+"</span><br>";
@@ -13635,7 +13626,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐格莉拉精英（冰島裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Grýla elite in the Iceland Rift region; the donation is game currency, never an offering.", ja:"試練でグリーラの精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 그릴라 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function icelandStr91(o){ return L(o);}
-function icelandCellDone91(k){ if(k==="aegir91") return icelandGateOpen91(); return!!(SAVE.seen && SAVE.seen[k]);}
+function icelandCellDone91(k){ return _nhCellDone(k,"aegir91","icelandGateOpen91"); }
 function regionIcelandState91(){ const seen=IC_CELLS.filter(icelandCellDone91).length; const total=IC_CELLS.length; return { seen, total, done: seen>=total};}
 function regionIcelandHtml91(){ const st=regionIcelandState91(); let h="<b style='color:#d6e8f5'>"+icelandStr91(IC_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.icelandRegionDone? icelandStr91(IC_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+icelandStr91(IC_CODEX_STR.gate)+"</span><br>";
@@ -13660,7 +13651,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐瑪穆索內斯精英（撒丁島裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Mamuthones elite in the Sardinia Rift region; the donation is game currency, never an offering.", ja:"試練でマムトーネスの精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 마무토네스 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function sardiniaStr92(o){ return L(o);}
-function sardiniaCellDone92(k){ if(k==="maimone92") return sardiniaGateOpen92(); return!!(SAVE.seen && SAVE.seen[k]);}
+function sardiniaCellDone92(k){ return _nhCellDone(k,"maimone92","sardiniaGateOpen92"); }
 function regionSardiniaState92(){ const seen=SD_CELLS.filter(sardiniaCellDone92).length; const total=SD_CELLS.length; return { seen, total, done: seen>=total};}
 function regionSardiniaHtml92(){ const st=regionSardiniaState92(); let h="<b style='color:#f0e2cc'>"+sardiniaStr92(SD_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.sardiniaRegionDone? sardiniaStr92(SD_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+sardiniaStr92(SD_CODEX_STR.gate)+"</span><br>";
@@ -13685,7 +13676,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐波呂斐摩斯精英（西西里裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Polifemo elite in the Sicily Rift region; the donation is game currency, never an offering.", ja:"試練でポリフェーモの精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 폴리페모 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function sicilyStr93(o){ return L(o);}
-function sicilyCellDone93(k){ if(k==="colapesce93") return sicilyGateOpen93(); return!!(SAVE.seen && SAVE.seen[k]);}
+function sicilyCellDone93(k){ return _nhCellDone(k,"colapesce93","sicilyGateOpen93"); }
 function regionSicilyState93(){ const seen=SC_CELLS.filter(sicilyCellDone93).length; const total=SC_CELLS.length; return { seen, total, done: seen>=total};}
 function regionSicilyHtml93(){ const st=regionSicilyState93(); let h="<b style='color:#f2cdb8'>"+sicilyStr93(SC_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.sicilyRegionDone? sicilyStr93(SC_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+sicilyStr93(SC_CODEX_STR.gate)+"</span><br>";
@@ -13711,7 +13702,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐沉村之影精英（馬耳他裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Tal-Maqluba elite in the Malta Rift region; the donation is game currency, never an offering.", ja:"試練でタル・マクルーバの精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 탈-마크루바 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function maltaStr94(o){ return L(o);}
-function maltaCellDone94(k){ if(k==="pawl94") return maltaGateOpen94(); return!!(SAVE.seen && SAVE.seen[k]);}
+function maltaCellDone94(k){ return _nhCellDone(k,"pawl94","maltaGateOpen94"); }
 function regionMaltaState94(){ const seen=MT_CELLS.filter(maltaCellDone94).length; const total=MT_CELLS.length; return { seen, total, done: seen>=total};}
 function regionMaltaHtml94(){ const st=regionMaltaState94(); let h="<b style='color:#efe3c8'>"+maltaStr94(MT_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.maltaRegionDone? maltaStr94(MT_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+maltaStr94(MT_CODEX_STR.gate)+"</span><br>";
@@ -13736,7 +13727,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐巨龍德拉克精英（加泰隆尼亞裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Drac elite in the Catalonia Rift region; the donation is game currency, never an offering.", ja:"試練でドラックの精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 드락 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function cataloniaStr95(o){ return L(o);}
-function cataloniaCellDone95(k){ if(k==="jordi95") return cataloniaGateOpen95(); return!!(SAVE.seen && SAVE.seen[k]);}
+function cataloniaCellDone95(k){ return _nhCellDone(k,"jordi95","cataloniaGateOpen95"); }
 function regionCataloniaState95(){ const seen=CT_CELLS.filter(cataloniaCellDone95).length; const total=CT_CELLS.length; return { seen, total, done: seen>=total};}
 function regionCataloniaHtml95(){ const st=regionCataloniaState95(); let h="<b style='color:#f5d9c8'>"+cataloniaStr95(CT_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.cataloniaRegionDone? cataloniaStr95(CT_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+cataloniaStr95(CT_CODEX_STR.gate)+"</span><br>";
@@ -13761,7 +13752,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐科里甘王精英（布列塔尼裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Korrigan King elite in the Brittany Rift region; the donation is game currency, never an offering.", ja:"試練でコリガン王の精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 코리간왕 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function brittanyStr96(o){ return L(o);}
-function brittanyCellDone96(k){ if(k==="merlin96") return brittanyGateOpen96(); return!!(SAVE.seen && SAVE.seen[k]);}
+function brittanyCellDone96(k){ return _nhCellDone(k,"merlin96","brittanyGateOpen96"); }
 function regionBrittanyState96(){ const seen=BT_CELLS.filter(brittanyCellDone96).length; const total=BT_CELLS.length; return { seen, total, done: seen>=total};}
 function regionBrittanyHtml96(){ const st=regionBrittanyState96(); let h="<b style='color:#d8efe4'>"+brittanyStr96(BT_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.brittanyRegionDone? brittanyStr96(BT_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+brittanyStr96(BT_CODEX_STR.gate)+"</span><br>";
@@ -13786,7 +13777,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐科拉薩尼亞精英（斯里蘭卡裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Kola Sanniya elite in the Sri Lanka Rift region; the donation is game currency, never an offering.", ja:"試練でコラ・サンニヤの精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 콜라 산니야 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function srilankaStr97(o){ return L(o);}
-function srilankaCellDone97(k){ if(k==="kataragama97") return srilankaGateOpen97(); return!!(SAVE.seen && SAVE.seen[k]);}
+function srilankaCellDone97(k){ return _nhCellDone(k,"kataragama97","srilankaGateOpen97"); }
 function regionSrilankaState97(){ const seen=LK_CELLS.filter(srilankaCellDone97).length; const total=LK_CELLS.length; return { seen, total, done: seen>=total};}
 function regionSrilankaHtml97(){ const st=regionSrilankaState97(); let h="<b style='color:#f0e0c0'>"+srilankaStr97(LK_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.srilankaRegionDone? srilankaStr97(LK_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+srilankaStr97(LK_CODEX_STR.gate)+"</span><br>";
@@ -13812,7 +13803,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐摩高海蛇精英（康沃爾裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Morgawr elite in the Cornwall Rift region; the donation is game currency, never an offering.", ja:"試練でモーゴーの精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 모르가우르 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function cornwallStr98(o){ return L(o);}
-function cornwallCellDone98(k){ if(k==="piran98") return cornwallGateOpen98(); return!!(SAVE.seen && SAVE.seen[k]);}
+function cornwallCellDone98(k){ return _nhCellDone(k,"piran98","cornwallGateOpen98"); }
 function regionCornwallState98(){ const seen=CW_CELLS.filter(cornwallCellDone98).length; const total=CW_CELLS.length; return { seen, total, done: seen>=total};}
 function regionCornwallHtml98(){ const st=regionCornwallState98(); let h="<b style='color:#e0eef0'>"+cornwallStr98(CW_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.cornwallRegionDone? cornwallStr98(CW_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+cornwallStr98(CW_CODEX_STR.gate)+"</span><br>";
@@ -13837,7 +13828,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐大夢獵人精英（科西嘉裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Great Mazzeru elite in the Corsica Rift region; the donation is game currency, never an offering.", ja:"試練で大マッツェルの精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 대마체루 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function corsicaStr99(o){ return L(o);}
-function corsicaCellDone99(k){ if(k==="devota99") return corsicaGateOpen99(); return!!(SAVE.seen && SAVE.seen[k]);}
+function corsicaCellDone99(k){ return _nhCellDone(k,"devota99","corsicaGateOpen99"); }
 function regionCorsicaState99(){ const seen=CS_CELLS.filter(corsicaCellDone99).length; const total=CS_CELLS.length; return { seen, total, done: seen>=total};}
 function regionCorsicaHtml99(){ const st=regionCorsicaState99(); let h="<b style='color:#e8f0d0'>"+corsicaStr99(CS_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.corsicaRegionDone? corsicaStr99(CS_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+corsicaStr99(CS_CODEX_STR.gate)+"</span><br>";
@@ -13861,7 +13852,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐大投石手精英（巴利阿里裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Grand Foner elite in the Balearic Rift region; the donation is game currency, never an offering.", ja:"試練で大投石手の精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 대투석수 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function balearicStr100(o){ return L(o);}
-function balearicCellDone100(k){ if(k==="catalina100") return balearicGateOpen100(); return!!(SAVE.seen && SAVE.seen[k]);}
+function balearicCellDone100(k){ return _nhCellDone(k,"catalina100","balearicGateOpen100"); }
 function regionBalearicState100(){ const seen=BAL_CELLS.filter(balearicCellDone100).length; const total=BAL_CELLS.length; return { seen, total, done: seen>=total};}
 function regionBalearicHtml100(){ const st=regionBalearicState100(); let h="<b style='color:#f4e4c8'>"+balearicStr100(BAL_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.balearicRegionDone? balearicStr100(BAL_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+balearicStr100(BAL_CODEX_STR.gate)+"</span><br>";
@@ -13882,7 +13873,7 @@ const WAILAKI290_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左漻衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽漻原契或雙漻契）", en:"or trial-slay the left liao guard elite aspect (donation is game currency only; sign the Liao-Plain or Twin-Wailaki pact first)", ja:"或試煉討伐 左漻衛 精英相開門（獻納は遊戲貨幣のみ；先に漻原契か雙漻契に署名）", ko:"또는 시련 토벌 左漻衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 漻원이나 쌍漻 계약에 서명)"} };
 function wailakiStr290(o){ return wailakiPick290(o).replace(/\{jade\}/g,String(WAILAKI290.codex.jade)).replace(/\{offering\}/g,String(WAILAKI290.codex.offering)); }
-function wailakiCellDone290(k){ if(k==="liaospeaker290") return wailakiGateOpen290(); return !!(SAVE.seen && SAVE.seen[k]); }
+function wailakiCellDone290(k){ return _nhCellDone(k,"liaospeaker290","wailakiGateOpen290"); }
 function regionWailakiState290(){ const seen=WAILAKI290_CELLS.filter(wailakiCellDone290).length; const total=WAILAKI290_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionWailakiHtml290(){ const st=regionWailakiState290(); let h="<b style='color:#fff3e0'>"+wailakiStr290(WAILAKI290_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.wailakiRegionDone? wailakiStr290(WAILAKI290_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+wailakiStr290(WAILAKI290_CODEX_STR.gate)+"</span><br>";
@@ -13903,7 +13894,7 @@ const HUPA291_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左漼衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽漼原契或雙漼契）", en:"or trial-slay the left cui guard elite aspect (donation is game currency only; sign the Cui-Plain or Twin-Hupa pact first)", ja:"或試煉討伐 左漼衛 精英相開門（獻納は遊戲貨幣のみ；先に漼原契か雙漼契に署名）", ko:"또는 시련 토벌 左漼衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 漼원이나 쌍漼 계약에 서명)"} };
 function hupaStr291(o){ return hupaPick291(o).replace(/\{jade\}/g,String(HUPA291.codex.jade)).replace(/\{offering\}/g,String(HUPA291.codex.offering)); }
-function hupaCellDone291(k){ if(k==="cuispeaker291") return hupaGateOpen291(); return !!(SAVE.seen && SAVE.seen[k]); }
+function hupaCellDone291(k){ return _nhCellDone(k,"cuispeaker291","hupaGateOpen291"); }
 function regionHupaState291(){ const seen=HUPA291_CELLS.filter(hupaCellDone291).length; const total=HUPA291_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionHupaHtml291(){ const st=regionHupaState291(); let h="<b style='color:#fff3e0'>"+hupaStr291(HUPA291_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.hupaRegionDone? hupaStr291(HUPA291_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+hupaStr291(HUPA291_CODEX_STR.gate)+"</span><br>";
@@ -13924,7 +13915,7 @@ const KARUK292_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澠衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澠原契或雙澠契）", en:"or trial-slay the left mian guard elite aspect (donation is game currency only; sign the Mian-Plain or Twin-Mian pact first)", ja:"或試煉討伐 左澠衛 精英相開門（獻納は遊戲貨幣のみ；先に澠原契か雙澠契に署名）", ko:"또는 시련 토벌 左澠衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 澠원이나 쌍澠 계약에 서명)"} };
 function karukStr292(o){ return karukPick292(o).replace(/\{jade\}/g,String(KARUK292.codex.jade)).replace(/\{offering\}/g,String(KARUK292.codex.offering)); }
-function karukCellDone292(k){ if(k==="mianspeaker292") return karukGateOpen292(); return !!(SAVE.seen && SAVE.seen[k]); }
+function karukCellDone292(k){ return _nhCellDone(k,"mianspeaker292","karukGateOpen292"); }
 function regionKarukState292(){ const seen=KARUK292_CELLS.filter(karukCellDone292).length; const total=KARUK292_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionKarukHtml292(){ const st=regionKarukState292(); let h="<b style='color:#fff3e0'>"+karukStr292(KARUK292_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.karukRegionDone? karukStr292(KARUK292_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+karukStr292(KARUK292_CODEX_STR.gate)+"</span><br>";
@@ -13945,7 +13936,7 @@ const YUROK293_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澥衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澥原契或雙澥契）", en:"or trial-slay the left xie guard elite aspect (donation is game currency only; sign the Xie-Plain or Twin-Xie pact first)", ja:"或試煉討伐 左澥衛 精英相開門（獻納は遊戲貨幣のみ；先に澥原契か雙澥契に署名）", ko:"또는 시련 토벌 左澥衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 澥원이나 쌍澥 계약에 서명)"} };
 function yurokStr293(o){ return yurokPick293(o).replace(/\{jade\}/g,String(YUROK293.codex.jade)).replace(/\{offering\}/g,String(YUROK293.codex.offering)); }
-function yurokCellDone293(k){ if(k==="xiespeaker293") return yurokGateOpen293(); return !!(SAVE.seen && SAVE.seen[k]); }
+function yurokCellDone293(k){ return _nhCellDone(k,"xiespeaker293","yurokGateOpen293"); }
 function regionYurokState293(){ const seen=YUROK293_CELLS.filter(yurokCellDone293).length; const total=YUROK293_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionYurokHtml293(){ const st=regionYurokState293(); let h="<b style='color:#fff3e0'>"+yurokStr293(YUROK293_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.yurokRegionDone? yurokStr293(YUROK293_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+yurokStr293(YUROK293_CODEX_STR.gate)+"</span><br>";
@@ -13966,7 +13957,7 @@ const TOLOWA294_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澨衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澨原契或雙澨契）", en:"or trial-slay the left shi guard elite aspect (donation is game currency only; sign the Shi-Plain or Twin-Shi pact first)", ja:"或試煉討伐 左澨衛 精英相開門（獻納は遊戲貨幣のみ；先に澨原契か雙澨契に署名）", ko:"또는 시련 토벌 左澨衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 澨원이나 쌍澨 계약에 서명)"} };
 function tolowaStr294(o){ return tolowaPick294(o).replace(/\{jade\}/g,String(TOLOWA294.codex.jade)).replace(/\{offering\}/g,String(TOLOWA294.codex.offering)); }
-function tolowaCellDone294(k){ if(k==="shispeaker294") return tolowaGateOpen294(); return !!(SAVE.seen && SAVE.seen[k]); }
+function tolowaCellDone294(k){ return _nhCellDone(k,"shispeaker294","tolowaGateOpen294"); }
 function regionTolowaState294(){ const seen=TOLOWA294_CELLS.filter(tolowaCellDone294).length; const total=TOLOWA294_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionTolowaHtml294(){ const st=regionTolowaState294(); let h="<b style='color:#fff3e0'>"+tolowaStr294(TOLOWA294_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.tolowaRegionDone? tolowaStr294(TOLOWA294_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+tolowaStr294(TOLOWA294_CODEX_STR.gate)+"</span><br>";
@@ -13987,7 +13978,7 @@ const SHASTA295_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澩衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澩原契或雙澩契）", en:"or trial-slay the left xue guard elite aspect (donation is game currency only; sign the Xue-Plain or Twin-Xue pact first)", ja:"或試煉討伐 左澩衛 精英相開門（獻納は遊戲貨幣のみ；先に澩原契か雙澩契に署名）", ko:"또는 시련 토벌 左澩衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 澩원이나 쌍澩 계약에 서명)"} };
 function shastaStr295(o){ return shastaPick295(o).replace(/\{jade\}/g,String(SHASTA295.codex.jade)).replace(/\{offering\}/g,String(SHASTA295.codex.offering)); }
-function shastaCellDone295(k){ if(k==="xuespeaker295") return shastaGateOpen295(); return !!(SAVE.seen && SAVE.seen[k]); }
+function shastaCellDone295(k){ return _nhCellDone(k,"xuespeaker295","shastaGateOpen295"); }
 function regionShastaState295(){ const seen=SHASTA295_CELLS.filter(shastaCellDone295).length; const total=SHASTA295_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionShastaHtml295(){ const st=regionShastaState295(); let h="<b style='color:#fff3e0'>"+shastaStr295(SHASTA295_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.shastaRegionDone? shastaStr295(SHASTA295_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+shastaStr295(SHASTA295_CODEX_STR.gate)+"</span><br>";
@@ -14008,7 +13999,7 @@ const CHIMARIKO296_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澫衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澫原契或雙澫契）", en:"or trial-slay the left wan guard elite aspect (donation is game currency only; sign the Wan-Plain or Twin-Wan pact first)", ja:"或試煉討伐 左澫衛 精英相開門（獻納は遊戲貨幣のみ；先に澫原契か雙澫契に署名）", ko:"또는 시련 토벌 左澫衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 澫원이나 쌍澫 계약에 서명)"} };
 function chimarikoStr296(o){ return chimarikoPick296(o).replace(/\{jade\}/g,String(CHIMARIKO296.codex.jade)).replace(/\{offering\}/g,String(CHIMARIKO296.codex.offering)); }
-function chimarikoCellDone296(k){ if(k==="wanspeaker296") return chimarikoGateOpen296(); return !!(SAVE.seen && SAVE.seen[k]); }
+function chimarikoCellDone296(k){ return _nhCellDone(k,"wanspeaker296","chimarikoGateOpen296"); }
 function regionChimarikoState296(){ const seen=CHIMARIKO296_CELLS.filter(chimarikoCellDone296).length; const total=CHIMARIKO296_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionChimarikoHtml296(){ const st=regionChimarikoState296(); let h="<b style='color:#fff3e0'>"+chimarikoStr296(CHIMARIKO296_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.chimarikoRegionDone? chimarikoStr296(CHIMARIKO296_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+chimarikoStr296(CHIMARIKO296_CODEX_STR.gate)+"</span><br>";
@@ -14029,7 +14020,7 @@ const WINTU297_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澬衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澬原契或雙澬契）", en:"or trial-slay the left zi guard elite aspect (donation is game currency only; sign the Zi-Plain or Twin-Zi pact first)", ja:"或試煉討伐 左澬衛 精英相開門（獻納は遊戲貨幣のみ；先に澬原契か雙澬契に署名）", ko:"또는 시련 토벌 左澬衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 澬원이나 쌍澬 계약에 서명)"} };
 function wintuStr297(o){ return wintuPick297(o).replace(/\{jade\}/g,String(WINTU297.codex.jade)).replace(/\{offering\}/g,String(WINTU297.codex.offering)); }
-function wintuCellDone297(k){ if(k==="zispeaker297") return wintuGateOpen297(); return !!(SAVE.seen && SAVE.seen[k]); }
+function wintuCellDone297(k){ return _nhCellDone(k,"zispeaker297","wintuGateOpen297"); }
 function regionWintuState297(){ const seen=WINTU297_CELLS.filter(wintuCellDone297).length; const total=WINTU297_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionWintuHtml297(){ const st=regionWintuState297(); let h="<b style='color:#fff3e0'>"+wintuStr297(WINTU297_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.wintuRegionDone? wintuStr297(WINTU297_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+wintuStr297(WINTU297_CODEX_STR.gate)+"</span><br>";
@@ -14050,7 +14041,7 @@ const ATSUGEWI298_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澵衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澵原契或雙澵契）", en:"or trial-slay the left xin guard elite aspect (donation is game currency only; sign the Xin-Plain or Twin-Xin pact first)", ja:"或試煉討伐 左澵衛 精英相開門（獻納は遊戲貨幣のみ；先に澵原契か雙澵契に署名）", ko:"또는 시련 토벌 左澵衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 澵원이나 쌍澵 계약에 서명)"} };
 function atsugewiStr298(o){ return atsugewiPick298(o).replace(/\{jade\}/g,String(ATSUGEWI298.codex.jade)).replace(/\{offering\}/g,String(ATSUGEWI298.codex.offering)); }
-function atsugewiCellDone298(k){ if(k==="xinspeaker298") return atsugewiGateOpen298(); return !!(SAVE.seen && SAVE.seen[k]); }
+function atsugewiCellDone298(k){ return _nhCellDone(k,"xinspeaker298","atsugewiGateOpen298"); }
 function regionAtsugewiState298(){ const seen=ATSUGEWI298_CELLS.filter(atsugewiCellDone298).length; const total=ATSUGEWI298_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionAtsugewiHtml298(){ const st=regionAtsugewiState298(); let h="<b style='color:#fff3e0'>"+atsugewiStr298(ATSUGEWI298_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.atsugewiRegionDone? atsugewiStr298(ATSUGEWI298_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+atsugewiStr298(ATSUGEWI298_CODEX_STR.gate)+"</span><br>";
@@ -14070,7 +14061,7 @@ const CAHTO299_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澾衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澾原契或雙澾契）", en:"or trial-slay the left da guard elite aspect (donation is game currency only; sign the Da-Plain or Twin-Da pact first)", ja:"或試煉討伐 左澾衛 精英相開門（獻納は遊戲貨幣のみ；先に澾原契か雙澾契に署名）", ko:"또는 시련 토벌 左澾衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 澾원이나 쌍澾 계약에 서명)"} };
 function cahtoStr299(o){ return cahtoPick299(o).replace(/\{jade\}/g,String(CAHTO299.codex.jade)).replace(/\{offering\}/g,String(CAHTO299.codex.offering)); }
-function cahtoCellDone299(k){ if(k==="daspeaker299") return cahtoGateOpen299(); return !!(SAVE.seen && SAVE.seen[k]); }
+function cahtoCellDone299(k){ return _nhCellDone(k,"daspeaker299","cahtoGateOpen299"); }
 function regionCahtoState299(){ const seen=CAHTO299_CELLS.filter(cahtoCellDone299).length; const total=CAHTO299_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionCahtoHtml299(){ const st=regionCahtoState299(); let h="<b style='color:#fff3e0'>"+cahtoStr299(CAHTO299_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.cahtoRegionDone? cahtoStr299(CAHTO299_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+cahtoStr299(CAHTO299_CODEX_STR.gate)+"</span><br>";
@@ -14091,7 +14082,7 @@ const TUBATULABAL300_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澿衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澿谷契或雙澿契）", en:"or trial-slay the left tub guard elite aspect (donation is game currency only; sign the Tub-Valley or Twin-Tub pact first)", ja:"或試煉討伐 左澿衛 精英相開門（獻納は遊戲貨幣のみ；先に澿谷契か雙澿契に署名）", ko:"또는 시련 토벌 左澿衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 澿원이나 쌍澿 계약에 서명)"} };
 function tubatulabalStr300(o){ return tubatulabalPick300(o).replace(/\{jade\}/g,String(TUBATULABAL300.codex.jade)).replace(/\{offering\}/g,String(TUBATULABAL300.codex.offering)); }
-function tubatulabalCellDone300(k){ if(k==="tubspeaker300") return tubatulabalGateOpen300(); return !!(SAVE.seen && SAVE.seen[k]); }
+function tubatulabalCellDone300(k){ return _nhCellDone(k,"tubspeaker300","tubatulabalGateOpen300"); }
 function regionTubatulabalState300(){ const seen=TUBATULABAL300_CELLS.filter(tubatulabalCellDone300).length; const total=TUBATULABAL300_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionTubatulabalHtml300(){ const st=regionTubatulabalState300(); let h="<b style='color:#fff3e0'>"+tubatulabalStr300(TUBATULABAL300_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.tubatulabalRegionDone? tubatulabalStr300(TUBATULABAL300_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+tubatulabalStr300(TUBATULABAL300_CODEX_STR.gate)+"</span><br>";
@@ -14112,7 +14103,7 @@ const KAWAIISU301_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澺衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澺嶺契或雙澺契）", en:"or trial-slay the left yi guard elite aspect (donation is game currency only; sign the Yi-Ridge or Twin-Yi pact first)", ja:"或試煉討伐 左澺衛 精英相開門（獻納は遊戲貨幣のみ；先に澺嶺契か雙澺契に署名）", ko:"또는 시련 토벌 左澺衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 澺원이나 쌍澺 계약에 서명)"} };
 function kawaiisuStr301(o){ return kawaiisuPick301(o).replace(/\{jade\}/g,String(KAWAIISU301.codex.jade)).replace(/\{offering\}/g,String(KAWAIISU301.codex.offering)); }
-function kawaiisuCellDone301(k){ if(k==="yispeaker301") return kawaiisuGateOpen301(); return !!(SAVE.seen && SAVE.seen[k]); }
+function kawaiisuCellDone301(k){ return _nhCellDone(k,"yispeaker301","kawaiisuGateOpen301"); }
 function regionKawaiisuState301(){ const seen=KAWAIISU301_CELLS.filter(kawaiisuCellDone301).length; const total=KAWAIISU301_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionKawaiisuHtml301(){ const st=regionKawaiisuState301(); let h="<b style='color:#fff3e0'>"+kawaiisuStr301(KAWAIISU301_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.kawaiisuRegionDone? kawaiisuStr301(KAWAIISU301_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+kawaiisuStr301(KAWAIISU301_CODEX_STR.gate)+"</span><br>";
@@ -14133,7 +14124,7 @@ const KITANEMUK302_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澸衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澸丘契或雙澸契）", en:"or trial-slay the left tan guard elite aspect (donation is game currency only; sign the Tan-Hill or Twin-Tan pact first)", ja:"或試煉討伐 左澸衛 精英相開門（獻納は遊戲貨幣のみ；先に澸丘契か雙澸契に署名）", ko:"또는 시련 토벌 左澸衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 澸원이나 쌍澸 계약에 서명)"} };
 function kitanemukStr302(o){ return kitanemukPick302(o).replace(/\{jade\}/g,String(KITANEMUK302.codex.jade)).replace(/\{offering\}/g,String(KITANEMUK302.codex.offering)); }
-function kitanemukCellDone302(k){ if(k==="tanspeaker302") return kitanemukGateOpen302(); return !!(SAVE.seen && SAVE.seen[k]); }
+function kitanemukCellDone302(k){ return _nhCellDone(k,"tanspeaker302","kitanemukGateOpen302"); }
 function regionKitanemukState302(){ const seen=KITANEMUK302_CELLS.filter(kitanemukCellDone302).length; const total=KITANEMUK302_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionKitanemukHtml302(){ const st=regionKitanemukState302(); let h="<b style='color:#fff3e0'>"+kitanemukStr302(KITANEMUK302_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.kitanemukRegionDone? kitanemukStr302(KITANEMUK302_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+kitanemukStr302(KITANEMUK302_CODEX_STR.gate)+"</span><br>";
@@ -14154,7 +14145,7 @@ const TATAVIAM303_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澭衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澭溪契或雙澭契）", en:"or trial-slay the left yong guard elite aspect (donation is game currency only; sign the Yong-Creek or Twin-Yong pact first)", ja:"或試煉討伐 左澭衛 精英相開門（獻納は遊戲貨幣のみ；先に澭溪契か雙澭契に署名）", ko:"또는 시련 토벌 左澭衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 澭원이나 쌍澭 계약에 서명)"} };
 function tataviamStr303(o){ return tataviamPick303(o).replace(/\{jade\}/g,String(TATAVIAM303.codex.jade)).replace(/\{offering\}/g,String(TATAVIAM303.codex.offering)); }
-function tataviamCellDone303(k){ if(k==="yongspeaker303") return tataviamGateOpen303(); return !!(SAVE.seen && SAVE.seen[k]); }
+function tataviamCellDone303(k){ return _nhCellDone(k,"yongspeaker303","tataviamGateOpen303"); }
 function regionTataviamState303(){ const seen=TATAVIAM303_CELLS.filter(tataviamCellDone303).length; const total=TATAVIAM303_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionTataviamHtml303(){ const st=regionTataviamState303(); let h="<b style='color:#fff3e0'>"+tataviamStr303(TATAVIAM303_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.tataviamRegionDone? tataviamStr303(TATAVIAM303_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+tataviamStr303(TATAVIAM303_CODEX_STR.gate)+"</span><br>";
@@ -14175,7 +14166,7 @@ const VANYUME304_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澦衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澦河契或雙澦契）", en:"or trial-slay the left yu guard elite aspect (donation is game currency only; sign the Yu-River or Twin-Yu pact first)", ja:"或試煉討伐 左澦衛 精英相開門（獻納は遊戲貨幣のみ；先に澦河契か雙澦契に署名）", ko:"또는 시련 토벌 左澦衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 澦하이나 쌍澦 계약에 서명)"} };
 function vanyumeStr304(o){ return vanyumePick304(o).replace(/\{jade\}/g,String(VANYUME304.codex.jade)).replace(/\{offering\}/g,String(VANYUME304.codex.offering)); }
-function vanyumeCellDone304(k){ if(k==="yuspeaker304") return vanyumeGateOpen304(); return !!(SAVE.seen && SAVE.seen[k]); }
+function vanyumeCellDone304(k){ return _nhCellDone(k,"yuspeaker304","vanyumeGateOpen304"); }
 function regionVanyumeState304(){ const seen=VANYUME304_CELLS.filter(vanyumeCellDone304).length; const total=VANYUME304_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionVanyumeHtml304(){ const st=regionVanyumeState304(); let h="<b style='color:#fff3e0'>"+vanyumeStr304(VANYUME304_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.vanyumeRegionDone? vanyumeStr304(VANYUME304_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+vanyumeStr304(VANYUME304_CODEX_STR.gate)+"</span><br>";
@@ -14196,7 +14187,7 @@ const CHEMEHUEVI305_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左湫衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽湫河契或雙湫契）", en:"or trial-slay the left qiu guard elite aspect (donation is game currency only; sign the Qiu-River or Twin-Qiu pact first)", ja:"或試煉討伐 左湫衛 精英相開門（獻納は遊戲貨幣のみ；先に湫河契か雙湫契に署名）", ko:"또는 시련 토벌 左湫衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 湫하이나 쌍湫 계약에 서명)"} };
 function chemehueviStr305(o){ return chemehueviPick305(o).replace(/\{jade\}/g,String(CHEMEHUEVI305.codex.jade)).replace(/\{offering\}/g,String(CHEMEHUEVI305.codex.offering)); }
-function chemehueviCellDone305(k){ if(k==="qiuspeaker305") return chemehueviGateOpen305(); return !!(SAVE.seen && SAVE.seen[k]); }
+function chemehueviCellDone305(k){ return _nhCellDone(k,"qiuspeaker305","chemehueviGateOpen305"); }
 function regionChemehueviState305(){ const seen=CHEMEHUEVI305_CELLS.filter(chemehueviCellDone305).length; const total=CHEMEHUEVI305_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionChemehueviHtml305(){ const st=regionChemehueviState305(); let h="<b style='color:#fff3e0'>"+chemehueviStr305(CHEMEHUEVI305_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.chemehueviRegionDone? chemehueviStr305(CHEMEHUEVI305_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+chemehueviStr305(CHEMEHUEVI305_CODEX_STR.gate)+"</span><br>";
@@ -14217,7 +14208,7 @@ const GOSHUTE306_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澻衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澻原契或雙澻契）", en:"or trial-slay the left shu guard elite aspect (donation is game currency only; sign the Shu-Plain or Twin-Shu pact first)", ja:"或試煉討伐 左澻衛 精英相開門（獻納は遊戲貨幣のみ；先に澻原契か雙澻契に署名）", ko:"또는 시련 토벌 左澻衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 澻원이나 쌍澻 계약에 서명)"} };
 function goshuteStr306(o){ return goshutePick306(o).replace(/\{jade\}/g,String(GOSHUTE306.codex.jade)).replace(/\{offering\}/g,String(GOSHUTE306.codex.offering)); }
-function goshuteCellDone306(k){ if(k==="shuspeaker306") return goshuteGateOpen306(); return !!(SAVE.seen && SAVE.seen[k]); }
+function goshuteCellDone306(k){ return _nhCellDone(k,"shuspeaker306","goshuteGateOpen306"); }
 function regionGoshuteState306(){ const seen=GOSHUTE306_CELLS.filter(goshuteCellDone306).length; const total=GOSHUTE306_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionGoshuteHtml306(){ const st=regionGoshuteState306(); let h="<b style='color:#fff3e0'>"+goshuteStr306(GOSHUTE306_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.goshuteRegionDone? goshuteStr306(GOSHUTE306_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+goshuteStr306(GOSHUTE306_CODEX_STR.gate)+"</span><br>";
@@ -14238,7 +14229,7 @@ const BANNOCK307_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澼衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澼原契或雙澼契）", en:"or trial-slay the left pi guard elite aspect (donation is game currency only; sign the Pi-Plain or Twin-Pi pact first)", ja:"或試煉討伐 左澼衛 精英相開門（獻納は遊戲貨幣のみ；先に澼原契か雙澼契に署名）", ko:"또는 시련 토벌 左澼衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 澼원이나 쌍澼 계약에 서명)"} };
 function bannockStr307(o){ return bannockPick307(o).replace(/\{jade\}/g,String(BANNOCK307.codex.jade)).replace(/\{offering\}/g,String(BANNOCK307.codex.offering)); }
-function bannockCellDone307(k){ if(k==="pispeaker307") return bannockGateOpen307(); return !!(SAVE.seen && SAVE.seen[k]); }
+function bannockCellDone307(k){ return _nhCellDone(k,"pispeaker307","bannockGateOpen307"); }
 function regionBannockState307(){ const seen=BANNOCK307_CELLS.filter(bannockCellDone307).length; const total=BANNOCK307_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionBannockHtml307(){ const st=regionBannockState307(); let h="<b style='color:#fff3e0'>"+bannockStr307(BANNOCK307_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.bannockRegionDone? bannockStr307(BANNOCK307_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+bannockStr307(BANNOCK307_CODEX_STR.gate)+"</span><br>";
@@ -14259,7 +14250,7 @@ const CAYUSE308_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澧衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澧原契或雙澧契）", en:"or trial-slay the left li guard elite aspect (donation is game currency only; sign the Li-Plain or Twin-Li pact first)", ja:"或試煉討伐 左澧衛 精英相開門（獻納は遊戲貨幣のみ；先に澧原契か雙澧契に署名）", ko:"또는 시련 토벌 左澧衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 澧원이나 쌍澧 계약에 서명)"} };
 function cayuseStr308(o){ return cayusePick308(o).replace(/\{jade\}/g,String(CAYUSE308.codex.jade)).replace(/\{offering\}/g,String(CAYUSE308.codex.offering)); }
-function cayuseCellDone308(k){ if(k==="lispeaker308") return cayuseGateOpen308(); return !!(SAVE.seen && SAVE.seen[k]); }
+function cayuseCellDone308(k){ return _nhCellDone(k,"lispeaker308","cayuseGateOpen308"); }
 function regionCayuseState308(){ const seen=CAYUSE308_CELLS.filter(cayuseCellDone308).length; const total=CAYUSE308_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionCayuseHtml308(){ const st=regionCayuseState308(); let h="<b style='color:#fff3e0'>"+cayuseStr308(CAYUSE308_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.cayuseRegionDone? cayuseStr308(CAYUSE308_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+cayuseStr308(CAYUSE308_CODEX_STR.gate)+"</span><br>";
@@ -14280,7 +14271,7 @@ const PALOUSE309_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左溰衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽溰原契或雙溰契）", en:"or trial-slay the left ai guard elite aspect (donation is game currency only; sign the Ai-Plain or Twin-Ai pact first)", ja:"或試煉討伐 左溰衛 精英相開門（獻納は遊戲貨幣のみ；先に溰原契か雙溰契に署名）", ko:"또는 시련 토벌 左溰衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 溰원이나 쌍溰 계약에 서명)"} };
 function palouseStr309(o){ return palousePick309(o).replace(/\{jade\}/g,String(PALOUSE309.codex.jade)).replace(/\{offering\}/g,String(PALOUSE309.codex.offering)); }
-function palouseCellDone309(k){ if(k==="aispeaker309") return palouseGateOpen309(); return !!(SAVE.seen && SAVE.seen[k]); }
+function palouseCellDone309(k){ return _nhCellDone(k,"aispeaker309","palouseGateOpen309"); }
 function regionPalouseState309(){ const seen=PALOUSE309_CELLS.filter(palouseCellDone309).length; const total=PALOUSE309_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionPalouseHtml309(){ const st=regionPalouseState309(); let h="<b style='color:#fff3e0'>"+palouseStr309(PALOUSE309_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.palouseRegionDone? palouseStr309(PALOUSE309_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+palouseStr309(PALOUSE309_CODEX_STR.gate)+"</span><br>";
@@ -14301,7 +14292,7 @@ const COEURDALENE310_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左潏衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽潏原契或雙潏契）", en:"or trial-slay the left jue guard elite aspect (donation is game currency only; sign the Jue-Plain or Twin-Jue pact first)", ja:"或試煉討伐 左潏衛 精英相開門（獻納は遊戲貨幣のみ；先に潏原契か雙潏契に署名）", ko:"또는 시련 토벌 左潏衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 潏원이나 쌍潏 계약에 서명)"} };
 function coeurdaleneStr310(o){ return coeurdalenePick310(o).replace(/\{jade\}/g,String(COEURDALENE310.codex.jade)).replace(/\{offering\}/g,String(COEURDALENE310.codex.offering)); }
-function coeurdaleneCellDone310(k){ if(k==="juespeaker310") return coeurdaleneGateOpen310(); return !!(SAVE.seen && SAVE.seen[k]); }
+function coeurdaleneCellDone310(k){ return _nhCellDone(k,"juespeaker310","coeurdaleneGateOpen310"); }
 function regionCoeurdaleneState310(){ const seen=COEURDALENE310_CELLS.filter(coeurdaleneCellDone310).length; const total=COEURDALENE310_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionCoeurdaleneHtml310(){ const st=regionCoeurdaleneState310(); let h="<b style='color:#fff3e0'>"+coeurdaleneStr310(COEURDALENE310_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.coeurdaleneRegionDone? coeurdaleneStr310(COEURDALENE310_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+coeurdaleneStr310(COEURDALENE310_CODEX_STR.gate)+"</span><br>";
@@ -14322,7 +14313,7 @@ const WIYOT311_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左潒衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽潒原契或雙潒契）", en:"or trial-slay the left xiang guard elite aspect (donation is game currency only; sign the Xiang-Plain or Twin-Xiang pact first)", ja:"或試煉討伐 左潒衛 精英相開門（獻納は遊戲貨幣のみ；先に潒原契か雙潒契に署名）", ko:"또는 시련 토벌 左潒衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 潒원이나 쌍潒 계약에 서명)"} };
 function wiyotStr311(o){ return wiyotPick311(o).replace(/\{jade\}/g,String(WIYOT311.codex.jade)).replace(/\{offering\}/g,String(WIYOT311.codex.offering)); }
-function wiyotCellDone311(k){ if(k==="xiangspeaker311") return wiyotGateOpen311(); return !!(SAVE.seen && SAVE.seen[k]); }
+function wiyotCellDone311(k){ return _nhCellDone(k,"xiangspeaker311","wiyotGateOpen311"); }
 function regionWiyotState311(){ const seen=WIYOT311_CELLS.filter(wiyotCellDone311).length; const total=WIYOT311_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionWiyotHtml311(){ const st=regionWiyotState311(); let h="<b style='color:#fff3e0'>"+wiyotStr311(WIYOT311_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.wiyotRegionDone? wiyotStr311(WIYOT311_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+wiyotStr311(WIYOT311_CODEX_STR.gate)+"</span><br>";
@@ -14343,7 +14334,7 @@ const MATTOLE312_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左潙衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽潙原契或雙潙契）", en:"or trial-slay the left wei guard elite aspect (donation is game currency only; sign the Wei-Plain or Twin-Wei pact first)", ja:"或試煉討伐 左潙衛 精英相開門（獻納は遊戲貨幣のみ；先に潙原契か雙潙契に署名）", ko:"또는 시련 토벌 左潙衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 潙원이나 쌍潙 계약에 서명)"} };
 function mattoleStr312(o){ return mattolePick312(o).replace(/\{jade\}/g,String(MATTOLE312.codex.jade)).replace(/\{offering\}/g,String(MATTOLE312.codex.offering)); }
-function mattoleCellDone312(k){ if(k==="weispeaker312") return mattoleGateOpen312(); return !!(SAVE.seen && SAVE.seen[k]); }
+function mattoleCellDone312(k){ return _nhCellDone(k,"weispeaker312","mattoleGateOpen312"); }
 function regionMattoleState312(){ const seen=MATTOLE312_CELLS.filter(mattoleCellDone312).length; const total=MATTOLE312_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionMattoleHtml312(){ const st=regionMattoleState312(); let h="<b style='color:#fff3e0'>"+mattoleStr312(MATTOLE312_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.mattoleRegionDone? mattoleStr312(MATTOLE312_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+mattoleStr312(MATTOLE312_CODEX_STR.gate)+"</span><br>";
@@ -14364,7 +14355,7 @@ const TAKELMA313_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左潿衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽潿原契或雙潿契）", en:"or trial-slay the left wui guard elite aspect (donation is game currency only; sign the Wui-Plain or Twin-Wui pact first)", ja:"或試煉討伐 左潿衛 精英相開門（獻納は遊戲貨幣のみ；先に潿原契か雙潿契に署名）", ko:"또는 시련 토벌 左潿衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 潿원이나 쌍潿 계약에 서명)"} };
 function takelmaStr313(o){ return takelmaPick313(o).replace(/\{jade\}/g,String(TAKELMA313.codex.jade)).replace(/\{offering\}/g,String(TAKELMA313.codex.offering)); }
-function takelmaCellDone313(k){ if(k==="wuispeaker313") return takelmaGateOpen313(); return !!(SAVE.seen && SAVE.seen[k]); }
+function takelmaCellDone313(k){ return _nhCellDone(k,"wuispeaker313","takelmaGateOpen313"); }
 function regionTakelmaState313(){ const seen=TAKELMA313_CELLS.filter(takelmaCellDone313).length; const total=TAKELMA313_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionTakelmaHtml313(){ const st=regionTakelmaState313(); let h="<b style='color:#fff3e0'>"+takelmaStr313(TAKELMA313_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.takelmaRegionDone? takelmaStr313(TAKELMA313_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+takelmaStr313(TAKELMA313_CODEX_STR.gate)+"</span><br>";
@@ -14385,7 +14376,7 @@ const UMPQUA314_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左潩衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽潩原契或雙潩契）", en:"or trial-slay the left yi guard elite aspect (donation is game currency only; sign the Yi-Plain or Twin-Yi pact first)", ja:"或試煉討伐 左潩衛 精英相開門（獻納は遊戲貨幣のみ；先に潩原契か雙潩契に署名）", ko:"또는 시련 토벌 左潩衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 潩원이나 쌍潩 계약에 서명)"} };
 function umpquaStr314(o){ return umpquaPick314(o).replace(/\{jade\}/g,String(UMPQUA314.codex.jade)).replace(/\{offering\}/g,String(UMPQUA314.codex.offering)).replace(/\{wm\}/g,String(UMPQUA314.weaponMarkMul)); }
-function umpquaCellDone314(k){ if(k==="yispeaker314") return umpquaGateOpen314(); return !!(SAVE.seen && SAVE.seen[k]); }
+function umpquaCellDone314(k){ return _nhCellDone(k,"yispeaker314","umpquaGateOpen314"); }
 function regionUmpquaState314(){ const seen=UMPQUA314_CELLS.filter(umpquaCellDone314).length; const total=UMPQUA314_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionUmpquaHtml314(){ const st=regionUmpquaState314(); let h="<b style='color:#fff3e0'>"+umpquaStr314(UMPQUA314_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.umpquaRegionDone? umpquaStr314(UMPQUA314_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+umpquaStr314(UMPQUA314_CODEX_STR.gate)+"</span><br>";
@@ -14406,7 +14397,7 @@ const KALAPUYA315_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左潪衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽潪谷契或雙潪契）", en:"or trial-slay the left gu guard elite aspect (donation is game currency only; sign the Gu-Valley or Twin-Gu pact first)", ja:"或試煉討伐 左潪衛 精英相開門（獻納は遊戲貨幣のみ；先に潪谷契か雙潪契に署名）", ko:"또는 시련 토벌 左潪衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 潪원이나 쌍潪 계약에 서명)"} };
 function kalapuyaStr315(o){ return kalapuyaPick315(o).replace(/\{jade\}/g,String(KALAPUYA315.codex.jade)).replace(/\{offering\}/g,String(KALAPUYA315.codex.offering)).replace(/\{wm\}/g,String(KALAPUYA315.weaponMarkMul)); }
-function kalapuyaCellDone315(k){ if(k==="kalspeaker315") return kalapuyaGateOpen315(); return !!(SAVE.seen && SAVE.seen[k]); }
+function kalapuyaCellDone315(k){ return _nhCellDone(k,"kalspeaker315","kalapuyaGateOpen315"); }
 function regionKalapuyaState315(){ const seen=KALAPUYA315_CELLS.filter(kalapuyaCellDone315).length; const total=KALAPUYA315_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionKalapuyaHtml315(){ const st=regionKalapuyaState315(); let h="<b style='color:#fff3e0'>"+kalapuyaStr315(KALAPUYA315_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.kalapuyaRegionDone? kalapuyaStr315(KALAPUYA315_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+kalapuyaStr315(KALAPUYA315_CODEX_STR.gate)+"</span><br>";
@@ -14427,7 +14418,7 @@ const SIUSLAW316_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左瀞衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽瀞灣契或雙瀞契）", en:"or trial-slay the left siu guard elite aspect (donation is game currency only; sign the Siu-Bay or Twin-Siu pact first)", ja:"或試煉討伐 左瀞衛 精英相開門（獻納は遊戲貨幣のみ；先に瀞灣契か雙瀞契に署名）", ko:"또는 시련 토벌 左瀞衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 瀞灣이나 쌍瀞 계약에 서명)"} };
 function siuslawStr316(o){ return siuslawPick316(o).replace(/\{jade\}/g,String(SIUSLAW316.codex.jade)).replace(/\{offering\}/g,String(SIUSLAW316.codex.offering)).replace(/\{wm\}/g,String(SIUSLAW316.weaponMarkMul)); }
-function siuslawCellDone316(k){ if(k==="siuspeaker316") return siuslawGateOpen316(); return !!(SAVE.seen && SAVE.seen[k]); }
+function siuslawCellDone316(k){ return _nhCellDone(k,"siuspeaker316","siuslawGateOpen316"); }
 function regionSiuslawState316(){ const seen=SIUSLAW316_CELLS.filter(siuslawCellDone316).length; const total=SIUSLAW316_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionSiuslawHtml316(){ const st=regionSiuslawState316(); let h="<b style='color:#fff3e0'>"+siuslawStr316(SIUSLAW316_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.siuslawRegionDone? siuslawStr316(SIUSLAW316_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+siuslawStr316(SIUSLAW316_CODEX_STR.gate)+"</span><br>";
@@ -14448,7 +14439,7 @@ const ALSEA317_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左瀡衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽瀡口契或雙瀡契）", en:"or trial-slay the left als guard elite aspect (donation is game currency only; sign the Als-Mouth or Twin-Als pact first)", ja:"或試煉討伐 左瀡衛 精英相開門（獻納は遊戲貨幣のみ；先に瀡口契か雙瀡契に署名）", ko:"또는 시련 토벌 左瀡衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 瀡口이나 쌍瀡 계약에 서명)"} };
 function alseaStr317(o){ return alseaPick317(o).replace(/\{jade\}/g,String(ALSEA317.codex.jade)).replace(/\{offering\}/g,String(ALSEA317.codex.offering)).replace(/\{wm\}/g,String(ALSEA317.weaponMarkMul)); }
-function alseaCellDone317(k){ if(k==="alseaspeaker317") return alseaGateOpen317(); return !!(SAVE.seen && SAVE.seen[k]); }
+function alseaCellDone317(k){ return _nhCellDone(k,"alseaspeaker317","alseaGateOpen317"); }
 function regionAlseaState317(){ const seen=ALSEA317_CELLS.filter(alseaCellDone317).length; const total=ALSEA317_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionAlseaHtml317(){ const st=regionAlseaState317(); let h="<b style='color:#fff3e0'>"+alseaStr317(ALSEA317_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.alseaRegionDone? alseaStr317(ALSEA317_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+alseaStr317(ALSEA317_CODEX_STR.gate)+"</span><br>";
@@ -14469,7 +14460,7 @@ const COQUILLE318_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澯衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澯灣契或雙澯契）", en:"or trial-slay the left coq guard elite aspect (donation is game currency only; sign the Coq-Bay or Twin-Coq pact first)", ja:"或試煉討伐 左澯衛 精英相開門（獻納は遊戲貨幣のみ；先に澯灣契か雙澯契に署名）", ko:"또는 시련 토벌 左澯衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 澯灣이나 쌍澯 계약에 서명)"} };
 function coquilleStr318(o){ return coquillePick318(o).replace(/\{jade\}/g,String(COQUILLE318.codex.jade)).replace(/\{offering\}/g,String(COQUILLE318.codex.offering)).replace(/\{wm\}/g,String(COQUILLE318.weaponMarkMul)); }
-function coquilleCellDone318(k){ if(k==="coquillespeaker318") return coquilleGateOpen318(); return !!(SAVE.seen && SAVE.seen[k]); }
+function coquilleCellDone318(k){ return _nhCellDone(k,"coquillespeaker318","coquilleGateOpen318"); }
 function regionCoquilleState318(){ const seen=COQUILLE318_CELLS.filter(coquilleCellDone318).length; const total=COQUILLE318_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionCoquilleHtml318(){ const st=regionCoquilleState318(); let h="<b style='color:#fff3e0'>"+coquilleStr318(COQUILLE318_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.coquilleRegionDone? coquilleStr318(COQUILLE318_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+coquilleStr318(COQUILLE318_CODEX_STR.gate)+"</span><br>";
@@ -14490,7 +14481,7 @@ const CHETCO319_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左濈衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽濈灣契或雙濈契）", en:"or trial-slay the left che guard elite aspect (donation is game currency only; sign the Che-Bay or Twin-Che pact first)", ja:"或試煉討伐 左濈衛 精英相開門（獻納は遊戲貨幣のみ；先に濈灣契か雙濈契に署名）", ko:"또는 시련 토벌 左濈衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 濈灣이나 쌍濈 계약에 서명)"} };
 function chetcoStr319(o){ return chetcoPick319(o).replace(/\{jade\}/g,String(CHETCO319.codex.jade)).replace(/\{offering\}/g,String(CHETCO319.codex.offering)).replace(/\{wm\}/g,String(CHETCO319.weaponMarkMul)); }
-function chetcoCellDone319(k){ if(k==="chetcospeaker319") return chetcoGateOpen319(); return !!(SAVE.seen && SAVE.seen[k]); }
+function chetcoCellDone319(k){ return _nhCellDone(k,"chetcospeaker319","chetcoGateOpen319"); }
 function regionChetcoState319(){ const seen=CHETCO319_CELLS.filter(chetcoCellDone319).length; const total=CHETCO319_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionChetcoHtml319(){ const st=regionChetcoState319(); let h="<b style='color:#fff3e0'>"+chetcoStr319(CHETCO319_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.chetcoRegionDone? chetcoStr319(CHETCO319_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+chetcoStr319(CHETCO319_CODEX_STR.gate)+"</span><br>";
@@ -14511,7 +14502,7 @@ const MOHAVE320_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左漷衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽漷灣契或雙漷契）", en:"or trial-slay the left moh guard elite aspect (donation is game currency only; sign the Moh-Bay or Twin-Moh pact first)", ja:"或試煉討伐 左漷衛 精英相開門（獻納は遊戲貨幣のみ；先に漷灣契か雙漷契に署名）", ko:"또는 시련 토벌 左漷衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 漷灣이나 쌍漷 계약에 서명)"} };
 function mohaveStr320(o){ return mohavePick320(o).replace(/\{jade\}/g,String(MOHAVE320.codex.jade)).replace(/\{offering\}/g,String(MOHAVE320.codex.offering)).replace(/\{wm\}/g,String(MOHAVE320.weaponMarkMul)); }
-function mohaveCellDone320(k){ if(k==="mohavespeaker320") return mohaveGateOpen320(); return !!(SAVE.seen && SAVE.seen[k]); }
+function mohaveCellDone320(k){ return _nhCellDone(k,"mohavespeaker320","mohaveGateOpen320"); }
 function regionMohaveState320(){ const seen=MOHAVE320_CELLS.filter(mohaveCellDone320).length; const total=MOHAVE320_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionMohaveHtml320(){ const st=regionMohaveState320(); let h="<b style='color:#fff3e0'>"+mohaveStr320(MOHAVE320_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.mohaveRegionDone? mohaveStr320(MOHAVE320_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+mohaveStr320(MOHAVE320_CODEX_STR.gate)+"</span><br>";
@@ -14532,7 +14523,7 @@ const CHINOOK321_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左潾衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽潾灣契或雙潾契）", en:"or trial-slay the left chi guard elite aspect (donation is game currency only; sign the Chi-Bay or Twin-Chi pact first)", ja:"或試煉討伐 左潾衛 精英相開門（獻納は遊戲貨幣のみ；先に潾灣契か雙潾契に署名）", ko:"또는 시련 토벌 左潾衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 潾灣이나 쌍潾 계약에 서명)"} };
 function chinookStr321(o){ return chinookPick321(o).replace(/\{jade\}/g,String(CHINOOK321.codex.jade)).replace(/\{offering\}/g,String(CHINOOK321.codex.offering)).replace(/\{wm\}/g,String(CHINOOK321.weaponMarkMul)); }
-function chinookCellDone321(k){ if(k==="chinookspeaker321") return chinookGateOpen321(); return !!(SAVE.seen && SAVE.seen[k]); }
+function chinookCellDone321(k){ return _nhCellDone(k,"chinookspeaker321","chinookGateOpen321"); }
 function regionChinookState321(){ const seen=CHINOOK321_CELLS.filter(chinookCellDone321).length; const total=CHINOOK321_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionChinookHtml321(){ const st=regionChinookState321(); let h="<b style='color:#fff3e0'>"+chinookStr321(CHINOOK321_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.chinookRegionDone? chinookStr321(CHINOOK321_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+chinookStr321(CHINOOK321_CODEX_STR.gate)+"</span><br>";
@@ -14553,7 +14544,7 @@ const CLATSOP322_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左濯衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽濯灣契或雙濯契）", en:"or trial-slay the left zhuo guard elite aspect (donation is game currency only; sign the Zhuo-Bay or Twin-Zhuo pact first)", ja:"或試煉討伐 左濯衛 精英相開門（獻納は遊戲貨幣のみ；先に濯灣契か雙濯契に署名）", ko:"또는 시련 토벌 左濯衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 濯灣이나 쌍濯 계약에 서명)"} };
 function clatsopStr322(o){ return clatsopPick322(o).replace(/\{jade\}/g,String(CLATSOP322.codex.jade)).replace(/\{offering\}/g,String(CLATSOP322.codex.offering)).replace(/\{wm\}/g,String(CLATSOP322.weaponMarkMul)); }
-function clatsopCellDone322(k){ if(k==="clatsopspeaker322") return clatsopGateOpen322(); return !!(SAVE.seen && SAVE.seen[k]); }
+function clatsopCellDone322(k){ return _nhCellDone(k,"clatsopspeaker322","clatsopGateOpen322"); }
 function regionClatsopState322(){ const seen=CLATSOP322_CELLS.filter(clatsopCellDone322).length; const total=CLATSOP322_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionClatsopHtml322(){ const st=regionClatsopState322(); let h="<b style='color:#fff3e0'>"+clatsopStr322(CLATSOP322_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.clatsopRegionDone? clatsopStr322(CLATSOP322_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+clatsopStr322(CLATSOP322_CODEX_STR.gate)+"</span><br>";
@@ -14574,7 +14565,7 @@ const TILLAMOOK323_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左濱衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽濱灣契或雙濱契）", en:"or trial-slay the left bin guard elite aspect (donation is game currency only; sign the Bin-Bay or Twin-Bin pact first)", ja:"或試煉討伐 左濱衛 精英相開門（獻納は遊戲貨幣のみ；先に濱灣契か雙濱契に署名）", ko:"또는 시련 토벌 左濱衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 濱灣이나 쌍濱 계약에 서명)"} };
 function tillamookStr323(o){ return tillamookPick323(o).replace(/\{jade\}/g,String(TILLAMOOK323.codex.jade)).replace(/\{offering\}/g,String(TILLAMOOK323.codex.offering)).replace(/\{wm\}/g,String(TILLAMOOK323.weaponMarkMul)); }
-function tillamookCellDone323(k){ if(k==="tillamookspeaker323") return tillamookGateOpen323(); return !!(SAVE.seen && SAVE.seen[k]); }
+function tillamookCellDone323(k){ return _nhCellDone(k,"tillamookspeaker323","tillamookGateOpen323"); }
 function regionTillamookState323(){ const seen=TILLAMOOK323_CELLS.filter(tillamookCellDone323).length; const total=TILLAMOOK323_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionTillamookHtml323(){ const st=regionTillamookState323(); let h="<b style='color:#fff3e0'>"+tillamookStr323(TILLAMOOK323_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.tillamookRegionDone? tillamookStr323(TILLAMOOK323_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+tillamookStr323(TILLAMOOK323_CODEX_STR.gate)+"</span><br>";
@@ -14595,7 +14586,7 @@ const MOLALA324_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左溆衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽溆灣契或雙溆契）", en:"or trial-slay the left xu guard elite aspect (donation is game currency only; sign the Xu-Bay or Twin-Xu pact first)", ja:"或試煉討伐 左溆衛 精英相開門（獻納は遊戲貨幣のみ；先に溆灣契か雙溆契に署名）", ko:"또는 시련 토벌 左溆衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 溆灣이나 쌍溆 계약에 서명)"} };
 function molalaStr324(o){ return molalaPick324(o).replace(/\{jade\}/g,String(MOLALA324.codex.jade)).replace(/\{offering\}/g,String(MOLALA324.codex.offering)).replace(/\{wm\}/g,String(MOLALA324.weaponMarkMul)); }
-function molalaCellDone324(k){ if(k==="molalaspeaker324") return molalaGateOpen324(); return !!(SAVE.seen && SAVE.seen[k]); }
+function molalaCellDone324(k){ return _nhCellDone(k,"molalaspeaker324","molalaGateOpen324"); }
 function regionMolalaState324(){ const seen=MOLALA324_CELLS.filter(molalaCellDone324).length; const total=MOLALA324_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionMolalaHtml324(){ const st=regionMolalaState324(); let h="<b style='color:#fff3e0'>"+molalaStr324(MOLALA324_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.molalaRegionDone? molalaStr324(MOLALA324_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+molalaStr324(MOLALA324_CODEX_STR.gate)+"</span><br>";
@@ -14616,7 +14607,7 @@ const KLICKITAT325_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左瀲衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽瀲灣契或雙瀲契）", en:"or trial-slay the left lian guard elite aspect (donation is game currency only; sign the Lian-Bay or Twin-Lian pact first)", ja:"或試煉討伐 左瀲衛 精英相開門（獻納は遊戲貨幣のみ；先に瀲灣契か雙瀲契に署名）", ko:"또는 시련 토벌 左瀲衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 瀲灣이나 쌍瀲 계약에 서명)"} };
 function klickitatStr325(o){ return klickitatPick325(o).replace(/\{jade\}/g,String(KLICKITAT325.codex.jade)).replace(/\{offering\}/g,String(KLICKITAT325.codex.offering)).replace(/\{wm\}/g,String(KLICKITAT325.weaponMarkMul)); }
-function klickitatCellDone325(k){ if(k==="klickitatspeaker325") return klickitatGateOpen325(); return !!(SAVE.seen && SAVE.seen[k]); }
+function klickitatCellDone325(k){ return _nhCellDone(k,"klickitatspeaker325","klickitatGateOpen325"); }
 function regionKlickitatState325(){ const seen=KLICKITAT325_CELLS.filter(klickitatCellDone325).length; const total=KLICKITAT325_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionKlickitatHtml325(){ const st=regionKlickitatState325(); let h="<b style='color:#fff3e0'>"+klickitatStr325(KLICKITAT325_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.klickitatRegionDone? klickitatStr325(KLICKITAT325_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+klickitatStr325(KLICKITAT325_CODEX_STR.gate)+"</span><br>";
@@ -14637,7 +14628,7 @@ const KALISPEL326_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左濛衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽濛灣契或雙濛契）", en:"or trial-slay the left meng guard elite aspect (donation is game currency only; sign the Meng-Bay or Twin-Meng pact first)", ja:"或試煉討伐 左濛衛 精英相開門（獻納は遊戲貨幣のみ；先に濛灣契か雙濛契に署名）", ko:"또는 시련 토벌 左濛衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 濛灣이나 쌍濛 계약에 서명)"} };
 function kalispelStr326(o){ return kalispelPick326(o).replace(/\{jade\}/g,String(KALISPEL326.codex.jade)).replace(/\{offering\}/g,String(KALISPEL326.codex.offering)).replace(/\{wm\}/g,String(KALISPEL326.weaponMarkMul)); }
-function kalispelCellDone326(k){ if(k==="kalispelspeaker326") return kalispelGateOpen326(); return !!(SAVE.seen && SAVE.seen[k]); }
+function kalispelCellDone326(k){ return _nhCellDone(k,"kalispelspeaker326","kalispelGateOpen326"); }
 function regionKalispelState326(){ const seen=KALISPEL326_CELLS.filter(kalispelCellDone326).length; const total=KALISPEL326_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionKalispelHtml326(){ const st=regionKalispelState326(); let h="<b style='color:#fff3e0'>"+kalispelStr326(KALISPEL326_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.kalispelRegionDone? kalispelStr326(KALISPEL326_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+kalispelStr326(KALISPEL326_CODEX_STR.gate)+"</span><br>";
@@ -14658,7 +14649,7 @@ const KOOTENAI327_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左湛衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽湛灣契或雙湛契）", en:"or trial-slay the left zhan guard elite aspect (donation is game currency only; sign the Zhan-Bay or Twin-Zhan pact first)", ja:"或試煉討伐 左湛衛 精英相開門（獻納は遊戲貨幣のみ；先に湛灣契か雙湛契に署名）", ko:"또는 시련 토벌 左湛衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 湛灣이나 쌍湛 계약에 서명)"} };
 function kootenaiStr327(o){ return kootenaiPick327(o).replace(/\{jade\}/g,String(KOOTENAI327.codex.jade)).replace(/\{offering\}/g,String(KOOTENAI327.codex.offering)).replace(/\{wm\}/g,String(KOOTENAI327.weaponMarkMul)); }
-function kootenaiCellDone327(k){ if(k==="kootenaispeaker327") return kootenaiGateOpen327(); return !!(SAVE.seen && SAVE.seen[k]); }
+function kootenaiCellDone327(k){ return _nhCellDone(k,"kootenaispeaker327","kootenaiGateOpen327"); }
 function regionKootenaiState327(){ const seen=KOOTENAI327_CELLS.filter(kootenaiCellDone327).length; const total=KOOTENAI327_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionKootenaiHtml327(){ const st=regionKootenaiState327(); let h="<b style='color:#fff3e0'>"+kootenaiStr327(KOOTENAI327_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.kootenaiRegionDone? kootenaiStr327(KOOTENAI327_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+kootenaiStr327(KOOTENAI327_CODEX_STR.gate)+"</span><br>";
@@ -14679,7 +14670,7 @@ const SECWEPEMC328_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左渺衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽渺灣契或雙渺契）", en:"or trial-slay the left miao guard elite aspect (donation is game currency only; sign the Miao-Bay or Twin-Miao pact first)", ja:"或試煉討伐 左渺衛 精英相開門（獻納は遊戲貨幣のみ；先に渺灣契か雙渺契に署名）", ko:"또는 시련 토벌 左渺衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 渺灣이나 쌍渺 계약에 서명)"} };
 function secwepemcStr328(o){ return secwepemcPick328(o).replace(/\{jade\}/g,String(SECWEPEMC328.codex.jade)).replace(/\{offering\}/g,String(SECWEPEMC328.codex.offering)).replace(/\{wm\}/g,String(SECWEPEMC328.weaponMarkMul)); }
-function secwepemcCellDone328(k){ if(k==="secwepemcspeaker328") return secwepemcGateOpen328(); return !!(SAVE.seen && SAVE.seen[k]); }
+function secwepemcCellDone328(k){ return _nhCellDone(k,"secwepemcspeaker328","secwepemcGateOpen328"); }
 function regionSecwepemcState328(){ const seen=SECWEPEMC328_CELLS.filter(secwepemcCellDone328).length; const total=SECWEPEMC328_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionSecwepemcHtml328(){ const st=regionSecwepemcState328(); let h="<b style='color:#fff3e0'>"+secwepemcStr328(SECWEPEMC328_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.secwepemcRegionDone? secwepemcStr328(SECWEPEMC328_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+secwepemcStr328(SECWEPEMC328_CODEX_STR.gate)+"</span><br>";
@@ -14700,7 +14691,7 @@ const SYILX329_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左瀟衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽瀟灣契或雙瀟契）", en:"or trial-slay the left xiao guard elite aspect (donation is game currency only; sign the Xiao-Bay or Twin-Xiao pact first)", ja:"或試煉討伐 左瀟衛 精英相開門（獻納は遊戲貨幣のみ；先に瀟灣契か雙瀟契に署名）", ko:"또는 시련 토벌 左瀟衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 瀟灣이나 쌍瀟 계약에 서명)"} };
 function syilxStr329(o){ return syilxPick329(o).replace(/\{jade\}/g,String(SYILX329.codex.jade)).replace(/\{offering\}/g,String(SYILX329.codex.offering)).replace(/\{wm\}/g,String(SYILX329.weaponMarkMul)); }
-function syilxCellDone329(k){ if(k==="syilxspeaker329") return syilxGateOpen329(); return !!(SAVE.seen && SAVE.seen[k]); }
+function syilxCellDone329(k){ return _nhCellDone(k,"syilxspeaker329","syilxGateOpen329"); }
 function regionSyilxState329(){ const seen=SYILX329_CELLS.filter(syilxCellDone329).length; const total=SYILX329_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionSyilxHtml329(){ const st=regionSyilxState329(); let h="<b style='color:#fff3e0'>"+syilxStr329(SYILX329_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.syilxRegionDone? syilxStr329(SYILX329_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+syilxStr329(SYILX329_CODEX_STR.gate)+"</span><br>";
@@ -14721,7 +14712,7 @@ const GITXSAN330_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左灩衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽灩灣契或雙灩契）", en:"or trial-slay the left yan guard elite aspect (donation is game currency only; sign the Yan-Bay or Twin-Yan pact first)", ja:"或試煉討伐 左灩衛 精英相開門（獻納は遊戲貨幣のみ；先に灩灣契か雙灩契に署名）", ko:"또는 시련 토벌 左灩衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 灩灣이나 쌍灩 계약에 서명)"} };
 function gitxsanStr330(o){ return gitxsanPick330(o).replace(/\{jade\}/g,String(GITXSAN330.codex.jade)).replace(/\{offering\}/g,String(GITXSAN330.codex.offering)).replace(/\{wm\}/g,String(GITXSAN330.weaponMarkMul)); }
-function gitxsanCellDone330(k){ if(k==="gitxsanspeaker330") return gitxsanGateOpen330(); return !!(SAVE.seen && SAVE.seen[k]); }
+function gitxsanCellDone330(k){ return _nhCellDone(k,"gitxsanspeaker330","gitxsanGateOpen330"); }
 function regionGitxsanState330(){ const seen=GITXSAN330_CELLS.filter(gitxsanCellDone330).length; const total=GITXSAN330_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionGitxsanHtml330(){ const st=regionGitxsanState330(); let h="<b style='color:#fff3e0'>"+gitxsanStr330(GITXSAN330_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.gitxsanRegionDone? gitxsanStr330(GITXSAN330_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+gitxsanStr330(GITXSAN330_CODEX_STR.gate)+"</span><br>";
@@ -14742,7 +14733,7 @@ const NISGA331_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左灙衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽灙灣契或雙灙契）", en:"or trial-slay the left tan guard elite aspect (donation is game currency only; sign the Tan-Bay or Twin-Tan pact first)", ja:"或試煉討伐 左灙衛 精英相開門（獻納は遊戲貨幣のみ；先に灙灣契か雙灙契に署名）", ko:"또는 시련 토벌 左灙衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 灙灣이나 쌍灙 계약에 서명)"} };
 function nisgaStr331(o){ return nisgaPick331(o).replace(/\{jade\}/g,String(NISGA331.codex.jade)).replace(/\{offering\}/g,String(NISGA331.codex.offering)).replace(/\{wm\}/g,String(NISGA331.weaponMarkMul)); }
-function nisgaCellDone331(k){ if(k==="nisgaspeaker331") return nisgaGateOpen331(); return !!(SAVE.seen && SAVE.seen[k]); }
+function nisgaCellDone331(k){ return _nhCellDone(k,"nisgaspeaker331","nisgaGateOpen331"); }
 function regionNisgaState331(){ const seen=NISGA331_CELLS.filter(nisgaCellDone331).length; const total=NISGA331_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionNisgaHtml331(){ const st=regionNisgaState331(); let h="<b style='color:#fff3e0'>"+nisgaStr331(NISGA331_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.nisgaRegionDone? nisgaStr331(NISGA331_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+nisgaStr331(NISGA331_CODEX_STR.gate)+"</span><br>";
@@ -14763,7 +14754,7 @@ const HAISLA332_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左滂衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽滂灣契或雙滂契）", en:"or trial-slay the left pang guard elite aspect (donation is game currency only; sign the Pang-Bay or Twin-Pang pact first)", ja:"或試煉討伐 左滂衛 精英相開門（獻納は遊戲貨幣のみ；先に滂灣契か雙滂契に署名）", ko:"또는 시련 토벌 左滂衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 滂灣이나 쌍滂 계약에 서명)"} };
 function haislaStr332(o){ return haislaPick332(o).replace(/\{jade\}/g,String(HAISLA332.codex.jade)).replace(/\{offering\}/g,String(HAISLA332.codex.offering)).replace(/\{wm\}/g,String(HAISLA332.weaponMarkMul)); }
-function haislaCellDone332(k){ if(k==="haislaspeaker332") return haislaGateOpen332(); return !!(SAVE.seen && SAVE.seen[k]); }
+function haislaCellDone332(k){ return _nhCellDone(k,"haislaspeaker332","haislaGateOpen332"); }
 function regionHaislaState332(){ const seen=HAISLA332_CELLS.filter(haislaCellDone332).length; const total=HAISLA332_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionHaislaHtml332(){ const st=regionHaislaState332(); let h="<b style='color:#fff3e0'>"+haislaStr332(HAISLA332_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.haislaRegionDone? haislaStr332(HAISLA332_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+haislaStr332(HAISLA332_CODEX_STR.gate)+"</span><br>";
@@ -14784,7 +14775,7 @@ const HEILTSUK333_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左湃衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽湃灣契或雙湃契）", en:"or trial-slay the left pai guard elite aspect (donation is game currency only; sign the Pai-Bay or Twin-Pai pact first)", ja:"或試煉討伐 左湃衛 精英相開門（獻納は遊戲貨幣のみ；先に湃灣契か雙湃契に署名）", ko:"또는 시련 토벌 左湃衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 湃灣이나 쌍湃 계약에 서명)"} };
 function heiltsukStr333(o){ return heiltsukPick333(o).replace(/\{jade\}/g,String(HEILTSUK333.codex.jade)).replace(/\{offering\}/g,String(HEILTSUK333.codex.offering)).replace(/\{wm\}/g,String(HEILTSUK333.weaponMarkMul)); }
-function heiltsukCellDone333(k){ if(k==="heiltsukspeaker333") return heiltsukGateOpen333(); return !!(SAVE.seen && SAVE.seen[k]); }
+function heiltsukCellDone333(k){ return _nhCellDone(k,"heiltsukspeaker333","heiltsukGateOpen333"); }
 function regionHeiltsukState333(){ const seen=HEILTSUK333_CELLS.filter(heiltsukCellDone333).length; const total=HEILTSUK333_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionHeiltsukHtml333(){ const st=regionHeiltsukState333(); let h="<b style='color:#fff3e0'>"+heiltsukStr333(HEILTSUK333_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.heiltsukRegionDone? heiltsukStr333(HEILTSUK333_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+heiltsukStr333(HEILTSUK333_CODEX_STR.gate)+"</span><br>";
@@ -14805,7 +14796,7 @@ const MAKAH334_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左滔衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽滔灣契或雙滔契）", en:"or trial-slay the left tao guard elite aspect (donation is game currency only; sign the Tao-Bay or Twin-Tao pact first)", ja:"或試煉討伐 左滔衛 精英相開門（獻納は遊戲貨幣のみ；先に滔灣契か雙滔契に署名）", ko:"또는 시련 토벌 左滔衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 滔灣이나 쌍滔 계약에 서명)"} };
 function makahStr334(o){ return makahPick334(o).replace(/\{jade\}/g,String(MAKAH334.codex.jade)).replace(/\{offering\}/g,String(MAKAH334.codex.offering)).replace(/\{wm\}/g,String(MAKAH334.weaponMarkMul)); }
-function makahCellDone334(k){ if(k==="makahspeaker334") return makahGateOpen334(); return !!(SAVE.seen && SAVE.seen[k]); }
+function makahCellDone334(k){ return _nhCellDone(k,"makahspeaker334","makahGateOpen334"); }
 function regionMakahState334(){ const seen=MAKAH334_CELLS.filter(makahCellDone334).length; const total=MAKAH334_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionMakahHtml334(){ const st=regionMakahState334(); let h="<b style='color:#fff3e0'>"+makahStr334(MAKAH334_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.makahRegionDone? makahStr334(MAKAH334_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+makahStr334(MAKAH334_CODEX_STR.gate)+"</span><br>";
@@ -14826,7 +14817,7 @@ const QUILEUTE335_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左灝衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽灝灣契或雙灝契）", en:"or trial-slay the left hao guard elite aspect (donation is game currency only; sign the Hao-Bay or Twin-Hao pact first)", ja:"或試煉討伐 左灝衛 精英相開門（獻納は遊戲貨幣のみ；先に灝灣契か雙灝契に署名）", ko:"또는 시련 토벌 左灝衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 灝灣이나 쌍灝 계약에 서명)"} };
 function quileuteStr335(o){ return quileutePick335(o).replace(/\{jade\}/g,String(QUILEUTE335.codex.jade)).replace(/\{offering\}/g,String(QUILEUTE335.codex.offering)).replace(/\{wm\}/g,String(QUILEUTE335.weaponMarkMul)); }
-function quileuteCellDone335(k){ if(k==="quileutespeaker335") return quileuteGateOpen335(); return !!(SAVE.seen && SAVE.seen[k]); }
+function quileuteCellDone335(k){ return _nhCellDone(k,"quileutespeaker335","quileuteGateOpen335"); }
 function regionQuileuteState335(){ const seen=QUILEUTE335_CELLS.filter(quileuteCellDone335).length; const total=QUILEUTE335_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionQuileuteHtml335(){ const st=regionQuileuteState335(); let h="<b style='color:#fff3e0'>"+quileuteStr335(QUILEUTE335_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.quileuteRegionDone? quileuteStr335(QUILEUTE335_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+quileuteStr335(QUILEUTE335_CODEX_STR.gate)+"</span><br>";
@@ -14847,7 +14838,7 @@ const QUINAULT336_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澔衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澔灣契或雙澔契）", en:"or trial-slay the left hao guard elite aspect (donation is game currency only; sign the Hao-Bay or Twin-Hao pact first)", ja:"或試煉討伐 左澔衛 精英相開門（獻納は遊戲貨幣のみ；先に澔灣契か雙澔契に署名）", ko:"또는 시련 토벌 左澔衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 澔灣이나 쌍澔 계약에 서명)"} };
 function quinaultStr336(o){ return quinaultPick336(o).replace(/\{jade\}/g,String(QUINAULT336.codex.jade)).replace(/\{offering\}/g,String(QUINAULT336.codex.offering)).replace(/\{wm\}/g,String(QUINAULT336.weaponMarkMul)); }
-function quinaultCellDone336(k){ if(k==="quinaultspeaker336") return quinaultGateOpen336(); return !!(SAVE.seen && SAVE.seen[k]); }
+function quinaultCellDone336(k){ return _nhCellDone(k,"quinaultspeaker336","quinaultGateOpen336"); }
 function regionQuinaultState336(){ const seen=QUINAULT336_CELLS.filter(quinaultCellDone336).length; const total=QUINAULT336_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionQuinaultHtml336(){ const st=regionQuinaultState336(); let h="<b style='color:#fff3e0'>"+quinaultStr336(QUINAULT336_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.quinaultRegionDone? quinaultStr336(QUINAULT336_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+quinaultStr336(QUINAULT336_CODEX_STR.gate)+"</span><br>";
@@ -14868,7 +14859,7 @@ const CHEHALIS337_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左潸衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽潸灣契或雙潸契）", en:"or trial-slay the left shan guard elite aspect (donation is game currency only; sign the Shan-Bay or Twin-Shan pact first)", ja:"或試煉討伐 左潸衛 精英相開門（獻納は遊戲貨幣のみ；先に潸灣契か雙潸契に署名）", ko:"또는 시련 토벌 左潸衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 潸灣이나 쌍潸 계약에 서명)"} };
 function chehalisStr337(o){ return chehalisPick337(o).replace(/\{jade\}/g,String(CHEHALIS337.codex.jade)).replace(/\{offering\}/g,String(CHEHALIS337.codex.offering)).replace(/\{wm\}/g,String(CHEHALIS337.weaponMarkMul)); }
-function chehalisCellDone337(k){ if(k==="chehalisspeaker337") return chehalisGateOpen337(); return !!(SAVE.seen && SAVE.seen[k]); }
+function chehalisCellDone337(k){ return _nhCellDone(k,"chehalisspeaker337","chehalisGateOpen337"); }
 function regionChehalisState337(){ const seen=CHEHALIS337_CELLS.filter(chehalisCellDone337).length; const total=CHEHALIS337_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionChehalisHtml337(){ const st=regionChehalisState337(); let h="<b style='color:#fff3e0'>"+chehalisStr337(CHEHALIS337_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.chehalisRegionDone? chehalisStr337(CHEHALIS337_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+chehalisStr337(CHEHALIS337_CODEX_STR.gate)+"</span><br>";
@@ -14889,7 +14880,7 @@ const SKOKOMISH338_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左潼衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽潼灣契或雙潼契）", en:"or trial-slay the left tong guard elite aspect (donation is game currency only; sign the Tong-Bay or Twin-Tong pact first)", ja:"或試煉討伐 左潼衛 精英相開門（獻納は遊戲貨幣のみ；先に潼灣契か雙潼契に署名）", ko:"또는 시련 토벌 左潼衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 潼灣이나 쌍潼 계약에 서명)"} };
 function skokomishStr338(o){ return skokomishPick338(o).replace(/\{jade\}/g,String(SKOKOMISH338.codex.jade)).replace(/\{offering\}/g,String(SKOKOMISH338.codex.offering)).replace(/\{wm\}/g,String(SKOKOMISH338.weaponMarkMul)); }
-function skokomishCellDone338(k){ if(k==="skokomishspeaker338") return skokomishGateOpen338(); return !!(SAVE.seen && SAVE.seen[k]); }
+function skokomishCellDone338(k){ return _nhCellDone(k,"skokomishspeaker338","skokomishGateOpen338"); }
 function regionSkokomishState338(){ const seen=SKOKOMISH338_CELLS.filter(skokomishCellDone338).length; const total=SKOKOMISH338_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionSkokomishHtml338(){ const st=regionSkokomishState338(); let h="<b style='color:#fff3e0'>"+skokomishStr338(SKOKOMISH338_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.skokomishRegionDone? skokomishStr338(SKOKOMISH338_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+skokomishStr338(SKOKOMISH338_CODEX_STR.gate)+"</span><br>";
@@ -14910,7 +14901,7 @@ const SQUAXIN339_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左濠衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽濠灣契或雙濠契）", en:"or trial-slay the left hao guard elite aspect (donation is game currency only; sign the Hao-Bay or Twin-Hao pact first)", ja:"或試煉討伐 左濠衛 精英相開門（獻納は遊戲貨幣のみ；先に濠灣契か雙濠契に署名）", ko:"또는 시련 토벌 左濠衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 濠灣이나 쌍濠 계약에 서명)"} };
 function squaxinStr339(o){ return squaxinPick339(o).replace(/\{jade\}/g,String(SQUAXIN339.codex.jade)).replace(/\{offering\}/g,String(SQUAXIN339.codex.offering)).replace(/\{wm\}/g,String(SQUAXIN339.weaponMarkMul)); }
-function squaxinCellDone339(k){ if(k==="squaxinspeaker339") return squaxinGateOpen339(); return !!(SAVE.seen && SAVE.seen[k]); }
+function squaxinCellDone339(k){ return _nhCellDone(k,"squaxinspeaker339","squaxinGateOpen339"); }
 function regionSquaxinState339(){ const seen=SQUAXIN339_CELLS.filter(squaxinCellDone339).length; const total=SQUAXIN339_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionSquaxinHtml339(){ const st=regionSquaxinState339(); let h="<b style='color:#fff3e0'>"+squaxinStr339(SQUAXIN339_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.squaxinRegionDone? squaxinStr339(SQUAXIN339_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+squaxinStr339(SQUAXIN339_CODEX_STR.gate)+"</span><br>";
@@ -14931,7 +14922,7 @@ const NISQUALLY340_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左瀛衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽瀛灣契或雙瀛契）", en:"or trial-slay the left ying guard elite aspect (donation is game currency only; sign the Ying-Bay or Twin-Ying pact first)", ja:"或試煉討伐 左瀛衛 精英相開門（獻納は遊戲貨幣のみ；先に瀛灣契か雙瀛契に署名）", ko:"또는 시련 토벌 左瀛衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 瀛灣이나 쌍瀛 계약에 서명)"} };
 function nisquallyStr340(o){ return nisquallyPick340(o).replace(/\{jade\}/g,String(NISQUALLY340.codex.jade)).replace(/\{offering\}/g,String(NISQUALLY340.codex.offering)).replace(/\{wm\}/g,String(NISQUALLY340.weaponMarkMul)); }
-function nisquallyCellDone340(k){ if(k==="nisquallyspeaker340") return nisquallyGateOpen340(); return !!(SAVE.seen && SAVE.seen[k]); }
+function nisquallyCellDone340(k){ return _nhCellDone(k,"nisquallyspeaker340","nisquallyGateOpen340"); }
 function regionNisquallyState340(){ const seen=NISQUALLY340_CELLS.filter(nisquallyCellDone340).length; const total=NISQUALLY340_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionNisquallyHtml340(){ const st=regionNisquallyState340(); let h="<b style='color:#fff3e0'>"+nisquallyStr340(NISQUALLY340_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.nisquallyRegionDone? nisquallyStr340(NISQUALLY340_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+nisquallyStr340(NISQUALLY340_CODEX_STR.gate)+"</span><br>";
@@ -14952,7 +14943,7 @@ const PUYALLUP341_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左渟衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽渟灣契或雙渟契）", en:"or trial-slay the left ting guard elite aspect (donation is game currency only; sign the Ting-Bay or Twin-Ting pact first)", ja:"或試煉討伐 左渟衛 精英相開門（獻納は遊戲貨幣のみ；先に渟灣契か雙渟契に署名）", ko:"또는 시련 토벌 左渟衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 渟灣이나 쌍渟 계약에 서명)"} };
 function puyallupStr341(o){ return puyallupPick341(o).replace(/\{jade\}/g,String(PUYALLUP341.codex.jade)).replace(/\{offering\}/g,String(PUYALLUP341.codex.offering)).replace(/\{wm\}/g,String(PUYALLUP341.weaponMarkMul)); }
-function puyallupCellDone341(k){ if(k==="puyallupspeaker341") return puyallupGateOpen341(); return !!(SAVE.seen && SAVE.seen[k]); }
+function puyallupCellDone341(k){ return _nhCellDone(k,"puyallupspeaker341","puyallupGateOpen341"); }
 function regionPuyallupState341(){ const seen=PUYALLUP341_CELLS.filter(puyallupCellDone341).length; const total=PUYALLUP341_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionPuyallupHtml341(){ const st=regionPuyallupState341(); let h="<b style='color:#fff3e0'>"+puyallupStr341(PUYALLUP341_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.puyallupRegionDone? puyallupStr341(PUYALLUP341_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+puyallupStr341(PUYALLUP341_CODEX_STR.gate)+"</span><br>";
@@ -14973,7 +14964,7 @@ const SNOQUALMIE342_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左潦衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽潦灣契或雙潦契）", en:"or trial-slay the left liao guard elite aspect (donation is game currency only; sign the Liao-Bay or Twin-Liao pact first)", ja:"或試煉討伐 左潦衛 精英相開門（獻納は遊戲貨幣のみ；先に潦灣契か雙潦契に署名）", ko:"또는 시련 토벌 左潦衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 潦灣이나 쌍潦 계약에 서명)"} };
 function snoqualmieStr342(o){ return snoqualmiePick342(o).replace(/\{jade\}/g,String(SNOQUALMIE342.codex.jade)).replace(/\{offering\}/g,String(SNOQUALMIE342.codex.offering)).replace(/\{wm\}/g,String(SNOQUALMIE342.weaponMarkMul)); }
-function snoqualmieCellDone342(k){ if(k==="snoqualmiespeaker342") return snoqualmieGateOpen342(); return !!(SAVE.seen && SAVE.seen[k]); }
+function snoqualmieCellDone342(k){ return _nhCellDone(k,"snoqualmiespeaker342","snoqualmieGateOpen342"); }
 function regionSnoqualmieState342(){ const seen=SNOQUALMIE342_CELLS.filter(snoqualmieCellDone342).length; const total=SNOQUALMIE342_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionSnoqualmieHtml342(){ const st=regionSnoqualmieState342(); let h="<b style='color:#fff3e0'>"+snoqualmieStr342(SNOQUALMIE342_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.snoqualmieRegionDone? snoqualmieStr342(SNOQUALMIE342_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+snoqualmieStr342(SNOQUALMIE342_CODEX_STR.gate)+"</span><br>";
@@ -14994,7 +14985,7 @@ const TULALIP343_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左漱衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽漱灣契或雙漱契）", en:"or trial-slay the left shu guard elite aspect (donation is game currency only; sign the Shu-Bay or Twin-Shu pact first)", ja:"或試煉討伐 左漱衛 精英相開門（獻納は遊戲貨幣のみ；先に漱灣契か雙漱契に署名）", ko:"또는 시련 토벌 左漱衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 漱灣이나 쌍漱 계약에 서명)"} };
 function tulalipStr343(o){ return tulalipPick343(o).replace(/\{jade\}/g,String(TULALIP343.codex.jade)).replace(/\{offering\}/g,String(TULALIP343.codex.offering)).replace(/\{wm\}/g,String(TULALIP343.weaponMarkMul)); }
-function tulalipCellDone343(k){ if(k==="tulalipspeaker343") return tulalipGateOpen343(); return !!(SAVE.seen && SAVE.seen[k]); }
+function tulalipCellDone343(k){ return _nhCellDone(k,"tulalipspeaker343","tulalipGateOpen343"); }
 function regionTulalipState343(){ const seen=TULALIP343_CELLS.filter(tulalipCellDone343).length; const total=TULALIP343_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionTulalipHtml343(){ const st=regionTulalipState343(); let h="<b style='color:#fff3e0'>"+tulalipStr343(TULALIP343_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.tulalipRegionDone? tulalipStr343(TULALIP343_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+tulalipStr343(TULALIP343_CODEX_STR.gate)+"</span><br>";
@@ -15015,7 +15006,7 @@ const SWINOMISH344_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左渤衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽渤灣契或雙渤契）", en:"or trial-slay the left bo guard elite aspect (donation is game currency only; sign the Bo-Bay or Twin-Bo pact first)", ja:"或試煉討伐 左渤衛 精英相開門（獻納は遊戲貨幣のみ；先に渤灣契か雙渤契に署名）", ko:"또는 시련 토벌 左渤衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 渤灣이나 쌍渤 계약에 서명)"} };
 function swinomishStr344(o){ return swinomishPick344(o).replace(/\{jade\}/g,String(SWINOMISH344.codex.jade)).replace(/\{offering\}/g,String(SWINOMISH344.codex.offering)).replace(/\{wm\}/g,String(SWINOMISH344.weaponMarkMul)); }
-function swinomishCellDone344(k){ if(k==="swinomishspeaker344") return swinomishGateOpen344(); return !!(SAVE.seen && SAVE.seen[k]); }
+function swinomishCellDone344(k){ return _nhCellDone(k,"swinomishspeaker344","swinomishGateOpen344"); }
 function regionSwinomishState344(){ const seen=SWINOMISH344_CELLS.filter(swinomishCellDone344).length; const total=SWINOMISH344_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionSwinomishHtml344(){ const st=regionSwinomishState344(); let h="<b style='color:#fff3e0'>"+swinomishStr344(SWINOMISH344_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.swinomishRegionDone? swinomishStr344(SWINOMISH344_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+swinomishStr344(SWINOMISH344_CODEX_STR.gate)+"</span><br>";
@@ -15036,7 +15027,7 @@ const LUMMI345_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左瀧衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽瀧灣契或雙瀧契）", en:"or trial-slay the left long guard elite aspect (donation is game currency only; sign the Long-Bay or Twin-Long pact first)", ja:"或試煉討伐 左瀧衛 精英相開門（獻納は遊戲貨幣のみ；先に瀧灣契か雙瀧契に署名）", ko:"또는 시련 토벌 左瀧衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 瀧灣이나 쌍瀧 계약에 서명)"} };
 function lummiStr345(o){ return lummiPick345(o).replace(/\{jade\}/g,String(LUMMI345.codex.jade)).replace(/\{offering\}/g,String(LUMMI345.codex.offering)).replace(/\{wm\}/g,String(LUMMI345.weaponMarkMul)); }
-function lummiCellDone345(k){ if(k==="lummispeaker345") return lummiGateOpen345(); return !!(SAVE.seen && SAVE.seen[k]); }
+function lummiCellDone345(k){ return _nhCellDone(k,"lummispeaker345","lummiGateOpen345"); }
 function regionLummiState345(){ const seen=LUMMI345_CELLS.filter(lummiCellDone345).length; const total=LUMMI345_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionLummiHtml345(){ const st=regionLummiState345(); let h="<b style='color:#fff3e0'>"+lummiStr345(LUMMI345_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.lummiRegionDone? lummiStr345(LUMMI345_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+lummiStr345(LUMMI345_CODEX_STR.gate)+"</span><br>";
@@ -15057,7 +15048,7 @@ const ACHOMAWI289_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左漺衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽漺原契或雙漺契）", en:"or trial-slay the left shuang guard elite aspect (donation is game currency only; sign the Shuang-Plain or Twin-Achomawi pact first)", ja:"或試煉討伐 左漺衛 精英相開門（獻納は遊戲貨幣のみ；先に漺原契か雙漺契に署名）", ko:"또는 시련 토벌 左漺衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 漺원이나 쌍漺 계약에 서명)"} };
 function achomawiStr289(o){ return achomawiPick289(o).replace(/\{jade\}/g,String(ACHOMAWI289.codex.jade)).replace(/\{offering\}/g,String(ACHOMAWI289.codex.offering)); }
-function achomawiCellDone289(k){ if(k==="shuangspeaker289") return achomawiGateOpen289(); return !!(SAVE.seen && SAVE.seen[k]); }
+function achomawiCellDone289(k){ return _nhCellDone(k,"shuangspeaker289","achomawiGateOpen289"); }
 function regionAchomawiState289(){ const seen=ACHOMAWI289_CELLS.filter(achomawiCellDone289).length; const total=ACHOMAWI289_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionAchomawiHtml289(){ const st=regionAchomawiState289(); let h="<b style='color:#fff3e0'>"+achomawiStr289(ACHOMAWI289_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.achomawiRegionDone? achomawiStr289(ACHOMAWI289_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+achomawiStr289(ACHOMAWI289_CODEX_STR.gate)+"</span><br>";
@@ -15078,7 +15069,7 @@ const NISENAN288_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左漹衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽漹原契或雙漹契）", en:"or trial-slay the left yan guard elite aspect (donation is game currency only; sign the Yan-Plain or Twin-Nisenan pact first)", ja:"或試煉討伐 左漹衛 精英相開門（獻納は遊戲貨幣のみ；先に漹原契か雙漹契に署名）", ko:"또는 시련 토벌 左漹衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 漹원이나 쌍漹 계약에 서명)"} };
 function nisenanStr288(o){ return nisenanPick288(o).replace(/\{jade\}/g,String(NISENAN288.codex.jade)).replace(/\{offering\}/g,String(NISENAN288.codex.offering)); }
-function nisenanCellDone288(k){ if(k==="yanspeaker288") return nisenanGateOpen288(); return !!(SAVE.seen && SAVE.seen[k]); }
+function nisenanCellDone288(k){ return _nhCellDone(k,"yanspeaker288","nisenanGateOpen288"); }
 function regionNisenanState288(){ const seen=NISENAN288_CELLS.filter(nisenanCellDone288).length; const total=NISENAN288_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionNisenanHtml288(){ const st=regionNisenanState288(); let h="<b style='color:#fff3e0'>"+nisenanStr288(NISENAN288_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.nisenanRegionDone? nisenanStr288(NISENAN288_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+nisenanStr288(NISENAN288_CODEX_STR.gate)+"</span><br>";
@@ -15099,7 +15090,7 @@ const KONKOW287_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左漥衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽漥原契或雙漥契）", en:"or trial-slay the left wa guard elite aspect (donation is game currency only; sign the Wa-Plain or Twin-Konkow pact first)", ja:"或試煉討伐 左漥衛 精英相開門（獻納は遊戲貨幣のみ；先に漥原契か雙漥契に署名）", ko:"또는 시련 토벌 左漥衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 漥원이나 쌍漥 계약에 서명)"} };
 function konkowStr287(o){ return konkowPick287(o).replace(/\{jade\}/g,String(KONKOW287.codex.jade)).replace(/\{offering\}/g,String(KONKOW287.codex.offering)); }
-function konkowCellDone287(k){ if(k==="waspeaker287") return konkowGateOpen287(); return !!(SAVE.seen && SAVE.seen[k]); }
+function konkowCellDone287(k){ return _nhCellDone(k,"waspeaker287","konkowGateOpen287"); }
 function regionKonkowState287(){ const seen=KONKOW287_CELLS.filter(konkowCellDone287).length; const total=KONKOW287_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionKonkowHtml287(){ const st=regionKonkowState287(); let h="<b style='color:#fff3e0'>"+konkowStr287(KONKOW287_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.konkowRegionDone? konkowStr287(KONKOW287_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+konkowStr287(KONKOW287_CODEX_STR.gate)+"</span><br>";
@@ -15120,7 +15111,7 @@ const NOMLAKI286_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左溱衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽溱原契或雙溱契）", en:"or trial-slay the left zhen guard elite aspect (donation is game currency only; sign the Zhen-Plain or Twin-Nomlaki pact first)", ja:"或試煉討伐 左溱衛 精英相開門（獻納は遊戲貨幣のみ；先に溱原契か雙溱契に署名）", ko:"또는 시련 토벌 左溱衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 溱원이나 쌍溱 계약에 서명)"} };
 function nomlakiStr286(o){ return nomlakiPick286(o).replace(/\{jade\}/g,String(NOMLAKI286.codex.jade)).replace(/\{offering\}/g,String(NOMLAKI286.codex.offering)); }
-function nomlakiCellDone286(k){ if(k==="zhenspeaker286") return nomlakiGateOpen286(); return !!(SAVE.seen && SAVE.seen[k]); }
+function nomlakiCellDone286(k){ return _nhCellDone(k,"zhenspeaker286","nomlakiGateOpen286"); }
 function regionNomlakiState286(){ const seen=NOMLAKI286_CELLS.filter(nomlakiCellDone286).length; const total=NOMLAKI286_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionNomlakiHtml286(){ const st=regionNomlakiState286(); let h="<b style='color:#fff3e0'>"+nomlakiStr286(NOMLAKI286_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.nomlakiRegionDone? nomlakiStr286(NOMLAKI286_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+nomlakiStr286(NOMLAKI286_CODEX_STR.gate)+"</span><br>";
@@ -15141,7 +15132,7 @@ const PATWIN285_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左潯衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽潯原契或雙潯契）", en:"or trial-slay the left xun guard elite aspect (donation is game currency only; sign the Xun-Plain or Twin-Patwin pact first)", ja:"或試煉討伐 左潯衛 精英相開門（獻納は遊戲貨幣のみ；先に潯原契か雙潯契に署名）", ko:"또는 시련 토벌 左潯衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 潯원이나 쌍潯 계약에 서명)"} };
 function patwinStr285(o){ return patwinPick285(o).replace(/\{jade\}/g,String(PATWIN285.codex.jade)).replace(/\{offering\}/g,String(PATWIN285.codex.offering)); }
-function patwinCellDone285(k){ if(k==="xunspeaker285") return patwinGateOpen285(); return !!(SAVE.seen && SAVE.seen[k]); }
+function patwinCellDone285(k){ return _nhCellDone(k,"xunspeaker285","patwinGateOpen285"); }
 function regionPatwinState285(){ const seen=PATWIN285_CELLS.filter(patwinCellDone285).length; const total=PATWIN285_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionPatwinHtml285(){ const st=regionPatwinState285(); let h="<b style='color:#fff3e0'>"+patwinStr285(PATWIN285_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.patwinRegionDone? patwinStr285(PATWIN285_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+patwinStr285(PATWIN285_CODEX_STR.gate)+"</span><br>";
@@ -15162,7 +15153,7 @@ const WAPPO284_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澏衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澏原契或雙澏契）", en:"or trial-slay the left han guard elite aspect (donation is game currency only; sign the Han-Plain or Twin-Wappo pact first)", ja:"或試煉討伐 左澏衛 精英相開門（獻納は遊戲貨幣のみ；先に澏原契か雙澏契に署名）", ko:"또는 시련 토벌 左澏衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 澏원이나 쌍澏 계약에 서명)"} };
 function wappoStr284(o){ return wappoPick284(o).replace(/\{jade\}/g,String(WAPPO284.codex.jade)).replace(/\{offering\}/g,String(WAPPO284.codex.offering)); }
-function wappoCellDone284(k){ if(k==="hanspeaker284") return wappoGateOpen284(); return !!(SAVE.seen && SAVE.seen[k]); }
+function wappoCellDone284(k){ return _nhCellDone(k,"hanspeaker284","wappoGateOpen284"); }
 function regionWappoState284(){ const seen=WAPPO284_CELLS.filter(wappoCellDone284).length; const total=WAPPO284_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionWappoHtml284(){ const st=regionWappoState284(); let h="<b style='color:#fff3e0'>"+wappoStr284(WAPPO284_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.wappoRegionDone? wappoStr284(WAPPO284_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+wappoStr284(WAPPO284_CODEX_STR.gate)+"</span><br>";
@@ -15183,7 +15174,7 @@ const POMO283_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澎衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澎原契或雙澎契）", en:"or trial-slay the left peng guard elite aspect (donation is game currency only; sign the Peng-Plain or Twin-Pomo pact first)", ja:"或試煉討伐 左澎衛 精英相開門（獻納は遊戲貨幣のみ；先に澎原契か雙澎契に署名）", ko:"또는 시련 토벌 左澎衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 澎원이나 쌍澎 계약에 서명)"} };
 function pomoStr283(o){ return pomoPick283(o).replace(/\{jade\}/g,String(POMO283.codex.jade)).replace(/\{offering\}/g,String(POMO283.codex.offering)); }
-function pomoCellDone283(k){ if(k==="pengspeaker283") return pomoGateOpen283(); return !!(SAVE.seen && SAVE.seen[k]); }
+function pomoCellDone283(k){ return _nhCellDone(k,"pengspeaker283","pomoGateOpen283"); }
 function regionPomoState283(){ const seen=POMO283_CELLS.filter(pomoCellDone283).length; const total=POMO283_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionPomoHtml283(){ const st=regionPomoState283(); let h="<b style='color:#fff3e0'>"+pomoStr283(POMO283_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.pomoRegionDone? pomoStr283(POMO283_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+pomoStr283(POMO283_CODEX_STR.gate)+"</span><br>";
@@ -15204,7 +15195,7 @@ const PAYOMKAWICHUM282_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澋衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澋原契或雙澋契）", en:"or trial-slay the left jing guard elite aspect (donation is game currency only; sign the Jing-Plain or Twin-Payómkawichum pact first)", ja:"或試煉討伐 左澋衛 精英相開門（獻納は遊戲貨幣のみ；先に澋原契か雙澋契に署名）", ko:"또는 시련 토벌 左澋衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 澋원이나 쌍澋 계약에 서명)"} };
 function payomkawichumStr282(o){ return payomkawichumPick282(o).replace(/\{jade\}/g,String(PAYOMKAWICHUM282.codex.jade)).replace(/\{offering\}/g,String(PAYOMKAWICHUM282.codex.offering)); }
-function payomkawichumCellDone282(k){ if(k==="jingspeaker282") return payomkawichumGateOpen282(); return !!(SAVE.seen && SAVE.seen[k]); }
+function payomkawichumCellDone282(k){ return _nhCellDone(k,"jingspeaker282","payomkawichumGateOpen282"); }
 function regionPayomkawichumState282(){ const seen=PAYOMKAWICHUM282_CELLS.filter(payomkawichumCellDone282).length; const total=PAYOMKAWICHUM282_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionPayomkawichumHtml282(){ const st=regionPayomkawichumState282(); let h="<b style='color:#fff3e0'>"+payomkawichumStr282(PAYOMKAWICHUM282_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.payomkawichumRegionDone? payomkawichumStr282(PAYOMKAWICHUM282_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+payomkawichumStr282(PAYOMKAWICHUM282_CODEX_STR.gate)+"</span><br>";
@@ -15225,7 +15216,7 @@ const ACJACHEMEN281_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澉衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澉原契或雙澉契）", en:"or trial-slay the left gan guard elite aspect (donation is game currency only; sign the Gan-Plain or Twin-Acjachemen pact first)", ja:"或試煉討伐 左澉衛 精英相開門（獻納は遊戲貨幣のみ；先に澉原契か雙澉契に署名）", ko:"또는 시련 토벌 左澉衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 澉원이나 쌍澉 계약에 서명)"} };
 function acjachemenStr281(o){ return acjachemenPick281(o).replace(/\{jade\}/g,String(ACJACHEMEN281.codex.jade)).replace(/\{offering\}/g,String(ACJACHEMEN281.codex.offering)); }
-function acjachemenCellDone281(k){ if(k==="ganspeaker281") return acjachemenGateOpen281(); return !!(SAVE.seen && SAVE.seen[k]); }
+function acjachemenCellDone281(k){ return _nhCellDone(k,"ganspeaker281","acjachemenGateOpen281"); }
 function regionAcjachemenState281(){ const seen=ACJACHEMEN281_CELLS.filter(acjachemenCellDone281).length; const total=ACJACHEMEN281_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionAcjachemenHtml281(){ const st=regionAcjachemenState281(); let h="<b style='color:#fff3e0'>"+acjachemenStr281(ACJACHEMEN281_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.acjachemenRegionDone? acjachemenStr281(ACJACHEMEN281_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+acjachemenStr281(ACJACHEMEN281_CODEX_STR.gate)+"</span><br>";
@@ -15246,7 +15237,7 @@ const TONGVA280_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左瀼衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽瀼原契或雙瀼契）", en:"or trial-slay the left rang guard elite aspect (donation is game currency only; sign the Rang-Plain or Twin-Tongva pact first)", ja:"或試煉討伐 左瀼衛 精英相開門（獻納は遊戲貨幣のみ；先に瀼原契か雙瀼契に署名）", ko:"또는 시련 토벌 左瀼衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 瀼원이나 쌍瀼 계약에 서명)"} };
 function tongvaStr280(o){ return tongvaPick280(o).replace(/\{jade\}/g,String(TONGVA280.codex.jade)).replace(/\{offering\}/g,String(TONGVA280.codex.offering)); }
-function tongvaCellDone280(k){ if(k==="rangspeaker280") return tongvaGateOpen280(); return !!(SAVE.seen && SAVE.seen[k]); }
+function tongvaCellDone280(k){ return _nhCellDone(k,"rangspeaker280","tongvaGateOpen280"); }
 function regionTongvaState280(){ const seen=TONGVA280_CELLS.filter(tongvaCellDone280).length; const total=TONGVA280_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionTongvaHtml280(){ const st=regionTongvaState280(); let h="<b style='color:#fff3e0'>"+tongvaStr280(TONGVA280_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.tongvaRegionDone? tongvaStr280(TONGVA280_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+tongvaStr280(TONGVA280_CODEX_STR.gate)+"</span><br>";
@@ -15267,7 +15258,7 @@ const SERRANO279_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左瀅衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽瀅原契或雙瀅契）", en:"or trial-slay the left ying guard elite aspect (donation is game currency only; sign the Ying-Plain or Twin-Serrano pact first)", ja:"或試煉討伐 左瀅衛 精英相開門（獻納は遊戲貨幣のみ；先に瀅原契か雙瀅契に署名）", ko:"또는 시련 토벌 左瀅衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 瀅원이나 쌍瀅 계약에 서명)"} };
 function serranoStr279(o){ return serranoPick279(o).replace(/\{jade\}/g,String(SERRANO279.codex.jade)).replace(/\{offering\}/g,String(SERRANO279.codex.offering)); }
-function serranoCellDone279(k){ if(k==="yingspeaker279") return serranoGateOpen279(); return !!(SAVE.seen && SAVE.seen[k]); }
+function serranoCellDone279(k){ return _nhCellDone(k,"yingspeaker279","serranoGateOpen279"); }
 function regionSerranoState279(){ const seen=SERRANO279_CELLS.filter(serranoCellDone279).length; const total=SERRANO279_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionSerranoHtml279(){ const st=regionSerranoState279(); let h="<b style='color:#fff3e0'>"+serranoStr279(SERRANO279_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.serranoRegionDone? serranoStr279(SERRANO279_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+serranoStr279(SERRANO279_CODEX_STR.gate)+"</span><br>";
@@ -15288,7 +15279,7 @@ const CAHUILLA278_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澰衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澰原契或雙澰契）", en:"or trial-slay the left lian guard elite aspect (donation is game currency only; sign the Lian-Plain or Twin-Cahuilla pact first)", ja:"或試煉討伐 左澰衛 精英相開門（獻納は遊戲貨幣のみ；先に澰原契か雙澰契に署名）", ko:"또는 시련 토벌 左澰衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 澰원이나 쌍澰 계약에 서명)"} };
 function cahuillaStr278(o){ return cahuillaPick278(o).replace(/\{jade\}/g,String(CAHUILLA278.codex.jade)).replace(/\{offering\}/g,String(CAHUILLA278.codex.offering)); }
-function cahuillaCellDone278(k){ if(k==="lianspeaker278") return cahuillaGateOpen278(); return !!(SAVE.seen && SAVE.seen[k]); }
+function cahuillaCellDone278(k){ return _nhCellDone(k,"lianspeaker278","cahuillaGateOpen278"); }
 function regionCahuillaState278(){ const seen=CAHUILLA278_CELLS.filter(cahuillaCellDone278).length; const total=CAHUILLA278_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionCahuillaHtml278(){ const st=regionCahuillaState278(); let h="<b style='color:#fff3e0'>"+cahuillaStr278(CAHUILLA278_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.cahuillaRegionDone? cahuillaStr278(CAHUILLA278_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+cahuillaStr278(CAHUILLA278_CODEX_STR.gate)+"</span><br>";
@@ -15309,7 +15300,7 @@ const YOKUTS277_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左濭衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽濭原契或雙濭契）", en:"or trial-slay the left kai guard elite aspect (donation is game currency only; sign the Kai-Plain or Twin-Yokuts pact first)", ja:"或試煉討伐 左濭衛 精英相開門（獻納は遊戲貨幣のみ；先に濭原契か雙濭契に署名）", ko:"또는 시련 토벌 左濭衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 濭원이나 쌍濭 계약에 서명)"} };
 function yokutsStr277(o){ return yokutsPick277(o).replace(/\{jade\}/g,String(YOKUTS277.codex.jade)).replace(/\{offering\}/g,String(YOKUTS277.codex.offering)); }
-function yokutsCellDone277(k){ if(k==="kaispeaker277") return yokutsGateOpen277(); return !!(SAVE.seen && SAVE.seen[k]); }
+function yokutsCellDone277(k){ return _nhCellDone(k,"kaispeaker277","yokutsGateOpen277"); }
 function regionYokutsState277(){ const seen=YOKUTS277_CELLS.filter(yokutsCellDone277).length; const total=YOKUTS277_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionYokutsHtml277(){ const st=regionYokutsState277(); let h="<b style='color:#fff3e0'>"+yokutsStr277(YOKUTS277_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.yokutsRegionDone? yokutsStr277(YOKUTS277_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+yokutsStr277(YOKUTS277_CODEX_STR.gate)+"</span><br>";
@@ -15330,7 +15321,7 @@ const OHLONE276_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左濊衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽濊原契或雙濊契）", en:"or trial-slay the left hui guard elite aspect (donation is game currency only; sign the Hui-Plain or Twin-Ohlone pact first)", ja:"或試煉討伐 左濊衛 精英相開門（獻納は遊戲貨幣のみ；先に濊原契か雙濊契に署名）", ko:"또는 시련 토벌 左濊衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 濊원이나 쌍濊 계약에 서명)"} };
 function ohloneStr276(o){ return ohlonePick276(o).replace(/\{jade\}/g,String(OHLONE276.codex.jade)).replace(/\{offering\}/g,String(OHLONE276.codex.offering)); }
-function ohloneCellDone276(k){ if(k==="huispeaker276") return ohloneGateOpen276(); return !!(SAVE.seen && SAVE.seen[k]); }
+function ohloneCellDone276(k){ return _nhCellDone(k,"huispeaker276","ohloneGateOpen276"); }
 function regionOhloneState276(){ const seen=OHLONE276_CELLS.filter(ohloneCellDone276).length; const total=OHLONE276_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionOhloneHtml276(){ const st=regionOhloneState276(); let h="<b style='color:#fff3e0'>"+ohloneStr276(OHLONE276_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.ohloneRegionDone? ohloneStr276(OHLONE276_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+ohloneStr276(OHLONE276_CODEX_STR.gate)+"</span><br>";
@@ -15351,7 +15342,7 @@ const ESSELEN275_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左漴衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽漴原契或雙漴契）", en:"or trial-slay the left chong guard elite aspect (donation is game currency only; sign the Chong-Plain or Twin-Esselen pact first)", ja:"或試煉討伐 左漴衛 精英相開門（獻納は遊戲貨幣のみ；先に漴原契か雙漴契に署名）", ko:"또는 시련 토벌 左漴衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 漴원이나 쌍漴 계약에 서명)"} };
 function esselenStr275(o){ return esselenPick275(o).replace(/\{jade\}/g,String(ESSELEN275.codex.jade)).replace(/\{offering\}/g,String(ESSELEN275.codex.offering)); }
-function esselenCellDone275(k){ if(k==="chongspeaker275") return esselenGateOpen275(); return !!(SAVE.seen && SAVE.seen[k]); }
+function esselenCellDone275(k){ return _nhCellDone(k,"chongspeaker275","esselenGateOpen275"); }
 function regionEsselenState275(){ const seen=ESSELEN275_CELLS.filter(esselenCellDone275).length; const total=ESSELEN275_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionEsselenHtml275(){ const st=regionEsselenState275(); let h="<b style='color:#fff3e0'>"+esselenStr275(ESSELEN275_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.esselenRegionDone? esselenStr275(ESSELEN275_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+esselenStr275(ESSELEN275_CODEX_STR.gate)+"</span><br>";
@@ -15372,7 +15363,7 @@ const SALINAN274_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左濜衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽濜原契或雙濜契）", en:"or trial-slay the left jin guard elite aspect (donation is game currency only; sign the Jin-Plain or Twin-Salinan pact first)", ja:"或試煉討伐 左濜衛 精英相開門（獻納は遊戲貨幣のみ；先に濜原契か雙濜契に署名）", ko:"또는 시련 토벌 左濜衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 濜원이나 쌍濜 계약에 서명)"} };
 function salinanStr274(o){ return salinanPick274(o).replace(/\{jade\}/g,String(SALINAN274.codex.jade)).replace(/\{offering\}/g,String(SALINAN274.codex.offering)); }
-function salinanCellDone274(k){ if(k==="jinspeaker274") return salinanGateOpen274(); return !!(SAVE.seen && SAVE.seen[k]); }
+function salinanCellDone274(k){ return _nhCellDone(k,"jinspeaker274","salinanGateOpen274"); }
 function regionSalinanState274(){ const seen=SALINAN274_CELLS.filter(salinanCellDone274).length; const total=SALINAN274_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionSalinanHtml274(){ const st=regionSalinanState274(); let h="<b style='color:#fff3e0'>"+salinanStr274(SALINAN274_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.salinanRegionDone? salinanStr274(SALINAN274_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+salinanStr274(SALINAN274_CODEX_STR.gate)+"</span><br>";
@@ -15393,7 +15384,7 @@ const CHUMASH273_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澽衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澽原契或雙澽契）", en:"or trial-slay the left ju guard elite aspect (donation is game currency only; sign the Ju-Plain or Twin-Ju pact first)", ja:"或試煉討伐 左澽衛 精英相開門（獻納は遊戲貨幣のみ；先に澽原契か雙澽契に署名）", ko:"또는 시련 토벌 左澽衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 澽원이나 쌍澽 계약에 서명)"} };
 function chumashStr273(o){ return chumashPick273(o).replace(/\{jade\}/g,String(CHUMASH273.codex.jade)).replace(/\{offering\}/g,String(CHUMASH273.codex.offering)); }
-function chumashCellDone273(k){ if(k==="juspeaker273") return chumashGateOpen273(); return !!(SAVE.seen && SAVE.seen[k]); }
+function chumashCellDone273(k){ return _nhCellDone(k,"juspeaker273","chumashGateOpen273"); }
 function regionChumashState273(){ const seen=CHUMASH273_CELLS.filter(chumashCellDone273).length; const total=CHUMASH273_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionChumashHtml273(){ const st=regionChumashState273(); let h="<b style='color:#fff3e0'>"+chumashStr273(CHUMASH273_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.chumashRegionDone? chumashStr273(CHUMASH273_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+chumashStr273(CHUMASH273_CODEX_STR.gate)+"</span><br>";
@@ -15414,7 +15405,7 @@ const MIWOK272_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澞衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澞原契或雙澞契）", en:"or trial-slay the left yu guard elite aspect (donation is game currency only; sign the Yu-Plain or Twin-Yu pact first)", ja:"或試煉討伐 左澞衛 精英相開門（獻納は遊戲貨幣のみ；先に澞原契か雙澞契に署名）", ko:"또는 시련 토벌 左澞衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 澞원이나 쌍澞 계약에 서명)"} };
 function miwokStr272(o){ return miwokPick272(o).replace(/\{jade\}/g,String(MIWOK272.codex.jade)).replace(/\{offering\}/g,String(MIWOK272.codex.offering)); }
-function miwokCellDone272(k){ if(k==="yuspeaker272") return miwokGateOpen272(); return !!(SAVE.seen && SAVE.seen[k]); }
+function miwokCellDone272(k){ return _nhCellDone(k,"yuspeaker272","miwokGateOpen272"); }
 function regionMiwokState272(){ const seen=MIWOK272_CELLS.filter(miwokCellDone272).length; const total=MIWOK272_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionMiwokHtml272(){ const st=regionMiwokState272(); let h="<b style='color:#fff3e0'>"+miwokStr272(MIWOK272_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.miwokRegionDone? miwokStr272(MIWOK272_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+miwokStr272(MIWOK272_CODEX_STR.gate)+"</span><br>";
@@ -15435,7 +15426,7 @@ const KUMEYAAY271_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澍衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澍原契或雙澍契）", en:"or trial-slay the left shu guard elite aspect (donation is game currency only; sign the Shu-Plain or Twin-Shu pact first)", ja:"或試煉討伐 左澍衛 精英相開門（獻納は遊戲貨幣のみ；先に澍原契か雙澍契に署名）", ko:"또는 시련 토벌 左澍衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 澍원이나 쌍澍 계약에 서명)"} };
 function kumeyaayStr271(o){ return kumeyaayPick271(o).replace(/\{jade\}/g,String(KUMEYAAY271.codex.jade)).replace(/\{offering\}/g,String(KUMEYAAY271.codex.offering)); }
-function kumeyaayCellDone271(k){ if(k==="shuspeaker271") return kumeyaayGateOpen271(); return !!(SAVE.seen && SAVE.seen[k]); }
+function kumeyaayCellDone271(k){ return _nhCellDone(k,"shuspeaker271","kumeyaayGateOpen271"); }
 function regionKumeyaayState271(){ const seen=KUMEYAAY271_CELLS.filter(kumeyaayCellDone271).length; const total=KUMEYAAY271_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionKumeyaayHtml271(){ const st=regionKumeyaayState271(); let h="<b style='color:#fff3e0'>"+kumeyaayStr271(KUMEYAAY271_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.kumeyaayRegionDone? kumeyaayStr271(KUMEYAAY271_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+kumeyaayStr271(KUMEYAAY271_CODEX_STR.gate)+"</span><br>";
@@ -15456,7 +15447,7 @@ const QUECHAN270_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澐衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澐原契或雙澐契）", en:"or trial-slay the left yun guard elite aspect (donation is game currency only; sign the Yun-Plain or Twin-Yun pact first)", ja:"或試煉討伐 左澐衛 精英相開門（獻納は遊戲貨幣のみ；先に澐原契か雙澐契に署名）", ko:"또는 시련 토벌 左澐衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 澐원이나 쌍澐 계약에 서명)"} };
 function quechanStr270(o){ return quechanPick270(o).replace(/\{jade\}/g,String(QUECHAN270.codex.jade)).replace(/\{offering\}/g,String(QUECHAN270.codex.offering)); }
-function quechanCellDone270(k){ if(k==="yunspeaker270") return quechanGateOpen270(); return !!(SAVE.seen && SAVE.seen[k]); }
+function quechanCellDone270(k){ return _nhCellDone(k,"yunspeaker270","quechanGateOpen270"); }
 function regionQuechanState270(){ const seen=QUECHAN270_CELLS.filter(quechanCellDone270).length; const total=QUECHAN270_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionQuechanHtml270(){ const st=regionQuechanState270(); let h="<b style='color:#fff3e0'>"+quechanStr270(QUECHAN270_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.quechanRegionDone? quechanStr270(QUECHAN270_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+quechanStr270(QUECHAN270_CODEX_STR.gate)+"</span><br>";
@@ -15477,7 +15468,7 @@ const YAVAPAI269_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左濼衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽濼原契或雙濼契）", en:"or trial-slay the left luo guard elite aspect (donation is game currency only; sign the Luo-Plain or Twin-Luo pact first)", ja:"或試煉討伐 左濼衛 精英相開門（獻納は遊戲貨幣のみ；先に濼原契か雙濼契に署名）", ko:"또는 시련 토벌 左濼衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 濼원이나 쌍濼 계약에 서명)"} };
 function yavapaiStr269(o){ return yavapaiPick269(o).replace(/\{jade\}/g,String(YAVAPAI269.codex.jade)).replace(/\{offering\}/g,String(YAVAPAI269.codex.offering)); }
-function yavapaiCellDone269(k){ if(k==="luospeaker269") return yavapaiGateOpen269(); return !!(SAVE.seen && SAVE.seen[k]); }
+function yavapaiCellDone269(k){ return _nhCellDone(k,"luospeaker269","yavapaiGateOpen269"); }
 function regionYavapaiState269(){ const seen=YAVAPAI269_CELLS.filter(yavapaiCellDone269).length; const total=YAVAPAI269_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionYavapaiHtml269(){ const st=regionYavapaiState269(); let h="<b style='color:#fff3e0'>"+yavapaiStr269(YAVAPAI269_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.yavapaiRegionDone? yavapaiStr269(YAVAPAI269_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+yavapaiStr269(YAVAPAI269_CODEX_STR.gate)+"</span><br>";
@@ -15498,7 +15489,7 @@ const HAVASUPAI268_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澮衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澮原契或雙澮契）", en:"or trial-slay the left hui guard elite aspect (donation is game currency only; sign the Hui-Plain or Twin-Hui pact first)", ja:"或試煉討伐 左澮衛 精英相開門（獻納は遊戲貨幣のみ；先に澮原契か雙澮契に署名）", ko:"또는 시련 토벌 左澮衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 澮원이나 쌍澮 계약에 서명)"} };
 function havasupaiStr268(o){ return havasupaiPick268(o).replace(/\{jade\}/g,String(HAVASUPAI268.codex.jade)).replace(/\{offering\}/g,String(HAVASUPAI268.codex.offering)); }
-function havasupaiCellDone268(k){ if(k==="huispeaker268") return havasupaiGateOpen268(); return !!(SAVE.seen && SAVE.seen[k]); }
+function havasupaiCellDone268(k){ return _nhCellDone(k,"huispeaker268","havasupaiGateOpen268"); }
 function regionHavasupaiState268(){ const seen=HAVASUPAI268_CELLS.filter(havasupaiCellDone268).length; const total=HAVASUPAI268_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionHavasupaiHtml268(){ const st=regionHavasupaiState268(); let h="<b style='color:#fff3e0'>"+havasupaiStr268(HAVASUPAI268_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.havasupaiRegionDone? havasupaiStr268(HAVASUPAI268_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+havasupaiStr268(HAVASUPAI268_CODEX_STR.gate)+"</span><br>";
@@ -15519,7 +15510,7 @@ const HUALAPAI267_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左漟衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽漟原契或雙漟契）", en:"or trial-slay the left lang guard elite aspect (donation is game currency only; sign the Lang-Plain or Twin-Lang pact first)", ja:"或試煉討伐 左漟衛 精英相開門（獻納は遊戲貨幣のみ；先に漟原契か雙漟契に署名）", ko:"또는 시련 토벌 左漟衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 漟원이나 쌍漟 계약에 서명)"} };
 function hualapaiStr267(o){ return hualapaiPick267(o).replace(/\{jade\}/g,String(HUALAPAI267.codex.jade)).replace(/\{offering\}/g,String(HUALAPAI267.codex.offering)); }
-function hualapaiCellDone267(k){ if(k==="langspeaker267") return hualapaiGateOpen267(); return !!(SAVE.seen && SAVE.seen[k]); }
+function hualapaiCellDone267(k){ return _nhCellDone(k,"langspeaker267","hualapaiGateOpen267"); }
 function regionHualapaiState267(){ const seen=HUALAPAI267_CELLS.filter(hualapaiCellDone267).length; const total=HUALAPAI267_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionHualapaiHtml267(){ const st=regionHualapaiState267(); let h="<b style='color:#fff3e0'>"+hualapaiStr267(HUALAPAI267_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.hualapaiRegionDone? hualapaiStr267(HUALAPAI267_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+hualapaiStr267(HUALAPAI267_CODEX_STR.gate)+"</span><br>";
@@ -15540,7 +15531,7 @@ const MOJAVE266_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澟衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澟原契或雙澟契）", en:"or trial-slay the left lin guard elite aspect (donation is game currency only; sign the Lin-Plain or Twin-Lin pact first)", ja:"或試煉討伐 左澟衛 精英相開門（獻納は遊戲貨幣のみ；先に澟原契か雙澟契に署名）", ko:"또는 시련 토벌 左澟衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 澟원이나 쌍澟 계약에 서명)"} };
 function mojaveStr266(o){ return mojavePick266(o).replace(/\{jade\}/g,String(MOJAVE266.codex.jade)).replace(/\{offering\}/g,String(MOJAVE266.codex.offering)); }
-function mojaveCellDone266(k){ if(k==="linspeaker266") return mojaveGateOpen266(); return !!(SAVE.seen && SAVE.seen[k]); }
+function mojaveCellDone266(k){ return _nhCellDone(k,"linspeaker266","mojaveGateOpen266"); }
 function regionMojaveState266(){ const seen=MOJAVE266_CELLS.filter(mojaveCellDone266).length; const total=MOJAVE266_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionMojaveHtml266(){ const st=regionMojaveState266(); let h="<b style='color:#fff3e0'>"+mojaveStr266(MOJAVE266_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.mojaveRegionDone? mojaveStr266(MOJAVE266_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+mojaveStr266(MOJAVE266_CODEX_STR.gate)+"</span><br>";
@@ -15561,7 +15552,7 @@ const COCOPA265_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左濙衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽濙原契或雙濙契）", en:"or trial-slay the left ying guard elite aspect (donation is game currency only; sign the Ying-Plain or Twin-Ying pact first)", ja:"或試煉討伐 左濙衛 精英相開門（獻納は遊戲貨幣のみ；先に濙原契か雙濙契に署名）", ko:"또는 시련 토벌 左濙衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 濙원이나 쌍濙 계약에 서명)"} };
 function cocopaStr265(o){ return cocopaPick265(o).replace(/\{jade\}/g,String(COCOPA265.codex.jade)).replace(/\{offering\}/g,String(COCOPA265.codex.offering)); }
-function cocopaCellDone265(k){ if(k==="yingspeaker265") return cocopaGateOpen265(); return !!(SAVE.seen && SAVE.seen[k]); }
+function cocopaCellDone265(k){ return _nhCellDone(k,"yingspeaker265","cocopaGateOpen265"); }
 function regionCocopaState265(){ const seen=COCOPA265_CELLS.filter(cocopaCellDone265).length; const total=COCOPA265_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionCocopaHtml265(){ const st=regionCocopaState265(); let h="<b style='color:#fff3e0'>"+cocopaStr265(COCOPA265_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.cocopaRegionDone? cocopaStr265(COCOPA265_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+cocopaStr265(COCOPA265_CODEX_STR.gate)+"</span><br>";
@@ -15582,7 +15573,7 @@ const PIMA264_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左濂衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽濂原契或雙濂契）", en:"or trial-slay the left lian guard elite aspect (donation is game currency only; sign the Lian-Plain or Twin-Lian pact first)", ja:"或試煉討伐 左濂衛 精英相開門（獻納は遊戲貨幣のみ；先に濂原契か雙濂契に署名）", ko:"또는 시련 토벌 左濂衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 濂원이나 쌍濂 계약에 서명)"} };
 function pimaStr264(o){ return pimaPick264(o).replace(/\{jade\}/g,String(PIMA264.codex.jade)).replace(/\{offering\}/g,String(PIMA264.codex.offering)); }
-function pimaCellDone264(k){ if(k==="lianspeaker264") return pimaGateOpen264(); return !!(SAVE.seen && SAVE.seen[k]); }
+function pimaCellDone264(k){ return _nhCellDone(k,"lianspeaker264","pimaGateOpen264"); }
 function regionPimaState264(){ const seen=PIMA264_CELLS.filter(pimaCellDone264).length; const total=PIMA264_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionPimaHtml264(){ const st=regionPimaState264(); let h="<b style='color:#fff3e0'>"+pimaStr264(PIMA264_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.pimaRegionDone? pimaStr264(PIMA264_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+pimaStr264(PIMA264_CODEX_STR.gate)+"</span><br>";
@@ -15603,7 +15594,7 @@ const YAQUI263_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左滌衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽滌原契或雙滌契）", en:"or trial-slay the left di guard elite aspect (donation is game currency only; sign the Di-Plain or Twin-Di pact first)", ja:"或試煉討伐 左滌衛 精英相開門（獻納は遊戲貨幣のみ；先に滌原契か雙滌契に署名）", ko:"또는 시련 토벌 左滌衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 滌원이나 쌍滌 계약에 서명)"} };
 function yaquiStr263(o){ return yaquiPick263(o).replace(/\{jade\}/g,String(YAQUI263.codex.jade)).replace(/\{offering\}/g,String(YAQUI263.codex.offering)); }
-function yaquiCellDone263(k){ if(k==="dispeaker263") return yaquiGateOpen263(); return !!(SAVE.seen && SAVE.seen[k]); }
+function yaquiCellDone263(k){ return _nhCellDone(k,"dispeaker263","yaquiGateOpen263"); }
 function regionYaquiState263(){ const seen=YAQUI263_CELLS.filter(yaquiCellDone263).length; const total=YAQUI263_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionYaquiHtml263(){ const st=regionYaquiState263(); let h="<b style='color:#fff3e0'>"+yaquiStr263(YAQUI263_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.yaquiRegionDone? yaquiStr263(YAQUI263_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+yaquiStr263(YAQUI263_CODEX_STR.gate)+"</span><br>";
@@ -15624,7 +15615,7 @@ const TARAHUMARA262_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澂衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澂原契或雙澂契）", en:"or trial-slay the left cheng guard elite aspect (donation is game currency only; sign the Cheng-Plain or Twin-Cheng pact first)", ja:"或試煉討伐 左澂衛 精英相開門（獻納は遊戲貨幣のみ；先に澂原契か雙澂契に署名）", ko:"또는 시련 토벌 左澂衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 澂원이나 쌍澂 계약에 서명)"} };
 function tarahumaraStr262(o){ return tarahumaraPick262(o).replace(/\{jade\}/g,String(TARAHUMARA262.codex.jade)).replace(/\{offering\}/g,String(TARAHUMARA262.codex.offering)); }
-function tarahumaraCellDone262(k){ if(k==="chengspeaker262") return tarahumaraGateOpen262(); return !!(SAVE.seen && SAVE.seen[k]); }
+function tarahumaraCellDone262(k){ return _nhCellDone(k,"chengspeaker262","tarahumaraGateOpen262"); }
 function regionTarahumaraState262(){ const seen=TARAHUMARA262_CELLS.filter(tarahumaraCellDone262).length; const total=TARAHUMARA262_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionTarahumaraHtml262(){ const st=regionTarahumaraState262(); let h="<b style='color:#fff3e0'>"+tarahumaraStr262(TARAHUMARA262_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.tarahumaraRegionDone? tarahumaraStr262(TARAHUMARA262_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+tarahumaraStr262(TARAHUMARA262_CODEX_STR.gate)+"</span><br>";
@@ -15645,7 +15636,7 @@ const OPATA261_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左涗衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽涗原契或雙涗契）", en:"or trial-slay the left shui guard elite aspect (donation is game currency only; sign the Shui-Plain or Twin-Shui pact first)", ja:"或試煉討伐 左涗衛 精英相開門（獻納は遊戲貨幣のみ；先に涗原契か雙涗契に署名）", ko:"또는 시련 토벌 左涗衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 涗원이나 쌍涗 계약에 서명)"} };
 function opataStr261(o){ return opataPick261(o).replace(/\{jade\}/g,String(OPATA261.codex.jade)).replace(/\{offering\}/g,String(OPATA261.codex.offering)); }
-function opataCellDone261(k){ if(k==="shuispeaker261") return opataGateOpen261(); return !!(SAVE.seen && SAVE.seen[k]); }
+function opataCellDone261(k){ return _nhCellDone(k,"shuispeaker261","opataGateOpen261"); }
 function regionOpataState261(){ const seen=OPATA261_CELLS.filter(opataCellDone261).length; const total=OPATA261_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionOpataHtml261(){ const st=regionOpataState261(); let h="<b style='color:#fff3e0'>"+opataStr261(OPATA261_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.opataRegionDone? opataStr261(OPATA261_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+opataStr261(OPATA261_CODEX_STR.gate)+"</span><br>";
@@ -15666,7 +15657,7 @@ const JANOS260_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左涔衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽涔原契或雙涔契）", en:"or trial-slay the left chen guard elite aspect (donation is game currency only; sign the Chen-Plain or Twin-Chen pact first)", ja:"或試煉討伐 左涔衛 精英相開門（獻納は遊戲貨幣のみ；先に涔原契か雙涔契に署名）", ko:"또는 시련 토벌 左涔衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 涔원이나 쌍涔 계약에 서명)"} };
 function janosStr260(o){ return janosPick260(o).replace(/\{jade\}/g,String(JANOS260.codex.jade)).replace(/\{offering\}/g,String(JANOS260.codex.offering)); }
-function janosCellDone260(k){ if(k==="chenspeaker260") return janosGateOpen260(); return !!(SAVE.seen && SAVE.seen[k]); }
+function janosCellDone260(k){ return _nhCellDone(k,"chenspeaker260","janosGateOpen260"); }
 function regionJanosState260(){ const seen=JANOS260_CELLS.filter(janosCellDone260).length; const total=JANOS260_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionJanosHtml260(){ const st=regionJanosState260(); let h="<b style='color:#fff3e0'>"+janosStr260(JANOS260_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.janosRegionDone? janosStr260(JANOS260_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+janosStr260(JANOS260_CODEX_STR.gate)+"</span><br>";
@@ -15687,7 +15678,7 @@ const SUMA259_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左涓衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽涓原契或雙涓契）", en:"or trial-slay the left juan guard elite aspect (donation is game currency only; sign the Juan-Plain or Twin-Juan pact first)", ja:"或試煉討伐 左涓衛 精英相開門（獻納は遊戲貨幣のみ；先に涓原契か雙涓契に署名）", ko:"또는 시련 토벌 左涓衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 涓원이나 쌍涓 계약에 서명)"} };
 function sumaStr259(o){ return sumaPick259(o).replace(/\{jade\}/g,String(SUMA259.codex.jade)).replace(/\{offering\}/g,String(SUMA259.codex.offering)); }
-function sumaCellDone259(k){ if(k==="juanspeaker259") return sumaGateOpen259(); return !!(SAVE.seen && SAVE.seen[k]); }
+function sumaCellDone259(k){ return _nhCellDone(k,"juanspeaker259","sumaGateOpen259"); }
 function regionSumaState259(){ const seen=SUMA259_CELLS.filter(sumaCellDone259).length; const total=SUMA259_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionSumaHtml259(){ const st=regionSumaState259(); let h="<b style='color:#fff3e0'>"+sumaStr259(SUMA259_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.sumaRegionDone? sumaStr259(SUMA259_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+sumaStr259(SUMA259_CODEX_STR.gate)+"</span><br>";
@@ -15708,7 +15699,7 @@ const MANSO258_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澈衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澈原契或雙澈契）", en:"or trial-slay the left che guard elite aspect (donation is game currency only; sign the Che-Plain or Twin-Che pact first)", ja:"或試煉討伐 左澈衛 精英相開門（獻納は遊戲貨幣のみ；先に澈原契か雙澈契に署名）", ko:"또는 시련 토벌 左澈衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 澈원이나 쌍澈 계약에 서명)"} };
 function mansoStr258(o){ return mansoPick258(o).replace(/\{jade\}/g,String(MANSO258.codex.jade)).replace(/\{offering\}/g,String(MANSO258.codex.offering)); }
-function mansoCellDone258(k){ if(k==="chespeaker258") return mansoGateOpen258(); return !!(SAVE.seen && SAVE.seen[k]); }
+function mansoCellDone258(k){ return _nhCellDone(k,"chespeaker258","mansoGateOpen258"); }
 function regionMansoState258(){ const seen=MANSO258_CELLS.filter(mansoCellDone258).length; const total=MANSO258_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionMansoHtml258(){ const st=regionMansoState258(); let h="<b style='color:#fff3e0'>"+mansoStr258(MANSO258_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.mansoRegionDone? mansoStr258(MANSO258_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+mansoStr258(MANSO258_CODEX_STR.gate)+"</span><br>";
@@ -15729,7 +15720,7 @@ const JUMANO257_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左濡衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽濡原契或雙濡契）", en:"or trial-slay the left ru guard elite aspect (donation is game currency only; sign the Ru-Plain or Twin-Ru pact first)", ja:"或試煉討伐 左濡衛 精英相開門（獻納は遊戲貨幣のみ；先に濡原契か雙濡契に署名）", ko:"또는 시련 토벌 左濡衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 濡원이나 쌍濡 계약에 서명)"} };
 function jumanoStr257(o){ return jumanoPick257(o).replace(/\{jade\}/g,String(JUMANO257.codex.jade)).replace(/\{offering\}/g,String(JUMANO257.codex.offering)); }
-function jumanoCellDone257(k){ if(k==="ruspeaker257") return jumanoGateOpen257(); return !!(SAVE.seen && SAVE.seen[k]); }
+function jumanoCellDone257(k){ return _nhCellDone(k,"ruspeaker257","jumanoGateOpen257"); }
 function regionJumanoState257(){ const seen=JUMANO257_CELLS.filter(jumanoCellDone257).length; const total=JUMANO257_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionJumanoHtml257(){ const st=regionJumanoState257(); let h="<b style='color:#fff3e0'>"+jumanoStr257(JUMANO257_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.jumanoRegionDone? jumanoStr257(JUMANO257_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+jumanoStr257(JUMANO257_CODEX_STR.gate)+"</span><br>";
@@ -15750,7 +15741,7 @@ const COAHUILTECAN256_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左鹼衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽鹼原契或雙鹼契）", en:"or trial-slay the left jian guard elite aspect (donation is game currency only; sign the Jian-Plain or Twin-Jian pact first)", ja:"或試煉討伐 左鹼衛 精英相開門（獻納は遊戲貨幣のみ；先に鹼原契か雙鹼契に署名）", ko:"또는 시련 토벌 左鹼衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 鹼원이나 쌍鹼 계약에 서명)"} };
 function coahuiltecanStr256(o){ return coahuiltecanPick256(o).replace(/\{jade\}/g,String(COAHUILTECAN256.codex.jade)).replace(/\{offering\}/g,String(COAHUILTECAN256.codex.offering)); }
-function coahuiltecanCellDone256(k){ if(k==="jianspeaker256") return coahuiltecanGateOpen256(); return !!(SAVE.seen && SAVE.seen[k]); }
+function coahuiltecanCellDone256(k){ return _nhCellDone(k,"jianspeaker256","coahuiltecanGateOpen256"); }
 function regionCoahuiltecanState256(){ const seen=COAHUILTECAN256_CELLS.filter(coahuiltecanCellDone256).length; const total=COAHUILTECAN256_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionCoahuiltecanHtml256(){ const st=regionCoahuiltecanState256(); let h="<b style='color:#fff3e0'>"+coahuiltecanStr256(COAHUILTECAN256_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.coahuiltecanRegionDone? coahuiltecanStr256(COAHUILTECAN256_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+coahuiltecanStr256(COAHUILTECAN256_CODEX_STR.gate)+"</span><br>";
@@ -15771,7 +15762,7 @@ const AKOKISA255_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左濘衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽濘原契或雙濘契）", en:"or trial-slay the left ning guard elite aspect (donation is game currency only; sign the Ning-Plain or Twin-Ning pact first)", ja:"或試煉討伐 左濘衛 精英相開門（獻納は遊戲貨幣のみ；先に濘原契か雙濘契に署名）", ko:"또는 시련 토벌 左濘衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 녕원이나 쌍녕 계약에 서명)"} };
 function akokisaStr255(o){ return akokisaPick255(o).replace(/\{jade\}/g,String(AKOKISA255.codex.jade)).replace(/\{offering\}/g,String(AKOKISA255.codex.offering)); }
-function akokisaCellDone255(k){ if(k==="ningspeaker255") return akokisaGateOpen255(); return !!(SAVE.seen && SAVE.seen[k]); }
+function akokisaCellDone255(k){ return _nhCellDone(k,"ningspeaker255","akokisaGateOpen255"); }
 function regionAkokisaState255(){ const seen=AKOKISA255_CELLS.filter(akokisaCellDone255).length; const total=AKOKISA255_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionAkokisaHtml255(){ const st=regionAkokisaState255(); let h="<b style='color:#fff3e0'>"+akokisaStr255(AKOKISA255_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.akokisaRegionDone? akokisaStr255(AKOKISA255_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+akokisaStr255(AKOKISA255_CODEX_STR.gate)+"</span><br>";
@@ -15792,7 +15783,7 @@ const BIDAI254_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左濚衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽濚原契或雙濚契）", en:"or trial-slay the left ying guard elite aspect (donation is game currency only; sign the Ying-Plain or Twin-Ying pact first)", ja:"或試煉討伐 左濚衛 精英相開門（獻納は遊戲貨幣のみ；先に濚原契か雙濚契に署名）", ko:"또는 시련 토벌 左濚衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 영원이나 쌍영 계약에 서명)"} };
 function bidaiStr254(o){ return bidaiPick254(o).replace(/\{jade\}/g,String(BIDAI254.codex.jade)).replace(/\{offering\}/g,String(BIDAI254.codex.offering)); }
-function bidaiCellDone254(k){ if(k==="yingspeaker254") return bidaiGateOpen254(); return !!(SAVE.seen && SAVE.seen[k]); }
+function bidaiCellDone254(k){ return _nhCellDone(k,"yingspeaker254","bidaiGateOpen254"); }
 function regionBidaiState254(){ const seen=BIDAI254_CELLS.filter(bidaiCellDone254).length; const total=BIDAI254_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionBidaiHtml254(){ const st=regionBidaiState254(); let h="<b style='color:#fff3e0'>"+bidaiStr254(BIDAI254_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.bidaiRegionDone? bidaiStr254(BIDAI254_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+bidaiStr254(BIDAI254_CODEX_STR.gate)+"</span><br>";
@@ -15813,7 +15804,7 @@ const ARANAMA253_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澶衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澶原契或雙澶契）", en:"or trial-slay the left chan guard elite aspect (donation is game currency only; sign the Chan-Plain or Twin-Chan pact first)", ja:"或試煉討伐 左澶衛 精英相開門（獻納は遊戲貨幣のみ；先に澶原契か雙澶契に署名）", ko:"또는 시련 토벌 左澶衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 참원이나 쌍참 계약에 서명)"} };
 function aranStr253(o){ return aranPick253(o).replace(/\{jade\}/g,String(ARANAMA253.codex.jade)).replace(/\{offering\}/g,String(ARANAMA253.codex.offering)); }
-function aranCellDone253(k){ if(k==="chanspeaker253") return aranamaGateOpen253(); return !!(SAVE.seen && SAVE.seen[k]); }
+function aranCellDone253(k){ return _nhCellDone(k,"chanspeaker253","aranamaGateOpen253"); }
 function regionAranState253(){ const seen=ARANAMA253_CELLS.filter(aranCellDone253).length; const total=ARANAMA253_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionAranHtml253(){ const st=regionAranState253(); let h="<b style='color:#fff3e0'>"+aranStr253(ARANAMA253_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.aranamaRegionDone? aranStr253(ARANAMA253_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+aranStr253(ARANAMA253_CODEX_STR.gate)+"</span><br>";
@@ -15834,7 +15825,7 @@ const KARANKAWA252_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左泫衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽泫原契或雙泫契）", en:"or trial-slay the left xuan guard elite aspect (donation is game currency only; sign the Xuan-Plain or Twin-Xuan pact first)", ja:"或試煉討伐 左泫衛 精英相開門（獻納は遊戲貨幣のみ；先に泫原契か雙泫契に署名）", ko:"또는 시련 토벌 左泫衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 현원이나 쌍현 계약에 서명)"} };
 function karaStr252(o){ return karaPick252(o).replace(/\{jade\}/g,String(KARANKAWA252.codex.jade)).replace(/\{offering\}/g,String(KARANKAWA252.codex.offering)); }
-function karaCellDone252(k){ if(k==="xuanspeaker252") return karankawaGateOpen252(); return !!(SAVE.seen && SAVE.seen[k]); }
+function karaCellDone252(k){ return _nhCellDone(k,"xuanspeaker252","karankawaGateOpen252"); }
 function regionKaraState252(){ const seen=KARANKAWA252_CELLS.filter(karaCellDone252).length; const total=KARANKAWA252_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionKaraHtml252(){ const st=regionKaraState252(); let h="<b style='color:#fff3e0'>"+karaStr252(KARANKAWA252_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.karankawaRegionDone? karaStr252(KARANKAWA252_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+karaStr252(KARANKAWA252_CODEX_STR.gate)+"</span><br>";
@@ -15855,7 +15846,7 @@ const ATAKAPA251_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左濘衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽濘原契或雙濘契）", en:"or trial-slay the left ning guard elite aspect (donation is game currency only; sign the Ning-Plain or Twin-Ning pact first)", ja:"或試煉討伐 左泞衛 精英相開門（獻納は遊戲貨幣のみ；先に泞原契か雙泞契に署名）", ko:"또는 시련 토벌 左泞衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 녕원이나 쌍녕 계약에 서명)"} };
 function atakStr251(o){ return atakPick251(o).replace(/\{jade\}/g,String(ATAKAPA251.codex.jade)).replace(/\{offering\}/g,String(ATAKAPA251.codex.offering)); }
-function atakCellDone251(k){ if(k==="ningspeaker251") return atakapaGateOpen251(); return !!(SAVE.seen && SAVE.seen[k]); }
+function atakCellDone251(k){ return _nhCellDone(k,"ningspeaker251","atakapaGateOpen251"); }
 function regionAtakState251(){ const seen=ATAKAPA251_CELLS.filter(atakCellDone251).length; const total=ATAKAPA251_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionAtakHtml251(){ const st=regionAtakState251(); let h="<b style='color:#fff3e0'>"+atakStr251(ATAKAPA251_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.atakapaRegionDone? atakStr251(ATAKAPA251_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+atakStr251(ATAKAPA251_CODEX_STR.gate)+"</span><br>";
@@ -15876,7 +15867,7 @@ const TONKAWA250_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左濼衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽濼原契或雙濼契）", en:"or trial-slay the left luo guard elite aspect (donation is game currency only; sign the Luo-Plain or Twin-Luo pact first)", ja:"或試煉討伐 左泺衛 精英相開門（獻納は遊戲貨幣のみ；先に泺原契か雙泺契に署名）", ko:"또는 시련 토벌 左泺衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 감원이나 쌍락 계약에 서명)"} };
 function tonkStr250(o){ return tonkPick250(o).replace(/\{jade\}/g,String(TONKAWA250.codex.jade)).replace(/\{offering\}/g,String(TONKAWA250.codex.offering)); }
-function tonkCellDone250(k){ if(k==="luospeaker250") return tonkawaGateOpen250(); return !!(SAVE.seen && SAVE.seen[k]); }
+function tonkCellDone250(k){ return _nhCellDone(k,"luospeaker250","tonkawaGateOpen250"); }
 function regionTonkState250(){ const seen=TONKAWA250_CELLS.filter(tonkCellDone250).length; const total=TONKAWA250_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionTonkHtml250(){ const st=regionTonkState250(); let h="<b style='color:#fff3e0'>"+tonkStr250(TONKAWA250_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.tonkawaRegionDone? tonkStr250(TONKAWA250_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+tonkStr250(TONKAWA250_CODEX_STR.gate)+"</span><br>";
@@ -15897,7 +15888,7 @@ const WICHITA249_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左泔衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽泔原契或雙泔契）", en:"or trial-slay the left gan guard elite aspect (donation is game currency only; sign the Gan-Plain or Twin-Gan pact first)", ja:"或試煉討伐 左泔衛 精英相開門（獻納は遊戲貨幣のみ；先に泔原契か雙泔契に署名）", ko:"또는 시련 토벌 左泔衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 감원이나 쌍감 계약에 서명)"} };
 function wichStr249(o){ return wichPick249(o).replace(/\{jade\}/g,String(WICHITA249.codex.jade)).replace(/\{offering\}/g,String(WICHITA249.codex.offering)); }
-function wichCellDone249(k){ if(k==="ganspeaker249") return wichitaGateOpen249(); return !!(SAVE.seen && SAVE.seen[k]); }
+function wichCellDone249(k){ return _nhCellDone(k,"ganspeaker249","wichitaGateOpen249"); }
 function regionWichState249(){ const seen=WICHITA249_CELLS.filter(wichCellDone249).length; const total=WICHITA249_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionWichHtml249(){ const st=regionWichState249(); let h="<b style='color:#fff3e0'>"+wichStr249(WICHITA249_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.wichitaRegionDone? wichStr249(WICHITA249_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+wichStr249(WICHITA249_CODEX_STR.gate)+"</span><br>";
@@ -15918,7 +15909,7 @@ const CADDO248_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左泒衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽泒原契或雙泒契）", en:"or trial-slay the left gu guard elite aspect (donation is game currency only; sign the Gu-Plain or Twin-Mi pact first)", ja:"或試煉討伐 左泒衛 精英相開門（獻納は遊戲貨幣のみ；先に泒原契か雙泒契に署名）", ko:"또는 시련 토벌 左泒衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 고원이나 쌍고 계약에 서명)"} };
 function caddStr248(o){ return caddPick248(o).replace(/\{jade\}/g,String(CADDO248.codex.jade)).replace(/\{offering\}/g,String(CADDO248.codex.offering)); }
-function caddCellDone248(k){ if(k==="guspeaker248") return caddoGateOpen248(); return !!(SAVE.seen && SAVE.seen[k]); }
+function caddCellDone248(k){ return _nhCellDone(k,"guspeaker248","caddoGateOpen248"); }
 function regionCaddState248(){ const seen=CADDO248_CELLS.filter(caddCellDone248).length; const total=CADDO248_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionCaddHtml248(){ const st=regionCaddState248(); let h="<b style='color:#fff3e0'>"+caddStr248(CADDO248_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.caddoRegionDone? caddStr248(CADDO248_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+caddStr248(CADDO248_CODEX_STR.gate)+"</span><br>";
@@ -15939,7 +15930,7 @@ const BILOXI247_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左泌衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽泌原契或雙泌契）", en:"or trial-slay the left mi guard elite aspect (donation is game currency only; sign the Mi-Plain or Twin-Mi pact first)", ja:"或試煉討伐 左泌衛 精英相開門（獻納は遊戲貨幣のみ；先に泌原契か雙泌契に署名）", ko:"또는 시련 토벌 左泌衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 비원이나 쌍비 계약에 서명)"} };
 function biloStr247(o){ return biloPick247(o).replace(/\{jade\}/g,String(BILOXI247.codex.jade)).replace(/\{offering\}/g,String(BILOXI247.codex.offering)); }
-function biloCellDone247(k){ if(k==="mispeaker247") return biloxiGateOpen247(); return !!(SAVE.seen && SAVE.seen[k]); }
+function biloCellDone247(k){ return _nhCellDone(k,"mispeaker247","biloxiGateOpen247"); }
 function regionBiloState247(){ const seen=BILOXI247_CELLS.filter(biloCellDone247).length; const total=BILOXI247_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionBiloHtml247(){ const st=regionBiloState247(); let h="<b style='color:#fff3e0'>"+biloStr247(BILOXI247_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.biloxiRegionDone? biloStr247(BILOXI247_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+biloStr247(BILOXI247_CODEX_STR.gate)+"</span><br>";
@@ -15960,7 +15951,7 @@ const TUNICA246_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左泇衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽泇原契或雙泇契）", en:"or trial-slay the left jia guard elite aspect (donation is game currency only; sign the Jia-Plain or Twin-Jia pact first)", ja:"或試煉討伐 左泇衛 精英相開門（獻納は遊戲貨幣のみ；先に泇原契か雙泇契に署名）", ko:"또는 시련 토벌 左泇衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 가원이나 쌍가 계약에 서명)"} };
 function tuniStr246(o){ return tuniPick246(o).replace(/\{jade\}/g,String(TUNICA246.codex.jade)).replace(/\{offering\}/g,String(TUNICA246.codex.offering)); }
-function tuniCellDone246(k){ if(k==="jiaspeaker246") return tunicaGateOpen246(); return !!(SAVE.seen && SAVE.seen[k]); }
+function tuniCellDone246(k){ return _nhCellDone(k,"jiaspeaker246","tunicaGateOpen246"); }
 function regionTuniState246(){ const seen=TUNICA246_CELLS.filter(tuniCellDone246).length; const total=TUNICA246_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionTuniHtml246(){ const st=regionTuniState246(); let h="<b style='color:#fff3e0'>"+tuniStr246(TUNICA246_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.tunicaRegionDone? tuniStr246(TUNICA246_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+tuniStr246(TUNICA246_CODEX_STR.gate)+"</span><br>";
@@ -15981,7 +15972,7 @@ const NATCHEZ245_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左泂衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽泂原契或雙泂契）", en:"or trial-slay the left jiong guard elite aspect (donation is game currency only; sign the Jiong-Plain or Twin-Si pact first)", ja:"或試煉討伐 左泂衛 精英相開門（獻納は遊戲貨幣のみ；先に泂原契か雙泂契に署名）", ko:"또는 시련 토벌 左泂衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 사원이나 쌍사 계약에 서명)"} };
 function natcStr245(o){ return natcPick245(o).replace(/\{jade\}/g,String(NATCHEZ245.codex.jade)).replace(/\{offering\}/g,String(NATCHEZ245.codex.offering)); }
-function natcCellDone245(k){ if(k==="jiongspeaker245") return natchezGateOpen245(); return !!(SAVE.seen && SAVE.seen[k]); }
+function natcCellDone245(k){ return _nhCellDone(k,"jiongspeaker245","natchezGateOpen245"); }
 function regionNatcState245(){ const seen=NATCHEZ245_CELLS.filter(natcCellDone245).length; const total=NATCHEZ245_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionNatcHtml245(){ const st=regionNatcState245(); let h="<b style='color:#fff3e0'>"+natcStr245(NATCHEZ245_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.natchezRegionDone? natcStr245(NATCHEZ245_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+natcStr245(NATCHEZ245_CODEX_STR.gate)+"</span><br>";
@@ -16002,7 +15993,7 @@ const YUCHI244_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左泀衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽泀原契或雙泀契）", en:"or trial-slay the left si guard elite aspect (donation is game currency only; sign the Si-Plain or Twin-Si pact first)", ja:"或試煉討伐 左泀衛 精英相開門（獻納は遊戲貨幣のみ；先に泀原契か雙泀契に署名）", ko:"또는 시련 토벌 左泀衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 사원이나 쌍사 계약에 서명)"} };
 function yuchStr244(o){ return yuchPick244(o).replace(/\{jade\}/g,String(YUCHI244.codex.jade)).replace(/\{offering\}/g,String(YUCHI244.codex.offering)); }
-function yuchCellDone244(k){ if(k==="sispeaker244") return yuchiGateOpen244(); return !!(SAVE.seen && SAVE.seen[k]); }
+function yuchCellDone244(k){ return _nhCellDone(k,"sispeaker244","yuchiGateOpen244"); }
 function regionYuchState244(){ const seen=YUCHI244_CELLS.filter(yuchCellDone244).length; const total=YUCHI244_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionYuchHtml244(){ const st=regionYuchState244(); let h="<b style='color:#fff3e0'>"+yuchStr244(YUCHI244_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.yuchiRegionDone? yuchStr244(YUCHI244_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+yuchStr244(YUCHI244_CODEX_STR.gate)+"</span><br>";
@@ -16023,7 +16014,7 @@ const TUSCARORA243_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左沲衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽沲原契或雙沲契）", en:"or trial-slay the left tuo guard elite aspect (donation is game currency only; sign the Tuo-Plain or Twin-Tuo pact first)", ja:"或試煉討伐 左沲衛 精英相開門（獻納は遊戲貨幣のみ；先に沲原契か雙沲契に署名）", ko:"또는 시련 토벌 左沲衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 타원이나 쌍타 계약에 서명)"} };
 function tuscStr243(o){ return tuscPick243(o).replace(/\{jade\}/g,String(TUSCARORA243.codex.jade)).replace(/\{offering\}/g,String(TUSCARORA243.codex.offering)); }
-function tuscCellDone243(k){ if(k==="tuospeaker243") return tuscaroraGateOpen243(); return !!(SAVE.seen && SAVE.seen[k]); }
+function tuscCellDone243(k){ return _nhCellDone(k,"tuospeaker243","tuscaroraGateOpen243"); }
 function regionTuscState243(){ const seen=TUSCARORA243_CELLS.filter(tuscCellDone243).length; const total=TUSCARORA243_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionTuscHtml243(){ const st=regionTuscState243(); let h="<b style='color:#fff3e0'>"+tuscStr243(TUSCARORA243_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.tuscaroraRegionDone? tuscStr243(TUSCARORA243_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+tuscStr243(TUSCARORA243_CODEX_STR.gate)+"</span><br>";
@@ -16044,7 +16035,7 @@ const CATAWBA242_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左沮衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽沮原契或雙沮契）", en:"or trial-slay the left ju guard elite aspect (donation is game currency only; sign the Ju-Plain or Twin-Ju pact first)", ja:"或試煉討伐 左沮衛 精英相開門（獻納は遊戲貨幣のみ；先に沮原契か雙沮契に署名）", ko:"또는 시련 토벌 左沮衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 저원이나 쌍저 계약에 서명)"} };
 function catwStr242(o){ return catwPick242(o).replace(/\{jade\}/g,String(CATAWBA242.codex.jade)).replace(/\{offering\}/g,String(CATAWBA242.codex.offering)); }
-function catwCellDone242(k){ if(k==="juspeaker242") return catawbaGateOpen242(); return !!(SAVE.seen && SAVE.seen[k]); }
+function catwCellDone242(k){ return _nhCellDone(k,"juspeaker242","catawbaGateOpen242"); }
 function regionCatwState242(){ const seen=CATAWBA242_CELLS.filter(catwCellDone242).length; const total=CATAWBA242_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionCatwHtml242(){ const st=regionCatwState242(); let h="<b style='color:#fff3e0'>"+catwStr242(CATAWBA242_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.catawbaRegionDone? catwStr242(CATAWBA242_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+catwStr242(CATAWBA242_CODEX_STR.gate)+"</span><br>";
@@ -16065,7 +16056,7 @@ const MUSCOGEE241_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左沭衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽沭原契或雙沭契）", en:"or trial-slay the left shu guard elite aspect (donation is game currency only; sign the Shu-Plain or Twin-Shu pact first)", ja:"或試煉討伐 左沭衛 精英相開門（獻納は遊戲貨幣のみ；先に沭原契か雙沭契に署名）", ko:"또는 시련 토벌 左沭衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 술원이나 쌍술 계약에 서명)"} };
 function muscStr241(o){ return muscPick241(o).replace(/\{jade\}/g,String(MUSCOGEE241.codex.jade)).replace(/\{offering\}/g,String(MUSCOGEE241.codex.offering)); }
-function muscCellDone241(k){ if(k==="shuspeaker241") return muscogeeGateOpen241(); return !!(SAVE.seen && SAVE.seen[k]); }
+function muscCellDone241(k){ return _nhCellDone(k,"shuspeaker241","muscogeeGateOpen241"); }
 function regionMuscState241(){ const seen=MUSCOGEE241_CELLS.filter(muscCellDone241).length; const total=MUSCOGEE241_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionMuscHtml241(){ const st=regionMuscState241(); let h="<b style='color:#fff3e0'>"+muscStr241(MUSCOGEE241_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.muscogeeRegionDone? muscStr241(MUSCOGEE241_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+muscStr241(MUSCOGEE241_CODEX_STR.gate)+"</span><br>";
@@ -16086,7 +16077,7 @@ const SHAWNEE240_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左沬衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽沬原契或雙沬契）", en:"or trial-slay the left mei guard elite aspect (donation is game currency only; sign the Mei-Plain or Twin-Mei pact first)", ja:"或試煉討伐 左沬衛 精英相開門（獻納は遊戲貨幣のみ；先に沬原契か雙沬契に署名）", ko:"또는 시련 토벌 左沬衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 말원이나 쌍말 계약에 서명)"} };
 function shwnStr240(o){ return shwnPick240(o).replace(/\{jade\}/g,String(SHAWNEE240.codex.jade)).replace(/\{offering\}/g,String(SHAWNEE240.codex.offering)); }
-function shwnCellDone240(k){ if(k==="meispeaker240") return shawneeGateOpen240(); return !!(SAVE.seen && SAVE.seen[k]); }
+function shwnCellDone240(k){ return _nhCellDone(k,"meispeaker240","shawneeGateOpen240"); }
 function regionShwnState240(){ const seen=SHAWNEE240_CELLS.filter(shwnCellDone240).length; const total=SHAWNEE240_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionShwnHtml240(){ const st=regionShwnState240(); let h="<b style='color:#fff3e0'>"+shwnStr240(SHAWNEE240_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.shawneeRegionDone? shwnStr240(SHAWNEE240_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+shwnStr240(SHAWNEE240_CODEX_STR.gate)+"</span><br>";
@@ -16107,7 +16098,7 @@ const WENDAT239_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左沘衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽沘原契或雙沘契）", en:"or trial-slay the left bi guard elite aspect (donation is game currency only; sign the Bi-Plain or Twin-Bi pact first)", ja:"或試煉討伐 左沘衛 精英相開門（獻納は遊戲貨幣のみ；先に沘原契か雙沘契に署名）", ko:"또는 시련 토벌 左沘衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 비원이나 쌍비 계약에 서명)"} };
 function wndtStr239(o){ return wndtPick239(o).replace(/\{jade\}/g,String(WENDAT239.codex.jade)).replace(/\{offering\}/g,String(WENDAT239.codex.offering)); }
-function wndtCellDone239(k){ if(k==="bispeaker239") return wendatGateOpen239(); return !!(SAVE.seen && SAVE.seen[k]); }
+function wndtCellDone239(k){ return _nhCellDone(k,"bispeaker239","wendatGateOpen239"); }
 function regionWndtState239(){ const seen=WENDAT239_CELLS.filter(wndtCellDone239).length; const total=WENDAT239_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionWndtHtml239(){ const st=regionWndtState239(); let h="<b style='color:#fff3e0'>"+wndtStr239(WENDAT239_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.wendatRegionDone? wndtStr239(WENDAT239_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+wndtStr239(WENDAT239_CODEX_STR.gate)+"</span><br>";
@@ -16128,7 +16119,7 @@ const ATIKAMEKW238_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左汄衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽汄原契或雙汄契）", en:"or trial-slay the left wen guard elite aspect (donation is game currency only; sign the Wen-Plain or Twin-Wen pact first)", ja:"或試煉討伐 左汄衛 精英相開門（獻納は遊戲貨幣のみ；先に汄原契か雙汄契に署名）", ko:"또는 시련 토벌 左汄衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 문원이나 쌍문 계약에 서명)"} };
 function atkmStr238(o){ return atkmPick238(o).replace(/\{jade\}/g,String(ATIKAMEKW238.codex.jade)).replace(/\{offering\}/g,String(ATIKAMEKW238.codex.offering)); }
-function atkmCellDone238(k){ if(k==="wenspeaker238") return atikamekwGateOpen238(); return !!(SAVE.seen && SAVE.seen[k]); }
+function atkmCellDone238(k){ return _nhCellDone(k,"wenspeaker238","atikamekwGateOpen238"); }
 function regionAtkmState238(){ const seen=ATIKAMEKW238_CELLS.filter(atkmCellDone238).length; const total=ATIKAMEKW238_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionAtkmHtml238(){ const st=regionAtkmState238(); let h="<b style='color:#fff3e0'>"+atkmStr238(ATIKAMEKW238_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.atikamekwRegionDone? atkmStr238(ATIKAMEKW238_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+atkmStr238(ATIKAMEKW238_CODEX_STR.gate)+"</span><br>";
@@ -16149,7 +16140,7 @@ const NASKAPI237_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左沂衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽沂原契或雙沂契）", en:"or trial-slay the left yi guard elite aspect (donation is game currency only; sign the Yi-Plain or Twin-Yi pact first)", ja:"或試煉討伐 左沂衛 精英相開門（獻納は遊戲貨幣のみ；先に沂原契か雙沂契に署名）", ko:"또는 시련 토벌 左沂衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 이원이나 쌍이 계약에 서명)"} };
 function nskStr237(o){ return nskPick237(o).replace(/\{jade\}/g,String(NASKAPI237.codex.jade)).replace(/\{offering\}/g,String(NASKAPI237.codex.offering)); }
-function nskCellDone237(k){ if(k==="yispeaker237") return naskapiGateOpen237(); return !!(SAVE.seen && SAVE.seen[k]); }
+function nskCellDone237(k){ return _nhCellDone(k,"yispeaker237","naskapiGateOpen237"); }
 function regionNskState237(){ const seen=NASKAPI237_CELLS.filter(nskCellDone237).length; const total=NASKAPI237_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionNskHtml237(){ const st=regionNskState237(); let h="<b style='color:#fff3e0'>"+nskStr237(NASKAPI237_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.naskapiRegionDone? nskStr237(NASKAPI237_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+nskStr237(NASKAPI237_CODEX_STR.gate)+"</span><br>";
@@ -16170,7 +16161,7 @@ const MIKMAQ236_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左沅衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽沅原契或雙沅契）", en:"or trial-slay the left yuan guard elite aspect (donation is game currency only; sign the Yuan-Plain or Twin-Yuan pact first)", ja:"或試煉討伐 左沅衛 精英相開門（獻納は遊戲貨幣のみ；先に沅原契か雙沅契に署名）", ko:"또는 시련 토벌 左沅衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 원원이나 쌍원 계약에 서명)"} };
 function mkmStr236(o){ return mkmPick236(o).replace(/\{jade\}/g,String(MIKMAQ236.codex.jade)).replace(/\{offering\}/g,String(MIKMAQ236.codex.offering)); }
-function mkmCellDone236(k){ if(k==="yuanspeaker236") return mikmaqGateOpen236(); return !!(SAVE.seen && SAVE.seen[k]); }
+function mkmCellDone236(k){ return _nhCellDone(k,"yuanspeaker236","mikmaqGateOpen236"); }
 function regionMkmState236(){ const seen=MIKMAQ236_CELLS.filter(mkmCellDone236).length; const total=MIKMAQ236_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionMkmHtml236(){ const st=regionMkmState236(); let h="<b style='color:#fff3e0'>"+mkmStr236(MIKMAQ236_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.mikmaqRegionDone? mkmStr236(MIKMAQ236_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+mkmStr236(MIKMAQ236_CODEX_STR.gate)+"</span><br>";
@@ -16191,7 +16182,7 @@ const MALISEET235_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澐衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澐原契或雙澐契）", en:"or trial-slay the left yun guard elite aspect (donation is game currency only; sign the Yun-Plain or Twin-Yun pact first)", ja:"或試煉討伐 左沄衛 精英相開門（獻納は遊戲貨幣のみ；先に沄原契か雙沄契に署名）", ko:"또는 시련 토벌 左沄衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 윤원이나 쌍윤 계약에 서명)"} };
 function mlsStr235(o){ return mlsPick235(o).replace(/\{jade\}/g,String(MALISEET235.codex.jade)).replace(/\{offering\}/g,String(MALISEET235.codex.offering)); }
-function mlsCellDone235(k){ if(k==="yunspeaker235") return maliseetGateOpen235(); return !!(SAVE.seen && SAVE.seen[k]); }
+function mlsCellDone235(k){ return _nhCellDone(k,"yunspeaker235","maliseetGateOpen235"); }
 function regionMlsState235(){ const seen=MALISEET235_CELLS.filter(mlsCellDone235).length; const total=MALISEET235_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionMlsHtml235(){ const st=regionMlsState235(); let h="<b style='color:#fff3e0'>"+mlsStr235(MALISEET235_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.maliseetRegionDone? mlsStr235(MALISEET235_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+mlsStr235(MALISEET235_CODEX_STR.gate)+"</span><br>";
@@ -16212,7 +16203,7 @@ const PASSAMAQUODDY234_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左洺衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽洺原契或雙洺契）", en:"or trial-slay the left ming guard elite aspect (donation is game currency only; sign the Ming-Plain or Twin-Ming pact first)", ja:"或試煉討伐 左洺衛 精英相開門（獻納は遊戲貨幣のみ；先に洺原契か雙洺契に署名）", ko:"또는 시련 토벌 左洺衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 명원이나 쌍명 계약에 서명)"} };
 function psqStr234(o){ return psqPick234(o).replace(/\{jade\}/g,String(PASSAMAQUODDY234.codex.jade)).replace(/\{offering\}/g,String(PASSAMAQUODDY234.codex.offering)); }
-function psqCellDone234(k){ if(k==="mingspeaker234") return passamaquoddyGateOpen234(); return !!(SAVE.seen && SAVE.seen[k]); }
+function psqCellDone234(k){ return _nhCellDone(k,"mingspeaker234","passamaquoddyGateOpen234"); }
 function regionPsqState234(){ const seen=PASSAMAQUODDY234_CELLS.filter(psqCellDone234).length; const total=PASSAMAQUODDY234_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionPsqHtml234(){ const st=regionPsqState234(); let h="<b style='color:#fff3e0'>"+psqStr234(PASSAMAQUODDY234_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.passamaquoddyRegionDone? psqStr234(PASSAMAQUODDY234_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+psqStr234(PASSAMAQUODDY234_CODEX_STR.gate)+"</span><br>";
@@ -16233,7 +16224,7 @@ const PENOBSCOT233_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左泠衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽泠原契或雙泠契）", en:"or trial-slay the left ling guard elite aspect (donation is game currency only; sign the Ling-Plain or Twin-Ling pact first)", ja:"或試煉討伐 左泠衛 精英相開門（獻納は遊戲貨幣のみ；先に泠原契か雙泠契に署名）", ko:"또는 시련 토벌 左泠衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 령원이나 쌍령 계약에 서명)"} };
 function pnbStr233(o){ return pnbPick233(o).replace(/\{jade\}/g,String(PENOBSCOT233.codex.jade)).replace(/\{offering\}/g,String(PENOBSCOT233.codex.offering)); }
-function pnbCellDone233(k){ if(k==="lingspeaker233") return penobscotGateOpen233(); return !!(SAVE.seen && SAVE.seen[k]); }
+function pnbCellDone233(k){ return _nhCellDone(k,"lingspeaker233","penobscotGateOpen233"); }
 function regionPnbState233(){ const seen=PENOBSCOT233_CELLS.filter(pnbCellDone233).length; const total=PENOBSCOT233_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionPnbHtml233(){ const st=regionPnbState233(); let h="<b style='color:#fff3e0'>"+pnbStr233(PENOBSCOT233_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.penobscotRegionDone? pnbStr233(PENOBSCOT233_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+pnbStr233(PENOBSCOT233_CODEX_STR.gate)+"</span><br>";
@@ -16254,7 +16245,7 @@ const PENNACOOK232_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左瀠衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽瀠原契或雙瀠契）", en:"or trial-slay the left ying guard elite aspect (donation is game currency only; sign the Ying-Plain or Twin-Ying pact first)", ja:"或試煉討伐 左瀠衛 精英相開門（獻納は遊戲貨幣のみ；先に瀠原契か雙瀠契に署名）", ko:"또는 시련 토벌 左瀠衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 영원이나 쌍영 계약에 서명)"} };
 function penStr232(o){ return penPick232(o).replace(/\{jade\}/g,String(PENNACOOK232.codex.jade)).replace(/\{offering\}/g,String(PENNACOOK232.codex.offering)); }
-function penCellDone232(k){ if(k==="yingspeaker232") return pennacookGateOpen232(); return !!(SAVE.seen && SAVE.seen[k]); }
+function penCellDone232(k){ return _nhCellDone(k,"yingspeaker232","pennacookGateOpen232"); }
 function regionPenState232(){ const seen=PENNACOOK232_CELLS.filter(penCellDone232).length; const total=PENNACOOK232_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionPenHtml232(){ const st=regionPenState232(); let h="<b style='color:#fff3e0'>"+penStr232(PENNACOOK232_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.pennacookRegionDone? penStr232(PENNACOOK232_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+penStr232(PENNACOOK232_CODEX_STR.gate)+"</span><br>";
@@ -16275,7 +16266,7 @@ const ABENAKI231_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左淙衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽淙原契或雙淙契）", en:"or trial-slay the left cong guard elite aspect (donation is game currency only; sign the Cong-Plain or Twin-Cong pact first)", ja:"或試煉討伐 左淙衛 精英相開門（獻納は遊戲貨幣のみ；先に淙原契か雙淙契に署名）", ko:"또는 시련 토벌 左淙衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 종원이나 쌍종 계약에 서명)"} };
 function abStr231(o){ return abPick231(o).replace(/\{jade\}/g,String(ABENAKI231.codex.jade)).replace(/\{offering\}/g,String(ABENAKI231.codex.offering)); }
-function abCellDone231(k){ if(k==="congspeaker231") return abenakiGateOpen231(); return !!(SAVE.seen && SAVE.seen[k]); }
+function abCellDone231(k){ return _nhCellDone(k,"congspeaker231","abenakiGateOpen231"); }
 function regionAbState231(){ const seen=ABENAKI231_CELLS.filter(abCellDone231).length; const total=ABENAKI231_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionAbHtml231(){ const st=regionAbState231(); let h="<b style='color:#fff3e0'>"+abStr231(ABENAKI231_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.abenakiRegionDone? abStr231(ABENAKI231_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+abStr231(ABENAKI231_CODEX_STR.gate)+"</span><br>";
@@ -16296,7 +16287,7 @@ const MASSACHUSETT230_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澌衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澌原契或雙澌契）", en:"or trial-slay the left si guard elite aspect (donation is game currency only; sign the Si-Plain or Twin-Si pact first)", ja:"或試煉討伐 左澌衛 精英相開門（獻納は遊戲貨幣のみ；先に澌原契か雙澌契に署名）", ko:"또는 시련 토벌 左澌衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 사원이나 쌍사 계약에 서명)"} };
 function msStr230(o){ return msPick230(o).replace(/\{jade\}/g,String(MASSACHUSETT230.codex.jade)).replace(/\{offering\}/g,String(MASSACHUSETT230.codex.offering)); }
-function msCellDone230(k){ if(k==="sispeaker230") return massachusettGateOpen230(); return !!(SAVE.seen && SAVE.seen[k]); }
+function msCellDone230(k){ return _nhCellDone(k,"sispeaker230","massachusettGateOpen230"); }
 function regionMsState230(){ const seen=MASSACHUSETT230_CELLS.filter(msCellDone230).length; const total=MASSACHUSETT230_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionMsHtml230(){ const st=regionMsState230(); let h="<b style='color:#fff3e0'>"+msStr230(MASSACHUSETT230_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.massachusettRegionDone? msStr230(MASSACHUSETT230_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+msStr230(MASSACHUSETT230_CODEX_STR.gate)+"</span><br>";
@@ -16317,7 +16308,7 @@ const NIPMUC229_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左潺衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽潺原契或雙潺契）", en:"or trial-slay the left chan guard elite aspect (donation is game currency only; sign the Chan-Plain or Twin-Chan pact first)", ja:"或試煉討伐 左潺衛 精英相開門（獻納は遊戲貨幣のみ；先に潺原契か雙潺契に署名）", ko:"또는 시련 토벌 左潺衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 잔원이나 쌍잔 계약에 서명)"} };
 function npStr229(o){ return npPick229(o).replace(/\{jade\}/g,String(NIPMUC229.codex.jade)).replace(/\{offering\}/g,String(NIPMUC229.codex.offering)); }
-function npCellDone229(k){ if(k==="chanspeaker229") return nipmucGateOpen229(); return !!(SAVE.seen && SAVE.seen[k]); }
+function npCellDone229(k){ return _nhCellDone(k,"chanspeaker229","nipmucGateOpen229"); }
 function regionNpState229(){ const seen=NIPMUC229_CELLS.filter(npCellDone229).length; const total=NIPMUC229_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionNpHtml229(){ const st=regionNpState229(); let h="<b style='color:#fff3e0'>"+npStr229(NIPMUC229_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.nipmucRegionDone? npStr229(NIPMUC229_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+npStr229(NIPMUC229_CODEX_STR.gate)+"</span><br>";
@@ -16338,7 +16329,7 @@ const MOHEGAN228_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左漶衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽漶原契或雙漶契）", en:"or trial-slay the left huan guard elite aspect (donation is game currency only; sign the Huan-Plain or Twin-Huan pact first)", ja:"或試煉討伐 左漶衛 精英相開門（獻納は遊戲貨幣のみ；先に漶原契か雙漶契に署名）", ko:"또는 시련 토벌 左漶衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 환원이나 쌍환 계약에 서명)"} };
 function mhStr228(o){ return mhPick228(o).replace(/\{jade\}/g,String(MOHEGAN228.codex.jade)).replace(/\{offering\}/g,String(MOHEGAN228.codex.offering)); }
-function mhCellDone228(k){ if(k==="huanspeaker228") return moheganGateOpen228(); return !!(SAVE.seen && SAVE.seen[k]); }
+function mhCellDone228(k){ return _nhCellDone(k,"huanspeaker228","moheganGateOpen228"); }
 function regionMhState228(){ const seen=MOHEGAN228_CELLS.filter(mhCellDone228).length; const total=MOHEGAN228_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionMhHtml228(){ const st=regionMhState228(); let h="<b style='color:#fff3e0'>"+mhStr228(MOHEGAN228_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.moheganRegionDone? mhStr228(MOHEGAN228_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+mhStr228(MOHEGAN228_CODEX_STR.gate)+"</span><br>";
@@ -16359,7 +16350,7 @@ const PEQUOT227_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左濬衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽濬原契或雙濬契）", en:"or trial-slay the left jun guard elite aspect (donation is game currency only; sign the Jun-Plain or Twin-Jun pact first)", ja:"或試煉討伐 左濬衛 精英相開門（獻納は遊戲貨幣のみ；先に濬原契か雙濬契に署名）", ko:"또는 시련 토벌 左濬衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 준원이나 쌍준 계약에 서명)"} };
 function pqStr227(o){ return pqPick227(o).replace(/\{jade\}/g,String(PEQUOT227.codex.jade)).replace(/\{offering\}/g,String(PEQUOT227.codex.offering)); }
-function pqCellDone227(k){ if(k==="junspeaker227") return pequotGateOpen227(); return !!(SAVE.seen && SAVE.seen[k]); }
+function pqCellDone227(k){ return _nhCellDone(k,"junspeaker227","pequotGateOpen227"); }
 function regionPqState227(){ const seen=PEQUOT227_CELLS.filter(pqCellDone227).length; const total=PEQUOT227_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionPqHtml227(){ const st=regionPqState227(); let h="<b style='color:#fff3e0'>"+pqStr227(PEQUOT227_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.pequotRegionDone? pqStr227(PEQUOT227_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+pqStr227(PEQUOT227_CODEX_STR.gate)+"</span><br>";
@@ -16380,7 +16371,7 @@ const NARRAGANSETT226_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澹衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澹原契或雙澹契）", en:"or trial-slay the left dan guard elite aspect (donation is game currency only; sign the Dan-Plain or Twin-Dan pact first)", ja:"或試煉討伐 左澹衛 精英相開門（獻納は遊戲貨幣のみ；先に澹原契か雙澹契に署名）", ko:"또는 시련 토벌 左澹衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 담원이나 쌍담 계약에 서명)"} };
 function nrStr226(o){ return nrPick226(o).replace(/\{jade\}/g,String(NARRAGANSETT226.codex.jade)).replace(/\{offering\}/g,String(NARRAGANSETT226.codex.offering)); }
-function nrCellDone226(k){ if(k==="danspeaker226") return narragansettGateOpen226(); return !!(SAVE.seen && SAVE.seen[k]); }
+function nrCellDone226(k){ return _nhCellDone(k,"danspeaker226","narragansettGateOpen226"); }
 function regionNrState226(){ const seen=NARRAGANSETT226_CELLS.filter(nrCellDone226).length; const total=NARRAGANSETT226_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionNrHtml226(){ const st=regionNrState226(); let h="<b style='color:#fff3e0'>"+nrStr226(NARRAGANSETT226_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.narragansettRegionDone? nrStr226(NARRAGANSETT226_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+nrStr226(NARRAGANSETT226_CODEX_STR.gate)+"</span><br>";
@@ -16401,7 +16392,7 @@ const LENAPE225_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左漾衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽漾原契或雙漾契）", en:"or trial-slay the left yang guard elite aspect (donation is game currency only; sign the Yang-Plain or Twin-Yang pact first)", ja:"或試煉討伐 左漾衛 精英相開門（獻納は遊戲貨幣のみ；先に漾原契か雙漾契に署名）", ko:"또는 시련 토벌 左漾衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 양원이나 쌍양 계약에 서명)"} };
 function lnStr225(o){ return lnPick225(o).replace(/\{jade\}/g,String(LENAPE225.codex.jade)).replace(/\{offering\}/g,String(LENAPE225.codex.offering)); }
-function lnCellDone225(k){ if(k==="yangspeaker225") return lenapeGateOpen225(); return !!(SAVE.seen && SAVE.seen[k]); }
+function lnCellDone225(k){ return _nhCellDone(k,"yangspeaker225","lenapeGateOpen225"); }
 function regionLnState225(){ const seen=LENAPE225_CELLS.filter(lnCellDone225).length; const total=LENAPE225_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionLnHtml225(){ const st=regionLnState225(); let h="<b style='color:#fff3e0'>"+lnStr225(LENAPE225_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.lenapeRegionDone? lnStr225(LENAPE225_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+lnStr225(LENAPE225_CODEX_STR.gate)+"</span><br>";
@@ -16422,7 +16413,7 @@ const MESKWAKI224_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左漮衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽漮原契或雙漮契）", en:"or trial-slay the left kang guard elite aspect (donation is game currency only; sign the Kang-Plain or Twin-Kang pact first)", ja:"或試煉討伐 左漮衛 精英相開門（獻納は遊戲貨幣のみ；先に漮原契か雙漮契に署名）", ko:"또는 시련 토벌 左漮衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 강원이나 쌍강 계약에 서명)"} };
 function mkStr224(o){ return mkPick224(o).replace(/\{jade\}/g,String(MESKWAKI224.codex.jade)).replace(/\{offering\}/g,String(MESKWAKI224.codex.offering)); }
-function mkCellDone224(k){ if(k==="kangspeaker224") return meskwakiGateOpen224(); return !!(SAVE.seen && SAVE.seen[k]); }
+function mkCellDone224(k){ return _nhCellDone(k,"kangspeaker224","meskwakiGateOpen224"); }
 function regionMkState224(){ const seen=MESKWAKI224_CELLS.filter(mkCellDone224).length; const total=MESKWAKI224_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionMkHtml224(){ const st=regionMkState224(); let h="<b style='color:#fff3e0'>"+mkStr224(MESKWAKI224_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.meskwakiRegionDone? mkStr224(MESKWAKI224_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+mkStr224(MESKWAKI224_CODEX_STR.gate)+"</span><br>";
@@ -16443,7 +16434,7 @@ const MIAMI223_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澴衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澴原契或雙澴契）", en:"or trial-slay the left huan guard elite aspect (donation is game currency only; sign the Huan-Plain or Twin-Huan pact first)", ja:"或試煉討伐 左澴衛 精英相開門（獻納は遊戲貨幣のみ；先に澴原契か雙澴契に署名）", ko:"또는 시련 토벌 左澴衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 환원이나 쌍환 계약에 서명)"} };
 function miStr223(o){ return miPick223(o).replace(/\{jade\}/g,String(MIAMI223.codex.jade)).replace(/\{offering\}/g,String(MIAMI223.codex.offering)); }
-function miCellDone223(k){ if(k==="huanspeaker223") return miamiGateOpen223(); return !!(SAVE.seen && SAVE.seen[k]); }
+function miCellDone223(k){ return _nhCellDone(k,"huanspeaker223","miamiGateOpen223"); }
 function regionMiState223(){ const seen=MIAMI223_CELLS.filter(miCellDone223).length; const total=MIAMI223_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionMiHtml223(){ const st=regionMiState223(); let h="<b style='color:#fff3e0'>"+miStr223(MIAMI223_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.miamiRegionDone? miStr223(MIAMI223_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+miStr223(MIAMI223_CODEX_STR.gate)+"</span><br>";
@@ -16464,7 +16455,7 @@ const SAUK222_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左汭衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽汭原契或雙汭契）", en:"or trial-slay the left rui guard elite aspect (donation is game currency only; sign the Rui-Plain or Twin-Rui pact first)", ja:"或試煉討伐 左汭衛 精英相開門（獻納は遊戲貨幣のみ；先に汭原契か雙汭契に署名）", ko:"또는 시련 토벌 左汭衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 지원이나 쌍예 계약에 서명)"} };
 function skStr222(o){ return skPick222(o).replace(/\{jade\}/g,String(SAUK222.codex.jade)).replace(/\{offering\}/g,String(SAUK222.codex.offering)); }
-function skCellDone222(k){ if(k==="ruispeaker222") return saukGateOpen222(); return !!(SAVE.seen && SAVE.seen[k]); }
+function skCellDone222(k){ return _nhCellDone(k,"ruispeaker222","saukGateOpen222"); }
 function regionSkState222(){ const seen=SAUK222_CELLS.filter(skCellDone222).length; const total=SAUK222_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionSkHtml222(){ const st=regionSkState222(); let h="<b style='color:#fff3e0'>"+skStr222(SAUK222_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.saukRegionDone? skStr222(SAUK222_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+skStr222(SAUK222_CODEX_STR.gate)+"</span><br>";
@@ -16485,7 +16476,7 @@ const HOCHUNK221_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左沚衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽沚原契或雙沚契）", en:"or trial-slay the left chih guard elite aspect (donation is game currency only; sign the Chih-Plain or Twin-Chih pact first)", ja:"或試煉討伐 左沚衛 精英相開門（獻納は遊戲貨幣のみ；先に沚原契か雙沚契に署名）", ko:"또는 시련 토벌 左沚衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 지원이나 쌍지 계약에 서명)"} };
 function hcStr221(o){ return hcPick221(o).replace(/\{jade\}/g,String(HOCHUNK221.codex.jade)).replace(/\{offering\}/g,String(HOCHUNK221.codex.offering)); }
-function hcCellDone221(k){ if(k==="chihspeaker221") return hochunkGateOpen221(); return !!(SAVE.seen && SAVE.seen[k]); }
+function hcCellDone221(k){ return _nhCellDone(k,"chihspeaker221","hochunkGateOpen221"); }
 function regionHcState221(){ const seen=HOCHUNK221_CELLS.filter(hcCellDone221).length; const total=HOCHUNK221_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionHcHtml221(){ const st=regionHcState221(); let h="<b style='color:#fff3e0'>"+hcStr221(HOCHUNK221_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.hochunkRegionDone? hcStr221(HOCHUNK221_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+hcStr221(HOCHUNK221_CODEX_STR.gate)+"</span><br>";
@@ -16506,7 +16497,7 @@ const ODAWA220_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左泓衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽泓原契或雙泓契）", en:"or trial-slay the left hong guard elite aspect (donation is game currency only; sign the Hong-Plain or Twin-Hong pact first)", ja:"或試煉討伐 左泓衛 精英相開門（獻納は遊戲貨幣のみ；先に泓原契か雙泓契に署名）", ko:"또는 시련 토벌 左泓衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 홍원이나 쌍홍 계약에 서명)"} };
 function odStr220(o){ return odPick220(o).replace(/\{jade\}/g,String(ODAWA220.codex.jade)).replace(/\{offering\}/g,String(ODAWA220.codex.offering)); }
-function odCellDone220(k){ if(k==="hongspeaker220") return odawaGateOpen220(); return !!(SAVE.seen && SAVE.seen[k]); }
+function odCellDone220(k){ return _nhCellDone(k,"hongspeaker220","odawaGateOpen220"); }
 function regionOdState220(){ const seen=ODAWA220_CELLS.filter(odCellDone220).length; const total=ODAWA220_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionOdHtml220(){ const st=regionOdState220(); let h="<b style='color:#fff3e0'>"+odStr220(ODAWA220_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.odawaRegionDone? odStr220(ODAWA220_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+odStr220(ODAWA220_CODEX_STR.gate)+"</span><br>";
@@ -16527,7 +16518,7 @@ const POTAWATOMI219_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左洸衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽洸原契或雙洸契）", en:"or trial-slay the left guang guard elite aspect (donation is game currency only; sign the Guang-Plain or Twin-Guang pact first)", ja:"或試煉討伐 左洸衛 精英相開門（獻納は遊戲貨幣のみ；先に洸原契か雙洸契に署名）", ko:"또는 시련 토벌 左洸衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 광원이나 쌍광 계약에 서명)"} };
 function poStr219(o){ return poPick219(o).replace(/\{jade\}/g,String(POTAWATOMI219.codex.jade)).replace(/\{offering\}/g,String(POTAWATOMI219.codex.offering)); }
-function poCellDone219(k){ if(k==="guangspeaker219") return poGateOpen219(); return !!(SAVE.seen && SAVE.seen[k]); }
+function poCellDone219(k){ return _nhCellDone(k,"guangspeaker219","poGateOpen219"); }
 function regionPoState219(){ const seen=POTAWATOMI219_CELLS.filter(poCellDone219).length; const total=POTAWATOMI219_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionPoHtml219(){ const st=regionPoState219(); let h="<b style='color:#fff3e0'>"+poStr219(POTAWATOMI219_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.potawatomiRegionDone? poStr219(POTAWATOMI219_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+poStr219(POTAWATOMI219_CODEX_STR.gate)+"</span><br>";
@@ -16548,7 +16539,7 @@ const MENOMINEE218_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左沔衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽沔原契或雙沔契）", en:"or trial-slay the left mian guard elite aspect (donation is game currency only; sign the Mian-Plain or Twin-Mian pact first)", ja:"或試煉討伐 左沔衛 精英相開門（獻納は遊戲貨幣のみ；先に沔原契か雙沔契に署名）", ko:"또는 시련 토벌 左沔衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 면원이나 쌍면 계약에 서명)"} };
 function meStr218(o){ return mePick218(o).replace(/\{jade\}/g,String(MENOMINEE218.codex.jade)).replace(/\{offering\}/g,String(MENOMINEE218.codex.offering)); }
-function meCellDone218(k){ if(k==="mianspeaker218") return meGateOpen218(); return !!(SAVE.seen && SAVE.seen[k]); }
+function meCellDone218(k){ return _nhCellDone(k,"mianspeaker218","meGateOpen218"); }
 function regionMeState218(){ const seen=MENOMINEE218_CELLS.filter(meCellDone218).length; const total=MENOMINEE218_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionMeHtml218(){ const st=regionMeState218(); let h="<b style='color:#fff3e0'>"+meStr218(MENOMINEE218_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.menomineeRegionDone? meStr218(MENOMINEE218_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+meStr218(MENOMINEE218_CODEX_STR.gate)+"</span><br>";
@@ -16569,7 +16560,7 @@ const KICKAPOO217_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澪衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澪原契或雙澪契）", en:"or trial-slay the left ling guard elite aspect (donation is game currency only; sign the Ling-Plain or Twin-Ling pact first)", ja:"或試煉討伐 左澪衛 精英相開門（獻納は遊戲貨幣のみ；先に澪原契か雙澪契に署名）", ko:"또는 시련 토벌 左澪衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 령원이나 쌍령 계약에 서명)"} };
 function kiStr217(o){ return kiPick217(o).replace(/\{jade\}/g,String(KICKAPOO217.codex.jade)).replace(/\{offering\}/g,String(KICKAPOO217.codex.offering)); }
-function kiCellDone217(k){ if(k==="lingspeaker217") return kiGateOpen217(); return !!(SAVE.seen && SAVE.seen[k]); }
+function kiCellDone217(k){ return _nhCellDone(k,"lingspeaker217","kiGateOpen217"); }
 function regionKiState217(){ const seen=KICKAPOO217_CELLS.filter(kiCellDone217).length; const total=KICKAPOO217_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionKiHtml217(){ const st=regionKiState217(); let h="<b style='color:#fff3e0'>"+kiStr217(KICKAPOO217_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.kickapooRegionDone? kiStr217(KICKAPOO217_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+kiStr217(KICKAPOO217_CODEX_STR.gate)+"</span><br>";
@@ -16590,7 +16581,7 @@ const QUAPAW216_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左泜衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽泜原契或雙泜契）", en:"or trial-slay the left zhi guard elite aspect (donation is game currency only; sign the Zhi-Plain or Twin-Zhi pact first)", ja:"或試煉討伐 左泜衛 精英相開門（獻納は遊戲貨幣のみ；先に泜原契か雙泜契に署名）", ko:"또는 시련 토벌 左泜衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 지원이나 쌍지 계약에 서명)"} };
 function quStr216(o){ return quPick216(o).replace(/\{jade\}/g,String(QUAPAW216.codex.jade)).replace(/\{offering\}/g,String(QUAPAW216.codex.offering)); }
-function quCellDone216(k){ if(k==="zhispeaker216") return quGateOpen216(); return !!(SAVE.seen && SAVE.seen[k]); }
+function quCellDone216(k){ return _nhCellDone(k,"zhispeaker216","quGateOpen216"); }
 function regionQuState216(){ const seen=QUAPAW216_CELLS.filter(quCellDone216).length; const total=QUAPAW216_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionQuHtml216(){ const st=regionQuState216(); let h="<b style='color:#fff3e0'>"+quStr216(QUAPAW216_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.quapawRegionDone? quStr216(QUAPAW216_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+quStr216(QUAPAW216_CODEX_STR.gate)+"</span><br>";
@@ -16611,7 +16602,7 @@ const KANSA215_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左汜衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽汜原契或雙汜契）", en:"or trial-slay the left si guard elite aspect (donation is game currency only; sign the Si-Plain or Twin-Si pact first)", ja:"或試煉討伐 左汜衛 精英相開門（獻納は遊戲貨幣のみ；先に汜原契か雙汜契に署名）", ko:"또는 시련 토벌 左汜衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 사원이나 쌍사 계약에 서명)"} };
 function kaStr215(o){ return kaPick215(o).replace(/\{jade\}/g,String(KANSA215.codex.jade)).replace(/\{offering\}/g,String(KANSA215.codex.offering)); }
-function kaCellDone215(k){ if(k==="sispeaker215") return kaGateOpen215(); return !!(SAVE.seen && SAVE.seen[k]); }
+function kaCellDone215(k){ return _nhCellDone(k,"sispeaker215","kaGateOpen215"); }
 function regionKaState215(){ const seen=KANSA215_CELLS.filter(kaCellDone215).length; const total=KANSA215_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionKaHtml215(){ const st=regionKaState215(); let h="<b style='color:#fff3e0'>"+kaStr215(KANSA215_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.kansaRegionDone? kaStr215(KANSA215_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+kaStr215(KANSA215_CODEX_STR.gate)+"</span><br>";
@@ -16632,7 +16623,7 @@ const IOWA214_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左漪衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽漪原契或雙漪契）", en:"or trial-slay the left yi guard elite aspect (donation is game currency only; sign the Yi-Plain or Twin-Yi pact first)", ja:"或試煉討伐 左漪衛 精英相開門（獻納は遊戲貨幣のみ；先に漪原契か雙漪契に署名）", ko:"또는 시련 토벌 左漪衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 이원이나 쌍이 계약에 서명)"} };
 function ioStr214(o){ return ioPick214(o).replace(/\{jade\}/g,String(IOWA214.codex.jade)).replace(/\{offering\}/g,String(IOWA214.codex.offering)); }
-function ioCellDone214(k){ if(k==="yispeaker214") return ioGateOpen214(); return !!(SAVE.seen && SAVE.seen[k]); }
+function ioCellDone214(k){ return _nhCellDone(k,"yispeaker214","ioGateOpen214"); }
 function regionIoState214(){ const seen=IOWA214_CELLS.filter(ioCellDone214).length; const total=IOWA214_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionIoHtml214(){ const st=regionIoState214(); let h="<b style='color:#fff3e0'>"+ioStr214(IOWA214_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.iowaRegionDone? ioStr214(IOWA214_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+ioStr214(IOWA214_CODEX_STR.gate)+"</span><br>";
@@ -16653,7 +16644,7 @@ const OMAHA213_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左沱衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽沱原契或雙沱契）", en:"or trial-slay the left tuo guard elite aspect (donation is game currency only; sign the Tuo-Plain or Twin-Tuo pact first)", ja:"或試煉討伐 左沱衛 精英相開門（獻納は遊戲貨幣のみ；先に沱原契か雙沱契に署名）", ko:"또는 시련 토벌 左沱衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 타원이나 쌍타 계약에 서명)"} };
 function omStr213(o){ return omPick213(o).replace(/\{jade\}/g,String(OMAHA213.codex.jade)).replace(/\{offering\}/g,String(OMAHA213.codex.offering)); }
-function omCellDone213(k){ if(k==="tuospeaker213") return omGateOpen213(); return !!(SAVE.seen && SAVE.seen[k]); }
+function omCellDone213(k){ return _nhCellDone(k,"tuospeaker213","omGateOpen213"); }
 function regionOmState213(){ const seen=OMAHA213_CELLS.filter(omCellDone213).length; const total=OMAHA213_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionOmHtml213(){ const st=regionOmState213(); let h="<b style='color:#fff3e0'>"+omStr213(OMAHA213_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.omahaRegionDone? omStr213(OMAHA213_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+omStr213(OMAHA213_CODEX_STR.gate)+"</span><br>";
@@ -16674,7 +16665,7 @@ const PONCA212_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左渚衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽渚原契或雙渚契）", en:"or trial-slay the left zhu guard elite aspect (donation is game currency only; sign the Zhu-Plain or Twin-Zhu pact first)", ja:"或試煉討伐 左渚衛 精英相開門（獻納は遊戲貨幣のみ；先に渚原契か雙渚契に署名）", ko:"또는 시련 토벌 左渚衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 저원이나 쌍저 계약에 서명)"} };
 function poStr212(o){ return poPick212(o).replace(/\{jade\}/g,String(PONCA212.codex.jade)).replace(/\{offering\}/g,String(PONCA212.codex.offering)); }
-function poCellDone212(k){ if(k==="zhuspeaker212") return poGateOpen212(); return !!(SAVE.seen && SAVE.seen[k]); }
+function poCellDone212(k){ return _nhCellDone(k,"zhuspeaker212","poGateOpen212"); }
 function regionPoState212(){ const seen=PONCA212_CELLS.filter(poCellDone212).length; const total=PONCA212_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionPoHtml212(){ const st=regionPoState212(); let h="<b style='color:#fff3e0'>"+poStr212(PONCA212_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.poncaRegionDone? poStr212(PONCA212_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+poStr212(PONCA212_CODEX_STR.gate)+"</span><br>";
@@ -16695,7 +16686,7 @@ const OSAGE211_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左曙衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽曙原契或雙曙契）", en:"or trial-slay the left shu guard elite aspect (donation is game currency only; sign the Shu-Plain or Twin-Shu pact first)", ja:"或試煉討伐 左曙衛 精英相開門（獻納は遊戲貨幣のみ；先に曙原契か雙曙契に署名）", ko:"또는 시련 토벌 左曙衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 서원이나 쌍서 계약에 서명)"} };
 function osStr211(o){ return osPick211(o).replace(/\{jade\}/g,String(OSAGE211.codex.jade)).replace(/\{offering\}/g,String(OSAGE211.codex.offering)); }
-function osCellDone211(k){ if(k==="shuspeaker211") return osGateOpen211(); return !!(SAVE.seen && SAVE.seen[k]); }
+function osCellDone211(k){ return _nhCellDone(k,"shuspeaker211","osGateOpen211"); }
 function regionOsState211(){ const seen=OSAGE211_CELLS.filter(osCellDone211).length; const total=OSAGE211_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionOsHtml211(){ const st=regionOsState211(); let h="<b style='color:#fff3e0'>"+osStr211(OSAGE211_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.osageRegionDone? osStr211(OSAGE211_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+osStr211(OSAGE211_CODEX_STR.gate)+"</span><br>";
@@ -16716,7 +16707,7 @@ const UMATILLA210_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左湍衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽湍原契或雙湍契）", en:"or trial-slay the left tuan guard elite aspect (donation is game currency only; sign the Tuan-Plain or Twin-Tuan pact first)", ja:"或試煉討伐 左湍衛 精英相開門（獻納は遊戲貨幣のみ；先に湍原契か雙湍契に署名）", ko:"또는 시련 토벌 左湍衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 단원이나 쌍단 계약에 서명)"} };
 function umStr210(o){ return umPick210(o).replace(/\{jade\}/g,String(UMATILLA210.codex.jade)).replace(/\{offering\}/g,String(UMATILLA210.codex.offering)); }
-function umCellDone210(k){ if(k==="tuanspeaker210") return umGateOpen210(); return !!(SAVE.seen && SAVE.seen[k]); }
+function umCellDone210(k){ return _nhCellDone(k,"tuanspeaker210","umGateOpen210"); }
 function regionUmState210(){ const seen=UMATILLA210_CELLS.filter(umCellDone210).length; const total=UMATILLA210_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionUmHtml210(){ const st=regionUmState210(); let h="<b style='color:#fff3e0'>"+umStr210(UMATILLA210_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.umatillaRegionDone? umStr210(UMATILLA210_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+umStr210(UMATILLA210_CODEX_STR.gate)+"</span><br>";
@@ -16737,7 +16728,7 @@ const SPOKANE209_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左磧衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽磧原契或雙磧契）", en:"or trial-slay the left ji guard elite aspect (donation is game currency only; sign the Ji-Plain or Twin-Ji pact first)", ja:"或試煉討伐 左磧衛 精英相開門（獻納は遊戲貨幣のみ；先に磧原契か雙磧契に署名）", ko:"또는 시련 토벌 左磧衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 격원이나 쌍격 계약에 서명)"} };
 function spStr209(o){ return spPick209(o).replace(/\{jade\}/g,String(SPOKANE209.codex.jade)).replace(/\{offering\}/g,String(SPOKANE209.codex.offering)); }
-function spCellDone209(k){ if(k==="jispeaker209") return spGateOpen209(); return !!(SAVE.seen && SAVE.seen[k]); }
+function spCellDone209(k){ return _nhCellDone(k,"jispeaker209","spGateOpen209"); }
 function regionSpState209(){ const seen=SPOKANE209_CELLS.filter(spCellDone209).length; const total=SPOKANE209_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionSpHtml209(){ const st=regionSpState209(); let h="<b style='color:#fff3e0'>"+spStr209(SPOKANE209_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.spokaneRegionDone? spStr209(SPOKANE209_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+spStr209(SPOKANE209_CODEX_STR.gate)+"</span><br>";
@@ -16758,7 +16749,7 @@ const YAKAMA208_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左澗衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽澗原契或雙澗契）", en:"or trial-slay the left jian guard elite aspect (donation is game currency only; sign the Jian-Plain or Twin-Jian pact first)", ja:"或試煉討伐 左澗衛 精英相開門（獻納は遊戲貨幣のみ；先に澗原契か雙澗契に署名）", ko:"또는 시련 토벌 左澗衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 간원이나 쌍간 계약에 서명)"} };
 function yaStr208(o){ return yaPick208(o).replace(/\{jade\}/g,String(YAKAMA208.codex.jade)).replace(/\{offering\}/g,String(YAKAMA208.codex.offering)); }
-function yaCellDone208(k){ if(k==="jianspeaker208") return yaGateOpen208(); return !!(SAVE.seen && SAVE.seen[k]); }
+function yaCellDone208(k){ return _nhCellDone(k,"jianspeaker208","yaGateOpen208"); }
 function regionYaState208(){ const seen=YAKAMA208_CELLS.filter(yaCellDone208).length; const total=YAKAMA208_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionYaHtml208(){ const st=regionYaState208(); let h="<b style='color:#fff3e0'>"+yaStr208(YAKAMA208_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.yakamaRegionDone? yaStr208(YAKAMA208_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+yaStr208(YAKAMA208_CODEX_STR.gate)+"</span><br>";
@@ -16779,7 +16770,7 @@ const NEZPERCE207_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左潭衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽潭原契或雙潭契）", en:"or trial-slay the left tan guard elite aspect (donation is game currency only; sign the Tan-Plain or Twin-Tan pact first)", ja:"或試煉討伐 左潭衛 精英相開門（獻納は遊戲貨幣のみ；先に潭原契か雙潭契に署名）", ko:"또는 시련 토벌 左潭衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 담원이나 쌍담 계약에 서명)"} };
 function npStr207(o){ return npPick207(o).replace(/\{jade\}/g,String(NEZPERCE207.codex.jade)).replace(/\{offering\}/g,String(NEZPERCE207.codex.offering)); }
-function npCellDone207(k){ if(k==="tanspeaker207") return npGateOpen207(); return !!(SAVE.seen && SAVE.seen[k]); }
+function npCellDone207(k){ return _nhCellDone(k,"tanspeaker207","npGateOpen207"); }
 function regionNpState207(){ const seen=NEZPERCE207_CELLS.filter(npCellDone207).length; const total=NEZPERCE207_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionNpHtml207(){ const st=regionNpState207(); let h="<b style='color:#fff3e0'>"+npStr207(NEZPERCE207_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.nezperceRegionDone? npStr207(NEZPERCE207_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+npStr207(NEZPERCE207_CODEX_STR.gate)+"</span><br>";
@@ -16800,7 +16791,7 @@ const MODOC206_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左汀衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽汀原契或雙汀契）", en:"or trial-slay the left ting guard elite aspect (donation is game currency only; sign the Reed-Plain or Twin-Ting pact first)", ja:"或試煉討伐 左汀衛 精英相開門（獻納は遊戲貨幣のみ；先に汀原契か雙汀契に署名）", ko:"또는 시련 토벌 左汀衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 정원이나 쌍정 계약에 서명)"} };
 function moStr206(o){ return moPick206(o).replace(/\{jade\}/g,String(MODOC206.codex.jade)).replace(/\{offering\}/g,String(MODOC206.codex.offering)); }
-function moCellDone206(k){ if(k==="tingspeaker206") return moGateOpen206(); return !!(SAVE.seen && SAVE.seen[k]); }
+function moCellDone206(k){ return _nhCellDone(k,"tingspeaker206","moGateOpen206"); }
 function regionMoState206(){ const seen=MODOC206_CELLS.filter(moCellDone206).length; const total=MODOC206_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionMoHtml206(){ const st=regionMoState206(); let h="<b style='color:#fff3e0'>"+moStr206(MODOC206_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.modocRegionDone? moStr206(MODOC206_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+moStr206(MODOC206_CODEX_STR.gate)+"</span><br>";
@@ -16821,7 +16812,7 @@ const WASHOE205_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左檜衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽檜原契或雙檜契）", en:"or trial-slay the left hui guard elite aspect (donation is game currency only; sign the Reed-Plain or Twin-Hui pact first)", ja:"或試煉討伐 左檜衛 精英相開門（獻納は遊戲貨幣のみ；先に檜原契か雙檜契に署名）", ko:"또는 시련 토벌 左檜衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 회원이나 쌍회 계약에 서명)"} };
 function waStr205(o){ return waPick205(o).replace(/\{jade\}/g,String(WASHOE205.codex.jade)).replace(/\{offering\}/g,String(WASHOE205.codex.offering)); }
-function waCellDone205(k){ if(k==="huispeaker205") return waGateOpen205(); return !!(SAVE.seen && SAVE.seen[k]); }
+function waCellDone205(k){ return _nhCellDone(k,"huispeaker205","waGateOpen205"); }
 function regionWaState205(){ const seen=WASHOE205_CELLS.filter(waCellDone205).length; const total=WASHOE205_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionWaHtml205(){ const st=regionWaState205(); let h="<b style='color:#fff3e0'>"+waStr205(WASHOE205_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.washoeRegionDone? waStr205(WASHOE205_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+waStr205(WASHOE205_CODEX_STR.gate)+"</span><br>";
@@ -16842,7 +16833,7 @@ const PAIUTE204_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左葦衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽葦原契或雙葦契）", en:"or trial-slay the left reed guard elite aspect (donation is game currency only; sign the Reed-Plain or Twin-Reed pact first)", ja:"或試煉討伐 左葦衛 精英相開門（獻納は遊戲貨幣のみ；先に葦原契か雙葦契に署名）", ko:"또는 시련 토벌 左葦衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 위원이나 쌍위 계약에 서명)"} };
 function paStr204(o){ return paPick204(o).replace(/\{jade\}/g,String(PAIUTE204.codex.jade)).replace(/\{offering\}/g,String(PAIUTE204.codex.offering)); }
-function paCellDone204(k){ if(k==="reedspeaker204") return paGateOpen204(); return !!(SAVE.seen && SAVE.seen[k]); }
+function paCellDone204(k){ return _nhCellDone(k,"reedspeaker204","paGateOpen204"); }
 function regionPaState204(){ const seen=PAIUTE204_CELLS.filter(paCellDone204).length; const total=PAIUTE204_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionPaHtml204(){ const st=regionPaState204(); let h="<b style='color:#fff3e0'>"+paStr204(PAIUTE204_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.paiuteRegionDone? paStr204(PAIUTE204_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+paStr204(PAIUTE204_CODEX_STR.gate)+"</span><br>";
@@ -16863,7 +16854,7 @@ const SHOSHONE203_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左蒿衛 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽蒿原契或雙蒿契）", en:"or trial-slay the left sage guard elite aspect (donation is game currency only; sign the Sage-Plain or Twin-Sage pact first)", ja:"或試煉討伐 左蒿衛 精英相開門（獻納は遊戲貨幣のみ；先に蒿原契か雙蒿契に署名）", ko:"또는 시련 토벌 左蒿衛 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 치원이나 쌍호 계약에 서명)"} };
 function shStr203(o){ return shPick203(o).replace(/\{jade\}/g,String(SHOSHONE203.codex.jade)).replace(/\{offering\}/g,String(SHOSHONE203.codex.offering)); }
-function shCellDone203(k){ if(k==="sagespeaker203") return shGateOpen203(); return !!(SAVE.seen && SAVE.seen[k]); }
+function shCellDone203(k){ return _nhCellDone(k,"sagespeaker203","shGateOpen203"); }
 function regionShState203(){ const seen=SHOSHONE203_CELLS.filter(shCellDone203).length; const total=SHOSHONE203_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionShHtml203(){ const st=regionShState203(); let h="<b style='color:#fff3e0'>"+shStr203(SHOSHONE203_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.shoshoneRegionDone? shStr203(SHOSHONE203_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+shStr203(SHOSHONE203_CODEX_STR.gate)+"</span><br>";
@@ -16884,7 +16875,7 @@ const BLACKFOOT202_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左蹄衛相 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽蹄原契或雙蹄契）", en:"or trial-slay the left hoof guard elite aspect (donation is game currency only; sign the Hoof-Plain or Twin-Hoof pact first)", ja:"或試煉討伐 左蹄衛相 精英相開門（獻納は遊戲貨幣のみ；先に蹄原契か雙蹄契に署名）", ko:"또는 시련 토벌 左蹄衛相 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 치원이나 쌍제 계약에 서명)"} };
 function bfStr202(o){ return bfPick202(o).replace(/\{jade\}/g,String(BLACKFOOT202.codex.jade)).replace(/\{offering\}/g,String(BLACKFOOT202.codex.offering)); }
-function bfCellDone202(k){ if(k==="hoofspeaker202") return bfGateOpen202(); return !!(SAVE.seen && SAVE.seen[k]); }
+function bfCellDone202(k){ return _nhCellDone(k,"hoofspeaker202","bfGateOpen202"); }
 function regionBfState202(){ const seen=BLACKFOOT202_CELLS.filter(bfCellDone202).length; const total=BLACKFOOT202_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionBfHtml202(){ const st=regionBfState202(); let h="<b style='color:#fff3e0'>"+bfStr202(BLACKFOOT202_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.blackfootRegionDone? bfStr202(BLACKFOOT202_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+bfStr202(BLACKFOOT202_CODEX_STR.gate)+"</span><br>";
@@ -16906,7 +16897,7 @@ const COMANCHE201_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 左駿衛相 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽馳原契或雙駿契）", en:"or trial-slay the left steed guard elite aspect (donation is game currency only; sign the Plains or Twin-Steed pact first)", ja:"或試煉討伐 左駿衛相 精英相開門（獻納は遊戲貨幣のみ；先に馳原契か雙駿契に署名）", ko:"또는 시련 토벌 左駿衛相 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 치원이나 쌍준 계약에 서명)"} };
 function comStr201(o){ return comPick201(o).replace(/\{jade\}/g,String(COMANCHE201.codex.jade)).replace(/\{offering\}/g,String(COMANCHE201.codex.offering)); }
-function comCellDone201(k){ if(k==="plainspeaker201") return comGateOpen201(); return !!(SAVE.seen && SAVE.seen[k]); }
+function comCellDone201(k){ return _nhCellDone(k,"plainspeaker201","comGateOpen201"); }
 function regionComState201(){ const seen=COMANCHE201_CELLS.filter(comCellDone201).length; const total=COMANCHE201_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionComHtml201(){ const st=regionComState201(); let h="<b style='color:#fff3e0'>"+comStr201(COMANCHE201_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.comancheRegionDone? comStr201(COMANCHE201_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+comStr201(COMANCHE201_CODEX_STR.gate)+"</span><br>";
@@ -16928,7 +16919,7 @@ const ARAPAHO200_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 潛水龜 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽扁管契或龜鴨契）", en:"or trial-slay the diving turtle elite aspect (donation is game currency only; sign the Flat-Pipe or Turtle-Duck pact first)", ja:"或試煉討伐 潛水龜 精英相開門（獻納は遊戲貨幣のみ；先に扁管契か龜鴨契に署名）", ko:"또는 시련 토벌 潛水龜 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 편관이나 귀압 계약에 서명)"} };
 function araStr200(o){ return araPick200(o).replace(/\{jade\}/g,String(ARAPAHO200.codex.jade)).replace(/\{offering\}/g,String(ARAPAHO200.codex.offering)); }
-function araCellDone200(k){ if(k==="seiicooo200") return araGateOpen200(); return !!(SAVE.seen && SAVE.seen[k]); }
+function araCellDone200(k){ return _nhCellDone(k,"seiicooo200","araGateOpen200"); }
 function regionAraState200(){ const seen=ARAPAHO200_CELLS.filter(araCellDone200).length; const total=ARAPAHO200_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionAraHtml200(){ const st=regionAraState200(); let h="<b style='color:#e8f4ff'>"+araStr200(ARAPAHO200_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.arapahoRegionDone? araStr200(ARAPAHO200_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+araStr200(ARAPAHO200_CODEX_STR.gate)+"</span><br>";
@@ -16950,7 +16941,7 @@ const KIOWA199_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 吞日巨獸 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽大靈契或聖帽契）", en:"or trial-slay the sun-eater giant beast elite aspect (donation is game currency only; sign the Great-Spirit or Buffalo-hat pact first)", ja:"或試煉討伐 吞日巨獸 精英相開門（獻納は遊戲貨幣のみ；先に大靈契か聖帽契に署名）", ko:"또는 시련 토벌 吞日巨獸 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 대령이나 성모 계약에 서명)"} };
 function kioStr199(o){ return kioPick199(o).replace(/\{jade\}/g,String(KIOWA199.codex.jade)).replace(/\{offering\}/g,String(KIOWA199.codex.offering)); }
-function kioCellDone199(k){ if(k==="saynday199") return kioGateOpen199(); return !!(SAVE.seen && SAVE.seen[k]); }
+function kioCellDone199(k){ return _nhCellDone(k,"saynday199","kioGateOpen199"); }
 function regionKioState199(){ const seen=KIOWA199_CELLS.filter(kioCellDone199).length; const total=KIOWA199_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionKioHtml199(){ const st=regionKioState199(); let h="<b style='color:#fffaf0'>"+kioStr199(KIOWA199_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.kiowaRegionDone? kioStr199(KIOWA199_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+kioStr199(KIOWA199_CODEX_STR.gate)+"</span><br>";
@@ -16972,7 +16963,7 @@ const CHEYENNE198_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 四箭王 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽天父契或雙子契）", en:"or trial-slay the four-arrow king elite aspect (donation is game currency only; sign the Ma'heo'o or Buffalo-hat pact first)", ja:"或試煉討伐 四箭王 精英相開門（獻納は遊戲貨幣のみ；先に天父契か雙子契に署名）", ko:"또는 시련 토벌 四箭王 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 천부나 쌍둥이 계약에 서명)"} };
 function cheStr198(o){ return chePick198(o).replace(/\{jade\}/g,String(CHEYENNE198.codex.jade)).replace(/\{offering\}/g,String(CHEYENNE198.codex.offering)); }
-function cheCellDone198(k){ if(k==="maheoo198") return cheGateOpen198(); return !!(SAVE.seen && SAVE.seen[k]); }
+function cheCellDone198(k){ return _nhCellDone(k,"maheoo198","cheGateOpen198"); }
 function regionCheState198(){ const seen=CHEYENNE198_CELLS.filter(cheCellDone198).length; const total=CHEYENNE198_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionCheHtml198(){ const st=regionCheState198(); let h="<b style='color:#fffaf0'>"+cheStr198(CHEYENNE198_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.cheyenneRegionDone? cheStr198(CHEYENNE198_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+cheStr198(CHEYENNE198_CODEX_STR.gate)+"</span><br>";
@@ -16994,7 +16985,7 @@ const CHICKASAW197_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 Sint Holo 精英相開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽天父契或雙子契）", en:"or trial-slay the Sint Holo elite aspect (donation is game currency only; sign the Ababinili or Twin pact first)", ja:"或試煉討伐 Sint Holo 精英相開門（獻納は遊戲貨幣のみ；先に天父契か雙子契に署名）", ko:"또는 시련 토벌 Sint Holo 엘리트 상 개문 (헌납은 게임 화폐일 뿐; 먼저 천부나 쌍둥이 계약에 서명)"} };
 function chiStr197(o){ return chiPick197(o).replace(/\{jade\}/g,String(CHICKASAW197.codex.jade)).replace(/\{offering\}/g,String(CHICKASAW197.codex.offering)); }
-function chiCellDone197(k){ if(k==="ababinili197") return chiGateOpen197(); return !!(SAVE.seen && SAVE.seen[k]); }
+function chiCellDone197(k){ return _nhCellDone(k,"ababinili197","chiGateOpen197"); }
 function regionChiState197(){ const seen=CHICKASAW197_CELLS.filter(chiCellDone197).length; const total=CHICKASAW197_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionChiHtml197(){ const st=regionChiState197(); let h="<b style='color:#fffaf0'>"+chiStr197(CHICKASAW197_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.chickasawRegionDone? chiStr197(CHICKASAW197_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+chiStr197(CHICKASAW197_CODEX_STR.gate)+"</span><br>";
@@ -17016,7 +17007,7 @@ const PAWNEE196_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐祖尼 Atahsaia 精英開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽天父契或晨星契）", en:"or trial-slay the Zuni Atahsaia elite (donation is game currency only; sign the Tirawa or Oprikata pact first)", ja:"或試煉討伐祖尼 Atahsaia 精英開門（獻納は遊戲貨幣のみ；先に天父契か晨星契に署名）", ko:"또는 시련 토벌 주니 Atahsaia 엘리트 개문 (헌납은 게임 화폐일 뿐; 먼저 천부나 새벽별 계약에 서명)"} };
 function pawStr196(o){ return pawPick196(o).replace(/\{jade\}/g,String(PAWNEE196.codex.jade)).replace(/\{offering\}/g,String(PAWNEE196.codex.offering)); }
-function pawCellDone196(k){ if(k==="tirawa196") return pawGateOpen196(); return !!(SAVE.seen && SAVE.seen[k]); }
+function pawCellDone196(k){ return _nhCellDone(k,"tirawa196","pawGateOpen196"); }
 function regionPawState196(){ const seen=PAWNEE196_CELLS.filter(pawCellDone196).length; const total=PAWNEE196_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionPawHtml196(){ const st=regionPawState196(); let h="<b style='color:#fffaf0'>"+pawStr196(PAWNEE196_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.pawRegionDone? pawStr196(PAWNEE196_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+pawStr196(PAWNEE196_CODEX_STR.gate)+"</span><br>";
@@ -17037,7 +17028,7 @@ const ZUNI195_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐普雷佩查 Xaratanga 精英開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽創世日父契或戰雙子契）", en:"or trial-slay the Purepecha Xaratanga elite (donation is game currency only; sign the Awonawilona or U'yuyewi pact first)", ja:"或試煉討伐普雷佩查 Xaratanga 精英開門（獻納は遊戲貨幣のみ；先に創世日父契か戰雙子契に署名）", ko:"또는 시련 토벌 푸레페차 Xaratanga 엘리트 개문 (헌납은 게임 화폐일 뿐; 먼저 창세일부나 전쌍자 계약에 서명)"} };
 function zunStr195(o){ return zunPick195(o).replace(/\{jade\}/g,String(ZUNI195.codex.jade)).replace(/\{offering\}/g,String(ZUNI195.codex.offering)); }
-function zunCellDone195(k){ if(k==="awonawilona195") return zunGateOpen195(); return !!(SAVE.seen && SAVE.seen[k]); }
+function zunCellDone195(k){ return _nhCellDone(k,"awonawilona195","zunGateOpen195"); }
 function regionZunState195(){ const seen=ZUNI195_CELLS.filter(zunCellDone195).length; const total=ZUNI195_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionZunHtml195(){ const st=regionZunState195(); let h="<b style='color:#fffaf0'>"+zunStr195(ZUNI195_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.zunRegionDone? zunStr195(ZUNI195_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+zunStr195(ZUNI195_CODEX_STR.gate)+"</span><br>";
@@ -17062,7 +17053,7 @@ const PUREPECHA194_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐車臣賽拉精英開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽創世母神契或聖火契）", en:"or trial-slay the Chechen Sela elite (donation is game currency only; sign the Cuerauaperi or Curicaueri pact first)", ja:"或試煉討伐車臣賽拉精英開門（獻納は遊戲貨幣のみ；先に創世母神契か聖火契に署名）", ko:"또는 시련 토벌 체첸 셀라 엘리트 개문 (헌납은 게임 화폐일 뿐; 먼저 창세모신이나 성화 계약에 서명)"} };
 function purStr194(o){ return purPick194(o).replace(/\{jade\}/g,String(PUREPECHA194.codex.jade)).replace(/\{offering\}/g,String(PUREPECHA194.codex.offering)); }
-function purCellDone194(k){ if(k==="cuerauaperi194") return purGateOpen194(); return !!(SAVE.seen && SAVE.seen[k]); }
+function purCellDone194(k){ return _nhCellDone(k,"cuerauaperi194","purGateOpen194"); }
 function regionPurState194(){ const seen=PUREPECHA194_CELLS.filter(purCellDone194).length; const total=PUREPECHA194_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionPurHtml194(){ const st=regionPurState194(); let h="<b style='color:#fffaf0'>"+purStr194(PUREPECHA194_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.purRegionDone? purStr194(PUREPECHA194_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+purStr194(PUREPECHA194_CODEX_STR.gate)+"</span><br>";
@@ -17087,7 +17078,7 @@ const CHECHEN193_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐賽拉精英開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽圖紹莉契或帕哈爾馬特契）", en:"or trial-slay the Sela elite (donation is game currency only; sign the Tusholi or Pkharmat pact first)", ja:"或試煉討伐賽拉精英開門（獻納は遊戲貨幣のみ；先に圖紹莉契か帕哈爾馬特契に署名）", ko:"또는 시련 토벌 셀라 엘리트 개문 (헌납은 게임 화폐일 뿐; 먼저 투숄리나 파하르마트 계약에 서명)"} };
 function cheStr193(o){ return chePick193(o).replace(/\{jade\}/g,String(CHECHEN193.codex.jade)).replace(/\{offering\}/g,String(CHECHEN193.codex.offering)); }
-function cheCellDone193(k){ if(k==="tusholi193") return cheGateOpen193(); return !!(SAVE.seen && SAVE.seen[k]); }
+function cheCellDone193(k){ return _nhCellDone(k,"tusholi193","cheGateOpen193"); }
 function regionCheState193(){ const seen=CHECHEN193_CELLS.filter(cheCellDone193).length; const total=CHECHEN193_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionCheHtml193(){ const st=regionCheState193(); let h="<b style='color:#fffaf0'>"+cheStr193(CHECHEN193_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.cheRegionDone? cheStr193(CHECHEN193_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+cheStr193(CHECHEN193_CODEX_STR.gate)+"</span><br>";
@@ -17112,7 +17103,7 @@ const ABKHAZ192_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐阿茨安王精英開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽安茨瓦契或阿布拉斯基爾契）", en:"or trial-slay the Atsan elite (donation is game currency only; sign the Antswa or Abrskil pact first)", ja:"或試煉討伐阿茨安王精英開門（獻納は遊戲貨幣のみ；先に安茨瓦契か阿布拉斯基爾契に署名）", ko:"또는 시련 토벌 아츠안왕 엘리트 개문 (헌납은 게임 화폐일 뿐; 먼저 안츠와나 아브라스킬 계약에 서명)"} };
 function abkStr192(o){ return abkPick192(o).replace(/\{jade\}/g,String(ABKHAZ192.codex.jade)).replace(/\{offering\}/g,String(ABKHAZ192.codex.offering)); }
-function abkCellDone192(k){ if(k==="antswa192") return abkGateOpen192(); return !!(SAVE.seen && SAVE.seen[k]); }
+function abkCellDone192(k){ return _nhCellDone(k,"antswa192","abkGateOpen192"); }
 function regionAbkState192(){ const seen=ABKHAZ192_CELLS.filter(abkCellDone192).length; const total=ABKHAZ192_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionAbkHtml192(){ const st=regionAbkState192(); let h="<b style='color:#fffaf0'>"+abkStr192(ABKHAZ192_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.abkRegionDone? abkStr192(ABKHAZ192_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+abkStr192(ABKHAZ192_CODEX_STR.gate)+"</span><br>";
@@ -17137,7 +17128,7 @@ const KYRGYZ191_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐阿爾曼別特精英開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽瑪納斯奇契或瑪納斯契）", en:"or trial-slay the Almambet elite (donation is game currency only; sign the Manaschi or Manas pact first)", ja:"或試煉討伐阿爾曼別特精英開門（獻納は遊戲貨幣のみ；先に瑪納斯奇契か瑪納斯契に署名）", ko:"또는 시련 토벌 알맘베트 엘리트 개문 (헌납은 게임 화폐일 뿐; 먼저 마나스치나 마나스 계약에 서명)"} };
 function kyrStr191(o){ return kyrPick191(o).replace(/\{jade\}/g,String(KYRGYZ191.codex.jade)).replace(/\{offering\}/g,String(KYRGYZ191.codex.offering)); }
-function kyrCellDone191(k){ if(k==="manaschi191") return kyrGateOpen191(); return !!(SAVE.seen && SAVE.seen[k]); }
+function kyrCellDone191(k){ return _nhCellDone(k,"manaschi191","kyrGateOpen191"); }
 function regionKyrState191(){ const seen=KYRGYZ191_CELLS.filter(kyrCellDone191).length; const total=KYRGYZ191_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionKyrHtml191(){ const st=regionKyrState191(); let h="<b style='color:#fffaf0'>"+kyrStr191(KYRGYZ191_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.kyrRegionDone? kyrStr191(KYRGYZ191_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+kyrStr191(KYRGYZ191_CODEX_STR.gate)+"</span><br>";
@@ -17158,7 +17149,7 @@ const NUUCHAHNULTH190_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐蒂克因精英開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽尤夸特契或克瓦提亞特契）", en:"or trial-slay the T'iick'in elite (donation is game currency only; sign the Yuquot or Kwatyat pact first)", ja:"或試煉討伐蒂克因精英開門（獻納は遊戲貨幣のみ；先に尤夸特契か克瓦提亞特契に署名）", ko:"또는 시련 토벌 티크인 엘리트 개문 (헌납은 게임 화폐일 뿐; 먼저 유콰트나 콰티아트 계약에 서명)"} };
 function nuuStr190(o){ return nuuPick190(o).replace(/\{jade\}/g,String(NUUCHAHNULTH190.codex.jade)).replace(/\{offering\}/g,String(NUUCHAHNULTH190.codex.offering)); }
-function nuuCellDone190(k){ if(k==="yuquot190") return nuuGateOpen190(); return !!(SAVE.seen && SAVE.seen[k]); }
+function nuuCellDone190(k){ return _nhCellDone(k,"yuquot190","nuuGateOpen190"); }
 function regionNuuState190(){ const seen=NUUCHAHNULTH190_CELLS.filter(nuuCellDone190).length; const total=NUUCHAHNULTH190_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionNuuHtml190(){ const st=regionNuuState190(); let h="<b style='color:#fffaf0'>"+nuuStr190(NUUCHAHNULTH190_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.nuuRegionDone? nuuStr190(NUUCHAHNULTH190_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+nuuStr190(NUUCHAHNULTH190_CODEX_STR.gate)+"</span><br>";
@@ -17179,7 +17170,7 @@ const KWAK189_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐謝卡米精英開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽科莫夸契或西西尤特契）", en:"or trial-slay the thunderbird elite (donation is game currency only; sign the Komokwa or Sisiutl pact first)", ja:"或試煉討伐謝卡米精英開門（獻納は遊戲貨幣のみ；先に科莫夸契か西西尤特契に署名）", ko:"또는 시련 토벌 천둥새 엘리트 개문 (헌납은 게임 화폐일 뿐; 먼저 코모콰나 시시우틀 계약에 서명)"} };
 function kwakStr189(o){ return kwakPick189(o).replace(/\{jade\}/g,String(KWAK189.codex.jade)).replace(/\{offering\}/g,String(KWAK189.codex.offering)); }
-function kwakCellDone189(k){ if(k==="komokwa189") return kwakGateOpen189(); return !!(SAVE.seen && SAVE.seen[k]); }
+function kwakCellDone189(k){ return _nhCellDone(k,"komokwa189","kwakGateOpen189"); }
 function regionKwakState189(){ const seen=KWAK189_CELLS.filter(kwakCellDone189).length; const total=KWAK189_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionKwakHtml189(){ const st=regionKwakState189(); let h="<b style='color:#fffaf0'>"+kwakStr189(KWAK189_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.kwakRegionDone? kwakStr189(KWAK189_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+kwakStr189(KWAK189_CODEX_STR.gate)+"</span><br>";
@@ -17200,7 +17191,7 @@ const TLINGIT188_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐虎鯨王精英開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽卡哈西契或庫什達卡契）", en:"or trial-slay the killer-whale elite (donation is game currency only; sign the Kahasi or Kooshdaakaa pact first)", ja:"或試煉討伐虎鯨王精英開門（獻納は遊戲貨幣のみ；先に卡哈西契か庫什達卡契に署名）", ko:"또는 시련 토벌 범고래 엘리트 개문 (헌납은 게임 화폐일 뿐; 먼저 카하시나 쿠쉬다카 계약에 서명)"} };
 function tlingitStr188(o){ return tlingitPick188(o).replace(/\{jade\}/g,String(TLINGIT188.codex.jade)).replace(/\{offering\}/g,String(TLINGIT188.codex.offering)); }
-function tlingitCellDone188(k){ if(k==="kahasi188") return tlingitGateOpen188(); return !!(SAVE.seen && SAVE.seen[k]); }
+function tlingitCellDone188(k){ return _nhCellDone(k,"kahasi188","tlingitGateOpen188"); }
 function regionTlingitState188(){ const seen=TLINGIT188_CELLS.filter(tlingitCellDone188).length; const total=TLINGIT188_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionTlingitHtml188(){ const st=regionTlingitState188(); let h="<b style='color:#fffaf0'>"+tlingitStr188(TLINGIT188_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.tlingitRegionDone? tlingitStr188(TLINGIT188_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+tlingitStr188(TLINGIT188_CODEX_STR.gate)+"</span><br>";
@@ -17222,7 +17213,7 @@ const YUPIK187_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐阿米庫克精英開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽帕拉尤克契或錫武卡克契）", en:"or trial-slay the Amikuk elite (donation is game currency only; sign the Ellam Yua or Sivuqaq pact first)", ja:"或試煉討伐阿米庫克精英開門（獻納は遊戲貨幣のみ；先に帕拉尤克契か錫武卡克契に署名）", ko:"또는 시련 토벌 아미쿠크 엘리트 개문 (헌납은 게임 화폐일 뿐; 먼저 엘람유아나 시부카크 계약에 서명)"} };
 function yupikStr187(o){ return yupikPick187(o).replace(/\{jade\}/g,String(YUPIK187.codex.jade)).replace(/\{offering\}/g,String(YUPIK187.codex.offering)); }
-function yupikCellDone187(k){ if(k==="ellamyua187") return yupikGateOpen187(); return !!(SAVE.seen && SAVE.seen[k]); }
+function yupikCellDone187(k){ return _nhCellDone(k,"ellamyua187","yupikGateOpen187"); }
 function regionYupikState187(){ const seen=YUPIK187_CELLS.filter(yupikCellDone187).length; const total=YUPIK187_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionYupikHtml187(){ const st=regionYupikState187(); let h="<b style='color:#fffaf0'>"+yupikStr187(YUPIK187_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.yupikRegionDone? yupikStr187(YUPIK187_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+yupikStr187(YUPIK187_CODEX_STR.gate)+"</span><br>";
@@ -17244,7 +17235,7 @@ const ITELMEN186_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐熔鮭王精英開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽哈赫伊契或堪察加契）", en:"or trial-slay the lava salmon king elite (donation is game currency only; sign the Khakhy or Kamchatka pact first)", ja:"或試煉討伐熔鮭王精英開門（獻納は遊戲貨幣のみ；先に哈赫伊契か堪察加契に署名）", ko:"또는 시련 토벌 용암연어왕 엘리트 개문 (헌납은 게임 화폐일 뿐; 먼저 하헤이나 캄차카 계약에 서명)"} };
 function itelmenStr186(o){ return itelmenPick186(o).replace(/\{jade\}/g,String(ITELMEN186.codex.jade)).replace(/\{offering\}/g,String(ITELMEN186.codex.offering)); }
-function itelmenCellDone186(k){ if(k==="khakhy186") return itelmenGateOpen186(); return !!(SAVE.seen && SAVE.seen[k]); }
+function itelmenCellDone186(k){ return _nhCellDone(k,"khakhy186","itelmenGateOpen186"); }
 function regionItelmenState186(){ const seen=ITELMEN186_CELLS.filter(itelmenCellDone186).length; const total=ITELMEN186_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionItelmenHtml186(){ const st=regionItelmenState186(); let h="<b style='color:#fffaf0'>"+itelmenStr186(ITELMEN186_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.itelmenRegionDone? itelmenStr186(ITELMEN186_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+itelmenStr186(ITELMEN186_CODEX_STR.gate)+"</span><br>";
@@ -17266,7 +17257,7 @@ const ALEUT185_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐北海獅王精英開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽阿格達古赫契或烏納拉斯卡契）", en:"or trial-slay the Steller sea lion king elite (donation is game currency only; sign the Agdaagux or Unalaska pact first)", ja:"或試煉討伐北海獅王精英開門（獻納は遊戲貨幣のみ；先に阿格達古赫契か烏納拉斯卡契に署名）", ko:"또는 시련 토벌 북바다사자왕 엘리트 개문 (헌납은 게임 화폐일 뿐; 먼저 아그다구흐나 우날라스카 계약에 서명)"} };
 function aleutStr185(o){ return aleutPick185(o).replace(/\{jade\}/g,String(ALEUT185.codex.jade)).replace(/\{offering\}/g,String(ALEUT185.codex.offering)); }
-function aleutCellDone185(k){ if(k==="agdaagux185") return aleutGateOpen185(); return !!(SAVE.seen && SAVE.seen[k]); }
+function aleutCellDone185(k){ return _nhCellDone(k,"agdaagux185","aleutGateOpen185"); }
 function regionAleutState185(){ const seen=ALEUT185_CELLS.filter(aleutCellDone185).length; const total=ALEUT185_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionAleutHtml185(){ const st=regionAleutState185(); let h="<b style='color:#fffaf0'>"+aleutStr185(ALEUT185_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.aleutRegionDone? aleutStr185(ALEUT185_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+aleutStr185(ALEUT185_CODEX_STR.gate)+"</span><br>";
@@ -17288,7 +17279,7 @@ const KORYAK184_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐卡勞精英開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽奎金納庫契或卡勞契）", en:"or trial-slay the Kalaw elite (donation is game currency only; sign the Quikinna'qu or Kalaw pact first)", ja:"或試煉討伐卡勞精英開門", ko:"또는 시련 토벌 칼라우 엘리트 개문"} };
 function koryakStr184(o){ return koryakPick184(o).replace(/\{jade\}/g,String(KORYAK184.codex.jade)).replace(/\{offering\}/g,String(KORYAK184.codex.offering)); }
-function koryakCellDone184(k){ if(k==="miti184") return koryakGateOpen184(); return !!(SAVE.seen && SAVE.seen[k]); }
+function koryakCellDone184(k){ return _nhCellDone(k,"miti184","koryakGateOpen184"); }
 function regionKoryakState184(){ const seen=KORYAK184_CELLS.filter(koryakCellDone184).length; const total=KORYAK184_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionKoryakHtml184(){ const st=regionKoryakState184(); let h="<b style='color:#fffaf0'>"+koryakStr184(KORYAK184_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.koryakRegionDone? koryakStr184(KORYAK184_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+koryakStr184(KORYAK184_CODEX_STR.gate)+"</span><br>";
@@ -17310,7 +17301,7 @@ const SELKUP183_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐奇濟精英開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽洛濟契或伊恰契）", en:"or trial-slay the Lozy king elite (donation is game currency only; sign the Lozy or Icha pact first)", ja:"或試煉討伐奇濟精英開門", ko:"또는 시련 토벌 키지 엘리트 개문"} };
 function selkupStr183(o){ return selkupPick183(o).replace(/\{jade\}/g,String(SELKUP183.codex.jade)).replace(/\{offering\}/g,String(SELKUP183.codex.offering)); }
-function selkupCellDone183(k){ if(k==="icha183") return selkupGateOpen183(); return !!(SAVE.seen && SAVE.seen[k]); }
+function selkupCellDone183(k){ return _nhCellDone(k,"icha183","selkupGateOpen183"); }
 function regionSelkupState183(){ const seen=SELKUP183_CELLS.filter(selkupCellDone183).length; const total=SELKUP183_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionSelkupHtml183(){ const st=regionSelkupState183(); let h="<b style='color:#fffaf0'>"+selkupStr183(SELKUP183_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.selkupRegionDone? selkupStr183(SELKUP183_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+selkupStr183(SELKUP183_CODEX_STR.gate)+"</span><br>";
@@ -17332,7 +17323,7 @@ const NENETS182_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐錫希爾蒂亞王精英開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽錫希爾蒂亞契或塔德比亞契）", en:"or trial-slay the Sihirtia king elite (donation is game currency only; sign the Sihirtia or Tadebya pact first)", ja:"或試煉討伐錫希爾蒂亞王精英開門", ko:"또는 시련 토벌 시히르티아 왕 엘리트 개문"} };
 function nenetsStr182(o){ return nenetsPick182(o).replace(/\{jade\}/g,String(NENETS182.codex.jade)).replace(/\{offering\}/g,String(NENETS182.codex.offering)); }
-function nenetsCellDone182(k){ if(k==="tadebya182") return nenetsGateOpen182(); return !!(SAVE.seen && SAVE.seen[k]); }
+function nenetsCellDone182(k){ return _nhCellDone(k,"tadebya182","nenetsGateOpen182"); }
 function regionNenetsState182(){ const seen=NENETS182_CELLS.filter(nenetsCellDone182).length; const total=NENETS182_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionNenetsHtml182(){ const st=regionNenetsState182(); let h="<b style='color:#fffaf0'>"+nenetsStr182(NENETS182_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.nenetsRegionDone? nenetsStr182(NENETS182_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+nenetsStr182(NENETS182_CODEX_STR.gate)+"</span><br>";
@@ -17354,7 +17345,7 @@ const NGANASAN181_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐佳瑪迪精英開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽莫烏尼亞米契或苟烏尼亞米契）", en:"or trial-slay the dyamady elite (donation is game currency only; sign the Mou-Niami or Kou-Niami pact first)", ja:"或試煉討伐佳瑪迪精英開門", ko:"또는 시련 토벌 자마디 엘리트 개문"} };
 function nganasanStr181(o){ return nganasanPick181(o).replace(/\{jade\}/g,String(NGANASAN181.codex.jade)).replace(/\{offering\}/g,String(NGANASAN181.codex.offering)); }
-function nganasanCellDone181(k){ if(k==="mouniami181") return nganasanGateOpen181(); return !!(SAVE.seen && SAVE.seen[k]); }
+function nganasanCellDone181(k){ return _nhCellDone(k,"mouniami181","nganasanGateOpen181"); }
 function regionNganasanState181(){ const seen=NGANASAN181_CELLS.filter(nganasanCellDone181).length; const total=NGANASAN181_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionNganasanHtml181(){ const st=regionNganasanState181(); let h="<b style='color:#fffaf0'>"+nganasanStr181(NGANASAN181_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.nganasanRegionDone? nganasanStr181(NGANASAN181_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+nganasanStr181(NGANASAN181_CODEX_STR.gate)+"</span><br>";
@@ -17376,7 +17367,7 @@ const UILTA180_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐鯨助精英開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽哈達烏契或特奧穆契）", en:"or trial-slay the whale-aid elite (donation is game currency only; sign the Xaddau or Teomu pact first)", ja:"或試煉討伐鯨助精英開門", ko:"또는 시련 토벌 고래조력 엘리트 개문"} };
 function uiltaStr180(o){ return uiltaPick180(o).replace(/\{jade\}/g,String(UILTA180.codex.jade)).replace(/\{offering\}/g,String(UILTA180.codex.offering)); }
-function uiltaCellDone180(k){ if(k==="xaddau180") return uiltaGateOpen180(); return !!(SAVE.seen && SAVE.seen[k]); }
+function uiltaCellDone180(k){ return _nhCellDone(k,"xaddau180","uiltaGateOpen180"); }
 function regionUiltaState180(){ const seen=UILTA180_CELLS.filter(uiltaCellDone180).length; const total=UILTA180_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionUiltaHtml180(){ const st=regionUiltaState180(); let h="<b style='color:#fffaf0'>"+uiltaStr180(UILTA180_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.uiltaRegionDone? uiltaStr180(UILTA180_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+uiltaStr180(UILTA180_CODEX_STR.gate)+"</span><br>";
@@ -17398,7 +17389,7 @@ const UDEGE179_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐比金潮靈精英開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽耶格迪加契或別雷耶守門契）", en:"or trial-slay the Bikin tide-spirit elite (donation is game currency only; sign the Yegdiga or Belye pact first)", ja:"或試煉討伐比金潮靈精英開門", ko:"또는 시련 토벌 비킨 조령 엘리트 개문"} };
 function udegeStr179(o){ return udegePick179(o).replace(/\{jade\}/g,String(UDEGE179.codex.jade)).replace(/\{offering\}/g,String(UDEGE179.codex.offering)); }
-function udegeCellDone179(k){ if(k==="belyegate179") return udegeGateOpen179(); return !!(SAVE.seen && SAVE.seen[k]); }
+function udegeCellDone179(k){ return _nhCellDone(k,"belyegate179","udegeGateOpen179"); }
 function regionUdegeState179(){ const seen=UDEGE179_CELLS.filter(udegeCellDone179).length; const total=UDEGE179_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionUdegeHtml179(){ const st=regionUdegeState179(); let h="<b style='color:#fffaf0'>"+udegeStr179(UDEGE179_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.udegeRegionDone? udegeStr179(UDEGE179_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+udegeStr179(UDEGE179_CODEX_STR.gate)+"</span><br>";
@@ -17420,7 +17411,7 @@ const NEGIDAL178_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐日郎精英開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽杜西契或庫提瑪法契）", en:"or trial-slay the Sun-spirit elite (donation is game currency only; sign the Dussy or Kuty Mafa pact first)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function negidalStr178(o){ return negidalPick178(o).replace(/\{jade\}/g,String(NEGIDAL178.codex.jade)).replace(/\{offering\}/g,String(NEGIDAL178.codex.offering)); }
-function negidalCellDone178(k){ if(k==="kutymafa178") return negidalGateOpen178(); return !!(SAVE.seen && SAVE.seen[k]); }
+function negidalCellDone178(k){ return _nhCellDone(k,"kutymafa178","negidalGateOpen178"); }
 function regionNegidalState178(){ const seen=NEGIDAL178_CELLS.filter(negidalCellDone178).length; const total=NEGIDAL178_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionNegidalHtml178(){ const st=regionNegidalState178(); let h="<b style='color:#fffaf0'>"+negidalStr178(NEGIDAL178_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.negidalRegionDone? negidalStr178(NEGIDAL178_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+negidalStr178(NEGIDAL178_CODEX_STR.gate)+"</span><br>";
@@ -17442,7 +17433,7 @@ const EVENKI177_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 Dzhyabdar・扎布達爾精英開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽卡爾吉契或謝韋基契）", en:"or trial-slay the Dzhyabdar elite (donation is game currency only; sign the Khargi or Seveki pact first)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function evenkiStr177(o){ return evenkiPick177(o).replace(/\{jade\}/g,String(EVENKI177.codex.jade)).replace(/\{offering\}/g,String(EVENKI177.codex.offering)); }
-function evenkiCellDone177(k){ if(k==="seveki177") return evenkiGateOpen177(); return !!(SAVE.seen && SAVE.seen[k]); }
+function evenkiCellDone177(k){ return _nhCellDone(k,"seveki177","evenkiGateOpen177"); }
 function regionEvenkiState177(){ const seen=EVENKI177_CELLS.filter(evenkiCellDone177).length; const total=EVENKI177_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionEvenkiHtml177(){ const st=regionEvenkiState177(); let h="<b style='color:#fffaf0'>"+evenkiStr177(EVENKI177_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.evenkiRegionDone? evenkiStr177(EVENKI177_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+evenkiStr177(EVENKI177_CODEX_STR.gate)+"</span><br>";
@@ -17464,7 +17455,7 @@ const OROQEN176_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 Edekhi・埃德希精英（或 Deleqin・德勒欽精英）開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽白那查契或德勒欽契）", en:"or trial-slay the Edekhi elite (or the Deleqin elite) (donation is game currency only; sign the Bainacha or Deleqin pact first)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function oroqenStr176(o){ return oroqenPick176(o).replace(/\{jade\}/g,String(OROQEN176.codex.jade)).replace(/\{offering\}/g,String(OROQEN176.codex.offering)); }
-function oroqenCellDone176(k){ if(k==="baorikan176") return oroqenGateOpen176(); return !!(SAVE.seen && SAVE.seen[k]); }
+function oroqenCellDone176(k){ return _nhCellDone(k,"baorikan176","oroqenGateOpen176"); }
 function regionOroqenState176(){ const seen=OROQEN176_CELLS.filter(oroqenCellDone176).length; const total=OROQEN176_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionOroqenHtml176(){ const st=regionOroqenState176(); let h="<b style='color:#fffaf0'>"+oroqenStr176(OROQEN176_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.oroqenRegionDone? oroqenStr176(OROQEN176_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+oroqenStr176(OROQEN176_CODEX_STR.gate)+"</span><br>";
@@ -17486,7 +17477,7 @@ const ULCHI175_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 Edekhi・埃德希精英開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽特蒙契或埃德希契）", en:"or trial-slay the Edekhi elite (donation is game currency only; sign the Temun or Edekhi pact first)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function ulchiStr175(o){ return ulchiPick175(o).replace(/\{jade\}/g,String(ULCHI175.codex.jade)).replace(/\{offering\}/g,String(ULCHI175.codex.offering)); }
-function ulchiCellDone175(k){ if(k==="khoirakachi175") return ulchiGateOpen175(); return !!(SAVE.seen && SAVE.seen[k]); }
+function ulchiCellDone175(k){ return _nhCellDone(k,"khoirakachi175","ulchiGateOpen175"); }
 function regionUlchiState175(){ const seen=ULCHI175_CELLS.filter(ulchiCellDone175).length; const total=ULCHI175_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionUlchiHtml175(){ const st=regionUlchiState175(); let h="<b style='color:#fffaf0'>"+ulchiStr175(ULCHI175_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.ulchiRegionDone? ulchiStr175(ULCHI175_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+ulchiStr175(ULCHI175_CODEX_STR.gate)+"</span><br>";
@@ -17508,7 +17499,7 @@ const NANAI174_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 Jarga・加爾加精英開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽瑪梅爾迪契或加爾加契）", en:"or trial-slay the Jarga elite (donation is game currency only; sign the Mameldi or Jarga pact first)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function nanaiStr174(o){ return nanaiPick174(o).replace(/\{jade\}/g,String(NANAI174.codex.jade)).replace(/\{offering\}/g,String(NANAI174.codex.offering)); }
-function nanaiCellDone174(k){ if(k==="kasata174") return nanaiGateOpen174(); return !!(SAVE.seen && SAVE.seen[k]); }
+function nanaiCellDone174(k){ return _nhCellDone(k,"kasata174","nanaiGateOpen174"); }
 function regionNanaiState174(){ const seen=NANAI174_CELLS.filter(nanaiCellDone174).length; const total=NANAI174_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionNanaiHtml174(){ const st=regionNanaiState174(); let h="<b style='color:#fffaf0'>"+nanaiStr174(NANAI174_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.nanaiRegionDone? nanaiStr174(NANAI174_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+nanaiStr174(NANAI174_CODEX_STR.gate)+"</span><br>";
@@ -17530,7 +17521,7 @@ const NIVKH173_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 Chkhyv・契希夫精英開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽帕利茲契或契希夫契）", en:"or trial-slay the Chkhyv elite (donation is game currency only; sign the Palyzʼ or Chkhyv pact first)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function nivkhStr173(o){ return nivkhPick173(o).replace(/\{jade\}/g,String(NIVKH173.codex.jade)).replace(/\{offering\}/g,String(NIVKH173.codex.offering)); }
-function nivkhCellDone173(k){ if(k==="cham173") return nivkhGateOpen173(); return !!(SAVE.seen && SAVE.seen[k]); }
+function nivkhCellDone173(k){ return _nhCellDone(k,"cham173","nivkhGateOpen173"); }
 function regionNivkhState173(){ const seen=NIVKH173_CELLS.filter(nivkhCellDone173).length; const total=NIVKH173_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionNivkhHtml173(){ const st=regionNivkhState173(); let h="<b style='color:#f4faff'>"+nivkhStr173(NIVKH173_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.nivkhRegionDone? nivkhStr173(NIVKH173_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+nivkhStr173(NIVKH173_CODEX_STR.gate)+"</span><br>";
@@ -17552,7 +17543,7 @@ const BURYAT172_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 Dayan Derkh・達延·德爾赫精英開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽曼贊契或達延契）", en:"or trial-slay the Dayan Derkh elite (donation is game currency only; sign the Manzan or Dayan Derkh pact first)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function buryatStr172(o){ return buryatPick172(o).replace(/\{jade\}/g,String(BURYAT172.codex.jade)).replace(/\{offering\}/g,String(BURYAT172.codex.offering)); }
-function buryatCellDone172(k){ if(k==="esegemalaan172") return buryatGateOpen172(); return !!(SAVE.seen && SAVE.seen[k]); }
+function buryatCellDone172(k){ return _nhCellDone(k,"esegemalaan172","buryatGateOpen172"); }
 function regionBuryatState172(){ const seen=BURYAT172_CELLS.filter(buryatCellDone172).length; const total=BURYAT172_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionBuryatHtml172(){ const st=regionBuryatState172(); let h="<b style='color:#f4faff'>"+buryatStr172(BURYAT172_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.buryatRegionDone? buryatStr172(BURYAT172_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+buryatStr172(BURYAT172_CODEX_STR.gate)+"</span><br>";
@@ -17574,7 +17565,7 @@ const CHUKCHI171_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 Keretkun・克列特昆精英開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽庫爾基爾契或克列特昆契）", en:"or trial-slay the Keretkun elite (donation is game currency only; sign the Kurkil or Keretkun pact first)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function chukchiStr171(o){ return chukchiPick171(o).replace(/\{jade\}/g,String(CHUKCHI171.codex.jade)).replace(/\{offering\}/g,String(CHUKCHI171.codex.offering)); }
-function chukchiCellDone171(k){ if(k==="kanoirgin171") return chukchiGateOpen171(); return !!(SAVE.seen && SAVE.seen[k]); }
+function chukchiCellDone171(k){ return _nhCellDone(k,"kanoirgin171","chukchiGateOpen171"); }
 function regionChukchiState171(){ const seen=CHUKCHI171_CELLS.filter(chukchiCellDone171).length; const total=CHUKCHI171_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionChukchiHtml171(){ const st=regionChukchiState171(); let h="<b style='color:#fff6e6'>"+chukchiStr171(CHUKCHI171_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.chukchiRegionDone? chukchiStr171(CHUKCHI171_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+chukchiStr171(CHUKCHI171_CODEX_STR.gate)+"</span><br>";
@@ -17596,7 +17587,7 @@ const KHANTY170_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 Kaltas-Ekva・卡爾塔斯艾克瓦精英開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽米爾蘇斯涅胡姆契或卡爾塔斯契）", en:"or trial-slay the Kaltas-Ekva elite (donation is game currency only; sign the Mir-Susne-Khum or Kaltas-Ekva pact first)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function khantyStr170(o){ return khantyPick170(o).replace(/\{jade\}/g,String(KHANTY170.codex.jade)).replace(/\{offering\}/g,String(KHANTY170.codex.offering)); }
-function khantyCellDone170(k){ if(k==="numitorum170") return khantyGateOpen170(); return !!(SAVE.seen && SAVE.seen[k]); }
+function khantyCellDone170(k){ return _nhCellDone(k,"numitorum170","khantyGateOpen170"); }
 function regionKhantyState170(){ const seen=KHANTY170_CELLS.filter(khantyCellDone170).length; const total=KHANTY170_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionKhantyHtml170(){ const st=regionKhantyState170(); let h="<b style='color:#eef4fa'>"+khantyStr170(KHANTY170_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.khantyRegionDone? khantyStr170(KHANTY170_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+khantyStr170(KHANTY170_CODEX_STR.gate)+"</span><br>";
@@ -17618,7 +17609,7 @@ const UDMURT169_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 Kuaz・庫阿茲精英開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽基爾德辛契或庫阿茲契）", en:"or trial-slay the Kuaz elite (donation is game currency only; sign the Kyldysin or Kuaz pact first)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function udmurtStr169(o){ return udmurtPick169(o).replace(/\{jade\}/g,String(UDMURT169.codex.jade)).replace(/\{offering\}/g,String(UDMURT169.codex.offering)); }
-function udmurtCellDone169(k){ if(k==="inmar169") return udmurtGateOpen169(); return !!(SAVE.seen && SAVE.seen[k]); }
+function udmurtCellDone169(k){ return _nhCellDone(k,"inmar169","udmurtGateOpen169"); }
 function regionUdmurtState169(){ const seen=UDMURT169_CELLS.filter(udmurtCellDone169).length; const total=UDMURT169_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionUdmurtHtml169(){ const st=regionUdmurtState169(); let h="<b style='color:#e8f4d8'>"+udmurtStr169(UDMURT169_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.udmurtRegionDone? udmurtStr169(UDMURT169_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+udmurtStr169(UDMURT169_CODEX_STR.gate)+"</span><br>";
@@ -17641,7 +17632,7 @@ const MORDVIN168_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 Tyushtya・秋什佳精英開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽維爾阿瓦契或秋什佳契）", en:"or trial-slay the Tyushtya elite (donation is game currency only; sign the Vir-ava or Tyushtya pact first)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function mordvinStr168(o){ return mordvinPick168(o).replace(/\{jade\}/g,String(MORDVIN168.codex.jade)).replace(/\{offering\}/g,String(MORDVIN168.codex.offering)); }
-function mordvinCellDone168(k){ if(k==="nishke168") return mordvinGateOpen168(); return !!(SAVE.seen && SAVE.seen[k]); }
+function mordvinCellDone168(k){ return _nhCellDone(k,"nishke168","mordvinGateOpen168"); }
 function regionMordvinState168(){ const seen=MORDVIN168_CELLS.filter(mordvinCellDone168).length; const total=MORDVIN168_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionMordvinHtml168(){ const st=regionMordvinState168(); let h="<b style='color:#e8f4d8'>"+mordvinStr168(MORDVIN168_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.mordvinRegionDone? mordvinStr168(MORDVIN168_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+mordvinStr168(MORDVIN168_CODEX_STR.gate)+"</span><br>";
@@ -17664,7 +17655,7 @@ const CHUVASH167_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 Vupăr・武帕爾精英開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽阿爾舒里契或武帕爾契）", en:"or trial-slay the Vupăr elite (donation is game currency only; sign the Arśuri or Vupăr pact first)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function chuvashStr167(o){ return chuvashPick167(o).replace(/\{jade\}/g,String(CHUVASH167.codex.jade)).replace(/\{offering\}/g,String(CHUVASH167.codex.offering)); }
-function chuvashCellDone167(k){ if(k==="keremet167") return chuvashGateOpen167(); return !!(SAVE.seen && SAVE.seen[k]); }
+function chuvashCellDone167(k){ return _nhCellDone(k,"keremet167","chuvashGateOpen167"); }
 function regionChuvashState167(){ const seen=CHUVASH167_CELLS.filter(chuvashCellDone167).length; const total=CHUVASH167_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionChuvashHtml167(){ const st=regionChuvashState167(); let h="<b style='color:#e8f4d8'>"+chuvashStr167(CHUVASH167_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.chuvashRegionDone? chuvashStr167(CHUVASH167_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+chuvashStr167(CHUVASH167_CODEX_STR.gate)+"</span><br>";
@@ -17687,7 +17678,7 @@ const MANCHU166_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 Yeluri・耶路里精英開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽伊爾門契或耶路里契）", en:"or trial-slay the Yeluri elite (donation is game currency only; sign the Ilmunhan or Yeluri pact first)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function manchuStr166(o){ return manchuPick166(o).replace(/\{jade\}/g,String(MANCHU166.codex.jade)).replace(/\{offering\}/g,String(MANCHU166.codex.offering)); }
-function manchuCellDone166(k){ if(k==="nishan166") return manchuGateOpen166(); return !!(SAVE.seen && SAVE.seen[k]); }
+function manchuCellDone166(k){ return _nhCellDone(k,"nishan166","manchuGateOpen166"); }
 function regionManchuState166(){ const seen=MANCHU166_CELLS.filter(manchuCellDone166).length; const total=MANCHU166_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionManchuHtml166(){ const st=regionManchuState166(); let h="<b style='color:#d8f4ec'>"+manchuStr166(MANCHU166_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.manchuRegionDone? manchuStr166(MANCHU166_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+manchuStr166(MANCHU166_CODEX_STR.gate)+"</span><br>";
@@ -17710,7 +17701,7 @@ const OJIBWE165_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 Animikii・阿尼米基精英開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽水豹契或雷鳥契）", en:"or trial-slay the Animikii elite (donation is game currency only; sign the Mishipeshu or Animikii pact first)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function ojibweStr165(o){ return ojibwePick165(o).replace(/\{jade\}/g,String(OJIBWE165.codex.jade)).replace(/\{offering\}/g,String(OJIBWE165.codex.offering)); }
-function ojibweCellDone165(k){ if(k==="nanabozho165") return ojibweGateOpen165(); return !!(SAVE.seen && SAVE.seen[k]); }
+function ojibweCellDone165(k){ return _nhCellDone(k,"nanabozho165","ojibweGateOpen165"); }
 function regionOjibweState165(){ const seen=OJIBWE165_CELLS.filter(ojibweCellDone165).length; const total=OJIBWE165_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionOjibweHtml165(){ const st=regionOjibweState165(); let h="<b style='color:#c8f0f4'>"+ojibweStr165(OJIBWE165_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.ojibweRegionDone? ojibweStr165(OJIBWE165_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+ojibweStr165(OJIBWE165_CODEX_STR.gate)+"</span><br>";
@@ -17733,7 +17724,7 @@ const THRACIAN164_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 Bendis・本迪斯精英開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽俄耳甫斯契或本迪斯契）", en:"or trial-slay the Bendis elite (donation is game currency only; sign the Orpheus or Bendis pact first)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function thracianStr164(o){ return thracianPick164(o).replace(/\{jade\}/g,String(THRACIAN164.codex.jade)).replace(/\{offering\}/g,String(THRACIAN164.codex.offering)); }
-function thracianCellDone164(k){ if(k==="thracianbard164") return thracianGateOpen164(); return !!(SAVE.seen && SAVE.seen[k]); }
+function thracianCellDone164(k){ return _nhCellDone(k,"thracianbard164","thracianGateOpen164"); }
 function regionThracianState164(){ const seen=THRACIAN164_CELLS.filter(thracianCellDone164).length; const total=THRACIAN164_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionThracianHtml164(){ const st=regionThracianState164(); let h="<b style='color:#e8dcf8'>"+thracianStr164(THRACIAN164_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.thracianRegionDone? thracianStr164(THRACIAN164_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+thracianStr164(THRACIAN164_CODEX_STR.gate)+"</span><br>";
@@ -17756,7 +17747,7 @@ const PHRYGIA163_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 Marsyas・馬爾西亞斯精英開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽西布莉契或薩巴齊奧斯契）", en:"or trial-slay the Marsyas elite (donation is game currency only; sign the Cybele or Sabazios pact first)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function phrygiaStr163(o){ return phrygiaPick163(o).replace(/\{jade\}/g,String(PHRYGIA163.codex.jade)).replace(/\{offering\}/g,String(PHRYGIA163.codex.offering)); }
-function phrygiaCellDone163(k){ if(k==="gordias163") return phrygiaGateOpen163(); return !!(SAVE.seen && SAVE.seen[k]); }
+function phrygiaCellDone163(k){ return _nhCellDone(k,"gordias163","phrygiaGateOpen163"); }
 function regionPhrygiaState163(){ const seen=PHRYGIA163_CELLS.filter(phrygiaCellDone163).length; const total=PHRYGIA163_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionPhrygiaHtml163(){ const st=regionPhrygiaState163(); let h="<b style='color:#fff3c4'>"+phrygiaStr163(PHRYGIA163_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.phrygiaRegionDone? phrygiaStr163(PHRYGIA163_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+phrygiaStr163(PHRYGIA163_CODEX_STR.gate)+"</span><br>";
@@ -17778,7 +17769,7 @@ const FIJI162_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Offer {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"獻納 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 Rokola・羅科拉精英開門（獻納只係遊戲貨幣，唔係供品；開門之前先簽鯊契或珊契）", en:"or trial-slay the Rokola elite (offering is game currency only; sign the shark or coral pact first)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function fijiStr162(o){ return fijiPick162(o).replace(/\{jade\}/g,String(FIJI162.codex.jade)).replace(/\{offering\}/g,String(FIJI162.codex.offering)); }
-function fijiCellDone162(k){ return !!(SAVE.seen && SAVE.seen[k]); }
+function fijiCellDone162(k){ return _nhSeen(k); }
 function regionFijiState162(){ const seen=FIJI162_CELLS.filter(fijiCellDone162).length; const total=FIJI162_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionFijiHtml162(){ const st=regionFijiState162(); let h="<b style='color:#dff6f2'>"+fijiStr162(FIJI162_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.fijiRegionDone? fijiStr162(FIJI162_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+fijiStr162(FIJI162_CODEX_STR.gate)+"</span><br>";
@@ -17800,7 +17791,7 @@ const SAMOA161_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Offer {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"獻納 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 Tuna・圖納精英開門（獻納只係遊戲貨幣，唔係供品）", en:"or trial-slay the Tuna elite (offering is game currency only)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function samoaStr161(o){ return samoaPick161(o).replace(/\{jade\}/g,String(SAMOA161.codex.jade)).replace(/\{offering\}/g,String(SAMOA161.codex.offering)); }
-function samoaCellDone161(k){ return !!(SAVE.seen && SAVE.seen[k]); }
+function samoaCellDone161(k){ return _nhSeen(k); }
 function regionSamoaState161(){ const seen=SAMOA161_CELLS.filter(samoaCellDone161).length; const total=SAMOA161_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionSamoaHtml161(){ const st=regionSamoaState161(); let h="<b style='color:#dff2f8'>"+samoaStr161(SAMOA161_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.samoaRegionDone? samoaStr161(SAMOA161_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+samoaStr161(SAMOA161_CODEX_STR.gate)+"</span><br>";
@@ -17822,7 +17813,7 @@ const DREAM160_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Offer {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"獻納 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 Bunyip・班伊普精英開門（獻納只係遊戲貨幣，唔係供品）", en:"or trial-slay the Bunyip elite (offering is game currency only)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function dreamStr160(o){ return dreamPick160(o).replace(/\{jade\}/g,String(DREAM160.codex.jade)).replace(/\{offering\}/g,String(DREAM160.codex.offering)); }
-function dreamCellDone160(k){ return !!(SAVE.seen && SAVE.seen[k]); }
+function dreamCellDone160(k){ return _nhSeen(k); }
 function regionDreamState160(){ const seen=DREAM160_CELLS.filter(dreamCellDone160).length; const total=DREAM160_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionDreamHtml160(){ const st=regionDreamState160(); let h="<b style='color:#dff2f8'>"+dreamStr160(DREAM160_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.dreamRegionDone? dreamStr160(DREAM160_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+dreamStr160(DREAM160_CODEX_STR.gate)+"</span><br>";
@@ -17844,7 +17835,7 @@ const MOCHE159_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Offer {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"獻納 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 Lord of Sipán・西潘王精英開門（獻納只係遊戲貨幣，唔係供品，零人祭）", en:"or trial-slay the Lord of Sipán elite (offering is game currency only, no sacrifice)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function mocheStr159(o){ return mochePick159(o).replace(/\{jade\}/g,String(MOCHE159.codex.jade)).replace(/\{offering\}/g,String(MOCHE159.codex.offering)); }
-function mocheCellDone159(k){ return !!(SAVE.seen && SAVE.seen[k]); }
+function mocheCellDone159(k){ return _nhSeen(k); }
 function regionMocheState159(){ const seen=MOCHE159_CELLS.filter(mocheCellDone159).length; const total=MOCHE159_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionMocheHtml159(){ const st=regionMocheState159(); let h="<b style='color:#e8e0f4'>"+mocheStr159(MOCHE159_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.mocheRegionDone? mocheStr159(MOCHE159_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+mocheStr159(MOCHE159_CODEX_STR.gate)+"</span><br>";
@@ -17866,7 +17857,7 @@ const CHOCTAW158_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Offer {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"獻納 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 Kashehotapalo・卡舍霍塔帕洛精英開門（獻納只係遊戲貨幣，唔係供品，零獻祭）", en:"or trial-slay the Kashehotapalo elite (offering is game currency only, no sacrifice)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function choctawStr158(o){ return choctawPick158(o).replace(/\{jade\}/g,String(CHOCTAW158.codex.jade)).replace(/\{offering\}/g,String(CHOCTAW158.codex.offering)); }
-function choctawCellDone158(k){ return !!(SAVE.seen && SAVE.seen[k]); }
+function choctawCellDone158(k){ return _nhSeen(k); }
 function regionChoctawState158(){ const seen=CHOCTAW158_CELLS.filter(choctawCellDone158).length; const total=CHOCTAW158_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionChoctawHtml158(){ const st=regionChoctawState158(); let h="<b style='color:#e8e0f4'>"+choctawStr158(CHOCTAW158_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.choctawRegionDone? choctawStr158(CHOCTAW158_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+choctawStr158(CHOCTAW158_CODEX_STR.gate)+"</span><br>";
@@ -17888,7 +17879,7 @@ const HMONG157_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Offer {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"獻納 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 Poj Ntxoog・嘯虎女精英開門（獻納只係遊戲貨幣，唔係供品，零獻祭）", en:"or trial-slay the Poj Ntxoog elite (offering is game currency only, no sacrifice)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function hmongStr157(o){ return hmongPick157(o).replace(/\{jade\}/g,String(HMONG157.codex.jade)).replace(/\{offering\}/g,String(HMONG157.codex.offering)); }
-function hmongCellDone157(k){ return !!(SAVE.seen && SAVE.seen[k]); }
+function hmongCellDone157(k){ return _nhSeen(k); }
 function regionHmongState157(){ const seen=HMONG157_CELLS.filter(hmongCellDone157).length; const total=HMONG157_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionHmongHtml157(){ const st=regionHmongState157(); let h="<b style='color:#f4e8d8'>"+hmongStr157(HMONG157_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.hmongRegionDone? hmongStr157(HMONG157_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+hmongStr157(HMONG157_CODEX_STR.gate)+"</span><br>";
@@ -17910,7 +17901,7 @@ const SEMINOLE156_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Offer {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"獻納 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐辛特霍洛・緹蛇相精英開門（獻納只係遊戲貨幣，唔係供品，零獻祭）", en:"or trial-slay the Sint-holo elite (offering is game currency only, no sacrifice)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function seminoleStr156(o){ return seminolePick156(o).replace(/\{jade\}/g,String(SEMINOLE156.codex.jade)).replace(/\{offering\}/g,String(SEMINOLE156.codex.offering)); }
-function seminoleCellDone156(k){ return !!(SAVE.seen && SAVE.seen[k]); }
+function seminoleCellDone156(k){ return _nhSeen(k); }
 function regionSeminoleState156(){ const seen=SEMINOLE156_CELLS.filter(seminoleCellDone156).length; const total=SEMINOLE156_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionSeminoleHtml156(){ const st=regionSeminoleState156(); let h="<b style='color:#e8f4e8'>"+seminoleStr156(SEMINOLE156_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.seminoleRegionDone? seminoleStr156(SEMINOLE156_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+seminoleStr156(SEMINOLE156_CODEX_STR.gate)+"</span><br>";
@@ -17932,7 +17923,7 @@ const KOMI155_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Offer {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"獻納 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐亞格莫爾特・林人相精英開門（獻納只係遊戲貨幣，唔係供品，零獻祭）", en:"or trial-slay the Yag-Mort elite (offering is game currency only, no sacrifice)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function komiStr155(o){ return komiPick155(o).replace(/\{jade\}/g,String(KOMI155.codex.jade)).replace(/\{offering\}/g,String(KOMI155.codex.offering)); }
-function komiCellDone155(k){ return !!(SAVE.seen && SAVE.seen[k]); }
+function komiCellDone155(k){ return _nhSeen(k); }
 function regionKomiState155(){ const seen=KOMI155_CELLS.filter(komiCellDone155).length; const total=KOMI155_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionKomiHtml155(){ const st=regionKomiState155(); let h="<b style='color:#e8f4e8'>"+komiStr155(KOMI155_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.komiRegionDone? komiStr155(KOMI155_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+komiStr155(KOMI155_CODEX_STR.gate)+"</span><br>";
@@ -17954,7 +17945,7 @@ const KHASI154_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Offer {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"獻納 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐亞爾莫吉茲・七首相精英開門（獻納只係遊戲貨幣，唔係供品，零獻祭）", en:"or trial-slay the Yalmogiz elite (offering is game currency only, no sacrifice)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function khasiStr154(o){ return khasiPick154(o).replace(/\{jade\}/g,String(KHASI154.codex.jade)).replace(/\{offering\}/g,String(KHASI154.codex.offering)); }
-function khasiCellDone154(k){ return !!(SAVE.seen && SAVE.seen[k]); }
+function khasiCellDone154(k){ return _nhSeen(k); }
 function regionKhasiState154(){ const seen=KHASI154_CELLS.filter(khasiCellDone154).length; const total=KHASI154_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionKhasiHtml154(){ const st=regionKhasiState154(); let h="<b style='color:#e8f4f8'>"+khasiStr154(KHASI154_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.khasiRegionDone? khasiStr154(KHASI154_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+khasiStr154(KHASI154_CODEX_STR.gate)+"</span><br>";
@@ -17977,7 +17968,7 @@ const UZBEK153_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Offer {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"獻納 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐漢都拉亞・禁林相精英開門（獻納只係遊戲貨幣，唔係供品）", en:"or trial-slay the Hantu Raya elite (offering is game currency only)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function uzbekStr153(o){ return uzbekPick153(o).replace(/\{jade\}/g,String(UZBEK153.codex.jade)).replace(/\{offering\}/g,String(UZBEK153.codex.offering)); }
-function uzbekCellDone153(k){ return !!(SAVE.seen && SAVE.seen[k]); }
+function uzbekCellDone153(k){ return _nhSeen(k); }
 function regionUzbekState153(){ const seen=UZBEK153_CELLS.filter(uzbekCellDone153).length; const total=UZBEK153_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionUzbekHtml153(){ const st=regionUzbekState153(); let h="<b style='color:#f6ecd8'>"+uzbekStr153(UZBEK153_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.uzbekRegionDone? uzbekStr153(UZBEK153_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+uzbekStr153(UZBEK153_CODEX_STR.gate)+"</span><br>";
@@ -17998,7 +17989,7 @@ const MALAY152_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Offer {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"獻納 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐儂沙巴・獅相精英開門（獻納只係遊戲貨幣，唔係供品）", en:"or trial-slay the Nongshaba elite (offering is game currency only)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function malayStr152(o){ return malayPick152(o).replace(/\{jade\}/g,String(MALAY152.codex.jade)).replace(/\{offering\}/g,String(MALAY152.codex.offering)); }
-function malayCellDone152(k){ return !!(SAVE.seen && SAVE.seen[k]); }
+function malayCellDone152(k){ return _nhSeen(k); }
 function regionMalayState152(){ const seen=MALAY152_CELLS.filter(malayCellDone152).length; const total=MALAY152_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionMalayHtml152(){ const st=regionMalayState152(); let h="<b style='color:#f0f6dc'>"+malayStr152(MALAY152_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.malayRegionDone? malayStr152(MALAY152_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+malayStr152(MALAY152_CODEX_STR.gate)+"</span><br>";
@@ -18019,7 +18010,7 @@ const MEITEI151_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Offer {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐金匠影・鑄相精英開門（獻納只係遊戲貨幣，唔係供品）", en:"or trial-slay the goldsmith-shadow elite (offering is game currency only)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function meiteiStr151(o){ return meiteiPick151(o).replace(/\{jade\}/g,String(MEITEI151.codex.jade)).replace(/\{offering\}/g,String(MEITEI151.codex.offering)); }
-function meiteiCellDone151(k){ return !!(SAVE.seen && SAVE.seen[k]); }
+function meiteiCellDone151(k){ return _nhSeen(k); }
 function regionMeiteiState151(){ const seen=MEITEI151_CELLS.filter(meiteiCellDone151).length; const total=MEITEI151_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionMeiteiHtml151(){ const st=regionMeiteiState151(); let h="<b style='color:#e2f6ec'>"+meiteiStr151(MEITEI151_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.meiteiRegionDone? meiteiStr151(MEITEI151_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+meiteiStr151(MEITEI151_CODEX_STR.gate)+"</span><br>";
@@ -18040,7 +18031,7 @@ const MIXTEC150_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Offer {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐金匠影・鑄相精英開門（獻納只係遊戲貨幣，唔係供品）", en:"or trial-slay the goldsmith-shadow elite (offering is game currency only)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function mixtecStr150(o){ return mixtecPick150(o).replace(/\{jade\}/g,String(MIXTEC150.codex.jade)).replace(/\{offering\}/g,String(MIXTEC150.codex.offering)); }
-function mixtecCellDone150(k){ return !!(SAVE.seen && SAVE.seen[k]); }
+function mixtecCellDone150(k){ return _nhSeen(k); }
 function regionMixtecState150(){ const seen=MIXTEC150_CELLS.filter(mixtecCellDone150).length; const total=MIXTEC150_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionMixtecHtml150(){ const st=regionMixtecState150(); let h="<b style='color:#f8ecd8'>"+mixtecStr150(MIXTEC150_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.mixtecRegionDone? mixtecStr150(MIXTEC150_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+mixtecStr150(MIXTEC150_CODEX_STR.gate)+"</span><br>";
@@ -18061,7 +18052,7 @@ const TATAR149_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Offer {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 div148 精英開門（獻納只係遊戲貨幣，唔係供品）", en:"or trial-slay the div148 elite (offering is game currency only)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function tatarStr149(o){ return tatarPick149(o).replace(/\{jade\}/g,String(TATAR149.codex.jade)).replace(/\{offering\}/g,String(TATAR149.codex.offering)); }
-function tatarCellDone149(k){ return !!(SAVE.seen && SAVE.seen[k]); }
+function tatarCellDone149(k){ return _nhSeen(k); }
 function regionTatarState149(){ const seen=TATAR149_CELLS.filter(tatarCellDone149).length; const total=TATAR149_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionTatarHtml149(){ const st=regionTatarState149(); let h="<b style='color:#e8f6dc'>"+tatarStr149(TATAR149_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.tatarRegionDone? tatarStr149(TATAR149_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+tatarStr149(TATAR149_CODEX_STR.gate)+"</span><br>";
@@ -18082,7 +18073,7 @@ const KURD148_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Offer {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐巨魔・岩相精英開門（獻納只係遊戲貨幣，唔係供品）", en:"or trial-slay the Div elite (offering is game currency only)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function kurdStr148(o){ return kurdPick148(o).replace(/\{jade\}/g,String(KURD148.codex.jade)).replace(/\{offering\}/g,String(KURD148.codex.offering)); }
-function kurdCellDone148(k){ return !!(SAVE.seen && SAVE.seen[k]); }
+function kurdCellDone148(k){ return _nhSeen(k); }
 function regionKurdState148(){ const seen=KURD148_CELLS.filter(kurdCellDone148).length; const total=KURD148_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionKurdHtml148(){ const st=regionKurdState148(); let h="<b style='color:#f8ecd8'>"+kurdStr148(KURD148_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.kurdRegionDone? kurdStr148(KURD148_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+kurdStr148(KURD148_CODEX_STR.gate)+"</span><br>";
@@ -18103,7 +18094,7 @@ const CHILOE147_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Offer {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐特勞科・林相精英開門（獻納只係遊戲貨幣，唔係供品）", en:"or trial-slay the Trauco elite (offering is game currency only)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function chiloeStr147(o){ return chiloePick147(o).replace(/\{jade\}/g,String(CHILOE147.codex.jade)).replace(/\{offering\}/g,String(CHILOE147.codex.offering)); }
-function chiloeCellDone147(k){ return !!(SAVE.seen && SAVE.seen[k]); }
+function chiloeCellDone147(k){ return _nhSeen(k); }
 function regionChiloeState147(){ const seen=CHILOE147_CELLS.filter(chiloeCellDone147).length; const total=CHILOE147_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionChiloeHtml147(){ const st=regionChiloeState147(); let h="<b style='color:#e2f2f8'>"+chiloeStr147(CHILOE147_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.chiloeRegionDone? chiloeStr147(CHILOE147_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+chiloeStr147(CHILOE147_CODEX_STR.gate)+"</span><br>";
@@ -18124,7 +18115,7 @@ const TAIWAN146_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Offer {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐巨蟹・塞河相精英開門（獻納只係遊戲貨幣，唔係供品）", en:"or trial-slay the giant crab elite (offering is game currency only)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function taiwanStr146(o){ return taiwanPick146(o).replace(/\{jade\}/g,String(TAIWAN146.codex.jade)).replace(/\{offering\}/g,String(TAIWAN146.codex.offering)); }
-function taiwanCellDone146(k){ return !!(SAVE.seen && SAVE.seen[k]); }
+function taiwanCellDone146(k){ return _nhSeen(k); }
 function regionTaiwanState146(){ const seen=TAIWAN146_CELLS.filter(taiwanCellDone146).length; const total=TAIWAN146_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionTaiwanHtml146(){ const st=regionTaiwanState146(); let h="<b style='color:#e8f6f2'>"+taiwanStr146(TAIWAN146_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.taiwanRegionDone? taiwanStr146(TAIWAN146_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+taiwanStr146(TAIWAN146_CODEX_STR.gate)+"</span><br>";
@@ -18145,7 +18136,7 @@ const LITHUANIA145_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Offer {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐拉加娜・巫相精英開門（獻納只係遊戲貨幣，唔係供品）", en:"or trial-slay the Ragana elite (offering is game currency only)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function lithuaniaStr145(o){ return lithuaniaPick145(o).replace(/\{jade\}/g,String(LITHUANIA145.codex.jade)).replace(/\{offering\}/g,String(LITHUANIA145.codex.offering)); }
-function lithuaniaCellDone145(k){ return !!(SAVE.seen && SAVE.seen[k]); }
+function lithuaniaCellDone145(k){ return _nhSeen(k); }
 function regionLithuaniaState145(){ const seen=LITHUANIA145_CELLS.filter(lithuaniaCellDone145).length; const total=LITHUANIA145_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionLithuaniaHtml145(){ const st=regionLithuaniaState145(); let h="<b style='color:#e8f4e8'>"+lithuaniaStr145(LITHUANIA145_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.lithuaniaRegionDone? lithuaniaStr145(LITHUANIA145_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+lithuaniaStr145(LITHUANIA145_CODEX_STR.gate)+"</span><br>";
@@ -18166,7 +18157,7 @@ const DAHOMEY144_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Offer {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐丹格貝・聖蟒相精英開門（獻納只係遊戲貨幣，唔係供品）", en:"or trial-slay the Dangbe elite (offering is game currency only)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function dahomeyStr144(o){ return dahomeyPick144(o).replace(/\{jade\}/g,String(DAHOMEY144.codex.jade)).replace(/\{offering\}/g,String(DAHOMEY144.codex.offering)); }
-function dahomeyCellDone144(k){ return !!(SAVE.seen && SAVE.seen[k]); }
+function dahomeyCellDone144(k){ return _nhSeen(k); }
 function regionDahomeyState144(){ const seen=DAHOMEY144_CELLS.filter(dahomeyCellDone144).length; const total=DAHOMEY144_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionDahomeyHtml144(){ const st=regionDahomeyState144(); let h="<b style='color:#e8f4ec'>"+dahomeyStr144(DAHOMEY144_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.dahomeyRegionDone? dahomeyStr144(DAHOMEY144_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+dahomeyStr144(DAHOMEY144_CODEX_STR.gate)+"</span><br>";
@@ -18187,7 +18178,7 @@ const OLMEC143_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Offer {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐人豹・叢林相精英開門（獻納只係遊戲貨幣，唔係供品）", en:"or trial-slay the were-jaguar elite (offering is game currency only)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function olmecStr143(o){ return olmecPick143(o).replace(/\{jade\}/g,String(OLMEC143.codex.jade)).replace(/\{offering\}/g,String(OLMEC143.codex.offering)); }
-function olmecCellDone143(k){ return !!(SAVE.seen && SAVE.seen[k]); }
+function olmecCellDone143(k){ return _nhSeen(k); }
 function regionOlmecState143(){ const seen=OLMEC143_CELLS.filter(olmecCellDone143).length; const total=OLMEC143_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionOlmecHtml143(){ const st=regionOlmecState143(); let h="<b style='color:#e8f4e8'>"+olmecStr143(OLMEC143_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.olmecRegionDone? olmecStr143(OLMEC143_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+olmecStr143(OLMEC143_CODEX_STR.gate)+"</span><br>";
@@ -18208,7 +18199,7 @@ const HUAXIA142_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Offer {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐鍾馗・捉鬼相精英開門（獻納只係遊戲貨幣，唔係供品）", en:"or trial-slay the Zhong Kui elite (offering is game currency only)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function huaxiaStr142(o){ return huaxiaPick142(o).replace(/\{jade\}/g,String(HUAXIA142.codex.jade)).replace(/\{offering\}/g,String(HUAXIA142.codex.offering)); }
-function huaxiaCellDone142(k){ return !!(SAVE.seen && SAVE.seen[k]); }
+function huaxiaCellDone142(k){ return _nhSeen(k); }
 function regionHuaxiaState142(){ const seen=HUAXIA142_CELLS.filter(huaxiaCellDone142).length; const total=HUAXIA142_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionHuaxiaHtml142(){ const st=regionHuaxiaState142(); let h="<b style='color:#f4e8d8'>"+huaxiaStr142(HUAXIA142_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.huaxiaRegionDone? huaxiaStr142(HUAXIA142_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+huaxiaStr142(HUAXIA142_CODEX_STR.gate)+"</span><br>";
@@ -18229,7 +18220,7 @@ const CHEROKEE141_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Offer {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 Raven Mocker 卡拉努・竊魂相精英開門（獻納只係遊戲貨幣，唔係供品）", en:"or trial-slay the Raven Mocker elite (offering is game currency only)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function cherokeeStr141(o){ return cherokeePick141(o).replace(/\{jade\}/g,String(CHEROKEE141.codex.jade)).replace(/\{offering\}/g,String(CHEROKEE141.codex.offering)); }
-function cherokeeCellDone141(k){ return !!(SAVE.seen && SAVE.seen[k]); }
+function cherokeeCellDone141(k){ return _nhSeen(k); }
 function regionCherokeeState141(){ const seen=CHEROKEE141_CELLS.filter(cherokeeCellDone141).length; const total=CHEROKEE141_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionCherokeeHtml141(){ const st=regionCherokeeState141(); let h="<b style='color:#e8f4d8'>"+cherokeeStr141(CHEROKEE141_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.cherokeeRegionDone? cherokeeStr141(CHEROKEE141_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+cherokeeStr141(CHEROKEE141_CODEX_STR.gate)+"</span><br>";
@@ -18250,7 +18241,7 @@ const TRINIDAD140_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Offer {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 Maman Dlo 河母・水蛇相精英開門（獻納只係遊戲貨幣，唔係供品）", en:"or trial-slay the Maman Dlo elite (offering is game currency only)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function trinidadStr140(o){ return trinidadPick140(o).replace(/\{jade\}/g,String(TRINIDAD140.codex.jade)).replace(/\{offering\}/g,String(TRINIDAD140.codex.offering)); }
-function trinidadCellDone140(k){ return !!(SAVE.seen && SAVE.seen[k]); }
+function trinidadCellDone140(k){ return _nhSeen(k); }
 function regionTrinidadState140(){ const seen=TRINIDAD140_CELLS.filter(trinidadCellDone140).length; const total=TRINIDAD140_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionTrinidadHtml140(){ const st=regionTrinidadState140(); let h="<b style='color:#e8f8e8'>"+trinidadStr140(TRINIDAD140_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.trinidadRegionDone? trinidadStr140(TRINIDAD140_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+trinidadStr140(TRINIDAD140_CODEX_STR.gate)+"</span><br>";
@@ -18271,7 +18262,7 @@ const APACHE139_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Offer {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐 Mochni 大梟・夜獵相精英開門（獻納只係遊戲貨幣，唔係供品）", en:"or trial-slay the Mochni elite (offering is game currency only)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function apacheStr139(o){ return apachePick139(o).replace(/\{jade\}/g,String(APACHE139.codex.jade)).replace(/\{offering\}/g,String(APACHE139.codex.offering)); }
-function apacheCellDone139(k){ return !!(SAVE.seen && SAVE.seen[k]); }
+function apacheCellDone139(k){ return _nhSeen(k); }
 function regionApacheState139(){ const seen=APACHE139_CELLS.filter(apacheCellDone139).length; const total=APACHE139_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionApacheHtml139(){ const st=regionApacheState139(); let h="<b style='color:#e8eef8'>"+apacheStr139(APACHE139_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.apacheRegionDone? apacheStr139(APACHE139_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+apacheStr139(APACHE139_CODEX_STR.gate)+"</span><br>";
@@ -18292,7 +18283,7 @@ const JEWISH138_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Offer {offering} jade to open", ja:"獻納 {offering} 玉開門", ko:"헌납 {offering} 옥 개문"},
   trialNote:{ zh:"或試煉討伐戴伯克・附靈相精英開門（獻納只係遊戲貨幣，唔係供品）", en:"or trial-slay the Dybbuk elite (offering is game currency only)", ja:"或試煉討伐開門", ko:"또는 시련 토벌 개문"} };
 function jewishStr138(o){ return jewishPick138(o).replace(/\{jade\}/g,String(JEWISH138.codex.jade)).replace(/\{offering\}/g,String(JEWISH138.codex.offering)); }
-function jewishCellDone138(k){ return !!(SAVE.seen && SAVE.seen[k]); }
+function jewishCellDone138(k){ return _nhSeen(k); }
 function regionJewishState138(){ const seen=JEWISH138_CELLS.filter(jewishCellDone138).length; const total=JEWISH138_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionJewishHtml138(){ const st=regionJewishState138(); let h="<b style='color:#e8eef8'>"+jewishStr138(JEWISH138_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.jewishRegionDone? jewishStr138(JEWISH138_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+jewishStr138(JEWISH138_CODEX_STR.gate)+"</span><br>";
@@ -18317,7 +18308,7 @@ const SERER137_CODEX_STR = {
   trialNote:{ zh:"試煉討伐塔哈爾・裁斷相精英（塞雷爾裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Takhar Judgement Aspect elite in the Serer Rift region; the donation is game currency, never an offering.", ja:"試煉で塔哈爾・裁斷相精英（塞雷爾裂境区域）を討伐しても開門できる；獻納はゲーム通貨であり、供物ではない。", ko:"시련으로 타카르·재단상 정예를 쓰러뜨려도 문이 열린다; 헌납은 게임 통화이며 공물이 아니다。"} };
 
 function sererStr137(o){ return sererPick137(o).replace(/\{jade\}/g,String(SERER137.codex.jade)).replace(/\{offering\}/g,String(SERER137.codex.offering)); }
-function sererCellDone137(k){ return !!(SAVE.seen && SAVE.seen[k]); }
+function sererCellDone137(k){ return _nhSeen(k); }
 function regionSererState137(){ const seen=SERER137_CELLS.filter(sererCellDone137).length; const total=SERER137_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionSererHtml137(){ const st=regionSererState137(); let h="<b style='color:#e8eef8'>"+sererStr137(SERER137_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.sererRegionDone? sererStr137(SERER137_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+sererStr137(SERER137_CODEX_STR.gate)+"</span><br>";
@@ -18343,7 +18334,7 @@ const BAGANDA136_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open the gate", ja:"獻納 {offering} 玉で開門", ko:"헌납 {offering} 옥으로 개문"},
   trialNote:{ zh:"試煉討伐穆西西・地震相精英（布干達裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Musisi Earthquake Aspect elite in the Baganda Rift region; the donation is game currency, never an offering.", ja:"試煉で穆西西・地震相精英（布干達裂境区域）を討伐しても開門できる；獻納はゲーム通貨であり、供物ではない。", ko:"시련으로 가르강튀아 거인상 정예를 쓰러뜨려도 문이 열린다; 헌납은 게임 통화이며 공물이 아니다。"} };
 function bagandaStr136(o){ return bagandaPick136(o).replace(/\{jade\}/g,String(BAGANDA136.codex.jade)).replace(/\{offering\}/g,String(BAGANDA136.codex.offering)); }
-function bagandaCellDone136(k){ return !!(SAVE.seen && SAVE.seen[k]); }
+function bagandaCellDone136(k){ return _nhSeen(k); }
 function regionBagandaState136(){ const seen=BAGANDA136_CELLS.filter(bagandaCellDone136).length; const total=BAGANDA136_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionBagandaHtml136(){ const st=regionBagandaState136(); let h="<b style='color:#e8eef8'>"+bagandaStr136(BAGANDA136_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.bagandaRegionDone? bagandaStr136(BAGANDA136_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+bagandaStr136(BAGANDA136_CODEX_STR.gate)+"</span><br>";
@@ -18368,7 +18359,7 @@ const FRANCE135_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open the gate", ja:"獻納 {offering} 玉で開門", ko:"헌납 {offering} 옥으로 개문"},
   trialNote:{ zh:"試煉討伐加爾岡・巨人相精英（熱沃丹裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Gargantua Giant Aspect elite in the Gévaudan Rift region; the donation is game currency, never an offering.", ja:"試煉で加爾岡・巨人相精英（熱沃丹裂境区域）を討伐しても開門できる；獻納はゲーム通貨であり、供物ではない。", ko:"시련으로 가르강튀아 거인상 정예를 쓰러뜨려도 문이 열린다; 헌납은 게임 통화이며 공물이 아니다。"} };
 function franceStr135(o){ return francePick135(o).replace(/\{jade\}/g,String(FRANCE135.codex.jade)).replace(/\{offering\}/g,String(FRANCE135.codex.offering)); }
-function franceCellDone135(k){ return !!(SAVE.seen && SAVE.seen[k]); }
+function franceCellDone135(k){ return _nhSeen(k); }
 function regionFranceState135(){ const seen=FRANCE135_CELLS.filter(franceCellDone135).length; const total=FRANCE135_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionFranceHtml135(){ const st=regionFranceState135(); let h="<b style='color:#e8eef8'>"+franceStr135(FRANCE135_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.franceRegionDone? franceStr135(FRANCE135_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+franceStr135(FRANCE135_CODEX_STR.gate)+"</span><br>";
@@ -18394,7 +18385,7 @@ const MAASAI134_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open the gate", ja:"獻納 {offering} 玉で開門", ko:"헌납 {offering} 옥으로 개문"},
   trialNote:{ zh:"試煉討伐紅鬃獅王相精英（塞倫蓋蒂裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Red-maned Lion King Aspect elite in the Serengeti Rift region; the donation is game currency, never an offering.", ja:"試煉で紅鬃獅王相精英（塞倫蓋蒂裂境区域）を討伐しても開門できる；獻納はゲーム通貨であり、供物ではない。", ko:"시련으로 붉은 갈기 사자왕상 정예를 쓰러뜨려도 문이 열린다; 헌납은 게임 통화이며 공물이 아니다。"} };
 function maasaiStr134(o){ return maasaiPick134(o).replace(/\{jade\}/g,String(MAASAI134.codex.jade)).replace(/\{offering\}/g,String(MAASAI134.codex.offering)); }
-function maasaiCellDone134(k){ return !!(SAVE.seen && SAVE.seen[k]); }
+function maasaiCellDone134(k){ return _nhSeen(k); }
 function regionMaasaiState134(){ const seen=MAASAI134_CELLS.filter(maasaiCellDone134).length; const total=MAASAI134_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionMaasaiHtml134(){ const st=regionMaasaiState134(); let h="<b style='color:#f8e0d0'>"+maasaiStr134(MAASAI134_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.maasaiRegionDone? maasaiStr134(MAASAI134_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+maasaiStr134(MAASAI134_CODEX_STR.gate)+"</span><br>";
@@ -18420,7 +18411,7 @@ const LLANOS133_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open the gate", ja:"獻納 {offering} 玉で開門", ko:"헌납 {offering} 옥으로 개문"},
   trialNote:{ zh:"試煉討伐 La Sayona・塞約娜相精英（奧里諾科裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the La Sayona Vengeance Aspect elite in the Orinoco Rift region; the donation is game currency, never an offering.", ja:"試煉で La Sayona・塞約娜相精英（奧里諾科裂境区域）を討伐しても開門できる；獻納はゲーム通貨であり、供物ではない。", ko:"시련으로 라 사요나 복수상 정예를 쓰러뜨려도 문이 열린다; 헌납은 게임 통화이며 공물이 아니다。"} };
 function llanosStr133(o){ return llanosPick133(o).replace(/\{jade\}/g,String(LLANOS133.codex.jade)).replace(/\{offering\}/g,String(LLANOS133.codex.offering)); }
-function llanosCellDone133(k){ return !!(SAVE.seen && SAVE.seen[k]); }
+function llanosCellDone133(k){ return _nhSeen(k); }
 function regionLlanosState133(){ const seen=LLANOS133_CELLS.filter(llanosCellDone133).length; const total=LLANOS133_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionLlanosHtml133(){ const st=regionLlanosState133(); let h="<b style='color:#f8d8e8'>"+llanosStr133(LLANOS133_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.llanosRegionDone? llanosStr133(LLANOS133_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+llanosStr133(LLANOS133_CODEX_STR.gate)+"</span><br>";
@@ -18446,7 +18437,7 @@ const IROQUOIS132_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open the gate", ja:"獻納 {offering} 玉で開門", ko:"헌납 {offering} 옥으로 개문"},
   trialNote:{ zh:"試煉討伐 Otneyarheh・石人相精英（飛首裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Otneyarheh Stone-giant Aspect elite in the Flying-Head Rift region; the donation is game currency, never an offering.", ja:"試煉で Otneyarheh・石人相精英（飛首裂境区域）を討伐しても開門できる；獻納はゲーム通貨であり、供物ではない。", ko:"시련으로 오트네야르헤 석인상 정예를 쓰러뜨려도 문이 열린다; 헌납은 게임 통화이며 공물이 아니다。"} };
 function iroquoisStr132(o){ return iroquoisPick132(o).replace(/\{jade\}/g,String(IROQUOIS132.codex.jade)).replace(/\{offering\}/g,String(IROQUOIS132.codex.offering)); }
-function iroquoisCellDone132(k){ return !!(SAVE.seen && SAVE.seen[k]); }
+function iroquoisCellDone132(k){ return _nhSeen(k); }
 function regionIroquoisState132(){ const seen=IROQUOIS132_CELLS.filter(iroquoisCellDone132).length; const total=IROQUOIS132_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionIroquoisHtml132(){ const st=regionIroquoisState132(); let h="<b style='color:#f0e4f8'>"+iroquoisStr132(IROQUOIS132_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.iroquoisRegionDone? iroquoisStr132(IROQUOIS132_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+iroquoisStr132(IROQUOIS132_CODEX_STR.gate)+"</span><br>";
@@ -18472,7 +18463,7 @@ const KAZAKH131_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open the gate", ja:"獻納 {offering} 玉で開門", ko:"헌납 {offering} 옥으로 개문"},
   trialNote:{ zh:"試煉討伐 Alpamys・阿爾帕梅斯英雄相精英（七河裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Alpamys Epic-hero Aspect elite in the Zhetisu Rift region; the donation is game currency, never an offering.", ja:"試煉で Alpamys・阿爾帕梅斯英雄相精英（七河裂境区域）を討伐しても開門できる；獻納はゲーム通貨であり、供物ではない。", ko:"시련으로 알파므스 영웅상 정예를 쓰러뜨려도 문이 열린다; 헌납은 게임 통화이며 공물이 아니다。"} };
 function kazakhStr131(o){ return kazakhPick131(o).replace(/\{jade\}/g,String(KAZAKH131.codex.jade)).replace(/\{offering\}/g,String(KAZAKH131.codex.offering)); }
-function kazakhCellDone131(k){ return !!(SAVE.seen && SAVE.seen[k]); }
+function kazakhCellDone131(k){ return _nhSeen(k); }
 function regionKazakhState131(){ const seen=KAZAKH131_CELLS.filter(kazakhCellDone131).length; const total=KAZAKH131_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionKazakhHtml131(){ const st=regionKazakhState131(); let h="<b style='color:#e8f2d8'>"+kazakhStr131(KAZAKH131_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.kazakhRegionDone? kazakhStr131(KAZAKH131_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+kazakhStr131(KAZAKH131_CODEX_STR.gate)+"</span><br>";
@@ -18498,7 +18489,7 @@ const SLOVAK130_CODEX_STR = {
   offering:{ zh:"獻納 {offering} 玉開門", en:"Donate {offering} jade to open the gate", ja:"獻納 {offering} 玉で開門", ko:"헌납 {offering} 옥으로 개문"},
   trialNote:{ zh:"試煉討伐 Kriváň・山靈相精英（克里萬裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Kriváň Mountain-spirit Aspect elite in the Kriváň Rift region; the donation is game currency, never an offering.", ja:"試煉で Kriváň・山霊相精英（克里萬裂境區域）を討伐しても開門できる；獻納はゲーム通貨であり、供物ではない。", ko:"시련으로 크리반 산령상 정예를 쓰러뜨려도 문이 열린다; 헌납은 게임 통화이며 공물이 아니다。"} };
 function slovakStr130(o){ return slovakPick130(o).replace(/\{jade\}/g,String(SLOVAK130.codex.jade)).replace(/\{offering\}/g,String(SLOVAK130.codex.offering)); }
-function slovakCellDone130(k){ return !!(SAVE.seen && SAVE.seen[k]); }
+function slovakCellDone130(k){ return _nhSeen(k); }
 function regionSlovakState130(){ const seen=SLOVAK130_CELLS.filter(slovakCellDone130).length; const total=SLOVAK130_CELLS.length; return { seen, total, done: seen>=total }; }
 function regionSlovakHtml130(){ const st=regionSlovakState130(); let h="<b style='color:#e8f2d8'>"+slovakStr130(SLOVAK130_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.slovakRegionDone? slovakStr130(SLOVAK130_CODEX_STR.doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+slovakStr130(SLOVAK130_CODEX_STR.gate)+"</span><br>";
@@ -18945,7 +18936,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐尤魯古・蒼白相精英（多貢裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Yurugu pale-aspect elite in the Dogon Rift region; the donation is game currency, never an offering.", ja:"試練で蒼白相ユルグ精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 창백상 유루구 정예를 처치해도 문이 열린다; 헌납은 게임 통화이며 공물이 아니다."}
 };
 function dogonStr113(o){ return L(o);}
-function dogonCellDone113(k){ if(k==="hogon113") return dogonGateOpen113(); return!!(SAVE.seen && SAVE.seen[k]);}
+function dogonCellDone113(k){ return _nhCellDone(k,"hogon113","dogonGateOpen113"); }
 function regionDogonState113(){ const seen=DOGON_CELLS.filter(dogonCellDone113).length; const total=DOGON_CELLS.length; return { seen, total, done: seen>=total};}
 function regionDogonHtml113(){ const st=regionDogonState113(); let h="<b style='color:#d8f0f8'>"+dogonStr113(DOGON_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.dogonRegionDone? dogonStr113(DOGON_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+dogonStr113(DOGON_CODEX_STR.gate)+"</span><br>";
@@ -18971,7 +18962,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐多多・食人相精英（豪薩裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Dodo man-eater-aspect elite in the Hausa Rift region; the donation is game currency, never an offering.", ja:"試練で食人相ドド精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 식인상 도도 정예를 처치해도 문이 열린다; 헌납은 게임 통화이며 공물이 아니다."}
 };
 function hausaStr112(o){ return L(o);}
-function hausaCellDone112(k){ if(k==="daurama112") return hausaGateOpen112(); return!!(SAVE.seen && SAVE.seen[k]);}
+function hausaCellDone112(k){ return _nhCellDone(k,"daurama112","hausaGateOpen112"); }
 function regionHausaState112(){ const seen=HAUSA_CELLS.filter(hausaCellDone112).length; const total=HAUSA_CELLS.length; return { seen, total, done: seen>=total};}
 function regionHausaHtml112(){ const st=regionHausaState112(); let h="<b style='color:#f8ecc8'>"+hausaStr112(HAUSA_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.hausaRegionDone? hausaStr112(HAUSA_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+hausaStr112(HAUSA_CODEX_STR.gate)+"</span><br>";
@@ -18997,7 +18988,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐莫漢・深淵相精英（哥倫比亞裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Mohan abyss-aspect elite in the Colombia Rift region; the donation is game currency, never an offering.", ja:"試練で深淵相モハン精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 심연상 모한 정예를 처치해도 문이 열린다; 헌납은 게임 통화이며 공물이 아니다."}
 };
 function colombiaStr111(o){ return L(o);}
-function colombiaCellDone111(k){ if(k==="bochica111") return colombiaGateOpen111(); return!!(SAVE.seen && SAVE.seen[k]);}
+function colombiaCellDone111(k){ return _nhCellDone(k,"bochica111","colombiaGateOpen111"); }
 function regionColombiaState111(){ const seen=COLOMBIA_CELLS.filter(colombiaCellDone111).length; const total=COLOMBIA_CELLS.length; return { seen, total, done: seen>=total};}
 function regionColombiaHtml111(){ const st=regionColombiaState111(); let h="<b style='color:#f8ecc8'>"+colombiaStr111(COLOMBIA_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.colombiaRegionDone? colombiaStr111(COLOMBIA_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+colombiaStr111(COLOMBIA_CODEX_STR.gate)+"</span><br>";
@@ -19023,7 +19014,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐托姆特・爐火相精英（瑞典裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Tomte hearth-aspect elite in the Sweden Rift region; the donation is game currency, never an offering.", ja:"試練で炉火相トムテ精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 화로상 톰테 정예를 처치해도 문이 열린다; 헌납은 게임 통화이며 공물이 아니다."}
 };
 function swedenStr110(o){ return L(o);}
-function swedenCellDone110(k){ if(k==="freyr110") return swedenGateOpen110(); return!!(SAVE.seen && SAVE.seen[k]);}
+function swedenCellDone110(k){ return _nhCellDone(k,"freyr110","swedenGateOpen110"); }
 function regionSwedenState110(){ const seen=SWEDEN_CELLS.filter(swedenCellDone110).length; const total=SWEDEN_CELLS.length; return { seen, total, done: seen>=total};}
 function regionSwedenHtml110(){ const st=regionSwedenState110(); let h="<b style='color:#d8f0dc'>"+swedenStr110(SWEDEN_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.swedenRegionDone? swedenStr110(SWEDEN_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+swedenStr110(SWEDEN_CODEX_STR.gate)+"</span><br>";
@@ -19048,7 +19039,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐沃德尼克・湖心相精英（波希米亞裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Vodnik lake-aspect elite in the Bohemia Rift region; the donation is game currency, never an offering.", ja:"試練で湖心相ヴォドニーク精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 호심상 보드니크 정예를 처치해도 문이 열린다; 헌납은 게임 통화이며 공물이 아니다."}
 };
 function bohemiaStr109(o){ return L(o);}
-function bohemiaCellDone109(k){ if(k==="wenceslas109") return bohemiaGateOpen109(); return!!(SAVE.seen && SAVE.seen[k]);}
+function bohemiaCellDone109(k){ return _nhCellDone(k,"wenceslas109","bohemiaGateOpen109"); }
 function regionBohemiaState109(){ const seen=BOHEMIA_CELLS.filter(bohemiaCellDone109).length; const total=BOHEMIA_CELLS.length; return { seen, total, done: seen>=total};}
 function regionBohemiaHtml109(){ const st=regionBohemiaState109(); let h="<b style='color:#f8ecc8'>"+bohemiaStr109(BOHEMIA_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.bohemiaRegionDone? bohemiaStr109(BOHEMIA_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+bohemiaStr109(BOHEMIA_CODEX_STR.gate)+"</span><br>";
@@ -19073,7 +19064,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐尼瑟・穀倉相精英（丹麥裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Nisse barn-aspect elite in the Denmark Rift region; the donation is game currency, never an offering.", ja:"試練で穀倉相ニッセ精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 곡창상 니세 정예를 처치해도 문이 열린다; 헌납은 게임 통화이며 공물이 아니다."}
 };
 function denmarkStr108(o){ return L(o);}
-function denmarkCellDone108(k){ if(k==="holger108") return denmarkGateOpen108(); return!!(SAVE.seen && SAVE.seen[k]);}
+function denmarkCellDone108(k){ return _nhCellDone(k,"holger108","denmarkGateOpen108"); }
 function regionDenmarkState108(){ const seen=DENMARK_CELLS.filter(denmarkCellDone108).length; const total=DENMARK_CELLS.length; return { seen, total, done: seen>=total};}
 function regionDenmarkHtml108(){ const st=regionDenmarkState108(); let h="<b style='color:#f8ecc8'>"+denmarkStr108(DENMARK_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.denmarkRegionDone? denmarkStr108(DENMARK_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+denmarkStr108(DENMARK_CODEX_STR.gate)+"</span><br>";
@@ -19099,7 +19090,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐盧比索門・滿月相精英（葡萄牙裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Lobisomem full-moon aspect elite in the Portugal Rift region; the donation is game currency, never an offering.", ja:"試練で満月相ロビゾーメン精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 만월상 로비조멘 정예를 처치해도 문이 열린다; 헌납은 게임 통화이며 공물이 아니다."}
 };
 function portugalStr107(o){ return L(o);}
-function portugalCellDone107(k){ if(k==="restelo107") return portugalGateOpen107(); return!!(SAVE.seen && SAVE.seen[k]);}
+function portugalCellDone107(k){ return _nhCellDone(k,"restelo107","portugalGateOpen107"); }
 function regionPortugalState107(){ const seen=PORTUGAL_CELLS.filter(portugalCellDone107).length; const total=PORTUGAL_CELLS.length; return { seen, total, done: seen>=total};}
 function regionPortugalHtml107(){ const st=regionPortugalState107(); let h="<b style='color:#f8ecc8'>"+portugalStr107(PORTUGAL_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.portugalRegionDone? portugalStr107(PORTUGAL_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+portugalStr107(PORTUGAL_CODEX_STR.gate)+"</span><br>";
@@ -19125,7 +19116,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐茲米伊・三首相精英（烏克蘭裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the three-headed Zmiy elite in the Ukraine Rift region; the donation is game currency, never an offering.", ja:"試練で三首相ズミーイ精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 삼수상 즈미이 정예를 처치해도 문이 열린다; 헌납은 게임 통화이며 공물이 아니다."}
 };
 function ukraineStr106(o){ return L(o);}
-function ukraineCellDone106(k){ if(k==="mokosh106") return ukraineGateOpen106(); return!!(SAVE.seen && SAVE.seen[k]);}
+function ukraineCellDone106(k){ return _nhCellDone(k,"mokosh106","ukraineGateOpen106"); }
 function regionUkraineState106(){ const seen=UKRAINE_CELLS.filter(ukraineCellDone106).length; const total=UKRAINE_CELLS.length; return { seen, total, done: seen>=total};}
 function regionUkraineHtml106(){ const st=regionUkraineState106(); let h="<b style='color:#f8ecc8'>"+ukraineStr106(UKRAINE_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.ukraineRegionDone? ukraineStr106(UKRAINE_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+ukraineStr106(UKRAINE_CODEX_STR.gate)+"</span><br>";
@@ -19150,7 +19141,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐胡爾巨鳥王精英（索馬里裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the huur-king elite in the Somali Rift region; the donation is game currency, never an offering.", ja:"試練でフール巨鳥王精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 후르 거조왕 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function somaliStr105(o){ return L(o);}
-function somaliCellDone105(k){ if(k==="arawelo105") return somaliGateOpen105(); return!!(SAVE.seen && SAVE.seen[k]);}
+function somaliCellDone105(k){ return _nhCellDone(k,"arawelo105","somaliGateOpen105"); }
 function regionSomaliState105(){ const seen=SOMALI_CELLS.filter(somaliCellDone105).length; const total=SOMALI_CELLS.length; return { seen, total, done: seen>=total};}
 function regionSomaliHtml105(){ const st=regionSomaliState105(); let h="<b style='color:#f8e8c8'>"+somaliStr105(SOMALI_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.somaliRegionDone? somaliStr105(SOMALI_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+somaliStr105(SOMALI_CODEX_STR.gate)+"</span><br>";
@@ -19175,7 +19166,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐恩孔迪精英（卡倫加裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the nkondi elite in the Kalunga Rift region; the donation is game currency, never an offering.", ja:"試練でンコンディ精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 은콘디 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function kalungaStr104(o){ return L(o);}
-function kalungaCellDone104(k){ if(k==="kimpavita104") return kalungaGateOpen104(); return!!(SAVE.seen && SAVE.seen[k]);}
+function kalungaCellDone104(k){ return _nhCellDone(k,"kimpavita104","kalungaGateOpen104"); }
 function regionKalungaState104(){ const seen=KONGO_CELLS.filter(kalungaCellDone104).length; const total=KONGO_CELLS.length; return { seen, total, done: seen>=total};}
 function regionKalungaHtml104(){ const st=regionKalungaState104(); let h="<b style='color:#d8f0f8'>"+kalungaStr104(KONGO_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.kalungaRegionDone? kalungaStr104(KONGO_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+kalungaStr104(KONGO_CODEX_STR.gate)+"</span><br>";
@@ -19201,7 +19192,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐萬納帕甘精英（愛沙尼亞裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Vanapagan elite in the Estonia Rift region; the donation is game currency, never an offering.", ja:"試練でヴァナパガン精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 바나파간 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function estoniaStr103(o){ return L(o);}
-function estoniaCellDone103(k){ if(k==="kalevipoeg103") return estoniaGateOpen103(); return!!(SAVE.seen && SAVE.seen[k]);}
+function estoniaCellDone103(k){ return _nhCellDone(k,"kalevipoeg103","estoniaGateOpen103"); }
 function regionEstoniaState103(){ const seen=EST_CELLS.filter(estoniaCellDone103).length; const total=EST_CELLS.length; return { seen, total, done: seen>=total};}
 function regionEstoniaHtml103(){ const st=regionEstoniaState103(); let h="<b style='color:#e8f4d0'>"+estoniaStr103(EST_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.estoniaRegionDone? estoniaStr103(EST_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+estoniaStr103(EST_CODEX_STR.gate)+"</span><br>";
@@ -19226,7 +19217,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐大庫埃萊布雷精英（阿斯圖里亞斯裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Grand Cuelebre elite in the Asturias Rift region; the donation is game currency, never an offering.", ja:"試練で大クエレベレの精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 대쿠엘레브레 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function asturiasStr102(o){ return L(o);}
-function asturiasCellDone102(k){ if(k==="nuberu102") return asturiasGateOpen102(); return!!(SAVE.seen && SAVE.seen[k]);}
+function asturiasCellDone102(k){ return _nhCellDone(k,"nuberu102","asturiasGateOpen102"); }
 function regionAsturiasState102(){ const seen=AST_CELLS.filter(asturiasCellDone102).length; const total=AST_CELLS.length; return { seen, total, done: seen>=total};}
 function regionAsturiasHtml102(){ const st=regionAsturiasState102(); let h="<b style='color:#d8ecf8'>"+asturiasStr102(AST_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.asturiasRegionDone? asturiasStr102(AST_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+asturiasStr102(AST_CODEX_STR.gate)+"</span><br>";
@@ -19251,7 +19242,7 @@ offering:{ zh:"獻納 200 玉開門", en:"Donate 200 jade", ja:"玉 200 を献�
 trialNote:{ zh:"試煉討伐大布加恩精英（曼島裂境區域）亦可開門；獻納只係遊戲貨幣，唔係供品。", en:"Or open the gate by the trial: defeat the Grand Buggane elite in the Isle of Man Rift region; the donation is game currency, never an offering.", ja:"試練で大ブッゲーンの精鋭を倒しても開門できる；献納はゲーム通貨であり、供物ではない。", ko:"시련으로 대부가네 정예를 처치해도 문이 열린다; 헌납은 게임 화폐일 뿐 제물이 아니다."}
 };
 function isleofmanStr101(o){ return L(o);}
-function isleofmanCellDone101(k){ if(k==="manannan101") return isleofmanGateOpen101(); return!!(SAVE.seen && SAVE.seen[k]);}
+function isleofmanCellDone101(k){ return _nhCellDone(k,"manannan101","isleofmanGateOpen101"); }
 function regionIsleofmanState101(){ const seen=IOM_CELLS.filter(isleofmanCellDone101).length; const total=IOM_CELLS.length; return { seen, total, done: seen>=total};}
 function regionIsleofmanHtml101(){ const st=regionIsleofmanState101(); let h="<b style='color:#d8f0e4'>"+isleofmanStr101(IOM_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.isleofmanRegionDone? isleofmanStr101(IOM_CODEX_STR.doneTag):"")+"<br>";
 h+="<span style='opacity:.85'>"+isleofmanStr101(IOM_CODEX_STR.gate)+"</span><br>";
