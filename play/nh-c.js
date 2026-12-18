@@ -2364,7 +2364,7 @@ function dutchGateOpen116(){ return _nhGatePath("dutchGateOpen116","sinterklaas1
 function windmillWarnS116(){return _nhOpProp("guan-windmill116",()=>WINDMILL_CYCLE,"opWarnS","warnS");}
 function windmillCycleS116(){ return WINDMILL_CYCLE.calmS + windmillWarnS116() + WINDMILL_CYCLE.windowS; }
 function windmillPhaseAt116(x){ return _nhPhaseAt3(x,()=>WINDMILL_CYCLE.calmS,()=>windmillWarnS116(),"calm","warn","wind"); }
-function dutchWindmillPhase116(){ if(!G||!dutchGateOpen116()) return "calm"; return windmillPhaseAt116((G.time||0)%windmillCycleS116()); }
+function dutchWindmillPhase116(){return _nhGatePhase(()=>dutchGateOpen116(),x=>windmillPhaseAt116(x),()=>windmillCycleS116());}
 function windmillPhaseLeftS116(){ if(!G) return 0; const x=(G.time||0)%windmillCycleS116(); const ph=windmillPhaseAt116(x); if(ph==="calm") return Math.max(0, WINDMILL_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, WINDMILL_CYCLE.calmS+windmillWarnS116()-x); return Math.max(0, windmillCycleS116()-x); } /* WAVE-116-DUTCH：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function windmillAtkMul116(e){ if(!e||!isDutchType116(e.type)) return 1; if(dutchWindmillPhase116()!=="wind") return 1; let f=WINDMILL_CYCLE.atkMul; if(gearTier("po-windmill116")>0) f=Math.min(f, WINDMILL_CYCLE.gearAtkMul); if(hasRuneCond("windmillWard116")) f=Math.min(f, WINDMILL_CYCLE.runeAtkMul); return f; }
 function windmillMarkMul116(src){ if(!src||!isDutchType116(src.type)) return 1; if(dutchWindmillPhase116()!=="wind") return 1; let m=WINDMILL_CYCLE.markMul; if(hasRuneCond("windmillWard116")) m=Math.min(m, WINDMILL_CYCLE.runeMarkMul); if(hasRuneCond("dutchWard116")) m=Math.min(m, WINDMILL_CYCLE.sigilMarkMul); return m; } /* WAVE-116-DUTCH：風車標記傷 — 玩家受擊結算嗰點消費（印＝計） */
@@ -3246,7 +3246,7 @@ function asturiasGateOpen102(){ return _nhGatePath("asturiasGateOpen102","nuberu
 function stormWarnS102(){return _nhOpProp("guan-storm102",()=>NUBERU_CYCLE,"opWarnS","warnS");}
 function stormCycleS102(){ return NUBERU_CYCLE.calmS + stormWarnS102() + NUBERU_CYCLE.windowS; }
 function stormPhaseAt102(x){ return _nhPhaseAt3(x,()=>NUBERU_CYCLE.calmS,()=>stormWarnS102(),"calm","warn","storm"); }
-function asturiasStormPhase102(){ if(!G||!asturiasGateOpen102()) return "calm"; return stormPhaseAt102((G.time||0)%stormCycleS102()); }
+function asturiasStormPhase102(){return _nhGatePhase(()=>asturiasGateOpen102(),x=>stormPhaseAt102(x),()=>stormCycleS102());}
 function stormPhaseLeftS102(){ if(!G) return 0; const x=(G.time||0)%stormCycleS102(); const ph=stormPhaseAt102(x); if(ph==="calm") return Math.max(0, NUBERU_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, NUBERU_CYCLE.calmS+stormWarnS102()-x); return Math.max(0, stormCycleS102()-x); } /* WAVE-102-ASTURIAS：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function stormAtkMul102(e){ if(!e||e.hoardPile102||!isAsturiasType102(e.type)) return 1; if(asturiasStormPhase102()!=="storm") return 1; let f=NUBERU_CYCLE.atkMul; if(gearTier("po-storm102")>0) f=Math.min(f, NUBERU_CYCLE.gearAtkMul); if(hasRuneCond("nuberuWard102")) f=Math.min(f, NUBERU_CYCLE.runeAtkMul); return f; }
 function stormMarkMul102(src){ if(!src||src.hoardPile102||!isAsturiasType102(src.type)) return 1; if(asturiasStormPhase102()!=="storm") return 1; let m=NUBERU_CYCLE.markMul; if(hasRuneCond("nuberuWard102")) m=Math.min(m, NUBERU_CYCLE.runeMarkMul); if(hasRuneCond("asturiasWard")) m=Math.min(m, NUBERU_CYCLE.sigilMarkMul); return m; } /* WAVE-102-ASTURIAS：雷霆標記傷 — 玩家受擊結算嗰點消費（印＝計） */
@@ -3295,7 +3295,7 @@ function isleofmanGateOpen101(){ return _nhGatePath("isleofmanGateOpen101","mana
 function cloakWarnS101(){return _nhOpProp("guan-cloak101",()=>MANNANAN_CYCLE,"opWarnS","warnS");}
 function cloakCycleS101(){ return MANNANAN_CYCLE.calmS + cloakWarnS101() + MANNANAN_CYCLE.windowS; }
 function cloakPhaseAt101(x){ return _nhPhaseAt3(x,()=>MANNANAN_CYCLE.calmS,()=>cloakWarnS101(),"calm","warn","cloak"); }
-function isleofmanCloakPhase101(){ if(!G||!isleofmanGateOpen101()) return "calm"; return cloakPhaseAt101((G.time||0)%cloakCycleS101()); }
+function isleofmanCloakPhase101(){return _nhGatePhase(()=>isleofmanGateOpen101(),x=>cloakPhaseAt101(x),()=>cloakCycleS101());}
 function cloakPhaseLeftS101(){ if(!G) return 0; const x=(G.time||0)%cloakCycleS101(); const ph=cloakPhaseAt101(x); if(ph==="calm") return Math.max(0, MANNANAN_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, MANNANAN_CYCLE.calmS+cloakWarnS101()-x); return Math.max(0, cloakCycleS101()-x); } /* WAVE-101-ISLEOFMAN：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function cloakAtkMul101(e){ if(!e||!isManxType101(e.type)) return 1; if(isleofmanCloakPhase101()!=="cloak") return 1; let f=MANNANAN_CYCLE.atkMul; if(gearTier("po-cloak101")>0) f=Math.min(f, MANNANAN_CYCLE.gearAtkMul); if(hasRuneCond("cloakWard101")) f=Math.min(f, MANNANAN_CYCLE.runeAtkMul); return f; }
 function cloakMarkMul101(src){ if(!src||!isManxType101(src.type)) return 1; if(isleofmanCloakPhase101()!=="cloak") return 1; let m=MANNANAN_CYCLE.markMul; if(hasRuneCond("cloakWard101")) m=Math.min(m, MANNANAN_CYCLE.runeMarkMul); if(hasRuneCond("isleofmanWard")) m=Math.min(m, MANNANAN_CYCLE.sigilMarkMul); return m; } /* WAVE-101-ISLEOFMAN：霧幔標記傷 — 玩家受擊結算嗰點消費（印＝計） */
