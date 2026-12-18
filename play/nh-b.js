@@ -24,6 +24,10 @@ function _nhStateBlast(k){ if(!G) return null; if(!G[k]) G[k]={ blast:null, laye
 function _nhStateStacks(k){ if(!G) return null; if(!G[k]) G[k]={ stacks:0 }; return G[k]; }
 /* NH-POLISH41: 422 op cond-prop -> _nhOpProp (existing) + 517 gear cond-prop -> _nhGearProp; names/call sites/strings/evaluation order verbatim, bespoke variants untouched */
 function _nhGearProp(w,o,a,b){ return gearTier(w)>0? o()[a] : o()[b]; }
+/* NH-POLISH42: 157 stone + 149 twin + 148 lean SpdMul/DmgMul uniform bodies -> 3 shared helpers (_nhStoneSpd/_nhTwinDmg/_nhLeanSpd; names/call sites/strings/order verbatim, bespoke variants untouched) */
+function _nhStoneSpd(k,o){ const c=(G)?G[k]:null; return (c&&c.stoneT>0)? o().petrifySpdMul : 1; }
+function _nhTwinDmg(e,a,b,f,o){ if(!e||(e.type!==a&&e.type!==b)) return 1; return f()? o().twinDmgMul : 1; }
+function _nhLeanSpd(v,p,a,g,o){ if(!v||(!v.x&&!v.y)||p()!=="window") return 1; const t=a(); const dot=(v.x*Math.cos(t)+v.y*Math.sin(t))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(o().withMul-1)*dot; return 1-(1-g())*(-dot); }
 /* WAVE-18-KOREA 韓國組 sprites（12×12・bake 同一出處；升龍形係螭龍 instance 形態 sprite — ASCEND 切 sprOverride） */
 /* NH-POLISH31: 3862 SPR bake assigns -> data table + loop (order/dups/palette/rows verbatim) */
 const _NH_SPR_B=[["dokkaebi",[
@@ -28106,7 +28110,7 @@ function liaoLeanAng290(){ if(!G) return 0; return (Math.floor((G.time||0)/liaot
 function liaoLeanArrow290(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(liaoLeanAng290()/(Math.PI/4))%8]; }
 function liaoDriftSpd290(){ let d=WAILAKI290.liaotide290.driftSpd; if(gearTier("cailiao290")>0) d=Math.min(d, WAILAKI290.liaotide290.gearDriftSpd); if(hasRuneCond("liaotideWard290")) d=Math.min(d, WAILAKI290.liaotide290.runeDriftSpd); return d; }
 function liaoAgainstMul290(){ let m=WAILAKI290.liaotide290.againstMul; if(gearTier("cailiao290")>0) m=Math.max(m, WAILAKI290.liaotide290.gearAgainstMul); if(hasRuneCond("wailakiWard290")) m=Math.max(m, WAILAKI290.liaotide290.runeAgainstMul); return m; }
-function liaoSpdMul290(v){ if(!v||(!v.x&&!v.y)||liaoPhase290()!=="window") return 1; const a=liaoLeanAng290(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(WAILAKI290.liaotide290.withMul-1)*dot; return 1-(1-liaoAgainstMul290())*(-dot); } /* WAVE-290-WAILAKI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function liaoSpdMul290(v){return _nhLeanSpd(v,()=>liaoPhase290(),()=>liaoLeanAng290(),()=>liaoAgainstMul290(),()=>WAILAKI290.liaotide290);} /* WAVE-290-WAILAKI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function liaoBlastDmg290(){return _nhGearProp("weiliao290",()=>WAILAKI290.liaotide290,"gearBlastDmg","blastDmg");}
 function liaoBlastTeleS290(){return _nhGearProp("weiliao290",()=>WAILAKI290.liaotide290,"gearBlastTeleS","blastTeleS");}
 function liaoRadius290(){ return _nhRuneProp("liaotideWard290",()=>WAILAKI290.liaotide290,"runeRadius","radius"); }
@@ -28118,7 +28122,7 @@ function twinwailakiresoBurstDmg290(){ return WAILAKI290.twinwailakireso290.burs
 function twinwailakiresoBurstRadius290(){ return _nhOpProp("bianliao290",()=>WAILAKI290.twinwailakireso290,"opBurstRadius","burstRadius"); }
 function twinwailakiresoHitLoss290(){ return _nhRuneProp("wailakiWard290",()=>WAILAKI290.twinwailakireso290,"runeHitLoss","hitLoss"); }
 function wailakiOther290(e){ return _nhTwinOther(e,"leftliao290","rightliao290"); }
-function wailakiDmgMul290(e){ if(!e||(e.type!=="leftliao290"&&e.type!=="rightliao290")) return 1; return wailakiOther290(e)? WAILAKI290.twinwailakireso290.twinDmgMul : 1; } /* WAVE-290-WAILAKI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function wailakiDmgMul290(e){return _nhTwinDmg(e,"leftliao290","rightliao290",()=>wailakiOther290(e),()=>WAILAKI290.twinwailakireso290);} /* WAVE-290-WAILAKI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function wailakiAtkMul290(e){ if(!e||(e.type!=="leftliao290"&&e.type!=="rightliao290")) return 1; return wailakiOther290(e)? 1 : WAILAKI290.twinwailakireso290.enrageAtkMul; } /* WAVE-290-WAILAKI：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function wailakiEcho290(e,dmg){ const c=wailakiState290(); if(!c||c.echoing||!(dmg>0)) return 0; const o=wailakiOther290(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinwailakiresoWard290"))? WAILAKI290.twinwailakireso290.runeEchoPct : WAILAKI290.twinwailakireso290.echoPct); /* WAVE-290-WAILAKI：雙漻符迴響 runeEchoPct（wailakiEcho290 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙漻迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-290-WAILAKI：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function wailakiHurt290(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourliao290")||{type:"devourliao290",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-290-WAILAKI：漻裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -28129,7 +28133,7 @@ function twinwailakiresoBurst290(){ if(!G||!G.player||!G.enemies) return 0; cons
   return n; } /* WAVE-290-WAILAKI 雙漻共鳴：疊滿清空＋雙漻裂擊 */
 function twinwailakiresoOnPlayerHit290(e, dmg){ const c=(G)?G.wailaki290:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinwailakiresoHitLoss290()); return c.layers; } /* WAVE-290-WAILAKI：受擊共鳴層 −1（懷拉基符 −0） */
 function liaoBlastInside290(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>liaoRadius290()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=WAILAKI290.liaotide290.gazeConeDeg*Math.PI/180; } /* WAVE-290-WAILAKI 漻裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function wailakiStoneSpdMul290(){ const c=(G)?G.wailaki290:null; return (c&&c.stoneT>0)? WAILAKI290.liaotide290.petrifySpdMul : 1; } /* WAVE-290-WAILAKI：緩速期玩家移速（玩家移速鏈消費） */
+function wailakiStoneSpdMul290(){return _nhStoneSpd("wailaki290",()=>WAILAKI290.liaotide290);} /* WAVE-290-WAILAKI：緩速期玩家移速（玩家移速鏈消費） */
 function liaoBlastResolve290(st,p){ if(!st||!p) return 0;
   if(liaoBlastInside290(st,p)){ const c=wailakiState290(); if(c) c.stoneT=Math.max(c.stoneT||0,WAILAKI290.liaotide290.petrifyS); dmgNum(p.x,p.y-64,"漻裂擊・緩速 "+WAILAKI290.liaotide290.petrifyS+" 秒（移速 ×"+WAILAKI290.liaotide290.petrifySpdMul+"）","#fff3e0",true); return wailakiHurt290(liaoBlastDmg290(),"漻裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-290-WAILAKI 漻裂擊 */
@@ -28217,7 +28221,7 @@ function cuiLeanAng291(){ if(!G) return 0; return (Math.floor((G.time||0)/cuitid
 function cuiLeanArrow291(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(cuiLeanAng291()/(Math.PI/4))%8]; }
 function cuiDriftSpd291(){ let d=HUPA291.cuitide291.driftSpd; if(gearTier("caicui291")>0) d=Math.min(d, HUPA291.cuitide291.gearDriftSpd); if(hasRuneCond("cuitideWard291")) d=Math.min(d, HUPA291.cuitide291.runeDriftSpd); return d; }
 function cuiAgainstMul291(){ let m=HUPA291.cuitide291.againstMul; if(gearTier("caicui291")>0) m=Math.max(m, HUPA291.cuitide291.gearAgainstMul); if(hasRuneCond("hupaWard291")) m=Math.max(m, HUPA291.cuitide291.runeAgainstMul); return m; }
-function cuiSpdMul291(v){ if(!v||(!v.x&&!v.y)||cuiPhase291()!=="window") return 1; const a=cuiLeanAng291(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(HUPA291.cuitide291.withMul-1)*dot; return 1-(1-cuiAgainstMul291())*(-dot); } /* WAVE-291-HUPA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function cuiSpdMul291(v){return _nhLeanSpd(v,()=>cuiPhase291(),()=>cuiLeanAng291(),()=>cuiAgainstMul291(),()=>HUPA291.cuitide291);} /* WAVE-291-HUPA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function cuiBlastDmg291(){return _nhGearProp("weicui291",()=>HUPA291.cuitide291,"gearBlastDmg","blastDmg");}
 function cuiBlastTeleS291(){return _nhGearProp("weicui291",()=>HUPA291.cuitide291,"gearBlastTeleS","blastTeleS");}
 function cuiRadius291(){ return _nhRuneProp("cuitideWard291",()=>HUPA291.cuitide291,"runeRadius","radius"); }
@@ -28229,7 +28233,7 @@ function twinhuparesoBurstDmg291(){ return HUPA291.twinhupareso291.burstDmg; }
 function twinhuparesoBurstRadius291(){ return _nhOpProp("biancui291",()=>HUPA291.twinhupareso291,"opBurstRadius","burstRadius"); }
 function twinhuparesoHitLoss291(){ return _nhRuneProp("hupaWard291",()=>HUPA291.twinhupareso291,"runeHitLoss","hitLoss"); }
 function hupaOther291(e){ return _nhTwinOther(e,"leftcui291","rightcui291"); }
-function hupaDmgMul291(e){ if(!e||(e.type!=="leftcui291"&&e.type!=="rightcui291")) return 1; return hupaOther291(e)? HUPA291.twinhupareso291.twinDmgMul : 1; } /* WAVE-291-HUPA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function hupaDmgMul291(e){return _nhTwinDmg(e,"leftcui291","rightcui291",()=>hupaOther291(e),()=>HUPA291.twinhupareso291);} /* WAVE-291-HUPA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function hupaAtkMul291(e){ if(!e||(e.type!=="leftcui291"&&e.type!=="rightcui291")) return 1; return hupaOther291(e)? 1 : HUPA291.twinhupareso291.enrageAtkMul; } /* WAVE-291-HUPA：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function hupaEcho291(e,dmg){ const c=hupaState291(); if(!c||c.echoing||!(dmg>0)) return 0; const o=hupaOther291(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinhuparesoWard291"))? HUPA291.twinhupareso291.runeEchoPct : HUPA291.twinhupareso291.echoPct); /* WAVE-291-HUPA：雙漼符迴響 runeEchoPct（hupaEcho291 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙漼迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-291-HUPA：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function hupaHurt291(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourcui291")||{type:"devourcui291",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-291-HUPA：漼裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -28240,7 +28244,7 @@ function twinhuparesoBurst291(){ if(!G||!G.player||!G.enemies) return 0; const c
   return n; } /* WAVE-291-HUPA 雙漼共鳴：疊滿清空＋雙漼裂擊 */
 function twinhuparesoOnPlayerHit291(e, dmg){ const c=(G)?G.hupa291:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinhuparesoHitLoss291()); return c.layers; } /* WAVE-291-HUPA：受擊共鳴層 −1（胡帕符 −0） */
 function cuiBlastInside291(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>cuiRadius291()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=HUPA291.cuitide291.gazeConeDeg*Math.PI/180; } /* WAVE-291-HUPA 漼裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function hupaStoneSpdMul291(){ const c=(G)?G.hupa291:null; return (c&&c.stoneT>0)? HUPA291.cuitide291.petrifySpdMul : 1; } /* WAVE-291-HUPA：緩速期玩家移速（玩家移速鏈消費） */
+function hupaStoneSpdMul291(){return _nhStoneSpd("hupa291",()=>HUPA291.cuitide291);} /* WAVE-291-HUPA：緩速期玩家移速（玩家移速鏈消費） */
 function cuiBlastResolve291(st,p){ if(!st||!p) return 0;
   if(cuiBlastInside291(st,p)){ const c=hupaState291(); if(c) c.stoneT=Math.max(c.stoneT||0,HUPA291.cuitide291.petrifyS); dmgNum(p.x,p.y-64,"漼裂擊・緩速 "+HUPA291.cuitide291.petrifyS+" 秒（移速 ×"+HUPA291.cuitide291.petrifySpdMul+"）","#fff3e0",true); return hupaHurt291(cuiBlastDmg291(),"漼裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-291-HUPA 漼裂擊 */
@@ -28328,7 +28332,7 @@ function mianLeanAng292(){ if(!G) return 0; return (Math.floor((G.time||0)/miant
 function mianLeanArrow292(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(mianLeanAng292()/(Math.PI/4))%8]; }
 function mianDriftSpd292(){ let d=KARUK292.miantide292.driftSpd; if(gearTier("caimian292")>0) d=Math.min(d, KARUK292.miantide292.gearDriftSpd); if(hasRuneCond("miantideWard292")) d=Math.min(d, KARUK292.miantide292.runeDriftSpd); return d; }
 function mianAgainstMul292(){ let m=KARUK292.miantide292.againstMul; if(gearTier("caimian292")>0) m=Math.max(m, KARUK292.miantide292.gearAgainstMul); if(hasRuneCond("karukWard292")) m=Math.max(m, KARUK292.miantide292.runeAgainstMul); return m; }
-function mianSpdMul292(v){ if(!v||(!v.x&&!v.y)||mianPhase292()!=="window") return 1; const a=mianLeanAng292(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(KARUK292.miantide292.withMul-1)*dot; return 1-(1-mianAgainstMul292())*(-dot); } /* WAVE-292-KARUK：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function mianSpdMul292(v){return _nhLeanSpd(v,()=>mianPhase292(),()=>mianLeanAng292(),()=>mianAgainstMul292(),()=>KARUK292.miantide292);} /* WAVE-292-KARUK：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function mianBlastDmg292(){return _nhGearProp("weimian292",()=>KARUK292.miantide292,"gearBlastDmg","blastDmg");}
 function mianBlastTeleS292(){return _nhGearProp("weimian292",()=>KARUK292.miantide292,"gearBlastTeleS","blastTeleS");}
 function mianRadius292(){ return _nhRuneProp("miantideWard292",()=>KARUK292.miantide292,"runeRadius","radius"); }
@@ -28340,7 +28344,7 @@ function twinkarukresoBurstDmg292(){ return KARUK292.twinkarukreso292.burstDmg; 
 function twinkarukresoBurstRadius292(){ return _nhOpProp("bianmian292",()=>KARUK292.twinkarukreso292,"opBurstRadius","burstRadius"); }
 function twinkarukresoHitLoss292(){ return _nhRuneProp("karukWard292",()=>KARUK292.twinkarukreso292,"runeHitLoss","hitLoss"); }
 function karukOther292(e){ return _nhTwinOther(e,"leftmian292","rightmian292"); }
-function karukDmgMul292(e){ if(!e||(e.type!=="leftmian292"&&e.type!=="rightmian292")) return 1; return karukOther292(e)? KARUK292.twinkarukreso292.twinDmgMul : 1; } /* WAVE-292-KARUK：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function karukDmgMul292(e){return _nhTwinDmg(e,"leftmian292","rightmian292",()=>karukOther292(e),()=>KARUK292.twinkarukreso292);} /* WAVE-292-KARUK：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function karukAtkMul292(e){ if(!e||(e.type!=="leftmian292"&&e.type!=="rightmian292")) return 1; return karukOther292(e)? 1 : KARUK292.twinkarukreso292.enrageAtkMul; } /* WAVE-292-KARUK：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function karukEcho292(e,dmg){ const c=karukState292(); if(!c||c.echoing||!(dmg>0)) return 0; const o=karukOther292(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinkarukresoWard292"))? KARUK292.twinkarukreso292.runeEchoPct : KARUK292.twinkarukreso292.echoPct); /* WAVE-292-KARUK：雙澠符迴響 runeEchoPct（karukEcho292 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澠迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-292-KARUK：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function karukHurt292(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourmian292")||{type:"devourmian292",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-292-KARUK：澠裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -28351,7 +28355,7 @@ function twinkarukresoBurst292(){ if(!G||!G.player||!G.enemies) return 0; const 
   return n; } /* WAVE-292-KARUK 雙澠共鳴：疊滿清空＋雙澠裂擊 */
 function twinkarukresoOnPlayerHit292(e, dmg){ const c=(G)?G.karuk292:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinkarukresoHitLoss292()); return c.layers; } /* WAVE-292-KARUK：受擊共鳴層 −1（卡魯克符 −0） */
 function mianBlastInside292(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>mianRadius292()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=KARUK292.miantide292.gazeConeDeg*Math.PI/180; } /* WAVE-292-KARUK 澠裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function karukStoneSpdMul292(){ const c=(G)?G.karuk292:null; return (c&&c.stoneT>0)? KARUK292.miantide292.petrifySpdMul : 1; } /* WAVE-292-KARUK：緩速期玩家移速（玩家移速鏈消費） */
+function karukStoneSpdMul292(){return _nhStoneSpd("karuk292",()=>KARUK292.miantide292);} /* WAVE-292-KARUK：緩速期玩家移速（玩家移速鏈消費） */
 function mianBlastResolve292(st,p){ if(!st||!p) return 0;
   if(mianBlastInside292(st,p)){ const c=karukState292(); if(c) c.stoneT=Math.max(c.stoneT||0,KARUK292.miantide292.petrifyS); dmgNum(p.x,p.y-64,"澠裂擊・緩速 "+KARUK292.miantide292.petrifyS+" 秒（移速 ×"+KARUK292.miantide292.petrifySpdMul+"）","#fff3e0",true); return karukHurt292(mianBlastDmg292(),"澠裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-292-KARUK 澠裂擊 */
@@ -28439,7 +28443,7 @@ function xieLeanAng293(){ if(!G) return 0; return (Math.floor((G.time||0)/xietid
 function xieLeanArrow293(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(xieLeanAng293()/(Math.PI/4))%8]; }
 function xieDriftSpd293(){ let d=YUROK293.xietide293.driftSpd; if(gearTier("caixie293")>0) d=Math.min(d, YUROK293.xietide293.gearDriftSpd); if(hasRuneCond("xietideWard293")) d=Math.min(d, YUROK293.xietide293.runeDriftSpd); return d; }
 function xieAgainstMul293(){ let m=YUROK293.xietide293.againstMul; if(gearTier("caixie293")>0) m=Math.max(m, YUROK293.xietide293.gearAgainstMul); if(hasRuneCond("yurokWard293")) m=Math.max(m, YUROK293.xietide293.runeAgainstMul); return m; }
-function xieSpdMul293(v){ if(!v||(!v.x&&!v.y)||xiePhase293()!=="window") return 1; const a=xieLeanAng293(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(YUROK293.xietide293.withMul-1)*dot; return 1-(1-xieAgainstMul293())*(-dot); } /* WAVE-293-YUROK：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function xieSpdMul293(v){return _nhLeanSpd(v,()=>xiePhase293(),()=>xieLeanAng293(),()=>xieAgainstMul293(),()=>YUROK293.xietide293);} /* WAVE-293-YUROK：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function xieBlastDmg293(){return _nhGearProp("weixie293",()=>YUROK293.xietide293,"gearBlastDmg","blastDmg");}
 function xieBlastTeleS293(){return _nhGearProp("weixie293",()=>YUROK293.xietide293,"gearBlastTeleS","blastTeleS");}
 function xieRadius293(){ return _nhRuneProp("xietideWard293",()=>YUROK293.xietide293,"runeRadius","radius"); }
@@ -28451,7 +28455,7 @@ function twinyurokresoBurstDmg293(){ return YUROK293.twinyurokreso293.burstDmg; 
 function twinyurokresoBurstRadius293(){ return _nhOpProp("bianxie293",()=>YUROK293.twinyurokreso293,"opBurstRadius","burstRadius"); }
 function twinyurokresoHitLoss293(){ return _nhRuneProp("yurokWard293",()=>YUROK293.twinyurokreso293,"runeHitLoss","hitLoss"); }
 function yurokOther293(e){ return _nhTwinOther(e,"leftxie293","rightxie293"); }
-function yurokDmgMul293(e){ if(!e||(e.type!=="leftxie293"&&e.type!=="rightxie293")) return 1; return yurokOther293(e)? YUROK293.twinyurokreso293.twinDmgMul : 1; } /* WAVE-293-YUROK：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function yurokDmgMul293(e){return _nhTwinDmg(e,"leftxie293","rightxie293",()=>yurokOther293(e),()=>YUROK293.twinyurokreso293);} /* WAVE-293-YUROK：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function yurokAtkMul293(e){ if(!e||(e.type!=="leftxie293"&&e.type!=="rightxie293")) return 1; return yurokOther293(e)? 1 : YUROK293.twinyurokreso293.enrageAtkMul; } /* WAVE-293-YUROK：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function yurokEcho293(e,dmg){ const c=yurokState293(); if(!c||c.echoing||!(dmg>0)) return 0; const o=yurokOther293(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinyurokresoWard293"))? YUROK293.twinyurokreso293.runeEchoPct : YUROK293.twinyurokreso293.echoPct); /* WAVE-293-YUROK：雙澥符迴響 runeEchoPct（yurokEcho293 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澥迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-293-YUROK：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function yurokHurt293(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourxie293")||{type:"devourxie293",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-293-YUROK：澥裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -28462,7 +28466,7 @@ function twinyurokresoBurst293(){ if(!G||!G.player||!G.enemies) return 0; const 
   return n; } /* WAVE-293-YUROK 雙澥共鳴：疊滿清空＋雙澥裂擊 */
 function twinyurokresoOnPlayerHit293(e, dmg){ const c=(G)?G.yurok293:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinyurokresoHitLoss293()); return c.layers; } /* WAVE-293-YUROK：受擊共鳴層 −1（尤羅克符 −0） */
 function xieBlastInside293(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>xieRadius293()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=YUROK293.xietide293.gazeConeDeg*Math.PI/180; } /* WAVE-293-YUROK 澥裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function yurokStoneSpdMul293(){ const c=(G)?G.yurok293:null; return (c&&c.stoneT>0)? YUROK293.xietide293.petrifySpdMul : 1; } /* WAVE-293-YUROK：緩速期玩家移速（玩家移速鏈消費） */
+function yurokStoneSpdMul293(){return _nhStoneSpd("yurok293",()=>YUROK293.xietide293);} /* WAVE-293-YUROK：緩速期玩家移速（玩家移速鏈消費） */
 function xieBlastResolve293(st,p){ if(!st||!p) return 0;
   if(xieBlastInside293(st,p)){ const c=yurokState293(); if(c) c.stoneT=Math.max(c.stoneT||0,YUROK293.xietide293.petrifyS); dmgNum(p.x,p.y-64,"澥裂擊・緩速 "+YUROK293.xietide293.petrifyS+" 秒（移速 ×"+YUROK293.xietide293.petrifySpdMul+"）","#fff3e0",true); return yurokHurt293(xieBlastDmg293(),"澥裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-293-YUROK 澥裂擊 */
@@ -28550,7 +28554,7 @@ function shiLeanAng294(){ if(!G) return 0; return (Math.floor((G.time||0)/shitid
 function shiLeanArrow294(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(shiLeanAng294()/(Math.PI/4))%8]; }
 function shiDriftSpd294(){ let d=TOLOWA294.shitide294.driftSpd; if(gearTier("caishi294")>0) d=Math.min(d, TOLOWA294.shitide294.gearDriftSpd); if(hasRuneCond("shitideWard294")) d=Math.min(d, TOLOWA294.shitide294.runeDriftSpd); return d; }
 function shiAgainstMul294(){ let m=TOLOWA294.shitide294.againstMul; if(gearTier("caishi294")>0) m=Math.max(m, TOLOWA294.shitide294.gearAgainstMul); if(hasRuneCond("tolowaWard294")) m=Math.max(m, TOLOWA294.shitide294.runeAgainstMul); return m; }
-function shiSpdMul294(v){ if(!v||(!v.x&&!v.y)||shiPhase294()!=="window") return 1; const a=shiLeanAng294(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(TOLOWA294.shitide294.withMul-1)*dot; return 1-(1-shiAgainstMul294())*(-dot); } /* WAVE-294-TOLOWA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function shiSpdMul294(v){return _nhLeanSpd(v,()=>shiPhase294(),()=>shiLeanAng294(),()=>shiAgainstMul294(),()=>TOLOWA294.shitide294);} /* WAVE-294-TOLOWA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function shiBlastDmg294(){return _nhGearProp("weishi294",()=>TOLOWA294.shitide294,"gearBlastDmg","blastDmg");}
 function shiBlastTeleS294(){return _nhGearProp("weishi294",()=>TOLOWA294.shitide294,"gearBlastTeleS","blastTeleS");}
 function shiRadius294(){ return _nhRuneProp("shitideWard294",()=>TOLOWA294.shitide294,"runeRadius","radius"); }
@@ -28562,7 +28566,7 @@ function twintolowaresoBurstDmg294(){ return TOLOWA294.twintolowareso294.burstDm
 function twintolowaresoBurstRadius294(){ return _nhOpProp("bianshi294",()=>TOLOWA294.twintolowareso294,"opBurstRadius","burstRadius"); }
 function twintolowaresoHitLoss294(){ return _nhRuneProp("tolowaWard294",()=>TOLOWA294.twintolowareso294,"runeHitLoss","hitLoss"); }
 function tolowaOther294(e){ return _nhTwinOther(e,"leftshi294","rightshi294"); }
-function tolowaDmgMul294(e){ if(!e||(e.type!=="leftshi294"&&e.type!=="rightshi294")) return 1; return tolowaOther294(e)? TOLOWA294.twintolowareso294.twinDmgMul : 1; } /* WAVE-294-TOLOWA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function tolowaDmgMul294(e){return _nhTwinDmg(e,"leftshi294","rightshi294",()=>tolowaOther294(e),()=>TOLOWA294.twintolowareso294);} /* WAVE-294-TOLOWA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function tolowaAtkMul294(e){ if(!e||(e.type!=="leftshi294"&&e.type!=="rightshi294")) return 1; return tolowaOther294(e)? 1 : TOLOWA294.twintolowareso294.enrageAtkMul; } /* WAVE-294-TOLOWA：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function tolowaEcho294(e,dmg){ const c=tolowaState294(); if(!c||c.echoing||!(dmg>0)) return 0; const o=tolowaOther294(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twintolowaresoWard294"))? TOLOWA294.twintolowareso294.runeEchoPct : TOLOWA294.twintolowareso294.echoPct); /* WAVE-294-TOLOWA：雙澨符迴響 runeEchoPct（tolowaEcho294 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澨迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-294-TOLOWA：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function tolowaHurt294(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourshi294")||{type:"devourshi294",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-294-TOLOWA：澨裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -28573,7 +28577,7 @@ function twintolowaresoBurst294(){ if(!G||!G.player||!G.enemies) return 0; const
   return n; } /* WAVE-294-TOLOWA 雙澨共鳴：疊滿清空＋雙澨裂擊 */
 function twintolowaresoOnPlayerHit294(e, dmg){ const c=(G)?G.tolowa294:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twintolowaresoHitLoss294()); return c.layers; } /* WAVE-294-TOLOWA：受擊共鳴層 −1（托洛瓦符 −0） */
 function shiBlastInside294(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>shiRadius294()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=TOLOWA294.shitide294.gazeConeDeg*Math.PI/180; } /* WAVE-294-TOLOWA 澨裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function tolowaStoneSpdMul294(){ const c=(G)?G.tolowa294:null; return (c&&c.stoneT>0)? TOLOWA294.shitide294.petrifySpdMul : 1; } /* WAVE-294-TOLOWA：緩速期玩家移速（玩家移速鏈消費） */
+function tolowaStoneSpdMul294(){return _nhStoneSpd("tolowa294",()=>TOLOWA294.shitide294);} /* WAVE-294-TOLOWA：緩速期玩家移速（玩家移速鏈消費） */
 function shiBlastResolve294(st,p){ if(!st||!p) return 0;
   if(shiBlastInside294(st,p)){ const c=tolowaState294(); if(c) c.stoneT=Math.max(c.stoneT||0,TOLOWA294.shitide294.petrifyS); dmgNum(p.x,p.y-64,"澨裂擊・緩速 "+TOLOWA294.shitide294.petrifyS+" 秒（移速 ×"+TOLOWA294.shitide294.petrifySpdMul+"）","#fff3e0",true); return tolowaHurt294(shiBlastDmg294(),"澨裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-294-TOLOWA 澨裂擊 */
@@ -28661,7 +28665,7 @@ function xueLeanAng295(){ if(!G) return 0; return (Math.floor((G.time||0)/xuetid
 function xueLeanArrow295(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(xueLeanAng295()/(Math.PI/4))%8]; }
 function xueDriftSpd295(){ let d=SHASTA295.xuetide295.driftSpd; if(gearTier("caixue295")>0) d=Math.min(d, SHASTA295.xuetide295.gearDriftSpd); if(hasRuneCond("xuetideWard295")) d=Math.min(d, SHASTA295.xuetide295.runeDriftSpd); return d; }
 function xueAgainstMul295(){ let m=SHASTA295.xuetide295.againstMul; if(gearTier("caixue295")>0) m=Math.max(m, SHASTA295.xuetide295.gearAgainstMul); if(hasRuneCond("shastaWard295")) m=Math.max(m, SHASTA295.xuetide295.runeAgainstMul); return m; }
-function xueSpdMul295(v){ if(!v||(!v.x&&!v.y)||xuePhase295()!=="window") return 1; const a=xueLeanAng295(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(SHASTA295.xuetide295.withMul-1)*dot; return 1-(1-xueAgainstMul295())*(-dot); } /* WAVE-295-SHASTA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function xueSpdMul295(v){return _nhLeanSpd(v,()=>xuePhase295(),()=>xueLeanAng295(),()=>xueAgainstMul295(),()=>SHASTA295.xuetide295);} /* WAVE-295-SHASTA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function xueBlastDmg295(){return _nhGearProp("weixue295",()=>SHASTA295.xuetide295,"gearBlastDmg","blastDmg");}
 function xueBlastTeleS295(){return _nhGearProp("weixue295",()=>SHASTA295.xuetide295,"gearBlastTeleS","blastTeleS");}
 function xueRadius295(){ return _nhRuneProp("xuetideWard295",()=>SHASTA295.xuetide295,"runeRadius","radius"); }
@@ -28673,7 +28677,7 @@ function twinshastaresoBurstDmg295(){ return SHASTA295.twinshastareso295.burstDm
 function twinshastaresoBurstRadius295(){ return _nhOpProp("bianxue295",()=>SHASTA295.twinshastareso295,"opBurstRadius","burstRadius"); }
 function twinshastaresoHitLoss295(){ return _nhRuneProp("shastaWard295",()=>SHASTA295.twinshastareso295,"runeHitLoss","hitLoss"); }
 function shastaOther295(e){ return _nhTwinOther(e,"leftxue295","rightxue295"); }
-function shastaDmgMul295(e){ if(!e||(e.type!=="leftxue295"&&e.type!=="rightxue295")) return 1; return shastaOther295(e)? SHASTA295.twinshastareso295.twinDmgMul : 1; } /* WAVE-295-SHASTA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function shastaDmgMul295(e){return _nhTwinDmg(e,"leftxue295","rightxue295",()=>shastaOther295(e),()=>SHASTA295.twinshastareso295);} /* WAVE-295-SHASTA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function shastaAtkMul295(e){ if(!e||(e.type!=="leftxue295"&&e.type!=="rightxue295")) return 1; return shastaOther295(e)? 1 : SHASTA295.twinshastareso295.enrageAtkMul; } /* WAVE-295-SHASTA：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function shastaEcho295(e,dmg){ const c=shastaState295(); if(!c||c.echoing||!(dmg>0)) return 0; const o=shastaOther295(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinshastaresoWard295"))? SHASTA295.twinshastareso295.runeEchoPct : SHASTA295.twinshastareso295.echoPct); /* WAVE-295-SHASTA：雙澩符迴響 runeEchoPct（shastaEcho295 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澩迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-295-SHASTA：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function shastaHurt295(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourxue295")||{type:"devourxue295",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-295-SHASTA：澩裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -28684,7 +28688,7 @@ function twinshastaresoBurst295(){ if(!G||!G.player||!G.enemies) return 0; const
   return n; } /* WAVE-295-SHASTA 雙澩共鳴：疊滿清空＋雙澩裂擊 */
 function twinshastaresoOnPlayerHit295(e, dmg){ const c=(G)?G.shasta295:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinshastaresoHitLoss295()); return c.layers; } /* WAVE-295-SHASTA：受擊共鳴層 −1（沙斯塔符 −0） */
 function xueBlastInside295(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>xueRadius295()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=SHASTA295.xuetide295.gazeConeDeg*Math.PI/180; } /* WAVE-295-SHASTA 澩裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function shastaStoneSpdMul295(){ const c=(G)?G.shasta295:null; return (c&&c.stoneT>0)? SHASTA295.xuetide295.petrifySpdMul : 1; } /* WAVE-295-SHASTA：緩速期玩家移速（玩家移速鏈消費） */
+function shastaStoneSpdMul295(){return _nhStoneSpd("shasta295",()=>SHASTA295.xuetide295);} /* WAVE-295-SHASTA：緩速期玩家移速（玩家移速鏈消費） */
 function xueBlastResolve295(st,p){ if(!st||!p) return 0;
   if(xueBlastInside295(st,p)){ const c=shastaState295(); if(c) c.stoneT=Math.max(c.stoneT||0,SHASTA295.xuetide295.petrifyS); dmgNum(p.x,p.y-64,"澩裂擊・緩速 "+SHASTA295.xuetide295.petrifyS+" 秒（移速 ×"+SHASTA295.xuetide295.petrifySpdMul+"）","#fff3e0",true); return shastaHurt295(xueBlastDmg295(),"澩裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-295-SHASTA 澩裂擊 */
@@ -28772,7 +28776,7 @@ function wanLeanAng296(){ if(!G) return 0; return (Math.floor((G.time||0)/wantid
 function wanLeanArrow296(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(wanLeanAng296()/(Math.PI/4))%8]; }
 function wanDriftSpd296(){ let d=CHIMARIKO296.wantide296.driftSpd; if(gearTier("caiwan296")>0) d=Math.min(d, CHIMARIKO296.wantide296.gearDriftSpd); if(hasRuneCond("wantideWard296")) d=Math.min(d, CHIMARIKO296.wantide296.runeDriftSpd); return d; }
 function wanAgainstMul296(){ let m=CHIMARIKO296.wantide296.againstMul; if(gearTier("caiwan296")>0) m=Math.max(m, CHIMARIKO296.wantide296.gearAgainstMul); if(hasRuneCond("chimarikoWard296")) m=Math.max(m, CHIMARIKO296.wantide296.runeAgainstMul); return m; }
-function wanSpdMul296(v){ if(!v||(!v.x&&!v.y)||wanPhase296()!=="window") return 1; const a=wanLeanAng296(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(CHIMARIKO296.wantide296.withMul-1)*dot; return 1-(1-wanAgainstMul296())*(-dot); } /* WAVE-296-CHIMARIKO：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function wanSpdMul296(v){return _nhLeanSpd(v,()=>wanPhase296(),()=>wanLeanAng296(),()=>wanAgainstMul296(),()=>CHIMARIKO296.wantide296);} /* WAVE-296-CHIMARIKO：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function wanBlastDmg296(){return _nhGearProp("weiwan296",()=>CHIMARIKO296.wantide296,"gearBlastDmg","blastDmg");}
 function wanBlastTeleS296(){return _nhGearProp("weiwan296",()=>CHIMARIKO296.wantide296,"gearBlastTeleS","blastTeleS");}
 function wanRadius296(){ return _nhRuneProp("wantideWard296",()=>CHIMARIKO296.wantide296,"runeRadius","radius"); }
@@ -28784,7 +28788,7 @@ function twinchimarikoresoBurstDmg296(){ return CHIMARIKO296.twinchimarikoreso29
 function twinchimarikoresoBurstRadius296(){ return _nhOpProp("bianwan296",()=>CHIMARIKO296.twinchimarikoreso296,"opBurstRadius","burstRadius"); }
 function twinchimarikoresoHitLoss296(){ return _nhRuneProp("chimarikoWard296",()=>CHIMARIKO296.twinchimarikoreso296,"runeHitLoss","hitLoss"); }
 function chimarikoOther296(e){ return _nhTwinOther(e,"leftwan296","rightwan296"); }
-function chimarikoDmgMul296(e){ if(!e||(e.type!=="leftwan296"&&e.type!=="rightwan296")) return 1; return chimarikoOther296(e)? CHIMARIKO296.twinchimarikoreso296.twinDmgMul : 1; } /* WAVE-296-CHIMARIKO：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function chimarikoDmgMul296(e){return _nhTwinDmg(e,"leftwan296","rightwan296",()=>chimarikoOther296(e),()=>CHIMARIKO296.twinchimarikoreso296);} /* WAVE-296-CHIMARIKO：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function chimarikoAtkMul296(e){ if(!e||(e.type!=="leftwan296"&&e.type!=="rightwan296")) return 1; return chimarikoOther296(e)? 1 : CHIMARIKO296.twinchimarikoreso296.enrageAtkMul; } /* WAVE-296-CHIMARIKO：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function chimarikoEcho296(e,dmg){ const c=chimarikoState296(); if(!c||c.echoing||!(dmg>0)) return 0; const o=chimarikoOther296(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinchimarikoresoWard296"))? CHIMARIKO296.twinchimarikoreso296.runeEchoPct : CHIMARIKO296.twinchimarikoreso296.echoPct); /* WAVE-296-CHIMARIKO：雙澫符迴響 runeEchoPct（chimarikoEcho296 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澫迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-296-CHIMARIKO：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function chimarikoHurt296(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourwan296")||{type:"devourwan296",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-296-CHIMARIKO：澫裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -28797,7 +28801,7 @@ function twinchimarikoresoOnPlayerHit296(e, dmg){ const c=(G)?G.chimariko296:nul
 const twinChimarikoResoSpdMul296=twinchimarikoresoSpdMul296; /* WAVE-296-CHIMARIKO：雙澫共鳴移速 hook（brief camelCase 名，委派 twinchimarikoresoSpdMul296，印＝計） */
 const twinChimarikoResoOnPlayerHit296=twinchimarikoresoOnPlayerHit296; /* WAVE-296-CHIMARIKO：受擊共鳴層 hook（brief camelCase 名，委派 twinchimarikoresoOnPlayerHit296，印＝計） */
 function wanBlastInside296(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>wanRadius296()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=CHIMARIKO296.wantide296.gazeConeDeg*Math.PI/180; } /* WAVE-296-CHIMARIKO 澫裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function chimarikoStoneSpdMul296(){ const c=(G)?G.chimariko296:null; return (c&&c.stoneT>0)? CHIMARIKO296.wantide296.petrifySpdMul : 1; } /* WAVE-296-CHIMARIKO：緩速期玩家移速（玩家移速鏈消費） */
+function chimarikoStoneSpdMul296(){return _nhStoneSpd("chimariko296",()=>CHIMARIKO296.wantide296);} /* WAVE-296-CHIMARIKO：緩速期玩家移速（玩家移速鏈消費） */
 function wanBlastResolve296(st,p){ if(!st||!p) return 0;
   if(wanBlastInside296(st,p)){ const c=chimarikoState296(); if(c) c.stoneT=Math.max(c.stoneT||0,CHIMARIKO296.wantide296.petrifyS); dmgNum(p.x,p.y-64,"澫裂擊・緩速 "+CHIMARIKO296.wantide296.petrifyS+" 秒（移速 ×"+CHIMARIKO296.wantide296.petrifySpdMul+"）","#fff3e0",true); return chimarikoHurt296(wanBlastDmg296(),"澫裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-296-CHIMARIKO 澫裂擊 */
@@ -28885,7 +28889,7 @@ function ziLeanAng297(){ if(!G) return 0; return (Math.floor((G.time||0)/zitideC
 function ziLeanArrow297(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(ziLeanAng297()/(Math.PI/4))%8]; }
 function ziDriftSpd297(){ let d=WINTU297.zitide297.driftSpd; if(gearTier("caizi297")>0) d=Math.min(d, WINTU297.zitide297.gearDriftSpd); if(hasRuneCond("zitideWard297")) d=Math.min(d, WINTU297.zitide297.runeDriftSpd); return d; }
 function ziAgainstMul297(){ let m=WINTU297.zitide297.againstMul; if(gearTier("caizi297")>0) m=Math.max(m, WINTU297.zitide297.gearAgainstMul); if(hasRuneCond("wintuWard297")) m=Math.max(m, WINTU297.zitide297.runeAgainstMul); return m; }
-function ziSpdMul297(v){ if(!v||(!v.x&&!v.y)||ziPhase297()!=="window") return 1; const a=ziLeanAng297(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(WINTU297.zitide297.withMul-1)*dot; return 1-(1-ziAgainstMul297())*(-dot); } /* WAVE-297-WINTU：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function ziSpdMul297(v){return _nhLeanSpd(v,()=>ziPhase297(),()=>ziLeanAng297(),()=>ziAgainstMul297(),()=>WINTU297.zitide297);} /* WAVE-297-WINTU：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function ziBlastDmg297(){return _nhGearProp("weizi297",()=>WINTU297.zitide297,"gearBlastDmg","blastDmg");}
 function ziBlastTeleS297(){return _nhGearProp("weizi297",()=>WINTU297.zitide297,"gearBlastTeleS","blastTeleS");}
 function ziRadius297(){ return _nhRuneProp("zitideWard297",()=>WINTU297.zitide297,"runeRadius","radius"); }
@@ -28897,7 +28901,7 @@ function twinwinturesoBurstDmg297(){ return WINTU297.twinwintureso297.burstDmg; 
 function twinwinturesoBurstRadius297(){ return _nhOpProp("bianzi297",()=>WINTU297.twinwintureso297,"opBurstRadius","burstRadius"); }
 function twinwinturesoHitLoss297(){ return _nhRuneProp("wintuWard297",()=>WINTU297.twinwintureso297,"runeHitLoss","hitLoss"); }
 function wintuOther297(e){ return _nhTwinOther(e,"leftzi297","rightzi297"); }
-function wintuDmgMul297(e){ if(!e||(e.type!=="leftzi297"&&e.type!=="rightzi297")) return 1; return wintuOther297(e)? WINTU297.twinwintureso297.twinDmgMul : 1; } /* WAVE-297-WINTU：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function wintuDmgMul297(e){return _nhTwinDmg(e,"leftzi297","rightzi297",()=>wintuOther297(e),()=>WINTU297.twinwintureso297);} /* WAVE-297-WINTU：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function wintuAtkMul297(e){ if(!e||(e.type!=="leftzi297"&&e.type!=="rightzi297")) return 1; return wintuOther297(e)? 1 : WINTU297.twinwintureso297.enrageAtkMul; } /* WAVE-297-WINTU：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function wintuEcho297(e,dmg){ const c=wintuState297(); if(!c||c.echoing||!(dmg>0)) return 0; const o=wintuOther297(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinwinturesoWard297"))? WINTU297.twinwintureso297.runeEchoPct : WINTU297.twinwintureso297.echoPct); /* WAVE-297-WINTU：雙澬符迴響 runeEchoPct（wintuEcho297 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澬迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-297-WINTU：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function wintuHurt297(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourzi297")||{type:"devourzi297",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-297-WINTU：澬裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -28910,7 +28914,7 @@ function twinwinturesoOnPlayerHit297(e, dmg){ const c=(G)?G.wintu297:null; if(!c
 const twinWintuResoSpdMul297=twinwinturesoSpdMul297; /* WAVE-297-WINTU：雙澬共鳴移速 hook（brief camelCase 名，委派 twinwinturesoSpdMul297，印＝計） */
 const twinWintuResoOnPlayerHit297=twinwinturesoOnPlayerHit297; /* WAVE-297-WINTU：受擊共鳴層 hook（brief camelCase 名，委派 twinwinturesoOnPlayerHit297，印＝計） */
 function ziBlastInside297(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>ziRadius297()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=WINTU297.zitide297.gazeConeDeg*Math.PI/180; } /* WAVE-297-WINTU 澬裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function wintuStoneSpdMul297(){ const c=(G)?G.wintu297:null; return (c&&c.stoneT>0)? WINTU297.zitide297.petrifySpdMul : 1; } /* WAVE-297-WINTU：緩速期玩家移速（玩家移速鏈消費） */
+function wintuStoneSpdMul297(){return _nhStoneSpd("wintu297",()=>WINTU297.zitide297);} /* WAVE-297-WINTU：緩速期玩家移速（玩家移速鏈消費） */
 function ziBlastResolve297(st,p){ if(!st||!p) return 0;
   if(ziBlastInside297(st,p)){ const c=wintuState297(); if(c) c.stoneT=Math.max(c.stoneT||0,WINTU297.zitide297.petrifyS); dmgNum(p.x,p.y-64,"澬裂擊・緩速 "+WINTU297.zitide297.petrifyS+" 秒（移速 ×"+WINTU297.zitide297.petrifySpdMul+"）","#fff3e0",true); return wintuHurt297(ziBlastDmg297(),"澬裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-297-WINTU 澬裂擊 */
@@ -28998,7 +29002,7 @@ function xinLeanAng298(){ if(!G) return 0; return (Math.floor((G.time||0)/xintid
 function xinLeanArrow298(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(xinLeanAng298()/(Math.PI/4))%8]; }
 function xinDriftSpd298(){ let d=ATSUGEWI298.xintide298.driftSpd; if(gearTier("caixin298")>0) d=Math.min(d, ATSUGEWI298.xintide298.gearDriftSpd); if(hasRuneCond("xintideWard298")) d=Math.min(d, ATSUGEWI298.xintide298.runeDriftSpd); return d; }
 function xinAgainstMul298(){ let m=ATSUGEWI298.xintide298.againstMul; if(gearTier("caixin298")>0) m=Math.max(m, ATSUGEWI298.xintide298.gearAgainstMul); if(hasRuneCond("atsugewiWard298")) m=Math.max(m, ATSUGEWI298.xintide298.runeAgainstMul); return m; }
-function xinSpdMul298(v){ if(!v||(!v.x&&!v.y)||xinPhase298()!=="window") return 1; const a=xinLeanAng298(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(ATSUGEWI298.xintide298.withMul-1)*dot; return 1-(1-xinAgainstMul298())*(-dot); } /* WAVE-298-ATSUGEWI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function xinSpdMul298(v){return _nhLeanSpd(v,()=>xinPhase298(),()=>xinLeanAng298(),()=>xinAgainstMul298(),()=>ATSUGEWI298.xintide298);} /* WAVE-298-ATSUGEWI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function xinBlastDmg298(){return _nhGearProp("weixin298",()=>ATSUGEWI298.xintide298,"gearBlastDmg","blastDmg");}
 function xinBlastTeleS298(){return _nhGearProp("weixin298",()=>ATSUGEWI298.xintide298,"gearBlastTeleS","blastTeleS");}
 function xinRadius298(){ return _nhRuneProp("xintideWard298",()=>ATSUGEWI298.xintide298,"runeRadius","radius"); }
@@ -29010,7 +29014,7 @@ function twinatsugewiresoBurstDmg298(){ return ATSUGEWI298.twinatsugewireso298.b
 function twinatsugewiresoBurstRadius298(){ return _nhOpProp("bianxin298",()=>ATSUGEWI298.twinatsugewireso298,"opBurstRadius","burstRadius"); }
 function twinatsugewiresoHitLoss298(){ return _nhRuneProp("atsugewiWard298",()=>ATSUGEWI298.twinatsugewireso298,"runeHitLoss","hitLoss"); }
 function atsugewiOther298(e){ return _nhTwinOther(e,"leftxin298","rightxin298"); }
-function atsugewiDmgMul298(e){ if(!e||(e.type!=="leftxin298"&&e.type!=="rightxin298")) return 1; return atsugewiOther298(e)? ATSUGEWI298.twinatsugewireso298.twinDmgMul : 1; } /* WAVE-298-ATSUGEWI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function atsugewiDmgMul298(e){return _nhTwinDmg(e,"leftxin298","rightxin298",()=>atsugewiOther298(e),()=>ATSUGEWI298.twinatsugewireso298);} /* WAVE-298-ATSUGEWI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function atsugewiAtkMul298(e){ if(!e||(e.type!=="leftxin298"&&e.type!=="rightxin298")) return 1; return atsugewiOther298(e)? 1 : ATSUGEWI298.twinatsugewireso298.enrageAtkMul; } /* WAVE-298-ATSUGEWI：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function atsugewiEcho298(e,dmg){ const c=atsugewiState298(); if(!c||c.echoing||!(dmg>0)) return 0; const o=atsugewiOther298(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinatsugewiresoWard298"))? ATSUGEWI298.twinatsugewireso298.runeEchoPct : ATSUGEWI298.twinatsugewireso298.echoPct); /* WAVE-298-ATSUGEWI：雙澵符迴響 runeEchoPct（atsugewiEcho298 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澵迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-298-ATSUGEWI：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function atsugewiHurt298(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourxin298")||{type:"devourxin298",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-298-ATSUGEWI：澵裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -29023,7 +29027,7 @@ function twinatsugewiresoOnPlayerHit298(e, dmg){ const c=(G)?G.atsugewi298:null;
 const twinAtsugewiResoSpdMul298=twinatsugewiresoSpdMul298; /* WAVE-298-ATSUGEWI：雙澵共鳴移速 hook（brief camelCase 名，委派 twinatsugewiresoSpdMul298，印＝計） */
 const twinAtsugewiResoOnPlayerHit298=twinatsugewiresoOnPlayerHit298; /* WAVE-298-ATSUGEWI：受擊共鳴層 hook（brief camelCase 名，委派 twinatsugewiresoOnPlayerHit298，印＝計） */
 function xinBlastInside298(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>xinRadius298()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=ATSUGEWI298.xintide298.gazeConeDeg*Math.PI/180; } /* WAVE-298-ATSUGEWI 澵裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function atsugewiStoneSpdMul298(){ const c=(G)?G.atsugewi298:null; return (c&&c.stoneT>0)? ATSUGEWI298.xintide298.petrifySpdMul : 1; } /* WAVE-298-ATSUGEWI：緩速期玩家移速（玩家移速鏈消費） */
+function atsugewiStoneSpdMul298(){return _nhStoneSpd("atsugewi298",()=>ATSUGEWI298.xintide298);} /* WAVE-298-ATSUGEWI：緩速期玩家移速（玩家移速鏈消費） */
 function xinBlastResolve298(st,p){ if(!st||!p) return 0;
   if(xinBlastInside298(st,p)){ const c=atsugewiState298(); if(c) c.stoneT=Math.max(c.stoneT||0,ATSUGEWI298.xintide298.petrifyS); dmgNum(p.x,p.y-64,"澵裂擊・緩速 "+ATSUGEWI298.xintide298.petrifyS+" 秒（移速 ×"+ATSUGEWI298.xintide298.petrifySpdMul+"）","#fff3e0",true); return atsugewiHurt298(xinBlastDmg298(),"澵裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-298-ATSUGEWI 澵裂擊 */
@@ -29112,7 +29116,7 @@ function daLeanAng299(){ if(!G) return 0; return (Math.floor((G.time||0)/datideC
 function daLeanArrow299(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(daLeanAng299()/(Math.PI/4))%8]; }
 function daDriftSpd299(){ let d=CAHTO299.datide299.driftSpd; if(gearTier("caida299")>0) d=Math.min(d, CAHTO299.datide299.gearDriftSpd); if(hasRuneCond("datideWard299")) d=Math.min(d, CAHTO299.datide299.runeDriftSpd); return d; }
 function daAgainstMul299(){ let m=CAHTO299.datide299.againstMul; if(gearTier("caida299")>0) m=Math.max(m, CAHTO299.datide299.gearAgainstMul); if(hasRuneCond("cahtoWard299")) m=Math.max(m, CAHTO299.datide299.runeAgainstMul); return m; }
-function daSpdMul299(v){ if(!v||(!v.x&&!v.y)||daPhase299()!=="window") return 1; const a=daLeanAng299(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(CAHTO299.datide299.withMul-1)*dot; return 1-(1-daAgainstMul299())*(-dot); } /* WAVE-299-CAHTO：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function daSpdMul299(v){return _nhLeanSpd(v,()=>daPhase299(),()=>daLeanAng299(),()=>daAgainstMul299(),()=>CAHTO299.datide299);} /* WAVE-299-CAHTO：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function daBlastDmg299(){return _nhGearProp("weida299",()=>CAHTO299.datide299,"gearBlastDmg","blastDmg");}
 function daBlastTeleS299(){return _nhGearProp("weida299",()=>CAHTO299.datide299,"gearBlastTeleS","blastTeleS");}
 function daRadius299(){ return _nhRuneProp("datideWard299",()=>CAHTO299.datide299,"runeRadius","radius"); }
@@ -29124,7 +29128,7 @@ function twincahtoresoBurstDmg299(){ return CAHTO299.twincahtoreso299.burstDmg; 
 function twincahtoresoBurstRadius299(){ return _nhOpProp("bianda299",()=>CAHTO299.twincahtoreso299,"opBurstRadius","burstRadius"); }
 function twincahtoresoHitLoss299(){ return _nhRuneProp("cahtoWard299",()=>CAHTO299.twincahtoreso299,"runeHitLoss","hitLoss"); }
 function cahtoOther299(e){ return _nhTwinOther(e,"leftda299","rightda299"); }
-function cahtoDmgMul299(e){ if(!e||(e.type!=="leftda299"&&e.type!=="rightda299")) return 1; return cahtoOther299(e)? CAHTO299.twincahtoreso299.twinDmgMul : 1; } /* WAVE-299-CAHTO：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function cahtoDmgMul299(e){return _nhTwinDmg(e,"leftda299","rightda299",()=>cahtoOther299(e),()=>CAHTO299.twincahtoreso299);} /* WAVE-299-CAHTO：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function cahtoAtkMul299(e){ if(!e||(e.type!=="leftda299"&&e.type!=="rightda299")) return 1; return cahtoOther299(e)? 1 : CAHTO299.twincahtoreso299.enrageAtkMul; } /* WAVE-299-CAHTO：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function cahtoEcho299(e,dmg){ const c=cahtoState299(); if(!c||c.echoing||!(dmg>0)) return 0; const o=cahtoOther299(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twincahtoresoWard299"))? CAHTO299.twincahtoreso299.runeEchoPct : CAHTO299.twincahtoreso299.echoPct); /* WAVE-299-CAHTO：雙澾符迴響 runeEchoPct（cahtoEcho299 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澾迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-299-CAHTO：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function cahtoHurt299(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourda299")||{type:"devourda299",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-299-CAHTO：澾裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -29137,7 +29141,7 @@ function twincahtoresoOnPlayerHit299(e, dmg){ const c=(G)?G.cahto299:null; if(!c
 const twinCahtoResoSpdMul299=twincahtoresoSpdMul299; /* WAVE-299-CAHTO：雙澾共鳴移速 hook（brief camelCase 名，委派 twincahtoresoSpdMul299，印＝計） */
 const twinCahtoResoOnPlayerHit299=twincahtoresoOnPlayerHit299; /* WAVE-299-CAHTO：受擊共鳴層 hook（brief camelCase 名，委派 twincahtoresoOnPlayerHit299，印＝計） */
 function daBlastInside299(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>daRadius299()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=CAHTO299.datide299.gazeConeDeg*Math.PI/180; } /* WAVE-299-CAHTO 澾裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function cahtoStoneSpdMul299(){ const c=(G)?G.cahto299:null; return (c&&c.stoneT>0)? CAHTO299.datide299.petrifySpdMul : 1; } /* WAVE-299-CAHTO：緩速期玩家移速（玩家移速鏈消費） */
+function cahtoStoneSpdMul299(){return _nhStoneSpd("cahto299",()=>CAHTO299.datide299);} /* WAVE-299-CAHTO：緩速期玩家移速（玩家移速鏈消費） */
 function daBlastResolve299(st,p){ if(!st||!p) return 0;
   if(daBlastInside299(st,p)){ const c=cahtoState299(); if(c) c.stoneT=Math.max(c.stoneT||0,CAHTO299.datide299.petrifyS); dmgNum(p.x,p.y-64,"澾裂擊・緩速 "+CAHTO299.datide299.petrifyS+" 秒（移速 ×"+CAHTO299.datide299.petrifySpdMul+"）","#fff3e0",true); return cahtoHurt299(daBlastDmg299(),"澾裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-299-CAHTO 澾裂擊 */
@@ -29226,7 +29230,7 @@ function tubLeanAng300(){ if(!G) return 0; return (Math.floor((G.time||0)/tubtid
 function tubLeanArrow300(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(tubLeanAng300()/(Math.PI/4))%8]; }
 function tubDriftSpd300(){ let d=TUBATULABAL300.tubtide300.driftSpd; if(gearTier("caitu300")>0) d=Math.min(d, TUBATULABAL300.tubtide300.gearDriftSpd); if(hasRuneCond("tubtideWard300")) d=Math.min(d, TUBATULABAL300.tubtide300.runeDriftSpd); return d; }
 function tubAgainstMul300(){ let m=TUBATULABAL300.tubtide300.againstMul; if(gearTier("caitu300")>0) m=Math.max(m, TUBATULABAL300.tubtide300.gearAgainstMul); if(hasRuneCond("tubatulabalWard300")) m=Math.max(m, TUBATULABAL300.tubtide300.runeAgainstMul); return m; }
-function tubSpdMul300(v){ if(!v||(!v.x&&!v.y)||tubPhase300()!=="window") return 1; const a=tubLeanAng300(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(TUBATULABAL300.tubtide300.withMul-1)*dot; return 1-(1-tubAgainstMul300())*(-dot); } /* WAVE-300-TUBATULABAL：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function tubSpdMul300(v){return _nhLeanSpd(v,()=>tubPhase300(),()=>tubLeanAng300(),()=>tubAgainstMul300(),()=>TUBATULABAL300.tubtide300);} /* WAVE-300-TUBATULABAL：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function tubBlastDmg300(){return _nhGearProp("weitu300",()=>TUBATULABAL300.tubtide300,"gearBlastDmg","blastDmg");}
 function tubBlastTeleS300(){return _nhGearProp("weitu300",()=>TUBATULABAL300.tubtide300,"gearBlastTeleS","blastTeleS");}
 function tubRadius300(){ return _nhRuneProp("tubtideWard300",()=>TUBATULABAL300.tubtide300,"runeRadius","radius"); }
@@ -29238,7 +29242,7 @@ function twintubatulabalresoBurstDmg300(){ return TUBATULABAL300.twintubatulabal
 function twintubatulabalresoBurstRadius300(){ return _nhOpProp("biantu300",()=>TUBATULABAL300.twintubatulabalreso300,"opBurstRadius","burstRadius"); }
 function twintubatulabalresoHitLoss300(){ return _nhRuneProp("tubatulabalWard300",()=>TUBATULABAL300.twintubatulabalreso300,"runeHitLoss","hitLoss"); }
 function tubatulabalOther300(e){ return _nhTwinOther(e,"lefttub300","righttub300"); }
-function tubatulabalDmgMul300(e){ if(!e||(e.type!=="lefttub300"&&e.type!=="righttub300")) return 1; return tubatulabalOther300(e)? TUBATULABAL300.twintubatulabalreso300.twinDmgMul : 1; } /* WAVE-300-TUBATULABAL：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function tubatulabalDmgMul300(e){return _nhTwinDmg(e,"lefttub300","righttub300",()=>tubatulabalOther300(e),()=>TUBATULABAL300.twintubatulabalreso300);} /* WAVE-300-TUBATULABAL：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function tubatulabalAtkMul300(e){ if(!e||(e.type!=="lefttub300"&&e.type!=="righttub300")) return 1; return tubatulabalOther300(e)? 1 : TUBATULABAL300.twintubatulabalreso300.enrageAtkMul; } /* WAVE-300-TUBATULABAL：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function tubatulabalEcho300(e,dmg){ const c=tubatulabalState300(); if(!c||c.echoing||!(dmg>0)) return 0; const o=tubatulabalOther300(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twintubatulabalresoWard300"))? TUBATULABAL300.twintubatulabalreso300.runeEchoPct : TUBATULABAL300.twintubatulabalreso300.echoPct); /* WAVE-300-TUBATULABAL：雙澿符迴響 runeEchoPct（tubatulabalEcho300 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澿迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-300-TUBATULABAL：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function tubatulabalHurt300(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourtub300")||{type:"devourtub300",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-300-TUBATULABAL：澿裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -29251,7 +29255,7 @@ function twintubatulabalresoOnPlayerHit300(e, dmg){ const c=(G)?G.tubatulabal300
 const twinTubatulabalResoSpdMul300=twintubatulabalresoSpdMul300; /* WAVE-300-TUBATULABAL：雙澿共鳴移速 hook（brief camelCase 名，委派 twintubatulabalresoSpdMul300，印＝計） */
 const twinTubatulabalResoOnPlayerHit300=twintubatulabalresoOnPlayerHit300; /* WAVE-300-TUBATULABAL：受擊共鳴層 hook（brief camelCase 名，委派 twintubatulabalresoOnPlayerHit300，印＝計） */
 function tubBlastInside300(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>tubRadius300()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=TUBATULABAL300.tubtide300.gazeConeDeg*Math.PI/180; } /* WAVE-300-TUBATULABAL 澿裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function tubatulabalStoneSpdMul300(){ const c=(G)?G.tubatulabal300:null; return (c&&c.stoneT>0)? TUBATULABAL300.tubtide300.petrifySpdMul : 1; } /* WAVE-300-TUBATULABAL：緩速期玩家移速（玩家移速鏈消費） */
+function tubatulabalStoneSpdMul300(){return _nhStoneSpd("tubatulabal300",()=>TUBATULABAL300.tubtide300);} /* WAVE-300-TUBATULABAL：緩速期玩家移速（玩家移速鏈消費） */
 function tubBlastResolve300(st,p){ if(!st||!p) return 0;
   if(tubBlastInside300(st,p)){ const c=tubatulabalState300(); if(c) c.stoneT=Math.max(c.stoneT||0,TUBATULABAL300.tubtide300.petrifyS); dmgNum(p.x,p.y-64,"澿裂擊・緩速 "+TUBATULABAL300.tubtide300.petrifyS+" 秒（移速 ×"+TUBATULABAL300.tubtide300.petrifySpdMul+"）","#fff3e0",true); return tubatulabalHurt300(tubBlastDmg300(),"澿裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-300-TUBATULABAL 澿裂擊 */
@@ -29340,7 +29344,7 @@ function yiLeanAng301(){ if(!G) return 0; return (Math.floor((G.time||0)/yitideC
 function yiLeanArrow301(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(yiLeanAng301()/(Math.PI/4))%8]; }
 function yiDriftSpd301(){ let d=KAWAIISU301.yitide301.driftSpd; if(gearTier("caiyi301")>0) d=Math.min(d, KAWAIISU301.yitide301.gearDriftSpd); if(hasRuneCond("yitideWard301")) d=Math.min(d, KAWAIISU301.yitide301.runeDriftSpd); return d; }
 function yiAgainstMul301(){ let m=KAWAIISU301.yitide301.againstMul; if(gearTier("caiyi301")>0) m=Math.max(m, KAWAIISU301.yitide301.gearAgainstMul); if(hasRuneCond("kawaiisuWard301")) m=Math.max(m, KAWAIISU301.yitide301.runeAgainstMul); return m; }
-function yiSpdMul301(v){ if(!v||(!v.x&&!v.y)||yiPhase301()!=="window") return 1; const a=yiLeanAng301(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(KAWAIISU301.yitide301.withMul-1)*dot; return 1-(1-yiAgainstMul301())*(-dot); } /* WAVE-301-KAWAIISU：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function yiSpdMul301(v){return _nhLeanSpd(v,()=>yiPhase301(),()=>yiLeanAng301(),()=>yiAgainstMul301(),()=>KAWAIISU301.yitide301);} /* WAVE-301-KAWAIISU：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function yiBlastDmg301(){return _nhGearProp("weiyi301",()=>KAWAIISU301.yitide301,"gearBlastDmg","blastDmg");}
 function yiBlastTeleS301(){return _nhGearProp("weiyi301",()=>KAWAIISU301.yitide301,"gearBlastTeleS","blastTeleS");}
 function yiRadius301(){ return _nhRuneProp("yitideWard301",()=>KAWAIISU301.yitide301,"runeRadius","radius"); }
@@ -29352,7 +29356,7 @@ function twinkawaiisuresoBurstDmg301(){ return KAWAIISU301.twinkawaiisureso301.b
 function twinkawaiisuresoBurstRadius301(){ return _nhOpProp("bianyi301",()=>KAWAIISU301.twinkawaiisureso301,"opBurstRadius","burstRadius"); }
 function twinkawaiisuresoHitLoss301(){ return _nhRuneProp("kawaiisuWard301",()=>KAWAIISU301.twinkawaiisureso301,"runeHitLoss","hitLoss"); }
 function kawaiisuOther301(e){ return _nhTwinOther(e,"leftyi301","rightyi301"); }
-function kawaiisuDmgMul301(e){ if(!e||(e.type!=="leftyi301"&&e.type!=="rightyi301")) return 1; return kawaiisuOther301(e)? KAWAIISU301.twinkawaiisureso301.twinDmgMul : 1; } /* WAVE-301-KAWAIISU：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function kawaiisuDmgMul301(e){return _nhTwinDmg(e,"leftyi301","rightyi301",()=>kawaiisuOther301(e),()=>KAWAIISU301.twinkawaiisureso301);} /* WAVE-301-KAWAIISU：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function kawaiisuAtkMul301(e){ if(!e||(e.type!=="leftyi301"&&e.type!=="rightyi301")) return 1; return kawaiisuOther301(e)? 1 : KAWAIISU301.twinkawaiisureso301.enrageAtkMul; } /* WAVE-301-KAWAIISU：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function kawaiisuEcho301(e,dmg){ const c=kawaiisuState301(); if(!c||c.echoing||!(dmg>0)) return 0; const o=kawaiisuOther301(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinkawaiisuresoWard301"))? KAWAIISU301.twinkawaiisureso301.runeEchoPct : KAWAIISU301.twinkawaiisureso301.echoPct); /* WAVE-301-KAWAIISU：雙澺符迴響 runeEchoPct（kawaiisuEcho301 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澺迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-301-KAWAIISU：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function kawaiisuHurt301(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devouryi301")||{type:"devouryi301",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-301-KAWAIISU：澺裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -29365,7 +29369,7 @@ function twinkawaiisuresoOnPlayerHit301(e, dmg){ const c=(G)?G.kawaiisu301:null;
 const twinKawaiisuResoSpdMul301=twinkawaiisuresoSpdMul301; /* WAVE-301-KAWAIISU：雙澺共鳴移速 hook（brief camelCase 名，委派 twinkawaiisuresoSpdMul301，印＝計） */
 const twinKawaiisuResoOnPlayerHit301=twinkawaiisuresoOnPlayerHit301; /* WAVE-301-KAWAIISU：受擊共鳴層 hook（brief camelCase 名，委派 twinkawaiisuresoOnPlayerHit301，印＝計） */
 function yiBlastInside301(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>yiRadius301()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=KAWAIISU301.yitide301.gazeConeDeg*Math.PI/180; } /* WAVE-301-KAWAIISU 澺裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function kawaiisuStoneSpdMul301(){ const c=(G)?G.kawaiisu301:null; return (c&&c.stoneT>0)? KAWAIISU301.yitide301.petrifySpdMul : 1; } /* WAVE-301-KAWAIISU：緩速期玩家移速（玩家移速鏈消費） */
+function kawaiisuStoneSpdMul301(){return _nhStoneSpd("kawaiisu301",()=>KAWAIISU301.yitide301);} /* WAVE-301-KAWAIISU：緩速期玩家移速（玩家移速鏈消費） */
 function yiBlastResolve301(st,p){ if(!st||!p) return 0;
   if(yiBlastInside301(st,p)){ const c=kawaiisuState301(); if(c) c.stoneT=Math.max(c.stoneT||0,KAWAIISU301.yitide301.petrifyS); dmgNum(p.x,p.y-64,"澺裂擊・緩速 "+KAWAIISU301.yitide301.petrifyS+" 秒（移速 ×"+KAWAIISU301.yitide301.petrifySpdMul+"）","#fff3e0",true); return kawaiisuHurt301(yiBlastDmg301(),"澺裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-301-KAWAIISU 澺裂擊 */
@@ -29454,7 +29458,7 @@ function tanLeanAng302(){ if(!G) return 0; return (Math.floor((G.time||0)/tantid
 function tanLeanArrow302(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(tanLeanAng302()/(Math.PI/4))%8]; }
 function tanDriftSpd302(){ let d=KITANEMUK302.tantide302.driftSpd; if(gearTier("caitan302")>0) d=Math.min(d, KITANEMUK302.tantide302.gearDriftSpd); if(hasRuneCond("tantideWard302")) d=Math.min(d, KITANEMUK302.tantide302.runeDriftSpd); return d; }
 function tanAgainstMul302(){ let m=KITANEMUK302.tantide302.againstMul; if(gearTier("caitan302")>0) m=Math.max(m, KITANEMUK302.tantide302.gearAgainstMul); if(hasRuneCond("kitanemukWard302")) m=Math.max(m, KITANEMUK302.tantide302.runeAgainstMul); return m; }
-function tanSpdMul302(v){ if(!v||(!v.x&&!v.y)||tanPhase302()!=="window") return 1; const a=tanLeanAng302(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(KITANEMUK302.tantide302.withMul-1)*dot; return 1-(1-tanAgainstMul302())*(-dot); } /* WAVE-302-KITANEMUK：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function tanSpdMul302(v){return _nhLeanSpd(v,()=>tanPhase302(),()=>tanLeanAng302(),()=>tanAgainstMul302(),()=>KITANEMUK302.tantide302);} /* WAVE-302-KITANEMUK：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function tanBlastDmg302(){return _nhGearProp("weitan302",()=>KITANEMUK302.tantide302,"gearBlastDmg","blastDmg");}
 function tanBlastTeleS302(){return _nhGearProp("weitan302",()=>KITANEMUK302.tantide302,"gearBlastTeleS","blastTeleS");}
 function tanRadius302(){ return _nhRuneProp("tantideWard302",()=>KITANEMUK302.tantide302,"runeRadius","radius"); }
@@ -29466,7 +29470,7 @@ function twinkitanemukresoBurstDmg302(){ return KITANEMUK302.twinkitanemukreso30
 function twinkitanemukresoBurstRadius302(){ return _nhOpProp("biantan302",()=>KITANEMUK302.twinkitanemukreso302,"opBurstRadius","burstRadius"); }
 function twinkitanemukresoHitLoss302(){ return _nhRuneProp("kitanemukWard302",()=>KITANEMUK302.twinkitanemukreso302,"runeHitLoss","hitLoss"); }
 function kitanemukOther302(e){ return _nhTwinOther(e,"lefttan302","righttan302"); }
-function kitanemukDmgMul302(e){ if(!e||(e.type!=="lefttan302"&&e.type!=="righttan302")) return 1; return kitanemukOther302(e)? KITANEMUK302.twinkitanemukreso302.twinDmgMul : 1; } /* WAVE-302-KITANEMUK：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function kitanemukDmgMul302(e){return _nhTwinDmg(e,"lefttan302","righttan302",()=>kitanemukOther302(e),()=>KITANEMUK302.twinkitanemukreso302);} /* WAVE-302-KITANEMUK：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function kitanemukAtkMul302(e){ if(!e||(e.type!=="lefttan302"&&e.type!=="righttan302")) return 1; return kitanemukOther302(e)? 1 : KITANEMUK302.twinkitanemukreso302.enrageAtkMul; } /* WAVE-302-KITANEMUK：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function kitanemukEcho302(e,dmg){ const c=kitanemukState302(); if(!c||c.echoing||!(dmg>0)) return 0; const o=kitanemukOther302(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinkitanemukresoWard302"))? KITANEMUK302.twinkitanemukreso302.runeEchoPct : KITANEMUK302.twinkitanemukreso302.echoPct); /* WAVE-302-KITANEMUK：雙澸符迴響 runeEchoPct（kitanemukEcho302 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澸迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-302-KITANEMUK：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function kitanemukHurt302(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourtan302")||{type:"devourtan302",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-302-KITANEMUK：澸裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -29479,7 +29483,7 @@ function twinkitanemukresoOnPlayerHit302(e, dmg){ const c=(G)?G.kitanemuk302:nul
 const twinKitanemukResoSpdMul302=twinkitanemukresoSpdMul302; /* WAVE-302-KITANEMUK：雙澸共鳴移速 hook（brief camelCase 名，委派 twinkitanemukresoSpdMul302，印＝計） */
 const twinKitanemukResoOnPlayerHit302=twinkitanemukresoOnPlayerHit302; /* WAVE-302-KITANEMUK：受擊共鳴層 hook（brief camelCase 名，委派 twinkitanemukresoOnPlayerHit302，印＝計） */
 function tanBlastInside302(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>tanRadius302()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=KITANEMUK302.tantide302.gazeConeDeg*Math.PI/180; } /* WAVE-302-KITANEMUK 澸裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function kitanemukStoneSpdMul302(){ const c=(G)?G.kitanemuk302:null; return (c&&c.stoneT>0)? KITANEMUK302.tantide302.petrifySpdMul : 1; } /* WAVE-302-KITANEMUK：緩速期玩家移速（玩家移速鏈消費） */
+function kitanemukStoneSpdMul302(){return _nhStoneSpd("kitanemuk302",()=>KITANEMUK302.tantide302);} /* WAVE-302-KITANEMUK：緩速期玩家移速（玩家移速鏈消費） */
 function tanBlastResolve302(st,p){ if(!st||!p) return 0;
   if(tanBlastInside302(st,p)){ const c=kitanemukState302(); if(c) c.stoneT=Math.max(c.stoneT||0,KITANEMUK302.tantide302.petrifyS); dmgNum(p.x,p.y-64,"澸裂擊・緩速 "+KITANEMUK302.tantide302.petrifyS+" 秒（移速 ×"+KITANEMUK302.tantide302.petrifySpdMul+"）","#fff3e0",true); return kitanemukHurt302(tanBlastDmg302(),"澸裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-302-KITANEMUK 澸裂擊 */
@@ -29568,7 +29572,7 @@ function yongLeanAng303(){ if(!G) return 0; return (Math.floor((G.time||0)/yongt
 function yongLeanArrow303(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(yongLeanAng303()/(Math.PI/4))%8]; }
 function yongDriftSpd303(){ let d=TATAVIAM303.yongtide303.driftSpd; if(gearTier("caiyong303")>0) d=Math.min(d, TATAVIAM303.yongtide303.gearDriftSpd); if(hasRuneCond("yongtideWard303")) d=Math.min(d, TATAVIAM303.yongtide303.runeDriftSpd); return d; }
 function yongAgainstMul303(){ let m=TATAVIAM303.yongtide303.againstMul; if(gearTier("caiyong303")>0) m=Math.max(m, TATAVIAM303.yongtide303.gearAgainstMul); if(hasRuneCond("tataviamWard303")) m=Math.max(m, TATAVIAM303.yongtide303.runeAgainstMul); return m; }
-function yongSpdMul303(v){ if(!v||(!v.x&&!v.y)||yongPhase303()!=="window") return 1; const a=yongLeanAng303(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(TATAVIAM303.yongtide303.withMul-1)*dot; return 1-(1-yongAgainstMul303())*(-dot); } /* WAVE-303-TATAVIAM：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function yongSpdMul303(v){return _nhLeanSpd(v,()=>yongPhase303(),()=>yongLeanAng303(),()=>yongAgainstMul303(),()=>TATAVIAM303.yongtide303);} /* WAVE-303-TATAVIAM：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function yongBlastDmg303(){return _nhGearProp("weiyong303",()=>TATAVIAM303.yongtide303,"gearBlastDmg","blastDmg");}
 function yongBlastTeleS303(){return _nhGearProp("weiyong303",()=>TATAVIAM303.yongtide303,"gearBlastTeleS","blastTeleS");}
 function yongRadius303(){ return _nhRuneProp("yongtideWard303",()=>TATAVIAM303.yongtide303,"runeRadius","radius"); }
@@ -29580,7 +29584,7 @@ function twintataviamresoBurstDmg303(){ return TATAVIAM303.twintataviamreso303.b
 function twintataviamresoBurstRadius303(){ return _nhOpProp("bianyong303",()=>TATAVIAM303.twintataviamreso303,"opBurstRadius","burstRadius"); }
 function twintataviamresoHitLoss303(){ return _nhRuneProp("tataviamWard303",()=>TATAVIAM303.twintataviamreso303,"runeHitLoss","hitLoss"); }
 function tataviamOther303(e){ return _nhTwinOther(e,"leftyong303","rightyong303"); }
-function tataviamDmgMul303(e){ if(!e||(e.type!=="leftyong303"&&e.type!=="rightyong303")) return 1; return tataviamOther303(e)? TATAVIAM303.twintataviamreso303.twinDmgMul : 1; } /* WAVE-303-TATAVIAM：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function tataviamDmgMul303(e){return _nhTwinDmg(e,"leftyong303","rightyong303",()=>tataviamOther303(e),()=>TATAVIAM303.twintataviamreso303);} /* WAVE-303-TATAVIAM：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function tataviamAtkMul303(e){ if(!e||(e.type!=="leftyong303"&&e.type!=="rightyong303")) return 1; return tataviamOther303(e)? 1 : TATAVIAM303.twintataviamreso303.enrageAtkMul; } /* WAVE-303-TATAVIAM：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function tataviamEcho303(e,dmg){ const c=tataviamState303(); if(!c||c.echoing||!(dmg>0)) return 0; const o=tataviamOther303(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twintataviamresoWard303"))? TATAVIAM303.twintataviamreso303.runeEchoPct : TATAVIAM303.twintataviamreso303.echoPct); /* WAVE-303-TATAVIAM：雙澭符迴響 runeEchoPct（tataviamEcho303 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澭迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-303-TATAVIAM：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function tataviamHurt303(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devouryong303")||{type:"devouryong303",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-303-TATAVIAM：澭裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -29593,7 +29597,7 @@ function twintataviamresoOnPlayerHit303(e, dmg){ const c=(G)?G.tataviam303:null;
 const twinTataviamResoSpdMul303=twintataviamresoSpdMul303; /* WAVE-303-TATAVIAM：雙澭共鳴移速 hook（brief camelCase 名，委派 twintataviamresoSpdMul303，印＝計） */
 const twinTataviamResoOnPlayerHit303=twintataviamresoOnPlayerHit303; /* WAVE-303-TATAVIAM：受擊共鳴層 hook（brief camelCase 名，委派 twintataviamresoOnPlayerHit303，印＝計） */
 function yongBlastInside303(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>yongRadius303()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=TATAVIAM303.yongtide303.gazeConeDeg*Math.PI/180; } /* WAVE-303-TATAVIAM 澭裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function tataviamStoneSpdMul303(){ const c=(G)?G.tataviam303:null; return (c&&c.stoneT>0)? TATAVIAM303.yongtide303.petrifySpdMul : 1; } /* WAVE-303-TATAVIAM：緩速期玩家移速（玩家移速鏈消費） */
+function tataviamStoneSpdMul303(){return _nhStoneSpd("tataviam303",()=>TATAVIAM303.yongtide303);} /* WAVE-303-TATAVIAM：緩速期玩家移速（玩家移速鏈消費） */
 function yongBlastResolve303(st,p){ if(!st||!p) return 0;
   if(yongBlastInside303(st,p)){ const c=tataviamState303(); if(c) c.stoneT=Math.max(c.stoneT||0,TATAVIAM303.yongtide303.petrifyS); dmgNum(p.x,p.y-64,"澭裂擊・緩速 "+TATAVIAM303.yongtide303.petrifyS+" 秒（移速 ×"+TATAVIAM303.yongtide303.petrifySpdMul+"）","#fff3e0",true); return tataviamHurt303(yongBlastDmg303(),"澭裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-303-TATAVIAM 澭裂擊 */
@@ -29683,7 +29687,7 @@ function yuLeanAng304(){ if(!G) return 0; return (Math.floor((G.time||0)/yutideC
 function yuLeanArrow304(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(yuLeanAng304()/(Math.PI/4))%8]; }
 function yuDriftSpd304(){ let d=VANYUME304.yutide304.driftSpd; if(gearTier("caiyu304")>0) d=Math.min(d, VANYUME304.yutide304.gearDriftSpd); if(hasRuneCond("yutideWard304")) d=Math.min(d, VANYUME304.yutide304.runeDriftSpd); return d; }
 function yuAgainstMul304(){ let m=VANYUME304.yutide304.againstMul; if(gearTier("caiyu304")>0) m=Math.max(m, VANYUME304.yutide304.gearAgainstMul); if(hasRuneCond("vanyumeWard304")) m=Math.max(m, VANYUME304.yutide304.runeAgainstMul); return m; }
-function yuSpdMul304(v){ if(!v||(!v.x&&!v.y)||yuPhase304()!=="window") return 1; const a=yuLeanAng304(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(VANYUME304.yutide304.withMul-1)*dot; return 1-(1-yuAgainstMul304())*(-dot); } /* WAVE-304-VANYUME：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function yuSpdMul304(v){return _nhLeanSpd(v,()=>yuPhase304(),()=>yuLeanAng304(),()=>yuAgainstMul304(),()=>VANYUME304.yutide304);} /* WAVE-304-VANYUME：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function yuBlastDmg304(){return _nhGearProp("weiyu304",()=>VANYUME304.yutide304,"gearBlastDmg","blastDmg");}
 function yuBlastTeleS304(){return _nhGearProp("weiyu304",()=>VANYUME304.yutide304,"gearBlastTeleS","blastTeleS");}
 function yuRadius304(){ return _nhRuneProp("yutideWard304",()=>VANYUME304.yutide304,"runeRadius","radius"); }
@@ -29695,7 +29699,7 @@ function twinvanyumeresoBurstDmg304(){ return VANYUME304.twinvanyumereso304.burs
 function twinvanyumeresoBurstRadius304(){ return _nhOpProp("bianyu304",()=>VANYUME304.twinvanyumereso304,"opBurstRadius","burstRadius"); }
 function twinvanyumeresoHitLoss304(){ return _nhRuneProp("vanyumeWard304",()=>VANYUME304.twinvanyumereso304,"runeHitLoss","hitLoss"); }
 function vanyumeOther304(e){ return _nhTwinOther(e,"leftyu304","rightyu304"); }
-function vanyumeDmgMul304(e){ if(!e||(e.type!=="leftyu304"&&e.type!=="rightyu304")) return 1; return vanyumeOther304(e)? VANYUME304.twinvanyumereso304.twinDmgMul : 1; } /* WAVE-304-VANYUME：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function vanyumeDmgMul304(e){return _nhTwinDmg(e,"leftyu304","rightyu304",()=>vanyumeOther304(e),()=>VANYUME304.twinvanyumereso304);} /* WAVE-304-VANYUME：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function vanyumeAtkMul304(e){ if(!e||(e.type!=="leftyu304"&&e.type!=="rightyu304")) return 1; return vanyumeOther304(e)? 1 : VANYUME304.twinvanyumereso304.enrageAtkMul; } /* WAVE-304-VANYUME：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function vanyumeEcho304(e,dmg){ const c=vanyumeState304(); if(!c||c.echoing||!(dmg>0)) return 0; const o=vanyumeOther304(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinvanyumeresoWard304"))? VANYUME304.twinvanyumereso304.runeEchoPct : VANYUME304.twinvanyumereso304.echoPct); /* WAVE-304-VANYUME：雙澦符迴響 runeEchoPct（vanyumeEcho304 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澦迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-304-VANYUME：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function vanyumeHurt304(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devouryu304")||{type:"devouryu304",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-304-VANYUME：澦裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -29708,7 +29712,7 @@ function twinvanyumeresoOnPlayerHit304(e, dmg){ const c=(G)?G.vanyume304:null; i
 const twinVanyumeResoSpdMul304=twinvanyumeresoSpdMul304; /* WAVE-304-VANYUME：雙澦共鳴移速 hook（brief camelCase 名，委派 twinvanyumeresoSpdMul304，印＝計） */
 const twinVanyumeResoOnPlayerHit304=twinvanyumeresoOnPlayerHit304; /* WAVE-304-VANYUME：受擊共鳴層 hook（brief camelCase 名，委派 twinvanyumeresoOnPlayerHit304，印＝計） */
 function yuBlastInside304(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>yuRadius304()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=VANYUME304.yutide304.gazeConeDeg*Math.PI/180; } /* WAVE-304-VANYUME 澦裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function vanyumeStoneSpdMul304(){ const c=(G)?G.vanyume304:null; return (c&&c.stoneT>0)? VANYUME304.yutide304.petrifySpdMul : 1; } /* WAVE-304-VANYUME：緩速期玩家移速（玩家移速鏈消費） */
+function vanyumeStoneSpdMul304(){return _nhStoneSpd("vanyume304",()=>VANYUME304.yutide304);} /* WAVE-304-VANYUME：緩速期玩家移速（玩家移速鏈消費） */
 function yuBlastResolve304(st,p){ if(!st||!p) return 0;
   if(yuBlastInside304(st,p)){ const c=vanyumeState304(); if(c) c.stoneT=Math.max(c.stoneT||0,VANYUME304.yutide304.petrifyS); dmgNum(p.x,p.y-64,"澦裂擊・緩速 "+VANYUME304.yutide304.petrifyS+" 秒（移速 ×"+VANYUME304.yutide304.petrifySpdMul+"）","#fff3e0",true); return vanyumeHurt304(yuBlastDmg304(),"澦裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-304-VANYUME 澦裂擊 */
@@ -29798,7 +29802,7 @@ function qiuLeanAng305(){ if(!G) return 0; return (Math.floor((G.time||0)/qiutid
 function qiuLeanArrow305(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(qiuLeanAng305()/(Math.PI/4))%8]; }
 function qiuDriftSpd305(){ let d=CHEMEHUEVI305.qiutide305.driftSpd; if(gearTier("caiqiu305")>0) d=Math.min(d, CHEMEHUEVI305.qiutide305.gearDriftSpd); if(hasRuneCond("qiutideWard305")) d=Math.min(d, CHEMEHUEVI305.qiutide305.runeDriftSpd); return d; }
 function qiuAgainstMul305(){ let m=CHEMEHUEVI305.qiutide305.againstMul; if(gearTier("caiqiu305")>0) m=Math.max(m, CHEMEHUEVI305.qiutide305.gearAgainstMul); if(hasRuneCond("chemehueviWard305")) m=Math.max(m, CHEMEHUEVI305.qiutide305.runeAgainstMul); return m; }
-function qiuSpdMul305(v){ if(!v||(!v.x&&!v.y)||qiuPhase305()!=="window") return 1; const a=qiuLeanAng305(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(CHEMEHUEVI305.qiutide305.withMul-1)*dot; return 1-(1-qiuAgainstMul305())*(-dot); } /* WAVE-305-CHEMEHUEVI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function qiuSpdMul305(v){return _nhLeanSpd(v,()=>qiuPhase305(),()=>qiuLeanAng305(),()=>qiuAgainstMul305(),()=>CHEMEHUEVI305.qiutide305);} /* WAVE-305-CHEMEHUEVI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function qiuBlastDmg305(){return _nhGearProp("weiqiu305",()=>CHEMEHUEVI305.qiutide305,"gearBlastDmg","blastDmg");}
 function qiuBlastTeleS305(){return _nhGearProp("weiqiu305",()=>CHEMEHUEVI305.qiutide305,"gearBlastTeleS","blastTeleS");}
 function qiuRadius305(){ return _nhRuneProp("qiutideWard305",()=>CHEMEHUEVI305.qiutide305,"runeRadius","radius"); }
@@ -29810,7 +29814,7 @@ function twinchemehueviresoBurstDmg305(){ return CHEMEHUEVI305.twinchemehuevires
 function twinchemehueviresoBurstRadius305(){ return _nhOpProp("bianqiu305",()=>CHEMEHUEVI305.twinchemehuevireso305,"opBurstRadius","burstRadius"); }
 function twinchemehueviresoHitLoss305(){ return _nhRuneProp("chemehueviWard305",()=>CHEMEHUEVI305.twinchemehuevireso305,"runeHitLoss","hitLoss"); }
 function chemehueviOther305(e){ return _nhTwinOther(e,"leftqiu305","rightqiu305"); }
-function chemehueviDmgMul305(e){ if(!e||(e.type!=="leftqiu305"&&e.type!=="rightqiu305")) return 1; return chemehueviOther305(e)? CHEMEHUEVI305.twinchemehuevireso305.twinDmgMul : 1; } /* WAVE-305-CHEMEHUEVI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function chemehueviDmgMul305(e){return _nhTwinDmg(e,"leftqiu305","rightqiu305",()=>chemehueviOther305(e),()=>CHEMEHUEVI305.twinchemehuevireso305);} /* WAVE-305-CHEMEHUEVI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function chemehueviAtkMul305(e){ if(!e||(e.type!=="leftqiu305"&&e.type!=="rightqiu305")) return 1; return chemehueviOther305(e)? 1 : CHEMEHUEVI305.twinchemehuevireso305.enrageAtkMul; } /* WAVE-305-CHEMEHUEVI：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function chemehueviEcho305(e,dmg){ const c=chemehueviState305(); if(!c||c.echoing||!(dmg>0)) return 0; const o=chemehueviOther305(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinchemehueviresoWard305"))? CHEMEHUEVI305.twinchemehuevireso305.runeEchoPct : CHEMEHUEVI305.twinchemehuevireso305.echoPct); /* WAVE-305-CHEMEHUEVI：雙湫符迴響 runeEchoPct（chemehueviEcho305 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙湫迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-305-CHEMEHUEVI：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function chemehueviHurt305(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourqiu305")||{type:"devourqiu305",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-305-CHEMEHUEVI：湫裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -29823,7 +29827,7 @@ function twinchemehueviresoOnPlayerHit305(e, dmg){ const c=(G)?G.chemehuevi305:n
 const twinChemehueviResoSpdMul305=twinchemehueviresoSpdMul305; /* WAVE-305-CHEMEHUEVI：雙湫共鳴移速 hook（brief camelCase 名，委派 twinchemehueviresoSpdMul305，印＝計） */
 const twinChemehueviResoOnPlayerHit305=twinchemehueviresoOnPlayerHit305; /* WAVE-305-CHEMEHUEVI：受擊共鳴層 hook（brief camelCase 名，委派 twinchemehueviresoOnPlayerHit305，印＝計） */
 function qiuBlastInside305(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>qiuRadius305()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=CHEMEHUEVI305.qiutide305.gazeConeDeg*Math.PI/180; } /* WAVE-305-CHEMEHUEVI 湫裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function chemehueviStoneSpdMul305(){ const c=(G)?G.chemehuevi305:null; return (c&&c.stoneT>0)? CHEMEHUEVI305.qiutide305.petrifySpdMul : 1; } /* WAVE-305-CHEMEHUEVI：緩速期玩家移速（玩家移速鏈消費） */
+function chemehueviStoneSpdMul305(){return _nhStoneSpd("chemehuevi305",()=>CHEMEHUEVI305.qiutide305);} /* WAVE-305-CHEMEHUEVI：緩速期玩家移速（玩家移速鏈消費） */
 function qiuBlastResolve305(st,p){ if(!st||!p) return 0;
   if(qiuBlastInside305(st,p)){ const c=chemehueviState305(); if(c) c.stoneT=Math.max(c.stoneT||0,CHEMEHUEVI305.qiutide305.petrifyS); dmgNum(p.x,p.y-64,"湫裂擊・緩速 "+CHEMEHUEVI305.qiutide305.petrifyS+" 秒（移速 ×"+CHEMEHUEVI305.qiutide305.petrifySpdMul+"）","#fff3e0",true); return chemehueviHurt305(qiuBlastDmg305(),"湫裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-305-CHEMEHUEVI 湫裂擊 */
@@ -29912,7 +29916,7 @@ function shuLeanAng306(){ if(!G) return 0; return (Math.floor((G.time||0)/shutid
 function shuLeanArrow306(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(shuLeanAng306()/(Math.PI/4))%8]; }
 function shuDriftSpd306(){ let d=GOSHUTE306.shutide306.driftSpd; if(gearTier("caishu306")>0) d=Math.min(d, GOSHUTE306.shutide306.gearDriftSpd); if(hasRuneCond("shutideWard306")) d=Math.min(d, GOSHUTE306.shutide306.runeDriftSpd); return d; }
 function shuAgainstMul306(){ let m=GOSHUTE306.shutide306.againstMul; if(gearTier("caishu306")>0) m=Math.max(m, GOSHUTE306.shutide306.gearAgainstMul); if(hasRuneCond("goshuteWard306")) m=Math.max(m, GOSHUTE306.shutide306.runeAgainstMul); return m; }
-function shuSpdMul306(v){ if(!v||(!v.x&&!v.y)||shuPhase306()!=="window") return 1; const a=shuLeanAng306(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(GOSHUTE306.shutide306.withMul-1)*dot; return 1-(1-shuAgainstMul306())*(-dot); } /* WAVE-306-GOSHUTE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function shuSpdMul306(v){return _nhLeanSpd(v,()=>shuPhase306(),()=>shuLeanAng306(),()=>shuAgainstMul306(),()=>GOSHUTE306.shutide306);} /* WAVE-306-GOSHUTE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function shuBlastDmg306(){return _nhGearProp("weishu306",()=>GOSHUTE306.shutide306,"gearBlastDmg","blastDmg");}
 function shuBlastTeleS306(){return _nhGearProp("weishu306",()=>GOSHUTE306.shutide306,"gearBlastTeleS","blastTeleS");}
 function shuRadius306(){ return _nhRuneProp("shutideWard306",()=>GOSHUTE306.shutide306,"runeRadius","radius"); }
@@ -29924,7 +29928,7 @@ function twingoshuteresoBurstDmg306(){ return GOSHUTE306.twingoshutereso306.burs
 function twingoshuteresoBurstRadius306(){ return _nhOpProp("bianshu306",()=>GOSHUTE306.twingoshutereso306,"opBurstRadius","burstRadius"); }
 function twingoshuteresoHitLoss306(){ return _nhRuneProp("goshuteWard306",()=>GOSHUTE306.twingoshutereso306,"runeHitLoss","hitLoss"); }
 function goshuteOther306(e){ return _nhTwinOther(e,"leftshu306","rightshu306"); }
-function goshuteDmgMul306(e){ if(!e||(e.type!=="leftshu306"&&e.type!=="rightshu306")) return 1; return goshuteOther306(e)? GOSHUTE306.twingoshutereso306.twinDmgMul : 1; } /* WAVE-306-GOSHUTE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function goshuteDmgMul306(e){return _nhTwinDmg(e,"leftshu306","rightshu306",()=>goshuteOther306(e),()=>GOSHUTE306.twingoshutereso306);} /* WAVE-306-GOSHUTE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function goshuteAtkMul306(e){ if(!e||(e.type!=="leftshu306"&&e.type!=="rightshu306")) return 1; return goshuteOther306(e)? 1 : GOSHUTE306.twingoshutereso306.enrageAtkMul; } /* WAVE-306-GOSHUTE：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function goshuteEcho306(e,dmg){ const c=goshuteState306(); if(!c||c.echoing||!(dmg>0)) return 0; const o=goshuteOther306(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twingoshuteresoWard306"))? GOSHUTE306.twingoshutereso306.runeEchoPct : GOSHUTE306.twingoshutereso306.echoPct); /* WAVE-306-GOSHUTE：雙澻符迴響 runeEchoPct（goshuteEcho306 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澻迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-306-GOSHUTE：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function goshuteHurt306(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourshu306")||{type:"devourshu306",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-306-GOSHUTE：澻裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -29937,7 +29941,7 @@ function twingoshuteresoOnPlayerHit306(e, dmg){ const c=(G)?G.goshute306:null; i
 const twinGoshuteResoSpdMul306=twingoshuteresoSpdMul306; /* WAVE-306-GOSHUTE：雙澻共鳴移速 hook（brief camelCase 名，委派 twingoshuteresoSpdMul306，印＝計） */
 const twinGoshuteResoOnPlayerHit306=twingoshuteresoOnPlayerHit306; /* WAVE-306-GOSHUTE：受擊共鳴層 hook（brief camelCase 名，委派 twingoshuteresoOnPlayerHit306，印＝計） */
 function shuBlastInside306(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>shuRadius306()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=GOSHUTE306.shutide306.gazeConeDeg*Math.PI/180; } /* WAVE-306-GOSHUTE 澻裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function goshuteStoneSpdMul306(){ const c=(G)?G.goshute306:null; return (c&&c.stoneT>0)? GOSHUTE306.shutide306.petrifySpdMul : 1; } /* WAVE-306-GOSHUTE：緩速期玩家移速（玩家移速鏈消費） */
+function goshuteStoneSpdMul306(){return _nhStoneSpd("goshute306",()=>GOSHUTE306.shutide306);} /* WAVE-306-GOSHUTE：緩速期玩家移速（玩家移速鏈消費） */
 function shuBlastResolve306(st,p){ if(!st||!p) return 0;
   if(shuBlastInside306(st,p)){ const c=goshuteState306(); if(c) c.stoneT=Math.max(c.stoneT||0,GOSHUTE306.shutide306.petrifyS); dmgNum(p.x,p.y-64,"澻裂擊・緩速 "+GOSHUTE306.shutide306.petrifyS+" 秒（移速 ×"+GOSHUTE306.shutide306.petrifySpdMul+"）","#fff3e0",true); return goshuteHurt306(shuBlastDmg306(),"澻裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-306-GOSHUTE 澻裂擊 */
@@ -30026,7 +30030,7 @@ function piLeanAng307(){ if(!G) return 0; return (Math.floor((G.time||0)/pitideC
 function piLeanArrow307(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(piLeanAng307()/(Math.PI/4))%8]; }
 function piDriftSpd307(){ let d=BANNOCK307.pitide307.driftSpd; if(gearTier("caipi307")>0) d=Math.min(d, BANNOCK307.pitide307.gearDriftSpd); if(hasRuneCond("pitideWard307")) d=Math.min(d, BANNOCK307.pitide307.runeDriftSpd); return d; }
 function piAgainstMul307(){ let m=BANNOCK307.pitide307.againstMul; if(gearTier("caipi307")>0) m=Math.max(m, BANNOCK307.pitide307.gearAgainstMul); if(hasRuneCond("bannockWard307")) m=Math.max(m, BANNOCK307.pitide307.runeAgainstMul); return m; }
-function piSpdMul307(v){ if(!v||(!v.x&&!v.y)||piPhase307()!=="window") return 1; const a=piLeanAng307(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(BANNOCK307.pitide307.withMul-1)*dot; return 1-(1-piAgainstMul307())*(-dot); } /* WAVE-307-BANNOCK：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function piSpdMul307(v){return _nhLeanSpd(v,()=>piPhase307(),()=>piLeanAng307(),()=>piAgainstMul307(),()=>BANNOCK307.pitide307);} /* WAVE-307-BANNOCK：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function piBlastDmg307(){return _nhGearProp("weipi307",()=>BANNOCK307.pitide307,"gearBlastDmg","blastDmg");}
 function piBlastTeleS307(){return _nhGearProp("weipi307",()=>BANNOCK307.pitide307,"gearBlastTeleS","blastTeleS");}
 function piRadius307(){ return _nhRuneProp("pitideWard307",()=>BANNOCK307.pitide307,"runeRadius","radius"); }
@@ -30038,7 +30042,7 @@ function twinbannockresoBurstDmg307(){ return BANNOCK307.twinbannockreso307.burs
 function twinbannockresoBurstRadius307(){ return _nhOpProp("bianpi307",()=>BANNOCK307.twinbannockreso307,"opBurstRadius","burstRadius"); }
 function twinbannockresoHitLoss307(){ return _nhRuneProp("bannockWard307",()=>BANNOCK307.twinbannockreso307,"runeHitLoss","hitLoss"); }
 function bannockOther307(e){ return _nhTwinOther(e,"leftpi307","rightpi307"); }
-function bannockDmgMul307(e){ if(!e||(e.type!=="leftpi307"&&e.type!=="rightpi307")) return 1; return bannockOther307(e)? BANNOCK307.twinbannockreso307.twinDmgMul : 1; } /* WAVE-307-BANNOCK：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function bannockDmgMul307(e){return _nhTwinDmg(e,"leftpi307","rightpi307",()=>bannockOther307(e),()=>BANNOCK307.twinbannockreso307);} /* WAVE-307-BANNOCK：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function bannockAtkMul307(e){ if(!e||(e.type!=="leftpi307"&&e.type!=="rightpi307")) return 1; return bannockOther307(e)? 1 : BANNOCK307.twinbannockreso307.enrageAtkMul; } /* WAVE-307-BANNOCK：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function bannockEcho307(e,dmg){ const c=bannockState307(); if(!c||c.echoing||!(dmg>0)) return 0; const o=bannockOther307(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinbannockresoWard307"))? BANNOCK307.twinbannockreso307.runeEchoPct : BANNOCK307.twinbannockreso307.echoPct); /* WAVE-307-BANNOCK：雙澼符迴響 runeEchoPct（bannockEcho307 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澼迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-307-BANNOCK：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function bannockHurt307(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourpi307")||{type:"devourpi307",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-307-BANNOCK：澼裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -30051,7 +30055,7 @@ function twinbannockresoOnPlayerHit307(e, dmg){ const c=(G)?G.bannock307:null; i
 const twinBannockResoSpdMul307=twinbannockresoSpdMul307; /* WAVE-307-BANNOCK：雙澼共鳴移速 hook（brief camelCase 名，委派 twinbannockresoSpdMul307，印＝計） */
 const twinBannockResoOnPlayerHit307=twinbannockresoOnPlayerHit307; /* WAVE-307-BANNOCK：受擊共鳴層 hook（brief camelCase 名，委派 twinbannockresoOnPlayerHit307，印＝計） */
 function piBlastInside307(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>piRadius307()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=BANNOCK307.pitide307.gazeConeDeg*Math.PI/180; } /* WAVE-307-BANNOCK 澼裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function bannockStoneSpdMul307(){ const c=(G)?G.bannock307:null; return (c&&c.stoneT>0)? BANNOCK307.pitide307.petrifySpdMul : 1; } /* WAVE-307-BANNOCK：緩速期玩家移速（玩家移速鏈消費） */
+function bannockStoneSpdMul307(){return _nhStoneSpd("bannock307",()=>BANNOCK307.pitide307);} /* WAVE-307-BANNOCK：緩速期玩家移速（玩家移速鏈消費） */
 function piBlastResolve307(st,p){ if(!st||!p) return 0;
   if(piBlastInside307(st,p)){ const c=bannockState307(); if(c) c.stoneT=Math.max(c.stoneT||0,BANNOCK307.pitide307.petrifyS); dmgNum(p.x,p.y-64,"澼裂擊・緩速 "+BANNOCK307.pitide307.petrifyS+" 秒（移速 ×"+BANNOCK307.pitide307.petrifySpdMul+"）","#fff3e0",true); return bannockHurt307(piBlastDmg307(),"澼裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-307-BANNOCK 澼裂擊 */
@@ -30140,7 +30144,7 @@ function liLeanAng308(){ if(!G) return 0; return (Math.floor((G.time||0)/litideC
 function liLeanArrow308(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(liLeanAng308()/(Math.PI/4))%8]; }
 function liDriftSpd308(){ let d=CAYUSE308.litide308.driftSpd; if(gearTier("caili308")>0) d=Math.min(d, CAYUSE308.litide308.gearDriftSpd); if(hasRuneCond("litideWard308")) d=Math.min(d, CAYUSE308.litide308.runeDriftSpd); return d; }
 function liAgainstMul308(){ let m=CAYUSE308.litide308.againstMul; if(gearTier("caili308")>0) m=Math.max(m, CAYUSE308.litide308.gearAgainstMul); if(hasRuneCond("cayuseWard308")) m=Math.max(m, CAYUSE308.litide308.runeAgainstMul); return m; }
-function liSpdMul308(v){ if(!v||(!v.x&&!v.y)||liPhase308()!=="window") return 1; const a=liLeanAng308(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(CAYUSE308.litide308.withMul-1)*dot; return 1-(1-liAgainstMul308())*(-dot); } /* WAVE-308-CAYUSE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function liSpdMul308(v){return _nhLeanSpd(v,()=>liPhase308(),()=>liLeanAng308(),()=>liAgainstMul308(),()=>CAYUSE308.litide308);} /* WAVE-308-CAYUSE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function liBlastDmg308(){return _nhGearProp("weili308",()=>CAYUSE308.litide308,"gearBlastDmg","blastDmg");}
 function liBlastTeleS308(){return _nhGearProp("weili308",()=>CAYUSE308.litide308,"gearBlastTeleS","blastTeleS");}
 function liRadius308(){ return _nhRuneProp("litideWard308",()=>CAYUSE308.litide308,"runeRadius","radius"); }
@@ -30152,7 +30156,7 @@ function twincayuseresoBurstDmg308(){ return CAYUSE308.twincayusereso308.burstDm
 function twincayuseresoBurstRadius308(){ return _nhOpProp("bianli308",()=>CAYUSE308.twincayusereso308,"opBurstRadius","burstRadius"); }
 function twincayuseresoHitLoss308(){ return _nhRuneProp("cayuseWard308",()=>CAYUSE308.twincayusereso308,"runeHitLoss","hitLoss"); }
 function cayuseOther308(e){ return _nhTwinOther(e,"leftli308","rightli308"); }
-function cayuseDmgMul308(e){ if(!e||(e.type!=="leftli308"&&e.type!=="rightli308")) return 1; return cayuseOther308(e)? CAYUSE308.twincayusereso308.twinDmgMul : 1; } /* WAVE-308-CAYUSE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function cayuseDmgMul308(e){return _nhTwinDmg(e,"leftli308","rightli308",()=>cayuseOther308(e),()=>CAYUSE308.twincayusereso308);} /* WAVE-308-CAYUSE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function cayuseAtkMul308(e){ if(!e||(e.type!=="leftli308"&&e.type!=="rightli308")) return 1; return cayuseOther308(e)? 1 : CAYUSE308.twincayusereso308.enrageAtkMul; } /* WAVE-308-CAYUSE：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function cayuseEcho308(e,dmg){ const c=cayuseState308(); if(!c||c.echoing||!(dmg>0)) return 0; const o=cayuseOther308(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twincayuseresoWard308"))? CAYUSE308.twincayusereso308.runeEchoPct : CAYUSE308.twincayusereso308.echoPct); /* WAVE-308-CAYUSE：雙澧符迴響 runeEchoPct（cayuseEcho308 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澧迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-308-CAYUSE：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function cayuseHurt308(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourli308")||{type:"devourli308",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-308-CAYUSE：澧裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -30165,7 +30169,7 @@ function twincayuseresoOnPlayerHit308(e, dmg){ const c=(G)?G.cayuse308:null; if(
 const twinCayuseResoSpdMul308=twincayuseresoSpdMul308; /* WAVE-308-CAYUSE：雙澧共鳴移速 hook（brief camelCase 名，委派 twincayuseresoSpdMul308，印＝計） */
 const twinCayuseResoOnPlayerHit308=twincayuseresoOnPlayerHit308; /* WAVE-308-CAYUSE：受擊共鳴層 hook（brief camelCase 名，委派 twincayuseresoOnPlayerHit308，印＝計） */
 function liBlastInside308(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>liRadius308()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=CAYUSE308.litide308.gazeConeDeg*Math.PI/180; } /* WAVE-308-CAYUSE 澧裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function cayuseStoneSpdMul308(){ const c=(G)?G.cayuse308:null; return (c&&c.stoneT>0)? CAYUSE308.litide308.petrifySpdMul : 1; } /* WAVE-308-CAYUSE：緩速期玩家移速（玩家移速鏈消費） */
+function cayuseStoneSpdMul308(){return _nhStoneSpd("cayuse308",()=>CAYUSE308.litide308);} /* WAVE-308-CAYUSE：緩速期玩家移速（玩家移速鏈消費） */
 function liBlastResolve308(st,p){ if(!st||!p) return 0;
   if(liBlastInside308(st,p)){ const c=cayuseState308(); if(c) c.stoneT=Math.max(c.stoneT||0,CAYUSE308.litide308.petrifyS); dmgNum(p.x,p.y-64,"澧裂擊・緩速 "+CAYUSE308.litide308.petrifyS+" 秒（移速 ×"+CAYUSE308.litide308.petrifySpdMul+"）","#fff3e0",true); return cayuseHurt308(liBlastDmg308(),"澧裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-308-CAYUSE 澧裂擊 */
@@ -30254,7 +30258,7 @@ function aiLeanAng309(){ if(!G) return 0; return (Math.floor((G.time||0)/aitideC
 function aiLeanArrow309(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(aiLeanAng309()/(Math.PI/4))%8]; }
 function aiDriftSpd309(){ let d=PALOUSE309.aitide309.driftSpd; if(gearTier("caiai309")>0) d=Math.min(d, PALOUSE309.aitide309.gearDriftSpd); if(hasRuneCond("aitideWard309")) d=Math.min(d, PALOUSE309.aitide309.runeDriftSpd); return d; }
 function aiAgainstMul309(){ let m=PALOUSE309.aitide309.againstMul; if(gearTier("caiai309")>0) m=Math.max(m, PALOUSE309.aitide309.gearAgainstMul); if(hasRuneCond("palouseWard309")) m=Math.max(m, PALOUSE309.aitide309.runeAgainstMul); return m; }
-function aiSpdMul309(v){ if(!v||(!v.x&&!v.y)||aiPhase309()!=="window") return 1; const a=aiLeanAng309(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(PALOUSE309.aitide309.withMul-1)*dot; return 1-(1-aiAgainstMul309())*(-dot); } /* WAVE-309-PALOUSE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function aiSpdMul309(v){return _nhLeanSpd(v,()=>aiPhase309(),()=>aiLeanAng309(),()=>aiAgainstMul309(),()=>PALOUSE309.aitide309);} /* WAVE-309-PALOUSE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function aiBlastDmg309(){return _nhGearProp("weiai309",()=>PALOUSE309.aitide309,"gearBlastDmg","blastDmg");}
 function aiBlastTeleS309(){return _nhGearProp("weiai309",()=>PALOUSE309.aitide309,"gearBlastTeleS","blastTeleS");}
 function aiRadius309(){ return _nhRuneProp("aitideWard309",()=>PALOUSE309.aitide309,"runeRadius","radius"); }
@@ -30266,7 +30270,7 @@ function twinpalouseresoBurstDmg309(){ return PALOUSE309.twinpalousereso309.burs
 function twinpalouseresoBurstRadius309(){ return _nhOpProp("bianai309",()=>PALOUSE309.twinpalousereso309,"opBurstRadius","burstRadius"); }
 function twinpalouseresoHitLoss309(){ return _nhRuneProp("palouseWard309",()=>PALOUSE309.twinpalousereso309,"runeHitLoss","hitLoss"); }
 function palouseOther309(e){ return _nhTwinOther(e,"leftai309","rightai309"); }
-function palouseDmgMul309(e){ if(!e||(e.type!=="leftai309"&&e.type!=="rightai309")) return 1; return palouseOther309(e)? PALOUSE309.twinpalousereso309.twinDmgMul : 1; } /* WAVE-309-PALOUSE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function palouseDmgMul309(e){return _nhTwinDmg(e,"leftai309","rightai309",()=>palouseOther309(e),()=>PALOUSE309.twinpalousereso309);} /* WAVE-309-PALOUSE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function palouseAtkMul309(e){ if(!e||(e.type!=="leftai309"&&e.type!=="rightai309")) return 1; return palouseOther309(e)? 1 : PALOUSE309.twinpalousereso309.enrageAtkMul; } /* WAVE-309-PALOUSE：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function palouseEcho309(e,dmg){ const c=palouseState309(); if(!c||c.echoing||!(dmg>0)) return 0; const o=palouseOther309(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinpalouseresoWard309"))? PALOUSE309.twinpalousereso309.runeEchoPct : PALOUSE309.twinpalousereso309.echoPct); /* WAVE-309-PALOUSE：雙溰符迴響 runeEchoPct（palouseEcho309 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙溰迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-309-PALOUSE：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function palouseHurt309(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourai309")||{type:"devourai309",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-309-PALOUSE：溰裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -30279,7 +30283,7 @@ function twinpalouseresoOnPlayerHit309(e, dmg){ const c=(G)?G.palouse309:null; i
 const twinPalouseResoSpdMul309=twinpalouseresoSpdMul309; /* WAVE-309-PALOUSE：雙溰共鳴移速 hook（brief camelCase 名，委派 twinpalouseresoSpdMul309，印＝計） */
 const twinPalouseResoOnPlayerHit309=twinpalouseresoOnPlayerHit309; /* WAVE-309-PALOUSE：受擊共鳴層 hook（brief camelCase 名，委派 twinpalouseresoOnPlayerHit309，印＝計） */
 function aiBlastInside309(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>aiRadius309()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=PALOUSE309.aitide309.gazeConeDeg*Math.PI/180; } /* WAVE-309-PALOUSE 溰裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function palouseStoneSpdMul309(){ const c=(G)?G.palouse309:null; return (c&&c.stoneT>0)? PALOUSE309.aitide309.petrifySpdMul : 1; } /* WAVE-309-PALOUSE：緩速期玩家移速（玩家移速鏈消費） */
+function palouseStoneSpdMul309(){return _nhStoneSpd("palouse309",()=>PALOUSE309.aitide309);} /* WAVE-309-PALOUSE：緩速期玩家移速（玩家移速鏈消費） */
 function aiBlastResolve309(st,p){ if(!st||!p) return 0;
   if(aiBlastInside309(st,p)){ const c=palouseState309(); if(c) c.stoneT=Math.max(c.stoneT||0,PALOUSE309.aitide309.petrifyS); dmgNum(p.x,p.y-64,"溰裂擊・緩速 "+PALOUSE309.aitide309.petrifyS+" 秒（移速 ×"+PALOUSE309.aitide309.petrifySpdMul+"）","#fff3e0",true); return palouseHurt309(aiBlastDmg309(),"溰裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-309-PALOUSE 溰裂擊 */
@@ -30368,7 +30372,7 @@ function jueLeanAng310(){ if(!G) return 0; return (Math.floor((G.time||0)/juetid
 function jueLeanArrow310(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(jueLeanAng310()/(Math.PI/4))%8]; }
 function jueDriftSpd310(){ let d=COEURDALENE310.juetide310.driftSpd; if(gearTier("caijue310")>0) d=Math.min(d, COEURDALENE310.juetide310.gearDriftSpd); if(hasRuneCond("juetideWard310")) d=Math.min(d, COEURDALENE310.juetide310.runeDriftSpd); return d; }
 function jueAgainstMul310(){ let m=COEURDALENE310.juetide310.againstMul; if(gearTier("caijue310")>0) m=Math.max(m, COEURDALENE310.juetide310.gearAgainstMul); if(hasRuneCond("coeurdaleneWard310")) m=Math.max(m, COEURDALENE310.juetide310.runeAgainstMul); return m; }
-function jueSpdMul310(v){ if(!v||(!v.x&&!v.y)||juePhase310()!=="window") return 1; const a=jueLeanAng310(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(COEURDALENE310.juetide310.withMul-1)*dot; return 1-(1-jueAgainstMul310())*(-dot); } /* WAVE-310-COEURDALENE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function jueSpdMul310(v){return _nhLeanSpd(v,()=>juePhase310(),()=>jueLeanAng310(),()=>jueAgainstMul310(),()=>COEURDALENE310.juetide310);} /* WAVE-310-COEURDALENE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function jueBlastDmg310(){return _nhGearProp("weijue310",()=>COEURDALENE310.juetide310,"gearBlastDmg","blastDmg");}
 function jueBlastTeleS310(){return _nhGearProp("weijue310",()=>COEURDALENE310.juetide310,"gearBlastTeleS","blastTeleS");}
 function jueRadius310(){ return _nhRuneProp("juetideWard310",()=>COEURDALENE310.juetide310,"runeRadius","radius"); }
@@ -30380,7 +30384,7 @@ function twincoeurdaleneresoBurstDmg310(){ return COEURDALENE310.twincoeurdalene
 function twincoeurdaleneresoBurstRadius310(){ return _nhOpProp("bianjue310",()=>COEURDALENE310.twincoeurdalenereso310,"opBurstRadius","burstRadius"); }
 function twincoeurdaleneresoHitLoss310(){ return _nhRuneProp("coeurdaleneWard310",()=>COEURDALENE310.twincoeurdalenereso310,"runeHitLoss","hitLoss"); }
 function coeurdaleneOther310(e){ return _nhTwinOther(e,"leftjue310","rightjue310"); }
-function coeurdaleneDmgMul310(e){ if(!e||(e.type!=="leftjue310"&&e.type!=="rightjue310")) return 1; return coeurdaleneOther310(e)? COEURDALENE310.twincoeurdalenereso310.twinDmgMul : 1; } /* WAVE-310-COEURDALENE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function coeurdaleneDmgMul310(e){return _nhTwinDmg(e,"leftjue310","rightjue310",()=>coeurdaleneOther310(e),()=>COEURDALENE310.twincoeurdalenereso310);} /* WAVE-310-COEURDALENE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function coeurdaleneAtkMul310(e){ if(!e||(e.type!=="leftjue310"&&e.type!=="rightjue310")) return 1; return coeurdaleneOther310(e)? 1 : COEURDALENE310.twincoeurdalenereso310.enrageAtkMul; } /* WAVE-310-COEURDALENE：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function coeurdaleneEcho310(e,dmg){ const c=coeurdaleneState310(); if(!c||c.echoing||!(dmg>0)) return 0; const o=coeurdaleneOther310(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twincoeurdaleneresoWard310"))? COEURDALENE310.twincoeurdalenereso310.runeEchoPct : COEURDALENE310.twincoeurdalenereso310.echoPct); /* WAVE-310-COEURDALENE：雙潏符迴響 runeEchoPct（coeurdaleneEcho310 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙潏迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-310-COEURDALENE：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function coeurdaleneHurt310(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourjue310")||{type:"devourjue310",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-310-COEURDALENE：潏裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -30393,7 +30397,7 @@ function twincoeurdaleneresoOnPlayerHit310(e, dmg){ const c=(G)?G.coeurdalene310
 const twinCoeurdaleneResoSpdMul310=twincoeurdaleneresoSpdMul310; /* WAVE-310-COEURDALENE：雙潏共鳴移速 hook（brief camelCase 名，委派 twincoeurdaleneresoSpdMul310，印＝計） */
 const twinCoeurdaleneResoOnPlayerHit310=twincoeurdaleneresoOnPlayerHit310; /* WAVE-310-COEURDALENE：受擊共鳴層 hook（brief camelCase 名，委派 twincoeurdaleneresoOnPlayerHit310，印＝計） */
 function jueBlastInside310(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>jueRadius310()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=COEURDALENE310.juetide310.gazeConeDeg*Math.PI/180; } /* WAVE-310-COEURDALENE 潏裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function coeurdaleneStoneSpdMul310(){ const c=(G)?G.coeurdalene310:null; return (c&&c.stoneT>0)? COEURDALENE310.juetide310.petrifySpdMul : 1; } /* WAVE-310-COEURDALENE：緩速期玩家移速（玩家移速鏈消費） */
+function coeurdaleneStoneSpdMul310(){return _nhStoneSpd("coeurdalene310",()=>COEURDALENE310.juetide310);} /* WAVE-310-COEURDALENE：緩速期玩家移速（玩家移速鏈消費） */
 function jueBlastResolve310(st,p){ if(!st||!p) return 0;
   if(jueBlastInside310(st,p)){ const c=coeurdaleneState310(); if(c) c.stoneT=Math.max(c.stoneT||0,COEURDALENE310.juetide310.petrifyS); dmgNum(p.x,p.y-64,"潏裂擊・緩速 "+COEURDALENE310.juetide310.petrifyS+" 秒（移速 ×"+COEURDALENE310.juetide310.petrifySpdMul+"）","#fff3e0",true); return coeurdaleneHurt310(jueBlastDmg310(),"潏裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-310-COEURDALENE 潏裂擊 */
@@ -30482,7 +30486,7 @@ function xiangLeanAng311(){ if(!G) return 0; return (Math.floor((G.time||0)/xian
 function xiangLeanArrow311(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(xiangLeanAng311()/(Math.PI/4))%8]; }
 function xiangDriftSpd311(){ let d=WIYOT311.xiangtide311.driftSpd; if(gearTier("caixiang311")>0) d=Math.min(d, WIYOT311.xiangtide311.gearDriftSpd); if(hasRuneCond("xiangtideWard311")) d=Math.min(d, WIYOT311.xiangtide311.runeDriftSpd); return d; }
 function xiangAgainstMul311(){ let m=WIYOT311.xiangtide311.againstMul; if(gearTier("caixiang311")>0) m=Math.max(m, WIYOT311.xiangtide311.gearAgainstMul); if(hasRuneCond("wiyotWard311")) m=Math.max(m, WIYOT311.xiangtide311.runeAgainstMul); return m; }
-function xiangSpdMul311(v){ if(!v||(!v.x&&!v.y)||xiangPhase311()!=="window") return 1; const a=xiangLeanAng311(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(WIYOT311.xiangtide311.withMul-1)*dot; return 1-(1-xiangAgainstMul311())*(-dot); } /* WAVE-311-WIYOT：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function xiangSpdMul311(v){return _nhLeanSpd(v,()=>xiangPhase311(),()=>xiangLeanAng311(),()=>xiangAgainstMul311(),()=>WIYOT311.xiangtide311);} /* WAVE-311-WIYOT：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function xiangBlastDmg311(){return _nhGearProp("weixiang311",()=>WIYOT311.xiangtide311,"gearBlastDmg","blastDmg");}
 function xiangBlastTeleS311(){return _nhGearProp("weixiang311",()=>WIYOT311.xiangtide311,"gearBlastTeleS","blastTeleS");}
 function xiangRadius311(){ return _nhRuneProp("xiangtideWard311",()=>WIYOT311.xiangtide311,"runeRadius","radius"); }
@@ -30494,7 +30498,7 @@ function twinwiyotresoBurstDmg311(){ return WIYOT311.twinwiyotreso311.burstDmg; 
 function twinwiyotresoBurstRadius311(){ return _nhOpProp("bianxiang311",()=>WIYOT311.twinwiyotreso311,"opBurstRadius","burstRadius"); }
 function twinwiyotresoHitLoss311(){ return _nhRuneProp("wiyotWard311",()=>WIYOT311.twinwiyotreso311,"runeHitLoss","hitLoss"); }
 function wiyotOther311(e){ return _nhTwinOther(e,"leftxiang311","rightxiang311"); }
-function wiyotDmgMul311(e){ if(!e||(e.type!=="leftxiang311"&&e.type!=="rightxiang311")) return 1; return wiyotOther311(e)? WIYOT311.twinwiyotreso311.twinDmgMul : 1; } /* WAVE-311-WIYOT：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function wiyotDmgMul311(e){return _nhTwinDmg(e,"leftxiang311","rightxiang311",()=>wiyotOther311(e),()=>WIYOT311.twinwiyotreso311);} /* WAVE-311-WIYOT：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function wiyotAtkMul311(e){ if(!e||(e.type!=="leftxiang311"&&e.type!=="rightxiang311")) return 1; return wiyotOther311(e)? 1 : WIYOT311.twinwiyotreso311.enrageAtkMul; } /* WAVE-311-WIYOT：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function wiyotEcho311(e,dmg){ const c=wiyotState311(); if(!c||c.echoing||!(dmg>0)) return 0; const o=wiyotOther311(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinwiyotresoWard311"))? WIYOT311.twinwiyotreso311.runeEchoPct : WIYOT311.twinwiyotreso311.echoPct); /* WAVE-311-WIYOT：雙潒符迴響 runeEchoPct（wiyotEcho311 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙潒迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-311-WIYOT：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function wiyotHurt311(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourxiang311")||{type:"devourxiang311",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-311-WIYOT：潒裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -30507,7 +30511,7 @@ function twinwiyotresoOnPlayerHit311(e, dmg){ const c=(G)?G.wiyot311:null; if(!c
 const twinWiyotResoSpdMul311=twinwiyotresoSpdMul311; /* WAVE-311-WIYOT：雙潒共鳴移速 hook（brief camelCase 名，委派 twinwiyotresoSpdMul311，印＝計） */
 const twinWiyotResoOnPlayerHit311=twinwiyotresoOnPlayerHit311; /* WAVE-311-WIYOT：受擊共鳴層 hook（brief camelCase 名，委派 twinwiyotresoOnPlayerHit311，印＝計） */
 function xiangBlastInside311(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>xiangRadius311()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=WIYOT311.xiangtide311.gazeConeDeg*Math.PI/180; } /* WAVE-311-WIYOT 潒裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function wiyotStoneSpdMul311(){ const c=(G)?G.wiyot311:null; return (c&&c.stoneT>0)? WIYOT311.xiangtide311.petrifySpdMul : 1; } /* WAVE-311-WIYOT：緩速期玩家移速（玩家移速鏈消費） */
+function wiyotStoneSpdMul311(){return _nhStoneSpd("wiyot311",()=>WIYOT311.xiangtide311);} /* WAVE-311-WIYOT：緩速期玩家移速（玩家移速鏈消費） */
 function xiangBlastResolve311(st,p){ if(!st||!p) return 0;
   if(xiangBlastInside311(st,p)){ const c=wiyotState311(); if(c) c.stoneT=Math.max(c.stoneT||0,WIYOT311.xiangtide311.petrifyS); dmgNum(p.x,p.y-64,"潒裂擊・緩速 "+WIYOT311.xiangtide311.petrifyS+" 秒（移速 ×"+WIYOT311.xiangtide311.petrifySpdMul+"）","#fff3e0",true); return wiyotHurt311(xiangBlastDmg311(),"潒裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-311-WIYOT 潒裂擊 */
@@ -30596,7 +30600,7 @@ function weiLeanAng312(){ if(!G) return 0; return (Math.floor((G.time||0)/weitid
 function weiLeanArrow312(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(weiLeanAng312()/(Math.PI/4))%8]; }
 function weiDriftSpd312(){ let d=MATTOLE312.weitide312.driftSpd; if(gearTier("caiwei312")>0) d=Math.min(d, MATTOLE312.weitide312.gearDriftSpd); if(hasRuneCond("weitideWard312")) d=Math.min(d, MATTOLE312.weitide312.runeDriftSpd); return d; }
 function weiAgainstMul312(){ let m=MATTOLE312.weitide312.againstMul; if(gearTier("caiwei312")>0) m=Math.max(m, MATTOLE312.weitide312.gearAgainstMul); if(hasRuneCond("mattoleWard312")) m=Math.max(m, MATTOLE312.weitide312.runeAgainstMul); return m; }
-function weiSpdMul312(v){ if(!v||(!v.x&&!v.y)||weiPhase312()!=="window") return 1; const a=weiLeanAng312(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(MATTOLE312.weitide312.withMul-1)*dot; return 1-(1-weiAgainstMul312())*(-dot); } /* WAVE-312-MATTOLE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function weiSpdMul312(v){return _nhLeanSpd(v,()=>weiPhase312(),()=>weiLeanAng312(),()=>weiAgainstMul312(),()=>MATTOLE312.weitide312);} /* WAVE-312-MATTOLE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function weiBlastDmg312(){return _nhGearProp("weiwei312",()=>MATTOLE312.weitide312,"gearBlastDmg","blastDmg");}
 function weiBlastTeleS312(){return _nhGearProp("weiwei312",()=>MATTOLE312.weitide312,"gearBlastTeleS","blastTeleS");}
 function weiRadius312(){ return _nhRuneProp("weitideWard312",()=>MATTOLE312.weitide312,"runeRadius","radius"); }
@@ -30608,7 +30612,7 @@ function twinmattoleresoBurstDmg312(){ return MATTOLE312.twinmattolereso312.burs
 function twinmattoleresoBurstRadius312(){ return _nhOpProp("bianwei312",()=>MATTOLE312.twinmattolereso312,"opBurstRadius","burstRadius"); }
 function twinmattoleresoHitLoss312(){ return _nhRuneProp("mattoleWard312",()=>MATTOLE312.twinmattolereso312,"runeHitLoss","hitLoss"); }
 function mattoleOther312(e){ return _nhTwinOther(e,"leftwei312","rightwei312"); }
-function mattoleDmgMul312(e){ if(!e||(e.type!=="leftwei312"&&e.type!=="rightwei312")) return 1; return mattoleOther312(e)? MATTOLE312.twinmattolereso312.twinDmgMul : 1; } /* WAVE-312-MATTOLE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function mattoleDmgMul312(e){return _nhTwinDmg(e,"leftwei312","rightwei312",()=>mattoleOther312(e),()=>MATTOLE312.twinmattolereso312);} /* WAVE-312-MATTOLE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function mattoleAtkMul312(e){ if(!e||(e.type!=="leftwei312"&&e.type!=="rightwei312")) return 1; return mattoleOther312(e)? 1 : MATTOLE312.twinmattolereso312.enrageAtkMul; } /* WAVE-312-MATTOLE：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function mattoleEcho312(e,dmg){ const c=mattoleState312(); if(!c||c.echoing||!(dmg>0)) return 0; const o=mattoleOther312(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinmattoleresoWard312"))? MATTOLE312.twinmattolereso312.runeEchoPct : MATTOLE312.twinmattolereso312.echoPct); /* WAVE-312-MATTOLE：雙潙符迴響 runeEchoPct（mattoleEcho312 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙潙迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-312-MATTOLE：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function mattoleHurt312(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourwei312")||{type:"devourwei312",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-312-MATTOLE：潙裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -30621,7 +30625,7 @@ function twinmattoleresoOnPlayerHit312(e, dmg){ const c=(G)?G.mattole312:null; i
 const twinMattoleResoSpdMul312=twinmattoleresoSpdMul312; /* WAVE-312-MATTOLE：雙潙共鳴移速 hook（brief camelCase 名，委派 twinmattoleresoSpdMul312，印＝計） */
 const twinMattoleResoOnPlayerHit312=twinmattoleresoOnPlayerHit312; /* WAVE-312-MATTOLE：受擊共鳴層 hook（brief camelCase 名，委派 twinmattoleresoOnPlayerHit312，印＝計） */
 function weiBlastInside312(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>weiRadius312()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=MATTOLE312.weitide312.gazeConeDeg*Math.PI/180; } /* WAVE-312-MATTOLE 潙裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function mattoleStoneSpdMul312(){ const c=(G)?G.mattole312:null; return (c&&c.stoneT>0)? MATTOLE312.weitide312.petrifySpdMul : 1; } /* WAVE-312-MATTOLE：緩速期玩家移速（玩家移速鏈消費） */
+function mattoleStoneSpdMul312(){return _nhStoneSpd("mattole312",()=>MATTOLE312.weitide312);} /* WAVE-312-MATTOLE：緩速期玩家移速（玩家移速鏈消費） */
 function weiBlastResolve312(st,p){ if(!st||!p) return 0;
   if(weiBlastInside312(st,p)){ const c=mattoleState312(); if(c) c.stoneT=Math.max(c.stoneT||0,MATTOLE312.weitide312.petrifyS); dmgNum(p.x,p.y-64,"潙裂擊・緩速 "+MATTOLE312.weitide312.petrifyS+" 秒（移速 ×"+MATTOLE312.weitide312.petrifySpdMul+"）","#fff3e0",true); return mattoleHurt312(weiBlastDmg312(),"潙裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-312-MATTOLE 潙裂擊 */
@@ -30710,7 +30714,7 @@ function wuiLeanAng313(){ if(!G) return 0; return (Math.floor((G.time||0)/wuitid
 function wuiLeanArrow313(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(wuiLeanAng313()/(Math.PI/4))%8]; }
 function wuiDriftSpd313(){ let d=TAKELMA313.wuitide313.driftSpd; if(gearTier("caiwui313")>0) d=Math.min(d, TAKELMA313.wuitide313.gearDriftSpd); if(hasRuneCond("wuitideWard313")) d=Math.min(d, TAKELMA313.wuitide313.runeDriftSpd); return d; }
 function wuiAgainstMul313(){ let m=TAKELMA313.wuitide313.againstMul; if(gearTier("caiwui313")>0) m=Math.max(m, TAKELMA313.wuitide313.gearAgainstMul); if(hasRuneCond("takelmaWard313")) m=Math.max(m, TAKELMA313.wuitide313.runeAgainstMul); return m; }
-function wuiSpdMul313(v){ if(!v||(!v.x&&!v.y)||wuiPhase313()!=="window") return 1; const a=wuiLeanAng313(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(TAKELMA313.wuitide313.withMul-1)*dot; return 1-(1-wuiAgainstMul313())*(-dot); } /* WAVE-313-TAKELMA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function wuiSpdMul313(v){return _nhLeanSpd(v,()=>wuiPhase313(),()=>wuiLeanAng313(),()=>wuiAgainstMul313(),()=>TAKELMA313.wuitide313);} /* WAVE-313-TAKELMA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function wuiBlastDmg313(){return _nhGearProp("wuiwui313",()=>TAKELMA313.wuitide313,"gearBlastDmg","blastDmg");}
 function wuiBlastTeleS313(){return _nhGearProp("wuiwui313",()=>TAKELMA313.wuitide313,"gearBlastTeleS","blastTeleS");}
 function wuiRadius313(){ return _nhRuneProp("wuitideWard313",()=>TAKELMA313.wuitide313,"runeRadius","radius"); }
@@ -30722,7 +30726,7 @@ function twintakelmaresoBurstDmg313(){ return TAKELMA313.twintakelmareso313.burs
 function twintakelmaresoBurstRadius313(){ return _nhOpProp("bianwui313",()=>TAKELMA313.twintakelmareso313,"opBurstRadius","burstRadius"); }
 function twintakelmaresoHitLoss313(){ return _nhRuneProp("takelmaWard313",()=>TAKELMA313.twintakelmareso313,"runeHitLoss","hitLoss"); }
 function takelmaOther313(e){ return _nhTwinOther(e,"leftwui313","rightwui313"); }
-function takelmaDmgMul313(e){ if(!e||(e.type!=="leftwui313"&&e.type!=="rightwui313")) return 1; return takelmaOther313(e)? TAKELMA313.twintakelmareso313.twinDmgMul : 1; } /* WAVE-313-TAKELMA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function takelmaDmgMul313(e){return _nhTwinDmg(e,"leftwui313","rightwui313",()=>takelmaOther313(e),()=>TAKELMA313.twintakelmareso313);} /* WAVE-313-TAKELMA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function takelmaAtkMul313(e){ if(!e||(e.type!=="leftwui313"&&e.type!=="rightwui313")) return 1; return takelmaOther313(e)? 1 : TAKELMA313.twintakelmareso313.enrageAtkMul; } /* WAVE-313-TAKELMA：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function takelmaEcho313(e,dmg){ const c=takelmaState313(); if(!c||c.echoing||!(dmg>0)) return 0; const o=takelmaOther313(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twintakelmaresoWard313"))? TAKELMA313.twintakelmareso313.runeEchoPct : TAKELMA313.twintakelmareso313.echoPct); /* WAVE-313-TAKELMA：雙潿符迴響 runeEchoPct（takelmaEcho313 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙潿迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-313-TAKELMA：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function takelmaHurt313(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourwui313")||{type:"devourwui313",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-313-TAKELMA：潿裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -30735,7 +30739,7 @@ function twintakelmaresoOnPlayerHit313(e, dmg){ const c=(G)?G.takelma313:null; i
 const twinTakelmaResoSpdMul313=twintakelmaresoSpdMul313; /* WAVE-313-TAKELMA：雙潿共鳴移速 hook（brief camelCase 名，委派 twintakelmaresoSpdMul313，印＝計） */
 const twinTakelmaResoOnPlayerHit313=twintakelmaresoOnPlayerHit313; /* WAVE-313-TAKELMA：受擊共鳴層 hook（brief camelCase 名，委派 twintakelmaresoOnPlayerHit313，印＝計） */
 function wuiBlastInside313(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>wuiRadius313()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=TAKELMA313.wuitide313.gazeConeDeg*Math.PI/180; } /* WAVE-313-TAKELMA 潿裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function takelmaStoneSpdMul313(){ const c=(G)?G.takelma313:null; return (c&&c.stoneT>0)? TAKELMA313.wuitide313.petrifySpdMul : 1; } /* WAVE-313-TAKELMA：緩速期玩家移速（玩家移速鏈消費） */
+function takelmaStoneSpdMul313(){return _nhStoneSpd("takelma313",()=>TAKELMA313.wuitide313);} /* WAVE-313-TAKELMA：緩速期玩家移速（玩家移速鏈消費） */
 function wuiBlastResolve313(st,p){ if(!st||!p) return 0;
   if(wuiBlastInside313(st,p)){ const c=takelmaState313(); if(c) c.stoneT=Math.max(c.stoneT||0,TAKELMA313.wuitide313.petrifyS); dmgNum(p.x,p.y-64,"潿裂擊・緩速 "+TAKELMA313.wuitide313.petrifyS+" 秒（移速 ×"+TAKELMA313.wuitide313.petrifySpdMul+"）","#fff3e0",true); return takelmaHurt313(wuiBlastDmg313(),"潿裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-313-TAKELMA 潿裂擊 */
@@ -30824,7 +30828,7 @@ function yiLeanAng314(){ if(!G) return 0; return (Math.floor((G.time||0)/yitideC
 function yiLeanArrow314(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(yiLeanAng314()/(Math.PI/4))%8]; }
 function yiDriftSpd314(){ let d=UMPQUA314.yitide314.driftSpd; if(gearTier("caiyi314")>0) d=Math.min(d, UMPQUA314.yitide314.gearDriftSpd); if(hasRuneCond("yitideWard314")) d=Math.min(d, UMPQUA314.yitide314.runeDriftSpd); return d; }
 function yiAgainstMul314(){ let m=UMPQUA314.yitide314.againstMul; if(gearTier("caiyi314")>0) m=Math.max(m, UMPQUA314.yitide314.gearAgainstMul); if(hasRuneCond("umpquaWard314")) m=Math.max(m, UMPQUA314.yitide314.runeAgainstMul); return m; }
-function yiSpdMul314(v){ if(!v||(!v.x&&!v.y)||yiPhase314()!=="window") return 1; const a=yiLeanAng314(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(UMPQUA314.yitide314.withMul-1)*dot; return 1-(1-yiAgainstMul314())*(-dot); } /* WAVE-314-UMPQUA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function yiSpdMul314(v){return _nhLeanSpd(v,()=>yiPhase314(),()=>yiLeanAng314(),()=>yiAgainstMul314(),()=>UMPQUA314.yitide314);} /* WAVE-314-UMPQUA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function yiBlastDmg314(){return _nhGearProp("yiyi314",()=>UMPQUA314.yitide314,"gearBlastDmg","blastDmg");}
 function yiBlastTeleS314(){return _nhGearProp("yiyi314",()=>UMPQUA314.yitide314,"gearBlastTeleS","blastTeleS");}
 function yiRadius314(){ return _nhRuneProp("yitideWard314",()=>UMPQUA314.yitide314,"runeRadius","radius"); }
@@ -30836,7 +30840,7 @@ function twinumpquaresoBurstDmg314(){ return UMPQUA314.twinumpquareso314.burstDm
 function twinumpquaresoBurstRadius314(){ return _nhOpProp("bianyi314",()=>UMPQUA314.twinumpquareso314,"opBurstRadius","burstRadius"); }
 function twinumpquaresoHitLoss314(){ return _nhRuneProp("umpquaWard314",()=>UMPQUA314.twinumpquareso314,"runeHitLoss","hitLoss"); }
 function umpquaOther314(e){ return _nhTwinOther(e,"leftyi314","rightyi314"); }
-function umpquaDmgMul314(e){ if(!e||(e.type!=="leftyi314"&&e.type!=="rightyi314")) return 1; return umpquaOther314(e)? UMPQUA314.twinumpquareso314.twinDmgMul : 1; } /* WAVE-314-UMPQUA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function umpquaDmgMul314(e){return _nhTwinDmg(e,"leftyi314","rightyi314",()=>umpquaOther314(e),()=>UMPQUA314.twinumpquareso314);} /* WAVE-314-UMPQUA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function umpquaAtkMul314(e){ if(!e||(e.type!=="leftyi314"&&e.type!=="rightyi314")) return 1; return umpquaOther314(e)? 1 : UMPQUA314.twinumpquareso314.enrageAtkMul; } /* WAVE-314-UMPQUA：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function umpquaEcho314(e,dmg){ const c=umpquaState314(); if(!c||c.echoing||!(dmg>0)) return 0; const o=umpquaOther314(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinumpquaresoWard314"))? UMPQUA314.twinumpquareso314.runeEchoPct : UMPQUA314.twinumpquareso314.echoPct); /* WAVE-314-UMPQUA：雙潩符迴響 runeEchoPct（umpquaEcho314 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙潩迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-314-UMPQUA：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function umpquaHurt314(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devouryi314")||{type:"devouryi314",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-314-UMPQUA：潩裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -30849,7 +30853,7 @@ function twinumpquaresoOnPlayerHit314(e, dmg){ const c=(G)?G.umpqua314:null; if(
 const twinUmpquaResoSpdMul314=twinumpquaresoSpdMul314; /* WAVE-314-UMPQUA：雙潩共鳴移速 hook（brief camelCase 名，委派 twinumpquaresoSpdMul314，印＝計） */
 const twinUmpquaResoOnPlayerHit314=twinumpquaresoOnPlayerHit314; /* WAVE-314-UMPQUA：受擊共鳴層 hook（brief camelCase 名，委派 twinumpquaresoOnPlayerHit314，印＝計） */
 function yiBlastInside314(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>yiRadius314()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=UMPQUA314.yitide314.gazeConeDeg*Math.PI/180; } /* WAVE-314-UMPQUA 潩裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function umpquaStoneSpdMul314(){ const c=(G)?G.umpqua314:null; return (c&&c.stoneT>0)? UMPQUA314.yitide314.petrifySpdMul : 1; } /* WAVE-314-UMPQUA：緩速期玩家移速（玩家移速鏈消費） */
+function umpquaStoneSpdMul314(){return _nhStoneSpd("umpqua314",()=>UMPQUA314.yitide314);} /* WAVE-314-UMPQUA：緩速期玩家移速（玩家移速鏈消費） */
 function yiBlastResolve314(st,p){ if(!st||!p) return 0;
   if(yiBlastInside314(st,p)){ const c=umpquaState314(); if(c) c.stoneT=Math.max(c.stoneT||0,UMPQUA314.yitide314.petrifyS); dmgNum(p.x,p.y-64,"潩裂擊・緩速 "+UMPQUA314.yitide314.petrifyS+" 秒（移速 ×"+UMPQUA314.yitide314.petrifySpdMul+"）","#fff3e0",true); return umpquaHurt314(yiBlastDmg314(),"潩裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-314-UMPQUA 潩裂擊 */
@@ -30939,7 +30943,7 @@ function kalLeanAng315(){ if(!G) return 0; return (Math.floor((G.time||0)/gumist
 function kalLeanArrow315(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(kalLeanAng315()/(Math.PI/4))%8]; }
 function kalDriftSpd315(){ let d=KALAPUYA315.gumist315.driftSpd; if(gearTier("caikal315")>0) d=Math.min(d, KALAPUYA315.gumist315.gearDriftSpd); if(hasRuneCond("gumistWard315")) d=Math.min(d, KALAPUYA315.gumist315.runeDriftSpd); return d; }
 function kalAgainstMul315(){ let m=KALAPUYA315.gumist315.againstMul; if(gearTier("caikal315")>0) m=Math.max(m, KALAPUYA315.gumist315.gearAgainstMul); if(hasRuneCond("kalapuyaWard315")) m=Math.max(m, KALAPUYA315.gumist315.runeAgainstMul); return m; }
-function kalSpdMul315(v){ if(!v||(!v.x&&!v.y)||kalPhase315()!=="window") return 1; const a=kalLeanAng315(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(KALAPUYA315.gumist315.withMul-1)*dot; return 1-(1-kalAgainstMul315())*(-dot); } /* WAVE-315-KALAPUYA：霧窗玩家順霧 +20%／逆霧 −15%（玩家移速鏈消費，印＝計） */
+function kalSpdMul315(v){return _nhLeanSpd(v,()=>kalPhase315(),()=>kalLeanAng315(),()=>kalAgainstMul315(),()=>KALAPUYA315.gumist315);} /* WAVE-315-KALAPUYA：霧窗玩家順霧 +20%／逆霧 −15%（玩家移速鏈消費，印＝計） */
 function kalBlastDmg315(){return _nhGearProp("kalkal315",()=>KALAPUYA315.gumist315,"gearBlastDmg","blastDmg");}
 function kalBlastTeleS315(){return _nhGearProp("kalkal315",()=>KALAPUYA315.gumist315,"gearBlastTeleS","blastTeleS");}
 function kalRadius315(){ return _nhRuneProp("gumistWard315",()=>KALAPUYA315.gumist315,"runeRadius","radius"); }
@@ -30951,7 +30955,7 @@ function twinkalapuyaresoBurstDmg315(){ return KALAPUYA315.twinkalapuyareso315.b
 function twinkalapuyaresoBurstRadius315(){ return _nhOpProp("biankal315",()=>KALAPUYA315.twinkalapuyareso315,"opBurstRadius","burstRadius"); }
 function twinkalapuyaresoHitLoss315(){ return _nhRuneProp("kalapuyaWard315",()=>KALAPUYA315.twinkalapuyareso315,"runeHitLoss","hitLoss"); }
 function kalapuyaOther315(e){ return _nhTwinOther(e,"leftkal315","rightkal315"); }
-function kalapuyaDmgMul315(e){ if(!e||(e.type!=="leftkal315"&&e.type!=="rightkal315")) return 1; return kalapuyaOther315(e)? KALAPUYA315.twinkalapuyareso315.twinDmgMul : 1; } /* WAVE-315-KALAPUYA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function kalapuyaDmgMul315(e){return _nhTwinDmg(e,"leftkal315","rightkal315",()=>kalapuyaOther315(e),()=>KALAPUYA315.twinkalapuyareso315);} /* WAVE-315-KALAPUYA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function kalapuyaAtkMul315(e){ if(!e||(e.type!=="leftkal315"&&e.type!=="rightkal315")) return 1; return kalapuyaOther315(e)? 1 : KALAPUYA315.twinkalapuyareso315.enrageAtkMul; } /* WAVE-315-KALAPUYA：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function kalapuyaEcho315(e,dmg){ const c=kalapuyaState315(); if(!c||c.echoing||!(dmg>0)) return 0; const o=kalapuyaOther315(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinkalapuyaresoWard315"))? KALAPUYA315.twinkalapuyareso315.runeEchoPct : KALAPUYA315.twinkalapuyareso315.echoPct); /* WAVE-315-KALAPUYA：雙潪符迴響 runeEchoPct（kalapuyaEcho315 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙潪迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-315-KALAPUYA：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function kalapuyaHurt315(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourkal315")||{type:"devourkal315",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-315-KALAPUYA：潪裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -30964,7 +30968,7 @@ function twinkalapuyaresoOnPlayerHit315(e, dmg){ const c=(G)?G.kalapuya315:null;
 const twinKalapuyaResoSpdMul315=twinkalapuyaresoSpdMul315; /* WAVE-315-KALAPUYA：雙潪共鳴移速 hook（brief camelCase 名，委派 twinkalapuyaresoSpdMul315，印＝計） */
 const twinKalapuyaResoOnPlayerHit315=twinkalapuyaresoOnPlayerHit315; /* WAVE-315-KALAPUYA：受擊共鳴層 hook（brief camelCase 名，委派 twinkalapuyaresoOnPlayerHit315，印＝計） */
 function kalBlastInside315(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>kalRadius315()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=KALAPUYA315.gumist315.gazeConeDeg*Math.PI/180; } /* WAVE-315-KALAPUYA 潪裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function kalapuyaStoneSpdMul315(){ const c=(G)?G.kalapuya315:null; return (c&&c.stoneT>0)? KALAPUYA315.gumist315.petrifySpdMul : 1; } /* WAVE-315-KALAPUYA：緩速期玩家移速（玩家移速鏈消費） */
+function kalapuyaStoneSpdMul315(){return _nhStoneSpd("kalapuya315",()=>KALAPUYA315.gumist315);} /* WAVE-315-KALAPUYA：緩速期玩家移速（玩家移速鏈消費） */
 function kalBlastResolve315(st,p){ if(!st||!p) return 0;
   if(kalBlastInside315(st,p)){ const c=kalapuyaState315(); if(c) c.stoneT=Math.max(c.stoneT||0,KALAPUYA315.gumist315.petrifyS); dmgNum(p.x,p.y-64,"潪裂擊・緩速 "+KALAPUYA315.gumist315.petrifyS+" 秒（移速 ×"+KALAPUYA315.gumist315.petrifySpdMul+"）","#fff3e0",true); return kalapuyaHurt315(kalBlastDmg315(),"潪裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-315-KALAPUYA 潪裂擊 */
@@ -31054,7 +31058,7 @@ function siuLeanAng316(){ if(!G) return 0; return (Math.floor((G.time||0)/siutid
 function siuLeanArrow316(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(siuLeanAng316()/(Math.PI/4))%8]; }
 function siuDriftSpd316(){ let d=SIUSLAW316.siutide316.driftSpd; if(gearTier("caisiu316")>0) d=Math.min(d, SIUSLAW316.siutide316.gearDriftSpd); if(hasRuneCond("siutideWard316")) d=Math.min(d, SIUSLAW316.siutide316.runeDriftSpd); return d; }
 function siuAgainstMul316(){ let m=SIUSLAW316.siutide316.againstMul; if(gearTier("caisiu316")>0) m=Math.max(m, SIUSLAW316.siutide316.gearAgainstMul); if(hasRuneCond("siuslawWard316")) m=Math.max(m, SIUSLAW316.siutide316.runeAgainstMul); return m; }
-function siuSpdMul316(v){ if(!v||(!v.x&&!v.y)||siuPhase316()!=="window") return 1; const a=siuLeanAng316(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(SIUSLAW316.siutide316.withMul-1)*dot; return 1-(1-siuAgainstMul316())*(-dot); } /* WAVE-316-SIUSLAW：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function siuSpdMul316(v){return _nhLeanSpd(v,()=>siuPhase316(),()=>siuLeanAng316(),()=>siuAgainstMul316(),()=>SIUSLAW316.siutide316);} /* WAVE-316-SIUSLAW：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function siuBlastDmg316(){return _nhGearProp("siusiu316",()=>SIUSLAW316.siutide316,"gearBlastDmg","blastDmg");}
 function siuBlastTeleS316(){return _nhGearProp("siusiu316",()=>SIUSLAW316.siutide316,"gearBlastTeleS","blastTeleS");}
 function siuRadius316(){ return _nhRuneProp("siutideWard316",()=>SIUSLAW316.siutide316,"runeRadius","radius"); }
@@ -31066,7 +31070,7 @@ function twinsiuslawresoBurstDmg316(){ return SIUSLAW316.twinsiuslawreso316.burs
 function twinsiuslawresoBurstRadius316(){ return _nhOpProp("biansiu316",()=>SIUSLAW316.twinsiuslawreso316,"opBurstRadius","burstRadius"); }
 function twinsiuslawresoHitLoss316(){ return _nhRuneProp("siuslawWard316",()=>SIUSLAW316.twinsiuslawreso316,"runeHitLoss","hitLoss"); }
 function siuslawOther316(e){ return _nhTwinOther(e,"leftsiu316","rightsiu316"); }
-function siuslawDmgMul316(e){ if(!e||(e.type!=="leftsiu316"&&e.type!=="rightsiu316")) return 1; return siuslawOther316(e)? SIUSLAW316.twinsiuslawreso316.twinDmgMul : 1; } /* WAVE-316-SIUSLAW：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function siuslawDmgMul316(e){return _nhTwinDmg(e,"leftsiu316","rightsiu316",()=>siuslawOther316(e),()=>SIUSLAW316.twinsiuslawreso316);} /* WAVE-316-SIUSLAW：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function siuslawAtkMul316(e){ if(!e||(e.type!=="leftsiu316"&&e.type!=="rightsiu316")) return 1; return siuslawOther316(e)? 1 : SIUSLAW316.twinsiuslawreso316.enrageAtkMul; } /* WAVE-316-SIUSLAW：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function siuslawEcho316(e,dmg){ const c=siuslawState316(); if(!c||c.echoing||!(dmg>0)) return 0; const o=siuslawOther316(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinsiuslawresoWard316"))? SIUSLAW316.twinsiuslawreso316.runeEchoPct : SIUSLAW316.twinsiuslawreso316.echoPct); /* WAVE-316-SIUSLAW：雙瀞符迴響 runeEchoPct（siuslawEcho316 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙瀞迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-316-SIUSLAW：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function siuslawHurt316(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devoursiu316")||{type:"devoursiu316",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-316-SIUSLAW：瀞裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -31079,7 +31083,7 @@ function twinsiuslawresoOnPlayerHit316(e, dmg){ const c=(G)?G.siuslaw316:null; i
 const twinSiuslawResoSpdMul316=twinsiuslawresoSpdMul316; /* WAVE-316-SIUSLAW：雙瀞共鳴移速 hook（brief camelCase 名，委派 twinsiuslawresoSpdMul316，印＝計） */
 const twinSiuslawResoOnPlayerHit316=twinsiuslawresoOnPlayerHit316; /* WAVE-316-SIUSLAW：受擊共鳴層 hook（brief camelCase 名，委派 twinsiuslawresoOnPlayerHit316，印＝計） */
 function siuBlastInside316(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>siuRadius316()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=SIUSLAW316.siutide316.gazeConeDeg*Math.PI/180; } /* WAVE-316-SIUSLAW 瀞裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function siuslawStoneSpdMul316(){ const c=(G)?G.siuslaw316:null; return (c&&c.stoneT>0)? SIUSLAW316.siutide316.petrifySpdMul : 1; } /* WAVE-316-SIUSLAW：緩速期玩家移速（玩家移速鏈消費） */
+function siuslawStoneSpdMul316(){return _nhStoneSpd("siuslaw316",()=>SIUSLAW316.siutide316);} /* WAVE-316-SIUSLAW：緩速期玩家移速（玩家移速鏈消費） */
 function siuBlastResolve316(st,p){ if(!st||!p) return 0;
   if(siuBlastInside316(st,p)){ const c=siuslawState316(); if(c) c.stoneT=Math.max(c.stoneT||0,SIUSLAW316.siutide316.petrifyS); dmgNum(p.x,p.y-64,"瀞裂擊・緩速 "+SIUSLAW316.siutide316.petrifyS+" 秒（移速 ×"+SIUSLAW316.siutide316.petrifySpdMul+"）","#fff3e0",true); return siuslawHurt316(siuBlastDmg316(),"瀞裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-316-SIUSLAW 瀞裂擊 */
@@ -31169,7 +31173,7 @@ function alsLeanAng317(){ if(!G) return 0; return (Math.floor((G.time||0)/alstid
 function alsLeanArrow317(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(alsLeanAng317()/(Math.PI/4))%8]; }
 function alsDriftSpd317(){ let d=ALSEA317.alstide317.driftSpd; if(gearTier("caials317")>0) d=Math.min(d, ALSEA317.alstide317.gearDriftSpd); if(hasRuneCond("alstideWard317")) d=Math.min(d, ALSEA317.alstide317.runeDriftSpd); return d; }
 function alsAgainstMul317(){ let m=ALSEA317.alstide317.againstMul; if(gearTier("caials317")>0) m=Math.max(m, ALSEA317.alstide317.gearAgainstMul); if(hasRuneCond("alseaWard317")) m=Math.max(m, ALSEA317.alstide317.runeAgainstMul); return m; }
-function alsSpdMul317(v){ if(!v||(!v.x&&!v.y)||alsPhase317()!=="window") return 1; const a=alsLeanAng317(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(ALSEA317.alstide317.withMul-1)*dot; return 1-(1-alsAgainstMul317())*(-dot); } /* WAVE-317-ALSEA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function alsSpdMul317(v){return _nhLeanSpd(v,()=>alsPhase317(),()=>alsLeanAng317(),()=>alsAgainstMul317(),()=>ALSEA317.alstide317);} /* WAVE-317-ALSEA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function alsBlastDmg317(){return _nhGearProp("weials317",()=>ALSEA317.alstide317,"gearBlastDmg","blastDmg");}
 function alsBlastTeleS317(){return _nhGearProp("weials317",()=>ALSEA317.alstide317,"gearBlastTeleS","blastTeleS");}
 function alsRadius317(){ return _nhRuneProp("alstideWard317",()=>ALSEA317.alstide317,"runeRadius","radius"); }
@@ -31181,7 +31185,7 @@ function twinalsearesoBurstDmg317(){ return ALSEA317.twinalseareso317.burstDmg; 
 function twinalsearesoBurstRadius317(){ return _nhOpProp("bianals317",()=>ALSEA317.twinalseareso317,"opBurstRadius","burstRadius"); }
 function twinalsearesoHitLoss317(){ return _nhRuneProp("alseaWard317",()=>ALSEA317.twinalseareso317,"runeHitLoss","hitLoss"); }
 function alseaOther317(e){ return _nhTwinOther(e,"leftals317","rightals317"); }
-function alseaDmgMul317(e){ if(!e||(e.type!=="leftals317"&&e.type!=="rightals317")) return 1; return alseaOther317(e)? ALSEA317.twinalseareso317.twinDmgMul : 1; } /* WAVE-317-ALSEA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function alseaDmgMul317(e){return _nhTwinDmg(e,"leftals317","rightals317",()=>alseaOther317(e),()=>ALSEA317.twinalseareso317);} /* WAVE-317-ALSEA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function alseaAtkMul317(e){ if(!e||(e.type!=="leftals317"&&e.type!=="rightals317")) return 1; return alseaOther317(e)? 1 : ALSEA317.twinalseareso317.enrageAtkMul; } /* WAVE-317-ALSEA：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function alseaEcho317(e,dmg){ const c=alseaState317(); if(!c||c.echoing||!(dmg>0)) return 0; const o=alseaOther317(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinalsearesoWard317"))? ALSEA317.twinalseareso317.runeEchoPct : ALSEA317.twinalseareso317.echoPct); /* WAVE-317-ALSEA：雙瀡符迴響 runeEchoPct（alseaEcho317 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙瀡迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-317-ALSEA：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function alseaHurt317(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourals317")||{type:"devourals317",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-317-ALSEA：瀡裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -31194,7 +31198,7 @@ function twinalsearesoOnPlayerHit317(e, dmg){ const c=(G)?G.alsea317:null; if(!c
 const twinAlseaResoSpdMul317=twinalsearesoSpdMul317; /* WAVE-317-ALSEA：雙瀡共鳴移速 hook（brief camelCase 名，委派 twinalsearesoSpdMul317，印＝計） */
 const twinAlseaResoOnPlayerHit317=twinalsearesoOnPlayerHit317; /* WAVE-317-ALSEA：受擊共鳴層 hook（brief camelCase 名，委派 twinalsearesoOnPlayerHit317，印＝計） */
 function alsBlastInside317(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>alsRadius317()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=ALSEA317.alstide317.gazeConeDeg*Math.PI/180; } /* WAVE-317-ALSEA 瀡裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function alseaStoneSpdMul317(){ const c=(G)?G.alsea317:null; return (c&&c.stoneT>0)? ALSEA317.alstide317.petrifySpdMul : 1; } /* WAVE-317-ALSEA：緩速期玩家移速（玩家移速鏈消費） */
+function alseaStoneSpdMul317(){return _nhStoneSpd("alsea317",()=>ALSEA317.alstide317);} /* WAVE-317-ALSEA：緩速期玩家移速（玩家移速鏈消費） */
 function alsBlastResolve317(st,p){ if(!st||!p) return 0;
   if(alsBlastInside317(st,p)){ const c=alseaState317(); if(c) c.stoneT=Math.max(c.stoneT||0,ALSEA317.alstide317.petrifyS); dmgNum(p.x,p.y-64,"瀡裂擊・緩速 "+ALSEA317.alstide317.petrifyS+" 秒（移速 ×"+ALSEA317.alstide317.petrifySpdMul+"）","#fff3e0",true); return alseaHurt317(alsBlastDmg317(),"瀡裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-317-ALSEA 瀡裂擊 */
@@ -31284,7 +31288,7 @@ function coqLeanAng318(){ if(!G) return 0; return (Math.floor((G.time||0)/coqtid
 function coqLeanArrow318(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(coqLeanAng318()/(Math.PI/4))%8]; }
 function coqDriftSpd318(){ let d=COQUILLE318.coqtide318.driftSpd; if(gearTier("caicoq318")>0) d=Math.min(d, COQUILLE318.coqtide318.gearDriftSpd); if(hasRuneCond("coqtideWard318")) d=Math.min(d, COQUILLE318.coqtide318.runeDriftSpd); return d; }
 function coqAgainstMul318(){ let m=COQUILLE318.coqtide318.againstMul; if(gearTier("caicoq318")>0) m=Math.max(m, COQUILLE318.coqtide318.gearAgainstMul); if(hasRuneCond("coquilleWard318")) m=Math.max(m, COQUILLE318.coqtide318.runeAgainstMul); return m; }
-function coqSpdMul318(v){ if(!v||(!v.x&&!v.y)||coqPhase318()!=="window") return 1; const a=coqLeanAng318(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(COQUILLE318.coqtide318.withMul-1)*dot; return 1-(1-coqAgainstMul318())*(-dot); } /* WAVE-318-COQUILLE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function coqSpdMul318(v){return _nhLeanSpd(v,()=>coqPhase318(),()=>coqLeanAng318(),()=>coqAgainstMul318(),()=>COQUILLE318.coqtide318);} /* WAVE-318-COQUILLE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function coqBlastDmg318(){return _nhGearProp("weicoq318",()=>COQUILLE318.coqtide318,"gearBlastDmg","blastDmg");}
 function coqBlastTeleS318(){return _nhGearProp("weicoq318",()=>COQUILLE318.coqtide318,"gearBlastTeleS","blastTeleS");}
 function coqRadius318(){ return _nhRuneProp("coqtideWard318",()=>COQUILLE318.coqtide318,"runeRadius","radius"); }
@@ -31296,7 +31300,7 @@ function twincoquilleresoBurstDmg318(){ return COQUILLE318.twincoquillereso318.b
 function twincoquilleresoBurstRadius318(){ return _nhOpProp("biancoq318",()=>COQUILLE318.twincoquillereso318,"opBurstRadius","burstRadius"); }
 function twincoquilleresoHitLoss318(){ return _nhRuneProp("coquilleWard318",()=>COQUILLE318.twincoquillereso318,"runeHitLoss","hitLoss"); }
 function coquilleOther318(e){ return _nhTwinOther(e,"leftcoq318","rightcoq318"); }
-function coquilleDmgMul318(e){ if(!e||(e.type!=="leftcoq318"&&e.type!=="rightcoq318")) return 1; return coquilleOther318(e)? COQUILLE318.twincoquillereso318.twinDmgMul : 1; } /* WAVE-318-COQUILLE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function coquilleDmgMul318(e){return _nhTwinDmg(e,"leftcoq318","rightcoq318",()=>coquilleOther318(e),()=>COQUILLE318.twincoquillereso318);} /* WAVE-318-COQUILLE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function coquilleAtkMul318(e){ if(!e||(e.type!=="leftcoq318"&&e.type!=="rightcoq318")) return 1; return coquilleOther318(e)? 1 : COQUILLE318.twincoquillereso318.enrageAtkMul; } /* WAVE-318-COQUILLE：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function coquilleEcho318(e,dmg){ const c=coquilleState318(); if(!c||c.echoing||!(dmg>0)) return 0; const o=coquilleOther318(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twincoquilleresoWard318"))? COQUILLE318.twincoquillereso318.runeEchoPct : COQUILLE318.twincoquillereso318.echoPct); /* WAVE-318-COQUILLE：雙澯符迴響 runeEchoPct（coquilleEcho318 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澯迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-318-COQUILLE：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function coquilleHurt318(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourcoq318")||{type:"devourcoq318",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-318-COQUILLE：澯裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -31309,7 +31313,7 @@ function twincoquilleresoOnPlayerHit318(e, dmg){ const c=(G)?G.coquille318:null;
 const twinCoquilleResoSpdMul318=twincoquilleresoSpdMul318; /* WAVE-318-COQUILLE：雙澯共鳴移速 hook（brief camelCase 名，委派 twincoquilleresoSpdMul318，印＝計） */
 const twinCoquilleResoOnPlayerHit318=twincoquilleresoOnPlayerHit318; /* WAVE-318-COQUILLE：受擊共鳴層 hook（brief camelCase 名，委派 twincoquilleresoOnPlayerHit318，印＝計） */
 function coqBlastInside318(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>coqRadius318()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=COQUILLE318.coqtide318.gazeConeDeg*Math.PI/180; } /* WAVE-318-COQUILLE 澯裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function coquilleStoneSpdMul318(){ const c=(G)?G.coquille318:null; return (c&&c.stoneT>0)? COQUILLE318.coqtide318.petrifySpdMul : 1; } /* WAVE-318-COQUILLE：緩速期玩家移速（玩家移速鏈消費） */
+function coquilleStoneSpdMul318(){return _nhStoneSpd("coquille318",()=>COQUILLE318.coqtide318);} /* WAVE-318-COQUILLE：緩速期玩家移速（玩家移速鏈消費） */
 function coqBlastResolve318(st,p){ if(!st||!p) return 0;
   if(coqBlastInside318(st,p)){ const c=coquilleState318(); if(c) c.stoneT=Math.max(c.stoneT||0,COQUILLE318.coqtide318.petrifyS); dmgNum(p.x,p.y-64,"澯裂擊・緩速 "+COQUILLE318.coqtide318.petrifyS+" 秒（移速 ×"+COQUILLE318.coqtide318.petrifySpdMul+"）","#fff3e0",true); return coquilleHurt318(coqBlastDmg318(),"澯裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-318-COQUILLE 澯裂擊 */
@@ -31399,7 +31403,7 @@ function cheLeanAng319(){ if(!G) return 0; return (Math.floor((G.time||0)/chetid
 function cheLeanArrow319(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(cheLeanAng319()/(Math.PI/4))%8]; }
 function cheDriftSpd319(){ let d=CHETCO319.chetide319.driftSpd; if(gearTier("caiche319")>0) d=Math.min(d, CHETCO319.chetide319.gearDriftSpd); if(hasRuneCond("chetideWard319")) d=Math.min(d, CHETCO319.chetide319.runeDriftSpd); return d; }
 function cheAgainstMul319(){ let m=CHETCO319.chetide319.againstMul; if(gearTier("caiche319")>0) m=Math.max(m, CHETCO319.chetide319.gearAgainstMul); if(hasRuneCond("chetcoWard319")) m=Math.max(m, CHETCO319.chetide319.runeAgainstMul); return m; }
-function cheSpdMul319(v){ if(!v||(!v.x&&!v.y)||chePhase319()!=="window") return 1; const a=cheLeanAng319(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(CHETCO319.chetide319.withMul-1)*dot; return 1-(1-cheAgainstMul319())*(-dot); } /* WAVE-319-CHETCO：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function cheSpdMul319(v){return _nhLeanSpd(v,()=>chePhase319(),()=>cheLeanAng319(),()=>cheAgainstMul319(),()=>CHETCO319.chetide319);} /* WAVE-319-CHETCO：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function cheBlastDmg319(){return _nhGearProp("weiche319",()=>CHETCO319.chetide319,"gearBlastDmg","blastDmg");}
 function cheBlastTeleS319(){return _nhGearProp("weiche319",()=>CHETCO319.chetide319,"gearBlastTeleS","blastTeleS");}
 function cheRadius319(){ return _nhRuneProp("chetideWard319",()=>CHETCO319.chetide319,"runeRadius","radius"); }
@@ -31411,7 +31415,7 @@ function twinchetcoresoBurstDmg319(){ return CHETCO319.twinchetcoreso319.burstDm
 function twinchetcoresoBurstRadius319(){ return _nhOpProp("bianche319",()=>CHETCO319.twinchetcoreso319,"opBurstRadius","burstRadius"); }
 function twinchetcoresoHitLoss319(){ return _nhRuneProp("chetcoWard319",()=>CHETCO319.twinchetcoreso319,"runeHitLoss","hitLoss"); }
 function chetcoOther319(e){ return _nhTwinOther(e,"leftche319","rightche319"); }
-function chetcoDmgMul319(e){ if(!e||(e.type!=="leftche319"&&e.type!=="rightche319")) return 1; return chetcoOther319(e)? CHETCO319.twinchetcoreso319.twinDmgMul : 1; } /* WAVE-319-CHETCO：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function chetcoDmgMul319(e){return _nhTwinDmg(e,"leftche319","rightche319",()=>chetcoOther319(e),()=>CHETCO319.twinchetcoreso319);} /* WAVE-319-CHETCO：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function chetcoAtkMul319(e){ if(!e||(e.type!=="leftche319"&&e.type!=="rightche319")) return 1; return chetcoOther319(e)? 1 : CHETCO319.twinchetcoreso319.enrageAtkMul; } /* WAVE-319-CHETCO：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function chetcoEcho319(e,dmg){ const c=chetcoState319(); if(!c||c.echoing||!(dmg>0)) return 0; const o=chetcoOther319(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinchetcoresoWard319"))? CHETCO319.twinchetcoreso319.runeEchoPct : CHETCO319.twinchetcoreso319.echoPct); /* WAVE-319-CHETCO：雙濈符迴響 runeEchoPct（chetcoEcho319 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙濈迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-319-CHETCO：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function chetcoHurt319(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourche319")||{type:"devourche319",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-319-CHETCO：濈裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -31424,7 +31428,7 @@ function twinchetcoresoOnPlayerHit319(e, dmg){ const c=(G)?G.chetco319:null; if(
 const twinChetcoResoSpdMul319=twinchetcoresoSpdMul319; /* WAVE-319-CHETCO：雙濈共鳴移速 hook（brief camelCase 名，委派 twinchetcoresoSpdMul319，印＝計） */
 const twinChetcoResoOnPlayerHit319=twinchetcoresoOnPlayerHit319; /* WAVE-319-CHETCO：受擊共鳴層 hook（brief camelCase 名，委派 twinchetcoresoOnPlayerHit319，印＝計） */
 function cheBlastInside319(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>cheRadius319()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=CHETCO319.chetide319.gazeConeDeg*Math.PI/180; } /* WAVE-319-CHETCO 濈裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function chetcoStoneSpdMul319(){ const c=(G)?G.chetco319:null; return (c&&c.stoneT>0)? CHETCO319.chetide319.petrifySpdMul : 1; } /* WAVE-319-CHETCO：緩速期玩家移速（玩家移速鏈消費） */
+function chetcoStoneSpdMul319(){return _nhStoneSpd("chetco319",()=>CHETCO319.chetide319);} /* WAVE-319-CHETCO：緩速期玩家移速（玩家移速鏈消費） */
 function cheBlastResolve319(st,p){ if(!st||!p) return 0;
   if(cheBlastInside319(st,p)){ const c=chetcoState319(); if(c) c.stoneT=Math.max(c.stoneT||0,CHETCO319.chetide319.petrifyS); dmgNum(p.x,p.y-64,"濈裂擊・緩速 "+CHETCO319.chetide319.petrifyS+" 秒（移速 ×"+CHETCO319.chetide319.petrifySpdMul+"）","#fff3e0",true); return chetcoHurt319(cheBlastDmg319(),"濈裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-319-CHETCO 濈裂擊 */
@@ -31514,7 +31518,7 @@ function mohLeanAng320(){ if(!G) return 0; return (Math.floor((G.time||0)/mohtid
 function mohLeanArrow320(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(mohLeanAng320()/(Math.PI/4))%8]; }
 function mohDriftSpd320(){ let d=MOHAVE320.mohtide320.driftSpd; if(gearTier("caimoh320")>0) d=Math.min(d, MOHAVE320.mohtide320.gearDriftSpd); if(hasRuneCond("mohtideWard320")) d=Math.min(d, MOHAVE320.mohtide320.runeDriftSpd); return d; }
 function mohAgainstMul320(){ let m=MOHAVE320.mohtide320.againstMul; if(gearTier("caimoh320")>0) m=Math.max(m, MOHAVE320.mohtide320.gearAgainstMul); if(hasRuneCond("mohaveWard320")) m=Math.max(m, MOHAVE320.mohtide320.runeAgainstMul); return m; }
-function mohSpdMul320(v){ if(!v||(!v.x&&!v.y)||mohPhase320()!=="window") return 1; const a=mohLeanAng320(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(MOHAVE320.mohtide320.withMul-1)*dot; return 1-(1-mohAgainstMul320())*(-dot); } /* WAVE-320-MOHAVE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function mohSpdMul320(v){return _nhLeanSpd(v,()=>mohPhase320(),()=>mohLeanAng320(),()=>mohAgainstMul320(),()=>MOHAVE320.mohtide320);} /* WAVE-320-MOHAVE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function mohBlastDmg320(){return _nhGearProp("weimoh320",()=>MOHAVE320.mohtide320,"gearBlastDmg","blastDmg");}
 function mohBlastTeleS320(){return _nhGearProp("weimoh320",()=>MOHAVE320.mohtide320,"gearBlastTeleS","blastTeleS");}
 function mohRadius320(){ return _nhRuneProp("mohtideWard320",()=>MOHAVE320.mohtide320,"runeRadius","radius"); }
@@ -31526,7 +31530,7 @@ function twinmohaveresoBurstDmg320(){ return MOHAVE320.twinmohavereso320.burstDm
 function twinmohaveresoBurstRadius320(){ return _nhOpProp("bianmoh320",()=>MOHAVE320.twinmohavereso320,"opBurstRadius","burstRadius"); }
 function twinmohaveresoHitLoss320(){ return _nhRuneProp("mohaveWard320",()=>MOHAVE320.twinmohavereso320,"runeHitLoss","hitLoss"); }
 function mohaveOther320(e){ return _nhTwinOther(e,"leftmoh320","rightmoh320"); }
-function mohaveDmgMul320(e){ if(!e||(e.type!=="leftmoh320"&&e.type!=="rightmoh320")) return 1; return mohaveOther320(e)? MOHAVE320.twinmohavereso320.twinDmgMul : 1; } /* WAVE-320-MOHAVE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function mohaveDmgMul320(e){return _nhTwinDmg(e,"leftmoh320","rightmoh320",()=>mohaveOther320(e),()=>MOHAVE320.twinmohavereso320);} /* WAVE-320-MOHAVE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function mohaveAtkMul320(e){ if(!e||(e.type!=="leftmoh320"&&e.type!=="rightmoh320")) return 1; return mohaveOther320(e)? 1 : MOHAVE320.twinmohavereso320.enrageAtkMul; } /* WAVE-320-MOHAVE：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function mohaveEcho320(e,dmg){ const c=mohaveState320(); if(!c||c.echoing||!(dmg>0)) return 0; const o=mohaveOther320(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinmohaveresoWard320"))? MOHAVE320.twinmohavereso320.runeEchoPct : MOHAVE320.twinmohavereso320.echoPct); /* WAVE-320-MOHAVE：雙漷符迴響 runeEchoPct（mohaveEcho320 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙漷迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-320-MOHAVE：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function mohaveHurt320(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourmoh320")||{type:"devourmoh320",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-320-MOHAVE：漷裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -31539,7 +31543,7 @@ function twinmohaveresoOnPlayerHit320(e, dmg){ const c=(G)?G.mohave320:null; if(
 const twinMohaveResoSpdMul320=twinmohaveresoSpdMul320; /* WAVE-320-MOHAVE：雙漷共鳴移速 hook（brief camelCase 名，委派 twinmohaveresoSpdMul320，印＝計） */
 const twinMohaveResoOnPlayerHit320=twinmohaveresoOnPlayerHit320; /* WAVE-320-MOHAVE：受擊共鳴層 hook（brief camelCase 名，委派 twinmohaveresoOnPlayerHit320，印＝計） */
 function mohBlastInside320(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>mohRadius320()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=MOHAVE320.mohtide320.gazeConeDeg*Math.PI/180; } /* WAVE-320-MOHAVE 漷裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function mohaveStoneSpdMul320(){ const c=(G)?G.mohave320:null; return (c&&c.stoneT>0)? MOHAVE320.mohtide320.petrifySpdMul : 1; } /* WAVE-320-MOHAVE：緩速期玩家移速（玩家移速鏈消費） */
+function mohaveStoneSpdMul320(){return _nhStoneSpd("mohave320",()=>MOHAVE320.mohtide320);} /* WAVE-320-MOHAVE：緩速期玩家移速（玩家移速鏈消費） */
 function mohBlastResolve320(st,p){ if(!st||!p) return 0;
   if(mohBlastInside320(st,p)){ const c=mohaveState320(); if(c) c.stoneT=Math.max(c.stoneT||0,MOHAVE320.mohtide320.petrifyS); dmgNum(p.x,p.y-64,"漷裂擊・緩速 "+MOHAVE320.mohtide320.petrifyS+" 秒（移速 ×"+MOHAVE320.mohtide320.petrifySpdMul+"）","#fff3e0",true); return mohaveHurt320(mohBlastDmg320(),"漷裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-320-MOHAVE 漷裂擊 */
@@ -31629,7 +31633,7 @@ function chiLeanAng321(){ if(!G) return 0; return (Math.floor((G.time||0)/chitid
 function chiLeanArrow321(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(chiLeanAng321()/(Math.PI/4))%8]; }
 function chiDriftSpd321(){ let d=CHINOOK321.chitide321.driftSpd; if(gearTier("caichi321")>0) d=Math.min(d, CHINOOK321.chitide321.gearDriftSpd); if(hasRuneCond("chitideWard321")) d=Math.min(d, CHINOOK321.chitide321.runeDriftSpd); return d; }
 function chiAgainstMul321(){ let m=CHINOOK321.chitide321.againstMul; if(gearTier("caichi321")>0) m=Math.max(m, CHINOOK321.chitide321.gearAgainstMul); if(hasRuneCond("chinookWard321")) m=Math.max(m, CHINOOK321.chitide321.runeAgainstMul); return m; }
-function chiSpdMul321(v){ if(!v||(!v.x&&!v.y)||chiPhase321()!=="window") return 1; const a=chiLeanAng321(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(CHINOOK321.chitide321.withMul-1)*dot; return 1-(1-chiAgainstMul321())*(-dot); } /* WAVE-321-CHINOOK：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function chiSpdMul321(v){return _nhLeanSpd(v,()=>chiPhase321(),()=>chiLeanAng321(),()=>chiAgainstMul321(),()=>CHINOOK321.chitide321);} /* WAVE-321-CHINOOK：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function chiBlastDmg321(){return _nhGearProp("weichi321",()=>CHINOOK321.chitide321,"gearBlastDmg","blastDmg");}
 function chiBlastTeleS321(){return _nhGearProp("weichi321",()=>CHINOOK321.chitide321,"gearBlastTeleS","blastTeleS");}
 function chiRadius321(){ return _nhRuneProp("chitideWard321",()=>CHINOOK321.chitide321,"runeRadius","radius"); }
@@ -31641,7 +31645,7 @@ function twinchinookresoBurstDmg321(){ return CHINOOK321.twinchinookreso321.burs
 function twinchinookresoBurstRadius321(){ return _nhOpProp("bianchi321",()=>CHINOOK321.twinchinookreso321,"opBurstRadius","burstRadius"); }
 function twinchinookresoHitLoss321(){ return _nhRuneProp("chinookWard321",()=>CHINOOK321.twinchinookreso321,"runeHitLoss","hitLoss"); }
 function chinookOther321(e){ return _nhTwinOther(e,"leftchi321","rightchi321"); }
-function chinookDmgMul321(e){ if(!e||(e.type!=="leftchi321"&&e.type!=="rightchi321")) return 1; return chinookOther321(e)? CHINOOK321.twinchinookreso321.twinDmgMul : 1; } /* WAVE-321-CHINOOK：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function chinookDmgMul321(e){return _nhTwinDmg(e,"leftchi321","rightchi321",()=>chinookOther321(e),()=>CHINOOK321.twinchinookreso321);} /* WAVE-321-CHINOOK：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function chinookAtkMul321(e){ if(!e||(e.type!=="leftchi321"&&e.type!=="rightchi321")) return 1; return chinookOther321(e)? 1 : CHINOOK321.twinchinookreso321.enrageAtkMul; } /* WAVE-321-CHINOOK：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function chinookEcho321(e,dmg){ const c=chinookState321(); if(!c||c.echoing||!(dmg>0)) return 0; const o=chinookOther321(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinchinookresoWard321"))? CHINOOK321.twinchinookreso321.runeEchoPct : CHINOOK321.twinchinookreso321.echoPct); /* WAVE-321-CHINOOK：雙潾符迴響 runeEchoPct（chinookEcho321 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙潾迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-321-CHINOOK：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function chinookHurt321(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourchi321")||{type:"devourchi321",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-321-CHINOOK：潾裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -31654,7 +31658,7 @@ function twinchinookresoOnPlayerHit321(e, dmg){ const c=(G)?G.chinook321:null; i
 const twinChinookResoSpdMul321=twinchinookresoSpdMul321; /* WAVE-321-CHINOOK：雙潾共鳴移速 hook（brief camelCase 名，委派 twinchinookresoSpdMul321，印＝計） */
 const twinChinookResoOnPlayerHit321=twinchinookresoOnPlayerHit321; /* WAVE-321-CHINOOK：受擊共鳴層 hook（brief camelCase 名，委派 twinchinookresoOnPlayerHit321，印＝計） */
 function chiBlastInside321(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>chiRadius321()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=CHINOOK321.chitide321.gazeConeDeg*Math.PI/180; } /* WAVE-321-CHINOOK 潾裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function chinookStoneSpdMul321(){ const c=(G)?G.chinook321:null; return (c&&c.stoneT>0)? CHINOOK321.chitide321.petrifySpdMul : 1; } /* WAVE-321-CHINOOK：緩速期玩家移速（玩家移速鏈消費） */
+function chinookStoneSpdMul321(){return _nhStoneSpd("chinook321",()=>CHINOOK321.chitide321);} /* WAVE-321-CHINOOK：緩速期玩家移速（玩家移速鏈消費） */
 function chiBlastResolve321(st,p){ if(!st||!p) return 0;
   if(chiBlastInside321(st,p)){ const c=chinookState321(); if(c) c.stoneT=Math.max(c.stoneT||0,CHINOOK321.chitide321.petrifyS); dmgNum(p.x,p.y-64,"潾裂擊・緩速 "+CHINOOK321.chitide321.petrifyS+" 秒（移速 ×"+CHINOOK321.chitide321.petrifySpdMul+"）","#fff3e0",true); return chinookHurt321(chiBlastDmg321(),"潾裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-321-CHINOOK 潾裂擊 */
@@ -31744,7 +31748,7 @@ function zhuoLeanAng322(){ if(!G) return 0; return (Math.floor((G.time||0)/zhuot
 function zhuoLeanArrow322(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(zhuoLeanAng322()/(Math.PI/4))%8]; }
 function zhuoDriftSpd322(){ let d=CLATSOP322.zhuotide322.driftSpd; if(gearTier("caizhuo322")>0) d=Math.min(d, CLATSOP322.zhuotide322.gearDriftSpd); if(hasRuneCond("zhuotideWard322")) d=Math.min(d, CLATSOP322.zhuotide322.runeDriftSpd); return d; }
 function zhuoAgainstMul322(){ let m=CLATSOP322.zhuotide322.againstMul; if(gearTier("caizhuo322")>0) m=Math.max(m, CLATSOP322.zhuotide322.gearAgainstMul); if(hasRuneCond("clatsopWard322")) m=Math.max(m, CLATSOP322.zhuotide322.runeAgainstMul); return m; }
-function zhuoSpdMul322(v){ if(!v||(!v.x&&!v.y)||zhuoPhase322()!=="window") return 1; const a=zhuoLeanAng322(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(CLATSOP322.zhuotide322.withMul-1)*dot; return 1-(1-zhuoAgainstMul322())*(-dot); } /* WAVE-322-CLATSOP：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function zhuoSpdMul322(v){return _nhLeanSpd(v,()=>zhuoPhase322(),()=>zhuoLeanAng322(),()=>zhuoAgainstMul322(),()=>CLATSOP322.zhuotide322);} /* WAVE-322-CLATSOP：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function zhuoBlastDmg322(){return _nhGearProp("weizhuo322",()=>CLATSOP322.zhuotide322,"gearBlastDmg","blastDmg");}
 function zhuoBlastTeleS322(){return _nhGearProp("weizhuo322",()=>CLATSOP322.zhuotide322,"gearBlastTeleS","blastTeleS");}
 function zhuoRadius322(){ return _nhRuneProp("zhuotideWard322",()=>CLATSOP322.zhuotide322,"runeRadius","radius"); }
@@ -31756,7 +31760,7 @@ function twinclatsopresoBurstDmg322(){ return CLATSOP322.twinclatsopreso322.burs
 function twinclatsopresoBurstRadius322(){ return _nhOpProp("bianzhuo322",()=>CLATSOP322.twinclatsopreso322,"opBurstRadius","burstRadius"); }
 function twinclatsopresoHitLoss322(){ return _nhRuneProp("clatsopWard322",()=>CLATSOP322.twinclatsopreso322,"runeHitLoss","hitLoss"); }
 function clatsopOther322(e){ return _nhTwinOther(e,"leftzhuo322","rightzhuo322"); }
-function clatsopDmgMul322(e){ if(!e||(e.type!=="leftzhuo322"&&e.type!=="rightzhuo322")) return 1; return clatsopOther322(e)? CLATSOP322.twinclatsopreso322.twinDmgMul : 1; } /* WAVE-322-CLATSOP：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function clatsopDmgMul322(e){return _nhTwinDmg(e,"leftzhuo322","rightzhuo322",()=>clatsopOther322(e),()=>CLATSOP322.twinclatsopreso322);} /* WAVE-322-CLATSOP：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function clatsopAtkMul322(e){ if(!e||(e.type!=="leftzhuo322"&&e.type!=="rightzhuo322")) return 1; return clatsopOther322(e)? 1 : CLATSOP322.twinclatsopreso322.enrageAtkMul; } /* WAVE-322-CLATSOP：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function clatsopEcho322(e,dmg){ const c=clatsopState322(); if(!c||c.echoing||!(dmg>0)) return 0; const o=clatsopOther322(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinclatsopresoWard322"))? CLATSOP322.twinclatsopreso322.runeEchoPct : CLATSOP322.twinclatsopreso322.echoPct); /* WAVE-322-CLATSOP：雙濯符迴響 runeEchoPct（clatsopEcho322 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙濯迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-322-CLATSOP：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function clatsopHurt322(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourzhuo322")||{type:"devourzhuo322",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-322-CLATSOP：濯裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -31769,7 +31773,7 @@ function twinclatsopresoOnPlayerHit322(e, dmg){ const c=(G)?G.clatsop322:null; i
 const twinClatsopResoSpdMul322=twinclatsopresoSpdMul322; /* WAVE-322-CLATSOP：雙濯共鳴移速 hook（brief camelCase 名，委派 twinclatsopresoSpdMul322，印＝計） */
 const twinClatsopResoOnPlayerHit322=twinclatsopresoOnPlayerHit322; /* WAVE-322-CLATSOP：受擊共鳴層 hook（brief camelCase 名，委派 twinclatsopresoOnPlayerHit322，印＝計） */
 function zhuoBlastInside322(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>zhuoRadius322()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=CLATSOP322.zhuotide322.gazeConeDeg*Math.PI/180; } /* WAVE-322-CLATSOP 濯裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function clatsopStoneSpdMul322(){ const c=(G)?G.clatsop322:null; return (c&&c.stoneT>0)? CLATSOP322.zhuotide322.petrifySpdMul : 1; } /* WAVE-322-CLATSOP：緩速期玩家移速（玩家移速鏈消費） */
+function clatsopStoneSpdMul322(){return _nhStoneSpd("clatsop322",()=>CLATSOP322.zhuotide322);} /* WAVE-322-CLATSOP：緩速期玩家移速（玩家移速鏈消費） */
 function zhuoBlastResolve322(st,p){ if(!st||!p) return 0;
   if(zhuoBlastInside322(st,p)){ const c=clatsopState322(); if(c) c.stoneT=Math.max(c.stoneT||0,CLATSOP322.zhuotide322.petrifyS); dmgNum(p.x,p.y-64,"濯裂擊・緩速 "+CLATSOP322.zhuotide322.petrifyS+" 秒（移速 ×"+CLATSOP322.zhuotide322.petrifySpdMul+"）","#fff3e0",true); return clatsopHurt322(zhuoBlastDmg322(),"濯裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-322-CLATSOP 濯裂擊 */
@@ -31859,7 +31863,7 @@ function binLeanAng323(){ if(!G) return 0; return (Math.floor((G.time||0)/bintid
 function binLeanArrow323(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(binLeanAng323()/(Math.PI/4))%8]; }
 function binDriftSpd323(){ let d=TILLAMOOK323.bintide323.driftSpd; if(gearTier("caibin323")>0) d=Math.min(d, TILLAMOOK323.bintide323.gearDriftSpd); if(hasRuneCond("bintideWard323")) d=Math.min(d, TILLAMOOK323.bintide323.runeDriftSpd); return d; }
 function binAgainstMul323(){ let m=TILLAMOOK323.bintide323.againstMul; if(gearTier("caibin323")>0) m=Math.max(m, TILLAMOOK323.bintide323.gearAgainstMul); if(hasRuneCond("tillamookWard323")) m=Math.max(m, TILLAMOOK323.bintide323.runeAgainstMul); return m; }
-function binSpdMul323(v){ if(!v||(!v.x&&!v.y)||binPhase323()!=="window") return 1; const a=binLeanAng323(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(TILLAMOOK323.bintide323.withMul-1)*dot; return 1-(1-binAgainstMul323())*(-dot); } /* WAVE-323-TILLAMOOK：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function binSpdMul323(v){return _nhLeanSpd(v,()=>binPhase323(),()=>binLeanAng323(),()=>binAgainstMul323(),()=>TILLAMOOK323.bintide323);} /* WAVE-323-TILLAMOOK：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function binBlastDmg323(){return _nhGearProp("weibin323",()=>TILLAMOOK323.bintide323,"gearBlastDmg","blastDmg");}
 function binBlastTeleS323(){return _nhGearProp("weibin323",()=>TILLAMOOK323.bintide323,"gearBlastTeleS","blastTeleS");}
 function binRadius323(){ return _nhRuneProp("bintideWard323",()=>TILLAMOOK323.bintide323,"runeRadius","radius"); }
@@ -31871,7 +31875,7 @@ function twintillamookresoBurstDmg323(){ return TILLAMOOK323.twintillamookreso32
 function twintillamookresoBurstRadius323(){ return _nhOpProp("bianbin323",()=>TILLAMOOK323.twintillamookreso323,"opBurstRadius","burstRadius"); }
 function twintillamookresoHitLoss323(){ return _nhRuneProp("tillamookWard323",()=>TILLAMOOK323.twintillamookreso323,"runeHitLoss","hitLoss"); }
 function tillamookOther323(e){ return _nhTwinOther(e,"leftbin323","rightbin323"); }
-function tillamookDmgMul323(e){ if(!e||(e.type!=="leftbin323"&&e.type!=="rightbin323")) return 1; return tillamookOther323(e)? TILLAMOOK323.twintillamookreso323.twinDmgMul : 1; } /* WAVE-323-TILLAMOOK：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function tillamookDmgMul323(e){return _nhTwinDmg(e,"leftbin323","rightbin323",()=>tillamookOther323(e),()=>TILLAMOOK323.twintillamookreso323);} /* WAVE-323-TILLAMOOK：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function tillamookAtkMul323(e){ if(!e||(e.type!=="leftbin323"&&e.type!=="rightbin323")) return 1; return tillamookOther323(e)? 1 : TILLAMOOK323.twintillamookreso323.enrageAtkMul; } /* WAVE-323-TILLAMOOK：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function tillamookEcho323(e,dmg){ const c=tillamookState323(); if(!c||c.echoing||!(dmg>0)) return 0; const o=tillamookOther323(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twintillamookresoWard323"))? TILLAMOOK323.twintillamookreso323.runeEchoPct : TILLAMOOK323.twintillamookreso323.echoPct); /* WAVE-323-TILLAMOOK：雙濱符迴響 runeEchoPct（tillamookEcho323 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙濱迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-323-TILLAMOOK：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function tillamookHurt323(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourbin323")||{type:"devourbin323",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-323-TILLAMOOK：濱裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -31884,7 +31888,7 @@ function twintillamookresoOnPlayerHit323(e, dmg){ const c=(G)?G.tillamook323:nul
 const twinTillamookResoSpdMul323=twintillamookresoSpdMul323; /* WAVE-323-TILLAMOOK：雙濱共鳴移速 hook（brief camelCase 名，委派 twintillamookresoSpdMul323，印＝計） */
 const twinTillamookResoOnPlayerHit323=twintillamookresoOnPlayerHit323; /* WAVE-323-TILLAMOOK：受擊共鳴層 hook（brief camelCase 名，委派 twintillamookresoOnPlayerHit323，印＝計） */
 function binBlastInside323(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>binRadius323()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=TILLAMOOK323.bintide323.gazeConeDeg*Math.PI/180; } /* WAVE-323-TILLAMOOK 濱裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function tillamookStoneSpdMul323(){ const c=(G)?G.tillamook323:null; return (c&&c.stoneT>0)? TILLAMOOK323.bintide323.petrifySpdMul : 1; } /* WAVE-323-TILLAMOOK：緩速期玩家移速（玩家移速鏈消費） */
+function tillamookStoneSpdMul323(){return _nhStoneSpd("tillamook323",()=>TILLAMOOK323.bintide323);} /* WAVE-323-TILLAMOOK：緩速期玩家移速（玩家移速鏈消費） */
 function binBlastResolve323(st,p){ if(!st||!p) return 0;
   if(binBlastInside323(st,p)){ const c=tillamookState323(); if(c) c.stoneT=Math.max(c.stoneT||0,TILLAMOOK323.bintide323.petrifyS); dmgNum(p.x,p.y-64,"濱裂擊・緩速 "+TILLAMOOK323.bintide323.petrifyS+" 秒（移速 ×"+TILLAMOOK323.bintide323.petrifySpdMul+"）","#fff3e0",true); return tillamookHurt323(binBlastDmg323(),"濱裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-323-TILLAMOOK 濱裂擊 */
@@ -31974,7 +31978,7 @@ function xuLeanAng324(){ if(!G) return 0; return (Math.floor((G.time||0)/xutideC
 function xuLeanArrow324(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(xuLeanAng324()/(Math.PI/4))%8]; }
 function xuDriftSpd324(){ let d=MOLALA324.xutide324.driftSpd; if(gearTier("caixu324")>0) d=Math.min(d, MOLALA324.xutide324.gearDriftSpd); if(hasRuneCond("xutideWard324")) d=Math.min(d, MOLALA324.xutide324.runeDriftSpd); return d; }
 function xuAgainstMul324(){ let m=MOLALA324.xutide324.againstMul; if(gearTier("caixu324")>0) m=Math.max(m, MOLALA324.xutide324.gearAgainstMul); if(hasRuneCond("molalaWard324")) m=Math.max(m, MOLALA324.xutide324.runeAgainstMul); return m; }
-function xuSpdMul324(v){ if(!v||(!v.x&&!v.y)||xuPhase324()!=="window") return 1; const a=xuLeanAng324(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(MOLALA324.xutide324.withMul-1)*dot; return 1-(1-xuAgainstMul324())*(-dot); } /* WAVE-324-MOLALA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function xuSpdMul324(v){return _nhLeanSpd(v,()=>xuPhase324(),()=>xuLeanAng324(),()=>xuAgainstMul324(),()=>MOLALA324.xutide324);} /* WAVE-324-MOLALA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function xuBlastDmg324(){return _nhGearProp("weixu324",()=>MOLALA324.xutide324,"gearBlastDmg","blastDmg");}
 function xuBlastTeleS324(){return _nhGearProp("weixu324",()=>MOLALA324.xutide324,"gearBlastTeleS","blastTeleS");}
 function xuRadius324(){ return _nhRuneProp("xutideWard324",()=>MOLALA324.xutide324,"runeRadius","radius"); }
@@ -31986,7 +31990,7 @@ function twinmolalaresoBurstDmg324(){ return MOLALA324.twinmolalareso324.burstDm
 function twinmolalaresoBurstRadius324(){ return _nhOpProp("bianxu324",()=>MOLALA324.twinmolalareso324,"opBurstRadius","burstRadius"); }
 function twinmolalaresoHitLoss324(){ return _nhRuneProp("molalaWard324",()=>MOLALA324.twinmolalareso324,"runeHitLoss","hitLoss"); }
 function molalaOther324(e){ return _nhTwinOther(e,"leftxu324","rightxu324"); }
-function molalaDmgMul324(e){ if(!e||(e.type!=="leftxu324"&&e.type!=="rightxu324")) return 1; return molalaOther324(e)? MOLALA324.twinmolalareso324.twinDmgMul : 1; } /* WAVE-324-MOLALA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function molalaDmgMul324(e){return _nhTwinDmg(e,"leftxu324","rightxu324",()=>molalaOther324(e),()=>MOLALA324.twinmolalareso324);} /* WAVE-324-MOLALA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function molalaAtkMul324(e){ if(!e||(e.type!=="leftxu324"&&e.type!=="rightxu324")) return 1; return molalaOther324(e)? 1 : MOLALA324.twinmolalareso324.enrageAtkMul; } /* WAVE-324-MOLALA：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function molalaEcho324(e,dmg){ const c=molalaState324(); if(!c||c.echoing||!(dmg>0)) return 0; const o=molalaOther324(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinmolalaresoWard324"))? MOLALA324.twinmolalareso324.runeEchoPct : MOLALA324.twinmolalareso324.echoPct); /* WAVE-324-MOLALA：雙溆符迴響 runeEchoPct（molalaEcho324 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙溆迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-324-MOLALA：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function molalaHurt324(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourxu324")||{type:"devourxu324",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-324-MOLALA：溆裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -31999,7 +32003,7 @@ function twinmolalaresoOnPlayerHit324(e, dmg){ const c=(G)?G.molala324:null; if(
 const twinMolalaResoSpdMul324=twinmolalaresoSpdMul324; /* WAVE-324-MOLALA：雙溆共鳴移速 hook（brief camelCase 名，委派 twinmolalaresoSpdMul324，印＝計） */
 const twinMolalaResoOnPlayerHit324=twinmolalaresoOnPlayerHit324; /* WAVE-324-MOLALA：受擊共鳴層 hook（brief camelCase 名，委派 twinmolalaresoOnPlayerHit324，印＝計） */
 function xuBlastInside324(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>xuRadius324()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=MOLALA324.xutide324.gazeConeDeg*Math.PI/180; } /* WAVE-324-MOLALA 溆裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function molalaStoneSpdMul324(){ const c=(G)?G.molala324:null; return (c&&c.stoneT>0)? MOLALA324.xutide324.petrifySpdMul : 1; } /* WAVE-324-MOLALA：緩速期玩家移速（玩家移速鏈消費） */
+function molalaStoneSpdMul324(){return _nhStoneSpd("molala324",()=>MOLALA324.xutide324);} /* WAVE-324-MOLALA：緩速期玩家移速（玩家移速鏈消費） */
 function xuBlastResolve324(st,p){ if(!st||!p) return 0;
   if(xuBlastInside324(st,p)){ const c=molalaState324(); if(c) c.stoneT=Math.max(c.stoneT||0,MOLALA324.xutide324.petrifyS); dmgNum(p.x,p.y-64,"溆裂擊・緩速 "+MOLALA324.xutide324.petrifyS+" 秒（移速 ×"+MOLALA324.xutide324.petrifySpdMul+"）","#fff3e0",true); return molalaHurt324(xuBlastDmg324(),"溆裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-324-MOLALA 溆裂擊 */
@@ -32089,7 +32093,7 @@ function lianLeanAng325(){ if(!G) return 0; return (Math.floor((G.time||0)/liant
 function lianLeanArrow325(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(lianLeanAng325()/(Math.PI/4))%8]; }
 function lianDriftSpd325(){ let d=KLICKITAT325.liantide325.driftSpd; if(gearTier("cailian325")>0) d=Math.min(d, KLICKITAT325.liantide325.gearDriftSpd); if(hasRuneCond("liantideWard325")) d=Math.min(d, KLICKITAT325.liantide325.runeDriftSpd); return d; }
 function lianAgainstMul325(){ let m=KLICKITAT325.liantide325.againstMul; if(gearTier("cailian325")>0) m=Math.max(m, KLICKITAT325.liantide325.gearAgainstMul); if(hasRuneCond("klickitatWard325")) m=Math.max(m, KLICKITAT325.liantide325.runeAgainstMul); return m; }
-function lianSpdMul325(v){ if(!v||(!v.x&&!v.y)||lianPhase325()!=="window") return 1; const a=lianLeanAng325(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(KLICKITAT325.liantide325.withMul-1)*dot; return 1-(1-lianAgainstMul325())*(-dot); } /* WAVE-325-KLICKITAT：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function lianSpdMul325(v){return _nhLeanSpd(v,()=>lianPhase325(),()=>lianLeanAng325(),()=>lianAgainstMul325(),()=>KLICKITAT325.liantide325);} /* WAVE-325-KLICKITAT：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function lianBlastDmg325(){return _nhGearProp("weilian325",()=>KLICKITAT325.liantide325,"gearBlastDmg","blastDmg");}
 function lianBlastTeleS325(){return _nhGearProp("weilian325",()=>KLICKITAT325.liantide325,"gearBlastTeleS","blastTeleS");}
 function lianRadius325(){ return _nhRuneProp("liantideWard325",()=>KLICKITAT325.liantide325,"runeRadius","radius"); }
@@ -32101,7 +32105,7 @@ function twinklickitatresoBurstDmg325(){ return KLICKITAT325.twinklickitatreso32
 function twinklickitatresoBurstRadius325(){ return _nhOpProp("bianlian325",()=>KLICKITAT325.twinklickitatreso325,"opBurstRadius","burstRadius"); }
 function twinklickitatresoHitLoss325(){ return _nhRuneProp("klickitatWard325",()=>KLICKITAT325.twinklickitatreso325,"runeHitLoss","hitLoss"); }
 function klickitatOther325(e){ return _nhTwinOther(e,"leftlian325","rightlian325"); }
-function klickitatDmgMul325(e){ if(!e||(e.type!=="leftlian325"&&e.type!=="rightlian325")) return 1; return klickitatOther325(e)? KLICKITAT325.twinklickitatreso325.twinDmgMul : 1; } /* WAVE-325-KLICKITAT：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function klickitatDmgMul325(e){return _nhTwinDmg(e,"leftlian325","rightlian325",()=>klickitatOther325(e),()=>KLICKITAT325.twinklickitatreso325);} /* WAVE-325-KLICKITAT：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function klickitatAtkMul325(e){ if(!e||(e.type!=="leftlian325"&&e.type!=="rightlian325")) return 1; return klickitatOther325(e)? 1 : KLICKITAT325.twinklickitatreso325.enrageAtkMul; } /* WAVE-325-KLICKITAT：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function klickitatEcho325(e,dmg){ const c=klickitatState325(); if(!c||c.echoing||!(dmg>0)) return 0; const o=klickitatOther325(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinklickitatresoWard325"))? KLICKITAT325.twinklickitatreso325.runeEchoPct : KLICKITAT325.twinklickitatreso325.echoPct); /* WAVE-325-KLICKITAT：雙瀲符迴響 runeEchoPct（klickitatEcho325 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙瀲迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-325-KLICKITAT：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function klickitatHurt325(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourlian325")||{type:"devourlian325",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-325-KLICKITAT：瀲裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -32114,7 +32118,7 @@ function twinklickitatresoOnPlayerHit325(e, dmg){ const c=(G)?G.klickitat325:nul
 const twinKlickitatResoSpdMul325=twinklickitatresoSpdMul325; /* WAVE-325-KLICKITAT：雙瀲共鳴移速 hook（brief camelCase 名，委派 twinklickitatresoSpdMul325，印＝計） */
 const twinKlickitatResoOnPlayerHit325=twinklickitatresoOnPlayerHit325; /* WAVE-325-KLICKITAT：受擊共鳴層 hook（brief camelCase 名，委派 twinklickitatresoOnPlayerHit325，印＝計） */
 function lianBlastInside325(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>lianRadius325()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=KLICKITAT325.liantide325.gazeConeDeg*Math.PI/180; } /* WAVE-325-KLICKITAT 瀲裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function klickitatStoneSpdMul325(){ const c=(G)?G.klickitat325:null; return (c&&c.stoneT>0)? KLICKITAT325.liantide325.petrifySpdMul : 1; } /* WAVE-325-KLICKITAT：緩速期玩家移速（玩家移速鏈消費） */
+function klickitatStoneSpdMul325(){return _nhStoneSpd("klickitat325",()=>KLICKITAT325.liantide325);} /* WAVE-325-KLICKITAT：緩速期玩家移速（玩家移速鏈消費） */
 function lianBlastResolve325(st,p){ if(!st||!p) return 0;
   if(lianBlastInside325(st,p)){ const c=klickitatState325(); if(c) c.stoneT=Math.max(c.stoneT||0,KLICKITAT325.liantide325.petrifyS); dmgNum(p.x,p.y-64,"瀲裂擊・緩速 "+KLICKITAT325.liantide325.petrifyS+" 秒（移速 ×"+KLICKITAT325.liantide325.petrifySpdMul+"）","#fff3e0",true); return klickitatHurt325(lianBlastDmg325(),"瀲裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-325-KLICKITAT 瀲裂擊 */
@@ -32204,7 +32208,7 @@ function mengLeanAng326(){ if(!G) return 0; return (Math.floor((G.time||0)/mengt
 function mengLeanArrow326(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(mengLeanAng326()/(Math.PI/4))%8]; }
 function mengDriftSpd326(){ let d=KALISPEL326.mengtide326.driftSpd; if(gearTier("caimeng326")>0) d=Math.min(d, KALISPEL326.mengtide326.gearDriftSpd); if(hasRuneCond("mengtideWard326")) d=Math.min(d, KALISPEL326.mengtide326.runeDriftSpd); return d; }
 function mengAgainstMul326(){ let m=KALISPEL326.mengtide326.againstMul; if(gearTier("caimeng326")>0) m=Math.max(m, KALISPEL326.mengtide326.gearAgainstMul); if(hasRuneCond("kalispelWard326")) m=Math.max(m, KALISPEL326.mengtide326.runeAgainstMul); return m; }
-function mengSpdMul326(v){ if(!v||(!v.x&&!v.y)||mengPhase326()!=="window") return 1; const a=mengLeanAng326(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(KALISPEL326.mengtide326.withMul-1)*dot; return 1-(1-mengAgainstMul326())*(-dot); } /* WAVE-326-KALISPEL：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function mengSpdMul326(v){return _nhLeanSpd(v,()=>mengPhase326(),()=>mengLeanAng326(),()=>mengAgainstMul326(),()=>KALISPEL326.mengtide326);} /* WAVE-326-KALISPEL：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function mengBlastDmg326(){return _nhGearProp("weimeng326",()=>KALISPEL326.mengtide326,"gearBlastDmg","blastDmg");}
 function mengBlastTeleS326(){return _nhGearProp("weimeng326",()=>KALISPEL326.mengtide326,"gearBlastTeleS","blastTeleS");}
 function mengRadius326(){ return _nhRuneProp("mengtideWard326",()=>KALISPEL326.mengtide326,"runeRadius","radius"); }
@@ -32216,7 +32220,7 @@ function twinkalispelresoBurstDmg326(){ return KALISPEL326.twinkalispelreso326.b
 function twinkalispelresoBurstRadius326(){ return _nhOpProp("bianmeng326",()=>KALISPEL326.twinkalispelreso326,"opBurstRadius","burstRadius"); }
 function twinkalispelresoHitLoss326(){ return _nhRuneProp("kalispelWard326",()=>KALISPEL326.twinkalispelreso326,"runeHitLoss","hitLoss"); }
 function kalispelOther326(e){ return _nhTwinOther(e,"leftmeng326","rightmeng326"); }
-function kalispelDmgMul326(e){ if(!e||(e.type!=="leftmeng326"&&e.type!=="rightmeng326")) return 1; return kalispelOther326(e)? KALISPEL326.twinkalispelreso326.twinDmgMul : 1; } /* WAVE-326-KALISPEL：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function kalispelDmgMul326(e){return _nhTwinDmg(e,"leftmeng326","rightmeng326",()=>kalispelOther326(e),()=>KALISPEL326.twinkalispelreso326);} /* WAVE-326-KALISPEL：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function kalispelAtkMul326(e){ if(!e||(e.type!=="leftmeng326"&&e.type!=="rightmeng326")) return 1; return kalispelOther326(e)? 1 : KALISPEL326.twinkalispelreso326.enrageAtkMul; } /* WAVE-326-KALISPEL：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function kalispelEcho326(e,dmg){ const c=kalispelState326(); if(!c||c.echoing||!(dmg>0)) return 0; const o=kalispelOther326(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinkalispelresoWard326"))? KALISPEL326.twinkalispelreso326.runeEchoPct : KALISPEL326.twinkalispelreso326.echoPct); /* WAVE-326-KALISPEL：雙濛符迴響 runeEchoPct（kalispelEcho326 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙濛迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-326-KALISPEL：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function kalispelHurt326(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourmeng326")||{type:"devourmeng326",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-326-KALISPEL：濛裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -32229,7 +32233,7 @@ function twinkalispelresoOnPlayerHit326(e, dmg){ const c=(G)?G.kalispel326:null;
 const twinKalispelResoSpdMul326=twinkalispelresoSpdMul326; /* WAVE-326-KALISPEL：雙濛共鳴移速 hook（brief camelCase 名，委派 twinkalispelresoSpdMul326，印＝計） */
 const twinKalispelResoOnPlayerHit326=twinkalispelresoOnPlayerHit326; /* WAVE-326-KALISPEL：受擊共鳴層 hook（brief camelCase 名，委派 twinkalispelresoOnPlayerHit326，印＝計） */
 function mengBlastInside326(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>mengRadius326()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=KALISPEL326.mengtide326.gazeConeDeg*Math.PI/180; } /* WAVE-326-KALISPEL 濛裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function kalispelStoneSpdMul326(){ const c=(G)?G.kalispel326:null; return (c&&c.stoneT>0)? KALISPEL326.mengtide326.petrifySpdMul : 1; } /* WAVE-326-KALISPEL：緩速期玩家移速（玩家移速鏈消費） */
+function kalispelStoneSpdMul326(){return _nhStoneSpd("kalispel326",()=>KALISPEL326.mengtide326);} /* WAVE-326-KALISPEL：緩速期玩家移速（玩家移速鏈消費） */
 function mengBlastResolve326(st,p){ if(!st||!p) return 0;
   if(mengBlastInside326(st,p)){ const c=kalispelState326(); if(c) c.stoneT=Math.max(c.stoneT||0,KALISPEL326.mengtide326.petrifyS); dmgNum(p.x,p.y-64,"濛裂擊・緩速 "+KALISPEL326.mengtide326.petrifyS+" 秒（移速 ×"+KALISPEL326.mengtide326.petrifySpdMul+"）","#fff3e0",true); return kalispelHurt326(mengBlastDmg326(),"濛裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-326-KALISPEL 濛裂擊 */
@@ -32319,7 +32323,7 @@ function zhanLeanAng327(){ if(!G) return 0; return (Math.floor((G.time||0)/zhant
 function zhanLeanArrow327(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(zhanLeanAng327()/(Math.PI/4))%8]; }
 function zhanDriftSpd327(){ let d=KOOTENAI327.zhantide327.driftSpd; if(gearTier("caizhan327")>0) d=Math.min(d, KOOTENAI327.zhantide327.gearDriftSpd); if(hasRuneCond("zhantideWard327")) d=Math.min(d, KOOTENAI327.zhantide327.runeDriftSpd); return d; }
 function zhanAgainstMul327(){ let m=KOOTENAI327.zhantide327.againstMul; if(gearTier("caizhan327")>0) m=Math.max(m, KOOTENAI327.zhantide327.gearAgainstMul); if(hasRuneCond("kootenaiWard327")) m=Math.max(m, KOOTENAI327.zhantide327.runeAgainstMul); return m; }
-function zhanSpdMul327(v){ if(!v||(!v.x&&!v.y)||zhanPhase327()!=="window") return 1; const a=zhanLeanAng327(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(KOOTENAI327.zhantide327.withMul-1)*dot; return 1-(1-zhanAgainstMul327())*(-dot); } /* WAVE-327-KOOTENAI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function zhanSpdMul327(v){return _nhLeanSpd(v,()=>zhanPhase327(),()=>zhanLeanAng327(),()=>zhanAgainstMul327(),()=>KOOTENAI327.zhantide327);} /* WAVE-327-KOOTENAI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function zhanBlastDmg327(){return _nhGearProp("weizhan327",()=>KOOTENAI327.zhantide327,"gearBlastDmg","blastDmg");}
 function zhanBlastTeleS327(){return _nhGearProp("weizhan327",()=>KOOTENAI327.zhantide327,"gearBlastTeleS","blastTeleS");}
 function zhanRadius327(){ return _nhRuneProp("zhantideWard327",()=>KOOTENAI327.zhantide327,"runeRadius","radius"); }
@@ -32331,7 +32335,7 @@ function twinkootenairesoBurstDmg327(){ return KOOTENAI327.twinkootenaireso327.b
 function twinkootenairesoBurstRadius327(){ return _nhOpProp("bianzhan327",()=>KOOTENAI327.twinkootenaireso327,"opBurstRadius","burstRadius"); }
 function twinkootenairesoHitLoss327(){ return _nhRuneProp("kootenaiWard327",()=>KOOTENAI327.twinkootenaireso327,"runeHitLoss","hitLoss"); }
 function kootenaiOther327(e){ return _nhTwinOther(e,"leftzhan327","rightzhan327"); }
-function kootenaiDmgMul327(e){ if(!e||(e.type!=="leftzhan327"&&e.type!=="rightzhan327")) return 1; return kootenaiOther327(e)? KOOTENAI327.twinkootenaireso327.twinDmgMul : 1; } /* WAVE-327-KOOTENAI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function kootenaiDmgMul327(e){return _nhTwinDmg(e,"leftzhan327","rightzhan327",()=>kootenaiOther327(e),()=>KOOTENAI327.twinkootenaireso327);} /* WAVE-327-KOOTENAI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function kootenaiAtkMul327(e){ if(!e||(e.type!=="leftzhan327"&&e.type!=="rightzhan327")) return 1; return kootenaiOther327(e)? 1 : KOOTENAI327.twinkootenaireso327.enrageAtkMul; } /* WAVE-327-KOOTENAI：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function kootenaiEcho327(e,dmg){ const c=kootenaiState327(); if(!c||c.echoing||!(dmg>0)) return 0; const o=kootenaiOther327(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinkootenairesoWard327"))? KOOTENAI327.twinkootenaireso327.runeEchoPct : KOOTENAI327.twinkootenaireso327.echoPct); /* WAVE-327-KOOTENAI：雙湛符迴響 runeEchoPct（kootenaiEcho327 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙湛迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-327-KOOTENAI：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function kootenaiHurt327(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourzhan327")||{type:"devourzhan327",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-327-KOOTENAI：湛裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -32344,7 +32348,7 @@ function twinkootenairesoOnPlayerHit327(e, dmg){ const c=(G)?G.kootenai327:null;
 const twinKootenaiResoSpdMul327=twinkootenairesoSpdMul327; /* WAVE-327-KOOTENAI：雙湛共鳴移速 hook（brief camelCase 名，委派 twinkootenairesoSpdMul327，印＝計） */
 const twinKootenaiResoOnPlayerHit327=twinkootenairesoOnPlayerHit327; /* WAVE-327-KOOTENAI：受擊共鳴層 hook（brief camelCase 名，委派 twinkootenairesoOnPlayerHit327，印＝計） */
 function zhanBlastInside327(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>zhanRadius327()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=KOOTENAI327.zhantide327.gazeConeDeg*Math.PI/180; } /* WAVE-327-KOOTENAI 湛裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function kootenaiStoneSpdMul327(){ const c=(G)?G.kootenai327:null; return (c&&c.stoneT>0)? KOOTENAI327.zhantide327.petrifySpdMul : 1; } /* WAVE-327-KOOTENAI：緩速期玩家移速（玩家移速鏈消費） */
+function kootenaiStoneSpdMul327(){return _nhStoneSpd("kootenai327",()=>KOOTENAI327.zhantide327);} /* WAVE-327-KOOTENAI：緩速期玩家移速（玩家移速鏈消費） */
 function zhanBlastResolve327(st,p){ if(!st||!p) return 0;
   if(zhanBlastInside327(st,p)){ const c=kootenaiState327(); if(c) c.stoneT=Math.max(c.stoneT||0,KOOTENAI327.zhantide327.petrifyS); dmgNum(p.x,p.y-64,"湛裂擊・緩速 "+KOOTENAI327.zhantide327.petrifyS+" 秒（移速 ×"+KOOTENAI327.zhantide327.petrifySpdMul+"）","#fff3e0",true); return kootenaiHurt327(zhanBlastDmg327(),"湛裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-327-KOOTENAI 湛裂擊 */
@@ -32434,7 +32438,7 @@ function miaoLeanAng328(){ if(!G) return 0; return (Math.floor((G.time||0)/miaot
 function miaoLeanArrow328(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(miaoLeanAng328()/(Math.PI/4))%8]; }
 function miaoDriftSpd328(){ let d=SECWEPEMC328.miaotide328.driftSpd; if(gearTier("caimiao328")>0) d=Math.min(d, SECWEPEMC328.miaotide328.gearDriftSpd); if(hasRuneCond("miaotideWard328")) d=Math.min(d, SECWEPEMC328.miaotide328.runeDriftSpd); return d; }
 function miaoAgainstMul328(){ let m=SECWEPEMC328.miaotide328.againstMul; if(gearTier("caimiao328")>0) m=Math.max(m, SECWEPEMC328.miaotide328.gearAgainstMul); if(hasRuneCond("secwepemcWard328")) m=Math.max(m, SECWEPEMC328.miaotide328.runeAgainstMul); return m; }
-function miaoSpdMul328(v){ if(!v||(!v.x&&!v.y)||miaoPhase328()!=="window") return 1; const a=miaoLeanAng328(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(SECWEPEMC328.miaotide328.withMul-1)*dot; return 1-(1-miaoAgainstMul328())*(-dot); } /* WAVE-328-SECWEPEMC：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function miaoSpdMul328(v){return _nhLeanSpd(v,()=>miaoPhase328(),()=>miaoLeanAng328(),()=>miaoAgainstMul328(),()=>SECWEPEMC328.miaotide328);} /* WAVE-328-SECWEPEMC：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function miaoBlastDmg328(){return _nhGearProp("weimiao328",()=>SECWEPEMC328.miaotide328,"gearBlastDmg","blastDmg");}
 function miaoBlastTeleS328(){return _nhGearProp("weimiao328",()=>SECWEPEMC328.miaotide328,"gearBlastTeleS","blastTeleS");}
 function miaoRadius328(){ return _nhRuneProp("miaotideWard328",()=>SECWEPEMC328.miaotide328,"runeRadius","radius"); }
@@ -32446,7 +32450,7 @@ function twinsecwepemcresoBurstDmg328(){ return SECWEPEMC328.twinsecwepemcreso32
 function twinsecwepemcresoBurstRadius328(){ return _nhOpProp("bianmiao328",()=>SECWEPEMC328.twinsecwepemcreso328,"opBurstRadius","burstRadius"); }
 function twinsecwepemcresoHitLoss328(){ return _nhRuneProp("secwepemcWard328",()=>SECWEPEMC328.twinsecwepemcreso328,"runeHitLoss","hitLoss"); }
 function secwepemcOther328(e){ return _nhTwinOther(e,"leftmiao328","rightmiao328"); }
-function secwepemcDmgMul328(e){ if(!e||(e.type!=="leftmiao328"&&e.type!=="rightmiao328")) return 1; return secwepemcOther328(e)? SECWEPEMC328.twinsecwepemcreso328.twinDmgMul : 1; } /* WAVE-328-SECWEPEMC：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function secwepemcDmgMul328(e){return _nhTwinDmg(e,"leftmiao328","rightmiao328",()=>secwepemcOther328(e),()=>SECWEPEMC328.twinsecwepemcreso328);} /* WAVE-328-SECWEPEMC：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function secwepemcAtkMul328(e){ if(!e||(e.type!=="leftmiao328"&&e.type!=="rightmiao328")) return 1; return secwepemcOther328(e)? 1 : SECWEPEMC328.twinsecwepemcreso328.enrageAtkMul; } /* WAVE-328-SECWEPEMC：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function secwepemcEcho328(e,dmg){ const c=secwepemcState328(); if(!c||c.echoing||!(dmg>0)) return 0; const o=secwepemcOther328(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinsecwepemcresoWard328"))? SECWEPEMC328.twinsecwepemcreso328.runeEchoPct : SECWEPEMC328.twinsecwepemcreso328.echoPct); /* WAVE-328-SECWEPEMC：雙渺符迴響 runeEchoPct（secwepemcEcho328 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙渺迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-328-SECWEPEMC：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function secwepemcHurt328(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourmiao328")||{type:"devourmiao328",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-328-SECWEPEMC：渺裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -32459,7 +32463,7 @@ function twinsecwepemcresoOnPlayerHit328(e, dmg){ const c=(G)?G.secwepemc328:nul
 const twinSecwepemcResoSpdMul328=twinsecwepemcresoSpdMul328; /* WAVE-328-SECWEPEMC：雙渺共鳴移速 hook（brief camelCase 名，委派 twinsecwepemcresoSpdMul328，印＝計） */
 const twinSecwepemcResoOnPlayerHit328=twinsecwepemcresoOnPlayerHit328; /* WAVE-328-SECWEPEMC：受擊共鳴層 hook（brief camelCase 名，委派 twinsecwepemcresoOnPlayerHit328，印＝計） */
 function miaoBlastInside328(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>miaoRadius328()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=SECWEPEMC328.miaotide328.gazeConeDeg*Math.PI/180; } /* WAVE-328-SECWEPEMC 渺裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function secwepemcStoneSpdMul328(){ const c=(G)?G.secwepemc328:null; return (c&&c.stoneT>0)? SECWEPEMC328.miaotide328.petrifySpdMul : 1; } /* WAVE-328-SECWEPEMC：緩速期玩家移速（玩家移速鏈消費） */
+function secwepemcStoneSpdMul328(){return _nhStoneSpd("secwepemc328",()=>SECWEPEMC328.miaotide328);} /* WAVE-328-SECWEPEMC：緩速期玩家移速（玩家移速鏈消費） */
 function miaoBlastResolve328(st,p){ if(!st||!p) return 0;
   if(miaoBlastInside328(st,p)){ const c=secwepemcState328(); if(c) c.stoneT=Math.max(c.stoneT||0,SECWEPEMC328.miaotide328.petrifyS); dmgNum(p.x,p.y-64,"渺裂擊・緩速 "+SECWEPEMC328.miaotide328.petrifyS+" 秒（移速 ×"+SECWEPEMC328.miaotide328.petrifySpdMul+"）","#fff3e0",true); return secwepemcHurt328(miaoBlastDmg328(),"渺裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-328-SECWEPEMC 渺裂擊 */
@@ -32549,7 +32553,7 @@ function xiaoLeanAng329(){ if(!G) return 0; return (Math.floor((G.time||0)/xiaot
 function xiaoLeanArrow329(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(xiaoLeanAng329()/(Math.PI/4))%8]; }
 function xiaoDriftSpd329(){ let d=SYILX329.xiaotide329.driftSpd; if(gearTier("caixiao329")>0) d=Math.min(d, SYILX329.xiaotide329.gearDriftSpd); if(hasRuneCond("xiaotideWard329")) d=Math.min(d, SYILX329.xiaotide329.runeDriftSpd); return d; }
 function xiaoAgainstMul329(){ let m=SYILX329.xiaotide329.againstMul; if(gearTier("caixiao329")>0) m=Math.max(m, SYILX329.xiaotide329.gearAgainstMul); if(hasRuneCond("syilxWard329")) m=Math.max(m, SYILX329.xiaotide329.runeAgainstMul); return m; }
-function xiaoSpdMul329(v){ if(!v||(!v.x&&!v.y)||xiaoPhase329()!=="window") return 1; const a=xiaoLeanAng329(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(SYILX329.xiaotide329.withMul-1)*dot; return 1-(1-xiaoAgainstMul329())*(-dot); } /* WAVE-329-SYILX：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function xiaoSpdMul329(v){return _nhLeanSpd(v,()=>xiaoPhase329(),()=>xiaoLeanAng329(),()=>xiaoAgainstMul329(),()=>SYILX329.xiaotide329);} /* WAVE-329-SYILX：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function xiaoBlastDmg329(){return _nhGearProp("weixiao329",()=>SYILX329.xiaotide329,"gearBlastDmg","blastDmg");}
 function xiaoBlastTeleS329(){return _nhGearProp("weixiao329",()=>SYILX329.xiaotide329,"gearBlastTeleS","blastTeleS");}
 function xiaoRadius329(){ return _nhRuneProp("xiaotideWard329",()=>SYILX329.xiaotide329,"runeRadius","radius"); }
@@ -32561,7 +32565,7 @@ function twinsyilxresoBurstDmg329(){ return SYILX329.twinsyilxreso329.burstDmg; 
 function twinsyilxresoBurstRadius329(){ return _nhOpProp("bianxiao329",()=>SYILX329.twinsyilxreso329,"opBurstRadius","burstRadius"); }
 function twinsyilxresoHitLoss329(){ return _nhRuneProp("syilxWard329",()=>SYILX329.twinsyilxreso329,"runeHitLoss","hitLoss"); }
 function syilxOther329(e){ return _nhTwinOther(e,"leftxiao329","rightxiao329"); }
-function syilxDmgMul329(e){ if(!e||(e.type!=="leftxiao329"&&e.type!=="rightxiao329")) return 1; return syilxOther329(e)? SYILX329.twinsyilxreso329.twinDmgMul : 1; } /* WAVE-329-SYILX：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function syilxDmgMul329(e){return _nhTwinDmg(e,"leftxiao329","rightxiao329",()=>syilxOther329(e),()=>SYILX329.twinsyilxreso329);} /* WAVE-329-SYILX：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function syilxAtkMul329(e){ if(!e||(e.type!=="leftxiao329"&&e.type!=="rightxiao329")) return 1; return syilxOther329(e)? 1 : SYILX329.twinsyilxreso329.enrageAtkMul; } /* WAVE-329-SYILX：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function syilxEcho329(e,dmg){ const c=syilxState329(); if(!c||c.echoing||!(dmg>0)) return 0; const o=syilxOther329(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinsyilxresoWard329"))? SYILX329.twinsyilxreso329.runeEchoPct : SYILX329.twinsyilxreso329.echoPct); /* WAVE-329-SYILX：雙瀟符迴響 runeEchoPct（syilxEcho329 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙瀟迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-329-SYILX：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function syilxHurt329(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourxiao329")||{type:"devourxiao329",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-329-SYILX：瀟裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -32574,7 +32578,7 @@ function twinsyilxresoOnPlayerHit329(e, dmg){ const c=(G)?G.syilx329:null; if(!c
 const twinSyilxResoSpdMul329=twinsyilxresoSpdMul329; /* WAVE-329-SYILX：雙瀟共鳴移速 hook（brief camelCase 名，委派 twinsyilxresoSpdMul329，印＝計） */
 const twinSyilxResoOnPlayerHit329=twinsyilxresoOnPlayerHit329; /* WAVE-329-SYILX：受擊共鳴層 hook（brief camelCase 名，委派 twinsyilxresoOnPlayerHit329，印＝計） */
 function xiaoBlastInside329(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>xiaoRadius329()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=SYILX329.xiaotide329.gazeConeDeg*Math.PI/180; } /* WAVE-329-SYILX 瀟裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function syilxStoneSpdMul329(){ const c=(G)?G.syilx329:null; return (c&&c.stoneT>0)? SYILX329.xiaotide329.petrifySpdMul : 1; } /* WAVE-329-SYILX：緩速期玩家移速（玩家移速鏈消費） */
+function syilxStoneSpdMul329(){return _nhStoneSpd("syilx329",()=>SYILX329.xiaotide329);} /* WAVE-329-SYILX：緩速期玩家移速（玩家移速鏈消費） */
 function xiaoBlastResolve329(st,p){ if(!st||!p) return 0;
   if(xiaoBlastInside329(st,p)){ const c=syilxState329(); if(c) c.stoneT=Math.max(c.stoneT||0,SYILX329.xiaotide329.petrifyS); dmgNum(p.x,p.y-64,"瀟裂擊・緩速 "+SYILX329.xiaotide329.petrifyS+" 秒（移速 ×"+SYILX329.xiaotide329.petrifySpdMul+"）","#fff3e0",true); return syilxHurt329(xiaoBlastDmg329(),"瀟裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-329-SYILX 瀟裂擊 */
@@ -32664,7 +32668,7 @@ function yanLeanAng330(){ if(!G) return 0; return (Math.floor((G.time||0)/yantid
 function yanLeanArrow330(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(yanLeanAng330()/(Math.PI/4))%8]; }
 function yanDriftSpd330(){ let d=GITXSAN330.yantide330.driftSpd; if(gearTier("caiyan330")>0) d=Math.min(d, GITXSAN330.yantide330.gearDriftSpd); if(hasRuneCond("yantideWard330")) d=Math.min(d, GITXSAN330.yantide330.runeDriftSpd); return d; }
 function yanAgainstMul330(){ let m=GITXSAN330.yantide330.againstMul; if(gearTier("caiyan330")>0) m=Math.max(m, GITXSAN330.yantide330.gearAgainstMul); if(hasRuneCond("gitxsanWard330")) m=Math.max(m, GITXSAN330.yantide330.runeAgainstMul); return m; }
-function yanSpdMul330(v){ if(!v||(!v.x&&!v.y)||yanPhase330()!=="window") return 1; const a=yanLeanAng330(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(GITXSAN330.yantide330.withMul-1)*dot; return 1-(1-yanAgainstMul330())*(-dot); } /* WAVE-330-GITXSAN：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function yanSpdMul330(v){return _nhLeanSpd(v,()=>yanPhase330(),()=>yanLeanAng330(),()=>yanAgainstMul330(),()=>GITXSAN330.yantide330);} /* WAVE-330-GITXSAN：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function yanBlastDmg330(){return _nhGearProp("weiyan330",()=>GITXSAN330.yantide330,"gearBlastDmg","blastDmg");}
 function yanBlastTeleS330(){return _nhGearProp("weiyan330",()=>GITXSAN330.yantide330,"gearBlastTeleS","blastTeleS");}
 function yanRadius330(){ return _nhRuneProp("yantideWard330",()=>GITXSAN330.yantide330,"runeRadius","radius"); }
@@ -32676,7 +32680,7 @@ function twingitxsanresoBurstDmg330(){ return GITXSAN330.twingitxsanreso330.burs
 function twingitxsanresoBurstRadius330(){ return _nhOpProp("bianyan330",()=>GITXSAN330.twingitxsanreso330,"opBurstRadius","burstRadius"); }
 function twingitxsanresoHitLoss330(){ return _nhRuneProp("gitxsanWard330",()=>GITXSAN330.twingitxsanreso330,"runeHitLoss","hitLoss"); }
 function gitxsanOther330(e){ return _nhTwinOther(e,"leftyan330","rightyan330"); }
-function gitxsanDmgMul330(e){ if(!e||(e.type!=="leftyan330"&&e.type!=="rightyan330")) return 1; return gitxsanOther330(e)? GITXSAN330.twingitxsanreso330.twinDmgMul : 1; } /* WAVE-330-GITXSAN：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function gitxsanDmgMul330(e){return _nhTwinDmg(e,"leftyan330","rightyan330",()=>gitxsanOther330(e),()=>GITXSAN330.twingitxsanreso330);} /* WAVE-330-GITXSAN：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function gitxsanAtkMul330(e){ if(!e||(e.type!=="leftyan330"&&e.type!=="rightyan330")) return 1; return gitxsanOther330(e)? 1 : GITXSAN330.twingitxsanreso330.enrageAtkMul; } /* WAVE-330-GITXSAN：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function gitxsanEcho330(e,dmg){ const c=gitxsanState330(); if(!c||c.echoing||!(dmg>0)) return 0; const o=gitxsanOther330(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twingitxsanresoWard330"))? GITXSAN330.twingitxsanreso330.runeEchoPct : GITXSAN330.twingitxsanreso330.echoPct); /* WAVE-330-GITXSAN：雙灩符迴響 runeEchoPct（gitxsanEcho330 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙灩迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-330-GITXSAN：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function gitxsanHurt330(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devouryan330")||{type:"devouryan330",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-330-GITXSAN：灩裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -32689,7 +32693,7 @@ function twingitxsanresoOnPlayerHit330(e, dmg){ const c=(G)?G.gitxsan330:null; i
 const twinGitxsanResoSpdMul330=twingitxsanresoSpdMul330; /* WAVE-330-GITXSAN：雙灩共鳴移速 hook（brief camelCase 名，委派 twingitxsanresoSpdMul330，印＝計） */
 const twinGitxsanResoOnPlayerHit330=twingitxsanresoOnPlayerHit330; /* WAVE-330-GITXSAN：受擊共鳴層 hook（brief camelCase 名，委派 twingitxsanresoOnPlayerHit330，印＝計） */
 function yanBlastInside330(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>yanRadius330()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=GITXSAN330.yantide330.gazeConeDeg*Math.PI/180; } /* WAVE-330-GITXSAN 灩裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function gitxsanStoneSpdMul330(){ const c=(G)?G.gitxsan330:null; return (c&&c.stoneT>0)? GITXSAN330.yantide330.petrifySpdMul : 1; } /* WAVE-330-GITXSAN：緩速期玩家移速（玩家移速鏈消費） */
+function gitxsanStoneSpdMul330(){return _nhStoneSpd("gitxsan330",()=>GITXSAN330.yantide330);} /* WAVE-330-GITXSAN：緩速期玩家移速（玩家移速鏈消費） */
 function yanBlastResolve330(st,p){ if(!st||!p) return 0;
   if(yanBlastInside330(st,p)){ const c=gitxsanState330(); if(c) c.stoneT=Math.max(c.stoneT||0,GITXSAN330.yantide330.petrifyS); dmgNum(p.x,p.y-64,"灩裂擊・緩速 "+GITXSAN330.yantide330.petrifyS+" 秒（移速 ×"+GITXSAN330.yantide330.petrifySpdMul+"）","#fff3e0",true); return gitxsanHurt330(yanBlastDmg330(),"灩裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-330-GITXSAN 灩裂擊 */
@@ -32779,7 +32783,7 @@ function tanLeanAng331(){ if(!G) return 0; return (Math.floor((G.time||0)/tantid
 function tanLeanArrow331(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(tanLeanAng331()/(Math.PI/4))%8]; }
 function tanDriftSpd331(){ let d=NISGA331.tantide331.driftSpd; if(gearTier("caitan331")>0) d=Math.min(d, NISGA331.tantide331.gearDriftSpd); if(hasRuneCond("tantideWard331")) d=Math.min(d, NISGA331.tantide331.runeDriftSpd); return d; }
 function tanAgainstMul331(){ let m=NISGA331.tantide331.againstMul; if(gearTier("caitan331")>0) m=Math.max(m, NISGA331.tantide331.gearAgainstMul); if(hasRuneCond("nisgaWard331")) m=Math.max(m, NISGA331.tantide331.runeAgainstMul); return m; }
-function tanSpdMul331(v){ if(!v||(!v.x&&!v.y)||tanPhase331()!=="window") return 1; const a=tanLeanAng331(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(NISGA331.tantide331.withMul-1)*dot; return 1-(1-tanAgainstMul331())*(-dot); } /* WAVE-331-NISGA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function tanSpdMul331(v){return _nhLeanSpd(v,()=>tanPhase331(),()=>tanLeanAng331(),()=>tanAgainstMul331(),()=>NISGA331.tantide331);} /* WAVE-331-NISGA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function tanBlastDmg331(){return _nhGearProp("weitan331",()=>NISGA331.tantide331,"gearBlastDmg","blastDmg");}
 function tanBlastTeleS331(){return _nhGearProp("weitan331",()=>NISGA331.tantide331,"gearBlastTeleS","blastTeleS");}
 function tanRadius331(){ return _nhRuneProp("tantideWard331",()=>NISGA331.tantide331,"runeRadius","radius"); }
@@ -32791,7 +32795,7 @@ function twinnisgaresoBurstDmg331(){ return NISGA331.twinnisgareso331.burstDmg; 
 function twinnisgaresoBurstRadius331(){ return _nhOpProp("biantan331",()=>NISGA331.twinnisgareso331,"opBurstRadius","burstRadius"); }
 function twinnisgaresoHitLoss331(){ return _nhRuneProp("nisgaWard331",()=>NISGA331.twinnisgareso331,"runeHitLoss","hitLoss"); }
 function nisgaOther331(e){ return _nhTwinOther(e,"lefttan331","righttan331"); }
-function nisgaDmgMul331(e){ if(!e||(e.type!=="lefttan331"&&e.type!=="righttan331")) return 1; return nisgaOther331(e)? NISGA331.twinnisgareso331.twinDmgMul : 1; } /* WAVE-331-NISGA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function nisgaDmgMul331(e){return _nhTwinDmg(e,"lefttan331","righttan331",()=>nisgaOther331(e),()=>NISGA331.twinnisgareso331);} /* WAVE-331-NISGA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function nisgaAtkMul331(e){ if(!e||(e.type!=="lefttan331"&&e.type!=="righttan331")) return 1; return nisgaOther331(e)? 1 : NISGA331.twinnisgareso331.enrageAtkMul; } /* WAVE-331-NISGA：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function nisgaEcho331(e,dmg){ const c=nisgaState331(); if(!c||c.echoing||!(dmg>0)) return 0; const o=nisgaOther331(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinnisgaresoWard331"))? NISGA331.twinnisgareso331.runeEchoPct : NISGA331.twinnisgareso331.echoPct); /* WAVE-331-NISGA：雙灙符迴響 runeEchoPct（nisgaEcho331 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙灙迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-331-NISGA：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function nisgaHurt331(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourtan331")||{type:"devourtan331",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-331-NISGA：灙裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -32804,7 +32808,7 @@ function twinnisgaresoOnPlayerHit331(e, dmg){ const c=(G)?G.nisga331:null; if(!c
 const twinNisgaResoSpdMul331=twinnisgaresoSpdMul331; /* WAVE-331-NISGA：雙灙共鳴移速 hook（brief camelCase 名，委派 twinnisgaresoSpdMul331，印＝計） */
 const twinNisgaResoOnPlayerHit331=twinnisgaresoOnPlayerHit331; /* WAVE-331-NISGA：受擊共鳴層 hook（brief camelCase 名，委派 twinnisgaresoOnPlayerHit331，印＝計） */
 function tanBlastInside331(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>tanRadius331()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=NISGA331.tantide331.gazeConeDeg*Math.PI/180; } /* WAVE-331-NISGA 灙裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function nisgaStoneSpdMul331(){ const c=(G)?G.nisga331:null; return (c&&c.stoneT>0)? NISGA331.tantide331.petrifySpdMul : 1; } /* WAVE-331-NISGA：緩速期玩家移速（玩家移速鏈消費） */
+function nisgaStoneSpdMul331(){return _nhStoneSpd("nisga331",()=>NISGA331.tantide331);} /* WAVE-331-NISGA：緩速期玩家移速（玩家移速鏈消費） */
 function tanBlastResolve331(st,p){ if(!st||!p) return 0;
   if(tanBlastInside331(st,p)){ const c=nisgaState331(); if(c) c.stoneT=Math.max(c.stoneT||0,NISGA331.tantide331.petrifyS); dmgNum(p.x,p.y-64,"灙裂擊・緩速 "+NISGA331.tantide331.petrifyS+" 秒（移速 ×"+NISGA331.tantide331.petrifySpdMul+"）","#fff3e0",true); return nisgaHurt331(tanBlastDmg331(),"灙裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-331-NISGA 灙裂擊 */
@@ -32894,7 +32898,7 @@ function pangLeanAng332(){ if(!G) return 0; return (Math.floor((G.time||0)/pangt
 function pangLeanArrow332(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(pangLeanAng332()/(Math.PI/4))%8]; }
 function pangDriftSpd332(){ let d=HAISLA332.pangtide332.driftSpd; if(gearTier("caipang332")>0) d=Math.min(d, HAISLA332.pangtide332.gearDriftSpd); if(hasRuneCond("pangtideWard332")) d=Math.min(d, HAISLA332.pangtide332.runeDriftSpd); return d; }
 function pangAgainstMul332(){ let m=HAISLA332.pangtide332.againstMul; if(gearTier("caipang332")>0) m=Math.max(m, HAISLA332.pangtide332.gearAgainstMul); if(hasRuneCond("haislaWard332")) m=Math.max(m, HAISLA332.pangtide332.runeAgainstMul); return m; }
-function pangSpdMul332(v){ if(!v||(!v.x&&!v.y)||pangPhase332()!=="window") return 1; const a=pangLeanAng332(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(HAISLA332.pangtide332.withMul-1)*dot; return 1-(1-pangAgainstMul332())*(-dot); } /* WAVE-332-HAISLA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function pangSpdMul332(v){return _nhLeanSpd(v,()=>pangPhase332(),()=>pangLeanAng332(),()=>pangAgainstMul332(),()=>HAISLA332.pangtide332);} /* WAVE-332-HAISLA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function pangBlastDmg332(){return _nhGearProp("weipang332",()=>HAISLA332.pangtide332,"gearBlastDmg","blastDmg");}
 function pangBlastTeleS332(){return _nhGearProp("weipang332",()=>HAISLA332.pangtide332,"gearBlastTeleS","blastTeleS");}
 function pangRadius332(){ return _nhRuneProp("pangtideWard332",()=>HAISLA332.pangtide332,"runeRadius","radius"); }
@@ -32906,7 +32910,7 @@ function twinhaislaresoBurstDmg332(){ return HAISLA332.twinhaislareso332.burstDm
 function twinhaislaresoBurstRadius332(){ return _nhOpProp("bianpang332",()=>HAISLA332.twinhaislareso332,"opBurstRadius","burstRadius"); }
 function twinhaislaresoHitLoss332(){ return _nhRuneProp("haislaWard332",()=>HAISLA332.twinhaislareso332,"runeHitLoss","hitLoss"); }
 function haislaOther332(e){ return _nhTwinOther(e,"leftpang332","rightpang332"); }
-function haislaDmgMul332(e){ if(!e||(e.type!=="leftpang332"&&e.type!=="rightpang332")) return 1; return haislaOther332(e)? HAISLA332.twinhaislareso332.twinDmgMul : 1; } /* WAVE-332-HAISLA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function haislaDmgMul332(e){return _nhTwinDmg(e,"leftpang332","rightpang332",()=>haislaOther332(e),()=>HAISLA332.twinhaislareso332);} /* WAVE-332-HAISLA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function haislaAtkMul332(e){ if(!e||(e.type!=="leftpang332"&&e.type!=="rightpang332")) return 1; return haislaOther332(e)? 1 : HAISLA332.twinhaislareso332.enrageAtkMul; } /* WAVE-332-HAISLA：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function haislaEcho332(e,dmg){ const c=haislaState332(); if(!c||c.echoing||!(dmg>0)) return 0; const o=haislaOther332(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinhaislaresoWard332"))? HAISLA332.twinhaislareso332.runeEchoPct : HAISLA332.twinhaislareso332.echoPct); /* WAVE-332-HAISLA：雙滂符迴響 runeEchoPct（haislaEcho332 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙滂迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-332-HAISLA：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function haislaHurt332(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourpang332")||{type:"devourpang332",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-332-HAISLA：滂裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -32919,7 +32923,7 @@ function twinhaislaresoOnPlayerHit332(e, dmg){ const c=(G)?G.haisla332:null; if(
 const twinHaislaResoSpdMul332=twinhaislaresoSpdMul332; /* WAVE-332-HAISLA：雙滂共鳴移速 hook（brief camelCase 名，委派 twinhaislaresoSpdMul332，印＝計） */
 const twinHaislaResoOnPlayerHit332=twinhaislaresoOnPlayerHit332; /* WAVE-332-HAISLA：受擊共鳴層 hook（brief camelCase 名，委派 twinhaislaresoOnPlayerHit332，印＝計） */
 function pangBlastInside332(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>pangRadius332()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=HAISLA332.pangtide332.gazeConeDeg*Math.PI/180; } /* WAVE-332-HAISLA 滂裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function haislaStoneSpdMul332(){ const c=(G)?G.haisla332:null; return (c&&c.stoneT>0)? HAISLA332.pangtide332.petrifySpdMul : 1; } /* WAVE-332-HAISLA：緩速期玩家移速（玩家移速鏈消費） */
+function haislaStoneSpdMul332(){return _nhStoneSpd("haisla332",()=>HAISLA332.pangtide332);} /* WAVE-332-HAISLA：緩速期玩家移速（玩家移速鏈消費） */
 function pangBlastResolve332(st,p){ if(!st||!p) return 0;
   if(pangBlastInside332(st,p)){ const c=haislaState332(); if(c) c.stoneT=Math.max(c.stoneT||0,HAISLA332.pangtide332.petrifyS); dmgNum(p.x,p.y-64,"滂裂擊・緩速 "+HAISLA332.pangtide332.petrifyS+" 秒（移速 ×"+HAISLA332.pangtide332.petrifySpdMul+"）","#fff3e0",true); return haislaHurt332(pangBlastDmg332(),"滂裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-332-HAISLA 滂裂擊 */
@@ -33009,7 +33013,7 @@ function paiLeanAng333(){ if(!G) return 0; return (Math.floor((G.time||0)/paitid
 function paiLeanArrow333(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(paiLeanAng333()/(Math.PI/4))%8]; }
 function paiDriftSpd333(){ let d=HEILTSUK333.paitide333.driftSpd; if(gearTier("caipai333")>0) d=Math.min(d, HEILTSUK333.paitide333.gearDriftSpd); if(hasRuneCond("paitideWard333")) d=Math.min(d, HEILTSUK333.paitide333.runeDriftSpd); return d; }
 function paiAgainstMul333(){ let m=HEILTSUK333.paitide333.againstMul; if(gearTier("caipai333")>0) m=Math.max(m, HEILTSUK333.paitide333.gearAgainstMul); if(hasRuneCond("heiltsukWard333")) m=Math.max(m, HEILTSUK333.paitide333.runeAgainstMul); return m; }
-function paiSpdMul333(v){ if(!v||(!v.x&&!v.y)||paiPhase333()!=="window") return 1; const a=paiLeanAng333(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(HEILTSUK333.paitide333.withMul-1)*dot; return 1-(1-paiAgainstMul333())*(-dot); } /* WAVE-333-HEILTSUK：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function paiSpdMul333(v){return _nhLeanSpd(v,()=>paiPhase333(),()=>paiLeanAng333(),()=>paiAgainstMul333(),()=>HEILTSUK333.paitide333);} /* WAVE-333-HEILTSUK：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function paiBlastDmg333(){return _nhGearProp("weipai333",()=>HEILTSUK333.paitide333,"gearBlastDmg","blastDmg");}
 function paiBlastTeleS333(){return _nhGearProp("weipai333",()=>HEILTSUK333.paitide333,"gearBlastTeleS","blastTeleS");}
 function paiRadius333(){ return _nhRuneProp("paitideWard333",()=>HEILTSUK333.paitide333,"runeRadius","radius"); }
@@ -33021,7 +33025,7 @@ function twinheiltsukresoBurstDmg333(){ return HEILTSUK333.twinheiltsukreso333.b
 function twinheiltsukresoBurstRadius333(){ return _nhOpProp("bianpai333",()=>HEILTSUK333.twinheiltsukreso333,"opBurstRadius","burstRadius"); }
 function twinheiltsukresoHitLoss333(){ return _nhRuneProp("heiltsukWard333",()=>HEILTSUK333.twinheiltsukreso333,"runeHitLoss","hitLoss"); }
 function heiltsukOther333(e){ return _nhTwinOther(e,"leftpai333","rightpai333"); }
-function heiltsukDmgMul333(e){ if(!e||(e.type!=="leftpai333"&&e.type!=="rightpai333")) return 1; return heiltsukOther333(e)? HEILTSUK333.twinheiltsukreso333.twinDmgMul : 1; } /* WAVE-333-HEILTSUK：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function heiltsukDmgMul333(e){return _nhTwinDmg(e,"leftpai333","rightpai333",()=>heiltsukOther333(e),()=>HEILTSUK333.twinheiltsukreso333);} /* WAVE-333-HEILTSUK：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function heiltsukAtkMul333(e){ if(!e||(e.type!=="leftpai333"&&e.type!=="rightpai333")) return 1; return heiltsukOther333(e)? 1 : HEILTSUK333.twinheiltsukreso333.enrageAtkMul; } /* WAVE-333-HEILTSUK：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function heiltsukEcho333(e,dmg){ const c=heiltsukState333(); if(!c||c.echoing||!(dmg>0)) return 0; const o=heiltsukOther333(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinheiltsukresoWard333"))? HEILTSUK333.twinheiltsukreso333.runeEchoPct : HEILTSUK333.twinheiltsukreso333.echoPct); /* WAVE-333-HEILTSUK：雙湃符迴響 runeEchoPct（heiltsukEcho333 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙湃迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-333-HEILTSUK：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function heiltsukHurt333(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourpai333")||{type:"devourpai333",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-333-HEILTSUK：湃裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -33034,7 +33038,7 @@ function twinheiltsukresoOnPlayerHit333(e, dmg){ const c=(G)?G.heiltsuk333:null;
 const twinHeiltsukResoSpdMul333=twinheiltsukresoSpdMul333; /* WAVE-333-HEILTSUK：雙湃共鳴移速 hook（brief camelCase 名，委派 twinheiltsukresoSpdMul333，印＝計） */
 const twinHeiltsukResoOnPlayerHit333=twinheiltsukresoOnPlayerHit333; /* WAVE-333-HEILTSUK：受擊共鳴層 hook（brief camelCase 名，委派 twinheiltsukresoOnPlayerHit333，印＝計） */
 function paiBlastInside333(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>paiRadius333()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=HEILTSUK333.paitide333.gazeConeDeg*Math.PI/180; } /* WAVE-333-HEILTSUK 湃裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function heiltsukStoneSpdMul333(){ const c=(G)?G.heiltsuk333:null; return (c&&c.stoneT>0)? HEILTSUK333.paitide333.petrifySpdMul : 1; } /* WAVE-333-HEILTSUK：緩速期玩家移速（玩家移速鏈消費） */
+function heiltsukStoneSpdMul333(){return _nhStoneSpd("heiltsuk333",()=>HEILTSUK333.paitide333);} /* WAVE-333-HEILTSUK：緩速期玩家移速（玩家移速鏈消費） */
 function paiBlastResolve333(st,p){ if(!st||!p) return 0;
   if(paiBlastInside333(st,p)){ const c=heiltsukState333(); if(c) c.stoneT=Math.max(c.stoneT||0,HEILTSUK333.paitide333.petrifyS); dmgNum(p.x,p.y-64,"湃裂擊・緩速 "+HEILTSUK333.paitide333.petrifyS+" 秒（移速 ×"+HEILTSUK333.paitide333.petrifySpdMul+"）","#fff3e0",true); return heiltsukHurt333(paiBlastDmg333(),"湃裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-333-HEILTSUK 湃裂擊 */
@@ -33124,7 +33128,7 @@ function taoLeanAng334(){ if(!G) return 0; return (Math.floor((G.time||0)/taotid
 function taoLeanArrow334(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(taoLeanAng334()/(Math.PI/4))%8]; }
 function taoDriftSpd334(){ let d=MAKAH334.taotide334.driftSpd; if(gearTier("caitao334")>0) d=Math.min(d, MAKAH334.taotide334.gearDriftSpd); if(hasRuneCond("taotideWard334")) d=Math.min(d, MAKAH334.taotide334.runeDriftSpd); return d; }
 function taoAgainstMul334(){ let m=MAKAH334.taotide334.againstMul; if(gearTier("caitao334")>0) m=Math.max(m, MAKAH334.taotide334.gearAgainstMul); if(hasRuneCond("makahWard334")) m=Math.max(m, MAKAH334.taotide334.runeAgainstMul); return m; }
-function taoSpdMul334(v){ if(!v||(!v.x&&!v.y)||taoPhase334()!=="window") return 1; const a=taoLeanAng334(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(MAKAH334.taotide334.withMul-1)*dot; return 1-(1-taoAgainstMul334())*(-dot); } /* WAVE-334-MAKAH：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function taoSpdMul334(v){return _nhLeanSpd(v,()=>taoPhase334(),()=>taoLeanAng334(),()=>taoAgainstMul334(),()=>MAKAH334.taotide334);} /* WAVE-334-MAKAH：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function taoBlastDmg334(){return _nhGearProp("weitao334",()=>MAKAH334.taotide334,"gearBlastDmg","blastDmg");}
 function taoBlastTeleS334(){return _nhGearProp("weitao334",()=>MAKAH334.taotide334,"gearBlastTeleS","blastTeleS");}
 function taoRadius334(){ return _nhRuneProp("taotideWard334",()=>MAKAH334.taotide334,"runeRadius","radius"); }
@@ -33136,7 +33140,7 @@ function twinmakahresoBurstDmg334(){ return MAKAH334.twinmakahreso334.burstDmg; 
 function twinmakahresoBurstRadius334(){ return _nhOpProp("biantao334",()=>MAKAH334.twinmakahreso334,"opBurstRadius","burstRadius"); }
 function twinmakahresoHitLoss334(){ return _nhRuneProp("makahWard334",()=>MAKAH334.twinmakahreso334,"runeHitLoss","hitLoss"); }
 function makahOther334(e){ return _nhTwinOther(e,"lefttao334","righttao334"); }
-function makahDmgMul334(e){ if(!e||(e.type!=="lefttao334"&&e.type!=="righttao334")) return 1; return makahOther334(e)? MAKAH334.twinmakahreso334.twinDmgMul : 1; } /* WAVE-334-MAKAH：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function makahDmgMul334(e){return _nhTwinDmg(e,"lefttao334","righttao334",()=>makahOther334(e),()=>MAKAH334.twinmakahreso334);} /* WAVE-334-MAKAH：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function makahAtkMul334(e){ if(!e||(e.type!=="lefttao334"&&e.type!=="righttao334")) return 1; return makahOther334(e)? 1 : MAKAH334.twinmakahreso334.enrageAtkMul; } /* WAVE-334-MAKAH：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function makahEcho334(e,dmg){ const c=makahState334(); if(!c||c.echoing||!(dmg>0)) return 0; const o=makahOther334(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinmakahresoWard334"))? MAKAH334.twinmakahreso334.runeEchoPct : MAKAH334.twinmakahreso334.echoPct); /* WAVE-334-MAKAH：雙滔符迴響 runeEchoPct（makahEcho334 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙滔迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-334-MAKAH：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function makahHurt334(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourtao334")||{type:"devourtao334",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-334-MAKAH：滔裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -33149,7 +33153,7 @@ function twinmakahresoOnPlayerHit334(e, dmg){ const c=(G)?G.makah334:null; if(!c
 const twinMakahResoSpdMul334=twinmakahresoSpdMul334; /* WAVE-334-MAKAH：雙滔共鳴移速 hook（brief camelCase 名，委派 twinmakahresoSpdMul334，印＝計） */
 const twinMakahResoOnPlayerHit334=twinmakahresoOnPlayerHit334; /* WAVE-334-MAKAH：受擊共鳴層 hook（brief camelCase 名，委派 twinmakahresoOnPlayerHit334，印＝計） */
 function taoBlastInside334(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>taoRadius334()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=MAKAH334.taotide334.gazeConeDeg*Math.PI/180; } /* WAVE-334-MAKAH 滔裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function makahStoneSpdMul334(){ const c=(G)?G.makah334:null; return (c&&c.stoneT>0)? MAKAH334.taotide334.petrifySpdMul : 1; } /* WAVE-334-MAKAH：緩速期玩家移速（玩家移速鏈消費） */
+function makahStoneSpdMul334(){return _nhStoneSpd("makah334",()=>MAKAH334.taotide334);} /* WAVE-334-MAKAH：緩速期玩家移速（玩家移速鏈消費） */
 function taoBlastResolve334(st,p){ if(!st||!p) return 0;
   if(taoBlastInside334(st,p)){ const c=makahState334(); if(c) c.stoneT=Math.max(c.stoneT||0,MAKAH334.taotide334.petrifyS); dmgNum(p.x,p.y-64,"滔裂擊・緩速 "+MAKAH334.taotide334.petrifyS+" 秒（移速 ×"+MAKAH334.taotide334.petrifySpdMul+"）","#fff3e0",true); return makahHurt334(taoBlastDmg334(),"滔裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-334-MAKAH 滔裂擊 */
@@ -33239,7 +33243,7 @@ function haoLeanAng335(){ if(!G) return 0; return (Math.floor((G.time||0)/haotid
 function haoLeanArrow335(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(haoLeanAng335()/(Math.PI/4))%8]; }
 function haoDriftSpd335(){ let d=QUILEUTE335.haotide335.driftSpd; if(gearTier("caihao335")>0) d=Math.min(d, QUILEUTE335.haotide335.gearDriftSpd); if(hasRuneCond("haotideWard335")) d=Math.min(d, QUILEUTE335.haotide335.runeDriftSpd); return d; }
 function haoAgainstMul335(){ let m=QUILEUTE335.haotide335.againstMul; if(gearTier("caihao335")>0) m=Math.max(m, QUILEUTE335.haotide335.gearAgainstMul); if(hasRuneCond("quileuteWard335")) m=Math.max(m, QUILEUTE335.haotide335.runeAgainstMul); return m; }
-function haoSpdMul335(v){ if(!v||(!v.x&&!v.y)||haoPhase335()!=="window") return 1; const a=haoLeanAng335(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(QUILEUTE335.haotide335.withMul-1)*dot; return 1-(1-haoAgainstMul335())*(-dot); } /* WAVE-335-QUILEUTE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function haoSpdMul335(v){return _nhLeanSpd(v,()=>haoPhase335(),()=>haoLeanAng335(),()=>haoAgainstMul335(),()=>QUILEUTE335.haotide335);} /* WAVE-335-QUILEUTE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function haoBlastDmg335(){return _nhGearProp("weihao335",()=>QUILEUTE335.haotide335,"gearBlastDmg","blastDmg");}
 function haoBlastTeleS335(){return _nhGearProp("weihao335",()=>QUILEUTE335.haotide335,"gearBlastTeleS","blastTeleS");}
 function haoRadius335(){ return _nhRuneProp("haotideWard335",()=>QUILEUTE335.haotide335,"runeRadius","radius"); }
@@ -33251,7 +33255,7 @@ function twinquileuteresoBurstDmg335(){ return QUILEUTE335.twinquileutereso335.b
 function twinquileuteresoBurstRadius335(){ return _nhOpProp("bianhao335",()=>QUILEUTE335.twinquileutereso335,"opBurstRadius","burstRadius"); }
 function twinquileuteresoHitLoss335(){ return _nhRuneProp("quileuteWard335",()=>QUILEUTE335.twinquileutereso335,"runeHitLoss","hitLoss"); }
 function quileuteOther335(e){ return _nhTwinOther(e,"lefthao335","righthao335"); }
-function quileuteDmgMul335(e){ if(!e||(e.type!=="lefthao335"&&e.type!=="righthao335")) return 1; return quileuteOther335(e)? QUILEUTE335.twinquileutereso335.twinDmgMul : 1; } /* WAVE-335-QUILEUTE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function quileuteDmgMul335(e){return _nhTwinDmg(e,"lefthao335","righthao335",()=>quileuteOther335(e),()=>QUILEUTE335.twinquileutereso335);} /* WAVE-335-QUILEUTE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function quileuteAtkMul335(e){ if(!e||(e.type!=="lefthao335"&&e.type!=="righthao335")) return 1; return quileuteOther335(e)? 1 : QUILEUTE335.twinquileutereso335.enrageAtkMul; } /* WAVE-335-QUILEUTE：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function quileuteEcho335(e,dmg){ const c=quileuteState335(); if(!c||c.echoing||!(dmg>0)) return 0; const o=quileuteOther335(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinquileuteresoWard335"))? QUILEUTE335.twinquileutereso335.runeEchoPct : QUILEUTE335.twinquileutereso335.echoPct); /* WAVE-335-QUILEUTE：雙灝符迴響 runeEchoPct（quileuteEcho335 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙灝迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-335-QUILEUTE：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function quileuteHurt335(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourhao335")||{type:"devourhao335",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-335-QUILEUTE：灝裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -33264,7 +33268,7 @@ function twinquileuteresoOnPlayerHit335(e, dmg){ const c=(G)?G.quileute335:null;
 const twinQuileuteResoSpdMul335=twinquileuteresoSpdMul335; /* WAVE-335-QUILEUTE：雙灝共鳴移速 hook（brief camelCase 名，委派 twinquileuteresoSpdMul335，印＝計） */
 const twinQuileuteResoOnPlayerHit335=twinquileuteresoOnPlayerHit335; /* WAVE-335-QUILEUTE：受擊共鳴層 hook（brief camelCase 名，委派 twinquileuteresoOnPlayerHit335，印＝計） */
 function haoBlastInside335(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>haoRadius335()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=QUILEUTE335.haotide335.gazeConeDeg*Math.PI/180; } /* WAVE-335-QUILEUTE 灝裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function quileuteStoneSpdMul335(){ const c=(G)?G.quileute335:null; return (c&&c.stoneT>0)? QUILEUTE335.haotide335.petrifySpdMul : 1; } /* WAVE-335-QUILEUTE：緩速期玩家移速（玩家移速鏈消費） */
+function quileuteStoneSpdMul335(){return _nhStoneSpd("quileute335",()=>QUILEUTE335.haotide335);} /* WAVE-335-QUILEUTE：緩速期玩家移速（玩家移速鏈消費） */
 function haoBlastResolve335(st,p){ if(!st||!p) return 0;
   if(haoBlastInside335(st,p)){ const c=quileuteState335(); if(c) c.stoneT=Math.max(c.stoneT||0,QUILEUTE335.haotide335.petrifyS); dmgNum(p.x,p.y-64,"灝裂擊・緩速 "+QUILEUTE335.haotide335.petrifyS+" 秒（移速 ×"+QUILEUTE335.haotide335.petrifySpdMul+"）","#fff3e0",true); return quileuteHurt335(haoBlastDmg335(),"灝裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-335-QUILEUTE 灝裂擊 */
@@ -33354,7 +33358,7 @@ function haoLeanAng336(){ if(!G) return 0; return (Math.floor((G.time||0)/haotid
 function haoLeanArrow336(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(haoLeanAng336()/(Math.PI/4))%8]; }
 function haoDriftSpd336(){ let d=QUINAULT336.haotide336.driftSpd; if(gearTier("caihao336")>0) d=Math.min(d, QUINAULT336.haotide336.gearDriftSpd); if(hasRuneCond("haotideWard336")) d=Math.min(d, QUINAULT336.haotide336.runeDriftSpd); return d; }
 function haoAgainstMul336(){ let m=QUINAULT336.haotide336.againstMul; if(gearTier("caihao336")>0) m=Math.max(m, QUINAULT336.haotide336.gearAgainstMul); if(hasRuneCond("quinaultWard336")) m=Math.max(m, QUINAULT336.haotide336.runeAgainstMul); return m; }
-function haoSpdMul336(v){ if(!v||(!v.x&&!v.y)||haoPhase336()!=="window") return 1; const a=haoLeanAng336(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(QUINAULT336.haotide336.withMul-1)*dot; return 1-(1-haoAgainstMul336())*(-dot); } /* WAVE-336-QUINAULT：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function haoSpdMul336(v){return _nhLeanSpd(v,()=>haoPhase336(),()=>haoLeanAng336(),()=>haoAgainstMul336(),()=>QUINAULT336.haotide336);} /* WAVE-336-QUINAULT：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function haoBlastDmg336(){return _nhGearProp("weihao336",()=>QUINAULT336.haotide336,"gearBlastDmg","blastDmg");}
 function haoBlastTeleS336(){return _nhGearProp("weihao336",()=>QUINAULT336.haotide336,"gearBlastTeleS","blastTeleS");}
 function haoRadius336(){ return _nhRuneProp("haotideWard336",()=>QUINAULT336.haotide336,"runeRadius","radius"); }
@@ -33366,7 +33370,7 @@ function twinquinaultresoBurstDmg336(){ return QUINAULT336.twinquinaultreso336.b
 function twinquinaultresoBurstRadius336(){ return _nhOpProp("bianhao336",()=>QUINAULT336.twinquinaultreso336,"opBurstRadius","burstRadius"); }
 function twinquinaultresoHitLoss336(){ return _nhRuneProp("quinaultWard336",()=>QUINAULT336.twinquinaultreso336,"runeHitLoss","hitLoss"); }
 function quinaultOther336(e){ return _nhTwinOther(e,"lefthao336","righthao336"); }
-function quinaultDmgMul336(e){ if(!e||(e.type!=="lefthao336"&&e.type!=="righthao336")) return 1; return quinaultOther336(e)? QUINAULT336.twinquinaultreso336.twinDmgMul : 1; } /* WAVE-336-QUINAULT：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function quinaultDmgMul336(e){return _nhTwinDmg(e,"lefthao336","righthao336",()=>quinaultOther336(e),()=>QUINAULT336.twinquinaultreso336);} /* WAVE-336-QUINAULT：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function quinaultAtkMul336(e){ if(!e||(e.type!=="lefthao336"&&e.type!=="righthao336")) return 1; return quinaultOther336(e)? 1 : QUINAULT336.twinquinaultreso336.enrageAtkMul; } /* WAVE-336-QUINAULT：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function quinaultEcho336(e,dmg){ const c=quinaultState336(); if(!c||c.echoing||!(dmg>0)) return 0; const o=quinaultOther336(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinquinaultresoWard336"))? QUINAULT336.twinquinaultreso336.runeEchoPct : QUINAULT336.twinquinaultreso336.echoPct); /* WAVE-336-QUINAULT：雙澔符迴響 runeEchoPct（quinaultEcho336 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澔迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-336-QUINAULT：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function quinaultHurt336(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourhao336")||{type:"devourhao336",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-336-QUINAULT：澔裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -33379,7 +33383,7 @@ function twinquinaultresoOnPlayerHit336(e, dmg){ const c=(G)?G.quinault336:null;
 const twinQuinaultResoSpdMul336=twinquinaultresoSpdMul336; /* WAVE-336-QUINAULT：雙澔共鳴移速 hook（brief camelCase 名，委派 twinquinaultresoSpdMul336，印＝計） */
 const twinQuinaultResoOnPlayerHit336=twinquinaultresoOnPlayerHit336; /* WAVE-336-QUINAULT：受擊共鳴層 hook（brief camelCase 名，委派 twinquinaultresoOnPlayerHit336，印＝計） */
 function haoBlastInside336(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>haoRadius336()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=QUINAULT336.haotide336.gazeConeDeg*Math.PI/180; } /* WAVE-336-QUINAULT 澔裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function quinaultStoneSpdMul336(){ const c=(G)?G.quinault336:null; return (c&&c.stoneT>0)? QUINAULT336.haotide336.petrifySpdMul : 1; } /* WAVE-336-QUINAULT：緩速期玩家移速（玩家移速鏈消費） */
+function quinaultStoneSpdMul336(){return _nhStoneSpd("quinault336",()=>QUINAULT336.haotide336);} /* WAVE-336-QUINAULT：緩速期玩家移速（玩家移速鏈消費） */
 function haoBlastResolve336(st,p){ if(!st||!p) return 0;
   if(haoBlastInside336(st,p)){ const c=quinaultState336(); if(c) c.stoneT=Math.max(c.stoneT||0,QUINAULT336.haotide336.petrifyS); dmgNum(p.x,p.y-64,"澔裂擊・緩速 "+QUINAULT336.haotide336.petrifyS+" 秒（移速 ×"+QUINAULT336.haotide336.petrifySpdMul+"）","#fff3e0",true); return quinaultHurt336(haoBlastDmg336(),"澔裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-336-QUINAULT 澔裂擊 */
@@ -33469,7 +33473,7 @@ function shanLeanAng337(){ if(!G) return 0; return (Math.floor((G.time||0)/shant
 function shanLeanArrow337(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(shanLeanAng337()/(Math.PI/4))%8]; }
 function shanDriftSpd337(){ let d=CHEHALIS337.shantide337.driftSpd; if(gearTier("caishan337")>0) d=Math.min(d, CHEHALIS337.shantide337.gearDriftSpd); if(hasRuneCond("shantideWard337")) d=Math.min(d, CHEHALIS337.shantide337.runeDriftSpd); return d; }
 function shanAgainstMul337(){ let m=CHEHALIS337.shantide337.againstMul; if(gearTier("caishan337")>0) m=Math.max(m, CHEHALIS337.shantide337.gearAgainstMul); if(hasRuneCond("chehalisWard337")) m=Math.max(m, CHEHALIS337.shantide337.runeAgainstMul); return m; }
-function shanSpdMul337(v){ if(!v||(!v.x&&!v.y)||shanPhase337()!=="window") return 1; const a=shanLeanAng337(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(CHEHALIS337.shantide337.withMul-1)*dot; return 1-(1-shanAgainstMul337())*(-dot); } /* WAVE-337-CHEHALIS：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function shanSpdMul337(v){return _nhLeanSpd(v,()=>shanPhase337(),()=>shanLeanAng337(),()=>shanAgainstMul337(),()=>CHEHALIS337.shantide337);} /* WAVE-337-CHEHALIS：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function shanBlastDmg337(){return _nhGearProp("weishan337",()=>CHEHALIS337.shantide337,"gearBlastDmg","blastDmg");}
 function shanBlastTeleS337(){return _nhGearProp("weishan337",()=>CHEHALIS337.shantide337,"gearBlastTeleS","blastTeleS");}
 function shanRadius337(){ return _nhRuneProp("shantideWard337",()=>CHEHALIS337.shantide337,"runeRadius","radius"); }
@@ -33481,7 +33485,7 @@ function twinchehalisresoBurstDmg337(){ return CHEHALIS337.twinchehalisreso337.b
 function twinchehalisresoBurstRadius337(){ return _nhOpProp("bianshan337",()=>CHEHALIS337.twinchehalisreso337,"opBurstRadius","burstRadius"); }
 function twinchehalisresoHitLoss337(){ return _nhRuneProp("chehalisWard337",()=>CHEHALIS337.twinchehalisreso337,"runeHitLoss","hitLoss"); }
 function chehalisOther337(e){ return _nhTwinOther(e,"leftshan337","rightshan337"); }
-function chehalisDmgMul337(e){ if(!e||(e.type!=="leftshan337"&&e.type!=="rightshan337")) return 1; return chehalisOther337(e)? CHEHALIS337.twinchehalisreso337.twinDmgMul : 1; } /* WAVE-337-CHEHALIS：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function chehalisDmgMul337(e){return _nhTwinDmg(e,"leftshan337","rightshan337",()=>chehalisOther337(e),()=>CHEHALIS337.twinchehalisreso337);} /* WAVE-337-CHEHALIS：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function chehalisAtkMul337(e){ if(!e||(e.type!=="leftshan337"&&e.type!=="rightshan337")) return 1; return chehalisOther337(e)? 1 : CHEHALIS337.twinchehalisreso337.enrageAtkMul; } /* WAVE-337-CHEHALIS：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function chehalisEcho337(e,dmg){ const c=chehalisState337(); if(!c||c.echoing||!(dmg>0)) return 0; const o=chehalisOther337(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinchehalisresoWard337"))? CHEHALIS337.twinchehalisreso337.runeEchoPct : CHEHALIS337.twinchehalisreso337.echoPct); /* WAVE-337-CHEHALIS：雙潸符迴響 runeEchoPct（chehalisEcho337 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙潸迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-337-CHEHALIS：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function chehalisHurt337(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourshan337")||{type:"devourshan337",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-337-CHEHALIS：潸裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -33494,7 +33498,7 @@ function twinchehalisresoOnPlayerHit337(e, dmg){ const c=(G)?G.chehalis337:null;
 const twinChehalisResoSpdMul337=twinchehalisresoSpdMul337; /* WAVE-337-CHEHALIS：雙潸共鳴移速 hook（brief camelCase 名，委派 twinchehalisresoSpdMul337，印＝計） */
 const twinChehalisResoOnPlayerHit337=twinchehalisresoOnPlayerHit337; /* WAVE-337-CHEHALIS：受擊共鳴層 hook（brief camelCase 名，委派 twinchehalisresoOnPlayerHit337，印＝計） */
 function shanBlastInside337(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>shanRadius337()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=CHEHALIS337.shantide337.gazeConeDeg*Math.PI/180; } /* WAVE-337-CHEHALIS 潸裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function chehalisStoneSpdMul337(){ const c=(G)?G.chehalis337:null; return (c&&c.stoneT>0)? CHEHALIS337.shantide337.petrifySpdMul : 1; } /* WAVE-337-CHEHALIS：緩速期玩家移速（玩家移速鏈消費） */
+function chehalisStoneSpdMul337(){return _nhStoneSpd("chehalis337",()=>CHEHALIS337.shantide337);} /* WAVE-337-CHEHALIS：緩速期玩家移速（玩家移速鏈消費） */
 function shanBlastResolve337(st,p){ if(!st||!p) return 0;
   if(shanBlastInside337(st,p)){ const c=chehalisState337(); if(c) c.stoneT=Math.max(c.stoneT||0,CHEHALIS337.shantide337.petrifyS); dmgNum(p.x,p.y-64,"潸裂擊・緩速 "+CHEHALIS337.shantide337.petrifyS+" 秒（移速 ×"+CHEHALIS337.shantide337.petrifySpdMul+"）","#fff3e0",true); return chehalisHurt337(shanBlastDmg337(),"潸裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-337-CHEHALIS 潸裂擊 */
@@ -33584,7 +33588,7 @@ function tongLeanAng338(){ if(!G) return 0; return (Math.floor((G.time||0)/tongt
 function tongLeanArrow338(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(tongLeanAng338()/(Math.PI/4))%8]; }
 function tongDriftSpd338(){ let d=SKOKOMISH338.tongtide338.driftSpd; if(gearTier("caitong338")>0) d=Math.min(d, SKOKOMISH338.tongtide338.gearDriftSpd); if(hasRuneCond("tongtideWard338")) d=Math.min(d, SKOKOMISH338.tongtide338.runeDriftSpd); return d; }
 function tongAgainstMul338(){ let m=SKOKOMISH338.tongtide338.againstMul; if(gearTier("caitong338")>0) m=Math.max(m, SKOKOMISH338.tongtide338.gearAgainstMul); if(hasRuneCond("skokomishWard338")) m=Math.max(m, SKOKOMISH338.tongtide338.runeAgainstMul); return m; }
-function tongSpdMul338(v){ if(!v||(!v.x&&!v.y)||tongPhase338()!=="window") return 1; const a=tongLeanAng338(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(SKOKOMISH338.tongtide338.withMul-1)*dot; return 1-(1-tongAgainstMul338())*(-dot); } /* WAVE-338-SKOKOMISH：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function tongSpdMul338(v){return _nhLeanSpd(v,()=>tongPhase338(),()=>tongLeanAng338(),()=>tongAgainstMul338(),()=>SKOKOMISH338.tongtide338);} /* WAVE-338-SKOKOMISH：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function tongBlastDmg338(){return _nhGearProp("weitong338",()=>SKOKOMISH338.tongtide338,"gearBlastDmg","blastDmg");}
 function tongBlastTeleS338(){return _nhGearProp("weitong338",()=>SKOKOMISH338.tongtide338,"gearBlastTeleS","blastTeleS");}
 function tongRadius338(){ return _nhRuneProp("tongtideWard338",()=>SKOKOMISH338.tongtide338,"runeRadius","radius"); }
@@ -33596,7 +33600,7 @@ function twinskokomishresoBurstDmg338(){ return SKOKOMISH338.twinskokomishreso33
 function twinskokomishresoBurstRadius338(){ return _nhOpProp("biantong338",()=>SKOKOMISH338.twinskokomishreso338,"opBurstRadius","burstRadius"); }
 function twinskokomishresoHitLoss338(){ return _nhRuneProp("skokomishWard338",()=>SKOKOMISH338.twinskokomishreso338,"runeHitLoss","hitLoss"); }
 function skokomishOther338(e){ return _nhTwinOther(e,"lefttong338","righttong338"); }
-function skokomishDmgMul338(e){ if(!e||(e.type!=="lefttong338"&&e.type!=="righttong338")) return 1; return skokomishOther338(e)? SKOKOMISH338.twinskokomishreso338.twinDmgMul : 1; } /* WAVE-338-SKOKOMISH：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function skokomishDmgMul338(e){return _nhTwinDmg(e,"lefttong338","righttong338",()=>skokomishOther338(e),()=>SKOKOMISH338.twinskokomishreso338);} /* WAVE-338-SKOKOMISH：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function skokomishAtkMul338(e){ if(!e||(e.type!=="lefttong338"&&e.type!=="righttong338")) return 1; return skokomishOther338(e)? 1 : SKOKOMISH338.twinskokomishreso338.enrageAtkMul; } /* WAVE-338-SKOKOMISH：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function skokomishEcho338(e,dmg){ const c=skokomishState338(); if(!c||c.echoing||!(dmg>0)) return 0; const o=skokomishOther338(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinskokomishresoWard338"))? SKOKOMISH338.twinskokomishreso338.runeEchoPct : SKOKOMISH338.twinskokomishreso338.echoPct); /* WAVE-338-SKOKOMISH：雙潼符迴響 runeEchoPct（skokomishEcho338 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙潼迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-338-SKOKOMISH：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function skokomishHurt338(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourtong338")||{type:"devourtong338",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-338-SKOKOMISH：潼裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -33609,7 +33613,7 @@ function twinskokomishresoOnPlayerHit338(e, dmg){ const c=(G)?G.skokomish338:nul
 const twinSkokomishResoSpdMul338=twinskokomishresoSpdMul338; /* WAVE-338-SKOKOMISH：雙潼共鳴移速 hook（brief camelCase 名，委派 twinskokomishresoSpdMul338，印＝計） */
 const twinSkokomishResoOnPlayerHit338=twinskokomishresoOnPlayerHit338; /* WAVE-338-SKOKOMISH：受擊共鳴層 hook（brief camelCase 名，委派 twinskokomishresoOnPlayerHit338，印＝計） */
 function tongBlastInside338(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>tongRadius338()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=SKOKOMISH338.tongtide338.gazeConeDeg*Math.PI/180; } /* WAVE-338-SKOKOMISH 潼裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function skokomishStoneSpdMul338(){ const c=(G)?G.skokomish338:null; return (c&&c.stoneT>0)? SKOKOMISH338.tongtide338.petrifySpdMul : 1; } /* WAVE-338-SKOKOMISH：緩速期玩家移速（玩家移速鏈消費） */
+function skokomishStoneSpdMul338(){return _nhStoneSpd("skokomish338",()=>SKOKOMISH338.tongtide338);} /* WAVE-338-SKOKOMISH：緩速期玩家移速（玩家移速鏈消費） */
 function tongBlastResolve338(st,p){ if(!st||!p) return 0;
   if(tongBlastInside338(st,p)){ const c=skokomishState338(); if(c) c.stoneT=Math.max(c.stoneT||0,SKOKOMISH338.tongtide338.petrifyS); dmgNum(p.x,p.y-64,"潼裂擊・緩速 "+SKOKOMISH338.tongtide338.petrifyS+" 秒（移速 ×"+SKOKOMISH338.tongtide338.petrifySpdMul+"）","#fff3e0",true); return skokomishHurt338(tongBlastDmg338(),"潼裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-338-SKOKOMISH 潼裂擊 */
@@ -33698,7 +33702,7 @@ function haoLeanAng339(){ if(!G) return 0; return (Math.floor((G.time||0)/haotid
 function haoLeanArrow339(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(haoLeanAng339()/(Math.PI/4))%8]; }
 function haoDriftSpd339(){ let d=SQUAXIN339.haotide339.driftSpd; if(gearTier("caihao339")>0) d=Math.min(d, SQUAXIN339.haotide339.gearDriftSpd); if(hasRuneCond("haotideWard339")) d=Math.min(d, SQUAXIN339.haotide339.runeDriftSpd); return d; }
 function haoAgainstMul339(){ let m=SQUAXIN339.haotide339.againstMul; if(gearTier("caihao339")>0) m=Math.max(m, SQUAXIN339.haotide339.gearAgainstMul); if(hasRuneCond("squaxinWard339")) m=Math.max(m, SQUAXIN339.haotide339.runeAgainstMul); return m; }
-function haoSpdMul339(v){ if(!v||(!v.x&&!v.y)||haoPhase339()!=="window") return 1; const a=haoLeanAng339(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(SQUAXIN339.haotide339.withMul-1)*dot; return 1-(1-haoAgainstMul339())*(-dot); } /* WAVE-339-SQUAXIN：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function haoSpdMul339(v){return _nhLeanSpd(v,()=>haoPhase339(),()=>haoLeanAng339(),()=>haoAgainstMul339(),()=>SQUAXIN339.haotide339);} /* WAVE-339-SQUAXIN：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function haoBlastDmg339(){return _nhGearProp("weihao339",()=>SQUAXIN339.haotide339,"gearBlastDmg","blastDmg");}
 function haoBlastTeleS339(){return _nhGearProp("weihao339",()=>SQUAXIN339.haotide339,"gearBlastTeleS","blastTeleS");}
 function haoRadius339(){ return _nhRuneProp("haotideWard339",()=>SQUAXIN339.haotide339,"runeRadius","radius"); }
@@ -33710,7 +33714,7 @@ function twinsquaxinresoBurstDmg339(){ return SQUAXIN339.twinsquaxinreso339.burs
 function twinsquaxinresoBurstRadius339(){ return _nhOpProp("bianhao339",()=>SQUAXIN339.twinsquaxinreso339,"opBurstRadius","burstRadius"); }
 function twinsquaxinresoHitLoss339(){ return _nhRuneProp("squaxinWard339",()=>SQUAXIN339.twinsquaxinreso339,"runeHitLoss","hitLoss"); }
 function squaxinOther339(e){ return _nhTwinOther(e,"lefthao339","righthao339"); }
-function squaxinDmgMul339(e){ if(!e||(e.type!=="lefthao339"&&e.type!=="righthao339")) return 1; return squaxinOther339(e)? SQUAXIN339.twinsquaxinreso339.twinDmgMul : 1; } /* WAVE-339-SQUAXIN：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function squaxinDmgMul339(e){return _nhTwinDmg(e,"lefthao339","righthao339",()=>squaxinOther339(e),()=>SQUAXIN339.twinsquaxinreso339);} /* WAVE-339-SQUAXIN：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function squaxinAtkMul339(e){ if(!e||(e.type!=="lefthao339"&&e.type!=="righthao339")) return 1; return squaxinOther339(e)? 1 : SQUAXIN339.twinsquaxinreso339.enrageAtkMul; } /* WAVE-339-SQUAXIN：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function squaxinEcho339(e,dmg){ const c=squaxinState339(); if(!c||c.echoing||!(dmg>0)) return 0; const o=squaxinOther339(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinsquaxinresoWard339"))? SQUAXIN339.twinsquaxinreso339.runeEchoPct : SQUAXIN339.twinsquaxinreso339.echoPct); /* WAVE-339-SQUAXIN：雙濠符迴響 runeEchoPct（squaxinEcho339 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙濠迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-339-SQUAXIN：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function squaxinHurt339(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourhao339")||{type:"devourhao339",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-339-SQUAXIN：濠裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -33723,7 +33727,7 @@ function twinsquaxinresoOnPlayerHit339(e, dmg){ const c=(G)?G.squaxin339:null; i
 const twinSquaxinResoSpdMul339=twinsquaxinresoSpdMul339; /* WAVE-339-SQUAXIN：雙濠共鳴移速 hook（brief camelCase 名，委派 twinsquaxinresoSpdMul339，印＝計） */
 const twinSquaxinResoOnPlayerHit339=twinsquaxinresoOnPlayerHit339; /* WAVE-339-SQUAXIN：受擊共鳴層 hook（brief camelCase 名，委派 twinsquaxinresoOnPlayerHit339，印＝計） */
 function haoBlastInside339(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>haoRadius339()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=SQUAXIN339.haotide339.gazeConeDeg*Math.PI/180; } /* WAVE-339-SQUAXIN 濠裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function squaxinStoneSpdMul339(){ const c=(G)?G.squaxin339:null; return (c&&c.stoneT>0)? SQUAXIN339.haotide339.petrifySpdMul : 1; } /* WAVE-339-SQUAXIN：緩速期玩家移速（玩家移速鏈消費） */
+function squaxinStoneSpdMul339(){return _nhStoneSpd("squaxin339",()=>SQUAXIN339.haotide339);} /* WAVE-339-SQUAXIN：緩速期玩家移速（玩家移速鏈消費） */
 function haoBlastResolve339(st,p){ if(!st||!p) return 0;
   if(haoBlastInside339(st,p)){ const c=squaxinState339(); if(c) c.stoneT=Math.max(c.stoneT||0,SQUAXIN339.haotide339.petrifyS); dmgNum(p.x,p.y-64,"濠裂擊・緩速 "+SQUAXIN339.haotide339.petrifyS+" 秒（移速 ×"+SQUAXIN339.haotide339.petrifySpdMul+"）","#fff3e0",true); return squaxinHurt339(haoBlastDmg339(),"濠裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-339-SQUAXIN 濠裂擊 */
@@ -33812,7 +33816,7 @@ function yingLeanAng340(){ if(!G) return 0; return (Math.floor((G.time||0)/yingt
 function yingLeanArrow340(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(yingLeanAng340()/(Math.PI/4))%8]; }
 function yingDriftSpd340(){ let d=NISQUALLY340.yingtide340.driftSpd; if(gearTier("caiying340")>0) d=Math.min(d, NISQUALLY340.yingtide340.gearDriftSpd); if(hasRuneCond("yingtideWard340")) d=Math.min(d, NISQUALLY340.yingtide340.runeDriftSpd); return d; }
 function yingAgainstMul340(){ let m=NISQUALLY340.yingtide340.againstMul; if(gearTier("caiying340")>0) m=Math.max(m, NISQUALLY340.yingtide340.gearAgainstMul); if(hasRuneCond("nisquallyWard340")) m=Math.max(m, NISQUALLY340.yingtide340.runeAgainstMul); return m; }
-function yingSpdMul340(v){ if(!v||(!v.x&&!v.y)||yingPhase340()!=="window") return 1; const a=yingLeanAng340(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(NISQUALLY340.yingtide340.withMul-1)*dot; return 1-(1-yingAgainstMul340())*(-dot); } /* WAVE-340-NISQUALLY：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function yingSpdMul340(v){return _nhLeanSpd(v,()=>yingPhase340(),()=>yingLeanAng340(),()=>yingAgainstMul340(),()=>NISQUALLY340.yingtide340);} /* WAVE-340-NISQUALLY：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function yingBlastDmg340(){return _nhGearProp("weiying340",()=>NISQUALLY340.yingtide340,"gearBlastDmg","blastDmg");}
 function yingBlastTeleS340(){return _nhGearProp("weiying340",()=>NISQUALLY340.yingtide340,"gearBlastTeleS","blastTeleS");}
 function yingRadius340(){ return _nhRuneProp("yingtideWard340",()=>NISQUALLY340.yingtide340,"runeRadius","radius"); }
@@ -33824,7 +33828,7 @@ function twinnisquallyresoBurstDmg340(){ return NISQUALLY340.twinnisquallyreso34
 function twinnisquallyresoBurstRadius340(){ return _nhOpProp("bianying340",()=>NISQUALLY340.twinnisquallyreso340,"opBurstRadius","burstRadius"); }
 function twinnisquallyresoHitLoss340(){ return _nhRuneProp("nisquallyWard340",()=>NISQUALLY340.twinnisquallyreso340,"runeHitLoss","hitLoss"); }
 function nisquallyOther340(e){ return _nhTwinOther(e,"leftying340","rightying340"); }
-function nisquallyDmgMul340(e){ if(!e||(e.type!=="leftying340"&&e.type!=="rightying340")) return 1; return nisquallyOther340(e)? NISQUALLY340.twinnisquallyreso340.twinDmgMul : 1; } /* WAVE-340-NISQUALLY：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function nisquallyDmgMul340(e){return _nhTwinDmg(e,"leftying340","rightying340",()=>nisquallyOther340(e),()=>NISQUALLY340.twinnisquallyreso340);} /* WAVE-340-NISQUALLY：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function nisquallyAtkMul340(e){ if(!e||(e.type!=="leftying340"&&e.type!=="rightying340")) return 1; return nisquallyOther340(e)? 1 : NISQUALLY340.twinnisquallyreso340.enrageAtkMul; } /* WAVE-340-NISQUALLY：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function nisquallyEcho340(e,dmg){ const c=nisquallyState340(); if(!c||c.echoing||!(dmg>0)) return 0; const o=nisquallyOther340(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinnisquallyresoWard340"))? NISQUALLY340.twinnisquallyreso340.runeEchoPct : NISQUALLY340.twinnisquallyreso340.echoPct); /* WAVE-340-NISQUALLY：雙瀛符迴響 runeEchoPct（nisquallyEcho340 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙瀛迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-340-NISQUALLY：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function nisquallyHurt340(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourying340")||{type:"devourying340",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-340-NISQUALLY：瀛裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -33837,7 +33841,7 @@ function twinnisquallyresoOnPlayerHit340(e, dmg){ const c=(G)?G.nisqually340:nul
 const twinNisquallyResoSpdMul340=twinnisquallyresoSpdMul340; /* WAVE-340-NISQUALLY：雙瀛共鳴移速 hook（brief camelCase 名，委派 twinnisquallyresoSpdMul340，印＝計） */
 const twinNisquallyResoOnPlayerHit340=twinnisquallyresoOnPlayerHit340; /* WAVE-340-NISQUALLY：受擊共鳴層 hook（brief camelCase 名，委派 twinnisquallyresoOnPlayerHit340，印＝計） */
 function yingBlastInside340(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>yingRadius340()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=NISQUALLY340.yingtide340.gazeConeDeg*Math.PI/180; } /* WAVE-340-NISQUALLY 瀛裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function nisquallyStoneSpdMul340(){ const c=(G)?G.nisqually340:null; return (c&&c.stoneT>0)? NISQUALLY340.yingtide340.petrifySpdMul : 1; } /* WAVE-340-NISQUALLY：緩速期玩家移速（玩家移速鏈消費） */
+function nisquallyStoneSpdMul340(){return _nhStoneSpd("nisqually340",()=>NISQUALLY340.yingtide340);} /* WAVE-340-NISQUALLY：緩速期玩家移速（玩家移速鏈消費） */
 function yingBlastResolve340(st,p){ if(!st||!p) return 0;
   if(yingBlastInside340(st,p)){ const c=nisquallyState340(); if(c) c.stoneT=Math.max(c.stoneT||0,NISQUALLY340.yingtide340.petrifyS); dmgNum(p.x,p.y-64,"瀛裂擊・緩速 "+NISQUALLY340.yingtide340.petrifyS+" 秒（移速 ×"+NISQUALLY340.yingtide340.petrifySpdMul+"）","#fff3e0",true); return nisquallyHurt340(yingBlastDmg340(),"瀛裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-340-NISQUALLY 瀛裂擊 */
@@ -33927,7 +33931,7 @@ function tingLeanAng341(){ if(!G) return 0; return (Math.floor((G.time||0)/tingt
 function tingLeanArrow341(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(tingLeanAng341()/(Math.PI/4))%8]; }
 function tingDriftSpd341(){ let d=PUYALLUP341.tingtide341.driftSpd; if(gearTier("caiting341")>0) d=Math.min(d, PUYALLUP341.tingtide341.gearDriftSpd); if(hasRuneCond("tingtideWard341")) d=Math.min(d, PUYALLUP341.tingtide341.runeDriftSpd); return d; }
 function tingAgainstMul341(){ let m=PUYALLUP341.tingtide341.againstMul; if(gearTier("caiting341")>0) m=Math.max(m, PUYALLUP341.tingtide341.gearAgainstMul); if(hasRuneCond("puyallupWard341")) m=Math.max(m, PUYALLUP341.tingtide341.runeAgainstMul); return m; }
-function tingSpdMul341(v){ if(!v||(!v.x&&!v.y)||tingPhase341()!=="window") return 1; const a=tingLeanAng341(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(PUYALLUP341.tingtide341.withMul-1)*dot; return 1-(1-tingAgainstMul341())*(-dot); } /* WAVE-341-PUYALLUP：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function tingSpdMul341(v){return _nhLeanSpd(v,()=>tingPhase341(),()=>tingLeanAng341(),()=>tingAgainstMul341(),()=>PUYALLUP341.tingtide341);} /* WAVE-341-PUYALLUP：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function tingBlastDmg341(){return _nhGearProp("weiting341",()=>PUYALLUP341.tingtide341,"gearBlastDmg","blastDmg");}
 function tingBlastTeleS341(){return _nhGearProp("weiting341",()=>PUYALLUP341.tingtide341,"gearBlastTeleS","blastTeleS");}
 function tingRadius341(){ return _nhRuneProp("tingtideWard341",()=>PUYALLUP341.tingtide341,"runeRadius","radius"); }
@@ -33939,7 +33943,7 @@ function twinpuyallupresoBurstDmg341(){ return PUYALLUP341.twinpuyallupreso341.b
 function twinpuyallupresoBurstRadius341(){ return _nhOpProp("bianting341",()=>PUYALLUP341.twinpuyallupreso341,"opBurstRadius","burstRadius"); }
 function twinpuyallupresoHitLoss341(){ return _nhRuneProp("puyallupWard341",()=>PUYALLUP341.twinpuyallupreso341,"runeHitLoss","hitLoss"); }
 function puyallupOther341(e){ return _nhTwinOther(e,"leftting341","rightting341"); }
-function puyallupDmgMul341(e){ if(!e||(e.type!=="leftting341"&&e.type!=="rightting341")) return 1; return puyallupOther341(e)? PUYALLUP341.twinpuyallupreso341.twinDmgMul : 1; } /* WAVE-341-PUYALLUP：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function puyallupDmgMul341(e){return _nhTwinDmg(e,"leftting341","rightting341",()=>puyallupOther341(e),()=>PUYALLUP341.twinpuyallupreso341);} /* WAVE-341-PUYALLUP：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function puyallupAtkMul341(e){ if(!e||(e.type!=="leftting341"&&e.type!=="rightting341")) return 1; return puyallupOther341(e)? 1 : PUYALLUP341.twinpuyallupreso341.enrageAtkMul; } /* WAVE-341-PUYALLUP：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function puyallupEcho341(e,dmg){ const c=puyallupState341(); if(!c||c.echoing||!(dmg>0)) return 0; const o=puyallupOther341(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinpuyallupresoWard341"))? PUYALLUP341.twinpuyallupreso341.runeEchoPct : PUYALLUP341.twinpuyallupreso341.echoPct); /* WAVE-341-PUYALLUP：雙渟符迴響 runeEchoPct（puyallupEcho341 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙渟迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-341-PUYALLUP：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function puyallupHurt341(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourting341")||{type:"devourting341",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-341-PUYALLUP：渟裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -33952,7 +33956,7 @@ function twinpuyallupresoOnPlayerHit341(e, dmg){ const c=(G)?G.puyallup341:null;
 const twinPuyallupResoSpdMul341=twinpuyallupresoSpdMul341; /* WAVE-341-PUYALLUP：雙渟共鳴移速 hook（brief camelCase 名，委派 twinpuyallupresoSpdMul341，印＝計） */
 const twinPuyallupResoOnPlayerHit341=twinpuyallupresoOnPlayerHit341; /* WAVE-341-PUYALLUP：受擊共鳴層 hook（brief camelCase 名，委派 twinpuyallupresoOnPlayerHit341，印＝計） */
 function tingBlastInside341(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>tingRadius341()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=PUYALLUP341.tingtide341.gazeConeDeg*Math.PI/180; } /* WAVE-341-PUYALLUP 渟裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function puyallupStoneSpdMul341(){ const c=(G)?G.puyallup341:null; return (c&&c.stoneT>0)? PUYALLUP341.tingtide341.petrifySpdMul : 1; } /* WAVE-341-PUYALLUP：緩速期玩家移速（玩家移速鏈消費） */
+function puyallupStoneSpdMul341(){return _nhStoneSpd("puyallup341",()=>PUYALLUP341.tingtide341);} /* WAVE-341-PUYALLUP：緩速期玩家移速（玩家移速鏈消費） */
 function tingBlastResolve341(st,p){ if(!st||!p) return 0;
   if(tingBlastInside341(st,p)){ const c=puyallupState341(); if(c) c.stoneT=Math.max(c.stoneT||0,PUYALLUP341.tingtide341.petrifyS); dmgNum(p.x,p.y-64,"渟裂擊・緩速 "+PUYALLUP341.tingtide341.petrifyS+" 秒（移速 ×"+PUYALLUP341.tingtide341.petrifySpdMul+"）","#fff3e0",true); return puyallupHurt341(tingBlastDmg341(),"渟裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-341-PUYALLUP 渟裂擊 */
@@ -34042,7 +34046,7 @@ function liaoLeanAng342(){ if(!G) return 0; return (Math.floor((G.time||0)/liaot
 function liaoLeanArrow342(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(liaoLeanAng342()/(Math.PI/4))%8]; }
 function liaoDriftSpd342(){ let d=SNOQUALMIE342.liaotide342.driftSpd; if(gearTier("cailiao342")>0) d=Math.min(d, SNOQUALMIE342.liaotide342.gearDriftSpd); if(hasRuneCond("liaotideWard342")) d=Math.min(d, SNOQUALMIE342.liaotide342.runeDriftSpd); return d; }
 function liaoAgainstMul342(){ let m=SNOQUALMIE342.liaotide342.againstMul; if(gearTier("cailiao342")>0) m=Math.max(m, SNOQUALMIE342.liaotide342.gearAgainstMul); if(hasRuneCond("snoqualmieWard342")) m=Math.max(m, SNOQUALMIE342.liaotide342.runeAgainstMul); return m; }
-function liaoSpdMul342(v){ if(!v||(!v.x&&!v.y)||liaoPhase342()!=="window") return 1; const a=liaoLeanAng342(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(SNOQUALMIE342.liaotide342.withMul-1)*dot; return 1-(1-liaoAgainstMul342())*(-dot); } /* WAVE-342-SNOQUALMIE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function liaoSpdMul342(v){return _nhLeanSpd(v,()=>liaoPhase342(),()=>liaoLeanAng342(),()=>liaoAgainstMul342(),()=>SNOQUALMIE342.liaotide342);} /* WAVE-342-SNOQUALMIE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function liaoBlastDmg342(){return _nhGearProp("weiliao342",()=>SNOQUALMIE342.liaotide342,"gearBlastDmg","blastDmg");}
 function liaoBlastTeleS342(){return _nhGearProp("weiliao342",()=>SNOQUALMIE342.liaotide342,"gearBlastTeleS","blastTeleS");}
 function liaoRadius342(){ return _nhRuneProp("liaotideWard342",()=>SNOQUALMIE342.liaotide342,"runeRadius","radius"); }
@@ -34054,7 +34058,7 @@ function twinsnoqualmieresoBurstDmg342(){ return SNOQUALMIE342.twinsnoqualmieres
 function twinsnoqualmieresoBurstRadius342(){ return _nhOpProp("bianliao342",()=>SNOQUALMIE342.twinsnoqualmiereso342,"opBurstRadius","burstRadius"); }
 function twinsnoqualmieresoHitLoss342(){ return _nhRuneProp("snoqualmieWard342",()=>SNOQUALMIE342.twinsnoqualmiereso342,"runeHitLoss","hitLoss"); }
 function snoqualmieOther342(e){ return _nhTwinOther(e,"leftliao342","rightliao342"); }
-function snoqualmieDmgMul342(e){ if(!e||(e.type!=="leftliao342"&&e.type!=="rightliao342")) return 1; return snoqualmieOther342(e)? SNOQUALMIE342.twinsnoqualmiereso342.twinDmgMul : 1; } /* WAVE-342-SNOQUALMIE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function snoqualmieDmgMul342(e){return _nhTwinDmg(e,"leftliao342","rightliao342",()=>snoqualmieOther342(e),()=>SNOQUALMIE342.twinsnoqualmiereso342);} /* WAVE-342-SNOQUALMIE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function snoqualmieAtkMul342(e){ if(!e||(e.type!=="leftliao342"&&e.type!=="rightliao342")) return 1; return snoqualmieOther342(e)? 1 : SNOQUALMIE342.twinsnoqualmiereso342.enrageAtkMul; } /* WAVE-342-SNOQUALMIE：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function snoqualmieEcho342(e,dmg){ const c=snoqualmieState342(); if(!c||c.echoing||!(dmg>0)) return 0; const o=snoqualmieOther342(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinsnoqualmieresoWard342"))? SNOQUALMIE342.twinsnoqualmiereso342.runeEchoPct : SNOQUALMIE342.twinsnoqualmiereso342.echoPct); /* WAVE-342-SNOQUALMIE：雙潦符迴響 runeEchoPct（snoqualmieEcho342 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙潦迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-342-SNOQUALMIE：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function snoqualmieHurt342(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourliao342")||{type:"devourliao342",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-342-SNOQUALMIE：潦裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -34067,7 +34071,7 @@ function twinsnoqualmieresoOnPlayerHit342(e, dmg){ const c=(G)?G.snoqualmie342:n
 const twinSnoqualmieResoSpdMul342=twinsnoqualmieresoSpdMul342; /* WAVE-342-SNOQUALMIE：雙潦共鳴移速 hook（brief camelCase 名，委派 twinsnoqualmieresoSpdMul342，印＝計） */
 const twinSnoqualmieResoOnPlayerHit342=twinsnoqualmieresoOnPlayerHit342; /* WAVE-342-SNOQUALMIE：受擊共鳴層 hook（brief camelCase 名，委派 twinsnoqualmieresoOnPlayerHit342，印＝計） */
 function liaoBlastInside342(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>liaoRadius342()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=SNOQUALMIE342.liaotide342.gazeConeDeg*Math.PI/180; } /* WAVE-342-SNOQUALMIE 潦裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function snoqualmieStoneSpdMul342(){ const c=(G)?G.snoqualmie342:null; return (c&&c.stoneT>0)? SNOQUALMIE342.liaotide342.petrifySpdMul : 1; } /* WAVE-342-SNOQUALMIE：緩速期玩家移速（玩家移速鏈消費） */
+function snoqualmieStoneSpdMul342(){return _nhStoneSpd("snoqualmie342",()=>SNOQUALMIE342.liaotide342);} /* WAVE-342-SNOQUALMIE：緩速期玩家移速（玩家移速鏈消費） */
 function liaoBlastResolve342(st,p){ if(!st||!p) return 0;
   if(liaoBlastInside342(st,p)){ const c=snoqualmieState342(); if(c) c.stoneT=Math.max(c.stoneT||0,SNOQUALMIE342.liaotide342.petrifyS); dmgNum(p.x,p.y-64,"潦裂擊・緩速 "+SNOQUALMIE342.liaotide342.petrifyS+" 秒（移速 ×"+SNOQUALMIE342.liaotide342.petrifySpdMul+"）","#fff3e0",true); return snoqualmieHurt342(liaoBlastDmg342(),"潦裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-342-SNOQUALMIE 潦裂擊 */
@@ -34157,7 +34161,7 @@ function shuLeanAng343(){ if(!G) return 0; return (Math.floor((G.time||0)/shutid
 function shuLeanArrow343(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(shuLeanAng343()/(Math.PI/4))%8]; }
 function shuDriftSpd343(){ let d=TULALIP343.shutide343.driftSpd; if(gearTier("caishu343")>0) d=Math.min(d, TULALIP343.shutide343.gearDriftSpd); if(hasRuneCond("shutideWard343")) d=Math.min(d, TULALIP343.shutide343.runeDriftSpd); return d; }
 function shuAgainstMul343(){ let m=TULALIP343.shutide343.againstMul; if(gearTier("caishu343")>0) m=Math.max(m, TULALIP343.shutide343.gearAgainstMul); if(hasRuneCond("tulalipWard343")) m=Math.max(m, TULALIP343.shutide343.runeAgainstMul); return m; }
-function shuSpdMul343(v){ if(!v||(!v.x&&!v.y)||shuPhase343()!=="window") return 1; const a=shuLeanAng343(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(TULALIP343.shutide343.withMul-1)*dot; return 1-(1-shuAgainstMul343())*(-dot); } /* WAVE-343-TULALIP：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function shuSpdMul343(v){return _nhLeanSpd(v,()=>shuPhase343(),()=>shuLeanAng343(),()=>shuAgainstMul343(),()=>TULALIP343.shutide343);} /* WAVE-343-TULALIP：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function shuBlastDmg343(){return _nhGearProp("weishu343",()=>TULALIP343.shutide343,"gearBlastDmg","blastDmg");}
 function shuBlastTeleS343(){return _nhGearProp("weishu343",()=>TULALIP343.shutide343,"gearBlastTeleS","blastTeleS");}
 function shuRadius343(){ return _nhRuneProp("shutideWard343",()=>TULALIP343.shutide343,"runeRadius","radius"); }
@@ -34169,7 +34173,7 @@ function twintulalipresoBurstDmg343(){ return TULALIP343.twintulalipreso343.burs
 function twintulalipresoBurstRadius343(){ return _nhOpProp("bianshu343",()=>TULALIP343.twintulalipreso343,"opBurstRadius","burstRadius"); }
 function twintulalipresoHitLoss343(){ return _nhRuneProp("tulalipWard343",()=>TULALIP343.twintulalipreso343,"runeHitLoss","hitLoss"); }
 function tulalipOther343(e){ return _nhTwinOther(e,"leftshu343","rightshu343"); }
-function tulalipDmgMul343(e){ if(!e||(e.type!=="leftshu343"&&e.type!=="rightshu343")) return 1; return tulalipOther343(e)? TULALIP343.twintulalipreso343.twinDmgMul : 1; } /* WAVE-343-TULALIP：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function tulalipDmgMul343(e){return _nhTwinDmg(e,"leftshu343","rightshu343",()=>tulalipOther343(e),()=>TULALIP343.twintulalipreso343);} /* WAVE-343-TULALIP：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function tulalipAtkMul343(e){ if(!e||(e.type!=="leftshu343"&&e.type!=="rightshu343")) return 1; return tulalipOther343(e)? 1 : TULALIP343.twintulalipreso343.enrageAtkMul; } /* WAVE-343-TULALIP：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function tulalipEcho343(e,dmg){ const c=tulalipState343(); if(!c||c.echoing||!(dmg>0)) return 0; const o=tulalipOther343(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twintulalipresoWard343"))? TULALIP343.twintulalipreso343.runeEchoPct : TULALIP343.twintulalipreso343.echoPct); /* WAVE-343-TULALIP：雙漱符迴響 runeEchoPct（tulalipEcho343 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙漱迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-343-TULALIP：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function tulalipHurt343(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourshu343")||{type:"devourshu343",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-343-TULALIP：漱裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -34182,7 +34186,7 @@ function twintulalipresoOnPlayerHit343(e, dmg){ const c=(G)?G.tulalip343:null; i
 const twinTulalipResoSpdMul343=twintulalipresoSpdMul343; /* WAVE-343-TULALIP：雙漱共鳴移速 hook（brief camelCase 名，委派 twintulalipresoSpdMul343，印＝計） */
 const twinTulalipResoOnPlayerHit343=twintulalipresoOnPlayerHit343; /* WAVE-343-TULALIP：受擊共鳴層 hook（brief camelCase 名，委派 twintulalipresoOnPlayerHit343，印＝計） */
 function shuBlastInside343(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>shuRadius343()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=TULALIP343.shutide343.gazeConeDeg*Math.PI/180; } /* WAVE-343-TULALIP 漱裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function tulalipStoneSpdMul343(){ const c=(G)?G.tulalip343:null; return (c&&c.stoneT>0)? TULALIP343.shutide343.petrifySpdMul : 1; } /* WAVE-343-TULALIP：緩速期玩家移速（玩家移速鏈消費） */
+function tulalipStoneSpdMul343(){return _nhStoneSpd("tulalip343",()=>TULALIP343.shutide343);} /* WAVE-343-TULALIP：緩速期玩家移速（玩家移速鏈消費） */
 function shuBlastResolve343(st,p){ if(!st||!p) return 0;
   if(shuBlastInside343(st,p)){ const c=tulalipState343(); if(c) c.stoneT=Math.max(c.stoneT||0,TULALIP343.shutide343.petrifyS); dmgNum(p.x,p.y-64,"漱裂擊・緩速 "+TULALIP343.shutide343.petrifyS+" 秒（移速 ×"+TULALIP343.shutide343.petrifySpdMul+"）","#fff3e0",true); return tulalipHurt343(shuBlastDmg343(),"漱裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-343-TULALIP 漱裂擊 */
@@ -34272,7 +34276,7 @@ function boLeanAng344(){ if(!G) return 0; return (Math.floor((G.time||0)/botideC
 function boLeanArrow344(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(boLeanAng344()/(Math.PI/4))%8]; }
 function boDriftSpd344(){ let d=SWINOMISH344.botide344.driftSpd; if(gearTier("caibo344")>0) d=Math.min(d, SWINOMISH344.botide344.gearDriftSpd); if(hasRuneCond("botideWard344")) d=Math.min(d, SWINOMISH344.botide344.runeDriftSpd); return d; }
 function boAgainstMul344(){ let m=SWINOMISH344.botide344.againstMul; if(gearTier("caibo344")>0) m=Math.max(m, SWINOMISH344.botide344.gearAgainstMul); if(hasRuneCond("swinomishWard344")) m=Math.max(m, SWINOMISH344.botide344.runeAgainstMul); return m; }
-function boSpdMul344(v){ if(!v||(!v.x&&!v.y)||boPhase344()!=="window") return 1; const a=boLeanAng344(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(SWINOMISH344.botide344.withMul-1)*dot; return 1-(1-boAgainstMul344())*(-dot); } /* WAVE-344-SWINOMISH：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function boSpdMul344(v){return _nhLeanSpd(v,()=>boPhase344(),()=>boLeanAng344(),()=>boAgainstMul344(),()=>SWINOMISH344.botide344);} /* WAVE-344-SWINOMISH：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function boBlastDmg344(){return _nhGearProp("weibo344",()=>SWINOMISH344.botide344,"gearBlastDmg","blastDmg");}
 function boBlastTeleS344(){return _nhGearProp("weibo344",()=>SWINOMISH344.botide344,"gearBlastTeleS","blastTeleS");}
 function boRadius344(){ return _nhRuneProp("botideWard344",()=>SWINOMISH344.botide344,"runeRadius","radius"); }
@@ -34284,7 +34288,7 @@ function twinswinomishresoBurstDmg344(){ return SWINOMISH344.twinswinomishreso34
 function twinswinomishresoBurstRadius344(){ return _nhOpProp("bianbo344",()=>SWINOMISH344.twinswinomishreso344,"opBurstRadius","burstRadius"); }
 function twinswinomishresoHitLoss344(){ return _nhRuneProp("swinomishWard344",()=>SWINOMISH344.twinswinomishreso344,"runeHitLoss","hitLoss"); }
 function swinomishOther344(e){ return _nhTwinOther(e,"leftbo344","rightbo344"); }
-function swinomishDmgMul344(e){ if(!e||(e.type!=="leftbo344"&&e.type!=="rightbo344")) return 1; return swinomishOther344(e)? SWINOMISH344.twinswinomishreso344.twinDmgMul : 1; } /* WAVE-344-SWINOMISH：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function swinomishDmgMul344(e){return _nhTwinDmg(e,"leftbo344","rightbo344",()=>swinomishOther344(e),()=>SWINOMISH344.twinswinomishreso344);} /* WAVE-344-SWINOMISH：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function swinomishAtkMul344(e){ if(!e||(e.type!=="leftbo344"&&e.type!=="rightbo344")) return 1; return swinomishOther344(e)? 1 : SWINOMISH344.twinswinomishreso344.enrageAtkMul; } /* WAVE-344-SWINOMISH：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function swinomishEcho344(e,dmg){ const c=swinomishState344(); if(!c||c.echoing||!(dmg>0)) return 0; const o=swinomishOther344(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinswinomishresoWard344"))? SWINOMISH344.twinswinomishreso344.runeEchoPct : SWINOMISH344.twinswinomishreso344.echoPct); /* WAVE-344-SWINOMISH：雙渤符迴響 runeEchoPct（swinomishEcho344 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙渤迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-344-SWINOMISH：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function swinomishHurt344(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourbo344")||{type:"devourbo344",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-344-SWINOMISH：渤裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -34297,7 +34301,7 @@ function twinswinomishresoOnPlayerHit344(e, dmg){ const c=(G)?G.swinomish344:nul
 const twinSwinomishResoSpdMul344=twinswinomishresoSpdMul344; /* WAVE-344-SWINOMISH：雙渤共鳴移速 hook（brief camelCase 名，委派 twinswinomishresoSpdMul344，印＝計） */
 const twinSwinomishResoOnPlayerHit344=twinswinomishresoOnPlayerHit344; /* WAVE-344-SWINOMISH：受擊共鳴層 hook（brief camelCase 名，委派 twinswinomishresoOnPlayerHit344，印＝計） */
 function boBlastInside344(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>boRadius344()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=SWINOMISH344.botide344.gazeConeDeg*Math.PI/180; } /* WAVE-344-SWINOMISH 渤裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function swinomishStoneSpdMul344(){ const c=(G)?G.swinomish344:null; return (c&&c.stoneT>0)? SWINOMISH344.botide344.petrifySpdMul : 1; } /* WAVE-344-SWINOMISH：緩速期玩家移速（玩家移速鏈消費） */
+function swinomishStoneSpdMul344(){return _nhStoneSpd("swinomish344",()=>SWINOMISH344.botide344);} /* WAVE-344-SWINOMISH：緩速期玩家移速（玩家移速鏈消費） */
 function boBlastResolve344(st,p){ if(!st||!p) return 0;
   if(boBlastInside344(st,p)){ const c=swinomishState344(); if(c) c.stoneT=Math.max(c.stoneT||0,SWINOMISH344.botide344.petrifyS); dmgNum(p.x,p.y-64,"渤裂擊・緩速 "+SWINOMISH344.botide344.petrifyS+" 秒（移速 ×"+SWINOMISH344.botide344.petrifySpdMul+"）","#fff3e0",true); return swinomishHurt344(boBlastDmg344(),"渤裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-344-SWINOMISH 渤裂擊 */
@@ -34387,7 +34391,7 @@ function longLeanAng345(){ if(!G) return 0; return (Math.floor((G.time||0)/longt
 function longLeanArrow345(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(longLeanAng345()/(Math.PI/4))%8]; }
 function longDriftSpd345(){ let d=LUMMI345.longtide345.driftSpd; if(gearTier("cailong345")>0) d=Math.min(d, LUMMI345.longtide345.gearDriftSpd); if(hasRuneCond("longtideWard345")) d=Math.min(d, LUMMI345.longtide345.runeDriftSpd); return d; }
 function longAgainstMul345(){ let m=LUMMI345.longtide345.againstMul; if(gearTier("cailong345")>0) m=Math.max(m, LUMMI345.longtide345.gearAgainstMul); if(hasRuneCond("lummiWard345")) m=Math.max(m, LUMMI345.longtide345.runeAgainstMul); return m; }
-function longSpdMul345(v){ if(!v||(!v.x&&!v.y)||longPhase345()!=="window") return 1; const a=longLeanAng345(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(LUMMI345.longtide345.withMul-1)*dot; return 1-(1-longAgainstMul345())*(-dot); } /* WAVE-345-LUMMI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function longSpdMul345(v){return _nhLeanSpd(v,()=>longPhase345(),()=>longLeanAng345(),()=>longAgainstMul345(),()=>LUMMI345.longtide345);} /* WAVE-345-LUMMI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function longBlastDmg345(){return _nhGearProp("weilong345",()=>LUMMI345.longtide345,"gearBlastDmg","blastDmg");}
 function longBlastTeleS345(){return _nhGearProp("weilong345",()=>LUMMI345.longtide345,"gearBlastTeleS","blastTeleS");}
 function longRadius345(){ return _nhRuneProp("longtideWard345",()=>LUMMI345.longtide345,"runeRadius","radius"); }
@@ -34399,7 +34403,7 @@ function twinlummiresoBurstDmg345(){ return LUMMI345.twinlummireso345.burstDmg; 
 function twinlummiresoBurstRadius345(){ return _nhOpProp("bianlong345",()=>LUMMI345.twinlummireso345,"opBurstRadius","burstRadius"); }
 function twinlummiresoHitLoss345(){ return _nhRuneProp("lummiWard345",()=>LUMMI345.twinlummireso345,"runeHitLoss","hitLoss"); }
 function lummiOther345(e){ return _nhTwinOther(e,"leftlong345","rightlong345"); }
-function lummiDmgMul345(e){ if(!e||(e.type!=="leftlong345"&&e.type!=="rightlong345")) return 1; return lummiOther345(e)? LUMMI345.twinlummireso345.twinDmgMul : 1; } /* WAVE-345-LUMMI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function lummiDmgMul345(e){return _nhTwinDmg(e,"leftlong345","rightlong345",()=>lummiOther345(e),()=>LUMMI345.twinlummireso345);} /* WAVE-345-LUMMI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function lummiAtkMul345(e){ if(!e||(e.type!=="leftlong345"&&e.type!=="rightlong345")) return 1; return lummiOther345(e)? 1 : LUMMI345.twinlummireso345.enrageAtkMul; } /* WAVE-345-LUMMI：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function lummiEcho345(e,dmg){ const c=lummiState345(); if(!c||c.echoing||!(dmg>0)) return 0; const o=lummiOther345(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinlummiresoWard345"))? LUMMI345.twinlummireso345.runeEchoPct : LUMMI345.twinlummireso345.echoPct); /* WAVE-345-LUMMI：雙瀧符迴響 runeEchoPct（lummiEcho345 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙瀧迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-345-LUMMI：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function lummiHurt345(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourlong345")||{type:"devourlong345",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-345-LUMMI：瀧裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -34412,7 +34416,7 @@ function twinlummiresoOnPlayerHit345(e, dmg){ const c=(G)?G.lummi345:null; if(!c
 const twinLummiResoSpdMul345=twinlummiresoSpdMul345; /* WAVE-345-LUMMI：雙瀧共鳴移速 hook（brief camelCase 名，委派 twinlummiresoSpdMul345，印＝計） */
 const twinLummiResoOnPlayerHit345=twinlummiresoOnPlayerHit345; /* WAVE-345-LUMMI：受擊共鳴層 hook（brief camelCase 名，委派 twinlummiresoOnPlayerHit345，印＝計） */
 function longBlastInside345(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>longRadius345()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=LUMMI345.longtide345.gazeConeDeg*Math.PI/180; } /* WAVE-345-LUMMI 瀧裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function lummiStoneSpdMul345(){ const c=(G)?G.lummi345:null; return (c&&c.stoneT>0)? LUMMI345.longtide345.petrifySpdMul : 1; } /* WAVE-345-LUMMI：緩速期玩家移速（玩家移速鏈消費） */
+function lummiStoneSpdMul345(){return _nhStoneSpd("lummi345",()=>LUMMI345.longtide345);} /* WAVE-345-LUMMI：緩速期玩家移速（玩家移速鏈消費） */
 function longBlastResolve345(st,p){ if(!st||!p) return 0;
   if(longBlastInside345(st,p)){ const c=lummiState345(); if(c) c.stoneT=Math.max(c.stoneT||0,LUMMI345.longtide345.petrifyS); dmgNum(p.x,p.y-64,"瀧裂擊・緩速 "+LUMMI345.longtide345.petrifyS+" 秒（移速 ×"+LUMMI345.longtide345.petrifySpdMul+"）","#fff3e0",true); return lummiHurt345(longBlastDmg345(),"瀧裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-345-LUMMI 瀧裂擊 */
@@ -34500,7 +34504,7 @@ function shuangLeanAng289(){ if(!G) return 0; return (Math.floor((G.time||0)/shu
 function shuangLeanArrow289(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(shuangLeanAng289()/(Math.PI/4))%8]; }
 function shuangDriftSpd289(){ let d=ACHOMAWI289.shuangtide289.driftSpd; if(gearTier("caishuang289")>0) d=Math.min(d, ACHOMAWI289.shuangtide289.gearDriftSpd); if(hasRuneCond("shuangtideWard289")) d=Math.min(d, ACHOMAWI289.shuangtide289.runeDriftSpd); return d; }
 function shuangAgainstMul289(){ let m=ACHOMAWI289.shuangtide289.againstMul; if(gearTier("caishuang289")>0) m=Math.max(m, ACHOMAWI289.shuangtide289.gearAgainstMul); if(hasRuneCond("achomawiWard289")) m=Math.max(m, ACHOMAWI289.shuangtide289.runeAgainstMul); return m; }
-function shuangSpdMul289(v){ if(!v||(!v.x&&!v.y)||shuangPhase289()!=="window") return 1; const a=shuangLeanAng289(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(ACHOMAWI289.shuangtide289.withMul-1)*dot; return 1-(1-shuangAgainstMul289())*(-dot); } /* WAVE-289-ACHOMAWI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function shuangSpdMul289(v){return _nhLeanSpd(v,()=>shuangPhase289(),()=>shuangLeanAng289(),()=>shuangAgainstMul289(),()=>ACHOMAWI289.shuangtide289);} /* WAVE-289-ACHOMAWI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function shuangBlastDmg289(){return _nhGearProp("weishuang289",()=>ACHOMAWI289.shuangtide289,"gearBlastDmg","blastDmg");}
 function shuangBlastTeleS289(){return _nhGearProp("weishuang289",()=>ACHOMAWI289.shuangtide289,"gearBlastTeleS","blastTeleS");}
 function shuangRadius289(){ return _nhRuneProp("shuangtideWard289",()=>ACHOMAWI289.shuangtide289,"runeRadius","radius"); }
@@ -34512,7 +34516,7 @@ function twinachomawiresoBurstDmg289(){ return ACHOMAWI289.twinachomawireso289.b
 function twinachomawiresoBurstRadius289(){ return _nhOpProp("bianshuang289",()=>ACHOMAWI289.twinachomawireso289,"opBurstRadius","burstRadius"); }
 function twinachomawiresoHitLoss289(){ return _nhRuneProp("achomawiWard289",()=>ACHOMAWI289.twinachomawireso289,"runeHitLoss","hitLoss"); }
 function achomawiOther289(e){ return _nhTwinOther(e,"leftshuang289","rightshuang289"); }
-function achomawiDmgMul289(e){ if(!e||(e.type!=="leftshuang289"&&e.type!=="rightshuang289")) return 1; return achomawiOther289(e)? ACHOMAWI289.twinachomawireso289.twinDmgMul : 1; } /* WAVE-289-ACHOMAWI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function achomawiDmgMul289(e){return _nhTwinDmg(e,"leftshuang289","rightshuang289",()=>achomawiOther289(e),()=>ACHOMAWI289.twinachomawireso289);} /* WAVE-289-ACHOMAWI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function achomawiAtkMul289(e){ if(!e||(e.type!=="leftshuang289"&&e.type!=="rightshuang289")) return 1; return achomawiOther289(e)? 1 : ACHOMAWI289.twinachomawireso289.enrageAtkMul; } /* WAVE-289-ACHOMAWI：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function achomawiEcho289(e,dmg){ const c=achomawiState289(); if(!c||c.echoing||!(dmg>0)) return 0; const o=achomawiOther289(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinachomawiresoWard289"))? ACHOMAWI289.twinachomawireso289.runeEchoPct : ACHOMAWI289.twinachomawireso289.echoPct); /* WAVE-289-ACHOMAWI：雙漺符迴響 runeEchoPct（achomawiEcho289 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙漺迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-289-ACHOMAWI：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function achomawiHurt289(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourshuang289")||{type:"devourshuang289",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-289-ACHOMAWI：漺裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -34523,7 +34527,7 @@ function twinachomawiresoBurst289(){ if(!G||!G.player||!G.enemies) return 0; con
   return n; } /* WAVE-289-ACHOMAWI 雙漺共鳴：疊滿清空＋雙漺裂擊 */
 function twinachomawiresoOnPlayerHit289(e, dmg){ const c=(G)?G.achomawi289:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinachomawiresoHitLoss289()); return c.layers; } /* WAVE-289-ACHOMAWI：受擊共鳴層 −1（阿喬馬維符 −0） */
 function shuangBlastInside289(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>shuangRadius289()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=ACHOMAWI289.shuangtide289.gazeConeDeg*Math.PI/180; } /* WAVE-289-ACHOMAWI 漺裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function achomawiStoneSpdMul289(){ const c=(G)?G.achomawi289:null; return (c&&c.stoneT>0)? ACHOMAWI289.shuangtide289.petrifySpdMul : 1; } /* WAVE-289-ACHOMAWI：緩速期玩家移速（玩家移速鏈消費） */
+function achomawiStoneSpdMul289(){return _nhStoneSpd("achomawi289",()=>ACHOMAWI289.shuangtide289);} /* WAVE-289-ACHOMAWI：緩速期玩家移速（玩家移速鏈消費） */
 function shuangBlastResolve289(st,p){ if(!st||!p) return 0;
   if(shuangBlastInside289(st,p)){ const c=achomawiState289(); if(c) c.stoneT=Math.max(c.stoneT||0,ACHOMAWI289.shuangtide289.petrifyS); dmgNum(p.x,p.y-64,"漺裂擊・緩速 "+ACHOMAWI289.shuangtide289.petrifyS+" 秒（移速 ×"+ACHOMAWI289.shuangtide289.petrifySpdMul+"）","#fff3e0",true); return achomawiHurt289(shuangBlastDmg289(),"漺裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-289-ACHOMAWI 漺裂擊 */
@@ -34611,7 +34615,7 @@ function yanLeanAng288(){ if(!G) return 0; return (Math.floor((G.time||0)/yantid
 function yanLeanArrow288(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(yanLeanAng288()/(Math.PI/4))%8]; }
 function yanDriftSpd288(){ let d=NISENAN288.yantide288.driftSpd; if(gearTier("caiyan288")>0) d=Math.min(d, NISENAN288.yantide288.gearDriftSpd); if(hasRuneCond("yantideWard288")) d=Math.min(d, NISENAN288.yantide288.runeDriftSpd); return d; }
 function yanAgainstMul288(){ let m=NISENAN288.yantide288.againstMul; if(gearTier("caiyan288")>0) m=Math.max(m, NISENAN288.yantide288.gearAgainstMul); if(hasRuneCond("nisenanWard288")) m=Math.max(m, NISENAN288.yantide288.runeAgainstMul); return m; }
-function yanSpdMul288(v){ if(!v||(!v.x&&!v.y)||yanPhase288()!=="window") return 1; const a=yanLeanAng288(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(NISENAN288.yantide288.withMul-1)*dot; return 1-(1-yanAgainstMul288())*(-dot); } /* WAVE-288-NISENAN：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function yanSpdMul288(v){return _nhLeanSpd(v,()=>yanPhase288(),()=>yanLeanAng288(),()=>yanAgainstMul288(),()=>NISENAN288.yantide288);} /* WAVE-288-NISENAN：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function yanBlastDmg288(){return _nhGearProp("weiyan288",()=>NISENAN288.yantide288,"gearBlastDmg","blastDmg");}
 function yanBlastTeleS288(){return _nhGearProp("weiyan288",()=>NISENAN288.yantide288,"gearBlastTeleS","blastTeleS");}
 function yanRadius288(){ return _nhRuneProp("yantideWard288",()=>NISENAN288.yantide288,"runeRadius","radius"); }
@@ -34623,7 +34627,7 @@ function twinnisenanresoBurstDmg288(){ return NISENAN288.twinnisenanreso288.burs
 function twinnisenanresoBurstRadius288(){ return _nhOpProp("bianyan288",()=>NISENAN288.twinnisenanreso288,"opBurstRadius","burstRadius"); }
 function twinnisenanresoHitLoss288(){ return _nhRuneProp("nisenanWard288",()=>NISENAN288.twinnisenanreso288,"runeHitLoss","hitLoss"); }
 function nisenanOther288(e){ return _nhTwinOther(e,"leftyan288","rightyan288"); }
-function nisenanDmgMul288(e){ if(!e||(e.type!=="leftyan288"&&e.type!=="rightyan288")) return 1; return nisenanOther288(e)? NISENAN288.twinnisenanreso288.twinDmgMul : 1; } /* WAVE-288-NISENAN：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function nisenanDmgMul288(e){return _nhTwinDmg(e,"leftyan288","rightyan288",()=>nisenanOther288(e),()=>NISENAN288.twinnisenanreso288);} /* WAVE-288-NISENAN：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function nisenanAtkMul288(e){ if(!e||(e.type!=="leftyan288"&&e.type!=="rightyan288")) return 1; return nisenanOther288(e)? 1 : NISENAN288.twinnisenanreso288.enrageAtkMul; } /* WAVE-288-NISENAN：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function nisenanEcho288(e,dmg){ const c=nisenanState288(); if(!c||c.echoing||!(dmg>0)) return 0; const o=nisenanOther288(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinnisenanresoWard288"))? NISENAN288.twinnisenanreso288.runeEchoPct : NISENAN288.twinnisenanreso288.echoPct); /* WAVE-288-NISENAN：雙漹符迴響 runeEchoPct（nisenanEcho288 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙漹迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-288-NISENAN：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function nisenanHurt288(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devouryan288")||{type:"devouryan288",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-288-NISENAN：漹裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -34634,7 +34638,7 @@ function twinnisenanresoBurst288(){ if(!G||!G.player||!G.enemies) return 0; cons
   return n; } /* WAVE-288-NISENAN 雙漹共鳴：疊滿清空＋雙漹裂擊 */
 function twinnisenanresoOnPlayerHit288(e, dmg){ const c=(G)?G.nisenan288:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinnisenanresoHitLoss288()); return c.layers; } /* WAVE-288-NISENAN：受擊共鳴層 −1（尼塞南符 −0） */
 function yanBlastInside288(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>yanRadius288()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=NISENAN288.yantide288.gazeConeDeg*Math.PI/180; } /* WAVE-288-NISENAN 漹裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function nisenanStoneSpdMul288(){ const c=(G)?G.nisenan288:null; return (c&&c.stoneT>0)? NISENAN288.yantide288.petrifySpdMul : 1; } /* WAVE-288-NISENAN：緩速期玩家移速（玩家移速鏈消費） */
+function nisenanStoneSpdMul288(){return _nhStoneSpd("nisenan288",()=>NISENAN288.yantide288);} /* WAVE-288-NISENAN：緩速期玩家移速（玩家移速鏈消費） */
 function yanBlastResolve288(st,p){ if(!st||!p) return 0;
   if(yanBlastInside288(st,p)){ const c=nisenanState288(); if(c) c.stoneT=Math.max(c.stoneT||0,NISENAN288.yantide288.petrifyS); dmgNum(p.x,p.y-64,"漹裂擊・緩速 "+NISENAN288.yantide288.petrifyS+" 秒（移速 ×"+NISENAN288.yantide288.petrifySpdMul+"）","#fff3e0",true); return nisenanHurt288(yanBlastDmg288(),"漹裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-288-NISENAN 漹裂擊 */
@@ -34722,7 +34726,7 @@ function waLeanAng287(){ if(!G) return 0; return (Math.floor((G.time||0)/watideC
 function waLeanArrow287(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(waLeanAng287()/(Math.PI/4))%8]; }
 function waDriftSpd287(){ let d=KONKOW287.watide287.driftSpd; if(gearTier("caiwa287")>0) d=Math.min(d, KONKOW287.watide287.gearDriftSpd); if(hasRuneCond("watideWard287")) d=Math.min(d, KONKOW287.watide287.runeDriftSpd); return d; }
 function waAgainstMul287(){ let m=KONKOW287.watide287.againstMul; if(gearTier("caiwa287")>0) m=Math.max(m, KONKOW287.watide287.gearAgainstMul); if(hasRuneCond("konkowWard287")) m=Math.max(m, KONKOW287.watide287.runeAgainstMul); return m; }
-function waSpdMul287(v){ if(!v||(!v.x&&!v.y)||waPhase287()!=="window") return 1; const a=waLeanAng287(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(KONKOW287.watide287.withMul-1)*dot; return 1-(1-waAgainstMul287())*(-dot); } /* WAVE-287-KONKOW：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function waSpdMul287(v){return _nhLeanSpd(v,()=>waPhase287(),()=>waLeanAng287(),()=>waAgainstMul287(),()=>KONKOW287.watide287);} /* WAVE-287-KONKOW：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function waBlastDmg287(){return _nhGearProp("weiwa287",()=>KONKOW287.watide287,"gearBlastDmg","blastDmg");}
 function waBlastTeleS287(){return _nhGearProp("weiwa287",()=>KONKOW287.watide287,"gearBlastTeleS","blastTeleS");}
 function waRadius287(){ return _nhRuneProp("watideWard287",()=>KONKOW287.watide287,"runeRadius","radius"); }
@@ -34734,7 +34738,7 @@ function twinkonkowresoBurstDmg287(){ return KONKOW287.twinkonkowreso287.burstDm
 function twinkonkowresoBurstRadius287(){ return _nhOpProp("bianwa287",()=>KONKOW287.twinkonkowreso287,"opBurstRadius","burstRadius"); }
 function twinkonkowresoHitLoss287(){ return _nhRuneProp("konkowWard287",()=>KONKOW287.twinkonkowreso287,"runeHitLoss","hitLoss"); }
 function konkowOther287(e){ return _nhTwinOther(e,"leftwa287","rightwa287"); }
-function konkowDmgMul287(e){ if(!e||(e.type!=="leftwa287"&&e.type!=="rightwa287")) return 1; return konkowOther287(e)? KONKOW287.twinkonkowreso287.twinDmgMul : 1; } /* WAVE-287-KONKOW：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function konkowDmgMul287(e){return _nhTwinDmg(e,"leftwa287","rightwa287",()=>konkowOther287(e),()=>KONKOW287.twinkonkowreso287);} /* WAVE-287-KONKOW：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function konkowAtkMul287(e){ if(!e||(e.type!=="leftwa287"&&e.type!=="rightwa287")) return 1; return konkowOther287(e)? 1 : KONKOW287.twinkonkowreso287.enrageAtkMul; } /* WAVE-287-KONKOW：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function konkowEcho287(e,dmg){ const c=konkowState287(); if(!c||c.echoing||!(dmg>0)) return 0; const o=konkowOther287(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinkonkowresoWard287"))? KONKOW287.twinkonkowreso287.runeEchoPct : KONKOW287.twinkonkowreso287.echoPct); /* WAVE-287-KONKOW：雙漥符迴響 runeEchoPct（konkowEcho287 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙漥迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-287-KONKOW：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function konkowHurt287(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourwa287")||{type:"devourwa287",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-287-KONKOW：漥裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -34745,7 +34749,7 @@ function twinkonkowresoBurst287(){ if(!G||!G.player||!G.enemies) return 0; const
   return n; } /* WAVE-287-KONKOW 雙漥共鳴：疊滿清空＋雙漥裂擊 */
 function twinkonkowresoOnPlayerHit287(e, dmg){ const c=(G)?G.konkow287:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinkonkowresoHitLoss287()); return c.layers; } /* WAVE-287-KONKOW：受擊共鳴層 −1（孔科符 −0） */
 function waBlastInside287(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>waRadius287()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=KONKOW287.watide287.gazeConeDeg*Math.PI/180; } /* WAVE-287-KONKOW 漥裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function konkowStoneSpdMul287(){ const c=(G)?G.konkow287:null; return (c&&c.stoneT>0)? KONKOW287.watide287.petrifySpdMul : 1; } /* WAVE-287-KONKOW：緩速期玩家移速（玩家移速鏈消費） */
+function konkowStoneSpdMul287(){return _nhStoneSpd("konkow287",()=>KONKOW287.watide287);} /* WAVE-287-KONKOW：緩速期玩家移速（玩家移速鏈消費） */
 function waBlastResolve287(st,p){ if(!st||!p) return 0;
   if(waBlastInside287(st,p)){ const c=konkowState287(); if(c) c.stoneT=Math.max(c.stoneT||0,KONKOW287.watide287.petrifyS); dmgNum(p.x,p.y-64,"漥裂擊・緩速 "+KONKOW287.watide287.petrifyS+" 秒（移速 ×"+KONKOW287.watide287.petrifySpdMul+"）","#fff3e0",true); return konkowHurt287(waBlastDmg287(),"漥裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-287-KONKOW 漥裂擊 */
@@ -34833,7 +34837,7 @@ function zhenLeanAng286(){ if(!G) return 0; return (Math.floor((G.time||0)/zhent
 function zhenLeanArrow286(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(zhenLeanAng286()/(Math.PI/4))%8]; }
 function zhenDriftSpd286(){ let d=NOMLAKI286.zhentide286.driftSpd; if(gearTier("caizhen286")>0) d=Math.min(d, NOMLAKI286.zhentide286.gearDriftSpd); if(hasRuneCond("zhentideWard286")) d=Math.min(d, NOMLAKI286.zhentide286.runeDriftSpd); return d; }
 function zhenAgainstMul286(){ let m=NOMLAKI286.zhentide286.againstMul; if(gearTier("caizhen286")>0) m=Math.max(m, NOMLAKI286.zhentide286.gearAgainstMul); if(hasRuneCond("nomlakiWard286")) m=Math.max(m, NOMLAKI286.zhentide286.runeAgainstMul); return m; }
-function zhenSpdMul286(v){ if(!v||(!v.x&&!v.y)||zhenPhase286()!=="window") return 1; const a=zhenLeanAng286(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(NOMLAKI286.zhentide286.withMul-1)*dot; return 1-(1-zhenAgainstMul286())*(-dot); } /* WAVE-286-NOMLAKI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function zhenSpdMul286(v){return _nhLeanSpd(v,()=>zhenPhase286(),()=>zhenLeanAng286(),()=>zhenAgainstMul286(),()=>NOMLAKI286.zhentide286);} /* WAVE-286-NOMLAKI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function zhenBlastDmg286(){return _nhGearProp("weizhen286",()=>NOMLAKI286.zhentide286,"gearBlastDmg","blastDmg");}
 function zhenBlastTeleS286(){return _nhGearProp("weizhen286",()=>NOMLAKI286.zhentide286,"gearBlastTeleS","blastTeleS");}
 function zhenRadius286(){ return _nhRuneProp("zhentideWard286",()=>NOMLAKI286.zhentide286,"runeRadius","radius"); }
@@ -34845,7 +34849,7 @@ function twinnomlakiresoBurstDmg286(){ return NOMLAKI286.twinnomlakireso286.burs
 function twinnomlakiresoBurstRadius286(){ return _nhOpProp("bianzhen286",()=>NOMLAKI286.twinnomlakireso286,"opBurstRadius","burstRadius"); }
 function twinnomlakiresoHitLoss286(){ return _nhRuneProp("nomlakiWard286",()=>NOMLAKI286.twinnomlakireso286,"runeHitLoss","hitLoss"); }
 function nomlakiOther286(e){ return _nhTwinOther(e,"leftzhen286","rightzhen286"); }
-function nomlakiDmgMul286(e){ if(!e||(e.type!=="leftzhen286"&&e.type!=="rightzhen286")) return 1; return nomlakiOther286(e)? NOMLAKI286.twinnomlakireso286.twinDmgMul : 1; } /* WAVE-286-NOMLAKI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function nomlakiDmgMul286(e){return _nhTwinDmg(e,"leftzhen286","rightzhen286",()=>nomlakiOther286(e),()=>NOMLAKI286.twinnomlakireso286);} /* WAVE-286-NOMLAKI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function nomlakiAtkMul286(e){ if(!e||(e.type!=="leftzhen286"&&e.type!=="rightzhen286")) return 1; return nomlakiOther286(e)? 1 : NOMLAKI286.twinnomlakireso286.enrageAtkMul; } /* WAVE-286-NOMLAKI：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function nomlakiEcho286(e,dmg){ const c=nomlakiState286(); if(!c||c.echoing||!(dmg>0)) return 0; const o=nomlakiOther286(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinnomlakiresoWard286"))? NOMLAKI286.twinnomlakireso286.runeEchoPct : NOMLAKI286.twinnomlakireso286.echoPct); /* WAVE-286-NOMLAKI：雙溱符迴響 runeEchoPct（nomlakiEcho286 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙溱迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-286-NOMLAKI：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function nomlakiHurt286(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourzhen286")||{type:"devourzhen286",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-286-NOMLAKI：溱裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -34856,7 +34860,7 @@ function twinnomlakiresoBurst286(){ if(!G||!G.player||!G.enemies) return 0; cons
   return n; } /* WAVE-286-NOMLAKI 雙溱共鳴：疊滿清空＋雙溱裂擊 */
 function twinnomlakiresoOnPlayerHit286(e, dmg){ const c=(G)?G.nomlaki286:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinnomlakiresoHitLoss286()); return c.layers; } /* WAVE-286-NOMLAKI：受擊共鳴層 −1（諾姆拉基符 −0） */
 function zhenBlastInside286(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>zhenRadius286()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=NOMLAKI286.zhentide286.gazeConeDeg*Math.PI/180; } /* WAVE-286-NOMLAKI 溱裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function nomlakiStoneSpdMul286(){ const c=(G)?G.nomlaki286:null; return (c&&c.stoneT>0)? NOMLAKI286.zhentide286.petrifySpdMul : 1; } /* WAVE-286-NOMLAKI：緩速期玩家移速（玩家移速鏈消費） */
+function nomlakiStoneSpdMul286(){return _nhStoneSpd("nomlaki286",()=>NOMLAKI286.zhentide286);} /* WAVE-286-NOMLAKI：緩速期玩家移速（玩家移速鏈消費） */
 function zhenBlastResolve286(st,p){ if(!st||!p) return 0;
   if(zhenBlastInside286(st,p)){ const c=nomlakiState286(); if(c) c.stoneT=Math.max(c.stoneT||0,NOMLAKI286.zhentide286.petrifyS); dmgNum(p.x,p.y-64,"溱裂擊・緩速 "+NOMLAKI286.zhentide286.petrifyS+" 秒（移速 ×"+NOMLAKI286.zhentide286.petrifySpdMul+"）","#fff3e0",true); return nomlakiHurt286(zhenBlastDmg286(),"溱裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-286-NOMLAKI 溱裂擊 */
@@ -34944,7 +34948,7 @@ function xunLeanAng285(){ if(!G) return 0; return (Math.floor((G.time||0)/xuntid
 function xunLeanArrow285(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(xunLeanAng285()/(Math.PI/4))%8]; }
 function xunDriftSpd285(){ let d=PATWIN285.xuntide285.driftSpd; if(gearTier("caixun285")>0) d=Math.min(d, PATWIN285.xuntide285.gearDriftSpd); if(hasRuneCond("xuntideWard285")) d=Math.min(d, PATWIN285.xuntide285.runeDriftSpd); return d; }
 function xunAgainstMul285(){ let m=PATWIN285.xuntide285.againstMul; if(gearTier("caixun285")>0) m=Math.max(m, PATWIN285.xuntide285.gearAgainstMul); if(hasRuneCond("patwinWard285")) m=Math.max(m, PATWIN285.xuntide285.runeAgainstMul); return m; }
-function xunSpdMul285(v){ if(!v||(!v.x&&!v.y)||xunPhase285()!=="window") return 1; const a=xunLeanAng285(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(PATWIN285.xuntide285.withMul-1)*dot; return 1-(1-xunAgainstMul285())*(-dot); } /* WAVE-285-PATWIN：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function xunSpdMul285(v){return _nhLeanSpd(v,()=>xunPhase285(),()=>xunLeanAng285(),()=>xunAgainstMul285(),()=>PATWIN285.xuntide285);} /* WAVE-285-PATWIN：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function xunBlastDmg285(){return _nhGearProp("weixun285",()=>PATWIN285.xuntide285,"gearBlastDmg","blastDmg");}
 function xunBlastTeleS285(){return _nhGearProp("weixun285",()=>PATWIN285.xuntide285,"gearBlastTeleS","blastTeleS");}
 function xunRadius285(){ return _nhRuneProp("xuntideWard285",()=>PATWIN285.xuntide285,"runeRadius","radius"); }
@@ -34956,7 +34960,7 @@ function twinpatwinresoBurstDmg285(){ return PATWIN285.twinpatwinreso285.burstDm
 function twinpatwinresoBurstRadius285(){ return _nhOpProp("bianxun285",()=>PATWIN285.twinpatwinreso285,"opBurstRadius","burstRadius"); }
 function twinpatwinresoHitLoss285(){ return _nhRuneProp("patwinWard285",()=>PATWIN285.twinpatwinreso285,"runeHitLoss","hitLoss"); }
 function patwinOther285(e){ return _nhTwinOther(e,"leftxun285","rightxun285"); }
-function patwinDmgMul285(e){ if(!e||(e.type!=="leftxun285"&&e.type!=="rightxun285")) return 1; return patwinOther285(e)? PATWIN285.twinpatwinreso285.twinDmgMul : 1; } /* WAVE-285-PATWIN：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function patwinDmgMul285(e){return _nhTwinDmg(e,"leftxun285","rightxun285",()=>patwinOther285(e),()=>PATWIN285.twinpatwinreso285);} /* WAVE-285-PATWIN：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function patwinAtkMul285(e){ if(!e||(e.type!=="leftxun285"&&e.type!=="rightxun285")) return 1; return patwinOther285(e)? 1 : PATWIN285.twinpatwinreso285.enrageAtkMul; } /* WAVE-285-PATWIN：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function patwinEcho285(e,dmg){ const c=patwinState285(); if(!c||c.echoing||!(dmg>0)) return 0; const o=patwinOther285(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinpatwinresoWard285"))? PATWIN285.twinpatwinreso285.runeEchoPct : PATWIN285.twinpatwinreso285.echoPct); /* WAVE-285-PATWIN：雙潯符迴響 runeEchoPct（patwinEcho285 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙潯迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-285-PATWIN：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function patwinHurt285(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourxun285")||{type:"devourxun285",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-285-PATWIN：潯裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -34967,7 +34971,7 @@ function twinpatwinresoBurst285(){ if(!G||!G.player||!G.enemies) return 0; const
   return n; } /* WAVE-285-PATWIN 雙潯共鳴：疊滿清空＋雙潯裂擊 */
 function twinpatwinresoOnPlayerHit285(e, dmg){ const c=(G)?G.patwin285:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinpatwinresoHitLoss285()); return c.layers; } /* WAVE-285-PATWIN：受擊共鳴層 −1（帕特溫符 −0） */
 function xunBlastInside285(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>xunRadius285()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=PATWIN285.xuntide285.gazeConeDeg*Math.PI/180; } /* WAVE-285-PATWIN 潯裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function patwinStoneSpdMul285(){ const c=(G)?G.patwin285:null; return (c&&c.stoneT>0)? PATWIN285.xuntide285.petrifySpdMul : 1; } /* WAVE-285-PATWIN：緩速期玩家移速（玩家移速鏈消費） */
+function patwinStoneSpdMul285(){return _nhStoneSpd("patwin285",()=>PATWIN285.xuntide285);} /* WAVE-285-PATWIN：緩速期玩家移速（玩家移速鏈消費） */
 function xunBlastResolve285(st,p){ if(!st||!p) return 0;
   if(xunBlastInside285(st,p)){ const c=patwinState285(); if(c) c.stoneT=Math.max(c.stoneT||0,PATWIN285.xuntide285.petrifyS); dmgNum(p.x,p.y-64,"潯裂擊・緩速 "+PATWIN285.xuntide285.petrifyS+" 秒（移速 ×"+PATWIN285.xuntide285.petrifySpdMul+"）","#fff3e0",true); return patwinHurt285(xunBlastDmg285(),"潯裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-285-PATWIN 潯裂擊 */
@@ -35055,7 +35059,7 @@ function hanLeanAng284(){ if(!G) return 0; return (Math.floor((G.time||0)/hantid
 function hanLeanArrow284(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(hanLeanAng284()/(Math.PI/4))%8]; }
 function hanDriftSpd284(){ let d=WAPPO284.hantide284.driftSpd; if(gearTier("caihan284")>0) d=Math.min(d, WAPPO284.hantide284.gearDriftSpd); if(hasRuneCond("hantideWard284")) d=Math.min(d, WAPPO284.hantide284.runeDriftSpd); return d; }
 function hanAgainstMul284(){ let m=WAPPO284.hantide284.againstMul; if(gearTier("caihan284")>0) m=Math.max(m, WAPPO284.hantide284.gearAgainstMul); if(hasRuneCond("wappoWard284")) m=Math.max(m, WAPPO284.hantide284.runeAgainstMul); return m; }
-function hanSpdMul284(v){ if(!v||(!v.x&&!v.y)||hanPhase284()!=="window") return 1; const a=hanLeanAng284(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(WAPPO284.hantide284.withMul-1)*dot; return 1-(1-hanAgainstMul284())*(-dot); } /* WAVE-284-WAPPO：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function hanSpdMul284(v){return _nhLeanSpd(v,()=>hanPhase284(),()=>hanLeanAng284(),()=>hanAgainstMul284(),()=>WAPPO284.hantide284);} /* WAVE-284-WAPPO：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function hanBlastDmg284(){return _nhGearProp("weihan284",()=>WAPPO284.hantide284,"gearBlastDmg","blastDmg");}
 function hanBlastTeleS284(){return _nhGearProp("weihan284",()=>WAPPO284.hantide284,"gearBlastTeleS","blastTeleS");}
 function hanRadius284(){ return _nhRuneProp("hantideWard284",()=>WAPPO284.hantide284,"runeRadius","radius"); }
@@ -35067,7 +35071,7 @@ function twinwapporesoBurstDmg284(){ return WAPPO284.twinwapporeso284.burstDmg; 
 function twinwapporesoBurstRadius284(){ return _nhOpProp("bianhan284",()=>WAPPO284.twinwapporeso284,"opBurstRadius","burstRadius"); }
 function twinwapporesoHitLoss284(){ return _nhRuneProp("wappoWard284",()=>WAPPO284.twinwapporeso284,"runeHitLoss","hitLoss"); }
 function wappoOther284(e){ return _nhTwinOther(e,"lefthan284","righthan284"); }
-function wappoDmgMul284(e){ if(!e||(e.type!=="lefthan284"&&e.type!=="righthan284")) return 1; return wappoOther284(e)? WAPPO284.twinwapporeso284.twinDmgMul : 1; } /* WAVE-284-WAPPO：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function wappoDmgMul284(e){return _nhTwinDmg(e,"lefthan284","righthan284",()=>wappoOther284(e),()=>WAPPO284.twinwapporeso284);} /* WAVE-284-WAPPO：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function wappoAtkMul284(e){ if(!e||(e.type!=="lefthan284"&&e.type!=="righthan284")) return 1; return wappoOther284(e)? 1 : WAPPO284.twinwapporeso284.enrageAtkMul; } /* WAVE-284-WAPPO：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function wappoEcho284(e,dmg){ const c=wappoState284(); if(!c||c.echoing||!(dmg>0)) return 0; const o=wappoOther284(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinwapporesoWard284"))? WAPPO284.twinwapporeso284.runeEchoPct : WAPPO284.twinwapporeso284.echoPct); /* WAVE-284-WAPPO：雙澏符迴響 runeEchoPct（wappoEcho284 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澏迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-284-WAPPO：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function wappoHurt284(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourhan284")||{type:"devourhan284",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-284-WAPPO：澏裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -35078,7 +35082,7 @@ function twinwapporesoBurst284(){ if(!G||!G.player||!G.enemies) return 0; const 
   return n; } /* WAVE-284-WAPPO 雙澏共鳴：疊滿清空＋雙澏裂擊 */
 function twinwapporesoOnPlayerHit284(e, dmg){ const c=(G)?G.wappo284:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinwapporesoHitLoss284()); return c.layers; } /* WAVE-284-WAPPO：受擊共鳴層 −1（瓦波符 −0） */
 function hanBlastInside284(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>hanRadius284()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=WAPPO284.hantide284.gazeConeDeg*Math.PI/180; } /* WAVE-284-WAPPO 澏裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function wappoStoneSpdMul284(){ const c=(G)?G.wappo284:null; return (c&&c.stoneT>0)? WAPPO284.hantide284.petrifySpdMul : 1; } /* WAVE-284-WAPPO：緩速期玩家移速（玩家移速鏈消費） */
+function wappoStoneSpdMul284(){return _nhStoneSpd("wappo284",()=>WAPPO284.hantide284);} /* WAVE-284-WAPPO：緩速期玩家移速（玩家移速鏈消費） */
 function hanBlastResolve284(st,p){ if(!st||!p) return 0;
   if(hanBlastInside284(st,p)){ const c=wappoState284(); if(c) c.stoneT=Math.max(c.stoneT||0,WAPPO284.hantide284.petrifyS); dmgNum(p.x,p.y-64,"澏裂擊・緩速 "+WAPPO284.hantide284.petrifyS+" 秒（移速 ×"+WAPPO284.hantide284.petrifySpdMul+"）","#fff3e0",true); return wappoHurt284(hanBlastDmg284(),"澏裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-284-WAPPO 澏裂擊 */
@@ -35166,7 +35170,7 @@ function pengLeanAng283(){ if(!G) return 0; return (Math.floor((G.time||0)/pengt
 function pengLeanArrow283(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(pengLeanAng283()/(Math.PI/4))%8]; }
 function pengDriftSpd283(){ let d=POMO283.pengtide283.driftSpd; if(gearTier("caipeng283")>0) d=Math.min(d, POMO283.pengtide283.gearDriftSpd); if(hasRuneCond("pengtideWard283")) d=Math.min(d, POMO283.pengtide283.runeDriftSpd); return d; }
 function pengAgainstMul283(){ let m=POMO283.pengtide283.againstMul; if(gearTier("caipeng283")>0) m=Math.max(m, POMO283.pengtide283.gearAgainstMul); if(hasRuneCond("pomoWard283")) m=Math.max(m, POMO283.pengtide283.runeAgainstMul); return m; }
-function pengSpdMul283(v){ if(!v||(!v.x&&!v.y)||pengPhase283()!=="window") return 1; const a=pengLeanAng283(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(POMO283.pengtide283.withMul-1)*dot; return 1-(1-pengAgainstMul283())*(-dot); } /* WAVE-283-POMO：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function pengSpdMul283(v){return _nhLeanSpd(v,()=>pengPhase283(),()=>pengLeanAng283(),()=>pengAgainstMul283(),()=>POMO283.pengtide283);} /* WAVE-283-POMO：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function pengBlastDmg283(){return _nhGearProp("weipeng283",()=>POMO283.pengtide283,"gearBlastDmg","blastDmg");}
 function pengBlastTeleS283(){return _nhGearProp("weipeng283",()=>POMO283.pengtide283,"gearBlastTeleS","blastTeleS");}
 function pengRadius283(){ return _nhRuneProp("pengtideWard283",()=>POMO283.pengtide283,"runeRadius","radius"); }
@@ -35178,7 +35182,7 @@ function twinpomoresoBurstDmg283(){ return POMO283.twinpomoreso283.burstDmg; }
 function twinpomoresoBurstRadius283(){ return _nhOpProp("bianpeng283",()=>POMO283.twinpomoreso283,"opBurstRadius","burstRadius"); }
 function twinpomoresoHitLoss283(){ return _nhRuneProp("pomoWard283",()=>POMO283.twinpomoreso283,"runeHitLoss","hitLoss"); }
 function pomoOther283(e){ return _nhTwinOther(e,"leftpeng283","rightpeng283"); }
-function pomoDmgMul283(e){ if(!e||(e.type!=="leftpeng283"&&e.type!=="rightpeng283")) return 1; return pomoOther283(e)? POMO283.twinpomoreso283.twinDmgMul : 1; } /* WAVE-283-POMO：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function pomoDmgMul283(e){return _nhTwinDmg(e,"leftpeng283","rightpeng283",()=>pomoOther283(e),()=>POMO283.twinpomoreso283);} /* WAVE-283-POMO：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function pomoAtkMul283(e){ if(!e||(e.type!=="leftpeng283"&&e.type!=="rightpeng283")) return 1; return pomoOther283(e)? 1 : POMO283.twinpomoreso283.enrageAtkMul; } /* WAVE-283-POMO：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function pomoEcho283(e,dmg){ const c=pomoState283(); if(!c||c.echoing||!(dmg>0)) return 0; const o=pomoOther283(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinpomoresoWard283"))? POMO283.twinpomoreso283.runeEchoPct : POMO283.twinpomoreso283.echoPct); /* WAVE-283-POMO：雙澎符迴響 runeEchoPct（pomoEcho283 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澎迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-283-POMO：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function pomoHurt283(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourpeng283")||{type:"devourpeng283",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-283-POMO：澎裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -35189,7 +35193,7 @@ function twinpomoresoBurst283(){ if(!G||!G.player||!G.enemies) return 0; const c
   return n; } /* WAVE-283-POMO 雙澎共鳴：疊滿清空＋雙澎裂擊 */
 function twinpomoresoOnPlayerHit283(e, dmg){ const c=(G)?G.pomo283:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinpomoresoHitLoss283()); return c.layers; } /* WAVE-283-POMO：受擊共鳴層 −1（波莫符 −0） */
 function pengBlastInside283(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>pengRadius283()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=POMO283.pengtide283.gazeConeDeg*Math.PI/180; } /* WAVE-283-POMO 澎裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function pomoStoneSpdMul283(){ const c=(G)?G.pomo283:null; return (c&&c.stoneT>0)? POMO283.pengtide283.petrifySpdMul : 1; } /* WAVE-283-POMO：緩速期玩家移速（玩家移速鏈消費） */
+function pomoStoneSpdMul283(){return _nhStoneSpd("pomo283",()=>POMO283.pengtide283);} /* WAVE-283-POMO：緩速期玩家移速（玩家移速鏈消費） */
 function pengBlastResolve283(st,p){ if(!st||!p) return 0;
   if(pengBlastInside283(st,p)){ const c=pomoState283(); if(c) c.stoneT=Math.max(c.stoneT||0,POMO283.pengtide283.petrifyS); dmgNum(p.x,p.y-64,"澎裂擊・緩速 "+POMO283.pengtide283.petrifyS+" 秒（移速 ×"+POMO283.pengtide283.petrifySpdMul+"）","#fff3e0",true); return pomoHurt283(pengBlastDmg283(),"澎裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-283-POMO 澎裂擊 */
@@ -35277,7 +35281,7 @@ function jingLeanAng282(){ if(!G) return 0; return (Math.floor((G.time||0)/jingt
 function jingLeanArrow282(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(jingLeanAng282()/(Math.PI/4))%8]; }
 function jingDriftSpd282(){ let d=PAYOMKAWICHUM282.jingtide282.driftSpd; if(gearTier("caijing282")>0) d=Math.min(d, PAYOMKAWICHUM282.jingtide282.gearDriftSpd); if(hasRuneCond("jingtideWard282")) d=Math.min(d, PAYOMKAWICHUM282.jingtide282.runeDriftSpd); return d; }
 function jingAgainstMul282(){ let m=PAYOMKAWICHUM282.jingtide282.againstMul; if(gearTier("caijing282")>0) m=Math.max(m, PAYOMKAWICHUM282.jingtide282.gearAgainstMul); if(hasRuneCond("payomkawichumWard282")) m=Math.max(m, PAYOMKAWICHUM282.jingtide282.runeAgainstMul); return m; }
-function jingSpdMul282(v){ if(!v||(!v.x&&!v.y)||jingPhase282()!=="window") return 1; const a=jingLeanAng282(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(PAYOMKAWICHUM282.jingtide282.withMul-1)*dot; return 1-(1-jingAgainstMul282())*(-dot); } /* WAVE-282-PAYOMKAWICHUM：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function jingSpdMul282(v){return _nhLeanSpd(v,()=>jingPhase282(),()=>jingLeanAng282(),()=>jingAgainstMul282(),()=>PAYOMKAWICHUM282.jingtide282);} /* WAVE-282-PAYOMKAWICHUM：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function jingBlastDmg282(){return _nhGearProp("weijing282",()=>PAYOMKAWICHUM282.jingtide282,"gearBlastDmg","blastDmg");}
 function jingBlastTeleS282(){return _nhGearProp("weijing282",()=>PAYOMKAWICHUM282.jingtide282,"gearBlastTeleS","blastTeleS");}
 function jingRadius282(){ return _nhRuneProp("jingtideWard282",()=>PAYOMKAWICHUM282.jingtide282,"runeRadius","radius"); }
@@ -35289,7 +35293,7 @@ function twinpayomkawichumresoBurstDmg282(){ return PAYOMKAWICHUM282.twinpayomka
 function twinpayomkawichumresoBurstRadius282(){ return _nhOpProp("bianjing282",()=>PAYOMKAWICHUM282.twinpayomkawichumreso282,"opBurstRadius","burstRadius"); }
 function twinpayomkawichumresoHitLoss282(){ return _nhRuneProp("payomkawichumWard282",()=>PAYOMKAWICHUM282.twinpayomkawichumreso282,"runeHitLoss","hitLoss"); }
 function payomkawichumOther282(e){ return _nhTwinOther(e,"leftjing282","rightjing282"); }
-function payomkawichumDmgMul282(e){ if(!e||(e.type!=="leftjing282"&&e.type!=="rightjing282")) return 1; return payomkawichumOther282(e)? PAYOMKAWICHUM282.twinpayomkawichumreso282.twinDmgMul : 1; } /* WAVE-282-PAYOMKAWICHUM：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function payomkawichumDmgMul282(e){return _nhTwinDmg(e,"leftjing282","rightjing282",()=>payomkawichumOther282(e),()=>PAYOMKAWICHUM282.twinpayomkawichumreso282);} /* WAVE-282-PAYOMKAWICHUM：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function payomkawichumAtkMul282(e){ if(!e||(e.type!=="leftjing282"&&e.type!=="rightjing282")) return 1; return payomkawichumOther282(e)? 1 : PAYOMKAWICHUM282.twinpayomkawichumreso282.enrageAtkMul; } /* WAVE-282-PAYOMKAWICHUM：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function payomkawichumEcho282(e,dmg){ const c=payomkawichumState282(); if(!c||c.echoing||!(dmg>0)) return 0; const o=payomkawichumOther282(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinpayomkawichumresoWard282"))? PAYOMKAWICHUM282.twinpayomkawichumreso282.runeEchoPct : PAYOMKAWICHUM282.twinpayomkawichumreso282.echoPct); /* WAVE-282-PAYOMKAWICHUM：雙澋符迴響 runeEchoPct（payomkawichumEcho282 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澋迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-282-PAYOMKAWICHUM：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function payomkawichumHurt282(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourjing282")||{type:"devourjing282",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-282-PAYOMKAWICHUM：澋裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -35300,7 +35304,7 @@ function twinpayomkawichumresoBurst282(){ if(!G||!G.player||!G.enemies) return 0
   return n; } /* WAVE-282-PAYOMKAWICHUM 雙澋共鳴：疊滿清空＋雙澋裂擊 */
 function twinpayomkawichumresoOnPlayerHit282(e, dmg){ const c=(G)?G.payomkawichum282:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinpayomkawichumresoHitLoss282()); return c.layers; } /* WAVE-282-PAYOMKAWICHUM：受擊共鳴層 −1（派尤姆卡維楚姆符 −0） */
 function jingBlastInside282(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>jingRadius282()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=PAYOMKAWICHUM282.jingtide282.gazeConeDeg*Math.PI/180; } /* WAVE-282-PAYOMKAWICHUM 澋裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function payomkawichumStoneSpdMul282(){ const c=(G)?G.payomkawichum282:null; return (c&&c.stoneT>0)? PAYOMKAWICHUM282.jingtide282.petrifySpdMul : 1; } /* WAVE-282-PAYOMKAWICHUM：緩速期玩家移速（玩家移速鏈消費） */
+function payomkawichumStoneSpdMul282(){return _nhStoneSpd("payomkawichum282",()=>PAYOMKAWICHUM282.jingtide282);} /* WAVE-282-PAYOMKAWICHUM：緩速期玩家移速（玩家移速鏈消費） */
 function jingBlastResolve282(st,p){ if(!st||!p) return 0;
   if(jingBlastInside282(st,p)){ const c=payomkawichumState282(); if(c) c.stoneT=Math.max(c.stoneT||0,PAYOMKAWICHUM282.jingtide282.petrifyS); dmgNum(p.x,p.y-64,"澋裂擊・緩速 "+PAYOMKAWICHUM282.jingtide282.petrifyS+" 秒（移速 ×"+PAYOMKAWICHUM282.jingtide282.petrifySpdMul+"）","#fff3e0",true); return payomkawichumHurt282(jingBlastDmg282(),"澋裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-282-PAYOMKAWICHUM 澋裂擊 */
@@ -35388,7 +35392,7 @@ function ganLeanAng281(){ if(!G) return 0; return (Math.floor((G.time||0)/gantid
 function ganLeanArrow281(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(ganLeanAng281()/(Math.PI/4))%8]; }
 function ganDriftSpd281(){ let d=ACJACHEMEN281.gantide281.driftSpd; if(gearTier("caigan281")>0) d=Math.min(d, ACJACHEMEN281.gantide281.gearDriftSpd); if(hasRuneCond("gantideWard281")) d=Math.min(d, ACJACHEMEN281.gantide281.runeDriftSpd); return d; }
 function ganAgainstMul281(){ let m=ACJACHEMEN281.gantide281.againstMul; if(gearTier("caigan281")>0) m=Math.max(m, ACJACHEMEN281.gantide281.gearAgainstMul); if(hasRuneCond("acjachemenWard281")) m=Math.max(m, ACJACHEMEN281.gantide281.runeAgainstMul); return m; }
-function ganSpdMul281(v){ if(!v||(!v.x&&!v.y)||ganPhase281()!=="window") return 1; const a=ganLeanAng281(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(ACJACHEMEN281.gantide281.withMul-1)*dot; return 1-(1-ganAgainstMul281())*(-dot); } /* WAVE-281-ACJACHEMEN：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function ganSpdMul281(v){return _nhLeanSpd(v,()=>ganPhase281(),()=>ganLeanAng281(),()=>ganAgainstMul281(),()=>ACJACHEMEN281.gantide281);} /* WAVE-281-ACJACHEMEN：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function ganBlastDmg281(){return _nhGearProp("weigan281",()=>ACJACHEMEN281.gantide281,"gearBlastDmg","blastDmg");}
 function ganBlastTeleS281(){return _nhGearProp("weigan281",()=>ACJACHEMEN281.gantide281,"gearBlastTeleS","blastTeleS");}
 function ganRadius281(){ return _nhRuneProp("gantideWard281",()=>ACJACHEMEN281.gantide281,"runeRadius","radius"); }
@@ -35400,7 +35404,7 @@ function twinacjachemenresoBurstDmg281(){ return ACJACHEMEN281.twinacjachemenres
 function twinacjachemenresoBurstRadius281(){ return _nhOpProp("biangan281",()=>ACJACHEMEN281.twinacjachemenreso281,"opBurstRadius","burstRadius"); }
 function twinacjachemenresoHitLoss281(){ return _nhRuneProp("acjachemenWard281",()=>ACJACHEMEN281.twinacjachemenreso281,"runeHitLoss","hitLoss"); }
 function acjachemenOther281(e){ return _nhTwinOther(e,"leftgan281","rightgan281"); }
-function acjachemenDmgMul281(e){ if(!e||(e.type!=="leftgan281"&&e.type!=="rightgan281")) return 1; return acjachemenOther281(e)? ACJACHEMEN281.twinacjachemenreso281.twinDmgMul : 1; } /* WAVE-281-ACJACHEMEN：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function acjachemenDmgMul281(e){return _nhTwinDmg(e,"leftgan281","rightgan281",()=>acjachemenOther281(e),()=>ACJACHEMEN281.twinacjachemenreso281);} /* WAVE-281-ACJACHEMEN：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function acjachemenAtkMul281(e){ if(!e||(e.type!=="leftgan281"&&e.type!=="rightgan281")) return 1; return acjachemenOther281(e)? 1 : ACJACHEMEN281.twinacjachemenreso281.enrageAtkMul; } /* WAVE-281-ACJACHEMEN：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function acjachemenEcho281(e,dmg){ const c=acjachemenState281(); if(!c||c.echoing||!(dmg>0)) return 0; const o=acjachemenOther281(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinacjachemenresoWard281"))? ACJACHEMEN281.twinacjachemenreso281.runeEchoPct : ACJACHEMEN281.twinacjachemenreso281.echoPct); /* WAVE-281-ACJACHEMEN：雙澉符迴響 runeEchoPct（acjachemenEcho281 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澉迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-281-ACJACHEMEN：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function acjachemenHurt281(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourgan281")||{type:"devourgan281",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-281-ACJACHEMEN：澉裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -35411,7 +35415,7 @@ function twinacjachemenresoBurst281(){ if(!G||!G.player||!G.enemies) return 0; c
   return n; } /* WAVE-281-ACJACHEMEN 雙澉共鳴：疊滿清空＋雙澉裂擊 */
 function twinacjachemenresoOnPlayerHit281(e, dmg){ const c=(G)?G.acjachemen281:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinacjachemenresoHitLoss281()); return c.layers; } /* WAVE-281-ACJACHEMEN：受擊共鳴層 −1（阿哈切門符 −0） */
 function ganBlastInside281(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>ganRadius281()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=ACJACHEMEN281.gantide281.gazeConeDeg*Math.PI/180; } /* WAVE-281-ACJACHEMEN 澉裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function acjachemenStoneSpdMul281(){ const c=(G)?G.acjachemen281:null; return (c&&c.stoneT>0)? ACJACHEMEN281.gantide281.petrifySpdMul : 1; } /* WAVE-281-ACJACHEMEN：緩速期玩家移速（玩家移速鏈消費） */
+function acjachemenStoneSpdMul281(){return _nhStoneSpd("acjachemen281",()=>ACJACHEMEN281.gantide281);} /* WAVE-281-ACJACHEMEN：緩速期玩家移速（玩家移速鏈消費） */
 function ganBlastResolve281(st,p){ if(!st||!p) return 0;
   if(ganBlastInside281(st,p)){ const c=acjachemenState281(); if(c) c.stoneT=Math.max(c.stoneT||0,ACJACHEMEN281.gantide281.petrifyS); dmgNum(p.x,p.y-64,"澉裂擊・緩速 "+ACJACHEMEN281.gantide281.petrifyS+" 秒（移速 ×"+ACJACHEMEN281.gantide281.petrifySpdMul+"）","#fff3e0",true); return acjachemenHurt281(ganBlastDmg281(),"澉裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-281-ACJACHEMEN 澉裂擊 */
@@ -35499,7 +35503,7 @@ function rangLeanAng280(){ if(!G) return 0; return (Math.floor((G.time||0)/rangt
 function rangLeanArrow280(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(rangLeanAng280()/(Math.PI/4))%8]; }
 function rangDriftSpd280(){ let d=TONGVA280.rangtide280.driftSpd; if(gearTier("cairang280")>0) d=Math.min(d, TONGVA280.rangtide280.gearDriftSpd); if(hasRuneCond("rangtideWard280")) d=Math.min(d, TONGVA280.rangtide280.runeDriftSpd); return d; }
 function rangAgainstMul280(){ let m=TONGVA280.rangtide280.againstMul; if(gearTier("cairang280")>0) m=Math.max(m, TONGVA280.rangtide280.gearAgainstMul); if(hasRuneCond("tongvaWard280")) m=Math.max(m, TONGVA280.rangtide280.runeAgainstMul); return m; }
-function rangSpdMul280(v){ if(!v||(!v.x&&!v.y)||rangPhase280()!=="window") return 1; const a=rangLeanAng280(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(TONGVA280.rangtide280.withMul-1)*dot; return 1-(1-rangAgainstMul280())*(-dot); } /* WAVE-280-TONGVA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function rangSpdMul280(v){return _nhLeanSpd(v,()=>rangPhase280(),()=>rangLeanAng280(),()=>rangAgainstMul280(),()=>TONGVA280.rangtide280);} /* WAVE-280-TONGVA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function rangBlastDmg280(){return _nhGearProp("weirang280",()=>TONGVA280.rangtide280,"gearBlastDmg","blastDmg");}
 function rangBlastTeleS280(){return _nhGearProp("weirang280",()=>TONGVA280.rangtide280,"gearBlastTeleS","blastTeleS");}
 function rangRadius280(){ return _nhRuneProp("rangtideWard280",()=>TONGVA280.rangtide280,"runeRadius","radius"); }
@@ -35511,7 +35515,7 @@ function twintongvaresoBurstDmg280(){ return TONGVA280.twintongvareso280.burstDm
 function twintongvaresoBurstRadius280(){ return _nhOpProp("bianrang280",()=>TONGVA280.twintongvareso280,"opBurstRadius","burstRadius"); }
 function twintongvaresoHitLoss280(){ return _nhRuneProp("tongvaWard280",()=>TONGVA280.twintongvareso280,"runeHitLoss","hitLoss"); }
 function tongvaOther280(e){ return _nhTwinOther(e,"leftrang280","rightrang280"); }
-function tongvaDmgMul280(e){ if(!e||(e.type!=="leftrang280"&&e.type!=="rightrang280")) return 1; return tongvaOther280(e)? TONGVA280.twintongvareso280.twinDmgMul : 1; } /* WAVE-280-TONGVA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function tongvaDmgMul280(e){return _nhTwinDmg(e,"leftrang280","rightrang280",()=>tongvaOther280(e),()=>TONGVA280.twintongvareso280);} /* WAVE-280-TONGVA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function tongvaAtkMul280(e){ if(!e||(e.type!=="leftrang280"&&e.type!=="rightrang280")) return 1; return tongvaOther280(e)? 1 : TONGVA280.twintongvareso280.enrageAtkMul; } /* WAVE-280-TONGVA：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function tongvaEcho280(e,dmg){ const c=tongvaState280(); if(!c||c.echoing||!(dmg>0)) return 0; const o=tongvaOther280(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twintongvaresoWard280"))? TONGVA280.twintongvareso280.runeEchoPct : TONGVA280.twintongvareso280.echoPct); /* WAVE-280-TONGVA：雙瀼符迴響 runeEchoPct（tongvaEcho280 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙瀼迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-280-TONGVA：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function tongvaHurt280(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourrang280")||{type:"devourrang280",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-280-TONGVA：瀼裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -35522,7 +35526,7 @@ function twintongvaresoBurst280(){ if(!G||!G.player||!G.enemies) return 0; const
   return n; } /* WAVE-280-TONGVA 雙瀼共鳴：疊滿清空＋雙瀼裂擊 */
 function twintongvaresoOnPlayerHit280(e, dmg){ const c=(G)?G.tongva280:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twintongvaresoHitLoss280()); return c.layers; } /* WAVE-280-TONGVA：受擊共鳴層 −1（東格瓦符 −0） */
 function rangBlastInside280(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>rangRadius280()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=TONGVA280.rangtide280.gazeConeDeg*Math.PI/180; } /* WAVE-280-TONGVA 瀼裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function tongvaStoneSpdMul280(){ const c=(G)?G.tongva280:null; return (c&&c.stoneT>0)? TONGVA280.rangtide280.petrifySpdMul : 1; } /* WAVE-280-TONGVA：緩速期玩家移速（玩家移速鏈消費） */
+function tongvaStoneSpdMul280(){return _nhStoneSpd("tongva280",()=>TONGVA280.rangtide280);} /* WAVE-280-TONGVA：緩速期玩家移速（玩家移速鏈消費） */
 function rangBlastResolve280(st,p){ if(!st||!p) return 0;
   if(rangBlastInside280(st,p)){ const c=tongvaState280(); if(c) c.stoneT=Math.max(c.stoneT||0,TONGVA280.rangtide280.petrifyS); dmgNum(p.x,p.y-64,"瀼裂擊・緩速 "+TONGVA280.rangtide280.petrifyS+" 秒（移速 ×"+TONGVA280.rangtide280.petrifySpdMul+"）","#fff3e0",true); return tongvaHurt280(rangBlastDmg280(),"瀼裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-280-TONGVA 瀼裂擊 */
@@ -35610,7 +35614,7 @@ function yingLeanAng279(){ if(!G) return 0; return (Math.floor((G.time||0)/yingt
 function yingLeanArrow279(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(yingLeanAng279()/(Math.PI/4))%8]; }
 function yingDriftSpd279(){ let d=SERRANO279.yingtide279.driftSpd; if(gearTier("caiying279")>0) d=Math.min(d, SERRANO279.yingtide279.gearDriftSpd); if(hasRuneCond("yingtideWard279")) d=Math.min(d, SERRANO279.yingtide279.runeDriftSpd); return d; }
 function yingAgainstMul279(){ let m=SERRANO279.yingtide279.againstMul; if(gearTier("caiying279")>0) m=Math.max(m, SERRANO279.yingtide279.gearAgainstMul); if(hasRuneCond("serranoWard279")) m=Math.max(m, SERRANO279.yingtide279.runeAgainstMul); return m; }
-function yingSpdMul279(v){ if(!v||(!v.x&&!v.y)||yingPhase279()!=="window") return 1; const a=yingLeanAng279(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(SERRANO279.yingtide279.withMul-1)*dot; return 1-(1-yingAgainstMul279())*(-dot); } /* WAVE-279-SERRANO：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function yingSpdMul279(v){return _nhLeanSpd(v,()=>yingPhase279(),()=>yingLeanAng279(),()=>yingAgainstMul279(),()=>SERRANO279.yingtide279);} /* WAVE-279-SERRANO：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function yingBlastDmg279(){return _nhGearProp("weiying279",()=>SERRANO279.yingtide279,"gearBlastDmg","blastDmg");}
 function yingBlastTeleS279(){return _nhGearProp("weiying279",()=>SERRANO279.yingtide279,"gearBlastTeleS","blastTeleS");}
 function yingRadius279(){ return _nhRuneProp("yingtideWard279",()=>SERRANO279.yingtide279,"runeRadius","radius"); }
@@ -35622,7 +35626,7 @@ function twinserranoresoBurstDmg279(){ return SERRANO279.twinserranoreso279.burs
 function twinserranoresoBurstRadius279(){ return _nhOpProp("bianying279",()=>SERRANO279.twinserranoreso279,"opBurstRadius","burstRadius"); }
 function twinserranoresoHitLoss279(){ return _nhRuneProp("serranoWard279",()=>SERRANO279.twinserranoreso279,"runeHitLoss","hitLoss"); }
 function serranoOther279(e){ return _nhTwinOther(e,"leftying279","rightying279"); }
-function serranoDmgMul279(e){ if(!e||(e.type!=="leftying279"&&e.type!=="rightying279")) return 1; return serranoOther279(e)? SERRANO279.twinserranoreso279.twinDmgMul : 1; } /* WAVE-279-SERRANO：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function serranoDmgMul279(e){return _nhTwinDmg(e,"leftying279","rightying279",()=>serranoOther279(e),()=>SERRANO279.twinserranoreso279);} /* WAVE-279-SERRANO：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function serranoAtkMul279(e){ if(!e||(e.type!=="leftying279"&&e.type!=="rightying279")) return 1; return serranoOther279(e)? 1 : SERRANO279.twinserranoreso279.enrageAtkMul; } /* WAVE-279-SERRANO：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function serranoEcho279(e,dmg){ const c=serranoState279(); if(!c||c.echoing||!(dmg>0)) return 0; const o=serranoOther279(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinserranoresoWard279"))? SERRANO279.twinserranoreso279.runeEchoPct : SERRANO279.twinserranoreso279.echoPct); /* WAVE-279-SERRANO：雙瀅符迴響 runeEchoPct（serranoEcho279 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙瀅迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-279-SERRANO：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function serranoHurt279(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourying279")||{type:"devourying279",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-279-SERRANO：瀅裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -35633,7 +35637,7 @@ function twinserranoresoBurst279(){ if(!G||!G.player||!G.enemies) return 0; cons
   return n; } /* WAVE-279-SERRANO 雙瀅共鳴：疊滿清空＋雙瀅裂擊 */
 function twinserranoresoOnPlayerHit279(e, dmg){ const c=(G)?G.serrano279:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinserranoresoHitLoss279()); return c.layers; } /* WAVE-279-SERRANO：受擊共鳴層 −1（塞拉諾符 −0） */
 function yingBlastInside279(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>yingRadius279()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=SERRANO279.yingtide279.gazeConeDeg*Math.PI/180; } /* WAVE-279-SERRANO 瀅裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function serranoStoneSpdMul279(){ const c=(G)?G.serrano279:null; return (c&&c.stoneT>0)? SERRANO279.yingtide279.petrifySpdMul : 1; } /* WAVE-279-SERRANO：緩速期玩家移速（玩家移速鏈消費） */
+function serranoStoneSpdMul279(){return _nhStoneSpd("serrano279",()=>SERRANO279.yingtide279);} /* WAVE-279-SERRANO：緩速期玩家移速（玩家移速鏈消費） */
 function yingBlastResolve279(st,p){ if(!st||!p) return 0;
   if(yingBlastInside279(st,p)){ const c=serranoState279(); if(c) c.stoneT=Math.max(c.stoneT||0,SERRANO279.yingtide279.petrifyS); dmgNum(p.x,p.y-64,"瀅裂擊・緩速 "+SERRANO279.yingtide279.petrifyS+" 秒（移速 ×"+SERRANO279.yingtide279.petrifySpdMul+"）","#fff3e0",true); return serranoHurt279(yingBlastDmg279(),"瀅裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-279-SERRANO 瀅裂擊 */
@@ -35721,7 +35725,7 @@ function lianLeanAng278(){ if(!G) return 0; return (Math.floor((G.time||0)/liant
 function lianLeanArrow278(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(lianLeanAng278()/(Math.PI/4))%8]; }
 function lianDriftSpd278(){ let d=CAHUILLA278.liantide278.driftSpd; if(gearTier("cailian278")>0) d=Math.min(d, CAHUILLA278.liantide278.gearDriftSpd); if(hasRuneCond("liantideWard278")) d=Math.min(d, CAHUILLA278.liantide278.runeDriftSpd); return d; }
 function lianAgainstMul278(){ let m=CAHUILLA278.liantide278.againstMul; if(gearTier("cailian278")>0) m=Math.max(m, CAHUILLA278.liantide278.gearAgainstMul); if(hasRuneCond("cahuillaWard278")) m=Math.max(m, CAHUILLA278.liantide278.runeAgainstMul); return m; }
-function lianSpdMul278(v){ if(!v||(!v.x&&!v.y)||lianPhase278()!=="window") return 1; const a=lianLeanAng278(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(CAHUILLA278.liantide278.withMul-1)*dot; return 1-(1-lianAgainstMul278())*(-dot); } /* WAVE-278-CAHUILLA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function lianSpdMul278(v){return _nhLeanSpd(v,()=>lianPhase278(),()=>lianLeanAng278(),()=>lianAgainstMul278(),()=>CAHUILLA278.liantide278);} /* WAVE-278-CAHUILLA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function lianBlastDmg278(){return _nhGearProp("weilian278",()=>CAHUILLA278.liantide278,"gearBlastDmg","blastDmg");}
 function lianBlastTeleS278(){return _nhGearProp("weilian278",()=>CAHUILLA278.liantide278,"gearBlastTeleS","blastTeleS");}
 function lianRadius278(){ return _nhRuneProp("liantideWard278",()=>CAHUILLA278.liantide278,"runeRadius","radius"); }
@@ -35733,7 +35737,7 @@ function twincahuillaresoBurstDmg278(){ return CAHUILLA278.twincahuillareso278.b
 function twincahuillaresoBurstRadius278(){ return _nhOpProp("bianlian278",()=>CAHUILLA278.twincahuillareso278,"opBurstRadius","burstRadius"); }
 function twincahuillaresoHitLoss278(){ return _nhRuneProp("cahuillaWard278",()=>CAHUILLA278.twincahuillareso278,"runeHitLoss","hitLoss"); }
 function cahuillaOther278(e){ return _nhTwinOther(e,"leftlian278","rightlian278"); }
-function cahuillaDmgMul278(e){ if(!e||(e.type!=="leftlian278"&&e.type!=="rightlian278")) return 1; return cahuillaOther278(e)? CAHUILLA278.twincahuillareso278.twinDmgMul : 1; } /* WAVE-278-CAHUILLA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function cahuillaDmgMul278(e){return _nhTwinDmg(e,"leftlian278","rightlian278",()=>cahuillaOther278(e),()=>CAHUILLA278.twincahuillareso278);} /* WAVE-278-CAHUILLA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function cahuillaAtkMul278(e){ if(!e||(e.type!=="leftlian278"&&e.type!=="rightlian278")) return 1; return cahuillaOther278(e)? 1 : CAHUILLA278.twincahuillareso278.enrageAtkMul; } /* WAVE-278-CAHUILLA：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function cahuillaEcho278(e,dmg){ const c=cahuillaState278(); if(!c||c.echoing||!(dmg>0)) return 0; const o=cahuillaOther278(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twincahuillaresoWard278"))? CAHUILLA278.twincahuillareso278.runeEchoPct : CAHUILLA278.twincahuillareso278.echoPct); /* WAVE-278-CAHUILLA：雙澰符迴響 runeEchoPct（cahuillaEcho278 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澰迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-278-CAHUILLA：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function cahuillaHurt278(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourlian278")||{type:"devourlian278",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-278-CAHUILLA：澰裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -35744,7 +35748,7 @@ function twincahuillaresoBurst278(){ if(!G||!G.player||!G.enemies) return 0; con
   return n; } /* WAVE-278-CAHUILLA 雙澰共鳴：疊滿清空＋雙澰裂擊 */
 function twincahuillaresoOnPlayerHit278(e, dmg){ const c=(G)?G.cahuilla278:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twincahuillaresoHitLoss278()); return c.layers; } /* WAVE-278-CAHUILLA：受擊共鳴層 −1（卡惠亞符 −0） */
 function lianBlastInside278(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>lianRadius278()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=CAHUILLA278.liantide278.gazeConeDeg*Math.PI/180; } /* WAVE-278-CAHUILLA 澰裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function cahuillaStoneSpdMul278(){ const c=(G)?G.cahuilla278:null; return (c&&c.stoneT>0)? CAHUILLA278.liantide278.petrifySpdMul : 1; } /* WAVE-278-CAHUILLA：緩速期玩家移速（玩家移速鏈消費） */
+function cahuillaStoneSpdMul278(){return _nhStoneSpd("cahuilla278",()=>CAHUILLA278.liantide278);} /* WAVE-278-CAHUILLA：緩速期玩家移速（玩家移速鏈消費） */
 function lianBlastResolve278(st,p){ if(!st||!p) return 0;
   if(lianBlastInside278(st,p)){ const c=cahuillaState278(); if(c) c.stoneT=Math.max(c.stoneT||0,CAHUILLA278.liantide278.petrifyS); dmgNum(p.x,p.y-64,"澰裂擊・緩速 "+CAHUILLA278.liantide278.petrifyS+" 秒（移速 ×"+CAHUILLA278.liantide278.petrifySpdMul+"）","#fff3e0",true); return cahuillaHurt278(lianBlastDmg278(),"澰裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-278-CAHUILLA 澰裂擊 */
@@ -35832,7 +35836,7 @@ function kaiLeanAng277(){ if(!G) return 0; return (Math.floor((G.time||0)/kaitid
 function kaiLeanArrow277(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(kaiLeanAng277()/(Math.PI/4))%8]; }
 function kaiDriftSpd277(){ let d=YOKUTS277.kaitide277.driftSpd; if(gearTier("caikai277")>0) d=Math.min(d, YOKUTS277.kaitide277.gearDriftSpd); if(hasRuneCond("kaitideWard277")) d=Math.min(d, YOKUTS277.kaitide277.runeDriftSpd); return d; }
 function kaiAgainstMul277(){ let m=YOKUTS277.kaitide277.againstMul; if(gearTier("caikai277")>0) m=Math.max(m, YOKUTS277.kaitide277.gearAgainstMul); if(hasRuneCond("yokutsWard277")) m=Math.max(m, YOKUTS277.kaitide277.runeAgainstMul); return m; }
-function kaiSpdMul277(v){ if(!v||(!v.x&&!v.y)||kaiPhase277()!=="window") return 1; const a=kaiLeanAng277(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(YOKUTS277.kaitide277.withMul-1)*dot; return 1-(1-kaiAgainstMul277())*(-dot); } /* WAVE-277-YOKUTS：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function kaiSpdMul277(v){return _nhLeanSpd(v,()=>kaiPhase277(),()=>kaiLeanAng277(),()=>kaiAgainstMul277(),()=>YOKUTS277.kaitide277);} /* WAVE-277-YOKUTS：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function kaiBlastDmg277(){return _nhGearProp("weikai277",()=>YOKUTS277.kaitide277,"gearBlastDmg","blastDmg");}
 function kaiBlastTeleS277(){return _nhGearProp("weikai277",()=>YOKUTS277.kaitide277,"gearBlastTeleS","blastTeleS");}
 function kaiRadius277(){ return _nhRuneProp("kaitideWard277",()=>YOKUTS277.kaitide277,"runeRadius","radius"); }
@@ -35844,7 +35848,7 @@ function twinyokutsresoBurstDmg277(){ return YOKUTS277.twinyokutsreso277.burstDm
 function twinyokutsresoBurstRadius277(){ return _nhOpProp("biankai277",()=>YOKUTS277.twinyokutsreso277,"opBurstRadius","burstRadius"); }
 function twinyokutsresoHitLoss277(){ return _nhRuneProp("yokutsWard277",()=>YOKUTS277.twinyokutsreso277,"runeHitLoss","hitLoss"); }
 function yokutsOther277(e){ return _nhTwinOther(e,"leftkai277","rightkai277"); }
-function yokutsDmgMul277(e){ if(!e||(e.type!=="leftkai277"&&e.type!=="rightkai277")) return 1; return yokutsOther277(e)? YOKUTS277.twinyokutsreso277.twinDmgMul : 1; } /* WAVE-277-YOKUTS：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function yokutsDmgMul277(e){return _nhTwinDmg(e,"leftkai277","rightkai277",()=>yokutsOther277(e),()=>YOKUTS277.twinyokutsreso277);} /* WAVE-277-YOKUTS：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function yokutsAtkMul277(e){ if(!e||(e.type!=="leftkai277"&&e.type!=="rightkai277")) return 1; return yokutsOther277(e)? 1 : YOKUTS277.twinyokutsreso277.enrageAtkMul; } /* WAVE-277-YOKUTS：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function yokutsEcho277(e,dmg){ const c=yokutsState277(); if(!c||c.echoing||!(dmg>0)) return 0; const o=yokutsOther277(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinyokutsresoWard277"))? YOKUTS277.twinyokutsreso277.runeEchoPct : YOKUTS277.twinyokutsreso277.echoPct); /* WAVE-277-YOKUTS：雙濭符迴響 runeEchoPct（yokutsEcho277 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙濭迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-277-YOKUTS：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function yokutsHurt277(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourkai277")||{type:"devourkai277",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-277-YOKUTS：濭裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -35855,7 +35859,7 @@ function twinyokutsresoBurst277(){ if(!G||!G.player||!G.enemies) return 0; const
   return n; } /* WAVE-277-YOKUTS 雙濭共鳴：疊滿清空＋雙濭裂擊 */
 function twinyokutsresoOnPlayerHit277(e, dmg){ const c=(G)?G.yokuts277:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinyokutsresoHitLoss277()); return c.layers; } /* WAVE-277-YOKUTS：受擊共鳴層 −1（尤庫特符 −0） */
 function kaiBlastInside277(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>kaiRadius277()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=YOKUTS277.kaitide277.gazeConeDeg*Math.PI/180; } /* WAVE-277-YOKUTS 濭裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function yokutsStoneSpdMul277(){ const c=(G)?G.yokuts277:null; return (c&&c.stoneT>0)? YOKUTS277.kaitide277.petrifySpdMul : 1; } /* WAVE-277-YOKUTS：緩速期玩家移速（玩家移速鏈消費） */
+function yokutsStoneSpdMul277(){return _nhStoneSpd("yokuts277",()=>YOKUTS277.kaitide277);} /* WAVE-277-YOKUTS：緩速期玩家移速（玩家移速鏈消費） */
 function kaiBlastResolve277(st,p){ if(!st||!p) return 0;
   if(kaiBlastInside277(st,p)){ const c=yokutsState277(); if(c) c.stoneT=Math.max(c.stoneT||0,YOKUTS277.kaitide277.petrifyS); dmgNum(p.x,p.y-64,"濭裂擊・緩速 "+YOKUTS277.kaitide277.petrifyS+" 秒（移速 ×"+YOKUTS277.kaitide277.petrifySpdMul+"）","#fff3e0",true); return yokutsHurt277(kaiBlastDmg277(),"濭裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-277-YOKUTS 濭裂擊 */
@@ -35943,7 +35947,7 @@ function huiLeanAng276(){ if(!G) return 0; return (Math.floor((G.time||0)/huitid
 function huiLeanArrow276(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(huiLeanAng276()/(Math.PI/4))%8]; }
 function huiDriftSpd276(){ let d=OHLONE276.huitide276.driftSpd; if(gearTier("caihui276")>0) d=Math.min(d, OHLONE276.huitide276.gearDriftSpd); if(hasRuneCond("huitideWard276")) d=Math.min(d, OHLONE276.huitide276.runeDriftSpd); return d; }
 function huiAgainstMul276(){ let m=OHLONE276.huitide276.againstMul; if(gearTier("caihui276")>0) m=Math.max(m, OHLONE276.huitide276.gearAgainstMul); if(hasRuneCond("ohloneWard276")) m=Math.max(m, OHLONE276.huitide276.runeAgainstMul); return m; }
-function huiSpdMul276(v){ if(!v||(!v.x&&!v.y)||huiPhase276()!=="window") return 1; const a=huiLeanAng276(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(OHLONE276.huitide276.withMul-1)*dot; return 1-(1-huiAgainstMul276())*(-dot); } /* WAVE-276-OHLONE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function huiSpdMul276(v){return _nhLeanSpd(v,()=>huiPhase276(),()=>huiLeanAng276(),()=>huiAgainstMul276(),()=>OHLONE276.huitide276);} /* WAVE-276-OHLONE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function huiBlastDmg276(){return _nhGearProp("weihui276",()=>OHLONE276.huitide276,"gearBlastDmg","blastDmg");}
 function huiBlastTeleS276(){return _nhGearProp("weihui276",()=>OHLONE276.huitide276,"gearBlastTeleS","blastTeleS");}
 function huiRadius276(){ return _nhRuneProp("huitideWard276",()=>OHLONE276.huitide276,"runeRadius","radius"); }
@@ -35955,7 +35959,7 @@ function twinohloneresoBurstDmg276(){ return OHLONE276.twinohlonereso276.burstDm
 function twinohloneresoBurstRadius276(){ return _nhOpProp("bianhui276",()=>OHLONE276.twinohlonereso276,"opBurstRadius","burstRadius"); }
 function twinohloneresoHitLoss276(){ return _nhRuneProp("ohloneWard276",()=>OHLONE276.twinohlonereso276,"runeHitLoss","hitLoss"); }
 function ohloneOther276(e){ return _nhTwinOther(e,"lefthui276","righthui276"); }
-function ohloneDmgMul276(e){ if(!e||(e.type!=="lefthui276"&&e.type!=="righthui276")) return 1; return ohloneOther276(e)? OHLONE276.twinohlonereso276.twinDmgMul : 1; } /* WAVE-276-OHLONE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function ohloneDmgMul276(e){return _nhTwinDmg(e,"lefthui276","righthui276",()=>ohloneOther276(e),()=>OHLONE276.twinohlonereso276);} /* WAVE-276-OHLONE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function ohloneAtkMul276(e){ if(!e||(e.type!=="lefthui276"&&e.type!=="righthui276")) return 1; return ohloneOther276(e)? 1 : OHLONE276.twinohlonereso276.enrageAtkMul; } /* WAVE-276-OHLONE：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function ohloneEcho276(e,dmg){ const c=ohloneState276(); if(!c||c.echoing||!(dmg>0)) return 0; const o=ohloneOther276(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinohloneresoWard276"))? OHLONE276.twinohlonereso276.runeEchoPct : OHLONE276.twinohlonereso276.echoPct); /* WAVE-276-OHLONE：雙濊符迴響 runeEchoPct（ohloneEcho276 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙濊迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-276-OHLONE：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function ohloneHurt276(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourhui276")||{type:"devourhui276",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-276-OHLONE：濊裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -35966,7 +35970,7 @@ function twinohloneresoBurst276(){ if(!G||!G.player||!G.enemies) return 0; const
   return n; } /* WAVE-276-OHLONE 雙濊共鳴：疊滿清空＋雙濊裂擊 */
 function twinohloneresoOnPlayerHit276(e, dmg){ const c=(G)?G.ohlone276:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinohloneresoHitLoss276()); return c.layers; } /* WAVE-276-OHLONE：受擊共鳴層 −1（奧洛尼符 −0） */
 function huiBlastInside276(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>huiRadius276()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=OHLONE276.huitide276.gazeConeDeg*Math.PI/180; } /* WAVE-276-OHLONE 濊裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function ohloneStoneSpdMul276(){ const c=(G)?G.ohlone276:null; return (c&&c.stoneT>0)? OHLONE276.huitide276.petrifySpdMul : 1; } /* WAVE-276-OHLONE：緩速期玩家移速（玩家移速鏈消費） */
+function ohloneStoneSpdMul276(){return _nhStoneSpd("ohlone276",()=>OHLONE276.huitide276);} /* WAVE-276-OHLONE：緩速期玩家移速（玩家移速鏈消費） */
 function huiBlastResolve276(st,p){ if(!st||!p) return 0;
   if(huiBlastInside276(st,p)){ const c=ohloneState276(); if(c) c.stoneT=Math.max(c.stoneT||0,OHLONE276.huitide276.petrifyS); dmgNum(p.x,p.y-64,"濊裂擊・緩速 "+OHLONE276.huitide276.petrifyS+" 秒（移速 ×"+OHLONE276.huitide276.petrifySpdMul+"）","#fff3e0",true); return ohloneHurt276(huiBlastDmg276(),"濊裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-276-OHLONE 濊裂擊 */
@@ -36054,7 +36058,7 @@ function chongLeanAng275(){ if(!G) return 0; return (Math.floor((G.time||0)/chon
 function chongLeanArrow275(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(chongLeanAng275()/(Math.PI/4))%8]; }
 function chongDriftSpd275(){ let d=ESSELEN275.chongtide275.driftSpd; if(gearTier("caichong275")>0) d=Math.min(d, ESSELEN275.chongtide275.gearDriftSpd); if(hasRuneCond("chongtideWard275")) d=Math.min(d, ESSELEN275.chongtide275.runeDriftSpd); return d; }
 function chongAgainstMul275(){ let m=ESSELEN275.chongtide275.againstMul; if(gearTier("caichong275")>0) m=Math.max(m, ESSELEN275.chongtide275.gearAgainstMul); if(hasRuneCond("esselenWard275")) m=Math.max(m, ESSELEN275.chongtide275.runeAgainstMul); return m; }
-function chongSpdMul275(v){ if(!v||(!v.x&&!v.y)||chongPhase275()!=="window") return 1; const a=chongLeanAng275(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(ESSELEN275.chongtide275.withMul-1)*dot; return 1-(1-chongAgainstMul275())*(-dot); } /* WAVE-275-ESSELEN：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function chongSpdMul275(v){return _nhLeanSpd(v,()=>chongPhase275(),()=>chongLeanAng275(),()=>chongAgainstMul275(),()=>ESSELEN275.chongtide275);} /* WAVE-275-ESSELEN：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function chongBlastDmg275(){return _nhGearProp("weichong275",()=>ESSELEN275.chongtide275,"gearBlastDmg","blastDmg");}
 function chongBlastTeleS275(){return _nhGearProp("weichong275",()=>ESSELEN275.chongtide275,"gearBlastTeleS","blastTeleS");}
 function chongRadius275(){ return _nhRuneProp("chongtideWard275",()=>ESSELEN275.chongtide275,"runeRadius","radius"); }
@@ -36066,7 +36070,7 @@ function twinesselenresoBurstDmg275(){ return ESSELEN275.twinesselenreso275.burs
 function twinesselenresoBurstRadius275(){ return _nhOpProp("bianchong275",()=>ESSELEN275.twinesselenreso275,"opBurstRadius","burstRadius"); }
 function twinesselenresoHitLoss275(){ return _nhRuneProp("esselenWard275",()=>ESSELEN275.twinesselenreso275,"runeHitLoss","hitLoss"); }
 function esselenOther275(e){ return _nhTwinOther(e,"leftchong275","rightchong275"); }
-function esselenDmgMul275(e){ if(!e||(e.type!=="leftchong275"&&e.type!=="rightchong275")) return 1; return esselenOther275(e)? ESSELEN275.twinesselenreso275.twinDmgMul : 1; } /* WAVE-275-ESSELEN：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function esselenDmgMul275(e){return _nhTwinDmg(e,"leftchong275","rightchong275",()=>esselenOther275(e),()=>ESSELEN275.twinesselenreso275);} /* WAVE-275-ESSELEN：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function esselenAtkMul275(e){ if(!e||(e.type!=="leftchong275"&&e.type!=="rightchong275")) return 1; return esselenOther275(e)? 1 : ESSELEN275.twinesselenreso275.enrageAtkMul; } /* WAVE-275-ESSELEN：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function esselenEcho275(e,dmg){ const c=esselenState275(); if(!c||c.echoing||!(dmg>0)) return 0; const o=esselenOther275(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinesselenresoWard275"))? ESSELEN275.twinesselenreso275.runeEchoPct : ESSELEN275.twinesselenreso275.echoPct); /* WAVE-275-ESSELEN：雙漴符迴響 runeEchoPct（esselenEcho275 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙漴迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-275-ESSELEN：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function esselenHurt275(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourchong275")||{type:"devourchong275",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-275-ESSELEN：漴裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -36077,7 +36081,7 @@ function twinesselenresoBurst275(){ if(!G||!G.player||!G.enemies) return 0; cons
   return n; } /* WAVE-275-ESSELEN 雙漴共鳴：疊滿清空＋雙漴裂擊 */
 function twinesselenresoOnPlayerHit275(e, dmg){ const c=(G)?G.esselen275:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinesselenresoHitLoss275()); return c.layers; } /* WAVE-275-ESSELEN：受擊共鳴層 −1（埃塞倫符 −0） */
 function chongBlastInside275(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>chongRadius275()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=ESSELEN275.chongtide275.gazeConeDeg*Math.PI/180; } /* WAVE-275-ESSELEN 漴裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function esselenStoneSpdMul275(){ const c=(G)?G.esselen275:null; return (c&&c.stoneT>0)? ESSELEN275.chongtide275.petrifySpdMul : 1; } /* WAVE-275-ESSELEN：緩速期玩家移速（玩家移速鏈消費） */
+function esselenStoneSpdMul275(){return _nhStoneSpd("esselen275",()=>ESSELEN275.chongtide275);} /* WAVE-275-ESSELEN：緩速期玩家移速（玩家移速鏈消費） */
 function chongBlastResolve275(st,p){ if(!st||!p) return 0;
   if(chongBlastInside275(st,p)){ const c=esselenState275(); if(c) c.stoneT=Math.max(c.stoneT||0,ESSELEN275.chongtide275.petrifyS); dmgNum(p.x,p.y-64,"漴裂擊・緩速 "+ESSELEN275.chongtide275.petrifyS+" 秒（移速 ×"+ESSELEN275.chongtide275.petrifySpdMul+"）","#fff3e0",true); return esselenHurt275(chongBlastDmg275(),"漴裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-275-ESSELEN 漴裂擊 */
@@ -36165,7 +36169,7 @@ function jinLeanAng274(){ if(!G) return 0; return (Math.floor((G.time||0)/jintid
 function jinLeanArrow274(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(jinLeanAng274()/(Math.PI/4))%8]; }
 function jinDriftSpd274(){ let d=SALINAN274.jintide274.driftSpd; if(gearTier("caijin274")>0) d=Math.min(d, SALINAN274.jintide274.gearDriftSpd); if(hasRuneCond("jintideWard274")) d=Math.min(d, SALINAN274.jintide274.runeDriftSpd); return d; }
 function jinAgainstMul274(){ let m=SALINAN274.jintide274.againstMul; if(gearTier("caijin274")>0) m=Math.max(m, SALINAN274.jintide274.gearAgainstMul); if(hasRuneCond("salinanWard274")) m=Math.max(m, SALINAN274.jintide274.runeAgainstMul); return m; }
-function jinSpdMul274(v){ if(!v||(!v.x&&!v.y)||jinPhase274()!=="window") return 1; const a=jinLeanAng274(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(SALINAN274.jintide274.withMul-1)*dot; return 1-(1-jinAgainstMul274())*(-dot); } /* WAVE-274-SALINAN：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function jinSpdMul274(v){return _nhLeanSpd(v,()=>jinPhase274(),()=>jinLeanAng274(),()=>jinAgainstMul274(),()=>SALINAN274.jintide274);} /* WAVE-274-SALINAN：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function jinBlastDmg274(){return _nhGearProp("weijin274",()=>SALINAN274.jintide274,"gearBlastDmg","blastDmg");}
 function jinBlastTeleS274(){return _nhGearProp("weijin274",()=>SALINAN274.jintide274,"gearBlastTeleS","blastTeleS");}
 function jinRadius274(){ return _nhRuneProp("jintideWard274",()=>SALINAN274.jintide274,"runeRadius","radius"); }
@@ -36177,7 +36181,7 @@ function twinsalinanresoBurstDmg274(){ return SALINAN274.twinsalinanreso274.burs
 function twinsalinanresoBurstRadius274(){ return _nhOpProp("bianjin274",()=>SALINAN274.twinsalinanreso274,"opBurstRadius","burstRadius"); }
 function twinsalinanresoHitLoss274(){ return _nhRuneProp("salinanWard274",()=>SALINAN274.twinsalinanreso274,"runeHitLoss","hitLoss"); }
 function salinanOther274(e){ return _nhTwinOther(e,"leftjin274","rightjin274"); }
-function salinanDmgMul274(e){ if(!e||(e.type!=="leftjin274"&&e.type!=="rightjin274")) return 1; return salinanOther274(e)? SALINAN274.twinsalinanreso274.twinDmgMul : 1; } /* WAVE-274-SALINAN：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function salinanDmgMul274(e){return _nhTwinDmg(e,"leftjin274","rightjin274",()=>salinanOther274(e),()=>SALINAN274.twinsalinanreso274);} /* WAVE-274-SALINAN：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function salinanAtkMul274(e){ if(!e||(e.type!=="leftjin274"&&e.type!=="rightjin274")) return 1; return salinanOther274(e)? 1 : SALINAN274.twinsalinanreso274.enrageAtkMul; } /* WAVE-274-SALINAN：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function salinanEcho274(e,dmg){ const c=salinanState274(); if(!c||c.echoing||!(dmg>0)) return 0; const o=salinanOther274(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinsalinanresoWard274"))? SALINAN274.twinsalinanreso274.runeEchoPct : SALINAN274.twinsalinanreso274.echoPct); /* WAVE-274-SALINAN：雙濜符迴響 runeEchoPct（salinanEcho274 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙濜迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-274-SALINAN：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function salinanHurt274(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourjin274")||{type:"devourjin274",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-274-SALINAN：濜裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -36188,7 +36192,7 @@ function twinsalinanresoBurst274(){ if(!G||!G.player||!G.enemies) return 0; cons
   return n; } /* WAVE-274-SALINAN 雙濜共鳴：疊滿清空＋雙濜裂擊 */
 function twinsalinanresoOnPlayerHit274(e, dmg){ const c=(G)?G.salinan274:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinsalinanresoHitLoss274()); return c.layers; } /* WAVE-274-SALINAN：受擊共鳴層 −1（薩利南符 −0） */
 function jinBlastInside274(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>jinRadius274()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=SALINAN274.jintide274.gazeConeDeg*Math.PI/180; } /* WAVE-274-SALINAN 濜裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function salinanStoneSpdMul274(){ const c=(G)?G.salinan274:null; return (c&&c.stoneT>0)? SALINAN274.jintide274.petrifySpdMul : 1; } /* WAVE-274-SALINAN：緩速期玩家移速（玩家移速鏈消費） */
+function salinanStoneSpdMul274(){return _nhStoneSpd("salinan274",()=>SALINAN274.jintide274);} /* WAVE-274-SALINAN：緩速期玩家移速（玩家移速鏈消費） */
 function jinBlastResolve274(st,p){ if(!st||!p) return 0;
   if(jinBlastInside274(st,p)){ const c=salinanState274(); if(c) c.stoneT=Math.max(c.stoneT||0,SALINAN274.jintide274.petrifyS); dmgNum(p.x,p.y-64,"濜裂擊・緩速 "+SALINAN274.jintide274.petrifyS+" 秒（移速 ×"+SALINAN274.jintide274.petrifySpdMul+"）","#fff3e0",true); return salinanHurt274(jinBlastDmg274(),"濜裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-274-SALINAN 濜裂擊 */
@@ -36276,7 +36280,7 @@ function juLeanAng273(){ if(!G) return 0; return (Math.floor((G.time||0)/jutideC
 function juLeanArrow273(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(juLeanAng273()/(Math.PI/4))%8]; }
 function juDriftSpd273(){ let d=CHUMASH273.jutide273.driftSpd; if(gearTier("caiju273")>0) d=Math.min(d, CHUMASH273.jutide273.gearDriftSpd); if(hasRuneCond("jutideWard273")) d=Math.min(d, CHUMASH273.jutide273.runeDriftSpd); return d; }
 function juAgainstMul273(){ let m=CHUMASH273.jutide273.againstMul; if(gearTier("caiju273")>0) m=Math.max(m, CHUMASH273.jutide273.gearAgainstMul); if(hasRuneCond("chumashWard273")) m=Math.max(m, CHUMASH273.jutide273.runeAgainstMul); return m; }
-function juSpdMul273(v){ if(!v||(!v.x&&!v.y)||juPhase273()!=="window") return 1; const a=juLeanAng273(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(CHUMASH273.jutide273.withMul-1)*dot; return 1-(1-juAgainstMul273())*(-dot); } /* WAVE-273-CHUMASH：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function juSpdMul273(v){return _nhLeanSpd(v,()=>juPhase273(),()=>juLeanAng273(),()=>juAgainstMul273(),()=>CHUMASH273.jutide273);} /* WAVE-273-CHUMASH：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function juBlastDmg273(){return _nhGearProp("weiju273",()=>CHUMASH273.jutide273,"gearBlastDmg","blastDmg");}
 function juBlastTeleS273(){return _nhGearProp("weiju273",()=>CHUMASH273.jutide273,"gearBlastTeleS","blastTeleS");}
 function juRadius273(){ return _nhRuneProp("jutideWard273",()=>CHUMASH273.jutide273,"runeRadius","radius"); }
@@ -36288,7 +36292,7 @@ function twinjuresoBurstDmg273(){ return CHUMASH273.twinjureso273.burstDmg; }
 function twinjuresoBurstRadius273(){ return _nhOpProp("bianju273",()=>CHUMASH273.twinjureso273,"opBurstRadius","burstRadius"); }
 function twinjuresoHitLoss273(){ return _nhRuneProp("chumashWard273",()=>CHUMASH273.twinjureso273,"runeHitLoss","hitLoss"); }
 function chumashOther273(e){ return _nhTwinOther(e,"leftju273","rightju273"); }
-function chumashDmgMul273(e){ if(!e||(e.type!=="leftju273"&&e.type!=="rightju273")) return 1; return chumashOther273(e)? CHUMASH273.twinjureso273.twinDmgMul : 1; } /* WAVE-273-CHUMASH：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function chumashDmgMul273(e){return _nhTwinDmg(e,"leftju273","rightju273",()=>chumashOther273(e),()=>CHUMASH273.twinjureso273);} /* WAVE-273-CHUMASH：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function chumashAtkMul273(e){ if(!e||(e.type!=="leftju273"&&e.type!=="rightju273")) return 1; return chumashOther273(e)? 1 : CHUMASH273.twinjureso273.enrageAtkMul; } /* WAVE-273-CHUMASH：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function chumashEcho273(e,dmg){ const c=chumashState273(); if(!c||c.echoing||!(dmg>0)) return 0; const o=chumashOther273(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinjuresoWard273"))? CHUMASH273.twinjureso273.runeEchoPct : CHUMASH273.twinjureso273.echoPct); /* WAVE-273-CHUMASH：雙澽符迴響 runeEchoPct（chumashEcho273 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澽迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-273-CHUMASH：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function chumashHurt273(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourju273")||{type:"devourju273",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-273-CHUMASH：澽裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -36299,7 +36303,7 @@ function twinjuresoBurst273(){ if(!G||!G.player||!G.enemies) return 0; const c=c
   return n; } /* WAVE-273-CHUMASH 雙澽共鳴：疊滿清空＋雙澽裂擊 */
 function twinjuresoOnPlayerHit273(e, dmg){ const c=(G)?G.chumash273:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinjuresoHitLoss273()); return c.layers; } /* WAVE-273-CHUMASH：受擊共鳴層 −1（丘馬什符 −0） */
 function juBlastInside273(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>juRadius273()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=CHUMASH273.jutide273.gazeConeDeg*Math.PI/180; } /* WAVE-273-CHUMASH 澽裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function chumashStoneSpdMul273(){ const c=(G)?G.chumash273:null; return (c&&c.stoneT>0)? CHUMASH273.jutide273.petrifySpdMul : 1; } /* WAVE-273-CHUMASH：緩速期玩家移速（玩家移速鏈消費） */
+function chumashStoneSpdMul273(){return _nhStoneSpd("chumash273",()=>CHUMASH273.jutide273);} /* WAVE-273-CHUMASH：緩速期玩家移速（玩家移速鏈消費） */
 function juBlastResolve273(st,p){ if(!st||!p) return 0;
   if(juBlastInside273(st,p)){ const c=chumashState273(); if(c) c.stoneT=Math.max(c.stoneT||0,CHUMASH273.jutide273.petrifyS); dmgNum(p.x,p.y-64,"澽裂擊・緩速 "+CHUMASH273.jutide273.petrifyS+" 秒（移速 ×"+CHUMASH273.jutide273.petrifySpdMul+"）","#fff3e0",true); return chumashHurt273(juBlastDmg273(),"澽裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-273-CHUMASH 澽裂擊 */
@@ -36387,7 +36391,7 @@ function yuLeanAng272(){ if(!G) return 0; return (Math.floor((G.time||0)/yutideC
 function yuLeanArrow272(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(yuLeanAng272()/(Math.PI/4))%8]; }
 function yuDriftSpd272(){ let d=MIWOK272.yutide272.driftSpd; if(gearTier("caiyu272")>0) d=Math.min(d, MIWOK272.yutide272.gearDriftSpd); if(hasRuneCond("yutideWard272")) d=Math.min(d, MIWOK272.yutide272.runeDriftSpd); return d; }
 function yuAgainstMul272(){ let m=MIWOK272.yutide272.againstMul; if(gearTier("caiyu272")>0) m=Math.max(m, MIWOK272.yutide272.gearAgainstMul); if(hasRuneCond("miwokWard272")) m=Math.max(m, MIWOK272.yutide272.runeAgainstMul); return m; }
-function yuSpdMul272(v){ if(!v||(!v.x&&!v.y)||yuPhase272()!=="window") return 1; const a=yuLeanAng272(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(MIWOK272.yutide272.withMul-1)*dot; return 1-(1-yuAgainstMul272())*(-dot); } /* WAVE-272-MIWOK：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function yuSpdMul272(v){return _nhLeanSpd(v,()=>yuPhase272(),()=>yuLeanAng272(),()=>yuAgainstMul272(),()=>MIWOK272.yutide272);} /* WAVE-272-MIWOK：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function yuBlastDmg272(){return _nhGearProp("weiyu272",()=>MIWOK272.yutide272,"gearBlastDmg","blastDmg");}
 function yuBlastTeleS272(){return _nhGearProp("weiyu272",()=>MIWOK272.yutide272,"gearBlastTeleS","blastTeleS");}
 function yuRadius272(){ return _nhRuneProp("yutideWard272",()=>MIWOK272.yutide272,"runeRadius","radius"); }
@@ -36399,7 +36403,7 @@ function twinyuresoBurstDmg272(){ return MIWOK272.twinyureso272.burstDmg; }
 function twinyuresoBurstRadius272(){ return _nhOpProp("bianyu272",()=>MIWOK272.twinyureso272,"opBurstRadius","burstRadius"); }
 function twinyuresoHitLoss272(){ return _nhRuneProp("miwokWard272",()=>MIWOK272.twinyureso272,"runeHitLoss","hitLoss"); }
 function miwokOther272(e){ return _nhTwinOther(e,"leftyu272","rightyu272"); }
-function miwokDmgMul272(e){ if(!e||(e.type!=="leftyu272"&&e.type!=="rightyu272")) return 1; return miwokOther272(e)? MIWOK272.twinyureso272.twinDmgMul : 1; } /* WAVE-272-MIWOK：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function miwokDmgMul272(e){return _nhTwinDmg(e,"leftyu272","rightyu272",()=>miwokOther272(e),()=>MIWOK272.twinyureso272);} /* WAVE-272-MIWOK：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function miwokAtkMul272(e){ if(!e||(e.type!=="leftyu272"&&e.type!=="rightyu272")) return 1; return miwokOther272(e)? 1 : MIWOK272.twinyureso272.enrageAtkMul; } /* WAVE-272-MIWOK：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function miwokEcho272(e,dmg){ const c=miwokState272(); if(!c||c.echoing||!(dmg>0)) return 0; const o=miwokOther272(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinyuresoWard272"))? MIWOK272.twinyureso272.runeEchoPct : MIWOK272.twinyureso272.echoPct); /* WAVE-272-MIWOK：雙澞符迴響 runeEchoPct（miwokEcho272 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澞迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-272-MIWOK：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function miwokHurt272(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devouryu272")||{type:"devouryu272",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-272-MIWOK：澞裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -36410,7 +36414,7 @@ function twinyuresoBurst272(){ if(!G||!G.player||!G.enemies) return 0; const c=m
   return n; } /* WAVE-272-MIWOK 雙澞共鳴：疊滿清空＋雙澞裂擊 */
 function twinyuresoOnPlayerHit272(e, dmg){ const c=(G)?G.miwok272:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinyuresoHitLoss272()); return c.layers; } /* WAVE-272-MIWOK：受擊共鳴層 −1（米沃克符 −0） */
 function yuBlastInside272(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>yuRadius272()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=MIWOK272.yutide272.gazeConeDeg*Math.PI/180; } /* WAVE-272-MIWOK 澞裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function miwokStoneSpdMul272(){ const c=(G)?G.miwok272:null; return (c&&c.stoneT>0)? MIWOK272.yutide272.petrifySpdMul : 1; } /* WAVE-272-MIWOK：緩速期玩家移速（玩家移速鏈消費） */
+function miwokStoneSpdMul272(){return _nhStoneSpd("miwok272",()=>MIWOK272.yutide272);} /* WAVE-272-MIWOK：緩速期玩家移速（玩家移速鏈消費） */
 function yuBlastResolve272(st,p){ if(!st||!p) return 0;
   if(yuBlastInside272(st,p)){ const c=miwokState272(); if(c) c.stoneT=Math.max(c.stoneT||0,MIWOK272.yutide272.petrifyS); dmgNum(p.x,p.y-64,"澞裂擊・緩速 "+MIWOK272.yutide272.petrifyS+" 秒（移速 ×"+MIWOK272.yutide272.petrifySpdMul+"）","#fff3e0",true); return miwokHurt272(yuBlastDmg272(),"澞裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-272-MIWOK 澞裂擊 */
@@ -36498,7 +36502,7 @@ function shuLeanAng271(){ if(!G) return 0; return (Math.floor((G.time||0)/shutid
 function shuLeanArrow271(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(shuLeanAng271()/(Math.PI/4))%8]; }
 function shuDriftSpd271(){ let d=KUMEYAAY271.shutide271.driftSpd; if(gearTier("caishu271")>0) d=Math.min(d, KUMEYAAY271.shutide271.gearDriftSpd); if(hasRuneCond("shutideWard271")) d=Math.min(d, KUMEYAAY271.shutide271.runeDriftSpd); return d; }
 function shuAgainstMul271(){ let m=KUMEYAAY271.shutide271.againstMul; if(gearTier("caishu271")>0) m=Math.max(m, KUMEYAAY271.shutide271.gearAgainstMul); if(hasRuneCond("kumeyaayWard271")) m=Math.max(m, KUMEYAAY271.shutide271.runeAgainstMul); return m; }
-function shuSpdMul271(v){ if(!v||(!v.x&&!v.y)||shuPhase271()!=="window") return 1; const a=shuLeanAng271(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(KUMEYAAY271.shutide271.withMul-1)*dot; return 1-(1-shuAgainstMul271())*(-dot); } /* WAVE-271-KUMEYAAY：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function shuSpdMul271(v){return _nhLeanSpd(v,()=>shuPhase271(),()=>shuLeanAng271(),()=>shuAgainstMul271(),()=>KUMEYAAY271.shutide271);} /* WAVE-271-KUMEYAAY：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function shuBlastDmg271(){return _nhGearProp("weishu271",()=>KUMEYAAY271.shutide271,"gearBlastDmg","blastDmg");}
 function shuBlastTeleS271(){return _nhGearProp("weishu271",()=>KUMEYAAY271.shutide271,"gearBlastTeleS","blastTeleS");}
 function shuRadius271(){ return _nhRuneProp("shutideWard271",()=>KUMEYAAY271.shutide271,"runeRadius","radius"); }
@@ -36510,7 +36514,7 @@ function twinshuresoBurstDmg271(){ return KUMEYAAY271.twinshureso271.burstDmg; }
 function twinshuresoBurstRadius271(){ return _nhOpProp("bianshu271",()=>KUMEYAAY271.twinshureso271,"opBurstRadius","burstRadius"); }
 function twinshuresoHitLoss271(){ return _nhRuneProp("kumeyaayWard271",()=>KUMEYAAY271.twinshureso271,"runeHitLoss","hitLoss"); }
 function kumeyaayOther271(e){ return _nhTwinOther(e,"leftshu271","rightshu271"); }
-function kumeyaayDmgMul271(e){ if(!e||(e.type!=="leftshu271"&&e.type!=="rightshu271")) return 1; return kumeyaayOther271(e)? KUMEYAAY271.twinshureso271.twinDmgMul : 1; } /* WAVE-271-KUMEYAAY：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function kumeyaayDmgMul271(e){return _nhTwinDmg(e,"leftshu271","rightshu271",()=>kumeyaayOther271(e),()=>KUMEYAAY271.twinshureso271);} /* WAVE-271-KUMEYAAY：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function kumeyaayAtkMul271(e){ if(!e||(e.type!=="leftshu271"&&e.type!=="rightshu271")) return 1; return kumeyaayOther271(e)? 1 : KUMEYAAY271.twinshureso271.enrageAtkMul; } /* WAVE-271-KUMEYAAY：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function kumeyaayEcho271(e,dmg){ const c=kumeyaayState271(); if(!c||c.echoing||!(dmg>0)) return 0; const o=kumeyaayOther271(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinshuresoWard271"))? KUMEYAAY271.twinshureso271.runeEchoPct : KUMEYAAY271.twinshureso271.echoPct); /* WAVE-271-KUMEYAAY：雙澍符迴響 runeEchoPct（kumeyaayEcho271 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澍迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-271-KUMEYAAY：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function kumeyaayHurt271(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourshu271")||{type:"devourshu271",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-271-KUMEYAAY：澍裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -36521,7 +36525,7 @@ function twinshuresoBurst271(){ if(!G||!G.player||!G.enemies) return 0; const c=
   return n; } /* WAVE-271-KUMEYAAY 雙澍共鳴：疊滿清空＋雙澍裂擊 */
 function twinshuresoOnPlayerHit271(e, dmg){ const c=(G)?G.kumeyaay271:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinshuresoHitLoss271()); return c.layers; } /* WAVE-271-KUMEYAAY：受擊共鳴層 −1（庫梅亞伊符 −0） */
 function shuBlastInside271(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>shuRadius271()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=KUMEYAAY271.shutide271.gazeConeDeg*Math.PI/180; } /* WAVE-271-KUMEYAAY 澍裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function kumeyaayStoneSpdMul271(){ const c=(G)?G.kumeyaay271:null; return (c&&c.stoneT>0)? KUMEYAAY271.shutide271.petrifySpdMul : 1; } /* WAVE-271-KUMEYAAY：緩速期玩家移速（玩家移速鏈消費） */
+function kumeyaayStoneSpdMul271(){return _nhStoneSpd("kumeyaay271",()=>KUMEYAAY271.shutide271);} /* WAVE-271-KUMEYAAY：緩速期玩家移速（玩家移速鏈消費） */
 function shuBlastResolve271(st,p){ if(!st||!p) return 0;
   if(shuBlastInside271(st,p)){ const c=kumeyaayState271(); if(c) c.stoneT=Math.max(c.stoneT||0,KUMEYAAY271.shutide271.petrifyS); dmgNum(p.x,p.y-64,"澍裂擊・緩速 "+KUMEYAAY271.shutide271.petrifyS+" 秒（移速 ×"+KUMEYAAY271.shutide271.petrifySpdMul+"）","#fff3e0",true); return kumeyaayHurt271(shuBlastDmg271(),"澍裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-271-KUMEYAAY 澍裂擊 */
@@ -36609,7 +36613,7 @@ function yunLeanAng270(){ if(!G) return 0; return (Math.floor((G.time||0)/yuntid
 function yunLeanArrow270(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(yunLeanAng270()/(Math.PI/4))%8]; }
 function yunDriftSpd270(){ let d=QUECHAN270.yuntide270.driftSpd; if(gearTier("caiyun270")>0) d=Math.min(d, QUECHAN270.yuntide270.gearDriftSpd); if(hasRuneCond("yuntideWard270")) d=Math.min(d, QUECHAN270.yuntide270.runeDriftSpd); return d; }
 function yunAgainstMul270(){ let m=QUECHAN270.yuntide270.againstMul; if(gearTier("caiyun270")>0) m=Math.max(m, QUECHAN270.yuntide270.gearAgainstMul); if(hasRuneCond("quechanWard270")) m=Math.max(m, QUECHAN270.yuntide270.runeAgainstMul); return m; }
-function yunSpdMul270(v){ if(!v||(!v.x&&!v.y)||yunPhase270()!=="window") return 1; const a=yunLeanAng270(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(QUECHAN270.yuntide270.withMul-1)*dot; return 1-(1-yunAgainstMul270())*(-dot); } /* WAVE-270-QUECHAN：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function yunSpdMul270(v){return _nhLeanSpd(v,()=>yunPhase270(),()=>yunLeanAng270(),()=>yunAgainstMul270(),()=>QUECHAN270.yuntide270);} /* WAVE-270-QUECHAN：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function yunBlastDmg270(){return _nhGearProp("weiyun270",()=>QUECHAN270.yuntide270,"gearBlastDmg","blastDmg");}
 function yunBlastTeleS270(){return _nhGearProp("weiyun270",()=>QUECHAN270.yuntide270,"gearBlastTeleS","blastTeleS");}
 function yunRadius270(){ return _nhRuneProp("yuntideWard270",()=>QUECHAN270.yuntide270,"runeRadius","radius"); }
@@ -36621,7 +36625,7 @@ function twinyunresoBurstDmg270(){ return QUECHAN270.twinyunreso270.burstDmg; }
 function twinyunresoBurstRadius270(){ return _nhOpProp("bianyun270",()=>QUECHAN270.twinyunreso270,"opBurstRadius","burstRadius"); }
 function twinyunresoHitLoss270(){ return _nhRuneProp("quechanWard270",()=>QUECHAN270.twinyunreso270,"runeHitLoss","hitLoss"); }
 function quechanOther270(e){ return _nhTwinOther(e,"leftyun270","rightyun270"); }
-function quechanDmgMul270(e){ if(!e||(e.type!=="leftyun270"&&e.type!=="rightyun270")) return 1; return quechanOther270(e)? QUECHAN270.twinyunreso270.twinDmgMul : 1; } /* WAVE-270-QUECHAN：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function quechanDmgMul270(e){return _nhTwinDmg(e,"leftyun270","rightyun270",()=>quechanOther270(e),()=>QUECHAN270.twinyunreso270);} /* WAVE-270-QUECHAN：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function quechanAtkMul270(e){ if(!e||(e.type!=="leftyun270"&&e.type!=="rightyun270")) return 1; return quechanOther270(e)? 1 : QUECHAN270.twinyunreso270.enrageAtkMul; } /* WAVE-270-QUECHAN：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function quechanEcho270(e,dmg){ const c=quechanState270(); if(!c||c.echoing||!(dmg>0)) return 0; const o=quechanOther270(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinyunresoWard270"))? QUECHAN270.twinyunreso270.runeEchoPct : QUECHAN270.twinyunreso270.echoPct); /* WAVE-270-QUECHAN：雙澐符迴響 runeEchoPct（quechanEcho270 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澐迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-270-QUECHAN：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function quechanHurt270(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devouryun270")||{type:"devouryun270",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-270-QUECHAN：澐裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -36632,7 +36636,7 @@ function twinyunresoBurst270(){ if(!G||!G.player||!G.enemies) return 0; const c=
   return n; } /* WAVE-270-QUECHAN 雙澐共鳴：疊滿清空＋雙澐裂擊 */
 function twinyunresoOnPlayerHit270(e, dmg){ const c=(G)?G.quechan270:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinyunresoHitLoss270()); return c.layers; } /* WAVE-270-QUECHAN：受擊共鳴層 −1（克昌符 −0） */
 function yunBlastInside270(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>yunRadius270()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=QUECHAN270.yuntide270.gazeConeDeg*Math.PI/180; } /* WAVE-270-QUECHAN 澐裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function quechanStoneSpdMul270(){ const c=(G)?G.quechan270:null; return (c&&c.stoneT>0)? QUECHAN270.yuntide270.petrifySpdMul : 1; } /* WAVE-270-QUECHAN：緩速期玩家移速（玩家移速鏈消費） */
+function quechanStoneSpdMul270(){return _nhStoneSpd("quechan270",()=>QUECHAN270.yuntide270);} /* WAVE-270-QUECHAN：緩速期玩家移速（玩家移速鏈消費） */
 function yunBlastResolve270(st,p){ if(!st||!p) return 0;
   if(yunBlastInside270(st,p)){ const c=quechanState270(); if(c) c.stoneT=Math.max(c.stoneT||0,QUECHAN270.yuntide270.petrifyS); dmgNum(p.x,p.y-64,"澐裂擊・緩速 "+QUECHAN270.yuntide270.petrifyS+" 秒（移速 ×"+QUECHAN270.yuntide270.petrifySpdMul+"）","#fff3e0",true); return quechanHurt270(yunBlastDmg270(),"澐裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-270-QUECHAN 澐裂擊 */
@@ -36720,7 +36724,7 @@ function luoLeanAng269(){ if(!G) return 0; return (Math.floor((G.time||0)/luotid
 function luoLeanArrow269(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(luoLeanAng269()/(Math.PI/4))%8]; }
 function luoDriftSpd269(){ let d=YAVAPAI269.luotide269.driftSpd; if(gearTier("cailuo269")>0) d=Math.min(d, YAVAPAI269.luotide269.gearDriftSpd); if(hasRuneCond("luotideWard269")) d=Math.min(d, YAVAPAI269.luotide269.runeDriftSpd); return d; }
 function luoAgainstMul269(){ let m=YAVAPAI269.luotide269.againstMul; if(gearTier("cailuo269")>0) m=Math.max(m, YAVAPAI269.luotide269.gearAgainstMul); if(hasRuneCond("yavapaiWard269")) m=Math.max(m, YAVAPAI269.luotide269.runeAgainstMul); return m; }
-function luoSpdMul269(v){ if(!v||(!v.x&&!v.y)||luoPhase269()!=="window") return 1; const a=luoLeanAng269(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(YAVAPAI269.luotide269.withMul-1)*dot; return 1-(1-luoAgainstMul269())*(-dot); } /* WAVE-269-YAVAPAI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function luoSpdMul269(v){return _nhLeanSpd(v,()=>luoPhase269(),()=>luoLeanAng269(),()=>luoAgainstMul269(),()=>YAVAPAI269.luotide269);} /* WAVE-269-YAVAPAI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function luoBlastDmg269(){return _nhGearProp("weiluo269",()=>YAVAPAI269.luotide269,"gearBlastDmg","blastDmg");}
 function luoBlastTeleS269(){return _nhGearProp("weiluo269",()=>YAVAPAI269.luotide269,"gearBlastTeleS","blastTeleS");}
 function luoRadius269(){ return _nhRuneProp("luotideWard269",()=>YAVAPAI269.luotide269,"runeRadius","radius"); }
@@ -36732,7 +36736,7 @@ function twinluoresoBurstDmg269(){ return YAVAPAI269.twinluoreso269.burstDmg; }
 function twinluoresoBurstRadius269(){ return _nhOpProp("bianluo269",()=>YAVAPAI269.twinluoreso269,"opBurstRadius","burstRadius"); }
 function twinluoresoHitLoss269(){ return _nhRuneProp("yavapaiWard269",()=>YAVAPAI269.twinluoreso269,"runeHitLoss","hitLoss"); }
 function yavapaiOther269(e){ return _nhTwinOther(e,"leftluo269","rightluo269"); }
-function yavapaiDmgMul269(e){ if(!e||(e.type!=="leftluo269"&&e.type!=="rightluo269")) return 1; return yavapaiOther269(e)? YAVAPAI269.twinluoreso269.twinDmgMul : 1; } /* WAVE-269-YAVAPAI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function yavapaiDmgMul269(e){return _nhTwinDmg(e,"leftluo269","rightluo269",()=>yavapaiOther269(e),()=>YAVAPAI269.twinluoreso269);} /* WAVE-269-YAVAPAI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function yavapaiAtkMul269(e){ if(!e||(e.type!=="leftluo269"&&e.type!=="rightluo269")) return 1; return yavapaiOther269(e)? 1 : YAVAPAI269.twinluoreso269.enrageAtkMul; } /* WAVE-269-YAVAPAI：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function yavapaiEcho269(e,dmg){ const c=yavapaiState269(); if(!c||c.echoing||!(dmg>0)) return 0; const o=yavapaiOther269(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinluoresoWard269"))? YAVAPAI269.twinluoreso269.runeEchoPct : YAVAPAI269.twinluoreso269.echoPct); /* WAVE-269-YAVAPAI：雙濼符迴響 runeEchoPct（yavapaiEcho269 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙濼迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-269-YAVAPAI：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function yavapaiHurt269(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourluo269")||{type:"devourluo269",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-269-YAVAPAI：濼裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -36743,7 +36747,7 @@ function twinluoresoBurst269(){ if(!G||!G.player||!G.enemies) return 0; const c=
   return n; } /* WAVE-269-YAVAPAI 雙濼共鳴：疊滿清空＋雙濼裂擊 */
 function twinluoresoOnPlayerHit269(e, dmg){ const c=(G)?G.yavapai269:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinluoresoHitLoss269()); return c.layers; } /* WAVE-269-YAVAPAI：受擊共鳴層 −1（亞瓦派符 −0） */
 function luoBlastInside269(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>luoRadius269()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=YAVAPAI269.luotide269.gazeConeDeg*Math.PI/180; } /* WAVE-269-YAVAPAI 濼裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function yavapaiStoneSpdMul269(){ const c=(G)?G.yavapai269:null; return (c&&c.stoneT>0)? YAVAPAI269.luotide269.petrifySpdMul : 1; } /* WAVE-269-YAVAPAI：緩速期玩家移速（玩家移速鏈消費） */
+function yavapaiStoneSpdMul269(){return _nhStoneSpd("yavapai269",()=>YAVAPAI269.luotide269);} /* WAVE-269-YAVAPAI：緩速期玩家移速（玩家移速鏈消費） */
 function luoBlastResolve269(st,p){ if(!st||!p) return 0;
   if(luoBlastInside269(st,p)){ const c=yavapaiState269(); if(c) c.stoneT=Math.max(c.stoneT||0,YAVAPAI269.luotide269.petrifyS); dmgNum(p.x,p.y-64,"濼裂擊・緩速 "+YAVAPAI269.luotide269.petrifyS+" 秒（移速 ×"+YAVAPAI269.luotide269.petrifySpdMul+"）","#fff3e0",true); return yavapaiHurt269(luoBlastDmg269(),"濼裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-269-YAVAPAI 濼裂擊 */
@@ -36831,7 +36835,7 @@ function huiLeanAng268(){ if(!G) return 0; return (Math.floor((G.time||0)/huitid
 function huiLeanArrow268(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(huiLeanAng268()/(Math.PI/4))%8]; }
 function huiDriftSpd268(){ let d=HAVASUPAI268.huitide268.driftSpd; if(gearTier("caihui268")>0) d=Math.min(d, HAVASUPAI268.huitide268.gearDriftSpd); if(hasRuneCond("huitideWard268")) d=Math.min(d, HAVASUPAI268.huitide268.runeDriftSpd); return d; }
 function huiAgainstMul268(){ let m=HAVASUPAI268.huitide268.againstMul; if(gearTier("caihui268")>0) m=Math.max(m, HAVASUPAI268.huitide268.gearAgainstMul); if(hasRuneCond("havasupaiWard268")) m=Math.max(m, HAVASUPAI268.huitide268.runeAgainstMul); return m; }
-function huiSpdMul268(v){ if(!v||(!v.x&&!v.y)||huiPhase268()!=="window") return 1; const a=huiLeanAng268(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(HAVASUPAI268.huitide268.withMul-1)*dot; return 1-(1-huiAgainstMul268())*(-dot); } /* WAVE-268-HAVASUPAI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function huiSpdMul268(v){return _nhLeanSpd(v,()=>huiPhase268(),()=>huiLeanAng268(),()=>huiAgainstMul268(),()=>HAVASUPAI268.huitide268);} /* WAVE-268-HAVASUPAI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function huiBlastDmg268(){return _nhGearProp("weihui268",()=>HAVASUPAI268.huitide268,"gearBlastDmg","blastDmg");}
 function huiBlastTeleS268(){return _nhGearProp("weihui268",()=>HAVASUPAI268.huitide268,"gearBlastTeleS","blastTeleS");}
 function huiRadius268(){ return _nhRuneProp("huitideWard268",()=>HAVASUPAI268.huitide268,"runeRadius","radius"); }
@@ -36843,7 +36847,7 @@ function twinhuiresoBurstDmg268(){ return HAVASUPAI268.twinhuireso268.burstDmg; 
 function twinhuiresoBurstRadius268(){ return _nhOpProp("bianhui268",()=>HAVASUPAI268.twinhuireso268,"opBurstRadius","burstRadius"); }
 function twinhuiresoHitLoss268(){ return _nhRuneProp("havasupaiWard268",()=>HAVASUPAI268.twinhuireso268,"runeHitLoss","hitLoss"); }
 function havasupaiOther268(e){ return _nhTwinOther(e,"lefthui268","righthui268"); }
-function havasupaiDmgMul268(e){ if(!e||(e.type!=="lefthui268"&&e.type!=="righthui268")) return 1; return havasupaiOther268(e)? HAVASUPAI268.twinhuireso268.twinDmgMul : 1; } /* WAVE-268-HAVASUPAI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function havasupaiDmgMul268(e){return _nhTwinDmg(e,"lefthui268","righthui268",()=>havasupaiOther268(e),()=>HAVASUPAI268.twinhuireso268);} /* WAVE-268-HAVASUPAI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function havasupaiAtkMul268(e){ if(!e||(e.type!=="lefthui268"&&e.type!=="righthui268")) return 1; return havasupaiOther268(e)? 1 : HAVASUPAI268.twinhuireso268.enrageAtkMul; } /* WAVE-268-HAVASUPAI：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function havasupaiEcho268(e,dmg){ const c=havasupaiState268(); if(!c||c.echoing||!(dmg>0)) return 0; const o=havasupaiOther268(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinhuiresoWard268"))? HAVASUPAI268.twinhuireso268.runeEchoPct : HAVASUPAI268.twinhuireso268.echoPct); /* WAVE-268-HAVASUPAI：雙澮符迴響 runeEchoPct（havasupaiEcho268 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澮迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-268-HAVASUPAI：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function havasupaiHurt268(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourhui268")||{type:"devourhui268",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-268-HAVASUPAI：澮裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -36854,7 +36858,7 @@ function twinhuiresoBurst268(){ if(!G||!G.player||!G.enemies) return 0; const c=
   return n; } /* WAVE-268-HAVASUPAI 雙澮共鳴：疊滿清空＋雙澮裂擊 */
 function twinhuiresoOnPlayerHit268(e, dmg){ const c=(G)?G.havasupai268:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinhuiresoHitLoss268()); return c.layers; } /* WAVE-268-HAVASUPAI：受擊共鳴層 −1（哈瓦蘇派符 −0） */
 function huiBlastInside268(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>huiRadius268()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=HAVASUPAI268.huitide268.gazeConeDeg*Math.PI/180; } /* WAVE-268-HAVASUPAI 澮裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function havasupaiStoneSpdMul268(){ const c=(G)?G.havasupai268:null; return (c&&c.stoneT>0)? HAVASUPAI268.huitide268.petrifySpdMul : 1; } /* WAVE-268-HAVASUPAI：緩速期玩家移速（玩家移速鏈消費） */
+function havasupaiStoneSpdMul268(){return _nhStoneSpd("havasupai268",()=>HAVASUPAI268.huitide268);} /* WAVE-268-HAVASUPAI：緩速期玩家移速（玩家移速鏈消費） */
 function huiBlastResolve268(st,p){ if(!st||!p) return 0;
   if(huiBlastInside268(st,p)){ const c=havasupaiState268(); if(c) c.stoneT=Math.max(c.stoneT||0,HAVASUPAI268.huitide268.petrifyS); dmgNum(p.x,p.y-64,"澮裂擊・緩速 "+HAVASUPAI268.huitide268.petrifyS+" 秒（移速 ×"+HAVASUPAI268.huitide268.petrifySpdMul+"）","#fff3e0",true); return havasupaiHurt268(huiBlastDmg268(),"澮裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-268-HAVASUPAI 澮裂擊 */
@@ -36942,7 +36946,7 @@ function langLeanAng267(){ if(!G) return 0; return (Math.floor((G.time||0)/langt
 function langLeanArrow267(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(langLeanAng267()/(Math.PI/4))%8]; }
 function langDriftSpd267(){ let d=HUALAPAI267.langtide267.driftSpd; if(gearTier("cailang267")>0) d=Math.min(d, HUALAPAI267.langtide267.gearDriftSpd); if(hasRuneCond("langtideWard267")) d=Math.min(d, HUALAPAI267.langtide267.runeDriftSpd); return d; }
 function langAgainstMul267(){ let m=HUALAPAI267.langtide267.againstMul; if(gearTier("cailang267")>0) m=Math.max(m, HUALAPAI267.langtide267.gearAgainstMul); if(hasRuneCond("hualapaiWard267")) m=Math.max(m, HUALAPAI267.langtide267.runeAgainstMul); return m; }
-function langSpdMul267(v){ if(!v||(!v.x&&!v.y)||langPhase267()!=="window") return 1; const a=langLeanAng267(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(HUALAPAI267.langtide267.withMul-1)*dot; return 1-(1-langAgainstMul267())*(-dot); } /* WAVE-267-HUALAPAI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function langSpdMul267(v){return _nhLeanSpd(v,()=>langPhase267(),()=>langLeanAng267(),()=>langAgainstMul267(),()=>HUALAPAI267.langtide267);} /* WAVE-267-HUALAPAI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function langBlastDmg267(){return _nhGearProp("weilang267",()=>HUALAPAI267.langtide267,"gearBlastDmg","blastDmg");}
 function langBlastTeleS267(){return _nhGearProp("weilang267",()=>HUALAPAI267.langtide267,"gearBlastTeleS","blastTeleS");}
 function langRadius267(){ return _nhRuneProp("langtideWard267",()=>HUALAPAI267.langtide267,"runeRadius","radius"); }
@@ -36954,7 +36958,7 @@ function twinlangresoBurstDmg267(){ return HUALAPAI267.twinlangreso267.burstDmg;
 function twinlangresoBurstRadius267(){ return _nhOpProp("bianlang267",()=>HUALAPAI267.twinlangreso267,"opBurstRadius","burstRadius"); }
 function twinlangresoHitLoss267(){ return _nhRuneProp("hualapaiWard267",()=>HUALAPAI267.twinlangreso267,"runeHitLoss","hitLoss"); }
 function hualapaiOther267(e){ return _nhTwinOther(e,"leftlang267","rightlang267"); }
-function hualapaiDmgMul267(e){ if(!e||(e.type!=="leftlang267"&&e.type!=="rightlang267")) return 1; return hualapaiOther267(e)? HUALAPAI267.twinlangreso267.twinDmgMul : 1; } /* WAVE-267-HUALAPAI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function hualapaiDmgMul267(e){return _nhTwinDmg(e,"leftlang267","rightlang267",()=>hualapaiOther267(e),()=>HUALAPAI267.twinlangreso267);} /* WAVE-267-HUALAPAI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function hualapaiAtkMul267(e){ if(!e||(e.type!=="leftlang267"&&e.type!=="rightlang267")) return 1; return hualapaiOther267(e)? 1 : HUALAPAI267.twinlangreso267.enrageAtkMul; } /* WAVE-267-HUALAPAI：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function hualapaiEcho267(e,dmg){ const c=hualapaiState267(); if(!c||c.echoing||!(dmg>0)) return 0; const o=hualapaiOther267(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinlangresoWard267"))? HUALAPAI267.twinlangreso267.runeEchoPct : HUALAPAI267.twinlangreso267.echoPct); /* WAVE-267-HUALAPAI：雙漟符迴響 runeEchoPct（hualapaiEcho267 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙漟迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-267-HUALAPAI：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function hualapaiHurt267(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourlang267")||{type:"devourlang267",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-267-HUALAPAI：漟裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -36965,7 +36969,7 @@ function twinlangresoBurst267(){ if(!G||!G.player||!G.enemies) return 0; const c
   return n; } /* WAVE-267-HUALAPAI 雙漟共鳴：疊滿清空＋雙漟裂擊 */
 function twinlangresoOnPlayerHit267(e, dmg){ const c=(G)?G.hualapai267:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinlangresoHitLoss267()); return c.layers; } /* WAVE-267-HUALAPAI：受擊共鳴層 −1（華拉派符 −0） */
 function langBlastInside267(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>langRadius267()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=HUALAPAI267.langtide267.gazeConeDeg*Math.PI/180; } /* WAVE-267-HUALAPAI 漟裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function hualapaiStoneSpdMul267(){ const c=(G)?G.hualapai267:null; return (c&&c.stoneT>0)? HUALAPAI267.langtide267.petrifySpdMul : 1; } /* WAVE-267-HUALAPAI：緩速期玩家移速（玩家移速鏈消費） */
+function hualapaiStoneSpdMul267(){return _nhStoneSpd("hualapai267",()=>HUALAPAI267.langtide267);} /* WAVE-267-HUALAPAI：緩速期玩家移速（玩家移速鏈消費） */
 function langBlastResolve267(st,p){ if(!st||!p) return 0;
   if(langBlastInside267(st,p)){ const c=hualapaiState267(); if(c) c.stoneT=Math.max(c.stoneT||0,HUALAPAI267.langtide267.petrifyS); dmgNum(p.x,p.y-64,"漟裂擊・緩速 "+HUALAPAI267.langtide267.petrifyS+" 秒（移速 ×"+HUALAPAI267.langtide267.petrifySpdMul+"）","#fff3e0",true); return hualapaiHurt267(langBlastDmg267(),"漟裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-267-HUALAPAI 漟裂擊 */
@@ -37053,7 +37057,7 @@ function linLeanAng266(){ if(!G) return 0; return (Math.floor((G.time||0)/lintid
 function linLeanArrow266(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(linLeanAng266()/(Math.PI/4))%8]; }
 function linDriftSpd266(){ let d=MOJAVE266.lintide266.driftSpd; if(gearTier("cailin266")>0) d=Math.min(d, MOJAVE266.lintide266.gearDriftSpd); if(hasRuneCond("lintideWard266")) d=Math.min(d, MOJAVE266.lintide266.runeDriftSpd); return d; }
 function linAgainstMul266(){ let m=MOJAVE266.lintide266.againstMul; if(gearTier("cailin266")>0) m=Math.max(m, MOJAVE266.lintide266.gearAgainstMul); if(hasRuneCond("mojaveWard266")) m=Math.max(m, MOJAVE266.lintide266.runeAgainstMul); return m; }
-function linSpdMul266(v){ if(!v||(!v.x&&!v.y)||linPhase266()!=="window") return 1; const a=linLeanAng266(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(MOJAVE266.lintide266.withMul-1)*dot; return 1-(1-linAgainstMul266())*(-dot); } /* WAVE-266-MOJAVE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function linSpdMul266(v){return _nhLeanSpd(v,()=>linPhase266(),()=>linLeanAng266(),()=>linAgainstMul266(),()=>MOJAVE266.lintide266);} /* WAVE-266-MOJAVE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function linBlastDmg266(){return _nhGearProp("weilin266",()=>MOJAVE266.lintide266,"gearBlastDmg","blastDmg");}
 function linBlastTeleS266(){return _nhGearProp("weilin266",()=>MOJAVE266.lintide266,"gearBlastTeleS","blastTeleS");}
 function linRadius266(){ return _nhRuneProp("lintideWard266",()=>MOJAVE266.lintide266,"runeRadius","radius"); }
@@ -37065,7 +37069,7 @@ function twinlinresoBurstDmg266(){ return MOJAVE266.twinlinreso266.burstDmg; }
 function twinlinresoBurstRadius266(){ return _nhOpProp("bianlin266",()=>MOJAVE266.twinlinreso266,"opBurstRadius","burstRadius"); }
 function twinlinresoHitLoss266(){ return _nhRuneProp("mojaveWard266",()=>MOJAVE266.twinlinreso266,"runeHitLoss","hitLoss"); }
 function mojaveOther266(e){ return _nhTwinOther(e,"leftlin266","rightlin266"); }
-function mojaveDmgMul266(e){ if(!e||(e.type!=="leftlin266"&&e.type!=="rightlin266")) return 1; return mojaveOther266(e)? MOJAVE266.twinlinreso266.twinDmgMul : 1; } /* WAVE-266-MOJAVE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function mojaveDmgMul266(e){return _nhTwinDmg(e,"leftlin266","rightlin266",()=>mojaveOther266(e),()=>MOJAVE266.twinlinreso266);} /* WAVE-266-MOJAVE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function mojaveAtkMul266(e){ if(!e||(e.type!=="leftlin266"&&e.type!=="rightlin266")) return 1; return mojaveOther266(e)? 1 : MOJAVE266.twinlinreso266.enrageAtkMul; } /* WAVE-266-MOJAVE：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function mojaveEcho266(e,dmg){ const c=mojaveState266(); if(!c||c.echoing||!(dmg>0)) return 0; const o=mojaveOther266(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinlinresoWard266"))? MOJAVE266.twinlinreso266.runeEchoPct : MOJAVE266.twinlinreso266.echoPct); /* WAVE-266-MOJAVE：雙澟符迴響 runeEchoPct（mojaveEcho266 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澟迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-266-MOJAVE：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function mojaveHurt266(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourlin266")||{type:"devourlin266",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-266-MOJAVE：澟裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -37076,7 +37080,7 @@ function twinlinresoBurst266(){ if(!G||!G.player||!G.enemies) return 0; const c=
   return n; } /* WAVE-266-MOJAVE 雙澟共鳴：疊滿清空＋雙澟裂擊 */
 function twinlinresoOnPlayerHit266(e, dmg){ const c=(G)?G.mojave266:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinlinresoHitLoss266()); return c.layers; } /* WAVE-266-MOJAVE：受擊共鳴層 −1（莫哈維符 −0） */
 function linBlastInside266(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>linRadius266()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=MOJAVE266.lintide266.gazeConeDeg*Math.PI/180; } /* WAVE-266-MOJAVE 澟裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function mojaveStoneSpdMul266(){ const c=(G)?G.mojave266:null; return (c&&c.stoneT>0)? MOJAVE266.lintide266.petrifySpdMul : 1; } /* WAVE-266-MOJAVE：緩速期玩家移速（玩家移速鏈消費） */
+function mojaveStoneSpdMul266(){return _nhStoneSpd("mojave266",()=>MOJAVE266.lintide266);} /* WAVE-266-MOJAVE：緩速期玩家移速（玩家移速鏈消費） */
 function linBlastResolve266(st,p){ if(!st||!p) return 0;
   if(linBlastInside266(st,p)){ const c=mojaveState266(); if(c) c.stoneT=Math.max(c.stoneT||0,MOJAVE266.lintide266.petrifyS); dmgNum(p.x,p.y-64,"澟裂擊・緩速 "+MOJAVE266.lintide266.petrifyS+" 秒（移速 ×"+MOJAVE266.lintide266.petrifySpdMul+"）","#fff3e0",true); return mojaveHurt266(linBlastDmg266(),"澟裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-266-MOJAVE 澟裂擊 */
@@ -37164,7 +37168,7 @@ function yingLeanAng265(){ if(!G) return 0; return (Math.floor((G.time||0)/yingt
 function yingLeanArrow265(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(yingLeanAng265()/(Math.PI/4))%8]; }
 function yingDriftSpd265(){ let d=COCOPA265.yingtide265.driftSpd; if(gearTier("caiying265")>0) d=Math.min(d, COCOPA265.yingtide265.gearDriftSpd); if(hasRuneCond("yingtideWard265")) d=Math.min(d, COCOPA265.yingtide265.runeDriftSpd); return d; }
 function yingAgainstMul265(){ let m=COCOPA265.yingtide265.againstMul; if(gearTier("caiying265")>0) m=Math.max(m, COCOPA265.yingtide265.gearAgainstMul); if(hasRuneCond("cocopaWard265")) m=Math.max(m, COCOPA265.yingtide265.runeAgainstMul); return m; }
-function yingSpdMul265(v){ if(!v||(!v.x&&!v.y)||yingPhase265()!=="window") return 1; const a=yingLeanAng265(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(COCOPA265.yingtide265.withMul-1)*dot; return 1-(1-yingAgainstMul265())*(-dot); } /* WAVE-265-COCOPA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function yingSpdMul265(v){return _nhLeanSpd(v,()=>yingPhase265(),()=>yingLeanAng265(),()=>yingAgainstMul265(),()=>COCOPA265.yingtide265);} /* WAVE-265-COCOPA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function yingBlastDmg265(){return _nhGearProp("weiying265",()=>COCOPA265.yingtide265,"gearBlastDmg","blastDmg");}
 function yingBlastTeleS265(){return _nhGearProp("weiying265",()=>COCOPA265.yingtide265,"gearBlastTeleS","blastTeleS");}
 function yingRadius265(){ return _nhRuneProp("yingtideWard265",()=>COCOPA265.yingtide265,"runeRadius","radius"); }
@@ -37176,7 +37180,7 @@ function twinyingresoBurstDmg265(){ return COCOPA265.twinyingreso265.burstDmg; }
 function twinyingresoBurstRadius265(){ return _nhOpProp("bianying265",()=>COCOPA265.twinyingreso265,"opBurstRadius","burstRadius"); }
 function twinyingresoHitLoss265(){ return _nhRuneProp("cocopaWard265",()=>COCOPA265.twinyingreso265,"runeHitLoss","hitLoss"); }
 function cocopaOther265(e){ return _nhTwinOther(e,"leftying265","rightying265"); }
-function cocopaDmgMul265(e){ if(!e||(e.type!=="leftying265"&&e.type!=="rightying265")) return 1; return cocopaOther265(e)? COCOPA265.twinyingreso265.twinDmgMul : 1; } /* WAVE-265-COCOPA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function cocopaDmgMul265(e){return _nhTwinDmg(e,"leftying265","rightying265",()=>cocopaOther265(e),()=>COCOPA265.twinyingreso265);} /* WAVE-265-COCOPA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function cocopaAtkMul265(e){ if(!e||(e.type!=="leftying265"&&e.type!=="rightying265")) return 1; return cocopaOther265(e)? 1 : COCOPA265.twinyingreso265.enrageAtkMul; } /* WAVE-265-COCOPA：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function cocopaEcho265(e,dmg){ const c=cocopaState265(); if(!c||c.echoing||!(dmg>0)) return 0; const o=cocopaOther265(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinyingresoWard265"))? COCOPA265.twinyingreso265.runeEchoPct : COCOPA265.twinyingreso265.echoPct); /* WAVE-265-COCOPA：雙濙符迴響 runeEchoPct（cocopaEcho265 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙濙迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-265-COCOPA：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function cocopaHurt265(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourying265")||{type:"devourying265",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-265-COCOPA：濙裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -37187,7 +37191,7 @@ function twinyingresoBurst265(){ if(!G||!G.player||!G.enemies) return 0; const c
   return n; } /* WAVE-265-COCOPA 雙濙共鳴：疊滿清空＋雙濙裂擊 */
 function twinyingresoOnPlayerHit265(e, dmg){ const c=(G)?G.cocopa265:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinyingresoHitLoss265()); return c.layers; } /* WAVE-265-COCOPA：受擊共鳴層 −1（科科帕符 −0） */
 function yingBlastInside265(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>yingRadius265()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=COCOPA265.yingtide265.gazeConeDeg*Math.PI/180; } /* WAVE-265-COCOPA 濙裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function cocopaStoneSpdMul265(){ const c=(G)?G.cocopa265:null; return (c&&c.stoneT>0)? COCOPA265.yingtide265.petrifySpdMul : 1; } /* WAVE-265-COCOPA：緩速期玩家移速（玩家移速鏈消費） */
+function cocopaStoneSpdMul265(){return _nhStoneSpd("cocopa265",()=>COCOPA265.yingtide265);} /* WAVE-265-COCOPA：緩速期玩家移速（玩家移速鏈消費） */
 function yingBlastResolve265(st,p){ if(!st||!p) return 0;
   if(yingBlastInside265(st,p)){ const c=cocopaState265(); if(c) c.stoneT=Math.max(c.stoneT||0,COCOPA265.yingtide265.petrifyS); dmgNum(p.x,p.y-64,"濙裂擊・緩速 "+COCOPA265.yingtide265.petrifyS+" 秒（移速 ×"+COCOPA265.yingtide265.petrifySpdMul+"）","#fff3e0",true); return cocopaHurt265(yingBlastDmg265(),"濙裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-265-COCOPA 濙裂擊 */
@@ -37275,7 +37279,7 @@ function lianLeanAng264(){ if(!G) return 0; return (Math.floor((G.time||0)/liant
 function lianLeanArrow264(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(lianLeanAng264()/(Math.PI/4))%8]; }
 function lianDriftSpd264(){ let d=PIMA264.liantide264.driftSpd; if(gearTier("cailian264")>0) d=Math.min(d, PIMA264.liantide264.gearDriftSpd); if(hasRuneCond("liantideWard264")) d=Math.min(d, PIMA264.liantide264.runeDriftSpd); return d; }
 function lianAgainstMul264(){ let m=PIMA264.liantide264.againstMul; if(gearTier("cailian264")>0) m=Math.max(m, PIMA264.liantide264.gearAgainstMul); if(hasRuneCond("pimaWard264")) m=Math.max(m, PIMA264.liantide264.runeAgainstMul); return m; }
-function lianSpdMul264(v){ if(!v||(!v.x&&!v.y)||lianPhase264()!=="window") return 1; const a=lianLeanAng264(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(PIMA264.liantide264.withMul-1)*dot; return 1-(1-lianAgainstMul264())*(-dot); } /* WAVE-264-PIMA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function lianSpdMul264(v){return _nhLeanSpd(v,()=>lianPhase264(),()=>lianLeanAng264(),()=>lianAgainstMul264(),()=>PIMA264.liantide264);} /* WAVE-264-PIMA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function lianBlastDmg264(){return _nhGearProp("weilian264",()=>PIMA264.liantide264,"gearBlastDmg","blastDmg");}
 function lianBlastTeleS264(){return _nhGearProp("weilian264",()=>PIMA264.liantide264,"gearBlastTeleS","blastTeleS");}
 function lianRadius264(){ return _nhRuneProp("liantideWard264",()=>PIMA264.liantide264,"runeRadius","radius"); }
@@ -37287,7 +37291,7 @@ function twinlianresoBurstDmg264(){ return PIMA264.twinlianreso264.burstDmg; }
 function twinlianresoBurstRadius264(){ return _nhOpProp("bianlian264",()=>PIMA264.twinlianreso264,"opBurstRadius","burstRadius"); }
 function twinlianresoHitLoss264(){ return _nhRuneProp("pimaWard264",()=>PIMA264.twinlianreso264,"runeHitLoss","hitLoss"); }
 function pimaOther264(e){ return _nhTwinOther(e,"leftlian264","rightlian264"); }
-function pimaDmgMul264(e){ if(!e||(e.type!=="leftlian264"&&e.type!=="rightlian264")) return 1; return pimaOther264(e)? PIMA264.twinlianreso264.twinDmgMul : 1; } /* WAVE-264-PIMA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function pimaDmgMul264(e){return _nhTwinDmg(e,"leftlian264","rightlian264",()=>pimaOther264(e),()=>PIMA264.twinlianreso264);} /* WAVE-264-PIMA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function pimaAtkMul264(e){ if(!e||(e.type!=="leftlian264"&&e.type!=="rightlian264")) return 1; return pimaOther264(e)? 1 : PIMA264.twinlianreso264.enrageAtkMul; } /* WAVE-264-PIMA：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function pimaEcho264(e,dmg){ const c=pimaState264(); if(!c||c.echoing||!(dmg>0)) return 0; const o=pimaOther264(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinlianresoWard264"))? PIMA264.twinlianreso264.runeEchoPct : PIMA264.twinlianreso264.echoPct); /* WAVE-264-PIMA：雙濂符迴響 runeEchoPct（pimaEcho264 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙濂迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-264-PIMA：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function pimaHurt264(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourlian264")||{type:"devourlian264",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-264-PIMA：濂裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -37298,7 +37302,7 @@ function twinlianresoBurst264(){ if(!G||!G.player||!G.enemies) return 0; const c
   return n; } /* WAVE-264-PIMA 雙濂共鳴：疊滿清空＋雙濂裂擊 */
 function twinlianresoOnPlayerHit264(e, dmg){ const c=(G)?G.pima264:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinlianresoHitLoss264()); return c.layers; } /* WAVE-264-PIMA：受擊共鳴層 −1（皮馬符 −0） */
 function lianBlastInside264(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>lianRadius264()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=PIMA264.liantide264.gazeConeDeg*Math.PI/180; } /* WAVE-264-PIMA 濂裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function pimaStoneSpdMul264(){ const c=(G)?G.pima264:null; return (c&&c.stoneT>0)? PIMA264.liantide264.petrifySpdMul : 1; } /* WAVE-264-PIMA：緩速期玩家移速（玩家移速鏈消費） */
+function pimaStoneSpdMul264(){return _nhStoneSpd("pima264",()=>PIMA264.liantide264);} /* WAVE-264-PIMA：緩速期玩家移速（玩家移速鏈消費） */
 function lianBlastResolve264(st,p){ if(!st||!p) return 0;
   if(lianBlastInside264(st,p)){ const c=pimaState264(); if(c) c.stoneT=Math.max(c.stoneT||0,PIMA264.liantide264.petrifyS); dmgNum(p.x,p.y-64,"濂裂擊・緩速 "+PIMA264.liantide264.petrifyS+" 秒（移速 ×"+PIMA264.liantide264.petrifySpdMul+"）","#fff3e0",true); return pimaHurt264(lianBlastDmg264(),"濂裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-264-PIMA 濂裂擊 */
@@ -37386,7 +37390,7 @@ function diLeanAng263(){ if(!G) return 0; return (Math.floor((G.time||0)/ditideC
 function diLeanArrow263(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(diLeanAng263()/(Math.PI/4))%8]; }
 function diDriftSpd263(){ let d=YAQUI263.ditide263.driftSpd; if(gearTier("caidi263")>0) d=Math.min(d, YAQUI263.ditide263.gearDriftSpd); if(hasRuneCond("ditideWard263")) d=Math.min(d, YAQUI263.ditide263.runeDriftSpd); return d; }
 function diAgainstMul263(){ let m=YAQUI263.ditide263.againstMul; if(gearTier("caidi263")>0) m=Math.max(m, YAQUI263.ditide263.gearAgainstMul); if(hasRuneCond("yaquiWard263")) m=Math.max(m, YAQUI263.ditide263.runeAgainstMul); return m; }
-function diSpdMul263(v){ if(!v||(!v.x&&!v.y)||diPhase263()!=="window") return 1; const a=diLeanAng263(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(YAQUI263.ditide263.withMul-1)*dot; return 1-(1-diAgainstMul263())*(-dot); } /* WAVE-263-YAQUI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function diSpdMul263(v){return _nhLeanSpd(v,()=>diPhase263(),()=>diLeanAng263(),()=>diAgainstMul263(),()=>YAQUI263.ditide263);} /* WAVE-263-YAQUI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function diBlastDmg263(){return _nhGearProp("weidi263",()=>YAQUI263.ditide263,"gearBlastDmg","blastDmg");}
 function diBlastTeleS263(){return _nhGearProp("weidi263",()=>YAQUI263.ditide263,"gearBlastTeleS","blastTeleS");}
 function diRadius263(){ return _nhRuneProp("ditideWard263",()=>YAQUI263.ditide263,"runeRadius","radius"); }
@@ -37398,7 +37402,7 @@ function twindiresoBurstDmg263(){ return YAQUI263.twindireso263.burstDmg; }
 function twindiresoBurstRadius263(){ return _nhOpProp("biandi263",()=>YAQUI263.twindireso263,"opBurstRadius","burstRadius"); }
 function twindiresoHitLoss263(){ return _nhRuneProp("yaquiWard263",()=>YAQUI263.twindireso263,"runeHitLoss","hitLoss"); }
 function yaquiOther263(e){ return _nhTwinOther(e,"leftdi263","rightdi263"); }
-function yaquiDmgMul263(e){ if(!e||(e.type!=="leftdi263"&&e.type!=="rightdi263")) return 1; return yaquiOther263(e)? YAQUI263.twindireso263.twinDmgMul : 1; } /* WAVE-263-YAQUI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function yaquiDmgMul263(e){return _nhTwinDmg(e,"leftdi263","rightdi263",()=>yaquiOther263(e),()=>YAQUI263.twindireso263);} /* WAVE-263-YAQUI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function yaquiAtkMul263(e){ if(!e||(e.type!=="leftdi263"&&e.type!=="rightdi263")) return 1; return yaquiOther263(e)? 1 : YAQUI263.twindireso263.enrageAtkMul; } /* WAVE-263-YAQUI：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function yaquiEcho263(e,dmg){ const c=yaquiState263(); if(!c||c.echoing||!(dmg>0)) return 0; const o=yaquiOther263(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twindiresoWard263"))? YAQUI263.twindireso263.runeEchoPct : YAQUI263.twindireso263.echoPct); /* WAVE-263-YAQUI：雙滌符迴響 runeEchoPct（yaquiEcho263 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙滌迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-263-YAQUI：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function yaquiHurt263(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourdi263")||{type:"devourdi263",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-263-YAQUI：滌裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -37409,7 +37413,7 @@ function twindiresoBurst263(){ if(!G||!G.player||!G.enemies) return 0; const c=y
   return n; } /* WAVE-263-YAQUI 雙滌共鳴：疊滿清空＋雙滌裂擊 */
 function twindiresoOnPlayerHit263(e, dmg){ const c=(G)?G.yaqui263:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twindiresoHitLoss263()); return c.layers; } /* WAVE-263-YAQUI：受擊共鳴層 −1（雅基符 −0） */
 function diBlastInside263(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>diRadius263()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=YAQUI263.ditide263.gazeConeDeg*Math.PI/180; } /* WAVE-263-YAQUI 滌裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function yaquiStoneSpdMul263(){ const c=(G)?G.yaqui263:null; return (c&&c.stoneT>0)? YAQUI263.ditide263.petrifySpdMul : 1; } /* WAVE-263-YAQUI：緩速期玩家移速（玩家移速鏈消費） */
+function yaquiStoneSpdMul263(){return _nhStoneSpd("yaqui263",()=>YAQUI263.ditide263);} /* WAVE-263-YAQUI：緩速期玩家移速（玩家移速鏈消費） */
 function diBlastResolve263(st,p){ if(!st||!p) return 0;
   if(diBlastInside263(st,p)){ const c=yaquiState263(); if(c) c.stoneT=Math.max(c.stoneT||0,YAQUI263.ditide263.petrifyS); dmgNum(p.x,p.y-64,"滌裂擊・緩速 "+YAQUI263.ditide263.petrifyS+" 秒（移速 ×"+YAQUI263.ditide263.petrifySpdMul+"）","#fff3e0",true); return yaquiHurt263(diBlastDmg263(),"滌裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-263-YAQUI 滌裂擊 */
@@ -37497,7 +37501,7 @@ function chengLeanAng262(){ if(!G) return 0; return (Math.floor((G.time||0)/chen
 function chengLeanArrow262(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(chengLeanAng262()/(Math.PI/4))%8]; }
 function chengDriftSpd262(){ let d=TARAHUMARA262.chengtide262.driftSpd; if(gearTier("caicheng262")>0) d=Math.min(d, TARAHUMARA262.chengtide262.gearDriftSpd); if(hasRuneCond("chengtideWard262")) d=Math.min(d, TARAHUMARA262.chengtide262.runeDriftSpd); return d; }
 function chengAgainstMul262(){ let m=TARAHUMARA262.chengtide262.againstMul; if(gearTier("caicheng262")>0) m=Math.max(m, TARAHUMARA262.chengtide262.gearAgainstMul); if(hasRuneCond("tarahumaraWard262")) m=Math.max(m, TARAHUMARA262.chengtide262.runeAgainstMul); return m; }
-function chengSpdMul262(v){ if(!v||(!v.x&&!v.y)||chengPhase262()!=="window") return 1; const a=chengLeanAng262(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(TARAHUMARA262.chengtide262.withMul-1)*dot; return 1-(1-chengAgainstMul262())*(-dot); } /* WAVE-262-TARAHUMARA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function chengSpdMul262(v){return _nhLeanSpd(v,()=>chengPhase262(),()=>chengLeanAng262(),()=>chengAgainstMul262(),()=>TARAHUMARA262.chengtide262);} /* WAVE-262-TARAHUMARA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function chengBlastDmg262(){return _nhGearProp("weicheng262",()=>TARAHUMARA262.chengtide262,"gearBlastDmg","blastDmg");}
 function chengBlastTeleS262(){return _nhGearProp("weicheng262",()=>TARAHUMARA262.chengtide262,"gearBlastTeleS","blastTeleS");}
 function chengRadius262(){ return _nhRuneProp("chengtideWard262",()=>TARAHUMARA262.chengtide262,"runeRadius","radius"); }
@@ -37509,7 +37513,7 @@ function twinchengresoBurstDmg262(){ return TARAHUMARA262.twinchengreso262.burst
 function twinchengresoBurstRadius262(){ return _nhOpProp("biancheng262",()=>TARAHUMARA262.twinchengreso262,"opBurstRadius","burstRadius"); }
 function twinchengresoHitLoss262(){ return _nhRuneProp("tarahumaraWard262",()=>TARAHUMARA262.twinchengreso262,"runeHitLoss","hitLoss"); }
 function tarahumaraOther262(e){ return _nhTwinOther(e,"leftcheng262","rightcheng262"); }
-function tarahumaraDmgMul262(e){ if(!e||(e.type!=="leftcheng262"&&e.type!=="rightcheng262")) return 1; return tarahumaraOther262(e)? TARAHUMARA262.twinchengreso262.twinDmgMul : 1; } /* WAVE-262-TARAHUMARA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function tarahumaraDmgMul262(e){return _nhTwinDmg(e,"leftcheng262","rightcheng262",()=>tarahumaraOther262(e),()=>TARAHUMARA262.twinchengreso262);} /* WAVE-262-TARAHUMARA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function tarahumaraAtkMul262(e){ if(!e||(e.type!=="leftcheng262"&&e.type!=="rightcheng262")) return 1; return tarahumaraOther262(e)? 1 : TARAHUMARA262.twinchengreso262.enrageAtkMul; } /* WAVE-262-TARAHUMARA：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function tarahumaraEcho262(e,dmg){ const c=tarahumaraState262(); if(!c||c.echoing||!(dmg>0)) return 0; const o=tarahumaraOther262(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinchengresoWard262"))? TARAHUMARA262.twinchengreso262.runeEchoPct : TARAHUMARA262.twinchengreso262.echoPct); /* WAVE-262-TARAHUMARA：雙澂符迴響 runeEchoPct（tarahumaraEcho262 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澂迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-262-TARAHUMARA：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function tarahumaraHurt262(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourcheng262")||{type:"devourcheng262",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-262-TARAHUMARA：澂裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -37520,7 +37524,7 @@ function twinchengresoBurst262(){ if(!G||!G.player||!G.enemies) return 0; const 
   return n; } /* WAVE-262-TARAHUMARA 雙澂共鳴：疊滿清空＋雙澂裂擊 */
 function twinchengresoOnPlayerHit262(e, dmg){ const c=(G)?G.tarahumara262:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinchengresoHitLoss262()); return c.layers; } /* WAVE-262-TARAHUMARA：受擊共鳴層 −1（塔拉烏馬拉符 −0） */
 function chengBlastInside262(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>chengRadius262()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=TARAHUMARA262.chengtide262.gazeConeDeg*Math.PI/180; } /* WAVE-262-TARAHUMARA 澂裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function tarahumaraStoneSpdMul262(){ const c=(G)?G.tarahumara262:null; return (c&&c.stoneT>0)? TARAHUMARA262.chengtide262.petrifySpdMul : 1; } /* WAVE-262-TARAHUMARA：緩速期玩家移速（玩家移速鏈消費） */
+function tarahumaraStoneSpdMul262(){return _nhStoneSpd("tarahumara262",()=>TARAHUMARA262.chengtide262);} /* WAVE-262-TARAHUMARA：緩速期玩家移速（玩家移速鏈消費） */
 function chengBlastResolve262(st,p){ if(!st||!p) return 0;
   if(chengBlastInside262(st,p)){ const c=tarahumaraState262(); if(c) c.stoneT=Math.max(c.stoneT||0,TARAHUMARA262.chengtide262.petrifyS); dmgNum(p.x,p.y-64,"澂裂擊・緩速 "+TARAHUMARA262.chengtide262.petrifyS+" 秒（移速 ×"+TARAHUMARA262.chengtide262.petrifySpdMul+"）","#fff3e0",true); return tarahumaraHurt262(chengBlastDmg262(),"澂裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-262-TARAHUMARA 澂裂擊 */
@@ -37608,7 +37612,7 @@ function shuiLeanAng261(){ if(!G) return 0; return (Math.floor((G.time||0)/shuit
 function shuiLeanArrow261(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(shuiLeanAng261()/(Math.PI/4))%8]; }
 function shuiDriftSpd261(){ let d=OPATA261.shuitide261.driftSpd; if(gearTier("caishui261")>0) d=Math.min(d, OPATA261.shuitide261.gearDriftSpd); if(hasRuneCond("shuitideWard261")) d=Math.min(d, OPATA261.shuitide261.runeDriftSpd); return d; }
 function shuiAgainstMul261(){ let m=OPATA261.shuitide261.againstMul; if(gearTier("caishui261")>0) m=Math.max(m, OPATA261.shuitide261.gearAgainstMul); if(hasRuneCond("opataWard261")) m=Math.max(m, OPATA261.shuitide261.runeAgainstMul); return m; }
-function shuiSpdMul261(v){ if(!v||(!v.x&&!v.y)||shuiPhase261()!=="window") return 1; const a=shuiLeanAng261(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(OPATA261.shuitide261.withMul-1)*dot; return 1-(1-shuiAgainstMul261())*(-dot); } /* WAVE-261-OPATA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function shuiSpdMul261(v){return _nhLeanSpd(v,()=>shuiPhase261(),()=>shuiLeanAng261(),()=>shuiAgainstMul261(),()=>OPATA261.shuitide261);} /* WAVE-261-OPATA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function shuiBlastDmg261(){return _nhGearProp("weishui261",()=>OPATA261.shuitide261,"gearBlastDmg","blastDmg");}
 function shuiBlastTeleS261(){return _nhGearProp("weishui261",()=>OPATA261.shuitide261,"gearBlastTeleS","blastTeleS");}
 function shuiRadius261(){ return _nhRuneProp("shuitideWard261",()=>OPATA261.shuitide261,"runeRadius","radius"); }
@@ -37620,7 +37624,7 @@ function twinshuiresoBurstDmg261(){ return OPATA261.twinshuireso261.burstDmg; }
 function twinshuiresoBurstRadius261(){ return _nhOpProp("bianshui261",()=>OPATA261.twinshuireso261,"opBurstRadius","burstRadius"); }
 function twinshuiresoHitLoss261(){ return _nhRuneProp("opataWard261",()=>OPATA261.twinshuireso261,"runeHitLoss","hitLoss"); }
 function opataOther261(e){ return _nhTwinOther(e,"leftshui261","rightshui261"); }
-function opataDmgMul261(e){ if(!e||(e.type!=="leftshui261"&&e.type!=="rightshui261")) return 1; return opataOther261(e)? OPATA261.twinshuireso261.twinDmgMul : 1; } /* WAVE-261-OPATA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function opataDmgMul261(e){return _nhTwinDmg(e,"leftshui261","rightshui261",()=>opataOther261(e),()=>OPATA261.twinshuireso261);} /* WAVE-261-OPATA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function opataAtkMul261(e){ if(!e||(e.type!=="leftshui261"&&e.type!=="rightshui261")) return 1; return opataOther261(e)? 1 : OPATA261.twinshuireso261.enrageAtkMul; } /* WAVE-261-OPATA：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function opataEcho261(e,dmg){ const c=opataState261(); if(!c||c.echoing||!(dmg>0)) return 0; const o=opataOther261(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinshuiresoWard261"))? OPATA261.twinshuireso261.runeEchoPct : OPATA261.twinshuireso261.echoPct); /* WAVE-261-OPATA：雙涗符迴響 runeEchoPct（opataEcho261 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙涗迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-261-OPATA：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function opataHurt261(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourshui261")||{type:"devourshui261",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-261-OPATA：涗裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -37631,7 +37635,7 @@ function twinshuiresoBurst261(){ if(!G||!G.player||!G.enemies) return 0; const c
   return n; } /* WAVE-261-OPATA 雙涗共鳴：疊滿清空＋雙涗裂擊 */
 function twinshuiresoOnPlayerHit261(e, dmg){ const c=(G)?G.opata261:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinshuiresoHitLoss261()); return c.layers; } /* WAVE-261-OPATA：受擊共鳴層 −1（奧帕塔符 −0） */
 function shuiBlastInside261(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>shuiRadius261()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=OPATA261.shuitide261.gazeConeDeg*Math.PI/180; } /* WAVE-261-OPATA 涗裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function opataStoneSpdMul261(){ const c=(G)?G.opata261:null; return (c&&c.stoneT>0)? OPATA261.shuitide261.petrifySpdMul : 1; } /* WAVE-261-OPATA：緩速期玩家移速（玩家移速鏈消費） */
+function opataStoneSpdMul261(){return _nhStoneSpd("opata261",()=>OPATA261.shuitide261);} /* WAVE-261-OPATA：緩速期玩家移速（玩家移速鏈消費） */
 function shuiBlastResolve261(st,p){ if(!st||!p) return 0;
   if(shuiBlastInside261(st,p)){ const c=opataState261(); if(c) c.stoneT=Math.max(c.stoneT||0,OPATA261.shuitide261.petrifyS); dmgNum(p.x,p.y-64,"涗裂擊・緩速 "+OPATA261.shuitide261.petrifyS+" 秒（移速 ×"+OPATA261.shuitide261.petrifySpdMul+"）","#fff3e0",true); return opataHurt261(shuiBlastDmg261(),"涗裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-261-OPATA 涗裂擊 */
@@ -37719,7 +37723,7 @@ function chenLeanAng260(){ if(!G) return 0; return (Math.floor((G.time||0)/chent
 function chenLeanArrow260(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(chenLeanAng260()/(Math.PI/4))%8]; }
 function chenDriftSpd260(){ let d=JANOS260.chentide260.driftSpd; if(gearTier("caichen260")>0) d=Math.min(d, JANOS260.chentide260.gearDriftSpd); if(hasRuneCond("chentideWard260")) d=Math.min(d, JANOS260.chentide260.runeDriftSpd); return d; }
 function chenAgainstMul260(){ let m=JANOS260.chentide260.againstMul; if(gearTier("caichen260")>0) m=Math.max(m, JANOS260.chentide260.gearAgainstMul); if(hasRuneCond("janosWard260")) m=Math.max(m, JANOS260.chentide260.runeAgainstMul); return m; }
-function chenSpdMul260(v){ if(!v||(!v.x&&!v.y)||chenPhase260()!=="window") return 1; const a=chenLeanAng260(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(JANOS260.chentide260.withMul-1)*dot; return 1-(1-chenAgainstMul260())*(-dot); } /* WAVE-260-JANOS：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function chenSpdMul260(v){return _nhLeanSpd(v,()=>chenPhase260(),()=>chenLeanAng260(),()=>chenAgainstMul260(),()=>JANOS260.chentide260);} /* WAVE-260-JANOS：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function chenBlastDmg260(){return _nhGearProp("weichen260",()=>JANOS260.chentide260,"gearBlastDmg","blastDmg");}
 function chenBlastTeleS260(){return _nhGearProp("weichen260",()=>JANOS260.chentide260,"gearBlastTeleS","blastTeleS");}
 function chenRadius260(){ return _nhRuneProp("chentideWard260",()=>JANOS260.chentide260,"runeRadius","radius"); }
@@ -37731,7 +37735,7 @@ function twinchenresoBurstDmg260(){ return JANOS260.twinchenreso260.burstDmg; }
 function twinchenresoBurstRadius260(){ return _nhOpProp("bianchen260",()=>JANOS260.twinchenreso260,"opBurstRadius","burstRadius"); }
 function twinchenresoHitLoss260(){ return _nhRuneProp("janosWard260",()=>JANOS260.twinchenreso260,"runeHitLoss","hitLoss"); }
 function janosOther260(e){ return _nhTwinOther(e,"leftchen260","rightchen260"); }
-function janosDmgMul260(e){ if(!e||(e.type!=="leftchen260"&&e.type!=="rightchen260")) return 1; return janosOther260(e)? JANOS260.twinchenreso260.twinDmgMul : 1; } /* WAVE-260-JANOS：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function janosDmgMul260(e){return _nhTwinDmg(e,"leftchen260","rightchen260",()=>janosOther260(e),()=>JANOS260.twinchenreso260);} /* WAVE-260-JANOS：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function janosAtkMul260(e){ if(!e||(e.type!=="leftchen260"&&e.type!=="rightchen260")) return 1; return janosOther260(e)? 1 : JANOS260.twinchenreso260.enrageAtkMul; } /* WAVE-260-JANOS：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function janosEcho260(e,dmg){ const c=janosState260(); if(!c||c.echoing||!(dmg>0)) return 0; const o=janosOther260(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinchenresoWard260"))? JANOS260.twinchenreso260.runeEchoPct : JANOS260.twinchenreso260.echoPct); /* WAVE-260-JANOS：雙涔符迴響 runeEchoPct（janosEcho260 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙涔迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-260-JANOS：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function janosHurt260(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourchen260")||{type:"devourchen260",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-260-JANOS：涔裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -37742,7 +37746,7 @@ function twinchenresoBurst260(){ if(!G||!G.player||!G.enemies) return 0; const c
   return n; } /* WAVE-260-JANOS 雙涔共鳴：疊滿清空＋雙涔裂擊 */
 function twinchenresoOnPlayerHit260(e, dmg){ const c=(G)?G.janos260:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinchenresoHitLoss260()); return c.layers; } /* WAVE-260-JANOS：受擊共鳴層 −1（哈諾斯符 −0） */
 function chenBlastInside260(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>chenRadius260()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=JANOS260.chentide260.gazeConeDeg*Math.PI/180; } /* WAVE-260-JANOS 涔裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function janosStoneSpdMul260(){ const c=(G)?G.janos260:null; return (c&&c.stoneT>0)? JANOS260.chentide260.petrifySpdMul : 1; } /* WAVE-260-JANOS：緩速期玩家移速（玩家移速鏈消費） */
+function janosStoneSpdMul260(){return _nhStoneSpd("janos260",()=>JANOS260.chentide260);} /* WAVE-260-JANOS：緩速期玩家移速（玩家移速鏈消費） */
 function chenBlastResolve260(st,p){ if(!st||!p) return 0;
   if(chenBlastInside260(st,p)){ const c=janosState260(); if(c) c.stoneT=Math.max(c.stoneT||0,JANOS260.chentide260.petrifyS); dmgNum(p.x,p.y-64,"涔裂擊・緩速 "+JANOS260.chentide260.petrifyS+" 秒（移速 ×"+JANOS260.chentide260.petrifySpdMul+"）","#fff3e0",true); return janosHurt260(chenBlastDmg260(),"涔裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-260-JANOS 涔裂擊 */
@@ -37830,7 +37834,7 @@ function juanLeanAng259(){ if(!G) return 0; return (Math.floor((G.time||0)/juant
 function juanLeanArrow259(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(juanLeanAng259()/(Math.PI/4))%8]; }
 function juanDriftSpd259(){ let d=SUMA259.juantide259.driftSpd; if(gearTier("caijuan259")>0) d=Math.min(d, SUMA259.juantide259.gearDriftSpd); if(hasRuneCond("juantideWard259")) d=Math.min(d, SUMA259.juantide259.runeDriftSpd); return d; }
 function juanAgainstMul259(){ let m=SUMA259.juantide259.againstMul; if(gearTier("caijuan259")>0) m=Math.max(m, SUMA259.juantide259.gearAgainstMul); if(hasRuneCond("sumaWard259")) m=Math.max(m, SUMA259.juantide259.runeAgainstMul); return m; }
-function juanSpdMul259(v){ if(!v||(!v.x&&!v.y)||juanPhase259()!=="window") return 1; const a=juanLeanAng259(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(SUMA259.juantide259.withMul-1)*dot; return 1-(1-juanAgainstMul259())*(-dot); } /* WAVE-259-SUMA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function juanSpdMul259(v){return _nhLeanSpd(v,()=>juanPhase259(),()=>juanLeanAng259(),()=>juanAgainstMul259(),()=>SUMA259.juantide259);} /* WAVE-259-SUMA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function juanBlastDmg259(){return _nhGearProp("weijuan259",()=>SUMA259.juantide259,"gearBlastDmg","blastDmg");}
 function juanBlastTeleS259(){return _nhGearProp("weijuan259",()=>SUMA259.juantide259,"gearBlastTeleS","blastTeleS");}
 function juanRadius259(){ return _nhRuneProp("juantideWard259",()=>SUMA259.juantide259,"runeRadius","radius"); }
@@ -37842,7 +37846,7 @@ function twinjuanresoBurstDmg259(){ return SUMA259.twinjuanreso259.burstDmg; }
 function twinjuanresoBurstRadius259(){ return _nhOpProp("bianjuan259",()=>SUMA259.twinjuanreso259,"opBurstRadius","burstRadius"); }
 function twinjuanresoHitLoss259(){ return _nhRuneProp("sumaWard259",()=>SUMA259.twinjuanreso259,"runeHitLoss","hitLoss"); }
 function sumaOther259(e){ return _nhTwinOther(e,"leftjuan259","rightjuan259"); }
-function sumaDmgMul259(e){ if(!e||(e.type!=="leftjuan259"&&e.type!=="rightjuan259")) return 1; return sumaOther259(e)? SUMA259.twinjuanreso259.twinDmgMul : 1; } /* WAVE-259-SUMA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function sumaDmgMul259(e){return _nhTwinDmg(e,"leftjuan259","rightjuan259",()=>sumaOther259(e),()=>SUMA259.twinjuanreso259);} /* WAVE-259-SUMA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function sumaAtkMul259(e){ if(!e||(e.type!=="leftjuan259"&&e.type!=="rightjuan259")) return 1; return sumaOther259(e)? 1 : SUMA259.twinjuanreso259.enrageAtkMul; } /* WAVE-259-SUMA：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function sumaEcho259(e,dmg){ const c=sumaState259(); if(!c||c.echoing||!(dmg>0)) return 0; const o=sumaOther259(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinjuanresoWard259"))? SUMA259.twinjuanreso259.runeEchoPct : SUMA259.twinjuanreso259.echoPct); /* WAVE-259-SUMA：雙涓符迴響 runeEchoPct（sumaEcho259 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙涓迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-259-SUMA：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function sumaHurt259(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourjuan259")||{type:"devourjuan259",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-259-SUMA：涓裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -37853,7 +37857,7 @@ function twinjuanresoBurst259(){ if(!G||!G.player||!G.enemies) return 0; const c
   return n; } /* WAVE-259-SUMA 雙涓共鳴：疊滿清空＋雙涓裂擊 */
 function twinjuanresoOnPlayerHit259(e, dmg){ const c=(G)?G.suma259:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinjuanresoHitLoss259()); return c.layers; } /* WAVE-259-SUMA：受擊共鳴層 −1（蘇馬符 −0） */
 function juanBlastInside259(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>juanRadius259()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=SUMA259.juantide259.gazeConeDeg*Math.PI/180; } /* WAVE-259-SUMA 涓裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function sumaStoneSpdMul259(){ const c=(G)?G.suma259:null; return (c&&c.stoneT>0)? SUMA259.juantide259.petrifySpdMul : 1; } /* WAVE-259-SUMA：緩速期玩家移速（玩家移速鏈消費） */
+function sumaStoneSpdMul259(){return _nhStoneSpd("suma259",()=>SUMA259.juantide259);} /* WAVE-259-SUMA：緩速期玩家移速（玩家移速鏈消費） */
 function juanBlastResolve259(st,p){ if(!st||!p) return 0;
   if(juanBlastInside259(st,p)){ const c=sumaState259(); if(c) c.stoneT=Math.max(c.stoneT||0,SUMA259.juantide259.petrifyS); dmgNum(p.x,p.y-64,"涓裂擊・緩速 "+SUMA259.juantide259.petrifyS+" 秒（移速 ×"+SUMA259.juantide259.petrifySpdMul+"）","#fff3e0",true); return sumaHurt259(juanBlastDmg259(),"涓裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-259-SUMA 涓裂擊 */
@@ -37941,7 +37945,7 @@ function cheLeanAng258(){ if(!G) return 0; return (Math.floor((G.time||0)/chetid
 function cheLeanArrow258(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(cheLeanAng258()/(Math.PI/4))%8]; }
 function cheDriftSpd258(){ let d=MANSO258.chetide258.driftSpd; if(gearTier("caiche258")>0) d=Math.min(d, MANSO258.chetide258.gearDriftSpd); if(hasRuneCond("chetideWard258")) d=Math.min(d, MANSO258.chetide258.runeDriftSpd); return d; }
 function cheAgainstMul258(){ let m=MANSO258.chetide258.againstMul; if(gearTier("caiche258")>0) m=Math.max(m, MANSO258.chetide258.gearAgainstMul); if(hasRuneCond("mansoWard258")) m=Math.max(m, MANSO258.chetide258.runeAgainstMul); return m; }
-function cheSpdMul258(v){ if(!v||(!v.x&&!v.y)||chePhase258()!=="window") return 1; const a=cheLeanAng258(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(MANSO258.chetide258.withMul-1)*dot; return 1-(1-cheAgainstMul258())*(-dot); } /* WAVE-258-MANSO：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function cheSpdMul258(v){return _nhLeanSpd(v,()=>chePhase258(),()=>cheLeanAng258(),()=>cheAgainstMul258(),()=>MANSO258.chetide258);} /* WAVE-258-MANSO：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function cheBlastDmg258(){return _nhGearProp("weiche258",()=>MANSO258.chetide258,"gearBlastDmg","blastDmg");}
 function cheBlastTeleS258(){return _nhGearProp("weiche258",()=>MANSO258.chetide258,"gearBlastTeleS","blastTeleS");}
 function cheRadius258(){ return _nhRuneProp("chetideWard258",()=>MANSO258.chetide258,"runeRadius","radius"); }
@@ -37953,7 +37957,7 @@ function twincheresoBurstDmg258(){ return MANSO258.twinchereso258.burstDmg; }
 function twincheresoBurstRadius258(){ return _nhOpProp("bianche258",()=>MANSO258.twinchereso258,"opBurstRadius","burstRadius"); }
 function twincheresoHitLoss258(){ return _nhRuneProp("mansoWard258",()=>MANSO258.twinchereso258,"runeHitLoss","hitLoss"); }
 function mansoOther258(e){ return _nhTwinOther(e,"leftche258","rightche258"); }
-function mansoDmgMul258(e){ if(!e||(e.type!=="leftche258"&&e.type!=="rightche258")) return 1; return mansoOther258(e)? MANSO258.twinchereso258.twinDmgMul : 1; } /* WAVE-258-MANSO：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function mansoDmgMul258(e){return _nhTwinDmg(e,"leftche258","rightche258",()=>mansoOther258(e),()=>MANSO258.twinchereso258);} /* WAVE-258-MANSO：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function mansoAtkMul258(e){ if(!e||(e.type!=="leftche258"&&e.type!=="rightche258")) return 1; return mansoOther258(e)? 1 : MANSO258.twinchereso258.enrageAtkMul; } /* WAVE-258-MANSO：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function mansoEcho258(e,dmg){ const c=mansoState258(); if(!c||c.echoing||!(dmg>0)) return 0; const o=mansoOther258(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twincheresoWard258"))? MANSO258.twinchereso258.runeEchoPct : MANSO258.twinchereso258.echoPct); /* WAVE-258-MANSO：雙澈符迴響 runeEchoPct（mansoEcho258 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澈迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-258-MANSO：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function mansoHurt258(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourche258")||{type:"devourche258",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-258-MANSO：澈裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -37964,7 +37968,7 @@ function twincheresoBurst258(){ if(!G||!G.player||!G.enemies) return 0; const c=
   return n; } /* WAVE-258-MANSO 雙澈共鳴：疊滿清空＋雙澈裂擊 */
 function twincheresoOnPlayerHit258(e, dmg){ const c=(G)?G.manso258:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twincheresoHitLoss258()); return c.layers; } /* WAVE-258-MANSO：受擊共鳴層 −1（曼索符 −0） */
 function cheBlastInside258(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>cheRadius258()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=MANSO258.chetide258.gazeConeDeg*Math.PI/180; } /* WAVE-258-MANSO 澈裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function mansoStoneSpdMul258(){ const c=(G)?G.manso258:null; return (c&&c.stoneT>0)? MANSO258.chetide258.petrifySpdMul : 1; } /* WAVE-258-MANSO：緩速期玩家移速（玩家移速鏈消費） */
+function mansoStoneSpdMul258(){return _nhStoneSpd("manso258",()=>MANSO258.chetide258);} /* WAVE-258-MANSO：緩速期玩家移速（玩家移速鏈消費） */
 function cheBlastResolve258(st,p){ if(!st||!p) return 0;
   if(cheBlastInside258(st,p)){ const c=mansoState258(); if(c) c.stoneT=Math.max(c.stoneT||0,MANSO258.chetide258.petrifyS); dmgNum(p.x,p.y-64,"澈裂擊・緩速 "+MANSO258.chetide258.petrifyS+" 秒（移速 ×"+MANSO258.chetide258.petrifySpdMul+"）","#fff3e0",true); return mansoHurt258(cheBlastDmg258(),"澈裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-258-MANSO 澈裂擊 */
@@ -38052,7 +38056,7 @@ function ruLeanAng257(){ if(!G) return 0; return (Math.floor((G.time||0)/rutideC
 function ruLeanArrow257(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(ruLeanAng257()/(Math.PI/4))%8]; }
 function ruDriftSpd257(){ let d=JUMANO257.rutide257.driftSpd; if(gearTier("cairu257")>0) d=Math.min(d, JUMANO257.rutide257.gearDriftSpd); if(hasRuneCond("rutideWard257")) d=Math.min(d, JUMANO257.rutide257.runeDriftSpd); return d; }
 function ruAgainstMul257(){ let m=JUMANO257.rutide257.againstMul; if(gearTier("cairu257")>0) m=Math.max(m, JUMANO257.rutide257.gearAgainstMul); if(hasRuneCond("jumanoWard257")) m=Math.max(m, JUMANO257.rutide257.runeAgainstMul); return m; }
-function ruSpdMul257(v){ if(!v||(!v.x&&!v.y)||ruPhase257()!=="window") return 1; const a=ruLeanAng257(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(JUMANO257.rutide257.withMul-1)*dot; return 1-(1-ruAgainstMul257())*(-dot); } /* WAVE-257-JUMANO：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function ruSpdMul257(v){return _nhLeanSpd(v,()=>ruPhase257(),()=>ruLeanAng257(),()=>ruAgainstMul257(),()=>JUMANO257.rutide257);} /* WAVE-257-JUMANO：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function ruBlastDmg257(){return _nhGearProp("weiru257",()=>JUMANO257.rutide257,"gearBlastDmg","blastDmg");}
 function ruBlastTeleS257(){return _nhGearProp("weiru257",()=>JUMANO257.rutide257,"gearBlastTeleS","blastTeleS");}
 function ruRadius257(){ return _nhRuneProp("rutideWard257",()=>JUMANO257.rutide257,"runeRadius","radius"); }
@@ -38064,7 +38068,7 @@ function twinruresoBurstDmg257(){ return JUMANO257.twinrureso257.burstDmg; }
 function twinruresoBurstRadius257(){ return _nhOpProp("bianru257",()=>JUMANO257.twinrureso257,"opBurstRadius","burstRadius"); }
 function twinruresoHitLoss257(){ return _nhRuneProp("jumanoWard257",()=>JUMANO257.twinrureso257,"runeHitLoss","hitLoss"); }
 function jumanoOther257(e){ return _nhTwinOther(e,"leftru257","rightru257"); }
-function jumanoDmgMul257(e){ if(!e||(e.type!=="leftru257"&&e.type!=="rightru257")) return 1; return jumanoOther257(e)? JUMANO257.twinrureso257.twinDmgMul : 1; } /* WAVE-257-JUMANO：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function jumanoDmgMul257(e){return _nhTwinDmg(e,"leftru257","rightru257",()=>jumanoOther257(e),()=>JUMANO257.twinrureso257);} /* WAVE-257-JUMANO：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function jumanoAtkMul257(e){ if(!e||(e.type!=="leftru257"&&e.type!=="rightru257")) return 1; return jumanoOther257(e)? 1 : JUMANO257.twinrureso257.enrageAtkMul; } /* WAVE-257-JUMANO：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function jumanoEcho257(e,dmg){ const c=jumanoState257(); if(!c||c.echoing||!(dmg>0)) return 0; const o=jumanoOther257(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinruresoWard257"))? JUMANO257.twinrureso257.runeEchoPct : JUMANO257.twinrureso257.echoPct); /* WAVE-257-JUMANO：雙濡符迴響 runeEchoPct（jumanoEcho257 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙濡迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-257-JUMANO：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function jumanoHurt257(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourru257")||{type:"devourru257",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-257-JUMANO：濡裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -38075,7 +38079,7 @@ function twinruresoBurst257(){ if(!G||!G.player||!G.enemies) return 0; const c=j
   return n; } /* WAVE-257-JUMANO 雙濡共鳴：疊滿清空＋雙濡裂擊 */
 function twinruresoOnPlayerHit257(e, dmg){ const c=(G)?G.jumano257:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinruresoHitLoss257()); return c.layers; } /* WAVE-257-JUMANO：受擊共鳴層 −1（胡馬諾符 −0） */
 function ruBlastInside257(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>ruRadius257()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=JUMANO257.rutide257.gazeConeDeg*Math.PI/180; } /* WAVE-257-JUMANO 濡裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function jumanoStoneSpdMul257(){ const c=(G)?G.jumano257:null; return (c&&c.stoneT>0)? JUMANO257.rutide257.petrifySpdMul : 1; } /* WAVE-257-JUMANO：緩速期玩家移速（玩家移速鏈消費） */
+function jumanoStoneSpdMul257(){return _nhStoneSpd("jumano257",()=>JUMANO257.rutide257);} /* WAVE-257-JUMANO：緩速期玩家移速（玩家移速鏈消費） */
 function ruBlastResolve257(st,p){ if(!st||!p) return 0;
   if(ruBlastInside257(st,p)){ const c=jumanoState257(); if(c) c.stoneT=Math.max(c.stoneT||0,JUMANO257.rutide257.petrifyS); dmgNum(p.x,p.y-64,"濡裂擊・緩速 "+JUMANO257.rutide257.petrifyS+" 秒（移速 ×"+JUMANO257.rutide257.petrifySpdMul+"）","#fff3e0",true); return jumanoHurt257(ruBlastDmg257(),"濡裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-257-JUMANO 濡裂擊 */
@@ -38163,7 +38167,7 @@ function jianLeanAng256(){ if(!G) return 0; return (Math.floor((G.time||0)/jiant
 function jianLeanArrow256(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(jianLeanAng256()/(Math.PI/4))%8]; }
 function jianDriftSpd256(){ let d=COAHUILTECAN256.jiantide256.driftSpd; if(gearTier("caijian256")>0) d=Math.min(d, COAHUILTECAN256.jiantide256.gearDriftSpd); if(hasRuneCond("jiantideWard256")) d=Math.min(d, COAHUILTECAN256.jiantide256.runeDriftSpd); return d; }
 function jianAgainstMul256(){ let m=COAHUILTECAN256.jiantide256.againstMul; if(gearTier("caijian256")>0) m=Math.max(m, COAHUILTECAN256.jiantide256.gearAgainstMul); if(hasRuneCond("coahuiltecanWard256")) m=Math.max(m, COAHUILTECAN256.jiantide256.runeAgainstMul); return m; }
-function jianSpdMul256(v){ if(!v||(!v.x&&!v.y)||jianPhase256()!=="window") return 1; const a=jianLeanAng256(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(COAHUILTECAN256.jiantide256.withMul-1)*dot; return 1-(1-jianAgainstMul256())*(-dot); } /* WAVE-256-COAHUILTECAN：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function jianSpdMul256(v){return _nhLeanSpd(v,()=>jianPhase256(),()=>jianLeanAng256(),()=>jianAgainstMul256(),()=>COAHUILTECAN256.jiantide256);} /* WAVE-256-COAHUILTECAN：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function jianBlastDmg256(){return _nhGearProp("weijian256",()=>COAHUILTECAN256.jiantide256,"gearBlastDmg","blastDmg");}
 function jianBlastTeleS256(){return _nhGearProp("weijian256",()=>COAHUILTECAN256.jiantide256,"gearBlastTeleS","blastTeleS");}
 function jianRadius256(){ return _nhRuneProp("jiantideWard256",()=>COAHUILTECAN256.jiantide256,"runeRadius","radius"); }
@@ -38175,7 +38179,7 @@ function twinjianresoBurstDmg256(){ return COAHUILTECAN256.twinjianreso256.burst
 function twinjianresoBurstRadius256(){ return _nhOpProp("bianjian256",()=>COAHUILTECAN256.twinjianreso256,"opBurstRadius","burstRadius"); }
 function twinjianresoHitLoss256(){ return _nhRuneProp("coahuiltecanWard256",()=>COAHUILTECAN256.twinjianreso256,"runeHitLoss","hitLoss"); }
 function coahuiltecanOther256(e){ return _nhTwinOther(e,"leftjian256","rightjian256"); }
-function coahuiltecanDmgMul256(e){ if(!e||(e.type!=="leftjian256"&&e.type!=="rightjian256")) return 1; return coahuiltecanOther256(e)? COAHUILTECAN256.twinjianreso256.twinDmgMul : 1; } /* WAVE-256-COAHUILTECAN：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function coahuiltecanDmgMul256(e){return _nhTwinDmg(e,"leftjian256","rightjian256",()=>coahuiltecanOther256(e),()=>COAHUILTECAN256.twinjianreso256);} /* WAVE-256-COAHUILTECAN：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function coahuiltecanAtkMul256(e){ if(!e||(e.type!=="leftjian256"&&e.type!=="rightjian256")) return 1; return coahuiltecanOther256(e)? 1 : COAHUILTECAN256.twinjianreso256.enrageAtkMul; } /* WAVE-256-COAHUILTECAN：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function coahuiltecanEcho256(e,dmg){ const c=coahuiltecanState256(); if(!c||c.echoing||!(dmg>0)) return 0; const o=coahuiltecanOther256(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinjianresoWard256"))? COAHUILTECAN256.twinjianreso256.runeEchoPct : COAHUILTECAN256.twinjianreso256.echoPct); /* WAVE-256-COAHUILTECAN：雙鹼符迴響 runeEchoPct（coahuiltecanEcho256 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙鹼迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-256-COAHUILTECAN：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function coahuiltecanHurt256(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devouralkali256")||{type:"devouralkali256",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-256-COAHUILTECAN：鹼裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -38186,7 +38190,7 @@ function twinjianresoBurst256(){ if(!G||!G.player||!G.enemies) return 0; const c
   return n; } /* WAVE-256-COAHUILTECAN 雙鹼共鳴：疊滿清空＋雙鹼裂擊 */
 function twinjianresoOnPlayerHit256(e, dmg){ const c=(G)?G.coahuiltecan256:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinjianresoHitLoss256()); return c.layers; } /* WAVE-256-COAHUILTECAN：受擊共鳴層 −1（科阿韋爾特克符 −0） */
 function jianBlastInside256(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>jianRadius256()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=COAHUILTECAN256.jiantide256.gazeConeDeg*Math.PI/180; } /* WAVE-256-COAHUILTECAN 鹼裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function coahuiltecanStoneSpdMul256(){ const c=(G)?G.coahuiltecan256:null; return (c&&c.stoneT>0)? COAHUILTECAN256.jiantide256.petrifySpdMul : 1; } /* WAVE-256-COAHUILTECAN：緩速期玩家移速（玩家移速鏈消費） */
+function coahuiltecanStoneSpdMul256(){return _nhStoneSpd("coahuiltecan256",()=>COAHUILTECAN256.jiantide256);} /* WAVE-256-COAHUILTECAN：緩速期玩家移速（玩家移速鏈消費） */
 function jianBlastResolve256(st,p){ if(!st||!p) return 0;
   if(jianBlastInside256(st,p)){ const c=coahuiltecanState256(); if(c) c.stoneT=Math.max(c.stoneT||0,COAHUILTECAN256.jiantide256.petrifyS); dmgNum(p.x,p.y-64,"鹼裂擊・緩速 "+COAHUILTECAN256.jiantide256.petrifyS+" 秒（移速 ×"+COAHUILTECAN256.jiantide256.petrifySpdMul+"）","#fff3e0",true); return coahuiltecanHurt256(jianBlastDmg256(),"鹼裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-256-COAHUILTECAN 鹼裂擊 */
@@ -38273,7 +38277,7 @@ function ningLeanAng255(){ if(!G) return 0; return (Math.floor((G.time||0)/ningt
 function ningLeanArrow255(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(ningLeanAng255()/(Math.PI/4))%8]; }
 function ningDriftSpd255(){ let d=AKOKISA255.ningtide255.driftSpd; if(gearTier("caining255")>0) d=Math.min(d, AKOKISA255.ningtide255.gearDriftSpd); if(hasRuneCond("ningtideWard255")) d=Math.min(d, AKOKISA255.ningtide255.runeDriftSpd); return d; }
 function ningAgainstMul255(){ let m=AKOKISA255.ningtide255.againstMul; if(gearTier("caining255")>0) m=Math.max(m, AKOKISA255.ningtide255.gearAgainstMul); if(hasRuneCond("akokisaWard255")) m=Math.max(m, AKOKISA255.ningtide255.runeAgainstMul); return m; }
-function ningSpdMul255(v){ if(!v||(!v.x&&!v.y)||ningPhase255()!=="window") return 1; const a=ningLeanAng255(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(AKOKISA255.ningtide255.withMul-1)*dot; return 1-(1-ningAgainstMul255())*(-dot); } /* WAVE-255-AKOKISA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function ningSpdMul255(v){return _nhLeanSpd(v,()=>ningPhase255(),()=>ningLeanAng255(),()=>ningAgainstMul255(),()=>AKOKISA255.ningtide255);} /* WAVE-255-AKOKISA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function ningBlastDmg255(){return _nhGearProp("weining255",()=>AKOKISA255.ningtide255,"gearBlastDmg","blastDmg");}
 function ningBlastTeleS255(){return _nhGearProp("weining255",()=>AKOKISA255.ningtide255,"gearBlastTeleS","blastTeleS");}
 function ningRadius255(){ return _nhRuneProp("ningtideWard255",()=>AKOKISA255.ningtide255,"runeRadius","radius"); }
@@ -38285,7 +38289,7 @@ function twinningresoBurstDmg255(){ return AKOKISA255.twinningreso255.burstDmg; 
 function twinningresoBurstRadius255(){ return _nhOpProp("bianning255",()=>AKOKISA255.twinningreso255,"opBurstRadius","burstRadius"); }
 function twinningresoHitLoss255(){ return _nhRuneProp("akokisaWard255",()=>AKOKISA255.twinningreso255,"runeHitLoss","hitLoss"); }
 function akokisaOther255(e){ return _nhTwinOther(e,"leftning255","rightning255"); }
-function akokisaDmgMul255(e){ if(!e||(e.type!=="leftning255"&&e.type!=="rightning255")) return 1; return akokisaOther255(e)? AKOKISA255.twinningreso255.twinDmgMul : 1; } /* WAVE-255-AKOKISA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function akokisaDmgMul255(e){return _nhTwinDmg(e,"leftning255","rightning255",()=>akokisaOther255(e),()=>AKOKISA255.twinningreso255);} /* WAVE-255-AKOKISA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function akokisaAtkMul255(e){ if(!e||(e.type!=="leftning255"&&e.type!=="rightning255")) return 1; return akokisaOther255(e)? 1 : AKOKISA255.twinningreso255.enrageAtkMul; } /* WAVE-255-AKOKISA：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function akokisaEcho255(e,dmg){ const c=akokisaState255(); if(!c||c.echoing||!(dmg>0)) return 0; const o=akokisaOther255(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinningresoWard255"))? AKOKISA255.twinningreso255.runeEchoPct : AKOKISA255.twinningreso255.echoPct); /* WAVE-255-AKOKISA：雙濘符迴響 runeEchoPct（akokisaEcho255 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙濘迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-255-AKOKISA：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function akokisaHurt255(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourning255")||{type:"devourning255",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-255-AKOKISA：濘裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -38296,7 +38300,7 @@ function twinningresoBurst255(){ if(!G||!G.player||!G.enemies) return 0; const c
   return n; } /* WAVE-255-AKOKISA 雙濘共鳴：疊滿清空＋雙濘裂擊 */
 function twinningresoOnPlayerHit255(e, dmg){ const c=(G)?G.akokisa255:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinningresoHitLoss255()); return c.layers; } /* WAVE-255-AKOKISA：受擊共鳴層 −1（阿科基薩符 −0） */
 function ningBlastInside255(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>ningRadius255()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=AKOKISA255.ningtide255.gazeConeDeg*Math.PI/180; } /* WAVE-255-AKOKISA 濘裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function akokisaStoneSpdMul255(){ const c=(G)?G.akokisa255:null; return (c&&c.stoneT>0)? AKOKISA255.ningtide255.petrifySpdMul : 1; } /* WAVE-255-AKOKISA：緩速期玩家移速（玩家移速鏈消費） */
+function akokisaStoneSpdMul255(){return _nhStoneSpd("akokisa255",()=>AKOKISA255.ningtide255);} /* WAVE-255-AKOKISA：緩速期玩家移速（玩家移速鏈消費） */
 function ningBlastResolve255(st,p){ if(!st||!p) return 0;
   if(ningBlastInside255(st,p)){ const c=akokisaState255(); if(c) c.stoneT=Math.max(c.stoneT||0,AKOKISA255.ningtide255.petrifyS); dmgNum(p.x,p.y-64,"濘裂擊・緩速 "+AKOKISA255.ningtide255.petrifyS+" 秒（移速 ×"+AKOKISA255.ningtide255.petrifySpdMul+"）","#fff3e0",true); return akokisaHurt255(ningBlastDmg255(),"濘裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-255-AKOKISA 濘裂擊 */
@@ -38383,7 +38387,7 @@ function yingLeanAng254(){ if(!G) return 0; return (Math.floor((G.time||0)/yingt
 function yingLeanArrow254(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(yingLeanAng254()/(Math.PI/4))%8]; }
 function yingDriftSpd254(){ let d=BIDAI254.yingtide254.driftSpd; if(gearTier("caiying254")>0) d=Math.min(d, BIDAI254.yingtide254.gearDriftSpd); if(hasRuneCond("yingtideWard254")) d=Math.min(d, BIDAI254.yingtide254.runeDriftSpd); return d; }
 function yingAgainstMul254(){ let m=BIDAI254.yingtide254.againstMul; if(gearTier("caiying254")>0) m=Math.max(m, BIDAI254.yingtide254.gearAgainstMul); if(hasRuneCond("bidaiWard254")) m=Math.max(m, BIDAI254.yingtide254.runeAgainstMul); return m; }
-function yingSpdMul254(v){ if(!v||(!v.x&&!v.y)||yingPhase254()!=="window") return 1; const a=yingLeanAng254(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(BIDAI254.yingtide254.withMul-1)*dot; return 1-(1-yingAgainstMul254())*(-dot); } /* WAVE-254-BIDAI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function yingSpdMul254(v){return _nhLeanSpd(v,()=>yingPhase254(),()=>yingLeanAng254(),()=>yingAgainstMul254(),()=>BIDAI254.yingtide254);} /* WAVE-254-BIDAI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function yingBlastDmg254(){return _nhGearProp("weiying254",()=>BIDAI254.yingtide254,"gearBlastDmg","blastDmg");}
 function yingBlastTeleS254(){return _nhGearProp("weiying254",()=>BIDAI254.yingtide254,"gearBlastTeleS","blastTeleS");}
 function yingRadius254(){ return _nhRuneProp("yingtideWard254",()=>BIDAI254.yingtide254,"runeRadius","radius"); }
@@ -38395,7 +38399,7 @@ function twinyingresoBurstDmg254(){ return BIDAI254.twinyingreso254.burstDmg; }
 function twinyingresoBurstRadius254(){ return _nhOpProp("bianying254",()=>BIDAI254.twinyingreso254,"opBurstRadius","burstRadius"); }
 function twinyingresoHitLoss254(){ return _nhRuneProp("bidaiWard254",()=>BIDAI254.twinyingreso254,"runeHitLoss","hitLoss"); }
 function bidaiOther254(e){ return _nhTwinOther(e,"leftying254","rightying254"); }
-function bidaiDmgMul254(e){ if(!e||(e.type!=="leftying254"&&e.type!=="rightying254")) return 1; return bidaiOther254(e)? BIDAI254.twinyingreso254.twinDmgMul : 1; } /* WAVE-254-BIDAI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function bidaiDmgMul254(e){return _nhTwinDmg(e,"leftying254","rightying254",()=>bidaiOther254(e),()=>BIDAI254.twinyingreso254);} /* WAVE-254-BIDAI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function bidaiAtkMul254(e){ if(!e||(e.type!=="leftying254"&&e.type!=="rightying254")) return 1; return bidaiOther254(e)? 1 : BIDAI254.twinyingreso254.enrageAtkMul; } /* WAVE-254-BIDAI：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function bidaiEcho254(e,dmg){ const c=bidaiState254(); if(!c||c.echoing||!(dmg>0)) return 0; const o=bidaiOther254(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinyingresoWard254"))? BIDAI254.twinyingreso254.runeEchoPct : BIDAI254.twinyingreso254.echoPct); /* WAVE-254-BIDAI：雙濚符迴響 runeEchoPct（bidaiEcho254 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙濚迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-254-BIDAI：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function bidaiHurt254(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourying254")||{type:"devourying254",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-254-BIDAI：濚裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -38406,7 +38410,7 @@ function twinyingresoBurst254(){ if(!G||!G.player||!G.enemies) return 0; const c
   return n; } /* WAVE-254-BIDAI 雙濚共鳴：疊滿清空＋雙濚裂擊 */
 function twinyingresoOnPlayerHit254(e, dmg){ const c=(G)?G.bidai254:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinyingresoHitLoss254()); return c.layers; } /* WAVE-254-BIDAI：受擊共鳴層 −1（比代符 −0） */
 function yingBlastInside254(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>yingRadius254()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=BIDAI254.yingtide254.gazeConeDeg*Math.PI/180; } /* WAVE-254-BIDAI 濚裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function bidaiStoneSpdMul254(){ const c=(G)?G.bidai254:null; return (c&&c.stoneT>0)? BIDAI254.yingtide254.petrifySpdMul : 1; } /* WAVE-254-BIDAI：緩速期玩家移速（玩家移速鏈消費） */
+function bidaiStoneSpdMul254(){return _nhStoneSpd("bidai254",()=>BIDAI254.yingtide254);} /* WAVE-254-BIDAI：緩速期玩家移速（玩家移速鏈消費） */
 function yingBlastResolve254(st,p){ if(!st||!p) return 0;
   if(yingBlastInside254(st,p)){ const c=bidaiState254(); if(c) c.stoneT=Math.max(c.stoneT||0,BIDAI254.yingtide254.petrifyS); dmgNum(p.x,p.y-64,"濚裂擊・緩速 "+BIDAI254.yingtide254.petrifyS+" 秒（移速 ×"+BIDAI254.yingtide254.petrifySpdMul+"）","#fff3e0",true); return bidaiHurt254(yingBlastDmg254(),"濚裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-254-BIDAI 濚裂擊 */
@@ -38493,7 +38497,7 @@ function chanLeanAng253(){ if(!G) return 0; return (Math.floor((G.time||0)/chant
 function chanLeanArrow253(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(chanLeanAng253()/(Math.PI/4))%8]; }
 function chanDriftSpd253(){ let d=ARANAMA253.chantide253.driftSpd; if(gearTier("caichan253")>0) d=Math.min(d, ARANAMA253.chantide253.gearDriftSpd); if(hasRuneCond("chantideWard253")) d=Math.min(d, ARANAMA253.chantide253.runeDriftSpd); return d; }
 function chanAgainstMul253(){ let m=ARANAMA253.chantide253.againstMul; if(gearTier("caichan253")>0) m=Math.max(m, ARANAMA253.chantide253.gearAgainstMul); if(hasRuneCond("aranWard253")) m=Math.max(m, ARANAMA253.chantide253.runeAgainstMul); return m; }
-function chanSpdMul253(v){ if(!v||(!v.x&&!v.y)||chanPhase253()!=="window") return 1; const a=chanLeanAng253(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(ARANAMA253.chantide253.withMul-1)*dot; return 1-(1-chanAgainstMul253())*(-dot); } /* WAVE-253-ARANAMA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function chanSpdMul253(v){return _nhLeanSpd(v,()=>chanPhase253(),()=>chanLeanAng253(),()=>chanAgainstMul253(),()=>ARANAMA253.chantide253);} /* WAVE-253-ARANAMA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function chanBlastDmg253(){return _nhGearProp("weichan253",()=>ARANAMA253.chantide253,"gearBlastDmg","blastDmg");}
 function chanBlastTeleS253(){return _nhGearProp("weichan253",()=>ARANAMA253.chantide253,"gearBlastTeleS","blastTeleS");}
 function chanRadius253(){ return _nhRuneProp("chantideWard253",()=>ARANAMA253.chantide253,"runeRadius","radius"); }
@@ -38505,7 +38509,7 @@ function twinchanresoBurstDmg253(){ return ARANAMA253.twinchanreso253.burstDmg; 
 function twinchanresoBurstRadius253(){ return _nhOpProp("bianchan253",()=>ARANAMA253.twinchanreso253,"opBurstRadius","burstRadius"); }
 function twinchanresoHitLoss253(){ return _nhRuneProp("aranWard253",()=>ARANAMA253.twinchanreso253,"runeHitLoss","hitLoss"); }
 function aranOther253(e){ return _nhTwinOther(e,"leftchan253","rightchan253"); }
-function aranDmgMul253(e){ if(!e||(e.type!=="leftchan253"&&e.type!=="rightchan253")) return 1; return aranOther253(e)? ARANAMA253.twinchanreso253.twinDmgMul : 1; } /* WAVE-253-ARANAMA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function aranDmgMul253(e){return _nhTwinDmg(e,"leftchan253","rightchan253",()=>aranOther253(e),()=>ARANAMA253.twinchanreso253);} /* WAVE-253-ARANAMA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function aranAtkMul253(e){ if(!e||(e.type!=="leftchan253"&&e.type!=="rightchan253")) return 1; return aranOther253(e)? 1 : ARANAMA253.twinchanreso253.enrageAtkMul; } /* WAVE-253-ARANAMA：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function aranEcho253(e,dmg){ const c=aranState253(); if(!c||c.echoing||!(dmg>0)) return 0; const o=aranOther253(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinchanresoWard253"))? ARANAMA253.twinchanreso253.runeEchoPct : ARANAMA253.twinchanreso253.echoPct); /* WAVE-253-ARANAMA：雙澶符迴響 runeEchoPct（aranEcho253 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澶迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-253-ARANAMA：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function aranHurt253(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourchan253")||{type:"devourchan253",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-253-ARANAMA：澶裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -38516,7 +38520,7 @@ function twinchanresoBurst253(){ if(!G||!G.player||!G.enemies) return 0; const c
   return n; } /* WAVE-253-ARANAMA 雙澶共鳴：疊滿清空＋雙澶裂擊 */
 function twinchanresoOnPlayerHit253(e, dmg){ const c=(G)?G.aran253:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinchanresoHitLoss253()); return c.layers; } /* WAVE-253-ARANAMA：受擊共鳴層 −1（阿拉納馬符 −0） */
 function chanBlastInside253(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>chanRadius253()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=ARANAMA253.chantide253.gazeConeDeg*Math.PI/180; } /* WAVE-253-ARANAMA 澶裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function aranStoneSpdMul253(){ const c=(G)?G.aran253:null; return (c&&c.stoneT>0)? ARANAMA253.chantide253.petrifySpdMul : 1; } /* WAVE-253-ARANAMA：緩速期玩家移速（玩家移速鏈消費） */
+function aranStoneSpdMul253(){return _nhStoneSpd("aran253",()=>ARANAMA253.chantide253);} /* WAVE-253-ARANAMA：緩速期玩家移速（玩家移速鏈消費） */
 function chanBlastResolve253(st,p){ if(!st||!p) return 0;
   if(chanBlastInside253(st,p)){ const c=aranState253(); if(c) c.stoneT=Math.max(c.stoneT||0,ARANAMA253.chantide253.petrifyS); dmgNum(p.x,p.y-64,"澶裂擊・緩速 "+ARANAMA253.chantide253.petrifyS+" 秒（移速 ×"+ARANAMA253.chantide253.petrifySpdMul+"）","#fff3e0",true); return aranHurt253(chanBlastDmg253(),"澶裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-253-ARANAMA 澶裂擊 */
@@ -38603,7 +38607,7 @@ function xuanLeanAng252(){ if(!G) return 0; return (Math.floor((G.time||0)/xuant
 function xuanLeanArrow252(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(xuanLeanAng252()/(Math.PI/4))%8]; }
 function xuanDriftSpd252(){ let d=KARANKAWA252.xuantide252.driftSpd; if(gearTier("caixuan252")>0) d=Math.min(d, KARANKAWA252.xuantide252.gearDriftSpd); if(hasRuneCond("xuantideWard252")) d=Math.min(d, KARANKAWA252.xuantide252.runeDriftSpd); return d; }
 function xuanAgainstMul252(){ let m=KARANKAWA252.xuantide252.againstMul; if(gearTier("caixuan252")>0) m=Math.max(m, KARANKAWA252.xuantide252.gearAgainstMul); if(hasRuneCond("karaWard252")) m=Math.max(m, KARANKAWA252.xuantide252.runeAgainstMul); return m; }
-function xuanSpdMul252(v){ if(!v||(!v.x&&!v.y)||xuanPhase252()!=="window") return 1; const a=xuanLeanAng252(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(KARANKAWA252.xuantide252.withMul-1)*dot; return 1-(1-xuanAgainstMul252())*(-dot); } /* WAVE-252-KARANKAWA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function xuanSpdMul252(v){return _nhLeanSpd(v,()=>xuanPhase252(),()=>xuanLeanAng252(),()=>xuanAgainstMul252(),()=>KARANKAWA252.xuantide252);} /* WAVE-252-KARANKAWA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function xuanBlastDmg252(){return _nhGearProp("weixuan252",()=>KARANKAWA252.xuantide252,"gearBlastDmg","blastDmg");}
 function xuanBlastTeleS252(){return _nhGearProp("weixuan252",()=>KARANKAWA252.xuantide252,"gearBlastTeleS","blastTeleS");}
 function xuanRadius252(){ return _nhRuneProp("xuantideWard252",()=>KARANKAWA252.xuantide252,"runeRadius","radius"); }
@@ -38615,7 +38619,7 @@ function twinxuanresoBurstDmg252(){ return KARANKAWA252.twinxuanreso252.burstDmg
 function twinxuanresoBurstRadius252(){ return _nhOpProp("bianxuan252",()=>KARANKAWA252.twinxuanreso252,"opBurstRadius","burstRadius"); }
 function twinxuanresoHitLoss252(){ return _nhRuneProp("karaWard252",()=>KARANKAWA252.twinxuanreso252,"runeHitLoss","hitLoss"); }
 function karaOther252(e){ return _nhTwinOther(e,"leftxuan252","rightxuan252"); }
-function karaDmgMul252(e){ if(!e||(e.type!=="leftxuan252"&&e.type!=="rightxuan252")) return 1; return karaOther252(e)? KARANKAWA252.twinxuanreso252.twinDmgMul : 1; } /* WAVE-252-KARANKAWA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function karaDmgMul252(e){return _nhTwinDmg(e,"leftxuan252","rightxuan252",()=>karaOther252(e),()=>KARANKAWA252.twinxuanreso252);} /* WAVE-252-KARANKAWA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function karaAtkMul252(e){ if(!e||(e.type!=="leftxuan252"&&e.type!=="rightxuan252")) return 1; return karaOther252(e)? 1 : KARANKAWA252.twinxuanreso252.enrageAtkMul; } /* WAVE-252-KARANKAWA：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function karaEcho252(e,dmg){ const c=karaState252(); if(!c||c.echoing||!(dmg>0)) return 0; const o=karaOther252(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinxuanresoWard252"))? KARANKAWA252.twinxuanreso252.runeEchoPct : KARANKAWA252.twinxuanreso252.echoPct); /* WAVE-252-KARANKAWA：雙泫符迴響 runeEchoPct（karaEcho252 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙泫迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-252-KARANKAWA：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function karaHurt252(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourxuan252")||{type:"devourxuan252",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-252-KARANKAWA：泫裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -38626,7 +38630,7 @@ function twinxuanresoBurst252(){ if(!G||!G.player||!G.enemies) return 0; const c
   return n; } /* WAVE-252-KARANKAWA 雙泫共鳴：疊滿清空＋雙泫裂擊 */
 function twinxuanresoOnPlayerHit252(e, dmg){ const c=(G)?G.kara252:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinxuanresoHitLoss252()); return c.layers; } /* WAVE-252-KARANKAWA：受擊共鳴層 −1（卡蘭卡瓦符 −0） */
 function xuanBlastInside252(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>xuanRadius252()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=KARANKAWA252.xuantide252.gazeConeDeg*Math.PI/180; } /* WAVE-252-KARANKAWA 泫裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function karaStoneSpdMul252(){ const c=(G)?G.kara252:null; return (c&&c.stoneT>0)? KARANKAWA252.xuantide252.petrifySpdMul : 1; } /* WAVE-252-KARANKAWA：緩速期玩家移速（玩家移速鏈消費） */
+function karaStoneSpdMul252(){return _nhStoneSpd("kara252",()=>KARANKAWA252.xuantide252);} /* WAVE-252-KARANKAWA：緩速期玩家移速（玩家移速鏈消費） */
 function xuanBlastResolve252(st,p){ if(!st||!p) return 0;
   if(xuanBlastInside252(st,p)){ const c=karaState252(); if(c) c.stoneT=Math.max(c.stoneT||0,KARANKAWA252.xuantide252.petrifyS); dmgNum(p.x,p.y-64,"泫裂擊・緩速 "+KARANKAWA252.xuantide252.petrifyS+" 秒（移速 ×"+KARANKAWA252.xuantide252.petrifySpdMul+"）","#fff3e0",true); return karaHurt252(xuanBlastDmg252(),"泫裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-252-KARANKAWA 泫裂擊 */
@@ -38713,7 +38717,7 @@ function ningLeanAng251(){ if(!G) return 0; return (Math.floor((G.time||0)/ningt
 function ningLeanArrow251(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(ningLeanAng251()/(Math.PI/4))%8]; }
 function ningDriftSpd251(){ let d=ATAKAPA251.ningtide251.driftSpd; if(gearTier("caining251")>0) d=Math.min(d, ATAKAPA251.ningtide251.gearDriftSpd); if(hasRuneCond("ningtideWard251")) d=Math.min(d, ATAKAPA251.ningtide251.runeDriftSpd); return d; }
 function ningAgainstMul251(){ let m=ATAKAPA251.ningtide251.againstMul; if(gearTier("caining251")>0) m=Math.max(m, ATAKAPA251.ningtide251.gearAgainstMul); if(hasRuneCond("atakWard251")) m=Math.max(m, ATAKAPA251.ningtide251.runeAgainstMul); return m; }
-function ningSpdMul251(v){ if(!v||(!v.x&&!v.y)||ningPhase251()!=="window") return 1; const a=ningLeanAng251(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(ATAKAPA251.ningtide251.withMul-1)*dot; return 1-(1-ningAgainstMul251())*(-dot); } /* WAVE-251-ATAKAPA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function ningSpdMul251(v){return _nhLeanSpd(v,()=>ningPhase251(),()=>ningLeanAng251(),()=>ningAgainstMul251(),()=>ATAKAPA251.ningtide251);} /* WAVE-251-ATAKAPA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function ningBlastDmg251(){return _nhGearProp("weining251",()=>ATAKAPA251.ningtide251,"gearBlastDmg","blastDmg");}
 function ningBlastTeleS251(){return _nhGearProp("weining251",()=>ATAKAPA251.ningtide251,"gearBlastTeleS","blastTeleS");}
 function ningRadius251(){ return _nhRuneProp("ningtideWard251",()=>ATAKAPA251.ningtide251,"runeRadius","radius"); }
@@ -38725,7 +38729,7 @@ function twinningresoBurstDmg251(){ return ATAKAPA251.twinningreso251.burstDmg; 
 function twinningresoBurstRadius251(){ return _nhOpProp("bianning251",()=>ATAKAPA251.twinningreso251,"opBurstRadius","burstRadius"); }
 function twinningresoHitLoss251(){ return _nhRuneProp("atakWard251",()=>ATAKAPA251.twinningreso251,"runeHitLoss","hitLoss"); }
 function atakOther251(e){ return _nhTwinOther(e,"leftning251","rightning251"); }
-function atakDmgMul251(e){ if(!e||(e.type!=="leftning251"&&e.type!=="rightning251")) return 1; return atakOther251(e)? ATAKAPA251.twinningreso251.twinDmgMul : 1; } /* WAVE-251-ATAKAPA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function atakDmgMul251(e){return _nhTwinDmg(e,"leftning251","rightning251",()=>atakOther251(e),()=>ATAKAPA251.twinningreso251);} /* WAVE-251-ATAKAPA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function atakAtkMul251(e){ if(!e||(e.type!=="leftning251"&&e.type!=="rightning251")) return 1; return atakOther251(e)? 1 : ATAKAPA251.twinningreso251.enrageAtkMul; } /* WAVE-251-ATAKAPA：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function atakEcho251(e,dmg){ const c=atakState251(); if(!c||c.echoing||!(dmg>0)) return 0; const o=atakOther251(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinningresoWard251"))? ATAKAPA251.twinningreso251.runeEchoPct : ATAKAPA251.twinningreso251.echoPct); /* WAVE-251-ATAKAPA：雙濘符迴響 runeEchoPct（atakEcho251 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙濘迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-251-ATAKAPA：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function atakHurt251(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourning251")||{type:"devourning251",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-251-ATAKAPA：濘裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -38736,7 +38740,7 @@ function twinningresoBurst251(){ if(!G||!G.player||!G.enemies) return 0; const c
   return n; } /* WAVE-251-ATAKAPA 雙濘共鳴：疊滿清空＋雙濘裂擊 */
 function twinningresoOnPlayerHit251(e, dmg){ const c=(G)?G.atak251:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinningresoHitLoss251()); return c.layers; } /* WAVE-251-ATAKAPA：受擊共鳴層 −1（阿塔卡帕符 −0） */
 function ningBlastInside251(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>ningRadius251()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=ATAKAPA251.ningtide251.gazeConeDeg*Math.PI/180; } /* WAVE-251-ATAKAPA 濘裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function atakStoneSpdMul251(){ const c=(G)?G.atak251:null; return (c&&c.stoneT>0)? ATAKAPA251.ningtide251.petrifySpdMul : 1; } /* WAVE-251-ATAKAPA：緩速期玩家移速（玩家移速鏈消費） */
+function atakStoneSpdMul251(){return _nhStoneSpd("atak251",()=>ATAKAPA251.ningtide251);} /* WAVE-251-ATAKAPA：緩速期玩家移速（玩家移速鏈消費） */
 function ningBlastResolve251(st,p){ if(!st||!p) return 0;
   if(ningBlastInside251(st,p)){ const c=atakState251(); if(c) c.stoneT=Math.max(c.stoneT||0,ATAKAPA251.ningtide251.petrifyS); dmgNum(p.x,p.y-64,"濘裂擊・緩速 "+ATAKAPA251.ningtide251.petrifyS+" 秒（移速 ×"+ATAKAPA251.ningtide251.petrifySpdMul+"）","#fff3e0",true); return atakHurt251(ningBlastDmg251(),"濘裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-251-ATAKAPA 濘裂擊 */
@@ -38823,7 +38827,7 @@ function luoLeanAng250(){ if(!G) return 0; return (Math.floor((G.time||0)/luotid
 function luoLeanArrow250(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(luoLeanAng250()/(Math.PI/4))%8]; }
 function luoDriftSpd250(){ let d=TONKAWA250.luotide250.driftSpd; if(gearTier("cailuo250")>0) d=Math.min(d, TONKAWA250.luotide250.gearDriftSpd); if(hasRuneCond("luotideWard250")) d=Math.min(d, TONKAWA250.luotide250.runeDriftSpd); return d; }
 function luoAgainstMul250(){ let m=TONKAWA250.luotide250.againstMul; if(gearTier("cailuo250")>0) m=Math.max(m, TONKAWA250.luotide250.gearAgainstMul); if(hasRuneCond("tonkWard250")) m=Math.max(m, TONKAWA250.luotide250.runeAgainstMul); return m; }
-function luoSpdMul250(v){ if(!v||(!v.x&&!v.y)||luoPhase250()!=="window") return 1; const a=luoLeanAng250(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(TONKAWA250.luotide250.withMul-1)*dot; return 1-(1-luoAgainstMul250())*(-dot); } /* WAVE-250-TONKAWA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function luoSpdMul250(v){return _nhLeanSpd(v,()=>luoPhase250(),()=>luoLeanAng250(),()=>luoAgainstMul250(),()=>TONKAWA250.luotide250);} /* WAVE-250-TONKAWA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function luoBlastDmg250(){return _nhGearProp("weiluo250",()=>TONKAWA250.luotide250,"gearBlastDmg","blastDmg");}
 function luoBlastTeleS250(){return _nhGearProp("weiluo250",()=>TONKAWA250.luotide250,"gearBlastTeleS","blastTeleS");}
 function luoRadius250(){ return _nhRuneProp("luotideWard250",()=>TONKAWA250.luotide250,"runeRadius","radius"); }
@@ -38835,7 +38839,7 @@ function twinluoresoBurstDmg250(){ return TONKAWA250.twinluoreso250.burstDmg; }
 function twinluoresoBurstRadius250(){ return _nhOpProp("bianluo250",()=>TONKAWA250.twinluoreso250,"opBurstRadius","burstRadius"); }
 function twinluoresoHitLoss250(){ return _nhRuneProp("tonkWard250",()=>TONKAWA250.twinluoreso250,"runeHitLoss","hitLoss"); }
 function tonkOther250(e){ return _nhTwinOther(e,"leftluo250","rightluo250"); }
-function tonkDmgMul250(e){ if(!e||(e.type!=="leftluo250"&&e.type!=="rightluo250")) return 1; return tonkOther250(e)? TONKAWA250.twinluoreso250.twinDmgMul : 1; } /* WAVE-250-TONKAWA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function tonkDmgMul250(e){return _nhTwinDmg(e,"leftluo250","rightluo250",()=>tonkOther250(e),()=>TONKAWA250.twinluoreso250);} /* WAVE-250-TONKAWA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function tonkAtkMul250(e){ if(!e||(e.type!=="leftluo250"&&e.type!=="rightluo250")) return 1; return tonkOther250(e)? 1 : TONKAWA250.twinluoreso250.enrageAtkMul; } /* WAVE-250-TONKAWA：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function tonkEcho250(e,dmg){ const c=tonkState250(); if(!c||c.echoing||!(dmg>0)) return 0; const o=tonkOther250(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinluoresoWard250"))? TONKAWA250.twinluoreso250.runeEchoPct : TONKAWA250.twinluoreso250.echoPct); /* WAVE-250-TONKAWA：雙濼符迴響 runeEchoPct（tonkEcho250 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙濼迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-250-TONKAWA：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function tonkHurt250(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourluo250")||{type:"devourluo250",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-250-TONKAWA：濼裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -38846,7 +38850,7 @@ function twinluoresoBurst250(){ if(!G||!G.player||!G.enemies) return 0; const c=
   return n; } /* WAVE-250-TONKAWA 雙濼共鳴：疊滿清空＋雙濼裂擊 */
 function twinluoresoOnPlayerHit250(e, dmg){ const c=(G)?G.tonk250:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinluoresoHitLoss250()); return c.layers; } /* WAVE-250-TONKAWA：受擊共鳴層 −1（通卡瓦符 −0） */
 function luoBlastInside250(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>luoRadius250()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=TONKAWA250.luotide250.gazeConeDeg*Math.PI/180; } /* WAVE-250-TONKAWA 濼裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function tonkStoneSpdMul250(){ const c=(G)?G.tonk250:null; return (c&&c.stoneT>0)? TONKAWA250.luotide250.petrifySpdMul : 1; } /* WAVE-250-TONKAWA：緩速期玩家移速（玩家移速鏈消費） */
+function tonkStoneSpdMul250(){return _nhStoneSpd("tonk250",()=>TONKAWA250.luotide250);} /* WAVE-250-TONKAWA：緩速期玩家移速（玩家移速鏈消費） */
 function luoBlastResolve250(st,p){ if(!st||!p) return 0;
   if(luoBlastInside250(st,p)){ const c=tonkState250(); if(c) c.stoneT=Math.max(c.stoneT||0,TONKAWA250.luotide250.petrifyS); dmgNum(p.x,p.y-64,"濼裂擊・緩速 "+TONKAWA250.luotide250.petrifyS+" 秒（移速 ×"+TONKAWA250.luotide250.petrifySpdMul+"）","#fff3e0",true); return tonkHurt250(luoBlastDmg250(),"濼裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-250-TONKAWA 濼裂擊 */
@@ -38933,7 +38937,7 @@ function ganLeanAng249(){ if(!G) return 0; return (Math.floor((G.time||0)/gantid
 function ganLeanArrow249(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(ganLeanAng249()/(Math.PI/4))%8]; }
 function ganDriftSpd249(){ let d=WICHITA249.gantide249.driftSpd; if(gearTier("caigan249")>0) d=Math.min(d, WICHITA249.gantide249.gearDriftSpd); if(hasRuneCond("gantideWard249")) d=Math.min(d, WICHITA249.gantide249.runeDriftSpd); return d; }
 function ganAgainstMul249(){ let m=WICHITA249.gantide249.againstMul; if(gearTier("caigan249")>0) m=Math.max(m, WICHITA249.gantide249.gearAgainstMul); if(hasRuneCond("wichWard249")) m=Math.max(m, WICHITA249.gantide249.runeAgainstMul); return m; }
-function ganSpdMul249(v){ if(!v||(!v.x&&!v.y)||ganPhase249()!=="window") return 1; const a=ganLeanAng249(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(WICHITA249.gantide249.withMul-1)*dot; return 1-(1-ganAgainstMul249())*(-dot); } /* WAVE-249-WICHITA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function ganSpdMul249(v){return _nhLeanSpd(v,()=>ganPhase249(),()=>ganLeanAng249(),()=>ganAgainstMul249(),()=>WICHITA249.gantide249);} /* WAVE-249-WICHITA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function ganBlastDmg249(){return _nhGearProp("weigan249",()=>WICHITA249.gantide249,"gearBlastDmg","blastDmg");}
 function ganBlastTeleS249(){return _nhGearProp("weigan249",()=>WICHITA249.gantide249,"gearBlastTeleS","blastTeleS");}
 function ganRadius249(){ return _nhRuneProp("gantideWard249",()=>WICHITA249.gantide249,"runeRadius","radius"); }
@@ -38945,7 +38949,7 @@ function twinganresoBurstDmg249(){ return WICHITA249.twinganreso249.burstDmg; }
 function twinganresoBurstRadius249(){ return _nhOpProp("biangan249",()=>WICHITA249.twinganreso249,"opBurstRadius","burstRadius"); }
 function twinganresoHitLoss249(){ return _nhRuneProp("wichWard249",()=>WICHITA249.twinganreso249,"runeHitLoss","hitLoss"); }
 function wichOther249(e){ return _nhTwinOther(e,"leftgan249","rightgan249"); }
-function wichDmgMul249(e){ if(!e||(e.type!=="leftgan249"&&e.type!=="rightgan249")) return 1; return wichOther249(e)? WICHITA249.twinganreso249.twinDmgMul : 1; } /* WAVE-249-WICHITA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function wichDmgMul249(e){return _nhTwinDmg(e,"leftgan249","rightgan249",()=>wichOther249(e),()=>WICHITA249.twinganreso249);} /* WAVE-249-WICHITA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function wichAtkMul249(e){ if(!e||(e.type!=="leftgan249"&&e.type!=="rightgan249")) return 1; return wichOther249(e)? 1 : WICHITA249.twinganreso249.enrageAtkMul; } /* WAVE-249-WICHITA：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function wichEcho249(e,dmg){ const c=wichState249(); if(!c||c.echoing||!(dmg>0)) return 0; const o=wichOther249(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinganresoWard249"))? WICHITA249.twinganreso249.runeEchoPct : WICHITA249.twinganreso249.echoPct); /* WAVE-249-WICHITA：雙泔符迴響 runeEchoPct（wichEcho249 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙泔迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-249-WICHITA：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function wichHurt249(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourgan249")||{type:"devourgan249",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-249-WICHITA：泔裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -38956,7 +38960,7 @@ function twinganresoBurst249(){ if(!G||!G.player||!G.enemies) return 0; const c=
   return n; } /* WAVE-249-WICHITA 雙泔共鳴：疊滿清空＋雙泔裂擊 */
 function twinganresoOnPlayerHit249(e, dmg){ const c=(G)?G.wich249:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinganresoHitLoss249()); return c.layers; } /* WAVE-249-WICHITA：受擊共鳴層 −1（威奇塔符 −0） */
 function ganBlastInside249(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>ganRadius249()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=WICHITA249.gantide249.gazeConeDeg*Math.PI/180; } /* WAVE-249-WICHITA 泔裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function wichStoneSpdMul249(){ const c=(G)?G.wich249:null; return (c&&c.stoneT>0)? WICHITA249.gantide249.petrifySpdMul : 1; } /* WAVE-249-WICHITA：緩速期玩家移速（玩家移速鏈消費） */
+function wichStoneSpdMul249(){return _nhStoneSpd("wich249",()=>WICHITA249.gantide249);} /* WAVE-249-WICHITA：緩速期玩家移速（玩家移速鏈消費） */
 function ganBlastResolve249(st,p){ if(!st||!p) return 0;
   if(ganBlastInside249(st,p)){ const c=wichState249(); if(c) c.stoneT=Math.max(c.stoneT||0,WICHITA249.gantide249.petrifyS); dmgNum(p.x,p.y-64,"泔裂擊・緩速 "+WICHITA249.gantide249.petrifyS+" 秒（移速 ×"+WICHITA249.gantide249.petrifySpdMul+"）","#fff3e0",true); return wichHurt249(ganBlastDmg249(),"泔裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-249-WICHITA 泔裂擊 */
@@ -39043,7 +39047,7 @@ function guLeanAng248(){ if(!G) return 0; return (Math.floor((G.time||0)/gutideC
 function guLeanArrow248(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(guLeanAng248()/(Math.PI/4))%8]; }
 function guDriftSpd248(){ let d=CADDO248.gutide248.driftSpd; if(gearTier("caigu248")>0) d=Math.min(d, CADDO248.gutide248.gearDriftSpd); if(hasRuneCond("gutideWard248")) d=Math.min(d, CADDO248.gutide248.runeDriftSpd); return d; }
 function guAgainstMul248(){ let m=CADDO248.gutide248.againstMul; if(gearTier("caigu248")>0) m=Math.max(m, CADDO248.gutide248.gearAgainstMul); if(hasRuneCond("caddWard248")) m=Math.max(m, CADDO248.gutide248.runeAgainstMul); return m; }
-function guSpdMul248(v){ if(!v||(!v.x&&!v.y)||guPhase248()!=="window") return 1; const a=guLeanAng248(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(CADDO248.gutide248.withMul-1)*dot; return 1-(1-guAgainstMul248())*(-dot); } /* WAVE-248-CADDO：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function guSpdMul248(v){return _nhLeanSpd(v,()=>guPhase248(),()=>guLeanAng248(),()=>guAgainstMul248(),()=>CADDO248.gutide248);} /* WAVE-248-CADDO：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function guBlastDmg248(){return _nhGearProp("weigu248",()=>CADDO248.gutide248,"gearBlastDmg","blastDmg");}
 function guBlastTeleS248(){return _nhGearProp("weigu248",()=>CADDO248.gutide248,"gearBlastTeleS","blastTeleS");}
 function guRadius248(){ return _nhRuneProp("gutideWard248",()=>CADDO248.gutide248,"runeRadius","radius"); }
@@ -39055,7 +39059,7 @@ function twinguresoBurstDmg248(){ return CADDO248.twingureso248.burstDmg; }
 function twinguresoBurstRadius248(){ return _nhOpProp("biangu248",()=>CADDO248.twingureso248,"opBurstRadius","burstRadius"); }
 function twinguresoHitLoss248(){ return _nhRuneProp("caddWard248",()=>CADDO248.twingureso248,"runeHitLoss","hitLoss"); }
 function caddOther248(e){ return _nhTwinOther(e,"leftgu248","rightgu248"); }
-function caddDmgMul248(e){ if(!e||(e.type!=="leftgu248"&&e.type!=="rightgu248")) return 1; return caddOther248(e)? CADDO248.twingureso248.twinDmgMul : 1; } /* WAVE-248-CADDO：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function caddDmgMul248(e){return _nhTwinDmg(e,"leftgu248","rightgu248",()=>caddOther248(e),()=>CADDO248.twingureso248);} /* WAVE-248-CADDO：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function caddAtkMul248(e){ if(!e||(e.type!=="leftgu248"&&e.type!=="rightgu248")) return 1; return caddOther248(e)? 1 : CADDO248.twingureso248.enrageAtkMul; } /* WAVE-248-CADDO：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function caddEcho248(e,dmg){ const c=caddState248(); if(!c||c.echoing||!(dmg>0)) return 0; const o=caddOther248(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinguresoWard248"))? CADDO248.twingureso248.runeEchoPct : CADDO248.twingureso248.echoPct); /* WAVE-248-CADDO：雙泒符迴響 runeEchoPct（caddEcho248 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙泒迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-248-CADDO：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function caddHurt248(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourgu248")||{type:"devourgu248",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-248-CADDO：泒裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -39066,7 +39070,7 @@ function twinguresoBurst248(){ if(!G||!G.player||!G.enemies) return 0; const c=c
   return n; } /* WAVE-248-CADDO 雙泒共鳴：疊滿清空＋雙泒裂擊 */
 function twinguresoOnPlayerHit248(e, dmg){ const c=(G)?G.cadd248:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinguresoHitLoss248()); return c.layers; } /* WAVE-248-CADDO：受擊共鳴層 −1（卡多符 −0） */
 function guBlastInside248(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>guRadius248()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=CADDO248.gutide248.gazeConeDeg*Math.PI/180; } /* WAVE-248-CADDO 泒裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function caddStoneSpdMul248(){ const c=(G)?G.cadd248:null; return (c&&c.stoneT>0)? CADDO248.gutide248.petrifySpdMul : 1; } /* WAVE-248-CADDO：緩速期玩家移速（玩家移速鏈消費） */
+function caddStoneSpdMul248(){return _nhStoneSpd("cadd248",()=>CADDO248.gutide248);} /* WAVE-248-CADDO：緩速期玩家移速（玩家移速鏈消費） */
 function guBlastResolve248(st,p){ if(!st||!p) return 0;
   if(guBlastInside248(st,p)){ const c=caddState248(); if(c) c.stoneT=Math.max(c.stoneT||0,CADDO248.gutide248.petrifyS); dmgNum(p.x,p.y-64,"泒裂擊・緩速 "+CADDO248.gutide248.petrifyS+" 秒（移速 ×"+CADDO248.gutide248.petrifySpdMul+"）","#fff3e0",true); return caddHurt248(guBlastDmg248(),"泒裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-248-CADDO 泒裂擊 */
@@ -39153,7 +39157,7 @@ function miLeanAng247(){ if(!G) return 0; return (Math.floor((G.time||0)/mitideC
 function miLeanArrow247(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(miLeanAng247()/(Math.PI/4))%8]; }
 function miDriftSpd247(){ let d=BILOXI247.mitide247.driftSpd; if(gearTier("caimi247")>0) d=Math.min(d, BILOXI247.mitide247.gearDriftSpd); if(hasRuneCond("mitideWard247")) d=Math.min(d, BILOXI247.mitide247.runeDriftSpd); return d; }
 function miAgainstMul247(){ let m=BILOXI247.mitide247.againstMul; if(gearTier("caimi247")>0) m=Math.max(m, BILOXI247.mitide247.gearAgainstMul); if(hasRuneCond("biloWard247")) m=Math.max(m, BILOXI247.mitide247.runeAgainstMul); return m; }
-function miSpdMul247(v){ if(!v||(!v.x&&!v.y)||miPhase247()!=="window") return 1; const a=miLeanAng247(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(BILOXI247.mitide247.withMul-1)*dot; return 1-(1-miAgainstMul247())*(-dot); } /* WAVE-247-BILOXI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function miSpdMul247(v){return _nhLeanSpd(v,()=>miPhase247(),()=>miLeanAng247(),()=>miAgainstMul247(),()=>BILOXI247.mitide247);} /* WAVE-247-BILOXI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function miBlastDmg247(){return _nhGearProp("weimi247",()=>BILOXI247.mitide247,"gearBlastDmg","blastDmg");}
 function miBlastTeleS247(){return _nhGearProp("weimi247",()=>BILOXI247.mitide247,"gearBlastTeleS","blastTeleS");}
 function miRadius247(){ return _nhRuneProp("mitideWard247",()=>BILOXI247.mitide247,"runeRadius","radius"); }
@@ -39165,7 +39169,7 @@ function twinmiresoBurstDmg247(){ return BILOXI247.twinmireso247.burstDmg; }
 function twinmiresoBurstRadius247(){ return _nhOpProp("bianmi247",()=>BILOXI247.twinmireso247,"opBurstRadius","burstRadius"); }
 function twinmiresoHitLoss247(){ return _nhRuneProp("biloWard247",()=>BILOXI247.twinmireso247,"runeHitLoss","hitLoss"); }
 function biloOther247(e){ return _nhTwinOther(e,"leftmi247","rightmi247"); }
-function biloDmgMul247(e){ if(!e||(e.type!=="leftmi247"&&e.type!=="rightmi247")) return 1; return biloOther247(e)? BILOXI247.twinmireso247.twinDmgMul : 1; } /* WAVE-247-BILOXI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function biloDmgMul247(e){return _nhTwinDmg(e,"leftmi247","rightmi247",()=>biloOther247(e),()=>BILOXI247.twinmireso247);} /* WAVE-247-BILOXI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function biloAtkMul247(e){ if(!e||(e.type!=="leftmi247"&&e.type!=="rightmi247")) return 1; return biloOther247(e)? 1 : BILOXI247.twinmireso247.enrageAtkMul; } /* WAVE-247-BILOXI：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function biloEcho247(e,dmg){ const c=biloState247(); if(!c||c.echoing||!(dmg>0)) return 0; const o=biloOther247(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinmiresoWard247"))? BILOXI247.twinmireso247.runeEchoPct : BILOXI247.twinmireso247.echoPct); /* WAVE-247-BILOXI：雙泌符迴響 runeEchoPct（biloEcho247 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙泌迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-247-BILOXI：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function biloHurt247(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourmi247")||{type:"devourmi247",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-247-BILOXI：泌裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -39176,7 +39180,7 @@ function twinmiresoBurst247(){ if(!G||!G.player||!G.enemies) return 0; const c=b
   return n; } /* WAVE-247-BILOXI 雙泌共鳴：疊滿清空＋雙泌裂擊 */
 function twinmiresoOnPlayerHit247(e, dmg){ const c=(G)?G.bilo247:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinmiresoHitLoss247()); return c.layers; } /* WAVE-247-BILOXI：受擊共鳴層 −1（比洛克西符 −0） */
 function miBlastInside247(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>miRadius247()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=BILOXI247.mitide247.gazeConeDeg*Math.PI/180; } /* WAVE-247-BILOXI 泌裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function biloStoneSpdMul247(){ const c=(G)?G.bilo247:null; return (c&&c.stoneT>0)? BILOXI247.mitide247.petrifySpdMul : 1; } /* WAVE-247-BILOXI：緩速期玩家移速（玩家移速鏈消費） */
+function biloStoneSpdMul247(){return _nhStoneSpd("bilo247",()=>BILOXI247.mitide247);} /* WAVE-247-BILOXI：緩速期玩家移速（玩家移速鏈消費） */
 function miBlastResolve247(st,p){ if(!st||!p) return 0;
   if(miBlastInside247(st,p)){ const c=biloState247(); if(c) c.stoneT=Math.max(c.stoneT||0,BILOXI247.mitide247.petrifyS); dmgNum(p.x,p.y-64,"泌裂擊・緩速 "+BILOXI247.mitide247.petrifyS+" 秒（移速 ×"+BILOXI247.mitide247.petrifySpdMul+"）","#fff3e0",true); return biloHurt247(miBlastDmg247(),"泌裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-247-BILOXI 泌裂擊 */
@@ -39263,7 +39267,7 @@ function jiaLeanAng246(){ if(!G) return 0; return (Math.floor((G.time||0)/jiatid
 function jiaLeanArrow246(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(jiaLeanAng246()/(Math.PI/4))%8]; }
 function jiaDriftSpd246(){ let d=TUNICA246.jiatide246.driftSpd; if(gearTier("caijia246")>0) d=Math.min(d, TUNICA246.jiatide246.gearDriftSpd); if(hasRuneCond("jiatideWard246")) d=Math.min(d, TUNICA246.jiatide246.runeDriftSpd); return d; }
 function jiaAgainstMul246(){ let m=TUNICA246.jiatide246.againstMul; if(gearTier("caijia246")>0) m=Math.max(m, TUNICA246.jiatide246.gearAgainstMul); if(hasRuneCond("tuniWard246")) m=Math.max(m, TUNICA246.jiatide246.runeAgainstMul); return m; }
-function jiaSpdMul246(v){ if(!v||(!v.x&&!v.y)||jiaPhase246()!=="window") return 1; const a=jiaLeanAng246(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(TUNICA246.jiatide246.withMul-1)*dot; return 1-(1-jiaAgainstMul246())*(-dot); } /* WAVE-246-TUNICA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function jiaSpdMul246(v){return _nhLeanSpd(v,()=>jiaPhase246(),()=>jiaLeanAng246(),()=>jiaAgainstMul246(),()=>TUNICA246.jiatide246);} /* WAVE-246-TUNICA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function jiaBlastDmg246(){return _nhGearProp("weijia246",()=>TUNICA246.jiatide246,"gearBlastDmg","blastDmg");}
 function jiaBlastTeleS246(){return _nhGearProp("weijia246",()=>TUNICA246.jiatide246,"gearBlastTeleS","blastTeleS");}
 function jiaRadius246(){ return _nhRuneProp("jiatideWard246",()=>TUNICA246.jiatide246,"runeRadius","radius"); }
@@ -39275,7 +39279,7 @@ function twinjiaresoBurstDmg246(){ return TUNICA246.twinjiareso246.burstDmg; }
 function twinjiaresoBurstRadius246(){ return _nhOpProp("bianjia246",()=>TUNICA246.twinjiareso246,"opBurstRadius","burstRadius"); }
 function twinjiaresoHitLoss246(){ return _nhRuneProp("tuniWard246",()=>TUNICA246.twinjiareso246,"runeHitLoss","hitLoss"); }
 function tuniOther246(e){ return _nhTwinOther(e,"leftjia246","rightjia246"); }
-function tuniDmgMul246(e){ if(!e||(e.type!=="leftjia246"&&e.type!=="rightjia246")) return 1; return tuniOther246(e)? TUNICA246.twinjiareso246.twinDmgMul : 1; } /* WAVE-246-TUNICA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function tuniDmgMul246(e){return _nhTwinDmg(e,"leftjia246","rightjia246",()=>tuniOther246(e),()=>TUNICA246.twinjiareso246);} /* WAVE-246-TUNICA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function tuniAtkMul246(e){ if(!e||(e.type!=="leftjia246"&&e.type!=="rightjia246")) return 1; return tuniOther246(e)? 1 : TUNICA246.twinjiareso246.enrageAtkMul; } /* WAVE-246-TUNICA：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function tuniEcho246(e,dmg){ const c=tuniState246(); if(!c||c.echoing||!(dmg>0)) return 0; const o=tuniOther246(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinjiaresoWard246"))? TUNICA246.twinjiareso246.runeEchoPct : TUNICA246.twinjiareso246.echoPct); /* WAVE-246-TUNICA：雙泇符迴響 runeEchoPct（tuniEcho246 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙泇迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-246-TUNICA：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function tuniHurt246(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourjia246")||{type:"devourjia246",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-246-TUNICA：泇裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -39286,7 +39290,7 @@ function twinjiaresoBurst246(){ if(!G||!G.player||!G.enemies) return 0; const c=
   return n; } /* WAVE-246-TUNICA 雙泇共鳴：疊滿清空＋雙泇裂擊 */
 function twinjiaresoOnPlayerHit246(e, dmg){ const c=(G)?G.tuni246:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinjiaresoHitLoss246()); return c.layers; } /* WAVE-246-TUNICA：受擊共鳴層 −1（圖尼卡符 −0） */
 function jiaBlastInside246(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>jiaRadius246()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=TUNICA246.jiatide246.gazeConeDeg*Math.PI/180; } /* WAVE-246-TUNICA 泇裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function tuniStoneSpdMul246(){ const c=(G)?G.tuni246:null; return (c&&c.stoneT>0)? TUNICA246.jiatide246.petrifySpdMul : 1; } /* WAVE-246-TUNICA：緩速期玩家移速（玩家移速鏈消費） */
+function tuniStoneSpdMul246(){return _nhStoneSpd("tuni246",()=>TUNICA246.jiatide246);} /* WAVE-246-TUNICA：緩速期玩家移速（玩家移速鏈消費） */
 function jiaBlastResolve246(st,p){ if(!st||!p) return 0;
   if(jiaBlastInside246(st,p)){ const c=tuniState246(); if(c) c.stoneT=Math.max(c.stoneT||0,TUNICA246.jiatide246.petrifyS); dmgNum(p.x,p.y-64,"泇裂擊・緩速 "+TUNICA246.jiatide246.petrifyS+" 秒（移速 ×"+TUNICA246.jiatide246.petrifySpdMul+"）","#fff3e0",true); return tuniHurt246(jiaBlastDmg246(),"泇裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-246-TUNICA 泇裂擊 */
@@ -39373,7 +39377,7 @@ function jiongLeanAng245(){ if(!G) return 0; return (Math.floor((G.time||0)/jion
 function jiongLeanArrow245(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(jiongLeanAng245()/(Math.PI/4))%8]; }
 function jiongDriftSpd245(){ let d=NATCHEZ245.jiongtide245.driftSpd; if(gearTier("caijiong245")>0) d=Math.min(d, NATCHEZ245.jiongtide245.gearDriftSpd); if(hasRuneCond("jiongtideWard245")) d=Math.min(d, NATCHEZ245.jiongtide245.runeDriftSpd); return d; }
 function jiongAgainstMul245(){ let m=NATCHEZ245.jiongtide245.againstMul; if(gearTier("caijiong245")>0) m=Math.max(m, NATCHEZ245.jiongtide245.gearAgainstMul); if(hasRuneCond("natcWard245")) m=Math.max(m, NATCHEZ245.jiongtide245.runeAgainstMul); return m; }
-function jiongSpdMul245(v){ if(!v||(!v.x&&!v.y)||jiongPhase245()!=="window") return 1; const a=jiongLeanAng245(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(NATCHEZ245.jiongtide245.withMul-1)*dot; return 1-(1-jiongAgainstMul245())*(-dot); } /* WAVE-245-NATCHEZ：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function jiongSpdMul245(v){return _nhLeanSpd(v,()=>jiongPhase245(),()=>jiongLeanAng245(),()=>jiongAgainstMul245(),()=>NATCHEZ245.jiongtide245);} /* WAVE-245-NATCHEZ：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function jiongBlastDmg245(){return _nhGearProp("weijiong245",()=>NATCHEZ245.jiongtide245,"gearBlastDmg","blastDmg");}
 function jiongBlastTeleS245(){return _nhGearProp("weijiong245",()=>NATCHEZ245.jiongtide245,"gearBlastTeleS","blastTeleS");}
 function jiongRadius245(){ return _nhRuneProp("jiongtideWard245",()=>NATCHEZ245.jiongtide245,"runeRadius","radius"); }
@@ -39385,7 +39389,7 @@ function twinjiongresoBurstDmg245(){ return NATCHEZ245.twinjiongreso245.burstDmg
 function twinjiongresoBurstRadius245(){ return _nhOpProp("bianjiong245",()=>NATCHEZ245.twinjiongreso245,"opBurstRadius","burstRadius"); }
 function twinjiongresoHitLoss245(){ return _nhRuneProp("natcWard245",()=>NATCHEZ245.twinjiongreso245,"runeHitLoss","hitLoss"); }
 function natcOther245(e){ return _nhTwinOther(e,"leftjiong245","rightjiong245"); }
-function natcDmgMul245(e){ if(!e||(e.type!=="leftjiong245"&&e.type!=="rightjiong245")) return 1; return natcOther245(e)? NATCHEZ245.twinjiongreso245.twinDmgMul : 1; } /* WAVE-245-NATCHEZ：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function natcDmgMul245(e){return _nhTwinDmg(e,"leftjiong245","rightjiong245",()=>natcOther245(e),()=>NATCHEZ245.twinjiongreso245);} /* WAVE-245-NATCHEZ：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function natcAtkMul245(e){ if(!e||(e.type!=="leftjiong245"&&e.type!=="rightjiong245")) return 1; return natcOther245(e)? 1 : NATCHEZ245.twinjiongreso245.enrageAtkMul; } /* WAVE-245-NATCHEZ：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function natcEcho245(e,dmg){ const c=natcState245(); if(!c||c.echoing||!(dmg>0)) return 0; const o=natcOther245(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinjiongresoWard245"))? NATCHEZ245.twinjiongreso245.runeEchoPct : NATCHEZ245.twinjiongreso245.echoPct); /* WAVE-245-NATCHEZ：雙泂符迴響 runeEchoPct（natcEcho245 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙泂迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-245-NATCHEZ：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function natcHurt245(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourjiong245")||{type:"devourjiong245",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-245-NATCHEZ：泂裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -39396,7 +39400,7 @@ function twinjiongresoBurst245(){ if(!G||!G.player||!G.enemies) return 0; const 
   return n; } /* WAVE-245-NATCHEZ 雙泂共鳴：疊滿清空＋雙泂裂擊 */
 function twinjiongresoOnPlayerHit245(e, dmg){ const c=(G)?G.natc245:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinjiongresoHitLoss245()); return c.layers; } /* WAVE-245-NATCHEZ：受擊共鳴層 −1（納奇茲符 −0） */
 function jiongBlastInside245(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>jiongRadius245()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=NATCHEZ245.jiongtide245.gazeConeDeg*Math.PI/180; } /* WAVE-245-NATCHEZ 泂裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function natcStoneSpdMul245(){ const c=(G)?G.natc245:null; return (c&&c.stoneT>0)? NATCHEZ245.jiongtide245.petrifySpdMul : 1; } /* WAVE-245-NATCHEZ：緩速期玩家移速（玩家移速鏈消費） */
+function natcStoneSpdMul245(){return _nhStoneSpd("natc245",()=>NATCHEZ245.jiongtide245);} /* WAVE-245-NATCHEZ：緩速期玩家移速（玩家移速鏈消費） */
 function jiongBlastResolve245(st,p){ if(!st||!p) return 0;
   if(jiongBlastInside245(st,p)){ const c=natcState245(); if(c) c.stoneT=Math.max(c.stoneT||0,NATCHEZ245.jiongtide245.petrifyS); dmgNum(p.x,p.y-64,"泂裂擊・緩速 "+NATCHEZ245.jiongtide245.petrifyS+" 秒（移速 ×"+NATCHEZ245.jiongtide245.petrifySpdMul+"）","#fff3e0",true); return natcHurt245(jiongBlastDmg245(),"泂裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-245-NATCHEZ 泂裂擊 */
@@ -39483,7 +39487,7 @@ function siLeanAng244(){ if(!G) return 0; return (Math.floor((G.time||0)/sitideC
 function siLeanArrow244(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(siLeanAng244()/(Math.PI/4))%8]; }
 function siDriftSpd244(){ let d=YUCHI244.sitide244.driftSpd; if(gearTier("caisi244")>0) d=Math.min(d, YUCHI244.sitide244.gearDriftSpd); if(hasRuneCond("sitideWard244")) d=Math.min(d, YUCHI244.sitide244.runeDriftSpd); return d; }
 function siAgainstMul244(){ let m=YUCHI244.sitide244.againstMul; if(gearTier("caisi244")>0) m=Math.max(m, YUCHI244.sitide244.gearAgainstMul); if(hasRuneCond("yuchWard244")) m=Math.max(m, YUCHI244.sitide244.runeAgainstMul); return m; }
-function siSpdMul244(v){ if(!v||(!v.x&&!v.y)||siPhase244()!=="window") return 1; const a=siLeanAng244(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(YUCHI244.sitide244.withMul-1)*dot; return 1-(1-siAgainstMul244())*(-dot); } /* WAVE-244-YUCHI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function siSpdMul244(v){return _nhLeanSpd(v,()=>siPhase244(),()=>siLeanAng244(),()=>siAgainstMul244(),()=>YUCHI244.sitide244);} /* WAVE-244-YUCHI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function siBlastDmg244(){return _nhGearProp("weisi244",()=>YUCHI244.sitide244,"gearBlastDmg","blastDmg");}
 function siBlastTeleS244(){return _nhGearProp("weisi244",()=>YUCHI244.sitide244,"gearBlastTeleS","blastTeleS");}
 function siRadius244(){ return _nhRuneProp("sitideWard244",()=>YUCHI244.sitide244,"runeRadius","radius"); }
@@ -39495,7 +39499,7 @@ function twinsiresoBurstDmg244(){ return YUCHI244.twinsireso244.burstDmg; }
 function twinsiresoBurstRadius244(){ return _nhOpProp("biansi244",()=>YUCHI244.twinsireso244,"opBurstRadius","burstRadius"); }
 function twinsiresoHitLoss244(){ return _nhRuneProp("yuchWard244",()=>YUCHI244.twinsireso244,"runeHitLoss","hitLoss"); }
 function yuchOther244(e){ return _nhTwinOther(e,"leftsi244","rightsi244"); }
-function yuchDmgMul244(e){ if(!e||(e.type!=="leftsi244"&&e.type!=="rightsi244")) return 1; return yuchOther244(e)? YUCHI244.twinsireso244.twinDmgMul : 1; } /* WAVE-244-YUCHI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function yuchDmgMul244(e){return _nhTwinDmg(e,"leftsi244","rightsi244",()=>yuchOther244(e),()=>YUCHI244.twinsireso244);} /* WAVE-244-YUCHI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function yuchAtkMul244(e){ if(!e||(e.type!=="leftsi244"&&e.type!=="rightsi244")) return 1; return yuchOther244(e)? 1 : YUCHI244.twinsireso244.enrageAtkMul; } /* WAVE-244-YUCHI：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function yuchEcho244(e,dmg){ const c=yuchState244(); if(!c||c.echoing||!(dmg>0)) return 0; const o=yuchOther244(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinsiresoWard244"))? YUCHI244.twinsireso244.runeEchoPct : YUCHI244.twinsireso244.echoPct); /* WAVE-244-YUCHI：雙泀符迴響 runeEchoPct（yuchEcho244 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙泀迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-244-YUCHI：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function yuchHurt244(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devoursi244")||{type:"devoursi244",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-244-YUCHI：泀裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -39506,7 +39510,7 @@ function twinsiresoBurst244(){ if(!G||!G.player||!G.enemies) return 0; const c=y
   return n; } /* WAVE-244-YUCHI 雙泀共鳴：疊滿清空＋雙泀裂擊 */
 function twinsiresoOnPlayerHit244(e, dmg){ const c=(G)?G.yuch244:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinsiresoHitLoss244()); return c.layers; } /* WAVE-244-YUCHI：受擊共鳴層 −1（尤奇符 −0） */
 function siBlastInside244(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>siRadius244()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=YUCHI244.sitide244.gazeConeDeg*Math.PI/180; } /* WAVE-244-YUCHI 泀裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function yuchStoneSpdMul244(){ const c=(G)?G.yuch244:null; return (c&&c.stoneT>0)? YUCHI244.sitide244.petrifySpdMul : 1; } /* WAVE-244-YUCHI：緩速期玩家移速（玩家移速鏈消費） */
+function yuchStoneSpdMul244(){return _nhStoneSpd("yuch244",()=>YUCHI244.sitide244);} /* WAVE-244-YUCHI：緩速期玩家移速（玩家移速鏈消費） */
 function siBlastResolve244(st,p){ if(!st||!p) return 0;
   if(siBlastInside244(st,p)){ const c=yuchState244(); if(c) c.stoneT=Math.max(c.stoneT||0,YUCHI244.sitide244.petrifyS); dmgNum(p.x,p.y-64,"泀裂擊・緩速 "+YUCHI244.sitide244.petrifyS+" 秒（移速 ×"+YUCHI244.sitide244.petrifySpdMul+"）","#fff3e0",true); return yuchHurt244(siBlastDmg244(),"泀裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-244-YUCHI 泀裂擊 */
@@ -39593,7 +39597,7 @@ function tuoLeanAng243(){ if(!G) return 0; return (Math.floor((G.time||0)/tuotid
 function tuoLeanArrow243(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(tuoLeanAng243()/(Math.PI/4))%8]; }
 function tuoDriftSpd243(){ let d=TUSCARORA243.tuotide243.driftSpd; if(gearTier("caituo243")>0) d=Math.min(d, TUSCARORA243.tuotide243.gearDriftSpd); if(hasRuneCond("tuotideWard243")) d=Math.min(d, TUSCARORA243.tuotide243.runeDriftSpd); return d; }
 function tuoAgainstMul243(){ let m=TUSCARORA243.tuotide243.againstMul; if(gearTier("caituo243")>0) m=Math.max(m, TUSCARORA243.tuotide243.gearAgainstMul); if(hasRuneCond("tuscWard243")) m=Math.max(m, TUSCARORA243.tuotide243.runeAgainstMul); return m; }
-function tuoSpdMul243(v){ if(!v||(!v.x&&!v.y)||tuoPhase243()!=="window") return 1; const a=tuoLeanAng243(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(TUSCARORA243.tuotide243.withMul-1)*dot; return 1-(1-tuoAgainstMul243())*(-dot); } /* WAVE-243-TUSCARORA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function tuoSpdMul243(v){return _nhLeanSpd(v,()=>tuoPhase243(),()=>tuoLeanAng243(),()=>tuoAgainstMul243(),()=>TUSCARORA243.tuotide243);} /* WAVE-243-TUSCARORA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function tuoBlastDmg243(){return _nhGearProp("weituo243",()=>TUSCARORA243.tuotide243,"gearBlastDmg","blastDmg");}
 function tuoBlastTeleS243(){return _nhGearProp("weituo243",()=>TUSCARORA243.tuotide243,"gearBlastTeleS","blastTeleS");}
 function tuoRadius243(){ return _nhRuneProp("tuotideWard243",()=>TUSCARORA243.tuotide243,"runeRadius","radius"); }
@@ -39605,7 +39609,7 @@ function twintuoresoBurstDmg243(){ return TUSCARORA243.twintuoreso243.burstDmg; 
 function twintuoresoBurstRadius243(){ return _nhOpProp("biantuo243",()=>TUSCARORA243.twintuoreso243,"opBurstRadius","burstRadius"); }
 function twintuoresoHitLoss243(){ return _nhRuneProp("tuscWard243",()=>TUSCARORA243.twintuoreso243,"runeHitLoss","hitLoss"); }
 function tuscOther243(e){ return _nhTwinOther(e,"lefttuo243","righttuo243"); }
-function tuscDmgMul243(e){ if(!e||(e.type!=="lefttuo243"&&e.type!=="righttuo243")) return 1; return tuscOther243(e)? TUSCARORA243.twintuoreso243.twinDmgMul : 1; } /* WAVE-243-TUSCARORA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function tuscDmgMul243(e){return _nhTwinDmg(e,"lefttuo243","righttuo243",()=>tuscOther243(e),()=>TUSCARORA243.twintuoreso243);} /* WAVE-243-TUSCARORA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function tuscAtkMul243(e){ if(!e||(e.type!=="lefttuo243"&&e.type!=="righttuo243")) return 1; return tuscOther243(e)? 1 : TUSCARORA243.twintuoreso243.enrageAtkMul; } /* WAVE-243-TUSCARORA：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function tuscEcho243(e,dmg){ const c=tuscState243(); if(!c||c.echoing||!(dmg>0)) return 0; const o=tuscOther243(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twintuoresoWard243"))? TUSCARORA243.twintuoreso243.runeEchoPct : TUSCARORA243.twintuoreso243.echoPct); /* WAVE-243-TUSCARORA：雙沲符迴響 runeEchoPct（tuscEcho243 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙沲迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-243-TUSCARORA：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function tuscHurt243(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourtuo243")||{type:"devourtuo243",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-243-TUSCARORA：沲裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -39616,7 +39620,7 @@ function twintuoresoBurst243(){ if(!G||!G.player||!G.enemies) return 0; const c=
   return n; } /* WAVE-243-TUSCARORA 雙沲共鳴：疊滿清空＋雙沲裂擊 */
 function twintuoresoOnPlayerHit243(e, dmg){ const c=(G)?G.tusc243:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twintuoresoHitLoss243()); return c.layers; } /* WAVE-243-TUSCARORA：受擊共鳴層 −1（圖斯卡羅拉符 −0） */
 function tuoBlastInside243(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>tuoRadius243()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=TUSCARORA243.tuotide243.gazeConeDeg*Math.PI/180; } /* WAVE-243-TUSCARORA 沲裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function tuscStoneSpdMul243(){ const c=(G)?G.tusc243:null; return (c&&c.stoneT>0)? TUSCARORA243.tuotide243.petrifySpdMul : 1; } /* WAVE-243-TUSCARORA：緩速期玩家移速（玩家移速鏈消費） */
+function tuscStoneSpdMul243(){return _nhStoneSpd("tusc243",()=>TUSCARORA243.tuotide243);} /* WAVE-243-TUSCARORA：緩速期玩家移速（玩家移速鏈消費） */
 function tuoBlastResolve243(st,p){ if(!st||!p) return 0;
   if(tuoBlastInside243(st,p)){ const c=tuscState243(); if(c) c.stoneT=Math.max(c.stoneT||0,TUSCARORA243.tuotide243.petrifyS); dmgNum(p.x,p.y-64,"沲裂擊・緩速 "+TUSCARORA243.tuotide243.petrifyS+" 秒（移速 ×"+TUSCARORA243.tuotide243.petrifySpdMul+"）","#fff3e0",true); return tuscHurt243(tuoBlastDmg243(),"沲裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-243-TUSCARORA 沲裂擊 */
@@ -39703,7 +39707,7 @@ function juLeanAng242(){ if(!G) return 0; return (Math.floor((G.time||0)/jutideC
 function juLeanArrow242(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(juLeanAng242()/(Math.PI/4))%8]; }
 function juDriftSpd242(){ let d=CATAWBA242.jutide242.driftSpd; if(gearTier("caiju242")>0) d=Math.min(d, CATAWBA242.jutide242.gearDriftSpd); if(hasRuneCond("jutideWard242")) d=Math.min(d, CATAWBA242.jutide242.runeDriftSpd); return d; }
 function juAgainstMul242(){ let m=CATAWBA242.jutide242.againstMul; if(gearTier("caiju242")>0) m=Math.max(m, CATAWBA242.jutide242.gearAgainstMul); if(hasRuneCond("catwWard242")) m=Math.max(m, CATAWBA242.jutide242.runeAgainstMul); return m; }
-function juSpdMul242(v){ if(!v||(!v.x&&!v.y)||juPhase242()!=="window") return 1; const a=juLeanAng242(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(CATAWBA242.jutide242.withMul-1)*dot; return 1-(1-juAgainstMul242())*(-dot); } /* WAVE-242-CATAWBA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function juSpdMul242(v){return _nhLeanSpd(v,()=>juPhase242(),()=>juLeanAng242(),()=>juAgainstMul242(),()=>CATAWBA242.jutide242);} /* WAVE-242-CATAWBA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function juBlastDmg242(){return _nhGearProp("weiju242",()=>CATAWBA242.jutide242,"gearBlastDmg","blastDmg");}
 function juBlastTeleS242(){return _nhGearProp("weiju242",()=>CATAWBA242.jutide242,"gearBlastTeleS","blastTeleS");}
 function juRadius242(){ return _nhRuneProp("jutideWard242",()=>CATAWBA242.jutide242,"runeRadius","radius"); }
@@ -39715,7 +39719,7 @@ function twinjuresoBurstDmg242(){ return CATAWBA242.twinjureso242.burstDmg; }
 function twinjuresoBurstRadius242(){ return _nhOpProp("bianju242",()=>CATAWBA242.twinjureso242,"opBurstRadius","burstRadius"); }
 function twinjuresoHitLoss242(){ return _nhRuneProp("catwWard242",()=>CATAWBA242.twinjureso242,"runeHitLoss","hitLoss"); }
 function catwOther242(e){ return _nhTwinOther(e,"leftju242","rightju242"); }
-function catwDmgMul242(e){ if(!e||(e.type!=="leftju242"&&e.type!=="rightju242")) return 1; return catwOther242(e)? CATAWBA242.twinjureso242.twinDmgMul : 1; } /* WAVE-242-CATAWBA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function catwDmgMul242(e){return _nhTwinDmg(e,"leftju242","rightju242",()=>catwOther242(e),()=>CATAWBA242.twinjureso242);} /* WAVE-242-CATAWBA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function catwAtkMul242(e){ if(!e||(e.type!=="leftju242"&&e.type!=="rightju242")) return 1; return catwOther242(e)? 1 : CATAWBA242.twinjureso242.enrageAtkMul; } /* WAVE-242-CATAWBA：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function catwEcho242(e,dmg){ const c=catwState242(); if(!c||c.echoing||!(dmg>0)) return 0; const o=catwOther242(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinjuresoWard242"))? CATAWBA242.twinjureso242.runeEchoPct : CATAWBA242.twinjureso242.echoPct); /* WAVE-242-CATAWBA：雙沮符迴響 runeEchoPct（catwEcho242 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙沮迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-242-CATAWBA：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function catwHurt242(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourju242")||{type:"devourju242",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-242-CATAWBA：沮裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -39726,7 +39730,7 @@ function twinjuresoBurst242(){ if(!G||!G.player||!G.enemies) return 0; const c=c
   return n; } /* WAVE-242-CATAWBA 雙沮共鳴：疊滿清空＋雙沮裂擊 */
 function twinjuresoOnPlayerHit242(e, dmg){ const c=(G)?G.catw242:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinjuresoHitLoss242()); return c.layers; } /* WAVE-242-CATAWBA：受擊共鳴層 −1（卡托巴符 −0） */
 function juBlastInside242(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>juRadius242()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=CATAWBA242.jutide242.gazeConeDeg*Math.PI/180; } /* WAVE-242-CATAWBA 沮裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function catwStoneSpdMul242(){ const c=(G)?G.catw242:null; return (c&&c.stoneT>0)? CATAWBA242.jutide242.petrifySpdMul : 1; } /* WAVE-242-CATAWBA：緩速期玩家移速（玩家移速鏈消費） */
+function catwStoneSpdMul242(){return _nhStoneSpd("catw242",()=>CATAWBA242.jutide242);} /* WAVE-242-CATAWBA：緩速期玩家移速（玩家移速鏈消費） */
 function juBlastResolve242(st,p){ if(!st||!p) return 0;
   if(juBlastInside242(st,p)){ const c=catwState242(); if(c) c.stoneT=Math.max(c.stoneT||0,CATAWBA242.jutide242.petrifyS); dmgNum(p.x,p.y-64,"沮裂擊・緩速 "+CATAWBA242.jutide242.petrifyS+" 秒（移速 ×"+CATAWBA242.jutide242.petrifySpdMul+"）","#fff3e0",true); return catwHurt242(juBlastDmg242(),"沮裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-242-CATAWBA 沮裂擊 */
@@ -39812,7 +39816,7 @@ function shuLeanAng241(){ if(!G) return 0; return (Math.floor((G.time||0)/shutid
 function shuLeanArrow241(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(shuLeanAng241()/(Math.PI/4))%8]; }
 function shuDriftSpd241(){ let d=MUSCOGEE241.shutide241.driftSpd; if(gearTier("caishu241")>0) d=Math.min(d, MUSCOGEE241.shutide241.gearDriftSpd); if(hasRuneCond("shutideWard241")) d=Math.min(d, MUSCOGEE241.shutide241.runeDriftSpd); return d; }
 function shuAgainstMul241(){ let m=MUSCOGEE241.shutide241.againstMul; if(gearTier("caishu241")>0) m=Math.max(m, MUSCOGEE241.shutide241.gearAgainstMul); if(hasRuneCond("muscWard241")) m=Math.max(m, MUSCOGEE241.shutide241.runeAgainstMul); return m; }
-function shuSpdMul241(v){ if(!v||(!v.x&&!v.y)||shuPhase241()!=="window") return 1; const a=shuLeanAng241(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(MUSCOGEE241.shutide241.withMul-1)*dot; return 1-(1-shuAgainstMul241())*(-dot); } /* WAVE-241-MUSCOGEE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function shuSpdMul241(v){return _nhLeanSpd(v,()=>shuPhase241(),()=>shuLeanAng241(),()=>shuAgainstMul241(),()=>MUSCOGEE241.shutide241);} /* WAVE-241-MUSCOGEE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function shuBlastDmg241(){return _nhGearProp("weishu241",()=>MUSCOGEE241.shutide241,"gearBlastDmg","blastDmg");}
 function shuBlastTeleS241(){return _nhGearProp("weishu241",()=>MUSCOGEE241.shutide241,"gearBlastTeleS","blastTeleS");}
 function shuRadius241(){ return _nhRuneProp("shutideWard241",()=>MUSCOGEE241.shutide241,"runeRadius","radius"); }
@@ -39824,7 +39828,7 @@ function twinshuresoBurstDmg241(){ return MUSCOGEE241.twinshureso241.burstDmg; }
 function twinshuresoBurstRadius241(){ return _nhOpProp("bianshu241",()=>MUSCOGEE241.twinshureso241,"opBurstRadius","burstRadius"); }
 function twinshuresoHitLoss241(){ return _nhRuneProp("muscWard241",()=>MUSCOGEE241.twinshureso241,"runeHitLoss","hitLoss"); }
 function muscOther241(e){ return _nhTwinOther(e,"leftshu241","rightshu241"); }
-function muscDmgMul241(e){ if(!e||(e.type!=="leftshu241"&&e.type!=="rightshu241")) return 1; return muscOther241(e)? MUSCOGEE241.twinshureso241.twinDmgMul : 1; } /* WAVE-241-MUSCOGEE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function muscDmgMul241(e){return _nhTwinDmg(e,"leftshu241","rightshu241",()=>muscOther241(e),()=>MUSCOGEE241.twinshureso241);} /* WAVE-241-MUSCOGEE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function muscAtkMul241(e){ if(!e||(e.type!=="leftshu241"&&e.type!=="rightshu241")) return 1; return muscOther241(e)? 1 : MUSCOGEE241.twinshureso241.enrageAtkMul; } /* WAVE-241-MUSCOGEE：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function muscEcho241(e,dmg){ const c=muscState241(); if(!c||c.echoing||!(dmg>0)) return 0; const o=muscOther241(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinshuresoWard241"))? MUSCOGEE241.twinshureso241.runeEchoPct : MUSCOGEE241.twinshureso241.echoPct); /* WAVE-241-MUSCOGEE：雙沭符迴響 runeEchoPct（muscEcho241 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙沭迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-241-MUSCOGEE：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function muscHurt241(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourshu241")||{type:"devourshu241",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-241-MUSCOGEE：沭裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -39835,7 +39839,7 @@ function twinshuresoBurst241(){ if(!G||!G.player||!G.enemies) return 0; const c=
   return n; } /* WAVE-241-MUSCOGEE 雙沭共鳴：疊滿清空＋雙沭裂擊 */
 function twinshuresoOnPlayerHit241(e, dmg){ const c=(G)?G.musc241:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinshuresoHitLoss241()); return c.layers; } /* WAVE-241-MUSCOGEE：受擊共鳴層 −1（馬斯科吉符 −0） */
 function shuBlastInside241(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>shuRadius241()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=MUSCOGEE241.shutide241.gazeConeDeg*Math.PI/180; } /* WAVE-241-MUSCOGEE 沭裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function muscStoneSpdMul241(){ const c=(G)?G.musc241:null; return (c&&c.stoneT>0)? MUSCOGEE241.shutide241.petrifySpdMul : 1; } /* WAVE-241-MUSCOGEE：緩速期玩家移速（玩家移速鏈消費） */
+function muscStoneSpdMul241(){return _nhStoneSpd("musc241",()=>MUSCOGEE241.shutide241);} /* WAVE-241-MUSCOGEE：緩速期玩家移速（玩家移速鏈消費） */
 function shuBlastResolve241(st,p){ if(!st||!p) return 0;
   if(shuBlastInside241(st,p)){ const c=muscState241(); if(c) c.stoneT=Math.max(c.stoneT||0,MUSCOGEE241.shutide241.petrifyS); dmgNum(p.x,p.y-64,"沭裂擊・緩速 "+MUSCOGEE241.shutide241.petrifyS+" 秒（移速 ×"+MUSCOGEE241.shutide241.petrifySpdMul+"）","#fff3e0",true); return muscHurt241(shuBlastDmg241(),"沭裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-241-MUSCOGEE 沭裂擊 */
@@ -39921,7 +39925,7 @@ function meiLeanAng240(){ if(!G) return 0; return (Math.floor((G.time||0)/meitid
 function meiLeanArrow240(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(meiLeanAng240()/(Math.PI/4))%8]; }
 function meiDriftSpd240(){ let d=SHAWNEE240.meitide240.driftSpd; if(gearTier("caimei240")>0) d=Math.min(d, SHAWNEE240.meitide240.gearDriftSpd); if(hasRuneCond("meitideWard240")) d=Math.min(d, SHAWNEE240.meitide240.runeDriftSpd); return d; }
 function meiAgainstMul240(){ let m=SHAWNEE240.meitide240.againstMul; if(gearTier("caimei240")>0) m=Math.max(m, SHAWNEE240.meitide240.gearAgainstMul); if(hasRuneCond("shwnWard240")) m=Math.max(m, SHAWNEE240.meitide240.runeAgainstMul); return m; }
-function meiSpdMul240(v){ if(!v||(!v.x&&!v.y)||meiPhase240()!=="window") return 1; const a=meiLeanAng240(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(SHAWNEE240.meitide240.withMul-1)*dot; return 1-(1-meiAgainstMul240())*(-dot); } /* WAVE-240-SHAWNEE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function meiSpdMul240(v){return _nhLeanSpd(v,()=>meiPhase240(),()=>meiLeanAng240(),()=>meiAgainstMul240(),()=>SHAWNEE240.meitide240);} /* WAVE-240-SHAWNEE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function meiBlastDmg240(){return _nhGearProp("weimei240",()=>SHAWNEE240.meitide240,"gearBlastDmg","blastDmg");}
 function meiBlastTeleS240(){return _nhGearProp("weimei240",()=>SHAWNEE240.meitide240,"gearBlastTeleS","blastTeleS");}
 function meiRadius240(){ return _nhRuneProp("meitideWard240",()=>SHAWNEE240.meitide240,"runeRadius","radius"); }
@@ -39933,7 +39937,7 @@ function twinmeiresoBurstDmg240(){ return SHAWNEE240.twinmeireso240.burstDmg; }
 function twinmeiresoBurstRadius240(){ return _nhOpProp("bianmei240",()=>SHAWNEE240.twinmeireso240,"opBurstRadius","burstRadius"); }
 function twinmeiresoHitLoss240(){ return _nhRuneProp("shwnWard240",()=>SHAWNEE240.twinmeireso240,"runeHitLoss","hitLoss"); }
 function shwnOther240(e){ return _nhTwinOther(e,"leftmei240","rightmei240"); }
-function shwnDmgMul240(e){ if(!e||(e.type!=="leftmei240"&&e.type!=="rightmei240")) return 1; return shwnOther240(e)? SHAWNEE240.twinmeireso240.twinDmgMul : 1; } /* WAVE-240-SHAWNEE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function shwnDmgMul240(e){return _nhTwinDmg(e,"leftmei240","rightmei240",()=>shwnOther240(e),()=>SHAWNEE240.twinmeireso240);} /* WAVE-240-SHAWNEE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function shwnAtkMul240(e){ if(!e||(e.type!=="leftmei240"&&e.type!=="rightmei240")) return 1; return shwnOther240(e)? 1 : SHAWNEE240.twinmeireso240.enrageAtkMul; } /* WAVE-240-SHAWNEE：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function shwnEcho240(e,dmg){ const c=shwnState240(); if(!c||c.echoing||!(dmg>0)) return 0; const o=shwnOther240(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinmeiresoWard240"))? SHAWNEE240.twinmeireso240.runeEchoPct : SHAWNEE240.twinmeireso240.echoPct); /* WAVE-240-SHAWNEE：雙沬符迴響 runeEchoPct（shwnEcho240 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙沬迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-240-SHAWNEE：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function shwnHurt240(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourmei240")||{type:"devourmei240",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-240-SHAWNEE：沬裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -39944,7 +39948,7 @@ function twinmeiresoBurst240(){ if(!G||!G.player||!G.enemies) return 0; const c=
   return n; } /* WAVE-240-SHAWNEE 雙沬共鳴：疊滿清空＋雙沬裂擊 */
 function twinmeiresoOnPlayerHit240(e, dmg){ const c=(G)?G.shwn240:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinmeiresoHitLoss240()); return c.layers; } /* WAVE-240-SHAWNEE：受擊共鳴層 −1（沙瓦尼符 −0） */
 function meiBlastInside240(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>meiRadius240()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=SHAWNEE240.meitide240.gazeConeDeg*Math.PI/180; } /* WAVE-240-SHAWNEE 沬裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function shwnStoneSpdMul240(){ const c=(G)?G.shwn240:null; return (c&&c.stoneT>0)? SHAWNEE240.meitide240.petrifySpdMul : 1; } /* WAVE-240-SHAWNEE：緩速期玩家移速（玩家移速鏈消費） */
+function shwnStoneSpdMul240(){return _nhStoneSpd("shwn240",()=>SHAWNEE240.meitide240);} /* WAVE-240-SHAWNEE：緩速期玩家移速（玩家移速鏈消費） */
 function meiBlastResolve240(st,p){ if(!st||!p) return 0;
   if(meiBlastInside240(st,p)){ const c=shwnState240(); if(c) c.stoneT=Math.max(c.stoneT||0,SHAWNEE240.meitide240.petrifyS); dmgNum(p.x,p.y-64,"沬裂擊・緩速 "+SHAWNEE240.meitide240.petrifyS+" 秒（移速 ×"+SHAWNEE240.meitide240.petrifySpdMul+"）","#fff3e0",true); return shwnHurt240(meiBlastDmg240(),"沬裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-240-SHAWNEE 沬裂擊 */
@@ -40030,7 +40034,7 @@ function biLeanAng239(){ if(!G) return 0; return (Math.floor((G.time||0)/bitideC
 function biLeanArrow239(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(biLeanAng239()/(Math.PI/4))%8]; }
 function biDriftSpd239(){ let d=WENDAT239.bitide239.driftSpd; if(gearTier("caibi239")>0) d=Math.min(d, WENDAT239.bitide239.gearDriftSpd); if(hasRuneCond("bitideWard239")) d=Math.min(d, WENDAT239.bitide239.runeDriftSpd); return d; }
 function biAgainstMul239(){ let m=WENDAT239.bitide239.againstMul; if(gearTier("caibi239")>0) m=Math.max(m, WENDAT239.bitide239.gearAgainstMul); if(hasRuneCond("wndtWard239")) m=Math.max(m, WENDAT239.bitide239.runeAgainstMul); return m; }
-function biSpdMul239(v){ if(!v||(!v.x&&!v.y)||biPhase239()!=="window") return 1; const a=biLeanAng239(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(WENDAT239.bitide239.withMul-1)*dot; return 1-(1-biAgainstMul239())*(-dot); } /* WAVE-239-WENDAT：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function biSpdMul239(v){return _nhLeanSpd(v,()=>biPhase239(),()=>biLeanAng239(),()=>biAgainstMul239(),()=>WENDAT239.bitide239);} /* WAVE-239-WENDAT：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function biBlastDmg239(){return _nhGearProp("weibi239",()=>WENDAT239.bitide239,"gearBlastDmg","blastDmg");}
 function biBlastTeleS239(){return _nhGearProp("weibi239",()=>WENDAT239.bitide239,"gearBlastTeleS","blastTeleS");}
 function biRadius239(){ return _nhRuneProp("bitideWard239",()=>WENDAT239.bitide239,"runeRadius","radius"); }
@@ -40042,7 +40046,7 @@ function twinbiresoBurstDmg239(){ return WENDAT239.twinbireso239.burstDmg; }
 function twinbiresoBurstRadius239(){ return _nhOpProp("bianbi239",()=>WENDAT239.twinbireso239,"opBurstRadius","burstRadius"); }
 function twinbiresoHitLoss239(){ return _nhRuneProp("wndtWard239",()=>WENDAT239.twinbireso239,"runeHitLoss","hitLoss"); }
 function wndtOther239(e){ return _nhTwinOther(e,"leftbi239","rightbi239"); }
-function wndtDmgMul239(e){ if(!e||(e.type!=="leftbi239"&&e.type!=="rightbi239")) return 1; return wndtOther239(e)? WENDAT239.twinbireso239.twinDmgMul : 1; } /* WAVE-239-WENDAT：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function wndtDmgMul239(e){return _nhTwinDmg(e,"leftbi239","rightbi239",()=>wndtOther239(e),()=>WENDAT239.twinbireso239);} /* WAVE-239-WENDAT：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function wndtAtkMul239(e){ if(!e||(e.type!=="leftbi239"&&e.type!=="rightbi239")) return 1; return wndtOther239(e)? 1 : WENDAT239.twinbireso239.enrageAtkMul; } /* WAVE-239-WENDAT：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function wndtEcho239(e,dmg){ const c=wndtState239(); if(!c||c.echoing||!(dmg>0)) return 0; const o=wndtOther239(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinbiresoWard239"))? WENDAT239.twinbireso239.runeEchoPct : WENDAT239.twinbireso239.echoPct); /* WAVE-239-WENDAT：雙沘符迴響 runeEchoPct（wndtEcho239 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙沘迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-239-WENDAT：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function wndtHurt239(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourbi239")||{type:"devourbi239",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-239-WENDAT：沘裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -40053,7 +40057,7 @@ function twinbiresoBurst239(){ if(!G||!G.player||!G.enemies) return 0; const c=w
   return n; } /* WAVE-239-WENDAT 雙沘共鳴：疊滿清空＋雙沘裂擊 */
 function twinbiresoOnPlayerHit239(e, dmg){ const c=(G)?G.wndt239:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinbiresoHitLoss239()); return c.layers; } /* WAVE-239-WENDAT：受擊共鳴層 −1（溫達特符 −0） */
 function biBlastInside239(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>biRadius239()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=WENDAT239.bitide239.gazeConeDeg*Math.PI/180; } /* WAVE-239-WENDAT 沘裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function wndtStoneSpdMul239(){ const c=(G)?G.wndt239:null; return (c&&c.stoneT>0)? WENDAT239.bitide239.petrifySpdMul : 1; } /* WAVE-239-WENDAT：緩速期玩家移速（玩家移速鏈消費） */
+function wndtStoneSpdMul239(){return _nhStoneSpd("wndt239",()=>WENDAT239.bitide239);} /* WAVE-239-WENDAT：緩速期玩家移速（玩家移速鏈消費） */
 function biBlastResolve239(st,p){ if(!st||!p) return 0;
   if(biBlastInside239(st,p)){ const c=wndtState239(); if(c) c.stoneT=Math.max(c.stoneT||0,WENDAT239.bitide239.petrifyS); dmgNum(p.x,p.y-64,"沘裂擊・緩速 "+WENDAT239.bitide239.petrifyS+" 秒（移速 ×"+WENDAT239.bitide239.petrifySpdMul+"）","#fff3e0",true); return wndtHurt239(biBlastDmg239(),"沘裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-239-WENDAT 沘裂擊 */
@@ -40139,7 +40143,7 @@ function wenLeanAng238(){ if(!G) return 0; return (Math.floor((G.time||0)/wentid
 function wenLeanArrow238(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(wenLeanAng238()/(Math.PI/4))%8]; }
 function wenDriftSpd238(){ let d=ATIKAMEKW238.wentide238.driftSpd; if(gearTier("caiwen238")>0) d=Math.min(d, ATIKAMEKW238.wentide238.gearDriftSpd); if(hasRuneCond("wentideWard238")) d=Math.min(d, ATIKAMEKW238.wentide238.runeDriftSpd); return d; }
 function wenAgainstMul238(){ let m=ATIKAMEKW238.wentide238.againstMul; if(gearTier("caiwen238")>0) m=Math.max(m, ATIKAMEKW238.wentide238.gearAgainstMul); if(hasRuneCond("atkmWard238")) m=Math.max(m, ATIKAMEKW238.wentide238.runeAgainstMul); return m; }
-function wenSpdMul238(v){ if(!v||(!v.x&&!v.y)||wenPhase238()!=="window") return 1; const a=wenLeanAng238(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(ATIKAMEKW238.wentide238.withMul-1)*dot; return 1-(1-wenAgainstMul238())*(-dot); } /* WAVE-238-ATIKAMEKW：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function wenSpdMul238(v){return _nhLeanSpd(v,()=>wenPhase238(),()=>wenLeanAng238(),()=>wenAgainstMul238(),()=>ATIKAMEKW238.wentide238);} /* WAVE-238-ATIKAMEKW：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function wenBlastDmg238(){return _nhGearProp("weiwen238",()=>ATIKAMEKW238.wentide238,"gearBlastDmg","blastDmg");}
 function wenBlastTeleS238(){return _nhGearProp("weiwen238",()=>ATIKAMEKW238.wentide238,"gearBlastTeleS","blastTeleS");}
 function wenRadius238(){ return _nhRuneProp("wentideWard238",()=>ATIKAMEKW238.wentide238,"runeRadius","radius"); }
@@ -40151,7 +40155,7 @@ function twinwenresoBurstDmg238(){ return ATIKAMEKW238.twinwenreso238.burstDmg; 
 function twinwenresoBurstRadius238(){ return _nhOpProp("bianwen238",()=>ATIKAMEKW238.twinwenreso238,"opBurstRadius","burstRadius"); }
 function twinwenresoHitLoss238(){ return _nhRuneProp("atkmWard238",()=>ATIKAMEKW238.twinwenreso238,"runeHitLoss","hitLoss"); }
 function atkmOther238(e){ return _nhTwinOther(e,"leftwen238","rightwen238"); }
-function atkmDmgMul238(e){ if(!e||(e.type!=="leftwen238"&&e.type!=="rightwen238")) return 1; return atkmOther238(e)? ATIKAMEKW238.twinwenreso238.twinDmgMul : 1; } /* WAVE-238-ATIKAMEKW：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function atkmDmgMul238(e){return _nhTwinDmg(e,"leftwen238","rightwen238",()=>atkmOther238(e),()=>ATIKAMEKW238.twinwenreso238);} /* WAVE-238-ATIKAMEKW：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function atkmAtkMul238(e){ if(!e||(e.type!=="leftwen238"&&e.type!=="rightwen238")) return 1; return atkmOther238(e)? 1 : ATIKAMEKW238.twinwenreso238.enrageAtkMul; } /* WAVE-238-ATIKAMEKW：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function atkmEcho238(e,dmg){ const c=atkmState238(); if(!c||c.echoing||!(dmg>0)) return 0; const o=atkmOther238(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinwenresoWard238"))? ATIKAMEKW238.twinwenreso238.runeEchoPct : ATIKAMEKW238.twinwenreso238.echoPct); /* WAVE-238-ATIKAMEKW：雙汄符迴響 runeEchoPct（atkmEcho238 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙汄迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-238-ATIKAMEKW：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function atkmHurt238(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourwen238")||{type:"devourwen238",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-238-ATIKAMEKW：汄裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -40162,7 +40166,7 @@ function twinwenresoBurst238(){ if(!G||!G.player||!G.enemies) return 0; const c=
   return n; } /* WAVE-238-ATIKAMEKW 雙汄共鳴：疊滿清空＋雙汄裂擊 */
 function twinwenresoOnPlayerHit238(e, dmg){ const c=(G)?G.atkm238:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinwenresoHitLoss238()); return c.layers; } /* WAVE-238-ATIKAMEKW：受擊共鳴層 −1（阿蒂卡梅克符 −0） */
 function wenBlastInside238(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>wenRadius238()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=ATIKAMEKW238.wentide238.gazeConeDeg*Math.PI/180; } /* WAVE-238-ATIKAMEKW 汄裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function atkmStoneSpdMul238(){ const c=(G)?G.atkm238:null; return (c&&c.stoneT>0)? ATIKAMEKW238.wentide238.petrifySpdMul : 1; } /* WAVE-238-ATIKAMEKW：緩速期玩家移速（玩家移速鏈消費） */
+function atkmStoneSpdMul238(){return _nhStoneSpd("atkm238",()=>ATIKAMEKW238.wentide238);} /* WAVE-238-ATIKAMEKW：緩速期玩家移速（玩家移速鏈消費） */
 function wenBlastResolve238(st,p){ if(!st||!p) return 0;
   if(wenBlastInside238(st,p)){ const c=atkmState238(); if(c) c.stoneT=Math.max(c.stoneT||0,ATIKAMEKW238.wentide238.petrifyS); dmgNum(p.x,p.y-64,"汄裂擊・緩速 "+ATIKAMEKW238.wentide238.petrifyS+" 秒（移速 ×"+ATIKAMEKW238.wentide238.petrifySpdMul+"）","#fff3e0",true); return atkmHurt238(wenBlastDmg238(),"汄裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-238-ATIKAMEKW 汄裂擊 */
@@ -40248,7 +40252,7 @@ function yiLeanAng237(){ if(!G) return 0; return (Math.floor((G.time||0)/yitideC
 function yiLeanArrow237(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(yiLeanAng237()/(Math.PI/4))%8]; }
 function yiDriftSpd237(){ let d=NASKAPI237.yitide237.driftSpd; if(gearTier("caiyi237")>0) d=Math.min(d, NASKAPI237.yitide237.gearDriftSpd); if(hasRuneCond("yitideWard237")) d=Math.min(d, NASKAPI237.yitide237.runeDriftSpd); return d; }
 function yiAgainstMul237(){ let m=NASKAPI237.yitide237.againstMul; if(gearTier("caiyi237")>0) m=Math.max(m, NASKAPI237.yitide237.gearAgainstMul); if(hasRuneCond("nskWard237")) m=Math.max(m, NASKAPI237.yitide237.runeAgainstMul); return m; }
-function yiSpdMul237(v){ if(!v||(!v.x&&!v.y)||yiPhase237()!=="window") return 1; const a=yiLeanAng237(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(NASKAPI237.yitide237.withMul-1)*dot; return 1-(1-yiAgainstMul237())*(-dot); } /* WAVE-237-NASKAPI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function yiSpdMul237(v){return _nhLeanSpd(v,()=>yiPhase237(),()=>yiLeanAng237(),()=>yiAgainstMul237(),()=>NASKAPI237.yitide237);} /* WAVE-237-NASKAPI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function yiBlastDmg237(){return _nhGearProp("weiyi237",()=>NASKAPI237.yitide237,"gearBlastDmg","blastDmg");}
 function yiBlastTeleS237(){return _nhGearProp("weiyi237",()=>NASKAPI237.yitide237,"gearBlastTeleS","blastTeleS");}
 function yiRadius237(){ return _nhRuneProp("yitideWard237",()=>NASKAPI237.yitide237,"runeRadius","radius"); }
@@ -40260,7 +40264,7 @@ function twinyiresoBurstDmg237(){ return NASKAPI237.twinyireso237.burstDmg; }
 function twinyiresoBurstRadius237(){ return _nhOpProp("bianyi237",()=>NASKAPI237.twinyireso237,"opBurstRadius","burstRadius"); }
 function twinyiresoHitLoss237(){ return _nhRuneProp("nskWard237",()=>NASKAPI237.twinyireso237,"runeHitLoss","hitLoss"); }
 function nskOther237(e){ return _nhTwinOther(e,"leftyi237","rightyi237"); }
-function nskDmgMul237(e){ if(!e||(e.type!=="leftyi237"&&e.type!=="rightyi237")) return 1; return nskOther237(e)? NASKAPI237.twinyireso237.twinDmgMul : 1; } /* WAVE-237-NASKAPI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function nskDmgMul237(e){return _nhTwinDmg(e,"leftyi237","rightyi237",()=>nskOther237(e),()=>NASKAPI237.twinyireso237);} /* WAVE-237-NASKAPI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function nskAtkMul237(e){ if(!e||(e.type!=="leftyi237"&&e.type!=="rightyi237")) return 1; return nskOther237(e)? 1 : NASKAPI237.twinyireso237.enrageAtkMul; } /* WAVE-237-NASKAPI：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function nskEcho237(e,dmg){ const c=nskState237(); if(!c||c.echoing||!(dmg>0)) return 0; const o=nskOther237(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinyiresoWard237"))? NASKAPI237.twinyireso237.runeEchoPct : NASKAPI237.twinyireso237.echoPct); /* WAVE-237-NASKAPI：雙沂符迴響 runeEchoPct（nskEcho237 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙沂迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-237-NASKAPI：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function nskHurt237(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devouryi237")||{type:"devouryi237",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-237-NASKAPI：沂裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -40271,7 +40275,7 @@ function twinyiresoBurst237(){ if(!G||!G.player||!G.enemies) return 0; const c=n
   return n; } /* WAVE-237-NASKAPI 雙沂共鳴：疊滿清空＋雙沂裂擊 */
 function twinyiresoOnPlayerHit237(e, dmg){ const c=(G)?G.nsk237:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinyiresoHitLoss237()); return c.layers; } /* WAVE-237-NASKAPI：受擊共鳴層 −1（納斯卡皮符 −0） */
 function yiBlastInside237(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>yiRadius237()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=NASKAPI237.yitide237.gazeConeDeg*Math.PI/180; } /* WAVE-237-NASKAPI 沂裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function nskStoneSpdMul237(){ const c=(G)?G.nsk237:null; return (c&&c.stoneT>0)? NASKAPI237.yitide237.petrifySpdMul : 1; } /* WAVE-237-NASKAPI：緩速期玩家移速（玩家移速鏈消費） */
+function nskStoneSpdMul237(){return _nhStoneSpd("nsk237",()=>NASKAPI237.yitide237);} /* WAVE-237-NASKAPI：緩速期玩家移速（玩家移速鏈消費） */
 function yiBlastResolve237(st,p){ if(!st||!p) return 0;
   if(yiBlastInside237(st,p)){ const c=nskState237(); if(c) c.stoneT=Math.max(c.stoneT||0,NASKAPI237.yitide237.petrifyS); dmgNum(p.x,p.y-64,"沂裂擊・緩速 "+NASKAPI237.yitide237.petrifyS+" 秒（移速 ×"+NASKAPI237.yitide237.petrifySpdMul+"）","#fff3e0",true); return nskHurt237(yiBlastDmg237(),"沂裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-237-NASKAPI 沂裂擊 */
@@ -40357,7 +40361,7 @@ function yuanLeanAng236(){ if(!G) return 0; return (Math.floor((G.time||0)/yuant
 function yuanLeanArrow236(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(yuanLeanAng236()/(Math.PI/4))%8]; }
 function yuanDriftSpd236(){ let d=MIKMAQ236.yuantide236.driftSpd; if(gearTier("caiyuan236")>0) d=Math.min(d, MIKMAQ236.yuantide236.gearDriftSpd); if(hasRuneCond("yuantideWard236")) d=Math.min(d, MIKMAQ236.yuantide236.runeDriftSpd); return d; }
 function yuanAgainstMul236(){ let m=MIKMAQ236.yuantide236.againstMul; if(gearTier("caiyuan236")>0) m=Math.max(m, MIKMAQ236.yuantide236.gearAgainstMul); if(hasRuneCond("mkmWard236")) m=Math.max(m, MIKMAQ236.yuantide236.runeAgainstMul); return m; }
-function yuanSpdMul236(v){ if(!v||(!v.x&&!v.y)||yuanPhase236()!=="window") return 1; const a=yuanLeanAng236(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(MIKMAQ236.yuantide236.withMul-1)*dot; return 1-(1-yuanAgainstMul236())*(-dot); } /* WAVE-236-MIKMAQ：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function yuanSpdMul236(v){return _nhLeanSpd(v,()=>yuanPhase236(),()=>yuanLeanAng236(),()=>yuanAgainstMul236(),()=>MIKMAQ236.yuantide236);} /* WAVE-236-MIKMAQ：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function yuanBlastDmg236(){return _nhGearProp("weiyuan236",()=>MIKMAQ236.yuantide236,"gearBlastDmg","blastDmg");}
 function yuanBlastTeleS236(){return _nhGearProp("weiyuan236",()=>MIKMAQ236.yuantide236,"gearBlastTeleS","blastTeleS");}
 function yuanRadius236(){ return _nhRuneProp("yuantideWard236",()=>MIKMAQ236.yuantide236,"runeRadius","radius"); }
@@ -40369,7 +40373,7 @@ function twinyuanresoBurstDmg236(){ return MIKMAQ236.twinyuanreso236.burstDmg; }
 function twinyuanresoBurstRadius236(){ return _nhOpProp("bianyuan236",()=>MIKMAQ236.twinyuanreso236,"opBurstRadius","burstRadius"); }
 function twinyuanresoHitLoss236(){ return _nhRuneProp("mkmWard236",()=>MIKMAQ236.twinyuanreso236,"runeHitLoss","hitLoss"); }
 function mkmOther236(e){ return _nhTwinOther(e,"leftyuan236","rightyuan236"); }
-function mkmDmgMul236(e){ if(!e||(e.type!=="leftyuan236"&&e.type!=="rightyuan236")) return 1; return mkmOther236(e)? MIKMAQ236.twinyuanreso236.twinDmgMul : 1; } /* WAVE-236-MIKMAQ：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function mkmDmgMul236(e){return _nhTwinDmg(e,"leftyuan236","rightyuan236",()=>mkmOther236(e),()=>MIKMAQ236.twinyuanreso236);} /* WAVE-236-MIKMAQ：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function mkmAtkMul236(e){ if(!e||(e.type!=="leftyuan236"&&e.type!=="rightyuan236")) return 1; return mkmOther236(e)? 1 : MIKMAQ236.twinyuanreso236.enrageAtkMul; } /* WAVE-236-MIKMAQ：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function mkmEcho236(e,dmg){ const c=mkmState236(); if(!c||c.echoing||!(dmg>0)) return 0; const o=mkmOther236(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinyuanresoWard236"))? MIKMAQ236.twinyuanreso236.runeEchoPct : MIKMAQ236.twinyuanreso236.echoPct); /* WAVE-236-MIKMAQ：雙沅符迴響 runeEchoPct（mkmEcho236 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙沅迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-236-MIKMAQ：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function mkmHurt236(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devouryuan236")||{type:"devouryuan236",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-236-MIKMAQ：沅裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -40380,7 +40384,7 @@ function twinyuanresoBurst236(){ if(!G||!G.player||!G.enemies) return 0; const c
   return n; } /* WAVE-236-MIKMAQ 雙沅共鳴：疊滿清空＋雙沅裂擊 */
 function twinyuanresoOnPlayerHit236(e, dmg){ const c=(G)?G.mkm236:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinyuanresoHitLoss236()); return c.layers; } /* WAVE-236-MIKMAQ：受擊共鳴層 −1（米克馬克符 −0） */
 function yuanBlastInside236(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>yuanRadius236()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=MIKMAQ236.yuantide236.gazeConeDeg*Math.PI/180; } /* WAVE-236-MIKMAQ 沅裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function mkmStoneSpdMul236(){ const c=(G)?G.mkm236:null; return (c&&c.stoneT>0)? MIKMAQ236.yuantide236.petrifySpdMul : 1; } /* WAVE-236-MIKMAQ：緩速期玩家移速（玩家移速鏈消費） */
+function mkmStoneSpdMul236(){return _nhStoneSpd("mkm236",()=>MIKMAQ236.yuantide236);} /* WAVE-236-MIKMAQ：緩速期玩家移速（玩家移速鏈消費） */
 function yuanBlastResolve236(st,p){ if(!st||!p) return 0;
   if(yuanBlastInside236(st,p)){ const c=mkmState236(); if(c) c.stoneT=Math.max(c.stoneT||0,MIKMAQ236.yuantide236.petrifyS); dmgNum(p.x,p.y-64,"沅裂擊・緩速 "+MIKMAQ236.yuantide236.petrifyS+" 秒（移速 ×"+MIKMAQ236.yuantide236.petrifySpdMul+"）","#fff3e0",true); return mkmHurt236(yuanBlastDmg236(),"沅裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-236-MIKMAQ 沅裂擊 */
@@ -40466,7 +40470,7 @@ function yunLeanAng235(){ if(!G) return 0; return (Math.floor((G.time||0)/yuntid
 function yunLeanArrow235(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(yunLeanAng235()/(Math.PI/4))%8]; }
 function yunDriftSpd235(){ let d=MALISEET235.yuntide235.driftSpd; if(gearTier("caiyun235")>0) d=Math.min(d, MALISEET235.yuntide235.gearDriftSpd); if(hasRuneCond("yuntideWard235")) d=Math.min(d, MALISEET235.yuntide235.runeDriftSpd); return d; }
 function yunAgainstMul235(){ let m=MALISEET235.yuntide235.againstMul; if(gearTier("caiyun235")>0) m=Math.max(m, MALISEET235.yuntide235.gearAgainstMul); if(hasRuneCond("mlsWard235")) m=Math.max(m, MALISEET235.yuntide235.runeAgainstMul); return m; }
-function yunSpdMul235(v){ if(!v||(!v.x&&!v.y)||yunPhase235()!=="window") return 1; const a=yunLeanAng235(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(MALISEET235.yuntide235.withMul-1)*dot; return 1-(1-yunAgainstMul235())*(-dot); } /* WAVE-235-MALISEET：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function yunSpdMul235(v){return _nhLeanSpd(v,()=>yunPhase235(),()=>yunLeanAng235(),()=>yunAgainstMul235(),()=>MALISEET235.yuntide235);} /* WAVE-235-MALISEET：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function yunBlastDmg235(){return _nhGearProp("weiyun235",()=>MALISEET235.yuntide235,"gearBlastDmg","blastDmg");}
 function yunBlastTeleS235(){return _nhGearProp("weiyun235",()=>MALISEET235.yuntide235,"gearBlastTeleS","blastTeleS");}
 function yunRadius235(){ return _nhRuneProp("yuntideWard235",()=>MALISEET235.yuntide235,"runeRadius","radius"); }
@@ -40478,7 +40482,7 @@ function twinyunresoBurstDmg235(){ return MALISEET235.twinyunreso235.burstDmg; }
 function twinyunresoBurstRadius235(){ return _nhOpProp("bianyun235",()=>MALISEET235.twinyunreso235,"opBurstRadius","burstRadius"); }
 function twinyunresoHitLoss235(){ return _nhRuneProp("mlsWard235",()=>MALISEET235.twinyunreso235,"runeHitLoss","hitLoss"); }
 function mlsOther235(e){ return _nhTwinOther(e,"leftyun235","rightyun235"); }
-function mlsDmgMul235(e){ if(!e||(e.type!=="leftyun235"&&e.type!=="rightyun235")) return 1; return mlsOther235(e)? MALISEET235.twinyunreso235.twinDmgMul : 1; } /* WAVE-235-MALISEET：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function mlsDmgMul235(e){return _nhTwinDmg(e,"leftyun235","rightyun235",()=>mlsOther235(e),()=>MALISEET235.twinyunreso235);} /* WAVE-235-MALISEET：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function mlsAtkMul235(e){ if(!e||(e.type!=="leftyun235"&&e.type!=="rightyun235")) return 1; return mlsOther235(e)? 1 : MALISEET235.twinyunreso235.enrageAtkMul; } /* WAVE-235-MALISEET：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function mlsEcho235(e,dmg){ const c=mlsState235(); if(!c||c.echoing||!(dmg>0)) return 0; const o=mlsOther235(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinyunresoWard235"))? MALISEET235.twinyunreso235.runeEchoPct : MALISEET235.twinyunreso235.echoPct); /* WAVE-235-MALISEET：雙澐符迴響 runeEchoPct（mlsEcho235 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澐迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-235-MALISEET：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function mlsHurt235(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devouryun235")||{type:"devouryun235",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-235-MALISEET：澐裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -40489,7 +40493,7 @@ function twinyunresoBurst235(){ if(!G||!G.player||!G.enemies) return 0; const c=
   return n; } /* WAVE-235-MALISEET 雙澐共鳴：疊滿清空＋雙澐裂擊 */
 function twinyunresoOnPlayerHit235(e, dmg){ const c=(G)?G.mls235:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinyunresoHitLoss235()); return c.layers; } /* WAVE-235-MALISEET：受擊共鳴層 −1（馬利西特符 −0） */
 function yunBlastInside235(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>yunRadius235()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=MALISEET235.yuntide235.gazeConeDeg*Math.PI/180; } /* WAVE-235-MALISEET 澐裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function mlsStoneSpdMul235(){ const c=(G)?G.mls235:null; return (c&&c.stoneT>0)? MALISEET235.yuntide235.petrifySpdMul : 1; } /* WAVE-235-MALISEET：緩速期玩家移速（玩家移速鏈消費） */
+function mlsStoneSpdMul235(){return _nhStoneSpd("mls235",()=>MALISEET235.yuntide235);} /* WAVE-235-MALISEET：緩速期玩家移速（玩家移速鏈消費） */
 function yunBlastResolve235(st,p){ if(!st||!p) return 0;
   if(yunBlastInside235(st,p)){ const c=mlsState235(); if(c) c.stoneT=Math.max(c.stoneT||0,MALISEET235.yuntide235.petrifyS); dmgNum(p.x,p.y-64,"澐裂擊・緩速 "+MALISEET235.yuntide235.petrifyS+" 秒（移速 ×"+MALISEET235.yuntide235.petrifySpdMul+"）","#fff3e0",true); return mlsHurt235(yunBlastDmg235(),"澐裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-235-MALISEET 澐裂擊 */
@@ -40575,7 +40579,7 @@ function mingLeanAng234(){ if(!G) return 0; return (Math.floor((G.time||0)/mingt
 function mingLeanArrow234(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(mingLeanAng234()/(Math.PI/4))%8]; }
 function mingDriftSpd234(){ let d=PASSAMAQUODDY234.mingtide234.driftSpd; if(gearTier("caiming234")>0) d=Math.min(d, PASSAMAQUODDY234.mingtide234.gearDriftSpd); if(hasRuneCond("mingtideWard234")) d=Math.min(d, PASSAMAQUODDY234.mingtide234.runeDriftSpd); return d; }
 function mingAgainstMul234(){ let m=PASSAMAQUODDY234.mingtide234.againstMul; if(gearTier("caiming234")>0) m=Math.max(m, PASSAMAQUODDY234.mingtide234.gearAgainstMul); if(hasRuneCond("psqWard234")) m=Math.max(m, PASSAMAQUODDY234.mingtide234.runeAgainstMul); return m; }
-function mingSpdMul234(v){ if(!v||(!v.x&&!v.y)||mingPhase234()!=="window") return 1; const a=mingLeanAng234(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(PASSAMAQUODDY234.mingtide234.withMul-1)*dot; return 1-(1-mingAgainstMul234())*(-dot); } /* WAVE-234-PASSAMAQUODDY：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function mingSpdMul234(v){return _nhLeanSpd(v,()=>mingPhase234(),()=>mingLeanAng234(),()=>mingAgainstMul234(),()=>PASSAMAQUODDY234.mingtide234);} /* WAVE-234-PASSAMAQUODDY：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function mingBlastDmg234(){return _nhGearProp("weiming234",()=>PASSAMAQUODDY234.mingtide234,"gearBlastDmg","blastDmg");}
 function mingBlastTeleS234(){return _nhGearProp("weiming234",()=>PASSAMAQUODDY234.mingtide234,"gearBlastTeleS","blastTeleS");}
 function mingRadius234(){ return _nhRuneProp("mingtideWard234",()=>PASSAMAQUODDY234.mingtide234,"runeRadius","radius"); }
@@ -40587,7 +40591,7 @@ function twinmingresoBurstDmg234(){ return PASSAMAQUODDY234.twinmingreso234.burs
 function twinmingresoBurstRadius234(){ return _nhOpProp("bianming234",()=>PASSAMAQUODDY234.twinmingreso234,"opBurstRadius","burstRadius"); }
 function twinmingresoHitLoss234(){ return _nhRuneProp("psqWard234",()=>PASSAMAQUODDY234.twinmingreso234,"runeHitLoss","hitLoss"); }
 function psqOther234(e){ return _nhTwinOther(e,"leftming234","rightming234"); }
-function psqDmgMul234(e){ if(!e||(e.type!=="leftming234"&&e.type!=="rightming234")) return 1; return psqOther234(e)? PASSAMAQUODDY234.twinmingreso234.twinDmgMul : 1; } /* WAVE-234-PASSAMAQUODDY：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function psqDmgMul234(e){return _nhTwinDmg(e,"leftming234","rightming234",()=>psqOther234(e),()=>PASSAMAQUODDY234.twinmingreso234);} /* WAVE-234-PASSAMAQUODDY：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function psqAtkMul234(e){ if(!e||(e.type!=="leftming234"&&e.type!=="rightming234")) return 1; return psqOther234(e)? 1 : PASSAMAQUODDY234.twinmingreso234.enrageAtkMul; } /* WAVE-234-PASSAMAQUODDY：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function psqEcho234(e,dmg){ const c=psqState234(); if(!c||c.echoing||!(dmg>0)) return 0; const o=psqOther234(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinmingresoWard234"))? PASSAMAQUODDY234.twinmingreso234.runeEchoPct : PASSAMAQUODDY234.twinmingreso234.echoPct); /* WAVE-234-PASSAMAQUODDY：雙洺符迴響 runeEchoPct（psqEcho234 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙洺迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-234-PASSAMAQUODDY：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function psqHurt234(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourming234")||{type:"devourming234",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-234-PASSAMAQUODDY：洺裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -40598,7 +40602,7 @@ function twinmingresoBurst234(){ if(!G||!G.player||!G.enemies) return 0; const c
   return n; } /* WAVE-234-PASSAMAQUODDY 雙洺共鳴：疊滿清空＋雙洺裂擊 */
 function twinmingresoOnPlayerHit234(e, dmg){ const c=(G)?G.psq234:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinmingresoHitLoss234()); return c.layers; } /* WAVE-234-PASSAMAQUODDY：受擊共鳴層 −1（帕薩馬科迪符 −0） */
 function mingBlastInside234(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>mingRadius234()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=PASSAMAQUODDY234.mingtide234.gazeConeDeg*Math.PI/180; } /* WAVE-234-PASSAMAQUODDY 洺裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function psqStoneSpdMul234(){ const c=(G)?G.psq234:null; return (c&&c.stoneT>0)? PASSAMAQUODDY234.mingtide234.petrifySpdMul : 1; } /* WAVE-234-PASSAMAQUODDY：緩速期玩家移速（玩家移速鏈消費） */
+function psqStoneSpdMul234(){return _nhStoneSpd("psq234",()=>PASSAMAQUODDY234.mingtide234);} /* WAVE-234-PASSAMAQUODDY：緩速期玩家移速（玩家移速鏈消費） */
 function mingBlastResolve234(st,p){ if(!st||!p) return 0;
   if(mingBlastInside234(st,p)){ const c=psqState234(); if(c) c.stoneT=Math.max(c.stoneT||0,PASSAMAQUODDY234.mingtide234.petrifyS); dmgNum(p.x,p.y-64,"洺裂擊・緩速 "+PASSAMAQUODDY234.mingtide234.petrifyS+" 秒（移速 ×"+PASSAMAQUODDY234.mingtide234.petrifySpdMul+"）","#fff3e0",true); return psqHurt234(mingBlastDmg234(),"洺裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-234-PASSAMAQUODDY 洺裂擊 */
@@ -40684,7 +40688,7 @@ function lingLeanAng233(){ if(!G) return 0; return (Math.floor((G.time||0)/lingt
 function lingLeanArrow233(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(lingLeanAng233()/(Math.PI/4))%8]; }
 function lingDriftSpd233(){ let d=PENOBSCOT233.lingtide233.driftSpd; if(gearTier("cailing233")>0) d=Math.min(d, PENOBSCOT233.lingtide233.gearDriftSpd); if(hasRuneCond("lingtideWard233")) d=Math.min(d, PENOBSCOT233.lingtide233.runeDriftSpd); return d; }
 function lingAgainstMul233(){ let m=PENOBSCOT233.lingtide233.againstMul; if(gearTier("cailing233")>0) m=Math.max(m, PENOBSCOT233.lingtide233.gearAgainstMul); if(hasRuneCond("pnbWard233")) m=Math.max(m, PENOBSCOT233.lingtide233.runeAgainstMul); return m; }
-function lingSpdMul233(v){ if(!v||(!v.x&&!v.y)||lingPhase233()!=="window") return 1; const a=lingLeanAng233(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(PENOBSCOT233.lingtide233.withMul-1)*dot; return 1-(1-lingAgainstMul233())*(-dot); } /* WAVE-233-PENOBSCOT：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function lingSpdMul233(v){return _nhLeanSpd(v,()=>lingPhase233(),()=>lingLeanAng233(),()=>lingAgainstMul233(),()=>PENOBSCOT233.lingtide233);} /* WAVE-233-PENOBSCOT：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function lingBlastDmg233(){return _nhGearProp("weiling233",()=>PENOBSCOT233.lingtide233,"gearBlastDmg","blastDmg");}
 function lingBlastTeleS233(){return _nhGearProp("weiling233",()=>PENOBSCOT233.lingtide233,"gearBlastTeleS","blastTeleS");}
 function lingRadius233(){ return _nhRuneProp("lingtideWard233",()=>PENOBSCOT233.lingtide233,"runeRadius","radius"); }
@@ -40696,7 +40700,7 @@ function twinlingresoBurstDmg233(){ return PENOBSCOT233.twinlingreso233.burstDmg
 function twinlingresoBurstRadius233(){ return _nhOpProp("bianling233",()=>PENOBSCOT233.twinlingreso233,"opBurstRadius","burstRadius"); }
 function twinlingresoHitLoss233(){ return _nhRuneProp("pnbWard233",()=>PENOBSCOT233.twinlingreso233,"runeHitLoss","hitLoss"); }
 function pnbOther233(e){ return _nhTwinOther(e,"leftling233","rightling233"); }
-function pnbDmgMul233(e){ if(!e||(e.type!=="leftling233"&&e.type!=="rightling233")) return 1; return pnbOther233(e)? PENOBSCOT233.twinlingreso233.twinDmgMul : 1; } /* WAVE-233-PENOBSCOT：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function pnbDmgMul233(e){return _nhTwinDmg(e,"leftling233","rightling233",()=>pnbOther233(e),()=>PENOBSCOT233.twinlingreso233);} /* WAVE-233-PENOBSCOT：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function pnbAtkMul233(e){ if(!e||(e.type!=="leftling233"&&e.type!=="rightling233")) return 1; return pnbOther233(e)? 1 : PENOBSCOT233.twinlingreso233.enrageAtkMul; } /* WAVE-233-PENOBSCOT：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function pnbEcho233(e,dmg){ const c=pnbState233(); if(!c||c.echoing||!(dmg>0)) return 0; const o=pnbOther233(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinlingresoWard233"))? PENOBSCOT233.twinlingreso233.runeEchoPct : PENOBSCOT233.twinlingreso233.echoPct); /* WAVE-233-PENOBSCOT：雙泠符迴響 runeEchoPct（pnbEcho233 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙泠迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-233-PENOBSCOT：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function pnbHurt233(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourling233")||{type:"devourling233",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-233-PENOBSCOT：泠裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -40707,7 +40711,7 @@ function twinlingresoBurst233(){ if(!G||!G.player||!G.enemies) return 0; const c
   return n; } /* WAVE-233-PENOBSCOT 雙泠共鳴：疊滿清空＋雙泠裂擊 */
 function twinlingresoOnPlayerHit233(e, dmg){ const c=(G)?G.pnb233:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinlingresoHitLoss233()); return c.layers; } /* WAVE-233-PENOBSCOT：受擊共鳴層 −1（佩諾布斯科特符 −0） */
 function lingBlastInside233(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>lingRadius233()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=PENOBSCOT233.lingtide233.gazeConeDeg*Math.PI/180; } /* WAVE-233-PENOBSCOT 泠裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function pnbStoneSpdMul233(){ const c=(G)?G.pnb233:null; return (c&&c.stoneT>0)? PENOBSCOT233.lingtide233.petrifySpdMul : 1; } /* WAVE-233-PENOBSCOT：緩速期玩家移速（玩家移速鏈消費） */
+function pnbStoneSpdMul233(){return _nhStoneSpd("pnb233",()=>PENOBSCOT233.lingtide233);} /* WAVE-233-PENOBSCOT：緩速期玩家移速（玩家移速鏈消費） */
 function lingBlastResolve233(st,p){ if(!st||!p) return 0;
   if(lingBlastInside233(st,p)){ const c=pnbState233(); if(c) c.stoneT=Math.max(c.stoneT||0,PENOBSCOT233.lingtide233.petrifyS); dmgNum(p.x,p.y-64,"泠裂擊・緩速 "+PENOBSCOT233.lingtide233.petrifyS+" 秒（移速 ×"+PENOBSCOT233.lingtide233.petrifySpdMul+"）","#fff3e0",true); return pnbHurt233(lingBlastDmg233(),"泠裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-233-PENOBSCOT 泠裂擊 */
@@ -40793,7 +40797,7 @@ function yingLeanAng232(){ if(!G) return 0; return (Math.floor((G.time||0)/yingt
 function yingLeanArrow232(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(yingLeanAng232()/(Math.PI/4))%8]; }
 function yingDriftSpd232(){ let d=PENNACOOK232.yingtide232.driftSpd; if(gearTier("caiying232")>0) d=Math.min(d, PENNACOOK232.yingtide232.gearDriftSpd); if(hasRuneCond("yingtideWard232")) d=Math.min(d, PENNACOOK232.yingtide232.runeDriftSpd); return d; }
 function yingAgainstMul232(){ let m=PENNACOOK232.yingtide232.againstMul; if(gearTier("caiying232")>0) m=Math.max(m, PENNACOOK232.yingtide232.gearAgainstMul); if(hasRuneCond("penWard232")) m=Math.max(m, PENNACOOK232.yingtide232.runeAgainstMul); return m; }
-function yingSpdMul232(v){ if(!v||(!v.x&&!v.y)||yingPhase232()!=="window") return 1; const a=yingLeanAng232(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(PENNACOOK232.yingtide232.withMul-1)*dot; return 1-(1-yingAgainstMul232())*(-dot); } /* WAVE-232-PENNACOOK：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function yingSpdMul232(v){return _nhLeanSpd(v,()=>yingPhase232(),()=>yingLeanAng232(),()=>yingAgainstMul232(),()=>PENNACOOK232.yingtide232);} /* WAVE-232-PENNACOOK：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function yingBlastDmg232(){return _nhGearProp("weiying232",()=>PENNACOOK232.yingtide232,"gearBlastDmg","blastDmg");}
 function yingBlastTeleS232(){return _nhGearProp("weiying232",()=>PENNACOOK232.yingtide232,"gearBlastTeleS","blastTeleS");}
 function yingRadius232(){ return _nhRuneProp("yingtideWard232",()=>PENNACOOK232.yingtide232,"runeRadius","radius"); }
@@ -40805,7 +40809,7 @@ function twinyingresoBurstDmg232(){ return PENNACOOK232.twinyingreso232.burstDmg
 function twinyingresoBurstRadius232(){ return _nhOpProp("bianying232",()=>PENNACOOK232.twinyingreso232,"opBurstRadius","burstRadius"); }
 function twinyingresoHitLoss232(){ return _nhRuneProp("penWard232",()=>PENNACOOK232.twinyingreso232,"runeHitLoss","hitLoss"); }
 function penOther232(e){ return _nhTwinOther(e,"leftying232","rightying232"); }
-function penDmgMul232(e){ if(!e||(e.type!=="leftying232"&&e.type!=="rightying232")) return 1; return penOther232(e)? PENNACOOK232.twinyingreso232.twinDmgMul : 1; } /* WAVE-232-PENNACOOK：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function penDmgMul232(e){return _nhTwinDmg(e,"leftying232","rightying232",()=>penOther232(e),()=>PENNACOOK232.twinyingreso232);} /* WAVE-232-PENNACOOK：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function penAtkMul232(e){ if(!e||(e.type!=="leftying232"&&e.type!=="rightying232")) return 1; return penOther232(e)? 1 : PENNACOOK232.twinyingreso232.enrageAtkMul; } /* WAVE-232-PENNACOOK：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function penEcho232(e,dmg){ const c=penState232(); if(!c||c.echoing||!(dmg>0)) return 0; const o=penOther232(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinyingresoWard232"))? PENNACOOK232.twinyingreso232.runeEchoPct : PENNACOOK232.twinyingreso232.echoPct); /* WAVE-232-PENNACOOK：雙瀠符迴響 runeEchoPct（penEcho232 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙瀠迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-232-PENNACOOK：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function penHurt232(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourying232")||{type:"devourying232",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-232-PENNACOOK：瀠裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -40816,7 +40820,7 @@ function twinyingresoBurst232(){ if(!G||!G.player||!G.enemies) return 0; const c
   return n; } /* WAVE-232-PENNACOOK 雙瀠共鳴：疊滿清空＋雙瀠裂擊 */
 function twinyingresoOnPlayerHit232(e, dmg){ const c=(G)?G.pen232:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinyingresoHitLoss232()); return c.layers; } /* WAVE-232-PENNACOOK：受擊共鳴層 −1（佩納庫克符 −0） */
 function yingBlastInside232(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>yingRadius232()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=PENNACOOK232.yingtide232.gazeConeDeg*Math.PI/180; } /* WAVE-232-PENNACOOK 瀠裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function penStoneSpdMul232(){ const c=(G)?G.pen232:null; return (c&&c.stoneT>0)? PENNACOOK232.yingtide232.petrifySpdMul : 1; } /* WAVE-232-PENNACOOK：緩速期玩家移速（玩家移速鏈消費） */
+function penStoneSpdMul232(){return _nhStoneSpd("pen232",()=>PENNACOOK232.yingtide232);} /* WAVE-232-PENNACOOK：緩速期玩家移速（玩家移速鏈消費） */
 function yingBlastResolve232(st,p){ if(!st||!p) return 0;
   if(yingBlastInside232(st,p)){ const c=penState232(); if(c) c.stoneT=Math.max(c.stoneT||0,PENNACOOK232.yingtide232.petrifyS); dmgNum(p.x,p.y-64,"瀠裂擊・緩速 "+PENNACOOK232.yingtide232.petrifyS+" 秒（移速 ×"+PENNACOOK232.yingtide232.petrifySpdMul+"）","#fff3e0",true); return penHurt232(yingBlastDmg232(),"瀠裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-232-PENNACOOK 瀠裂擊 */
@@ -40902,7 +40906,7 @@ function congLeanAng231(){ if(!G) return 0; return (Math.floor((G.time||0)/congt
 function congLeanArrow231(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(congLeanAng231()/(Math.PI/4))%8]; }
 function congDriftSpd231(){ let d=ABENAKI231.congtide231.driftSpd; if(gearTier("caicong231")>0) d=Math.min(d, ABENAKI231.congtide231.gearDriftSpd); if(hasRuneCond("congtideWard231")) d=Math.min(d, ABENAKI231.congtide231.runeDriftSpd); return d; }
 function congAgainstMul231(){ let m=ABENAKI231.congtide231.againstMul; if(gearTier("caicong231")>0) m=Math.max(m, ABENAKI231.congtide231.gearAgainstMul); if(hasRuneCond("abWard231")) m=Math.max(m, ABENAKI231.congtide231.runeAgainstMul); return m; }
-function congSpdMul231(v){ if(!v||(!v.x&&!v.y)||congPhase231()!=="window") return 1; const a=congLeanAng231(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(ABENAKI231.congtide231.withMul-1)*dot; return 1-(1-congAgainstMul231())*(-dot); } /* WAVE-231-ABENAKI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function congSpdMul231(v){return _nhLeanSpd(v,()=>congPhase231(),()=>congLeanAng231(),()=>congAgainstMul231(),()=>ABENAKI231.congtide231);} /* WAVE-231-ABENAKI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function congBlastDmg231(){return _nhGearProp("weicong231",()=>ABENAKI231.congtide231,"gearBlastDmg","blastDmg");}
 function congBlastTeleS231(){return _nhGearProp("weicong231",()=>ABENAKI231.congtide231,"gearBlastTeleS","blastTeleS");}
 function congRadius231(){ return _nhRuneProp("congtideWard231",()=>ABENAKI231.congtide231,"runeRadius","radius"); }
@@ -40914,7 +40918,7 @@ function twincongresoBurstDmg231(){ return ABENAKI231.twincongreso231.burstDmg; 
 function twincongresoBurstRadius231(){ return _nhOpProp("biancong231",()=>ABENAKI231.twincongreso231,"opBurstRadius","burstRadius"); }
 function twincongresoHitLoss231(){ return _nhRuneProp("abWard231",()=>ABENAKI231.twincongreso231,"runeHitLoss","hitLoss"); }
 function abOther231(e){ return _nhTwinOther(e,"leftcong231","rightcong231"); }
-function abDmgMul231(e){ if(!e||(e.type!=="leftcong231"&&e.type!=="rightcong231")) return 1; return abOther231(e)? ABENAKI231.twincongreso231.twinDmgMul : 1; } /* WAVE-231-ABENAKI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function abDmgMul231(e){return _nhTwinDmg(e,"leftcong231","rightcong231",()=>abOther231(e),()=>ABENAKI231.twincongreso231);} /* WAVE-231-ABENAKI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function abAtkMul231(e){ if(!e||(e.type!=="leftcong231"&&e.type!=="rightcong231")) return 1; return abOther231(e)? 1 : ABENAKI231.twincongreso231.enrageAtkMul; } /* WAVE-231-ABENAKI：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function abEcho231(e,dmg){ const c=abState231(); if(!c||c.echoing||!(dmg>0)) return 0; const o=abOther231(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twincongresoWard231"))? ABENAKI231.twincongreso231.runeEchoPct : ABENAKI231.twincongreso231.echoPct); /* WAVE-231-ABENAKI：雙淙符迴響 runeEchoPct（abEcho231 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙淙迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-231-ABENAKI：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function abHurt231(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourcong231")||{type:"devourcong231",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-231-ABENAKI：淙裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -40925,7 +40929,7 @@ function twincongresoBurst231(){ if(!G||!G.player||!G.enemies) return 0; const c
   return n; } /* WAVE-231-ABENAKI 雙淙共鳴：疊滿清空＋雙淙裂擊 */
 function twincongresoOnPlayerHit231(e, dmg){ const c=(G)?G.ab231:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twincongresoHitLoss231()); return c.layers; } /* WAVE-231-ABENAKI：受擊共鳴層 −1（阿貝納基符 −0） */
 function congBlastInside231(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>congRadius231()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=ABENAKI231.congtide231.gazeConeDeg*Math.PI/180; } /* WAVE-231-ABENAKI 淙裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function abStoneSpdMul231(){ const c=(G)?G.ab231:null; return (c&&c.stoneT>0)? ABENAKI231.congtide231.petrifySpdMul : 1; } /* WAVE-231-ABENAKI：緩速期玩家移速（玩家移速鏈消費） */
+function abStoneSpdMul231(){return _nhStoneSpd("ab231",()=>ABENAKI231.congtide231);} /* WAVE-231-ABENAKI：緩速期玩家移速（玩家移速鏈消費） */
 function congBlastResolve231(st,p){ if(!st||!p) return 0;
   if(congBlastInside231(st,p)){ const c=abState231(); if(c) c.stoneT=Math.max(c.stoneT||0,ABENAKI231.congtide231.petrifyS); dmgNum(p.x,p.y-64,"淙裂擊・緩速 "+ABENAKI231.congtide231.petrifyS+" 秒（移速 ×"+ABENAKI231.congtide231.petrifySpdMul+"）","#fff3e0",true); return abHurt231(congBlastDmg231(),"淙裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-231-ABENAKI 淙裂擊 */
@@ -41011,7 +41015,7 @@ function siLeanAng230(){ if(!G) return 0; return (Math.floor((G.time||0)/sitideC
 function siLeanArrow230(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(siLeanAng230()/(Math.PI/4))%8]; }
 function siDriftSpd230(){ let d=MASSACHUSETT230.sitide230.driftSpd; if(gearTier("caisi230")>0) d=Math.min(d, MASSACHUSETT230.sitide230.gearDriftSpd); if(hasRuneCond("sitideWard230")) d=Math.min(d, MASSACHUSETT230.sitide230.runeDriftSpd); return d; }
 function siAgainstMul230(){ let m=MASSACHUSETT230.sitide230.againstMul; if(gearTier("caisi230")>0) m=Math.max(m, MASSACHUSETT230.sitide230.gearAgainstMul); if(hasRuneCond("msWard230")) m=Math.max(m, MASSACHUSETT230.sitide230.runeAgainstMul); return m; }
-function siSpdMul230(v){ if(!v||(!v.x&&!v.y)||siPhase230()!=="window") return 1; const a=siLeanAng230(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(MASSACHUSETT230.sitide230.withMul-1)*dot; return 1-(1-siAgainstMul230())*(-dot); } /* WAVE-230-MASSACHUSETT：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function siSpdMul230(v){return _nhLeanSpd(v,()=>siPhase230(),()=>siLeanAng230(),()=>siAgainstMul230(),()=>MASSACHUSETT230.sitide230);} /* WAVE-230-MASSACHUSETT：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function siBlastDmg230(){return _nhGearProp("weisi230",()=>MASSACHUSETT230.sitide230,"gearBlastDmg","blastDmg");}
 function siBlastTeleS230(){return _nhGearProp("weisi230",()=>MASSACHUSETT230.sitide230,"gearBlastTeleS","blastTeleS");}
 function siRadius230(){ return _nhRuneProp("sitideWard230",()=>MASSACHUSETT230.sitide230,"runeRadius","radius"); }
@@ -41023,7 +41027,7 @@ function twinsiresoBurstDmg230(){ return MASSACHUSETT230.twinsireso230.burstDmg;
 function twinsiresoBurstRadius230(){ return _nhOpProp("biansi230",()=>MASSACHUSETT230.twinsireso230,"opBurstRadius","burstRadius"); }
 function twinsiresoHitLoss230(){ return _nhRuneProp("msWard230",()=>MASSACHUSETT230.twinsireso230,"runeHitLoss","hitLoss"); }
 function msOther230(e){ return _nhTwinOther(e,"leftsi230","rightsi230"); }
-function msDmgMul230(e){ if(!e||(e.type!=="leftsi230"&&e.type!=="rightsi230")) return 1; return msOther230(e)? MASSACHUSETT230.twinsireso230.twinDmgMul : 1; } /* WAVE-230-MASSACHUSETT：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function msDmgMul230(e){return _nhTwinDmg(e,"leftsi230","rightsi230",()=>msOther230(e),()=>MASSACHUSETT230.twinsireso230);} /* WAVE-230-MASSACHUSETT：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function msAtkMul230(e){ if(!e||(e.type!=="leftsi230"&&e.type!=="rightsi230")) return 1; return msOther230(e)? 1 : MASSACHUSETT230.twinsireso230.enrageAtkMul; } /* WAVE-230-MASSACHUSETT：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function msEcho230(e,dmg){ const c=msState230(); if(!c||c.echoing||!(dmg>0)) return 0; const o=msOther230(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinsiresoWard230"))? MASSACHUSETT230.twinsireso230.runeEchoPct : MASSACHUSETT230.twinsireso230.echoPct); /* WAVE-230-MASSACHUSETT：雙澌符迴響 runeEchoPct（msEcho230 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澌迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-230-MASSACHUSETT：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function msHurt230(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devoursi230")||{type:"devoursi230",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-230-MASSACHUSETT：澌裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -41034,7 +41038,7 @@ function twinsiresoBurst230(){ if(!G||!G.player||!G.enemies) return 0; const c=m
   return n; } /* WAVE-230-MASSACHUSETT 雙澌共鳴：疊滿清空＋雙澌裂擊 */
 function twinsiresoOnPlayerHit230(e, dmg){ const c=(G)?G.ms230:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinsiresoHitLoss230()); return c.layers; } /* WAVE-230-MASSACHUSETT：受擊共鳴層 −1（馬薩諸塞符 −0） */
 function siBlastInside230(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>siRadius230()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=MASSACHUSETT230.sitide230.gazeConeDeg*Math.PI/180; } /* WAVE-230-MASSACHUSETT 澌裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function msStoneSpdMul230(){ const c=(G)?G.ms230:null; return (c&&c.stoneT>0)? MASSACHUSETT230.sitide230.petrifySpdMul : 1; } /* WAVE-230-MASSACHUSETT：緩速期玩家移速（玩家移速鏈消費） */
+function msStoneSpdMul230(){return _nhStoneSpd("ms230",()=>MASSACHUSETT230.sitide230);} /* WAVE-230-MASSACHUSETT：緩速期玩家移速（玩家移速鏈消費） */
 function siBlastResolve230(st,p){ if(!st||!p) return 0;
   if(siBlastInside230(st,p)){ const c=msState230(); if(c) c.stoneT=Math.max(c.stoneT||0,MASSACHUSETT230.sitide230.petrifyS); dmgNum(p.x,p.y-64,"澌裂擊・緩速 "+MASSACHUSETT230.sitide230.petrifyS+" 秒（移速 ×"+MASSACHUSETT230.sitide230.petrifySpdMul+"）","#fff3e0",true); return msHurt230(siBlastDmg230(),"澌裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-230-MASSACHUSETT 澌裂擊 */
@@ -41120,7 +41124,7 @@ function chanLeanAng229(){ if(!G) return 0; return (Math.floor((G.time||0)/chant
 function chanLeanArrow229(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(chanLeanAng229()/(Math.PI/4))%8]; }
 function chanDriftSpd229(){ let d=NIPMUC229.chantide229.driftSpd; if(gearTier("caichan229")>0) d=Math.min(d, NIPMUC229.chantide229.gearDriftSpd); if(hasRuneCond("chantideWard229")) d=Math.min(d, NIPMUC229.chantide229.runeDriftSpd); return d; }
 function chanAgainstMul229(){ let m=NIPMUC229.chantide229.againstMul; if(gearTier("caichan229")>0) m=Math.max(m, NIPMUC229.chantide229.gearAgainstMul); if(hasRuneCond("npWard229")) m=Math.max(m, NIPMUC229.chantide229.runeAgainstMul); return m; }
-function chanSpdMul229(v){ if(!v||(!v.x&&!v.y)||chanPhase229()!=="window") return 1; const a=chanLeanAng229(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(NIPMUC229.chantide229.withMul-1)*dot; return 1-(1-chanAgainstMul229())*(-dot); } /* WAVE-229-NIPMUC：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function chanSpdMul229(v){return _nhLeanSpd(v,()=>chanPhase229(),()=>chanLeanAng229(),()=>chanAgainstMul229(),()=>NIPMUC229.chantide229);} /* WAVE-229-NIPMUC：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function chanBlastDmg229(){return _nhGearProp("weichan229",()=>NIPMUC229.chantide229,"gearBlastDmg","blastDmg");}
 function chanBlastTeleS229(){return _nhGearProp("weichan229",()=>NIPMUC229.chantide229,"gearBlastTeleS","blastTeleS");}
 function chanRadius229(){ return _nhRuneProp("chantideWard229",()=>NIPMUC229.chantide229,"runeRadius","radius"); }
@@ -41132,7 +41136,7 @@ function twinchanresoBurstDmg229(){ return NIPMUC229.twinchanreso229.burstDmg; }
 function twinchanresoBurstRadius229(){ return _nhOpProp("bianchan229",()=>NIPMUC229.twinchanreso229,"opBurstRadius","burstRadius"); }
 function twinchanresoHitLoss229(){ return _nhRuneProp("npWard229",()=>NIPMUC229.twinchanreso229,"runeHitLoss","hitLoss"); }
 function npOther229(e){ return _nhTwinOther(e,"leftchan229","rightchan229"); }
-function npDmgMul229(e){ if(!e||(e.type!=="leftchan229"&&e.type!=="rightchan229")) return 1; return npOther229(e)? NIPMUC229.twinchanreso229.twinDmgMul : 1; } /* WAVE-229-NIPMUC：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function npDmgMul229(e){return _nhTwinDmg(e,"leftchan229","rightchan229",()=>npOther229(e),()=>NIPMUC229.twinchanreso229);} /* WAVE-229-NIPMUC：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function npAtkMul229(e){ if(!e||(e.type!=="leftchan229"&&e.type!=="rightchan229")) return 1; return npOther229(e)? 1 : NIPMUC229.twinchanreso229.enrageAtkMul; } /* WAVE-229-NIPMUC：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function npEcho229(e,dmg){ const c=npState229(); if(!c||c.echoing||!(dmg>0)) return 0; const o=npOther229(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinchanresoWard229"))? NIPMUC229.twinchanreso229.runeEchoPct : NIPMUC229.twinchanreso229.echoPct); /* WAVE-229-NIPMUC：雙潺符迴響 runeEchoPct（npEcho229 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙潺迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-229-NIPMUC：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function npHurt229(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourchan229")||{type:"devourchan229",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-229-NIPMUC：潺裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -41143,7 +41147,7 @@ function twinchanresoBurst229(){ if(!G||!G.player||!G.enemies) return 0; const c
   return n; } /* WAVE-229-NIPMUC 雙潺共鳴：疊滿清空＋雙潺裂擊 */
 function twinchanresoOnPlayerHit229(e, dmg){ const c=(G)?G.np229:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinchanresoHitLoss229()); return c.layers; } /* WAVE-229-NIPMUC：受擊共鳴層 −1（尼普穆克符 −0） */
 function chanBlastInside229(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>chanRadius229()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=NIPMUC229.chantide229.gazeConeDeg*Math.PI/180; } /* WAVE-229-NIPMUC 潺裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function npStoneSpdMul229(){ const c=(G)?G.np229:null; return (c&&c.stoneT>0)? NIPMUC229.chantide229.petrifySpdMul : 1; } /* WAVE-229-NIPMUC：緩速期玩家移速（玩家移速鏈消費） */
+function npStoneSpdMul229(){return _nhStoneSpd("np229",()=>NIPMUC229.chantide229);} /* WAVE-229-NIPMUC：緩速期玩家移速（玩家移速鏈消費） */
 function chanBlastResolve229(st,p){ if(!st||!p) return 0;
   if(chanBlastInside229(st,p)){ const c=npState229(); if(c) c.stoneT=Math.max(c.stoneT||0,NIPMUC229.chantide229.petrifyS); dmgNum(p.x,p.y-64,"潺裂擊・緩速 "+NIPMUC229.chantide229.petrifyS+" 秒（移速 ×"+NIPMUC229.chantide229.petrifySpdMul+"）","#fff3e0",true); return npHurt229(chanBlastDmg229(),"潺裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-229-NIPMUC 潺裂擊 */
@@ -41229,7 +41233,7 @@ function huanLeanAng228(){ if(!G) return 0; return (Math.floor((G.time||0)/huant
 function huanLeanArrow228(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(huanLeanAng228()/(Math.PI/4))%8]; }
 function huanDriftSpd228(){ let d=MOHEGAN228.huantide228.driftSpd; if(gearTier("caihuan228")>0) d=Math.min(d, MOHEGAN228.huantide228.gearDriftSpd); if(hasRuneCond("huantideWard228")) d=Math.min(d, MOHEGAN228.huantide228.runeDriftSpd); return d; }
 function huanAgainstMul228(){ let m=MOHEGAN228.huantide228.againstMul; if(gearTier("caihuan228")>0) m=Math.max(m, MOHEGAN228.huantide228.gearAgainstMul); if(hasRuneCond("mhWard228")) m=Math.max(m, MOHEGAN228.huantide228.runeAgainstMul); return m; }
-function huanSpdMul228(v){ if(!v||(!v.x&&!v.y)||huanPhase228()!=="window") return 1; const a=huanLeanAng228(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(MOHEGAN228.huantide228.withMul-1)*dot; return 1-(1-huanAgainstMul228())*(-dot); } /* WAVE-228-MOHEGAN：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function huanSpdMul228(v){return _nhLeanSpd(v,()=>huanPhase228(),()=>huanLeanAng228(),()=>huanAgainstMul228(),()=>MOHEGAN228.huantide228);} /* WAVE-228-MOHEGAN：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function huanBlastDmg228(){return _nhGearProp("weihuan228",()=>MOHEGAN228.huantide228,"gearBlastDmg","blastDmg");}
 function huanBlastTeleS228(){return _nhGearProp("weihuan228",()=>MOHEGAN228.huantide228,"gearBlastTeleS","blastTeleS");}
 function huanRadius228(){ return _nhRuneProp("huantideWard228",()=>MOHEGAN228.huantide228,"runeRadius","radius"); }
@@ -41241,7 +41245,7 @@ function twinhuanresoBurstDmg228(){ return MOHEGAN228.twinhuanreso228.burstDmg; 
 function twinhuanresoBurstRadius228(){ return _nhOpProp("bianhuan228",()=>MOHEGAN228.twinhuanreso228,"opBurstRadius","burstRadius"); }
 function twinhuanresoHitLoss228(){ return _nhRuneProp("mhWard228",()=>MOHEGAN228.twinhuanreso228,"runeHitLoss","hitLoss"); }
 function mhOther228(e){ return _nhTwinOther(e,"lefthuan228","righthuan228"); }
-function mhDmgMul228(e){ if(!e||(e.type!=="lefthuan228"&&e.type!=="righthuan228")) return 1; return mhOther228(e)? MOHEGAN228.twinhuanreso228.twinDmgMul : 1; } /* WAVE-228-MOHEGAN：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function mhDmgMul228(e){return _nhTwinDmg(e,"lefthuan228","righthuan228",()=>mhOther228(e),()=>MOHEGAN228.twinhuanreso228);} /* WAVE-228-MOHEGAN：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function mhAtkMul228(e){ if(!e||(e.type!=="lefthuan228"&&e.type!=="righthuan228")) return 1; return mhOther228(e)? 1 : MOHEGAN228.twinhuanreso228.enrageAtkMul; } /* WAVE-228-MOHEGAN：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function mhEcho228(e,dmg){ const c=mhState228(); if(!c||c.echoing||!(dmg>0)) return 0; const o=mhOther228(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinhuanresoWard228"))? MOHEGAN228.twinhuanreso228.runeEchoPct : MOHEGAN228.twinhuanreso228.echoPct); /* WAVE-228-MOHEGAN：雙漶符迴響 runeEchoPct（mhEcho228 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙漶迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-228-MOHEGAN：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function mhHurt228(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourhuan228")||{type:"devourhuan228",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-228-MOHEGAN：漶裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -41252,7 +41256,7 @@ function twinhuanresoBurst228(){ if(!G||!G.player||!G.enemies) return 0; const c
   return n; } /* WAVE-228-MOHEGAN 雙漶共鳴：疊滿清空＋雙漶裂擊 */
 function twinhuanresoOnPlayerHit228(e, dmg){ const c=(G)?G.mh228:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinhuanresoHitLoss228()); return c.layers; } /* WAVE-228-MOHEGAN：受擊共鳴層 −1（莫希干符 −0） */
 function huanBlastInside228(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>huanRadius228()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=MOHEGAN228.huantide228.gazeConeDeg*Math.PI/180; } /* WAVE-228-MOHEGAN 漶裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function mhStoneSpdMul228(){ const c=(G)?G.mh228:null; return (c&&c.stoneT>0)? MOHEGAN228.huantide228.petrifySpdMul : 1; } /* WAVE-228-MOHEGAN：緩速期玩家移速（玩家移速鏈消費） */
+function mhStoneSpdMul228(){return _nhStoneSpd("mh228",()=>MOHEGAN228.huantide228);} /* WAVE-228-MOHEGAN：緩速期玩家移速（玩家移速鏈消費） */
 function huanBlastResolve228(st,p){ if(!st||!p) return 0;
   if(huanBlastInside228(st,p)){ const c=mhState228(); if(c) c.stoneT=Math.max(c.stoneT||0,MOHEGAN228.huantide228.petrifyS); dmgNum(p.x,p.y-64,"漶裂擊・緩速 "+MOHEGAN228.huantide228.petrifyS+" 秒（移速 ×"+MOHEGAN228.huantide228.petrifySpdMul+"）","#fff3e0",true); return mhHurt228(huanBlastDmg228(),"漶裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-228-MOHEGAN 漶裂擊 */
@@ -41338,7 +41342,7 @@ function junLeanAng227(){ if(!G) return 0; return (Math.floor((G.time||0)/juntid
 function junLeanArrow227(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(junLeanAng227()/(Math.PI/4))%8]; }
 function junDriftSpd227(){ let d=PEQUOT227.juntide227.driftSpd; if(gearTier("caijun227")>0) d=Math.min(d, PEQUOT227.juntide227.gearDriftSpd); if(hasRuneCond("juntideWard227")) d=Math.min(d, PEQUOT227.juntide227.runeDriftSpd); return d; }
 function junAgainstMul227(){ let m=PEQUOT227.juntide227.againstMul; if(gearTier("caijun227")>0) m=Math.max(m, PEQUOT227.juntide227.gearAgainstMul); if(hasRuneCond("pqWard227")) m=Math.max(m, PEQUOT227.juntide227.runeAgainstMul); return m; }
-function junSpdMul227(v){ if(!v||(!v.x&&!v.y)||junPhase227()!=="window") return 1; const a=junLeanAng227(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(PEQUOT227.juntide227.withMul-1)*dot; return 1-(1-junAgainstMul227())*(-dot); } /* WAVE-227-PEQUOT：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function junSpdMul227(v){return _nhLeanSpd(v,()=>junPhase227(),()=>junLeanAng227(),()=>junAgainstMul227(),()=>PEQUOT227.juntide227);} /* WAVE-227-PEQUOT：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function junBlastDmg227(){return _nhGearProp("weijun227",()=>PEQUOT227.juntide227,"gearBlastDmg","blastDmg");}
 function junBlastTeleS227(){return _nhGearProp("weijun227",()=>PEQUOT227.juntide227,"gearBlastTeleS","blastTeleS");}
 function junRadius227(){ return _nhRuneProp("juntideWard227",()=>PEQUOT227.juntide227,"runeRadius","radius"); }
@@ -41350,7 +41354,7 @@ function twinjunresoBurstDmg227(){ return PEQUOT227.twinjunreso227.burstDmg; }
 function twinjunresoBurstRadius227(){ return _nhOpProp("bianjun227",()=>PEQUOT227.twinjunreso227,"opBurstRadius","burstRadius"); }
 function twinjunresoHitLoss227(){ return _nhRuneProp("pqWard227",()=>PEQUOT227.twinjunreso227,"runeHitLoss","hitLoss"); }
 function pqOther227(e){ return _nhTwinOther(e,"leftjun227","rightjun227"); }
-function pqDmgMul227(e){ if(!e||(e.type!=="leftjun227"&&e.type!=="rightjun227")) return 1; return pqOther227(e)? PEQUOT227.twinjunreso227.twinDmgMul : 1; } /* WAVE-227-PEQUOT：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function pqDmgMul227(e){return _nhTwinDmg(e,"leftjun227","rightjun227",()=>pqOther227(e),()=>PEQUOT227.twinjunreso227);} /* WAVE-227-PEQUOT：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function pqAtkMul227(e){ if(!e||(e.type!=="leftjun227"&&e.type!=="rightjun227")) return 1; return pqOther227(e)? 1 : PEQUOT227.twinjunreso227.enrageAtkMul; } /* WAVE-227-PEQUOT：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function pqEcho227(e,dmg){ const c=pqState227(); if(!c||c.echoing||!(dmg>0)) return 0; const o=pqOther227(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinjunresoWard227"))? PEQUOT227.twinjunreso227.runeEchoPct : PEQUOT227.twinjunreso227.echoPct); /* WAVE-227-PEQUOT：雙濬符迴響 runeEchoPct（pqEcho227 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙濬迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-227-PEQUOT：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function pqHurt227(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourjun227")||{type:"devourjun227",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-227-PEQUOT：濬裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -41361,7 +41365,7 @@ function twinjunresoBurst227(){ if(!G||!G.player||!G.enemies) return 0; const c=
   return n; } /* WAVE-227-PEQUOT 雙濬共鳴：疊滿清空＋雙濬裂擊 */
 function twinjunresoOnPlayerHit227(e, dmg){ const c=(G)?G.pq227:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinjunresoHitLoss227()); return c.layers; } /* WAVE-227-PEQUOT：受擊共鳴層 −1（佩科特符 −0） */
 function junBlastInside227(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>junRadius227()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=PEQUOT227.juntide227.gazeConeDeg*Math.PI/180; } /* WAVE-227-PEQUOT 濬裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function pqStoneSpdMul227(){ const c=(G)?G.pq227:null; return (c&&c.stoneT>0)? PEQUOT227.juntide227.petrifySpdMul : 1; } /* WAVE-227-PEQUOT：緩速期玩家移速（玩家移速鏈消費） */
+function pqStoneSpdMul227(){return _nhStoneSpd("pq227",()=>PEQUOT227.juntide227);} /* WAVE-227-PEQUOT：緩速期玩家移速（玩家移速鏈消費） */
 function junBlastResolve227(st,p){ if(!st||!p) return 0;
   if(junBlastInside227(st,p)){ const c=pqState227(); if(c) c.stoneT=Math.max(c.stoneT||0,PEQUOT227.juntide227.petrifyS); dmgNum(p.x,p.y-64,"濬裂擊・緩速 "+PEQUOT227.juntide227.petrifyS+" 秒（移速 ×"+PEQUOT227.juntide227.petrifySpdMul+"）","#fff3e0",true); return pqHurt227(junBlastDmg227(),"濬裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-227-PEQUOT 濬裂擊 */
@@ -41447,7 +41451,7 @@ function danLeanAng226(){ if(!G) return 0; return (Math.floor((G.time||0)/dantid
 function danLeanArrow226(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(danLeanAng226()/(Math.PI/4))%8]; }
 function danDriftSpd226(){ let d=NARRAGANSETT226.dantide226.driftSpd; if(gearTier("caidan226")>0) d=Math.min(d, NARRAGANSETT226.dantide226.gearDriftSpd); if(hasRuneCond("dantideWard226")) d=Math.min(d, NARRAGANSETT226.dantide226.runeDriftSpd); return d; }
 function danAgainstMul226(){ let m=NARRAGANSETT226.dantide226.againstMul; if(gearTier("caidan226")>0) m=Math.max(m, NARRAGANSETT226.dantide226.gearAgainstMul); if(hasRuneCond("nrWard226")) m=Math.max(m, NARRAGANSETT226.dantide226.runeAgainstMul); return m; }
-function danSpdMul226(v){ if(!v||(!v.x&&!v.y)||danPhase226()!=="window") return 1; const a=danLeanAng226(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(NARRAGANSETT226.dantide226.withMul-1)*dot; return 1-(1-danAgainstMul226())*(-dot); } /* WAVE-226-NARRAGANSETT：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function danSpdMul226(v){return _nhLeanSpd(v,()=>danPhase226(),()=>danLeanAng226(),()=>danAgainstMul226(),()=>NARRAGANSETT226.dantide226);} /* WAVE-226-NARRAGANSETT：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function danBlastDmg226(){return _nhGearProp("weidan226",()=>NARRAGANSETT226.dantide226,"gearBlastDmg","blastDmg");}
 function danBlastTeleS226(){return _nhGearProp("weidan226",()=>NARRAGANSETT226.dantide226,"gearBlastTeleS","blastTeleS");}
 function danRadius226(){ return _nhRuneProp("dantideWard226",()=>NARRAGANSETT226.dantide226,"runeRadius","radius"); }
@@ -41459,7 +41463,7 @@ function twindanresoBurstDmg226(){ return NARRAGANSETT226.twindanreso226.burstDm
 function twindanresoBurstRadius226(){ return _nhOpProp("biandan226",()=>NARRAGANSETT226.twindanreso226,"opBurstRadius","burstRadius"); }
 function twindanresoHitLoss226(){ return _nhRuneProp("nrWard226",()=>NARRAGANSETT226.twindanreso226,"runeHitLoss","hitLoss"); }
 function nrOther226(e){ return _nhTwinOther(e,"leftdan226","rightdan226"); }
-function nrDmgMul226(e){ if(!e||(e.type!=="leftdan226"&&e.type!=="rightdan226")) return 1; return nrOther226(e)? NARRAGANSETT226.twindanreso226.twinDmgMul : 1; } /* WAVE-226-NARRAGANSETT：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function nrDmgMul226(e){return _nhTwinDmg(e,"leftdan226","rightdan226",()=>nrOther226(e),()=>NARRAGANSETT226.twindanreso226);} /* WAVE-226-NARRAGANSETT：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function nrAtkMul226(e){ if(!e||(e.type!=="leftdan226"&&e.type!=="rightdan226")) return 1; return nrOther226(e)? 1 : NARRAGANSETT226.twindanreso226.enrageAtkMul; } /* WAVE-226-NARRAGANSETT：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function nrEcho226(e,dmg){ const c=nrState226(); if(!c||c.echoing||!(dmg>0)) return 0; const o=nrOther226(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twindanresoWard226"))? NARRAGANSETT226.twindanreso226.runeEchoPct : NARRAGANSETT226.twindanreso226.echoPct); /* WAVE-226-NARRAGANSETT：雙澹符迴響 runeEchoPct（nrEcho226 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澹迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-226-NARRAGANSETT：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function nrHurt226(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourdan226")||{type:"devourdan226",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-226-NARRAGANSETT：澹裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -41470,7 +41474,7 @@ function twindanresoBurst226(){ if(!G||!G.player||!G.enemies) return 0; const c=
   return n; } /* WAVE-226-NARRAGANSETT 雙澹共鳴：疊滿清空＋雙澹裂擊 */
 function twindanresoOnPlayerHit226(e, dmg){ const c=(G)?G.nr226:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twindanresoHitLoss226()); return c.layers; } /* WAVE-226-NARRAGANSETT：受擊共鳴層 −1（納拉甘塞特符 −0） */
 function danBlastInside226(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>danRadius226()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=NARRAGANSETT226.dantide226.gazeConeDeg*Math.PI/180; } /* WAVE-226-NARRAGANSETT 澹裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function nrStoneSpdMul226(){ const c=(G)?G.nr226:null; return (c&&c.stoneT>0)? NARRAGANSETT226.dantide226.petrifySpdMul : 1; } /* WAVE-226-NARRAGANSETT：緩速期玩家移速（玩家移速鏈消費） */
+function nrStoneSpdMul226(){return _nhStoneSpd("nr226",()=>NARRAGANSETT226.dantide226);} /* WAVE-226-NARRAGANSETT：緩速期玩家移速（玩家移速鏈消費） */
 function danBlastResolve226(st,p){ if(!st||!p) return 0;
   if(danBlastInside226(st,p)){ const c=nrState226(); if(c) c.stoneT=Math.max(c.stoneT||0,NARRAGANSETT226.dantide226.petrifyS); dmgNum(p.x,p.y-64,"澹裂擊・緩速 "+NARRAGANSETT226.dantide226.petrifyS+" 秒（移速 ×"+NARRAGANSETT226.dantide226.petrifySpdMul+"）","#fff3e0",true); return nrHurt226(danBlastDmg226(),"澹裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-226-NARRAGANSETT 澹裂擊 */
@@ -41556,7 +41560,7 @@ function yangLeanAng225(){ if(!G) return 0; return (Math.floor((G.time||0)/yangt
 function yangLeanArrow225(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(yangLeanAng225()/(Math.PI/4))%8]; }
 function yangDriftSpd225(){ let d=LENAPE225.yangtide225.driftSpd; if(gearTier("caiyang225")>0) d=Math.min(d, LENAPE225.yangtide225.gearDriftSpd); if(hasRuneCond("yangtideWard225")) d=Math.min(d, LENAPE225.yangtide225.runeDriftSpd); return d; }
 function yangAgainstMul225(){ let m=LENAPE225.yangtide225.againstMul; if(gearTier("caiyang225")>0) m=Math.max(m, LENAPE225.yangtide225.gearAgainstMul); if(hasRuneCond("lnWard225")) m=Math.max(m, LENAPE225.yangtide225.runeAgainstMul); return m; }
-function yangSpdMul225(v){ if(!v||(!v.x&&!v.y)||yangPhase225()!=="window") return 1; const a=yangLeanAng225(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(LENAPE225.yangtide225.withMul-1)*dot; return 1-(1-yangAgainstMul225())*(-dot); } /* WAVE-225-LENAPE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function yangSpdMul225(v){return _nhLeanSpd(v,()=>yangPhase225(),()=>yangLeanAng225(),()=>yangAgainstMul225(),()=>LENAPE225.yangtide225);} /* WAVE-225-LENAPE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function yangBlastDmg225(){return _nhGearProp("weiyang225",()=>LENAPE225.yangtide225,"gearBlastDmg","blastDmg");}
 function yangBlastTeleS225(){return _nhGearProp("weiyang225",()=>LENAPE225.yangtide225,"gearBlastTeleS","blastTeleS");}
 function yangRadius225(){ return _nhRuneProp("yangtideWard225",()=>LENAPE225.yangtide225,"runeRadius","radius"); }
@@ -41568,7 +41572,7 @@ function twinyangresoBurstDmg225(){ return LENAPE225.twinyangreso225.burstDmg; }
 function twinyangresoBurstRadius225(){ return _nhOpProp("bianyang225",()=>LENAPE225.twinyangreso225,"opBurstRadius","burstRadius"); }
 function twinyangresoHitLoss225(){ return _nhRuneProp("lnWard225",()=>LENAPE225.twinyangreso225,"runeHitLoss","hitLoss"); }
 function lnOther225(e){ return _nhTwinOther(e,"leftyang225","rightyang225"); }
-function lnDmgMul225(e){ if(!e||(e.type!=="leftyang225"&&e.type!=="rightyang225")) return 1; return lnOther225(e)? LENAPE225.twinyangreso225.twinDmgMul : 1; } /* WAVE-225-LENAPE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function lnDmgMul225(e){return _nhTwinDmg(e,"leftyang225","rightyang225",()=>lnOther225(e),()=>LENAPE225.twinyangreso225);} /* WAVE-225-LENAPE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function lnAtkMul225(e){ if(!e||(e.type!=="leftyang225"&&e.type!=="rightyang225")) return 1; return lnOther225(e)? 1 : LENAPE225.twinyangreso225.enrageAtkMul; } /* WAVE-225-LENAPE：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function lnEcho225(e,dmg){ const c=lnState225(); if(!c||c.echoing||!(dmg>0)) return 0; const o=lnOther225(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinyangresoWard225"))? LENAPE225.twinyangreso225.runeEchoPct : LENAPE225.twinyangreso225.echoPct); /* WAVE-225-LENAPE：雙漾符迴響 runeEchoPct（lnEcho225 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙漾迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-225-LENAPE：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function lnHurt225(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devouryang225")||{type:"devouryang225",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-225-LENAPE：漾裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -41579,7 +41583,7 @@ function twinyangresoBurst225(){ if(!G||!G.player||!G.enemies) return 0; const c
   return n; } /* WAVE-225-LENAPE 雙漾共鳴：疊滿清空＋雙漾裂擊 */
 function twinyangresoOnPlayerHit225(e, dmg){ const c=(G)?G.ln225:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinyangresoHitLoss225()); return c.layers; } /* WAVE-225-LENAPE：受擊共鳴層 −1（勒納佩符 −0） */
 function yangBlastInside225(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>yangRadius225()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=LENAPE225.yangtide225.gazeConeDeg*Math.PI/180; } /* WAVE-225-LENAPE 漾裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function lnStoneSpdMul225(){ const c=(G)?G.ln225:null; return (c&&c.stoneT>0)? LENAPE225.yangtide225.petrifySpdMul : 1; } /* WAVE-225-LENAPE：緩速期玩家移速（玩家移速鏈消費） */
+function lnStoneSpdMul225(){return _nhStoneSpd("ln225",()=>LENAPE225.yangtide225);} /* WAVE-225-LENAPE：緩速期玩家移速（玩家移速鏈消費） */
 function yangBlastResolve225(st,p){ if(!st||!p) return 0;
   if(yangBlastInside225(st,p)){ const c=lnState225(); if(c) c.stoneT=Math.max(c.stoneT||0,LENAPE225.yangtide225.petrifyS); dmgNum(p.x,p.y-64,"漾裂擊・緩速 "+LENAPE225.yangtide225.petrifyS+" 秒（移速 ×"+LENAPE225.yangtide225.petrifySpdMul+"）","#fff3e0",true); return lnHurt225(yangBlastDmg225(),"漾裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-225-LENAPE 漾裂擊 */
@@ -41665,7 +41669,7 @@ function kangLeanAng224(){ if(!G) return 0; return (Math.floor((G.time||0)/kangt
 function kangLeanArrow224(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(kangLeanAng224()/(Math.PI/4))%8]; }
 function kangDriftSpd224(){ let d=MESKWAKI224.kangtide224.driftSpd; if(gearTier("caikang224")>0) d=Math.min(d, MESKWAKI224.kangtide224.gearDriftSpd); if(hasRuneCond("kangtideWard224")) d=Math.min(d, MESKWAKI224.kangtide224.runeDriftSpd); return d; }
 function kangAgainstMul224(){ let m=MESKWAKI224.kangtide224.againstMul; if(gearTier("caikang224")>0) m=Math.max(m, MESKWAKI224.kangtide224.gearAgainstMul); if(hasRuneCond("mkWard224")) m=Math.max(m, MESKWAKI224.kangtide224.runeAgainstMul); return m; }
-function kangSpdMul224(v){ if(!v||(!v.x&&!v.y)||kangPhase224()!=="window") return 1; const a=kangLeanAng224(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(MESKWAKI224.kangtide224.withMul-1)*dot; return 1-(1-kangAgainstMul224())*(-dot); } /* WAVE-224-MESKWAKI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function kangSpdMul224(v){return _nhLeanSpd(v,()=>kangPhase224(),()=>kangLeanAng224(),()=>kangAgainstMul224(),()=>MESKWAKI224.kangtide224);} /* WAVE-224-MESKWAKI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function kangBlastDmg224(){return _nhGearProp("weikang224",()=>MESKWAKI224.kangtide224,"gearBlastDmg","blastDmg");}
 function kangBlastTeleS224(){return _nhGearProp("weikang224",()=>MESKWAKI224.kangtide224,"gearBlastTeleS","blastTeleS");}
 function kangRadius224(){ return _nhRuneProp("kangtideWard224",()=>MESKWAKI224.kangtide224,"runeRadius","radius"); }
@@ -41677,7 +41681,7 @@ function twinkangresoBurstDmg224(){ return MESKWAKI224.twinkangreso224.burstDmg;
 function twinkangresoBurstRadius224(){ return _nhOpProp("biankang224",()=>MESKWAKI224.twinkangreso224,"opBurstRadius","burstRadius"); }
 function twinkangresoHitLoss224(){ return _nhRuneProp("mkWard224",()=>MESKWAKI224.twinkangreso224,"runeHitLoss","hitLoss"); }
 function mkOther224(e){ return _nhTwinOther(e,"leftkang224","rightkang224"); }
-function mkDmgMul224(e){ if(!e||(e.type!=="leftkang224"&&e.type!=="rightkang224")) return 1; return mkOther224(e)? MESKWAKI224.twinkangreso224.twinDmgMul : 1; } /* WAVE-224-MESKWAKI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function mkDmgMul224(e){return _nhTwinDmg(e,"leftkang224","rightkang224",()=>mkOther224(e),()=>MESKWAKI224.twinkangreso224);} /* WAVE-224-MESKWAKI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function mkAtkMul224(e){ if(!e||(e.type!=="leftkang224"&&e.type!=="rightkang224")) return 1; return mkOther224(e)? 1 : MESKWAKI224.twinkangreso224.enrageAtkMul; } /* WAVE-224-MESKWAKI：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function mkEcho224(e,dmg){ const c=mkState224(); if(!c||c.echoing||!(dmg>0)) return 0; const o=mkOther224(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinkangresoWard224"))? MESKWAKI224.twinkangreso224.runeEchoPct : MESKWAKI224.twinkangreso224.echoPct); /* WAVE-224-MESKWAKI：雙漮符迴響 runeEchoPct（mkEcho224 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙漮迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-224-MESKWAKI：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function mkHurt224(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourkang224")||{type:"devourkang224",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-224-MESKWAKI：漮裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -41688,7 +41692,7 @@ function twinkangresoBurst224(){ if(!G||!G.player||!G.enemies) return 0; const c
   return n; } /* WAVE-224-MESKWAKI 雙漮共鳴：疊滿清空＋雙漮裂擊 */
 function twinkangresoOnPlayerHit224(e, dmg){ const c=(G)?G.mk224:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinkangresoHitLoss224()); return c.layers; } /* WAVE-224-MESKWAKI：受擊共鳴層 −1（梅斯夸基符 −0） */
 function kangBlastInside224(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>kangRadius224()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=MESKWAKI224.kangtide224.gazeConeDeg*Math.PI/180; } /* WAVE-224-MESKWAKI 漮裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function mkStoneSpdMul224(){ const c=(G)?G.mk224:null; return (c&&c.stoneT>0)? MESKWAKI224.kangtide224.petrifySpdMul : 1; } /* WAVE-224-MESKWAKI：緩速期玩家移速（玩家移速鏈消費） */
+function mkStoneSpdMul224(){return _nhStoneSpd("mk224",()=>MESKWAKI224.kangtide224);} /* WAVE-224-MESKWAKI：緩速期玩家移速（玩家移速鏈消費） */
 function kangBlastResolve224(st,p){ if(!st||!p) return 0;
   if(kangBlastInside224(st,p)){ const c=mkState224(); if(c) c.stoneT=Math.max(c.stoneT||0,MESKWAKI224.kangtide224.petrifyS); dmgNum(p.x,p.y-64,"漮裂擊・緩速 "+MESKWAKI224.kangtide224.petrifyS+" 秒（移速 ×"+MESKWAKI224.kangtide224.petrifySpdMul+"）","#fff3e0",true); return mkHurt224(kangBlastDmg224(),"漮裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-224-MESKWAKI 漮裂擊 */
@@ -41774,7 +41778,7 @@ function huanLeanAng223(){ if(!G) return 0; return (Math.floor((G.time||0)/huant
 function huanLeanArrow223(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(huanLeanAng223()/(Math.PI/4))%8]; }
 function huanDriftSpd223(){ let d=MIAMI223.huantide223.driftSpd; if(gearTier("caihuan223")>0) d=Math.min(d, MIAMI223.huantide223.gearDriftSpd); if(hasRuneCond("huantideWard223")) d=Math.min(d, MIAMI223.huantide223.runeDriftSpd); return d; }
 function huanAgainstMul223(){ let m=MIAMI223.huantide223.againstMul; if(gearTier("caihuan223")>0) m=Math.max(m, MIAMI223.huantide223.gearAgainstMul); if(hasRuneCond("miWard223")) m=Math.max(m, MIAMI223.huantide223.runeAgainstMul); return m; }
-function huanSpdMul223(v){ if(!v||(!v.x&&!v.y)||huanPhase223()!=="window") return 1; const a=huanLeanAng223(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(MIAMI223.huantide223.withMul-1)*dot; return 1-(1-huanAgainstMul223())*(-dot); } /* WAVE-223-MIAMI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function huanSpdMul223(v){return _nhLeanSpd(v,()=>huanPhase223(),()=>huanLeanAng223(),()=>huanAgainstMul223(),()=>MIAMI223.huantide223);} /* WAVE-223-MIAMI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function huanBlastDmg223(){return _nhGearProp("weihuan223",()=>MIAMI223.huantide223,"gearBlastDmg","blastDmg");}
 function huanBlastTeleS223(){return _nhGearProp("weihuan223",()=>MIAMI223.huantide223,"gearBlastTeleS","blastTeleS");}
 function huanRadius223(){ return _nhRuneProp("huantideWard223",()=>MIAMI223.huantide223,"runeRadius","radius"); }
@@ -41786,7 +41790,7 @@ function twinhuanresoBurstDmg223(){ return MIAMI223.twinhuanreso223.burstDmg; }
 function twinhuanresoBurstRadius223(){ return _nhOpProp("bianhuan223",()=>MIAMI223.twinhuanreso223,"opBurstRadius","burstRadius"); }
 function twinhuanresoHitLoss223(){ return _nhRuneProp("miWard223",()=>MIAMI223.twinhuanreso223,"runeHitLoss","hitLoss"); }
 function miOther223(e){ return _nhTwinOther(e,"lefthuan223","righthuan223"); }
-function miDmgMul223(e){ if(!e||(e.type!=="lefthuan223"&&e.type!=="righthuan223")) return 1; return miOther223(e)? MIAMI223.twinhuanreso223.twinDmgMul : 1; } /* WAVE-223-MIAMI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function miDmgMul223(e){return _nhTwinDmg(e,"lefthuan223","righthuan223",()=>miOther223(e),()=>MIAMI223.twinhuanreso223);} /* WAVE-223-MIAMI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function miAtkMul223(e){ if(!e||(e.type!=="lefthuan223"&&e.type!=="righthuan223")) return 1; return miOther223(e)? 1 : MIAMI223.twinhuanreso223.enrageAtkMul; } /* WAVE-223-MIAMI：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function miEcho223(e,dmg){ const c=miState223(); if(!c||c.echoing||!(dmg>0)) return 0; const o=miOther223(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinhuanresoWard223"))? MIAMI223.twinhuanreso223.runeEchoPct : MIAMI223.twinhuanreso223.echoPct); /* WAVE-223-MIAMI：雙澴符迴響 runeEchoPct（miEcho223 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澴迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-223-MIAMI：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function miHurt223(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourhuan223")||{type:"devourhuan223",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-223-MIAMI：澴裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -41797,7 +41801,7 @@ function twinhuanresoBurst223(){ if(!G||!G.player||!G.enemies) return 0; const c
   return n; } /* WAVE-223-MIAMI 雙澴共鳴：疊滿清空＋雙澴裂擊 */
 function twinhuanresoOnPlayerHit223(e, dmg){ const c=(G)?G.mi223:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinhuanresoHitLoss223()); return c.layers; } /* WAVE-223-MIAMI：受擊共鳴層 −1（邁阿密符 −0） */
 function huanBlastInside223(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>huanRadius223()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=MIAMI223.huantide223.gazeConeDeg*Math.PI/180; } /* WAVE-223-MIAMI 澴裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function miStoneSpdMul223(){ const c=(G)?G.mi223:null; return (c&&c.stoneT>0)? MIAMI223.huantide223.petrifySpdMul : 1; } /* WAVE-223-MIAMI：緩速期玩家移速（玩家移速鏈消費） */
+function miStoneSpdMul223(){return _nhStoneSpd("mi223",()=>MIAMI223.huantide223);} /* WAVE-223-MIAMI：緩速期玩家移速（玩家移速鏈消費） */
 function huanBlastResolve223(st,p){ if(!st||!p) return 0;
   if(huanBlastInside223(st,p)){ const c=miState223(); if(c) c.stoneT=Math.max(c.stoneT||0,MIAMI223.huantide223.petrifyS); dmgNum(p.x,p.y-64,"澴裂擊・緩速 "+MIAMI223.huantide223.petrifyS+" 秒（移速 ×"+MIAMI223.huantide223.petrifySpdMul+"）","#fff3e0",true); return miHurt223(huanBlastDmg223(),"澴裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-223-MIAMI 澴裂擊 */
@@ -41883,7 +41887,7 @@ function ruiLeanAng222(){ if(!G) return 0; return (Math.floor((G.time||0)/ruitid
 function ruiLeanArrow222(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(ruiLeanAng222()/(Math.PI/4))%8]; }
 function ruiDriftSpd222(){ let d=SAUK222.ruitide222.driftSpd; if(gearTier("cairui222")>0) d=Math.min(d, SAUK222.ruitide222.gearDriftSpd); if(hasRuneCond("ruitideWard222")) d=Math.min(d, SAUK222.ruitide222.runeDriftSpd); return d; }
 function ruiAgainstMul222(){ let m=SAUK222.ruitide222.againstMul; if(gearTier("cairui222")>0) m=Math.max(m, SAUK222.ruitide222.gearAgainstMul); if(hasRuneCond("skWard222")) m=Math.max(m, SAUK222.ruitide222.runeAgainstMul); return m; }
-function ruiSpdMul222(v){ if(!v||(!v.x&&!v.y)||ruiPhase222()!=="window") return 1; const a=ruiLeanAng222(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(SAUK222.ruitide222.withMul-1)*dot; return 1-(1-ruiAgainstMul222())*(-dot); } /* WAVE-222-SAUK：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function ruiSpdMul222(v){return _nhLeanSpd(v,()=>ruiPhase222(),()=>ruiLeanAng222(),()=>ruiAgainstMul222(),()=>SAUK222.ruitide222);} /* WAVE-222-SAUK：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function ruiBlastDmg222(){return _nhGearProp("weirui222",()=>SAUK222.ruitide222,"gearBlastDmg","blastDmg");}
 function ruiBlastTeleS222(){return _nhGearProp("weirui222",()=>SAUK222.ruitide222,"gearBlastTeleS","blastTeleS");}
 function ruiRadius222(){ return _nhRuneProp("ruitideWard222",()=>SAUK222.ruitide222,"runeRadius","radius"); }
@@ -41895,7 +41899,7 @@ function twinruiresoBurstDmg222(){ return SAUK222.twinruireso222.burstDmg; }
 function twinruiresoBurstRadius222(){ return _nhOpProp("bianrui222",()=>SAUK222.twinruireso222,"opBurstRadius","burstRadius"); }
 function twinruiresoHitLoss222(){ return _nhRuneProp("skWard222",()=>SAUK222.twinruireso222,"runeHitLoss","hitLoss"); }
 function skOther222(e){ return _nhTwinOther(e,"leftrui222","rightrui222"); }
-function skDmgMul222(e){ if(!e||(e.type!=="leftrui222"&&e.type!=="rightrui222")) return 1; return skOther222(e)? SAUK222.twinruireso222.twinDmgMul : 1; } /* WAVE-222-SAUK：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function skDmgMul222(e){return _nhTwinDmg(e,"leftrui222","rightrui222",()=>skOther222(e),()=>SAUK222.twinruireso222);} /* WAVE-222-SAUK：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function skAtkMul222(e){ if(!e||(e.type!=="leftrui222"&&e.type!=="rightrui222")) return 1; return skOther222(e)? 1 : SAUK222.twinruireso222.enrageAtkMul; } /* WAVE-222-SAUK：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function skEcho222(e,dmg){ const c=skState222(); if(!c||c.echoing||!(dmg>0)) return 0; const o=skOther222(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinruiresoWard222"))? SAUK222.twinruireso222.runeEchoPct : SAUK222.twinruireso222.echoPct); /* WAVE-222-SAUK：雙汭符迴響 runeEchoPct（skEcho222 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙汭迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-222-SAUK：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function skHurt222(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourrui222")||{type:"devourrui222",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-222-SAUK：汭裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -41906,7 +41910,7 @@ function twinruiresoBurst222(){ if(!G||!G.player||!G.enemies) return 0; const c=
   return n; } /* WAVE-222-SAUK 雙汭共鳴：疊滿清空＋雙汭裂擊 */
 function twinruiresoOnPlayerHit222(e, dmg){ const c=(G)?G.sk222:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinruiresoHitLoss222()); return c.layers; } /* WAVE-222-SAUK：受擊共鳴層 −1（索克符 −0） */
 function ruiBlastInside222(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>ruiRadius222()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=SAUK222.ruitide222.gazeConeDeg*Math.PI/180; } /* WAVE-222-SAUK 汭裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function skStoneSpdMul222(){ const c=(G)?G.sk222:null; return (c&&c.stoneT>0)? SAUK222.ruitide222.petrifySpdMul : 1; } /* WAVE-222-SAUK：緩速期玩家移速（玩家移速鏈消費） */
+function skStoneSpdMul222(){return _nhStoneSpd("sk222",()=>SAUK222.ruitide222);} /* WAVE-222-SAUK：緩速期玩家移速（玩家移速鏈消費） */
 function ruiBlastResolve222(st,p){ if(!st||!p) return 0;
   if(ruiBlastInside222(st,p)){ const c=skState222(); if(c) c.stoneT=Math.max(c.stoneT||0,SAUK222.ruitide222.petrifyS); dmgNum(p.x,p.y-64,"汭裂擊・緩速 "+SAUK222.ruitide222.petrifyS+" 秒（移速 ×"+SAUK222.ruitide222.petrifySpdMul+"）","#fff3e0",true); return skHurt222(ruiBlastDmg222(),"汭裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-222-SAUK 汭裂擊 */
@@ -41992,7 +41996,7 @@ function chihLeanAng221(){ if(!G) return 0; return (Math.floor((G.time||0)/chiht
 function chihLeanArrow221(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(chihLeanAng221()/(Math.PI/4))%8]; }
 function chihDriftSpd221(){ let d=HOCHUNK221.chihtide221.driftSpd; if(gearTier("caichih221")>0) d=Math.min(d, HOCHUNK221.chihtide221.gearDriftSpd); if(hasRuneCond("chihtideWard221")) d=Math.min(d, HOCHUNK221.chihtide221.runeDriftSpd); return d; }
 function chihAgainstMul221(){ let m=HOCHUNK221.chihtide221.againstMul; if(gearTier("caichih221")>0) m=Math.max(m, HOCHUNK221.chihtide221.gearAgainstMul); if(hasRuneCond("hcWard221")) m=Math.max(m, HOCHUNK221.chihtide221.runeAgainstMul); return m; }
-function chihSpdMul221(v){ if(!v||(!v.x&&!v.y)||chihPhase221()!=="window") return 1; const a=chihLeanAng221(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(HOCHUNK221.chihtide221.withMul-1)*dot; return 1-(1-chihAgainstMul221())*(-dot); } /* WAVE-221-HOCHUNK：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function chihSpdMul221(v){return _nhLeanSpd(v,()=>chihPhase221(),()=>chihLeanAng221(),()=>chihAgainstMul221(),()=>HOCHUNK221.chihtide221);} /* WAVE-221-HOCHUNK：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function chihBlastDmg221(){return _nhGearProp("weichih221",()=>HOCHUNK221.chihtide221,"gearBlastDmg","blastDmg");}
 function chihBlastTeleS221(){return _nhGearProp("weichih221",()=>HOCHUNK221.chihtide221,"gearBlastTeleS","blastTeleS");}
 function chihRadius221(){ return _nhRuneProp("chihtideWard221",()=>HOCHUNK221.chihtide221,"runeRadius","radius"); }
@@ -42004,7 +42008,7 @@ function twinchihresoBurstDmg221(){ return HOCHUNK221.twinchihreso221.burstDmg; 
 function twinchihresoBurstRadius221(){ return _nhOpProp("bianchih221",()=>HOCHUNK221.twinchihreso221,"opBurstRadius","burstRadius"); }
 function twinchihresoHitLoss221(){ return _nhRuneProp("hcWard221",()=>HOCHUNK221.twinchihreso221,"runeHitLoss","hitLoss"); }
 function hcOther221(e){ return _nhTwinOther(e,"leftchih221","rightchih221"); }
-function hcDmgMul221(e){ if(!e||(e.type!=="leftchih221"&&e.type!=="rightchih221")) return 1; return hcOther221(e)? HOCHUNK221.twinchihreso221.twinDmgMul : 1; } /* WAVE-221-HOCHUNK：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function hcDmgMul221(e){return _nhTwinDmg(e,"leftchih221","rightchih221",()=>hcOther221(e),()=>HOCHUNK221.twinchihreso221);} /* WAVE-221-HOCHUNK：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function hcAtkMul221(e){ if(!e||(e.type!=="leftchih221"&&e.type!=="rightchih221")) return 1; return hcOther221(e)? 1 : HOCHUNK221.twinchihreso221.enrageAtkMul; } /* WAVE-221-HOCHUNK：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function hcEcho221(e,dmg){ const c=hcState221(); if(!c||c.echoing||!(dmg>0)) return 0; const o=hcOther221(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinchihresoWard221"))? HOCHUNK221.twinchihreso221.runeEchoPct : HOCHUNK221.twinchihreso221.echoPct); /* WAVE-221-HOCHUNK：雙沚符迴響 runeEchoPct（hcEcho221 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙沚迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-221-HOCHUNK：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function hcHurt221(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourchih221")||{type:"devourchih221",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-221-HOCHUNK：沚裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -42015,7 +42019,7 @@ function twinchihresoBurst221(){ if(!G||!G.player||!G.enemies) return 0; const c
   return n; } /* WAVE-221-HOCHUNK 雙沚共鳴：疊滿清空＋雙沚裂擊 */
 function twinchihresoOnPlayerHit221(e, dmg){ const c=(G)?G.hc221:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinchihresoHitLoss221()); return c.layers; } /* WAVE-221-HOCHUNK：受擊共鳴層 −1（霍昌克符 −0） */
 function chihBlastInside221(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>chihRadius221()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=HOCHUNK221.chihtide221.gazeConeDeg*Math.PI/180; } /* WAVE-221-HOCHUNK 沚裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function hcStoneSpdMul221(){ const c=(G)?G.hc221:null; return (c&&c.stoneT>0)? HOCHUNK221.chihtide221.petrifySpdMul : 1; } /* WAVE-221-HOCHUNK：緩速期玩家移速（玩家移速鏈消費） */
+function hcStoneSpdMul221(){return _nhStoneSpd("hc221",()=>HOCHUNK221.chihtide221);} /* WAVE-221-HOCHUNK：緩速期玩家移速（玩家移速鏈消費） */
 function chihBlastResolve221(st,p){ if(!st||!p) return 0;
   if(chihBlastInside221(st,p)){ const c=hcState221(); if(c) c.stoneT=Math.max(c.stoneT||0,HOCHUNK221.chihtide221.petrifyS); dmgNum(p.x,p.y-64,"沚裂擊・緩速 "+HOCHUNK221.chihtide221.petrifyS+" 秒（移速 ×"+HOCHUNK221.chihtide221.petrifySpdMul+"）","#fff3e0",true); return hcHurt221(chihBlastDmg221(),"沚裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-221-HOCHUNK 沚裂擊 */
@@ -42101,7 +42105,7 @@ function hongLeanAng220(){ if(!G) return 0; return (Math.floor((G.time||0)/hongt
 function hongLeanArrow220(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(hongLeanAng220()/(Math.PI/4))%8]; }
 function hongDriftSpd220(){ let d=ODAWA220.hongtide220.driftSpd; if(gearTier("caihong220")>0) d=Math.min(d, ODAWA220.hongtide220.gearDriftSpd); if(hasRuneCond("hongtideWard220")) d=Math.min(d, ODAWA220.hongtide220.runeDriftSpd); return d; }
 function hongAgainstMul220(){ let m=ODAWA220.hongtide220.againstMul; if(gearTier("caihong220")>0) m=Math.max(m, ODAWA220.hongtide220.gearAgainstMul); if(hasRuneCond("odWard220")) m=Math.max(m, ODAWA220.hongtide220.runeAgainstMul); return m; }
-function hongSpdMul220(v){ if(!v||(!v.x&&!v.y)||hongPhase220()!=="window") return 1; const a=hongLeanAng220(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(ODAWA220.hongtide220.withMul-1)*dot; return 1-(1-hongAgainstMul220())*(-dot); } /* WAVE-220-ODAWA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function hongSpdMul220(v){return _nhLeanSpd(v,()=>hongPhase220(),()=>hongLeanAng220(),()=>hongAgainstMul220(),()=>ODAWA220.hongtide220);} /* WAVE-220-ODAWA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function hongBlastDmg220(){return _nhGearProp("weihong220",()=>ODAWA220.hongtide220,"gearBlastDmg","blastDmg");}
 function hongBlastTeleS220(){return _nhGearProp("weihong220",()=>ODAWA220.hongtide220,"gearBlastTeleS","blastTeleS");}
 function hongRadius220(){ return _nhRuneProp("hongtideWard220",()=>ODAWA220.hongtide220,"runeRadius","radius"); }
@@ -42113,7 +42117,7 @@ function twinhongresoBurstDmg220(){ return ODAWA220.twinhongreso220.burstDmg; }
 function twinhongresoBurstRadius220(){ return _nhOpProp("bianhong220",()=>ODAWA220.twinhongreso220,"opBurstRadius","burstRadius"); }
 function twinhongresoHitLoss220(){ return _nhRuneProp("odWard220",()=>ODAWA220.twinhongreso220,"runeHitLoss","hitLoss"); }
 function odOther220(e){ return _nhTwinOther(e,"lefthong220","righthong220"); }
-function odDmgMul220(e){ if(!e||(e.type!=="lefthong220"&&e.type!=="righthong220")) return 1; return odOther220(e)? ODAWA220.twinhongreso220.twinDmgMul : 1; } /* WAVE-220-ODAWA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function odDmgMul220(e){return _nhTwinDmg(e,"lefthong220","righthong220",()=>odOther220(e),()=>ODAWA220.twinhongreso220);} /* WAVE-220-ODAWA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function odAtkMul220(e){ if(!e||(e.type!=="lefthong220"&&e.type!=="righthong220")) return 1; return odOther220(e)? 1 : ODAWA220.twinhongreso220.enrageAtkMul; } /* WAVE-220-ODAWA：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function odEcho220(e,dmg){ const c=odState220(); if(!c||c.echoing||!(dmg>0)) return 0; const o=odOther220(e); if(!o) return 0; const echo=dmg*((hasRuneCond("twinhongresoWard220"))? ODAWA220.twinhongreso220.runeEchoPct : ODAWA220.twinhongreso220.echoPct); /* WAVE-220-ODAWA：雙泓符迴響 runeEchoPct（odEcho220 嗰度計，印＝計） */ c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙泓迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-220-ODAWA：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function odHurt220(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourhong220")||{type:"devourhong220",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-220-ODAWA：泓裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -42124,7 +42128,7 @@ function twinhongresoBurst220(){ if(!G||!G.player||!G.enemies) return 0; const c
   return n; } /* WAVE-220-ODAWA 雙泓共鳴：疊滿清空＋雙泓裂擊 */
 function twinhongresoOnPlayerHit220(e, dmg){ const c=(G)?G.od220:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinhongresoHitLoss220()); return c.layers; } /* WAVE-220-ODAWA：受擊共鳴層 −1（奧達瓦符 −0） */
 function hongBlastInside220(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>hongRadius220()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=ODAWA220.hongtide220.gazeConeDeg*Math.PI/180; } /* WAVE-220-ODAWA 泓裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function odStoneSpdMul220(){ const c=(G)?G.od220:null; return (c&&c.stoneT>0)? ODAWA220.hongtide220.petrifySpdMul : 1; } /* WAVE-220-ODAWA：緩速期玩家移速（玩家移速鏈消費） */
+function odStoneSpdMul220(){return _nhStoneSpd("od220",()=>ODAWA220.hongtide220);} /* WAVE-220-ODAWA：緩速期玩家移速（玩家移速鏈消費） */
 function hongBlastResolve220(st,p){ if(!st||!p) return 0;
   if(hongBlastInside220(st,p)){ const c=odState220(); if(c) c.stoneT=Math.max(c.stoneT||0,ODAWA220.hongtide220.petrifyS); dmgNum(p.x,p.y-64,"泓裂擊・緩速 "+ODAWA220.hongtide220.petrifyS+" 秒（移速 ×"+ODAWA220.hongtide220.petrifySpdMul+"）","#fff3e0",true); return odHurt220(hongBlastDmg220(),"泓裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-220-ODAWA 泓裂擊 */
@@ -42210,7 +42214,7 @@ function guangLeanAng219(){ if(!G) return 0; return (Math.floor((G.time||0)/guan
 function guangLeanArrow219(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(guangLeanAng219()/(Math.PI/4))%8]; }
 function guangDriftSpd219(){ let d=POTAWATOMI219.guangtide219.driftSpd; if(gearTier("caiguang219")>0) d=Math.min(d, POTAWATOMI219.guangtide219.gearDriftSpd); if(hasRuneCond("guangtideWard219")) d=Math.min(d, POTAWATOMI219.guangtide219.runeDriftSpd); return d; }
 function guangAgainstMul219(){ let m=POTAWATOMI219.guangtide219.againstMul; if(gearTier("caiguang219")>0) m=Math.max(m, POTAWATOMI219.guangtide219.gearAgainstMul); if(hasRuneCond("poWard219")) m=Math.max(m, POTAWATOMI219.guangtide219.runeAgainstMul); return m; }
-function guangSpdMul219(v){ if(!v||(!v.x&&!v.y)||guangPhase219()!=="window") return 1; const a=guangLeanAng219(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(POTAWATOMI219.guangtide219.withMul-1)*dot; return 1-(1-guangAgainstMul219())*(-dot); } /* WAVE-219-POTAWATOMI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function guangSpdMul219(v){return _nhLeanSpd(v,()=>guangPhase219(),()=>guangLeanAng219(),()=>guangAgainstMul219(),()=>POTAWATOMI219.guangtide219);} /* WAVE-219-POTAWATOMI：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function guangBlastDmg219(){return _nhGearProp("weiguang219",()=>POTAWATOMI219.guangtide219,"gearBlastDmg","blastDmg");}
 function guangBlastTeleS219(){return _nhGearProp("weiguang219",()=>POTAWATOMI219.guangtide219,"gearBlastTeleS","blastTeleS");}
 function guangRadius219(){ return _nhRuneProp("guangtideWard219",()=>POTAWATOMI219.guangtide219,"runeRadius","radius"); }
@@ -42222,7 +42226,7 @@ function twinguangresoBurstDmg219(){ return POTAWATOMI219.twinguangreso219.burst
 function twinguangresoBurstRadius219(){ return _nhOpProp("bianguang219",()=>POTAWATOMI219.twinguangreso219,"opBurstRadius","burstRadius"); }
 function twinguangresoHitLoss219(){ return _nhRuneProp("poWard219",()=>POTAWATOMI219.twinguangreso219,"runeHitLoss","hitLoss"); }
 function poOther219(e){ return _nhTwinOther(e,"leftguang219","rightguang219"); }
-function poDmgMul219(e){ if(!e||(e.type!=="leftguang219"&&e.type!=="rightguang219")) return 1; return poOther219(e)? POTAWATOMI219.twinguangreso219.twinDmgMul : 1; } /* WAVE-219-POTAWATOMI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function poDmgMul219(e){return _nhTwinDmg(e,"leftguang219","rightguang219",()=>poOther219(e),()=>POTAWATOMI219.twinguangreso219);} /* WAVE-219-POTAWATOMI：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function poAtkMul219(e){ if(!e||(e.type!=="leftguang219"&&e.type!=="rightguang219")) return 1; return poOther219(e)? 1 : POTAWATOMI219.twinguangreso219.enrageAtkMul; } /* WAVE-219-POTAWATOMI：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function poEcho219(e,dmg){ const c=poState219(); if(!c||c.echoing||!(dmg>0)) return 0; const o=poOther219(e); if(!o) return 0; const echo=dmg*POTAWATOMI219.twinguangreso219.echoPct; c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙洸迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-219-POTAWATOMI：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function poHurt219(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourguang219")||{type:"devourguang219",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-219-POTAWATOMI：洸裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -42233,7 +42237,7 @@ function twinguangresoBurst219(){ if(!G||!G.player||!G.enemies) return 0; const 
   return n; } /* WAVE-219-POTAWATOMI 雙洸共鳴：疊滿清空＋雙洸裂擊 */
 function twinguangresoOnPlayerHit219(e, dmg){ const c=(G)?G.po219:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinguangresoHitLoss219()); return c.layers; } /* WAVE-219-POTAWATOMI：受擊共鳴層 −1（波塔瓦托米符 −0） */
 function guangBlastInside219(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>guangRadius219()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=POTAWATOMI219.guangtide219.gazeConeDeg*Math.PI/180; } /* WAVE-219-POTAWATOMI 洸裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function poStoneSpdMul219(){ const c=(G)?G.po219:null; return (c&&c.stoneT>0)? POTAWATOMI219.guangtide219.petrifySpdMul : 1; } /* WAVE-219-POTAWATOMI：緩速期玩家移速（玩家移速鏈消費） */
+function poStoneSpdMul219(){return _nhStoneSpd("po219",()=>POTAWATOMI219.guangtide219);} /* WAVE-219-POTAWATOMI：緩速期玩家移速（玩家移速鏈消費） */
 function guangBlastResolve219(st,p){ if(!st||!p) return 0;
   if(guangBlastInside219(st,p)){ const c=poState219(); if(c) c.stoneT=Math.max(c.stoneT||0,POTAWATOMI219.guangtide219.petrifyS); dmgNum(p.x,p.y-64,"洸裂擊・緩速 "+POTAWATOMI219.guangtide219.petrifyS+" 秒（移速 ×"+POTAWATOMI219.guangtide219.petrifySpdMul+"）","#fff3e0",true); return poHurt219(guangBlastDmg219(),"洸裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-219-POTAWATOMI 洸裂擊 */
@@ -42319,7 +42323,7 @@ function mianLeanAng218(){ if(!G) return 0; return (Math.floor((G.time||0)/miant
 function mianLeanArrow218(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(mianLeanAng218()/(Math.PI/4))%8]; }
 function mianDriftSpd218(){ let d=MENOMINEE218.miantide218.driftSpd; if(gearTier("caimian218")>0) d=Math.min(d, MENOMINEE218.miantide218.gearDriftSpd); if(hasRuneCond("miantideWard218")) d=Math.min(d, MENOMINEE218.miantide218.runeDriftSpd); return d; }
 function mianAgainstMul218(){ let m=MENOMINEE218.miantide218.againstMul; if(gearTier("caimian218")>0) m=Math.max(m, MENOMINEE218.miantide218.gearAgainstMul); if(hasRuneCond("meWard218")) m=Math.max(m, MENOMINEE218.miantide218.runeAgainstMul); return m; }
-function mianSpdMul218(v){ if(!v||(!v.x&&!v.y)||mianPhase218()!=="window") return 1; const a=mianLeanAng218(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(MENOMINEE218.miantide218.withMul-1)*dot; return 1-(1-mianAgainstMul218())*(-dot); } /* WAVE-218-MENOMINEE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function mianSpdMul218(v){return _nhLeanSpd(v,()=>mianPhase218(),()=>mianLeanAng218(),()=>mianAgainstMul218(),()=>MENOMINEE218.miantide218);} /* WAVE-218-MENOMINEE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function mianBlastDmg218(){return _nhGearProp("weimian218",()=>MENOMINEE218.miantide218,"gearBlastDmg","blastDmg");}
 function mianBlastTeleS218(){return _nhGearProp("weimian218",()=>MENOMINEE218.miantide218,"gearBlastTeleS","blastTeleS");}
 function mianRadius218(){ return _nhRuneProp("miantideWard218",()=>MENOMINEE218.miantide218,"runeRadius","radius"); }
@@ -42331,7 +42335,7 @@ function twinmianresoBurstDmg218(){ return MENOMINEE218.twinmianreso218.burstDmg
 function twinmianresoBurstRadius218(){ return _nhOpProp("bianmian218",()=>MENOMINEE218.twinmianreso218,"opBurstRadius","burstRadius"); }
 function twinmianresoHitLoss218(){ return _nhRuneProp("meWard218",()=>MENOMINEE218.twinmianreso218,"runeHitLoss","hitLoss"); }
 function meOther218(e){ return _nhTwinOther(e,"leftmian218","rightmian218"); }
-function meDmgMul218(e){ if(!e||(e.type!=="leftmian218"&&e.type!=="rightmian218")) return 1; return meOther218(e)? MENOMINEE218.twinmianreso218.twinDmgMul : 1; } /* WAVE-218-MENOMINEE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function meDmgMul218(e){return _nhTwinDmg(e,"leftmian218","rightmian218",()=>meOther218(e),()=>MENOMINEE218.twinmianreso218);} /* WAVE-218-MENOMINEE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function meAtkMul218(e){ if(!e||(e.type!=="leftmian218"&&e.type!=="rightmian218")) return 1; return meOther218(e)? 1 : MENOMINEE218.twinmianreso218.enrageAtkMul; } /* WAVE-218-MENOMINEE：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function meEcho218(e,dmg){ const c=meState218(); if(!c||c.echoing||!(dmg>0)) return 0; const o=meOther218(e); if(!o) return 0; const echo=dmg*MENOMINEE218.twinmianreso218.echoPct; c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙沔迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-218-MENOMINEE：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function meHurt218(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourmian218")||{type:"devourmian218",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-218-MENOMINEE：沔裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -42342,7 +42346,7 @@ function twinmianresoBurst218(){ if(!G||!G.player||!G.enemies) return 0; const c
   return n; } /* WAVE-218-MENOMINEE 雙沔共鳴：疊滿清空＋雙沔裂擊 */
 function twinmianresoOnPlayerHit218(e, dmg){ const c=(G)?G.me218:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinmianresoHitLoss218()); return c.layers; } /* WAVE-218-MENOMINEE：受擊共鳴層 −1（梅諾米尼符 −0） */
 function mianBlastInside218(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>mianRadius218()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=MENOMINEE218.miantide218.gazeConeDeg*Math.PI/180; } /* WAVE-218-MENOMINEE 沔裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function meStoneSpdMul218(){ const c=(G)?G.me218:null; return (c&&c.stoneT>0)? MENOMINEE218.miantide218.petrifySpdMul : 1; } /* WAVE-218-MENOMINEE：緩速期玩家移速（玩家移速鏈消費） */
+function meStoneSpdMul218(){return _nhStoneSpd("me218",()=>MENOMINEE218.miantide218);} /* WAVE-218-MENOMINEE：緩速期玩家移速（玩家移速鏈消費） */
 function mianBlastResolve218(st,p){ if(!st||!p) return 0;
   if(mianBlastInside218(st,p)){ const c=meState218(); if(c) c.stoneT=Math.max(c.stoneT||0,MENOMINEE218.miantide218.petrifyS); dmgNum(p.x,p.y-64,"沔裂擊・緩速 "+MENOMINEE218.miantide218.petrifyS+" 秒（移速 ×"+MENOMINEE218.miantide218.petrifySpdMul+"）","#fff3e0",true); return meHurt218(mianBlastDmg218(),"沔裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-218-MENOMINEE 沔裂擊 */
@@ -42428,7 +42432,7 @@ function lingLeanAng217(){ if(!G) return 0; return (Math.floor((G.time||0)/lingt
 function lingLeanArrow217(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(lingLeanAng217()/(Math.PI/4))%8]; }
 function lingDriftSpd217(){ let d=KICKAPOO217.lingtide217.driftSpd; if(gearTier("cailing217")>0) d=Math.min(d, KICKAPOO217.lingtide217.gearDriftSpd); if(hasRuneCond("lingtideWard217")) d=Math.min(d, KICKAPOO217.lingtide217.runeDriftSpd); return d; }
 function lingAgainstMul217(){ let m=KICKAPOO217.lingtide217.againstMul; if(gearTier("cailing217")>0) m=Math.max(m, KICKAPOO217.lingtide217.gearAgainstMul); if(hasRuneCond("kiWard217")) m=Math.max(m, KICKAPOO217.lingtide217.runeAgainstMul); return m; }
-function lingSpdMul217(v){ if(!v||(!v.x&&!v.y)||lingPhase217()!=="window") return 1; const a=lingLeanAng217(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(KICKAPOO217.lingtide217.withMul-1)*dot; return 1-(1-lingAgainstMul217())*(-dot); } /* WAVE-217-KICKAPOO：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function lingSpdMul217(v){return _nhLeanSpd(v,()=>lingPhase217(),()=>lingLeanAng217(),()=>lingAgainstMul217(),()=>KICKAPOO217.lingtide217);} /* WAVE-217-KICKAPOO：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function lingBlastDmg217(){return _nhGearProp("weiling217",()=>KICKAPOO217.lingtide217,"gearBlastDmg","blastDmg");}
 function lingBlastTeleS217(){return _nhGearProp("weiling217",()=>KICKAPOO217.lingtide217,"gearBlastTeleS","blastTeleS");}
 function lingRadius217(){ return _nhRuneProp("lingtideWard217",()=>KICKAPOO217.lingtide217,"runeRadius","radius"); }
@@ -42440,7 +42444,7 @@ function twinlingresoBurstDmg217(){ return KICKAPOO217.twinlingreso217.burstDmg;
 function twinlingresoBurstRadius217(){ return _nhOpProp("bianling217",()=>KICKAPOO217.twinlingreso217,"opBurstRadius","burstRadius"); }
 function twinlingresoHitLoss217(){ return _nhRuneProp("kiWard217",()=>KICKAPOO217.twinlingreso217,"runeHitLoss","hitLoss"); }
 function kiOther217(e){ return _nhTwinOther(e,"leftling217","rightling217"); }
-function kiDmgMul217(e){ if(!e||(e.type!=="leftling217"&&e.type!=="rightling217")) return 1; return kiOther217(e)? KICKAPOO217.twinlingreso217.twinDmgMul : 1; } /* WAVE-217-KICKAPOO：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function kiDmgMul217(e){return _nhTwinDmg(e,"leftling217","rightling217",()=>kiOther217(e),()=>KICKAPOO217.twinlingreso217);} /* WAVE-217-KICKAPOO：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function kiAtkMul217(e){ if(!e||(e.type!=="leftling217"&&e.type!=="rightling217")) return 1; return kiOther217(e)? 1 : KICKAPOO217.twinlingreso217.enrageAtkMul; } /* WAVE-217-KICKAPOO：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function kiEcho217(e,dmg){ const c=kiState217(); if(!c||c.echoing||!(dmg>0)) return 0; const o=kiOther217(e); if(!o) return 0; const echo=dmg*KICKAPOO217.twinlingreso217.echoPct; c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澪迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-217-KICKAPOO：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function kiHurt217(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourling217")||{type:"devourling217",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-217-KICKAPOO：澪裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -42451,7 +42455,7 @@ function twinlingresoBurst217(){ if(!G||!G.player||!G.enemies) return 0; const c
   return n; } /* WAVE-217-KICKAPOO 雙澪共鳴：疊滿清空＋雙澪裂擊 */
 function twinlingresoOnPlayerHit217(e, dmg){ const c=(G)?G.ki217:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinlingresoHitLoss217()); return c.layers; } /* WAVE-217-KICKAPOO：受擊共鳴層 −1（基卡普符 −0） */
 function lingBlastInside217(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>lingRadius217()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=KICKAPOO217.lingtide217.gazeConeDeg*Math.PI/180; } /* WAVE-217-KICKAPOO 澪裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function kiStoneSpdMul217(){ const c=(G)?G.ki217:null; return (c&&c.stoneT>0)? KICKAPOO217.lingtide217.petrifySpdMul : 1; } /* WAVE-217-KICKAPOO：緩速期玩家移速（玩家移速鏈消費） */
+function kiStoneSpdMul217(){return _nhStoneSpd("ki217",()=>KICKAPOO217.lingtide217);} /* WAVE-217-KICKAPOO：緩速期玩家移速（玩家移速鏈消費） */
 function lingBlastResolve217(st,p){ if(!st||!p) return 0;
   if(lingBlastInside217(st,p)){ const c=kiState217(); if(c) c.stoneT=Math.max(c.stoneT||0,KICKAPOO217.lingtide217.petrifyS); dmgNum(p.x,p.y-64,"澪裂擊・緩速 "+KICKAPOO217.lingtide217.petrifyS+" 秒（移速 ×"+KICKAPOO217.lingtide217.petrifySpdMul+"）","#fff3e0",true); return kiHurt217(lingBlastDmg217(),"澪裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-217-KICKAPOO 澪裂擊 */
@@ -42537,7 +42541,7 @@ function zhiLeanAng216(){ if(!G) return 0; return (Math.floor((G.time||0)/zhitid
 function zhiLeanArrow216(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(zhiLeanAng216()/(Math.PI/4))%8]; }
 function zhiDriftSpd216(){ let d=QUAPAW216.zhitide216.driftSpd; if(gearTier("caizhi216")>0) d=Math.min(d, QUAPAW216.zhitide216.gearDriftSpd); if(hasRuneCond("zhitideWard216")) d=Math.min(d, QUAPAW216.zhitide216.runeDriftSpd); return d; }
 function zhiAgainstMul216(){ let m=QUAPAW216.zhitide216.againstMul; if(gearTier("caizhi216")>0) m=Math.max(m, QUAPAW216.zhitide216.gearAgainstMul); if(hasRuneCond("quWard216")) m=Math.max(m, QUAPAW216.zhitide216.runeAgainstMul); return m; }
-function zhiSpdMul216(v){ if(!v||(!v.x&&!v.y)||zhiPhase216()!=="window") return 1; const a=zhiLeanAng216(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(QUAPAW216.zhitide216.withMul-1)*dot; return 1-(1-zhiAgainstMul216())*(-dot); } /* WAVE-216-QUAPAW：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function zhiSpdMul216(v){return _nhLeanSpd(v,()=>zhiPhase216(),()=>zhiLeanAng216(),()=>zhiAgainstMul216(),()=>QUAPAW216.zhitide216);} /* WAVE-216-QUAPAW：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function zhiBlastDmg216(){return _nhGearProp("weizhi216",()=>QUAPAW216.zhitide216,"gearBlastDmg","blastDmg");}
 function zhiBlastTeleS216(){return _nhGearProp("weizhi216",()=>QUAPAW216.zhitide216,"gearBlastTeleS","blastTeleS");}
 function zhiRadius216(){ return _nhRuneProp("zhitideWard216",()=>QUAPAW216.zhitide216,"runeRadius","radius"); }
@@ -42549,7 +42553,7 @@ function twinzhiresoBurstDmg216(){ return QUAPAW216.twinzhireso216.burstDmg; }
 function twinzhiresoBurstRadius216(){ return _nhOpProp("bianzhi216",()=>QUAPAW216.twinzhireso216,"opBurstRadius","burstRadius"); }
 function twinzhiresoHitLoss216(){ return _nhRuneProp("quWard216",()=>QUAPAW216.twinzhireso216,"runeHitLoss","hitLoss"); }
 function quOther216(e){ return _nhTwinOther(e,"leftzhi216","rightzhi216"); }
-function quDmgMul216(e){ if(!e||(e.type!=="leftzhi216"&&e.type!=="rightzhi216")) return 1; return quOther216(e)? QUAPAW216.twinzhireso216.twinDmgMul : 1; } /* WAVE-216-QUAPAW：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function quDmgMul216(e){return _nhTwinDmg(e,"leftzhi216","rightzhi216",()=>quOther216(e),()=>QUAPAW216.twinzhireso216);} /* WAVE-216-QUAPAW：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function quAtkMul216(e){ if(!e||(e.type!=="leftzhi216"&&e.type!=="rightzhi216")) return 1; return quOther216(e)? 1 : QUAPAW216.twinzhireso216.enrageAtkMul; } /* WAVE-216-QUAPAW：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function quEcho216(e,dmg){ const c=quState216(); if(!c||c.echoing||!(dmg>0)) return 0; const o=quOther216(e); if(!o) return 0; const echo=dmg*QUAPAW216.twinzhireso216.echoPct; c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙泜迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-216-QUAPAW：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function quHurt216(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourzhi216")||{type:"devourzhi216",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-216-QUAPAW：泜裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -42560,7 +42564,7 @@ function twinzhiresoBurst216(){ if(!G||!G.player||!G.enemies) return 0; const c=
   return n; } /* WAVE-216-QUAPAW 雙泜共鳴：疊滿清空＋雙泜裂擊 */
 function twinzhiresoOnPlayerHit216(e, dmg){ const c=(G)?G.qu216:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinzhiresoHitLoss216()); return c.layers; } /* WAVE-216-QUAPAW：受擊共鳴層 −1（瓜波符 −0） */
 function zhiBlastInside216(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>zhiRadius216()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=QUAPAW216.zhitide216.gazeConeDeg*Math.PI/180; } /* WAVE-216-QUAPAW 泜裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function quStoneSpdMul216(){ const c=(G)?G.qu216:null; return (c&&c.stoneT>0)? QUAPAW216.zhitide216.petrifySpdMul : 1; } /* WAVE-216-QUAPAW：緩速期玩家移速（玩家移速鏈消費） */
+function quStoneSpdMul216(){return _nhStoneSpd("qu216",()=>QUAPAW216.zhitide216);} /* WAVE-216-QUAPAW：緩速期玩家移速（玩家移速鏈消費） */
 function zhiBlastResolve216(st,p){ if(!st||!p) return 0;
   if(zhiBlastInside216(st,p)){ const c=quState216(); if(c) c.stoneT=Math.max(c.stoneT||0,QUAPAW216.zhitide216.petrifyS); dmgNum(p.x,p.y-64,"泜裂擊・緩速 "+QUAPAW216.zhitide216.petrifyS+" 秒（移速 ×"+QUAPAW216.zhitide216.petrifySpdMul+"）","#fff3e0",true); return quHurt216(zhiBlastDmg216(),"泜裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-216-QUAPAW 泜裂擊 */
@@ -42646,7 +42650,7 @@ function siLeanAng215(){ if(!G) return 0; return (Math.floor((G.time||0)/sitideC
 function siLeanArrow215(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(siLeanAng215()/(Math.PI/4))%8]; }
 function siDriftSpd215(){ let d=KANSA215.sitide215.driftSpd; if(gearTier("caisi215")>0) d=Math.min(d, KANSA215.sitide215.gearDriftSpd); if(hasRuneCond("sitideWard215")) d=Math.min(d, KANSA215.sitide215.runeDriftSpd); return d; }
 function siAgainstMul215(){ let m=KANSA215.sitide215.againstMul; if(gearTier("caisi215")>0) m=Math.max(m, KANSA215.sitide215.gearAgainstMul); if(hasRuneCond("kaWard215")) m=Math.max(m, KANSA215.sitide215.runeAgainstMul); return m; }
-function siSpdMul215(v){ if(!v||(!v.x&&!v.y)||siPhase215()!=="window") return 1; const a=siLeanAng215(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(KANSA215.sitide215.withMul-1)*dot; return 1-(1-siAgainstMul215())*(-dot); } /* WAVE-215-KANSA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function siSpdMul215(v){return _nhLeanSpd(v,()=>siPhase215(),()=>siLeanAng215(),()=>siAgainstMul215(),()=>KANSA215.sitide215);} /* WAVE-215-KANSA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function siBlastDmg215(){return _nhGearProp("weisi215",()=>KANSA215.sitide215,"gearBlastDmg","blastDmg");}
 function siBlastTeleS215(){return _nhGearProp("weisi215",()=>KANSA215.sitide215,"gearBlastTeleS","blastTeleS");}
 function siRadius215(){ return _nhRuneProp("sitideWard215",()=>KANSA215.sitide215,"runeRadius","radius"); }
@@ -42658,7 +42662,7 @@ function twinsiresoBurstDmg215(){ return KANSA215.twinsireso215.burstDmg; }
 function twinsiresoBurstRadius215(){ return _nhOpProp("biansi215",()=>KANSA215.twinsireso215,"opBurstRadius","burstRadius"); }
 function twinsiresoHitLoss215(){ return _nhRuneProp("kaWard215",()=>KANSA215.twinsireso215,"runeHitLoss","hitLoss"); }
 function kaOther215(e){ return _nhTwinOther(e,"leftsi215","rightsi215"); }
-function kaDmgMul215(e){ if(!e||(e.type!=="leftsi215"&&e.type!=="rightsi215")) return 1; return kaOther215(e)? KANSA215.twinsireso215.twinDmgMul : 1; } /* WAVE-215-KANSA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function kaDmgMul215(e){return _nhTwinDmg(e,"leftsi215","rightsi215",()=>kaOther215(e),()=>KANSA215.twinsireso215);} /* WAVE-215-KANSA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function kaAtkMul215(e){ if(!e||(e.type!=="leftsi215"&&e.type!=="rightsi215")) return 1; return kaOther215(e)? 1 : KANSA215.twinsireso215.enrageAtkMul; } /* WAVE-215-KANSA：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function kaEcho215(e,dmg){ const c=kaState215(); if(!c||c.echoing||!(dmg>0)) return 0; const o=kaOther215(e); if(!o) return 0; const echo=dmg*KANSA215.twinsireso215.echoPct; c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙汜迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-215-KANSA：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function kaHurt215(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devoursi215")||{type:"devoursi215",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-215-KANSA：汜裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -42669,7 +42673,7 @@ function twinsiresoBurst215(){ if(!G||!G.player||!G.enemies) return 0; const c=k
   return n; } /* WAVE-215-KANSA 雙汜共鳴：疊滿清空＋雙汜裂擊 */
 function twinsiresoOnPlayerHit215(e, dmg){ const c=(G)?G.ka215:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinsiresoHitLoss215()); return c.layers; } /* WAVE-215-KANSA：受擊共鳴層 −1（坎薩符 −0） */
 function siBlastInside215(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>siRadius215()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=KANSA215.sitide215.gazeConeDeg*Math.PI/180; } /* WAVE-215-KANSA 汜裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function kaStoneSpdMul215(){ const c=(G)?G.ka215:null; return (c&&c.stoneT>0)? KANSA215.sitide215.petrifySpdMul : 1; } /* WAVE-215-KANSA：緩速期玩家移速（玩家移速鏈消費） */
+function kaStoneSpdMul215(){return _nhStoneSpd("ka215",()=>KANSA215.sitide215);} /* WAVE-215-KANSA：緩速期玩家移速（玩家移速鏈消費） */
 function siBlastResolve215(st,p){ if(!st||!p) return 0;
   if(siBlastInside215(st,p)){ const c=kaState215(); if(c) c.stoneT=Math.max(c.stoneT||0,KANSA215.sitide215.petrifyS); dmgNum(p.x,p.y-64,"汜裂擊・緩速 "+KANSA215.sitide215.petrifyS+" 秒（移速 ×"+KANSA215.sitide215.petrifySpdMul+"）","#fff3e0",true); return kaHurt215(siBlastDmg215(),"汜裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-215-KANSA 汜裂擊 */
@@ -42755,7 +42759,7 @@ function yiLeanAng214(){ if(!G) return 0; return (Math.floor((G.time||0)/yitideC
 function yiLeanArrow214(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(yiLeanAng214()/(Math.PI/4))%8]; }
 function yiDriftSpd214(){ let d=IOWA214.yitide214.driftSpd; if(gearTier("caiyi214")>0) d=Math.min(d, IOWA214.yitide214.gearDriftSpd); if(hasRuneCond("yitideWard214")) d=Math.min(d, IOWA214.yitide214.runeDriftSpd); return d; }
 function yiAgainstMul214(){ let m=IOWA214.yitide214.againstMul; if(gearTier("caiyi214")>0) m=Math.max(m, IOWA214.yitide214.gearAgainstMul); if(hasRuneCond("ioWard214")) m=Math.max(m, IOWA214.yitide214.runeAgainstMul); return m; }
-function yiSpdMul214(v){ if(!v||(!v.x&&!v.y)||yiPhase214()!=="window") return 1; const a=yiLeanAng214(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(IOWA214.yitide214.withMul-1)*dot; return 1-(1-yiAgainstMul214())*(-dot); } /* WAVE-214-IOWA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function yiSpdMul214(v){return _nhLeanSpd(v,()=>yiPhase214(),()=>yiLeanAng214(),()=>yiAgainstMul214(),()=>IOWA214.yitide214);} /* WAVE-214-IOWA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function yiBlastDmg214(){return _nhGearProp("weiyi214",()=>IOWA214.yitide214,"gearBlastDmg","blastDmg");}
 function yiBlastTeleS214(){return _nhGearProp("weiyi214",()=>IOWA214.yitide214,"gearBlastTeleS","blastTeleS");}
 function yiRadius214(){ return _nhRuneProp("yitideWard214",()=>IOWA214.yitide214,"runeRadius","radius"); }
@@ -42767,7 +42771,7 @@ function twinyiresoBurstDmg214(){ return IOWA214.twinyireso214.burstDmg; }
 function twinyiresoBurstRadius214(){ return _nhOpProp("bianyi214",()=>IOWA214.twinyireso214,"opBurstRadius","burstRadius"); }
 function twinyiresoHitLoss214(){ return _nhRuneProp("ioWard214",()=>IOWA214.twinyireso214,"runeHitLoss","hitLoss"); }
 function ioOther214(e){ return _nhTwinOther(e,"leftyi214","rightyi214"); }
-function ioDmgMul214(e){ if(!e||(e.type!=="leftyi214"&&e.type!=="rightyi214")) return 1; return ioOther214(e)? IOWA214.twinyireso214.twinDmgMul : 1; } /* WAVE-214-IOWA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function ioDmgMul214(e){return _nhTwinDmg(e,"leftyi214","rightyi214",()=>ioOther214(e),()=>IOWA214.twinyireso214);} /* WAVE-214-IOWA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function ioAtkMul214(e){ if(!e||(e.type!=="leftyi214"&&e.type!=="rightyi214")) return 1; return ioOther214(e)? 1 : IOWA214.twinyireso214.enrageAtkMul; } /* WAVE-214-IOWA：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function ioEcho214(e,dmg){ const c=ioState214(); if(!c||c.echoing||!(dmg>0)) return 0; const o=ioOther214(e); if(!o) return 0; const echo=dmg*IOWA214.twinyireso214.echoPct; c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙漪迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-214-IOWA：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function ioHurt214(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devouryi214")||{type:"devouryi214",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-214-IOWA：漪裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -42778,7 +42782,7 @@ function twinyiresoBurst214(){ if(!G||!G.player||!G.enemies) return 0; const c=i
   return n; } /* WAVE-214-IOWA 雙漪共鳴：疊滿清空＋雙漪裂擊 */
 function twinyiresoOnPlayerHit214(e, dmg){ const c=(G)?G.io214:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinyiresoHitLoss214()); return c.layers; } /* WAVE-214-IOWA：受擊共鳴層 −1（愛荷華符 −0） */
 function yiBlastInside214(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>yiRadius214()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=IOWA214.yitide214.gazeConeDeg*Math.PI/180; } /* WAVE-214-IOWA 漪裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function ioStoneSpdMul214(){ const c=(G)?G.io214:null; return (c&&c.stoneT>0)? IOWA214.yitide214.petrifySpdMul : 1; } /* WAVE-214-IOWA：緩速期玩家移速（玩家移速鏈消費） */
+function ioStoneSpdMul214(){return _nhStoneSpd("io214",()=>IOWA214.yitide214);} /* WAVE-214-IOWA：緩速期玩家移速（玩家移速鏈消費） */
 function yiBlastResolve214(st,p){ if(!st||!p) return 0;
   if(yiBlastInside214(st,p)){ const c=ioState214(); if(c) c.stoneT=Math.max(c.stoneT||0,IOWA214.yitide214.petrifyS); dmgNum(p.x,p.y-64,"漪裂擊・緩速 "+IOWA214.yitide214.petrifyS+" 秒（移速 ×"+IOWA214.yitide214.petrifySpdMul+"）","#fff3e0",true); return ioHurt214(yiBlastDmg214(),"漪裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-214-IOWA 漪裂擊 */
@@ -42864,7 +42868,7 @@ function tuoLeanAng213(){ if(!G) return 0; return (Math.floor((G.time||0)/tuotid
 function tuoLeanArrow213(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(tuoLeanAng213()/(Math.PI/4))%8]; }
 function tuoDriftSpd213(){ let d=OMAHA213.tuotide213.driftSpd; if(gearTier("caituo213")>0) d=Math.min(d, OMAHA213.tuotide213.gearDriftSpd); if(hasRuneCond("tuotideWard213")) d=Math.min(d, OMAHA213.tuotide213.runeDriftSpd); return d; }
 function tuoAgainstMul213(){ let m=OMAHA213.tuotide213.againstMul; if(gearTier("caituo213")>0) m=Math.max(m, OMAHA213.tuotide213.gearAgainstMul); if(hasRuneCond("omWard213")) m=Math.max(m, OMAHA213.tuotide213.runeAgainstMul); return m; }
-function tuoSpdMul213(v){ if(!v||(!v.x&&!v.y)||tuoPhase213()!=="window") return 1; const a=tuoLeanAng213(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(OMAHA213.tuotide213.withMul-1)*dot; return 1-(1-tuoAgainstMul213())*(-dot); } /* WAVE-213-OMAHA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function tuoSpdMul213(v){return _nhLeanSpd(v,()=>tuoPhase213(),()=>tuoLeanAng213(),()=>tuoAgainstMul213(),()=>OMAHA213.tuotide213);} /* WAVE-213-OMAHA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function tuoBlastDmg213(){return _nhGearProp("weituo213",()=>OMAHA213.tuotide213,"gearBlastDmg","blastDmg");}
 function tuoBlastTeleS213(){return _nhGearProp("weituo213",()=>OMAHA213.tuotide213,"gearBlastTeleS","blastTeleS");}
 function tuoRadius213(){ return _nhRuneProp("tuotideWard213",()=>OMAHA213.tuotide213,"runeRadius","radius"); }
@@ -42876,7 +42880,7 @@ function twintuoresoBurstDmg213(){ return OMAHA213.twintuoreso213.burstDmg; }
 function twintuoresoBurstRadius213(){ return _nhOpProp("biantuo213",()=>OMAHA213.twintuoreso213,"opBurstRadius","burstRadius"); }
 function twintuoresoHitLoss213(){ return _nhRuneProp("omWard213",()=>OMAHA213.twintuoreso213,"runeHitLoss","hitLoss"); }
 function omOther213(e){ return _nhTwinOther(e,"lefttuo213","righttuo213"); }
-function omDmgMul213(e){ if(!e||(e.type!=="lefttuo213"&&e.type!=="righttuo213")) return 1; return omOther213(e)? OMAHA213.twintuoreso213.twinDmgMul : 1; } /* WAVE-213-OMAHA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function omDmgMul213(e){return _nhTwinDmg(e,"lefttuo213","righttuo213",()=>omOther213(e),()=>OMAHA213.twintuoreso213);} /* WAVE-213-OMAHA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function omAtkMul213(e){ if(!e||(e.type!=="lefttuo213"&&e.type!=="righttuo213")) return 1; return omOther213(e)? 1 : OMAHA213.twintuoreso213.enrageAtkMul; } /* WAVE-213-OMAHA：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function omEcho213(e,dmg){ const c=omState213(); if(!c||c.echoing||!(dmg>0)) return 0; const o=omOther213(e); if(!o) return 0; const echo=dmg*OMAHA213.twintuoreso213.echoPct; c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙沱迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-213-OMAHA：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function omHurt213(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourtuo213")||{type:"devourtuo213",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-213-OMAHA：沱裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -42887,7 +42891,7 @@ function twintuoresoBurst213(){ if(!G||!G.player||!G.enemies) return 0; const c=
   return n; } /* WAVE-213-OMAHA 雙沱共鳴：疊滿清空＋雙沱裂擊 */
 function twintuoresoOnPlayerHit213(e, dmg){ const c=(G)?G.om213:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twintuoresoHitLoss213()); return c.layers; } /* WAVE-213-OMAHA：受擊共鳴層 −1（奧馬哈符 −0） */
 function tuoBlastInside213(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>tuoRadius213()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=OMAHA213.tuotide213.gazeConeDeg*Math.PI/180; } /* WAVE-213-OMAHA 沱裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function omStoneSpdMul213(){ const c=(G)?G.om213:null; return (c&&c.stoneT>0)? OMAHA213.tuotide213.petrifySpdMul : 1; } /* WAVE-213-OMAHA：緩速期玩家移速（玩家移速鏈消費） */
+function omStoneSpdMul213(){return _nhStoneSpd("om213",()=>OMAHA213.tuotide213);} /* WAVE-213-OMAHA：緩速期玩家移速（玩家移速鏈消費） */
 function tuoBlastResolve213(st,p){ if(!st||!p) return 0;
   if(tuoBlastInside213(st,p)){ const c=omState213(); if(c) c.stoneT=Math.max(c.stoneT||0,OMAHA213.tuotide213.petrifyS); dmgNum(p.x,p.y-64,"沱裂擊・緩速 "+OMAHA213.tuotide213.petrifyS+" 秒（移速 ×"+OMAHA213.tuotide213.petrifySpdMul+"）","#fff3e0",true); return omHurt213(tuoBlastDmg213(),"沱裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-213-OMAHA 沱裂擊 */
@@ -42973,7 +42977,7 @@ function zhuLeanAng212(){ if(!G) return 0; return (Math.floor((G.time||0)/zhutid
 function zhuLeanArrow212(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(zhuLeanAng212()/(Math.PI/4))%8]; }
 function zhuDriftSpd212(){ let d=PONCA212.zhutide212.driftSpd; if(gearTier("caizhu212")>0) d=Math.min(d, PONCA212.zhutide212.gearDriftSpd); if(hasRuneCond("zhutideWard212")) d=Math.min(d, PONCA212.zhutide212.runeDriftSpd); return d; }
 function zhuAgainstMul212(){ let m=PONCA212.zhutide212.againstMul; if(gearTier("caizhu212")>0) m=Math.max(m, PONCA212.zhutide212.gearAgainstMul); if(hasRuneCond("poWard212")) m=Math.max(m, PONCA212.zhutide212.runeAgainstMul); return m; }
-function zhuSpdMul212(v){ if(!v||(!v.x&&!v.y)||zhuPhase212()!=="window") return 1; const a=zhuLeanAng212(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(PONCA212.zhutide212.withMul-1)*dot; return 1-(1-zhuAgainstMul212())*(-dot); } /* WAVE-212-PONCA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function zhuSpdMul212(v){return _nhLeanSpd(v,()=>zhuPhase212(),()=>zhuLeanAng212(),()=>zhuAgainstMul212(),()=>PONCA212.zhutide212);} /* WAVE-212-PONCA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function zhuBlastDmg212(){return _nhGearProp("weizhu212",()=>PONCA212.zhutide212,"gearBlastDmg","blastDmg");}
 function zhuBlastTeleS212(){return _nhGearProp("weizhu212",()=>PONCA212.zhutide212,"gearBlastTeleS","blastTeleS");}
 function zhuRadius212(){ return _nhRuneProp("zhutideWard212",()=>PONCA212.zhutide212,"runeRadius","radius"); }
@@ -42985,7 +42989,7 @@ function twinzhuresoBurstDmg212(){ return PONCA212.twinzhureso212.burstDmg; }
 function twinzhuresoBurstRadius212(){ return _nhOpProp("bianzhu212",()=>PONCA212.twinzhureso212,"opBurstRadius","burstRadius"); }
 function twinzhuresoHitLoss212(){ return _nhRuneProp("poWard212",()=>PONCA212.twinzhureso212,"runeHitLoss","hitLoss"); }
 function poOther212(e){ return _nhTwinOther(e,"leftzhu212","rightzhu212"); }
-function poDmgMul212(e){ if(!e||(e.type!=="leftzhu212"&&e.type!=="rightzhu212")) return 1; return poOther212(e)? PONCA212.twinzhureso212.twinDmgMul : 1; } /* WAVE-212-PONCA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function poDmgMul212(e){return _nhTwinDmg(e,"leftzhu212","rightzhu212",()=>poOther212(e),()=>PONCA212.twinzhureso212);} /* WAVE-212-PONCA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function poAtkMul212(e){ if(!e||(e.type!=="leftzhu212"&&e.type!=="rightzhu212")) return 1; return poOther212(e)? 1 : PONCA212.twinzhureso212.enrageAtkMul; } /* WAVE-212-PONCA：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function poEcho212(e,dmg){ const c=poState212(); if(!c||c.echoing||!(dmg>0)) return 0; const o=poOther212(e); if(!o) return 0; const echo=dmg*PONCA212.twinzhureso212.echoPct; c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙渚迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-212-PONCA：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function poHurt212(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourzhu212")||{type:"devourzhu212",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-212-PONCA：渚裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -42996,7 +43000,7 @@ function twinzhuresoBurst212(){ if(!G||!G.player||!G.enemies) return 0; const c=
   return n; } /* WAVE-212-PONCA 雙渚共鳴：疊滿清空＋雙渚裂擊 */
 function twinzhuresoOnPlayerHit212(e, dmg){ const c=(G)?G.po212:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinzhuresoHitLoss212()); return c.layers; } /* WAVE-212-PONCA：受擊共鳴層 −1（龐卡符 −0） */
 function zhuBlastInside212(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>zhuRadius212()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=PONCA212.zhutide212.gazeConeDeg*Math.PI/180; } /* WAVE-212-PONCA 渚裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function poStoneSpdMul212(){ const c=(G)?G.po212:null; return (c&&c.stoneT>0)? PONCA212.zhutide212.petrifySpdMul : 1; } /* WAVE-212-PONCA：緩速期玩家移速（玩家移速鏈消費） */
+function poStoneSpdMul212(){return _nhStoneSpd("po212",()=>PONCA212.zhutide212);} /* WAVE-212-PONCA：緩速期玩家移速（玩家移速鏈消費） */
 function zhuBlastResolve212(st,p){ if(!st||!p) return 0;
   if(zhuBlastInside212(st,p)){ const c=poState212(); if(c) c.stoneT=Math.max(c.stoneT||0,PONCA212.zhutide212.petrifyS); dmgNum(p.x,p.y-64,"渚裂擊・緩速 "+PONCA212.zhutide212.petrifyS+" 秒（移速 ×"+PONCA212.zhutide212.petrifySpdMul+"）","#fff3e0",true); return poHurt212(zhuBlastDmg212(),"渚裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-212-PONCA 渚裂擊 */
@@ -43082,7 +43086,7 @@ function shuLeanAng211(){ if(!G) return 0; return (Math.floor((G.time||0)/shutid
 function shuLeanArrow211(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(shuLeanAng211()/(Math.PI/4))%8]; }
 function shuDriftSpd211(){ let d=OSAGE211.shutide211.driftSpd; if(gearTier("caishu211")>0) d=Math.min(d, OSAGE211.shutide211.gearDriftSpd); if(hasRuneCond("shutideWard211")) d=Math.min(d, OSAGE211.shutide211.runeDriftSpd); return d; }
 function shuAgainstMul211(){ let m=OSAGE211.shutide211.againstMul; if(gearTier("caishu211")>0) m=Math.max(m, OSAGE211.shutide211.gearAgainstMul); if(hasRuneCond("osWard211")) m=Math.max(m, OSAGE211.shutide211.runeAgainstMul); return m; }
-function shuSpdMul211(v){ if(!v||(!v.x&&!v.y)||shuPhase211()!=="window") return 1; const a=shuLeanAng211(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(OSAGE211.shutide211.withMul-1)*dot; return 1-(1-shuAgainstMul211())*(-dot); } /* WAVE-211-OSAGE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function shuSpdMul211(v){return _nhLeanSpd(v,()=>shuPhase211(),()=>shuLeanAng211(),()=>shuAgainstMul211(),()=>OSAGE211.shutide211);} /* WAVE-211-OSAGE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function shuBlastDmg211(){return _nhGearProp("weishu211",()=>OSAGE211.shutide211,"gearBlastDmg","blastDmg");}
 function shuBlastTeleS211(){return _nhGearProp("weishu211",()=>OSAGE211.shutide211,"gearBlastTeleS","blastTeleS");}
 function shuRadius211(){ return _nhRuneProp("shutideWard211",()=>OSAGE211.shutide211,"runeRadius","radius"); }
@@ -43094,7 +43098,7 @@ function twinshuresoBurstDmg211(){ return OSAGE211.twinshureso211.burstDmg; }
 function twinshuresoBurstRadius211(){ return _nhOpProp("bianshu211",()=>OSAGE211.twinshureso211,"opBurstRadius","burstRadius"); }
 function twinshuresoHitLoss211(){ return _nhRuneProp("osWard211",()=>OSAGE211.twinshureso211,"runeHitLoss","hitLoss"); }
 function osOther211(e){ return _nhTwinOther(e,"leftshu211","rightshu211"); }
-function osDmgMul211(e){ if(!e||(e.type!=="leftshu211"&&e.type!=="rightshu211")) return 1; return osOther211(e)? OSAGE211.twinshureso211.twinDmgMul : 1; } /* WAVE-211-OSAGE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function osDmgMul211(e){return _nhTwinDmg(e,"leftshu211","rightshu211",()=>osOther211(e),()=>OSAGE211.twinshureso211);} /* WAVE-211-OSAGE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function osAtkMul211(e){ if(!e||(e.type!=="leftshu211"&&e.type!=="rightshu211")) return 1; return osOther211(e)? 1 : OSAGE211.twinshureso211.enrageAtkMul; } /* WAVE-211-OSAGE：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function osEcho211(e,dmg){ const c=osState211(); if(!c||c.echoing||!(dmg>0)) return 0; const o=osOther211(e); if(!o) return 0; const echo=dmg*OSAGE211.twinshureso211.echoPct; c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙曙迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-211-OSAGE：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function osHurt211(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourshu211")||{type:"devourshu211",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-211-OSAGE：曙裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -43105,7 +43109,7 @@ function twinshuresoBurst211(){ if(!G||!G.player||!G.enemies) return 0; const c=
   return n; } /* WAVE-211-OSAGE 雙曙共鳴：疊滿清空＋雙曙裂擊 */
 function twinshuresoOnPlayerHit211(e, dmg){ const c=(G)?G.os211:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinshuresoHitLoss211()); return c.layers; } /* WAVE-211-OSAGE：受擊共鳴層 −1（奧塞奇符 −0） */
 function shuBlastInside211(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>shuRadius211()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=OSAGE211.shutide211.gazeConeDeg*Math.PI/180; } /* WAVE-211-OSAGE 曙裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function osStoneSpdMul211(){ const c=(G)?G.os211:null; return (c&&c.stoneT>0)? OSAGE211.shutide211.petrifySpdMul : 1; } /* WAVE-211-OSAGE：緩速期玩家移速（玩家移速鏈消費） */
+function osStoneSpdMul211(){return _nhStoneSpd("os211",()=>OSAGE211.shutide211);} /* WAVE-211-OSAGE：緩速期玩家移速（玩家移速鏈消費） */
 function shuBlastResolve211(st,p){ if(!st||!p) return 0;
   if(shuBlastInside211(st,p)){ const c=osState211(); if(c) c.stoneT=Math.max(c.stoneT||0,OSAGE211.shutide211.petrifyS); dmgNum(p.x,p.y-64,"曙裂擊・緩速 "+OSAGE211.shutide211.petrifyS+" 秒（移速 ×"+OSAGE211.shutide211.petrifySpdMul+"）","#fff3e0",true); return osHurt211(shuBlastDmg211(),"曙裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-211-OSAGE 曙裂擊 */
@@ -43192,7 +43196,7 @@ function tuanLeanAng210(){ if(!G) return 0; return (Math.floor((G.time||0)/tuant
 function tuanLeanArrow210(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(tuanLeanAng210()/(Math.PI/4))%8]; }
 function tuanDriftSpd210(){ let d=UMATILLA210.tuantide210.driftSpd; if(gearTier("caituan210")>0) d=Math.min(d, UMATILLA210.tuantide210.gearDriftSpd); if(hasRuneCond("tuantideWard210")) d=Math.min(d, UMATILLA210.tuantide210.runeDriftSpd); return d; }
 function tuanAgainstMul210(){ let m=UMATILLA210.tuantide210.againstMul; if(gearTier("caituan210")>0) m=Math.max(m, UMATILLA210.tuantide210.gearAgainstMul); if(hasRuneCond("umWard210")) m=Math.max(m, UMATILLA210.tuantide210.runeAgainstMul); return m; }
-function tuanSpdMul210(v){ if(!v||(!v.x&&!v.y)||tuanPhase210()!=="window") return 1; const a=tuanLeanAng210(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(UMATILLA210.tuantide210.withMul-1)*dot; return 1-(1-tuanAgainstMul210())*(-dot); } /* WAVE-210-UMATILLA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function tuanSpdMul210(v){return _nhLeanSpd(v,()=>tuanPhase210(),()=>tuanLeanAng210(),()=>tuanAgainstMul210(),()=>UMATILLA210.tuantide210);} /* WAVE-210-UMATILLA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function tuanBlastDmg210(){return _nhGearProp("weituan210",()=>UMATILLA210.tuantide210,"gearBlastDmg","blastDmg");}
 function tuanBlastTeleS210(){return _nhGearProp("weituan210",()=>UMATILLA210.tuantide210,"gearBlastTeleS","blastTeleS");}
 function tuanRadius210(){ return _nhRuneProp("tuantideWard210",()=>UMATILLA210.tuantide210,"runeRadius","radius"); }
@@ -43204,7 +43208,7 @@ function twintuanresoBurstDmg210(){ return UMATILLA210.twintuanreso210.burstDmg;
 function twintuanresoBurstRadius210(){ return _nhOpProp("biantuan210",()=>UMATILLA210.twintuanreso210,"opBurstRadius","burstRadius"); }
 function twintuanresoHitLoss210(){ return _nhRuneProp("umWard210",()=>UMATILLA210.twintuanreso210,"runeHitLoss","hitLoss"); }
 function umOther210(e){ return _nhTwinOther(e,"lefttuan210","righttuan210"); }
-function umDmgMul210(e){ if(!e||(e.type!=="lefttuan210"&&e.type!=="righttuan210")) return 1; return umOther210(e)? UMATILLA210.twintuanreso210.twinDmgMul : 1; } /* WAVE-210-UMATILLA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function umDmgMul210(e){return _nhTwinDmg(e,"lefttuan210","righttuan210",()=>umOther210(e),()=>UMATILLA210.twintuanreso210);} /* WAVE-210-UMATILLA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function umAtkMul210(e){ if(!e||(e.type!=="lefttuan210"&&e.type!=="righttuan210")) return 1; return umOther210(e)? 1 : UMATILLA210.twintuanreso210.enrageAtkMul; } /* WAVE-210-UMATILLA：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function umEcho210(e,dmg){ const c=umState210(); if(!c||c.echoing||!(dmg>0)) return 0; const o=umOther210(e); if(!o) return 0; const echo=dmg*UMATILLA210.twintuanreso210.echoPct; c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙湍迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-210-UMATILLA：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function umHurt210(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourtuan210")||{type:"devourtuan210",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-210-UMATILLA：湍裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -43215,7 +43219,7 @@ function twintuanresoBurst210(){ if(!G||!G.player||!G.enemies) return 0; const c
   return n; } /* WAVE-210-UMATILLA 雙湍共鳴：疊滿清空＋雙湍裂擊 */
 function twintuanresoOnPlayerHit210(e, dmg){ const c=(G)?G.um210:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twintuanresoHitLoss210()); return c.layers; } /* WAVE-210-UMATILLA：受擊共鳴層 −1（烏馬蒂拉符 −0） */
 function tuanBlastInside210(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>tuanRadius210()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=UMATILLA210.tuantide210.gazeConeDeg*Math.PI/180; } /* WAVE-210-UMATILLA 湍裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function umStoneSpdMul210(){ const c=(G)?G.um210:null; return (c&&c.stoneT>0)? UMATILLA210.tuantide210.petrifySpdMul : 1; } /* WAVE-210-UMATILLA：緩速期玩家移速（玩家移速鏈消費） */
+function umStoneSpdMul210(){return _nhStoneSpd("um210",()=>UMATILLA210.tuantide210);} /* WAVE-210-UMATILLA：緩速期玩家移速（玩家移速鏈消費） */
 function tuanBlastResolve210(st,p){ if(!st||!p) return 0;
   if(tuanBlastInside210(st,p)){ const c=umState210(); if(c) c.stoneT=Math.max(c.stoneT||0,UMATILLA210.tuantide210.petrifyS); dmgNum(p.x,p.y-64,"湍裂擊・緩速 "+UMATILLA210.tuantide210.petrifyS+" 秒（移速 ×"+UMATILLA210.tuantide210.petrifySpdMul+"）","#fff3e0",true); return umHurt210(tuanBlastDmg210(),"湍裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-210-UMATILLA 湍裂擊 */
@@ -43302,7 +43306,7 @@ function jiLeanAng209(){ if(!G) return 0; return (Math.floor((G.time||0)/jitideC
 function jiLeanArrow209(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(jiLeanAng209()/(Math.PI/4))%8]; }
 function jiDriftSpd209(){ let d=SPOKANE209.jitide209.driftSpd; if(gearTier("caiji209")>0) d=Math.min(d, SPOKANE209.jitide209.gearDriftSpd); if(hasRuneCond("jitideWard209")) d=Math.min(d, SPOKANE209.jitide209.runeDriftSpd); return d; }
 function jiAgainstMul209(){ let m=SPOKANE209.jitide209.againstMul; if(gearTier("caiji209")>0) m=Math.max(m, SPOKANE209.jitide209.gearAgainstMul); if(hasRuneCond("spWard209")) m=Math.max(m, SPOKANE209.jitide209.runeAgainstMul); return m; }
-function jiSpdMul209(v){ if(!v||(!v.x&&!v.y)||jiPhase209()!=="window") return 1; const a=jiLeanAng209(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(SPOKANE209.jitide209.withMul-1)*dot; return 1-(1-jiAgainstMul209())*(-dot); } /* WAVE-209-SPOKANE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function jiSpdMul209(v){return _nhLeanSpd(v,()=>jiPhase209(),()=>jiLeanAng209(),()=>jiAgainstMul209(),()=>SPOKANE209.jitide209);} /* WAVE-209-SPOKANE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function jiBlastDmg209(){return _nhGearProp("weiji209",()=>SPOKANE209.jitide209,"gearBlastDmg","blastDmg");}
 function jiBlastTeleS209(){return _nhGearProp("weiji209",()=>SPOKANE209.jitide209,"gearBlastTeleS","blastTeleS");}
 function jiRadius209(){ return _nhRuneProp("jitideWard209",()=>SPOKANE209.jitide209,"runeRadius","radius"); }
@@ -43314,7 +43318,7 @@ function twinjiresoBurstDmg209(){ return SPOKANE209.twinjireso209.burstDmg; }
 function twinjiresoBurstRadius209(){ return _nhOpProp("bianji209",()=>SPOKANE209.twinjireso209,"opBurstRadius","burstRadius"); }
 function twinjiresoHitLoss209(){ return _nhRuneProp("spWard209",()=>SPOKANE209.twinjireso209,"runeHitLoss","hitLoss"); }
 function spOther209(e){ return _nhTwinOther(e,"leftji209","rightji209"); }
-function spDmgMul209(e){ if(!e||(e.type!=="leftji209"&&e.type!=="rightji209")) return 1; return spOther209(e)? SPOKANE209.twinjireso209.twinDmgMul : 1; } /* WAVE-209-SPOKANE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function spDmgMul209(e){return _nhTwinDmg(e,"leftji209","rightji209",()=>spOther209(e),()=>SPOKANE209.twinjireso209);} /* WAVE-209-SPOKANE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function spAtkMul209(e){ if(!e||(e.type!=="leftji209"&&e.type!=="rightji209")) return 1; return spOther209(e)? 1 : SPOKANE209.twinjireso209.enrageAtkMul; } /* WAVE-209-SPOKANE：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function spEcho209(e,dmg){ const c=spState209(); if(!c||c.echoing||!(dmg>0)) return 0; const o=spOther209(e); if(!o) return 0; const echo=dmg*SPOKANE209.twinjireso209.echoPct; c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙磧迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-209-SPOKANE：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function spHurt209(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourji209")||{type:"devourji209",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-209-SPOKANE：磧裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -43325,7 +43329,7 @@ function twinjiresoBurst209(){ if(!G||!G.player||!G.enemies) return 0; const c=s
   return n; } /* WAVE-209-SPOKANE 雙磧共鳴：疊滿清空＋雙磧裂擊 */
 function twinjiresoOnPlayerHit209(e, dmg){ const c=(G)?G.sp209:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinjiresoHitLoss209()); return c.layers; } /* WAVE-209-SPOKANE：受擊共鳴層 −1（斯波坎符 −0） */
 function jiBlastInside209(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>jiRadius209()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=SPOKANE209.jitide209.gazeConeDeg*Math.PI/180; } /* WAVE-209-SPOKANE 磧裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function spStoneSpdMul209(){ const c=(G)?G.sp209:null; return (c&&c.stoneT>0)? SPOKANE209.jitide209.petrifySpdMul : 1; } /* WAVE-209-SPOKANE：緩速期玩家移速（玩家移速鏈消費） */
+function spStoneSpdMul209(){return _nhStoneSpd("sp209",()=>SPOKANE209.jitide209);} /* WAVE-209-SPOKANE：緩速期玩家移速（玩家移速鏈消費） */
 function jiBlastResolve209(st,p){ if(!st||!p) return 0;
   if(jiBlastInside209(st,p)){ const c=spState209(); if(c) c.stoneT=Math.max(c.stoneT||0,SPOKANE209.jitide209.petrifyS); dmgNum(p.x,p.y-64,"磧裂擊・緩速 "+SPOKANE209.jitide209.petrifyS+" 秒（移速 ×"+SPOKANE209.jitide209.petrifySpdMul+"）","#fff3e0",true); return spHurt209(jiBlastDmg209(),"磧裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-209-SPOKANE 磧裂擊 */
@@ -43412,7 +43416,7 @@ function jianLeanAng208(){ if(!G) return 0; return (Math.floor((G.time||0)/jiant
 function jianLeanArrow208(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(jianLeanAng208()/(Math.PI/4))%8]; }
 function jianDriftSpd208(){ let d=YAKAMA208.jiantide208.driftSpd; if(gearTier("caijian208")>0) d=Math.min(d, YAKAMA208.jiantide208.gearDriftSpd); if(hasRuneCond("jiantideWard208")) d=Math.min(d, YAKAMA208.jiantide208.runeDriftSpd); return d; }
 function jianAgainstMul208(){ let m=YAKAMA208.jiantide208.againstMul; if(gearTier("caijian208")>0) m=Math.max(m, YAKAMA208.jiantide208.gearAgainstMul); if(hasRuneCond("yaWard208")) m=Math.max(m, YAKAMA208.jiantide208.runeAgainstMul); return m; }
-function jianSpdMul208(v){ if(!v||(!v.x&&!v.y)||jianPhase208()!=="window") return 1; const a=jianLeanAng208(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(YAKAMA208.jiantide208.withMul-1)*dot; return 1-(1-jianAgainstMul208())*(-dot); } /* WAVE-208-YAKAMA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function jianSpdMul208(v){return _nhLeanSpd(v,()=>jianPhase208(),()=>jianLeanAng208(),()=>jianAgainstMul208(),()=>YAKAMA208.jiantide208);} /* WAVE-208-YAKAMA：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function jianBlastDmg208(){return _nhGearProp("weijian208",()=>YAKAMA208.jiantide208,"gearBlastDmg","blastDmg");}
 function jianBlastTeleS208(){return _nhGearProp("weijian208",()=>YAKAMA208.jiantide208,"gearBlastTeleS","blastTeleS");}
 function jianRadius208(){ return _nhRuneProp("jiantideWard208",()=>YAKAMA208.jiantide208,"runeRadius","radius"); }
@@ -43424,7 +43428,7 @@ function twinjianresoBurstDmg208(){ return YAKAMA208.twinjianreso208.burstDmg; }
 function twinjianresoBurstRadius208(){ return _nhOpProp("bianjian208",()=>YAKAMA208.twinjianreso208,"opBurstRadius","burstRadius"); }
 function twinjianresoHitLoss208(){ return _nhRuneProp("yaWard208",()=>YAKAMA208.twinjianreso208,"runeHitLoss","hitLoss"); }
 function jaOther208(e){ return _nhTwinOther(e,"leftjian208","rightjian208"); }
-function jaDmgMul208(e){ if(!e||(e.type!=="leftjian208"&&e.type!=="rightjian208")) return 1; return jaOther208(e)? YAKAMA208.twinjianreso208.twinDmgMul : 1; } /* WAVE-208-YAKAMA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function jaDmgMul208(e){return _nhTwinDmg(e,"leftjian208","rightjian208",()=>jaOther208(e),()=>YAKAMA208.twinjianreso208);} /* WAVE-208-YAKAMA：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function jaAtkMul208(e){ if(!e||(e.type!=="leftjian208"&&e.type!=="rightjian208")) return 1; return jaOther208(e)? 1 : YAKAMA208.twinjianreso208.enrageAtkMul; } /* WAVE-208-YAKAMA：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function jaEcho208(e,dmg){ const c=yaState208(); if(!c||c.echoing||!(dmg>0)) return 0; const o=jaOther208(e); if(!o) return 0; const echo=dmg*YAKAMA208.twinjianreso208.echoPct; c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙澗迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-208-YAKAMA：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function yaHurt208(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourjian208")||{type:"devourjian208",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-208-YAKAMA：澗裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -43435,7 +43439,7 @@ function twinjianresoBurst208(){ if(!G||!G.player||!G.enemies) return 0; const c
   return n; } /* WAVE-208-YAKAMA 雙澗共鳴：疊滿清空＋雙澗裂擊 */
 function twinjianresoOnPlayerHit208(e, dmg){ const c=(G)?G.ya208:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinjianresoHitLoss208()); return c.layers; } /* WAVE-208-YAKAMA：受擊共鳴層 −1（雅卡馬符 −0） */
 function jianBlastInside208(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>jianRadius208()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=YAKAMA208.jiantide208.gazeConeDeg*Math.PI/180; } /* WAVE-208-YAKAMA 澗裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function yaStoneSpdMul208(){ const c=(G)?G.ya208:null; return (c&&c.stoneT>0)? YAKAMA208.jiantide208.petrifySpdMul : 1; } /* WAVE-208-YAKAMA：緩速期玩家移速（玩家移速鏈消費） */
+function yaStoneSpdMul208(){return _nhStoneSpd("ya208",()=>YAKAMA208.jiantide208);} /* WAVE-208-YAKAMA：緩速期玩家移速（玩家移速鏈消費） */
 function jianBlastResolve208(st,p){ if(!st||!p) return 0;
   if(jianBlastInside208(st,p)){ const c=yaState208(); if(c) c.stoneT=Math.max(c.stoneT||0,YAKAMA208.jiantide208.petrifyS); dmgNum(p.x,p.y-64,"澗裂擊・緩速 "+YAKAMA208.jiantide208.petrifyS+" 秒（移速 ×"+YAKAMA208.jiantide208.petrifySpdMul+"）","#fff3e0",true); return yaHurt208(jianBlastDmg208(),"澗裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-208-YAKAMA 澗裂擊 */
@@ -43522,7 +43526,7 @@ function tanLeanAng207(){ if(!G) return 0; return (Math.floor((G.time||0)/tantid
 function tanLeanArrow207(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(tanLeanAng207()/(Math.PI/4))%8]; }
 function tanDriftSpd207(){ let d=NEZPERCE207.tantide207.driftSpd; if(gearTier("caitan207")>0) d=Math.min(d, NEZPERCE207.tantide207.gearDriftSpd); if(hasRuneCond("tantideWard207")) d=Math.min(d, NEZPERCE207.tantide207.runeDriftSpd); return d; }
 function tanAgainstMul207(){ let m=NEZPERCE207.tantide207.againstMul; if(gearTier("caitan207")>0) m=Math.max(m, NEZPERCE207.tantide207.gearAgainstMul); if(hasRuneCond("npWard207")) m=Math.max(m, NEZPERCE207.tantide207.runeAgainstMul); return m; }
-function tanSpdMul207(v){ if(!v||(!v.x&&!v.y)||tanPhase207()!=="window") return 1; const a=tanLeanAng207(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(NEZPERCE207.tantide207.withMul-1)*dot; return 1-(1-tanAgainstMul207())*(-dot); } /* WAVE-207-NEZPERCE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function tanSpdMul207(v){return _nhLeanSpd(v,()=>tanPhase207(),()=>tanLeanAng207(),()=>tanAgainstMul207(),()=>NEZPERCE207.tantide207);} /* WAVE-207-NEZPERCE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function tanBlastDmg207(){return _nhGearProp("weitan207",()=>NEZPERCE207.tantide207,"gearBlastDmg","blastDmg");}
 function tanBlastTeleS207(){return _nhGearProp("weitan207",()=>NEZPERCE207.tantide207,"gearBlastTeleS","blastTeleS");}
 function tanRadius207(){ return _nhRuneProp("tantideWard207",()=>NEZPERCE207.tantide207,"runeRadius","radius"); }
@@ -43534,7 +43538,7 @@ function twintanresoBurstDmg207(){ return NEZPERCE207.twintanreso207.burstDmg; }
 function twintanresoBurstRadius207(){ return _nhOpProp("biantan207",()=>NEZPERCE207.twintanreso207,"opBurstRadius","burstRadius"); }
 function twintanresoHitLoss207(){ return _nhRuneProp("npWard207",()=>NEZPERCE207.twintanreso207,"runeHitLoss","hitLoss"); }
 function taOther207(e){ return _nhTwinOther(e,"lefttan207","righttan207"); }
-function taDmgMul207(e){ if(!e||(e.type!=="lefttan207"&&e.type!=="righttan207")) return 1; return taOther207(e)? NEZPERCE207.twintanreso207.twinDmgMul : 1; } /* WAVE-207-NEZPERCE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function taDmgMul207(e){return _nhTwinDmg(e,"lefttan207","righttan207",()=>taOther207(e),()=>NEZPERCE207.twintanreso207);} /* WAVE-207-NEZPERCE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function taAtkMul207(e){ if(!e||(e.type!=="lefttan207"&&e.type!=="righttan207")) return 1; return taOther207(e)? 1 : NEZPERCE207.twintanreso207.enrageAtkMul; } /* WAVE-207-NEZPERCE：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function taEcho207(e,dmg){ const c=npState207(); if(!c||c.echoing||!(dmg>0)) return 0; const o=taOther207(e); if(!o) return 0; const echo=dmg*NEZPERCE207.twintanreso207.echoPct; c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙潭迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-207-NEZPERCE：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function npHurt207(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourtan207")||{type:"devourtan207",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-207-NEZPERCE：潭裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -43545,7 +43549,7 @@ function twintanresoBurst207(){ if(!G||!G.player||!G.enemies) return 0; const c=
   return n; } /* WAVE-207-NEZPERCE 雙潭共鳴：疊滿清空＋雙潭裂擊 */
 function twintanresoOnPlayerHit207(e, dmg){ const c=(G)?G.np207:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twintanresoHitLoss207()); return c.layers; } /* WAVE-207-NEZPERCE：受擊共鳴層 −1（內茲珀斯符 −0） */
 function tanBlastInside207(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>tanRadius207()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=NEZPERCE207.tantide207.gazeConeDeg*Math.PI/180; } /* WAVE-207-NEZPERCE 潭裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function npStoneSpdMul207(){ const c=(G)?G.np207:null; return (c&&c.stoneT>0)? NEZPERCE207.tantide207.petrifySpdMul : 1; } /* WAVE-207-NEZPERCE：緩速期玩家移速（玩家移速鏈消費） */
+function npStoneSpdMul207(){return _nhStoneSpd("np207",()=>NEZPERCE207.tantide207);} /* WAVE-207-NEZPERCE：緩速期玩家移速（玩家移速鏈消費） */
 function tanBlastResolve207(st,p){ if(!st||!p) return 0;
   if(tanBlastInside207(st,p)){ const c=npState207(); if(c) c.stoneT=Math.max(c.stoneT||0,NEZPERCE207.tantide207.petrifyS); dmgNum(p.x,p.y-64,"潭裂擊・緩速 "+NEZPERCE207.tantide207.petrifyS+" 秒（移速 ×"+NEZPERCE207.tantide207.petrifySpdMul+"）","#fff3e0",true); return npHurt207(tanBlastDmg207(),"潭裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-207-NEZPERCE 潭裂擊 */
@@ -43632,7 +43636,7 @@ function tingLeanAng206(){ if(!G) return 0; return (Math.floor((G.time||0)/tingt
 function tingLeanArrow206(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(tingLeanAng206()/(Math.PI/4))%8]; }
 function tingDriftSpd206(){ let d=MODOC206.tingtide206.driftSpd; if(gearTier("caiting206")>0) d=Math.min(d, MODOC206.tingtide206.gearDriftSpd); if(hasRuneCond("tingtideWard206")) d=Math.min(d, MODOC206.tingtide206.runeDriftSpd); return d; }
 function tingAgainstMul206(){ let m=MODOC206.tingtide206.againstMul; if(gearTier("caiting206")>0) m=Math.max(m, MODOC206.tingtide206.gearAgainstMul); if(hasRuneCond("moWard206")) m=Math.max(m, MODOC206.tingtide206.runeAgainstMul); return m; }
-function tingSpdMul206(v){ if(!v||(!v.x&&!v.y)||tingPhase206()!=="window") return 1; const a=tingLeanAng206(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(MODOC206.tingtide206.withMul-1)*dot; return 1-(1-tingAgainstMul206())*(-dot); } /* WAVE-206-MODOC：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function tingSpdMul206(v){return _nhLeanSpd(v,()=>tingPhase206(),()=>tingLeanAng206(),()=>tingAgainstMul206(),()=>MODOC206.tingtide206);} /* WAVE-206-MODOC：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function tingBlastDmg206(){return _nhGearProp("weiting206",()=>MODOC206.tingtide206,"gearBlastDmg","blastDmg");}
 function tingBlastTeleS206(){return _nhGearProp("weiting206",()=>MODOC206.tingtide206,"gearBlastTeleS","blastTeleS");}
 function tingRadius206(){ return _nhRuneProp("tingtideWard206",()=>MODOC206.tingtide206,"runeRadius","radius"); }
@@ -43644,7 +43648,7 @@ function twintingresoBurstDmg206(){ return MODOC206.twintingreso206.burstDmg; }
 function twintingresoBurstRadius206(){ return _nhOpProp("bianting206",()=>MODOC206.twintingreso206,"opBurstRadius","burstRadius"); }
 function twintingresoHitLoss206(){ return _nhRuneProp("moWard206",()=>MODOC206.twintingreso206,"runeHitLoss","hitLoss"); }
 function tiOther206(e){ return _nhTwinOther(e,"leftting206","rightting206"); }
-function tiDmgMul206(e){ if(!e||(e.type!=="leftting206"&&e.type!=="rightting206")) return 1; return tiOther206(e)? MODOC206.twintingreso206.twinDmgMul : 1; } /* WAVE-206-MODOC：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function tiDmgMul206(e){return _nhTwinDmg(e,"leftting206","rightting206",()=>tiOther206(e),()=>MODOC206.twintingreso206);} /* WAVE-206-MODOC：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function tiAtkMul206(e){ if(!e||(e.type!=="leftting206"&&e.type!=="rightting206")) return 1; return tiOther206(e)? 1 : MODOC206.twintingreso206.enrageAtkMul; } /* WAVE-206-MODOC：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function tiEcho206(e,dmg){ const c=moState206(); if(!c||c.echoing||!(dmg>0)) return 0; const o=tiOther206(e); if(!o) return 0; const echo=dmg*MODOC206.twintingreso206.echoPct; c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙汀迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-206-MODOC：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function moHurt206(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourting206")||{type:"devourting206",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-206-MODOC：汀裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -43655,7 +43659,7 @@ function twintingresoBurst206(){ if(!G||!G.player||!G.enemies) return 0; const c
   return n; } /* WAVE-206-MODOC 雙汀共鳴：疊滿清空＋雙汀裂擊 */
 function twintingresoOnPlayerHit206(e, dmg){ const c=(G)?G.mo206:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twintingresoHitLoss206()); return c.layers; } /* WAVE-206-MODOC：受擊共鳴層 −1（莫多克符 −0） */
 function tingBlastInside206(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>tingRadius206()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=MODOC206.tingtide206.gazeConeDeg*Math.PI/180; } /* WAVE-206-MODOC 汀裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function moStoneSpdMul206(){ const c=(G)?G.mo206:null; return (c&&c.stoneT>0)? MODOC206.tingtide206.petrifySpdMul : 1; } /* WAVE-206-MODOC：緩速期玩家移速（玩家移速鏈消費） */
+function moStoneSpdMul206(){return _nhStoneSpd("mo206",()=>MODOC206.tingtide206);} /* WAVE-206-MODOC：緩速期玩家移速（玩家移速鏈消費） */
 function tingBlastResolve206(st,p){ if(!st||!p) return 0;
   if(tingBlastInside206(st,p)){ const c=moState206(); if(c) c.stoneT=Math.max(c.stoneT||0,MODOC206.tingtide206.petrifyS); dmgNum(p.x,p.y-64,"汀裂擊・緩速 "+MODOC206.tingtide206.petrifyS+" 秒（移速 ×"+MODOC206.tingtide206.petrifySpdMul+"）","#fff3e0",true); return moHurt206(tingBlastDmg206(),"汀裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-206-MODOC 汀裂擊 */
@@ -43742,7 +43746,7 @@ function huiLeanAng205(){ if(!G) return 0; return (Math.floor((G.time||0)/huitid
 function huiLeanArrow205(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(huiLeanAng205()/(Math.PI/4))%8]; }
 function huiDriftSpd205(){ let d=WASHOE205.huitide205.driftSpd; if(gearTier("caihui205")>0) d=Math.min(d, WASHOE205.huitide205.gearDriftSpd); if(hasRuneCond("huitideWard205")) d=Math.min(d, WASHOE205.huitide205.runeDriftSpd); return d; }
 function huiAgainstMul205(){ let m=WASHOE205.huitide205.againstMul; if(gearTier("caihui205")>0) m=Math.max(m, WASHOE205.huitide205.gearAgainstMul); if(hasRuneCond("waWard205")) m=Math.max(m, WASHOE205.huitide205.runeAgainstMul); return m; }
-function huiSpdMul205(v){ if(!v||(!v.x&&!v.y)||huiPhase205()!=="window") return 1; const a=huiLeanAng205(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(WASHOE205.huitide205.withMul-1)*dot; return 1-(1-huiAgainstMul205())*(-dot); } /* WAVE-205-WASHOE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function huiSpdMul205(v){return _nhLeanSpd(v,()=>huiPhase205(),()=>huiLeanAng205(),()=>huiAgainstMul205(),()=>WASHOE205.huitide205);} /* WAVE-205-WASHOE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function huiBlastDmg205(){return _nhGearProp("weihui205",()=>WASHOE205.huitide205,"gearBlastDmg","blastDmg");}
 function huiBlastTeleS205(){return _nhGearProp("weihui205",()=>WASHOE205.huitide205,"gearBlastTeleS","blastTeleS");}
 function huiRadius205(){ return _nhRuneProp("huitideWard205",()=>WASHOE205.huitide205,"runeRadius","radius"); }
@@ -43754,7 +43758,7 @@ function twinhuiresoBurstDmg205(){ return WASHOE205.twinhuireso205.burstDmg; }
 function twinhuiresoBurstRadius205(){ return _nhOpProp("bianhui205",()=>WASHOE205.twinhuireso205,"opBurstRadius","burstRadius"); }
 function twinhuiresoHitLoss205(){ return _nhRuneProp("waWard205",()=>WASHOE205.twinhuireso205,"runeHitLoss","hitLoss"); }
 function huOther205(e){ return _nhTwinOther(e,"lefthui205","righthui205"); }
-function huDmgMul205(e){ if(!e||(e.type!=="lefthui205"&&e.type!=="righthui205")) return 1; return huOther205(e)? WASHOE205.twinhuireso205.twinDmgMul : 1; } /* WAVE-205-WASHOE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function huDmgMul205(e){return _nhTwinDmg(e,"lefthui205","righthui205",()=>huOther205(e),()=>WASHOE205.twinhuireso205);} /* WAVE-205-WASHOE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function huAtkMul205(e){ if(!e||(e.type!=="lefthui205"&&e.type!=="righthui205")) return 1; return huOther205(e)? 1 : WASHOE205.twinhuireso205.enrageAtkMul; } /* WAVE-205-WASHOE：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function huEcho205(e,dmg){ const c=waState205(); if(!c||c.echoing||!(dmg>0)) return 0; const o=huOther205(e); if(!o) return 0; const echo=dmg*WASHOE205.twinhuireso205.echoPct; c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙檜迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-205-WASHOE：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function waHurt205(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourhui205")||{type:"devourhui205",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-205-WASHOE：檜裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -43765,7 +43769,7 @@ function twinhuiresoBurst205(){ if(!G||!G.player||!G.enemies) return 0; const c=
   return n; } /* WAVE-205-WASHOE 雙檜共鳴：疊滿清空＋雙檜裂擊 */
 function twinhuiresoOnPlayerHit205(e, dmg){ const c=(G)?G.wa205:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinhuiresoHitLoss205()); return c.layers; } /* WAVE-205-WASHOE：受擊共鳴層 −1（瓦肖符 −0） */
 function huiBlastInside205(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>huiRadius205()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=WASHOE205.huitide205.gazeConeDeg*Math.PI/180; } /* WAVE-205-WASHOE 檜裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function waStoneSpdMul205(){ const c=(G)?G.wa205:null; return (c&&c.stoneT>0)? WASHOE205.huitide205.petrifySpdMul : 1; } /* WAVE-205-WASHOE：緩速期玩家移速（玩家移速鏈消費） */
+function waStoneSpdMul205(){return _nhStoneSpd("wa205",()=>WASHOE205.huitide205);} /* WAVE-205-WASHOE：緩速期玩家移速（玩家移速鏈消費） */
 function huiBlastResolve205(st,p){ if(!st||!p) return 0;
   if(huiBlastInside205(st,p)){ const c=waState205(); if(c) c.stoneT=Math.max(c.stoneT||0,WASHOE205.huitide205.petrifyS); dmgNum(p.x,p.y-64,"檜裂擊・緩速 "+WASHOE205.huitide205.petrifyS+" 秒（移速 ×"+WASHOE205.huitide205.petrifySpdMul+"）","#fff3e0",true); return waHurt205(huiBlastDmg205(),"檜裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-205-WASHOE 檜裂擊 */
@@ -43852,7 +43856,7 @@ function reedLeanAng204(){ if(!G) return 0; return (Math.floor((G.time||0)/reedt
 function reedLeanArrow204(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(reedLeanAng204()/(Math.PI/4))%8]; }
 function reedDriftSpd204(){ let d=PAIUTE204.reedtide204.driftSpd; if(gearTier("caiwei204")>0) d=Math.min(d, PAIUTE204.reedtide204.gearDriftSpd); if(hasRuneCond("reedtideWard204")) d=Math.min(d, PAIUTE204.reedtide204.runeDriftSpd); return d; }
 function reedAgainstMul204(){ let m=PAIUTE204.reedtide204.againstMul; if(gearTier("caiwei204")>0) m=Math.max(m, PAIUTE204.reedtide204.gearAgainstMul); if(hasRuneCond("paWard204")) m=Math.max(m, PAIUTE204.reedtide204.runeAgainstMul); return m; }
-function reedSpdMul204(v){ if(!v||(!v.x&&!v.y)||reedPhase204()!=="window") return 1; const a=reedLeanAng204(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(PAIUTE204.reedtide204.withMul-1)*dot; return 1-(1-reedAgainstMul204())*(-dot); } /* WAVE-204-PAIUTE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function reedSpdMul204(v){return _nhLeanSpd(v,()=>reedPhase204(),()=>reedLeanAng204(),()=>reedAgainstMul204(),()=>PAIUTE204.reedtide204);} /* WAVE-204-PAIUTE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function reedBlastDmg204(){return _nhGearProp("weiwei204",()=>PAIUTE204.reedtide204,"gearBlastDmg","blastDmg");}
 function reedBlastTeleS204(){return _nhGearProp("weiwei204",()=>PAIUTE204.reedtide204,"gearBlastTeleS","blastTeleS");}
 function reedRadius204(){ return _nhRuneProp("reedtideWard204",()=>PAIUTE204.reedtide204,"runeRadius","radius"); }
@@ -43864,7 +43868,7 @@ function twinreedresoBurstDmg204(){ return PAIUTE204.twinreedreso204.burstDmg; }
 function twinreedresoBurstRadius204(){ return _nhOpProp("cewei204",()=>PAIUTE204.twinreedreso204,"opBurstRadius","burstRadius"); }
 function twinreedresoHitLoss204(){ return _nhRuneProp("paWard204",()=>PAIUTE204.twinreedreso204,"runeHitLoss","hitLoss"); }
 function trOther204(e){ return _nhTwinOther(e,"leftreed204","rightreed204"); }
-function trDmgMul204(e){ if(!e||(e.type!=="leftreed204"&&e.type!=="rightreed204")) return 1; return trOther204(e)? PAIUTE204.twinreedreso204.twinDmgMul : 1; } /* WAVE-204-PAIUTE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function trDmgMul204(e){return _nhTwinDmg(e,"leftreed204","rightreed204",()=>trOther204(e),()=>PAIUTE204.twinreedreso204);} /* WAVE-204-PAIUTE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function trAtkMul204(e){ if(!e||(e.type!=="leftreed204"&&e.type!=="rightreed204")) return 1; return trOther204(e)? 1 : PAIUTE204.twinreedreso204.enrageAtkMul; } /* WAVE-204-PAIUTE：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function trEcho204(e,dmg){ const c=paState204(); if(!c||c.echoing||!(dmg>0)) return 0; const o=trOther204(e); if(!o) return 0; const echo=dmg*PAIUTE204.twinreedreso204.echoPct; c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙葦迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-204-PAIUTE：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function paHurt204(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourreed204")||{type:"devourreed204",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-204-PAIUTE：葦裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -43875,7 +43879,7 @@ function twinreedresoBurst204(){ if(!G||!G.player||!G.enemies) return 0; const c
   return n; } /* WAVE-204-PAIUTE 雙葦共鳴：疊滿清空＋雙葦裂擊 */
 function twinreedresoOnPlayerHit204(e, dmg){ const c=(G)?G.pa204:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinreedresoHitLoss204()); return c.layers; } /* WAVE-204-PAIUTE：受擊共鳴層 −1（派尤特符 −0） */
 function reedBlastInside204(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>reedRadius204()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=PAIUTE204.reedtide204.gazeConeDeg*Math.PI/180; } /* WAVE-204-PAIUTE 葦裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function paStoneSpdMul204(){ const c=(G)?G.pa204:null; return (c&&c.stoneT>0)? PAIUTE204.reedtide204.petrifySpdMul : 1; } /* WAVE-204-PAIUTE：緩速期玩家移速（玩家移速鏈消費） */
+function paStoneSpdMul204(){return _nhStoneSpd("pa204",()=>PAIUTE204.reedtide204);} /* WAVE-204-PAIUTE：緩速期玩家移速（玩家移速鏈消費） */
 function reedBlastResolve204(st,p){ if(!st||!p) return 0;
   if(reedBlastInside204(st,p)){ const c=paState204(); if(c) c.stoneT=Math.max(c.stoneT||0,PAIUTE204.reedtide204.petrifyS); dmgNum(p.x,p.y-64,"葦裂擊・緩速 "+PAIUTE204.reedtide204.petrifyS+" 秒（移速 ×"+PAIUTE204.reedtide204.petrifySpdMul+"）","#fff3e0",true); return paHurt204(reedBlastDmg204(),"葦裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-204-PAIUTE 葦裂擊 */
@@ -43962,7 +43966,7 @@ function sageLeanAng203(){ if(!G) return 0; return (Math.floor((G.time||0)/saget
 function sageLeanArrow203(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(sageLeanAng203()/(Math.PI/4))%8]; }
 function sageDriftSpd203(){ let d=SHOSHONE203.sagetide203.driftSpd; if(gearTier("caihao203")>0) d=Math.min(d, SHOSHONE203.sagetide203.gearDriftSpd); if(hasRuneCond("sagetideWard203")) d=Math.min(d, SHOSHONE203.sagetide203.runeDriftSpd); return d; }
 function sageAgainstMul203(){ let m=SHOSHONE203.sagetide203.againstMul; if(gearTier("caihao203")>0) m=Math.max(m, SHOSHONE203.sagetide203.gearAgainstMul); if(hasRuneCond("shWard203")) m=Math.max(m, SHOSHONE203.sagetide203.runeAgainstMul); return m; }
-function sageSpdMul203(v){ if(!v||(!v.x&&!v.y)||sagePhase203()!=="window") return 1; const a=sageLeanAng203(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(SHOSHONE203.sagetide203.withMul-1)*dot; return 1-(1-sageAgainstMul203())*(-dot); } /* WAVE-203-SHOSHONE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function sageSpdMul203(v){return _nhLeanSpd(v,()=>sagePhase203(),()=>sageLeanAng203(),()=>sageAgainstMul203(),()=>SHOSHONE203.sagetide203);} /* WAVE-203-SHOSHONE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function sageBlastDmg203(){return _nhGearProp("weihao203",()=>SHOSHONE203.sagetide203,"gearBlastDmg","blastDmg");}
 function sageBlastTeleS203(){return _nhGearProp("weihao203",()=>SHOSHONE203.sagetide203,"gearBlastTeleS","blastTeleS");}
 function sageRadius203(){ return _nhRuneProp("sagetideWard203",()=>SHOSHONE203.sagetide203,"runeRadius","radius"); }
@@ -43974,7 +43978,7 @@ function twinsageresoBurstDmg203(){ return SHOSHONE203.twinsagereso203.burstDmg;
 function twinsageresoBurstRadius203(){ return _nhOpProp("cehao203",()=>SHOSHONE203.twinsagereso203,"opBurstRadius","burstRadius"); }
 function twinsageresoHitLoss203(){ return _nhRuneProp("shWard203",()=>SHOSHONE203.twinsagereso203,"runeHitLoss","hitLoss"); }
 function tsOther203(e){ return _nhTwinOther(e,"leftsage203","rightsage203"); }
-function tsDmgMul203(e){ if(!e||(e.type!=="leftsage203"&&e.type!=="rightsage203")) return 1; return tsOther203(e)? SHOSHONE203.twinsagereso203.twinDmgMul : 1; } /* WAVE-203-SHOSHONE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function tsDmgMul203(e){return _nhTwinDmg(e,"leftsage203","rightsage203",()=>tsOther203(e),()=>SHOSHONE203.twinsagereso203);} /* WAVE-203-SHOSHONE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function tsAtkMul203(e){ if(!e||(e.type!=="leftsage203"&&e.type!=="rightsage203")) return 1; return tsOther203(e)? 1 : SHOSHONE203.twinsagereso203.enrageAtkMul; } /* WAVE-203-SHOSHONE：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function tsEcho203(e,dmg){ const c=shState203(); if(!c||c.echoing||!(dmg>0)) return 0; const o=tsOther203(e); if(!o) return 0; const echo=dmg*SHOSHONE203.twinsagereso203.echoPct; c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙蒿迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-203-SHOSHONE：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function shHurt203(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devoursage203")||{type:"devoursage203",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-203-SHOSHONE：蒿裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -43985,7 +43989,7 @@ function twinsageresoBurst203(){ if(!G||!G.player||!G.enemies) return 0; const c
   return n; } /* WAVE-203-SHOSHONE 雙蒿共鳴：疊滿清空＋雙蒿裂擊 */
 function twinsageresoOnPlayerHit203(e, dmg){ const c=(G)?G.sh203:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinsageresoHitLoss203()); return c.layers; } /* WAVE-203-SHOSHONE：受擊共鳴層 −1（肖肖尼符 −0） */
 function sageBlastInside203(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>sageRadius203()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=SHOSHONE203.sagetide203.gazeConeDeg*Math.PI/180; } /* WAVE-203-SHOSHONE 蒿裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function shStoneSpdMul203(){ const c=(G)?G.sh203:null; return (c&&c.stoneT>0)? SHOSHONE203.sagetide203.petrifySpdMul : 1; } /* WAVE-203-SHOSHONE：緩速期玩家移速（玩家移速鏈消費） */
+function shStoneSpdMul203(){return _nhStoneSpd("sh203",()=>SHOSHONE203.sagetide203);} /* WAVE-203-SHOSHONE：緩速期玩家移速（玩家移速鏈消費） */
 function sageBlastResolve203(st,p){ if(!st||!p) return 0;
   if(sageBlastInside203(st,p)){ const c=shState203(); if(c) c.stoneT=Math.max(c.stoneT||0,SHOSHONE203.sagetide203.petrifyS); dmgNum(p.x,p.y-64,"蒿裂擊・緩速 "+SHOSHONE203.sagetide203.petrifyS+" 秒（移速 ×"+SHOSHONE203.sagetide203.petrifySpdMul+"）","#fff3e0",true); return shHurt203(sageBlastDmg203(),"蒿裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-203-SHOSHONE 蒿裂擊 */
@@ -44072,7 +44076,7 @@ function hoofLeanAng202(){ if(!G) return 0; return (Math.floor((G.time||0)/hooft
 function hoofLeanArrow202(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(hoofLeanAng202()/(Math.PI/4))%8]; }
 function hoofDriftSpd202(){ let d=BLACKFOOT202.hooftide202.driftSpd; if(gearTier("caiti202")>0) d=Math.min(d, BLACKFOOT202.hooftide202.gearDriftSpd); if(hasRuneCond("hooftideWard202")) d=Math.min(d, BLACKFOOT202.hooftide202.runeDriftSpd); return d; }
 function hoofAgainstMul202(){ let m=BLACKFOOT202.hooftide202.againstMul; if(gearTier("caiti202")>0) m=Math.max(m, BLACKFOOT202.hooftide202.gearAgainstMul); if(hasRuneCond("bfWard202")) m=Math.max(m, BLACKFOOT202.hooftide202.runeAgainstMul); return m; }
-function hoofSpdMul202(v){ if(!v||(!v.x&&!v.y)||hoofPhase202()!=="window") return 1; const a=hoofLeanAng202(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(BLACKFOOT202.hooftide202.withMul-1)*dot; return 1-(1-hoofAgainstMul202())*(-dot); } /* WAVE-202-BLACKFOOT：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function hoofSpdMul202(v){return _nhLeanSpd(v,()=>hoofPhase202(),()=>hoofLeanAng202(),()=>hoofAgainstMul202(),()=>BLACKFOOT202.hooftide202);} /* WAVE-202-BLACKFOOT：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function hoofBlastDmg202(){return _nhGearProp("weiti202",()=>BLACKFOOT202.hooftide202,"gearBlastDmg","blastDmg");}
 function hoofBlastTeleS202(){return _nhGearProp("weiti202",()=>BLACKFOOT202.hooftide202,"gearBlastTeleS","blastTeleS");}
 function hoofRadius202(){ return _nhRuneProp("hooftideWard202",()=>BLACKFOOT202.hooftide202,"runeRadius","radius"); }
@@ -44084,7 +44088,7 @@ function twinhoofresoBurstDmg202(){ return BLACKFOOT202.twinhoofreso202.burstDmg
 function twinhoofresoBurstRadius202(){ return _nhOpProp("bianti202",()=>BLACKFOOT202.twinhoofreso202,"opBurstRadius","burstRadius"); }
 function twinhoofresoHitLoss202(){ return _nhRuneProp("bfWard202",()=>BLACKFOOT202.twinhoofreso202,"runeHitLoss","hitLoss"); }
 function thOther202(e){ return _nhTwinOther(e,"lefthoof202","righthoof202"); }
-function thDmgMul202(e){ if(!e||(e.type!=="lefthoof202"&&e.type!=="righthoof202")) return 1; return thOther202(e)? BLACKFOOT202.twinhoofreso202.twinDmgMul : 1; } /* WAVE-202-BLACKFOOT：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function thDmgMul202(e){return _nhTwinDmg(e,"lefthoof202","righthoof202",()=>thOther202(e),()=>BLACKFOOT202.twinhoofreso202);} /* WAVE-202-BLACKFOOT：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function thAtkMul202(e){ if(!e||(e.type!=="lefthoof202"&&e.type!=="righthoof202")) return 1; return thOther202(e)? 1 : BLACKFOOT202.twinhoofreso202.enrageAtkMul; } /* WAVE-202-BLACKFOOT：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function thEcho202(e,dmg){ const c=bfState202(); if(!c||c.echoing||!(dmg>0)) return 0; const o=thOther202(e); if(!o) return 0; const echo=dmg*BLACKFOOT202.twinhoofreso202.echoPct; c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙蹄迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-202-BLACKFOOT：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function bfHurt202(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="devourgiant202")||{type:"devourgiant202",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-202-BLACKFOOT：吞原重踏記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -44095,7 +44099,7 @@ function twinhoofresoBurst202(){ if(!G||!G.player||!G.enemies) return 0; const c
   return n; } /* WAVE-202-BLACKFOOT 雙蹄共鳴：疊滿清空＋蹄裂擊 */
 function twinhoofresoOnPlayerHit202(e, dmg){ const c=(G)?G.bf202:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinhoofresoHitLoss202()); return c.layers; } /* WAVE-202-BLACKFOOT：受擊共鳴層 −1（黑腳符 −0） */
 function hoofBlastInside202(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>hoofRadius202()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=BLACKFOOT202.hooftide202.gazeConeDeg*Math.PI/180; } /* WAVE-202-BLACKFOOT 吞原重踏真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function bfStoneSpdMul202(){ const c=(G)?G.bf202:null; return (c&&c.stoneT>0)? BLACKFOOT202.hooftide202.petrifySpdMul : 1; } /* WAVE-202-BLACKFOOT：緩速期玩家移速（玩家移速鏈消費） */
+function bfStoneSpdMul202(){return _nhStoneSpd("bf202",()=>BLACKFOOT202.hooftide202);} /* WAVE-202-BLACKFOOT：緩速期玩家移速（玩家移速鏈消費） */
 function hoofBlastResolve202(st,p){ if(!st||!p) return 0;
   if(hoofBlastInside202(st,p)){ const c=bfState202(); if(c) c.stoneT=Math.max(c.stoneT||0,BLACKFOOT202.hooftide202.petrifyS); dmgNum(p.x,p.y-64,"吞原重踏・緩速 "+BLACKFOOT202.hooftide202.petrifyS+" 秒（移速 ×"+BLACKFOOT202.hooftide202.petrifySpdMul+"）","#fff3e0",true); return bfHurt202(hoofBlastDmg202(),"吞原重踏","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-202-BLACKFOOT 吞原重踏 */
@@ -44182,7 +44186,7 @@ function gallopLeanAng201(){ if(!G) return 0; return (Math.floor((G.time||0)/gal
 function gallopLeanArrow201(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(gallopLeanAng201()/(Math.PI/4))%8]; }
 function gallopDriftSpd201(){ let d=COMANCHE201.galloptide201.driftSpd; if(gearTier("caichi201")>0) d=Math.min(d, COMANCHE201.galloptide201.gearDriftSpd); if(hasRuneCond("galloptideWard201")) d=Math.min(d, COMANCHE201.galloptide201.runeDriftSpd); return d; }
 function gallopAgainstMul201(){ let m=COMANCHE201.galloptide201.againstMul; if(gearTier("caichi201")>0) m=Math.max(m, COMANCHE201.galloptide201.gearAgainstMul); if(hasRuneCond("comWard201")) m=Math.max(m, COMANCHE201.galloptide201.runeAgainstMul); return m; }
-function gallopSpdMul201(v){ if(!v||(!v.x&&!v.y)||gallopPhase201()!=="window") return 1; const a=gallopLeanAng201(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(COMANCHE201.galloptide201.withMul-1)*dot; return 1-(1-gallopAgainstMul201())*(-dot); } /* WAVE-201-COMANCHE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function gallopSpdMul201(v){return _nhLeanSpd(v,()=>gallopPhase201(),()=>gallopLeanAng201(),()=>gallopAgainstMul201(),()=>COMANCHE201.galloptide201);} /* WAVE-201-COMANCHE：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function gallopBlastDmg201(){return _nhGearProp("weichi201",()=>COMANCHE201.galloptide201,"gearBlastDmg","blastDmg");}
 function gallopBlastTeleS201(){return _nhGearProp("weichi201",()=>COMANCHE201.galloptide201,"gearBlastTeleS","blastTeleS");}
 function gallopRadius201(){ return _nhRuneProp("galloptideWard201",()=>COMANCHE201.galloptide201,"runeRadius","radius"); }
@@ -44194,7 +44198,7 @@ function twinsteedresoBurstDmg201(){ return COMANCHE201.twinsteedreso201.burstDm
 function twinsteedresoBurstRadius201(){ return _nhOpProp("bianchi201",()=>COMANCHE201.twinsteedreso201,"opBurstRadius","burstRadius"); }
 function twinsteedresoHitLoss201(){ return _nhRuneProp("comWard201",()=>COMANCHE201.twinsteedreso201,"runeHitLoss","hitLoss"); }
 function tsOther201(e){ return _nhTwinOther(e,"leftsteed201","rightsteed201"); }
-function tsDmgMul201(e){ if(!e||(e.type!=="leftsteed201"&&e.type!=="rightsteed201")) return 1; return tsOther201(e)? COMANCHE201.twinsteedreso201.twinDmgMul : 1; } /* WAVE-201-COMANCHE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function tsDmgMul201(e){return _nhTwinDmg(e,"leftsteed201","rightsteed201",()=>tsOther201(e),()=>COMANCHE201.twinsteedreso201);} /* WAVE-201-COMANCHE：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function tsAtkMul201(e){ if(!e||(e.type!=="leftsteed201"&&e.type!=="rightsteed201")) return 1; return tsOther201(e)? 1 : COMANCHE201.twinsteedreso201.enrageAtkMul; } /* WAVE-201-COMANCHE：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function tsEcho201(e,dmg){ const c=comState201(); if(!c||c.echoing||!(dmg>0)) return 0; const o=tsOther201(e); if(!o) return 0; const echo=dmg*COMANCHE201.twinsteedreso201.echoPct; c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙駿迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-201-COMANCHE：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function comHurt201(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="piamupits201")||{type:"piamupits201",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-201-COMANCHE：噬原裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -44205,7 +44209,7 @@ function twinsteedresoBurst201(){ if(!G||!G.player||!G.enemies) return 0; const 
   return n; } /* WAVE-201-COMANCHE 雙駿共鳴：疊滿清空＋駿裂擊 */
 function twinsteedresoOnPlayerHit201(e, dmg){ const c=(G)?G.com201:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinsteedresoHitLoss201()); return c.layers; } /* WAVE-201-COMANCHE：受擊共鳴層 −1（科曼奇符 −0） */
 function gallopBlastInside201(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>gallopRadius201()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=COMANCHE201.galloptide201.gazeConeDeg*Math.PI/180; } /* WAVE-201-COMANCHE 噬原裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function comStoneSpdMul201(){ const c=(G)?G.com201:null; return (c&&c.stoneT>0)? COMANCHE201.galloptide201.petrifySpdMul : 1; } /* WAVE-201-COMANCHE：緩速期玩家移速（玩家移速鏈消費） */
+function comStoneSpdMul201(){return _nhStoneSpd("com201",()=>COMANCHE201.galloptide201);} /* WAVE-201-COMANCHE：緩速期玩家移速（玩家移速鏈消費） */
 function gallopBlastResolve201(st,p){ if(!st||!p) return 0;
   if(gallopBlastInside201(st,p)){ const c=comState201(); if(c) c.stoneT=Math.max(c.stoneT||0,COMANCHE201.galloptide201.petrifyS); dmgNum(p.x,p.y-64,"噬原裂擊・緩速 "+COMANCHE201.galloptide201.petrifyS+" 秒（移速 ×"+COMANCHE201.galloptide201.petrifySpdMul+"）","#fff3e0",true); return comHurt201(gallopBlastDmg201(),"噬原裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-201-COMANCHE 噬原裂擊 */
@@ -44292,7 +44296,7 @@ function pipeLeanAng200(){ if(!G) return 0; return (Math.floor((G.time||0)/flatp
 function pipeLeanArrow200(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(pipeLeanAng200()/(Math.PI/4))%8]; }
 function pipeDriftSpd200(){ let d=ARAPAHO200.flatpipetide200.driftSpd; if(gearTier("qianguan200")>0) d=Math.min(d, ARAPAHO200.flatpipetide200.gearDriftSpd); if(hasRuneCond("flatpipetideWard200")) d=Math.min(d, ARAPAHO200.flatpipetide200.runeDriftSpd); return d; }
 function pipeAgainstMul200(){ let m=ARAPAHO200.flatpipetide200.againstMul; if(gearTier("qianguan200")>0) m=Math.max(m, ARAPAHO200.flatpipetide200.gearAgainstMul); if(hasRuneCond("araWard200")) m=Math.max(m, ARAPAHO200.flatpipetide200.runeAgainstMul); return m; }
-function pipeSpdMul200(v){ if(!v||(!v.x&&!v.y)||pipePhase200()!=="window") return 1; const a=pipeLeanAng200(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(ARAPAHO200.flatpipetide200.withMul-1)*dot; return 1-(1-pipeAgainstMul200())*(-dot); } /* WAVE-200-ARAPAHO：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
+function pipeSpdMul200(v){return _nhLeanSpd(v,()=>pipePhase200(),()=>pipeLeanAng200(),()=>pipeAgainstMul200(),()=>ARAPAHO200.flatpipetide200);} /* WAVE-200-ARAPAHO：潮窗玩家順潮 +20%／逆潮 −15%（玩家移速鏈消費，印＝計） */
 function pipeBlastDmg200(){return _nhGearProp("shouguan200",()=>ARAPAHO200.flatpipetide200,"gearBlastDmg","blastDmg");}
 function pipeBlastTeleS200(){return _nhGearProp("shouguan200",()=>ARAPAHO200.flatpipetide200,"gearBlastTeleS","blastTeleS");}
 function pipeRadius200(){ return _nhRuneProp("flatpipetideWard200",()=>ARAPAHO200.flatpipetide200,"runeRadius","radius"); }
@@ -44304,7 +44308,7 @@ function turtleduckresoBurstDmg200(){ return ARAPAHO200.turtleduckreso200.burstD
 function turtleduckresoBurstRadius200(){ return _nhOpProp("bianguan200",()=>ARAPAHO200.turtleduckreso200,"opBurstRadius","burstRadius"); }
 function turtleduckresoHitLoss200(){ return _nhRuneProp("araWard200",()=>ARAPAHO200.turtleduckreso200,"runeHitLoss","hitLoss"); }
 function tdOther200(e){ return _nhTwinOther(e,"diveturtle200","redduck200"); }
-function tdDmgMul200(e){ if(!e||(e.type!=="diveturtle200"&&e.type!=="redduck200")) return 1; return tdOther200(e)? ARAPAHO200.turtleduckreso200.twinDmgMul : 1; } /* WAVE-200-ARAPAHO：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function tdDmgMul200(e){return _nhTwinDmg(e,"diveturtle200","redduck200",()=>tdOther200(e),()=>ARAPAHO200.turtleduckreso200);} /* WAVE-200-ARAPAHO：雙精英都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function tdAtkMul200(e){ if(!e||(e.type!=="diveturtle200"&&e.type!=="redduck200")) return 1; return tdOther200(e)? 1 : ARAPAHO200.turtleduckreso200.enrageAtkMul; } /* WAVE-200-ARAPAHO：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function tdEcho200(e,dmg){ const c=araState200(); if(!c||c.echoing||!(dmg>0)) return 0; const o=tdOther200(e); if(!o) return 0; const echo=dmg*ARAPAHO200.turtleduckreso200.echoPct; c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"龜鴨迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-200-ARAPAHO：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function araHurt200(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="abyssbeast200")||{type:"abyssbeast200",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-200-ARAPAHO：潛淵裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -44315,7 +44319,7 @@ function turtleduckresoBurst200(){ if(!G||!G.player||!G.enemies) return 0; const
   return n; } /* WAVE-200-ARAPAHO 龜鴨共鳴：疊滿清空＋扁管轟擊 */
 function turtleduckresoOnPlayerHit200(e, dmg){ const c=(G)?G.ara200:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-turtleduckresoHitLoss200()); return c.layers; } /* WAVE-200-ARAPAHO：受擊共鳴層 −1（阿拉帕霍符 −0） */
 function pipeBlastInside200(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>pipeRadius200()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=ARAPAHO200.flatpipetide200.gazeConeDeg*Math.PI/180; } /* WAVE-200-ARAPAHO 潛淵裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function araStoneSpdMul200(){ const c=(G)?G.ara200:null; return (c&&c.stoneT>0)? ARAPAHO200.flatpipetide200.petrifySpdMul : 1; } /* WAVE-200-ARAPAHO：緩速期玩家移速（玩家移速鏈消費） */
+function araStoneSpdMul200(){return _nhStoneSpd("ara200",()=>ARAPAHO200.flatpipetide200);} /* WAVE-200-ARAPAHO：緩速期玩家移速（玩家移速鏈消費） */
 function pipeBlastResolve200(st,p){ if(!st||!p) return 0;
   if(pipeBlastInside200(st,p)){ const c=araState200(); if(c) c.stoneT=Math.max(c.stoneT||0,ARAPAHO200.flatpipetide200.petrifyS); dmgNum(p.x,p.y-64,"潛淵裂擊・緩速 "+ARAPAHO200.flatpipetide200.petrifyS+" 秒（移速 ×"+ARAPAHO200.flatpipetide200.petrifySpdMul+"）","#e8f4ff",true); return araHurt200(pipeBlastDmg200(),"潛淵裂擊","#e8f4ff"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#e8f4ff",true); return 0; } /* WAVE-200-ARAPAHO 潛淵裂擊 */
@@ -44414,7 +44418,7 @@ function splitresoBurstDmg199(){ return KIOWA199.splitreso199.burstDmg; }
 function splitresoBurstRadius199(){ return _nhOpProp("bianwu199",()=>KIOWA199.splitreso199,"opBurstRadius","burstRadius"); }
 function splitresoHitLoss199(){ return _nhRuneProp("kioWard199",()=>KIOWA199.splitreso199,"runeHitLoss","hitLoss"); }
 function splitOther199(e){ return _nhTwinOther(e,"splitl199","splitr199"); }
-function splitDmgMul199(e){ if(!e||(e.type!=="splitl199"&&e.type!=="splitr199")) return 1; return splitOther199(e)? KIOWA199.splitreso199.twinDmgMul : 1; } /* WAVE-199-KIOWA：雙子都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function splitDmgMul199(e){return _nhTwinDmg(e,"splitl199","splitr199",()=>splitOther199(e),()=>KIOWA199.splitreso199);} /* WAVE-199-KIOWA：雙子都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function splitAtkMul199(e){ if(!e||(e.type!=="splitl199"&&e.type!=="splitr199")) return 1; return splitOther199(e)? 1 : KIOWA199.splitreso199.enrageAtkMul; } /* WAVE-199-KIOWA：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function splitEcho199(e,dmg){ const c=kioState199(); if(!c||c.echoing||!(dmg>0)) return 0; const o=splitOther199(e); if(!o) return 0; const echo=dmg*KIOWA199.splitreso199.echoPct; c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"裂子迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-199-KIOWA：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function kioHurt199(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="suneater199")||{type:"suneater199",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-199-KIOWA：吞日裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -44425,7 +44429,7 @@ function splitresoBurst199(){ if(!G||!G.player||!G.enemies) return 0; const c=ki
   return n; } /* WAVE-199-KIOWA 裂子共鳴：疊滿清空＋裂子轟擊 */
 function splitresoOnPlayerHit199(e, dmg){ const c=(G)?G.kio199:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-splitresoHitLoss199()); return c.layers; } /* WAVE-199-KIOWA：受擊共鳴層 −1（凱奧瓦符 −0） */
 function sunBlastInside199(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>sunRadius199()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=KIOWA199.sundancetide199.gazeConeDeg*Math.PI/180; } /* WAVE-199-KIOWA 吞日裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function kioStoneSpdMul199(){ const c=(G)?G.kio199:null; return (c&&c.stoneT>0)? KIOWA199.sundancetide199.petrifySpdMul : 1; } /* WAVE-199-KIOWA：緩速期玩家移速（玩家移速鏈消費） */
+function kioStoneSpdMul199(){return _nhStoneSpd("kio199",()=>KIOWA199.sundancetide199);} /* WAVE-199-KIOWA：緩速期玩家移速（玩家移速鏈消費） */
 function sunBlastResolve199(st,p){ if(!st||!p) return 0;
   if(sunBlastInside199(st,p)){ const c=kioState199(); if(c) c.stoneT=Math.max(c.stoneT||0,KIOWA199.sundancetide199.petrifyS); dmgNum(p.x,p.y-64,"吞日裂擊・緩速 "+KIOWA199.sundancetide199.petrifyS+" 秒（移速 ×"+KIOWA199.sundancetide199.petrifySpdMul+"）","#fff3e0",true); return kioHurt199(sunBlastDmg199(),"吞日裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-199-KIOWA 吞日裂擊 */
@@ -44514,7 +44518,7 @@ function arrowLeanAng198(){ if(!G) return 0; return (Math.floor((G.time||0)/arro
 function arrowLeanArrow198(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(arrowLeanAng198()/(Math.PI/4))%8]; }
 function arrowDriftSpd198(){ let d=CHEYENNE198.arrowtide198.driftSpd; if(gearTier("suijian198")>0) d=Math.min(d, CHEYENNE198.arrowtide198.gearDriftSpd); if(hasRuneCond("arrowtideWard198")) d=Math.min(d, CHEYENNE198.arrowtide198.runeDriftSpd); return d; }
 function arrowAgainstMul198(){ let m=CHEYENNE198.arrowtide198.againstMul; if(gearTier("suijian198")>0) m=Math.max(m, CHEYENNE198.arrowtide198.gearAgainstMul); if(hasRuneCond("cheWard198")) m=Math.max(m, CHEYENNE198.arrowtide198.runeAgainstMul); return m; }
-function arrowSpdMul198(v){ if(!v||(!v.x&&!v.y)||arrowPhase198()!=="window") return 1; const a=arrowLeanAng198(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(CHEYENNE198.arrowtide198.withMul-1)*dot; return 1-(1-arrowAgainstMul198())*(-dot); } /* WAVE-198-CHEYENNE：遷徙窗玩家順傾 +20%／逆行 −15%（玩家移速鏈消費，印＝計） */
+function arrowSpdMul198(v){return _nhLeanSpd(v,()=>arrowPhase198(),()=>arrowLeanAng198(),()=>arrowAgainstMul198(),()=>CHEYENNE198.arrowtide198);} /* WAVE-198-CHEYENNE：遷徙窗玩家順傾 +20%／逆行 −15%（玩家移速鏈消費，印＝計） */
 function arrowBlastDmg198(){return _nhGearProp("shoujian198",()=>CHEYENNE198.arrowtide198,"gearBlastDmg","blastDmg");}
 function arrowBlastTeleS198(){return _nhGearProp("shoujian198",()=>CHEYENNE198.arrowtide198,"gearBlastTeleS","blastTeleS");}
 function arrowRadius198(){ return _nhRuneProp("arrowtideWard198",()=>CHEYENNE198.arrowtide198,"runeRadius","radius"); }
@@ -44526,7 +44530,7 @@ function buffaloresoBurstDmg198(){ return CHEYENNE198.buffaloreso198.burstDmg; }
 function buffaloresoBurstRadius198(){ return _nhOpProp("bianjian198",()=>CHEYENNE198.buffaloreso198,"opBurstRadius","burstRadius"); }
 function buffaloresoHitLoss198(){ return _nhRuneProp("cheWard198",()=>CHEYENNE198.buffaloreso198,"runeHitLoss","hitLoss"); }
 function buffaloOther198(e){ return _nhTwinOther(e,"hatguardl198","hatguardr198"); }
-function buffaloDmgMul198(e){ if(!e||(e.type!=="hatguardl198"&&e.type!=="hatguardr198")) return 1; return buffaloOther198(e)? CHEYENNE198.buffaloreso198.twinDmgMul : 1; } /* WAVE-198-CHEYENNE：雙衛都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function buffaloDmgMul198(e){return _nhTwinDmg(e,"hatguardl198","hatguardr198",()=>buffaloOther198(e),()=>CHEYENNE198.buffaloreso198);} /* WAVE-198-CHEYENNE：雙衛都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function buffaloAtkMul198(e){ if(!e||(e.type!=="hatguardl198"&&e.type!=="hatguardr198")) return 1; return buffaloOther198(e)? 1 : CHEYENNE198.buffaloreso198.enrageAtkMul; } /* WAVE-198-CHEYENNE：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function buffaloEcho198(e,dmg){ const c=cheState198(); if(!c||c.echoing||!(dmg>0)) return 0; const o=buffaloOther198(e); if(!o) return 0; const echo=dmg*CHEYENNE198.buffaloreso198.echoPct; c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"聖帽迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-198-CHEYENNE：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function cheHurt198(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="arrowking198")||{type:"arrowking198",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-198-CHEYENNE：四箭裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -44537,7 +44541,7 @@ function buffaloresoBurst198(){ if(!G||!G.player||!G.enemies) return 0; const c=
   return n; } /* WAVE-198-CHEYENNE 聖帽共鳴：疊滿清空＋聖帽轟擊 */
 function buffaloresoOnPlayerHit198(e, dmg){ const c=(G)?G.che198:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-buffaloresoHitLoss198()); return c.layers; } /* WAVE-198-CHEYENNE：受擊共鳴層 −1（夏安符 −0） */
 function arrowBlastInside198(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>arrowRadius198()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=CHEYENNE198.arrowtide198.gazeConeDeg*Math.PI/180; } /* WAVE-198-CHEYENNE 四箭裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function cheStoneSpdMul198(){ const c=(G)?G.che198:null; return (c&&c.stoneT>0)? CHEYENNE198.arrowtide198.petrifySpdMul : 1; } /* WAVE-198-CHEYENNE：緩速期玩家移速（玩家移速鏈消費） */
+function cheStoneSpdMul198(){return _nhStoneSpd("che198",()=>CHEYENNE198.arrowtide198);} /* WAVE-198-CHEYENNE：緩速期玩家移速（玩家移速鏈消費） */
 function arrowBlastResolve198(st,p){ if(!st||!p) return 0;
   if(arrowBlastInside198(st,p)){ const c=cheState198(); if(c) c.stoneT=Math.max(c.stoneT||0,CHEYENNE198.arrowtide198.petrifyS); dmgNum(p.x,p.y-64,"四箭裂擊・緩速 "+CHEYENNE198.arrowtide198.petrifyS+" 秒（移速 ×"+CHEYENNE198.arrowtide198.petrifySpdMul+"）","#fff3e0",true); return cheHurt198(arrowBlastDmg198(),"四箭裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-198-CHEYENNE 四箭裂擊 */
@@ -44624,7 +44628,7 @@ function poleLeanAng197(){ if(!G) return 0; return (Math.floor((G.time||0)/polet
 function poleLeanArrow197(){ return ["→","↘","↓","↙","←","↖","↑","↗"][Math.round(poleLeanAng197()/(Math.PI/4))%8]; }
 function poleDriftSpd197(){ let d=CHICKASAW197.poletide197.driftSpd; if(gearTier("qianxi197")>0) d=Math.min(d, CHICKASAW197.poletide197.gearDriftSpd); if(hasRuneCond("poletideWard197")) d=Math.min(d, CHICKASAW197.poletide197.runeDriftSpd); return d; }
 function poleAgainstMul197(){ let m=CHICKASAW197.poletide197.againstMul; if(gearTier("qianxi197")>0) m=Math.max(m, CHICKASAW197.poletide197.gearAgainstMul); if(hasRuneCond("chiWard197")) m=Math.max(m, CHICKASAW197.poletide197.runeAgainstMul); return m; }
-function poleSpdMul197(v){ if(!v||(!v.x&&!v.y)||polePhase197()!=="window") return 1; const a=poleLeanAng197(); const dot=(v.x*Math.cos(a)+v.y*Math.sin(a))/(Math.hypot(v.x,v.y)||1); if(dot>=0) return 1+(CHICKASAW197.poletide197.withMul-1)*dot; return 1-(1-poleAgainstMul197())*(-dot); } /* WAVE-197-CHICKASAW：遷徙窗玩家順傾 +20%／逆行 −15%（玩家移速鏈消費，印＝計） */
+function poleSpdMul197(v){return _nhLeanSpd(v,()=>polePhase197(),()=>poleLeanAng197(),()=>poleAgainstMul197(),()=>CHICKASAW197.poletide197);} /* WAVE-197-CHICKASAW：遷徙窗玩家順傾 +20%／逆行 −15%（玩家移速鏈消費，印＝計） */
 function poleBlastDmg197(){return _nhGearProp("shougan197",()=>CHICKASAW197.poletide197,"gearBlastDmg","blastDmg");}
 function poleBlastTeleS197(){return _nhGearProp("shougan197",()=>CHICKASAW197.poletide197,"gearBlastTeleS","blastTeleS");}
 function poleRadius197(){ return _nhRuneProp("poletideWard197",()=>CHICKASAW197.poletide197,"runeRadius","radius"); }
@@ -44636,7 +44640,7 @@ function twinresoBurstDmg197(){ return CHICKASAW197.twinreso197.burstDmg; }
 function twinresoBurstRadius197(){ return _nhOpProp("biangan197",()=>CHICKASAW197.twinreso197,"opBurstRadius","burstRadius"); }
 function twinresoHitLoss197(){ return _nhRuneProp("chiWard197",()=>CHICKASAW197.twinreso197,"runeHitLoss","hitLoss"); }
 function twinOther197(e){ return _nhTwinOther(e,"chata197","chiksa197"); }
-function twinDmgMul197(e){ if(!e||(e.type!=="chata197"&&e.type!=="chiksa197")) return 1; return twinOther197(e)? CHICKASAW197.twinreso197.twinDmgMul : 1; } /* WAVE-197-CHICKASAW：雙子都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
+function twinDmgMul197(e){return _nhTwinDmg(e,"chata197","chiksa197",()=>twinOther197(e),()=>CHICKASAW197.twinreso197);} /* WAVE-197-CHICKASAW：雙子都生還各 +15% 接觸傷害（接觸傷鏈消費，印＝計） */
 function twinAtkMul197(e){ if(!e||(e.type!=="chata197"&&e.type!=="chiksa197")) return 1; return twinOther197(e)? 1 : CHICKASAW197.twinreso197.enrageAtkMul; } /* WAVE-197-CHICKASAW：破鍵倖存者狂怒攻速 ×1.3（tick 加速攻擊計時，印＝計） */
 function twinEcho197(e,dmg){ const c=chiState197(); if(!c||c.echoing||!(dmg>0)) return 0; const o=twinOther197(e); if(!o) return 0; const echo=dmg*CHICKASAW197.twinreso197.echoPct; c.echoing=1; o.hp-=echo; dmgNum(o.x,o.y-(o.r||14)-20,"雙子迴響 −"+Math.round(echo),"#fffaf0",true); if(o.hp<=0 && !o.dead){ try{ killEnemy(o); }catch(err){ o.dead=true; } } c.echoing=0; return echo; } /* WAVE-197-CHICKASAW：打一隻 25% 傷害迴響去另一隻（damageEnemy 實扣後直扣，guard 防遞迴） */
 function chiHurt197(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; { const bb=(G.enemies||[]).find(e=>e&&!e.dead&&e.type==="sintholo197")||{type:"sintholo197",boss:true}; deathRecapRecord173(bb,"wave",label); } /* WAVE-197-CHICKASAW：聖桿裂擊記錄殺招（death recap） */ p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -44647,7 +44651,7 @@ function twinresoBurst197(){ if(!G||!G.player||!G.enemies) return 0; const c=chi
   return n; } /* WAVE-197-CHICKASAW 雙子共鳴：疊滿清空＋雙子轟擊 */
 function twinresoOnPlayerHit197(e, dmg){ const c=(G)?G.chi197:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-twinresoHitLoss197()); return c.layers; } /* WAVE-197-CHICKASAW：受擊共鳴層 −1（奇克索符 −0） */
 function poleBlastInside197(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>poleRadius197()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=CHICKASAW197.poletide197.gazeConeDeg*Math.PI/180; } /* WAVE-197-CHICKASAW 聖桿裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function chiStoneSpdMul197(){ const c=(G)?G.chi197:null; return (c&&c.stoneT>0)? CHICKASAW197.poletide197.petrifySpdMul : 1; } /* WAVE-197-CHICKASAW：緩速期玩家移速（玩家移速鏈消費） */
+function chiStoneSpdMul197(){return _nhStoneSpd("chi197",()=>CHICKASAW197.poletide197);} /* WAVE-197-CHICKASAW：緩速期玩家移速（玩家移速鏈消費） */
 function poleBlastResolve197(st,p){ if(!st||!p) return 0;
   if(poleBlastInside197(st,p)){ const c=chiState197(); if(c) c.stoneT=Math.max(c.stoneT||0,CHICKASAW197.poletide197.petrifyS); dmgNum(p.x,p.y-64,"聖桿裂擊・緩速 "+CHICKASAW197.poletide197.petrifyS+" 秒（移速 ×"+CHICKASAW197.poletide197.petrifySpdMul+"）","#fff3e0",true); return chiHurt197(poleBlastDmg197(),"聖桿裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-197-CHICKASAW 聖桿裂擊 */
@@ -44750,7 +44754,7 @@ function pawneeresoBurst196(){ if(!G||!G.player||!G.enemies) return 0; const c=p
   return n; } /* WAVE-196-PAWNEE 波尼共鳴：疊滿清空＋波尼轟擊 */
 function pawneeresoOnPlayerHit196(e, dmg){ const c=(G)?G.paw196:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-pawneeresoHitLoss196()); return c.layers; } /* WAVE-196-PAWNEE：受擊共鳴層 −1（波尼符 −0） */
 function pawneetideBlastInside196(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>pawneetideRadius196()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=PAWNEE196.pawneetide196.gazeConeDeg*Math.PI/180; } /* WAVE-196-PAWNEE 波尼裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function pawStoneSpdMul196(){ const c=(G)?G.paw196:null; return (c&&c.stoneT>0)? PAWNEE196.pawneetide196.petrifySpdMul : 1; } /* WAVE-196-PAWNEE：緩速期玩家移速（玩家移速鏈消費） */
+function pawStoneSpdMul196(){return _nhStoneSpd("paw196",()=>PAWNEE196.pawneetide196);} /* WAVE-196-PAWNEE：緩速期玩家移速（玩家移速鏈消費） */
 function pawneetideBlastResolve196(st,p){ if(!st||!p) return 0;
   if(pawneetideBlastInside196(st,p)){ const c=pawState196(); if(c) c.stoneT=Math.max(c.stoneT||0,PAWNEE196.pawneetide196.petrifyS); dmgNum(p.x,p.y-64,"波尼裂擊・緩速 "+PAWNEE196.pawneetide196.petrifyS+" 秒（移速 ×"+PAWNEE196.pawneetide196.petrifySpdMul+"）","#fff3e0",true); return pawHurt196(pawneetideBlastDmg196(),"波尼裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-196-PAWNEE 波尼裂擊 */
@@ -44844,7 +44848,7 @@ function zuniresoBurst195(){ if(!G||!G.player||!G.enemies) return 0; const c=zun
   return n; } /* WAVE-195-ZUNI 祖尼共鳴：疊滿清空＋祖尼轟擊 */
 function zuniresoOnPlayerHit195(e, dmg){ const c=(G)?G.zun195:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-zuniresoHitLoss195()); return c.layers; } /* WAVE-195-ZUNI：受擊共鳴層 −1（祖尼符 −0） */
 function zunitideBlastInside195(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>zunitideRadius195()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=ZUNI195.zunitide195.gazeConeDeg*Math.PI/180; } /* WAVE-195-ZUNI 祖尼裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function zunStoneSpdMul195(){ const c=(G)?G.zun195:null; return (c&&c.stoneT>0)? ZUNI195.zunitide195.petrifySpdMul : 1; } /* WAVE-195-ZUNI：緩速期玩家移速（玩家移速鏈消費） */
+function zunStoneSpdMul195(){return _nhStoneSpd("zun195",()=>ZUNI195.zunitide195);} /* WAVE-195-ZUNI：緩速期玩家移速（玩家移速鏈消費） */
 function zunitideBlastResolve195(st,p){ if(!st||!p) return 0;
   if(zunitideBlastInside195(st,p)){ const c=zunState195(); if(c) c.stoneT=Math.max(c.stoneT||0,ZUNI195.zunitide195.petrifyS); dmgNum(p.x,p.y-64,"祖尼裂擊・緩速 "+ZUNI195.zunitide195.petrifyS+" 秒（移速 ×"+ZUNI195.zunitide195.petrifySpdMul+"）","#fff3e0",true); return zunHurt195(zunitideBlastDmg195(),"祖尼裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-195-ZUNI 祖尼裂擊 */
@@ -44942,7 +44946,7 @@ function fishfireBurst194(){ if(!G||!G.player||!G.enemies) return 0; const c=pur
   return n; } /* WAVE-194-PUREPECHA 漁火共鳴：疊滿清空＋普雷佩查轟擊 */
 function fishfireOnPlayerHit194(e, dmg){ const c=(G)?G.pur194:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-fishfireHitLoss194()); return c.layers; } /* WAVE-194-PUREPECHA：受擊漁火層 −1（普雷佩查符 −0） */
 function coppertideBlastInside194(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>coppertideRadius194()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=PUREPECHA194.coppertide194.gazeConeDeg*Math.PI/180; } /* WAVE-194-PUREPECHA 銅火裂擊真錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function purStoneSpdMul194(){ const c=(G)?G.pur194:null; return (c&&c.stoneT>0)? PUREPECHA194.coppertide194.petrifySpdMul : 1; } /* WAVE-194-PUREPECHA：緩速期玩家移速（玩家移速鏈消費） */
+function purStoneSpdMul194(){return _nhStoneSpd("pur194",()=>PUREPECHA194.coppertide194);} /* WAVE-194-PUREPECHA：緩速期玩家移速（玩家移速鏈消費） */
 function coppertideBlastResolve194(st,p){ if(!st||!p) return 0;
   if(coppertideBlastInside194(st,p)){ const c=purState194(); if(c) c.stoneT=Math.max(c.stoneT||0,PUREPECHA194.coppertide194.petrifyS); dmgNum(p.x,p.y-64,"銅火裂擊・緩速 "+PUREPECHA194.coppertide194.petrifyS+" 秒（移速 ×"+PUREPECHA194.coppertide194.petrifySpdMul+"）","#fff3e0",true); return purHurt194(coppertideBlastDmg194(),"銅火裂擊","#fff3e0"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#fff3e0",true); return 0; } /* WAVE-194-PUREPECHA 銅火裂擊 */
@@ -45040,7 +45044,7 @@ function fireseedBurst193(){ if(!G||!G.player||!G.enemies) return 0; const c=che
   return n; } /* WAVE-193-CHECHEN 火種共鳴：疊滿清空＋車臣轟擊 */
 function fireseedOnPlayerHit193(e, dmg){ const c=(G)?G.che193:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-fireseedHitLoss193()); return c.layers; } /* WAVE-193-CHECHEN：受擊火層 −1（車臣符 −0） */
 function firetideBlastInside193(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>firetideRadius193()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=CHECHEN193.firetide193.gazeConeDeg*Math.PI/180; } /* WAVE-193-CHECHEN 巴什拉姆裂擊錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function cheStoneSpdMul193(){ const c=(G)?G.che193:null; return (c&&c.stoneT>0)? CHECHEN193.firetide193.petrifySpdMul : 1; } /* WAVE-193-CHECHEN：定形期玩家移速（玩家移速鏈消費） */
+function cheStoneSpdMul193(){return _nhStoneSpd("che193",()=>CHECHEN193.firetide193);} /* WAVE-193-CHECHEN：定形期玩家移速（玩家移速鏈消費） */
 function firetideBlastResolve193(st,p){ if(!st||!p) return 0;
   if(firetideBlastInside193(st,p)){ const c=cheState193(); if(c) c.stoneT=Math.max(c.stoneT||0,CHECHEN193.firetide193.petrifyS); dmgNum(p.x,p.y-64,"巴什拉姆裂擊・定形 "+CHECHEN193.firetide193.petrifyS+" 秒（移速 ×"+CHECHEN193.firetide193.petrifySpdMul+"）","#e8f4f8",true); return cheHurt193(firetideBlastDmg193(),"巴什拉姆裂擊","#e8f4f8"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#e8f4f8",true); return 0; } /* WAVE-193-CHECHEN 巴什拉姆裂擊 */
@@ -45138,7 +45142,7 @@ function abkresoBurst192(){ if(!G||!G.player||!G.enemies) return 0; const c=abkS
   return n; } /* WAVE-192-ABKHAZ 阿布哈茲共鳴：疊滿清空＋阿布哈茲轟擊 */
 function abkresoOnPlayerHit192(e, dmg){ const c=(G)?G.abk192:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-abkresoHitLoss192()); return c.layers; } /* WAVE-192-ABKHAZ：受擊沫層 −1（阿布哈茲符 −0） */
 function blacktideBlastInside192(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>blacktideRadius192()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=ABKHAZ192.blacktide192.gazeConeDeg*Math.PI/180; } /* WAVE-192-ABKHAZ 縛山裂擊錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function abkStoneSpdMul192(){ const c=(G)?G.abk192:null; return (c&&c.stoneT>0)? ABKHAZ192.blacktide192.petrifySpdMul : 1; } /* WAVE-192-ABKHAZ：定形期玩家移速（玩家移速鏈消費） */
+function abkStoneSpdMul192(){return _nhStoneSpd("abk192",()=>ABKHAZ192.blacktide192);} /* WAVE-192-ABKHAZ：定形期玩家移速（玩家移速鏈消費） */
 function blacktideBlastResolve192(st,p){ if(!st||!p) return 0;
   if(blacktideBlastInside192(st,p)){ const c=abkState192(); if(c) c.stoneT=Math.max(c.stoneT||0,ABKHAZ192.blacktide192.petrifyS); dmgNum(p.x,p.y-64,"縛山裂擊・定形 "+ABKHAZ192.blacktide192.petrifyS+" 秒（移速 ×"+ABKHAZ192.blacktide192.petrifySpdMul+"）","#e8f4f8",true); return abkHurt192(blacktideBlastDmg192(),"縛山裂擊","#e8f4f8"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#e8f4f8",true); return 0; } /* WAVE-192-ABKHAZ 縛山裂擊 */
@@ -45235,7 +45239,7 @@ function eagleresoBurst191(){ if(!G||!G.player||!G.enemies) return 0; const c=ky
   return n; } /* WAVE-191-KYRGYZ 群鷹共鳴：疊滿清空＋群鷹轟擊 */
 function eagleresoOnPlayerHit191(e, dmg){ const c=(G)?G.kyr191:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-eagleresoHitLoss191()); return c.layers; } /* WAVE-191-KYRGYZ：受擊鷹層 −1（瑪納斯符 −0） */
 function wartideBlastInside191(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>wartideRadius191()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=KYRGYZ191.wartide191.gazeConeDeg*Math.PI/180; } /* WAVE-191-KYRGYZ 天山裂擊錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function kyrStoneSpdMul191(){ const c=(G)?G.kyr191:null; return (c&&c.stoneT>0)? KYRGYZ191.wartide191.petrifySpdMul : 1; } /* WAVE-191-KYRGYZ：定形期玩家移速（玩家移速鏈消費） */
+function kyrStoneSpdMul191(){return _nhStoneSpd("kyr191",()=>KYRGYZ191.wartide191);} /* WAVE-191-KYRGYZ：定形期玩家移速（玩家移速鏈消費） */
 function wartideBlastResolve191(st,p){ if(!st||!p) return 0;
   if(wartideBlastInside191(st,p)){ const c=kyrState191(); if(c) c.stoneT=Math.max(c.stoneT||0,KYRGYZ191.wartide191.petrifyS); dmgNum(p.x,p.y-64,"天山裂擊・定形 "+KYRGYZ191.wartide191.petrifyS+" 秒（移速 ×"+KYRGYZ191.wartide191.petrifySpdMul+"）","#f7e8d8",true); return kyrHurt191(wartideBlastDmg191(),"天山裂擊","#f7e8d8"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#f7e8d8",true); return 0; } /* WAVE-191-KYRGYZ 天山裂擊 */
@@ -45329,7 +45333,7 @@ function minglingBurst190(){ if(!G||!G.player||!G.enemies) return 0; const c=nuu
   return n; } /* WAVE-190-NUUCHAHNULTH 溟靈共鳴：疊滿清空＋溟靈轟鳴 */
 function minglingOnPlayerHit190(e, dmg){ const c=(G)?G.nuu190:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-minglingHitLoss190()); return c.layers; } /* WAVE-190-NUUCHAHNULTH：受擊溟層 −1（化形符 −0） */
 function mingtideBlastInside190(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>mingtideRadius190()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=NUUCHAHNULTH190.mingtide190.gazeConeDeg*Math.PI/180; } /* WAVE-190-NUUCHAHNULTH 化形溟瞳錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function nuuStoneSpdMul190(){ const c=(G)?G.nuu190:null; return (c&&c.stoneT>0)? NUUCHAHNULTH190.mingtide190.petrifySpdMul : 1; } /* WAVE-190-NUUCHAHNULTH：定形期玩家移速（玩家移速鏈消費） */
+function nuuStoneSpdMul190(){return _nhStoneSpd("nuu190",()=>NUUCHAHNULTH190.mingtide190);} /* WAVE-190-NUUCHAHNULTH：定形期玩家移速（玩家移速鏈消費） */
 function mingtideBlastResolve190(st,p){ if(!st||!p) return 0;
   if(mingtideBlastInside190(st,p)){ const c=nuuState190(); if(c) c.stoneT=Math.max(c.stoneT||0,NUUCHAHNULTH190.mingtide190.petrifyS); dmgNum(p.x,p.y-64,"化形溟瞳・定形 "+NUUCHAHNULTH190.mingtide190.petrifyS+" 秒（移速 ×"+NUUCHAHNULTH190.mingtide190.petrifySpdMul+"）","#f7e8d8",true); return nuuHurt190(mingtideBlastDmg190(),"化形溟瞳","#f7e8d8"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#f7e8d8",true); return 0; } /* WAVE-190-NUUCHAHNULTH 化形溟瞳 */
@@ -45423,7 +45427,7 @@ function thunderlingBurst189(){ if(!G||!G.player||!G.enemies) return 0; const c=
   return n; } /* WAVE-189-KWAKWAKA 雷鳥共鳴：疊滿清空＋雷鳥轟雷 */
 function thunderlingOnPlayerHit189(e, dmg){ const c=(G)?G.kwak189:null; if(!c||!(c.layers>0)) return 0; if(!(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-thunderlingHitLoss189()); return c.layers; } /* WAVE-189-KWAKWAKA：受擊雷層 −1（雙首符 −0） */
 function dualtideBlastInside189(st,p){ if(!st||!p) return false; const dx=p.x-st.x, dy=p.y-st.y, d=Math.hypot(dx,dy); if(d>dualtideRadius189()||d<1) return false; let diff=Math.atan2(dy,dx)-(st.ang||0); while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff)<=KWAK189.dualtide189.gazeConeDeg*Math.PI/180; } /* WAVE-189-KWAKWAKA 雙首石瞳錐判定（距離＋半角，同 telegraph 錐同一把尺） */
-function kwakStoneSpdMul189(){ const c=(G)?G.kwak189:null; return (c&&c.stoneT>0)? KWAK189.dualtide189.petrifySpdMul : 1; } /* WAVE-189-KWAKWAKA：石化期玩家移速（玩家移速鏈消費） */
+function kwakStoneSpdMul189(){return _nhStoneSpd("kwak189",()=>KWAK189.dualtide189);} /* WAVE-189-KWAKWAKA：石化期玩家移速（玩家移速鏈消費） */
 function dualtideBlastResolve189(st,p){ if(!st||!p) return 0;
   if(dualtideBlastInside189(st,p)){ const c=kwakState189(); if(c) c.stoneT=Math.max(c.stoneT||0,KWAK189.dualtide189.petrifyS); dmgNum(p.x,p.y-64,"雙首石瞳・石化 "+KWAK189.dualtide189.petrifyS+" 秒（移速 ×"+KWAK189.dualtide189.petrifySpdMul+"）","#f7e8d8",true); return kwakHurt189(dualtideBlastDmg189(),"雙首石瞳","#f7e8d8"); }
   dmgNum(p.x,p.y-46,"重爆落空・錐外安全","#f7e8d8",true); return 0; } /* WAVE-189-KWAKWAKA 雙首石瞳 */
