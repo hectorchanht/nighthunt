@@ -2368,7 +2368,7 @@ function dutchWindmillPhase116(){ if(!G||!dutchGateOpen116()) return "calm"; ret
 function windmillPhaseLeftS116(){ if(!G) return 0; const x=(G.time||0)%windmillCycleS116(); const ph=windmillPhaseAt116(x); if(ph==="calm") return Math.max(0, WINDMILL_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, WINDMILL_CYCLE.calmS+windmillWarnS116()-x); return Math.max(0, windmillCycleS116()-x); } /* WAVE-116-DUTCH：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function windmillAtkMul116(e){ if(!e||!isDutchType116(e.type)) return 1; if(dutchWindmillPhase116()!=="wind") return 1; let f=WINDMILL_CYCLE.atkMul; if(gearTier("po-windmill116")>0) f=Math.min(f, WINDMILL_CYCLE.gearAtkMul); if(hasRuneCond("windmillWard116")) f=Math.min(f, WINDMILL_CYCLE.runeAtkMul); return f; }
 function windmillMarkMul116(src){ if(!src||!isDutchType116(src.type)) return 1; if(dutchWindmillPhase116()!=="wind") return 1; let m=WINDMILL_CYCLE.markMul; if(hasRuneCond("windmillWard116")) m=Math.min(m, WINDMILL_CYCLE.runeMarkMul); if(hasRuneCond("dutchWard116")) m=Math.min(m, WINDMILL_CYCLE.sigilMarkMul); return m; } /* WAVE-116-DUTCH：風車標記傷 — 玩家受擊結算嗰點消費（印＝計） */
-function tideStackState116(){ if(!G) return null; if(!G.tideStack116) G.tideStack116={ stacks:0 }; return G.tideStack116; }
+function tideStackState116(){return _nhStateStacks("tideStack116");}
 function tideStacks116(){ const c=(G)?G.tideStack116:null; return c? (c.stacks||0): 0; }
 function tideCap116(){ return (gearTier("po-tide116")>0) ? TIDE_STACK116.gearMaxStacks : TIDE_STACK116.maxStacks; }
 function tidePer116(){ return (hasRuneCond("tideWard116")) ? { spd:TIDE_STACK116.runeSpdPerStack, atk:TIDE_STACK116.runeAtkPerStack } : { spd:TIDE_STACK116.spdPerStack, atk:TIDE_STACK116.atkPerStack }; }
@@ -3299,7 +3299,7 @@ function isleofmanCloakPhase101(){ if(!G||!isleofmanGateOpen101()) return "calm"
 function cloakPhaseLeftS101(){ if(!G) return 0; const x=(G.time||0)%cloakCycleS101(); const ph=cloakPhaseAt101(x); if(ph==="calm") return Math.max(0, MANNANAN_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, MANNANAN_CYCLE.calmS+cloakWarnS101()-x); return Math.max(0, cloakCycleS101()-x); } /* WAVE-101-ISLEOFMAN：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function cloakAtkMul101(e){ if(!e||!isManxType101(e.type)) return 1; if(isleofmanCloakPhase101()!=="cloak") return 1; let f=MANNANAN_CYCLE.atkMul; if(gearTier("po-cloak101")>0) f=Math.min(f, MANNANAN_CYCLE.gearAtkMul); if(hasRuneCond("cloakWard101")) f=Math.min(f, MANNANAN_CYCLE.runeAtkMul); return f; }
 function cloakMarkMul101(src){ if(!src||!isManxType101(src.type)) return 1; if(isleofmanCloakPhase101()!=="cloak") return 1; let m=MANNANAN_CYCLE.markMul; if(hasRuneCond("cloakWard101")) m=Math.min(m, MANNANAN_CYCLE.runeMarkMul); if(hasRuneCond("isleofmanWard")) m=Math.min(m, MANNANAN_CYCLE.sigilMarkMul); return m; } /* WAVE-101-ISLEOFMAN：霧幔標記傷 — 玩家受擊結算嗰點消費（印＝計） */
-function triskStackState101(){ if(!G) return null; if(!G.triskStack101) G.triskStack101={ stacks:0 }; return G.triskStack101; }
+function triskStackState101(){return _nhStateStacks("triskStack101");}
 function triskStacks101(){ const c=(G)?G.triskStack101:null; return c? (c.stacks||0): 0; }
 function triskCap101(){ return (gearTier("po-trisk101")>0) ? TRISKELION_STACK.gearMaxStacks : TRISKELION_STACK.maxStacks; }
 function triskPer101(){ return (hasRuneCond("triskWard101")) ? { spd:TRISKELION_STACK.runeSpdPerStack, atk:TRISKELION_STACK.runeAtkPerStack } : { spd:TRISKELION_STACK.spdPerStack, atk:TRISKELION_STACK.atkPerStack }; }
