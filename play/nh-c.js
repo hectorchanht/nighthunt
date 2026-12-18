@@ -44,12 +44,12 @@ const GOLDSMITH_RING150_IDS = ["goldsmith150"]; /* 鑄相名單（金紋落圈 G
 function isMixtec150Type(x){ return _nhIn(MIXTEC150_IDS,x); }
 function mixtecGateOpen150(){ return _nhGatePath("mixtecGateOpen150","dzahui150","tatar149"); } /* WAVE-150-MIXTEC：通關喀山裂境（上一波裂境）／獻納／試煉三路開門 */
 function mixtecState150(){ if(!G) return null; if(!G.mixtec150) G.mixtec150={ shard:null, goldring:null, riteDone:0 }; return G.mixtec150; }
-function shardTeleS150(){ return (hasOp("guantao150"))? MIXTEC150.shard.opTeleS : MIXTEC150.shard.teleS; } /* 觀陶對策 */
+function shardTeleS150(){return _nhOpProp("guantao150",()=>MIXTEC150.shard,"opTeleS","teleS");} /* 觀陶對策 */
 function shardHalfW150(){ return (hasRuneCond("shardWard150"))? MIXTEC150.shard.runeHalfW : MIXTEC150.shard.halfW; } /* 陶道符對策 */
-function shardDmg150(){ return (gearTier("po-shard150")>0)? MIXTEC150.shard.gearDmg : MIXTEC150.shard.dmg; } /* 破陶對策 */
-function goldringTeleS150(){ return (hasOp("shijin150"))? MIXTEC150.goldring.opTeleS : MIXTEC150.goldring.teleS; } /* 識金對策 */
+function shardDmg150(){return _nhGearProp("po-shard150",()=>MIXTEC150.shard,"gearDmg","dmg");} /* 破陶對策 */
+function goldringTeleS150(){return _nhOpProp("shijin150",()=>MIXTEC150.goldring,"opTeleS","teleS");} /* 識金對策 */
 function goldringRadius150(){ return _nhRuneProp("goldringWard150",()=>MIXTEC150.goldring,"runeRadius","radius"); } /* 金紋符對策 */
-function goldringDmg150(){ return (gearTier("po-goldring150")>0)? MIXTEC150.goldring.gearDmg : MIXTEC150.goldring.dmg; } /* 避金對策 */
+function goldringDmg150(){return _nhGearProp("po-goldring150",()=>MIXTEC150.goldring,"gearDmg","dmg");} /* 避金對策 */
 function mixtecHurt150(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
 function shardHit150(st,p){ if(!st||!p) return false; const rx=p.x-st.x, ry=p.y-st.y; const t=rx*st.dx+ry*st.dy;
   if(t<0||t>MIXTEC150.shard.len) return false; const perp=Math.abs(rx*st.dy-ry*st.dx); return perp<=shardHalfW150(); }
@@ -116,12 +116,12 @@ const SHURALE_TICKLE149_IDS = ["shurale149"]; /* 林相名單（舒拉萊纏撓 
 function isTatar149Type(x){ return _nhIn(TATAR149_IDS,x); }
 function tatarGateOpen149(){ return _nhGatePath("tatarGateOpen149","orman149","kurd148"); } /* WAVE-149-TATAR：通關扎格羅斯蛇宮（上一波裂境）／獻納／試煉三路開門 */
 function tatarState149(){ if(!G) return null; if(!G.tatar149) G.tatar149={ wing:null, tickle:null, riteDone:0 }; return G.tatar149; }
-function wingTeleS149(){ return (hasOp("guanyi149"))? TATAR149.wing.opTeleS : TATAR149.wing.teleS; } /* 觀翼對策 */
+function wingTeleS149(){return _nhOpProp("guanyi149",()=>TATAR149.wing,"opTeleS","teleS");} /* 觀翼對策 */
 function wingHalfW149(){ return (hasRuneCond("wingWard149"))? TATAR149.wing.runeHalfW : TATAR149.wing.halfW; } /* 翼擊符對策 */
-function wingDmg149(){ return (gearTier("po-wing149")>0)? TATAR149.wing.gearDmg : TATAR149.wing.dmg; } /* 破翼對策 */
-function tickleTeleS149(){ return (hasOp("shinao149"))? TATAR149.tickle.opTeleS : TATAR149.tickle.teleS; } /* 識撓對策 */
+function wingDmg149(){return _nhGearProp("po-wing149",()=>TATAR149.wing,"gearDmg","dmg");} /* 破翼對策 */
+function tickleTeleS149(){return _nhOpProp("shinao149",()=>TATAR149.tickle,"opTeleS","teleS");} /* 識撓對策 */
 function tickleRadius149(){ return _nhRuneProp("tickleWard149",()=>TATAR149.tickle,"runeRadius","radius"); } /* 纏撓符對策 */
-function tickleDmg149(){ return (gearTier("po-tickle149")>0)? TATAR149.tickle.gearDmg : TATAR149.tickle.dmg; } /* 止癢對策 */
+function tickleDmg149(){return _nhGearProp("po-tickle149",()=>TATAR149.tickle,"gearDmg","dmg");} /* 止癢對策 */
 function tatarHurt149(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
 function wingHit149(st,p){ if(!st||!p) return false; const rx=p.x-st.x, ry=p.y-st.y; const t=rx*st.dx+ry*st.dy;
   if(t<0||t>TATAR149.wing.len) return false; const perp=Math.abs(rx*st.dy-ry*st.dx); return perp<=wingHalfW149(); }
@@ -190,12 +190,12 @@ const DIV_BOULDER148_IDS = ["div148"]; /* 岩相名單（巨魔擲石 DIV_BOULDE
 function isKurd148Type(x){ return _nhIn(KURD148_IDS,x); }
 function kurdGateOpen148(){ return _nhGatePath("kurdGateOpen148","kawa148","chiloe147"); } /* WAVE-148-KURD：通關奇洛埃裂境（上一波裂境）／獻納／試煉三路開門 */
 function kurdState148(){ if(!G) return null; if(!G.kurd148) G.kurd148={ coil:null, boulder:null, riteDone:0 }; return G.kurd148; }
-function coilTeleS148(){ return (hasOp("guanchuan148"))? KURD148.coil.opTeleS : KURD148.coil.teleS; } /* 觀纏對策 */
+function coilTeleS148(){return _nhOpProp("guanchuan148",()=>KURD148.coil,"opTeleS","teleS");} /* 觀纏對策 */
 function coilOuterR148(){ return (hasRuneCond("coilWard148"))? KURD148.coil.runeOuterR : KURD148.coil.outerR; } /* 纏繞符對策 */
-function coilDmg148(){ return (gearTier("po-coil148")>0)? KURD148.coil.gearDmg : KURD148.coil.dmg; } /* 破纏對策 */
-function boulderTeleS148(){ return (hasOp("shishi148"))? KURD148.boulder.opTeleS : KURD148.boulder.teleS; } /* 識石對策 */
+function coilDmg148(){return _nhGearProp("po-coil148",()=>KURD148.coil,"gearDmg","dmg");} /* 破纏對策 */
+function boulderTeleS148(){return _nhOpProp("shishi148",()=>KURD148.boulder,"opTeleS","teleS");} /* 識石對策 */
 function boulderRadius148(){ return _nhRuneProp("boulderWard148",()=>KURD148.boulder,"runeRadius","radius"); } /* 落石符對策 */
-function boulderDmg148(){ return (gearTier("po-boulder148")>0)? KURD148.boulder.gearDmg : KURD148.boulder.dmg; } /* 定石對策 */
+function boulderDmg148(){return _nhGearProp("po-boulder148",()=>KURD148.boulder,"gearDmg","dmg");} /* 定石對策 */
 function kurdHurt148(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
 function coilResolve148(st,p){ if(!st||!p) return 0; const d=Math.hypot(p.x-st.x,p.y-st.y);
   if(d>KURD148.coil.innerR && d<=coilOuterR148()) return kurdHurt148(coilDmg148(),"蛇后纏繞","#a8dcb8");
@@ -298,12 +298,12 @@ const CAMAHUETO_CHARGE147_IDS = ["camahueto147"]; /* 角相名單（獨角衝刺
 function isChiloe147Type(x){ return _nhIn(CHILOE147_IDS,x); }
 function chiloeGateOpen147(){ return _nhGatePath("chiloeGateOpen147","pincoya147","taiwan146"); } /* WAVE-147-CHILOE：通關台灣裂境（上一波裂境）／獻納／試煉三路開門 */
 function chiloeState147(){ if(!G) return null; if(!G.chiloe147) G.chiloe147={ maw:null, charge:null, tickT:0, riteDone:0 }; return G.chiloe147; }
-function mawTeleS147(){ return (hasOp("guandong147"))? CHILOE147.maw.opTeleS : CHILOE147.maw.teleS; } /* 觀洞對策 */
+function mawTeleS147(){return _nhOpProp("guandong147",()=>CHILOE147.maw,"opTeleS","teleS");} /* 觀洞對策 */
 function mawRadius147(){ return _nhRuneProp("caveWard147",()=>CHILOE147.maw,"runeRadius","radius"); } /* 洞穴符對策 */
-function mawPullPx147(){ return (gearTier("po-maw147")>0)? CHILOE147.maw.gearPullPx : CHILOE147.maw.pullPx; } /* 破洞對策 */
-function chargeTeleS147(){ return (hasOp("shijiao147"))? CHILOE147.charge.opTeleS : CHILOE147.charge.teleS; } /* 識角對策 */
+function mawPullPx147(){return _nhGearProp("po-maw147",()=>CHILOE147.maw,"gearPullPx","pullPx");} /* 破洞對策 */
+function chargeTeleS147(){return _nhOpProp("shijiao147",()=>CHILOE147.charge,"opTeleS","teleS");} /* 識角對策 */
 function chargeHalfW147(){ return (hasRuneCond("hornWard147"))? CHILOE147.charge.runeHalfW : CHILOE147.charge.halfW; } /* 獨角符對策 */
-function chargeDmg147(){ return (gearTier("po-horn147")>0)? CHILOE147.charge.gearDmg : CHILOE147.charge.dmg; } /* 避角對策 */
+function chargeDmg147(){return _nhGearProp("po-horn147",()=>CHILOE147.charge,"gearDmg","dmg");} /* 避角對策 */
 function chiloeHurt147(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
 function mawInside147(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=mawRadius147()); }
 function mawBreakFree147(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)>CHILOE147.maw.breakDist); } /* WAVE-147-CHILOE INVUNCHE_MAW147：走出掙脫距離即掙脫（印＝計） */
@@ -374,14 +374,14 @@ const TIDE_SURGE146_IDS = ["tideoctopus146"]; /* 火相名單（潮湧 TIDE_SURG
 function isTaiwan146Type(x){ return _nhIn(TAIWAN146_IDS,x); }
 function taiwanGateOpen146(){ return _nhGatePath("taiwanGateOpen146","utux146","lithuania145"); } /* WAVE-146-TAIWAN：通關立陶宛裂境（上一波裂境）／獻納／試煉三路開門 */
 function taiwanState146(){ if(!G) return null; if(!G.taiwan146) G.taiwan146={ bridge:null, tide:null, stacks:0, tickT:0, decayT:0, riteDone:0 }; return G.taiwan146; }
-function bridgeTeleS146(){ return (hasOp("wangqiao146"))? TAIWAN146.bridge.opTeleS : TAIWAN146.bridge.teleS; } /* 望橋對策 */
+function bridgeTeleS146(){return _nhOpProp("wangqiao146",()=>TAIWAN146.bridge,"opTeleS","teleS");} /* 望橋對策 */
 function bridgeRadius146(){ return _nhRuneProp("bridgeWard146",()=>TAIWAN146.bridge,"runeRadius","radius"); } /* 橋符對策 */
-function bridgeSlowPer146(){ return (gearTier("po-bridge146")>0)? TAIWAN146.bridge.gearSlowPerStack : TAIWAN146.bridge.slowPerStack; } /* 定橋對策 */
+function bridgeSlowPer146(){return _nhGearProp("po-bridge146",()=>TAIWAN146.bridge,"gearSlowPerStack","slowPerStack");} /* 定橋對策 */
 function bridgeStacks146(){ const c=(G)?G.taiwan146:null; return c? (c.stacks||0):0; }
 function bridgeSlowMul146(){ const n=bridgeStacks146(); return n? Math.max(0,1-n*bridgeSlowPer146()) : 1; } /* WAVE-146-TAIWAN RAINBOW_BRIDGE146：彩橋疊層移速因子（玩家移速鏈消費，印＝計） */
-function tideTeleS146(){ return (hasOp("chaoyan146"))? TAIWAN146.tide.opTeleS : TAIWAN146.tide.teleS; } /* 潮眼對策 */
+function tideTeleS146(){return _nhOpProp("chaoyan146",()=>TAIWAN146.tide,"opTeleS","teleS");} /* 潮眼對策 */
 function tideRadius146(){ return _nhRuneProp("tideWard146",()=>TAIWAN146.tide,"runeRadius","radius"); } /* 潮紋符對策 */
-function tideDmg146(){ return (gearTier("po-tide146")>0)? TAIWAN146.tide.gearDmg : TAIWAN146.tide.dmg; } /* 鎮潮對策 */
+function tideDmg146(){return _nhGearProp("po-tide146",()=>TAIWAN146.tide,"gearDmg","dmg");} /* 鎮潮對策 */
 function taiwanHurt146(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
 function bridgeInside146(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=bridgeRadius146()); }
 function bridgeApply146(st,p){ const c=taiwanState146(); if(!c||!bridgeInside146(st,p)) return 0; const before=c.stacks||0; c.stacks=Math.min(TAIWAN146.bridge.maxStacks,before+1); return c.stacks-before; } /* WAVE-146-TAIWAN RAINBOW_BRIDGE146：橋光入面疊 1 層（上限 maxStacks，印＝計） */
@@ -451,14 +451,14 @@ const AITVARAS_EMBER145_IDS = ["aitvaras145"]; /* 火相名單（藏火 AITVARAS
 function isLithuania145Type(x){ return _nhIn(LITHUANIA145_IDS,x); }
 function lithuaniaGateOpen145(){ return _nhGatePath("lithuaniaGateOpen145","perkunas145","dahomey144"); } /* WAVE-145-LITHUANIA：通關達荷美裂境（上一波裂境）／獻納／試煉三路開門 */
 function lithuaniaState145(){ if(!G) return null; if(!G.lithuania145) G.lithuania145={ weave:null, ember:null, stacks:0, tickT:0, decayT:0, riteDone:0 }; return G.lithuania145; }
-function weaveTeleS145(){ return (hasOp("zhiyan145"))? LITHUANIA145.weave.opTeleS : LITHUANIA145.weave.teleS; } /* 織眼對策 */
+function weaveTeleS145(){return _nhOpProp("zhiyan145",()=>LITHUANIA145.weave,"opTeleS","teleS");} /* 織眼對策 */
 function weaveRadius145(){ return _nhRuneProp("weaveWard145",()=>LITHUANIA145.weave,"runeRadius","radius"); } /* 織線符對策 */
-function weaveSlowPer145(){ return (gearTier("po-weave145")>0)? LITHUANIA145.weave.gearSlowPerStack : LITHUANIA145.weave.slowPerStack; } /* 斷織對策 */
+function weaveSlowPer145(){return _nhGearProp("po-weave145",()=>LITHUANIA145.weave,"gearSlowPerStack","slowPerStack");} /* 斷織對策 */
 function weaveStacks145(){ const c=(G)?G.lithuania145:null; return c? (c.stacks||0):0; }
 function weaveSlowMul145(){ const n=weaveStacks145(); return n? Math.max(0,1-n*weaveSlowPer145()) : 1; } /* WAVE-145-LITHUANIA LAUME_WEAVE145：織命疊層移速因子（玩家移速鏈消費，印＝計） */
-function emberTeleS145(){ return (hasOp("jinyan145"))? LITHUANIA145.ember.opTeleS : LITHUANIA145.ember.teleS; } /* 燼眼對策 */
+function emberTeleS145(){return _nhOpProp("jinyan145",()=>LITHUANIA145.ember,"opTeleS","teleS");} /* 燼眼對策 */
 function emberRadius145(){ return _nhRuneProp("emberWard145",()=>LITHUANIA145.ember,"runeRadius","radius"); } /* 藏火符對策 */
-function emberDmg145(){ return (gearTier("po-ember145")>0)? LITHUANIA145.ember.gearDmg : LITHUANIA145.ember.dmg; } /* 熄燼對策 */
+function emberDmg145(){return _nhGearProp("po-ember145",()=>LITHUANIA145.ember,"gearDmg","dmg");} /* 熄燼對策 */
 function lithuaniaHurt145(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
 function weaveInside145(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=weaveRadius145()); }
 function weaveApply145(st,p){ const c=lithuaniaState145(); if(!c||!weaveInside145(st,p)) return 0; const before=c.stacks||0; c.stacks=Math.min(LITHUANIA145.weave.maxStacks,before+1); return c.stacks-before; } /* WAVE-145-LITHUANIA LAUME_WEAVE145：織線入面疊 1 層（上限 maxStacks，印＝計） */
@@ -530,12 +530,12 @@ const THUNDER_MARK144_IDS = ["hevioso144"]; /* 雷斧系名單（雷印追蹤來
 function isDahomey144Type(x){ return _nhIn(DAHOMEY144_IDS,x); }
 function dahomeyGateOpen144(){ return _nhGatePath("dahomeyGateOpen144","legba144","olmec143"); } /* WAVE-144-DAHOMEY：通關奧爾梅克裂境（上一波裂境）／獻納／試煉三路開門 */
 function dahomeyState144(){ if(!G) return null; if(!G.dahomey144) G.dahomey144={ coil:null, thunder:null, riteDone:0 }; return G.dahomey144; }
-function coilTeleS144(){ return (hasOp("guanpan144"))? DAHOMEY144.coil.opTeleS : DAHOMEY144.coil.teleS; } /* 觀盤對策 */
+function coilTeleS144(){return _nhOpProp("guanpan144",()=>DAHOMEY144.coil,"opTeleS","teleS");} /* 觀盤對策 */
 function coilOuterR144(){ return (hasRuneCond("coilWard144"))? DAHOMEY144.coil.runeOuterR : DAHOMEY144.coil.outerR; } /* 盤繞符對策 */
-function coilDmg144(){ return (gearTier("po-coil144")>0)? DAHOMEY144.coil.gearDmg : DAHOMEY144.coil.dmg; } /* 破盤對策 */
-function thunderTeleS144(){ return (hasOp("shilei144"))? DAHOMEY144.thunder.opTeleS : DAHOMEY144.thunder.teleS; } /* 識雷對策 */
+function coilDmg144(){return _nhGearProp("po-coil144",()=>DAHOMEY144.coil,"gearDmg","dmg");} /* 破盤對策 */
+function thunderTeleS144(){return _nhOpProp("shilei144",()=>DAHOMEY144.thunder,"opTeleS","teleS");} /* 識雷對策 */
 function thunderMoveThresh144(){ return (hasRuneCond("thunderWard144"))? DAHOMEY144.thunder.runeMoveThresh : DAHOMEY144.thunder.moveThresh; } /* 雷印符對策 */
-function thunderDmg144(){ return (gearTier("po-thunder144")>0)? DAHOMEY144.thunder.gearDmg : DAHOMEY144.thunder.dmg; } /* 定雷對策 */
+function thunderDmg144(){return _nhGearProp("po-thunder144",()=>DAHOMEY144.thunder,"gearDmg","dmg");} /* 定雷對策 */
 function dahomeyHurt144(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
 function coilResolve144(st,p){ if(!st||!p) return 0; const d=Math.hypot(p.x-st.x,p.y-st.y);
   if(d>DAHOMEY144.coil.innerR && d<=coilOuterR144()) return dahomeyHurt144(coilDmg144(),"虹蛇盤繞","#a8e8c8");
@@ -607,12 +607,12 @@ const HEAD_SLAM143_IDS = ["colossalhead143"]; /* 巨首系名單（震地來源�
 function isOlmec143Type(x){ return _nhIn(OLMEC143_IDS,x); }
 function olmecGateOpen143(){ return _nhGatePath("olmecGateOpen143","laventapriest143","huaxia142"); } /* WAVE-143-OLMEC：通關華夏裂境（上一波裂境）／獻納／試煉三路開門 */
 function olmecState143(){ if(!G) return null; if(!G.olmec143) G.olmec143={ pounce:null, slam:null, riteDone:0 }; return G.olmec143; }
-function pounceTeleS143(){ return (hasOp("guanpu143"))? OLMEC143.pounce.opTeleS : OLMEC143.pounce.teleS; } /* 觀撲對策 */
+function pounceTeleS143(){return _nhOpProp("guanpu143",()=>OLMEC143.pounce,"opTeleS","teleS");} /* 觀撲對策 */
 function pounceRadius143(){ return _nhRuneProp("pounceWard143",()=>OLMEC143.pounce,"runeRadius","radius"); } /* 撲擊符對策 */
-function pounceDmg143(){ return (gearTier("po-pounce143")>0)? OLMEC143.pounce.gearDmg : OLMEC143.pounce.dmg; } /* 破撲對策 */
-function slamTeleS143(){ return (hasOp("guanshou143"))? OLMEC143.slam.opTeleS : OLMEC143.slam.teleS; } /* 觀首對策 */
+function pounceDmg143(){return _nhGearProp("po-pounce143",()=>OLMEC143.pounce,"gearDmg","dmg");} /* 破撲對策 */
+function slamTeleS143(){return _nhOpProp("guanshou143",()=>OLMEC143.slam,"opTeleS","teleS");} /* 觀首對策 */
 function slamRadius143(){ return _nhRuneProp("slamWard143",()=>OLMEC143.slam,"runeRadius","radius"); } /* 震地符對策 */
-function slamDmg143(){ return (gearTier("po-slam143")>0)? OLMEC143.slam.gearDmg : OLMEC143.slam.dmg; } /* 定首對策 */
+function slamDmg143(){return _nhGearProp("po-slam143",()=>OLMEC143.slam,"gearDmg","dmg");} /* 定首對策 */
 function olmecHurt143(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
 function pounceResolve143(st,p){ if(!st||!p) return 0; const moved=Math.hypot(p.x-st.sx,p.y-st.sy); const inside=Math.hypot(p.x-st.x,p.y-st.y)<=pounceRadius143();
   if(inside && moved<=OLMEC143.pounce.moveThresh) return olmecHurt143(pounceDmg143(),"潛行撲擊","#c8e8a8");
@@ -675,13 +675,13 @@ const CORPSE_QI142_IDS = ["jiangshi142"]; /* 殭屍系名單（屍氣來源，�
 function isHuaxia142Type(x){ return _nhIn(HUAXIA142_IDS,x); }
 function huaxiaGateOpen142(){ return _nhGatePath("huaxiaGateOpen142","tudigong142","cherokee141"); } /* WAVE-142-HUAXIA：通關切羅基裂境（上一波裂境）／獻納／試煉三路開門 */
 function huaxiaState142(){ if(!G) return null; if(!G.huaxia142) G.huaxia142={ circles:[], vulnStacks:0, vulnDecayT:0, stackAcc:0, riteDone:0 }; return G.huaxia142; }
-function corpseRadius142(){ return (hasOp("guanshi142"))? HUAXIA142.corpse.opRadius : HUAXIA142.corpse.radius; } /* 觀屍對策 */
-function corpseHeal142(){ return (gearTier("po-corpse142")>0)? HUAXIA142.corpse.gearHealPerS : HUAXIA142.corpse.healPerS; } /* 破屍對策 */
+function corpseRadius142(){return _nhOpProp("guanshi142",()=>HUAXIA142.corpse,"opRadius","radius");} /* 觀屍對策 */
+function corpseHeal142(){return _nhGearProp("po-corpse142",()=>HUAXIA142.corpse,"gearHealPerS","healPerS");} /* 破屍對策 */
 function corpseCap142(){ return (hasRuneCond("corpseQiWard142"))? HUAXIA142.corpse.runeMaxStacks : HUAXIA142.corpse.maxStacks; } /* 屍氣符對策 */
 function corpseStacks142(){ const c=(G)?G.huaxia142:null; return c? Math.min(c.vulnStacks||0, corpseCap142()) : 0; }
 function corpseQiVulnMul142(){ return 1 + HUAXIA142.corpse.vulnPerStack*corpseStacks142(); } /* WAVE-142-HUAXIA CORPSE_QI142：屍毒承傷倍率（rollDefence 消費，印＝計） */
 function shedRestore142(){ let f=HUAXIA142.shed.restoreFrac; if(hasRuneCond("shedWard142")) f=Math.min(f,HUAXIA142.shed.runeRestoreFrac); if(gearTier("po-shed142")>0) f=Math.min(f,HUAXIA142.shed.gearRestoreFrac); return f; } /* 照皮／換皮符對策 */
-function shedInvulnS142(){ return (hasOp("shipi142"))? HUAXIA142.shed.opInvulnS : HUAXIA142.shed.invulnS; } /* 識皮對策 */
+function shedInvulnS142(){return _nhOpProp("shipi142",()=>HUAXIA142.shed,"opInvulnS","invulnS");} /* 識皮對策 */
 function shedInvuln142(e){ return !!(e && (e.shed142InvulnT||0)>0); }
 function shedSkin142(e){ if(!e || e.type!=="huapi142" || e.hp>0 || e.shed142Used) return 0; e.shed142Used=1; e.hp=Math.max(1,(e.maxHp||e.hp)*shedRestore142()); e.shed142InvulnT=shedInvulnS142();
   if(G && G.rings) G.rings.push({x:e.x,y:e.y,r:18,life:0.6,max:0.6});
@@ -758,13 +758,13 @@ const CHEROKEE141_ELITE_IDS = ["ravenmocker141","aganunitsi141"];
 function isCherokee141Type(x){ return _nhIn(CHEROKEE141_IDS,x); }
 function cherokeeGateOpen141(){ return _nhGatePath("cherokeeGateOpen141","selu141","trinidad140"); } /* WAVE-141-CHEROKEE：通關特立尼達裂境（上一波裂境）／獻納／試煉三路開門 */
 function cherokeeState141(){ if(!G) return null; if(!G.cherokee141) G.cherokee141={ soulStacks:0, soulT:0, gazeStacks:0, gazeAcc:0, gazeDecayAcc:0 }; return G.cherokee141; }
-function soulTeleS141(){ return (hasOp("guanhun141"))? CHEROKEE141.soul.opTeleS : CHEROKEE141.soul.teleS; } /* 觀魂對策 */
-function soulPerStack141(){ return (gearTier("po-soul141")>0)? CHEROKEE141.soul.gearPerStack : CHEROKEE141.soul.perStack; } /* 守魂對策 */
+function soulTeleS141(){return _nhOpProp("guanhun141",()=>CHEROKEE141.soul,"opTeleS","teleS");} /* 觀魂對策 */
+function soulPerStack141(){return _nhGearProp("po-soul141",()=>CHEROKEE141.soul,"gearPerStack","perStack");} /* 守魂對策 */
 function soulCap141(){ return (hasRuneCond("soulWard141"))? CHEROKEE141.soul.runeMaxStacks : CHEROKEE141.soul.maxStacks; } /* 竊魂符對策 */
 function soulStacks141(){ const c=(G)?G.cherokee141:null; return (c && c.soulT>0)? Math.min(c.soulStacks||0, soulCap141()) : 0; }
 function soulDmgMul141(){ return 1 - soulPerStack141()*soulStacks141(); } /* WAVE-141-CHEROKEE SOUL_THEFT141：竊魂出傷倍率（damageEnemy 消費，印＝計） */
-function gazeRadius141(){ return (hasOp("guanshi141"))? CHEROKEE141.gaze.opRadius : CHEROKEE141.gaze.radius; } /* 觀凝對策 */
-function gazePerStack141(){ return (gearTier("po-gaze141")>0)? CHEROKEE141.gaze.gearPerStack : CHEROKEE141.gaze.perStack; } /* 避凝對策 */
+function gazeRadius141(){return _nhOpProp("guanshi141",()=>CHEROKEE141.gaze,"opRadius","radius");} /* 觀凝對策 */
+function gazePerStack141(){return _nhGearProp("po-gaze141",()=>CHEROKEE141.gaze,"gearPerStack","perStack");} /* 避凝對策 */
 function gazeCap141(){ return (hasRuneCond("gazeWard141"))? CHEROKEE141.gaze.runeMaxStacks : CHEROKEE141.gaze.maxStacks; } /* 凝視符對策 */
 function gazeStacks141(){ const c=(G)?G.cherokee141:null; return c? Math.min(c.gazeStacks||0, gazeCap141()) : 0; }
 function gazeSpdMul141(){ return 1 - gazePerStack141()*gazeStacks141(); } /* WAVE-141-CHEROKEE GAZE141：凝視移速倍率（玩家移速鏈消費，印＝計） */
@@ -836,7 +836,7 @@ function trinidadState140(){ if(!G) return null; if(!G.trinidad140) G.trinidad14
 function skinRegen140(){ return (hasRuneCond("skinWard140"))? TRINIDAD140.skin.runeRegenPerS : TRINIDAD140.skin.regenPerS; } /* 蛻皮符對策 */
 function skinStunS140(){ if(gearTier("po-skin140")>0) return TRINIDAD140.skin.gearStunS; if(hasOp("guanpi140")) return TRINIDAD140.skin.opStunS; return TRINIDAD140.skin.stunS; } /* 破皮／觀皮對策（打破皮 vs 蛻皮） */
 function pullPerS140(){ if(gearTier("po-backstep140")>0) return TRINIDAD140.back.gearPullPerS; if(hasRuneCond("backstepWard140")) return TRINIDAD140.back.runePullPerS; return TRINIDAD140.back.pullPerS; } /* 破牽／倒足符對策 */
-function pullR140(){ return (hasOp("guanzu140"))? TRINIDAD140.back.opPullR : TRINIDAD140.back.pullR; } /* 觀足對策 */
+function pullR140(){return _nhOpProp("guanzu140",()=>TRINIDAD140.back,"opPullR","pullR");} /* 觀足對策 */
 function trinidadmarkMul140(srcKey,e){return _nhWeaponMark(srcKey,"trinidadmark140",()=>(e&&isTrinidad140Type(e.type))? TRINIDAD140.skin.weaponMarkMul : 1);}
 function trinidadRuneMul140(e){ return _nhRuneMul(e,isTrinidad140Type,"trinidadWard140",()=>TRINIDAD140); }
 function skinBreak140(owner){ if(!owner||!owner.skin140||!owner.skin140.alive) return 0; owner.skin140.alive=false; owner.skin140.hp=0; owner.stunT=Math.max(owner.stunT||0,skinStunS140()); const c=trinidadState140(); if(c) c.destroyedSkin140=1; dmgNum(owner.x,owner.y-56,"破皮・暈 "+skinStunS140()+"s","#ffd98a",true); return 1; } /* WAVE-140-TRINIDAD SKIN_SHED140：破皮即暈主人兼停回血（TRINIDAD140.skin 單一出處，印＝計） */
@@ -896,10 +896,10 @@ const APACHE139_DANCER_IDS = ["blackgaan139","bluegaan139","whitegaan139","redga
 function isApache139Type(x){ return _nhIn(APACHE139_IDS,x); }
 function apacheGateOpen139(){ return _nhGatePath("apacheGateOpen139","whiteshell139","jewish138"); } /* WAVE-139-APACHE：通關布拉格裂境（上一波裂境）／獻納／試煉三路開門 */
 function apacheState139(){ if(!G) return null; if(!G.apache139) G.apache139={crownT:0}; return G.apache139; }
-function crownBossMul139(){ return (gearTier("po-crown139")>0)? APACHE139.crown.gearBossMul : APACHE139.crown.bossMul; } /* 裂冠對策（破冠 vs 冠舞） */
+function crownBossMul139(){return _nhGearProp("po-crown139",()=>APACHE139.crown,"gearBossMul","bossMul");} /* 裂冠對策（破冠 vs 冠舞） */
 function crownMul139(){ return (hasRuneCond("crownWard139"))? APACHE139.crown.runeCrownMul : APACHE139.crown.crownMul; } /* 冠舞符對策 */
-function owlTeleS139(){ return (hasOp("guanxiao139"))? APACHE139.owl.opTeleS : APACHE139.owl.teleS; } /* 觀梟對策 */
-function owlStillS139(){ return (gearTier("po-owl139")>0)? APACHE139.owl.gearStillS : APACHE139.owl.stillS; } /* 息聲對策（靜默 vs 梟鳴） */
+function owlTeleS139(){return _nhOpProp("guanxiao139",()=>APACHE139.owl,"opTeleS","teleS");} /* 觀梟對策 */
+function owlStillS139(){return _nhGearProp("po-owl139",()=>APACHE139.owl,"gearStillS","stillS");} /* 息聲對策（靜默 vs 梟鳴） */
 function owlRadius139(){ return _nhRuneProp("owlWard139",()=>APACHE139.owl,"runeRadius","radius"); } /* 梟鳴符對策 */
 function crownDancers139(){ if(!G||!G.enemies) return []; return G.enemies.filter(e=>e&&!e.dead&&APACHE139_DANCER_IDS.indexOf(e.type)>=0); }
 function crownBoss139(){ if(!G||!G.enemies) return null; for(const e of G.enemies){ if(e&&!e.dead&&e.type==="gaan139") return e; } return null; }
@@ -960,10 +960,10 @@ const JEWISH138_ELITE_IDS = ["lilith138","dybbuk138"];
 function isJewish138Type(x){ return _nhIn(JEWISH138_IDS,x); }
 function jewishGateOpen138(){ return _nhGatePath("jewishGateOpen138","loew138","serer137"); } /* WAVE-138-JEWISH：通關塞雷爾裂境（上一波裂境）／獻納／試煉三路開門 */
 function jewishState138(){ if(!G) return null; if(!G.jewish138) G.jewish138={}; return G.jewish138; }
-function shemMetS138(){ return (gearTier("po-shem138")>0)? JEWISH138.shem.gearMetS : JEWISH138.shem.metS; } /* 抹名對策 */
+function shemMetS138(){return _nhGearProp("po-shem138",()=>JEWISH138.shem,"gearMetS","metS");} /* 抹名對策 */
 function shemVulnMul138(){ return (hasRuneCond("shemWard138"))? JEWISH138.shem.runeVulnMul : JEWISH138.shem.vulnMul; } /* 真名符對策 */
-function dybbukCap138(){ return (gearTier("po-dybbuk138")>0)? JEWISH138.dybbuk.gearMaxStacks : JEWISH138.dybbuk.maxStacks; } /* 驅魔對策 */
-function dybbukStackMul138(){ return (hasOp("guanfu138"))? JEWISH138.dybbuk.opStackMul : JEWISH138.dybbuk.stackMul; } /* 觀附對策 */
+function dybbukCap138(){return _nhGearProp("po-dybbuk138",()=>JEWISH138.dybbuk,"gearMaxStacks","maxStacks");} /* 驅魔對策 */
+function dybbukStackMul138(){return _nhOpProp("guanfu138",()=>JEWISH138.dybbuk,"opStackMul","stackMul");} /* 觀附對策 */
 function dybbukTransferR138(){ return (hasRuneCond("dybbukWard138"))? JEWISH138.dybbuk.runeTransferR : JEWISH138.dybbuk.transferR; } /* 驅魔符對策 */
 function shemPhase138(e){ if(!e||e.type!=="golem138") return null; const cyc=JEWISH138.shem.emetS+shemMetS138(); const t=((e.shem138T||0)%cyc+cyc)%cyc; return t<JEWISH138.shem.emetS? {phase:"emet", left:JEWISH138.shem.emetS-t} : {phase:"met", left:cyc-t}; }
 function jewish138DmgMul(e){ if(!e) return 1; let m=1; if(e.type==="golem138"){ const ph=shemPhase138(e); if((e.shem138Stun||0)>0||(ph&&ph.phase==="met")) m*=shemVulnMul138(); else m*=JEWISH138.shem.empMul; } const st=e.dybbuk138Stacks||0; if(st>0) m*=Math.pow(dybbukStackMul138(),st); return m; } /* WAVE-138-JEWISH：真名週期＋附靈層傷害倍率單一出處，印＝計 */
@@ -1016,14 +1016,14 @@ function isSalt137Type(x){ return _nhIn(SERER137_SALT_IDS,x); }
 function isStar137Type(x){ return _nhIn(SERER137_STAR_IDS,x); }
 function sererGateOpen137(){ return _nhGatePath("sererGateOpen137","roog137","baganda136"); } /* WAVE-137-SERER：通關布干達裂境（上一波裂境）／獻納／試煉三路開門 */
 function sererState137(){ if(!G) return null; if(!G.serer137) G.serer137={}; return G.serer137; }
-function saltTeleS137(){ return (hasOp("guanyan137"))? SERER137.salt.opTeleS : SERER137.salt.teleS; } /* WAVE-137-SERER：鹽潮 telegraph 秒數（觀鹽 — serer137Tick 消費，印＝計） */
+function saltTeleS137(){return _nhOpProp("guanyan137",()=>SERER137.salt,"opTeleS","teleS");} /* WAVE-137-SERER：鹽潮 telegraph 秒數（觀鹽 — serer137Tick 消費，印＝計） */
 function saltRadius137(){ return _nhRuneProp("saltWard137",()=>SERER137.salt,"runeRadius","radius"); } /* WAVE-137-SERER：鹽潮半徑（鹽潮符 — saltStrike137 消費，印＝計） */
-function saltDmg137(){ return (gearTier("po-salt137")>0)? SERER137.salt.gearDmg : SERER137.salt.dmg; } /* WAVE-137-SERER：鹽潮傷害（避鹽 — saltStrike137 消費，印＝計） */
-function saltKnock137(){ return (gearTier("po-salt137")>0)? SERER137.salt.gearKnock : SERER137.salt.knock; } /* WAVE-137-SERER：鹽潮擊退距離（避鹽 — saltStrike137 消費，印＝計） */
-function starTeleS137(){ return (hasOp("guanxing137"))? SERER137.star.opTeleS : SERER137.star.teleS; } /* WAVE-137-SERER：星引 telegraph 秒數（觀星 — serer137Tick 消費，印＝計） */
+function saltDmg137(){return _nhGearProp("po-salt137",()=>SERER137.salt,"gearDmg","dmg");} /* WAVE-137-SERER：鹽潮傷害（避鹽 — saltStrike137 消費，印＝計） */
+function saltKnock137(){return _nhGearProp("po-salt137",()=>SERER137.salt,"gearKnock","knock");} /* WAVE-137-SERER：鹽潮擊退距離（避鹽 — saltStrike137 消費，印＝計） */
+function starTeleS137(){return _nhOpProp("guanxing137",()=>SERER137.star,"opTeleS","teleS");} /* WAVE-137-SERER：星引 telegraph 秒數（觀星 — serer137Tick 消費，印＝計） */
 function starRadius137(){ return _nhRuneProp("starWard137",()=>SERER137.star,"runeRadius","radius"); } /* WAVE-137-SERER：星引爆開半徑（星引符 — starStrike137 消費，印＝計） */
-function starDmg137(){ return (gearTier("po-star137")>0)? SERER137.star.gearDmg : SERER137.star.dmg; } /* WAVE-137-SERER：星引傷害（避星 — starStrike137 消費，印＝計） */
-function starDist137(){ return (gearTier("po-star137")>0)? SERER137.star.gearDist : SERER137.star.dist; } /* WAVE-137-SERER：星引拉力距離（避星 — starStrike137 消費，印＝計） */
+function starDmg137(){return _nhGearProp("po-star137",()=>SERER137.star,"gearDmg","dmg");} /* WAVE-137-SERER：星引傷害（避星 — starStrike137 消費，印＝計） */
+function starDist137(){return _nhGearProp("po-star137",()=>SERER137.star,"gearDist","dist");} /* WAVE-137-SERER：星引拉力距離（避星 — starStrike137 消費，印＝計） */
 function sererHurt137(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x, p.y-46, label+"・"+Math.round(dmg)+" 傷", col, true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
 function sererClamp137(p){ const W=(WORLD)?WORLD:{w:1080,h:1080}; p.x=Math.max(24,Math.min(W.w-24,p.x)); p.y=Math.max(24,Math.min(W.h-24,p.y)); }
 function saltStrike137(e,x,y){ const p=(G)?G.player:null; if(!p||!e) return 0; const cx=(x===undefined?e.x:x), cy=(y===undefined?e.y:y); const dx=p.x-cx, dy=p.y-cy, d=Math.hypot(dx,dy); if(d>saltRadius137()) return 0; const al=d||1, k=saltKnock137(); p.x+=(d?dx/al:1)*k; p.y+=(d?dy/al:0)*k; sererClamp137(p); return sererHurt137(saltDmg137(),"鹽潮裂地","#a8e8d8"); } /* WAVE-137-SERER TAKHAR_SALT137：地面鹽潮結算＋擊退（SERER137.salt 單一出處，印＝計） */
@@ -1085,14 +1085,14 @@ function isQuake136Type(x){ return _nhIn(BAGANDA136_QUAKE_IDS,x); }
 function isTide136Type(x){ return _nhIn(BAGANDA136_TIDE_IDS,x); }
 function bagandaGateOpen136(){ return _nhGatePath("bagandaGateOpen136","kintu136","france135"); } /* WAVE-136-BAGANDA：通關熱沃丹裂境（上一波裂境）／獻納／試煉三路開門 */
 function bagandaState136(){ if(!G) return null; if(!G.baganda136) G.baganda136={}; return G.baganda136; }
-function quakeTeleS136(){ return (hasOp("guanzhen136"))? BAGANDA136.quake.opTeleS : BAGANDA136.quake.teleS; } /* WAVE-136-BAGANDA：地震 telegraph 秒數（觀震 — baganda136Tick 消費，印＝計） */
+function quakeTeleS136(){return _nhOpProp("guanzhen136",()=>BAGANDA136.quake,"opTeleS","teleS");} /* WAVE-136-BAGANDA：地震 telegraph 秒數（觀震 — baganda136Tick 消費，印＝計） */
 function quakeRadius136(){ return _nhRuneProp("quakeWard136",()=>BAGANDA136.quake,"runeRadius","radius"); } /* WAVE-136-BAGANDA：地震半徑（地震符 — quakeStrike136 消費，印＝計） */
-function quakeDmg136(){ return (gearTier("po-quake136")>0)? BAGANDA136.quake.gearDmg : BAGANDA136.quake.dmg; } /* WAVE-136-BAGANDA：地震傷害（避震 — quakeStrike136 消費，印＝計） */
-function quakeKnock136(){ return (gearTier("po-quake136")>0)? BAGANDA136.quake.gearKnock : BAGANDA136.quake.knock; } /* WAVE-136-BAGANDA：地震擊退距離（避震 — quakeStrike136 消費，印＝計） */
-function tideTeleS136(){ return (hasOp("guanqian136"))? BAGANDA136.tide.opTeleS : BAGANDA136.tide.teleS; } /* WAVE-136-BAGANDA：牽引 telegraph 秒數（觀牽 — baganda136Tick 消費，印＝計） */
+function quakeDmg136(){return _nhGearProp("po-quake136",()=>BAGANDA136.quake,"gearDmg","dmg");} /* WAVE-136-BAGANDA：地震傷害（避震 — quakeStrike136 消費，印＝計） */
+function quakeKnock136(){return _nhGearProp("po-quake136",()=>BAGANDA136.quake,"gearKnock","knock");} /* WAVE-136-BAGANDA：地震擊退距離（避震 — quakeStrike136 消費，印＝計） */
+function tideTeleS136(){return _nhOpProp("guanqian136",()=>BAGANDA136.tide,"opTeleS","teleS");} /* WAVE-136-BAGANDA：牽引 telegraph 秒數（觀牽 — baganda136Tick 消費，印＝計） */
 function tideRadius136(){ return _nhRuneProp("tideWard136",()=>BAGANDA136.tide,"runeRadius","radius"); } /* WAVE-136-BAGANDA：牽引爆開半徑（湖潮符 — tideStrike136 消費，印＝計） */
-function tideDmg136(){ return (gearTier("po-tide136")>0)? BAGANDA136.tide.gearDmg : BAGANDA136.tide.dmg; } /* WAVE-136-BAGANDA：牽引傷害（避牽 — tideStrike136 消費，印＝計） */
-function tideDist136(){ return (gearTier("po-tide136")>0)? BAGANDA136.tide.gearDist : BAGANDA136.tide.dist; } /* WAVE-136-BAGANDA：牽引拉力距離（避牽 — tideStrike136 消費，印＝計） */
+function tideDmg136(){return _nhGearProp("po-tide136",()=>BAGANDA136.tide,"gearDmg","dmg");} /* WAVE-136-BAGANDA：牽引傷害（避牽 — tideStrike136 消費，印＝計） */
+function tideDist136(){return _nhGearProp("po-tide136",()=>BAGANDA136.tide,"gearDist","dist");} /* WAVE-136-BAGANDA：牽引拉力距離（避牽 — tideStrike136 消費，印＝計） */
 function bagandaHurt136(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x, p.y-46, label+"・"+Math.round(dmg)+" 傷", col, true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
 function bagandaClamp136(p){ const W=(WORLD)?WORLD:{w:1080,h:1080}; p.x=Math.max(24,Math.min(W.w-24,p.x)); p.y=Math.max(24,Math.min(W.h-24,p.y)); }
 function quakeStrike136(e,x,y){ const p=(G)?G.player:null; if(!p||!e) return 0; const cx=(x===undefined?e.x:x), cy=(y===undefined?e.y:y); const dx=p.x-cx, dy=p.y-cy, d=Math.hypot(dx,dy); if(d>quakeRadius136()) return 0; const al=d||1, k=quakeKnock136(); p.x+=(d?dx/al:1)*k; p.y+=(d?dy/al:0)*k; bagandaClamp136(p); return bagandaHurt136(quakeDmg136(),"地震裂波","#a8e8d8"); } /* WAVE-136-BAGANDA MUSISI_QUAKE136：地面地震結算＋擊退（BAGANDA136.quake 單一出處，印＝計） */
@@ -1152,14 +1152,14 @@ function isStomp135Type(x){ return _nhIn(FRANCE135_STOMP_IDS,x); }
 function isLure135Type(x){ return _nhIn(FRANCE135_LURE_IDS,x); }
 function franceGateOpen135(){ return _nhGatePath("franceGateOpen135","perrault135","maasai134"); } /* WAVE-135-FRANCE：通關塞倫蓋蒂裂境（上一波裂境）／獻納／試煉三路開門 */
 function franceState135(){ if(!G) return null; if(!G.france135) G.france135={}; return G.france135; }
-function stompTeleS135(){ return (hasOp("guanjian135"))? FRANCE135.stomp.opTeleS : FRANCE135.stomp.teleS; } /* WAVE-135-FRANCE：踐踏 telegraph 秒數（觀踐 — france135Tick 消費，印＝計） */
+function stompTeleS135(){return _nhOpProp("guanjian135",()=>FRANCE135.stomp,"opTeleS","teleS");} /* WAVE-135-FRANCE：踐踏 telegraph 秒數（觀踐 — france135Tick 消費，印＝計） */
 function stompRadius135(){ return _nhRuneProp("stompWard135",()=>FRANCE135.stomp,"runeRadius","radius"); } /* WAVE-135-FRANCE：踐踏半徑（踐踏符 — stompStrike135 消費，印＝計） */
-function stompDmg135(){ return (gearTier("po-stomp135")>0)? FRANCE135.stomp.gearDmg : FRANCE135.stomp.dmg; } /* WAVE-135-FRANCE：踐踏傷害（避踐 — stompStrike135 消費，印＝計） */
-function stompKnock135(){ return (gearTier("po-stomp135")>0)? FRANCE135.stomp.gearKnock : FRANCE135.stomp.knock; } /* WAVE-135-FRANCE：踐踏擊退距離（避踐 — stompStrike135 消費，印＝計） */
-function lureTeleS135(){ return (hasOp("guanfu135"))? FRANCE135.lure.opTeleS : FRANCE135.lure.teleS; } /* WAVE-135-FRANCE：引誘 telegraph 秒數（觀浮 — france135Tick 消費，印＝計） */
+function stompDmg135(){return _nhGearProp("po-stomp135",()=>FRANCE135.stomp,"gearDmg","dmg");} /* WAVE-135-FRANCE：踐踏傷害（避踐 — stompStrike135 消費，印＝計） */
+function stompKnock135(){return _nhGearProp("po-stomp135",()=>FRANCE135.stomp,"gearKnock","knock");} /* WAVE-135-FRANCE：踐踏擊退距離（避踐 — stompStrike135 消費，印＝計） */
+function lureTeleS135(){return _nhOpProp("guanfu135",()=>FRANCE135.lure,"opTeleS","teleS");} /* WAVE-135-FRANCE：引誘 telegraph 秒數（觀浮 — france135Tick 消費，印＝計） */
 function lureRadius135(){ return _nhRuneProp("lureWard135",()=>FRANCE135.lure,"runeRadius","radius"); } /* WAVE-135-FRANCE：引誘爆開半徑（引誘符 — lureStrike135 消費，印＝計） */
-function lureDmg135(){ return (gearTier("po-lure135")>0)? FRANCE135.lure.gearDmg : FRANCE135.lure.dmg; } /* WAVE-135-FRANCE：引誘傷害（避浮 — lureStrike135 消費，印＝計） */
-function lureDist135(){ return (gearTier("po-lure135")>0)? FRANCE135.lure.gearDist : FRANCE135.lure.dist; } /* WAVE-135-FRANCE：引誘拉力距離（避浮 — lureStrike135 消費，印＝計） */
+function lureDmg135(){return _nhGearProp("po-lure135",()=>FRANCE135.lure,"gearDmg","dmg");} /* WAVE-135-FRANCE：引誘傷害（避浮 — lureStrike135 消費，印＝計） */
+function lureDist135(){return _nhGearProp("po-lure135",()=>FRANCE135.lure,"gearDist","dist");} /* WAVE-135-FRANCE：引誘拉力距離（避浮 — lureStrike135 消費，印＝計） */
 function franceHurt135(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x, p.y-46, label+"・"+Math.round(dmg)+" 傷", col, true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
 function franceClamp135(p){ const W=(WORLD)?WORLD:{w:1080,h:1080}; p.x=Math.max(24,Math.min(W.w-24,p.x)); p.y=Math.max(24,Math.min(W.h-24,p.y)); }
 function stompStrike135(e,x,y){ const p=(G)?G.player:null; if(!p||!e) return 0; const cx=(x===undefined?e.x:x), cy=(y===undefined?e.y:y); const dx=p.x-cx, dy=p.y-cy, d=Math.hypot(dx,dy); if(d>stompRadius135()) return 0; const al=d||1, k=stompKnock135(); p.x+=(d?dx/al:1)*k; p.y+=(d?dy/al:0)*k; franceClamp135(p); return franceHurt135(stompDmg135(),"巨人踐踏","#a8c0e8"); } /* WAVE-135-FRANCE GARGANTUA_STOMP135：地面踐踏結算＋擊退（FRANCE135.stomp 單一出處，印＝計） */
@@ -1220,13 +1220,13 @@ function isMigration134Type(x){ return _nhIn(MAASAI134_MIGRATION_IDS,x); }
 function isLeap134Type(x){ return _nhIn(MAASAI134_LEAP_IDS,x); }
 function maasaiGateOpen134(){ return _nhGatePath("maasaiGateOpen134","enkai134","llanos133"); } /* WAVE-134-MAASAI：通關奧里諾科裂境（上一波裂境）／獻納／試煉三路開門 */
 function maasaiState134(){ if(!G) return null; if(!G.maasai134) G.maasai134={slowLeft:0}; return G.maasai134; }
-function migrationTeleS134(){ return (hasOp("guanqian134"))? MAASAI134.migration.opTeleS : MAASAI134.migration.teleS; } /* WAVE-134-MAASAI：遷徙 telegraph 秒數（觀遷 — maasai134Tick 消費，印＝計） */
+function migrationTeleS134(){return _nhOpProp("guanqian134",()=>MAASAI134.migration,"opTeleS","teleS");} /* WAVE-134-MAASAI：遷徙 telegraph 秒數（觀遷 — maasai134Tick 消費，印＝計） */
 function migrationDist134(){ return (hasRuneCond("migrationWard134"))? MAASAI134.migration.runeDist : MAASAI134.migration.dist; } /* WAVE-134-MAASAI：衝刺距離（遷徙符 — migrationStrike134 消費，印＝計） */
-function migrationDmg134(){ return (gearTier("po-migration134")>0)? MAASAI134.migration.gearDmg : MAASAI134.migration.dmg; } /* WAVE-134-MAASAI：衝刺傷害（避遷 — migrationStrike134 消費，印＝計） */
-function leapTeleS134(){ return (hasOp("guanyue134"))? MAASAI134.leap.opTeleS : MAASAI134.leap.teleS; } /* WAVE-134-MAASAI：跳躍 telegraph 秒數（觀躍 — maasai134Tick 消費，印＝計） */
+function migrationDmg134(){return _nhGearProp("po-migration134",()=>MAASAI134.migration,"gearDmg","dmg");} /* WAVE-134-MAASAI：衝刺傷害（避遷 — migrationStrike134 消費，印＝計） */
+function leapTeleS134(){return _nhOpProp("guanyue134",()=>MAASAI134.leap,"opTeleS","teleS");} /* WAVE-134-MAASAI：跳躍 telegraph 秒數（觀躍 — maasai134Tick 消費，印＝計） */
 function leapRadius134(){ return _nhRuneProp("leapWard134",()=>MAASAI134.leap,"runeRadius","radius"); } /* WAVE-134-MAASAI：撲擊半徑（跳躍符 — leapStrike134 消費，印＝計） */
-function leapDmg134(){ return (gearTier("po-leap134")>0)? MAASAI134.leap.gearDmg : MAASAI134.leap.dmg; } /* WAVE-134-MAASAI：撲擊傷害（避躍 — leapStrike134 消費，印＝計） */
-function leapSlowMul134(){ return (gearTier("po-leap134")>0)? MAASAI134.leap.gearSlowMul : MAASAI134.leap.slowMul; } /* WAVE-134-MAASAI：緩速移速（避躍 — maasaiSpdMul134 消費，印＝計） */
+function leapDmg134(){return _nhGearProp("po-leap134",()=>MAASAI134.leap,"gearDmg","dmg");} /* WAVE-134-MAASAI：撲擊傷害（避躍 — leapStrike134 消費，印＝計） */
+function leapSlowMul134(){return _nhGearProp("po-leap134",()=>MAASAI134.leap,"gearSlowMul","slowMul");} /* WAVE-134-MAASAI：緩速移速（避躍 — maasaiSpdMul134 消費，印＝計） */
 function maasaiSpdMul134(){ const c=(G)?G.maasai134:null; if(!c) return 1; return (c.slowLeft||0)>0? leapSlowMul134() : 1; } /* WAVE-134-MAASAI：跳躍緩速玩家移速（movement 消費，印＝計） */
 function maasaiHurt134(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x, p.y-46, label+"・"+Math.round(dmg)+" 傷", col, true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
 function migrationStrike134(e){ const p=(G)?G.player:null; if(!p||!e) return 0; const sx=(e.migration134X===undefined?e.x:e.migration134X), sy=(e.migration134Y===undefined?e.y:e.migration134Y); let ax=(e.migration134AX===undefined?(p.face||1):e.migration134AX), ay=(e.migration134AY===undefined?0:e.migration134AY); const al=Math.hypot(ax,ay)||1; ax/=al; ay/=al; const d=migrationDist134(); const W=(WORLD)?WORLD:{w:1080,h:1080}; let ex=sx, ey=sy, travelled=0; const steps=Math.max(1,Math.round(d/10)); for(let i=1;i<=steps;i++){ const nx=sx+ax*d*i/steps, ny=sy+ay*d*i/steps; if(nx<24||ny<24||nx>W.w-24||ny>W.h-24) break; ex=nx; ey=ny; travelled=d*i/steps; } e.x=ex; e.y=ey; if(travelled<=0) return 0; const t=Math.max(0,Math.min(1,((p.x-sx)*(ex-sx)+(p.y-sy)*(ey-sy))/(travelled*travelled||1))); const qx=sx+(ex-sx)*t, qy=sy+(ey-sy)*t; if(Math.hypot(p.x-qx,p.y-qy)>MAASAI134.migration.hitR) return 0; return maasaiHurt134(migrationDmg134(),"遷徙衝鋒","#e8a06e"); } /* WAVE-134-MAASAI MIGRATION_CHARGE134：直線衝刺結算・撞牆停（MAASAI134.migration 單一出處，印＝計） */
@@ -1288,13 +1288,13 @@ function isSilbon133Type(x){ return _nhIn(LLANOS133_SILBON_IDS,x); }
 function isSayona133Type(x){ return _nhIn(LLANOS133_SAYONA_IDS,x); }
 function llanosGateOpen133(){ return _nhGatePath("llanosGateOpen133","marialionza133","iroquois132"); } /* WAVE-133-LLANOS：通關飛首裂境（上一波裂境）／獻納／試煉三路開門 */
 function llanosState133(){ if(!G) return null; if(!G.llanos133) G.llanos133={fearLeft:0}; return G.llanos133; }
-function silbonTeleS133(){ return (hasOp("guanshao133"))? LLANOS133.silbon.opTeleS : LLANOS133.silbon.teleS; } /* WAVE-133-LLANOS：哨聲 telegraph 秒數（觀哨 — llanos133Tick 消費，印＝計） */
+function silbonTeleS133(){return _nhOpProp("guanshao133",()=>LLANOS133.silbon,"opTeleS","teleS");} /* WAVE-133-LLANOS：哨聲 telegraph 秒數（觀哨 — llanos133Tick 消費，印＝計） */
 function silbonDist133(){ return (hasRuneCond("silbonWard133"))? LLANOS133.silbon.runeDist : LLANOS133.silbon.dist; } /* WAVE-133-LLANOS：衝刺距離（哨聲符 — silbonStrike133 消費，印＝計） */
-function silbonDmg133(){ return (gearTier("po-silbon133")>0)? LLANOS133.silbon.gearDmg : LLANOS133.silbon.dmg; } /* WAVE-133-LLANOS：衝刺傷害（避哨 — silbonStrike133 消費，印＝計） */
-function sayonaTeleS133(){ return (hasOp("guanxiao133"))? LLANOS133.sayona.opTeleS : LLANOS133.sayona.teleS; } /* WAVE-133-LLANOS：尖嘯 telegraph 秒數（觀嘯 — llanos133Tick 消費，印＝計） */
+function silbonDmg133(){return _nhGearProp("po-silbon133",()=>LLANOS133.silbon,"gearDmg","dmg");} /* WAVE-133-LLANOS：衝刺傷害（避哨 — silbonStrike133 消費，印＝計） */
+function sayonaTeleS133(){return _nhOpProp("guanxiao133",()=>LLANOS133.sayona,"opTeleS","teleS");} /* WAVE-133-LLANOS：尖嘯 telegraph 秒數（觀嘯 — llanos133Tick 消費，印＝計） */
 function sayonaRadius133(){ return _nhRuneProp("sayonaWard133",()=>LLANOS133.sayona,"runeRadius","radius"); } /* WAVE-133-LLANOS：尖嘯半徑（尖嘯符 — sayonaStrike133 消費，印＝計） */
-function sayonaDmg133(){ return (gearTier("po-sayona133")>0)? LLANOS133.sayona.gearDmg : LLANOS133.sayona.dmg; } /* WAVE-133-LLANOS：尖嘯傷害（避嘯 — sayonaStrike133 消費，印＝計） */
-function sayonaFearMul133(){ return (gearTier("po-sayona133")>0)? LLANOS133.sayona.gearFearMul : LLANOS133.sayona.fearMul; } /* WAVE-133-LLANOS：恐懼移速（避嘯 — llanosSpdMul133 消費，印＝計） */
+function sayonaDmg133(){return _nhGearProp("po-sayona133",()=>LLANOS133.sayona,"gearDmg","dmg");} /* WAVE-133-LLANOS：尖嘯傷害（避嘯 — sayonaStrike133 消費，印＝計） */
+function sayonaFearMul133(){return _nhGearProp("po-sayona133",()=>LLANOS133.sayona,"gearFearMul","fearMul");} /* WAVE-133-LLANOS：恐懼移速（避嘯 — llanosSpdMul133 消費，印＝計） */
 function llanosSpdMul133(){ const c=(G)?G.llanos133:null; if(!c) return 1; return (c.fearLeft||0)>0? sayonaFearMul133() : 1; } /* WAVE-133-LLANOS：恐懼玩家移速（movement 消費，印＝計） */
 function llanosHurt133(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x, p.y-46, label+"・"+Math.round(dmg)+" 傷", col, true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
 function silbonStrike133(e){ const p=(G)?G.player:null; if(!p||!e) return 0; const lx=(e.silbon133X===undefined?p.x:e.silbon133X), ly=(e.silbon133Y===undefined?p.y:e.silbon133Y); let ax=(e.silbon133AX===undefined?(p.face||1):e.silbon133AX), ay=(e.silbon133AY===undefined?0:e.silbon133AY); const al=Math.hypot(ax,ay)||1; ax/=al; ay/=al; const d=silbonDist133(); const sx=lx-ax*d/2, sy=ly-ay*d/2, ex=lx+ax*d/2, ey=ly+ay*d/2; e.x=ex; e.y=ey; const t=Math.max(0,Math.min(1,((p.x-sx)*(ex-sx)+(p.y-sy)*(ey-sy))/(d*d||1))); const qx=sx+(ex-sx)*t, qy=sy+(ey-sy)*t; if(Math.hypot(p.x-qx,p.y-qy)>LLANOS133.silbon.hitR) return 0; return llanosHurt133(silbonDmg133(),"哨聲追蹤","#c8d8e8"); } /* WAVE-133-LLANOS SILBON133：背後衝刺結算（LLANOS133.silbon 單一出處，印＝計） */
@@ -1357,14 +1357,14 @@ function isHair132Type(x){ return _nhIn(IROQUOIS132_HAIR_IDS,x); }
 function isBoulder132Type(x){ return _nhIn(IROQUOIS132_BOULDER_IDS,x); }
 function iroquoisGateOpen132(){ return _nhGatePath("iroquoisGateOpen132","atotarho132","kazakh131"); } /* WAVE-132-IROQUOIS：通關七河裂境（上一波裂境）／獻納／試煉三路開門 */
 function iroquoisState132(){ if(!G) return null; if(!G.iroquois132) G.iroquois132={snareLeft:0, rubble:[]}; return G.iroquois132; }
-function hairTeleS132(){ return (hasOp("guanfa132"))? IROQUOIS132.hair.opTeleS : IROQUOIS132.hair.teleS; } /* WAVE-132-IROQUOIS：髮纏 telegraph 秒數（觀髮 — iroquois132Tick 消費，印＝計） */
+function hairTeleS132(){return _nhOpProp("guanfa132",()=>IROQUOIS132.hair,"opTeleS","teleS");} /* WAVE-132-IROQUOIS：髮纏 telegraph 秒數（觀髮 — iroquois132Tick 消費，印＝計） */
 function hairRadius132(){ return _nhRuneProp("hairWard132",()=>IROQUOIS132.hair,"runeRadius","radius"); } /* WAVE-132-IROQUOIS：髮纏半徑（髮纏符 — hairSnareStrike132 消費，印＝計） */
-function hairSlowPct132(){ return (gearTier("po-hair132")>0)? IROQUOIS132.hair.gearSlowPct : IROQUOIS132.hair.slowPct; } /* WAVE-132-IROQUOIS：髮纏減速%（避纏 — iroquoisSpdMul132 消費，印＝計） */
-function hairVulnPct132(){ return (gearTier("po-hair132")>0)? IROQUOIS132.hair.gearVulnPct : IROQUOIS132.hair.vulnPct; } /* WAVE-132-IROQUOIS：纏繞受擊加成%（避纏 — hairTakenMul132 消費，印＝計） */
-function boulderTeleS132(){ return (hasOp("guanshi132"))? IROQUOIS132.boulder.opTeleS : IROQUOIS132.boulder.teleS; } /* WAVE-132-IROQUOIS：投石 telegraph 秒數（觀石落 — iroquois132Tick 消費，印＝計） */
+function hairSlowPct132(){return _nhGearProp("po-hair132",()=>IROQUOIS132.hair,"gearSlowPct","slowPct");} /* WAVE-132-IROQUOIS：髮纏減速%（避纏 — iroquoisSpdMul132 消費，印＝計） */
+function hairVulnPct132(){return _nhGearProp("po-hair132",()=>IROQUOIS132.hair,"gearVulnPct","vulnPct");} /* WAVE-132-IROQUOIS：纏繞受擊加成%（避纏 — hairTakenMul132 消費，印＝計） */
+function boulderTeleS132(){return _nhOpProp("guanshi132",()=>IROQUOIS132.boulder,"opTeleS","teleS");} /* WAVE-132-IROQUOIS：投石 telegraph 秒數（觀石落 — iroquois132Tick 消費，印＝計） */
 function boulderRadius132(){ return _nhRuneProp("boulderWard132",()=>IROQUOIS132.boulder,"runeRadius","radius"); } /* WAVE-132-IROQUOIS：投石半徑（投石符 — boulderStrike132 消費，印＝計） */
-function boulderDmg132(){ return (gearTier("po-boulder132")>0)? IROQUOIS132.boulder.gearDmg : IROQUOIS132.boulder.dmg; } /* WAVE-132-IROQUOIS：投石傷害（避石 — boulderStrike132 消費，印＝計） */
-function rubbleSlowPct132(){ return (gearTier("po-boulder132")>0)? IROQUOIS132.boulder.gearRubbleSlowPct : IROQUOIS132.boulder.rubbleSlowPct; } /* WAVE-132-IROQUOIS：碎石減速%（避石 — iroquoisSpdMul132 消費，印＝計） */
+function boulderDmg132(){return _nhGearProp("po-boulder132",()=>IROQUOIS132.boulder,"gearDmg","dmg");} /* WAVE-132-IROQUOIS：投石傷害（避石 — boulderStrike132 消費，印＝計） */
+function rubbleSlowPct132(){return _nhGearProp("po-boulder132",()=>IROQUOIS132.boulder,"gearRubbleSlowPct","rubbleSlowPct");} /* WAVE-132-IROQUOIS：碎石減速%（避石 — iroquoisSpdMul132 消費，印＝計） */
 function iroquoisSpdMul132(){ const c=(G)?G.iroquois132:null; const p=(G)?G.player:null; if(!c||!p) return 1; let m=1; if((c.snareLeft||0)>0) m=Math.min(m,1-hairSlowPct132()/100); if(c.rubble) for(const r of c.rubble){ if(r && r.t>0 && Math.hypot(p.x-r.x,p.y-r.y)<=boulderRadius132()) m=Math.min(m,1-rubbleSlowPct132()/100); } return m; } /* WAVE-132-IROQUOIS：髮纏／碎石玩家移速（movement 消費，印＝計） */
 function hairTakenMul132(){ const c=(G)?G.iroquois132:null; return (c && (c.snareLeft||0)>0)? 1+hairVulnPct132()/100 : 1; } /* WAVE-132-IROQUOIS：纏繞期間受擊加成（接觸＋敵彈兩路消費，印＝計） */
 function iroquoisHurt132(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; dmg=dmg*hairTakenMul132(); p.hp-=dmg; dmgNum(p.x, p.y-46, label+"・"+Math.round(dmg)+" 傷", col, true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
@@ -1433,14 +1433,14 @@ function isBreath131Type(x){ return _nhIn(KAZAKH131_BREATH_IDS,x); }
 function isCharge131Type(x){ return _nhIn(KAZAKH131_CHARGE_IDS,x); }
 function kazakhGateOpen131(){ return _nhGatePath("kazakhGateOpen131","korkytkeeper131","slovak130"); } /* WAVE-131-KAZAKH：通關克里萬裂境（上一波裂境）／獻納／試煉三路開門 */
 function kazakhState131(){ if(!G) return null; if(!G.kazakh131) G.kazakh131={burnLeft:0}; return G.kazakh131; }
-function breathTeleS131(){ return (hasOp("longxi131"))? KAZAKH131.breath.opTeleS : KAZAKH131.breath.teleS; } /* WAVE-131-KAZAKH：龍息 telegraph 秒數（觀龍息 — kazakh131Tick 消費，印＝計） */
+function breathTeleS131(){return _nhOpProp("longxi131",()=>KAZAKH131.breath,"opTeleS","teleS");} /* WAVE-131-KAZAKH：龍息 telegraph 秒數（觀龍息 — kazakh131Tick 消費，印＝計） */
 function breathRadius131(){ return _nhRuneProp("breathWard131",()=>KAZAKH131.breath,"runeRadius","radius"); } /* WAVE-131-KAZAKH：龍息半徑（龍息符 — breathStrike131 消費，印＝計） */
-function breathDmg131(){ return (gearTier("po-breath131")>0)? KAZAKH131.breath.gearDmg : KAZAKH131.breath.dmg; } /* WAVE-131-KAZAKH：龍息傷害（避息 — breathStrike131 消費，印＝計） */
-function breathBurnDps131(){ return (gearTier("po-breath131")>0)? KAZAKH131.breath.gearBurnDps : KAZAKH131.breath.burnDps; } /* WAVE-131-KAZAKH：燃燒每秒傷（避息 — kazakh131Tick 消費，印＝計） */
-function chargeTeleS131(){ return (hasOp("dingti131"))? KAZAKH131.charge.opTeleS : KAZAKH131.charge.teleS; } /* WAVE-131-KAZAKH：衝鋒 telegraph 秒數（定蹄 — kazakh131Tick 消費，印＝計） */
+function breathDmg131(){return _nhGearProp("po-breath131",()=>KAZAKH131.breath,"gearDmg","dmg");} /* WAVE-131-KAZAKH：龍息傷害（避息 — breathStrike131 消費，印＝計） */
+function breathBurnDps131(){return _nhGearProp("po-breath131",()=>KAZAKH131.breath,"gearBurnDps","burnDps");} /* WAVE-131-KAZAKH：燃燒每秒傷（避息 — kazakh131Tick 消費，印＝計） */
+function chargeTeleS131(){return _nhOpProp("dingti131",()=>KAZAKH131.charge,"opTeleS","teleS");} /* WAVE-131-KAZAKH：衝鋒 telegraph 秒數（定蹄 — kazakh131Tick 消費，印＝計） */
 function chargeDist131(){ return (hasRuneCond("chargeWard131"))? KAZAKH131.charge.runeDist : KAZAKH131.charge.dist; } /* WAVE-131-KAZAKH：衝鋒距離（衝鋒符 — chargeRun131 消費，印＝計） */
-function chargeDmg131(){ return (gearTier("po-charge131")>0)? KAZAKH131.charge.gearDmg : KAZAKH131.charge.dmg; } /* WAVE-131-KAZAKH：衝鋒傷害（避衝 — chargeRun131 消費，印＝計） */
-function chargeKnock131(){ return (gearTier("po-charge131")>0)? KAZAKH131.charge.gearKnock : KAZAKH131.charge.knock; } /* WAVE-131-KAZAKH：衝鋒擊退（避衝 — chargeRun131 消費，印＝計） */
+function chargeDmg131(){return _nhGearProp("po-charge131",()=>KAZAKH131.charge,"gearDmg","dmg");} /* WAVE-131-KAZAKH：衝鋒傷害（避衝 — chargeRun131 消費，印＝計） */
+function chargeKnock131(){return _nhGearProp("po-charge131",()=>KAZAKH131.charge,"gearKnock","knock");} /* WAVE-131-KAZAKH：衝鋒擊退（避衝 — chargeRun131 消費，印＝計） */
 function kazakhHurt131(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x, p.y-46, label+"・"+Math.round(dmg)+" 傷", col, true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
 function breathStrike131(e,ang){ const p=(G)?G.player:null; if(!p||!e) return 0; const dx=p.x-e.x, dy=p.y-e.y, d=Math.hypot(dx,dy); if(d>breathRadius131()) return 0; let da=Math.atan2(dy,dx)-ang; while(da>Math.PI) da-=Math.PI*2; while(da<-Math.PI) da+=Math.PI*2; if(Math.abs(da)>KAZAKH131.breath.angleDeg*Math.PI/360) return 0; const c=kazakhState131(); if(c) c.burnLeft=KAZAKH131.breath.burnS; return kazakhHurt131(breathDmg131(),"龍息","#ff9a4a"); } /* WAVE-131-KAZAKH AYDHAAR_BREATH131：錐形龍息結算（KAZAKH131.breath 單一出處，印＝計） */
 function chargeRun131(e,ang){ const p=(G)?G.player:null; if(!e) return 0; const dist=chargeDist131(), step=10; let hit=0, travelled=0;
@@ -1561,12 +1561,12 @@ function isEruption129Type(x){ return _nhIn(GUANCHE129_ERUPTION_IDS,x); }
 function isPack129Type(x){ return _nhIn(GUANCHE129_PACK_IDS,x); }
 function guancheGateOpen129(){ return _nhGatePath("guancheGateOpen129","achaman129","bhutan128"); } /* WAVE-129-GUANCHE：通關雷龍裂境（上一波裂境）／獻納／試煉三路開門 */
 function guancheState129(){ if(!G) return null; if(!G.guanche129) G.guanche129={t:0, eruptionWarn:0, eruptionX:0, eruptionY:0, burnLeft:0, packOn:false, packN:0}; return G.guanche129; }
-function eruptionWarnS129(){ return (hasOp("rongjue129"))? GUANCHE129.eruption.opWarnS : GUANCHE129.eruption.warnS; } /* WAVE-129-GUANCHE：噴發預警秒數（熔絕 — guanche129Tick 消費，印＝計） */
+function eruptionWarnS129(){return _nhOpProp("rongjue129",()=>GUANCHE129.eruption,"opWarnS","warnS");} /* WAVE-129-GUANCHE：噴發預警秒數（熔絕 — guanche129Tick 消費，印＝計） */
 function eruptionRadius129(){ return _nhRuneProp("eruptionWard129",()=>GUANCHE129.eruption,"runeRadius","radius"); } /* WAVE-129-GUANCHE：噴發半徑（熔符 — eruptionStrike129 消費，印＝計） */
-function eruptionDmg129(){ return (gearTier("po-eruption129")>0)? GUANCHE129.eruption.gearDmg : GUANCHE129.eruption.dmg; } /* WAVE-129-GUANCHE：噴發傷害（避熔 — eruptionStrike129 消費，印＝計） */
-function eruptionBurnDps129(){ return (gearTier("po-eruption129")>0)? GUANCHE129.eruption.gearBurnDps : GUANCHE129.eruption.burnDps; } /* WAVE-129-GUANCHE：燃燒每秒傷（避熔 — guanche129Tick 消費，印＝計） */
-function packSpdMul129(){ return (hasOp("sangou129"))? GUANCHE129.pack.opSpdMul : GUANCHE129.pack.spdMul; } /* WAVE-129-GUANCHE：犬群移速倍率（散犬 — guanche129Tick 消費，印＝計） */
-function packAtkMul129(){ return (hasOp("sangou129"))? GUANCHE129.pack.opAtkMul : GUANCHE129.pack.atkMul; } /* WAVE-129-GUANCHE：犬群攻擊倍率（散犬 — guanche129Tick 消費，印＝計） */
+function eruptionDmg129(){return _nhGearProp("po-eruption129",()=>GUANCHE129.eruption,"gearDmg","dmg");} /* WAVE-129-GUANCHE：噴發傷害（避熔 — eruptionStrike129 消費，印＝計） */
+function eruptionBurnDps129(){return _nhGearProp("po-eruption129",()=>GUANCHE129.eruption,"gearBurnDps","burnDps");} /* WAVE-129-GUANCHE：燃燒每秒傷（避熔 — guanche129Tick 消費，印＝計） */
+function packSpdMul129(){return _nhOpProp("sangou129",()=>GUANCHE129.pack,"opSpdMul","spdMul");} /* WAVE-129-GUANCHE：犬群移速倍率（散犬 — guanche129Tick 消費，印＝計） */
+function packAtkMul129(){return _nhOpProp("sangou129",()=>GUANCHE129.pack,"opAtkMul","atkMul");} /* WAVE-129-GUANCHE：犬群攻擊倍率（散犬 — guanche129Tick 消費，印＝計） */
 function packMarkMul129(e){ if(!e || !isPack129Type(e.type)) return 1; const c=(G)?G.guanche129:null; if(!c || !c.packOn) return 1; return (gearTier("po-pack129")>0)? GUANCHE129.pack.gearMarkMul : GUANCHE129.pack.markMul; } /* WAVE-129-GUANCHE：圍獵標記接觸傷倍率（斷群 — 接觸傷結算消費，印＝計） */
 function packCount129(){ if(!G||!G.enemies) return 0; return G.enemies.filter(e=>e&&!e.dead&&isPack129Type(e.type)).length; }
 function eruptionStrike129(x,y){ const p=(G)?G.player:null; if(!p) return 0; if(Math.hypot(p.x-x,p.y-y)>eruptionRadius129()) return 0; const c=guancheState129(); p.hp-=eruptionDmg129(); if(c) c.burnLeft=GUANCHE129.eruption.burnS; dmgNum(p.x, p.y-46, "火山噴發 — "+eruptionDmg129()+" 傷・燃燒 "+GUANCHE129.eruption.burnS+" 秒（每秒 "+eruptionBurnDps129()+" 傷）", "#ff9a5c", true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return 1; } /* WAVE-129-GUANCHE ERUPTION129：熔岩噴發玩家位置傷害＋燃燒（GUANCHE129.eruption 單一出處，印＝計） */
@@ -1630,12 +1630,12 @@ function isThunder128Type(x){ return _nhIn(BHUTAN128_THUNDER_IDS,x); }
 function isVeil128Type(x){ return _nhIn(BHUTAN128_VEIL_IDS,x); }
 function bhutanGateOpen128(){ return _nhGatePath("bhutanGateOpen128","chundu128","haida127"); } /* WAVE-128-BHUTAN：通關海達瓜依裂境（上一波裂境）／獻納／試煉三路開門 */
 function bhutanState128(){ if(!G) return null; if(!G.bhutan128) G.bhutan128={t:0, thunderWarn:0, thunderX:0, thunderY:0, veilT:0, veilLeft:0, veilX:0, veilY:0, veilOn:false}; return G.bhutan128; }
-function thunderWarnS128(){ return (hasOp("jueyuan128"))? BHUTAN128.thunder.opWarnS : BHUTAN128.thunder.warnS; } /* WAVE-128-BHUTAN：雷擊預警秒數（絕緣 — bhutan128Tick 消費，印＝計） */
+function thunderWarnS128(){return _nhOpProp("jueyuan128",()=>BHUTAN128.thunder,"opWarnS","warnS");} /* WAVE-128-BHUTAN：雷擊預警秒數（絕緣 — bhutan128Tick 消費，印＝計） */
 function thunderRadius128(){ return _nhRuneProp("thunderWard128",()=>BHUTAN128.thunder,"runeRadius","radius"); } /* WAVE-128-BHUTAN：雷擊半徑（靂符 — thunderStrike128 消費，印＝計） */
-function thunderDmg128(){ return (gearTier("po-thunder128")>0)? BHUTAN128.thunder.gearDmg : BHUTAN128.thunder.dmg; } /* WAVE-128-BHUTAN：雷擊傷害（避靂 — thunderStrike128 消費，印＝計） */
-function thunderParalyzeS128(){ return (gearTier("po-thunder128")>0)? BHUTAN128.thunder.gearParalyzeS : BHUTAN128.thunder.paralyzeS; } /* WAVE-128-BHUTAN：雷擊麻痺秒數（避靂 — thunderStrike128 消費，印＝計） */
+function thunderDmg128(){return _nhGearProp("po-thunder128",()=>BHUTAN128.thunder,"gearDmg","dmg");} /* WAVE-128-BHUTAN：雷擊傷害（避靂 — thunderStrike128 消費，印＝計） */
+function thunderParalyzeS128(){return _nhGearProp("po-thunder128",()=>BHUTAN128.thunder,"gearParalyzeS","paralyzeS");} /* WAVE-128-BHUTAN：雷擊麻痺秒數（避靂 — thunderStrike128 消費，印＝計） */
 function veilSpdMulValue128(){ if(hasOp("anbu128")) return BHUTAN128.veil.opSpdMul; return BHUTAN128.veil.spdMul; } /* WAVE-128-BHUTAN：霧隱移速倍率（錨步 — movement 消費，印＝計） */
-function veilDps128(){ return (gearTier("po-veil128")>0)? BHUTAN128.veil.gearDps : BHUTAN128.veil.dps; } /* WAVE-128-BHUTAN：霧隱每秒蝕（散霧 — bhutan128Tick 消費，印＝計） */
+function veilDps128(){return _nhGearProp("po-veil128",()=>BHUTAN128.veil,"gearDps","dps");} /* WAVE-128-BHUTAN：霧隱每秒蝕（散霧 — bhutan128Tick 消費，印＝計） */
 function playerInVeil128(){ const c=(G)?G.bhutan128:null; const p=(G)?G.player:null; if(!c||!p||!(c.veilLeft>0)) return false; return Math.hypot(p.x-c.veilX,p.y-c.veilY)<=BHUTAN128.veil.radius; }
 function veilSpdMul128(){ return playerInVeil128()? veilSpdMulValue128() : 1; } /* WAVE-128-BHUTAN：霧隱移速倍率（印＝計） */
 function thunderStrike128(x,y){ const p=(G)?G.player:null; if(!p) return 0; if(Math.hypot(p.x-x,p.y-y)>thunderRadius128()) return 0; p.hp-=thunderDmg128(); p.petrifyT=Math.max(p.petrifyT||0, thunderParalyzeS128()); dmgNum(p.x, p.y-46, "雷擊 — "+thunderDmg128()+" 傷・麻痺 "+thunderParalyzeS128()+" 秒", "#ffd76a", true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return 1; } /* WAVE-128-BHUTAN THUNDERSTRIKE128：雷擊玩家位置傷害＋麻痺（BHUTAN128.thunder 單一出處，印＝計） */
@@ -1698,11 +1698,11 @@ function isTide127Type(x){ return _nhIn(HAIDA127_TIDE_IDS,x); }
 function isGrip127Type(x){ return _nhIn(HAIDA127_GRIP_IDS,x); }
 function haidaGateOpen127(){ return _nhGatePath("haidaGateOpen127","sgaana127","lakota126"); } /* WAVE-127-HAIDA：通關北風荒原（上一波裂境）／獻納／試煉三路開門 */
 function haidaState127(){ if(!G) return null; if(!G.haida127) G.haida127={t:0, tideWarn:0, tideSrc:null, gripOn:false}; return G.haida127; }
-function tideWarnS127(){ return (hasOp("jingchao127"))? HAIDA127.tide.opWarnS : HAIDA127.tide.warnS; } /* WAVE-127-HAIDA：潮湧預警秒數（淨潮 — haida127Tick 消費，印＝計） */
-function tidePull127(){ return (gearTier("po-tide127")>0)? HAIDA127.tide.gearPull : HAIDA127.tide.pull; } /* WAVE-127-HAIDA：潮湧拉扯（避潮 — haida127Tick 消費，印＝計） */
-function tideDmg127(){ return (gearTier("po-tide127")>0)? HAIDA127.tide.gearDmg : HAIDA127.tide.dmg; } /* WAVE-127-HAIDA：潮湧傷害（避潮 — haida127Tick 消費，印＝計） */
+function tideWarnS127(){return _nhOpProp("jingchao127",()=>HAIDA127.tide,"opWarnS","warnS");} /* WAVE-127-HAIDA：潮湧預警秒數（淨潮 — haida127Tick 消費，印＝計） */
+function tidePull127(){return _nhGearProp("po-tide127",()=>HAIDA127.tide,"gearPull","pull");} /* WAVE-127-HAIDA：潮湧拉扯（避潮 — haida127Tick 消費，印＝計） */
+function tideDmg127(){return _nhGearProp("po-tide127",()=>HAIDA127.tide,"gearDmg","dmg");} /* WAVE-127-HAIDA：潮湧傷害（避潮 — haida127Tick 消費，印＝計） */
 function gripSpdMulValue127(){ if(hasOp("gubu127")) return HAIDA127.grip.opSpdMul; if(hasRuneCond("forestWard127")) return HAIDA127.grip.runeSpdMul; return HAIDA127.grip.spdMul; } /* WAVE-127-HAIDA：纏握移速倍率（固步算子優先、林野符次之 — movement 消費，印＝計） */
-function gripDps127(){ return (gearTier("po-grip127")>0)? HAIDA127.grip.gearDps : HAIDA127.grip.dps; } /* WAVE-127-HAIDA：纏握每秒蝕（斷握 — haida127Tick 消費，印＝計） */
+function gripDps127(){return _nhGearProp("po-grip127",()=>HAIDA127.grip,"gearDps","dps");} /* WAVE-127-HAIDA：纏握每秒蝕（斷握 — haida127Tick 消費，印＝計） */
 function gripSrc127(){ const p=(G)?G.player:null; if(!p||!G.enemies) return null; for(const e of G.enemies){ if(e&&!e.dead&&isGrip127Type(e.type)&&Math.hypot(p.x-e.x,p.y-e.y)<=HAIDA127.grip.radius) return e; } return null; }
 function gripSpdMul127(){ return gripSrc127()? gripSpdMulValue127() : 1; } /* WAVE-127-HAIDA：纏握移速倍率（印＝計） */
 function tideSurge127(src){ const p=(G)?G.player:null; if(!p||!src) return 0; const dx=src.x-p.x, dy=src.y-p.y, d=Math.hypot(dx,dy); if(d>HAIDA127.tide.radius||d===0) return 0; const pull=Math.min(tidePull127(), d); p.x+=dx/d*pull; p.y+=dy/d*pull; p.hp-=tideDmg127(); dmgNum(p.x, p.y-46, "虎鯨潮湧 — 拉扯 "+tidePull127()+"・"+tideDmg127()+" 傷", "#7ad8f0", true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return 1; } /* WAVE-127-HAIDA SGAANA_TIDE127：潮湧拉扯＋傷害（HAIDA127.tide 單一出處，印＝計） */
@@ -1759,16 +1759,16 @@ function isReverse126Type(x){ return _nhIn(LAKOTA126_REVERSE_IDS,x); }
 function isWeb126Type(x){ return _nhIn(LAKOTA126_WEB_IDS,x); }
 function lakotaGateOpen126(){ return _nhGatePath("lakotaGateOpen126","ptesanwin126","belarus125"); } /* WAVE-126-LAKOTA：通關白俄羅斯裂境（上一波裂境）／獻納／試煉三路開門 */
 function lakotaState126(){ if(!G) return null; if(!G.lakota126) G.lakota126={webs:[], webSeq:0, webCount:0}; return G.lakota126; }
-function reverseFrontMul126(){ return (gearTier("po-reverse126")>0)? LAKOTA126.reverse.gearFrontMul : LAKOTA126.reverse.frontMul; } /* WAVE-126-LAKOTA：正面命中倍率（正步 — damageEnemy 消費，印＝計） */
-function reverseBackMul126(){ return (hasOp("beiji126"))? LAKOTA126.reverse.opBackMul : LAKOTA126.reverse.backMul; } /* WAVE-126-LAKOTA：背後命中倍率（背擊 — damageEnemy 消費，印＝計） */
+function reverseFrontMul126(){return _nhGearProp("po-reverse126",()=>LAKOTA126.reverse,"gearFrontMul","frontMul");} /* WAVE-126-LAKOTA：正面命中倍率（正步 — damageEnemy 消費，印＝計） */
+function reverseBackMul126(){return _nhOpProp("beiji126",()=>LAKOTA126.reverse,"opBackMul","backMul");} /* WAVE-126-LAKOTA：背後命中倍率（背擊 — damageEnemy 消費，印＝計） */
 function reverseFace126(e){ if(e && e._revFace126) return e._revFace126; const p=(G)?G.player:null; if(!e||!p) return {x:1,y:0}; const dx=e.x-p.x, dy=e.y-p.y, d=Math.hypot(dx,dy)||1; return {x:dx/d, y:dy/d}; } /* WAVE-126-LAKOTA：面向＝背離玩家（永遠背向玩家） */
 function reverseHitMul126(e, hvx, hvy){ if(!e || !isReverse126Type(e.type)) return 1; const f=reverseFace126(e); let sx, sy;
   if(hvx||hvy){ const d=Math.hypot(hvx,hvy)||1; sx=-hvx/d; sy=-hvy/d; }
   else { const p=(G)?G.player:null; if(!p) return reverseBackMul126(); const dx=p.x-e.x, dy=p.y-e.y, d=Math.hypot(dx,dy)||1; sx=dx/d; sy=dy/d; }
   return (f.x*sx+f.y*sy)>0? reverseFrontMul126() : reverseBackMul126(); } /* WAVE-126-LAKOTA HEYOKA_REVERSE126：正面命中／背後命中倍率（damageEnemy 消費，印＝計） */
 function webDurS126(){ return (hasRuneCond("webWard126"))? LAKOTA126.web.runeDurS : LAKOTA126.web.durS; } /* WAVE-126-LAKOTA：蛛網持續秒數（蛛網符 — 織網嗰點消費，印＝計） */
-function webSpdMulValue126(){ return (hasOp("dingbu126"))? LAKOTA126.web.opSpdMul : LAKOTA126.web.spdMul; } /* WAVE-126-LAKOTA：網內移速倍率（定步 — movement 消費，印＝計） */
-function webDps126(){ return (gearTier("po-web126")>0)? LAKOTA126.web.gearDps : LAKOTA126.web.dps; } /* WAVE-126-LAKOTA：蛛網每秒蝕（破網 — lakota126Tick 消費，印＝計） */
+function webSpdMulValue126(){return _nhOpProp("dingbu126",()=>LAKOTA126.web,"opSpdMul","spdMul");} /* WAVE-126-LAKOTA：網內移速倍率（定步 — movement 消費，印＝計） */
+function webDps126(){return _nhGearProp("po-web126",()=>LAKOTA126.web,"gearDps","dps");} /* WAVE-126-LAKOTA：蛛網每秒蝕（破網 — lakota126Tick 消費，印＝計） */
 function webAt126(x,y){ const c=(G)?G.lakota126:null; if(!c||!c.webs) return null; for(const w of c.webs){ if(Math.hypot(x-w.x,y-w.y)<=LAKOTA126.web.radius) return w; } return null; }
 function webSpdMul126(){ const p=(G)?G.player:null; if(!p) return 1; return webAt126(p.x,p.y)? webSpdMulValue126() : 1; } /* WAVE-126-LAKOTA：企入蛛網移速倍率（印＝計） */
 function spawnWeb126(x,y){ const c=lakotaState126(); if(!c) return null; const w={id:++c.webSeq, x:x, y:y, t:webDurS126(), hp:LAKOTA126.web.hp}; c.webs.push(w); c.webCount++; return w; } /* WAVE-126-LAKOTA IKTOMI_WEB126：織一張蛛網陷阱（LAKOTA126.web 單一出處） */
@@ -1830,13 +1830,13 @@ function isSnowblind125Type(x){ return _nhIn(BELARUS125_SNOW_IDS,x); }
 function isMire125Type(x){ return _nhIn(BELARUS125_MIRE_IDS,x); }
 function belarusGateOpen125(){ return _nhGatePath("belarusGateOpen125","dzedka125","brazil124"); } /* WAVE-125-BELARUS：通關圖皮聖林裂境（上一波裂境）／獻納／試煉三路開門 */
 function belarusState125(){ if(!G) return null; if(!G.belarus125) G.belarus125={t:0, patches:[], mireT:0, rootT:0, patchSeq:0}; return G.belarus125; }
-function snowblindWarnS125(){ return (hasOp("quhan125"))? BELARUS125.snowblind.opWarnS : BELARUS125.snowblind.warnS; } /* WAVE-125-BELARUS：雪盲預警秒數（驅寒 +0.8 秒 — belarus125Tick 消費，印＝計） */
-function snowblindWhiteoutS125(){ return (gearTier("po-snowblind125")>0)? BELARUS125.snowblind.gearWhiteoutS : BELARUS125.snowblind.whiteoutS; } /* WAVE-125-BELARUS：白幕秒數（融雪 −50% — belarus125Tick 消費，印＝計） */
+function snowblindWarnS125(){return _nhOpProp("quhan125",()=>BELARUS125.snowblind,"opWarnS","warnS");} /* WAVE-125-BELARUS：雪盲預警秒數（驅寒 +0.8 秒 — belarus125Tick 消費，印＝計） */
+function snowblindWhiteoutS125(){return _nhGearProp("po-snowblind125",()=>BELARUS125.snowblind,"gearWhiteoutS","whiteoutS");} /* WAVE-125-BELARUS：白幕秒數（融雪 −50% — belarus125Tick 消費，印＝計） */
 function snowblindPhase125(){ const c=(G)?G.belarus125:null; if(!c) return "off"; const S=BELARUS125.snowblind, wo=snowblindWhiteoutS125(), wn=snowblindWarnS125(); if(c.t>=S.cycleS-wo) return "whiteout"; if(c.t>=S.cycleS-wo-wn) return "warn"; return "calm"; } /* WAVE-125-BELARUS：雪盲相位（12 秒一輪尾段預警→白幕，印＝計） */
 function snowblindActive125(){ return snowblindPhase125()==="whiteout"; }
 function snowblindVisionMul125(){ if(!snowblindActive125()) return 1; let m=BELARUS125.snowblind.visionMul; if(hasRuneCond("belarusWard125")) m*=BELARUS125.snowblind.runeVisionMul; return m; } /* WAVE-125-BELARUS：白幕視野倍率（雪盲符 ×1.15 — lightR 消費，印＝計） */
 function mireDurS125(){ return (hasRuneCond("mireWard125"))? BELARUS125.mire.runeDurS : BELARUS125.mire.durS; } /* WAVE-125-BELARUS：泥沼持續秒數（沼澤符 −30% — 留沼嗰點消費，印＝計） */
-function mireSlowPct125(){ return (hasOp("wenbu125"))? BELARUS125.mire.opSlowPct : BELARUS125.mire.slowPct; } /* WAVE-125-BELARUS：沼沉減速（穩步減半 — movement 消費，印＝計） */
+function mireSlowPct125(){return _nhOpProp("wenbu125",()=>BELARUS125.mire,"opSlowPct","slowPct");} /* WAVE-125-BELARUS：沼沉減速（穩步減半 — movement 消費，印＝計） */
 function mirePatchAt125(x,y){ const c=(G)?G.belarus125:null; if(!c||!c.patches) return null; for(const p of c.patches){ if(Math.hypot(x-p.x,y-p.y)<=BELARUS125.mire.radius) return p; } return null; }
 function mireSpdMul125(){ const p=(G)?G.player:null; if(!p) return 1; return mirePatchAt125(p.x,p.y)? 1-mireSlowPct125() : 1; } /* WAVE-125-BELARUS：企入泥沼移速倍率（印＝計） */
 function mireRooted125(){ const c=(G)?G.belarus125:null; return !!(c && c.rootT>0); }
@@ -1899,9 +1899,9 @@ function isTrail124Type(x){ return _nhIn(BRAZIL124_TRAIL_IDS,x); }
 function isSong124Type(x){ return _nhIn(BRAZIL124_SONG_IDS,x); }
 function brazilGateOpen124(){ return _nhGatePath("brazilGateOpen124","tupa124","dovre123"); } /* WAVE-124-BRAZIL：通關多夫勒山（上一波裂境）／獻納／試煉三路開門 */
 function brazilState124(){ if(!G) return null; if(!G.brazil124) G.brazil124={charmT:0, charmSrc:null}; return G.brazil124; }
-function trailChance124(){ return (gearTier("po-trail124")>0)? BRAZIL124.trail.gearChance : BRAZIL124.trail.chance; } /* WAVE-124-BRAZIL：逆足換位機會（避蹤壓低 — curupiraOnDamaged124 消費，印＝計） */
-function trailMaxDist124(){ return (hasOp("yuelin124"))? BRAZIL124.trail.opMaxDist : BRAZIL124.trail.maxDist; } /* WAVE-124-BRAZIL：逆足換位距離上限（越林收窄，印＝計） */
-function songRadius124(){ return (gearTier("po-song124")>0)? BRAZIL124.song.gearRadius : BRAZIL124.song.radius; } /* WAVE-124-BRAZIL：河妖之歌半徑（斷歌收窄，印＝計） */
+function trailChance124(){return _nhGearProp("po-trail124",()=>BRAZIL124.trail,"gearChance","chance");} /* WAVE-124-BRAZIL：逆足換位機會（避蹤壓低 — curupiraOnDamaged124 消費，印＝計） */
+function trailMaxDist124(){return _nhOpProp("yuelin124",()=>BRAZIL124.trail,"opMaxDist","maxDist");} /* WAVE-124-BRAZIL：逆足換位距離上限（越林收窄，印＝計） */
+function songRadius124(){return _nhGearProp("po-song124",()=>BRAZIL124.song,"gearRadius","radius");} /* WAVE-124-BRAZIL：河妖之歌半徑（斷歌收窄，印＝計） */
 function songCharmS124(){ if(hasOp("jingge124")) return BRAZIL124.song.opCharmS; return (gearTier("po-song124")>0)? BRAZIL124.song.gearCharmS : BRAZIL124.song.charmS; } /* WAVE-124-BRAZIL：河妖之歌魅惑秒數（淨歌算子優先、斷歌其次，印＝計） */
 function curupiraDecoy124(e){ if(!e) return null; if(!e._decoy124) e._decoy124={x:e.x-120, y:e.y}; return e._decoy124; } /* WAVE-124-BRAZIL：腳印 decoy（行過留低嘅腳印位・tick 更新） */
 function curupiraOnDamaged124(e, dmg){ if(!e || e.dead || !(e.hp>0) || !(dmg>0) || !isTrail124Type(e.type)) return 0; if((e._trailCd124||0)>0) return 0; if(Math.random()>=trailChance124()) return 0;
@@ -1964,17 +1964,17 @@ function isNorwayElite123Type(x){ return _nhIn(NORWAY123_ELITE_IDS,x); }
 function norwayGateOpen123(){ return _nhGatePath("norwayGateOpen123","dovregubben123","latvia122"); } /* WAVE-123-NORWAY：通關聖橡林（上一波裂境）／獻納／試煉三路開門 */
 function norwayState123(){ if(!G) return null; if(!G.norway123) G.norway123={stacks:0, tickAcc:0, decayT:0, slowT:0}; return G.norway123; }
 function plagueStacks123(){ const c=(G)?G.norway123:null; return c? (c.stacks||0): 0; }
-function plagueCap123(){ return (gearTier("po-plague123")>0)? NORWAY123.plague.gearMaxStacks : NORWAY123.plague.maxStacks; } /* WAVE-123-NORWAY：瘟疫上限（避瘟壓低 — plagueApply123 消費，印＝計） */
-function plagueDmgPerStack123(){ return (gearTier("po-plague123")>0)? NORWAY123.plague.gearDmgPerStack : NORWAY123.plague.dmgPerStack; } /* WAVE-123-NORWAY：瘟疫每層蝕傷（避瘟放輕 — norway123Tick 消費，印＝計） */
-function plagueDecayS123(){ return (hasOp("jingwen123"))? NORWAY123.plague.opDecayS : NORWAY123.plague.decayS; } /* WAVE-123-NORWAY：瘟疫衰減間隔（淨瘟加快，印＝計） */
+function plagueCap123(){return _nhGearProp("po-plague123",()=>NORWAY123.plague,"gearMaxStacks","maxStacks");} /* WAVE-123-NORWAY：瘟疫上限（避瘟壓低 — plagueApply123 消費，印＝計） */
+function plagueDmgPerStack123(){return _nhGearProp("po-plague123",()=>NORWAY123.plague,"gearDmgPerStack","dmgPerStack");} /* WAVE-123-NORWAY：瘟疫每層蝕傷（避瘟放輕 — norway123Tick 消費，印＝計） */
+function plagueDecayS123(){return _nhOpProp("jingwen123",()=>NORWAY123.plague,"opDecayS","decayS");} /* WAVE-123-NORWAY：瘟疫衰減間隔（淨瘟加快，印＝計） */
 function plagueApply123(srcType){ if(srcType!=="pesta123") return plagueStacks123(); const c=norwayState123(); if(!c||!G.player) return plagueStacks123();
   c.stacks=Math.min(plagueCap123(), (c.stacks||0)+1); c.decayT=0;
   dmgNum(G.player.x, G.player.y-46, "瘟疫蔓延 "+c.stacks+"／"+plagueCap123()+" 層 — 每秒蝕 "+(c.stacks*plagueDmgPerStack123()), "#a8c88a", false);
   return c.stacks; }
 function plagueOnPlayerHit123(src, dmg){ if(!src || !(dmg>0)) return; plagueApply123(src.type); } /* WAVE-123-NORWAY：接觸／敵彈真入傷先疊瘟疫（同 frostOnPlayerHit121 同一禮儀） */
-function boundaryDmg123(){ return (gearTier("po-boundary123")>0)? NORWAY123.boundary.gearDmg : NORWAY123.boundary.dmg; } /* WAVE-123-NORWAY：邊界穿越傷（斷界放輕，印＝計） */
-function boundarySlowMul123(){ return (gearTier("po-boundary123")>0)? NORWAY123.boundary.gearSlowMul : NORWAY123.boundary.slowMul; } /* WAVE-123-NORWAY：邊界緩速倍率（斷界放輕，印＝計） */
-function boundarySlowS123(){ return (hasOp("yuejie123"))? NORWAY123.boundary.opSlowS : NORWAY123.boundary.slowS; } /* WAVE-123-NORWAY：邊界緩速秒數（越界縮短，印＝計） */
+function boundaryDmg123(){return _nhGearProp("po-boundary123",()=>NORWAY123.boundary,"gearDmg","dmg");} /* WAVE-123-NORWAY：邊界穿越傷（斷界放輕，印＝計） */
+function boundarySlowMul123(){return _nhGearProp("po-boundary123",()=>NORWAY123.boundary,"gearSlowMul","slowMul");} /* WAVE-123-NORWAY：邊界緩速倍率（斷界放輕，印＝計） */
+function boundarySlowS123(){return _nhOpProp("yuejie123",()=>NORWAY123.boundary,"opSlowS","slowS");} /* WAVE-123-NORWAY：邊界緩速秒數（越界縮短，印＝計） */
 function norwayBoundarySpdMul123(){ const c=(G)?G.norway123:null; return (c && (c.slowT||0)>0)? boundarySlowMul123() : 1; } /* WAVE-123-NORWAY：邊界緩速玩家移速（movement 消費，印＝計） */
 function boundaryLine123(e){ return { x1:e.x-NORWAY123.boundary.len/2, x2:e.x+NORWAY123.boundary.len/2, y:e.y }; } /* WAVE-123-NORWAY：戴爾德加斯特界線幾何（畫線同判定同一把尺） */
 function boundaryCrossed123(e, prevX, prevY, x, y){ if(!e) return false; const L=boundaryLine123(e); const a=prevY-L.y, b=y-L.y; if(a===0||b===0||(a>0)===(b>0)) return false; const t=a/(a-b), cx=prevX+(x-prevX)*t; return cx>=L.x1 && cx<=L.x2; } /* WAVE-123-NORWAY：穿越判定（線段內先算・印＝計） */
@@ -2028,11 +2028,11 @@ const LATVIA122_ELITE_IDS = ["perkons122","laima122","mara122","velnias122"];
 function isLatvia122Type(x){ return _nhIn(LATVIA122_IDS,x); }
 function isLatviaElite122Type(x){ return _nhIn(LATVIA122_ELITE_IDS,x); }
 function latviaGateOpen122(){ return _nhGatePath("latviaGateOpen122","laima122","inuit121"); } /* WAVE-122-LATVIA：通關極北裂境（上一波裂境）／獻納／試煉三路開門 */
-function twinHpFrac122(){ return (gearTier("po-twin122")>0)? LATVIA122.twin.gearHpFrac : LATVIA122.twin.hpFrac; } /* WAVE-122-LATVIA：雙生血比例（破雙生放輕 — latviaOnKill122 消費，印＝計） */
+function twinHpFrac122(){return _nhGearProp("po-twin122",()=>LATVIA122.twin,"gearHpFrac","hpFrac");} /* WAVE-122-LATVIA：雙生血比例（破雙生放輕 — latviaOnKill122 消費，印＝計） */
 function twinStats122(type){ const c=MONSTER_CORE[type]; if(!c) return null; return { count:LATVIA122.twin.count, hp:Math.round(c.base.hp*twinHpFrac122()), dmg:Math.round(c.base.dmg*LATVIA122.twin.dmgMul) }; } /* WAVE-122-LATVIA：雙生卡面數值（core 本體計・印＝計） */
-function thunderDmg122(){ return (gearTier("po-thunder122")>0)? LATVIA122.thunder.gearDmg : LATVIA122.thunder.dmg; } /* WAVE-122-LATVIA：雷霆印記引爆傷（引雷印加強，印＝計） */
-function thunderChainDmg122(){ return (gearTier("po-thunder122")>0)? LATVIA122.thunder.gearChainDmg : LATVIA122.thunder.chainDmg; } /* WAVE-122-LATVIA：雷霆印記連鎖傷（引雷印加強，印＝計） */
-function thunderChainN122(){ return (hasOp("zhaolei122"))? LATVIA122.thunder.opChainN : LATVIA122.thunder.chainN; } /* WAVE-122-LATVIA：雷霆印記連鎖目標數（招雷 +1，印＝計） */
+function thunderDmg122(){return _nhGearProp("po-thunder122",()=>LATVIA122.thunder,"gearDmg","dmg");} /* WAVE-122-LATVIA：雷霆印記引爆傷（引雷印加強，印＝計） */
+function thunderChainDmg122(){return _nhGearProp("po-thunder122",()=>LATVIA122.thunder,"gearChainDmg","chainDmg");} /* WAVE-122-LATVIA：雷霆印記連鎖傷（引雷印加強，印＝計） */
+function thunderChainN122(){return _nhOpProp("zhaolei122",()=>LATVIA122.thunder,"opChainN","chainN");} /* WAVE-122-LATVIA：雷霆印記連鎖目標數（招雷 +1，印＝計） */
 function thunderMarkOnHit122(e, srcKey){ if(!e || e.dead || !(e.hp>0) || !isLatvia122Type(e.type)) return 0; if(!srcKey || !WEAPONS[srcKey]) return e.thunder122||0;
   e.thunder122=(e.thunder122||0)+1; if(e.thunder122<LATVIA122.thunder.hits) return e.thunder122;
   e.thunder122=0; const dmg=thunderDmg122(), cdmg=thunderChainDmg122(); e.hp-=dmg;
@@ -2081,8 +2081,8 @@ function frostStacks121(){ const c=(G)?G.frost121:null; return c? (c.stacks||0):
 function frostFrozen121(){ const c=(G)?G.frost121:null; return !!(c && (c.freezeT||0)>0); }
 function frostSpdMul121(){ if(frostFrozen121()) return 0; const n=frostStacks121(), F=FROST121.frost; const gear=(gearTier("po-frost121")>0); if(n>=F.tier2) return gear? F.gearSpd2 : F.spd2; if(n>=F.tier1) return gear? F.gearSpd1 : F.spd1; return 1; } /* WAVE-121-INUIT：寒意移速（3 層／6 層兩檔・裂寒放輕 — movement 消費，印＝計） */
 function frostAtkMul121(){ const n=frostStacks121(), F=FROST121.frost; if(n<F.tier2) return 1; return (gearTier("po-frostatk121")>0)? F.gearAtk2 : F.atk2; } /* WAVE-121-INUIT：寒意攻速（6 層起・暖骨放輕 — weapons cd 消費，印＝計） */
-function frostFreezeS121(){ return (gearTier("po-frostatk121")>0)? FROST121.frost.gearFreezeS : FROST121.frost.freezeS; } /* WAVE-121-INUIT：寒意凍結秒數（暖骨縮短，印＝計） */
-function frostDecayS121(){ return (hasOp("guanshuang121"))? FROST121.frost.opDecayS : FROST121.frost.decayS; } /* WAVE-121-INUIT：寒意衰減間隔（觀霜加快，印＝計） */
+function frostFreezeS121(){return _nhGearProp("po-frostatk121",()=>FROST121.frost,"gearFreezeS","freezeS");} /* WAVE-121-INUIT：寒意凍結秒數（暖骨縮短，印＝計） */
+function frostDecayS121(){return _nhOpProp("guanshuang121",()=>FROST121.frost,"opDecayS","decayS");} /* WAVE-121-INUIT：寒意衰減間隔（觀霜加快，印＝計） */
 function frostApply121(srcType){ if(!isFrost121Type(srcType)) return frostStacks121(); const c=frostState121(); if(!c||!G.player) return frostStacks121();
   if((c.freezeT||0)>0){ c.freezeT=0; c.stacks=0; c.decayT=0; dmgNum(G.player.x, G.player.y-52, "破冰 — 寒意清零", "#cfe8f2", true); return 0; } /* 凍結期間受擊破冰，層數清零（印明） */
   c.stacks=Math.min(FROST121.frost.maxStacks, (c.stacks||0)+1); c.decayT=0;
@@ -2172,10 +2172,10 @@ const JAPAN2_IDS = ["yukionna119","jorogumo119","tsuchigumo119","rokurokubi119",
 const JAPAN2_POOL_IDS = ["yukionna119","jorogumo119","tsuchigumo119","rokurokubi119","ushioni119","umibozu119","nurikabe119"];
 function isJapan2Type119(x){ return _nhIn(JAPAN2_IDS,x); }
 function japan2GateOpen119(){ return _nhGatePath("japan2GateOpen119","seimei119","tartarus"); } /* WAVE-119-JAPAN2：通關塔爾塔羅斯裂境（上一波裂境）／獻納／試煉三路開門 */
-function hyakkiLinkMul119(){ return (gearTier("po-hyakki119")>0)? HYAKKI119.gearLinkMul : HYAKKI119.linkMul; }
-function fubukiRadius119(){ return (gearTier("po-fubuki119")>0)? FUBUKI119.gearRadius : FUBUKI119.radius; }
-function fubukiSlowMul119(){ return (hasOp("xueta119"))? FUBUKI119.opSlowMul : FUBUKI119.slowMul; }
-function itoDurS119(){ return (hasOp("duansi119"))? ITOLAO119.opDurS : ITOLAO119.durS; }
+function hyakkiLinkMul119(){return _nhGearProp("po-hyakki119",()=>HYAKKI119,"gearLinkMul","linkMul");}
+function fubukiRadius119(){return _nhGearProp("po-fubuki119",()=>FUBUKI119,"gearRadius","radius");}
+function fubukiSlowMul119(){return _nhOpProp("xueta119",()=>FUBUKI119,"opSlowMul","slowMul");}
+function itoDurS119(){return _nhOpProp("duansi119",()=>ITOLAO119,"opDurS","durS");}
 function itoSlowMul119(){ return (hasRuneCond("oeyamaWard119"))? ITOLAO119.runeSlowMul : ITOLAO119.slowMul; }
 function japan2State119(){ if(!G) return null; if(!G.japan2119) G.japan2119={ fubukiOn:false, itoT:0 }; return G.japan2119; }
 function hyakkiSummon119(e){ if(!e || !G || typeof spawnEnemy!=="function") return 0;
@@ -2308,7 +2308,7 @@ const SWISS_IDS = ["tatzelwurm117","barbegazi117","dahu117","icemaiden117","senn
 const SWISS_POOL_IDS = ["tatzelwurm117","barbegazi117","dahu117","icemaiden117","sennentuntschi117","toggeli117","fanggen117"];
 function isSwissType117(x){ return _nhIn(SWISS_IDS,x); }
 function swissGateOpen117(){ return _nhGatePath("swissGateOpen117","saintbernard117","dutch"); } /* WAVE-117-SWISS：通關荷蘭裂境（上一波裂境）／獻納／試煉三路開門 */
-function dahuTeleS117(){ return (hasOp("guan-contour117")) ? DAHU_CONTOUR.opTeleS : DAHU_CONTOUR.teleS; }
+function dahuTeleS117(){return _nhOpProp("guan-contour117",()=>DAHU_CONTOUR,"opTeleS","teleS");}
 function dahuContourMul117(){ let m=DAHU_CONTOUR.contourMul; if(gearTier("po-contour117")>0) m=Math.min(m, DAHU_CONTOUR.gearContourMul); if(hasRuneCond("slopeWard117")) m=Math.min(m, 1+(DAHU_CONTOUR.contourMul-1)*DAHU_CONTOUR.runeBonusFrac); return m; } /* WAVE-117-SWISS：等高加成（破坡裝備技壓到 gearContourMul・破坡符加成減半，齊備取低者） */
 function dahuGradient117(x, y){ return { gx:Math.cos(x/430)/430, gy:-Math.sin(y/390)/390 }; } /* WAVE-117-SWISS：裂境坡面梯度場（等高線切線＝梯度垂直向） */
 function dahuMode117(e, dx, dy){ const g=dahuGradient117(e.x, e.y), gl=Math.hypot(g.gx, g.gy)||1, dl=Math.hypot(dx, dy)||1; const alongSlope=(dx*g.gx+dy*g.gy)/(dl*gl); const align=Math.sqrt(Math.max(0, 1-alongSlope*alongSlope)); const mode=align>=Math.SQRT1_2? "contour" : (alongSlope>0? "up" : "down"); return { mode:mode, align:align, alongSlope:alongSlope }; } /* WAVE-117-SWISS：方向分類（等高線／上坡／下坡・怪身 pill 印呢個） */
@@ -2317,7 +2317,7 @@ function dahuSpdFactor117(e){ if(!e || e.type!=="dahu117") return 1; if(!G||!G.p
 function dahuTurnState117(e, now){ const cyc=DAHU_CONTOUR.turnCycleS, t=(now!==undefined? now : ((G)? (G.time||0) : 0)) + ((e&&e.phase)||0); const idx=Math.floor(t/cyc), phase=t-idx*cyc, tele=dahuTeleS117(); const side=(idx%2===0)? 1 : -1; const inTele=phase>=cyc-tele; return { side:side, nextSide:-side, telegraph:inTele, teleLeftS:inTele? (cyc-phase) : 0, phaseS:phase }; } /* WAVE-117-SWISS：轉向狀態（每 turnCycleS 秒翻行進側・之前 teleS 秒 telegraph） */
 function frostCap117(){ return (hasRuneCond("hearthWard117")) ? FROSTBEARD.runeMaxStacks : FROSTBEARD.maxStacks; }
 function frostSlowPer117(){ return (gearTier("po-frost117")>0) ? FROSTBEARD.gearSlowPerStack : FROSTBEARD.slowPerStack; }
-function frostFreezeS117(){ return (hasOp("jie-frost117")) ? FROSTBEARD.opFreezeS : FROSTBEARD.freezeS; }
+function frostFreezeS117(){return _nhOpProp("jie-frost117",()=>FROSTBEARD,"opFreezeS","freezeS");}
 function frostStackState117(){ if(!G) return null; if(!G.frostStack117) G.frostStack117={ stacks:0, decayT:0 }; return G.frostStack117; }
 function frostStacks117(){ const c=(G)?G.frostStack117:null; return c? (c.stacks||0): 0; }
 function frostPlayerSpdMul117(){ const n=frostStacks117(); if(!n || !swissGateOpen117()) return 1; return 1 - n*frostSlowPer117(); } /* WAVE-117-SWISS：結霜每層玩家移速（玩家移速鏈消費） */
@@ -2361,7 +2361,7 @@ const DUTCH_IDS = ["wittewieven116","kabouter116","nachtmerrie116","bokkenrijder
 const DUTCH_POOL_IDS = ["wittewieven116","kabouter116","nachtmerrie116","bokkenrijders116","ellert116","brammert116","dwaallicht116","canalmist116"];
 function isDutchType116(x){ return _nhIn(DUTCH_IDS,x); }
 function dutchGateOpen116(){ return _nhGatePath("dutchGateOpen116","sinterklaas116","swahili"); } /* WAVE-116-DUTCH：通關斯瓦希里海岸裂境（上一波裂境）／獻納／試煉三路開門 */
-function windmillWarnS116(){ return (hasOp("guan-windmill116")) ? WINDMILL_CYCLE.opWarnS : WINDMILL_CYCLE.warnS; }
+function windmillWarnS116(){return _nhOpProp("guan-windmill116",()=>WINDMILL_CYCLE,"opWarnS","warnS");}
 function windmillCycleS116(){ return WINDMILL_CYCLE.calmS + windmillWarnS116() + WINDMILL_CYCLE.windowS; }
 function windmillPhaseAt116(x){ return _nhPhaseAt3(x,()=>WINDMILL_CYCLE.calmS,()=>windmillWarnS116(),"calm","warn","wind"); }
 function dutchWindmillPhase116(){ if(!G||!dutchGateOpen116()) return "calm"; return windmillPhaseAt116((G.time||0)%windmillCycleS116()); }
@@ -2372,7 +2372,7 @@ function tideStackState116(){return _nhStateStacks("tideStack116");}
 function tideStacks116(){ const c=(G)?G.tideStack116:null; return c? (c.stacks||0): 0; }
 function tideCap116(){ return (gearTier("po-tide116")>0) ? TIDE_STACK116.gearMaxStacks : TIDE_STACK116.maxStacks; }
 function tidePer116(){ return (hasRuneCond("tideWard116")) ? { spd:TIDE_STACK116.runeSpdPerStack, atk:TIDE_STACK116.runeAtkPerStack } : { spd:TIDE_STACK116.spdPerStack, atk:TIDE_STACK116.atkPerStack }; }
-function tideRootS116(){ return (hasOp("wen-tide116")) ? TIDE_STACK116.opRootS : TIDE_STACK116.rootS; }
+function tideRootS116(){return _nhOpProp("wen-tide116",()=>TIDE_STACK116,"opRootS","rootS");}
 function tideSpdFactor116(e){ if(!e||!isDutchType116(e.type)) return 1; const n=tideStacks116(); if(!n || !dutchGateOpen116()) return 1; return 1 + n*tidePer116().spd; }
 function tideAtkFactor116(){ const n=tideStacks116(); if(!n || !dutchGateOpen116()) return 1; return 1 + n*tidePer116().atk; }
 function windmarkMul116(srcKey, e){return _nhWeaponMark(srcKey,"windmark116",()=>(e && isDutchType116(e.type) && dutchWindmillPhase116()==="wind")? WINDMILL_CYCLE.weaponMarkMul : 1);} /* WAVE-116-DUTCH 風車標武器：順風窗打荷蘭系 ×1.30 — damageEnemy 消費 */
@@ -2419,10 +2419,10 @@ function isSwahiliFamily115(x){ return SWAHILI_FAMILY_IDS115.indexOf(x)>=0;}
 function isFlyer115(x){ return FLYER_IDS115.indexOf(x)>=0;}
 function isVeil115(x){ return VEIL_IDS115.indexOf(x)>=0;}
 function swahiliGateOpen115(){ if(!SAVE) return false; if(SAVE.swahiliGateOpen115) return true; if(SAVE.keeper && SAVE.keeper.swahili115) return true; return!!((SAVE.zoneClear||{}).england);} /* WAVE-115-SWAHILI：通關溫莎裂境（上一波裂境）／獻納／試煉三路開門 */
-function swoopRadius115(){ return (gearTier("po-swoop115")>0)? SWAHILI115.swoop.gearRadius: SWAHILI115.swoop.radius;}
-function swoopTeleS115(){ return (hasOp("huanswoop115"))? SWAHILI115.swoop.opTeleS: SWAHILI115.swoop.teleS;}
-function veilS115(){ return (gearTier("po-veil115")>0)? SWAHILI115.veil.gearVeilS: SWAHILI115.veil.veilS;}
-function veilTeleS115(){ return (hasOp("zhaowu115"))? SWAHILI115.veil.opTeleS: SWAHILI115.veil.teleS;}
+function swoopRadius115(){return _nhGearProp("po-swoop115",()=>SWAHILI115.swoop,"gearRadius","radius");}
+function swoopTeleS115(){return _nhOpProp("huanswoop115",()=>SWAHILI115.swoop,"opTeleS","teleS");}
+function veilS115(){return _nhGearProp("po-veil115",()=>SWAHILI115.veil,"gearVeilS","veilS");}
+function veilTeleS115(){return _nhOpProp("zhaowu115",()=>SWAHILI115.veil,"opTeleS","teleS");}
 function playerHit115(dmg, label, color){ let dealt=0; if(G && G.player && G.player.hp>0 && canDamagePlayer()){ let gd=Math.max(1, dmg-effArmor()); { const rd=rollDefence(gd, true); gd=rd.dmg; if(!rd.dodged ) gd=soakShield(gd);} if(gd>0){ G.player.hp-=gd; dealt=gd; if(true) G.player.mercyT=MERCY_MS/1000; dmgNum(G.player.x, G.player.y-26, "-"+gd+" "+label, color, false); updateHUD(); if(G.player.hp<=0){ G.player.hp=0; die(); } } } return dealt;} /* WAVE-115-SWAHILI：落點傷結算共用（印＝計） */
 function swoopArm115(e, px, py){ if(!e || !isFlyer115(e.type)) return 0; const dx=px-e.x, dy=py-e.y, d=Math.hypot(dx,dy)||1; e.swoopX115=px+dx/d*SWAHILI115.swoop.behind; e.swoopY115=py+dy/d*SWAHILI115.swoop.behind; e.swoopArmed115=1; return 1;}
 function swoopWouldHit115(e, px, py){ if(!e || !e.swoopArmed115) return false; return Math.hypot(px-e.swoopX115, py-e.swoopY115)<=swoopRadius115();}
@@ -2494,7 +2494,7 @@ function isEnglandType114(x){ return _nhIn(ENGLAND_IDS,x); }
 function isEnglandFamily114(x){ return ENGLAND_FAMILY_IDS114.indexOf(x)>=0;}
 function isHound114(x){ return HOUND_IDS114.indexOf(x)>=0;}
 function englandGateOpen114(){ if(!SAVE) return false; if(SAVE.englandGateOpen114) return true; if(SAVE.keeper && SAVE.keeper.england114) return true; return!!((SAVE.zoneClear||{}).dogon);} /* WAVE-114-ENGLAND：通關多貢裂境（上一波裂境）／獻納／試煉三路開門 */
-function hornInterval114(){ return (hasOp("yanhao114"))? ENGLAND114.horn.opIntervalS: ENGLAND114.horn.intervalS;}
+function hornInterval114(){return _nhOpProp("yanhao114",()=>ENGLAND114.horn,"opIntervalS","intervalS");}
 function hornPcts114(){ const g=(gearTier("po-horn114")>0); return { spd: g? ENGLAND114.horn.gearSpdPct: ENGLAND114.horn.spdPct, dmg: g? ENGLAND114.horn.gearDmgPct: ENGLAND114.horn.dmgPct};}
 function hornBuffApply114(e){ if(!e || !isHound114(e.type) || e.dead || !(e.hp>0)) return 0; if(e.hornBuffT114>0){ e.hornBuffT114=ENGLAND114.horn.durS; return 1;} const p=hornPcts114(); e._hornBaseSpd114=e.spd; e._hornBaseDmg114=e.dmg; e.spd=Math.round(e.spd*(1+p.spd/100)); e.dmg=Math.round(e.dmg*(1+p.dmg/100)); e.hornBuffT114=ENGLAND114.horn.durS; dmgNum(e.x, e.y-(e.r||14)-26, "獵號加持 速+"+p.spd+"% 攻+"+p.dmg+"%", "#c9a13a", false); return 1;}
 function hornBuffExpire114(e){ if(!e || !(e.hornBuffT114>0)) return 0; e.hornBuffT114=0; if(e._hornBaseSpd114!==undefined) e.spd=e._hornBaseSpd114; if(e._hornBaseDmg114!==undefined) e.dmg=e._hornBaseDmg114; return 1;}
@@ -2502,8 +2502,8 @@ function hornCall114(herne){ if(!herne || herne.type!=="herne114" || !englandGat
 function hornSpawn114(e){ if(!e || e.type!=="herne114") return 0; e.hornT114=hornInterval114(); e.hornArmed114=0; return 1;} /* WAVE-114-ENGLAND：獵號起計（spawnEnemy 出世嗰點呼叫） */
 function hornmarkMul114(srcKey, e){return _nhWeaponMark(srcKey,"hornmark114",()=>(e && e.type==="herne114")? ENGLAND114.horn.weaponMarkMul: 1);} /* WAVE-114-ENGLAND 獵號標武器：打赫恩 ×1.30 — damageEnemy 消費 */
 function hornRuneMul114(e){ return (e && e.type==="herne114" && hasRuneCond("hornWard114"))? ENGLAND114.horn.runeMul: 1;} /* WAVE-114-ENGLAND 英格蘭符：對赫恩傷害 ×1.20 — damageEnemy 消費 */
-function leapRadius114(){ return (gearTier("po-leap114")>0)? ENGLAND114.leap.gearRadius: ENGLAND114.leap.radius;}
-function leapTeleS114(){ return (hasOp("huantiao114"))? ENGLAND114.leap.opTeleS: ENGLAND114.leap.teleS;}
+function leapRadius114(){return _nhGearProp("po-leap114",()=>ENGLAND114.leap,"gearRadius","radius");}
+function leapTeleS114(){return _nhOpProp("huantiao114",()=>ENGLAND114.leap,"opTeleS","teleS");}
 function leapArm114(e, px, py){ if(!e || e.type!=="springjack114") return 0; const dx=px-e.x, dy=py-e.y, d=Math.hypot(dx,dy)||1; e.leapX114=px+dx/d*ENGLAND114.leap.behind; e.leapY114=py+dy/d*ENGLAND114.leap.behind; e.leapArmed114=1; return 1;}
 function leapWouldHit114(e, px, py){ if(!e || !e.leapArmed114) return false; return Math.hypot(px-e.leapX114, py-e.leapY114)<=leapRadius114();}
 function leapLand114(e){ if(!e || e.type!=="springjack114" || !e.leapArmed114) return 0; e.x=e.leapX114; e.y=e.leapY114; e.leapArmed114=0; let dealt=0; if(G && G.player && G.player.hp>0 && leapWouldHit114({leapArmed114:1, leapX114:e.x, leapY114:e.y}, G.player.x, G.player.y) && canDamagePlayer()){ let gd=Math.max(1, ENGLAND114.leap.dmg-effArmor()); { const rd=rollDefence(gd, true); gd=rd.dmg; if(!rd.dodged ) gd=soakShield(gd);} if(gd>0){ G.player.hp-=gd; dealt=gd; if(true) G.player.mercyT=MERCY_MS/1000; dmgNum(G.player.x, G.player.y-26, "-"+gd+" 彈跳襲擊", "#7ad0e8", false); updateHUD(); if(G.player.hp<=0){ G.player.hp=0; die(); } } } return dealt;} /* WAVE-114-ENGLAND：彈跳落點結算（圈入受印明傷・圈外控制唔受傷・ENGLAND114 單一出處） */
@@ -2568,8 +2568,8 @@ function isDogonFamily113(x){ return DOGON_FAMILY_IDS113.indexOf(x)>=0;}
 function isSiriusBond113(x){ return SIRIUS_BOND_IDS113.indexOf(x)>=0;}
 function isYuruguGuile113(x){ return YURUGU_GUILE_IDS113.indexOf(x)>=0;}
 function dogonGateOpen113(){ if(!SAVE) return false; if(SAVE.dogonGateOpen113) return true; if(SAVE.keeper && SAVE.keeper.dogon113) return true; return!!((SAVE.zoneClear||{}).hausa);} /* WAVE-113-DOGON：通關豪薩裂境（上一波裂境）／獻納／試煉三路開門 */
-function siriusShareFrac113(){ return (gearTier("po-sirius113")>0)? DOGON113.bond.gearShare: DOGON113.bond.share;}
-function siriusReviveS113(){ return (hasOp("duanxing113"))? DOGON113.bond.opReviveS: DOGON113.bond.reviveS;}
+function siriusShareFrac113(){return _nhGearProp("po-sirius113",()=>DOGON113.bond,"gearShare","share");}
+function siriusReviveS113(){return _nhOpProp("duanxing113",()=>DOGON113.bond,"opReviveS","reviveS");}
 function siriusPair113(a,b){ if(!a||!b||a===b) return 0; a.siriusMate113=b; b.siriusMate113=a; a.siriusWait113=0; b.siriusWait113=0; return 1;}
 function siriusSpawn113(e){ if(!e || !isSiriusBond113(e.type) || !dogonGateOpen113()) return 0; if(G && G._siriusPending113 && G._siriusPending113!==e){ const p=G._siriusPending113; G._siriusPending113=null; return siriusPair113(e,p);} if(G && G.enemies){ for(const o of G.enemies){ if(o!==e && !o.dead && o.hp>0 && isSiriusBond113(o.type) && (!o.siriusMate113 || o.siriusMate113.dead)) return siriusPair113(e,o);} { G._siriusPending113=e; const p=spawnEnemy(e.type, e.x+30, e.y, !!e.elite); G._siriusPending113=null; if(p && p.siriusMate113===e) return 1; } } e.siriusWait113=1; return 0;} /* WAVE-113-DOGON：雙星共命成對出世（spawnEnemy 出世嗰點呼叫・DOGON113 單一出處） */
 function siriusShare113(e, dmg){ if(!e || !(dmg>0) || !isSiriusBond113(e.type)) return dmg; const m=e.siriusMate113; if(!m || m.dead || !(m.hp>0)) return dmg; const sh=dmg*siriusShareFrac113(); if(sh>0){ m.hp-=sh; dmgNum(m.x, m.y-(m.r||14)-22, "雙星分攤", "#7ad0e8", false); if(m.hp<=0 && !m.dead) killEnemy(m);} return dmg-sh;} /* WAVE-113-DOGON：雙星 50/50 分攤（破星 100/0・DOGON113 單一出處・印＝計） */
@@ -2577,7 +2577,7 @@ function siriusmarkMul113(srcKey, e){return _nhWeaponMark(srcKey,"siriusmark113"
 function siriusRuneMul113(e){ return (e && isSiriusBond113(e.type) && hasRuneCond("siriusWard113"))? DOGON113.bond.runeMul: 1;} /* WAVE-113-DOGON 天狼符：對雙星怪傷害 ×1.20 — damageEnemy 消費 */
 function guilemarkMul113(srcKey, e){return _nhWeaponMark(srcKey,"guilemark113",()=>(e && isYuruguGuile113(e.type))? DOGON113.guile.weaponMarkMul: 1);} /* WAVE-113-DOGON 狐火標武器：打詭道怪 ×1.30 — damageEnemy 消費 */
 function guileRuneMul113(e){ return (e && isYuruguGuile113(e.type) && hasRuneCond("foxWard113"))? DOGON113.guile.runeMul: 1;} /* WAVE-113-DOGON 多貢符・白狐（白狐符）：對詭道怪傷害 ×1.15 — damageEnemy 消費 */
-function guileHintS113(){ return (hasOp("mingmu113"))? DOGON113.guile.opHintS: DOGON113.guile.hintS;}
+function guileHintS113(){return _nhOpProp("mingmu113",()=>DOGON113.guile,"opHintS","hintS");}
 function guileFakeMarked113(){ return (gearTier("po-guile113")>0);}
 function guileArm113(e, fakeDir){ if(!e || !isYuruguGuile113(e.type)) return 0; e.guileFakeDir113=fakeDir; e.guileTrueDir113=fakeDir+Math.PI; e.guileArmed113=1; e.guileFakeMarked113=guileFakeMarked113()?1:0; return 1;}
 function guileHintActive113(e){ return !!(e && e.guileArmed113 && (e.guileT113||0)<=guileHintS113() && (e.guileT113||0)>0);}
@@ -2637,7 +2637,7 @@ const HAUSA_FAMILY_IDS112 = ["dodo112","dodanniya112","gizo112","doguwa112","sar
 function isHausaType112(x){ return _nhIn(HAUSA_IDS,x); }
 function isHausaFamily112(x){ return HAUSA_FAMILY_IDS112.indexOf(x)>=0;}
 function hausaGateOpen112(){ if(!SAVE) return false; if(SAVE.hausaGateOpen112) return true; if(SAVE.keeper && SAVE.keeper.hausa112) return true; return!!((SAVE.zoneClear||{}).colombia);} /* WAVE-112-HAUSA：通關哥倫比亞裂境（上一波裂境）／獻納／試煉三路開門 */
-function boriChance112(){ return (hasOp("anling112"))? HAUSA112.bori.opChance: HAUSA112.bori.chance;}
+function boriChance112(){return _nhOpProp("anling112",()=>HAUSA112.bori,"opChance","chance");}
 function boriBonusJade112(){ return (hasRuneCond("hausaWard112"))? HAUSA112.bori.runeBonusJade: HAUSA112.bori.bonusJade;}
 function boriRoll112(e, roll){ if(!e || e.bori112 || e.type==="sarkiwell112" ||!isHausaFamily112(e.type) ||!hausaGateOpen112()) return 0; if(!(roll < boriChance112())) return 0; const gear=(gearTier("po-bori112")>0); const hpM=gear? HAUSA112.bori.gearHpMul: HAUSA112.bori.hpMul; const dmgM=gear? HAUSA112.bori.gearDmgMul: HAUSA112.bori.dmgMul; e.bori112=1; e.hp*=hpM; e.maxHp*=hpM; e.dmg*=dmgM; e.spd*=HAUSA112.bori.spdMul; dmgNum(e.x, e.y-(e.r||14)-26, "bori 附身", "#d8a03a", false); return 1;} /* WAVE-112-HAUSA：bori 附身出世擲骰（退靈增益減半・HAUSA112 單一出處・印＝計） */
 function boriSpawn112(e){ const r=rng(); return boriRoll112(e, r);} /* WAVE-112-HAUSA：spawnEnemy 出世嗰點呼叫 */
@@ -2647,7 +2647,7 @@ function wellRewardJade112(){ let n=HAUSA112.well.rewardJade; if(hasRuneCond("we
 function sarkiWellInit112(e){ if(!e||e.type!=="sarkiwell112") return null; if(!e.wellRings112){ e.wellRings112=[]; for(let i=0;i<HAUSA112.well.count;i++) e.wellRings112.push({ hp:(e.maxHp||1)*HAUSA112.well.hpFrac, maxHp:(e.maxHp||1)*HAUSA112.well.hpFrac, broken:false});} return e.wellRings112;}
 function sarkiWellHit112(e, dmg){ if(!e||e.type!=="sarkiwell112"||!(dmg>0)) return 0; const rings=sarkiWellInit112(e); let n=0; for(const h of rings){ if(h.broken) continue; h.hp-=dmg; if(h.hp<=0){ h.broken=true; n++; e.dmg=Math.max(1, Math.round((e.dmg||1)*HAUSA112.well.breakDmgMul)); if(SAVE){ if(!SAVE.materials) SAVE.materials={}; SAVE.materials[HAUSA112.well.matName]=(SAVE.materials[HAUSA112.well.matName]||0)+1;} dropJade(e.x, e.y, wellRewardJade112()); dmgNum(e.x, e.y-(e.r||14)-30, "破位！破 — "+HAUSA112.well.matName+" ×1＋"+wellRewardJade112()+" 玉・井蛇攻擊 ×"+fmtMul(HAUSA112.well.breakDmgMul), "#f2c94c", true);} break;} return n;} /* WAVE-112-HAUSA：雙井環破位（每環本體 ×0.20・破環獎勵＋歸屬印明・HAUSA112 單一出處） */
 function sarkiWellBreakTable112(){ const vc=MONSTER_CORE.sarkiwell112; return "<b style='color:var(--gold)'>破位表</b>：薩爾基井蛇雙井環 — 每環血＝本體 ×"+HAUSA112.well.hpFrac+"（core 本體 "+(vc?vc.base.hp:"?")+"，入巢同步重算）；破一環：<b>"+HAUSA112.well.matName+" ×1 ＋ "+wellRewardJade112()+" 玉</b>即入袋、井蛇攻擊 ×"+fmtMul(HAUSA112.well.breakDmgMul)+"（歸屬：破環嗰下印明）。";} /* WAVE-112-HAUSA：巢穴卡破位表（HAUSA112 單一出處・印＝計） */
-function kusuguEventJade112(){ return (hasOp("tingjing112"))? HAUSA112.event.opJade: HAUSA112.event.jade;}
+function kusuguEventJade112(){return _nhOpProp("tingjing112",()=>HAUSA112.event,"opJade","jade");}
 function kusuguEventStart112(){ if(!G||!hausaGateOpen112()) return 0; G.kusuguT112=HAUSA112.event.durationS; if(SAVE&&!SAVE.kusuguSeen112){ SAVE.kusuguSeen112=1; persistSave();} return G.kusuguT112;} /* WAVE-112-HAUSA：庫蘇古井事件起計（HAUSA112 單一出處） */
 const BORI112_STR = { zh:"bori 附身：豪薩系怪（名冊＋精英，巢主除外）出世 {chance}% 被 bori 靈附身（安靈算子 {opChance}%）— 頭頂印「bori 附身」，血 ×{hp}、攻 ×{dmg}、速 ×{spd}（退靈裝備技增益減半：血 ×{ghp}、攻 ×{gdmg}），擊殺額外 +{bonus} 玉（豪薩符 +{rbonus} 玉）。未開豪薩門唔附身。", en:"Bori Possession: Hausa kinds (roster + elites, not the lair boss) spawn possessed by a bori spirit {chance}% of the time (Spirit-Stilling operator {opChance}%) — marked 'bori' overhead, HP x{hp}, damage x{dmg}, speed x{spd} (Spirit-Repelling gear halves the buff: HP x{ghp}, damage x{gdmg}); slaying one grants +{bonus} extra jade (Hausa Sigil +{rbonus}). No possession before the gate opens.", ja:"bori 附身：豪薩系（名冊＋精鋭、巣主除く）は出現時 {chance}% で bori 霊に憑かれる（安霊術子 {opChance}%）— 頭上に「bori 附身」、血 ×{hp}、攻 ×{dmg}、速 ×{spd}（退霊装備技で増益半減：血 ×{ghp}、攻 ×{gdmg}）、討伐で玉 +{bonus}（豪薩符 +{rbonus}）。開門前は附身なし。", ko:"bori 빙의: 하우사계(명부+정예, 소주 제외)는 출현 시 {chance}% 확률로 bori 영에 빙의된다(안령 연산자 {opChance}%) — 머리 위에 'bori 빙의' 표시, 체력 ×{hp}, 공격 ×{dmg}, 속도 ×{spd}(퇴령 장비기 증익 절반: 체력 ×{ghp}, 공격 ×{gdmg}), 처치 시 옥 +{bonus}(하우사 부적 +{rbonus}). 개문 전에는 빙의 없음."};
 function boriRuleLine112(){ const C=HAUSA112.bori; return L(BORI112_STR).replace("{chance}", String(Math.round(C.chance*100))).replace("{opChance}", String(Math.round(C.opChance*100))).replace("{hp}", fmtMul(C.hpMul)).replace("{dmg}", fmtMul(C.dmgMul)).replace("{spd}", fmtMul(C.spdMul)).replace("{ghp}", fmtMul(C.gearHpMul)).replace("{gdmg}", fmtMul(C.gearDmgMul)).replace("{bonus}", String(C.bonusJade)).replace("{rbonus}", String(C.runeBonusJade));} /* WAVE-112-HAUSA：bori 附身規則行（四語・出自 HAUSA112 單一出處・印＝計） */
@@ -2705,9 +2705,9 @@ function collectGoldGrain111(pk){ if(!G||!pk) return 0; G.goldGrains111=(G.goldG
 function goldGrainsTick111(dt){ if(!G||!G.pickups) return 0; let gone=0; G.pickups=G.pickups.filter(pk=>{ if(pk.goldGrain111 && (pk.age||0)>=(pk.life111||GOLD_BODY111.shardLifeS)){ gone++; if(typeof burst==="function") burst(pk.x,pk.y,"#c9a13a",6,50,0.4,2); return false; } return true; }); return gone; } /* WAVE-111-COLOMBIA：金粒壽命到期消失（12 秒・印＝計） */
 function goldmarkMul111(srcKey, e){return _nhWeaponMark(srcKey,"goldmark111",()=>(e && isColombiaType111(e.type) && goldPhase111()==="gold")? GOLD_BODY111.weaponMarkMul : 1);} /* WAVE-111-COLOMBIA 金身標武器：黃金身窗打哥倫比亞系 ×1.30 — damageEnemy 消費 */
 function whispermarkMul111(srcKey, e){return _nhWeaponMark(srcKey,"whispermark111",()=>(e && isColombiaType111(e.type) && whisperStacks111()>0)? JUNGLE_WHISPER111.weaponMarkMul : 1);} /* WAVE-111-COLOMBIA 低語標武器：叢林低語在身打哥倫比亞系 ×1.30 — damageEnemy 消費 */
-function whisperCap111(){ return (hasOp("ting-whisper111")) ? JUNGLE_WHISPER111.opCap : JUNGLE_WHISPER111.cap; }
+function whisperCap111(){return _nhOpProp("ting-whisper111",()=>JUNGLE_WHISPER111,"opCap","cap");}
 function whisperStacks111(){ return (G) ? (G.whisperStacks111||0) : 0; }
-function whisperStackEveryS111(){ return (hasOp("zhi-whisper111")) ? JUNGLE_WHISPER111.opStackEveryS : JUNGLE_WHISPER111.stackEveryS; }
+function whisperStackEveryS111(){return _nhOpProp("zhi-whisper111",()=>JUNGLE_WHISPER111,"opStackEveryS","stackEveryS");}
 function whisperNear111(){ if(!G||!G.player||!G.enemies||!colombiaGateOpen111()) return false; const p=G.player; for(const e of G.enemies){ if(e.dead||!(e.hp>0)) continue; if(isColombiaFamily111(e.type) && Math.hypot(p.x-e.x,p.y-e.y)<=JUNGLE_WHISPER111.radius) return true; } return false; }
 function whisperTick111(dt){ if(!G) return 0; G.whisperStacks111=Math.min(whisperCap111(), G.whisperStacks111||0);
   if(whisperNear111()){ G.whisperDecayT111=0; G.whisperT111=(G.whisperT111||0)+dt; while(G.whisperT111>=whisperStackEveryS111()){ G.whisperT111-=whisperStackEveryS111(); if(G.whisperStacks111<whisperCap111()) G.whisperStacks111++; } }
@@ -2767,7 +2767,7 @@ function isSwedenType110(x){ return _nhIn(SWEDEN_IDS,x); }
 function isSwedenFamily110(x){ return SWEDEN_FAMILY_IDS110.indexOf(x)>=0; }
 function isTomteType110(x){ return _nhIn(TOMTE_IDS110,x); }
 function swedenGateOpen110(){ return _nhGatePath("swedenGateOpen110","sweden110","denmark"); } /* WAVE-110-SWEDEN：通關丹麥裂境／獻納／試煉三路開門 */
-function forestMistWarnS110(){ return (hasOp("hou-mist110")) ? FOREST_MIST110.opWarnS : FOREST_MIST110.warnS; }
+function forestMistWarnS110(){return _nhOpProp("hou-mist110",()=>FOREST_MIST110,"opWarnS","warnS");}
 function forestMistPhaseAt110(t, warnS){ const C=FOREST_MIST110, w=(warnS===undefined? C.warnS : warnS); const x=((t%C.cycleS)+C.cycleS)%C.cycleS; return x<C.cycleS-w-C.mistS? "quiet" : (x<C.cycleS-C.mistS? "warn" : "mist"); }
 function forestMistPhase110(){ if(!G||!swedenGateOpen110()) return "quiet"; return forestMistPhaseAt110(G.time||0, forestMistWarnS110()); }
 function forestMistInS110(){ if(!G) return 0; const C=FOREST_MIST110; const x=(((G.time||0)%C.cycleS)+C.cycleS)%C.cycleS; const start=C.cycleS-C.mistS; return x<start? start-x : 0; }
@@ -2778,8 +2778,8 @@ function mistmarkMul110(srcKey, e){return _nhWeaponMark(srcKey,"mistmark110",()=
 function embermarkMul110(srcKey, e){return _nhWeaponMark(srcKey,"embermark110",()=>(e && isSwedenType110(e.type) && hearthEmbersPicked110()>0)? HEARTH_EMBER110.weaponMarkMul : 1);} /* WAVE-110-SWEDEN 燼標武器：本局拾過爐邊燼後打瑞典系 ×1.30 — damageEnemy 消費 */
 function hearthEmberLifeS110(){ return (gearTier("po-ember110")>0) ? HEARTH_EMBER110.gearLifeS : HEARTH_EMBER110.lifeS; }
 function hearthEmbersPicked110(){ return (G) ? (G.hearthEmbers110||0) : 0; }
-function hearthEmberJadeGain110(){ return (hasOp("shou-ember110")) ? HEARTH_EMBER110.opJadeGain : HEARTH_EMBER110.jadeGain; }
-function hearthEmberZoneGain110(){ return (hasOp("shou-ember110")) ? HEARTH_EMBER110.opZoneGain : HEARTH_EMBER110.zoneGain; }
+function hearthEmberJadeGain110(){return _nhOpProp("shou-ember110",()=>HEARTH_EMBER110,"opJadeGain","jadeGain");}
+function hearthEmberZoneGain110(){return _nhOpProp("shou-ember110",()=>HEARTH_EMBER110,"opZoneGain","zoneGain");}
 function hearthEmberGradeCredit110(){ const per=(hasRuneCond("emberWard110"))? HEARTH_EMBER110.runeGradeCreditPer : HEARTH_EMBER110.gradeCreditPer; return Math.min(HEARTH_EMBER110.gradeCreditCap, hearthEmbersPicked110()*per); } /* WAVE-110-SWEDEN：爐邊燼拾取計入獵評 — gradeKill 計時嗰點消費（餘燼符每燼減免加倍・印＝計） */
 function spawnHearthEmber110(e){ if(!e || !G) return 0; if(!G.pickups) G.pickups=[]; G.hearthEmberSeq110=(G.hearthEmberSeq110||0)+1; const kind=(G.hearthEmberSeq110%2===1)? "jade" : "zone"; G.pickups.push({x:e.x, y:e.y, v:0, vx:0, vy:0, ph:0, age:0, magT:0, hearthEmber110:kind, life110:hearthEmberLifeS110()}); dmgNum(e.x, e.y-(e.r||14)-20, "爐邊燼留低", "#f7c98a", false); return 1; }
 function collectHearthEmber110(pk){ if(!G||!pk) return 0; G.hearthEmbers110=(G.hearthEmbers110||0)+1; const p=G.player;
@@ -2839,7 +2839,7 @@ function isBohemiaType109(x){ return _nhIn(BOHEMIA_IDS,x); }
 function isPoledniceType109(x){ return _nhIn(POLEDNICE_IDS109,x); }
 function isVodnikType109(x){ return _nhIn(VODNIK_IDS109,x); }
 function bohemiaGateOpen109(){ return _nhGatePath("bohemiaGateOpen109","bohemia109","denmark"); } /* WAVE-109-BOHEMIA：通關丹麥裂境（上一波裂境）／獻納／試煉三路開門 */
-function noonBellWarnS109(){ return (hasOp("hou-noonbell109")) ? NOON_BELL109.opWarnS : NOON_BELL109.warnS; }
+function noonBellWarnS109(){return _nhOpProp("hou-noonbell109",()=>NOON_BELL109,"opWarnS","warnS");}
 function noonBellPhaseAt109(t, warnS){ const C=NOON_BELL109, w=(warnS===undefined? C.warnS : warnS); const x=((t%C.cycleS)+C.cycleS)%C.cycleS; return x<C.cycleS-w-C.noonS? "quiet" : (x<C.cycleS-C.noonS? "warn" : "noon"); }
 function noonBellPhase109(){ if(!G||!bohemiaGateOpen109()) return "quiet"; return noonBellPhaseAt109(G.time||0, noonBellWarnS109()); }
 function noonBellInS109(){ if(!G) return 0; const C=NOON_BELL109; const x=(((G.time||0)%C.cycleS)+C.cycleS)%C.cycleS; const start=C.cycleS-C.noonS; return x<start? start-x : 0; }
@@ -2850,8 +2850,8 @@ function noonmarkMul109(srcKey, e){return _nhWeaponMark(srcKey,"noonmark109",()=
 function soulmarkMul109(srcKey, e){return _nhWeaponMark(srcKey,"soulmark109",()=>(e && isBohemiaType109(e.type) && soulPotsPicked109()>0)? SOUL_POTS109.weaponMarkMul : 1);} /* WAVE-109-BOHEMIA 壺標武器：本局拾過魂壺後打波希米亞系 ×1.30 — damageEnemy 消費 */
 function soulPotLifeS109(){ return (gearTier("po-soulpot109")>0) ? SOUL_POTS109.gearLifeS : SOUL_POTS109.lifeS; }
 function soulPotsPicked109(){ return (G) ? (G.soulPots109||0) : 0; }
-function soulPotJadeGain109(){ return (hasOp("shou-soulpot109")) ? SOUL_POTS109.opJadeGain : SOUL_POTS109.jadeGain; }
-function soulPotZoneGain109(){ return (hasOp("shou-soulpot109")) ? SOUL_POTS109.opZoneGain : SOUL_POTS109.zoneGain; }
+function soulPotJadeGain109(){return _nhOpProp("shou-soulpot109",()=>SOUL_POTS109,"opJadeGain","jadeGain");}
+function soulPotZoneGain109(){return _nhOpProp("shou-soulpot109",()=>SOUL_POTS109,"opZoneGain","zoneGain");}
 function soulPotGradeCredit109(){ const per=(hasRuneCond("soulpotWard109"))? SOUL_POTS109.runeGradeCreditPer : SOUL_POTS109.gradeCreditPer; return Math.min(SOUL_POTS109.gradeCreditCap, soulPotsPicked109()*per); } /* WAVE-109-BOHEMIA：魂壺拾取計入獵評 — gradeKill 計時嗰點消費（魂壺符每壺減免加倍・印＝計） */
 function spawnSoulPot109(e){ if(!e || !G) return 0; if(!G.pickups) G.pickups=[]; G.soulPotSeq109=(G.soulPotSeq109||0)+1; const kind=(G.soulPotSeq109%2===1)? "jade" : "zone"; G.pickups.push({x:e.x, y:e.y, v:0, vx:0, vy:0, ph:0, age:0, magT:0, soulPot109:kind, life109:soulPotLifeS109()}); dmgNum(e.x, e.y-(e.r||14)-20, "魂壺留低", "#9adbe8", false); return 1; }
 function collectSoulPot109(pk){ if(!G||!pk) return 0; G.soulPots109=(G.soulPots109||0)+1; const p=G.player;
@@ -2909,7 +2909,7 @@ const DENMARK_IDS = ["nisse108","trold108","ellefolk108","nokken108","valravn108
 const DENMARK_POOL_IDS = ["nisse108","trold108","ellefolk108","nokken108","valravn108","helhest108","kraken108"];
 function isDenmarkType108(x){ return _nhIn(DENMARK_IDS,x); }
 function denmarkGateOpen108(){ return _nhGatePath("denmarkGateOpen108","denmark108","portugal"); } /* WAVE-108-DENMARK：通關葡萄牙裂境（上一波裂境）／獻納／試煉三路開門 */
-function nisseWarnS108(){ return (hasOp("hou-nisse108")) ? NISSE_CYCLE.opWarnS : NISSE_CYCLE.warnS; }
+function nisseWarnS108(){return _nhOpProp("hou-nisse108",()=>NISSE_CYCLE,"opWarnS","warnS");}
 function nissePhaseAt108(t){ const x=((t%NISSE_CYCLE.cycleS)+NISSE_CYCLE.cycleS)%NISSE_CYCLE.cycleS; return x<NISSE_CYCLE.quietS? "quiet" : (x<NISSE_CYCLE.quietS+NISSE_CYCLE.roundsS? "rounds" : "return"); }
 function nissePhase108(){ if(!G||!denmarkGateOpen108()) return "quiet"; return nissePhaseAt108(G.time||0); }
 function nisseInS108(){ if(!G) return 0; const x=(((G.time||0)%NISSE_CYCLE.cycleS)+NISSE_CYCLE.cycleS)%NISSE_CYCLE.cycleS; return x<NISSE_CYCLE.quietS? NISSE_CYCLE.quietS-x : (x<NISSE_CYCLE.quietS+NISSE_CYCLE.roundsS? 0 : NISSE_CYCLE.cycleS-x+NISSE_CYCLE.quietS); }
@@ -2920,7 +2920,7 @@ function nissemarkMul108(srcKey, e){return _nhWeaponMark(srcKey,"nissemark108",(
 function nightmarkMul108(srcKey, e){return _nhWeaponMark(srcKey,"nightmark108",()=>(e && isDenmarkType108(e.type) && nightmareStacks108()>0)? NIGHTMARE_STACK.weaponMarkMul : 1);} /* WAVE-108-DENMARK 魘標武器：夜魘層在身打丹麥系 ×1.30 — damageEnemy 消費 */
 function nightmareCap108(){ return (gearTier("po-night108")>0) ? NIGHTMARE_STACK.gearCap : NIGHTMARE_STACK.cap; }
 function nightmareStacks108(){ return (G) ? (G.nightmareStacks108||0) : 0; }
-function nightmareStackEveryS108(){ return (hasOp("xing-night108")) ? NIGHTMARE_STACK.opStackEveryS : NIGHTMARE_STACK.stackEveryS; }
+function nightmareStackEveryS108(){return _nhOpProp("xing-night108",()=>NIGHTMARE_STACK,"opStackEveryS","stackEveryS");}
 function nightmareNear108(){ if(!G||!G.player||!G.enemies) return false; const p=G.player; for(const e of G.enemies){ if(e.dead||!(e.hp>0)) continue; if((e.type==="valravn108"||e.type==="helhest108") && Math.hypot(p.x-e.x,p.y-e.y)<=NIGHTMARE_STACK.radius) return true; } return false; }
 function nightmareTick108(dt){ if(!G) return 0; G.nightmareStacks108=Math.min(nightmareCap108(), G.nightmareStacks108||0);
   if(nightmareNear108()){ G.nightmareDecayT108=0; G.nightmareT108=(G.nightmareT108||0)+dt; while(G.nightmareT108>=nightmareStackEveryS108()){ G.nightmareT108-=nightmareStackEveryS108(); if(G.nightmareStacks108<nightmareCap108()) G.nightmareStacks108++; } }
@@ -2970,7 +2970,7 @@ const PORTUGAL_POOL_IDS = ["lobisomem107","trasgo107","fradinho107","sereia107",
 function isPortugalType107(x){ return _nhIn(PORTUGAL_IDS,x); }
 function portugalGateOpen107(){ return _nhGatePath("portugalGateOpen107","portugal107","ukraine"); } /* WAVE-107-PORTUGAL：通關烏克蘭裂境（上一波裂境）／獻納／試煉三路開門 */
 function shiftNextElem107(elem){ return (typeof GENERATES!=="undefined" && GENERATES[elem]) || BOSS_SHIFT107.toElem; }
-function shiftTelegraphS107(){ return (hasOp("guan-shift107")) ? BOSS_SHIFT107.opTelegraphS : BOSS_SHIFT107.telegraphS; }
+function shiftTelegraphS107(){return _nhOpProp("guan-shift107",()=>BOSS_SHIFT107,"opTelegraphS","telegraphS");}
 function isShifted107(e){ return !!(e && e.type==="adamastor107" && e.elemOverride && e.elemOverride!==BOSS_SHIFT107.fromElem); }
 function isTelegraph107(e){ return !!(e && e.type==="adamastor107" && e.pendingShift && e.shiftWarnT>0); }
 function shiftShouldTrigger107(e){ if(!e || e.type!=="adamastor107" || e.dead || !(e.hp>0) || !e.maxHp) return false; if(isShifted107(e) || e.pendingShift || e.shiftWarned107) return false; return e.hp<=e.maxHp*BOSS_SHIFT107.hpFrac; } /* WAVE-107-PORTUGAL：50% 血量門檻觸發（BOSS_SHIFT107 單一出處） */
@@ -3016,7 +3016,7 @@ const UKRAINE_IDS = ["poludnitsa106","lisovyk106","mavka106","perelesnyk106","bo
 const UKRAINE_POOL_IDS = ["poludnitsa106","lisovyk106","mavka106","perelesnyk106","bolotnyk106","blud106","potercha106"];
 function isUkraineType106(x){ return _nhIn(UKRAINE_IDS,x); }
 function ukraineGateOpen106(){ return _nhGatePath("ukraineGateOpen106","ukraine106","somali"); } /* WAVE-106-UKRAINE：通關索馬里裂境（上一波裂境）／獻納／試煉三路開門 */
-function noonWarnS106(){ return (hasOp("guan-noon106")) ? NOON_PHASE.opWarnS : NOON_PHASE.warnS; }
+function noonWarnS106(){return _nhOpProp("guan-noon106",()=>NOON_PHASE,"opWarnS","warnS");}
 function noonPhaseAt106(t){ const x=((t%NOON_PHASE.cycleS)+NOON_PHASE.cycleS)%NOON_PHASE.cycleS; return x<NOON_PHASE.dawnS? "dawn" : (x<NOON_PHASE.dawnS+NOON_PHASE.noonS? "noon" : "dusk"); }
 function noonPhase106(){ if(!G||!ukraineGateOpen106()) return "dawn"; return noonPhaseAt106(G.time||0); }
 function noonInS106(){ if(!G) return 0; const x=(((G.time||0)%NOON_PHASE.cycleS)+NOON_PHASE.cycleS)%NOON_PHASE.cycleS; return x<NOON_PHASE.dawnS? NOON_PHASE.dawnS-x : (x<NOON_PHASE.dawnS+NOON_PHASE.noonS? 0 : NOON_PHASE.cycleS-x+NOON_PHASE.dawnS); }
@@ -3027,7 +3027,7 @@ function noonmarkMul106(srcKey, e){return _nhWeaponMark(srcKey,"noonmark106",()=
 function bludmarkMul106(srcKey, e){return _nhWeaponMark(srcKey,"bludmark106",()=>(e && isUkraineType106(e.type) && bludStacks106()>0)? 1.30 : 1);} /* WAVE-106-UKRAINE 迷途標武器：迷途層在身打烏克蘭系 ×1.30 — damageEnemy 消費 */
 function bludCap106(){ return (gearTier("po-blud106")>0) ? BLUD_PATH.gearCap : BLUD_PATH.cap; }
 function bludStacks106(){ return (G) ? (G.bludStacks106||0) : 0; }
-function bludStackEveryS106(){ return (hasOp("gui-blud106")) ? BLUD_PATH.opStackEveryS : BLUD_PATH.stackEveryS; }
+function bludStackEveryS106(){return _nhOpProp("gui-blud106",()=>BLUD_PATH,"opStackEveryS","stackEveryS");}
 function bludNear106(){ if(!G||!G.player||!G.enemies) return false; const p=G.player; for(const e of G.enemies){ if(e.dead||!(e.hp>0)) continue; if((e.type==="lisovyk106"||e.type==="blud106") && Math.hypot(p.x-e.x,p.y-e.y)<=BLUD_PATH.radius) return true; } return false; }
 function bludTick106(dt){ if(!G) return 0; G.bludStacks106=Math.min(bludCap106(), G.bludStacks106||0);
   if(bludNear106()){ G.bludDecayT106=0; G.bludT106=(G.bludT106||0)+dt; while(G.bludT106>=bludStackEveryS106()){ G.bludT106-=bludStackEveryS106(); if(G.bludStacks106<bludCap106()) G.bludStacks106++; } }
@@ -3071,7 +3071,7 @@ const SOMALI_IDS = ["shimbir105","caynab105","ismaris105","wiilwaal105","guled10
 const SOMALI_POOL_IDS = ["shimbir105","caynab105","ismaris105","wiilwaal105","guled105","xuur105"];
 function isSomaliType105(x){ return _nhIn(SOMALI_IDS,x); }
 function somaliGateOpen105(){ return _nhGatePath("somaliGateOpen105","somali105","kalunga"); } /* WAVE-105-SOMALIA：通關卡倫加裂境（上一波裂境）／獻納／試煉三路開門 */
-function mirageWarnS105(){ return (hasOp("guan-mirage105")) ? MIRAGE_PHASE.opWarnS : MIRAGE_PHASE.warnS; }
+function mirageWarnS105(){return _nhOpProp("guan-mirage105",()=>MIRAGE_PHASE,"opWarnS","warnS");}
 function miragePhaseAt105(t){ const x=((t%MIRAGE_PHASE.cycleS)+MIRAGE_PHASE.cycleS)%MIRAGE_PHASE.cycleS; return x<MIRAGE_PHASE.solidS? "solid" : "mirage"; }
 function miragePhaseOf105(e){ if(!e||!isSomaliType105(e.type)) return null; return miragePhaseAt105(e.mirageT105||0); }
 function mirageSwitchInS105(e){ if(!e||!isSomaliType105(e.type)) return 0; const x=(((e.mirageT105||0)%MIRAGE_PHASE.cycleS)+MIRAGE_PHASE.cycleS)%MIRAGE_PHASE.cycleS; return x<MIRAGE_PHASE.solidS? MIRAGE_PHASE.solidS-x : MIRAGE_PHASE.cycleS-x; }
@@ -3082,7 +3082,7 @@ function miragemarkMul105(srcKey, e){return _nhWeaponMark(srcKey,"miragemark105"
 function earmarkMul105(srcKey, e){return _nhWeaponMark(srcKey,"earmark105",()=>(e && isSomaliType105(e.type) && earStacksOf105(e)>0)? 1.30 : 1);} /* WAVE-105-SOMALIA 耳標武器：打有聽層嘅索馬里系 ×1.30 — damageEnemy 消費 */
 function earCap105(){ return (gearTier("po-ear105")>0) ? LONG_EAR.gearCap : LONG_EAR.cap; }
 function earStacksOf105(e){ return e? (e.earStacks105||0) : 0; }
-function earStackEveryS105(){ return (hasOp("zhen-ear105")) ? LONG_EAR.opStackEveryS : LONG_EAR.stackEveryS; }
+function earStackEveryS105(){return _nhOpProp("zhen-ear105",()=>LONG_EAR,"opStackEveryS","stackEveryS");}
 function earTick105(e, dt, dist){ if(!e||!isSomaliType105(e.type)) return 0; e.earStacks105=Math.min(earCap105(), e.earStacks105||0);
   if(dist<=LONG_EAR.radius){ e.earDecayT105=0; e.earT105=(e.earT105||0)+dt; while(e.earT105>=earStackEveryS105()){ e.earT105-=earStackEveryS105(); if(e.earStacks105<earCap105()) e.earStacks105++; } }
   else { e.earT105=0; e.earDecayT105=(e.earDecayT105||0)+dt; while(e.earDecayT105>=LONG_EAR.decayEveryS){ e.earDecayT105-=LONG_EAR.decayEveryS; if(e.earStacks105>0) e.earStacks105--; } }
@@ -3128,7 +3128,7 @@ const KONGO_POOL_IDS = ["nkisi104","mpungu104","nkita104","mpemba104","funza104"
 const NKONDI_IDS = ["nkondi104","nkisi104","nkisiecho104"];
 function isKongoType104(x){ return _nhIn(KONGO_IDS,x); }
 function kalungaGateOpen104(){ return _nhGatePath("kalungaGateOpen","kalunga104","estonia"); } /* WAVE-104-KONGO：通關愛沙尼亞裂境（上一波裂境）／獻納／試煉三路開門 */
-function kalungaWarnS104(){ return (hasOp("du-kalunga104")) ? KALUNGA_PHASE.opWarnS : KALUNGA_PHASE.warnS; }
+function kalungaWarnS104(){return _nhOpProp("du-kalunga104",()=>KALUNGA_PHASE,"opWarnS","warnS");}
 function kalungaPhaseAt104(t){ const x=((t%KALUNGA_PHASE.cycleS)+KALUNGA_PHASE.cycleS)%KALUNGA_PHASE.cycleS; return x<KALUNGA_PHASE.livingS? "living" : "dead"; }
 function kalungaPhaseOf104(e){ if(!e||!isKongoType104(e.type)) return null; return kalungaPhaseAt104(e.kalungaT104||0); }
 function kalungaSwitchInS104(e){ if(!e||!isKongoType104(e.type)) return 0; const x=(((e.kalungaT104||0)%KALUNGA_PHASE.cycleS)+KALUNGA_PHASE.cycleS)%KALUNGA_PHASE.cycleS; return x<KALUNGA_PHASE.livingS? KALUNGA_PHASE.livingS-x : KALUNGA_PHASE.cycleS-x; }
@@ -3189,7 +3189,7 @@ const EST_IDS = ["kratt103","puuk103","nakk103","libahunt103","kodukaija103","to
 const EST_POOL_IDS = ["kratt103","puuk103","nakk103","libahunt103","kodukaija103","tont103"];
 function isEstoniaType103(x){ return _nhIn(EST_IDS,x); }
 function estoniaGateOpen103(){ return _nhGatePath("estoniaGateOpen103","kalevipoeg103","asturias"); } /* WAVE-103-ESTONIA：通關阿斯圖里亞斯裂境（上一波裂境）／獻納／試煉三路開門 */
-function krattWarnS103(){ return (hasOp("guan-kratt103")) ? KRATT_CYCLE.opWarnS : KRATT_CYCLE.warnS; }
+function krattWarnS103(){return _nhOpProp("guan-kratt103",()=>KRATT_CYCLE,"opWarnS","warnS");}
 function krattCycleS103(){ return KRATT_CYCLE.workS + krattWarnS103() + KRATT_CYCLE.windowS; }
 function krattPhaseAt103(x){ return _nhPhaseAt3(x,()=>KRATT_CYCLE.workS,()=>krattWarnS103(),"work","warn","harvest"); }
 function estoniaKrattPhase103(){ if(!G||!estoniaGateOpen103()) return "work"; return krattPhaseAt103((G.time||0)%krattCycleS103()); }
@@ -3243,7 +3243,7 @@ const AST_IDS = ["grancuelebre102","xana102","cuelebre102","trasgu102","busgosu1
 const AST_POOL_IDS = ["xana102","cuelebre102","trasgu102","busgosu102","diañu102","guaxa102","guestia102","xanaecho102"];
 function isAsturiasType102(x){ return _nhIn(AST_IDS,x); }
 function asturiasGateOpen102(){ return _nhGatePath("asturiasGateOpen102","nuberu102","isleofman"); }
-function stormWarnS102(){ return (hasOp("guan-storm102")) ? NUBERU_CYCLE.opWarnS : NUBERU_CYCLE.warnS; }
+function stormWarnS102(){return _nhOpProp("guan-storm102",()=>NUBERU_CYCLE,"opWarnS","warnS");}
 function stormCycleS102(){ return NUBERU_CYCLE.calmS + stormWarnS102() + NUBERU_CYCLE.windowS; }
 function stormPhaseAt102(x){ return _nhPhaseAt3(x,()=>NUBERU_CYCLE.calmS,()=>stormWarnS102(),"calm","warn","storm"); }
 function asturiasStormPhase102(){ if(!G||!asturiasGateOpen102()) return "calm"; return stormPhaseAt102((G.time||0)%stormCycleS102()); }
@@ -3292,7 +3292,7 @@ const IOM_IDS = ["granbuggane101","buggane101","moddey101","fenodyree101","glash
 const IOM_POOL_IDS = ["buggane101","moddey101","fenodyree101","glashtin101","tarroo101","lhiannan101","phynnodderee101","moddeyecho101"];
 function isManxType101(x){ return _nhIn(IOM_IDS,x); }
 function isleofmanGateOpen101(){ return _nhGatePath("isleofmanGateOpen101","manannan101","balearic"); }
-function cloakWarnS101(){ return (hasOp("guan-cloak101")) ? MANNANAN_CYCLE.opWarnS : MANNANAN_CYCLE.warnS; }
+function cloakWarnS101(){return _nhOpProp("guan-cloak101",()=>MANNANAN_CYCLE,"opWarnS","warnS");}
 function cloakCycleS101(){ return MANNANAN_CYCLE.calmS + cloakWarnS101() + MANNANAN_CYCLE.windowS; }
 function cloakPhaseAt101(x){ return _nhPhaseAt3(x,()=>MANNANAN_CYCLE.calmS,()=>cloakWarnS101(),"calm","warn","cloak"); }
 function isleofmanCloakPhase101(){ if(!G||!isleofmanGateOpen101()) return "calm"; return cloakPhaseAt101((G.time||0)%cloakCycleS101()); }
@@ -3303,7 +3303,7 @@ function triskStackState101(){return _nhStateStacks("triskStack101");}
 function triskStacks101(){ const c=(G)?G.triskStack101:null; return c? (c.stacks||0): 0; }
 function triskCap101(){ return (gearTier("po-trisk101")>0) ? TRISKELION_STACK.gearMaxStacks : TRISKELION_STACK.maxStacks; }
 function triskPer101(){ return (hasRuneCond("triskWard101")) ? { spd:TRISKELION_STACK.runeSpdPerStack, atk:TRISKELION_STACK.runeAtkPerStack } : { spd:TRISKELION_STACK.spdPerStack, atk:TRISKELION_STACK.atkPerStack }; }
-function triskRootS101(){ return (hasOp("wen-trisk101")) ? TRISKELION_STACK.opRootS : TRISKELION_STACK.rootS; }
+function triskRootS101(){return _nhOpProp("wen-trisk101",()=>TRISKELION_STACK,"opRootS","rootS");}
 function triskSpdFactor101(e){ if(!e||!isManxType101(e.type)) return 1; const n=triskStacks101(); if(!n || !isleofmanGateOpen101()) return 1; return 1 + n*triskPer101().spd; }
 function triskAtkFactor101(){ const n=triskStacks101(); if(!n || !isleofmanGateOpen101()) return 1; return 1 + n*triskPer101().atk; }
 function cloakmarkMul101(srcKey, e){return _nhWeaponMark(srcKey,"cloakmark101",()=>(e && isManxType101(e.type) && isleofmanCloakPhase101()==="cloak")? 1.30 : 1);} /* WAVE-101-ISLEOFMAN 霧幔標武器：霧幔窗打曼島系 ×1.30 — damageEnemy 消費 */

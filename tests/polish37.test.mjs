@@ -21,7 +21,7 @@ test("helpers defined once in nh-b, marker present, call counts exact", () => {
   }
   assert.equal(count(b, "return _nhRuneProp("), 389); // 201 Radius + 188 HitLoss
   assert.equal(count(c, "return _nhRuneProp("), 24); // Radius nh-c
-  assert.equal(count(b, "return _nhOpProp("), 187); // BurstRadius
+  assert.equal(count(b, "return _nhOpProp("), 524); // 187 BurstRadius + 337 op cond-prop (NH-POLISH41)
   assert.equal(count(b, "return _nhRuneMul(e,"), 195);
   assert.equal(count(c, "return _nhRuneMul(e,"), 13);
 });
