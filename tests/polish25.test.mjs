@@ -29,9 +29,9 @@ test("playerDie fix: 183 Hurt sites clamp hp + updateHUD + die", () => {
 
 test("direct calls present at scale", () => {
   assert.ok(src["nh-b.js"].split("dmgNum(").length - 1 > 1600);
-  assert.ok(src["nh-b.js"].split("hasRuneCond(").length - 1 > 1300);
+  assert.ok(src["nh-b.js"].split("hasRuneCond(").length - 1 > 700); // NH-POLISH37: 584 cond-prop/RuneMul sites now via _nhRuneProp/_nhRuneMul helpers
   assert.ok(src["nh-b.js"].split("gearTier(").length - 1 > 1000);
-  assert.ok(src["nh-b.js"].split("hasOp(").length - 1 > 500);
+  assert.ok(src["nh-b.js"].split("hasOp(").length - 1 > 300); // NH-POLISH37: 187 BurstRadius sites now via _nhOpProp helper
   assert.ok(src["nh-b.js"].split("persistSave();").length - 1 > 400);
 });
 
