@@ -29,7 +29,7 @@ test("helpers defined once in nh-b, marker present, call counts exact", () => {
 
 test("uniform bodies gone, neighbours verbatim, sentinels intact", () => {
   // template body survives only inside the helper (bracket form there)
-  assert.equal(count(b + c, "if(SAVE.keeper && SAVE.keeper."), 46); // bespoke variants verbatim
+  assert.equal(count(b + c, "if(SAVE.keeper && SAVE.keeper."), 19); // bespoke variants verbatim (46 - 27 NH-POLISH45 SAVE-gate bodies -> _nhGateSave)
   assert.equal(count(b, 'const lg=(LANG)||"zht";'), 1);
   assert.equal(count(c, 'const lg=(LANG)||"zht";'), 0);
   assert.equal(count(b, "const lg=curLang();"), 1);

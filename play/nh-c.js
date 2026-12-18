@@ -50,13 +50,13 @@ function shardDmg150(){return _nhGearProp("po-shard150",()=>MIXTEC150.shard,"gea
 function goldringTeleS150(){return _nhOpProp("shijin150",()=>MIXTEC150.goldring,"opTeleS","teleS");} /* 識金對策 */
 function goldringRadius150(){ return _nhRuneProp("goldringWard150",()=>MIXTEC150.goldring,"runeRadius","radius"); } /* 金紋符對策 */
 function goldringDmg150(){return _nhGearProp("po-goldring150",()=>MIXTEC150.goldring,"gearDmg","dmg");} /* 避金對策 */
-function mixtecHurt150(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
+function mixtecHurt150(dmg,label,col){return _nhHurt(dmg,label,col);}
 function shardHit150(st,p){ if(!st||!p) return false; const rx=p.x-st.x, ry=p.y-st.y; const t=rx*st.dx+ry*st.dy;
   if(t<0||t>MIXTEC150.shard.len) return false; const perp=Math.abs(rx*st.dy-ry*st.dx); return perp<=shardHalfW150(); }
 function shardResolve150(st,p){ if(!st||!p) return 0;
   if(shardHit150(st,p)) return mixtecHurt150(shardDmg150(),"陶紋裂道","#f0d0a8");
   dmgNum(p.x,p.y-46,"側閃避開陶道","#f0d0a8",true); return 0; } /* WAVE-150-MIXTEC YAHUI_SHARD150：陶道內先中陶，側閃安全（MIXTEC150.shard 單一出處，印＝計） */
-function goldringInside150(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=goldringRadius150()); }
+function goldringInside150(st,p){return _nhInsideHypot(st,p,()=>goldringRadius150());}
 function goldringResolve150(st,p){ if(!st||!p) return 0;
   if(goldringInside150(st,p)) return mixtecHurt150(goldringDmg150(),"金紋落圈","#f0e0a8");
   dmgNum(p.x,p.y-46,"金紋落空・圈外安全","#f0e0a8",true); return 0; } /* WAVE-150-MIXTEC GOLDSMITH_RING150：金圈內先中金，圈外安全（MIXTEC150.goldring 單一出處，印＝計） */
@@ -122,13 +122,13 @@ function wingDmg149(){return _nhGearProp("po-wing149",()=>TATAR149.wing,"gearDmg
 function tickleTeleS149(){return _nhOpProp("shinao149",()=>TATAR149.tickle,"opTeleS","teleS");} /* 識撓對策 */
 function tickleRadius149(){ return _nhRuneProp("tickleWard149",()=>TATAR149.tickle,"runeRadius","radius"); } /* 纏撓符對策 */
 function tickleDmg149(){return _nhGearProp("po-tickle149",()=>TATAR149.tickle,"gearDmg","dmg");} /* 止癢對策 */
-function tatarHurt149(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
+function tatarHurt149(dmg,label,col){return _nhHurt(dmg,label,col);}
 function wingHit149(st,p){ if(!st||!p) return false; const rx=p.x-st.x, ry=p.y-st.y; const t=rx*st.dx+ry*st.dy;
   if(t<0||t>TATAR149.wing.len) return false; const perp=Math.abs(rx*st.dy-ry*st.dx); return perp<=wingHalfW149(); }
 function wingResolve149(st,p){ if(!st||!p) return 0;
   if(wingHit149(st,p)) return tatarHurt149(wingDmg149(),"濟蘭特翼擊","#b8dcb0");
   dmgNum(p.x,p.y-46,"側閃避開翼道","#b8dcb0",true); return 0; } /* WAVE-149-TATAR ZILANT_WING149：翼道內先中翼，側閃安全（TATAR149.wing 單一出處，印＝計） */
-function tickleInside149(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=tickleRadius149()); }
+function tickleInside149(st,p){return _nhInsideHypot(st,p,()=>tickleRadius149());}
 function tickleResolve149(st,p){ if(!st||!p) return 0;
   if(tickleInside149(st,p)) return tatarHurt149(tickleDmg149(),"舒拉萊纏撓","#a8dcb8");
   dmgNum(p.x,p.y-46,"纏撓落空・圈外安全","#a8dcb8",true); return 0; } /* WAVE-149-TATAR SHURALE_TICKLE149：纏撓圈內先中撓，圈外安全（TATAR149.tickle 單一出處，印＝計） */
@@ -196,7 +196,7 @@ function coilDmg148(){return _nhGearProp("po-coil148",()=>KURD148.coil,"gearDmg"
 function boulderTeleS148(){return _nhOpProp("shishi148",()=>KURD148.boulder,"opTeleS","teleS");} /* 識石對策 */
 function boulderRadius148(){ return _nhRuneProp("boulderWard148",()=>KURD148.boulder,"runeRadius","radius"); } /* 落石符對策 */
 function boulderDmg148(){return _nhGearProp("po-boulder148",()=>KURD148.boulder,"gearDmg","dmg");} /* 定石對策 */
-function kurdHurt148(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
+function kurdHurt148(dmg,label,col){return _nhHurt(dmg,label,col);}
 function coilResolve148(st,p){ if(!st||!p) return 0; const d=Math.hypot(p.x-st.x,p.y-st.y);
   if(d>KURD148.coil.innerR && d<=coilOuterR148()) return kurdHurt148(coilDmg148(),"蛇后纏繞","#a8dcb8");
   dmgNum(st.x,st.y-coilOuterR148()-8,d<=KURD148.coil.innerR?"纏繞內圈安全":"纏繞圈外安全","#a8dcb8",true); return 0; } /* WAVE-148-KURD SHAHMARAN_COIL148：環帶先中，內圈／外圈外安全（KURD148.coil 單一出處，印＝計） */
@@ -304,8 +304,8 @@ function mawPullPx147(){return _nhGearProp("po-maw147",()=>CHILOE147.maw,"gearPu
 function chargeTeleS147(){return _nhOpProp("shijiao147",()=>CHILOE147.charge,"opTeleS","teleS");} /* 識角對策 */
 function chargeHalfW147(){ return (hasRuneCond("hornWard147"))? CHILOE147.charge.runeHalfW : CHILOE147.charge.halfW; } /* 獨角符對策 */
 function chargeDmg147(){return _nhGearProp("po-horn147",()=>CHILOE147.charge,"gearDmg","dmg");} /* 避角對策 */
-function chiloeHurt147(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
-function mawInside147(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=mawRadius147()); }
+function chiloeHurt147(dmg,label,col){return _nhHurt(dmg,label,col);}
+function mawInside147(st,p){return _nhInsideHypot(st,p,()=>mawRadius147());}
 function mawBreakFree147(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)>CHILOE147.maw.breakDist); } /* WAVE-147-CHILOE INVUNCHE_MAW147：走出掙脫距離即掙脫（印＝計） */
 function mawPull147(st,p){ if(!mawInside147(st,p)) return 0; const dx=st.x-p.x, dy=st.y-p.y, d=Math.hypot(dx,dy); if(d<=0) return 0; const step=Math.min(mawPullPx147(),d); p.x+=dx/d*step; p.y+=dy/d*step; return step; } /* WAVE-147-CHILOE INVUNCHE_MAW147：圈內被拉向洞口（CHILOE147.maw 單一出處，印＝計） */
 function mawApply147(st,p){ if(!mawInside147(st,p)) return 0; mawPull147(st,p); return chiloeHurt147(CHILOE147.maw.dmg,"洞口吞噬","#c8a8e8"); } /* WAVE-147-CHILOE INVUNCHE_MAW147：圈內拉力＋洞傷，圈外安全（印＝計） */
@@ -377,13 +377,13 @@ function taiwanState146(){ if(!G) return null; if(!G.taiwan146) G.taiwan146={ br
 function bridgeTeleS146(){return _nhOpProp("wangqiao146",()=>TAIWAN146.bridge,"opTeleS","teleS");} /* 望橋對策 */
 function bridgeRadius146(){ return _nhRuneProp("bridgeWard146",()=>TAIWAN146.bridge,"runeRadius","radius"); } /* 橋符對策 */
 function bridgeSlowPer146(){return _nhGearProp("po-bridge146",()=>TAIWAN146.bridge,"gearSlowPerStack","slowPerStack");} /* 定橋對策 */
-function bridgeStacks146(){ const c=(G)?G.taiwan146:null; return c? (c.stacks||0):0; }
+function bridgeStacks146(){return _nhGCount("taiwan146","stacks");}
 function bridgeSlowMul146(){ const n=bridgeStacks146(); return n? Math.max(0,1-n*bridgeSlowPer146()) : 1; } /* WAVE-146-TAIWAN RAINBOW_BRIDGE146：彩橋疊層移速因子（玩家移速鏈消費，印＝計） */
 function tideTeleS146(){return _nhOpProp("chaoyan146",()=>TAIWAN146.tide,"opTeleS","teleS");} /* 潮眼對策 */
 function tideRadius146(){ return _nhRuneProp("tideWard146",()=>TAIWAN146.tide,"runeRadius","radius"); } /* 潮紋符對策 */
 function tideDmg146(){return _nhGearProp("po-tide146",()=>TAIWAN146.tide,"gearDmg","dmg");} /* 鎮潮對策 */
-function taiwanHurt146(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
-function bridgeInside146(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=bridgeRadius146()); }
+function taiwanHurt146(dmg,label,col){return _nhHurt(dmg,label,col);}
+function bridgeInside146(st,p){return _nhInsideHypot(st,p,()=>bridgeRadius146());}
 function bridgeApply146(st,p){ const c=taiwanState146(); if(!c||!bridgeInside146(st,p)) return 0; const before=c.stacks||0; c.stacks=Math.min(TAIWAN146.bridge.maxStacks,before+1); return c.stacks-before; } /* WAVE-146-TAIWAN RAINBOW_BRIDGE146：橋光入面疊 1 層（上限 maxStacks，印＝計） */
 function tideResolve146(st,p){ if(!st||!p) return 0; const d=Math.hypot(p.x-st.x,p.y-st.y);
   if(d<=tideRadius146()) return taiwanHurt146(tideDmg146(),"潮湧","#6ac8e8");
@@ -454,13 +454,13 @@ function lithuaniaState145(){ if(!G) return null; if(!G.lithuania145) G.lithuani
 function weaveTeleS145(){return _nhOpProp("zhiyan145",()=>LITHUANIA145.weave,"opTeleS","teleS");} /* 織眼對策 */
 function weaveRadius145(){ return _nhRuneProp("weaveWard145",()=>LITHUANIA145.weave,"runeRadius","radius"); } /* 織線符對策 */
 function weaveSlowPer145(){return _nhGearProp("po-weave145",()=>LITHUANIA145.weave,"gearSlowPerStack","slowPerStack");} /* 斷織對策 */
-function weaveStacks145(){ const c=(G)?G.lithuania145:null; return c? (c.stacks||0):0; }
+function weaveStacks145(){return _nhGCount("lithuania145","stacks");}
 function weaveSlowMul145(){ const n=weaveStacks145(); return n? Math.max(0,1-n*weaveSlowPer145()) : 1; } /* WAVE-145-LITHUANIA LAUME_WEAVE145：織命疊層移速因子（玩家移速鏈消費，印＝計） */
 function emberTeleS145(){return _nhOpProp("jinyan145",()=>LITHUANIA145.ember,"opTeleS","teleS");} /* 燼眼對策 */
 function emberRadius145(){ return _nhRuneProp("emberWard145",()=>LITHUANIA145.ember,"runeRadius","radius"); } /* 藏火符對策 */
 function emberDmg145(){return _nhGearProp("po-ember145",()=>LITHUANIA145.ember,"gearDmg","dmg");} /* 熄燼對策 */
-function lithuaniaHurt145(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
-function weaveInside145(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=weaveRadius145()); }
+function lithuaniaHurt145(dmg,label,col){return _nhHurt(dmg,label,col);}
+function weaveInside145(st,p){return _nhInsideHypot(st,p,()=>weaveRadius145());}
 function weaveApply145(st,p){ const c=lithuaniaState145(); if(!c||!weaveInside145(st,p)) return 0; const before=c.stacks||0; c.stacks=Math.min(LITHUANIA145.weave.maxStacks,before+1); return c.stacks-before; } /* WAVE-145-LITHUANIA LAUME_WEAVE145：織線入面疊 1 層（上限 maxStacks，印＝計） */
 function emberResolve145(st,p){ if(!st||!p) return 0; const d=Math.hypot(p.x-st.x,p.y-st.y);
   if(d<=emberRadius145()) return lithuaniaHurt145(emberDmg145(),"藏火","#ff9a5a");
@@ -536,7 +536,7 @@ function coilDmg144(){return _nhGearProp("po-coil144",()=>DAHOMEY144.coil,"gearD
 function thunderTeleS144(){return _nhOpProp("shilei144",()=>DAHOMEY144.thunder,"opTeleS","teleS");} /* 識雷對策 */
 function thunderMoveThresh144(){ return (hasRuneCond("thunderWard144"))? DAHOMEY144.thunder.runeMoveThresh : DAHOMEY144.thunder.moveThresh; } /* 雷印符對策 */
 function thunderDmg144(){return _nhGearProp("po-thunder144",()=>DAHOMEY144.thunder,"gearDmg","dmg");} /* 定雷對策 */
-function dahomeyHurt144(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
+function dahomeyHurt144(dmg,label,col){return _nhHurt(dmg,label,col);}
 function coilResolve144(st,p){ if(!st||!p) return 0; const d=Math.hypot(p.x-st.x,p.y-st.y);
   if(d>DAHOMEY144.coil.innerR && d<=coilOuterR144()) return dahomeyHurt144(coilDmg144(),"虹蛇盤繞","#a8e8c8");
   dmgNum(st.x,st.y-coilOuterR144()-8,d<=DAHOMEY144.coil.innerR?"盤繞內圈安全":"盤繞圈外安全","#a8e8c8",true); return 0; } /* WAVE-144-DAHOMEY RAINBOW_COIL144：環帶先中，內圈／外圈外安全（DAHOMEY144.coil 單一出處，印＝計） */
@@ -613,7 +613,7 @@ function pounceDmg143(){return _nhGearProp("po-pounce143",()=>OLMEC143.pounce,"g
 function slamTeleS143(){return _nhOpProp("guanshou143",()=>OLMEC143.slam,"opTeleS","teleS");} /* 觀首對策 */
 function slamRadius143(){ return _nhRuneProp("slamWard143",()=>OLMEC143.slam,"runeRadius","radius"); } /* 震地符對策 */
 function slamDmg143(){return _nhGearProp("po-slam143",()=>OLMEC143.slam,"gearDmg","dmg");} /* 定首對策 */
-function olmecHurt143(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
+function olmecHurt143(dmg,label,col){return _nhHurt(dmg,label,col);}
 function pounceResolve143(st,p){ if(!st||!p) return 0; const moved=Math.hypot(p.x-st.sx,p.y-st.sy); const inside=Math.hypot(p.x-st.x,p.y-st.y)<=pounceRadius143();
   if(inside && moved<=OLMEC143.pounce.moveThresh) return olmecHurt143(pounceDmg143(),"潛行撲擊","#c8e8a8");
   dmgNum(st.x,st.y-30,"人豹撲空・移動避開","#c8e8a8",true); return 0; } /* WAVE-143-OLMEC POUNCE143：圈內靜止先中，移動超過門檻撲空（OLMEC143.pounce 單一出處，印＝計） */
@@ -1963,7 +1963,7 @@ function isNorway123Type(x){ return _nhIn(NORWAY123_IDS,x); }
 function isNorwayElite123Type(x){ return _nhIn(NORWAY123_ELITE_IDS,x); }
 function norwayGateOpen123(){ return _nhGatePath("norwayGateOpen123","dovregubben123","latvia122"); } /* WAVE-123-NORWAY：通關聖橡林（上一波裂境）／獻納／試煉三路開門 */
 function norwayState123(){ if(!G) return null; if(!G.norway123) G.norway123={stacks:0, tickAcc:0, decayT:0, slowT:0}; return G.norway123; }
-function plagueStacks123(){ const c=(G)?G.norway123:null; return c? (c.stacks||0): 0; }
+function plagueStacks123(){return _nhGCount("norway123","stacks");}
 function plagueCap123(){return _nhGearProp("po-plague123",()=>NORWAY123.plague,"gearMaxStacks","maxStacks");} /* WAVE-123-NORWAY：瘟疫上限（避瘟壓低 — plagueApply123 消費，印＝計） */
 function plagueDmgPerStack123(){return _nhGearProp("po-plague123",()=>NORWAY123.plague,"gearDmgPerStack","dmgPerStack");} /* WAVE-123-NORWAY：瘟疫每層蝕傷（避瘟放輕 — norway123Tick 消費，印＝計） */
 function plagueDecayS123(){return _nhOpProp("jingwen123",()=>NORWAY123.plague,"opDecayS","decayS");} /* WAVE-123-NORWAY：瘟疫衰減間隔（淨瘟加快，印＝計） */
@@ -2077,7 +2077,7 @@ function isInuit121Type(x){ return _nhIn(INUIT121_IDS,x); }
 function isFrost121Type(x){ return _nhIn(INUIT121_FROST_IDS,x); }
 function inuitGateOpen121(){ return _nhGatePath("inuitGateOpen121","tornarssuk121","nart"); } /* WAVE-121-INUIT：通關納爾特裂境（上一波裂境）／獻納／試煉三路開門 */
 function frostState121(){ if(!G) return null; if(!G.frost121) G.frost121={stacks:0, freezeT:0, decayT:0}; return G.frost121; }
-function frostStacks121(){ const c=(G)?G.frost121:null; return c? (c.stacks||0): 0; }
+function frostStacks121(){return _nhGCount("frost121","stacks");}
 function frostFrozen121(){ const c=(G)?G.frost121:null; return !!(c && (c.freezeT||0)>0); }
 function frostSpdMul121(){ if(frostFrozen121()) return 0; const n=frostStacks121(), F=FROST121.frost; const gear=(gearTier("po-frost121")>0); if(n>=F.tier2) return gear? F.gearSpd2 : F.spd2; if(n>=F.tier1) return gear? F.gearSpd1 : F.spd1; return 1; } /* WAVE-121-INUIT：寒意移速（3 層／6 層兩檔・裂寒放輕 — movement 消費，印＝計） */
 function frostAtkMul121(){ const n=frostStacks121(), F=FROST121.frost; if(n<F.tier2) return 1; return (gearTier("po-frostatk121")>0)? F.gearAtk2 : F.atk2; } /* WAVE-121-INUIT：寒意攻速（6 層起・暖骨放輕 — weapons cd 消費，印＝計） */
@@ -2242,8 +2242,8 @@ function petrifyBuildPer118(){ return PETRIFY118.buildPerS * ((gearTier("po-petr
 function petrifyDecayPer118(){ return PETRIFY118.decayPerS * ((hasOp("mida118"))? PETRIFY118.opDecayMul : 1); }
 function petrifyStoneS118(){ return (hasRuneCond("tartarusWard118")) ? PETRIFY118.runeStoneS : PETRIFY118.stoneS; }
 function petrifyState118(){ if(!G) return null; if(!G.petrify118) G.petrify118={ stacks:0, stoneT:0, px:null, py:null }; return G.petrify118; }
-function petrifyStacks118(){ const c=(G)?G.petrify118:null; return c? (c.stacks||0): 0; }
-function petrifyStoneT118(){ const c=(G)?G.petrify118:null; return c? (c.stoneT||0): 0; }
+function petrifyStacks118(){return _nhGCount("petrify118","stacks");}
+function petrifyStoneT118(){return _nhGCount("petrify118","stoneT");}
 function petrifyPlayerSpdMul118(){ return petrifyStoneT118()>0? PETRIFY118.stoneSpdMul : 1; } /* WAVE-118-GREECE：石化期玩家移速（玩家移速鏈消費） */
 function petrifyTakenMul118(){ return petrifyStoneT118()>0? PETRIFY118.stoneTakenMul : 1; } /* WAVE-118-GREECE：石化期受傷倍率（玩家受擊結算嗰點消費） */
 function petrifyInCone118(e, x, y){ if(!e) return false; const dx=x-e.x, dy=y-e.y, d=Math.hypot(dx,dy); if(d>PETRIFY118.coneRange || d<1) return false; const ang=(e.gazeAng118!==undefined&&e.gazeAng118!==null)? e.gazeAng118 : Math.atan2(dy,dx); let diff=Math.atan2(dy,dx)-ang; while(diff>Math.PI) diff-=2*Math.PI; while(diff<-Math.PI) diff+=2*Math.PI; return Math.abs(diff) <= PETRIFY118.coneHalfDeg*Math.PI/180; } /* WAVE-118-GREECE：凝視錐判定（距離＋半角） */
@@ -2319,7 +2319,7 @@ function frostCap117(){ return (hasRuneCond("hearthWard117")) ? FROSTBEARD.runeM
 function frostSlowPer117(){ return (gearTier("po-frost117")>0) ? FROSTBEARD.gearSlowPerStack : FROSTBEARD.slowPerStack; }
 function frostFreezeS117(){return _nhOpProp("jie-frost117",()=>FROSTBEARD,"opFreezeS","freezeS");}
 function frostStackState117(){ if(!G) return null; if(!G.frostStack117) G.frostStack117={ stacks:0, decayT:0 }; return G.frostStack117; }
-function frostStacks117(){ const c=(G)?G.frostStack117:null; return c? (c.stacks||0): 0; }
+function frostStacks117(){return _nhGCount("frostStack117","stacks");}
 function frostPlayerSpdMul117(){ const n=frostStacks117(); if(!n || !swissGateOpen117()) return 1; return 1 - n*frostSlowPer117(); } /* WAVE-117-SWISS：結霜每層玩家移速（玩家移速鏈消費） */
 function contourmarkMul117(srcKey, e){return _nhWeaponMark(srcKey,"contourmark117",()=>(e && e.type==="dahu117")? DAHU_CONTOUR.weaponMarkMul : 1);} /* WAVE-117-SWISS 等高標武器：打達胡 ×1.30 — damageEnemy 消費 */
 function frostmarkMul117(srcKey, e){return _nhWeaponMark(srcKey,"frostmark117",()=>(e && (e.type==="barbegazi117"||e.type==="icemaiden117"))? FROSTBEARD.weaponMarkMul : 1);} /* WAVE-117-SWISS 冰鬍標武器：打巴貝加齊／冰女 ×1.30 — damageEnemy 消費 */
@@ -2369,7 +2369,7 @@ function windmillPhaseLeftS116(){ if(!G) return 0; const x=(G.time||0)%windmillC
 function windmillAtkMul116(e){ if(!e||!isDutchType116(e.type)) return 1; if(dutchWindmillPhase116()!=="wind") return 1; let f=WINDMILL_CYCLE.atkMul; if(gearTier("po-windmill116")>0) f=Math.min(f, WINDMILL_CYCLE.gearAtkMul); if(hasRuneCond("windmillWard116")) f=Math.min(f, WINDMILL_CYCLE.runeAtkMul); return f; }
 function windmillMarkMul116(src){ if(!src||!isDutchType116(src.type)) return 1; if(dutchWindmillPhase116()!=="wind") return 1; let m=WINDMILL_CYCLE.markMul; if(hasRuneCond("windmillWard116")) m=Math.min(m, WINDMILL_CYCLE.runeMarkMul); if(hasRuneCond("dutchWard116")) m=Math.min(m, WINDMILL_CYCLE.sigilMarkMul); return m; } /* WAVE-116-DUTCH：風車標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function tideStackState116(){return _nhStateStacks("tideStack116");}
-function tideStacks116(){ const c=(G)?G.tideStack116:null; return c? (c.stacks||0): 0; }
+function tideStacks116(){return _nhGCount("tideStack116","stacks");}
 function tideCap116(){ return (gearTier("po-tide116")>0) ? TIDE_STACK116.gearMaxStacks : TIDE_STACK116.maxStacks; }
 function tidePer116(){ return (hasRuneCond("tideWard116")) ? { spd:TIDE_STACK116.runeSpdPerStack, atk:TIDE_STACK116.runeAtkPerStack } : { spd:TIDE_STACK116.spdPerStack, atk:TIDE_STACK116.atkPerStack }; }
 function tideRootS116(){return _nhOpProp("wen-tide116",()=>TIDE_STACK116,"opRootS","rootS");}
@@ -3300,7 +3300,7 @@ function cloakPhaseLeftS101(){ if(!G) return 0; const x=(G.time||0)%cloakCycleS1
 function cloakAtkMul101(e){ if(!e||!isManxType101(e.type)) return 1; if(isleofmanCloakPhase101()!=="cloak") return 1; let f=MANNANAN_CYCLE.atkMul; if(gearTier("po-cloak101")>0) f=Math.min(f, MANNANAN_CYCLE.gearAtkMul); if(hasRuneCond("cloakWard101")) f=Math.min(f, MANNANAN_CYCLE.runeAtkMul); return f; }
 function cloakMarkMul101(src){ if(!src||!isManxType101(src.type)) return 1; if(isleofmanCloakPhase101()!=="cloak") return 1; let m=MANNANAN_CYCLE.markMul; if(hasRuneCond("cloakWard101")) m=Math.min(m, MANNANAN_CYCLE.runeMarkMul); if(hasRuneCond("isleofmanWard")) m=Math.min(m, MANNANAN_CYCLE.sigilMarkMul); return m; } /* WAVE-101-ISLEOFMAN：霧幔標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function triskStackState101(){return _nhStateStacks("triskStack101");}
-function triskStacks101(){ const c=(G)?G.triskStack101:null; return c? (c.stacks||0): 0; }
+function triskStacks101(){return _nhGCount("triskStack101","stacks");}
 function triskCap101(){ return (gearTier("po-trisk101")>0) ? TRISKELION_STACK.gearMaxStacks : TRISKELION_STACK.maxStacks; }
 function triskPer101(){ return (hasRuneCond("triskWard101")) ? { spd:TRISKELION_STACK.runeSpdPerStack, atk:TRISKELION_STACK.runeAtkPerStack } : { spd:TRISKELION_STACK.spdPerStack, atk:TRISKELION_STACK.atkPerStack }; }
 function triskRootS101(){return _nhOpProp("wen-trisk101",()=>TRISKELION_STACK,"opRootS","rootS");}
@@ -10298,7 +10298,7 @@ const MESO_STR = {
 function mesoStr(k){ return _nhStr(MESO_STR,k); }
 function mesoGodDone(){ return mardukGateOpen() ? (SAVE.gilgaLesson ? "both" : "gate") : (SAVE.gilgaLesson ? "lesson" : ""); }
 function mesoCellDone(c){ if(c.id==="gods") return !!mesoGodDone(); if(c.id==="tiamat") return ((SAVE.speciesKills||{}).tiamat||0)>=1; return codexStateOf(c.id).st!=="未見聞"; }
-function regionMesoState(){ const cells=MESO_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.marduk.name+"・"+MONSTER_CORE.gilgamesh.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:mesoCellDone(c) })); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length }; }
+function regionMesoState(){return _nhRegion2(MESO_CELLS,"marduk","gilgamesh",c=>mesoCellDone(c));}
 function regionMesoHtml(){
   const st=regionMesoState();
   let ceremony="";
@@ -10368,7 +10368,7 @@ const INDIA_STR = {
   kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, keeper:{zht:"守門",en:"gate keeper",ja:"守門",ko:"수문"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"} }
 };
 function indiaStr(k){ return _nhStr(INDIA_STR,k); }
-function indiaCellDone(c){ if(c.id==="gods") return ganeshaGateOpen(); return codexStateOf(c.id).st!=="未見聞"; }
+function indiaCellDone(c){return _nhCellGods(c,()=>ganeshaGateOpen());}
 function regionIndiaState(){ const cells=INDIA_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.ganesha.name+"・"+MONSTER_CORE.garuda.name+"・"+MONSTER_CORE.indra.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:indiaCellDone(c) })); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length }; }
 /* 世界蛇鏈（world_serpent）：印度格那伽今波登記 — 那伽（印度・本體）↔ 耶夢加得（北歐・參照）↔ 阿佩普（埃及・本體）↔ 巴庫那瓦（東南亞・參照）；蛇豹係埃及第二格（Wave 12 登記）。
    參照格誠實標：嗰地嘅本體未入界，鏈頁只做對照，唔扮已收錄。迦樓羅克蛇跨區計嘅係已入界本體（那伽／阿佩普／蛇豹）。 */
@@ -10477,7 +10477,7 @@ const CELTIC_STR = {
   kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"} }
 };
 function celticStr(k){ return _nhStr(CELTIC_STR,k); }
-function celticCellDone(c){ if(c.id==="gods") return celticGateOpen(); return codexStateOf(c.id).st!=="未見聞"; }
+function celticCellDone(c){return _nhCellGods(c,()=>celticGateOpen());}
 function regionCelticState(){ const cells=CELTIC_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.morrigan.name+"・"+MONSTER_CORE.dagda.name+"・"+MONSTER_CORE.lugh.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:celticCellDone(c) })); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length }; }
 function regionCelticHtml(){
   const st=regionCelticState();
@@ -10583,7 +10583,7 @@ const WA_STR = {
   kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"} }
 };
 function waStr(k){ return _nhStr(WA_STR,k); }
-function waCellDone(c){ if(c.id==="gods") return westAfricaGateOpen(); return codexStateOf(c.id).st!=="未見聞"; }
+function waCellDone(c){return _nhCellGods(c,()=>westAfricaGateOpen());}
 function regionWestAfricaState(){ const cells=WA_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.eshu.name+"・"+MONSTER_CORE.shango.name+"・"+MONSTER_CORE.anansi.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:waCellDone(c) })); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length }; }
 function regionWestAfricaHtml(){
   const st=regionWestAfricaState();
@@ -10639,7 +10639,7 @@ runeLine:{ zht:"地區護符：迴聲符（echosigil）— 羽蛇裂境招牌可
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function mesoamStr(k){ return _nhStr(MESOAM_STR,k); }
-function mesoamCellDone(c){ if(c.id==="gods") return mesoGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
+function mesoamCellDone(c){return _nhCellGods(c,()=>mesoGateOpen());}
 function regionMesoamericaState(){ const cells=MESOAM_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods"? MONSTER_CORE.quetzalcoatl.name+"・"+MONSTER_CORE.tezcatlipoca.name+"・"+MONSTER_CORE.mictlantecuhtli.name: (MONSTER_CORE[c.id]||{}).name||c.id), done:mesoamCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionMesoamericaHtml(){
 const st=regionMesoamericaState();
@@ -10763,8 +10763,8 @@ runeLine:{ zht:"地區護符：昇龍符（dragonsigil）— 檀君裂境招牌�
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function koreaStr(k){ return _nhStr(KOREA_STR,k); }
-function koreaCellDone(c){ if(c.id==="gods") return koreaGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionKoreaState(){ const cells=KOREA_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.dangun.name+"・"+MONSTER_CORE.hwanung.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:koreaCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function koreaCellDone(c){return _nhCellGods(c,()=>koreaGateOpen());}
+function regionKoreaState(){return _nhRegion2(KOREA_CELLS,"dangun","hwanung",c=>koreaCellDone(c));}
 function regionKoreaHtml(){
 const st=regionKoreaState();
 let ceremony="";
@@ -10833,8 +10833,8 @@ runeLine:{ zht:"地區護符：解毒符（venomsigil）— 蛇毒每秒蝕傷�
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function persiaStr(k){ return _nhStr(PERSIA_STR,k); }
-function persiaCellDone(c){ if(c.id==="gods") return persiaGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionPersiaState(){ const cells=PERSIA_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.simurgh.name+"・"+MONSTER_CORE.mithra.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:persiaCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function persiaCellDone(c){return _nhCellGods(c,()=>persiaGateOpen());}
+function regionPersiaState(){return _nhRegion2(PERSIA_CELLS,"simurgh","mithra",c=>persiaCellDone(c));}
 function regionPersiaHtml(){
 const st=regionPersiaState();
 let ceremony="";
@@ -10888,8 +10888,8 @@ runeLine:{ zht:"地區護符：避鷹符（condorsigil）— 神鷹俯衝落點�
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function andesStr(k){ return _nhStr(ANDES_STR,k); }
-function andesCellDone(c){ if(c.id==="gods") return andesGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionAndesState(){ const cells=ANDES_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.inti.name+"・"+MONSTER_CORE.viracocha.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:andesCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function andesCellDone(c){return _nhCellGods(c,()=>andesGateOpen());}
+function regionAndesState(){return _nhRegion2(ANDES_CELLS,"inti","viracocha",c=>andesCellDone(c));}
 function regionAndesHtml(){
 const st=regionAndesState();
 let ceremony="";
@@ -10942,8 +10942,8 @@ runeLine:{ zht:"地區護符：歌聲符（songsigil）— 盧恩歌攻速懲罰
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function kalevalaStr(k){ return _nhStr(KALEVALA_STR,k); }
-function kalevalaCellDone(c){ if(c.id==="gods") return kalevalaGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionKalevalaState(){ const cells=KALEVALA_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.vainamoinen.name+"・"+MONSTER_CORE.ilmarinen.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:kalevalaCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function kalevalaCellDone(c){return _nhCellGods(c,()=>kalevalaGateOpen());}
+function regionKalevalaState(){return _nhRegion2(KALEVALA_CELLS,"vainamoinen","ilmarinen",c=>kalevalaCellDone(c));}
 function regionKalevalaHtml(){
 const st=regionKalevalaState();
 let ceremony="";
@@ -11003,8 +11003,8 @@ runeLine:{ zht:"地區護符：風符（windsigil）— 草原風對草原怪嘅
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function mongoliaStr(k){ return _nhStr(MONGOLIA_STR,k); }
-function mongoliaCellDone(c){ if(c.id==="gods") return mongoliaGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionMongoliaState(){ const cells=MONGOLIA_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.tengri.name+"・"+MONSTER_CORE.ulgen.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:mongoliaCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function mongoliaCellDone(c){return _nhCellGods(c,()=>mongoliaGateOpen());}
+function regionMongoliaState(){return _nhRegion2(MONGOLIA_CELLS,"tengri","ulgen",c=>mongoliaCellDone(c));}
 function regionMongoliaHtml(){
 const st=regionMongoliaState();
 let ceremony="";
@@ -11064,8 +11064,8 @@ runeLine:{ zht:"地區護符：願符（wishsigil）— 許願代價減半，入
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function arabiaStr(k){ return _nhStr(ARABIA_STR,k); }
-function arabiaCellDone(c){ if(c.id==="gods") return arabiaGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionArabiaState(){ const cells=ARABIA_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.hubal.name+"・"+MONSTER_CORE.allat.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:arabiaCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function arabiaCellDone(c){return _nhCellGods(c,()=>arabiaGateOpen());}
+function regionArabiaState(){return _nhRegion2(ARABIA_CELLS,"hubal","allat",c=>arabiaCellDone(c));}
 function regionArabiaHtml(){
 const st=regionArabiaState();
 let ceremony="";
@@ -11112,8 +11112,8 @@ runeLine:{ zht:"地區護符：琥珀符（ambersigil）— 聖林回復 +1 命�
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function balticStr(k){ return _nhStr(BALTIC_STR,k); }
-function balticCellDone(c){ if(c.id==="gods") return balticGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionBalticState(){ const cells=BALTIC_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.laima.name+"・"+MONSTER_CORE.perkunas.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:balticCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function balticCellDone(c){return _nhCellGods(c,()=>balticGateOpen());}
+function regionBalticState(){return _nhRegion2(BALTIC_CELLS,"laima","perkunas",c=>balticCellDone(c));}
 function regionBalticHtml(){
 const st=regionBalticState();
 let ceremony="";
@@ -11160,8 +11160,8 @@ runeLine:{ zht:"地區護符：雷鳥符（stormsigil）— 靈界相位重返�
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function namericaStr(k){ return _nhStr(NAMERICA_STR,k); }
-function namericaCellDone(c){ if(c.id==="gods") return northAmericaGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionNorthAmericaState(){ const cells=NAMERICA_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.raven.name+"・"+MONSTER_CORE.kokopelli.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:namericaCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function namericaCellDone(c){return _nhCellGods(c,()=>northAmericaGateOpen());}
+function regionNorthAmericaState(){return _nhRegion2(NAMERICA_CELLS,"raven","kokopelli",c=>namericaCellDone(c));}
 function regionNorthAmericaHtml(){
 const st=regionNorthAmericaState();
 let ceremony="";
@@ -11214,8 +11214,8 @@ runeLine:{ zht:"地區護符：極光符（aurorasigil）— 極光大盛對因�
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function auroraStr(k){ return _nhStr(AURORA_CODEX_STR,k); }
-function auroraCellDone(c){ if(c.id==="gods") return auroraGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionAuroraState(){ const cells=AURORA_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.sedna.name+"・"+MONSTER_CORE.nanook.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:auroraCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function auroraCellDone(c){return _nhCellGods(c,()=>auroraGateOpen());}
+function regionAuroraState(){return _nhRegion2(AURORA_CELLS,"sedna","nanook",c=>auroraCellDone(c));}
 function regionAuroraHtml(){
 const st=regionAuroraState();
 let ceremony="";
@@ -11269,8 +11269,8 @@ runeLine:{ zht:"地區護符：龍仙符（longtiensigil）— 洪水蝕傷減�
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function vietnamStr(k){ return _nhStr(VIETNAM_CODEX_STR,k); }
-function vietnamCellDone(c){ if(c.id==="gods") return vietnamGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionVietnamState(){ const cells=VIETNAM_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.laclongquan.name+"・"+MONSTER_CORE.auco.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:vietnamCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function vietnamCellDone(c){return _nhCellGods(c,()=>vietnamGateOpen());}
+function regionVietnamState(){return _nhRegion2(VIETNAM_CELLS,"laclongquan","auco",c=>vietnamCellDone(c));}
 function regionVietnamHtml(){
 const st=regionVietnamState();
 let ceremony="";
@@ -11325,7 +11325,7 @@ runeLine:{ zht:"地區護符：喜瑪潘符（himmapansigil）— 夜叉守護�
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function thailandStr(k){ return _nhStr(THAILAND_CODEX_STR,k); }
-function thailandCellDone(c){ if(c.id==="gods") return thailandGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
+function thailandCellDone(c){return _nhCellGods(c,()=>thailandGateOpen());}
 /* ================= WAVE-29-PHILIPPINES 菲律賓地區圖鑑（食月裂境） =================
    11 格 completable：7 新名冊＋2 精英＋巢主＋神頁（巴塔拉開門即收錄）。蘿拉阿嬤係講古者 NPC，唔入格（佢係引路人，唔係圖鑑對象）。
    阿斯旺／蒂克巴朗／巴庫納瓦／馬納南加爾係 WAVE-17 本體（地區親緣段）— 照 Krasue 先例唔重複開格，格照舊喺東南亞頁；
@@ -11359,8 +11359,8 @@ runeLine:{ zht:"地區護符：食月符（mooneatersigil）— 月蝕窗治療�
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function philippinesStr(k){ return _nhStr(PHILIPPINES_CODEX_STR,k); }
-function philippinesCellDone(c){ if(c.id==="gods") return philippinesGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionPhilippinesState(){ const cells=PHILIPPINES_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.bathala.name+"・"+MONSTER_CORE.mariamakiling.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:philippinesCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function philippinesCellDone(c){return _nhCellGods(c,()=>philippinesGateOpen());}
+function regionPhilippinesState(){return _nhRegion2(PHILIPPINES_CELLS,"bathala","mariamakiling",c=>philippinesCellDone(c));}
 function regionPhilippinesHtml(){
 const st=regionPhilippinesState();
 let ceremony="";
@@ -11408,8 +11408,8 @@ runeLine:{ zht:"地區護符：阿克蘇姆符（aksumsigil）— 鬣群加成�
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function ethiopiaStr(k){ return _nhStr(ETHIOPIA_CODEX_STR,k); }
-function ethiopiaCellDone(c){ if(c.id==="gods") return ethiopiaGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionEthiopiaState(){ const cells=ETHIOPIA_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.makeda.name+"・"+MONSTER_CORE.ezana.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:ethiopiaCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function ethiopiaCellDone(c){return _nhCellGods(c,()=>ethiopiaGateOpen());}
+function regionEthiopiaState(){return _nhRegion2(ETHIOPIA_CELLS,"makeda","ezana",c=>ethiopiaCellDone(c));}
 function regionEthiopiaHtml(){
 const st=regionEthiopiaState();
 let ceremony="";
@@ -11456,8 +11456,8 @@ runeLine:{ zht:"地區護符：兩河符（mesosigil）— 混沌潮加成減半
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function mesopotamiaStr(k){ return _nhStr(MESOPOTAMIA_CODEX_STR,k); }
-function mesopotamiaCellDone(c){ if(c.id==="gods") return mesopotamiaGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionMesopotamiaState(){ const cells=MESOPOTAMIA31_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.gilgamesh.name+"・"+MONSTER_CORE.marduk.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:mesopotamiaCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function mesopotamiaCellDone(c){return _nhCellGods(c,()=>mesopotamiaGateOpen());}
+function regionMesopotamiaState(){return _nhRegion2(MESOPOTAMIA31_CELLS,"gilgamesh","marduk",c=>mesopotamiaCellDone(c));}
 function regionMesopotamiaHtml(){
 const st=regionMesopotamiaState();
 let ceremony="";
@@ -11504,8 +11504,8 @@ runeLine:{ zht:"地區護符：羅馬符（romansigil）— 羅馬怪戰面攻�
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function romanStr(k){ return _nhStr(ROMAN_CODEX_STR,k); }
-function romanCellDone(c){ if(c.id==="gods") return romanGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionRomanState(){ const cells=ROMAN32_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.janus.name+"・"+MONSTER_CORE.vesta.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:romanCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function romanCellDone(c){return _nhCellGods(c,()=>romanGateOpen());}
+function regionRomanState(){return _nhRegion2(ROMAN32_CELLS,"janus","vesta",c=>romanCellDone(c));}
 function regionRomanHtml(){
 const st=regionRomanState();
 let ceremony="";
@@ -11552,8 +11552,8 @@ runeLine:{ zht:"地區護符：高加索符（georgiasigil）— 卡吉風群加
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function georgiaStr(k){ return _nhStr(GEORGIA_CODEX_STR,k); }
-function georgiaCellDone(c){ if(c.id==="gods") return georgiaGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionGeorgiaState(){ const cells=GEORGIA33_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.dali.name+"・"+MONSTER_CORE.armazi.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:georgiaCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function georgiaCellDone(c){return _nhCellGods(c,()=>georgiaGateOpen());}
+function regionGeorgiaState(){return _nhRegion2(GEORGIA33_CELLS,"dali","armazi",c=>georgiaCellDone(c));}
 function regionGeorgiaHtml(){
 const st=regionGeorgiaState();
 let ceremony="";
@@ -11600,8 +11600,8 @@ runeLine:{ zht:"地區護符：亞美尼亞符（armeniasigil）— 龍鱗輪轉
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function armeniaStr(k){ return _nhStr(ARMENIA_CODEX_STR,k); }
-function armeniaCellDone(c){ if(c.id==="gods") return armeniaGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionArmeniaState(){ const cells=ARMENIA34_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.aramazd.name+"・"+MONSTER_CORE.anahit.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:armeniaCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function armeniaCellDone(c){return _nhCellGods(c,()=>armeniaGateOpen());}
+function regionArmeniaState(){return _nhRegion2(ARMENIA34_CELLS,"aramazd","anahit",c=>armeniaCellDone(c));}
 function regionArmeniaHtml(){
 const st=regionArmeniaState();
 let ceremony="";
@@ -11650,8 +11650,8 @@ runeLine:{ zht:"地區護符：努山塔拉符（nusantarasigil）— 利亞克�
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function indonesiaStr(k){ return _nhStr(INDONESIA_CODEX_STR,k); }
-function indonesiaCellDone(c){ if(c.id==="gods") return indonesiaGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionIndonesiaState(){ const cells=INDONESIA35_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.barong.name+"・"+MONSTER_CORE.nyiroro.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:indonesiaCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function indonesiaCellDone(c){return _nhCellGods(c,()=>indonesiaGateOpen());}
+function regionIndonesiaState(){return _nhRegion2(INDONESIA35_CELLS,"barong","nyiroro",c=>indonesiaCellDone(c));}
 function regionIndonesiaHtml(){
 const st=regionIndonesiaState();
 let ceremony="";
@@ -11700,8 +11700,8 @@ runeLine:{ zht:"地區護符：祖魯符（zulusigil）— 雷暴傷害加成減
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function zuluStr(k){ return _nhStr(ZULU_CODEX_STR,k); }
-function zuluCellDone(c){ if(c.id==="gods") return zuluGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionZuluState(){ const cells=ZULU36_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.nomkhubulwane.name+"・"+MONSTER_CORE.unkulunkulu.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:zuluCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function zuluCellDone(c){return _nhCellGods(c,()=>zuluGateOpen());}
+function regionZuluState(){return _nhRegion2(ZULU36_CELLS,"nomkhubulwane","unkulunkulu",c=>zuluCellDone(c));}
 function regionZuluHtml(){
 const st=regionZuluState();
 let ceremony="";
@@ -11751,7 +11751,7 @@ runeLine:{ zht:"地區護符：約魯巴符（yorubasigil）— 約魯巴獸嗰�
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function yorubaStr(k){ return _nhStr(YORUBA_CODEX_STR,k); }
-function yorubaCellDone(c){ if(c.id==="gods") return yorubaGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
+function yorubaCellDone(c){return _nhCellGods(c,()=>yorubaGateOpen());}
 function regionYorubaState(){ const cells=YORUBA37_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.orunmila.name+"・"+MONSTER_CORE.olodumare.name+"・"+MONSTER_CORE.yemoja.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:yorubaCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
 function regionYorubaHtml(){
 const st=regionYorubaState();
@@ -11804,8 +11804,8 @@ runeLine:{ zht:"地區護符：亞馬遜符（amazonsigil）— 迷蹤窗入面�
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function amazonStr(k){ return _nhStr(AMAZON_CODEX_STR,k); }
-function amazonCellDone(c){ if(c.id==="gods") return amazonGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionAmazonState(){ const cells=AMAZON38_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.tupa.name+"・"+MONSTER_CORE.jaci.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:amazonCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function amazonCellDone(c){return _nhCellGods(c,()=>amazonGateOpen());}
+function regionAmazonState(){return _nhRegion2(AMAZON38_CELLS,"tupa","jaci",c=>amazonCellDone(c));}
 function regionAmazonHtml(){
 const st=regionAmazonState();
 let ceremony="";
@@ -11855,8 +11855,8 @@ runeLine:{ zht:"地區護符：雅庫特符（yakutsigil）— 鼓點窗入面�
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function yakutStr(k){ return _nhStr(YAKUT_CODEX_STR,k); }
-function yakutCellDone(c){ if(c.id==="gods") return yakutGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionYakutState(){ const cells=YAKUT39_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.yuryungaityytoyon.name+"・"+MONSTER_CORE.aanalakhchyn.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:yakutCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function yakutCellDone(c){return _nhCellGods(c,()=>yakutGateOpen());}
+function regionYakutState(){return _nhRegion2(YAKUT39_CELLS,"yuryungaityytoyon","aanalakhchyn",c=>yakutCellDone(c));}
 function regionYakutHtml(){
 const st=regionYakutState();
 let ceremony="";
@@ -11905,8 +11905,8 @@ runeLine:{ zht:"地區護符：高棉符（khmersigil）— 阿普莎拉舞窗�
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function khmerStr(k){ return _nhStr(KHMER_CODEX_STR,k); }
-function khmerCellDone(c){ if(c.id==="gods") return khmerGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionKhmerState(){ const cells=KHMER40_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.preahream.name+"・"+MONSTER_CORE.preahpisnukar.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:khmerCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function khmerCellDone(c){return _nhCellGods(c,()=>khmerGateOpen());}
+function regionKhmerState(){return _nhRegion2(KHMER40_CELLS,"preahream","preahpisnukar",c=>khmerCellDone(c));}
 function regionKhmerHtml(){
 const st=regionKhmerState();
 let ceremony="";
@@ -11955,8 +11955,8 @@ runeLine:{ zht:"地區護符：巴斯克符（basquesigil）— 瑪麗風暴窗�
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function basqueStr(k){ return _nhStr(BASQUE_CODEX_STR,k); }
-function basqueCellDone(c){ if(c.id==="gods") return basqueGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionBasqueState(){ const cells=BASQUE41_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.mari.name+"・"+MONSTER_CORE.amalur.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:basqueCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function basqueCellDone(c){return _nhCellGods(c,()=>basqueGateOpen());}
+function regionBasqueState(){return _nhRegion2(BASQUE41_CELLS,"mari","amalur",c=>basqueCellDone(c));}
 function regionBasqueHtml(){
 const st=regionBasqueState();
 let ceremony="";
@@ -12005,8 +12005,8 @@ runeLine:{ zht:"地區護符：西藏符（tibetsigil）— 雪暴窗入面西�
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function tibetStr(k){ return _nhStr(TIBET_CODEX_STR,k); }
-function tibetCellDone(c){ if(c.id==="gods") return tibetGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionTibetState(){ const cells=TIBET42_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.gesar.name+"・"+MONSTER_CORE.tara.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:tibetCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function tibetCellDone(c){return _nhCellGods(c,()=>tibetGateOpen());}
+function regionTibetState(){return _nhRegion2(TIBET42_CELLS,"gesar","tara",c=>tibetCellDone(c));}
 function regionTibetHtml(){
 const st=regionTibetState();
 let ceremony="";
@@ -12055,8 +12055,8 @@ runeLine:{ zht:"地區護符：匈牙利符（hungarysigil）— 烈火窗入面
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function hungaryStr(k){ return _nhStr(HUNGARY_CODEX_STR,k); }
-function hungaryCellDone(c){ if(c.id==="gods") return hungaryGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionHungaryState(){ const cells=HUNGARY43_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.turul.name+"・"+MONSTER_CORE.hadur.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:hungaryCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function hungaryCellDone(c){return _nhCellGods(c,()=>hungaryGateOpen());}
+function regionHungaryState(){return _nhRegion2(HUNGARY43_CELLS,"turul","hadur",c=>hungaryCellDone(c));}
 function regionHungaryHtml(){
 const st=regionHungaryState();
 let ceremony="";
@@ -12105,8 +12105,8 @@ runeLine:{ zht:"地區護符：日耳曼符（germanicsigil）— 獵行窗入�
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function germanicStr(k){ return _nhStr(GERMANIC_CODEX_STR,k); }
-function germanicCellDone(c){ if(c.id==="gods") return germanicGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionGermanicState(){ const cells=GERMANIC44_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.nerthus.name+"・"+MONSTER_CORE.holle.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:germanicCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function germanicCellDone(c){return _nhCellGods(c,()=>germanicGateOpen());}
+function regionGermanicState(){return _nhRegion2(GERMANIC44_CELLS,"nerthus","holle",c=>germanicCellDone(c));}
 function regionGermanicHtml(){
 const st=regionGermanicState();
 let ceremony="";
@@ -12155,8 +12155,8 @@ runeLine:{ zht:"地區護符：突厥符（turkicsigil）— 壓窗入面突厥�
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function turkicStr(k){ return _nhStr(TURKIC_CODEX_STR,k); }
-function turkicCellDone(c){ if(c.id==="gods") return turkicGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionTurkicState(){ const cells=TURKIC45_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.tengri.name+"・"+MONSTER_CORE.umay.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:turkicCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function turkicCellDone(c){return _nhCellGods(c,()=>turkicGateOpen());}
+function regionTurkicState(){return _nhRegion2(TURKIC45_CELLS,"tengri","umay",c=>turkicCellDone(c));}
 function regionTurkicHtml(){
 const st=regionTurkicState();
 let ceremony="";
@@ -12205,8 +12205,8 @@ runeLine:{ zht:"地區護符：薩米符（samisigil）— 極夜加成減半（
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function samiStr(k){ return _nhStr(SAMI_CODEX_STR,k); }
-function samiCellDone(c){ if(c.id==="gods") return samiGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionSamiState(){ const cells=SAMI46_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.beaivi.name+"・"+MONSTER_CORE.horagalles.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:samiCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function samiCellDone(c){return _nhCellGods(c,()=>samiGateOpen());}
+function regionSamiState(){return _nhRegion2(SAMI46_CELLS,"beaivi","horagalles",c=>samiCellDone(c));}
 function regionSamiHtml(){
 const st=regionSamiState();
 let ceremony="";
@@ -12255,8 +12255,8 @@ runeLine:{ zht:"地區護符：柏柏爾符（berbersigil）— 沙暴加成減�
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function berberStr(k){ return _nhStr(BERBER_CODEX_STR,k); }
-function berberCellDone(c){ if(c.id==="gods") return berberGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionBerberState(){ const cells=BERBER47_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.atlas.name+"・"+MONSTER_CORE.anzar_god.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:berberCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function berberCellDone(c){return _nhCellGods(c,()=>berberGateOpen());}
+function regionBerberState(){return _nhRegion2(BERBER47_CELLS,"atlas","anzar_god",c=>berberCellDone(c));}
 function regionBerberHtml(){
 const st=regionBerberState();
 let ceremony="";
@@ -12305,8 +12305,8 @@ runeLine:{ zht:"地區護符：腓尼基符（phoeniciasigil）— 紫潮加成�
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function phoeniciaStr(k){ return _nhStr(PHOENICIA_CODEX_STR,k); }
-function phoeniciaCellDone(c){ if(c.id==="gods") return phoeniciaGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionPhoeniciaState(){ const cells=PHOENICIA48_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.baal.name+"・"+MONSTER_CORE.astarte.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:phoeniciaCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function phoeniciaCellDone(c){return _nhCellGods(c,()=>phoeniciaGateOpen());}
+function regionPhoeniciaState(){return _nhRegion2(PHOENICIA48_CELLS,"baal","astarte",c=>phoeniciaCellDone(c));}
 function regionPhoeniciaHtml(){
 const st=regionPhoeniciaState();
 let ceremony="";
@@ -12355,8 +12355,8 @@ runeLine:{ zht:"地區護符：米諾斯符（minoansigil）— 迷宮加成減�
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function minoanStr(k){ return _nhStr(MINOAN_CODEX_STR,k); }
-function minoanCellDone(c){ if(c.id==="gods") return minoanGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionMinoanState(){ const cells=MINOAN49_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.europa.name+"・"+MONSTER_CORE.ariadne.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:minoanCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function minoanCellDone(c){return _nhCellGods(c,()=>minoanGateOpen());}
+function regionMinoanState(){return _nhRegion2(MINOAN49_CELLS,"europa","ariadne",c=>minoanCellDone(c));}
 function regionMinoanHtml(){
 const st=regionMinoanState();
 let ceremony="";
@@ -12405,8 +12405,8 @@ runeLine:{ zht:"地區護符：兩河符（mesosigil）— 混沌潮加成減半
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function delugeStr(k){ return _nhStr(DELUGE_CODEX_STR,k); }
-function delugeCellDone(c){ if(c.id==="gods") return delugeGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionDelugeState(){ const cells=MESO50_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.inanna.name+"・"+MONSTER_CORE.enki.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:delugeCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function delugeCellDone(c){return _nhCellGods(c,()=>delugeGateOpen());}
+function regionDelugeState(){return _nhRegion2(MESO50_CELLS,"inanna","enki",c=>delugeCellDone(c));}
 function regionDelugeHtml(){
 const st=regionDelugeState();
 let ceremony="";
@@ -12455,8 +12455,8 @@ runeLine:{ zht:"地區護符：赫梯符（hittitesigil）— 風暴標記傷放
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function hittiteStr(k){ return _nhStr(HITTITE_CODEX_STR,k); }
-function hittiteCellDone(c){ if(c.id==="gods") return hittiteGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionHittiteState(){ const cells=HITTITE_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.teshub.name+"・"+MONSTER_CORE.arinna.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:hittiteCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function hittiteCellDone(c){return _nhCellGods(c,()=>hittiteGateOpen());}
+function regionHittiteState(){return _nhRegion2(HITTITE_CELLS,"teshub","arinna",c=>hittiteCellDone(c));}
 function regionHittiteHtml(){
 const st=regionHittiteState();
 let ceremony="";
@@ -12505,8 +12505,8 @@ runeLine:{ zht:"地區護符：伊特魯里亞符（etruscansigil）— 墓俑�
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function etruscanStr(k){ return _nhStr(ETRUSCAN_CODEX_STR,k); }
-function etruscanCellDone(c){ if(c.id==="gods") return etruscanGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionEtruscanState(){ const cells=ETRUSCAN_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.tinia.name+"・"+MONSTER_CORE.uni.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:etruscanCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function etruscanCellDone(c){return _nhCellGods(c,()=>etruscanGateOpen());}
+function regionEtruscanState(){return _nhRegion2(ETRUSCAN_CELLS,"tinia","uni",c=>etruscanCellDone(c));}
 function regionEtruscanHtml(){
 const st=regionEtruscanState();
 let ceremony="";
@@ -12552,8 +12552,8 @@ runeLine:{ zht:"地區護符：緬甸符（myanmarsigil）— 靈附標記傷放
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function myanmarStr(k){ return _nhStr(MYANMAR_CODEX_STR,k); }
-function myanmarCellDone(c){ if(c.id==="gods") return myanmarGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionMyanmarState(){ const cells=MYANMAR_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.nagaraja.name+"・"+MONSTER_CORE.canda.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:myanmarCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function myanmarCellDone(c){return _nhCellGods(c,()=>myanmarGateOpen());}
+function regionMyanmarState(){return _nhRegion2(MYANMAR_CELLS,"nagaraja","canda",c=>myanmarCellDone(c));}
 function regionMyanmarHtml(){
 const st=regionMyanmarState();
 let ceremony="";
@@ -12600,8 +12600,8 @@ runeLine:{ zht:"地區護符：阿伊努符（ainusigil）— 神威標記傷放
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function ainuStr(k){ return _nhStr(AINU_CODEX_STR,k); }
-function ainuCellDone(c){ if(c.id==="gods") return ainuGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionAinuState(){ const cells=AINU_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.apefuchi.name+"・"+MONSTER_CORE.pasekamuy.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:ainuCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function ainuCellDone(c){return _nhCellGods(c,()=>ainuGateOpen());}
+function regionAinuState(){return _nhRegion2(AINU_CELLS,"apefuchi","pasekamuy",c=>ainuCellDone(c));}
 function regionAinuHtml(){
 const st=regionAinuState();
 let ceremony="";
@@ -12648,8 +12648,8 @@ runeLine:{ zht:"地區護符：琉球符（ryukyusigil）— 龍宮潮標記傷�
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function ryukyuStr(k){ return _nhStr(RYUKYU_CODEX_STR,k); }
-function ryukyuCellDone(c){ if(c.id==="gods") return ryukyuGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionRyukyuState(){ const cells=RYUKYU_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.unjami.name+"・"+MONSTER_CORE.amamikyu.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:ryukyuCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function ryukyuCellDone(c){return _nhCellGods(c,()=>ryukyuGateOpen());}
+function regionRyukyuState(){return _nhRegion2(RYUKYU_CELLS,"unjami","amamikyu",c=>ryukyuCellDone(c));}
 function regionRyukyuHtml(){
 const st=regionRyukyuState();
 let ceremony="";
@@ -12696,8 +12696,8 @@ runeLine:{ zht:"地區護符：夏威夷符（hawaiisigil）— 噴發標記傷�
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function hawaiiStr(k){ return _nhStr(HAWAII_CODEX_STR,k); }
-function hawaiiCellDone(c){ if(c.id==="gods") return hawaiiGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionHawaiiState(){ const cells=HAWAII_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.pele.name+"・"+MONSTER_CORE.kanaloa.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:hawaiiCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function hawaiiCellDone(c){return _nhCellGods(c,()=>hawaiiGateOpen());}
+function regionHawaiiState(){return _nhRegion2(HAWAII_CELLS,"pele","kanaloa",c=>hawaiiCellDone(c));}
 function regionHawaiiHtml(){
 const st=regionHawaiiState();
 let ceremony="";
@@ -12743,8 +12743,8 @@ runeLine:{ zht:"地區護符：瑪雅符（mayasigil）— 冥界標記傷放輕
 kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",en:"elite",ja:"精鋭",ko:"정예"}, boss:{zht:"巢主",en:"lair boss",ja:"巣主",ko:"소굴 주인"}, god:{zht:"神頁",en:"god page",ja:"神ページ",ko:"신 페이지"}}
 };
 function mayaStr(k){ return _nhStr(MAYA_CODEX_STR,k); }
-function mayaCellDone(c){ if(c.id==="gods") return mayaGateOpen(); return codexStateOf(c.id).st!=="未見聞";}
-function regionMayaState(){ const cells=MAYA_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.kukulkan.name+"・"+MONSTER_CORE.ixchel.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:mayaCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function mayaCellDone(c){return _nhCellGods(c,()=>mayaGateOpen());}
+function regionMayaState(){return _nhRegion2(MAYA_CELLS,"kukulkan","ixchel",c=>mayaCellDone(c));}
 function regionMayaHtml(){
 const st=regionMayaState();
 let ceremony="";
@@ -12789,7 +12789,7 @@ const MAORI_CODEX_STR = {
   kind:{zht:{roster:"名錄", elite:"精英", boss:"巢主", gods:"神明"}, en:{roster:"Roster", elite:"Elite", boss:"Lair Boss", gods:"Gods"}, ja:{roster:"名簿", elite:"精鋭", boss:"巣の主", gods:"神々"}, ko:{roster:"명부", elite:"정예", boss:"소굴 보스", gods:"신들"}} };
 function maoriStr(o){ const L=LANG||"zht"; return (o&&o[L])||(o&&o.zht)||""; }
 function maoriCellDone(c){ if(c.kind==="gods") return maoriGateOpen(); const seen=(G&&G.seen)||{}; return !!seen[c.id]; }
-function regionMaoriState(){ const cells=MAORI_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.maui.name+"・"+MONSTER_CORE.tane.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:maoriCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function regionMaoriState(){return _nhRegion2(MAORI_CELLS,"maui","tane",c=>maoriCellDone(c));}
 function regionMaoriHtml(){ const L=LANG||"zht"; const st=regionMaoriState(); const kinds=MAORI_CODEX_STR.kind[L]||MAORI_CODEX_STR.kind.zht;
   if(st.done>=st.total && !SAVE.maoriRegionDone){ SAVE.maoriRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.maorisigil=(SAVE.runes.owned.maorisigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); }
   let h='<div style="color:#d9f2e8;font-weight:700">'+maoriStr(MAORI_CODEX_STR.title)+' — '+maoriStr(MAORI_CODEX_STR.progress)+' '+st.done+' / '+st.total+'</div>';
@@ -12833,7 +12833,7 @@ const GUARANI_CODEX_STR = {
   kind:{zht:{roster:"名錄", elite:"精英", boss:"巢主", gods:"神明"}, en:{roster:"Roster", elite:"Elite", boss:"Lair Boss", gods:"Gods"}, ja:{roster:"名簿", elite:"精鋭", boss:"巣の主", gods:"神々"}, ko:{roster:"명부", elite:"정예", boss:"소굴 보스", gods:"신들"}} };
 function guaraniStr(o){ const L=LANG||"zht"; return (o&&o[L])||(o&&o.zht)||""; }
 function guaraniCellDone(c){ if(c.kind==="gods") return guaraniGateOpen(); const seen=(G&&G.seen)||{}; return !!seen[c.id]; }
-function regionGuaraniState(){ const cells=GUARANI_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.pombero.name+"・"+MONSTER_CORE.tupa.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:guaraniCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function regionGuaraniState(){return _nhRegion2(GUARANI_CELLS,"pombero","tupa",c=>guaraniCellDone(c));}
 
 /* WAVE-60-NAVAJO 地區圖鑑「聖山裂境」11 格（7 roster＋2 精英＋巢主＋神格格）＋ once-only 完成儀式 */
 const NAVAJO_CELLS = [ {id:"tsenahale",kind:"roster"},{id:"binaayee",kind:"roster"},{id:"maii",kind:"roster"},{id:"rattlesnake",kind:"roster"},{id:"gilamonster",kind:"roster"},{id:"seego",kind:"roster"},{id:"dustdevil",kind:"roster"},{id:"deelgeed",kind:"elite"},{id:"teehooltsodii",kind:"elite"},{id:"yeeitsoh",kind:"boss"},{id:"gods",kind:"gods"} ];
@@ -12846,7 +12846,7 @@ const NAVAJO_CODEX_STR = {
 };
 function navajoStr(o){ const L=LANG||"zht"; return (o&&o[L])||(o&&o.zht)||""; }
 function navajoCellDone(c){ if(c.kind==="gods") return navajoGateOpen(); const seen=(G&&G.seen)||{}; return !!seen[c.id]; }
-function regionNavajoState(){ const cells=NAVAJO_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.naayee.name+"・"+MONSTER_CORE.asdzaa.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:navajoCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length}; }
+function regionNavajoState(){return _nhRegion2(NAVAJO_CELLS,"naayee","asdzaa",c=>navajoCellDone(c));}
 function regionNavajoHtml(){ const L=LANG||"zht"; const st=regionNavajoState(); const kinds=NAVAJO_CODEX_STR.kind[L]||NAVAJO_CODEX_STR.kind.zht;
   if(st.done>=st.total && !SAVE.navajoRegionDone){ SAVE.navajoRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.navajosigil=(SAVE.runes.owned.navajosigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); }
   let h='<div style="color:#f7e8cf;font-weight:700">'+navajoStr(NAVAJO_CODEX_STR.title)+' — '+navajoStr(NAVAJO_CODEX_STR.progress)+' '+st.done+' / '+st.total+'</div>';
@@ -12955,7 +12955,7 @@ const IGBO_CODEX_STR = {
 };
 function igboStr64(o){ const L=LANG||"zht"; return (o&&o[L])||(o&&o.zht)||""; }
 function igboCellDone64(c){ if(c.kind==="gods") return igboGateOpen(); const seen=(G&&G.seen)||{}; return !!seen[c.id]; }
-function regionIgboState64(){ const cells=IGBO_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.ala.name+"・"+MONSTER_CORE.amadioha.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:igboCellDone64(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length}; }
+function regionIgboState64(){return _nhRegion2(IGBO_CELLS,"ala","amadioha",c=>igboCellDone64(c));}
 function regionIgboHtml64(){ const L=LANG||"zht"; const st=regionIgboState64(); const kinds=IGBO_CODEX_STR.kind[L]||IGBO_CODEX_STR.kind.zht;
   if(st.done>=st.total && !SAVE.igboRegionDone){ SAVE.igboRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.igbosigil=(SAVE.runes.owned.igbosigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); }
   let h='<div style="color:#f7ddba;font-weight:700">'+igboStr64(IGBO_CODEX_STR.title)+' — '+igboStr64(IGBO_CODEX_STR.progress)+' '+st.done+' / '+st.total+'</div>';
@@ -19271,7 +19271,7 @@ function regionGuaraniHtml(){ const L=LANG||"zht"; const st=regionGuaraniState()
   h+='<div style="margin-top:.35rem;color:#9fc6dd">'+guaraniStr(GUARANI_CODEX_STR.godState)+'：'+(guaraniGateOpen()?guaraniStr(GUARANI_CODEX_STR.godOpenGate):guaraniStr(GUARANI_CODEX_STR.godShut))+'</div>';
   h+='<div style="margin-top:.35rem;color:#9fc6dd">'+guaraniStr(GUARANI_CODEX_STR.runeLine)+'</div>';
   return h; }
-function regionThailandState(){ const cells=THAILAND_CELLS.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE.phraindra.name+"・"+MONSTER_CORE.brahma.name : (MONSTER_CORE[c.id]||{}).name||c.id), done:thailandCellDone(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length};}
+function regionThailandState(){return _nhRegion2(THAILAND_CELLS,"phraindra","brahma",c=>thailandCellDone(c));}
 function regionThailandHtml(){
 const st=regionThailandState();
 let ceremony="";

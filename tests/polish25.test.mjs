@@ -24,7 +24,8 @@ test("core guards gone, playerDie gone, definitions intact", () => {
 
 test("playerDie fix: 183 Hurt sites clamp hp + updateHUD + die", () => {
   const n = src["nh-b.js"].split("if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }").length - 1;
-  assert.ok(n >= 183, `sites ${n}`);
+  const hurtWrappers = src["nh-b.js"].split("return _nhHurt(dmg,label,col);").length - 1; // NH-POLISH45: 22 Hurt bodies -> _nhHurt (clamp lives in helper)
+  assert.ok(n + hurtWrappers >= 183, `sites ${n}+${hurtWrappers}`);
 });
 
 test("direct calls present at scale", () => {

@@ -1,4 +1,13 @@
 "use strict";
+/* NH-POLISH45: 246 G-count + 148 LeanAng + 146 press-Phase + 46 hypot-inside + 27 SAVE-gate + 44 CellDone-gods + 44 region-two-god + 30 Hurt uniform bodies -> 8 shared helpers (_nhGCount/_nhLeanAng/_nhPressPhase/_nhInsideHypot/_nhGateSave/_nhCellGods/_nhRegion2/_nhHurt; names/call sites/strings/evaluation order verbatim, bespoke variants untouched) */
+function _nhGCount(k,p){ const c=(G)?G[k]:null; return c? (c[p]||0): 0; }
+function _nhLeanAng(cycle){ if(!G) return 0; return (Math.floor((G.time||0)/cycle())%8)*Math.PI/4; }
+function _nhPressPhase(gate,phaseAt,cycle){ if(!G||!gate()) return "press"; return phaseAt((G.time||0)%cycle()); }
+function _nhInsideHypot(st,p,radius){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=radius()); }
+function _nhGateSave(a,b,c){ if(!SAVE) return false; if(SAVE[a]) return true; if(SAVE.keeper && SAVE.keeper[b]) return true; if(SAVE.zoneClear && SAVE.zoneClear[c]) return true; return false; }
+function _nhCellGods(c,gate){ if(c.id==="gods") return gate(); return codexStateOf(c.id).st!=="未見聞"; }
+function _nhRegion2(cellsConst,a,b,done){ const cells=cellsConst.map(c=>({ id:c.id, kind:c.kind, label:(c.id==="gods" ? MONSTER_CORE[a].name+"・"+MONSTER_CORE[b].name : (MONSTER_CORE[c.id]||{}).name||c.id), done:done(c)})); return { cells:cells, done:cells.filter(c=>c.done).length, total:cells.length }; }
+function _nhHurt(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
 /* NH-POLISH35: 283 GatePath-template + 228 Pick uniform bodies -> 3 shared helpers (_nhGatePath/_nhPickLang/_nhPickCur; names/call sites/order verbatim) */
 function _nhGatePath(a,b,c){ if(!SAVE) return false; if(SAVE[a]) return true; if(SAVE.keeper && SAVE.keeper[b]) return true; return !!((SAVE.zoneClear||{})[c]); }
 function _nhPickLang(o){ const lg=(LANG)||"zht"; return o[lg]||o.zh; }
@@ -23750,7 +23759,7 @@ ko:"뱀독: 자하크/아즈다하의 공격이 맞으면 뱀독 1층(상한 {ma
 pill:{ zht:"蛇毒 {n} 層 — 治療 −{cut}%・每秒 −{tick}", en:"VENOM {n} — healing −{cut}%, −{tick}/s", ja:"蛇毒 {n} 層 — 回復 −{cut}%・毎秒 −{tick}", ko:"뱀독 {n}층 — 회복 −{cut}%・초당 −{tick}"}
 };
 function venomState(){ if(!G) return null; if(!G.venom) G.venom={stacks:0, tickAcc:0}; return G.venom; }
-function venomStacks(){ const v=(G)?G.venom:null; return v? (v.stacks||0): 0; }
+function venomStacks(){return _nhGCount("venom","stacks");}
 function venomMaxStacks(){ const t=gearTier("pureblood"); return Math.max(1, VENOM.maxStacks - t); } /* 裝備技能・淨血：蛇毒上限 −1／級（venomApply 嗰度計，印＝計） */
 function venomHealMul(){ return 1 - VENOM.healCutPct*venomStacks(); } /* 蛇毒壓治療：每層 −10%（healReceived 單一消費點） */
 function healReceived(amount){ const p=(G)?G.player:null; if(!p||!(amount>0)) return 0; const a=amount*venomHealMul()*chillHealMul()*sampoHealMul()*eclipseHealMul(); const b=p.hp; p.hp=Math.min(p.maxHp, p.hp+a); return p.hp-b; } /* 一切「受到嘅治療」嘅單一入口：蛇毒削減喺度計（印＝計）・WAVE-21 三星磨穀態：治療 ×1.5（sampoHealMul 單一出處）・WAVE-26 寒氣壓治療（chillHealMul 單一出處） */
@@ -24181,7 +24190,7 @@ function auroraTickEnemy(e, dt){ if(e.auroraBaseSpd==null) e.auroraBaseSpd=e.spd
 function auroramarkMarkMul(srcKey, e){return _nhWeaponMark(srcKey,"auroramark",()=>(e && INUIT_IDS.indexOf(e.type)>=0 && auroraPhase()==="active")? AURORA.mark: 1);} /* 極光弓／極光冰珠：auroramark — 大盛窗口內打因紐特系 ×1.30（AURORA.mark 單一出處） */
 function chillmarkMarkMul(srcKey, e){return _nhWeaponMark(srcKey,"chillmark",()=>(e && INUIT_IDS.indexOf(e.type)>=0)? CHILL.mark: 1);} /* 破寒錘：chillmark — 打因紐特系 ×1.30（CHILL.mark 單一出處） */
 function chillState(){ if(!G) return null; if(!G.chill) G.chill={stacks:0, gainAcc:0, freezeT:0, freezeCdT:0}; return G.chill; }
-function chillStacks(){ const c=(G)?G.chill:null; return c? (c.stacks||0): 0; }
+function chillStacks(){return _nhGCount("chill","stacks");}
 function chillFrozen(){ const c=(G)?G.chill:null; return !!(c && (c.freezeT||0)>0); }
 function chillWardFactor(){ return (hasRuneCond("warmWard"))? CHILL.wardFactor: 1; } /* 暖符：寒氣懲罰減半（CHILL.wardFactor 單一出處） */
 function chillSpdMul(){ if(chillFrozen()) return 0; return 1 - CHILL.slowPct*chillStacks()*chillWardFactor(); } /* 寒氣移速因子：每層 −6% × 暖符因子；凍結中 = 0（movement 嗰度計・印＝計） */
@@ -24498,7 +24507,7 @@ const LEMURES_RISE = { riseHpPct: 0.5, gearHpPct: 0.25, riseTeleS: 1.5, opTeleS:
 const ROMAN_IDS = ["faunus","strix","larva","caladrius","crocotta","amphisbaena","bonnacon","cacus","alecto","orcus"];
 const ROMAN_POOL_IDS = ["faunus","strix","larva","caladrius","crocotta","amphisbaena","bonnacon","cacus","alecto"];
 function isRomanType(t){ return _nhIn(ROMAN_IDS,t); }
-function romanGateOpen(){ if(!SAVE) return false; if(SAVE.romanGateOpen) return true; if(SAVE.keeper && SAVE.keeper.janus) return true; if(SAVE.zoneClear && SAVE.zoneClear.tworivers) return true; return false; }
+function romanGateOpen(){return _nhGateSave("romanGateOpen","janus","tworivers");}
 function faceTeleS(){ return JANUS_FACE.teleS + ((hasOp("shuangmian")) ? JANUS_FACE.opTeleBonus : 0); }
 function faceWarAtkMul(){ return (hasRuneCond("romanWard")) ? 1+(JANUS_FACE.warAtk-1)*JANUS_FACE.wardFactor : JANUS_FACE.warAtk; }
 function faceTickEnemy(e, dt){ if(!e || !isRomanType(e.type)) return; if(e.faceBaseDmg===undefined || e.faceBaseDmg===null) e.faceBaseDmg = e.dmg; if(e.face===undefined){ e.face = "war"; e.faceT = 0; } e.faceT = (e.faceT||0) + dt; if(e.faceT >= JANUS_FACE.faceS){ e.faceT -= JANUS_FACE.faceS; e.face = (e.face==="war") ? "guard" : "war"; } e.faceTele = (JANUS_FACE.faceS - e.faceT) <= faceTeleS(); const atk = (e.face==="war") ? faceWarAtkMul() : JANUS_FACE.guardAtk; e.dmg = Math.max(1, Math.round(e.faceBaseDmg * atk)); }
@@ -24556,7 +24565,7 @@ const AMIRANI_CHAIN = { cycleS: 14, chainS: 3, teleS: 2, sharePct: 0.25, spdMul:
 const GEORGIA_IDS = ["devi","kaji","ali","kudiani","gveleshapi","paskunji","qursha","ochokochi","devi_khan","amirani"];
 const GEORGIA_POOL_IDS = ["devi","kaji","ali","kudiani","gveleshapi","paskunji","qursha","ochokochi","devi_khan"];
 function isGeorgiaType(t){ return _nhIn(GEORGIA_IDS,t); }
-function georgiaGateOpen(){ if(!SAVE) return false; if(SAVE.georgiaGateOpen) return true; if(SAVE.keeper && SAVE.keeper.dali) return true; if(SAVE.zoneClear && SAVE.zoneClear.tworivers) return true; return false; }
+function georgiaGateOpen(){return _nhGateSave("georgiaGateOpen","dali","tworivers");}
 function galeFactor(){ let f=1; if(hasOp("sanfeng")) f*=1-KAJI_GALE.opCut; if(hasRuneCond("galeWard")) f*=KAJI_GALE.wardFactor; return f; } /* 散風算子削一半・高加索符再減半（各自單一出處・印＝計） */
 function galeTickEnemy(e, dt){ if(!e || GEORGIA_IDS.indexOf(e.type)<0) return; if(e.galeBaseSpd===undefined){ e.galeBaseSpd=e.spd; e.galeBaseDmg=e.dmg; } let n=0; if(G && G.enemies){ for(const o of G.enemies){ if(o!==e && !o.dead && o.hp>0 && GEORGIA_IDS.indexOf(o.type)>=0 && Math.hypot(o.x-e.x, o.y-e.y)<=KAJI_GALE.radius) n++; } } const broken = G && (G.galeBreakT||0)>0; e.galeN = broken?0:n; e.galeOn = !broken && n>0; const f = e.galeOn? galeFactor(): 0; e.spd = e.galeBaseSpd * (1 + Math.min(KAJI_GALE.capPct, n*KAJI_GALE.spdPct) * f) * (e.chainOn? AMIRANI_CHAIN.spdMul: 1); e.dmg = Math.round(e.galeBaseDmg * (1 + Math.min(KAJI_GALE.capPct, n*KAJI_GALE.atkPct) * f)); }
 function galemarkMarkMul(e, key){ if(!e || !e.galeOn) return 1; const w = key ? WEAPONS[key] : null; return (w && w.galemark) ? KAJI_GALE.mark : 1; }
@@ -24602,7 +24611,7 @@ const ARMENIA_POOL_IDS = ["armkaji","dev","al","nhang","shahapet","aralez","tsov
 const VISHAP_KIN = ["vishap","nhang","tsovinar"];
 function isArmeniaType(t){ return _nhIn(ARMENIA_IDS,t); }
 function isVishapKin(t){ return VISHAP_KIN.indexOf(t)>=0; }
-function armeniaGateOpen(){ if(!SAVE) return false; if(SAVE.armeniaGateOpen) return true; if(SAVE.keeper && SAVE.keeper.vahagn) return true; if(SAVE.zoneClear && SAVE.zoneClear.caucasus) return true; return false; }
+function armeniaGateOpen(){return _nhGateSave("armeniaGateOpen","vahagn","caucasus");}
 function scaleCounterOf(el){ for(const k in COUNTERS){ if(COUNTERS[k]===el) return k; } return null; } /* 剋鱗嗰行：COUNTERS 反查（金剋木・木剋土・土剋水・水剋火・火剋金 — 同全域相剋表同一出處） */
 function scaleElemAt(clock){ const i=Math.floor((clock||0)/VISHAP_SCALE.cycleS)%VISHAP_SCALE.elems.length; return VISHAP_SCALE.elems[i]; }
 function scaleTickEnemy(e, dt){ if(!e || !isVishapKin(e.type)) return; e.scaleClock=(e.scaleClock||0)+dt; e.scaleElem=scaleElemAt(e.scaleClock); e.scaleOn=true; }
@@ -24650,7 +24659,7 @@ const INDONESIA_POOL_IDS = ["kuntilanak","pocong","genderuwo","wewe","tuyul","le
 const LEAK_TYPES = ["leak","leyak","rangda"];
 function isIndonesiaType(t){ return _nhIn(INDONESIA_IDS,t); }
 function isLeakType(t){ return _nhIn(LEAK_TYPES,t); }
-function indonesiaGateOpen(){ if(!SAVE) return false; if(SAVE.indonesiaGateOpen) return true; if(SAVE.keeper && SAVE.keeper.barongid) return true; if(SAVE.zoneClear && SAVE.zoneClear.ararat) return true; return false; }
+function indonesiaGateOpen(){return _nhGateSave("indonesiaGateOpen","barongid","ararat");}
 function beatClock(){ return (G&&typeof G.time==="number")? G.time : 0; }
 function beatPhase(){ const c=GAMELAN_BEAT.cycleS; return ((beatClock()%c)+c)%c; }
 function beatWinS(){return _nhOpProp("jiepai",()=>GAMELAN_BEAT,"opWinS","winS");} /* 節拍算子：拍點窗口 ±0.6 秒 → ±1.0 秒（beatWinS 單一出處・印＝計） */
@@ -24693,7 +24702,7 @@ const MUD_POOL = { radius: 70, teleS: 0.8, lifeS: 6, dropEveryS: 4, maxPools: 12
 const ZULU_IDS = ["tokoloshe","inkanyamba","mamlambo","impundulu","hlakanyana","umkhovu","grootslang","indlovu","umamba","inkanyamba-great"];
 const ZULU_POOL_IDS = ["tokoloshe","inkanyamba","mamlambo","impundulu","hlakanyana","umkhovu","grootslang","indlovu","umamba"];
 function isZuluType(t){ return _nhIn(ZULU_IDS,t); }
-function zuluGateOpen(){ if(!SAVE) return false; if(SAVE.zuluGateOpen) return true; if(SAVE.keeper && SAVE.keeper.nomkhubulwane) return true; if(SAVE.zoneClear && SAVE.zoneClear.nusantara) return true; return false; }
+function zuluGateOpen(){return _nhGateSave("zuluGateOpen","nomkhubulwane","nusantara");}
 function stormClock(){ return (G&&typeof G.time==="number")? G.time : 0; }
 function stormPhaseT(){ const c=STORM_CYCLE.cycleS; return ((stormClock()%c)+c)%c; }
 function stormDurS(){return _nhOpProp("bilei",()=>STORM_CYCLE,"opStormS","stormS");} /* 避雷算子：雷暴時間 4 秒 → 2 秒（stormDurS 單一出處・印＝計） */
@@ -24754,7 +24763,7 @@ const IBEJI_LINK = { enrageMul: 1.30, enrageSpdMul: 1.15, runeEnrageMul: 1.15, m
 const YORUBA_IDS = ["ibeji","shangoram","ogunhound","oshunmaid","adaba","ifaape","shango-form","oya-form","babaluaye"];
 const YORUBA_POOL_IDS = ["ibeji","shangoram","ogunhound","oshunmaid","adaba","ifaape","shango-form","oya-form"];
 function isYorubaType(t){ return _nhIn(YORUBA_IDS,t); }
-function yorubaGateOpen(){ if(!SAVE) return false; if(SAVE.yorubaGateOpen) return true; if(SAVE.keeper && SAVE.keeper.orunmila) return true; if(SAVE.zoneClear && SAVE.zoneClear.zulu) return true; return false; }
+function yorubaGateOpen(){return _nhGateSave("yorubaGateOpen","orunmila","zulu");}
 function omenActive(){ return !!((G&&G.omen&&G.omen.wave===G.wave)); }
 function rollOmen(excludeId){ const t=IFA_OMEN_TABLE.filter(o=>o.id!==excludeId); return t[Math.floor(rng()*t.length)]; }
 function omenBeastMulNow(){ let f=1; if(gearTier("zhiyu")>0) f*=IFA_OMEN.gearBeast; if(hasOp("pingyu")) f*=IFA_OMEN.opBeast; if(hasRuneCond("omenWard")) f*=IFA_OMEN.runeBeast; return 1+(IFA_OMEN.beastMul-1)*f; } /* 獸嗰邊神諭加成現值：知諭 ×0.35／平諭 ×0.5／約魯巴符 ×0.5（疊乘落加成部分 — omenBeastMulNow 單一出處・印＝計） */
@@ -24814,7 +24823,7 @@ const BACKWARD_TRAIL = { cycleS:18, idleS:10, teleS:2, trailS:6, evade:0.20, gea
 const AMAZON_IDS = ["curupira","mapinguari","boitata","iara","saci","cuca","corposeco","mula","anhangan","boiuna"];
 const AMAZON_POOL_IDS = ["curupira","mapinguari","boitata","iara","saci","cuca","corposeco","mula","anhangan"];
 function isAmazonType(t){ return _nhIn(AMAZON_IDS,t); }
-function amazonGateOpen(){ if(!SAVE) return false; if(SAVE.amazonGateOpen) return true; if(SAVE.keeper && SAVE.keeper.tupa) return true; if(SAVE.zoneClear && SAVE.zoneClear.yoruba) return true; return false; }
+function amazonGateOpen(){return _nhGateSave("amazonGateOpen","tupa","yoruba");}
 function fireTeleS(){return _nhOpProp("guanhuo",()=>BOITATA_FIRE,"opTeleS","teleS");} /* 觀火算子：幻火預警 2 秒→4 秒（食靜默段・窗口位置唔郁 — firePhase 單一出處・印＝計） */
 function trailTeleS(){return _nhOpProp("xunzong",()=>BACKWARD_TRAIL,"opTeleS","teleS");} /* 尋蹤算子：迷蹤預警 2 秒→4 秒（同上 — trailPhase 單一出處・印＝計） */
 function firePhase(){ if(!G||!amazonGateOpen()) return "idle"; const t=(G.time||0)%BOITATA_FIRE.cycleS; const w0=BOITATA_FIRE.idleS+BOITATA_FIRE.teleS; if(t>=w0) return "flame"; if(t>=w0-fireTeleS()) return "telegraph"; return "idle"; }
@@ -24864,7 +24873,7 @@ const FROSTBITE = { maxStacks:5, gearMaxStacks:3, slowPct:0.05, wardSlowPct:0.03
 const YAKUT_IDS = ["abaasy","baaybayanay","syulyukyun","ichchi","chyskhaan","udagan","arsandualai","ersogotokh","nurgunbotur","uluutoyon"];
 const YAKUT_POOL_IDS = ["abaasy","baaybayanay","syulyukyun","ichchi","chyskhaan","udagan","arsandualai","ersogotokh","nurgunbotur"];
 function isYakutType(t){ return _nhIn(YAKUT_IDS,t); }
-function yakutGateOpen(){ if(!SAVE) return false; if(SAVE.yakutGateOpen) return true; if(SAVE.keeper && SAVE.keeper.yuryungaityytoyon) return true; if(SAVE.zoneClear && SAVE.zoneClear.amazon) return true; return false; }
+function yakutGateOpen(){return _nhGateSave("yakutGateOpen","yuryungaityytoyon","amazon");}
 function drumTeleS(){return _nhOpProp("tinggu",()=>SHAMAN_DRUM,"opTeleS","teleS");} /* 聽鼓算子：鼓點預警 2 秒→4 秒（食閒段・窗口位置唔郁 — drumPhase 單一出處・印＝計） */
 function drumPhase(){ if(!G||!yakutGateOpen()) return "idle"; const t=(G.time||0)%SHAMAN_DRUM.cycleS; const w0=SHAMAN_DRUM.idleS+SHAMAN_DRUM.teleS; if(t>=w0) return "beat"; if(t>=w0-drumTeleS()) return "telegraph"; return "idle"; }
 function drumAtkSpdMulNow(){ if(drumPhase()!=="beat") return 1; return (gearTier("pogu")>0)? SHAMAN_DRUM.gearAtkMul : SHAMAN_DRUM.atkMul; } /* 鼓點窗獸嗰邊攻速倍率現值：破鼓裝備技壓低 ×1.25 → ×1.10（drumAtkSpdMulNow 單一出處・印＝計） */
@@ -24872,7 +24881,7 @@ function drumColdMul(src){ if(drumPhase()!=="beat" || !src || !isYakutType(src.t
 function drumMarkWeaponMul(srcKey, e){ if(!srcKey || !WEAPONS[srcKey] || !WEAPONS[srcKey].drummark) return 1; if(drumPhase()!=="beat" || !e || !isYakutType(e.type)) return 1; return SHAMAN_DRUM.mark; } /* 鼓標武器：鼓點窗內打雅庫特系 ×1.30 — damageEnemy 消費 */
 function warmMarkWeaponMul(srcKey, e){ if(!srcKey || !WEAPONS[srcKey] || !WEAPONS[srcKey].warmmark) return 1; return (e && isYakutType(e.type))? FROSTBITE.mark: 1; } /* 暖標武器：凍土長矛打雅庫特系 ×1.30（FROSTBITE.mark 單一出處・同破寒標同一禮儀） */
 function frostbiteState(){ if(!G) return null; if(!G.frostbite) G.frostbite={stacks:0, freezeT:0}; return G.frostbite; }
-function frostbiteStacks(){ const c=(G)?G.frostbite:null; return c? (c.stacks||0): 0; }
+function frostbiteStacks(){return _nhGCount("frostbite","stacks");}
 function frostbiteFrozen(){ const c=(G)?G.frostbite:null; return !!(c && (c.freezeT||0)>0); }
 function frostbiteCap(){return _nhGearProp("dongnuan",()=>FROSTBITE,"gearMaxStacks","maxStacks");} /* 暖身裝備技：凍傷疊層上限 5 → 3（frostbiteCap 單一出處・印＝計） */
 function frostbiteFreezeS(){return _nhOpProp("kanghan",()=>FROSTBITE,"opFreezeS","freezeS");} /* 抗寒算子：凍結 1 秒 → 0.5 秒（frostbiteFreezeS 單一出處・印＝計） */
@@ -24925,7 +24934,7 @@ const KHMER_COIL = { maxStacks:6, gearMaxStacks:3, slowPct:0.04, wardSlowPct:0.0
 const KHMER_IDS = ["apsara","neak","preahko","kenar","mrenhkongveal","hanuman","sovanmachha","kumbhakarna","ahp","krongreap"];
 const KHMER_POOL_IDS = ["apsara","neak","preahko","kenar","mrenhkongveal","hanuman","sovanmachha","kumbhakarna","ahp"];
 function isKhmerType(t){ return _nhIn(KHMER_IDS,t); }
-function khmerGateOpen(){ if(!SAVE) return false; if(SAVE.khmerGateOpen) return true; if(SAVE.keeper && SAVE.keeper.preahpisnukar) return true; if(SAVE.zoneClear && SAVE.zoneClear.yakut) return true; return false; }
+function khmerGateOpen(){return _nhGateSave("khmerGateOpen","preahpisnukar","yakut");}
 function danceTeleS(){return _nhOpProp("kanwu",()=>APSARA_DANCE,"opTeleS","teleS");} /* 觀舞算子（key kanwu — guanwu 俾 WAVE-28 觀霧算子用咗，照 brief 改名規則分開）：舞預警 1 秒→2 秒（食閒段・窗口位置唔郁 — dancePhase 單一出處・印＝計） */
 function dancePhase(){ if(!G||!khmerGateOpen()) return "idle"; const t=(G.time||0)%APSARA_DANCE.cycleS; const w0=APSARA_DANCE.idleS+APSARA_DANCE.teleS; if(t>=w0) return "dance"; if(t>=w0-danceTeleS()) return "telegraph"; return "idle"; }
 function danceAtkSpdMulNow(){ if(dancePhase()!=="dance") return 1; return (gearTier("powu")>0)? APSARA_DANCE.gearAtkMul : APSARA_DANCE.atkMul; } /* 舞窗獸嗰邊攻速倍率現值：破舞裝備技壓低 ×1.25 → ×1.10（danceAtkSpdMulNow 單一出處・印＝計） */
@@ -24933,7 +24942,7 @@ function danceRingCenter(){ if(!G||!G.enemies) return null; for(const e of G.ene
 function danceRingDmgMulNow(){ return (hasRuneCond("danceWard"))? APSARA_DANCE.sigilRingDmg : APSARA_DANCE.ringDmg; } /* 高棉符：舞環加成 ×1.20 → ×1.35（danceRingDmgMulNow 單一出處・印＝計） */
 function apsaraRingDmgMul(){ if(dancePhase()!=="dance") return 1; const c=danceRingCenter(); if(!c||!G.player) return 1; const d=Math.hypot(G.player.x-c.x, G.player.y-c.y); return (d<=APSARA_DANCE.ringR)? danceRingDmgMulNow() : 1; } /* 舞環：舞窗內企入環入面出手 ×ringDmg（高棉符 → ×sigilRingDmg）— damageEnemy 消費 */
 function khmerCoilState(){ if(!G) return null; if(!G.khmerCoil) G.khmerCoil={stacks:0, rootT:0}; return G.khmerCoil; }
-function khmerCoilStacks(){ const c=(G)?G.khmerCoil:null; return c? (c.stacks||0): 0; }
+function khmerCoilStacks(){return _nhGCount("khmerCoil","stacks");}
 function khmerCoilRooted(){ const c=(G)?G.khmerCoil:null; return !!(c && (c.rootT||0)>0); }
 function khmerCoilCap(){return _nhGearProp("songbang",()=>KHMER_COIL,"gearMaxStacks","maxStacks");} /* 鬆綁裝備技：盤縛疊層上限 6 → 3（khmerCoilCap 單一出處・印＝計） */
 function khmerCoilRootS(){return _nhOpProp("lingshe",()=>KHMER_COIL,"opRootS","rootS");} /* 靈蛇算子：定身 1 秒 → 0.5 秒（khmerCoilRootS 單一出處・印＝計） */
@@ -24982,7 +24991,7 @@ const LAMIAK_CHARM = { cycleS:20, idleS:15, teleS:2, charmS:3, opCharmS:1.5, mis
 const BASQUE_IDS = ["basajaun","akerbeltz","lamiak","mamarro","inguma","sorgina","olentzero","tartalo","gaueko","herensuge"];
 const BASQUE_POOL_IDS = ["basajaun","akerbeltz","lamiak","mamarro","inguma","sorgina","olentzero"];
 function isBasqueType(t){ return _nhIn(BASQUE_IDS,t); }
-function basqueGateOpen(){ if(!SAVE) return false; if(SAVE.basqueGateOpen) return true; if(SAVE.keeper && SAVE.keeper.mari) return true; if(SAVE.zoneClear && SAVE.zoneClear.khmer) return true; return false; }
+function basqueGateOpen(){return _nhGateSave("basqueGateOpen","mari","khmer");}
 function stormTeleS(){return _nhOpProp("bilan",()=>MARI_STORM,"opTeleS","teleS");} /* 避嵐算子：風暴預警 2 秒→4 秒（食平靜段・窗口位置唔郁 — stormPhase 單一出處・印＝計） */
 function stormPhase(){ if(!G||!basqueGateOpen()) return "calm"; const t=(G.time||0)%MARI_STORM.cycleS; const w0=MARI_STORM.calmS+MARI_STORM.teleS; if(t>=w0) return "storm"; if(t>=w0-stormTeleS()) return "telegraph"; return "calm"; }
 function stormAtkMulNow(){ if(stormPhase()!=="storm") return 1; let m=MARI_STORM.atkMul; if(gearTier("polan")>0) m=Math.min(m, MARI_STORM.gearAtkMul); if(hasRuneCond("stormWard")) m=Math.min(m, MARI_STORM.sigilAtkMul); return m; } /* 風暴窗巴斯克系怪傷玩家倍率現值：破嵐 → ×1.10／巴斯克符 → ×1.125・齊備取低者（stormAtkMulNow 單一出處・印＝計） */
@@ -25042,14 +25051,14 @@ const HYPOXIA = { maxStacks:6, gearMaxStacks:4, slowPct:0.04, wardSlowPct:0.025,
 const TIBET_IDS = ["srinpo","klu","mamo","theurang","sengge","migoi","dre","gurkar","shelkar","lutsen"];
 const TIBET_POOL_IDS = ["srinpo","klu","mamo","theurang","sengge","migoi","dre"];
 function isTibetType(t){ return _nhIn(TIBET_IDS,t); }
-function tibetGateOpen(){ if(!SAVE) return false; if(SAVE.tibetGateOpen) return true; if(SAVE.keeper && SAVE.keeper.gesar) return true; if(SAVE.zoneClear && SAVE.zoneClear.basque) return true; return false; }
+function tibetGateOpen(){return _nhGateSave("tibetGateOpen","gesar","basque");}
 function blizzardTeleS(){return _nhOpProp("houfeng",()=>SNOW_BLIZZARD,"opTeleS","teleS");} /* 候風算子：雪暴預警 2 秒→4 秒（食平靜段・窗口位置唔郁 — blizzardPhase 單一出處・印＝計） */
 function blizzardPhase(){ if(!G||!tibetGateOpen()) return "calm"; const t=(G.time||0)%SNOW_BLIZZARD.cycleS; const w0=SNOW_BLIZZARD.calmS+SNOW_BLIZZARD.teleS; if(t>=w0) return "blizzard"; if(t>=w0-blizzardTeleS()) return "telegraph"; return "calm"; }
 function blizzardAtkMulNow(){ if(blizzardPhase()!=="blizzard") return 1; let m=SNOW_BLIZZARD.atkMul; if(gearTier("pobao")>0) m=Math.min(m, SNOW_BLIZZARD.gearAtkMul); if(hasRuneCond("blizzardWard")) m=Math.min(m, SNOW_BLIZZARD.sigilAtkMul); return m; } /* 雪暴窗西藏系怪傷玩家倍率現值：破暴 → ×1.10／西藏符 → ×1.125・齊備取低者（印＝計） */
 function blizzardDmgMul(src){ if(!src || !isTibetType(src.type)) return 1; return blizzardAtkMulNow(); } /* 雪暴傷：雪暴窗內西藏系怪傷玩家 ×atkMul（對策壓低 — 接觸＋敵彈兩路消費・印＝計） */
 function blizzardSpdMul(){ if(blizzardPhase()!=="blizzard") return 1; return (hasRuneCond("blizzardWard"))? SNOW_BLIZZARD.sigilWhiteoutSpd : SNOW_BLIZZARD.whiteoutSpd; } /* 白毛風：雪暴窗內玩家移速 ×whiteoutSpd — 西藏符放輕（movement 嗰度計・印＝計） */
 function hypoxiaState(){ if(!G) return null; if(!G.hypoxia) G.hypoxia={stacks:0, stunT:0}; return G.hypoxia; }
-function hypoxiaStacks(){ const c=(G)?G.hypoxia:null; return c? (c.stacks||0): 0; }
+function hypoxiaStacks(){return _nhGCount("hypoxia","stacks");}
 function hypoxiaStunned(){ const c=(G)?G.hypoxia:null; return !!(c && (c.stunT||0)>0); }
 function hypoxiaCap(){return _nhGearProp("naiyang",()=>HYPOXIA,"gearMaxStacks","maxStacks");} /* 耐氧裝備技：缺氧疊層上限 6 → 4（hypoxiaCap 單一出處・印＝計） */
 function hypoxiaStunS(){return _nhOpProp("dingxi",()=>HYPOXIA,"opStunS","stunS");} /* 定息算子：暈眩 1.2 秒 → 0.6 秒（hypoxiaStunS 單一出處・印＝計） */
@@ -25104,14 +25113,14 @@ const HUNGARY_POOL_IDS = ["liderc","boszorkany","garaboncias","ordog","vasorru",
 const CURSE_SRC_IDS = ["boszorkany","vasorru"];
 function isHungaryType(t){ return _nhIn(HUNGARY_IDS,t); }
 function isCurseType(t){ return _nhIn(CURSE_SRC_IDS,t); }
-function hungaryGateOpen(){ if(!SAVE) return false; if(SAVE.hungaryGateOpen) return true; if(SAVE.keeper && SAVE.keeper.turul) return true; if(SAVE.zoneClear && SAVE.zoneClear.tibet) return true; return false; }
+function hungaryGateOpen(){return _nhGateSave("hungaryGateOpen","turul","tibet");}
 function steppeTeleS(){return _nhOpProp("wanghuo",()=>STEPPE_FIRE,"opTeleS","teleS");} /* 望火算子：烈火預警 2 秒→4 秒（食平靜段・窗口位置唔郁 — steppePhase 單一出處・印＝計） */
 function steppePhase(){ if(!G||!hungaryGateOpen()) return "calm"; const t=(G.time||0)%STEPPE_FIRE.cycleS; const w0=STEPPE_FIRE.calmS+STEPPE_FIRE.teleS; if(t>=w0) return "fire"; if(t>=w0-steppeTeleS()) return "telegraph"; return "calm"; }
 function steppeAtkMulNow(){ if(steppePhase()!=="fire") return 1; let m=STEPPE_FIRE.atkMul; if(gearTier("mieyehuo")>0) m=Math.min(m, STEPPE_FIRE.gearAtkMul); if(hasRuneCond("steppeWard")) m=Math.min(m, STEPPE_FIRE.sigilAtkMul); return m; } /* 烈火窗匈牙利系怪傷玩家倍率現值：滅野火 → ×1.10／匈牙利符 → ×1.125・齊備取低者（印＝計） */
 function steppeDmgMul(src){ if(!src || !isHungaryType(src.type)) return 1; return steppeAtkMulNow(); } /* 烈火傷：烈火窗內匈牙利系怪傷玩家 ×atkMul（對策壓低 — 接觸＋敵彈兩路消費・印＝計） */
 function steppeSpdMul(){ if(steppePhase()!=="fire") return 1; return (hasRuneCond("steppeWard"))? STEPPE_FIRE.sigilWildSpd : STEPPE_FIRE.wildSpd; } /* 野火：烈火窗內玩家移速 ×wildSpd — 匈牙利符放輕（movement 嗰度計・印＝計） */
 function curseState(){ if(!G) return null; if(!G.curse) G.curse={stacks:0, rootT:0}; return G.curse; }
-function curseStacks(){ const c=(G)?G.curse:null; return c? (c.stacks||0): 0; }
+function curseStacks(){return _nhGCount("curse","stacks");}
 function curseRooted(){ const c=(G)?G.curse:null; return !!(c && (c.rootT||0)>0); }
 function curseCap(){return _nhGearProp("pozhou",()=>WITCH_CURSE,"gearMaxStacks","maxStacks");} /* 破咒裝備技：詛咒疊層上限 6 → 4（curseCap 單一出處・印＝計） */
 function curseRootS(){return _nhOpProp("jingxin",()=>WITCH_CURSE,"opRootS","rootS");} /* 淨心算子：鐵鼻定身 1.2 秒 → 0.6 秒（curseRootS 單一出處・印＝計） */
@@ -25163,7 +25172,7 @@ const GERMANIC_POOL_IDS = ["lindworm","nibelung","krampus","lorelei","ruebezahl"
 const GOLD_SRC_IDS = ["nibelung","alberich","fafnir"];
 function isGermanicType(t){ return _nhIn(GERMANIC_IDS,t); }
 function isGoldType(t){ return _nhIn(GOLD_SRC_IDS,t); }
-function germanicGateOpen(){ if(!SAVE) return false; if(SAVE.germanicGateOpen) return true; if(SAVE.keeper && SAVE.keeper.nerthus) return true; if(SAVE.zoneClear && SAVE.zoneClear.hungary) return true; return false; }
+function germanicGateOpen(){return _nhGateSave("germanicGateOpen","nerthus","hungary");}
 function huntTeleS(){return _nhOpProp("wanglie",()=>WILD_HUNT,"opTeleS","teleS");} /* 望獵算子：獵行預警 2 秒→4 秒（食閒段・窗口位置唔郁 — huntPhase 單一出處・印＝計） */
 function huntPhase(){ if(!G||!germanicGateOpen()) return "idle"; const t=(G.time||0)%WILD_HUNT.cycleS; const w0=WILD_HUNT.idleS+WILD_HUNT.teleS; if(t>=w0) return "hunt"; if(t>=w0-huntTeleS()) return "telegraph"; return "idle"; }
 function huntAtkMulNow(){ if(huntPhase()!=="hunt") return 1; let m=WILD_HUNT.atkMul; if(gearTier("polie")>0) m=Math.min(m, WILD_HUNT.gearAtkMul); if(hasRuneCond("huntWard")) m=Math.min(m, WILD_HUNT.sigilAtkMul); return m; } /* 獵行窗日耳曼系怪攻速倍率現值：破獵 → ×1.10／日耳曼符 → ×1.125・齊備取低者（印＝計） */
@@ -25171,7 +25180,7 @@ function huntMarkMulNow(){ if(huntPhase()!=="hunt") return 1; return (hasRuneCon
 function huntDmgMul(src){ if(!src || !isGermanicType(src.type)) return 1; return huntMarkMulNow(); } /* 獵行標記傷：獵行窗內日耳曼系怪傷玩家 ×markMul（日耳曼符放輕 — 接觸＋敵彈兩路消費・印＝計） */
 function germanicTickEnemy(e, dt){ if(!e || !isGermanicType(e.type)) return; if(huntPhase()==="hunt") e.shootT-=dt*(huntAtkMulNow()-1); } /* 獵行窗：日耳曼系怪攻速 ×atkMul（shootT 加速・同鼓點攻速同一禮儀・破獵／日耳曼符壓低 — huntAtkMulNow 單一出處・印＝計） */
 function goldState(){ if(!G) return null; if(!G.gold) G.gold={stacks:0, rootT:0}; return G.gold; }
-function goldStacks(){ const c=(G)?G.gold:null; return c? (c.stacks||0): 0; }
+function goldStacks(){return _nhGCount("gold","stacks");}
 function goldRooted(){ const c=(G)?G.gold:null; return !!(c && (c.rootT||0)>0); }
 function goldCap(){return _nhGearProp("pojin",()=>CURSED_GOLD,"gearMaxStacks","maxStacks");} /* 破金裝備技：金咒疊層上限 6 → 4（goldCap 單一出處・印＝計） */
 function goldRootS(){return _nhOpProp("rongjin",()=>CURSED_GOLD,"opRootS","rootS");} /* 熔金算子：寶藏定身 1.0 秒 → 0.5 秒（goldRootS 單一出處・印＝計） */
@@ -25225,7 +25234,7 @@ const TURKIC_POOL_IDS = ["karabasan","alkarisi","gulyabani","peri","dev","cin","
 const REDCURSE_SRC_IDS = ["alkarisi"];
 function isTurkicType(t){ return _nhIn(TURKIC_IDS,t); }
 function isRedcurseType(t){ return _nhIn(REDCURSE_SRC_IDS,t); }
-function turkicGateOpen(){ if(!SAVE) return false; if(SAVE.turkicGateOpen) return true; if(SAVE.keeper && SAVE.keeper.tengri) return true; if(SAVE.zoneClear && SAVE.zoneClear.germanic) return true; return false; }
+function turkicGateOpen(){return _nhGateSave("turkicGateOpen","tengri","germanic");}
 function pressTeleS(){return _nhOpProp("wangmeng",()=>KARABASAN_PRESS,"opTeleS","teleS");} /* 望夢算子：夢魘壓預警 2 秒→4 秒（食靜段・窗口位置唔郁 — pressPhase 單一出處・印＝計） */
 function pressPhase(){ if(!G||!turkicGateOpen()) return "calm"; const t=(G.time||0)%KARABASAN_PRESS.cycleS; const w0=KARABASAN_PRESS.calmS+KARABASAN_PRESS.teleS; if(t>=w0) return "press"; if(t>=w0-pressTeleS()) return "telegraph"; return "calm"; }
 function pressAtkMulNow(){ if(pressPhase()!=="press") return 1; let m=KARABASAN_PRESS.atkMul; if(gearTier("pomeng")>0) m=Math.min(m, KARABASAN_PRESS.gearAtkMul); if(hasRuneCond("pressWard")) m=Math.min(m, KARABASAN_PRESS.sigilAtkMul); return m; } /* 壓窗突厥系怪攻速倍率現值：破夢 → ×1.10／突厥符 → ×1.125・齊備取低者（印＝計） */
@@ -25233,7 +25242,7 @@ function pressMarkMulNow(){ if(pressPhase()!=="press") return 1; return (hasRune
 function pressDmgMul(src){ if(!src || !isTurkicType(src.type)) return 1; return pressMarkMulNow(); } /* 夢魘標記傷：壓窗內突厥系怪傷玩家 ×markMul（突厥符放輕 — 接觸＋敵彈兩路消費・印＝計） */
 function turkicTickEnemy(e, dt){ if(!e || !isTurkicType(e.type)) return; if(pressPhase()==="press") e.shootT-=dt*(pressAtkMulNow()-1); } /* 壓窗：突厥系怪攻速 ×atkMul（shootT 加速・同獵行攻速同一禮儀・破夢／突厥符壓低 — pressAtkMulNow 單一出處・印＝計） */
 function redcurseState(){ if(!G) return null; if(!G.redcurse) G.redcurse={stacks:0, stunT:0}; return G.redcurse; }
-function redcurseStacks(){ const c=(G)?G.redcurse:null; return c? (c.stacks||0): 0; }
+function redcurseStacks(){return _nhGCount("redcurse","stacks");}
 function redcurseStunned(){ const c=(G)?G.redcurse:null; return !!(c && (c.stunT||0)>0); }
 function redcurseCap(){return _nhGearProp("jiehong",()=>ALKARISI_CURSE,"gearMaxStacks","maxStacks");} /* 解紅裝備技：紅咒疊層上限 6 → 4（redcurseCap 單一出處・印＝計） */
 function redcurseStunS(){return _nhOpProp("xingmeng",()=>ALKARISI_CURSE,"opStunS","stunS");} /* 醒夢算子：暈眩 1.0 秒 → 0.5 秒（redcurseStunS 單一出處・印＝計） */
@@ -25286,7 +25295,7 @@ const SAMI_POOL_IDS = ["stallo","ulda","eahpadus","saivo","cahceravga","gand","b
 const GRIP_SRC_IDS = ["stallo","stallo_king"];
 function isSamiType(t){ return _nhIn(SAMI_IDS,t); }
 function isGripType(t){ return _nhIn(GRIP_SRC_IDS,t); }
-function samiGateOpen(){ if(!SAVE) return false; if(SAVE.samiGateOpen) return true; if(SAVE.keeper && SAVE.keeper.beaivi) return true; if(SAVE.zoneClear && SAVE.zoneClear.turkic) return true; return false; }
+function samiGateOpen(){return _nhGateSave("samiGateOpen","beaivi","turkic");}
 function polarTeleS(){return _nhOpProp("wangye",()=>POLAR_NIGHT,"opTeleS","teleS");} /* 望夜算子：極夜預警 2 秒→4 秒（食靜段・窗口位置唔郁 — polarPhase 單一出處・印＝計） */
 function polarPhase(){ if(!G||!samiGateOpen()) return "calm"; const t=(G.time||0)%POLAR_NIGHT.cycleS; const w0=POLAR_NIGHT.calmS+POLAR_NIGHT.teleS; if(t>=w0) return "night"; if(t>=w0-polarTeleS()) return "telegraph"; return "calm"; }
 function polarAtkMulNow(){ if(polarPhase()!=="night") return 1; let m=POLAR_NIGHT.atkMul; if(gearTier("poye")>0) m=Math.min(m, POLAR_NIGHT.gearAtkMul); if(hasRuneCond("nightWard")) m=Math.min(m, POLAR_NIGHT.sigilAtkMul); return m; } /* 極夜窗薩米系怪攻速倍率現值：破夜 → ×1.10／薩米符 → ×1.125・齊備取低者（印＝計） */
@@ -25294,7 +25303,7 @@ function polarMarkMulNow(){ if(polarPhase()!=="night") return 1; return (hasRune
 function polarDmgMul(src){ if(!src || !isSamiType(src.type)) return 1; return polarMarkMulNow(); } /* 極夜標記傷：極夜窗內薩米系怪傷玩家 ×markMul（薩米符放輕 — 接觸＋敵彈兩路消費・印＝計） */
 function samiTickEnemy(e, dt){ if(!e || !isSamiType(e.type)) return; if(polarPhase()==="night") e.shootT-=dt*(polarAtkMulNow()-1); } /* 極夜窗：薩米系怪攻速 ×atkMul（shootT 加速・同壓窗攻速同一禮儀・破夜／薩米符壓低 — polarAtkMulNow 單一出處・印＝計） */
 function gripState(){ if(!G) return null; if(!G.grip) G.grip={stacks:0, rootT:0}; return G.grip; }
-function gripStacks(){ const c=(G)?G.grip:null; return c? (c.stacks||0): 0; }
+function gripStacks(){return _nhGCount("grip","stacks");}
 function gripRooted(){ const c=(G)?G.grip:null; return !!(c && (c.rootT||0)>0); }
 function gripCap(){return _nhGearProp("powo",()=>STALLO_GRIP,"gearMaxStacks","maxStacks");} /* 破握裝備技：巨人握疊層上限 6 → 4（gripCap 單一出處・印＝計） */
 function gripRootS(){return _nhOpProp("wenzu",()=>STALLO_GRIP,"opRootS","rootS");} /* 穩足算子：定身 1.0 秒 → 0.5 秒（gripRootS 單一出處・印＝計） */
@@ -25348,7 +25357,7 @@ const BERBER_POOL_IDS = ["anzarling","gurzil","antaios","ifri","aisha","tassili"
 const EARTHBOND_SRC_IDS = ["antaios","antaios_king"];
 function isBerberType(t){ return _nhIn(BERBER_IDS,t); }
 function isEarthbondType(t){ return _nhIn(EARTHBOND_SRC_IDS,t); }
-function berberGateOpen(){ if(!SAVE) return false; if(SAVE.berberGateOpen) return true; if(SAVE.keeper && SAVE.keeper.atlas) return true; if(SAVE.zoneClear && SAVE.zoneClear.sami) return true; return false; }
+function berberGateOpen(){return _nhGateSave("berberGateOpen","atlas","sami");}
 function sandTeleS(){return _nhOpProp("guansha",()=>BERBER_SANDSTORM,"opTeleS","teleS");} /* 觀沙算子：沙暴預警 3 秒→4 秒（食靜段・窗口位置唔郁 — sandPhase 單一出處・印＝計） */
 function sandPhase(){ if(!G||!berberGateOpen()) return "calm"; const t=(G.time||0)%BERBER_SANDSTORM.cycleS; const w0=BERBER_SANDSTORM.calmS+BERBER_SANDSTORM.teleS; if(t>=w0) return "storm"; if(t>=w0-sandTeleS()) return "telegraph"; return "calm"; }
 function sandAtkMulNow(){ if(sandPhase()!=="storm") return 1; let m=BERBER_SANDSTORM.atkMul; if(gearTier("bisha")>0) m=Math.min(m, BERBER_SANDSTORM.gearAtkMul); if(hasRuneCond("sandWard")) m=Math.min(m, BERBER_SANDSTORM.sigilAtkMul); return m; } /* 沙暴窗柏柏爾系怪攻速倍率現值：避沙 → ×1.10／柏柏爾符 → ×1.125・齊備取低者（印＝計） */
@@ -25399,7 +25408,7 @@ const PHOENICIA_POOL_IDS = ["anakim","tannin","resheph","dagonling","baalbeast",
 const YAM_REGEN_SRC_IDS = ["tannin","yam"];
 function isPhoeniciaType(t){ return _nhIn(PHOENICIA_IDS,t); }
 function isYamRegenType(t){ return _nhIn(YAM_REGEN_SRC_IDS,t); }
-function phoeniciaGateOpen(){ if(!SAVE) return false; if(SAVE.phoeniciaGateOpen) return true; if(SAVE.keeper && SAVE.keeper.baal) return true; if(SAVE.zoneClear && SAVE.zoneClear.berber) return true; return false; }
+function phoeniciaGateOpen(){return _nhGateSave("phoeniciaGateOpen","baal","berber");}
 function tideTeleS(){return _nhOpProp("guanchao",()=>TYRIAN_TIDE,"opTeleS","teleS");} /* 觀潮算子：紫潮預警 3 秒→4 秒（食靜段・窗口位置唔郁 — tidePhase 單一出處・印＝計） */
 function tidePhase(){ if(!G||!phoeniciaGateOpen()) return "calm"; const t=(G.time||0)%TYRIAN_TIDE.cycleS; const w0=TYRIAN_TIDE.calmS+TYRIAN_TIDE.teleS; if(t>=w0) return "tide"; if(t>=w0-tideTeleS()) return "telegraph"; return "calm"; }
 function tideAtkMulNow(){ if(tidePhase()!=="tide") return 1; let m=TYRIAN_TIDE.atkMul; if(gearTier("bitide")>0) m=Math.min(m, TYRIAN_TIDE.gearAtkMul); if(hasRuneCond("tideWard")) m=Math.min(m, TYRIAN_TIDE.sigilAtkMul); return m; } /* 紫潮窗腓尼基系怪攻速倍率現值：避潮 → ×1.10／腓尼基符 → ×1.125・齊備取低者（印＝計） */
@@ -25453,7 +25462,7 @@ const MINOAN_POOL_IDS = ["bullleaper","labrysguard","snakepriestess","kouretes",
 const BULL_IDS = ["minotaur","whitebull","bullleaper"];
 function isMinoanType(t){ return _nhIn(MINOAN_IDS,t); }
 function isBullType(t){ return _nhIn(BULL_IDS,t); }
-function minoanGateOpen(){ if(!SAVE) return false; if(SAVE.minoanGateOpen) return true; if(SAVE.keeper && SAVE.keeper.europa) return true; if(SAVE.zoneClear && SAVE.zoneClear.phoenicia) return true; return false; }
+function minoanGateOpen(){return _nhGateSave("minoanGateOpen","europa","phoenicia");}
 function mazeTeleS(){return _nhOpProp("xunlu",()=>LABYRINTH_MAZE,"opTeleS","teleS");} /* 尋路算子：迷宮預警 3 秒→4 秒（食靜段・窗口位置唔郁 — mazePhase 單一出處・印＝計） */
 function mazePhase(){ if(!G||!minoanGateOpen()) return "calm"; const t=(G.time||0)%LABYRINTH_MAZE.cycleS; const w0=LABYRINTH_MAZE.calmS+LABYRINTH_MAZE.teleS; if(t>=w0) return "maze"; if(t>=w0-mazeTeleS()) return "telegraph"; return "calm"; }
 function mazeAtkMulNow(){ if(mazePhase()!=="maze") return 1; let m=LABYRINTH_MAZE.atkMul; if(gearTier("bimi")>0) m=Math.min(m, LABYRINTH_MAZE.gearAtkMul); if(hasRuneCond("mazeWard")) m=Math.min(m, LABYRINTH_MAZE.sigilAtkMul); return m; } /* 迷宮窗米諾斯系怪攻速倍率現值：避迷 → ×1.10／米諾斯符 → ×1.125・齊備取低者（印＝計） */
@@ -25516,7 +25525,7 @@ const DIVINE_VERDICT = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, takenPe
 const MESO50_IDS = ["utukku","lamashtu","rabisu","ekimmu","asag","gugalanna","sebitti","ereshkigal","nergal","tiamatflood"];
 const MESO50_POOL_IDS = ["utukku","lamashtu","rabisu","ekimmu","asag","gugalanna","sebitti"];
 function isMeso50Type(t){ return _nhIn(MESO50_IDS,t); }
-function delugeGateOpen(){ if(!SAVE) return false; if(SAVE.delugeGateOpen) return true; if(SAVE.keeper && SAVE.keeper.enkidu) return true; if(SAVE.zoneClear && SAVE.zoneClear.minoan) return true; return false; }
+function delugeGateOpen(){return _nhGateSave("delugeGateOpen","enkidu","minoan");}
 function delugeTeleS(){return _nhOpProp("guanhong",()=>DELUGE_CYCLE,"opTeleS","teleS");} /* 觀洪算子：洪水預警 3 秒→4 秒（食靜段・窗口位置唔郁 — delugePhase 單一出處・印＝計） */
 function delugePhase(){ if(!G||!delugeGateOpen()) return "calm"; const t=(G.time||0)%DELUGE_CYCLE.cycleS; const w0=DELUGE_CYCLE.calmS+DELUGE_CYCLE.teleS; if(t>=w0) return "flood"; if(t>=w0-delugeTeleS()) return "telegraph"; return "calm"; }
 function delugeAtkMulNow(){ if(delugePhase()!=="flood") return 1; let m=DELUGE_CYCLE.atkMul; if(gearTier("bihong")>0) m=Math.min(m, DELUGE_CYCLE.gearAtkMul); if(hasRuneCond("delugeWard")) m=Math.min(m, DELUGE_CYCLE.sigilAtkMul); return m; } /* 洪水窗洪源系怪攻速倍率現值：避洪 → ×1.10／洪源符 → ×1.125・齊備取低者（印＝計） */
@@ -25574,7 +25583,7 @@ const STONE_WRATH = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, takenPerSt
 const HITTITE_IDS = ["ullikummi","liongate","stormeagle","charioteer","templepriest","hound","divinebee","illuyanka","telipinu","kumarbi"];
 const HITTITE_POOL_IDS = ["ullikummi","liongate","stormeagle","charioteer","templepriest","hound","divinebee"];
 function isHittiteType(t){ return _nhIn(HITTITE_IDS,t); }
-function hittiteGateOpen(){ if(!SAVE) return false; if(SAVE.hittiteGateOpen) return true; if(SAVE.keeper && SAVE.keeper.teshub) return true; if(SAVE.zoneClear && SAVE.zoneClear.abzu) return true; return false; }
+function hittiteGateOpen(){return _nhGateSave("hittiteGateOpen","teshub","abzu");}
 function hittiteTeleS(){return _nhOpProp("guanlei",()=>HITTITE_STORM_CYCLE,"opTeleS","teleS");} /* 觀雷算子：風暴預警 3 秒→4 秒（食靜段・窗口位置唔郁 — hittiteStormPhase 單一出處・印＝計） */
 function hittiteStormPhase(){ if(!G||!hittiteGateOpen()) return "calm"; const t=(G.time||0)%HITTITE_STORM_CYCLE.cycleS; const w0=HITTITE_STORM_CYCLE.calmS+HITTITE_STORM_CYCLE.teleS; if(t>=w0) return "storm"; if(t>=w0-hittiteTeleS()) return "telegraph"; return "calm"; }
 function hittiteStormAtkMulNow(){ if(hittiteStormPhase()!=="storm") return 1; let m=HITTITE_STORM_CYCLE.atkMul; if(gearTier("bilei51")>0) m=Math.min(m, HITTITE_STORM_CYCLE.gearAtkMul); if(hasRuneCond("hittiteStormWard")) m=Math.min(m, HITTITE_STORM_CYCLE.sigilAtkMul); return m; } /* 風暴窗赫梯系怪攻速倍率現值：避雷 → ×1.10／風暴符 → ×1.125・齊備取低者（印＝計） */
@@ -25631,7 +25640,7 @@ const TOMB_BURST = { chance:0.30, teleS:2, opTeleS:3, burstR:120, burstDmg:26, e
 const ETRUSCAN_IDS = ["lasa","maris","hinthial","phersu","vetis","calu","culsu","charun","vanth","tuchulcha"];
 const ETRUSCAN_POOL_IDS = ["lasa","maris","hinthial","phersu","vetis","calu","culsu"];
 function isEtruscanType(t){ return _nhIn(ETRUSCAN_IDS,t); }
-function etruscanGateOpen(){ if(!SAVE) return false; if(SAVE.etruscanGateOpen) return true; if(SAVE.keeper && SAVE.keeper.tinia) return true; if(SAVE.zoneClear && SAVE.zoneClear.hittite) return true; return false; }
+function etruscanGateOpen(){return _nhGateSave("etruscanGateOpen","tinia","hittite");}
 function haruspexDropChance(){return _nhGearProp("buzhe",()=>HARUSPEX,"gearDropChance","dropChance");} /* 臟卜掉率現值：卜者 → 40%（印＝計） */
 function haruspexRevealS(){return _nhOpProp("zhanbu",()=>HARUSPEX,"opRevealS","revealS");} /* 神示秒數現值：占卜算子 → 15 秒（印＝計） */
 function haruspexRevealDmgMul(){ if(!G||!((G.divineT||0)>0)) return 1; return (hasRuneCond("haruspexWard"))? HARUSPEX.sigilRevealDmgMul : HARUSPEX.revealDmgMul; } /* 神示受傷倍率現值：神示中全場敵 ×1.20（卜符 → ×1.30）・damageEnemy 傷計消費（印＝計） */
@@ -25688,7 +25697,7 @@ function fmtMul(v){ const r3=Math.round(v*1000); return (r3%10===0)? (r3/1000).t
 const MYANMAR_IDS = ["shwehpyingyi","shwehpyinlay","minkyawzwa","thonbanhla","kogyikyaw","shwekyunpin","yunbayin","mahagiri","popamedaw","thagyamin"];
 const MYANMAR_POOL_IDS = ["shwehpyingyi","shwehpyinlay","minkyawzwa","thonbanhla","kogyikyaw","shwekyunpin","yunbayin"];
 function isMyanmarType(t){ return _nhIn(MYANMAR_IDS,t); }
-function myanmarGateOpen(){ if(!SAVE) return false; if(SAVE.myanmarGateOpen) return true; if(SAVE.keeper && SAVE.keeper.nagaraja) return true; if(SAVE.zoneClear && SAVE.zoneClear.etruscan) return true; return false; }
+function myanmarGateOpen(){return _nhGateSave("myanmarGateOpen","nagaraja","etruscan");}
 function natTeleS(){return _nhOpProp("guanling",()=>NAT_CYCLE,"opTeleS","teleS");} /* 靈附預警秒數現值：觀靈算子 → 4 秒（食平靜段・窗口位置唔郁 — natCyclePhase 單一出處・印＝計） */
 function natCyclePhase(){ if(!G||!myanmarGateOpen()) return "calm"; const t=(G.time||0)%NAT_CYCLE.cycleS; const w0=NAT_CYCLE.calmS+NAT_CYCLE.teleS; if(t>=w0 && t<w0+NAT_CYCLE.possS) return "possession"; if(t>=w0-natTeleS() && t<w0) return "telegraph"; return "calm"; }
 function natCycleAtkMulNow(){ if(natCyclePhase()!=="possession") return 1; let m=NAT_CYCLE.atkMul; if(gearTier("quling")>0) m=Math.min(m, NAT_CYCLE.gearAtkMul); if(hasRuneCond("natCycleWard")) m=Math.min(m, NAT_CYCLE.sigilAtkMul); return m; } /* 靈附窗緬甸納特系怪攻速倍率現值：驅靈 → ×1.10／驅靈符 → ×1.125・齊備取低者（印＝計） */
@@ -25737,7 +25746,7 @@ const BEAR_WRATH = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, takenPerSta
 const AINU_IDS = ["kamuychep","yukkamuy","reppunkamuy","wenkamuy","inaukamuy","cisekamuy","kimuncub","kannakamuy","kotankor","kimunkamuy"];
 const AINU_POOL_IDS = ["kamuychep","yukkamuy","reppunkamuy","wenkamuy","inaukamuy","cisekamuy","kimuncub"];
 function isAinuType(t){ return _nhIn(AINU_IDS,t); }
-function ainuGateOpen(){ if(!SAVE) return false; if(SAVE.ainuGateOpen) return true; if(SAVE.keeper && SAVE.keeper.apefuchi) return true; if(SAVE.zoneClear && SAVE.zoneClear.myanmar) return true; return false; }
+function ainuGateOpen(){return _nhGateSave("ainuGateOpen","apefuchi","myanmar");}
 function kamuyTeleS(){return _nhOpProp("guanshenwei",()=>KAMUY_CYCLE,"opTeleS","teleS");} /* 神威預警秒數現值：觀神威算子 → 4 秒（食平靜段・窗口位置唔郁 — kamuyCyclePhase 單一出處・印＝計） */
 function kamuyCyclePhase(){ if(!G||!ainuGateOpen()) return "calm"; const t=(G.time||0)%KAMUY_CYCLE.cycleS; const w0=KAMUY_CYCLE.calmS+KAMUY_CYCLE.teleS; if(t>=w0 && t<w0+KAMUY_CYCLE.winS) return "kamuy"; if(t>=w0-kamuyTeleS() && t<w0) return "telegraph"; return "calm"; }
 function kamuyCycleAtkMulNow(){ if(kamuyCyclePhase()!=="kamuy") return 1; let m=KAMUY_CYCLE.atkMul; if(gearTier("poshenwei")>0) m=Math.min(m, KAMUY_CYCLE.gearAtkMul); if(hasRuneCond("kamuyCycleWard")) m=Math.min(m, KAMUY_CYCLE.sigilAtkMul); return m; } /* 神威窗阿伊努卡穆伊系怪攻速倍率現值：破神威 → ×1.10／神威符 → ×1.125・齊備取低者（印＝計） */
@@ -25786,7 +25795,7 @@ const DRAGONSCALE_STACK = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, take
 const RYUKYU_IDS = ["shisa","kijimuna","habu","mabuiwraith","umihabu","majimun","sangorei","akamataa","bunagaya","ryujin"];
 const RYUKYU_POOL_IDS = ["shisa","kijimuna","habu","mabuiwraith","umihabu","majimun","sangorei"];
 function isRyukyuType(t){ return _nhIn(RYUKYU_IDS,t); }
-function ryukyuGateOpen(){ if(!SAVE) return false; if(SAVE.ryukyuGateOpen) return true; if(SAVE.keeper && SAVE.keeper.unjami) return true; if(SAVE.zoneClear && SAVE.zoneClear.ainu) return true; return false; }
+function ryukyuGateOpen(){return _nhGateSave("ryukyuGateOpen","unjami","ainu");}
 function ryuguTeleS(){return _nhOpProp("guanchao55",()=>RYUGU_CYCLE,"opTeleS","teleS");} /* 龍宮潮預警秒數現值：觀潮算子 → 4 秒（食平靜段・窗口位置唔郁 — ryuguCyclePhase 單一出處・印＝計） */
 function ryuguCyclePhase(){ if(!G||!ryukyuGateOpen()) return "calm"; const t=(G.time||0)%RYUGU_CYCLE.cycleS; const w0=RYUGU_CYCLE.calmS+RYUGU_CYCLE.teleS; if(t>=w0 && t<w0+RYUGU_CYCLE.winS) return "tide"; if(t>=w0-ryuguTeleS() && t<w0) return "telegraph"; return "calm"; }
 function ryuguCycleAtkMulNow(){ if(ryuguCyclePhase()!=="tide") return 1; let m=RYUGU_CYCLE.atkMul; if(gearTier("bichao55")>0) m=Math.min(m, RYUGU_CYCLE.gearAtkMul); if(hasRuneCond("ryuguCycleWard")) m=Math.min(m, RYUGU_CYCLE.sigilAtkMul); return m; } /* 潮窗琉球系怪攻速倍率現值：避潮 → ×1.10／龍宮符 → ×1.125・齊備取低者（印＝計） */
@@ -25837,7 +25846,7 @@ const NIGHT_MARCH = { cycleS:40, teleS:3, sweepS:5, dmg:16, tickS:0.5, bandHalf:
 const HAWAII_IDS = ["menehune","moo","mano","pueo","huakai","pohaku","alae","kamapuaa","hiiaka","namaka"];
 const HAWAII_POOL_IDS = ["menehune","moo","mano","pueo","huakai","pohaku","alae"];
 function isHawaiiType(t){ return _nhIn(HAWAII_IDS,t); }
-function hawaiiGateOpen(){ if(!SAVE) return false; if(SAVE.hawaiiGateOpen) return true; if(SAVE.keeper && SAVE.keeper.pele) return true; if(SAVE.zoneClear && SAVE.zoneClear.ryukyu) return true; return false; }
+function hawaiiGateOpen(){return _nhGateSave("hawaiiGateOpen","pele","ryukyu");}
 function peleTeleS(){return _nhOpProp("guanhuoshan",()=>PELE_CYCLE,"opTeleS","teleS");} /* 火山預警秒數現值：觀火山算子 → 4 秒（食平靜段・窗口位置唔郁 — peleCyclePhase 單一出處・印＝計） */
 function peleCyclePhase(){ if(!G||!hawaiiGateOpen()) return "calm"; const t=(G.time||0)%PELE_CYCLE.cycleS; const w0=PELE_CYCLE.calmS+PELE_CYCLE.teleS; if(t>=w0 && t<w0+PELE_CYCLE.winS) return "eruption"; if(t>=w0-peleTeleS() && t<w0) return "telegraph"; return "calm"; }
 function peleCycleAtkMulNow(){ if(peleCyclePhase()!=="eruption") return 1; let m=PELE_CYCLE.atkMul; if(gearTier("pohuoshan")>0) m=Math.min(m, PELE_CYCLE.gearAtkMul); if(hasRuneCond("peleCycleWard")) m=Math.min(m, PELE_CYCLE.sigilAtkMul); return m; } /* 噴發窗夏威夷系怪攻速倍率現值：破火山 → ×1.10／火山符 → ×1.125・齊備取低者（印＝計） */
@@ -25893,7 +25902,7 @@ const BALAM_STACK = { maxStacks:8, gearMaxStacks:5, spdPerStack:0.03, takenPerSt
 const MAYA_IDS = ["camazotz57","alux","balam","zipacna","cabrakan","xtabay","kisin","hun-came","vucub-came","ahpuch"];
 const MAYA_POOL_IDS = ["camazotz57","alux","balam","zipacna","cabrakan","xtabay","kisin"];
 function isMayaType(t){ return _nhIn(MAYA_IDS,t); }
-function mayaGateOpen(){ if(!SAVE) return false; if(SAVE.mayaGateOpen) return true; if(SAVE.keeper && SAVE.keeper.kukulkan) return true; if(SAVE.zoneClear && SAVE.zoneClear.hawaii) return true; return false; }
+function mayaGateOpen(){return _nhGateSave("mayaGateOpen","kukulkan","hawaii");}
 function xibalbaTeleS(){return _nhOpProp("guanming",()=>XIBALBA_CYCLE,"opTeleS","teleS");} /* 冥界預警秒數現值：觀冥算子 → 4 秒（食平靜段・窗口位置唔郁 — xibalbaCyclePhase 單一出處・印＝計） */
 function xibalbaCyclePhase(){ if(!G||!mayaGateOpen()) return "calm"; const t=(G.time||0)%XIBALBA_CYCLE.cycleS; const w0=XIBALBA_CYCLE.calmS+XIBALBA_CYCLE.teleS; if(t>=w0 && t<w0+XIBALBA_CYCLE.winS) return "trial"; if(t>=w0-xibalbaTeleS() && t<w0) return "telegraph"; return "calm"; }
 function xibalbaCycleAtkMulNow(){ if(xibalbaCyclePhase()!=="trial") return 1; let m=XIBALBA_CYCLE.atkMul; if(gearTier("poming")>0) m=Math.min(m, XIBALBA_CYCLE.gearAtkMul); if(hasRuneCond("xibalbaCycleWard")) m=Math.min(m, XIBALBA_CYCLE.sigilAtkMul); return m; } /* 試煉窗瑪雅系怪攻速倍率現值：破冥 → ×1.10／冥界符 → ×1.125・齊備取低者（印＝計） */
@@ -25942,7 +25951,7 @@ const HAKA_ROAR = { cycleS:24, idleS:19, teleS:2, winS:3, miss:0.25, gearMiss:0.
 const MAORI_IDS = ["taniwha","patupaiarehe","moa","tuatara","wheke","kuri","pekapeka","pouakai","muturangi","tawhirimatea"];
 const MAORI_POOL_IDS = ["taniwha","patupaiarehe","moa","tuatara","wheke","kuri","pekapeka"];
 function isMaoriType(t){ return _nhIn(MAORI_IDS,t); }
-function maoriGateOpen(){ if(!SAVE) return false; if(SAVE.maoriGateOpen) return true; if(SAVE.keeper && SAVE.keeper.maui) return true; if(SAVE.zoneClear && SAVE.zoneClear.xibalba) return true; return false; }
+function maoriGateOpen(){return _nhGateSave("maoriGateOpen","maui","xibalba");}
 function tawhiriTeleS(){return _nhOpProp("stormwatch",()=>TAWHIRI_STORM,"opTeleS","teleS");} /* 風暴預警秒數現值：觀風算子 → 5 秒（食平靜段・窗口位置唔郁 — tawhiriStormPhase 單一出處・印＝計） */
 function tawhiriStormPhase(){ if(!G||!maoriGateOpen()) return "calm"; const t=(G.time||0)%TAWHIRI_STORM.cycleS; const w0=TAWHIRI_STORM.calmS+TAWHIRI_STORM.teleS; if(t>=w0 && t<w0+TAWHIRI_STORM.winS) return "storm"; if(t>=w0-tawhiriTeleS() && t<w0) return "telegraph"; return "calm"; }
 function tawhiriStormDmgMulNow(){ if(tawhiriStormPhase()!=="storm") return 1; let m=TAWHIRI_STORM.dmgMul; if(gearTier("windbreak")>0) m=Math.min(m, TAWHIRI_STORM.gearDmgMul); if(hasRuneCond("stormWard")) m=Math.min(m, TAWHIRI_STORM.sigilDmgMul); return m; } /* 風暴窗毛利系怪傷倍率現值：破風 → ×1.10／毛利符 → ×1.125・齊備取低者（印＝計） */
@@ -26173,7 +26182,7 @@ function webSpdFactor62(e){ if(!e||!isAkanType(e.type)) return 1; if(akanWebPhas
 function playerInWebZone62(){ if(!G||!G.player) return false; const zr=G.zoneRun; if(zr && (zr.lairId==="akan" || zr.zoneId==="akan")) return true; const l=LAIRS.find(x=>x.id==="akan"); if(!l) return false; const zd=zoneDef("akan"); const r=zd?zoneRadius(zd):500; return Math.hypot(G.player.x-l.x, G.player.y-l.y)<=r; }
 function webPlayerSpdMul62(){ if(akanWebPhase()!=="web") return 1; if(!playerInWebZone62()) return 1; if(gearTier("powang")>0) return WEB_CYCLE.gearPlayerMul; return WEB_CYCLE.playerMul; }
 function taleStackState62(){return _nhStateStacks("taleStack62");}
-function taleStacks62(){ const c=(G)?G.taleStack62:null; return c? (c.stacks||0): 0; }
+function taleStacks62(){return _nhGCount("taleStack62","stacks");}
 function taleDmgPer62(){ return (gearTier("jianggu")>0) ? TALE_STACK.gearDmgPerStack : TALE_STACK.dmgPerStack; }
 function taleDmgMul62(){ const n=taleStacks62(); if(!n || !akanGateOpen()) return 1; return 1 + n*taleDmgPer62(); }
 function taleSpdMul62(){ const n=taleStacks62(); if(!n || !akanGateOpen()) return 1; return 1 + n*TALE_STACK.spdPerStack; }
@@ -26225,7 +26234,7 @@ function haitiLoaPhase(){return _nhGatePhase(()=>haitiGateOpen(),x=>loaPhaseAt63
 function loaAtkMul63(e){ if(!e||!isHaitiType(e.type)) return 1; if(haitiLoaPhase()!=="window") return 1; let f=LOA_CYCLE.atkMul; if(gearTier("polu")>0) f=Math.min(f, LOA_CYCLE.gearAtkMul); if(hasRuneCond("loaWard")) f=Math.min(f, LOA_CYCLE.runeAtkMul); return f; }
 function loaMarkMul63(src){ if(!src||!isHaitiType(src.type)) return 1; if(haitiLoaPhase()!=="window") return 1; let m=LOA_CYCLE.markMul; if(hasRuneCond("loaWard")) m=Math.min(m, LOA_CYCLE.runeMarkMul); if(hasRuneCond("haitiWard")) m=Math.min(m, LOA_CYCLE.sigilMarkMul); return m; } /* WAVE-63-HAITI：盧阿窗標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function samediStackState63(){return _nhStateStacks("samediStack63");}
-function samediStacks63(){ const c=(G)?G.samediStack63:null; return c? (c.stacks||0): 0; }
+function samediStacks63(){return _nhGCount("samediStack63","stacks");}
 function samediCap63(){ return (gearTier("posa")>0) ? SAMEDI_STACK.gearMaxStacks : SAMEDI_STACK.maxStacks; }
 function samediPer63(){ return (hasRuneCond("samediWard")) ? { spd:SAMEDI_STACK.runeSpdPerStack, atk:SAMEDI_STACK.runeAtkPerStack } : { spd:SAMEDI_STACK.spdPerStack, atk:SAMEDI_STACK.atkPerStack }; }
 function samediStunS63(){return _nhOpProp("wensa63",()=>SAMEDI_STACK,"opStunS","stunS");}
@@ -26336,7 +26345,7 @@ function kushLionTeleS65(){ if(!G) return 0; const x=(G.time||0)%lionCycleS65();
 function lionAtkMul65(e){ if(!e||!isKushType(e.type)) return 1; if(kushLionPhase()!=="roar") return 1; let f=LION_CYCLE.atkMul; if(gearTier("pohou65")>0) f=Math.min(f, LION_CYCLE.gearAtkMul); if(hasRuneCond("roarWard")) f=Math.min(f, LION_CYCLE.runeAtkMul); return f; }
 function lionMarkMul65(src){ if(!src||!isKushType(src.type)) return 1; if(kushLionPhase()!=="roar") return 1; let m=LION_CYCLE.markMul; if(hasRuneCond("roarWard")) m=Math.min(m, LION_CYCLE.runeMarkMul); if(hasRuneCond("kushWard")) m=Math.min(m, LION_CYCLE.sigilMarkMul); return m; } /* WAVE-65-KUSH：獅吼窗標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function goldStackState65(){return _nhStateStacks("goldStack65");}
-function goldStacks65(){ const c=(G)?G.goldStack65:null; return c? (c.stacks||0): 0; }
+function goldStacks65(){return _nhGCount("goldStack65","stacks");}
 function goldCap65(){ return (gearTier("pojin65")>0) ? GOLD_STACK.gearMaxStacks : GOLD_STACK.maxStacks; }
 function goldPer65(){ return (hasRuneCond("goldWard")) ? { spd:GOLD_STACK.runeSpdPerStack, atk:GOLD_STACK.runeAtkPerStack } : { spd:GOLD_STACK.spdPerStack, atk:GOLD_STACK.atkPerStack }; }
 function goldStunS65(){return _nhOpProp("wenjin65",()=>GOLD_STACK,"opStunS","stunS");}
@@ -26383,7 +26392,7 @@ function monsoonTeleS66(){ if(!G) return 0; const x=(G.time||0)%monsoonCycleS66(
 function monsoonAtkMul66(e){ if(!e||!isMadagascarType66(e.type)) return 1; if(madagascarMonsoonPhase66()!=="monsoon") return 1; let f=MONSOON_CYCLE.atkMul; if(gearTier("pofeng66")>0) f=Math.min(f, MONSOON_CYCLE.gearAtkMul); if(hasRuneCond("monsoonWard")) f=Math.min(f, MONSOON_CYCLE.runeAtkMul); return f; }
 function monsoonMarkMul66(src){ if(!src||!isMadagascarType66(src.type)) return 1; if(madagascarMonsoonPhase66()!=="monsoon") return 1; let m=MONSOON_CYCLE.markMul; if(hasRuneCond("monsoonWard")) m=Math.min(m, MONSOON_CYCLE.runeMarkMul); if(hasRuneCond("madagascarWard")) m=Math.min(m, MONSOON_CYCLE.sigilMarkMul); return m; } /* WAVE-66-MADAGASCAR：季風窗標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function ringStackState66(){return _nhStateStacks("ringStack66");}
-function ringStacks66(){ const c=(G)?G.ringStack66:null; return c? (c.stacks||0): 0; }
+function ringStacks66(){return _nhGCount("ringStack66","stacks");}
 function ringCap66(){ return (gearTier("polun66")>0) ? RING_STACK.gearMaxStacks : RING_STACK.maxStacks; }
 function ringPer66(){ return (hasRuneCond("ringWard")) ? { spd:RING_STACK.runeSpdPerStack, atk:RING_STACK.runeAtkPerStack } : { spd:RING_STACK.spdPerStack, atk:RING_STACK.atkPerStack }; }
 function ringStunS66(){return _nhOpProp("wenlun66",()=>RING_STACK,"opStunS","stunS");}
@@ -26481,7 +26490,7 @@ function epicPhaseLeftS68(){ if(!G) return 0; const x=(G.time||0)%epicCycleS68()
 function epicAtkMul68(e){ if(!e||!isMandeType68(e.type)) return 1; if(mandeEpicPhase68()!=="epic") return 1; let f=EPIC_CYCLE.atkMul; if(gearTier("poshi68")>0) f=Math.min(f, EPIC_CYCLE.gearAtkMul); if(hasRuneCond("epicWard")) f=Math.min(f, EPIC_CYCLE.runeAtkMul); return f; }
 function epicMarkMul68(src){ if(!src||!isMandeType68(src.type)) return 1; if(mandeEpicPhase68()!=="epic") return 1; let m=EPIC_CYCLE.markMul; if(hasRuneCond("epicWard")) m=Math.min(m, EPIC_CYCLE.runeMarkMul); if(hasRuneCond("mandeWard")) m=Math.min(m, EPIC_CYCLE.sigilMarkMul); return m; } /* WAVE-68-MANDE：史詩窗標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function nyamaStackState68(){return _nhStateStacks("nyamaStack68");}
-function nyamaStacks68(){ const c=(G)?G.nyamaStack68:null; return c? (c.stacks||0): 0; }
+function nyamaStacks68(){return _nhGCount("nyamaStack68","stacks");}
 function nyamaCap68(){ return (gearTier("poni68")>0) ? NYAMA_STACK.gearMaxStacks : NYAMA_STACK.maxStacks; }
 function nyamaPer68(){ return (hasRuneCond("nyamaWard")) ? { spd:NYAMA_STACK.runeSpdPerStack, atk:NYAMA_STACK.runeAtkPerStack } : { spd:NYAMA_STACK.spdPerStack, atk:NYAMA_STACK.atkPerStack }; }
 function nyamaStunS68(){return _nhOpProp("wenni68",()=>NYAMA_STACK,"opStunS","stunS");}
@@ -26530,7 +26539,7 @@ function mekongPhaseLeftS69(){ if(!G) return 0; const x=(G.time||0)%mekongCycleS
 function mekongAtkMul69(e){ if(!e||!isLaosType69(e.type)) return 1; if(laosMekongPhase69()!=="tide") return 1; let f=MEKONG_CYCLE.atkMul; if(gearTier("pochao69")>0) f=Math.min(f, MEKONG_CYCLE.gearAtkMul); if(hasRuneCond("mekongWard")) f=Math.min(f, MEKONG_CYCLE.runeAtkMul); return f; }
 function mekongMarkMul69(src){ if(!src||!isLaosType69(src.type)) return 1; if(laosMekongPhase69()!=="tide") return 1; let m=MEKONG_CYCLE.markMul; if(hasRuneCond("mekongWard")) m=Math.min(m, MEKONG_CYCLE.runeMarkMul); if(hasRuneCond("laosWard")) m=Math.min(m, MEKONG_CYCLE.sigilMarkMul); return m; } /* WAVE-69-LAOS：潮窗標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function phiStackState69(){return _nhStateStacks("phiStack69");}
-function phiStacks69(){ const c=(G)?G.phiStack69:null; return c? (c.stacks||0): 0; }
+function phiStacks69(){return _nhGCount("phiStack69","stacks");}
 function phiCap69(){ return (gearTier("poling69")>0) ? PHI_STACK.gearMaxStacks : PHI_STACK.maxStacks; }
 function phiPer69(){ return (hasRuneCond("phiWard")) ? { spd:PHI_STACK.runeSpdPerStack, atk:PHI_STACK.runeAtkPerStack } : { spd:PHI_STACK.spdPerStack, atk:PHI_STACK.atkPerStack }; }
 function phiStunS69(){return _nhOpProp("wenling69",()=>PHI_STACK,"opStunS","stunS");}
@@ -26580,7 +26589,7 @@ function rainPhaseLeftS70(){ if(!G) return 0; const x=(G.time||0)%rainCycleS70()
 function rainAtkMul70(e){ if(!e||!isZapotecType70(e.type)) return 1; if(zapotecRainPhase70()!=="rain") return 1; let f=RAIN_CYCLE.atkMul; if(gearTier("porain70")>0) f=Math.min(f, RAIN_CYCLE.gearAtkMul); if(hasRuneCond("rainWard")) f=Math.min(f, RAIN_CYCLE.runeAtkMul); return f; }
 function rainMarkMul70(src){ if(!src||!isZapotecType70(src.type)) return 1; if(zapotecRainPhase70()!=="rain") return 1; let m=RAIN_CYCLE.markMul; if(hasRuneCond("rainWard")) m=Math.min(m, RAIN_CYCLE.runeMarkMul); if(hasRuneCond("zapotecWard")) m=Math.min(m, RAIN_CYCLE.sigilMarkMul); return m; } /* WAVE-70-ZAPOTEC：雨電窗標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function deadStackState70(){return _nhStateStacks("deadStack70");}
-function deadStacks70(){ const c=(G)?G.deadStack70:null; return c? (c.stacks||0): 0; }
+function deadStacks70(){return _nhGCount("deadStack70","stacks");}
 function deadCap70(){ return (gearTier("powang70")>0) ? DEAD_STACK.gearMaxStacks : DEAD_STACK.maxStacks; }
 function deadPer70(){ return (hasRuneCond("deathWard")) ? { spd:DEAD_STACK.runeSpdPerStack, atk:DEAD_STACK.runeAtkPerStack } : { spd:DEAD_STACK.spdPerStack, atk:DEAD_STACK.atkPerStack }; }
 function deadStunS70(){return _nhOpProp("wenwang70",()=>DEAD_STACK,"opStunS","stunS");}
@@ -26629,7 +26638,7 @@ function nigerPhaseLeftS71(){ if(!G) return 0; const x=(G.time||0)%nigerCycleS71
 function nigerAtkMul71(e){ if(!e||!isSonghaiType71(e.type)) return 1; if(songhaiNigerPhase71()!=="tide") return 1; let f=NIGER_CYCLE.atkMul; if(gearTier("pochiao71")>0) f=Math.min(f, NIGER_CYCLE.gearAtkMul); if(hasRuneCond("nigerWard")) f=Math.min(f, NIGER_CYCLE.runeAtkMul); return f; }
 function nigerMarkMul71(src){ if(!src||!isSonghaiType71(src.type)) return 1; if(songhaiNigerPhase71()!=="tide") return 1; let m=NIGER_CYCLE.markMul; if(hasRuneCond("nigerWard")) m=Math.min(m, NIGER_CYCLE.runeMarkMul); if(hasRuneCond("songhaiWard")) m=Math.min(m, NIGER_CYCLE.sigilMarkMul); return m; } /* WAVE-71-SONGHAI：潮窗標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function duneStackState71(){return _nhStateStacks("duneStack71");}
-function duneStacks71(){ const c=(G)?G.duneStack71:null; return c? (c.stacks||0): 0; }
+function duneStacks71(){return _nhGCount("duneStack71","stacks");}
 function duneCap71(){ return (gearTier("poqiu71")>0) ? DUNE_STACK.gearMaxStacks : DUNE_STACK.maxStacks; }
 function dunePer71(){ return (hasRuneCond("duneWard")) ? { spd:DUNE_STACK.runeSpdPerStack, atk:DUNE_STACK.runeAtkPerStack } : { spd:DUNE_STACK.spdPerStack, atk:DUNE_STACK.atkPerStack }; }
 function duneStunS71(){return _nhOpProp("wenqiu71",()=>DUNE_STACK,"opStunS","stunS");}
@@ -26678,7 +26687,7 @@ function mbiraPhaseLeftS72(){ if(!G) return 0; const x=(G.time||0)%mbiraCycleS72
 function mbiraAtkMul72(e){ if(!e||!isShonaType72(e.type)) return 1; if(shonaMbiraPhase72()!=="rhythm") return 1; let f=MBIRA_CYCLE.atkMul; if(gearTier("poyun72")>0) f=Math.min(f, MBIRA_CYCLE.gearAtkMul); if(hasRuneCond("mbiraWard")) f=Math.min(f, MBIRA_CYCLE.runeAtkMul); return f; }
 function mbiraMarkMul72(src){ if(!src||!isShonaType72(src.type)) return 1; if(shonaMbiraPhase72()!=="rhythm") return 1; let m=MBIRA_CYCLE.markMul; if(hasRuneCond("mbiraWard")) m=Math.min(m, MBIRA_CYCLE.runeMarkMul); if(hasRuneCond("shonaWard")) m=Math.min(m, MBIRA_CYCLE.sigilMarkMul); return m; } /* WAVE-72-SHONA：韻律窗標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function ancestorStackState72(){return _nhStateStacks("ancestorStack72");}
-function ancestorStacks72(){ const c=(G)?G.ancestorStack72:null; return c? (c.stacks||0): 0; }
+function ancestorStacks72(){return _nhGCount("ancestorStack72","stacks");}
 function ancestorCap72(){ return (gearTier("pozu72")>0) ? ANCESTOR_STACK.gearMaxStacks : ANCESTOR_STACK.maxStacks; }
 function ancestorPer72(){ return (hasRuneCond("ancestorWard")) ? { spd:ANCESTOR_STACK.runeSpdPerStack, atk:ANCESTOR_STACK.runeAtkPerStack } : { spd:ANCESTOR_STACK.spdPerStack, atk:ANCESTOR_STACK.atkPerStack }; }
 function ancestorStunS72(){return _nhOpProp("wenzu72",()=>ANCESTOR_STACK,"opStunS","stunS");}
@@ -26727,7 +26736,7 @@ function avalanchePhaseLeftS73(){ if(!G) return 0; const x=(G.time||0)%avalanche
 function avalancheAtkMul73(e){ if(!e||!isNepalType73(e.type)) return 1; if(nepalAvalanchePhase73()!=="avalanche") return 1; let f=AVALANCHE_CYCLE.atkMul; if(gearTier("poxue73")>0) f=Math.min(f, AVALANCHE_CYCLE.gearAtkMul); if(hasRuneCond("avalancheWard")) f=Math.min(f, AVALANCHE_CYCLE.runeAtkMul); return f; }
 function avalancheMarkMul73(src){ if(!src||!isNepalType73(src.type)) return 1; if(nepalAvalanchePhase73()!=="avalanche") return 1; let m=AVALANCHE_CYCLE.markMul; if(hasRuneCond("avalancheWard")) m=Math.min(m, AVALANCHE_CYCLE.runeMarkMul); if(hasRuneCond("nepalWard")) m=Math.min(m, AVALANCHE_CYCLE.sigilMarkMul); return m; } /* WAVE-73-NEPAL：雪崩窗標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function altitudeStackState73(){return _nhStateStacks("altitudeStack73");}
-function altitudeStacks73(){ const c=(G)?G.altitudeStack73:null; return c? (c.stacks||0): 0; }
+function altitudeStacks73(){return _nhGCount("altitudeStack73","stacks");}
 function altitudeCap73(){ return (gearTier("pofeng73")>0) ? ALTITUDE_STACK.gearMaxStacks : ALTITUDE_STACK.maxStacks; }
 function altitudePer73(){ return (hasRuneCond("altitudeWard")) ? { spd:ALTITUDE_STACK.runeSpdPerStack, atk:ALTITUDE_STACK.runeAtkPerStack } : { spd:ALTITUDE_STACK.spdPerStack, atk:ALTITUDE_STACK.atkPerStack }; }
 function altitudeStunS73(){return _nhOpProp("wenfeng73",()=>ALTITUDE_STACK,"opStunS","stunS");}
@@ -26776,7 +26785,7 @@ function tidePhaseLeftS74(){ if(!G) return 0; const x=(G.time||0)%tideCycleS74()
 function tideAtkMul74(e){ if(!e||!isBengalType74(e.type)) return 1; if(bengalTidePhase74()!=="tide") return 1; let f=TIDE_CYCLE.atkMul; if(gearTier("pochao74")>0) f=Math.min(f, TIDE_CYCLE.gearAtkMul); if(hasRuneCond("tideWard74")) f=Math.min(f, TIDE_CYCLE.runeAtkMul); return f; }
 function tideMarkMul74(src){ if(!src||!isBengalType74(src.type)) return 1; if(bengalTidePhase74()!=="tide") return 1; let m=TIDE_CYCLE.markMul; if(hasRuneCond("tideWard74")) m=Math.min(m, TIDE_CYCLE.runeMarkMul); if(hasRuneCond("bengalWard")) m=Math.min(m, TIDE_CYCLE.sigilMarkMul); return m; } /* WAVE-74-BENGAL：潮窗標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function ghostStackState74(){return _nhStateStacks("ghostStack74");}
-function ghostStacks74(){ const c=(G)?G.ghostStack74:null; return c? (c.stacks||0): 0; }
+function ghostStacks74(){return _nhGCount("ghostStack74","stacks");}
 function ghostCap74(){ return (gearTier("pogui74")>0) ? GHOST_STACK.gearMaxStacks : GHOST_STACK.maxStacks; }
 function ghostPer74(){ return (hasRuneCond("ghostWard74")) ? { spd:GHOST_STACK.runeSpdPerStack, atk:GHOST_STACK.runeAtkPerStack } : { spd:GHOST_STACK.spdPerStack, atk:GHOST_STACK.atkPerStack }; }
 function ghostStunS74(){return _nhOpProp("wenhun74",()=>GHOST_STACK,"opStunS","stunS");}
@@ -26826,7 +26835,7 @@ function festPhaseLeftS75(){ if(!G) return 0; const x=(G.time||0)%festCycleS75()
 function festAtkMul75(e){ if(!e||!isTamilType75(e.type)) return 1; if(tamilFestPhase75()!=="fest") return 1; let f=THIRUVIZHA_CYCLE.atkMul; if(gearTier("pofest75")>0) f=Math.min(f, THIRUVIZHA_CYCLE.gearAtkMul); if(hasRuneCond("festWard75")) f=Math.min(f, THIRUVIZHA_CYCLE.runeAtkMul); return f; }
 function festMarkMul75(src){ if(!src||!isTamilType75(src.type)) return 1; if(tamilFestPhase75()!=="fest") return 1; let m=THIRUVIZHA_CYCLE.markMul; if(hasRuneCond("festWard75")) m=Math.min(m, THIRUVIZHA_CYCLE.runeMarkMul); if(hasRuneCond("tamilWard")) m=Math.min(m, THIRUVIZHA_CYCLE.sigilMarkMul); return m; } /* WAVE-75-TAMIL：慶典窗標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function peyStackState75(){return _nhStateStacks("peyStack75");}
-function peyStacks75(){ const c=(G)?G.peyStack75:null; return c? (c.stacks||0): 0; }
+function peyStacks75(){return _nhGCount("peyStack75","stacks");}
 function peyCap75(){ return (gearTier("poghost75")>0) ? PEY_STACK.gearMaxStacks : PEY_STACK.maxStacks; }
 function peyPer75(){ return (hasRuneCond("spiritWard75")) ? { spd:PEY_STACK.runeSpdPerStack, atk:PEY_STACK.runeAtkPerStack } : { spd:PEY_STACK.spdPerStack, atk:PEY_STACK.atkPerStack }; }
 function peyStunS75(){return _nhOpProp("wenling75",()=>PEY_STACK,"opStunS","stunS");}
@@ -26875,7 +26884,7 @@ function pillanPhaseLeftS76(){ if(!G) return 0; const x=(G.time||0)%pillanCycleS
 function pillanAtkMul76(e){ if(!e||!isMapucheType76(e.type)) return 1; if(mapuchePillanPhase76()!=="storm") return 1; let f=PILLAN_CYCLE.atkMul; if(gearTier("postorm76")>0) f=Math.min(f, PILLAN_CYCLE.gearAtkMul); if(hasRuneCond("pillanWard76")) f=Math.min(f, PILLAN_CYCLE.runeAtkMul); return f; }
 function pillanMarkMul76(src){ if(!src||!isMapucheType76(src.type)) return 1; if(mapuchePillanPhase76()!=="storm") return 1; let m=PILLAN_CYCLE.markMul; if(hasRuneCond("pillanWard76")) m=Math.min(m, PILLAN_CYCLE.runeMarkMul); if(hasRuneCond("mapucheWard")) m=Math.min(m, PILLAN_CYCLE.sigilMarkMul); return m; } /* WAVE-76-MAPUCHE：風暴窗標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function wekufeStackState76(){return _nhStateStacks("wekufeStack76");}
-function wekufeStacks76(){ const c=(G)?G.wekufeStack76:null; return c? (c.stacks||0): 0; }
+function wekufeStacks76(){return _nhGCount("wekufeStack76","stacks");}
 function wekufeCap76(){ return (gearTier("poling76")>0) ? WEKUFE_STACK.gearMaxStacks : WEKUFE_STACK.maxStacks; }
 function wekufePer76(){ return (hasRuneCond("wekufeWard76")) ? { spd:WEKUFE_STACK.runeSpdPerStack, atk:WEKUFE_STACK.runeAtkPerStack } : { spd:WEKUFE_STACK.spdPerStack, atk:WEKUFE_STACK.atkPerStack }; }
 function wekufeStunS76(){return _nhOpProp("wenling76",()=>WEKUFE_STACK,"opStunS","stunS");}
@@ -26924,7 +26933,7 @@ function bloodmoonPhaseLeftS77(){ if(!G) return 0; const x=(G.time||0)%bloodmoon
 function bloodmoonAtkMul77(e){ if(!e||!isRomaniaType77(e.type)) return 1; if(romaniaBloodmoonPhase77()!=="blood") return 1; let f=BLOODMOON_CYCLE.atkMul; if(gearTier("poyue77")>0) f=Math.min(f, BLOODMOON_CYCLE.gearAtkMul); if(hasRuneCond("bloodmoonWard77")) f=Math.min(f, BLOODMOON_CYCLE.runeAtkMul); return f; }
 function bloodmoonMarkMul77(src){ if(!src||!isRomaniaType77(src.type)) return 1; if(romaniaBloodmoonPhase77()!=="blood") return 1; let m=BLOODMOON_CYCLE.markMul; if(hasRuneCond("bloodmoonWard77")) m=Math.min(m, BLOODMOON_CYCLE.runeMarkMul); if(hasRuneCond("romaniaWard")) m=Math.min(m, BLOODMOON_CYCLE.sigilMarkMul); return m; } /* WAVE-77-ROMANIA：血月窗標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function strigoiStackState77(){return _nhStateStacks("strigoiCurse77");}
-function strigoiStacks77(){ const c=(G)?G.strigoiCurse77:null; return c? (c.stacks||0): 0; }
+function strigoiStacks77(){return _nhGCount("strigoiCurse77","stacks");}
 function strigoiCap77(){ return (gearTier("pozhou77")>0) ? STRIGOI_CURSE.gearMaxStacks : STRIGOI_CURSE.maxStacks; }
 function strigoiPer77(){ return (hasRuneCond("strigoiWard77")) ? { spd:STRIGOI_CURSE.runeSpdPerStack, atk:STRIGOI_CURSE.runeAtkPerStack } : { spd:STRIGOI_CURSE.spdPerStack, atk:STRIGOI_CURSE.atkPerStack }; }
 function strigoiStunS77(){return _nhOpProp("wenzhou77",()=>STRIGOI_CURSE,"opStunS","stunS");}
@@ -26973,7 +26982,7 @@ function oraPhaseLeftS78(){ if(!G) return 0; const x=(G.time||0)%oraCycleS78(); 
 function oraAtkMul78(e){ if(!e||!isAlbaniaType78(e.type)) return 1; if(albaniaOraPhase78()!=="fate") return 1; let f=ORA_CYCLE.atkMul; if(gearTier("pofate78")>0) f=Math.min(f, ORA_CYCLE.gearAtkMul); if(hasRuneCond("fateWard78")) f=Math.min(f, ORA_CYCLE.runeAtkMul); return f; }
 function oraMarkMul78(src){ if(!src||!isAlbaniaType78(src.type)) return 1; if(albaniaOraPhase78()!=="fate") return 1; let m=ORA_CYCLE.markMul; if(hasRuneCond("fateWard78")) m=Math.min(m, ORA_CYCLE.runeMarkMul); if(hasRuneCond("albaniaWard")) m=Math.min(m, ORA_CYCLE.sigilMarkMul); return m; } /* WAVE-78-ALBANIA：命運窗標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function lugatStackState78(){return _nhStateStacks("lugatStack78");}
-function lugatStacks78(){ const c=(G)?G.lugatStack78:null; return c? (c.stacks||0): 0; }
+function lugatStacks78(){return _nhGCount("lugatStack78","stacks");}
 function lugatCap78(){ return (gearTier("polugat78")>0) ? LUGAT_STACK.gearMaxStacks : LUGAT_STACK.maxStacks; }
 function lugatPer78(){ return (hasRuneCond("lugatWard78")) ? { spd:LUGAT_STACK.runeSpdPerStack, atk:LUGAT_STACK.runeAtkPerStack } : { spd:LUGAT_STACK.spdPerStack, atk:LUGAT_STACK.atkPerStack }; }
 function lugatStunS78(){return _nhOpProp("wenlugat78",()=>LUGAT_STACK,"opStunS","stunS");}
@@ -27021,7 +27030,7 @@ function annwnPhaseLeftS79(){ if(!G) return 0; const x=(G.time||0)%annwnCycleS79
 function annwnAtkMul79(e){ if(!e||!isWalesType79(e.type)) return 1; if(walesAnnwnPhase79()!=="annwn") return 1; let f=ANNWN_CYCLE.atkMul; if(gearTier("poannwn79")>0) f=Math.min(f, ANNWN_CYCLE.gearAtkMul); if(hasRuneCond("annwnWard79")) f=Math.min(f, ANNWN_CYCLE.runeAtkMul); return f; }
 function annwnMarkMul79(src){ if(!src||!isWalesType79(src.type)) return 1; if(walesAnnwnPhase79()!=="annwn") return 1; let m=ANNWN_CYCLE.markMul; if(hasRuneCond("annwnWard79")) m=Math.min(m, ANNWN_CYCLE.runeMarkMul); if(hasRuneCond("walesWard")) m=Math.min(m, ANNWN_CYCLE.sigilMarkMul); return m; } /* WAVE-79-WALES：冥府窗標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function houndStackState79(){return _nhStateStacks("houndStack79");}
-function houndStacks79(){ const c=(G)?G.houndStack79:null; return c? (c.stacks||0): 0; }
+function houndStacks79(){return _nhGCount("houndStack79","stacks");}
 function houndCap79(){ return (gearTier("pohound79")>0) ? HOUND_STACK.gearMaxStacks : HOUND_STACK.maxStacks; }
 function houndPer79(){ return (hasRuneCond("houndWard79")) ? { spd:HOUND_STACK.runeSpdPerStack, atk:HOUND_STACK.runeAtkPerStack } : { spd:HOUND_STACK.spdPerStack, atk:HOUND_STACK.atkPerStack }; }
 function houndStunS79(){return _nhOpProp("wenhound79",()=>HOUND_STACK,"opStunS","stunS");}
@@ -27069,7 +27078,7 @@ function mistPhaseLeftS80(){ if(!G) return 0; const x=(G.time||0)%mistCycleS80()
 function mistAtkMul80(e){ if(!e||!isScotType80(e.type)) return 1; if(scotMistPhase80()!=="mist") return 1; let f=MIST_CYCLE.atkMul; if(gearTier("pomist80")>0) f=Math.min(f, MIST_CYCLE.gearAtkMul); if(hasRuneCond("mistWard80")) f=Math.min(f, MIST_CYCLE.runeAtkMul); return f; }
 function mistMarkMul80(src){ if(!src||!isScotType80(src.type)) return 1; if(scotMistPhase80()!=="mist") return 1; let m=MIST_CYCLE.markMul; if(hasRuneCond("mistWard80")) m=Math.min(m, MIST_CYCLE.runeMarkMul); if(hasRuneCond("scotWard")) m=Math.min(m, MIST_CYCLE.sigilMarkMul); return m; } /* WAVE-80-SCOTLAND：霧幕窗標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function thistleStackState80(){return _nhStateStacks("thistleStack80");}
-function thistleStacks80(){ const c=(G)?G.thistleStack80:null; return c? (c.stacks||0): 0; }
+function thistleStacks80(){return _nhGCount("thistleStack80","stacks");}
 function thistleCap80(){ return (gearTier("pothistle80")>0) ? THISTLE_STACK.gearMaxStacks : THISTLE_STACK.maxStacks; }
 function thistlePer80(){ return (hasRuneCond("thistleWard80")) ? { spd:THISTLE_STACK.runeSpdPerStack, atk:THISTLE_STACK.runeAtkPerStack } : { spd:THISTLE_STACK.spdPerStack, atk:THISTLE_STACK.atkPerStack }; }
 function thistleRootS80(){return _nhOpProp("wenthistle80",()=>THISTLE_STACK,"opRootS","rootS");}
@@ -27118,7 +27127,7 @@ function sidhePhaseLeftS81(){ if(!G) return 0; const x=(G.time||0)%sidheCycleS81
 function sidheAtkMul81(e){ if(!e||!isIrelandType81(e.type)) return 1; if(irelandSidhePhase81()!=="sidhe") return 1; let f=SIDHE_CYCLE.atkMul; if(gearTier("posidhe81")>0) f=Math.min(f, SIDHE_CYCLE.gearAtkMul); if(hasRuneCond("sidheWard81")) f=Math.min(f, SIDHE_CYCLE.runeAtkMul); return f; }
 function sidheMarkMul81(src){ if(!src||!isIrelandType81(src.type)) return 1; if(irelandSidhePhase81()!=="sidhe") return 1; let m=SIDHE_CYCLE.markMul; if(hasRuneCond("sidheWard81")) m=Math.min(m, SIDHE_CYCLE.runeMarkMul); if(hasRuneCond("irelandWard")) m=Math.min(m, SIDHE_CYCLE.sigilMarkMul); return m; } /* WAVE-81-IRELAND：妖精窗標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function wailStackState81(){return _nhStateStacks("wailStack81");}
-function wailStacks81(){ const c=(G)?G.wailStack81:null; return c? (c.stacks||0): 0; }
+function wailStacks81(){return _nhGCount("wailStack81","stacks");}
 function wailCap81(){ return (gearTier("powail81")>0) ? WAIL_STACK.gearMaxStacks : WAIL_STACK.maxStacks; }
 function wailPer81(){ return (hasRuneCond("wailWard81")) ? { spd:WAIL_STACK.runeSpdPerStack, atk:WAIL_STACK.runeAtkPerStack } : { spd:WAIL_STACK.spdPerStack, atk:WAIL_STACK.atkPerStack }; }
 function wailRootS81(){return _nhOpProp("wenwail81",()=>WAIL_STACK,"opRootS","rootS");}
@@ -27168,7 +27177,7 @@ function vistulaPhaseLeftS82(){ if(!G) return 0; const x=(G.time||0)%vistulaCycl
 function vistulaAtkMul82(e){ if(!e||!isPolandType82(e.type)) return 1; if(polandVistulaPhase82()!=="river") return 1; let f=VISTULA_CYCLE.atkMul; if(gearTier("po-vistula82")>0) f=Math.min(f, VISTULA_CYCLE.gearAtkMul); if(hasRuneCond("vistulaWard82")) f=Math.min(f, VISTULA_CYCLE.runeAtkMul); return f; }
 function vistulaMarkMul82(src){ if(!src||!isPolandType82(src.type)) return 1; if(polandVistulaPhase82()!=="river") return 1; let m=VISTULA_CYCLE.markMul; if(hasRuneCond("vistulaWard82")) m=Math.min(m, VISTULA_CYCLE.runeMarkMul); if(hasRuneCond("polandWard")) m=Math.min(m, VISTULA_CYCLE.sigilMarkMul); return m; } /* WAVE-82-POLAND：河窗標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function lichoStackState82(){return _nhStateStacks("lichoStack82");}
-function lichoStacks82(){ const c=(G)?G.lichoStack82:null; return c? (c.stacks||0): 0; }
+function lichoStacks82(){return _nhGCount("lichoStack82","stacks");}
 function lichoCap82(){ return (gearTier("po-licho82")>0) ? LICHO_STACK.gearMaxStacks : LICHO_STACK.maxStacks; }
 function lichoPer82(){ return (hasRuneCond("lichoWard82")) ? { spd:LICHO_STACK.runeSpdPerStack, atk:LICHO_STACK.runeAtkPerStack } : { spd:LICHO_STACK.spdPerStack, atk:LICHO_STACK.atkPerStack }; }
 function lichoRootS82(){return _nhOpProp("wen-licho82",()=>LICHO_STACK,"opRootS","rootS");}
@@ -27217,7 +27226,7 @@ function samodivaPhaseLeftS83(){ if(!G) return 0; const x=(G.time||0)%samodivaCy
 function samodivaAtkMul83(e){ if(!e||!isBulgariaType83(e.type)) return 1; if(bulgariaSamodivaPhase83()!=="dance") return 1; let f=SAMODIVA_CYCLE.atkMul; if(gearTier("po-samodiva83")>0) f=Math.min(f, SAMODIVA_CYCLE.gearAtkMul); if(hasRuneCond("samodivaWard83")) f=Math.min(f, SAMODIVA_CYCLE.runeAtkMul); return f; }
 function samodivaMarkMul83(src){ if(!src||!isBulgariaType83(src.type)) return 1; if(bulgariaSamodivaPhase83()!=="dance") return 1; let m=SAMODIVA_CYCLE.markMul; if(hasRuneCond("samodivaWard83")) m=Math.min(m, SAMODIVA_CYCLE.runeMarkMul); if(hasRuneCond("bulgariaWard")) m=Math.min(m, SAMODIVA_CYCLE.sigilMarkMul); return m; } /* WAVE-83-BULGARIA：舞窗標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function vampirStackState83(){return _nhStateStacks("vampirStack83");}
-function vampirStacks83(){ const c=(G)?G.vampirStack83:null; return c? (c.stacks||0): 0; }
+function vampirStacks83(){return _nhGCount("vampirStack83","stacks");}
 function vampirCap83(){ return (gearTier("po-vampir83")>0) ? VAMPIR_STACK.gearMaxStacks : VAMPIR_STACK.maxStacks; }
 function vampirPer83(){ return (hasRuneCond("vampirWard83")) ? { spd:VAMPIR_STACK.runeSpdPerStack, atk:VAMPIR_STACK.runeAtkPerStack } : { spd:VAMPIR_STACK.spdPerStack, atk:VAMPIR_STACK.atkPerStack }; }
 function vampirRootS83(){return _nhOpProp("wen-vampir83",()=>VAMPIR_STACK,"opRootS","rootS");}
@@ -27268,7 +27277,7 @@ function koloPhaseLeftS84(){ if(!G) return 0; const x=(G.time||0)%koloCycleS84()
 function koloAtkMul84(e){ if(!e||!isSerbiaType84(e.type)) return 1; if(serbiaKoloPhase84()!=="dance") return 1; let f=KOLO_CYCLE.atkMul; if(gearTier("po-kolo84")>0) f=Math.min(f, KOLO_CYCLE.gearAtkMul); if(hasRuneCond("koloWard84")) f=Math.min(f, KOLO_CYCLE.runeAtkMul); return f; }
 function koloMarkMul84(src){ if(!src||!isSerbiaType84(src.type)) return 1; if(serbiaKoloPhase84()!=="dance") return 1; let m=KOLO_CYCLE.markMul; if(hasRuneCond("koloWard84")) m=Math.min(m, KOLO_CYCLE.runeMarkMul); if(hasRuneCond("serbiaWard")) m=Math.min(m, KOLO_CYCLE.sigilMarkMul); return m; } /* WAVE-84-SERBIA：舞窗標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function baukStackState84(){return _nhStateStacks("baukStack84");}
-function baukStacks84(){ const c=(G)?G.baukStack84:null; return c? (c.stacks||0): 0; }
+function baukStacks84(){return _nhGCount("baukStack84","stacks");}
 function baukCap84(){ return (gearTier("po-bauk84")>0) ? BAUK_STACK.gearMaxStacks : BAUK_STACK.maxStacks; }
 function baukPer84(){ return (hasRuneCond("baukWard84")) ? { spd:BAUK_STACK.runeSpdPerStack, atk:BAUK_STACK.runeAtkPerStack } : { spd:BAUK_STACK.spdPerStack, atk:BAUK_STACK.atkPerStack }; }
 function baukRootS84(){return _nhOpProp("wen-bauk84",()=>BAUK_STACK,"opRootS","rootS");}
@@ -27319,7 +27328,7 @@ function buraPhaseLeftS85(){ if(!G) return 0; const x=(G.time||0)%buraCycleS85()
 function buraAtkMul85(e){ if(!e||!isCroatiaType85(e.type)) return 1; if(croatiaBuraPhase85()!=="wind") return 1; let f=BURA_CYCLE.atkMul; if(gearTier("po-bura85")>0) f=Math.min(f, BURA_CYCLE.gearAtkMul); if(hasRuneCond("buraWard85")) f=Math.min(f, BURA_CYCLE.runeAtkMul); return f; }
 function buraMarkMul85(src){ if(!src||!isCroatiaType85(src.type)) return 1; if(croatiaBuraPhase85()!=="wind") return 1; let m=BURA_CYCLE.markMul; if(hasRuneCond("buraWard85")) m=Math.min(m, BURA_CYCLE.runeMarkMul); if(hasRuneCond("croatiaWard")) m=Math.min(m, BURA_CYCLE.sigilMarkMul); return m; } /* WAVE-85-CROATIA：風窗標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function strigaStackState85(){return _nhStateStacks("strigaStack85");}
-function strigaStacks85(){ const c=(G)?G.strigaStack85:null; return c? (c.stacks||0): 0; }
+function strigaStacks85(){return _nhGCount("strigaStack85","stacks");}
 function strigaCap85(){ return (gearTier("po-striga85")>0) ? STRIGA_STACK.gearMaxStacks : STRIGA_STACK.maxStacks; }
 function strigaPer85(){ return (hasRuneCond("strigaWard85")) ? { spd:STRIGA_STACK.runeSpdPerStack, atk:STRIGA_STACK.runeAtkPerStack } : { spd:STRIGA_STACK.spdPerStack, atk:STRIGA_STACK.atkPerStack }; }
 function strigaRootS85(){return _nhOpProp("wen-striga85",()=>STRIGA_STACK,"opRootS","rootS");}
@@ -27368,7 +27377,7 @@ function kurentPhaseLeftS86(){ if(!G) return 0; const x=(G.time||0)%kurentCycleS
 function kurentAtkMul86(e){ if(!e||!isSloveniaType86(e.type)) return 1; if(sloveniaKurentPhase86()!=="carnival") return 1; let f=KURENT_CYCLE.atkMul; if(gearTier("po-kurent86")>0) f=Math.min(f, KURENT_CYCLE.gearAtkMul); if(hasRuneCond("kurentWard86")) f=Math.min(f, KURENT_CYCLE.runeAtkMul); return f; }
 function kurentMarkMul86(src){ if(!src||!isSloveniaType86(src.type)) return 1; if(sloveniaKurentPhase86()!=="carnival") return 1; let m=KURENT_CYCLE.markMul; if(hasRuneCond("kurentWard86")) m=Math.min(m, KURENT_CYCLE.runeMarkMul); if(hasRuneCond("sloveniaWard")) m=Math.min(m, KURENT_CYCLE.sigilMarkMul); return m; } /* WAVE-86-SLOVENIA：嘉年華窗標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function zlatorogStackState86(){return _nhStateStacks("zlatorogStack86");}
-function zlatorogStacks86(){ const c=(G)?G.zlatorogStack86:null; return c? (c.stacks||0): 0; }
+function zlatorogStacks86(){return _nhGCount("zlatorogStack86","stacks");}
 function zlatorogCap86(){ return (gearTier("po-zlatorog86")>0) ? ZLATOROG_STACK.gearMaxStacks : ZLATOROG_STACK.maxStacks; }
 function zlatorogPer86(){ return (hasRuneCond("zlatorogWard86")) ? { spd:ZLATOROG_STACK.runeSpdPerStack, atk:ZLATOROG_STACK.runeAtkPerStack } : { spd:ZLATOROG_STACK.spdPerStack, atk:ZLATOROG_STACK.atkPerStack }; }
 function zlatorogRootS86(){return _nhOpProp("wen-zlatorog86",()=>ZLATOROG_STACK,"opRootS","rootS");}
@@ -27416,7 +27425,7 @@ function sevdaPhaseLeftS87(){ if(!G) return 0; const x=(G.time||0)%sevdaCycleS87
 function sevdaAtkMul87(e){ if(!e||!isBosniaType87(e.type)) return 1; if(bosniaSevdaPhase87()!=="sevda") return 1; let f=SEVDAH_CYCLE.atkMul; if(gearTier("po-sevdah87")>0) f=Math.min(f, SEVDAH_CYCLE.gearAtkMul); if(hasRuneCond("sevdaWard87")) f=Math.min(f, SEVDAH_CYCLE.runeAtkMul); return f; }
 function sevdaMarkMul87(src){ if(!src||!isBosniaType87(src.type)) return 1; if(bosniaSevdaPhase87()!=="sevda") return 1; let m=SEVDAH_CYCLE.markMul; if(hasRuneCond("sevdaWard87")) m=Math.min(m, SEVDAH_CYCLE.runeMarkMul); if(hasRuneCond("bosniaWard")) m=Math.min(m, SEVDAH_CYCLE.sigilMarkMul); return m; } /* WAVE-87-BOSNIA：塞夫達窗標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function dzinStackState87(){return _nhStateStacks("dzinStack87");}
-function dzinStacks87(){ const c=(G)?G.dzinStack87:null; return c? (c.stacks||0): 0; }
+function dzinStacks87(){return _nhGCount("dzinStack87","stacks");}
 function dzinCap87(){ return (gearTier("po-dzin87")>0) ? DZIN_STACK.gearMaxStacks : DZIN_STACK.maxStacks; }
 function dzinPer87(){ return (hasRuneCond("dzinWard87")) ? { spd:DZIN_STACK.runeSpdPerStack, atk:DZIN_STACK.runeAtkPerStack } : { spd:DZIN_STACK.spdPerStack, atk:DZIN_STACK.atkPerStack }; }
 function dzinRootS87(){return _nhOpProp("wen-dzin87",()=>DZIN_STACK,"opRootS","rootS");}
@@ -27464,7 +27473,7 @@ function oroPhaseLeftS88(){ if(!G) return 0; const x=(G.time||0)%oroCycleS88(); 
 function oroAtkMul88(e){ if(!e||!isMontenegroType88(e.type)) return 1; if(montenegroOroPhase88()!=="oro") return 1; let f=ORO_CYCLE.atkMul; if(gearTier("po-oro88")>0) f=Math.min(f, ORO_CYCLE.gearAtkMul); if(hasRuneCond("oroWard88")) f=Math.min(f, ORO_CYCLE.runeAtkMul); return f; }
 function oroMarkMul88(src){ if(!src||!isMontenegroType88(src.type)) return 1; if(montenegroOroPhase88()!=="oro") return 1; let m=ORO_CYCLE.markMul; if(hasRuneCond("oroWard88")) m=Math.min(m, ORO_CYCLE.runeMarkMul); if(hasRuneCond("montenegroWard")) m=Math.min(m, ORO_CYCLE.sigilMarkMul); return m; } /* WAVE-88-MONTENEGRO：舞窗標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function prokletijeStackState88(){return _nhStateStacks("prokletijeStack88");}
-function prokletijeStacks88(){ const c=(G)?G.prokletijeStack88:null; return c? (c.stacks||0): 0; }
+function prokletijeStacks88(){return _nhGCount("prokletijeStack88","stacks");}
 function prokletijeCap88(){ return (gearTier("po-prokletije88")>0) ? PROKLETIJE_STACK.gearMaxStacks : PROKLETIJE_STACK.maxStacks; }
 function prokletijePer88(){ return (hasRuneCond("prokletijeWard88")) ? { spd:PROKLETIJE_STACK.runeSpdPerStack, atk:PROKLETIJE_STACK.runeAtkPerStack } : { spd:PROKLETIJE_STACK.spdPerStack, atk:PROKLETIJE_STACK.atkPerStack }; }
 function prokletijeRootS88(){return _nhOpProp("wen-prokletije88",()=>PROKLETIJE_STACK,"opRootS","rootS");}
@@ -27514,7 +27523,7 @@ function pelisterPhaseLeftS89(){ if(!G) return 0; const x=(G.time||0)%pelisterCy
 function pelisterAtkMul89(e){ if(!e||!isMacedoniaType89(e.type)) return 1; if(macedoniaPelisterPhase89()!=="pelister") return 1; let f=PELISTER_CYCLE.atkMul; if(gearTier("po-pelister89")>0) f=Math.min(f, PELISTER_CYCLE.gearAtkMul); if(hasRuneCond("pelisterWard89")) f=Math.min(f, PELISTER_CYCLE.runeAtkMul); return f; }
 function pelisterMarkMul89(src){ if(!src||!isMacedoniaType89(src.type)) return 1; if(macedoniaPelisterPhase89()!=="pelister") return 1; let m=PELISTER_CYCLE.markMul; if(hasRuneCond("pelisterWard89")) m=Math.min(m, PELISTER_CYCLE.runeMarkMul); if(hasRuneCond("macedoniaWard")) m=Math.min(m, PELISTER_CYCLE.sigilMarkMul); return m; } /* WAVE-89-MACEDONIA：風窗標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function kuklicaStackState89(){return _nhStateStacks("kuklicaStack89");}
-function kuklicaStacks89(){ const c=(G)?G.kuklicaStack89:null; return c? (c.stacks||0): 0; }
+function kuklicaStacks89(){return _nhGCount("kuklicaStack89","stacks");}
 function kuklicaCap89(){ return (gearTier("po-kuklica89")>0) ? KUKLICA_STACK.gearMaxStacks : KUKLICA_STACK.maxStacks; }
 function kuklicaPer89(){ return (hasRuneCond("kuklicaWard89")) ? { spd:KUKLICA_STACK.runeSpdPerStack, atk:KUKLICA_STACK.runeAtkPerStack } : { spd:KUKLICA_STACK.spdPerStack, atk:KUKLICA_STACK.atkPerStack }; }
 function kuklicaRootS89(){return _nhOpProp("wen-kuklica89",()=>KUKLICA_STACK,"opRootS","rootS");}
@@ -27563,7 +27572,7 @@ function companaPhaseLeftS90(){ if(!G) return 0; const x=(G.time||0)%companaCycl
 function companaAtkMul90(e){ if(!e||!isGaliciaType90(e.type)) return 1; if(galiciaCompanaPhase90()!=="compana") return 1; let f=COMPANA_CYCLE.atkMul; if(gearTier("po-compana90")>0) f=Math.min(f, COMPANA_CYCLE.gearAtkMul); if(hasRuneCond("companaWard90")) f=Math.min(f, COMPANA_CYCLE.runeAtkMul); return f; }
 function companaMarkMul90(src){ if(!src||!isGaliciaType90(src.type)) return 1; if(galiciaCompanaPhase90()!=="compana") return 1; let m=COMPANA_CYCLE.markMul; if(hasRuneCond("companaWard90")) m=Math.min(m, COMPANA_CYCLE.runeMarkMul); if(hasRuneCond("galiciaWard")) m=Math.min(m, COMPANA_CYCLE.sigilMarkMul); return m; } /* WAVE-90-GALICIA：巡行窗標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function meigaStackState90(){return _nhStateStacks("meigaStack90");}
-function meigaStacks90(){ const c=(G)?G.meigaStack90:null; return c? (c.stacks||0): 0; }
+function meigaStacks90(){return _nhGCount("meigaStack90","stacks");}
 function meigaCap90(){ return (gearTier("po-meiga90")>0) ? MEIGA_STACK.gearMaxStacks : MEIGA_STACK.maxStacks; }
 function meigaPer90(){ return (hasRuneCond("meigaWard90")) ? { spd:MEIGA_STACK.runeSpdPerStack, atk:MEIGA_STACK.runeAtkPerStack } : { spd:MEIGA_STACK.spdPerStack, atk:MEIGA_STACK.atkPerStack }; }
 function meigaRootS90(){return _nhOpProp("wen-meiga90",()=>MEIGA_STACK,"opRootS","rootS");}
@@ -27613,7 +27622,7 @@ function hulduPhaseLeftS91(){ if(!G) return 0; const x=(G.time||0)%hulduCycleS91
 function hulduAtkMul91(e){ if(!e||!isIcelandType91(e.type)) return 1; if(icelandHulduPhase91()!=="huldu") return 1; let f=HULDU_CYCLE.atkMul; if(gearTier("po-huldu91")>0) f=Math.min(f, HULDU_CYCLE.gearAtkMul); if(hasRuneCond("hulduWard91")) f=Math.min(f, HULDU_CYCLE.runeAtkMul); return f; }
 function hulduMarkMul91(src){ if(!src||!isIcelandType91(src.type)) return 1; if(icelandHulduPhase91()!=="huldu") return 1; let m=HULDU_CYCLE.markMul; if(hasRuneCond("hulduWard91")) m=Math.min(m, HULDU_CYCLE.runeMarkMul); if(hasRuneCond("icelandWard")) m=Math.min(m, HULDU_CYCLE.sigilMarkMul); return m; } /* WAVE-91-ICELAND：隱現窗標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function grylaStackState91(){return _nhStateStacks("grylaStack91");}
-function grylaStacks91(){ const c=(G)?G.grylaStack91:null; return c? (c.stacks||0): 0; }
+function grylaStacks91(){return _nhGCount("grylaStack91","stacks");}
 function grylaCap91(){ return (gearTier("po-gryla91")>0) ? GRYLA_STACK.gearMaxStacks : GRYLA_STACK.maxStacks; }
 function grylaPer91(){ return (hasRuneCond("grylaWard91")) ? { spd:GRYLA_STACK.runeSpdPerStack, atk:GRYLA_STACK.runeAtkPerStack } : { spd:GRYLA_STACK.spdPerStack, atk:GRYLA_STACK.atkPerStack }; }
 function grylaRootS91(){return _nhOpProp("wen-gryla91",()=>GRYLA_STACK,"opRootS","rootS");}
@@ -27663,7 +27672,7 @@ function janasPhaseLeftS92(){ if(!G) return 0; const x=(G.time||0)%janasCycleS92
 function janasAtkMul92(e){ if(!e||!isSardiniaType92(e.type)) return 1; if(sardiniaJanasPhase92()!=="janas") return 1; let f=JANAS_CYCLE.atkMul; if(gearTier("po-janas92")>0) f=Math.min(f, JANAS_CYCLE.gearAtkMul); if(hasRuneCond("janasWard92")) f=Math.min(f, JANAS_CYCLE.runeAtkMul); return f; }
 function janasMarkMul92(src){ if(!src||!isSardiniaType92(src.type)) return 1; if(sardiniaJanasPhase92()!=="janas") return 1; let m=JANAS_CYCLE.markMul; if(hasRuneCond("janasWard92")) m=Math.min(m, JANAS_CYCLE.runeMarkMul); if(hasRuneCond("sardiniaWard")) m=Math.min(m, JANAS_CYCLE.sigilMarkMul); return m; } /* WAVE-92-SARDINIA：織機窗標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function mamuStackState92(){return _nhStateStacks("mamuStack92");}
-function mamuStacks92(){ const c=(G)?G.mamuStack92:null; return c? (c.stacks||0): 0; }
+function mamuStacks92(){return _nhGCount("mamuStack92","stacks");}
 function mamuCap92(){ return (gearTier("po-mamu92")>0) ? MAMU_STACK.gearMaxStacks : MAMU_STACK.maxStacks; }
 function mamuPer92(){ return (hasRuneCond("mamuWard92")) ? { spd:MAMU_STACK.runeSpdPerStack, atk:MAMU_STACK.runeAtkPerStack } : { spd:MAMU_STACK.spdPerStack, atk:MAMU_STACK.atkPerStack }; }
 function mamuRootS92(){return _nhOpProp("wen-mamu92",()=>MAMU_STACK,"opRootS","rootS");}
@@ -27713,7 +27722,7 @@ function etnaPhaseLeftS93(){ if(!G) return 0; const x=(G.time||0)%etnaCycleS93()
 function etnaAtkMul93(e){ if(!e||!isSicilyType93(e.type)) return 1; if(sicilyEtnaPhase93()!=="etna") return 1; let f=ETNA_CYCLE.atkMul; if(gearTier("po-etna93")>0) f=Math.min(f, ETNA_CYCLE.gearAtkMul); if(hasRuneCond("etnaWard93")) f=Math.min(f, ETNA_CYCLE.runeAtkMul); return f; }
 function etnaMarkMul93(src){ if(!src||!isSicilyType93(src.type)) return 1; if(sicilyEtnaPhase93()!=="etna") return 1; let m=ETNA_CYCLE.markMul; if(hasRuneCond("etnaWard93")) m=Math.min(m, ETNA_CYCLE.runeMarkMul); if(hasRuneCond("sicilyWard")) m=Math.min(m, ETNA_CYCLE.sigilMarkMul); return m; } /* WAVE-93-SICILY：噴發窗標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function fataStackState93(){return _nhStateStacks("fataStack93");}
-function fataStacks93(){ const c=(G)?G.fataStack93:null; return c? (c.stacks||0): 0; }
+function fataStacks93(){return _nhGCount("fataStack93","stacks");}
 function fataCap93(){ return (gearTier("po-fata93")>0) ? FATA_STACK.gearMaxStacks : FATA_STACK.maxStacks; }
 function fataPer93(){ return (hasRuneCond("fataWard93")) ? { spd:FATA_STACK.runeSpdPerStack, atk:FATA_STACK.runeAtkPerStack } : { spd:FATA_STACK.spdPerStack, atk:FATA_STACK.atkPerStack }; }
 function fataRootS93(){return _nhOpProp("wen-fata93",()=>FATA_STACK,"opRootS","rootS");}
@@ -27764,7 +27773,7 @@ function ggantPhaseLeftS94(){ if(!G) return 0; const x=(G.time||0)%ggantCycleS94
 function ggantAtkMul94(e){ if(!e||!isMaltaType94(e.type)) return 1; if(maltaGgantPhase94()!=="ggant") return 1; let f=GGANTIJA_CYCLE.atkMul; if(gearTier("po-ggant94")>0) f=Math.min(f, GGANTIJA_CYCLE.gearAtkMul); if(hasRuneCond("ggantWard94")) f=Math.min(f, GGANTIJA_CYCLE.runeAtkMul); return f; }
 function ggantMarkMul94(src){ if(!src||!isMaltaType94(src.type)) return 1; if(maltaGgantPhase94()!=="ggant") return 1; let m=GGANTIJA_CYCLE.markMul; if(hasRuneCond("ggantWard94")) m=Math.min(m, GGANTIJA_CYCLE.runeMarkMul); if(hasRuneCond("maltaWard")) m=Math.min(m, GGANTIJA_CYCLE.sigilMarkMul); return m; } /* WAVE-94-MALTA：巨石窗標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function habbaStackState94(){return _nhStateStacks("habbaStack94");}
-function habbaStacks94(){ const c=(G)?G.habbaStack94:null; return c? (c.stacks||0): 0; }
+function habbaStacks94(){return _nhGCount("habbaStack94","stacks");}
 function habbaCap94(){ return (gearTier("po-habba94")>0) ? HABBA_STACK.gearMaxStacks : HABBA_STACK.maxStacks; }
 function habbaPer94(){ return (hasRuneCond("habbaWard94")) ? { spd:HABBA_STACK.runeSpdPerStack, atk:HABBA_STACK.runeAtkPerStack } : { spd:HABBA_STACK.spdPerStack, atk:HABBA_STACK.atkPerStack }; }
 function habbaRootS94(){return _nhOpProp("wen-habba94",()=>HABBA_STACK,"opRootS","rootS");}
@@ -27815,7 +27824,7 @@ function festaPhaseLeftS95(){ if(!G) return 0; const x=(G.time||0)%festaCycleS95
 function festaAtkMul95(e){ if(!e||!isCataloniaType95(e.type)) return 1; if(cataloniaFestaPhase95()!=="festa") return 1; let f=FESTA_CYCLE.atkMul; if(gearTier("po-festa95")>0) f=Math.min(f, FESTA_CYCLE.gearAtkMul); if(hasRuneCond("festaWard95")) f=Math.min(f, FESTA_CYCLE.runeAtkMul); return f; }
 function festaMarkMul95(src){ if(!src||!isCataloniaType95(src.type)) return 1; if(cataloniaFestaPhase95()!=="festa") return 1; let m=FESTA_CYCLE.markMul; if(hasRuneCond("festaWard95")) m=Math.min(m, FESTA_CYCLE.runeMarkMul); if(hasRuneCond("cataloniaWard")) m=Math.min(m, FESTA_CYCLE.sigilMarkMul); return m; } /* WAVE-95-CATALONIA：慶典窗標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function somniStackState95(){return _nhStateStacks("somniStack95");}
-function somniStacks95(){ const c=(G)?G.somniStack95:null; return c? (c.stacks||0): 0; }
+function somniStacks95(){return _nhGCount("somniStack95","stacks");}
 function somniCap95(){ return (gearTier("po-somni95")>0) ? SOMNI_STACK.gearMaxStacks : SOMNI_STACK.maxStacks; }
 function somniPer95(){ return (hasRuneCond("somniWard95")) ? { spd:SOMNI_STACK.runeSpdPerStack, atk:SOMNI_STACK.runeAtkPerStack } : { spd:SOMNI_STACK.spdPerStack, atk:SOMNI_STACK.atkPerStack }; }
 function somniRootS95(){return _nhOpProp("wen-somni95",()=>SOMNI_STACK,"opRootS","rootS");}
@@ -27865,7 +27874,7 @@ function ankouPhaseLeftS96(){ if(!G) return 0; const x=(G.time||0)%ankouCycleS96
 function ankouAtkMul96(e){ if(!e||!isBrittanyType96(e.type)) return 1; if(brittanyAnkouPhase96()!=="ankou") return 1; let f=ANKOU_CYCLE.atkMul; if(gearTier("po-ankou96")>0) f=Math.min(f, ANKOU_CYCLE.gearAtkMul); if(hasRuneCond("ankouWard96")) f=Math.min(f, ANKOU_CYCLE.runeAtkMul); return f; }
 function ankouMarkMul96(src){ if(!src||!isBrittanyType96(src.type)) return 1; if(brittanyAnkouPhase96()!=="ankou") return 1; let m=ANKOU_CYCLE.markMul; if(hasRuneCond("ankouWard96")) m=Math.min(m, ANKOU_CYCLE.runeMarkMul); if(hasRuneCond("brittanyWard")) m=Math.min(m, ANKOU_CYCLE.sigilMarkMul); return m; } /* WAVE-96-BRITTANY：收割窗標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function dansStackState96(){return _nhStateStacks("dansStack96");}
-function dansStacks96(){ const c=(G)?G.dansStack96:null; return c? (c.stacks||0): 0; }
+function dansStacks96(){return _nhGCount("dansStack96","stacks");}
 function dansCap96(){ return (gearTier("po-dans96")>0) ? DANS_STACK.gearMaxStacks : DANS_STACK.maxStacks; }
 function dansPer96(){ return (hasRuneCond("dansWard96")) ? { spd:DANS_STACK.runeSpdPerStack, atk:DANS_STACK.runeAtkPerStack } : { spd:DANS_STACK.spdPerStack, atk:DANS_STACK.atkPerStack }; }
 function dansRootS96(){return _nhOpProp("wen-dans96",()=>DANS_STACK,"opRootS","rootS");}
@@ -27916,7 +27925,7 @@ function kolaPhaseLeftS97(){ if(!G) return 0; const x=(G.time||0)%kolaCycleS97()
 function kolaAtkMul97(e){ if(!e||!isSrilankaType97(e.type)) return 1; if(srilankaKolaPhase97()!=="kola") return 1; let f=KOLA_CYCLE.atkMul; if(gearTier("po-kola97")>0) f=Math.min(f, KOLA_CYCLE.gearAtkMul); if(hasRuneCond("kolaWard97")) f=Math.min(f, KOLA_CYCLE.runeAtkMul); return f; }
 function kolaMarkMul97(src){ if(!src||!isSrilankaType97(src.type)) return 1; if(srilankaKolaPhase97()!=="kola") return 1; let m=KOLA_CYCLE.markMul; if(hasRuneCond("kolaWard97")) m=Math.min(m, KOLA_CYCLE.runeMarkMul); if(hasRuneCond("srilankaWard")) m=Math.min(m, KOLA_CYCLE.sigilMarkMul); return m; } /* WAVE-97-SRILANKA：面具窗標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function sanniStackState97(){return _nhStateStacks("sanniStack97");}
-function sanniStacks97(){ const c=(G)?G.sanniStack97:null; return c? (c.stacks||0): 0; }
+function sanniStacks97(){return _nhGCount("sanniStack97","stacks");}
 function sanniCap97(){ return (gearTier("po-sanni97")>0) ? SANNI_STACK.gearMaxStacks : SANNI_STACK.maxStacks; }
 function sanniPer97(){ return (hasRuneCond("sanniWard97")) ? { spd:SANNI_STACK.runeSpdPerStack, atk:SANNI_STACK.runeAtkPerStack } : { spd:SANNI_STACK.spdPerStack, atk:SANNI_STACK.atkPerStack }; }
 function sanniRootS97(){return _nhOpProp("wen-sanni97",()=>SANNI_STACK,"opRootS","rootS");}
@@ -27966,7 +27975,7 @@ function fogPhaseLeftS98(){ if(!G) return 0; const x=(G.time||0)%fogCycleS98(); 
 function fogAtkMul98(e){ if(!e||!isCornwallType98(e.type)) return 1; if(cornwallFogPhase98()!=="fog") return 1; let f=FOG_CYCLE.atkMul; if(gearTier("po-fog98")>0) f=Math.min(f, FOG_CYCLE.gearAtkMul); if(hasRuneCond("fogWard98")) f=Math.min(f, FOG_CYCLE.runeAtkMul); return f; }
 function fogMarkMul98(src){ if(!src||!isCornwallType98(src.type)) return 1; if(cornwallFogPhase98()!=="fog") return 1; let m=FOG_CYCLE.markMul; if(hasRuneCond("fogWard98")) m=Math.min(m, FOG_CYCLE.runeMarkMul); if(hasRuneCond("cornwallWard")) m=Math.min(m, FOG_CYCLE.sigilMarkMul); return m; } /* WAVE-98-CORNWALL：霧標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function tideStackState98(){return _nhStateStacks("tideStack98");}
-function tideStacks98(){ const c=(G)?G.tideStack98:null; return c? (c.stacks||0): 0; }
+function tideStacks98(){return _nhGCount("tideStack98","stacks");}
 function tideCap98(){ return (gearTier("po-tide98")>0) ? TIDE_STACK.gearMaxStacks : TIDE_STACK.maxStacks; }
 function tidePer98(){ return (hasRuneCond("tideWard98")) ? { spd:TIDE_STACK.runeSpdPerStack, atk:TIDE_STACK.runeAtkPerStack } : { spd:TIDE_STACK.spdPerStack, atk:TIDE_STACK.atkPerStack }; }
 function tideRootS98(){return _nhOpProp("wen-tide98",()=>TIDE_STACK,"opRootS","rootS");}
@@ -28016,7 +28025,7 @@ function dreamPhaseLeftS99(){ if(!G) return 0; const x=(G.time||0)%dreamCycleS99
 function dreamAtkMul99(e){ if(!e||!isCorsicaType99(e.type)) return 1; if(corsicaDreamPhase99()!=="dream") return 1; let f=DREAM_CYCLE.atkMul; if(gearTier("po-dream99")>0) f=Math.min(f, DREAM_CYCLE.gearAtkMul); if(hasRuneCond("dreamWard99")) f=Math.min(f, DREAM_CYCLE.runeAtkMul); return f; }
 function dreamMarkMul99(src){ if(!src||!isCorsicaType99(src.type)) return 1; if(corsicaDreamPhase99()!=="dream") return 1; let m=DREAM_CYCLE.markMul; if(hasRuneCond("dreamWard99")) m=Math.min(m, DREAM_CYCLE.runeMarkMul); if(hasRuneCond("corsicaWard")) m=Math.min(m, DREAM_CYCLE.sigilMarkMul); return m; } /* WAVE-99-CORSICA：夢標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function maquisStackState99(){return _nhStateStacks("maquisStack99");}
-function maquisStacks99(){ const c=(G)?G.maquisStack99:null; return c? (c.stacks||0): 0; }
+function maquisStacks99(){return _nhGCount("maquisStack99","stacks");}
 function maquisCap99(){ return (gearTier("po-maquis99")>0) ? MAQUIS_STACK.gearMaxStacks : MAQUIS_STACK.maxStacks; }
 function maquisPer99(){ return (hasRuneCond("maquisWard99")) ? { spd:MAQUIS_STACK.runeSpdPerStack, atk:MAQUIS_STACK.runeAtkPerStack } : { spd:MAQUIS_STACK.spdPerStack, atk:MAQUIS_STACK.atkPerStack }; }
 function maquisRootS99(){return _nhOpProp("wen-maquis99",()=>MAQUIS_STACK,"opRootS","rootS");}
@@ -28066,7 +28075,7 @@ function talaiotPhaseLeftS100(){ if(!G) return 0; const x=(G.time||0)%talaiotCyc
 function talaiotAtkMul100(e){ if(!e||!isBalearicType100(e.type)) return 1; if(balearicTalaiotPhase100()!=="stone") return 1; let f=TALAIOT_CYCLE.atkMul; if(gearTier("po-stone100")>0) f=Math.min(f, TALAIOT_CYCLE.gearAtkMul); if(hasRuneCond("stoneWard100")) f=Math.min(f, TALAIOT_CYCLE.runeAtkMul); return f; }
 function talaiotMarkMul100(src){ if(!src||!isBalearicType100(src.type)) return 1; if(balearicTalaiotPhase100()!=="stone") return 1; let m=TALAIOT_CYCLE.markMul; if(hasRuneCond("stoneWard100")) m=Math.min(m, TALAIOT_CYCLE.runeMarkMul); if(hasRuneCond("balearicWard")) m=Math.min(m, TALAIOT_CYCLE.sigilMarkMul); return m; } /* WAVE-100-BALEARIC：石塔標記傷 — 玩家受擊結算嗰點消費（印＝計） */
 function windStackState100(){return _nhStateStacks("windStack100");}
-function windStacks100(){ const c=(G)?G.windStack100:null; return c? (c.stacks||0): 0; }
+function windStacks100(){return _nhGCount("windStack100","stacks");}
 function windCap100(){ return (gearTier("po-wind100")>0) ? WIND_STACK.gearMaxStacks : WIND_STACK.maxStacks; }
 function windPer100(){ return (hasRuneCond("windWard100")) ? { spd:WIND_STACK.runeSpdPerStack, atk:WIND_STACK.runeAtkPerStack } : { spd:WIND_STACK.spdPerStack, atk:WIND_STACK.atkPerStack }; }
 function windRootS100(){return _nhOpProp("wen-wind100",()=>WIND_STACK,"opRootS","rootS");}
@@ -28117,9 +28126,9 @@ function liaotideTeleS290(){return _nhOpProp("liaoliao290",()=>WAILAKI290.liaoti
 function liaotideCycleS290(){ return WAILAKI290.liaotide290.cycleS; }
 function liaotidePressS290(){return _nhPressS(()=>WAILAKI290.liaotide290,()=>liaotideTeleS290());}
 function liaotidePhaseAt290(x){ return _nhPhaseAt4(x,()=>liaotidePressS290(),()=>liaotideTeleS290(),()=>WAILAKI290.liaotide290.windowS,"press","tele","window"); }
-function liaoPhase290(){ if(!G||!wailakiGateOpen290()) return "press"; return liaotidePhaseAt290((G.time||0)%liaotideCycleS290()); }
+function liaoPhase290(){return _nhPressPhase(()=>wailakiGateOpen290(),x=>liaotidePhaseAt290(x),()=>liaotideCycleS290());}
 function liaoPhaseLeftS290(){return _nhPhaseLeft(()=>liaotideCycleS290(),x=>liaotidePhaseAt290(x),()=>liaotidePressS290(),()=>liaotideTeleS290(),()=>WAILAKI290.liaotide290);}
-function liaoLeanAng290(){ if(!G) return 0; return (Math.floor((G.time||0)/liaotideCycleS290())%8)*Math.PI/4; } /* WAVE-290-WAILAKI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function liaoLeanAng290(){return _nhLeanAng(()=>liaotideCycleS290());} /* WAVE-290-WAILAKI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function liaoLeanArrow290(){return _nhLeanArrow(()=>liaoLeanAng290());}
 function liaoDriftSpd290(){return _nhGearRuneMin(()=>WAILAKI290.liaotide290,"driftSpd","cailiao290","liaotideWard290");}
 function liaoAgainstMul290(){return _nhGearRuneMax(()=>WAILAKI290.liaotide290,"againstMul","cailiao290","wailakiWard290");}
@@ -28127,7 +28136,7 @@ function liaoSpdMul290(v){return _nhLeanSpd(v,()=>liaoPhase290(),()=>liaoLeanAng
 function liaoBlastDmg290(){return _nhGearProp("weiliao290",()=>WAILAKI290.liaotide290,"gearBlastDmg","blastDmg");}
 function liaoBlastTeleS290(){return _nhGearProp("weiliao290",()=>WAILAKI290.liaotide290,"gearBlastTeleS","blastTeleS");}
 function liaoRadius290(){ return _nhRuneProp("liaotideWard290",()=>WAILAKI290.liaotide290,"runeRadius","radius"); }
-function twinwailakiresoLayers290(){ const c=(G)?G.wailaki290:null; return c? (c.layers||0): 0; }
+function twinwailakiresoLayers290(){return _nhGCount("wailaki290","layers");}
 function twinwailakiresoCap290(){ return WAILAKI290.twinwailakireso290.maxLayers; }
 function twinwailakiresoDmgMul290(){ return 1 + twinwailakiresoLayers290()*WAILAKI290.twinwailakireso290.perDmg; }
 function twinwailakiresoSpdMul290(){ return 1 + twinwailakiresoLayers290()*WAILAKI290.twinwailakireso290.perSpd; }
@@ -28228,9 +28237,9 @@ function cuitideTeleS291(){return _nhOpProp("cuicui291",()=>HUPA291.cuitide291,"
 function cuitideCycleS291(){ return HUPA291.cuitide291.cycleS; }
 function cuitidePressS291(){return _nhPressS(()=>HUPA291.cuitide291,()=>cuitideTeleS291());}
 function cuitidePhaseAt291(x){ return _nhPhaseAt4(x,()=>cuitidePressS291(),()=>cuitideTeleS291(),()=>HUPA291.cuitide291.windowS,"press","tele","window"); }
-function cuiPhase291(){ if(!G||!hupaGateOpen291()) return "press"; return cuitidePhaseAt291((G.time||0)%cuitideCycleS291()); }
+function cuiPhase291(){return _nhPressPhase(()=>hupaGateOpen291(),x=>cuitidePhaseAt291(x),()=>cuitideCycleS291());}
 function cuiPhaseLeftS291(){return _nhPhaseLeft(()=>cuitideCycleS291(),x=>cuitidePhaseAt291(x),()=>cuitidePressS291(),()=>cuitideTeleS291(),()=>HUPA291.cuitide291);}
-function cuiLeanAng291(){ if(!G) return 0; return (Math.floor((G.time||0)/cuitideCycleS291())%8)*Math.PI/4; } /* WAVE-291-HUPA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function cuiLeanAng291(){return _nhLeanAng(()=>cuitideCycleS291());} /* WAVE-291-HUPA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function cuiLeanArrow291(){return _nhLeanArrow(()=>cuiLeanAng291());}
 function cuiDriftSpd291(){return _nhGearRuneMin(()=>HUPA291.cuitide291,"driftSpd","caicui291","cuitideWard291");}
 function cuiAgainstMul291(){return _nhGearRuneMax(()=>HUPA291.cuitide291,"againstMul","caicui291","hupaWard291");}
@@ -28238,7 +28247,7 @@ function cuiSpdMul291(v){return _nhLeanSpd(v,()=>cuiPhase291(),()=>cuiLeanAng291
 function cuiBlastDmg291(){return _nhGearProp("weicui291",()=>HUPA291.cuitide291,"gearBlastDmg","blastDmg");}
 function cuiBlastTeleS291(){return _nhGearProp("weicui291",()=>HUPA291.cuitide291,"gearBlastTeleS","blastTeleS");}
 function cuiRadius291(){ return _nhRuneProp("cuitideWard291",()=>HUPA291.cuitide291,"runeRadius","radius"); }
-function twinhuparesoLayers291(){ const c=(G)?G.hupa291:null; return c? (c.layers||0): 0; }
+function twinhuparesoLayers291(){return _nhGCount("hupa291","layers");}
 function twinhuparesoCap291(){ return HUPA291.twinhupareso291.maxLayers; }
 function twinhuparesoDmgMul291(){ return 1 + twinhuparesoLayers291()*HUPA291.twinhupareso291.perDmg; }
 function twinhuparesoSpdMul291(){ return 1 + twinhuparesoLayers291()*HUPA291.twinhupareso291.perSpd; }
@@ -28339,9 +28348,9 @@ function miantideTeleS292(){return _nhOpProp("mianmian292",()=>KARUK292.miantide
 function miantideCycleS292(){ return KARUK292.miantide292.cycleS; }
 function miantidePressS292(){return _nhPressS(()=>KARUK292.miantide292,()=>miantideTeleS292());}
 function miantidePhaseAt292(x){ return _nhPhaseAt4(x,()=>miantidePressS292(),()=>miantideTeleS292(),()=>KARUK292.miantide292.windowS,"press","tele","window"); }
-function mianPhase292(){ if(!G||!karukGateOpen292()) return "press"; return miantidePhaseAt292((G.time||0)%miantideCycleS292()); }
+function mianPhase292(){return _nhPressPhase(()=>karukGateOpen292(),x=>miantidePhaseAt292(x),()=>miantideCycleS292());}
 function mianPhaseLeftS292(){return _nhPhaseLeft(()=>miantideCycleS292(),x=>miantidePhaseAt292(x),()=>miantidePressS292(),()=>miantideTeleS292(),()=>KARUK292.miantide292);}
-function mianLeanAng292(){ if(!G) return 0; return (Math.floor((G.time||0)/miantideCycleS292())%8)*Math.PI/4; } /* WAVE-292-KARUK：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function mianLeanAng292(){return _nhLeanAng(()=>miantideCycleS292());} /* WAVE-292-KARUK：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function mianLeanArrow292(){return _nhLeanArrow(()=>mianLeanAng292());}
 function mianDriftSpd292(){return _nhGearRuneMin(()=>KARUK292.miantide292,"driftSpd","caimian292","miantideWard292");}
 function mianAgainstMul292(){return _nhGearRuneMax(()=>KARUK292.miantide292,"againstMul","caimian292","karukWard292");}
@@ -28349,7 +28358,7 @@ function mianSpdMul292(v){return _nhLeanSpd(v,()=>mianPhase292(),()=>mianLeanAng
 function mianBlastDmg292(){return _nhGearProp("weimian292",()=>KARUK292.miantide292,"gearBlastDmg","blastDmg");}
 function mianBlastTeleS292(){return _nhGearProp("weimian292",()=>KARUK292.miantide292,"gearBlastTeleS","blastTeleS");}
 function mianRadius292(){ return _nhRuneProp("miantideWard292",()=>KARUK292.miantide292,"runeRadius","radius"); }
-function twinkarukresoLayers292(){ const c=(G)?G.karuk292:null; return c? (c.layers||0): 0; }
+function twinkarukresoLayers292(){return _nhGCount("karuk292","layers");}
 function twinkarukresoCap292(){ return KARUK292.twinkarukreso292.maxLayers; }
 function twinkarukresoDmgMul292(){ return 1 + twinkarukresoLayers292()*KARUK292.twinkarukreso292.perDmg; }
 function twinkarukresoSpdMul292(){ return 1 + twinkarukresoLayers292()*KARUK292.twinkarukreso292.perSpd; }
@@ -28450,9 +28459,9 @@ function xietideTeleS293(){return _nhOpProp("xiexie293",()=>YUROK293.xietide293,
 function xietideCycleS293(){ return YUROK293.xietide293.cycleS; }
 function xietidePressS293(){return _nhPressS(()=>YUROK293.xietide293,()=>xietideTeleS293());}
 function xietidePhaseAt293(x){ return _nhPhaseAt4(x,()=>xietidePressS293(),()=>xietideTeleS293(),()=>YUROK293.xietide293.windowS,"press","tele","window"); }
-function xiePhase293(){ if(!G||!yurokGateOpen293()) return "press"; return xietidePhaseAt293((G.time||0)%xietideCycleS293()); }
+function xiePhase293(){return _nhPressPhase(()=>yurokGateOpen293(),x=>xietidePhaseAt293(x),()=>xietideCycleS293());}
 function xiePhaseLeftS293(){return _nhPhaseLeft(()=>xietideCycleS293(),x=>xietidePhaseAt293(x),()=>xietidePressS293(),()=>xietideTeleS293(),()=>YUROK293.xietide293);}
-function xieLeanAng293(){ if(!G) return 0; return (Math.floor((G.time||0)/xietideCycleS293())%8)*Math.PI/4; } /* WAVE-293-YUROK：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function xieLeanAng293(){return _nhLeanAng(()=>xietideCycleS293());} /* WAVE-293-YUROK：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function xieLeanArrow293(){return _nhLeanArrow(()=>xieLeanAng293());}
 function xieDriftSpd293(){return _nhGearRuneMin(()=>YUROK293.xietide293,"driftSpd","caixie293","xietideWard293");}
 function xieAgainstMul293(){return _nhGearRuneMax(()=>YUROK293.xietide293,"againstMul","caixie293","yurokWard293");}
@@ -28460,7 +28469,7 @@ function xieSpdMul293(v){return _nhLeanSpd(v,()=>xiePhase293(),()=>xieLeanAng293
 function xieBlastDmg293(){return _nhGearProp("weixie293",()=>YUROK293.xietide293,"gearBlastDmg","blastDmg");}
 function xieBlastTeleS293(){return _nhGearProp("weixie293",()=>YUROK293.xietide293,"gearBlastTeleS","blastTeleS");}
 function xieRadius293(){ return _nhRuneProp("xietideWard293",()=>YUROK293.xietide293,"runeRadius","radius"); }
-function twinyurokresoLayers293(){ const c=(G)?G.yurok293:null; return c? (c.layers||0): 0; }
+function twinyurokresoLayers293(){return _nhGCount("yurok293","layers");}
 function twinyurokresoCap293(){ return YUROK293.twinyurokreso293.maxLayers; }
 function twinyurokresoDmgMul293(){ return 1 + twinyurokresoLayers293()*YUROK293.twinyurokreso293.perDmg; }
 function twinyurokresoSpdMul293(){ return 1 + twinyurokresoLayers293()*YUROK293.twinyurokreso293.perSpd; }
@@ -28561,9 +28570,9 @@ function shitideTeleS294(){return _nhOpProp("shishi294",()=>TOLOWA294.shitide294
 function shitideCycleS294(){ return TOLOWA294.shitide294.cycleS; }
 function shitidePressS294(){return _nhPressS(()=>TOLOWA294.shitide294,()=>shitideTeleS294());}
 function shitidePhaseAt294(x){ return _nhPhaseAt4(x,()=>shitidePressS294(),()=>shitideTeleS294(),()=>TOLOWA294.shitide294.windowS,"press","tele","window"); }
-function shiPhase294(){ if(!G||!tolowaGateOpen294()) return "press"; return shitidePhaseAt294((G.time||0)%shitideCycleS294()); }
+function shiPhase294(){return _nhPressPhase(()=>tolowaGateOpen294(),x=>shitidePhaseAt294(x),()=>shitideCycleS294());}
 function shiPhaseLeftS294(){return _nhPhaseLeft(()=>shitideCycleS294(),x=>shitidePhaseAt294(x),()=>shitidePressS294(),()=>shitideTeleS294(),()=>TOLOWA294.shitide294);}
-function shiLeanAng294(){ if(!G) return 0; return (Math.floor((G.time||0)/shitideCycleS294())%8)*Math.PI/4; } /* WAVE-294-TOLOWA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function shiLeanAng294(){return _nhLeanAng(()=>shitideCycleS294());} /* WAVE-294-TOLOWA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function shiLeanArrow294(){return _nhLeanArrow(()=>shiLeanAng294());}
 function shiDriftSpd294(){return _nhGearRuneMin(()=>TOLOWA294.shitide294,"driftSpd","caishi294","shitideWard294");}
 function shiAgainstMul294(){return _nhGearRuneMax(()=>TOLOWA294.shitide294,"againstMul","caishi294","tolowaWard294");}
@@ -28571,7 +28580,7 @@ function shiSpdMul294(v){return _nhLeanSpd(v,()=>shiPhase294(),()=>shiLeanAng294
 function shiBlastDmg294(){return _nhGearProp("weishi294",()=>TOLOWA294.shitide294,"gearBlastDmg","blastDmg");}
 function shiBlastTeleS294(){return _nhGearProp("weishi294",()=>TOLOWA294.shitide294,"gearBlastTeleS","blastTeleS");}
 function shiRadius294(){ return _nhRuneProp("shitideWard294",()=>TOLOWA294.shitide294,"runeRadius","radius"); }
-function twintolowaresoLayers294(){ const c=(G)?G.tolowa294:null; return c? (c.layers||0): 0; }
+function twintolowaresoLayers294(){return _nhGCount("tolowa294","layers");}
 function twintolowaresoCap294(){ return TOLOWA294.twintolowareso294.maxLayers; }
 function twintolowaresoDmgMul294(){ return 1 + twintolowaresoLayers294()*TOLOWA294.twintolowareso294.perDmg; }
 function twintolowaresoSpdMul294(){ return 1 + twintolowaresoLayers294()*TOLOWA294.twintolowareso294.perSpd; }
@@ -28672,9 +28681,9 @@ function xuetideTeleS295(){return _nhOpProp("xuexue295",()=>SHASTA295.xuetide295
 function xuetideCycleS295(){ return SHASTA295.xuetide295.cycleS; }
 function xuetidePressS295(){return _nhPressS(()=>SHASTA295.xuetide295,()=>xuetideTeleS295());}
 function xuetidePhaseAt295(x){ return _nhPhaseAt4(x,()=>xuetidePressS295(),()=>xuetideTeleS295(),()=>SHASTA295.xuetide295.windowS,"press","tele","window"); }
-function xuePhase295(){ if(!G||!shastaGateOpen295()) return "press"; return xuetidePhaseAt295((G.time||0)%xuetideCycleS295()); }
+function xuePhase295(){return _nhPressPhase(()=>shastaGateOpen295(),x=>xuetidePhaseAt295(x),()=>xuetideCycleS295());}
 function xuePhaseLeftS295(){return _nhPhaseLeft(()=>xuetideCycleS295(),x=>xuetidePhaseAt295(x),()=>xuetidePressS295(),()=>xuetideTeleS295(),()=>SHASTA295.xuetide295);}
-function xueLeanAng295(){ if(!G) return 0; return (Math.floor((G.time||0)/xuetideCycleS295())%8)*Math.PI/4; } /* WAVE-295-SHASTA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function xueLeanAng295(){return _nhLeanAng(()=>xuetideCycleS295());} /* WAVE-295-SHASTA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function xueLeanArrow295(){return _nhLeanArrow(()=>xueLeanAng295());}
 function xueDriftSpd295(){return _nhGearRuneMin(()=>SHASTA295.xuetide295,"driftSpd","caixue295","xuetideWard295");}
 function xueAgainstMul295(){return _nhGearRuneMax(()=>SHASTA295.xuetide295,"againstMul","caixue295","shastaWard295");}
@@ -28682,7 +28691,7 @@ function xueSpdMul295(v){return _nhLeanSpd(v,()=>xuePhase295(),()=>xueLeanAng295
 function xueBlastDmg295(){return _nhGearProp("weixue295",()=>SHASTA295.xuetide295,"gearBlastDmg","blastDmg");}
 function xueBlastTeleS295(){return _nhGearProp("weixue295",()=>SHASTA295.xuetide295,"gearBlastTeleS","blastTeleS");}
 function xueRadius295(){ return _nhRuneProp("xuetideWard295",()=>SHASTA295.xuetide295,"runeRadius","radius"); }
-function twinshastaresoLayers295(){ const c=(G)?G.shasta295:null; return c? (c.layers||0): 0; }
+function twinshastaresoLayers295(){return _nhGCount("shasta295","layers");}
 function twinshastaresoCap295(){ return SHASTA295.twinshastareso295.maxLayers; }
 function twinshastaresoDmgMul295(){ return 1 + twinshastaresoLayers295()*SHASTA295.twinshastareso295.perDmg; }
 function twinshastaresoSpdMul295(){ return 1 + twinshastaresoLayers295()*SHASTA295.twinshastareso295.perSpd; }
@@ -28783,9 +28792,9 @@ function wantideTeleS296(){return _nhOpProp("wanwan296",()=>CHIMARIKO296.wantide
 function wantideCycleS296(){ return CHIMARIKO296.wantide296.cycleS; }
 function wantidePressS296(){return _nhPressS(()=>CHIMARIKO296.wantide296,()=>wantideTeleS296());}
 function wantidePhaseAt296(x){ return _nhPhaseAt4(x,()=>wantidePressS296(),()=>wantideTeleS296(),()=>CHIMARIKO296.wantide296.windowS,"press","tele","window"); }
-function wanPhase296(){ if(!G||!chimarikoGateOpen296()) return "press"; return wantidePhaseAt296((G.time||0)%wantideCycleS296()); }
+function wanPhase296(){return _nhPressPhase(()=>chimarikoGateOpen296(),x=>wantidePhaseAt296(x),()=>wantideCycleS296());}
 function wanPhaseLeftS296(){return _nhPhaseLeft(()=>wantideCycleS296(),x=>wantidePhaseAt296(x),()=>wantidePressS296(),()=>wantideTeleS296(),()=>CHIMARIKO296.wantide296);}
-function wanLeanAng296(){ if(!G) return 0; return (Math.floor((G.time||0)/wantideCycleS296())%8)*Math.PI/4; } /* WAVE-296-CHIMARIKO：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function wanLeanAng296(){return _nhLeanAng(()=>wantideCycleS296());} /* WAVE-296-CHIMARIKO：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function wanLeanArrow296(){return _nhLeanArrow(()=>wanLeanAng296());}
 function wanDriftSpd296(){return _nhGearRuneMin(()=>CHIMARIKO296.wantide296,"driftSpd","caiwan296","wantideWard296");}
 function wanAgainstMul296(){return _nhGearRuneMax(()=>CHIMARIKO296.wantide296,"againstMul","caiwan296","chimarikoWard296");}
@@ -28793,7 +28802,7 @@ function wanSpdMul296(v){return _nhLeanSpd(v,()=>wanPhase296(),()=>wanLeanAng296
 function wanBlastDmg296(){return _nhGearProp("weiwan296",()=>CHIMARIKO296.wantide296,"gearBlastDmg","blastDmg");}
 function wanBlastTeleS296(){return _nhGearProp("weiwan296",()=>CHIMARIKO296.wantide296,"gearBlastTeleS","blastTeleS");}
 function wanRadius296(){ return _nhRuneProp("wantideWard296",()=>CHIMARIKO296.wantide296,"runeRadius","radius"); }
-function twinchimarikoresoLayers296(){ const c=(G)?G.chimariko296:null; return c? (c.layers||0): 0; }
+function twinchimarikoresoLayers296(){return _nhGCount("chimariko296","layers");}
 function twinchimarikoresoCap296(){ return CHIMARIKO296.twinchimarikoreso296.maxLayers; }
 function twinchimarikoresoDmgMul296(){ return 1 + twinchimarikoresoLayers296()*CHIMARIKO296.twinchimarikoreso296.perDmg; }
 function twinchimarikoresoSpdMul296(){ return 1 + twinchimarikoresoLayers296()*CHIMARIKO296.twinchimarikoreso296.perSpd; }
@@ -28896,9 +28905,9 @@ function zitideTeleS297(){return _nhOpProp("zizi297",()=>WINTU297.zitide297,"opT
 function zitideCycleS297(){ return WINTU297.zitide297.cycleS; }
 function zitidePressS297(){return _nhPressS(()=>WINTU297.zitide297,()=>zitideTeleS297());}
 function zitidePhaseAt297(x){ return _nhPhaseAt4(x,()=>zitidePressS297(),()=>zitideTeleS297(),()=>WINTU297.zitide297.windowS,"press","tele","window"); }
-function ziPhase297(){ if(!G||!wintuGateOpen297()) return "press"; return zitidePhaseAt297((G.time||0)%zitideCycleS297()); }
+function ziPhase297(){return _nhPressPhase(()=>wintuGateOpen297(),x=>zitidePhaseAt297(x),()=>zitideCycleS297());}
 function ziPhaseLeftS297(){return _nhPhaseLeft(()=>zitideCycleS297(),x=>zitidePhaseAt297(x),()=>zitidePressS297(),()=>zitideTeleS297(),()=>WINTU297.zitide297);}
-function ziLeanAng297(){ if(!G) return 0; return (Math.floor((G.time||0)/zitideCycleS297())%8)*Math.PI/4; } /* WAVE-297-WINTU：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function ziLeanAng297(){return _nhLeanAng(()=>zitideCycleS297());} /* WAVE-297-WINTU：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function ziLeanArrow297(){return _nhLeanArrow(()=>ziLeanAng297());}
 function ziDriftSpd297(){return _nhGearRuneMin(()=>WINTU297.zitide297,"driftSpd","caizi297","zitideWard297");}
 function ziAgainstMul297(){return _nhGearRuneMax(()=>WINTU297.zitide297,"againstMul","caizi297","wintuWard297");}
@@ -28906,7 +28915,7 @@ function ziSpdMul297(v){return _nhLeanSpd(v,()=>ziPhase297(),()=>ziLeanAng297(),
 function ziBlastDmg297(){return _nhGearProp("weizi297",()=>WINTU297.zitide297,"gearBlastDmg","blastDmg");}
 function ziBlastTeleS297(){return _nhGearProp("weizi297",()=>WINTU297.zitide297,"gearBlastTeleS","blastTeleS");}
 function ziRadius297(){ return _nhRuneProp("zitideWard297",()=>WINTU297.zitide297,"runeRadius","radius"); }
-function twinwinturesoLayers297(){ const c=(G)?G.wintu297:null; return c? (c.layers||0): 0; }
+function twinwinturesoLayers297(){return _nhGCount("wintu297","layers");}
 function twinwinturesoCap297(){ return WINTU297.twinwintureso297.maxLayers; }
 function twinwinturesoDmgMul297(){ return 1 + twinwinturesoLayers297()*WINTU297.twinwintureso297.perDmg; }
 function twinwinturesoSpdMul297(){ return 1 + twinwinturesoLayers297()*WINTU297.twinwintureso297.perSpd; }
@@ -29009,9 +29018,9 @@ function xintideTeleS298(){return _nhOpProp("xinxin298",()=>ATSUGEWI298.xintide2
 function xintideCycleS298(){ return ATSUGEWI298.xintide298.cycleS; }
 function xintidePressS298(){return _nhPressS(()=>ATSUGEWI298.xintide298,()=>xintideTeleS298());}
 function xintidePhaseAt298(x){ return _nhPhaseAt4(x,()=>xintidePressS298(),()=>xintideTeleS298(),()=>ATSUGEWI298.xintide298.windowS,"press","tele","window"); }
-function xinPhase298(){ if(!G||!atsugewiGateOpen298()) return "press"; return xintidePhaseAt298((G.time||0)%xintideCycleS298()); }
+function xinPhase298(){return _nhPressPhase(()=>atsugewiGateOpen298(),x=>xintidePhaseAt298(x),()=>xintideCycleS298());}
 function xinPhaseLeftS298(){return _nhPhaseLeft(()=>xintideCycleS298(),x=>xintidePhaseAt298(x),()=>xintidePressS298(),()=>xintideTeleS298(),()=>ATSUGEWI298.xintide298);}
-function xinLeanAng298(){ if(!G) return 0; return (Math.floor((G.time||0)/xintideCycleS298())%8)*Math.PI/4; } /* WAVE-298-ATSUGEWI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function xinLeanAng298(){return _nhLeanAng(()=>xintideCycleS298());} /* WAVE-298-ATSUGEWI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function xinLeanArrow298(){return _nhLeanArrow(()=>xinLeanAng298());}
 function xinDriftSpd298(){return _nhGearRuneMin(()=>ATSUGEWI298.xintide298,"driftSpd","caixin298","xintideWard298");}
 function xinAgainstMul298(){return _nhGearRuneMax(()=>ATSUGEWI298.xintide298,"againstMul","caixin298","atsugewiWard298");}
@@ -29019,7 +29028,7 @@ function xinSpdMul298(v){return _nhLeanSpd(v,()=>xinPhase298(),()=>xinLeanAng298
 function xinBlastDmg298(){return _nhGearProp("weixin298",()=>ATSUGEWI298.xintide298,"gearBlastDmg","blastDmg");}
 function xinBlastTeleS298(){return _nhGearProp("weixin298",()=>ATSUGEWI298.xintide298,"gearBlastTeleS","blastTeleS");}
 function xinRadius298(){ return _nhRuneProp("xintideWard298",()=>ATSUGEWI298.xintide298,"runeRadius","radius"); }
-function twinatsugewiresoLayers298(){ const c=(G)?G.atsugewi298:null; return c? (c.layers||0): 0; }
+function twinatsugewiresoLayers298(){return _nhGCount("atsugewi298","layers");}
 function twinatsugewiresoCap298(){ return ATSUGEWI298.twinatsugewireso298.maxLayers; }
 function twinatsugewiresoDmgMul298(){ return 1 + twinatsugewiresoLayers298()*ATSUGEWI298.twinatsugewireso298.perDmg; }
 function twinatsugewiresoSpdMul298(){ return 1 + twinatsugewiresoLayers298()*ATSUGEWI298.twinatsugewireso298.perSpd; }
@@ -29123,9 +29132,9 @@ function datideTeleS299(){return _nhOpProp("dada299",()=>CAHTO299.datide299,"opT
 function datideCycleS299(){ return CAHTO299.datide299.cycleS; }
 function datidePressS299(){return _nhPressS(()=>CAHTO299.datide299,()=>datideTeleS299());}
 function datidePhaseAt299(x){ return _nhPhaseAt4(x,()=>datidePressS299(),()=>datideTeleS299(),()=>CAHTO299.datide299.windowS,"press","tele","window"); }
-function daPhase299(){ if(!G||!cahtoGateOpen299()) return "press"; return datidePhaseAt299((G.time||0)%datideCycleS299()); }
+function daPhase299(){return _nhPressPhase(()=>cahtoGateOpen299(),x=>datidePhaseAt299(x),()=>datideCycleS299());}
 function daPhaseLeftS299(){return _nhPhaseLeft(()=>datideCycleS299(),x=>datidePhaseAt299(x),()=>datidePressS299(),()=>datideTeleS299(),()=>CAHTO299.datide299);}
-function daLeanAng299(){ if(!G) return 0; return (Math.floor((G.time||0)/datideCycleS299())%8)*Math.PI/4; } /* WAVE-299-CAHTO：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function daLeanAng299(){return _nhLeanAng(()=>datideCycleS299());} /* WAVE-299-CAHTO：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function daLeanArrow299(){return _nhLeanArrow(()=>daLeanAng299());}
 function daDriftSpd299(){return _nhGearRuneMin(()=>CAHTO299.datide299,"driftSpd","caida299","datideWard299");}
 function daAgainstMul299(){return _nhGearRuneMax(()=>CAHTO299.datide299,"againstMul","caida299","cahtoWard299");}
@@ -29133,7 +29142,7 @@ function daSpdMul299(v){return _nhLeanSpd(v,()=>daPhase299(),()=>daLeanAng299(),
 function daBlastDmg299(){return _nhGearProp("weida299",()=>CAHTO299.datide299,"gearBlastDmg","blastDmg");}
 function daBlastTeleS299(){return _nhGearProp("weida299",()=>CAHTO299.datide299,"gearBlastTeleS","blastTeleS");}
 function daRadius299(){ return _nhRuneProp("datideWard299",()=>CAHTO299.datide299,"runeRadius","radius"); }
-function twincahtoresoLayers299(){ const c=(G)?G.cahto299:null; return c? (c.layers||0): 0; }
+function twincahtoresoLayers299(){return _nhGCount("cahto299","layers");}
 function twincahtoresoCap299(){ return CAHTO299.twincahtoreso299.maxLayers; }
 function twincahtoresoDmgMul299(){ return 1 + twincahtoresoLayers299()*CAHTO299.twincahtoreso299.perDmg; }
 function twincahtoresoSpdMul299(){ return 1 + twincahtoresoLayers299()*CAHTO299.twincahtoreso299.perSpd; }
@@ -29237,9 +29246,9 @@ function tubtideTeleS300(){return _nhOpProp("datu300",()=>TUBATULABAL300.tubtide
 function tubtideCycleS300(){ return TUBATULABAL300.tubtide300.cycleS; }
 function tubtidePressS300(){return _nhPressS(()=>TUBATULABAL300.tubtide300,()=>tubtideTeleS300());}
 function tubtidePhaseAt300(x){ return _nhPhaseAt4(x,()=>tubtidePressS300(),()=>tubtideTeleS300(),()=>TUBATULABAL300.tubtide300.windowS,"press","tele","window"); }
-function tubPhase300(){ if(!G||!tubatulabalGateOpen300()) return "press"; return tubtidePhaseAt300((G.time||0)%tubtideCycleS300()); }
+function tubPhase300(){return _nhPressPhase(()=>tubatulabalGateOpen300(),x=>tubtidePhaseAt300(x),()=>tubtideCycleS300());}
 function tubPhaseLeftS300(){return _nhPhaseLeft(()=>tubtideCycleS300(),x=>tubtidePhaseAt300(x),()=>tubtidePressS300(),()=>tubtideTeleS300(),()=>TUBATULABAL300.tubtide300);}
-function tubLeanAng300(){ if(!G) return 0; return (Math.floor((G.time||0)/tubtideCycleS300())%8)*Math.PI/4; } /* WAVE-300-TUBATULABAL：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function tubLeanAng300(){return _nhLeanAng(()=>tubtideCycleS300());} /* WAVE-300-TUBATULABAL：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function tubLeanArrow300(){return _nhLeanArrow(()=>tubLeanAng300());}
 function tubDriftSpd300(){return _nhGearRuneMin(()=>TUBATULABAL300.tubtide300,"driftSpd","caitu300","tubtideWard300");}
 function tubAgainstMul300(){return _nhGearRuneMax(()=>TUBATULABAL300.tubtide300,"againstMul","caitu300","tubatulabalWard300");}
@@ -29247,7 +29256,7 @@ function tubSpdMul300(v){return _nhLeanSpd(v,()=>tubPhase300(),()=>tubLeanAng300
 function tubBlastDmg300(){return _nhGearProp("weitu300",()=>TUBATULABAL300.tubtide300,"gearBlastDmg","blastDmg");}
 function tubBlastTeleS300(){return _nhGearProp("weitu300",()=>TUBATULABAL300.tubtide300,"gearBlastTeleS","blastTeleS");}
 function tubRadius300(){ return _nhRuneProp("tubtideWard300",()=>TUBATULABAL300.tubtide300,"runeRadius","radius"); }
-function twintubatulabalresoLayers300(){ const c=(G)?G.tubatulabal300:null; return c? (c.layers||0): 0; }
+function twintubatulabalresoLayers300(){return _nhGCount("tubatulabal300","layers");}
 function twintubatulabalresoCap300(){ return TUBATULABAL300.twintubatulabalreso300.maxLayers; }
 function twintubatulabalresoDmgMul300(){ return 1 + twintubatulabalresoLayers300()*TUBATULABAL300.twintubatulabalreso300.perDmg; }
 function twintubatulabalresoSpdMul300(){ return 1 + twintubatulabalresoLayers300()*TUBATULABAL300.twintubatulabalreso300.perSpd; }
@@ -29351,9 +29360,9 @@ function yitideTeleS301(){return _nhOpProp("xunyi301",()=>KAWAIISU301.yitide301,
 function yitideCycleS301(){ return KAWAIISU301.yitide301.cycleS; }
 function yitidePressS301(){return _nhPressS(()=>KAWAIISU301.yitide301,()=>yitideTeleS301());}
 function yitidePhaseAt301(x){ return _nhPhaseAt4(x,()=>yitidePressS301(),()=>yitideTeleS301(),()=>KAWAIISU301.yitide301.windowS,"press","tele","window"); }
-function yiPhase301(){ if(!G||!kawaiisuGateOpen301()) return "press"; return yitidePhaseAt301((G.time||0)%yitideCycleS301()); }
+function yiPhase301(){return _nhPressPhase(()=>kawaiisuGateOpen301(),x=>yitidePhaseAt301(x),()=>yitideCycleS301());}
 function yiPhaseLeftS301(){return _nhPhaseLeft(()=>yitideCycleS301(),x=>yitidePhaseAt301(x),()=>yitidePressS301(),()=>yitideTeleS301(),()=>KAWAIISU301.yitide301);}
-function yiLeanAng301(){ if(!G) return 0; return (Math.floor((G.time||0)/yitideCycleS301())%8)*Math.PI/4; } /* WAVE-301-KAWAIISU：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function yiLeanAng301(){return _nhLeanAng(()=>yitideCycleS301());} /* WAVE-301-KAWAIISU：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function yiLeanArrow301(){return _nhLeanArrow(()=>yiLeanAng301());}
 function yiDriftSpd301(){return _nhGearRuneMin(()=>KAWAIISU301.yitide301,"driftSpd","caiyi301","yitideWard301");}
 function yiAgainstMul301(){return _nhGearRuneMax(()=>KAWAIISU301.yitide301,"againstMul","caiyi301","kawaiisuWard301");}
@@ -29361,7 +29370,7 @@ function yiSpdMul301(v){return _nhLeanSpd(v,()=>yiPhase301(),()=>yiLeanAng301(),
 function yiBlastDmg301(){return _nhGearProp("weiyi301",()=>KAWAIISU301.yitide301,"gearBlastDmg","blastDmg");}
 function yiBlastTeleS301(){return _nhGearProp("weiyi301",()=>KAWAIISU301.yitide301,"gearBlastTeleS","blastTeleS");}
 function yiRadius301(){ return _nhRuneProp("yitideWard301",()=>KAWAIISU301.yitide301,"runeRadius","radius"); }
-function twinkawaiisuresoLayers301(){ const c=(G)?G.kawaiisu301:null; return c? (c.layers||0): 0; }
+function twinkawaiisuresoLayers301(){return _nhGCount("kawaiisu301","layers");}
 function twinkawaiisuresoCap301(){ return KAWAIISU301.twinkawaiisureso301.maxLayers; }
 function twinkawaiisuresoDmgMul301(){ return 1 + twinkawaiisuresoLayers301()*KAWAIISU301.twinkawaiisureso301.perDmg; }
 function twinkawaiisuresoSpdMul301(){ return 1 + twinkawaiisuresoLayers301()*KAWAIISU301.twinkawaiisureso301.perSpd; }
@@ -29465,9 +29474,9 @@ function tantideTeleS302(){return _nhOpProp("xuntan302",()=>KITANEMUK302.tantide
 function tantideCycleS302(){ return KITANEMUK302.tantide302.cycleS; }
 function tantidePressS302(){return _nhPressS(()=>KITANEMUK302.tantide302,()=>tantideTeleS302());}
 function tantidePhaseAt302(x){ return _nhPhaseAt4(x,()=>tantidePressS302(),()=>tantideTeleS302(),()=>KITANEMUK302.tantide302.windowS,"press","tele","window"); }
-function tanPhase302(){ if(!G||!kitanemukGateOpen302()) return "press"; return tantidePhaseAt302((G.time||0)%tantideCycleS302()); }
+function tanPhase302(){return _nhPressPhase(()=>kitanemukGateOpen302(),x=>tantidePhaseAt302(x),()=>tantideCycleS302());}
 function tanPhaseLeftS302(){return _nhPhaseLeft(()=>tantideCycleS302(),x=>tantidePhaseAt302(x),()=>tantidePressS302(),()=>tantideTeleS302(),()=>KITANEMUK302.tantide302);}
-function tanLeanAng302(){ if(!G) return 0; return (Math.floor((G.time||0)/tantideCycleS302())%8)*Math.PI/4; } /* WAVE-302-KITANEMUK：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function tanLeanAng302(){return _nhLeanAng(()=>tantideCycleS302());} /* WAVE-302-KITANEMUK：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function tanLeanArrow302(){return _nhLeanArrow(()=>tanLeanAng302());}
 function tanDriftSpd302(){return _nhGearRuneMin(()=>KITANEMUK302.tantide302,"driftSpd","caitan302","tantideWard302");}
 function tanAgainstMul302(){return _nhGearRuneMax(()=>KITANEMUK302.tantide302,"againstMul","caitan302","kitanemukWard302");}
@@ -29475,7 +29484,7 @@ function tanSpdMul302(v){return _nhLeanSpd(v,()=>tanPhase302(),()=>tanLeanAng302
 function tanBlastDmg302(){return _nhGearProp("weitan302",()=>KITANEMUK302.tantide302,"gearBlastDmg","blastDmg");}
 function tanBlastTeleS302(){return _nhGearProp("weitan302",()=>KITANEMUK302.tantide302,"gearBlastTeleS","blastTeleS");}
 function tanRadius302(){ return _nhRuneProp("tantideWard302",()=>KITANEMUK302.tantide302,"runeRadius","radius"); }
-function twinkitanemukresoLayers302(){ const c=(G)?G.kitanemuk302:null; return c? (c.layers||0): 0; }
+function twinkitanemukresoLayers302(){return _nhGCount("kitanemuk302","layers");}
 function twinkitanemukresoCap302(){ return KITANEMUK302.twinkitanemukreso302.maxLayers; }
 function twinkitanemukresoDmgMul302(){ return 1 + twinkitanemukresoLayers302()*KITANEMUK302.twinkitanemukreso302.perDmg; }
 function twinkitanemukresoSpdMul302(){ return 1 + twinkitanemukresoLayers302()*KITANEMUK302.twinkitanemukreso302.perSpd; }
@@ -29579,9 +29588,9 @@ function yongtideTeleS303(){return _nhOpProp("xunyong303",()=>TATAVIAM303.yongti
 function yongtideCycleS303(){ return TATAVIAM303.yongtide303.cycleS; }
 function yongtidePressS303(){return _nhPressS(()=>TATAVIAM303.yongtide303,()=>yongtideTeleS303());}
 function yongtidePhaseAt303(x){ return _nhPhaseAt4(x,()=>yongtidePressS303(),()=>yongtideTeleS303(),()=>TATAVIAM303.yongtide303.windowS,"press","tele","window"); }
-function yongPhase303(){ if(!G||!tataviamGateOpen303()) return "press"; return yongtidePhaseAt303((G.time||0)%yongtideCycleS303()); }
+function yongPhase303(){return _nhPressPhase(()=>tataviamGateOpen303(),x=>yongtidePhaseAt303(x),()=>yongtideCycleS303());}
 function yongPhaseLeftS303(){return _nhPhaseLeft(()=>yongtideCycleS303(),x=>yongtidePhaseAt303(x),()=>yongtidePressS303(),()=>yongtideTeleS303(),()=>TATAVIAM303.yongtide303);}
-function yongLeanAng303(){ if(!G) return 0; return (Math.floor((G.time||0)/yongtideCycleS303())%8)*Math.PI/4; } /* WAVE-303-TATAVIAM：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function yongLeanAng303(){return _nhLeanAng(()=>yongtideCycleS303());} /* WAVE-303-TATAVIAM：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function yongLeanArrow303(){return _nhLeanArrow(()=>yongLeanAng303());}
 function yongDriftSpd303(){return _nhGearRuneMin(()=>TATAVIAM303.yongtide303,"driftSpd","caiyong303","yongtideWard303");}
 function yongAgainstMul303(){return _nhGearRuneMax(()=>TATAVIAM303.yongtide303,"againstMul","caiyong303","tataviamWard303");}
@@ -29589,7 +29598,7 @@ function yongSpdMul303(v){return _nhLeanSpd(v,()=>yongPhase303(),()=>yongLeanAng
 function yongBlastDmg303(){return _nhGearProp("weiyong303",()=>TATAVIAM303.yongtide303,"gearBlastDmg","blastDmg");}
 function yongBlastTeleS303(){return _nhGearProp("weiyong303",()=>TATAVIAM303.yongtide303,"gearBlastTeleS","blastTeleS");}
 function yongRadius303(){ return _nhRuneProp("yongtideWard303",()=>TATAVIAM303.yongtide303,"runeRadius","radius"); }
-function twintataviamresoLayers303(){ const c=(G)?G.tataviam303:null; return c? (c.layers||0): 0; }
+function twintataviamresoLayers303(){return _nhGCount("tataviam303","layers");}
 function twintataviamresoCap303(){ return TATAVIAM303.twintataviamreso303.maxLayers; }
 function twintataviamresoDmgMul303(){ return 1 + twintataviamresoLayers303()*TATAVIAM303.twintataviamreso303.perDmg; }
 function twintataviamresoSpdMul303(){ return 1 + twintataviamresoLayers303()*TATAVIAM303.twintataviamreso303.perSpd; }
@@ -29694,9 +29703,9 @@ function yutideTeleS304(){return _nhOpProp("xunyu304",()=>VANYUME304.yutide304,"
 function yutideCycleS304(){ return VANYUME304.yutide304.cycleS; }
 function yutidePressS304(){return _nhPressS(()=>VANYUME304.yutide304,()=>yutideTeleS304());}
 function yutidePhaseAt304(x){ return _nhPhaseAt4(x,()=>yutidePressS304(),()=>yutideTeleS304(),()=>VANYUME304.yutide304.windowS,"press","tele","window"); }
-function yuPhase304(){ if(!G||!vanyumeGateOpen304()) return "press"; return yutidePhaseAt304((G.time||0)%yutideCycleS304()); }
+function yuPhase304(){return _nhPressPhase(()=>vanyumeGateOpen304(),x=>yutidePhaseAt304(x),()=>yutideCycleS304());}
 function yuPhaseLeftS304(){return _nhPhaseLeft(()=>yutideCycleS304(),x=>yutidePhaseAt304(x),()=>yutidePressS304(),()=>yutideTeleS304(),()=>VANYUME304.yutide304);}
-function yuLeanAng304(){ if(!G) return 0; return (Math.floor((G.time||0)/yutideCycleS304())%8)*Math.PI/4; } /* WAVE-304-VANYUME：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function yuLeanAng304(){return _nhLeanAng(()=>yutideCycleS304());} /* WAVE-304-VANYUME：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function yuLeanArrow304(){return _nhLeanArrow(()=>yuLeanAng304());}
 function yuDriftSpd304(){return _nhGearRuneMin(()=>VANYUME304.yutide304,"driftSpd","caiyu304","yutideWard304");}
 function yuAgainstMul304(){return _nhGearRuneMax(()=>VANYUME304.yutide304,"againstMul","caiyu304","vanyumeWard304");}
@@ -29704,7 +29713,7 @@ function yuSpdMul304(v){return _nhLeanSpd(v,()=>yuPhase304(),()=>yuLeanAng304(),
 function yuBlastDmg304(){return _nhGearProp("weiyu304",()=>VANYUME304.yutide304,"gearBlastDmg","blastDmg");}
 function yuBlastTeleS304(){return _nhGearProp("weiyu304",()=>VANYUME304.yutide304,"gearBlastTeleS","blastTeleS");}
 function yuRadius304(){ return _nhRuneProp("yutideWard304",()=>VANYUME304.yutide304,"runeRadius","radius"); }
-function twinvanyumeresoLayers304(){ const c=(G)?G.vanyume304:null; return c? (c.layers||0): 0; }
+function twinvanyumeresoLayers304(){return _nhGCount("vanyume304","layers");}
 function twinvanyumeresoCap304(){ return VANYUME304.twinvanyumereso304.maxLayers; }
 function twinvanyumeresoDmgMul304(){ return 1 + twinvanyumeresoLayers304()*VANYUME304.twinvanyumereso304.perDmg; }
 function twinvanyumeresoSpdMul304(){ return 1 + twinvanyumeresoLayers304()*VANYUME304.twinvanyumereso304.perSpd; }
@@ -29809,9 +29818,9 @@ function qiutideTeleS305(){return _nhOpProp("xunqiu305",()=>CHEMEHUEVI305.qiutid
 function qiutideCycleS305(){ return CHEMEHUEVI305.qiutide305.cycleS; }
 function qiutidePressS305(){return _nhPressS(()=>CHEMEHUEVI305.qiutide305,()=>qiutideTeleS305());}
 function qiutidePhaseAt305(x){ return _nhPhaseAt4(x,()=>qiutidePressS305(),()=>qiutideTeleS305(),()=>CHEMEHUEVI305.qiutide305.windowS,"press","tele","window"); }
-function qiuPhase305(){ if(!G||!chemehueviGateOpen305()) return "press"; return qiutidePhaseAt305((G.time||0)%qiutideCycleS305()); }
+function qiuPhase305(){return _nhPressPhase(()=>chemehueviGateOpen305(),x=>qiutidePhaseAt305(x),()=>qiutideCycleS305());}
 function qiuPhaseLeftS305(){return _nhPhaseLeft(()=>qiutideCycleS305(),x=>qiutidePhaseAt305(x),()=>qiutidePressS305(),()=>qiutideTeleS305(),()=>CHEMEHUEVI305.qiutide305);}
-function qiuLeanAng305(){ if(!G) return 0; return (Math.floor((G.time||0)/qiutideCycleS305())%8)*Math.PI/4; } /* WAVE-305-CHEMEHUEVI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function qiuLeanAng305(){return _nhLeanAng(()=>qiutideCycleS305());} /* WAVE-305-CHEMEHUEVI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function qiuLeanArrow305(){return _nhLeanArrow(()=>qiuLeanAng305());}
 function qiuDriftSpd305(){return _nhGearRuneMin(()=>CHEMEHUEVI305.qiutide305,"driftSpd","caiqiu305","qiutideWard305");}
 function qiuAgainstMul305(){return _nhGearRuneMax(()=>CHEMEHUEVI305.qiutide305,"againstMul","caiqiu305","chemehueviWard305");}
@@ -29819,7 +29828,7 @@ function qiuSpdMul305(v){return _nhLeanSpd(v,()=>qiuPhase305(),()=>qiuLeanAng305
 function qiuBlastDmg305(){return _nhGearProp("weiqiu305",()=>CHEMEHUEVI305.qiutide305,"gearBlastDmg","blastDmg");}
 function qiuBlastTeleS305(){return _nhGearProp("weiqiu305",()=>CHEMEHUEVI305.qiutide305,"gearBlastTeleS","blastTeleS");}
 function qiuRadius305(){ return _nhRuneProp("qiutideWard305",()=>CHEMEHUEVI305.qiutide305,"runeRadius","radius"); }
-function twinchemehueviresoLayers305(){ const c=(G)?G.chemehuevi305:null; return c? (c.layers||0): 0; }
+function twinchemehueviresoLayers305(){return _nhGCount("chemehuevi305","layers");}
 function twinchemehueviresoCap305(){ return CHEMEHUEVI305.twinchemehuevireso305.maxLayers; }
 function twinchemehueviresoDmgMul305(){ return 1 + twinchemehueviresoLayers305()*CHEMEHUEVI305.twinchemehuevireso305.perDmg; }
 function twinchemehueviresoSpdMul305(){ return 1 + twinchemehueviresoLayers305()*CHEMEHUEVI305.twinchemehuevireso305.perSpd; }
@@ -29923,9 +29932,9 @@ function shutideTeleS306(){return _nhOpProp("xunshu306",()=>GOSHUTE306.shutide30
 function shutideCycleS306(){ return GOSHUTE306.shutide306.cycleS; }
 function shutidePressS306(){return _nhPressS(()=>GOSHUTE306.shutide306,()=>shutideTeleS306());}
 function shutidePhaseAt306(x){ return _nhPhaseAt4(x,()=>shutidePressS306(),()=>shutideTeleS306(),()=>GOSHUTE306.shutide306.windowS,"press","tele","window"); }
-function shuPhase306(){ if(!G||!goshuteGateOpen306()) return "press"; return shutidePhaseAt306((G.time||0)%shutideCycleS306()); }
+function shuPhase306(){return _nhPressPhase(()=>goshuteGateOpen306(),x=>shutidePhaseAt306(x),()=>shutideCycleS306());}
 function shuPhaseLeftS306(){return _nhPhaseLeft(()=>shutideCycleS306(),x=>shutidePhaseAt306(x),()=>shutidePressS306(),()=>shutideTeleS306(),()=>GOSHUTE306.shutide306);}
-function shuLeanAng306(){ if(!G) return 0; return (Math.floor((G.time||0)/shutideCycleS306())%8)*Math.PI/4; } /* WAVE-306-GOSHUTE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function shuLeanAng306(){return _nhLeanAng(()=>shutideCycleS306());} /* WAVE-306-GOSHUTE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function shuLeanArrow306(){return _nhLeanArrow(()=>shuLeanAng306());}
 function shuDriftSpd306(){return _nhGearRuneMin(()=>GOSHUTE306.shutide306,"driftSpd","caishu306","shutideWard306");}
 function shuAgainstMul306(){return _nhGearRuneMax(()=>GOSHUTE306.shutide306,"againstMul","caishu306","goshuteWard306");}
@@ -29933,7 +29942,7 @@ function shuSpdMul306(v){return _nhLeanSpd(v,()=>shuPhase306(),()=>shuLeanAng306
 function shuBlastDmg306(){return _nhGearProp("weishu306",()=>GOSHUTE306.shutide306,"gearBlastDmg","blastDmg");}
 function shuBlastTeleS306(){return _nhGearProp("weishu306",()=>GOSHUTE306.shutide306,"gearBlastTeleS","blastTeleS");}
 function shuRadius306(){ return _nhRuneProp("shutideWard306",()=>GOSHUTE306.shutide306,"runeRadius","radius"); }
-function twingoshuteresoLayers306(){ const c=(G)?G.goshute306:null; return c? (c.layers||0): 0; }
+function twingoshuteresoLayers306(){return _nhGCount("goshute306","layers");}
 function twingoshuteresoCap306(){ return GOSHUTE306.twingoshutereso306.maxLayers; }
 function twingoshuteresoDmgMul306(){ return 1 + twingoshuteresoLayers306()*GOSHUTE306.twingoshutereso306.perDmg; }
 function twingoshuteresoSpdMul306(){ return 1 + twingoshuteresoLayers306()*GOSHUTE306.twingoshutereso306.perSpd; }
@@ -30037,9 +30046,9 @@ function pitideTeleS307(){return _nhOpProp("xunpi307",()=>BANNOCK307.pitide307,"
 function pitideCycleS307(){ return BANNOCK307.pitide307.cycleS; }
 function pitidePressS307(){return _nhPressS(()=>BANNOCK307.pitide307,()=>pitideTeleS307());}
 function pitidePhaseAt307(x){ return _nhPhaseAt4(x,()=>pitidePressS307(),()=>pitideTeleS307(),()=>BANNOCK307.pitide307.windowS,"press","tele","window"); }
-function piPhase307(){ if(!G||!bannockGateOpen307()) return "press"; return pitidePhaseAt307((G.time||0)%pitideCycleS307()); }
+function piPhase307(){return _nhPressPhase(()=>bannockGateOpen307(),x=>pitidePhaseAt307(x),()=>pitideCycleS307());}
 function piPhaseLeftS307(){return _nhPhaseLeft(()=>pitideCycleS307(),x=>pitidePhaseAt307(x),()=>pitidePressS307(),()=>pitideTeleS307(),()=>BANNOCK307.pitide307);}
-function piLeanAng307(){ if(!G) return 0; return (Math.floor((G.time||0)/pitideCycleS307())%8)*Math.PI/4; } /* WAVE-307-BANNOCK：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function piLeanAng307(){return _nhLeanAng(()=>pitideCycleS307());} /* WAVE-307-BANNOCK：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function piLeanArrow307(){return _nhLeanArrow(()=>piLeanAng307());}
 function piDriftSpd307(){return _nhGearRuneMin(()=>BANNOCK307.pitide307,"driftSpd","caipi307","pitideWard307");}
 function piAgainstMul307(){return _nhGearRuneMax(()=>BANNOCK307.pitide307,"againstMul","caipi307","bannockWard307");}
@@ -30047,7 +30056,7 @@ function piSpdMul307(v){return _nhLeanSpd(v,()=>piPhase307(),()=>piLeanAng307(),
 function piBlastDmg307(){return _nhGearProp("weipi307",()=>BANNOCK307.pitide307,"gearBlastDmg","blastDmg");}
 function piBlastTeleS307(){return _nhGearProp("weipi307",()=>BANNOCK307.pitide307,"gearBlastTeleS","blastTeleS");}
 function piRadius307(){ return _nhRuneProp("pitideWard307",()=>BANNOCK307.pitide307,"runeRadius","radius"); }
-function twinbannockresoLayers307(){ const c=(G)?G.bannock307:null; return c? (c.layers||0): 0; }
+function twinbannockresoLayers307(){return _nhGCount("bannock307","layers");}
 function twinbannockresoCap307(){ return BANNOCK307.twinbannockreso307.maxLayers; }
 function twinbannockresoDmgMul307(){ return 1 + twinbannockresoLayers307()*BANNOCK307.twinbannockreso307.perDmg; }
 function twinbannockresoSpdMul307(){ return 1 + twinbannockresoLayers307()*BANNOCK307.twinbannockreso307.perSpd; }
@@ -30151,9 +30160,9 @@ function litideTeleS308(){return _nhOpProp("xunli308",()=>CAYUSE308.litide308,"o
 function litideCycleS308(){ return CAYUSE308.litide308.cycleS; }
 function litidePressS308(){return _nhPressS(()=>CAYUSE308.litide308,()=>litideTeleS308());}
 function litidePhaseAt308(x){ return _nhPhaseAt4(x,()=>litidePressS308(),()=>litideTeleS308(),()=>CAYUSE308.litide308.windowS,"press","tele","window"); }
-function liPhase308(){ if(!G||!cayuseGateOpen308()) return "press"; return litidePhaseAt308((G.time||0)%litideCycleS308()); }
+function liPhase308(){return _nhPressPhase(()=>cayuseGateOpen308(),x=>litidePhaseAt308(x),()=>litideCycleS308());}
 function liPhaseLeftS308(){return _nhPhaseLeft(()=>litideCycleS308(),x=>litidePhaseAt308(x),()=>litidePressS308(),()=>litideTeleS308(),()=>CAYUSE308.litide308);}
-function liLeanAng308(){ if(!G) return 0; return (Math.floor((G.time||0)/litideCycleS308())%8)*Math.PI/4; } /* WAVE-308-CAYUSE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function liLeanAng308(){return _nhLeanAng(()=>litideCycleS308());} /* WAVE-308-CAYUSE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function liLeanArrow308(){return _nhLeanArrow(()=>liLeanAng308());}
 function liDriftSpd308(){return _nhGearRuneMin(()=>CAYUSE308.litide308,"driftSpd","caili308","litideWard308");}
 function liAgainstMul308(){return _nhGearRuneMax(()=>CAYUSE308.litide308,"againstMul","caili308","cayuseWard308");}
@@ -30161,7 +30170,7 @@ function liSpdMul308(v){return _nhLeanSpd(v,()=>liPhase308(),()=>liLeanAng308(),
 function liBlastDmg308(){return _nhGearProp("weili308",()=>CAYUSE308.litide308,"gearBlastDmg","blastDmg");}
 function liBlastTeleS308(){return _nhGearProp("weili308",()=>CAYUSE308.litide308,"gearBlastTeleS","blastTeleS");}
 function liRadius308(){ return _nhRuneProp("litideWard308",()=>CAYUSE308.litide308,"runeRadius","radius"); }
-function twincayuseresoLayers308(){ const c=(G)?G.cayuse308:null; return c? (c.layers||0): 0; }
+function twincayuseresoLayers308(){return _nhGCount("cayuse308","layers");}
 function twincayuseresoCap308(){ return CAYUSE308.twincayusereso308.maxLayers; }
 function twincayuseresoDmgMul308(){ return 1 + twincayuseresoLayers308()*CAYUSE308.twincayusereso308.perDmg; }
 function twincayuseresoSpdMul308(){ return 1 + twincayuseresoLayers308()*CAYUSE308.twincayusereso308.perSpd; }
@@ -30265,9 +30274,9 @@ function aitideTeleS309(){return _nhOpProp("xunai309",()=>PALOUSE309.aitide309,"
 function aitideCycleS309(){ return PALOUSE309.aitide309.cycleS; }
 function aitidePressS309(){return _nhPressS(()=>PALOUSE309.aitide309,()=>aitideTeleS309());}
 function aitidePhaseAt309(x){ return _nhPhaseAt4(x,()=>aitidePressS309(),()=>aitideTeleS309(),()=>PALOUSE309.aitide309.windowS,"press","tele","window"); }
-function aiPhase309(){ if(!G||!palouseGateOpen309()) return "press"; return aitidePhaseAt309((G.time||0)%aitideCycleS309()); }
+function aiPhase309(){return _nhPressPhase(()=>palouseGateOpen309(),x=>aitidePhaseAt309(x),()=>aitideCycleS309());}
 function aiPhaseLeftS309(){return _nhPhaseLeft(()=>aitideCycleS309(),x=>aitidePhaseAt309(x),()=>aitidePressS309(),()=>aitideTeleS309(),()=>PALOUSE309.aitide309);}
-function aiLeanAng309(){ if(!G) return 0; return (Math.floor((G.time||0)/aitideCycleS309())%8)*Math.PI/4; } /* WAVE-309-PALOUSE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function aiLeanAng309(){return _nhLeanAng(()=>aitideCycleS309());} /* WAVE-309-PALOUSE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function aiLeanArrow309(){return _nhLeanArrow(()=>aiLeanAng309());}
 function aiDriftSpd309(){return _nhGearRuneMin(()=>PALOUSE309.aitide309,"driftSpd","caiai309","aitideWard309");}
 function aiAgainstMul309(){return _nhGearRuneMax(()=>PALOUSE309.aitide309,"againstMul","caiai309","palouseWard309");}
@@ -30275,7 +30284,7 @@ function aiSpdMul309(v){return _nhLeanSpd(v,()=>aiPhase309(),()=>aiLeanAng309(),
 function aiBlastDmg309(){return _nhGearProp("weiai309",()=>PALOUSE309.aitide309,"gearBlastDmg","blastDmg");}
 function aiBlastTeleS309(){return _nhGearProp("weiai309",()=>PALOUSE309.aitide309,"gearBlastTeleS","blastTeleS");}
 function aiRadius309(){ return _nhRuneProp("aitideWard309",()=>PALOUSE309.aitide309,"runeRadius","radius"); }
-function twinpalouseresoLayers309(){ const c=(G)?G.palouse309:null; return c? (c.layers||0): 0; }
+function twinpalouseresoLayers309(){return _nhGCount("palouse309","layers");}
 function twinpalouseresoCap309(){ return PALOUSE309.twinpalousereso309.maxLayers; }
 function twinpalouseresoDmgMul309(){ return 1 + twinpalouseresoLayers309()*PALOUSE309.twinpalousereso309.perDmg; }
 function twinpalouseresoSpdMul309(){ return 1 + twinpalouseresoLayers309()*PALOUSE309.twinpalousereso309.perSpd; }
@@ -30379,9 +30388,9 @@ function juetideTeleS310(){return _nhOpProp("xunjue310",()=>COEURDALENE310.jueti
 function juetideCycleS310(){ return COEURDALENE310.juetide310.cycleS; }
 function juetidePressS310(){return _nhPressS(()=>COEURDALENE310.juetide310,()=>juetideTeleS310());}
 function juetidePhaseAt310(x){ return _nhPhaseAt4(x,()=>juetidePressS310(),()=>juetideTeleS310(),()=>COEURDALENE310.juetide310.windowS,"press","tele","window"); }
-function juePhase310(){ if(!G||!coeurdaleneGateOpen310()) return "press"; return juetidePhaseAt310((G.time||0)%juetideCycleS310()); }
+function juePhase310(){return _nhPressPhase(()=>coeurdaleneGateOpen310(),x=>juetidePhaseAt310(x),()=>juetideCycleS310());}
 function juePhaseLeftS310(){return _nhPhaseLeft(()=>juetideCycleS310(),x=>juetidePhaseAt310(x),()=>juetidePressS310(),()=>juetideTeleS310(),()=>COEURDALENE310.juetide310);}
-function jueLeanAng310(){ if(!G) return 0; return (Math.floor((G.time||0)/juetideCycleS310())%8)*Math.PI/4; } /* WAVE-310-COEURDALENE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function jueLeanAng310(){return _nhLeanAng(()=>juetideCycleS310());} /* WAVE-310-COEURDALENE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function jueLeanArrow310(){return _nhLeanArrow(()=>jueLeanAng310());}
 function jueDriftSpd310(){return _nhGearRuneMin(()=>COEURDALENE310.juetide310,"driftSpd","caijue310","juetideWard310");}
 function jueAgainstMul310(){return _nhGearRuneMax(()=>COEURDALENE310.juetide310,"againstMul","caijue310","coeurdaleneWard310");}
@@ -30389,7 +30398,7 @@ function jueSpdMul310(v){return _nhLeanSpd(v,()=>juePhase310(),()=>jueLeanAng310
 function jueBlastDmg310(){return _nhGearProp("weijue310",()=>COEURDALENE310.juetide310,"gearBlastDmg","blastDmg");}
 function jueBlastTeleS310(){return _nhGearProp("weijue310",()=>COEURDALENE310.juetide310,"gearBlastTeleS","blastTeleS");}
 function jueRadius310(){ return _nhRuneProp("juetideWard310",()=>COEURDALENE310.juetide310,"runeRadius","radius"); }
-function twincoeurdaleneresoLayers310(){ const c=(G)?G.coeurdalene310:null; return c? (c.layers||0): 0; }
+function twincoeurdaleneresoLayers310(){return _nhGCount("coeurdalene310","layers");}
 function twincoeurdaleneresoCap310(){ return COEURDALENE310.twincoeurdalenereso310.maxLayers; }
 function twincoeurdaleneresoDmgMul310(){ return 1 + twincoeurdaleneresoLayers310()*COEURDALENE310.twincoeurdalenereso310.perDmg; }
 function twincoeurdaleneresoSpdMul310(){ return 1 + twincoeurdaleneresoLayers310()*COEURDALENE310.twincoeurdalenereso310.perSpd; }
@@ -30493,9 +30502,9 @@ function xiangtideTeleS311(){return _nhOpProp("xunxiang311",()=>WIYOT311.xiangti
 function xiangtideCycleS311(){ return WIYOT311.xiangtide311.cycleS; }
 function xiangtidePressS311(){return _nhPressS(()=>WIYOT311.xiangtide311,()=>xiangtideTeleS311());}
 function xiangtidePhaseAt311(x){ return _nhPhaseAt4(x,()=>xiangtidePressS311(),()=>xiangtideTeleS311(),()=>WIYOT311.xiangtide311.windowS,"press","tele","window"); }
-function xiangPhase311(){ if(!G||!wiyotGateOpen311()) return "press"; return xiangtidePhaseAt311((G.time||0)%xiangtideCycleS311()); }
+function xiangPhase311(){return _nhPressPhase(()=>wiyotGateOpen311(),x=>xiangtidePhaseAt311(x),()=>xiangtideCycleS311());}
 function xiangPhaseLeftS311(){return _nhPhaseLeft(()=>xiangtideCycleS311(),x=>xiangtidePhaseAt311(x),()=>xiangtidePressS311(),()=>xiangtideTeleS311(),()=>WIYOT311.xiangtide311);}
-function xiangLeanAng311(){ if(!G) return 0; return (Math.floor((G.time||0)/xiangtideCycleS311())%8)*Math.PI/4; } /* WAVE-311-WIYOT：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function xiangLeanAng311(){return _nhLeanAng(()=>xiangtideCycleS311());} /* WAVE-311-WIYOT：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function xiangLeanArrow311(){return _nhLeanArrow(()=>xiangLeanAng311());}
 function xiangDriftSpd311(){return _nhGearRuneMin(()=>WIYOT311.xiangtide311,"driftSpd","caixiang311","xiangtideWard311");}
 function xiangAgainstMul311(){return _nhGearRuneMax(()=>WIYOT311.xiangtide311,"againstMul","caixiang311","wiyotWard311");}
@@ -30503,7 +30512,7 @@ function xiangSpdMul311(v){return _nhLeanSpd(v,()=>xiangPhase311(),()=>xiangLean
 function xiangBlastDmg311(){return _nhGearProp("weixiang311",()=>WIYOT311.xiangtide311,"gearBlastDmg","blastDmg");}
 function xiangBlastTeleS311(){return _nhGearProp("weixiang311",()=>WIYOT311.xiangtide311,"gearBlastTeleS","blastTeleS");}
 function xiangRadius311(){ return _nhRuneProp("xiangtideWard311",()=>WIYOT311.xiangtide311,"runeRadius","radius"); }
-function twinwiyotresoLayers311(){ const c=(G)?G.wiyot311:null; return c? (c.layers||0): 0; }
+function twinwiyotresoLayers311(){return _nhGCount("wiyot311","layers");}
 function twinwiyotresoCap311(){ return WIYOT311.twinwiyotreso311.maxLayers; }
 function twinwiyotresoDmgMul311(){ return 1 + twinwiyotresoLayers311()*WIYOT311.twinwiyotreso311.perDmg; }
 function twinwiyotresoSpdMul311(){ return 1 + twinwiyotresoLayers311()*WIYOT311.twinwiyotreso311.perSpd; }
@@ -30607,9 +30616,9 @@ function weitideTeleS312(){return _nhOpProp("xunwei312",()=>MATTOLE312.weitide31
 function weitideCycleS312(){ return MATTOLE312.weitide312.cycleS; }
 function weitidePressS312(){return _nhPressS(()=>MATTOLE312.weitide312,()=>weitideTeleS312());}
 function weitidePhaseAt312(x){ return _nhPhaseAt4(x,()=>weitidePressS312(),()=>weitideTeleS312(),()=>MATTOLE312.weitide312.windowS,"press","tele","window"); }
-function weiPhase312(){ if(!G||!mattoleGateOpen312()) return "press"; return weitidePhaseAt312((G.time||0)%weitideCycleS312()); }
+function weiPhase312(){return _nhPressPhase(()=>mattoleGateOpen312(),x=>weitidePhaseAt312(x),()=>weitideCycleS312());}
 function weiPhaseLeftS312(){return _nhPhaseLeft(()=>weitideCycleS312(),x=>weitidePhaseAt312(x),()=>weitidePressS312(),()=>weitideTeleS312(),()=>MATTOLE312.weitide312);}
-function weiLeanAng312(){ if(!G) return 0; return (Math.floor((G.time||0)/weitideCycleS312())%8)*Math.PI/4; } /* WAVE-312-MATTOLE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function weiLeanAng312(){return _nhLeanAng(()=>weitideCycleS312());} /* WAVE-312-MATTOLE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function weiLeanArrow312(){return _nhLeanArrow(()=>weiLeanAng312());}
 function weiDriftSpd312(){return _nhGearRuneMin(()=>MATTOLE312.weitide312,"driftSpd","caiwei312","weitideWard312");}
 function weiAgainstMul312(){return _nhGearRuneMax(()=>MATTOLE312.weitide312,"againstMul","caiwei312","mattoleWard312");}
@@ -30617,7 +30626,7 @@ function weiSpdMul312(v){return _nhLeanSpd(v,()=>weiPhase312(),()=>weiLeanAng312
 function weiBlastDmg312(){return _nhGearProp("weiwei312",()=>MATTOLE312.weitide312,"gearBlastDmg","blastDmg");}
 function weiBlastTeleS312(){return _nhGearProp("weiwei312",()=>MATTOLE312.weitide312,"gearBlastTeleS","blastTeleS");}
 function weiRadius312(){ return _nhRuneProp("weitideWard312",()=>MATTOLE312.weitide312,"runeRadius","radius"); }
-function twinmattoleresoLayers312(){ const c=(G)?G.mattole312:null; return c? (c.layers||0): 0; }
+function twinmattoleresoLayers312(){return _nhGCount("mattole312","layers");}
 function twinmattoleresoCap312(){ return MATTOLE312.twinmattolereso312.maxLayers; }
 function twinmattoleresoDmgMul312(){ return 1 + twinmattoleresoLayers312()*MATTOLE312.twinmattolereso312.perDmg; }
 function twinmattoleresoSpdMul312(){ return 1 + twinmattoleresoLayers312()*MATTOLE312.twinmattolereso312.perSpd; }
@@ -30721,9 +30730,9 @@ function wuitideTeleS313(){return _nhOpProp("xunwui313",()=>TAKELMA313.wuitide31
 function wuitideCycleS313(){ return TAKELMA313.wuitide313.cycleS; }
 function wuitidePressS313(){return _nhPressS(()=>TAKELMA313.wuitide313,()=>wuitideTeleS313());}
 function wuitidePhaseAt313(x){ return _nhPhaseAt4(x,()=>wuitidePressS313(),()=>wuitideTeleS313(),()=>TAKELMA313.wuitide313.windowS,"press","tele","window"); }
-function wuiPhase313(){ if(!G||!takelmaGateOpen313()) return "press"; return wuitidePhaseAt313((G.time||0)%wuitideCycleS313()); }
+function wuiPhase313(){return _nhPressPhase(()=>takelmaGateOpen313(),x=>wuitidePhaseAt313(x),()=>wuitideCycleS313());}
 function wuiPhaseLeftS313(){return _nhPhaseLeft(()=>wuitideCycleS313(),x=>wuitidePhaseAt313(x),()=>wuitidePressS313(),()=>wuitideTeleS313(),()=>TAKELMA313.wuitide313);}
-function wuiLeanAng313(){ if(!G) return 0; return (Math.floor((G.time||0)/wuitideCycleS313())%8)*Math.PI/4; } /* WAVE-313-TAKELMA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function wuiLeanAng313(){return _nhLeanAng(()=>wuitideCycleS313());} /* WAVE-313-TAKELMA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function wuiLeanArrow313(){return _nhLeanArrow(()=>wuiLeanAng313());}
 function wuiDriftSpd313(){return _nhGearRuneMin(()=>TAKELMA313.wuitide313,"driftSpd","caiwui313","wuitideWard313");}
 function wuiAgainstMul313(){return _nhGearRuneMax(()=>TAKELMA313.wuitide313,"againstMul","caiwui313","takelmaWard313");}
@@ -30731,7 +30740,7 @@ function wuiSpdMul313(v){return _nhLeanSpd(v,()=>wuiPhase313(),()=>wuiLeanAng313
 function wuiBlastDmg313(){return _nhGearProp("wuiwui313",()=>TAKELMA313.wuitide313,"gearBlastDmg","blastDmg");}
 function wuiBlastTeleS313(){return _nhGearProp("wuiwui313",()=>TAKELMA313.wuitide313,"gearBlastTeleS","blastTeleS");}
 function wuiRadius313(){ return _nhRuneProp("wuitideWard313",()=>TAKELMA313.wuitide313,"runeRadius","radius"); }
-function twintakelmaresoLayers313(){ const c=(G)?G.takelma313:null; return c? (c.layers||0): 0; }
+function twintakelmaresoLayers313(){return _nhGCount("takelma313","layers");}
 function twintakelmaresoCap313(){ return TAKELMA313.twintakelmareso313.maxLayers; }
 function twintakelmaresoDmgMul313(){ return 1 + twintakelmaresoLayers313()*TAKELMA313.twintakelmareso313.perDmg; }
 function twintakelmaresoSpdMul313(){ return 1 + twintakelmaresoLayers313()*TAKELMA313.twintakelmareso313.perSpd; }
@@ -30835,9 +30844,9 @@ function yitideTeleS314(){return _nhOpProp("xunyi314",()=>UMPQUA314.yitide314,"o
 function yitideCycleS314(){ return UMPQUA314.yitide314.cycleS; }
 function yitidePressS314(){return _nhPressS(()=>UMPQUA314.yitide314,()=>yitideTeleS314());}
 function yitidePhaseAt314(x){ return _nhPhaseAt4(x,()=>yitidePressS314(),()=>yitideTeleS314(),()=>UMPQUA314.yitide314.windowS,"press","tele","window"); }
-function yiPhase314(){ if(!G||!umpquaGateOpen314()) return "press"; return yitidePhaseAt314((G.time||0)%yitideCycleS314()); }
+function yiPhase314(){return _nhPressPhase(()=>umpquaGateOpen314(),x=>yitidePhaseAt314(x),()=>yitideCycleS314());}
 function yiPhaseLeftS314(){return _nhPhaseLeft(()=>yitideCycleS314(),x=>yitidePhaseAt314(x),()=>yitidePressS314(),()=>yitideTeleS314(),()=>UMPQUA314.yitide314);}
-function yiLeanAng314(){ if(!G) return 0; return (Math.floor((G.time||0)/yitideCycleS314())%8)*Math.PI/4; } /* WAVE-314-UMPQUA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function yiLeanAng314(){return _nhLeanAng(()=>yitideCycleS314());} /* WAVE-314-UMPQUA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function yiLeanArrow314(){return _nhLeanArrow(()=>yiLeanAng314());}
 function yiDriftSpd314(){return _nhGearRuneMin(()=>UMPQUA314.yitide314,"driftSpd","caiyi314","yitideWard314");}
 function yiAgainstMul314(){return _nhGearRuneMax(()=>UMPQUA314.yitide314,"againstMul","caiyi314","umpquaWard314");}
@@ -30845,7 +30854,7 @@ function yiSpdMul314(v){return _nhLeanSpd(v,()=>yiPhase314(),()=>yiLeanAng314(),
 function yiBlastDmg314(){return _nhGearProp("yiyi314",()=>UMPQUA314.yitide314,"gearBlastDmg","blastDmg");}
 function yiBlastTeleS314(){return _nhGearProp("yiyi314",()=>UMPQUA314.yitide314,"gearBlastTeleS","blastTeleS");}
 function yiRadius314(){ return _nhRuneProp("yitideWard314",()=>UMPQUA314.yitide314,"runeRadius","radius"); }
-function twinumpquaresoLayers314(){ const c=(G)?G.umpqua314:null; return c? (c.layers||0): 0; }
+function twinumpquaresoLayers314(){return _nhGCount("umpqua314","layers");}
 function twinumpquaresoCap314(){ return UMPQUA314.twinumpquareso314.maxLayers; }
 function twinumpquaresoDmgMul314(){ return 1 + twinumpquaresoLayers314()*UMPQUA314.twinumpquareso314.perDmg; }
 function twinumpquaresoSpdMul314(){ return 1 + twinumpquaresoLayers314()*UMPQUA314.twinumpquareso314.perSpd; }
@@ -30950,9 +30959,9 @@ function gumistTeleS315(){return _nhOpProp("xunkal315",()=>KALAPUYA315.gumist315
 function gumistCycleS315(){ return KALAPUYA315.gumist315.cycleS; }
 function gumistPressS315(){return _nhPressS(()=>KALAPUYA315.gumist315,()=>gumistTeleS315());}
 function gumistPhaseAt315(x){ return _nhPhaseAt4(x,()=>gumistPressS315(),()=>gumistTeleS315(),()=>KALAPUYA315.gumist315.windowS,"press","tele","window"); }
-function kalPhase315(){ if(!G||!kalapuyaGateOpen315()) return "press"; return gumistPhaseAt315((G.time||0)%gumistCycleS315()); }
+function kalPhase315(){return _nhPressPhase(()=>kalapuyaGateOpen315(),x=>gumistPhaseAt315(x),()=>gumistCycleS315());}
 function kalPhaseLeftS315(){return _nhPhaseLeft(()=>gumistCycleS315(),x=>gumistPhaseAt315(x),()=>gumistPressS315(),()=>gumistTeleS315(),()=>KALAPUYA315.gumist315);}
-function kalLeanAng315(){ if(!G) return 0; return (Math.floor((G.time||0)/gumistCycleS315())%8)*Math.PI/4; } /* WAVE-315-KALAPUYA：霧向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function kalLeanAng315(){return _nhLeanAng(()=>gumistCycleS315());} /* WAVE-315-KALAPUYA：霧向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function kalLeanArrow315(){return _nhLeanArrow(()=>kalLeanAng315());}
 function kalDriftSpd315(){return _nhGearRuneMin(()=>KALAPUYA315.gumist315,"driftSpd","caikal315","gumistWard315");}
 function kalAgainstMul315(){return _nhGearRuneMax(()=>KALAPUYA315.gumist315,"againstMul","caikal315","kalapuyaWard315");}
@@ -30960,7 +30969,7 @@ function kalSpdMul315(v){return _nhLeanSpd(v,()=>kalPhase315(),()=>kalLeanAng315
 function kalBlastDmg315(){return _nhGearProp("kalkal315",()=>KALAPUYA315.gumist315,"gearBlastDmg","blastDmg");}
 function kalBlastTeleS315(){return _nhGearProp("kalkal315",()=>KALAPUYA315.gumist315,"gearBlastTeleS","blastTeleS");}
 function kalRadius315(){ return _nhRuneProp("gumistWard315",()=>KALAPUYA315.gumist315,"runeRadius","radius"); }
-function twinkalapuyaresoLayers315(){ const c=(G)?G.kalapuya315:null; return c? (c.layers||0): 0; }
+function twinkalapuyaresoLayers315(){return _nhGCount("kalapuya315","layers");}
 function twinkalapuyaresoCap315(){ return KALAPUYA315.twinkalapuyareso315.maxLayers; }
 function twinkalapuyaresoDmgMul315(){ return 1 + twinkalapuyaresoLayers315()*KALAPUYA315.twinkalapuyareso315.perDmg; }
 function twinkalapuyaresoSpdMul315(){ return 1 + twinkalapuyaresoLayers315()*KALAPUYA315.twinkalapuyareso315.perSpd; }
@@ -31065,9 +31074,9 @@ function siutideTeleS316(){return _nhOpProp("xunsiu316",()=>SIUSLAW316.siutide31
 function siutideCycleS316(){ return SIUSLAW316.siutide316.cycleS; }
 function siutidePressS316(){return _nhPressS(()=>SIUSLAW316.siutide316,()=>siutideTeleS316());}
 function siutidePhaseAt316(x){ return _nhPhaseAt4(x,()=>siutidePressS316(),()=>siutideTeleS316(),()=>SIUSLAW316.siutide316.windowS,"press","tele","window"); }
-function siuPhase316(){ if(!G||!siuslawGateOpen316()) return "press"; return siutidePhaseAt316((G.time||0)%siutideCycleS316()); }
+function siuPhase316(){return _nhPressPhase(()=>siuslawGateOpen316(),x=>siutidePhaseAt316(x),()=>siutideCycleS316());}
 function siuPhaseLeftS316(){return _nhPhaseLeft(()=>siutideCycleS316(),x=>siutidePhaseAt316(x),()=>siutidePressS316(),()=>siutideTeleS316(),()=>SIUSLAW316.siutide316);}
-function siuLeanAng316(){ if(!G) return 0; return (Math.floor((G.time||0)/siutideCycleS316())%8)*Math.PI/4; } /* WAVE-316-SIUSLAW：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function siuLeanAng316(){return _nhLeanAng(()=>siutideCycleS316());} /* WAVE-316-SIUSLAW：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function siuLeanArrow316(){return _nhLeanArrow(()=>siuLeanAng316());}
 function siuDriftSpd316(){return _nhGearRuneMin(()=>SIUSLAW316.siutide316,"driftSpd","caisiu316","siutideWard316");}
 function siuAgainstMul316(){return _nhGearRuneMax(()=>SIUSLAW316.siutide316,"againstMul","caisiu316","siuslawWard316");}
@@ -31075,7 +31084,7 @@ function siuSpdMul316(v){return _nhLeanSpd(v,()=>siuPhase316(),()=>siuLeanAng316
 function siuBlastDmg316(){return _nhGearProp("siusiu316",()=>SIUSLAW316.siutide316,"gearBlastDmg","blastDmg");}
 function siuBlastTeleS316(){return _nhGearProp("siusiu316",()=>SIUSLAW316.siutide316,"gearBlastTeleS","blastTeleS");}
 function siuRadius316(){ return _nhRuneProp("siutideWard316",()=>SIUSLAW316.siutide316,"runeRadius","radius"); }
-function twinsiuslawresoLayers316(){ const c=(G)?G.siuslaw316:null; return c? (c.layers||0): 0; }
+function twinsiuslawresoLayers316(){return _nhGCount("siuslaw316","layers");}
 function twinsiuslawresoCap316(){ return SIUSLAW316.twinsiuslawreso316.maxLayers; }
 function twinsiuslawresoDmgMul316(){ return 1 + twinsiuslawresoLayers316()*SIUSLAW316.twinsiuslawreso316.perDmg; }
 function twinsiuslawresoSpdMul316(){ return 1 + twinsiuslawresoLayers316()*SIUSLAW316.twinsiuslawreso316.perSpd; }
@@ -31180,9 +31189,9 @@ function alstideTeleS317(){return _nhOpProp("xunals317",()=>ALSEA317.alstide317,
 function alstideCycleS317(){ return ALSEA317.alstide317.cycleS; }
 function alstidePressS317(){return _nhPressS(()=>ALSEA317.alstide317,()=>alstideTeleS317());}
 function alstidePhaseAt317(x){ return _nhPhaseAt4(x,()=>alstidePressS317(),()=>alstideTeleS317(),()=>ALSEA317.alstide317.windowS,"press","tele","window"); }
-function alsPhase317(){ if(!G||!alseaGateOpen317()) return "press"; return alstidePhaseAt317((G.time||0)%alstideCycleS317()); }
+function alsPhase317(){return _nhPressPhase(()=>alseaGateOpen317(),x=>alstidePhaseAt317(x),()=>alstideCycleS317());}
 function alsPhaseLeftS317(){return _nhPhaseLeft(()=>alstideCycleS317(),x=>alstidePhaseAt317(x),()=>alstidePressS317(),()=>alstideTeleS317(),()=>ALSEA317.alstide317);}
-function alsLeanAng317(){ if(!G) return 0; return (Math.floor((G.time||0)/alstideCycleS317())%8)*Math.PI/4; } /* WAVE-317-ALSEA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function alsLeanAng317(){return _nhLeanAng(()=>alstideCycleS317());} /* WAVE-317-ALSEA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function alsLeanArrow317(){return _nhLeanArrow(()=>alsLeanAng317());}
 function alsDriftSpd317(){return _nhGearRuneMin(()=>ALSEA317.alstide317,"driftSpd","caials317","alstideWard317");}
 function alsAgainstMul317(){return _nhGearRuneMax(()=>ALSEA317.alstide317,"againstMul","caials317","alseaWard317");}
@@ -31190,7 +31199,7 @@ function alsSpdMul317(v){return _nhLeanSpd(v,()=>alsPhase317(),()=>alsLeanAng317
 function alsBlastDmg317(){return _nhGearProp("weials317",()=>ALSEA317.alstide317,"gearBlastDmg","blastDmg");}
 function alsBlastTeleS317(){return _nhGearProp("weials317",()=>ALSEA317.alstide317,"gearBlastTeleS","blastTeleS");}
 function alsRadius317(){ return _nhRuneProp("alstideWard317",()=>ALSEA317.alstide317,"runeRadius","radius"); }
-function twinalsearesoLayers317(){ const c=(G)?G.alsea317:null; return c? (c.layers||0): 0; }
+function twinalsearesoLayers317(){return _nhGCount("alsea317","layers");}
 function twinalsearesoCap317(){ return ALSEA317.twinalseareso317.maxLayers; }
 function twinalsearesoDmgMul317(){ return 1 + twinalsearesoLayers317()*ALSEA317.twinalseareso317.perDmg; }
 function twinalsearesoSpdMul317(){ return 1 + twinalsearesoLayers317()*ALSEA317.twinalseareso317.perSpd; }
@@ -31295,9 +31304,9 @@ function coqtideTeleS318(){return _nhOpProp("xuncoq318",()=>COQUILLE318.coqtide3
 function coqtideCycleS318(){ return COQUILLE318.coqtide318.cycleS; }
 function coqtidePressS318(){return _nhPressS(()=>COQUILLE318.coqtide318,()=>coqtideTeleS318());}
 function coqtidePhaseAt318(x){ return _nhPhaseAt4(x,()=>coqtidePressS318(),()=>coqtideTeleS318(),()=>COQUILLE318.coqtide318.windowS,"press","tele","window"); }
-function coqPhase318(){ if(!G||!coquilleGateOpen318()) return "press"; return coqtidePhaseAt318((G.time||0)%coqtideCycleS318()); }
+function coqPhase318(){return _nhPressPhase(()=>coquilleGateOpen318(),x=>coqtidePhaseAt318(x),()=>coqtideCycleS318());}
 function coqPhaseLeftS318(){return _nhPhaseLeft(()=>coqtideCycleS318(),x=>coqtidePhaseAt318(x),()=>coqtidePressS318(),()=>coqtideTeleS318(),()=>COQUILLE318.coqtide318);}
-function coqLeanAng318(){ if(!G) return 0; return (Math.floor((G.time||0)/coqtideCycleS318())%8)*Math.PI/4; } /* WAVE-318-COQUILLE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function coqLeanAng318(){return _nhLeanAng(()=>coqtideCycleS318());} /* WAVE-318-COQUILLE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function coqLeanArrow318(){return _nhLeanArrow(()=>coqLeanAng318());}
 function coqDriftSpd318(){return _nhGearRuneMin(()=>COQUILLE318.coqtide318,"driftSpd","caicoq318","coqtideWard318");}
 function coqAgainstMul318(){return _nhGearRuneMax(()=>COQUILLE318.coqtide318,"againstMul","caicoq318","coquilleWard318");}
@@ -31305,7 +31314,7 @@ function coqSpdMul318(v){return _nhLeanSpd(v,()=>coqPhase318(),()=>coqLeanAng318
 function coqBlastDmg318(){return _nhGearProp("weicoq318",()=>COQUILLE318.coqtide318,"gearBlastDmg","blastDmg");}
 function coqBlastTeleS318(){return _nhGearProp("weicoq318",()=>COQUILLE318.coqtide318,"gearBlastTeleS","blastTeleS");}
 function coqRadius318(){ return _nhRuneProp("coqtideWard318",()=>COQUILLE318.coqtide318,"runeRadius","radius"); }
-function twincoquilleresoLayers318(){ const c=(G)?G.coquille318:null; return c? (c.layers||0): 0; }
+function twincoquilleresoLayers318(){return _nhGCount("coquille318","layers");}
 function twincoquilleresoCap318(){ return COQUILLE318.twincoquillereso318.maxLayers; }
 function twincoquilleresoDmgMul318(){ return 1 + twincoquilleresoLayers318()*COQUILLE318.twincoquillereso318.perDmg; }
 function twincoquilleresoSpdMul318(){ return 1 + twincoquilleresoLayers318()*COQUILLE318.twincoquillereso318.perSpd; }
@@ -31410,9 +31419,9 @@ function chetideTeleS319(){return _nhOpProp("xunche319",()=>CHETCO319.chetide319
 function chetideCycleS319(){ return CHETCO319.chetide319.cycleS; }
 function chetidePressS319(){return _nhPressS(()=>CHETCO319.chetide319,()=>chetideTeleS319());}
 function chetidePhaseAt319(x){ return _nhPhaseAt4(x,()=>chetidePressS319(),()=>chetideTeleS319(),()=>CHETCO319.chetide319.windowS,"press","tele","window"); }
-function chePhase319(){ if(!G||!chetcoGateOpen319()) return "press"; return chetidePhaseAt319((G.time||0)%chetideCycleS319()); }
+function chePhase319(){return _nhPressPhase(()=>chetcoGateOpen319(),x=>chetidePhaseAt319(x),()=>chetideCycleS319());}
 function chePhaseLeftS319(){return _nhPhaseLeft(()=>chetideCycleS319(),x=>chetidePhaseAt319(x),()=>chetidePressS319(),()=>chetideTeleS319(),()=>CHETCO319.chetide319);}
-function cheLeanAng319(){ if(!G) return 0; return (Math.floor((G.time||0)/chetideCycleS319())%8)*Math.PI/4; } /* WAVE-319-CHETCO：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function cheLeanAng319(){return _nhLeanAng(()=>chetideCycleS319());} /* WAVE-319-CHETCO：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function cheLeanArrow319(){return _nhLeanArrow(()=>cheLeanAng319());}
 function cheDriftSpd319(){return _nhGearRuneMin(()=>CHETCO319.chetide319,"driftSpd","caiche319","chetideWard319");}
 function cheAgainstMul319(){return _nhGearRuneMax(()=>CHETCO319.chetide319,"againstMul","caiche319","chetcoWard319");}
@@ -31420,7 +31429,7 @@ function cheSpdMul319(v){return _nhLeanSpd(v,()=>chePhase319(),()=>cheLeanAng319
 function cheBlastDmg319(){return _nhGearProp("weiche319",()=>CHETCO319.chetide319,"gearBlastDmg","blastDmg");}
 function cheBlastTeleS319(){return _nhGearProp("weiche319",()=>CHETCO319.chetide319,"gearBlastTeleS","blastTeleS");}
 function cheRadius319(){ return _nhRuneProp("chetideWard319",()=>CHETCO319.chetide319,"runeRadius","radius"); }
-function twinchetcoresoLayers319(){ const c=(G)?G.chetco319:null; return c? (c.layers||0): 0; }
+function twinchetcoresoLayers319(){return _nhGCount("chetco319","layers");}
 function twinchetcoresoCap319(){ return CHETCO319.twinchetcoreso319.maxLayers; }
 function twinchetcoresoDmgMul319(){ return 1 + twinchetcoresoLayers319()*CHETCO319.twinchetcoreso319.perDmg; }
 function twinchetcoresoSpdMul319(){ return 1 + twinchetcoresoLayers319()*CHETCO319.twinchetcoreso319.perSpd; }
@@ -31525,9 +31534,9 @@ function mohtideTeleS320(){return _nhOpProp("xunmoh320",()=>MOHAVE320.mohtide320
 function mohtideCycleS320(){ return MOHAVE320.mohtide320.cycleS; }
 function mohtidePressS320(){return _nhPressS(()=>MOHAVE320.mohtide320,()=>mohtideTeleS320());}
 function mohtidePhaseAt320(x){ return _nhPhaseAt4(x,()=>mohtidePressS320(),()=>mohtideTeleS320(),()=>MOHAVE320.mohtide320.windowS,"press","tele","window"); }
-function mohPhase320(){ if(!G||!mohaveGateOpen320()) return "press"; return mohtidePhaseAt320((G.time||0)%mohtideCycleS320()); }
+function mohPhase320(){return _nhPressPhase(()=>mohaveGateOpen320(),x=>mohtidePhaseAt320(x),()=>mohtideCycleS320());}
 function mohPhaseLeftS320(){return _nhPhaseLeft(()=>mohtideCycleS320(),x=>mohtidePhaseAt320(x),()=>mohtidePressS320(),()=>mohtideTeleS320(),()=>MOHAVE320.mohtide320);}
-function mohLeanAng320(){ if(!G) return 0; return (Math.floor((G.time||0)/mohtideCycleS320())%8)*Math.PI/4; } /* WAVE-320-MOHAVE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function mohLeanAng320(){return _nhLeanAng(()=>mohtideCycleS320());} /* WAVE-320-MOHAVE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function mohLeanArrow320(){return _nhLeanArrow(()=>mohLeanAng320());}
 function mohDriftSpd320(){return _nhGearRuneMin(()=>MOHAVE320.mohtide320,"driftSpd","caimoh320","mohtideWard320");}
 function mohAgainstMul320(){return _nhGearRuneMax(()=>MOHAVE320.mohtide320,"againstMul","caimoh320","mohaveWard320");}
@@ -31535,7 +31544,7 @@ function mohSpdMul320(v){return _nhLeanSpd(v,()=>mohPhase320(),()=>mohLeanAng320
 function mohBlastDmg320(){return _nhGearProp("weimoh320",()=>MOHAVE320.mohtide320,"gearBlastDmg","blastDmg");}
 function mohBlastTeleS320(){return _nhGearProp("weimoh320",()=>MOHAVE320.mohtide320,"gearBlastTeleS","blastTeleS");}
 function mohRadius320(){ return _nhRuneProp("mohtideWard320",()=>MOHAVE320.mohtide320,"runeRadius","radius"); }
-function twinmohaveresoLayers320(){ const c=(G)?G.mohave320:null; return c? (c.layers||0): 0; }
+function twinmohaveresoLayers320(){return _nhGCount("mohave320","layers");}
 function twinmohaveresoCap320(){ return MOHAVE320.twinmohavereso320.maxLayers; }
 function twinmohaveresoDmgMul320(){ return 1 + twinmohaveresoLayers320()*MOHAVE320.twinmohavereso320.perDmg; }
 function twinmohaveresoSpdMul320(){ return 1 + twinmohaveresoLayers320()*MOHAVE320.twinmohavereso320.perSpd; }
@@ -31640,9 +31649,9 @@ function chitideTeleS321(){return _nhOpProp("xunchi321",()=>CHINOOK321.chitide32
 function chitideCycleS321(){ return CHINOOK321.chitide321.cycleS; }
 function chitidePressS321(){return _nhPressS(()=>CHINOOK321.chitide321,()=>chitideTeleS321());}
 function chitidePhaseAt321(x){ return _nhPhaseAt4(x,()=>chitidePressS321(),()=>chitideTeleS321(),()=>CHINOOK321.chitide321.windowS,"press","tele","window"); }
-function chiPhase321(){ if(!G||!chinookGateOpen321()) return "press"; return chitidePhaseAt321((G.time||0)%chitideCycleS321()); }
+function chiPhase321(){return _nhPressPhase(()=>chinookGateOpen321(),x=>chitidePhaseAt321(x),()=>chitideCycleS321());}
 function chiPhaseLeftS321(){return _nhPhaseLeft(()=>chitideCycleS321(),x=>chitidePhaseAt321(x),()=>chitidePressS321(),()=>chitideTeleS321(),()=>CHINOOK321.chitide321);}
-function chiLeanAng321(){ if(!G) return 0; return (Math.floor((G.time||0)/chitideCycleS321())%8)*Math.PI/4; } /* WAVE-321-CHINOOK：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function chiLeanAng321(){return _nhLeanAng(()=>chitideCycleS321());} /* WAVE-321-CHINOOK：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function chiLeanArrow321(){return _nhLeanArrow(()=>chiLeanAng321());}
 function chiDriftSpd321(){return _nhGearRuneMin(()=>CHINOOK321.chitide321,"driftSpd","caichi321","chitideWard321");}
 function chiAgainstMul321(){return _nhGearRuneMax(()=>CHINOOK321.chitide321,"againstMul","caichi321","chinookWard321");}
@@ -31650,7 +31659,7 @@ function chiSpdMul321(v){return _nhLeanSpd(v,()=>chiPhase321(),()=>chiLeanAng321
 function chiBlastDmg321(){return _nhGearProp("weichi321",()=>CHINOOK321.chitide321,"gearBlastDmg","blastDmg");}
 function chiBlastTeleS321(){return _nhGearProp("weichi321",()=>CHINOOK321.chitide321,"gearBlastTeleS","blastTeleS");}
 function chiRadius321(){ return _nhRuneProp("chitideWard321",()=>CHINOOK321.chitide321,"runeRadius","radius"); }
-function twinchinookresoLayers321(){ const c=(G)?G.chinook321:null; return c? (c.layers||0): 0; }
+function twinchinookresoLayers321(){return _nhGCount("chinook321","layers");}
 function twinchinookresoCap321(){ return CHINOOK321.twinchinookreso321.maxLayers; }
 function twinchinookresoDmgMul321(){ return 1 + twinchinookresoLayers321()*CHINOOK321.twinchinookreso321.perDmg; }
 function twinchinookresoSpdMul321(){ return 1 + twinchinookresoLayers321()*CHINOOK321.twinchinookreso321.perSpd; }
@@ -31755,9 +31764,9 @@ function zhuotideTeleS322(){return _nhOpProp("xunzhuo322",()=>CLATSOP322.zhuotid
 function zhuotideCycleS322(){ return CLATSOP322.zhuotide322.cycleS; }
 function zhuotidePressS322(){return _nhPressS(()=>CLATSOP322.zhuotide322,()=>zhuotideTeleS322());}
 function zhuotidePhaseAt322(x){ return _nhPhaseAt4(x,()=>zhuotidePressS322(),()=>zhuotideTeleS322(),()=>CLATSOP322.zhuotide322.windowS,"press","tele","window"); }
-function zhuoPhase322(){ if(!G||!clatsopGateOpen322()) return "press"; return zhuotidePhaseAt322((G.time||0)%zhuotideCycleS322()); }
+function zhuoPhase322(){return _nhPressPhase(()=>clatsopGateOpen322(),x=>zhuotidePhaseAt322(x),()=>zhuotideCycleS322());}
 function zhuoPhaseLeftS322(){return _nhPhaseLeft(()=>zhuotideCycleS322(),x=>zhuotidePhaseAt322(x),()=>zhuotidePressS322(),()=>zhuotideTeleS322(),()=>CLATSOP322.zhuotide322);}
-function zhuoLeanAng322(){ if(!G) return 0; return (Math.floor((G.time||0)/zhuotideCycleS322())%8)*Math.PI/4; } /* WAVE-322-CLATSOP：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function zhuoLeanAng322(){return _nhLeanAng(()=>zhuotideCycleS322());} /* WAVE-322-CLATSOP：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function zhuoLeanArrow322(){return _nhLeanArrow(()=>zhuoLeanAng322());}
 function zhuoDriftSpd322(){return _nhGearRuneMin(()=>CLATSOP322.zhuotide322,"driftSpd","caizhuo322","zhuotideWard322");}
 function zhuoAgainstMul322(){return _nhGearRuneMax(()=>CLATSOP322.zhuotide322,"againstMul","caizhuo322","clatsopWard322");}
@@ -31765,7 +31774,7 @@ function zhuoSpdMul322(v){return _nhLeanSpd(v,()=>zhuoPhase322(),()=>zhuoLeanAng
 function zhuoBlastDmg322(){return _nhGearProp("weizhuo322",()=>CLATSOP322.zhuotide322,"gearBlastDmg","blastDmg");}
 function zhuoBlastTeleS322(){return _nhGearProp("weizhuo322",()=>CLATSOP322.zhuotide322,"gearBlastTeleS","blastTeleS");}
 function zhuoRadius322(){ return _nhRuneProp("zhuotideWard322",()=>CLATSOP322.zhuotide322,"runeRadius","radius"); }
-function twinclatsopresoLayers322(){ const c=(G)?G.clatsop322:null; return c? (c.layers||0): 0; }
+function twinclatsopresoLayers322(){return _nhGCount("clatsop322","layers");}
 function twinclatsopresoCap322(){ return CLATSOP322.twinclatsopreso322.maxLayers; }
 function twinclatsopresoDmgMul322(){ return 1 + twinclatsopresoLayers322()*CLATSOP322.twinclatsopreso322.perDmg; }
 function twinclatsopresoSpdMul322(){ return 1 + twinclatsopresoLayers322()*CLATSOP322.twinclatsopreso322.perSpd; }
@@ -31870,9 +31879,9 @@ function bintideTeleS323(){return _nhOpProp("xunbin323",()=>TILLAMOOK323.bintide
 function bintideCycleS323(){ return TILLAMOOK323.bintide323.cycleS; }
 function bintidePressS323(){return _nhPressS(()=>TILLAMOOK323.bintide323,()=>bintideTeleS323());}
 function bintidePhaseAt323(x){ return _nhPhaseAt4(x,()=>bintidePressS323(),()=>bintideTeleS323(),()=>TILLAMOOK323.bintide323.windowS,"press","tele","window"); }
-function binPhase323(){ if(!G||!tillamookGateOpen323()) return "press"; return bintidePhaseAt323((G.time||0)%bintideCycleS323()); }
+function binPhase323(){return _nhPressPhase(()=>tillamookGateOpen323(),x=>bintidePhaseAt323(x),()=>bintideCycleS323());}
 function binPhaseLeftS323(){return _nhPhaseLeft(()=>bintideCycleS323(),x=>bintidePhaseAt323(x),()=>bintidePressS323(),()=>bintideTeleS323(),()=>TILLAMOOK323.bintide323);}
-function binLeanAng323(){ if(!G) return 0; return (Math.floor((G.time||0)/bintideCycleS323())%8)*Math.PI/4; } /* WAVE-323-TILLAMOOK：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function binLeanAng323(){return _nhLeanAng(()=>bintideCycleS323());} /* WAVE-323-TILLAMOOK：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function binLeanArrow323(){return _nhLeanArrow(()=>binLeanAng323());}
 function binDriftSpd323(){return _nhGearRuneMin(()=>TILLAMOOK323.bintide323,"driftSpd","caibin323","bintideWard323");}
 function binAgainstMul323(){return _nhGearRuneMax(()=>TILLAMOOK323.bintide323,"againstMul","caibin323","tillamookWard323");}
@@ -31880,7 +31889,7 @@ function binSpdMul323(v){return _nhLeanSpd(v,()=>binPhase323(),()=>binLeanAng323
 function binBlastDmg323(){return _nhGearProp("weibin323",()=>TILLAMOOK323.bintide323,"gearBlastDmg","blastDmg");}
 function binBlastTeleS323(){return _nhGearProp("weibin323",()=>TILLAMOOK323.bintide323,"gearBlastTeleS","blastTeleS");}
 function binRadius323(){ return _nhRuneProp("bintideWard323",()=>TILLAMOOK323.bintide323,"runeRadius","radius"); }
-function twintillamookresoLayers323(){ const c=(G)?G.tillamook323:null; return c? (c.layers||0): 0; }
+function twintillamookresoLayers323(){return _nhGCount("tillamook323","layers");}
 function twintillamookresoCap323(){ return TILLAMOOK323.twintillamookreso323.maxLayers; }
 function twintillamookresoDmgMul323(){ return 1 + twintillamookresoLayers323()*TILLAMOOK323.twintillamookreso323.perDmg; }
 function twintillamookresoSpdMul323(){ return 1 + twintillamookresoLayers323()*TILLAMOOK323.twintillamookreso323.perSpd; }
@@ -31985,9 +31994,9 @@ function xutideTeleS324(){return _nhOpProp("xunxu324",()=>MOLALA324.xutide324,"o
 function xutideCycleS324(){ return MOLALA324.xutide324.cycleS; }
 function xutidePressS324(){return _nhPressS(()=>MOLALA324.xutide324,()=>xutideTeleS324());}
 function xutidePhaseAt324(x){ return _nhPhaseAt4(x,()=>xutidePressS324(),()=>xutideTeleS324(),()=>MOLALA324.xutide324.windowS,"press","tele","window"); }
-function xuPhase324(){ if(!G||!molalaGateOpen324()) return "press"; return xutidePhaseAt324((G.time||0)%xutideCycleS324()); }
+function xuPhase324(){return _nhPressPhase(()=>molalaGateOpen324(),x=>xutidePhaseAt324(x),()=>xutideCycleS324());}
 function xuPhaseLeftS324(){return _nhPhaseLeft(()=>xutideCycleS324(),x=>xutidePhaseAt324(x),()=>xutidePressS324(),()=>xutideTeleS324(),()=>MOLALA324.xutide324);}
-function xuLeanAng324(){ if(!G) return 0; return (Math.floor((G.time||0)/xutideCycleS324())%8)*Math.PI/4; } /* WAVE-324-MOLALA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function xuLeanAng324(){return _nhLeanAng(()=>xutideCycleS324());} /* WAVE-324-MOLALA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function xuLeanArrow324(){return _nhLeanArrow(()=>xuLeanAng324());}
 function xuDriftSpd324(){return _nhGearRuneMin(()=>MOLALA324.xutide324,"driftSpd","caixu324","xutideWard324");}
 function xuAgainstMul324(){return _nhGearRuneMax(()=>MOLALA324.xutide324,"againstMul","caixu324","molalaWard324");}
@@ -31995,7 +32004,7 @@ function xuSpdMul324(v){return _nhLeanSpd(v,()=>xuPhase324(),()=>xuLeanAng324(),
 function xuBlastDmg324(){return _nhGearProp("weixu324",()=>MOLALA324.xutide324,"gearBlastDmg","blastDmg");}
 function xuBlastTeleS324(){return _nhGearProp("weixu324",()=>MOLALA324.xutide324,"gearBlastTeleS","blastTeleS");}
 function xuRadius324(){ return _nhRuneProp("xutideWard324",()=>MOLALA324.xutide324,"runeRadius","radius"); }
-function twinmolalaresoLayers324(){ const c=(G)?G.molala324:null; return c? (c.layers||0): 0; }
+function twinmolalaresoLayers324(){return _nhGCount("molala324","layers");}
 function twinmolalaresoCap324(){ return MOLALA324.twinmolalareso324.maxLayers; }
 function twinmolalaresoDmgMul324(){ return 1 + twinmolalaresoLayers324()*MOLALA324.twinmolalareso324.perDmg; }
 function twinmolalaresoSpdMul324(){ return 1 + twinmolalaresoLayers324()*MOLALA324.twinmolalareso324.perSpd; }
@@ -32100,9 +32109,9 @@ function liantideTeleS325(){return _nhOpProp("xunlian325",()=>KLICKITAT325.liant
 function liantideCycleS325(){ return KLICKITAT325.liantide325.cycleS; }
 function liantidePressS325(){return _nhPressS(()=>KLICKITAT325.liantide325,()=>liantideTeleS325());}
 function liantidePhaseAt325(x){ return _nhPhaseAt4(x,()=>liantidePressS325(),()=>liantideTeleS325(),()=>KLICKITAT325.liantide325.windowS,"press","tele","window"); }
-function lianPhase325(){ if(!G||!klickitatGateOpen325()) return "press"; return liantidePhaseAt325((G.time||0)%liantideCycleS325()); }
+function lianPhase325(){return _nhPressPhase(()=>klickitatGateOpen325(),x=>liantidePhaseAt325(x),()=>liantideCycleS325());}
 function lianPhaseLeftS325(){return _nhPhaseLeft(()=>liantideCycleS325(),x=>liantidePhaseAt325(x),()=>liantidePressS325(),()=>liantideTeleS325(),()=>KLICKITAT325.liantide325);}
-function lianLeanAng325(){ if(!G) return 0; return (Math.floor((G.time||0)/liantideCycleS325())%8)*Math.PI/4; } /* WAVE-325-KLICKITAT：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function lianLeanAng325(){return _nhLeanAng(()=>liantideCycleS325());} /* WAVE-325-KLICKITAT：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function lianLeanArrow325(){return _nhLeanArrow(()=>lianLeanAng325());}
 function lianDriftSpd325(){return _nhGearRuneMin(()=>KLICKITAT325.liantide325,"driftSpd","cailian325","liantideWard325");}
 function lianAgainstMul325(){return _nhGearRuneMax(()=>KLICKITAT325.liantide325,"againstMul","cailian325","klickitatWard325");}
@@ -32110,7 +32119,7 @@ function lianSpdMul325(v){return _nhLeanSpd(v,()=>lianPhase325(),()=>lianLeanAng
 function lianBlastDmg325(){return _nhGearProp("weilian325",()=>KLICKITAT325.liantide325,"gearBlastDmg","blastDmg");}
 function lianBlastTeleS325(){return _nhGearProp("weilian325",()=>KLICKITAT325.liantide325,"gearBlastTeleS","blastTeleS");}
 function lianRadius325(){ return _nhRuneProp("liantideWard325",()=>KLICKITAT325.liantide325,"runeRadius","radius"); }
-function twinklickitatresoLayers325(){ const c=(G)?G.klickitat325:null; return c? (c.layers||0): 0; }
+function twinklickitatresoLayers325(){return _nhGCount("klickitat325","layers");}
 function twinklickitatresoCap325(){ return KLICKITAT325.twinklickitatreso325.maxLayers; }
 function twinklickitatresoDmgMul325(){ return 1 + twinklickitatresoLayers325()*KLICKITAT325.twinklickitatreso325.perDmg; }
 function twinklickitatresoSpdMul325(){ return 1 + twinklickitatresoLayers325()*KLICKITAT325.twinklickitatreso325.perSpd; }
@@ -32215,9 +32224,9 @@ function mengtideTeleS326(){return _nhOpProp("xunmeng326",()=>KALISPEL326.mengti
 function mengtideCycleS326(){ return KALISPEL326.mengtide326.cycleS; }
 function mengtidePressS326(){return _nhPressS(()=>KALISPEL326.mengtide326,()=>mengtideTeleS326());}
 function mengtidePhaseAt326(x){ return _nhPhaseAt4(x,()=>mengtidePressS326(),()=>mengtideTeleS326(),()=>KALISPEL326.mengtide326.windowS,"press","tele","window"); }
-function mengPhase326(){ if(!G||!kalispelGateOpen326()) return "press"; return mengtidePhaseAt326((G.time||0)%mengtideCycleS326()); }
+function mengPhase326(){return _nhPressPhase(()=>kalispelGateOpen326(),x=>mengtidePhaseAt326(x),()=>mengtideCycleS326());}
 function mengPhaseLeftS326(){return _nhPhaseLeft(()=>mengtideCycleS326(),x=>mengtidePhaseAt326(x),()=>mengtidePressS326(),()=>mengtideTeleS326(),()=>KALISPEL326.mengtide326);}
-function mengLeanAng326(){ if(!G) return 0; return (Math.floor((G.time||0)/mengtideCycleS326())%8)*Math.PI/4; } /* WAVE-326-KALISPEL：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function mengLeanAng326(){return _nhLeanAng(()=>mengtideCycleS326());} /* WAVE-326-KALISPEL：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function mengLeanArrow326(){return _nhLeanArrow(()=>mengLeanAng326());}
 function mengDriftSpd326(){return _nhGearRuneMin(()=>KALISPEL326.mengtide326,"driftSpd","caimeng326","mengtideWard326");}
 function mengAgainstMul326(){return _nhGearRuneMax(()=>KALISPEL326.mengtide326,"againstMul","caimeng326","kalispelWard326");}
@@ -32225,7 +32234,7 @@ function mengSpdMul326(v){return _nhLeanSpd(v,()=>mengPhase326(),()=>mengLeanAng
 function mengBlastDmg326(){return _nhGearProp("weimeng326",()=>KALISPEL326.mengtide326,"gearBlastDmg","blastDmg");}
 function mengBlastTeleS326(){return _nhGearProp("weimeng326",()=>KALISPEL326.mengtide326,"gearBlastTeleS","blastTeleS");}
 function mengRadius326(){ return _nhRuneProp("mengtideWard326",()=>KALISPEL326.mengtide326,"runeRadius","radius"); }
-function twinkalispelresoLayers326(){ const c=(G)?G.kalispel326:null; return c? (c.layers||0): 0; }
+function twinkalispelresoLayers326(){return _nhGCount("kalispel326","layers");}
 function twinkalispelresoCap326(){ return KALISPEL326.twinkalispelreso326.maxLayers; }
 function twinkalispelresoDmgMul326(){ return 1 + twinkalispelresoLayers326()*KALISPEL326.twinkalispelreso326.perDmg; }
 function twinkalispelresoSpdMul326(){ return 1 + twinkalispelresoLayers326()*KALISPEL326.twinkalispelreso326.perSpd; }
@@ -32330,9 +32339,9 @@ function zhantideTeleS327(){return _nhOpProp("xunzhan327",()=>KOOTENAI327.zhanti
 function zhantideCycleS327(){ return KOOTENAI327.zhantide327.cycleS; }
 function zhantidePressS327(){return _nhPressS(()=>KOOTENAI327.zhantide327,()=>zhantideTeleS327());}
 function zhantidePhaseAt327(x){ return _nhPhaseAt4(x,()=>zhantidePressS327(),()=>zhantideTeleS327(),()=>KOOTENAI327.zhantide327.windowS,"press","tele","window"); }
-function zhanPhase327(){ if(!G||!kootenaiGateOpen327()) return "press"; return zhantidePhaseAt327((G.time||0)%zhantideCycleS327()); }
+function zhanPhase327(){return _nhPressPhase(()=>kootenaiGateOpen327(),x=>zhantidePhaseAt327(x),()=>zhantideCycleS327());}
 function zhanPhaseLeftS327(){return _nhPhaseLeft(()=>zhantideCycleS327(),x=>zhantidePhaseAt327(x),()=>zhantidePressS327(),()=>zhantideTeleS327(),()=>KOOTENAI327.zhantide327);}
-function zhanLeanAng327(){ if(!G) return 0; return (Math.floor((G.time||0)/zhantideCycleS327())%8)*Math.PI/4; } /* WAVE-327-KOOTENAI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function zhanLeanAng327(){return _nhLeanAng(()=>zhantideCycleS327());} /* WAVE-327-KOOTENAI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function zhanLeanArrow327(){return _nhLeanArrow(()=>zhanLeanAng327());}
 function zhanDriftSpd327(){return _nhGearRuneMin(()=>KOOTENAI327.zhantide327,"driftSpd","caizhan327","zhantideWard327");}
 function zhanAgainstMul327(){return _nhGearRuneMax(()=>KOOTENAI327.zhantide327,"againstMul","caizhan327","kootenaiWard327");}
@@ -32340,7 +32349,7 @@ function zhanSpdMul327(v){return _nhLeanSpd(v,()=>zhanPhase327(),()=>zhanLeanAng
 function zhanBlastDmg327(){return _nhGearProp("weizhan327",()=>KOOTENAI327.zhantide327,"gearBlastDmg","blastDmg");}
 function zhanBlastTeleS327(){return _nhGearProp("weizhan327",()=>KOOTENAI327.zhantide327,"gearBlastTeleS","blastTeleS");}
 function zhanRadius327(){ return _nhRuneProp("zhantideWard327",()=>KOOTENAI327.zhantide327,"runeRadius","radius"); }
-function twinkootenairesoLayers327(){ const c=(G)?G.kootenai327:null; return c? (c.layers||0): 0; }
+function twinkootenairesoLayers327(){return _nhGCount("kootenai327","layers");}
 function twinkootenairesoCap327(){ return KOOTENAI327.twinkootenaireso327.maxLayers; }
 function twinkootenairesoDmgMul327(){ return 1 + twinkootenairesoLayers327()*KOOTENAI327.twinkootenaireso327.perDmg; }
 function twinkootenairesoSpdMul327(){ return 1 + twinkootenairesoLayers327()*KOOTENAI327.twinkootenaireso327.perSpd; }
@@ -32445,9 +32454,9 @@ function miaotideTeleS328(){return _nhOpProp("xunmiao328",()=>SECWEPEMC328.miaot
 function miaotideCycleS328(){ return SECWEPEMC328.miaotide328.cycleS; }
 function miaotidePressS328(){return _nhPressS(()=>SECWEPEMC328.miaotide328,()=>miaotideTeleS328());}
 function miaotidePhaseAt328(x){ return _nhPhaseAt4(x,()=>miaotidePressS328(),()=>miaotideTeleS328(),()=>SECWEPEMC328.miaotide328.windowS,"press","tele","window"); }
-function miaoPhase328(){ if(!G||!secwepemcGateOpen328()) return "press"; return miaotidePhaseAt328((G.time||0)%miaotideCycleS328()); }
+function miaoPhase328(){return _nhPressPhase(()=>secwepemcGateOpen328(),x=>miaotidePhaseAt328(x),()=>miaotideCycleS328());}
 function miaoPhaseLeftS328(){return _nhPhaseLeft(()=>miaotideCycleS328(),x=>miaotidePhaseAt328(x),()=>miaotidePressS328(),()=>miaotideTeleS328(),()=>SECWEPEMC328.miaotide328);}
-function miaoLeanAng328(){ if(!G) return 0; return (Math.floor((G.time||0)/miaotideCycleS328())%8)*Math.PI/4; } /* WAVE-328-SECWEPEMC：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function miaoLeanAng328(){return _nhLeanAng(()=>miaotideCycleS328());} /* WAVE-328-SECWEPEMC：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function miaoLeanArrow328(){return _nhLeanArrow(()=>miaoLeanAng328());}
 function miaoDriftSpd328(){return _nhGearRuneMin(()=>SECWEPEMC328.miaotide328,"driftSpd","caimiao328","miaotideWard328");}
 function miaoAgainstMul328(){return _nhGearRuneMax(()=>SECWEPEMC328.miaotide328,"againstMul","caimiao328","secwepemcWard328");}
@@ -32455,7 +32464,7 @@ function miaoSpdMul328(v){return _nhLeanSpd(v,()=>miaoPhase328(),()=>miaoLeanAng
 function miaoBlastDmg328(){return _nhGearProp("weimiao328",()=>SECWEPEMC328.miaotide328,"gearBlastDmg","blastDmg");}
 function miaoBlastTeleS328(){return _nhGearProp("weimiao328",()=>SECWEPEMC328.miaotide328,"gearBlastTeleS","blastTeleS");}
 function miaoRadius328(){ return _nhRuneProp("miaotideWard328",()=>SECWEPEMC328.miaotide328,"runeRadius","radius"); }
-function twinsecwepemcresoLayers328(){ const c=(G)?G.secwepemc328:null; return c? (c.layers||0): 0; }
+function twinsecwepemcresoLayers328(){return _nhGCount("secwepemc328","layers");}
 function twinsecwepemcresoCap328(){ return SECWEPEMC328.twinsecwepemcreso328.maxLayers; }
 function twinsecwepemcresoDmgMul328(){ return 1 + twinsecwepemcresoLayers328()*SECWEPEMC328.twinsecwepemcreso328.perDmg; }
 function twinsecwepemcresoSpdMul328(){ return 1 + twinsecwepemcresoLayers328()*SECWEPEMC328.twinsecwepemcreso328.perSpd; }
@@ -32560,9 +32569,9 @@ function xiaotideTeleS329(){return _nhOpProp("xunxiao329",()=>SYILX329.xiaotide3
 function xiaotideCycleS329(){ return SYILX329.xiaotide329.cycleS; }
 function xiaotidePressS329(){return _nhPressS(()=>SYILX329.xiaotide329,()=>xiaotideTeleS329());}
 function xiaotidePhaseAt329(x){ return _nhPhaseAt4(x,()=>xiaotidePressS329(),()=>xiaotideTeleS329(),()=>SYILX329.xiaotide329.windowS,"press","tele","window"); }
-function xiaoPhase329(){ if(!G||!syilxGateOpen329()) return "press"; return xiaotidePhaseAt329((G.time||0)%xiaotideCycleS329()); }
+function xiaoPhase329(){return _nhPressPhase(()=>syilxGateOpen329(),x=>xiaotidePhaseAt329(x),()=>xiaotideCycleS329());}
 function xiaoPhaseLeftS329(){return _nhPhaseLeft(()=>xiaotideCycleS329(),x=>xiaotidePhaseAt329(x),()=>xiaotidePressS329(),()=>xiaotideTeleS329(),()=>SYILX329.xiaotide329);}
-function xiaoLeanAng329(){ if(!G) return 0; return (Math.floor((G.time||0)/xiaotideCycleS329())%8)*Math.PI/4; } /* WAVE-329-SYILX：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function xiaoLeanAng329(){return _nhLeanAng(()=>xiaotideCycleS329());} /* WAVE-329-SYILX：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function xiaoLeanArrow329(){return _nhLeanArrow(()=>xiaoLeanAng329());}
 function xiaoDriftSpd329(){return _nhGearRuneMin(()=>SYILX329.xiaotide329,"driftSpd","caixiao329","xiaotideWard329");}
 function xiaoAgainstMul329(){return _nhGearRuneMax(()=>SYILX329.xiaotide329,"againstMul","caixiao329","syilxWard329");}
@@ -32570,7 +32579,7 @@ function xiaoSpdMul329(v){return _nhLeanSpd(v,()=>xiaoPhase329(),()=>xiaoLeanAng
 function xiaoBlastDmg329(){return _nhGearProp("weixiao329",()=>SYILX329.xiaotide329,"gearBlastDmg","blastDmg");}
 function xiaoBlastTeleS329(){return _nhGearProp("weixiao329",()=>SYILX329.xiaotide329,"gearBlastTeleS","blastTeleS");}
 function xiaoRadius329(){ return _nhRuneProp("xiaotideWard329",()=>SYILX329.xiaotide329,"runeRadius","radius"); }
-function twinsyilxresoLayers329(){ const c=(G)?G.syilx329:null; return c? (c.layers||0): 0; }
+function twinsyilxresoLayers329(){return _nhGCount("syilx329","layers");}
 function twinsyilxresoCap329(){ return SYILX329.twinsyilxreso329.maxLayers; }
 function twinsyilxresoDmgMul329(){ return 1 + twinsyilxresoLayers329()*SYILX329.twinsyilxreso329.perDmg; }
 function twinsyilxresoSpdMul329(){ return 1 + twinsyilxresoLayers329()*SYILX329.twinsyilxreso329.perSpd; }
@@ -32675,9 +32684,9 @@ function yantideTeleS330(){return _nhOpProp("xunyan330",()=>GITXSAN330.yantide33
 function yantideCycleS330(){ return GITXSAN330.yantide330.cycleS; }
 function yantidePressS330(){return _nhPressS(()=>GITXSAN330.yantide330,()=>yantideTeleS330());}
 function yantidePhaseAt330(x){ return _nhPhaseAt4(x,()=>yantidePressS330(),()=>yantideTeleS330(),()=>GITXSAN330.yantide330.windowS,"press","tele","window"); }
-function yanPhase330(){ if(!G||!gitxsanGateOpen330()) return "press"; return yantidePhaseAt330((G.time||0)%yantideCycleS330()); }
+function yanPhase330(){return _nhPressPhase(()=>gitxsanGateOpen330(),x=>yantidePhaseAt330(x),()=>yantideCycleS330());}
 function yanPhaseLeftS330(){return _nhPhaseLeft(()=>yantideCycleS330(),x=>yantidePhaseAt330(x),()=>yantidePressS330(),()=>yantideTeleS330(),()=>GITXSAN330.yantide330);}
-function yanLeanAng330(){ if(!G) return 0; return (Math.floor((G.time||0)/yantideCycleS330())%8)*Math.PI/4; } /* WAVE-330-GITXSAN：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function yanLeanAng330(){return _nhLeanAng(()=>yantideCycleS330());} /* WAVE-330-GITXSAN：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function yanLeanArrow330(){return _nhLeanArrow(()=>yanLeanAng330());}
 function yanDriftSpd330(){return _nhGearRuneMin(()=>GITXSAN330.yantide330,"driftSpd","caiyan330","yantideWard330");}
 function yanAgainstMul330(){return _nhGearRuneMax(()=>GITXSAN330.yantide330,"againstMul","caiyan330","gitxsanWard330");}
@@ -32685,7 +32694,7 @@ function yanSpdMul330(v){return _nhLeanSpd(v,()=>yanPhase330(),()=>yanLeanAng330
 function yanBlastDmg330(){return _nhGearProp("weiyan330",()=>GITXSAN330.yantide330,"gearBlastDmg","blastDmg");}
 function yanBlastTeleS330(){return _nhGearProp("weiyan330",()=>GITXSAN330.yantide330,"gearBlastTeleS","blastTeleS");}
 function yanRadius330(){ return _nhRuneProp("yantideWard330",()=>GITXSAN330.yantide330,"runeRadius","radius"); }
-function twingitxsanresoLayers330(){ const c=(G)?G.gitxsan330:null; return c? (c.layers||0): 0; }
+function twingitxsanresoLayers330(){return _nhGCount("gitxsan330","layers");}
 function twingitxsanresoCap330(){ return GITXSAN330.twingitxsanreso330.maxLayers; }
 function twingitxsanresoDmgMul330(){ return 1 + twingitxsanresoLayers330()*GITXSAN330.twingitxsanreso330.perDmg; }
 function twingitxsanresoSpdMul330(){ return 1 + twingitxsanresoLayers330()*GITXSAN330.twingitxsanreso330.perSpd; }
@@ -32790,9 +32799,9 @@ function tantideTeleS331(){return _nhOpProp("xuntan331",()=>NISGA331.tantide331,
 function tantideCycleS331(){ return NISGA331.tantide331.cycleS; }
 function tantidePressS331(){return _nhPressS(()=>NISGA331.tantide331,()=>tantideTeleS331());}
 function tantidePhaseAt331(x){ return _nhPhaseAt4(x,()=>tantidePressS331(),()=>tantideTeleS331(),()=>NISGA331.tantide331.windowS,"press","tele","window"); }
-function tanPhase331(){ if(!G||!nisgaGateOpen331()) return "press"; return tantidePhaseAt331((G.time||0)%tantideCycleS331()); }
+function tanPhase331(){return _nhPressPhase(()=>nisgaGateOpen331(),x=>tantidePhaseAt331(x),()=>tantideCycleS331());}
 function tanPhaseLeftS331(){return _nhPhaseLeft(()=>tantideCycleS331(),x=>tantidePhaseAt331(x),()=>tantidePressS331(),()=>tantideTeleS331(),()=>NISGA331.tantide331);}
-function tanLeanAng331(){ if(!G) return 0; return (Math.floor((G.time||0)/tantideCycleS331())%8)*Math.PI/4; } /* WAVE-331-NISGA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function tanLeanAng331(){return _nhLeanAng(()=>tantideCycleS331());} /* WAVE-331-NISGA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function tanLeanArrow331(){return _nhLeanArrow(()=>tanLeanAng331());}
 function tanDriftSpd331(){return _nhGearRuneMin(()=>NISGA331.tantide331,"driftSpd","caitan331","tantideWard331");}
 function tanAgainstMul331(){return _nhGearRuneMax(()=>NISGA331.tantide331,"againstMul","caitan331","nisgaWard331");}
@@ -32800,7 +32809,7 @@ function tanSpdMul331(v){return _nhLeanSpd(v,()=>tanPhase331(),()=>tanLeanAng331
 function tanBlastDmg331(){return _nhGearProp("weitan331",()=>NISGA331.tantide331,"gearBlastDmg","blastDmg");}
 function tanBlastTeleS331(){return _nhGearProp("weitan331",()=>NISGA331.tantide331,"gearBlastTeleS","blastTeleS");}
 function tanRadius331(){ return _nhRuneProp("tantideWard331",()=>NISGA331.tantide331,"runeRadius","radius"); }
-function twinnisgaresoLayers331(){ const c=(G)?G.nisga331:null; return c? (c.layers||0): 0; }
+function twinnisgaresoLayers331(){return _nhGCount("nisga331","layers");}
 function twinnisgaresoCap331(){ return NISGA331.twinnisgareso331.maxLayers; }
 function twinnisgaresoDmgMul331(){ return 1 + twinnisgaresoLayers331()*NISGA331.twinnisgareso331.perDmg; }
 function twinnisgaresoSpdMul331(){ return 1 + twinnisgaresoLayers331()*NISGA331.twinnisgareso331.perSpd; }
@@ -32905,9 +32914,9 @@ function pangtideTeleS332(){return _nhOpProp("xunpang332",()=>HAISLA332.pangtide
 function pangtideCycleS332(){ return HAISLA332.pangtide332.cycleS; }
 function pangtidePressS332(){return _nhPressS(()=>HAISLA332.pangtide332,()=>pangtideTeleS332());}
 function pangtidePhaseAt332(x){ return _nhPhaseAt4(x,()=>pangtidePressS332(),()=>pangtideTeleS332(),()=>HAISLA332.pangtide332.windowS,"press","tele","window"); }
-function pangPhase332(){ if(!G||!haislaGateOpen332()) return "press"; return pangtidePhaseAt332((G.time||0)%pangtideCycleS332()); }
+function pangPhase332(){return _nhPressPhase(()=>haislaGateOpen332(),x=>pangtidePhaseAt332(x),()=>pangtideCycleS332());}
 function pangPhaseLeftS332(){return _nhPhaseLeft(()=>pangtideCycleS332(),x=>pangtidePhaseAt332(x),()=>pangtidePressS332(),()=>pangtideTeleS332(),()=>HAISLA332.pangtide332);}
-function pangLeanAng332(){ if(!G) return 0; return (Math.floor((G.time||0)/pangtideCycleS332())%8)*Math.PI/4; } /* WAVE-332-HAISLA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function pangLeanAng332(){return _nhLeanAng(()=>pangtideCycleS332());} /* WAVE-332-HAISLA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function pangLeanArrow332(){return _nhLeanArrow(()=>pangLeanAng332());}
 function pangDriftSpd332(){return _nhGearRuneMin(()=>HAISLA332.pangtide332,"driftSpd","caipang332","pangtideWard332");}
 function pangAgainstMul332(){return _nhGearRuneMax(()=>HAISLA332.pangtide332,"againstMul","caipang332","haislaWard332");}
@@ -32915,7 +32924,7 @@ function pangSpdMul332(v){return _nhLeanSpd(v,()=>pangPhase332(),()=>pangLeanAng
 function pangBlastDmg332(){return _nhGearProp("weipang332",()=>HAISLA332.pangtide332,"gearBlastDmg","blastDmg");}
 function pangBlastTeleS332(){return _nhGearProp("weipang332",()=>HAISLA332.pangtide332,"gearBlastTeleS","blastTeleS");}
 function pangRadius332(){ return _nhRuneProp("pangtideWard332",()=>HAISLA332.pangtide332,"runeRadius","radius"); }
-function twinhaislaresoLayers332(){ const c=(G)?G.haisla332:null; return c? (c.layers||0): 0; }
+function twinhaislaresoLayers332(){return _nhGCount("haisla332","layers");}
 function twinhaislaresoCap332(){ return HAISLA332.twinhaislareso332.maxLayers; }
 function twinhaislaresoDmgMul332(){ return 1 + twinhaislaresoLayers332()*HAISLA332.twinhaislareso332.perDmg; }
 function twinhaislaresoSpdMul332(){ return 1 + twinhaislaresoLayers332()*HAISLA332.twinhaislareso332.perSpd; }
@@ -33020,9 +33029,9 @@ function paitideTeleS333(){return _nhOpProp("xunpai333",()=>HEILTSUK333.paitide3
 function paitideCycleS333(){ return HEILTSUK333.paitide333.cycleS; }
 function paitidePressS333(){return _nhPressS(()=>HEILTSUK333.paitide333,()=>paitideTeleS333());}
 function paitidePhaseAt333(x){ return _nhPhaseAt4(x,()=>paitidePressS333(),()=>paitideTeleS333(),()=>HEILTSUK333.paitide333.windowS,"press","tele","window"); }
-function paiPhase333(){ if(!G||!heiltsukGateOpen333()) return "press"; return paitidePhaseAt333((G.time||0)%paitideCycleS333()); }
+function paiPhase333(){return _nhPressPhase(()=>heiltsukGateOpen333(),x=>paitidePhaseAt333(x),()=>paitideCycleS333());}
 function paiPhaseLeftS333(){return _nhPhaseLeft(()=>paitideCycleS333(),x=>paitidePhaseAt333(x),()=>paitidePressS333(),()=>paitideTeleS333(),()=>HEILTSUK333.paitide333);}
-function paiLeanAng333(){ if(!G) return 0; return (Math.floor((G.time||0)/paitideCycleS333())%8)*Math.PI/4; } /* WAVE-333-HEILTSUK：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function paiLeanAng333(){return _nhLeanAng(()=>paitideCycleS333());} /* WAVE-333-HEILTSUK：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function paiLeanArrow333(){return _nhLeanArrow(()=>paiLeanAng333());}
 function paiDriftSpd333(){return _nhGearRuneMin(()=>HEILTSUK333.paitide333,"driftSpd","caipai333","paitideWard333");}
 function paiAgainstMul333(){return _nhGearRuneMax(()=>HEILTSUK333.paitide333,"againstMul","caipai333","heiltsukWard333");}
@@ -33030,7 +33039,7 @@ function paiSpdMul333(v){return _nhLeanSpd(v,()=>paiPhase333(),()=>paiLeanAng333
 function paiBlastDmg333(){return _nhGearProp("weipai333",()=>HEILTSUK333.paitide333,"gearBlastDmg","blastDmg");}
 function paiBlastTeleS333(){return _nhGearProp("weipai333",()=>HEILTSUK333.paitide333,"gearBlastTeleS","blastTeleS");}
 function paiRadius333(){ return _nhRuneProp("paitideWard333",()=>HEILTSUK333.paitide333,"runeRadius","radius"); }
-function twinheiltsukresoLayers333(){ const c=(G)?G.heiltsuk333:null; return c? (c.layers||0): 0; }
+function twinheiltsukresoLayers333(){return _nhGCount("heiltsuk333","layers");}
 function twinheiltsukresoCap333(){ return HEILTSUK333.twinheiltsukreso333.maxLayers; }
 function twinheiltsukresoDmgMul333(){ return 1 + twinheiltsukresoLayers333()*HEILTSUK333.twinheiltsukreso333.perDmg; }
 function twinheiltsukresoSpdMul333(){ return 1 + twinheiltsukresoLayers333()*HEILTSUK333.twinheiltsukreso333.perSpd; }
@@ -33135,9 +33144,9 @@ function taotideTeleS334(){return _nhOpProp("xuntao334",()=>MAKAH334.taotide334,
 function taotideCycleS334(){ return MAKAH334.taotide334.cycleS; }
 function taotidePressS334(){return _nhPressS(()=>MAKAH334.taotide334,()=>taotideTeleS334());}
 function taotidePhaseAt334(x){ return _nhPhaseAt4(x,()=>taotidePressS334(),()=>taotideTeleS334(),()=>MAKAH334.taotide334.windowS,"press","tele","window"); }
-function taoPhase334(){ if(!G||!makahGateOpen334()) return "press"; return taotidePhaseAt334((G.time||0)%taotideCycleS334()); }
+function taoPhase334(){return _nhPressPhase(()=>makahGateOpen334(),x=>taotidePhaseAt334(x),()=>taotideCycleS334());}
 function taoPhaseLeftS334(){return _nhPhaseLeft(()=>taotideCycleS334(),x=>taotidePhaseAt334(x),()=>taotidePressS334(),()=>taotideTeleS334(),()=>MAKAH334.taotide334);}
-function taoLeanAng334(){ if(!G) return 0; return (Math.floor((G.time||0)/taotideCycleS334())%8)*Math.PI/4; } /* WAVE-334-MAKAH：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function taoLeanAng334(){return _nhLeanAng(()=>taotideCycleS334());} /* WAVE-334-MAKAH：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function taoLeanArrow334(){return _nhLeanArrow(()=>taoLeanAng334());}
 function taoDriftSpd334(){return _nhGearRuneMin(()=>MAKAH334.taotide334,"driftSpd","caitao334","taotideWard334");}
 function taoAgainstMul334(){return _nhGearRuneMax(()=>MAKAH334.taotide334,"againstMul","caitao334","makahWard334");}
@@ -33145,7 +33154,7 @@ function taoSpdMul334(v){return _nhLeanSpd(v,()=>taoPhase334(),()=>taoLeanAng334
 function taoBlastDmg334(){return _nhGearProp("weitao334",()=>MAKAH334.taotide334,"gearBlastDmg","blastDmg");}
 function taoBlastTeleS334(){return _nhGearProp("weitao334",()=>MAKAH334.taotide334,"gearBlastTeleS","blastTeleS");}
 function taoRadius334(){ return _nhRuneProp("taotideWard334",()=>MAKAH334.taotide334,"runeRadius","radius"); }
-function twinmakahresoLayers334(){ const c=(G)?G.makah334:null; return c? (c.layers||0): 0; }
+function twinmakahresoLayers334(){return _nhGCount("makah334","layers");}
 function twinmakahresoCap334(){ return MAKAH334.twinmakahreso334.maxLayers; }
 function twinmakahresoDmgMul334(){ return 1 + twinmakahresoLayers334()*MAKAH334.twinmakahreso334.perDmg; }
 function twinmakahresoSpdMul334(){ return 1 + twinmakahresoLayers334()*MAKAH334.twinmakahreso334.perSpd; }
@@ -33250,9 +33259,9 @@ function haotideTeleS335(){return _nhOpProp("xunhao335",()=>QUILEUTE335.haotide3
 function haotideCycleS335(){ return QUILEUTE335.haotide335.cycleS; }
 function haotidePressS335(){return _nhPressS(()=>QUILEUTE335.haotide335,()=>haotideTeleS335());}
 function haotidePhaseAt335(x){ return _nhPhaseAt4(x,()=>haotidePressS335(),()=>haotideTeleS335(),()=>QUILEUTE335.haotide335.windowS,"press","tele","window"); }
-function haoPhase335(){ if(!G||!quileuteGateOpen335()) return "press"; return haotidePhaseAt335((G.time||0)%haotideCycleS335()); }
+function haoPhase335(){return _nhPressPhase(()=>quileuteGateOpen335(),x=>haotidePhaseAt335(x),()=>haotideCycleS335());}
 function haoPhaseLeftS335(){return _nhPhaseLeft(()=>haotideCycleS335(),x=>haotidePhaseAt335(x),()=>haotidePressS335(),()=>haotideTeleS335(),()=>QUILEUTE335.haotide335);}
-function haoLeanAng335(){ if(!G) return 0; return (Math.floor((G.time||0)/haotideCycleS335())%8)*Math.PI/4; } /* WAVE-335-QUILEUTE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function haoLeanAng335(){return _nhLeanAng(()=>haotideCycleS335());} /* WAVE-335-QUILEUTE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function haoLeanArrow335(){return _nhLeanArrow(()=>haoLeanAng335());}
 function haoDriftSpd335(){return _nhGearRuneMin(()=>QUILEUTE335.haotide335,"driftSpd","caihao335","haotideWard335");}
 function haoAgainstMul335(){return _nhGearRuneMax(()=>QUILEUTE335.haotide335,"againstMul","caihao335","quileuteWard335");}
@@ -33260,7 +33269,7 @@ function haoSpdMul335(v){return _nhLeanSpd(v,()=>haoPhase335(),()=>haoLeanAng335
 function haoBlastDmg335(){return _nhGearProp("weihao335",()=>QUILEUTE335.haotide335,"gearBlastDmg","blastDmg");}
 function haoBlastTeleS335(){return _nhGearProp("weihao335",()=>QUILEUTE335.haotide335,"gearBlastTeleS","blastTeleS");}
 function haoRadius335(){ return _nhRuneProp("haotideWard335",()=>QUILEUTE335.haotide335,"runeRadius","radius"); }
-function twinquileuteresoLayers335(){ const c=(G)?G.quileute335:null; return c? (c.layers||0): 0; }
+function twinquileuteresoLayers335(){return _nhGCount("quileute335","layers");}
 function twinquileuteresoCap335(){ return QUILEUTE335.twinquileutereso335.maxLayers; }
 function twinquileuteresoDmgMul335(){ return 1 + twinquileuteresoLayers335()*QUILEUTE335.twinquileutereso335.perDmg; }
 function twinquileuteresoSpdMul335(){ return 1 + twinquileuteresoLayers335()*QUILEUTE335.twinquileutereso335.perSpd; }
@@ -33365,9 +33374,9 @@ function haotideTeleS336(){return _nhOpProp("xunhao336",()=>QUINAULT336.haotide3
 function haotideCycleS336(){ return QUINAULT336.haotide336.cycleS; }
 function haotidePressS336(){return _nhPressS(()=>QUINAULT336.haotide336,()=>haotideTeleS336());}
 function haotidePhaseAt336(x){ return _nhPhaseAt4(x,()=>haotidePressS336(),()=>haotideTeleS336(),()=>QUINAULT336.haotide336.windowS,"press","tele","window"); }
-function haoPhase336(){ if(!G||!quinaultGateOpen336()) return "press"; return haotidePhaseAt336((G.time||0)%haotideCycleS336()); }
+function haoPhase336(){return _nhPressPhase(()=>quinaultGateOpen336(),x=>haotidePhaseAt336(x),()=>haotideCycleS336());}
 function haoPhaseLeftS336(){return _nhPhaseLeft(()=>haotideCycleS336(),x=>haotidePhaseAt336(x),()=>haotidePressS336(),()=>haotideTeleS336(),()=>QUINAULT336.haotide336);}
-function haoLeanAng336(){ if(!G) return 0; return (Math.floor((G.time||0)/haotideCycleS336())%8)*Math.PI/4; } /* WAVE-336-QUINAULT：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function haoLeanAng336(){return _nhLeanAng(()=>haotideCycleS336());} /* WAVE-336-QUINAULT：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function haoLeanArrow336(){return _nhLeanArrow(()=>haoLeanAng336());}
 function haoDriftSpd336(){return _nhGearRuneMin(()=>QUINAULT336.haotide336,"driftSpd","caihao336","haotideWard336");}
 function haoAgainstMul336(){return _nhGearRuneMax(()=>QUINAULT336.haotide336,"againstMul","caihao336","quinaultWard336");}
@@ -33375,7 +33384,7 @@ function haoSpdMul336(v){return _nhLeanSpd(v,()=>haoPhase336(),()=>haoLeanAng336
 function haoBlastDmg336(){return _nhGearProp("weihao336",()=>QUINAULT336.haotide336,"gearBlastDmg","blastDmg");}
 function haoBlastTeleS336(){return _nhGearProp("weihao336",()=>QUINAULT336.haotide336,"gearBlastTeleS","blastTeleS");}
 function haoRadius336(){ return _nhRuneProp("haotideWard336",()=>QUINAULT336.haotide336,"runeRadius","radius"); }
-function twinquinaultresoLayers336(){ const c=(G)?G.quinault336:null; return c? (c.layers||0): 0; }
+function twinquinaultresoLayers336(){return _nhGCount("quinault336","layers");}
 function twinquinaultresoCap336(){ return QUINAULT336.twinquinaultreso336.maxLayers; }
 function twinquinaultresoDmgMul336(){ return 1 + twinquinaultresoLayers336()*QUINAULT336.twinquinaultreso336.perDmg; }
 function twinquinaultresoSpdMul336(){ return 1 + twinquinaultresoLayers336()*QUINAULT336.twinquinaultreso336.perSpd; }
@@ -33480,9 +33489,9 @@ function shantideTeleS337(){return _nhOpProp("xunshan337",()=>CHEHALIS337.shanti
 function shantideCycleS337(){ return CHEHALIS337.shantide337.cycleS; }
 function shantidePressS337(){return _nhPressS(()=>CHEHALIS337.shantide337,()=>shantideTeleS337());}
 function shantidePhaseAt337(x){ return _nhPhaseAt4(x,()=>shantidePressS337(),()=>shantideTeleS337(),()=>CHEHALIS337.shantide337.windowS,"press","tele","window"); }
-function shanPhase337(){ if(!G||!chehalisGateOpen337()) return "press"; return shantidePhaseAt337((G.time||0)%shantideCycleS337()); }
+function shanPhase337(){return _nhPressPhase(()=>chehalisGateOpen337(),x=>shantidePhaseAt337(x),()=>shantideCycleS337());}
 function shanPhaseLeftS337(){return _nhPhaseLeft(()=>shantideCycleS337(),x=>shantidePhaseAt337(x),()=>shantidePressS337(),()=>shantideTeleS337(),()=>CHEHALIS337.shantide337);}
-function shanLeanAng337(){ if(!G) return 0; return (Math.floor((G.time||0)/shantideCycleS337())%8)*Math.PI/4; } /* WAVE-337-CHEHALIS：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function shanLeanAng337(){return _nhLeanAng(()=>shantideCycleS337());} /* WAVE-337-CHEHALIS：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function shanLeanArrow337(){return _nhLeanArrow(()=>shanLeanAng337());}
 function shanDriftSpd337(){return _nhGearRuneMin(()=>CHEHALIS337.shantide337,"driftSpd","caishan337","shantideWard337");}
 function shanAgainstMul337(){return _nhGearRuneMax(()=>CHEHALIS337.shantide337,"againstMul","caishan337","chehalisWard337");}
@@ -33490,7 +33499,7 @@ function shanSpdMul337(v){return _nhLeanSpd(v,()=>shanPhase337(),()=>shanLeanAng
 function shanBlastDmg337(){return _nhGearProp("weishan337",()=>CHEHALIS337.shantide337,"gearBlastDmg","blastDmg");}
 function shanBlastTeleS337(){return _nhGearProp("weishan337",()=>CHEHALIS337.shantide337,"gearBlastTeleS","blastTeleS");}
 function shanRadius337(){ return _nhRuneProp("shantideWard337",()=>CHEHALIS337.shantide337,"runeRadius","radius"); }
-function twinchehalisresoLayers337(){ const c=(G)?G.chehalis337:null; return c? (c.layers||0): 0; }
+function twinchehalisresoLayers337(){return _nhGCount("chehalis337","layers");}
 function twinchehalisresoCap337(){ return CHEHALIS337.twinchehalisreso337.maxLayers; }
 function twinchehalisresoDmgMul337(){ return 1 + twinchehalisresoLayers337()*CHEHALIS337.twinchehalisreso337.perDmg; }
 function twinchehalisresoSpdMul337(){ return 1 + twinchehalisresoLayers337()*CHEHALIS337.twinchehalisreso337.perSpd; }
@@ -33595,9 +33604,9 @@ function tongtideTeleS338(){return _nhOpProp("xuntong338",()=>SKOKOMISH338.tongt
 function tongtideCycleS338(){ return SKOKOMISH338.tongtide338.cycleS; }
 function tongtidePressS338(){return _nhPressS(()=>SKOKOMISH338.tongtide338,()=>tongtideTeleS338());}
 function tongtidePhaseAt338(x){ return _nhPhaseAt4(x,()=>tongtidePressS338(),()=>tongtideTeleS338(),()=>SKOKOMISH338.tongtide338.windowS,"press","tele","window"); }
-function tongPhase338(){ if(!G||!skokomishGateOpen338()) return "press"; return tongtidePhaseAt338((G.time||0)%tongtideCycleS338()); }
+function tongPhase338(){return _nhPressPhase(()=>skokomishGateOpen338(),x=>tongtidePhaseAt338(x),()=>tongtideCycleS338());}
 function tongPhaseLeftS338(){return _nhPhaseLeft(()=>tongtideCycleS338(),x=>tongtidePhaseAt338(x),()=>tongtidePressS338(),()=>tongtideTeleS338(),()=>SKOKOMISH338.tongtide338);}
-function tongLeanAng338(){ if(!G) return 0; return (Math.floor((G.time||0)/tongtideCycleS338())%8)*Math.PI/4; } /* WAVE-338-SKOKOMISH：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function tongLeanAng338(){return _nhLeanAng(()=>tongtideCycleS338());} /* WAVE-338-SKOKOMISH：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function tongLeanArrow338(){return _nhLeanArrow(()=>tongLeanAng338());}
 function tongDriftSpd338(){return _nhGearRuneMin(()=>SKOKOMISH338.tongtide338,"driftSpd","caitong338","tongtideWard338");}
 function tongAgainstMul338(){return _nhGearRuneMax(()=>SKOKOMISH338.tongtide338,"againstMul","caitong338","skokomishWard338");}
@@ -33605,7 +33614,7 @@ function tongSpdMul338(v){return _nhLeanSpd(v,()=>tongPhase338(),()=>tongLeanAng
 function tongBlastDmg338(){return _nhGearProp("weitong338",()=>SKOKOMISH338.tongtide338,"gearBlastDmg","blastDmg");}
 function tongBlastTeleS338(){return _nhGearProp("weitong338",()=>SKOKOMISH338.tongtide338,"gearBlastTeleS","blastTeleS");}
 function tongRadius338(){ return _nhRuneProp("tongtideWard338",()=>SKOKOMISH338.tongtide338,"runeRadius","radius"); }
-function twinskokomishresoLayers338(){ const c=(G)?G.skokomish338:null; return c? (c.layers||0): 0; }
+function twinskokomishresoLayers338(){return _nhGCount("skokomish338","layers");}
 function twinskokomishresoCap338(){ return SKOKOMISH338.twinskokomishreso338.maxLayers; }
 function twinskokomishresoDmgMul338(){ return 1 + twinskokomishresoLayers338()*SKOKOMISH338.twinskokomishreso338.perDmg; }
 function twinskokomishresoSpdMul338(){ return 1 + twinskokomishresoLayers338()*SKOKOMISH338.twinskokomishreso338.perSpd; }
@@ -33709,9 +33718,9 @@ function haotideTeleS339(){return _nhOpProp("xunhao339",()=>SQUAXIN339.haotide33
 function haotideCycleS339(){ return SQUAXIN339.haotide339.cycleS; }
 function haotidePressS339(){return _nhPressS(()=>SQUAXIN339.haotide339,()=>haotideTeleS339());}
 function haotidePhaseAt339(x){ return _nhPhaseAt4(x,()=>haotidePressS339(),()=>haotideTeleS339(),()=>SQUAXIN339.haotide339.windowS,"press","tele","window"); }
-function haoPhase339(){ if(!G||!squaxinGateOpen339()) return "press"; return haotidePhaseAt339((G.time||0)%haotideCycleS339()); }
+function haoPhase339(){return _nhPressPhase(()=>squaxinGateOpen339(),x=>haotidePhaseAt339(x),()=>haotideCycleS339());}
 function haoPhaseLeftS339(){return _nhPhaseLeft(()=>haotideCycleS339(),x=>haotidePhaseAt339(x),()=>haotidePressS339(),()=>haotideTeleS339(),()=>SQUAXIN339.haotide339);}
-function haoLeanAng339(){ if(!G) return 0; return (Math.floor((G.time||0)/haotideCycleS339())%8)*Math.PI/4; } /* WAVE-339-SQUAXIN：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function haoLeanAng339(){return _nhLeanAng(()=>haotideCycleS339());} /* WAVE-339-SQUAXIN：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function haoLeanArrow339(){return _nhLeanArrow(()=>haoLeanAng339());}
 function haoDriftSpd339(){return _nhGearRuneMin(()=>SQUAXIN339.haotide339,"driftSpd","caihao339","haotideWard339");}
 function haoAgainstMul339(){return _nhGearRuneMax(()=>SQUAXIN339.haotide339,"againstMul","caihao339","squaxinWard339");}
@@ -33719,7 +33728,7 @@ function haoSpdMul339(v){return _nhLeanSpd(v,()=>haoPhase339(),()=>haoLeanAng339
 function haoBlastDmg339(){return _nhGearProp("weihao339",()=>SQUAXIN339.haotide339,"gearBlastDmg","blastDmg");}
 function haoBlastTeleS339(){return _nhGearProp("weihao339",()=>SQUAXIN339.haotide339,"gearBlastTeleS","blastTeleS");}
 function haoRadius339(){ return _nhRuneProp("haotideWard339",()=>SQUAXIN339.haotide339,"runeRadius","radius"); }
-function twinsquaxinresoLayers339(){ const c=(G)?G.squaxin339:null; return c? (c.layers||0): 0; }
+function twinsquaxinresoLayers339(){return _nhGCount("squaxin339","layers");}
 function twinsquaxinresoCap339(){ return SQUAXIN339.twinsquaxinreso339.maxLayers; }
 function twinsquaxinresoDmgMul339(){ return 1 + twinsquaxinresoLayers339()*SQUAXIN339.twinsquaxinreso339.perDmg; }
 function twinsquaxinresoSpdMul339(){ return 1 + twinsquaxinresoLayers339()*SQUAXIN339.twinsquaxinreso339.perSpd; }
@@ -33823,9 +33832,9 @@ function yingtideTeleS340(){return _nhOpProp("xunying340",()=>NISQUALLY340.yingt
 function yingtideCycleS340(){ return NISQUALLY340.yingtide340.cycleS; }
 function yingtidePressS340(){return _nhPressS(()=>NISQUALLY340.yingtide340,()=>yingtideTeleS340());}
 function yingtidePhaseAt340(x){ return _nhPhaseAt4(x,()=>yingtidePressS340(),()=>yingtideTeleS340(),()=>NISQUALLY340.yingtide340.windowS,"press","tele","window"); }
-function yingPhase340(){ if(!G||!nisquallyGateOpen340()) return "press"; return yingtidePhaseAt340((G.time||0)%yingtideCycleS340()); }
+function yingPhase340(){return _nhPressPhase(()=>nisquallyGateOpen340(),x=>yingtidePhaseAt340(x),()=>yingtideCycleS340());}
 function yingPhaseLeftS340(){return _nhPhaseLeft(()=>yingtideCycleS340(),x=>yingtidePhaseAt340(x),()=>yingtidePressS340(),()=>yingtideTeleS340(),()=>NISQUALLY340.yingtide340);}
-function yingLeanAng340(){ if(!G) return 0; return (Math.floor((G.time||0)/yingtideCycleS340())%8)*Math.PI/4; } /* WAVE-340-NISQUALLY：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function yingLeanAng340(){return _nhLeanAng(()=>yingtideCycleS340());} /* WAVE-340-NISQUALLY：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function yingLeanArrow340(){return _nhLeanArrow(()=>yingLeanAng340());}
 function yingDriftSpd340(){return _nhGearRuneMin(()=>NISQUALLY340.yingtide340,"driftSpd","caiying340","yingtideWard340");}
 function yingAgainstMul340(){return _nhGearRuneMax(()=>NISQUALLY340.yingtide340,"againstMul","caiying340","nisquallyWard340");}
@@ -33833,7 +33842,7 @@ function yingSpdMul340(v){return _nhLeanSpd(v,()=>yingPhase340(),()=>yingLeanAng
 function yingBlastDmg340(){return _nhGearProp("weiying340",()=>NISQUALLY340.yingtide340,"gearBlastDmg","blastDmg");}
 function yingBlastTeleS340(){return _nhGearProp("weiying340",()=>NISQUALLY340.yingtide340,"gearBlastTeleS","blastTeleS");}
 function yingRadius340(){ return _nhRuneProp("yingtideWard340",()=>NISQUALLY340.yingtide340,"runeRadius","radius"); }
-function twinnisquallyresoLayers340(){ const c=(G)?G.nisqually340:null; return c? (c.layers||0): 0; }
+function twinnisquallyresoLayers340(){return _nhGCount("nisqually340","layers");}
 function twinnisquallyresoCap340(){ return NISQUALLY340.twinnisquallyreso340.maxLayers; }
 function twinnisquallyresoDmgMul340(){ return 1 + twinnisquallyresoLayers340()*NISQUALLY340.twinnisquallyreso340.perDmg; }
 function twinnisquallyresoSpdMul340(){ return 1 + twinnisquallyresoLayers340()*NISQUALLY340.twinnisquallyreso340.perSpd; }
@@ -33938,9 +33947,9 @@ function tingtideTeleS341(){return _nhOpProp("xunting341",()=>PUYALLUP341.tingti
 function tingtideCycleS341(){ return PUYALLUP341.tingtide341.cycleS; }
 function tingtidePressS341(){return _nhPressS(()=>PUYALLUP341.tingtide341,()=>tingtideTeleS341());}
 function tingtidePhaseAt341(x){ return _nhPhaseAt4(x,()=>tingtidePressS341(),()=>tingtideTeleS341(),()=>PUYALLUP341.tingtide341.windowS,"press","tele","window"); }
-function tingPhase341(){ if(!G||!puyallupGateOpen341()) return "press"; return tingtidePhaseAt341((G.time||0)%tingtideCycleS341()); }
+function tingPhase341(){return _nhPressPhase(()=>puyallupGateOpen341(),x=>tingtidePhaseAt341(x),()=>tingtideCycleS341());}
 function tingPhaseLeftS341(){return _nhPhaseLeft(()=>tingtideCycleS341(),x=>tingtidePhaseAt341(x),()=>tingtidePressS341(),()=>tingtideTeleS341(),()=>PUYALLUP341.tingtide341);}
-function tingLeanAng341(){ if(!G) return 0; return (Math.floor((G.time||0)/tingtideCycleS341())%8)*Math.PI/4; } /* WAVE-341-PUYALLUP：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function tingLeanAng341(){return _nhLeanAng(()=>tingtideCycleS341());} /* WAVE-341-PUYALLUP：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function tingLeanArrow341(){return _nhLeanArrow(()=>tingLeanAng341());}
 function tingDriftSpd341(){return _nhGearRuneMin(()=>PUYALLUP341.tingtide341,"driftSpd","caiting341","tingtideWard341");}
 function tingAgainstMul341(){return _nhGearRuneMax(()=>PUYALLUP341.tingtide341,"againstMul","caiting341","puyallupWard341");}
@@ -33948,7 +33957,7 @@ function tingSpdMul341(v){return _nhLeanSpd(v,()=>tingPhase341(),()=>tingLeanAng
 function tingBlastDmg341(){return _nhGearProp("weiting341",()=>PUYALLUP341.tingtide341,"gearBlastDmg","blastDmg");}
 function tingBlastTeleS341(){return _nhGearProp("weiting341",()=>PUYALLUP341.tingtide341,"gearBlastTeleS","blastTeleS");}
 function tingRadius341(){ return _nhRuneProp("tingtideWard341",()=>PUYALLUP341.tingtide341,"runeRadius","radius"); }
-function twinpuyallupresoLayers341(){ const c=(G)?G.puyallup341:null; return c? (c.layers||0): 0; }
+function twinpuyallupresoLayers341(){return _nhGCount("puyallup341","layers");}
 function twinpuyallupresoCap341(){ return PUYALLUP341.twinpuyallupreso341.maxLayers; }
 function twinpuyallupresoDmgMul341(){ return 1 + twinpuyallupresoLayers341()*PUYALLUP341.twinpuyallupreso341.perDmg; }
 function twinpuyallupresoSpdMul341(){ return 1 + twinpuyallupresoLayers341()*PUYALLUP341.twinpuyallupreso341.perSpd; }
@@ -34053,9 +34062,9 @@ function liaotideTeleS342(){return _nhOpProp("xunliao342",()=>SNOQUALMIE342.liao
 function liaotideCycleS342(){ return SNOQUALMIE342.liaotide342.cycleS; }
 function liaotidePressS342(){return _nhPressS(()=>SNOQUALMIE342.liaotide342,()=>liaotideTeleS342());}
 function liaotidePhaseAt342(x){ return _nhPhaseAt4(x,()=>liaotidePressS342(),()=>liaotideTeleS342(),()=>SNOQUALMIE342.liaotide342.windowS,"press","tele","window"); }
-function liaoPhase342(){ if(!G||!snoqualmieGateOpen342()) return "press"; return liaotidePhaseAt342((G.time||0)%liaotideCycleS342()); }
+function liaoPhase342(){return _nhPressPhase(()=>snoqualmieGateOpen342(),x=>liaotidePhaseAt342(x),()=>liaotideCycleS342());}
 function liaoPhaseLeftS342(){return _nhPhaseLeft(()=>liaotideCycleS342(),x=>liaotidePhaseAt342(x),()=>liaotidePressS342(),()=>liaotideTeleS342(),()=>SNOQUALMIE342.liaotide342);}
-function liaoLeanAng342(){ if(!G) return 0; return (Math.floor((G.time||0)/liaotideCycleS342())%8)*Math.PI/4; } /* WAVE-342-SNOQUALMIE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function liaoLeanAng342(){return _nhLeanAng(()=>liaotideCycleS342());} /* WAVE-342-SNOQUALMIE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function liaoLeanArrow342(){return _nhLeanArrow(()=>liaoLeanAng342());}
 function liaoDriftSpd342(){return _nhGearRuneMin(()=>SNOQUALMIE342.liaotide342,"driftSpd","cailiao342","liaotideWard342");}
 function liaoAgainstMul342(){return _nhGearRuneMax(()=>SNOQUALMIE342.liaotide342,"againstMul","cailiao342","snoqualmieWard342");}
@@ -34063,7 +34072,7 @@ function liaoSpdMul342(v){return _nhLeanSpd(v,()=>liaoPhase342(),()=>liaoLeanAng
 function liaoBlastDmg342(){return _nhGearProp("weiliao342",()=>SNOQUALMIE342.liaotide342,"gearBlastDmg","blastDmg");}
 function liaoBlastTeleS342(){return _nhGearProp("weiliao342",()=>SNOQUALMIE342.liaotide342,"gearBlastTeleS","blastTeleS");}
 function liaoRadius342(){ return _nhRuneProp("liaotideWard342",()=>SNOQUALMIE342.liaotide342,"runeRadius","radius"); }
-function twinsnoqualmieresoLayers342(){ const c=(G)?G.snoqualmie342:null; return c? (c.layers||0): 0; }
+function twinsnoqualmieresoLayers342(){return _nhGCount("snoqualmie342","layers");}
 function twinsnoqualmieresoCap342(){ return SNOQUALMIE342.twinsnoqualmiereso342.maxLayers; }
 function twinsnoqualmieresoDmgMul342(){ return 1 + twinsnoqualmieresoLayers342()*SNOQUALMIE342.twinsnoqualmiereso342.perDmg; }
 function twinsnoqualmieresoSpdMul342(){ return 1 + twinsnoqualmieresoLayers342()*SNOQUALMIE342.twinsnoqualmiereso342.perSpd; }
@@ -34168,9 +34177,9 @@ function shutideTeleS343(){return _nhOpProp("xunshu343",()=>TULALIP343.shutide34
 function shutideCycleS343(){ return TULALIP343.shutide343.cycleS; }
 function shutidePressS343(){return _nhPressS(()=>TULALIP343.shutide343,()=>shutideTeleS343());}
 function shutidePhaseAt343(x){ return _nhPhaseAt4(x,()=>shutidePressS343(),()=>shutideTeleS343(),()=>TULALIP343.shutide343.windowS,"press","tele","window"); }
-function shuPhase343(){ if(!G||!tulalipGateOpen343()) return "press"; return shutidePhaseAt343((G.time||0)%shutideCycleS343()); }
+function shuPhase343(){return _nhPressPhase(()=>tulalipGateOpen343(),x=>shutidePhaseAt343(x),()=>shutideCycleS343());}
 function shuPhaseLeftS343(){return _nhPhaseLeft(()=>shutideCycleS343(),x=>shutidePhaseAt343(x),()=>shutidePressS343(),()=>shutideTeleS343(),()=>TULALIP343.shutide343);}
-function shuLeanAng343(){ if(!G) return 0; return (Math.floor((G.time||0)/shutideCycleS343())%8)*Math.PI/4; } /* WAVE-343-TULALIP：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function shuLeanAng343(){return _nhLeanAng(()=>shutideCycleS343());} /* WAVE-343-TULALIP：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function shuLeanArrow343(){return _nhLeanArrow(()=>shuLeanAng343());}
 function shuDriftSpd343(){return _nhGearRuneMin(()=>TULALIP343.shutide343,"driftSpd","caishu343","shutideWard343");}
 function shuAgainstMul343(){return _nhGearRuneMax(()=>TULALIP343.shutide343,"againstMul","caishu343","tulalipWard343");}
@@ -34178,7 +34187,7 @@ function shuSpdMul343(v){return _nhLeanSpd(v,()=>shuPhase343(),()=>shuLeanAng343
 function shuBlastDmg343(){return _nhGearProp("weishu343",()=>TULALIP343.shutide343,"gearBlastDmg","blastDmg");}
 function shuBlastTeleS343(){return _nhGearProp("weishu343",()=>TULALIP343.shutide343,"gearBlastTeleS","blastTeleS");}
 function shuRadius343(){ return _nhRuneProp("shutideWard343",()=>TULALIP343.shutide343,"runeRadius","radius"); }
-function twintulalipresoLayers343(){ const c=(G)?G.tulalip343:null; return c? (c.layers||0): 0; }
+function twintulalipresoLayers343(){return _nhGCount("tulalip343","layers");}
 function twintulalipresoCap343(){ return TULALIP343.twintulalipreso343.maxLayers; }
 function twintulalipresoDmgMul343(){ return 1 + twintulalipresoLayers343()*TULALIP343.twintulalipreso343.perDmg; }
 function twintulalipresoSpdMul343(){ return 1 + twintulalipresoLayers343()*TULALIP343.twintulalipreso343.perSpd; }
@@ -34283,9 +34292,9 @@ function botideTeleS344(){return _nhOpProp("xunbo344",()=>SWINOMISH344.botide344
 function botideCycleS344(){ return SWINOMISH344.botide344.cycleS; }
 function botidePressS344(){return _nhPressS(()=>SWINOMISH344.botide344,()=>botideTeleS344());}
 function botidePhaseAt344(x){ return _nhPhaseAt4(x,()=>botidePressS344(),()=>botideTeleS344(),()=>SWINOMISH344.botide344.windowS,"press","tele","window"); }
-function boPhase344(){ if(!G||!swinomishGateOpen344()) return "press"; return botidePhaseAt344((G.time||0)%botideCycleS344()); }
+function boPhase344(){return _nhPressPhase(()=>swinomishGateOpen344(),x=>botidePhaseAt344(x),()=>botideCycleS344());}
 function boPhaseLeftS344(){return _nhPhaseLeft(()=>botideCycleS344(),x=>botidePhaseAt344(x),()=>botidePressS344(),()=>botideTeleS344(),()=>SWINOMISH344.botide344);}
-function boLeanAng344(){ if(!G) return 0; return (Math.floor((G.time||0)/botideCycleS344())%8)*Math.PI/4; } /* WAVE-344-SWINOMISH：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function boLeanAng344(){return _nhLeanAng(()=>botideCycleS344());} /* WAVE-344-SWINOMISH：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function boLeanArrow344(){return _nhLeanArrow(()=>boLeanAng344());}
 function boDriftSpd344(){return _nhGearRuneMin(()=>SWINOMISH344.botide344,"driftSpd","caibo344","botideWard344");}
 function boAgainstMul344(){return _nhGearRuneMax(()=>SWINOMISH344.botide344,"againstMul","caibo344","swinomishWard344");}
@@ -34293,7 +34302,7 @@ function boSpdMul344(v){return _nhLeanSpd(v,()=>boPhase344(),()=>boLeanAng344(),
 function boBlastDmg344(){return _nhGearProp("weibo344",()=>SWINOMISH344.botide344,"gearBlastDmg","blastDmg");}
 function boBlastTeleS344(){return _nhGearProp("weibo344",()=>SWINOMISH344.botide344,"gearBlastTeleS","blastTeleS");}
 function boRadius344(){ return _nhRuneProp("botideWard344",()=>SWINOMISH344.botide344,"runeRadius","radius"); }
-function twinswinomishresoLayers344(){ const c=(G)?G.swinomish344:null; return c? (c.layers||0): 0; }
+function twinswinomishresoLayers344(){return _nhGCount("swinomish344","layers");}
 function twinswinomishresoCap344(){ return SWINOMISH344.twinswinomishreso344.maxLayers; }
 function twinswinomishresoDmgMul344(){ return 1 + twinswinomishresoLayers344()*SWINOMISH344.twinswinomishreso344.perDmg; }
 function twinswinomishresoSpdMul344(){ return 1 + twinswinomishresoLayers344()*SWINOMISH344.twinswinomishreso344.perSpd; }
@@ -34398,9 +34407,9 @@ function longtideTeleS345(){return _nhOpProp("xunlong345",()=>LUMMI345.longtide3
 function longtideCycleS345(){ return LUMMI345.longtide345.cycleS; }
 function longtidePressS345(){return _nhPressS(()=>LUMMI345.longtide345,()=>longtideTeleS345());}
 function longtidePhaseAt345(x){ return _nhPhaseAt4(x,()=>longtidePressS345(),()=>longtideTeleS345(),()=>LUMMI345.longtide345.windowS,"press","tele","window"); }
-function longPhase345(){ if(!G||!lummiGateOpen345()) return "press"; return longtidePhaseAt345((G.time||0)%longtideCycleS345()); }
+function longPhase345(){return _nhPressPhase(()=>lummiGateOpen345(),x=>longtidePhaseAt345(x),()=>longtideCycleS345());}
 function longPhaseLeftS345(){return _nhPhaseLeft(()=>longtideCycleS345(),x=>longtidePhaseAt345(x),()=>longtidePressS345(),()=>longtideTeleS345(),()=>LUMMI345.longtide345);}
-function longLeanAng345(){ if(!G) return 0; return (Math.floor((G.time||0)/longtideCycleS345())%8)*Math.PI/4; } /* WAVE-345-LUMMI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function longLeanAng345(){return _nhLeanAng(()=>longtideCycleS345());} /* WAVE-345-LUMMI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function longLeanArrow345(){return _nhLeanArrow(()=>longLeanAng345());}
 function longDriftSpd345(){return _nhGearRuneMin(()=>LUMMI345.longtide345,"driftSpd","cailong345","longtideWard345");}
 function longAgainstMul345(){return _nhGearRuneMax(()=>LUMMI345.longtide345,"againstMul","cailong345","lummiWard345");}
@@ -34408,7 +34417,7 @@ function longSpdMul345(v){return _nhLeanSpd(v,()=>longPhase345(),()=>longLeanAng
 function longBlastDmg345(){return _nhGearProp("weilong345",()=>LUMMI345.longtide345,"gearBlastDmg","blastDmg");}
 function longBlastTeleS345(){return _nhGearProp("weilong345",()=>LUMMI345.longtide345,"gearBlastTeleS","blastTeleS");}
 function longRadius345(){ return _nhRuneProp("longtideWard345",()=>LUMMI345.longtide345,"runeRadius","radius"); }
-function twinlummiresoLayers345(){ const c=(G)?G.lummi345:null; return c? (c.layers||0): 0; }
+function twinlummiresoLayers345(){return _nhGCount("lummi345","layers");}
 function twinlummiresoCap345(){ return LUMMI345.twinlummireso345.maxLayers; }
 function twinlummiresoDmgMul345(){ return 1 + twinlummiresoLayers345()*LUMMI345.twinlummireso345.perDmg; }
 function twinlummiresoSpdMul345(){ return 1 + twinlummiresoLayers345()*LUMMI345.twinlummireso345.perSpd; }
@@ -34511,9 +34520,9 @@ function shuangtideTeleS289(){return _nhOpProp("shuangshuang289",()=>ACHOMAWI289
 function shuangtideCycleS289(){ return ACHOMAWI289.shuangtide289.cycleS; }
 function shuangtidePressS289(){return _nhPressS(()=>ACHOMAWI289.shuangtide289,()=>shuangtideTeleS289());}
 function shuangtidePhaseAt289(x){ return _nhPhaseAt4(x,()=>shuangtidePressS289(),()=>shuangtideTeleS289(),()=>ACHOMAWI289.shuangtide289.windowS,"press","tele","window"); }
-function shuangPhase289(){ if(!G||!achomawiGateOpen289()) return "press"; return shuangtidePhaseAt289((G.time||0)%shuangtideCycleS289()); }
+function shuangPhase289(){return _nhPressPhase(()=>achomawiGateOpen289(),x=>shuangtidePhaseAt289(x),()=>shuangtideCycleS289());}
 function shuangPhaseLeftS289(){return _nhPhaseLeft(()=>shuangtideCycleS289(),x=>shuangtidePhaseAt289(x),()=>shuangtidePressS289(),()=>shuangtideTeleS289(),()=>ACHOMAWI289.shuangtide289);}
-function shuangLeanAng289(){ if(!G) return 0; return (Math.floor((G.time||0)/shuangtideCycleS289())%8)*Math.PI/4; } /* WAVE-289-ACHOMAWI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function shuangLeanAng289(){return _nhLeanAng(()=>shuangtideCycleS289());} /* WAVE-289-ACHOMAWI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function shuangLeanArrow289(){return _nhLeanArrow(()=>shuangLeanAng289());}
 function shuangDriftSpd289(){return _nhGearRuneMin(()=>ACHOMAWI289.shuangtide289,"driftSpd","caishuang289","shuangtideWard289");}
 function shuangAgainstMul289(){return _nhGearRuneMax(()=>ACHOMAWI289.shuangtide289,"againstMul","caishuang289","achomawiWard289");}
@@ -34521,7 +34530,7 @@ function shuangSpdMul289(v){return _nhLeanSpd(v,()=>shuangPhase289(),()=>shuangL
 function shuangBlastDmg289(){return _nhGearProp("weishuang289",()=>ACHOMAWI289.shuangtide289,"gearBlastDmg","blastDmg");}
 function shuangBlastTeleS289(){return _nhGearProp("weishuang289",()=>ACHOMAWI289.shuangtide289,"gearBlastTeleS","blastTeleS");}
 function shuangRadius289(){ return _nhRuneProp("shuangtideWard289",()=>ACHOMAWI289.shuangtide289,"runeRadius","radius"); }
-function twinachomawiresoLayers289(){ const c=(G)?G.achomawi289:null; return c? (c.layers||0): 0; }
+function twinachomawiresoLayers289(){return _nhGCount("achomawi289","layers");}
 function twinachomawiresoCap289(){ return ACHOMAWI289.twinachomawireso289.maxLayers; }
 function twinachomawiresoDmgMul289(){ return 1 + twinachomawiresoLayers289()*ACHOMAWI289.twinachomawireso289.perDmg; }
 function twinachomawiresoSpdMul289(){ return 1 + twinachomawiresoLayers289()*ACHOMAWI289.twinachomawireso289.perSpd; }
@@ -34622,9 +34631,9 @@ function yantideTeleS288(){return _nhOpProp("yanyan288",()=>NISENAN288.yantide28
 function yantideCycleS288(){ return NISENAN288.yantide288.cycleS; }
 function yantidePressS288(){return _nhPressS(()=>NISENAN288.yantide288,()=>yantideTeleS288());}
 function yantidePhaseAt288(x){ return _nhPhaseAt4(x,()=>yantidePressS288(),()=>yantideTeleS288(),()=>NISENAN288.yantide288.windowS,"press","tele","window"); }
-function yanPhase288(){ if(!G||!nisenanGateOpen288()) return "press"; return yantidePhaseAt288((G.time||0)%yantideCycleS288()); }
+function yanPhase288(){return _nhPressPhase(()=>nisenanGateOpen288(),x=>yantidePhaseAt288(x),()=>yantideCycleS288());}
 function yanPhaseLeftS288(){return _nhPhaseLeft(()=>yantideCycleS288(),x=>yantidePhaseAt288(x),()=>yantidePressS288(),()=>yantideTeleS288(),()=>NISENAN288.yantide288);}
-function yanLeanAng288(){ if(!G) return 0; return (Math.floor((G.time||0)/yantideCycleS288())%8)*Math.PI/4; } /* WAVE-288-NISENAN：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function yanLeanAng288(){return _nhLeanAng(()=>yantideCycleS288());} /* WAVE-288-NISENAN：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function yanLeanArrow288(){return _nhLeanArrow(()=>yanLeanAng288());}
 function yanDriftSpd288(){return _nhGearRuneMin(()=>NISENAN288.yantide288,"driftSpd","caiyan288","yantideWard288");}
 function yanAgainstMul288(){return _nhGearRuneMax(()=>NISENAN288.yantide288,"againstMul","caiyan288","nisenanWard288");}
@@ -34632,7 +34641,7 @@ function yanSpdMul288(v){return _nhLeanSpd(v,()=>yanPhase288(),()=>yanLeanAng288
 function yanBlastDmg288(){return _nhGearProp("weiyan288",()=>NISENAN288.yantide288,"gearBlastDmg","blastDmg");}
 function yanBlastTeleS288(){return _nhGearProp("weiyan288",()=>NISENAN288.yantide288,"gearBlastTeleS","blastTeleS");}
 function yanRadius288(){ return _nhRuneProp("yantideWard288",()=>NISENAN288.yantide288,"runeRadius","radius"); }
-function twinnisenanresoLayers288(){ const c=(G)?G.nisenan288:null; return c? (c.layers||0): 0; }
+function twinnisenanresoLayers288(){return _nhGCount("nisenan288","layers");}
 function twinnisenanresoCap288(){ return NISENAN288.twinnisenanreso288.maxLayers; }
 function twinnisenanresoDmgMul288(){ return 1 + twinnisenanresoLayers288()*NISENAN288.twinnisenanreso288.perDmg; }
 function twinnisenanresoSpdMul288(){ return 1 + twinnisenanresoLayers288()*NISENAN288.twinnisenanreso288.perSpd; }
@@ -34733,9 +34742,9 @@ function watideTeleS287(){return _nhOpProp("wawa287",()=>KONKOW287.watide287,"op
 function watideCycleS287(){ return KONKOW287.watide287.cycleS; }
 function watidePressS287(){return _nhPressS(()=>KONKOW287.watide287,()=>watideTeleS287());}
 function watidePhaseAt287(x){ return _nhPhaseAt4(x,()=>watidePressS287(),()=>watideTeleS287(),()=>KONKOW287.watide287.windowS,"press","tele","window"); }
-function waPhase287(){ if(!G||!konkowGateOpen287()) return "press"; return watidePhaseAt287((G.time||0)%watideCycleS287()); }
+function waPhase287(){return _nhPressPhase(()=>konkowGateOpen287(),x=>watidePhaseAt287(x),()=>watideCycleS287());}
 function waPhaseLeftS287(){return _nhPhaseLeft(()=>watideCycleS287(),x=>watidePhaseAt287(x),()=>watidePressS287(),()=>watideTeleS287(),()=>KONKOW287.watide287);}
-function waLeanAng287(){ if(!G) return 0; return (Math.floor((G.time||0)/watideCycleS287())%8)*Math.PI/4; } /* WAVE-287-KONKOW：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function waLeanAng287(){return _nhLeanAng(()=>watideCycleS287());} /* WAVE-287-KONKOW：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function waLeanArrow287(){return _nhLeanArrow(()=>waLeanAng287());}
 function waDriftSpd287(){return _nhGearRuneMin(()=>KONKOW287.watide287,"driftSpd","caiwa287","watideWard287");}
 function waAgainstMul287(){return _nhGearRuneMax(()=>KONKOW287.watide287,"againstMul","caiwa287","konkowWard287");}
@@ -34743,7 +34752,7 @@ function waSpdMul287(v){return _nhLeanSpd(v,()=>waPhase287(),()=>waLeanAng287(),
 function waBlastDmg287(){return _nhGearProp("weiwa287",()=>KONKOW287.watide287,"gearBlastDmg","blastDmg");}
 function waBlastTeleS287(){return _nhGearProp("weiwa287",()=>KONKOW287.watide287,"gearBlastTeleS","blastTeleS");}
 function waRadius287(){ return _nhRuneProp("watideWard287",()=>KONKOW287.watide287,"runeRadius","radius"); }
-function twinkonkowresoLayers287(){ const c=(G)?G.konkow287:null; return c? (c.layers||0): 0; }
+function twinkonkowresoLayers287(){return _nhGCount("konkow287","layers");}
 function twinkonkowresoCap287(){ return KONKOW287.twinkonkowreso287.maxLayers; }
 function twinkonkowresoDmgMul287(){ return 1 + twinkonkowresoLayers287()*KONKOW287.twinkonkowreso287.perDmg; }
 function twinkonkowresoSpdMul287(){ return 1 + twinkonkowresoLayers287()*KONKOW287.twinkonkowreso287.perSpd; }
@@ -34844,9 +34853,9 @@ function zhentideTeleS286(){return _nhOpProp("zhenzhen286",()=>NOMLAKI286.zhenti
 function zhentideCycleS286(){ return NOMLAKI286.zhentide286.cycleS; }
 function zhentidePressS286(){return _nhPressS(()=>NOMLAKI286.zhentide286,()=>zhentideTeleS286());}
 function zhentidePhaseAt286(x){ return _nhPhaseAt4(x,()=>zhentidePressS286(),()=>zhentideTeleS286(),()=>NOMLAKI286.zhentide286.windowS,"press","tele","window"); }
-function zhenPhase286(){ if(!G||!nomlakiGateOpen286()) return "press"; return zhentidePhaseAt286((G.time||0)%zhentideCycleS286()); }
+function zhenPhase286(){return _nhPressPhase(()=>nomlakiGateOpen286(),x=>zhentidePhaseAt286(x),()=>zhentideCycleS286());}
 function zhenPhaseLeftS286(){return _nhPhaseLeft(()=>zhentideCycleS286(),x=>zhentidePhaseAt286(x),()=>zhentidePressS286(),()=>zhentideTeleS286(),()=>NOMLAKI286.zhentide286);}
-function zhenLeanAng286(){ if(!G) return 0; return (Math.floor((G.time||0)/zhentideCycleS286())%8)*Math.PI/4; } /* WAVE-286-NOMLAKI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function zhenLeanAng286(){return _nhLeanAng(()=>zhentideCycleS286());} /* WAVE-286-NOMLAKI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function zhenLeanArrow286(){return _nhLeanArrow(()=>zhenLeanAng286());}
 function zhenDriftSpd286(){return _nhGearRuneMin(()=>NOMLAKI286.zhentide286,"driftSpd","caizhen286","zhentideWard286");}
 function zhenAgainstMul286(){return _nhGearRuneMax(()=>NOMLAKI286.zhentide286,"againstMul","caizhen286","nomlakiWard286");}
@@ -34854,7 +34863,7 @@ function zhenSpdMul286(v){return _nhLeanSpd(v,()=>zhenPhase286(),()=>zhenLeanAng
 function zhenBlastDmg286(){return _nhGearProp("weizhen286",()=>NOMLAKI286.zhentide286,"gearBlastDmg","blastDmg");}
 function zhenBlastTeleS286(){return _nhGearProp("weizhen286",()=>NOMLAKI286.zhentide286,"gearBlastTeleS","blastTeleS");}
 function zhenRadius286(){ return _nhRuneProp("zhentideWard286",()=>NOMLAKI286.zhentide286,"runeRadius","radius"); }
-function twinnomlakiresoLayers286(){ const c=(G)?G.nomlaki286:null; return c? (c.layers||0): 0; }
+function twinnomlakiresoLayers286(){return _nhGCount("nomlaki286","layers");}
 function twinnomlakiresoCap286(){ return NOMLAKI286.twinnomlakireso286.maxLayers; }
 function twinnomlakiresoDmgMul286(){ return 1 + twinnomlakiresoLayers286()*NOMLAKI286.twinnomlakireso286.perDmg; }
 function twinnomlakiresoSpdMul286(){ return 1 + twinnomlakiresoLayers286()*NOMLAKI286.twinnomlakireso286.perSpd; }
@@ -34955,9 +34964,9 @@ function xuntideTeleS285(){return _nhOpProp("xunxun285",()=>PATWIN285.xuntide285
 function xuntideCycleS285(){ return PATWIN285.xuntide285.cycleS; }
 function xuntidePressS285(){return _nhPressS(()=>PATWIN285.xuntide285,()=>xuntideTeleS285());}
 function xuntidePhaseAt285(x){ return _nhPhaseAt4(x,()=>xuntidePressS285(),()=>xuntideTeleS285(),()=>PATWIN285.xuntide285.windowS,"press","tele","window"); }
-function xunPhase285(){ if(!G||!patwinGateOpen285()) return "press"; return xuntidePhaseAt285((G.time||0)%xuntideCycleS285()); }
+function xunPhase285(){return _nhPressPhase(()=>patwinGateOpen285(),x=>xuntidePhaseAt285(x),()=>xuntideCycleS285());}
 function xunPhaseLeftS285(){return _nhPhaseLeft(()=>xuntideCycleS285(),x=>xuntidePhaseAt285(x),()=>xuntidePressS285(),()=>xuntideTeleS285(),()=>PATWIN285.xuntide285);}
-function xunLeanAng285(){ if(!G) return 0; return (Math.floor((G.time||0)/xuntideCycleS285())%8)*Math.PI/4; } /* WAVE-285-PATWIN：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function xunLeanAng285(){return _nhLeanAng(()=>xuntideCycleS285());} /* WAVE-285-PATWIN：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function xunLeanArrow285(){return _nhLeanArrow(()=>xunLeanAng285());}
 function xunDriftSpd285(){return _nhGearRuneMin(()=>PATWIN285.xuntide285,"driftSpd","caixun285","xuntideWard285");}
 function xunAgainstMul285(){return _nhGearRuneMax(()=>PATWIN285.xuntide285,"againstMul","caixun285","patwinWard285");}
@@ -34965,7 +34974,7 @@ function xunSpdMul285(v){return _nhLeanSpd(v,()=>xunPhase285(),()=>xunLeanAng285
 function xunBlastDmg285(){return _nhGearProp("weixun285",()=>PATWIN285.xuntide285,"gearBlastDmg","blastDmg");}
 function xunBlastTeleS285(){return _nhGearProp("weixun285",()=>PATWIN285.xuntide285,"gearBlastTeleS","blastTeleS");}
 function xunRadius285(){ return _nhRuneProp("xuntideWard285",()=>PATWIN285.xuntide285,"runeRadius","radius"); }
-function twinpatwinresoLayers285(){ const c=(G)?G.patwin285:null; return c? (c.layers||0): 0; }
+function twinpatwinresoLayers285(){return _nhGCount("patwin285","layers");}
 function twinpatwinresoCap285(){ return PATWIN285.twinpatwinreso285.maxLayers; }
 function twinpatwinresoDmgMul285(){ return 1 + twinpatwinresoLayers285()*PATWIN285.twinpatwinreso285.perDmg; }
 function twinpatwinresoSpdMul285(){ return 1 + twinpatwinresoLayers285()*PATWIN285.twinpatwinreso285.perSpd; }
@@ -35066,9 +35075,9 @@ function hantideTeleS284(){return _nhOpProp("xunhan284",()=>WAPPO284.hantide284,
 function hantideCycleS284(){ return WAPPO284.hantide284.cycleS; }
 function hantidePressS284(){return _nhPressS(()=>WAPPO284.hantide284,()=>hantideTeleS284());}
 function hantidePhaseAt284(x){ return _nhPhaseAt4(x,()=>hantidePressS284(),()=>hantideTeleS284(),()=>WAPPO284.hantide284.windowS,"press","tele","window"); }
-function hanPhase284(){ if(!G||!wappoGateOpen284()) return "press"; return hantidePhaseAt284((G.time||0)%hantideCycleS284()); }
+function hanPhase284(){return _nhPressPhase(()=>wappoGateOpen284(),x=>hantidePhaseAt284(x),()=>hantideCycleS284());}
 function hanPhaseLeftS284(){return _nhPhaseLeft(()=>hantideCycleS284(),x=>hantidePhaseAt284(x),()=>hantidePressS284(),()=>hantideTeleS284(),()=>WAPPO284.hantide284);}
-function hanLeanAng284(){ if(!G) return 0; return (Math.floor((G.time||0)/hantideCycleS284())%8)*Math.PI/4; } /* WAVE-284-WAPPO：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function hanLeanAng284(){return _nhLeanAng(()=>hantideCycleS284());} /* WAVE-284-WAPPO：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function hanLeanArrow284(){return _nhLeanArrow(()=>hanLeanAng284());}
 function hanDriftSpd284(){return _nhGearRuneMin(()=>WAPPO284.hantide284,"driftSpd","caihan284","hantideWard284");}
 function hanAgainstMul284(){return _nhGearRuneMax(()=>WAPPO284.hantide284,"againstMul","caihan284","wappoWard284");}
@@ -35076,7 +35085,7 @@ function hanSpdMul284(v){return _nhLeanSpd(v,()=>hanPhase284(),()=>hanLeanAng284
 function hanBlastDmg284(){return _nhGearProp("weihan284",()=>WAPPO284.hantide284,"gearBlastDmg","blastDmg");}
 function hanBlastTeleS284(){return _nhGearProp("weihan284",()=>WAPPO284.hantide284,"gearBlastTeleS","blastTeleS");}
 function hanRadius284(){ return _nhRuneProp("hantideWard284",()=>WAPPO284.hantide284,"runeRadius","radius"); }
-function twinwapporesoLayers284(){ const c=(G)?G.wappo284:null; return c? (c.layers||0): 0; }
+function twinwapporesoLayers284(){return _nhGCount("wappo284","layers");}
 function twinwapporesoCap284(){ return WAPPO284.twinwapporeso284.maxLayers; }
 function twinwapporesoDmgMul284(){ return 1 + twinwapporesoLayers284()*WAPPO284.twinwapporeso284.perDmg; }
 function twinwapporesoSpdMul284(){ return 1 + twinwapporesoLayers284()*WAPPO284.twinwapporeso284.perSpd; }
@@ -35177,9 +35186,9 @@ function pengtideTeleS283(){return _nhOpProp("xunpeng283",()=>POMO283.pengtide28
 function pengtideCycleS283(){ return POMO283.pengtide283.cycleS; }
 function pengtidePressS283(){return _nhPressS(()=>POMO283.pengtide283,()=>pengtideTeleS283());}
 function pengtidePhaseAt283(x){ return _nhPhaseAt4(x,()=>pengtidePressS283(),()=>pengtideTeleS283(),()=>POMO283.pengtide283.windowS,"press","tele","window"); }
-function pengPhase283(){ if(!G||!pomoGateOpen283()) return "press"; return pengtidePhaseAt283((G.time||0)%pengtideCycleS283()); }
+function pengPhase283(){return _nhPressPhase(()=>pomoGateOpen283(),x=>pengtidePhaseAt283(x),()=>pengtideCycleS283());}
 function pengPhaseLeftS283(){return _nhPhaseLeft(()=>pengtideCycleS283(),x=>pengtidePhaseAt283(x),()=>pengtidePressS283(),()=>pengtideTeleS283(),()=>POMO283.pengtide283);}
-function pengLeanAng283(){ if(!G) return 0; return (Math.floor((G.time||0)/pengtideCycleS283())%8)*Math.PI/4; } /* WAVE-283-POMO：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function pengLeanAng283(){return _nhLeanAng(()=>pengtideCycleS283());} /* WAVE-283-POMO：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function pengLeanArrow283(){return _nhLeanArrow(()=>pengLeanAng283());}
 function pengDriftSpd283(){return _nhGearRuneMin(()=>POMO283.pengtide283,"driftSpd","caipeng283","pengtideWard283");}
 function pengAgainstMul283(){return _nhGearRuneMax(()=>POMO283.pengtide283,"againstMul","caipeng283","pomoWard283");}
@@ -35187,7 +35196,7 @@ function pengSpdMul283(v){return _nhLeanSpd(v,()=>pengPhase283(),()=>pengLeanAng
 function pengBlastDmg283(){return _nhGearProp("weipeng283",()=>POMO283.pengtide283,"gearBlastDmg","blastDmg");}
 function pengBlastTeleS283(){return _nhGearProp("weipeng283",()=>POMO283.pengtide283,"gearBlastTeleS","blastTeleS");}
 function pengRadius283(){ return _nhRuneProp("pengtideWard283",()=>POMO283.pengtide283,"runeRadius","radius"); }
-function twinpomoresoLayers283(){ const c=(G)?G.pomo283:null; return c? (c.layers||0): 0; }
+function twinpomoresoLayers283(){return _nhGCount("pomo283","layers");}
 function twinpomoresoCap283(){ return POMO283.twinpomoreso283.maxLayers; }
 function twinpomoresoDmgMul283(){ return 1 + twinpomoresoLayers283()*POMO283.twinpomoreso283.perDmg; }
 function twinpomoresoSpdMul283(){ return 1 + twinpomoresoLayers283()*POMO283.twinpomoreso283.perSpd; }
@@ -35288,9 +35297,9 @@ function jingtideTeleS282(){return _nhOpProp("xunjing282",()=>PAYOMKAWICHUM282.j
 function jingtideCycleS282(){ return PAYOMKAWICHUM282.jingtide282.cycleS; }
 function jingtidePressS282(){return _nhPressS(()=>PAYOMKAWICHUM282.jingtide282,()=>jingtideTeleS282());}
 function jingtidePhaseAt282(x){ return _nhPhaseAt4(x,()=>jingtidePressS282(),()=>jingtideTeleS282(),()=>PAYOMKAWICHUM282.jingtide282.windowS,"press","tele","window"); }
-function jingPhase282(){ if(!G||!payomkawichumGateOpen282()) return "press"; return jingtidePhaseAt282((G.time||0)%jingtideCycleS282()); }
+function jingPhase282(){return _nhPressPhase(()=>payomkawichumGateOpen282(),x=>jingtidePhaseAt282(x),()=>jingtideCycleS282());}
 function jingPhaseLeftS282(){return _nhPhaseLeft(()=>jingtideCycleS282(),x=>jingtidePhaseAt282(x),()=>jingtidePressS282(),()=>jingtideTeleS282(),()=>PAYOMKAWICHUM282.jingtide282);}
-function jingLeanAng282(){ if(!G) return 0; return (Math.floor((G.time||0)/jingtideCycleS282())%8)*Math.PI/4; } /* WAVE-282-PAYOMKAWICHUM：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function jingLeanAng282(){return _nhLeanAng(()=>jingtideCycleS282());} /* WAVE-282-PAYOMKAWICHUM：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function jingLeanArrow282(){return _nhLeanArrow(()=>jingLeanAng282());}
 function jingDriftSpd282(){return _nhGearRuneMin(()=>PAYOMKAWICHUM282.jingtide282,"driftSpd","caijing282","jingtideWard282");}
 function jingAgainstMul282(){return _nhGearRuneMax(()=>PAYOMKAWICHUM282.jingtide282,"againstMul","caijing282","payomkawichumWard282");}
@@ -35298,7 +35307,7 @@ function jingSpdMul282(v){return _nhLeanSpd(v,()=>jingPhase282(),()=>jingLeanAng
 function jingBlastDmg282(){return _nhGearProp("weijing282",()=>PAYOMKAWICHUM282.jingtide282,"gearBlastDmg","blastDmg");}
 function jingBlastTeleS282(){return _nhGearProp("weijing282",()=>PAYOMKAWICHUM282.jingtide282,"gearBlastTeleS","blastTeleS");}
 function jingRadius282(){ return _nhRuneProp("jingtideWard282",()=>PAYOMKAWICHUM282.jingtide282,"runeRadius","radius"); }
-function twinpayomkawichumresoLayers282(){ const c=(G)?G.payomkawichum282:null; return c? (c.layers||0): 0; }
+function twinpayomkawichumresoLayers282(){return _nhGCount("payomkawichum282","layers");}
 function twinpayomkawichumresoCap282(){ return PAYOMKAWICHUM282.twinpayomkawichumreso282.maxLayers; }
 function twinpayomkawichumresoDmgMul282(){ return 1 + twinpayomkawichumresoLayers282()*PAYOMKAWICHUM282.twinpayomkawichumreso282.perDmg; }
 function twinpayomkawichumresoSpdMul282(){ return 1 + twinpayomkawichumresoLayers282()*PAYOMKAWICHUM282.twinpayomkawichumreso282.perSpd; }
@@ -35399,9 +35408,9 @@ function gantideTeleS281(){return _nhOpProp("xungan281",()=>ACJACHEMEN281.gantid
 function gantideCycleS281(){ return ACJACHEMEN281.gantide281.cycleS; }
 function gantidePressS281(){return _nhPressS(()=>ACJACHEMEN281.gantide281,()=>gantideTeleS281());}
 function gantidePhaseAt281(x){ return _nhPhaseAt4(x,()=>gantidePressS281(),()=>gantideTeleS281(),()=>ACJACHEMEN281.gantide281.windowS,"press","tele","window"); }
-function ganPhase281(){ if(!G||!acjachemenGateOpen281()) return "press"; return gantidePhaseAt281((G.time||0)%gantideCycleS281()); }
+function ganPhase281(){return _nhPressPhase(()=>acjachemenGateOpen281(),x=>gantidePhaseAt281(x),()=>gantideCycleS281());}
 function ganPhaseLeftS281(){return _nhPhaseLeft(()=>gantideCycleS281(),x=>gantidePhaseAt281(x),()=>gantidePressS281(),()=>gantideTeleS281(),()=>ACJACHEMEN281.gantide281);}
-function ganLeanAng281(){ if(!G) return 0; return (Math.floor((G.time||0)/gantideCycleS281())%8)*Math.PI/4; } /* WAVE-281-ACJACHEMEN：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function ganLeanAng281(){return _nhLeanAng(()=>gantideCycleS281());} /* WAVE-281-ACJACHEMEN：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function ganLeanArrow281(){return _nhLeanArrow(()=>ganLeanAng281());}
 function ganDriftSpd281(){return _nhGearRuneMin(()=>ACJACHEMEN281.gantide281,"driftSpd","caigan281","gantideWard281");}
 function ganAgainstMul281(){return _nhGearRuneMax(()=>ACJACHEMEN281.gantide281,"againstMul","caigan281","acjachemenWard281");}
@@ -35409,7 +35418,7 @@ function ganSpdMul281(v){return _nhLeanSpd(v,()=>ganPhase281(),()=>ganLeanAng281
 function ganBlastDmg281(){return _nhGearProp("weigan281",()=>ACJACHEMEN281.gantide281,"gearBlastDmg","blastDmg");}
 function ganBlastTeleS281(){return _nhGearProp("weigan281",()=>ACJACHEMEN281.gantide281,"gearBlastTeleS","blastTeleS");}
 function ganRadius281(){ return _nhRuneProp("gantideWard281",()=>ACJACHEMEN281.gantide281,"runeRadius","radius"); }
-function twinacjachemenresoLayers281(){ const c=(G)?G.acjachemen281:null; return c? (c.layers||0): 0; }
+function twinacjachemenresoLayers281(){return _nhGCount("acjachemen281","layers");}
 function twinacjachemenresoCap281(){ return ACJACHEMEN281.twinacjachemenreso281.maxLayers; }
 function twinacjachemenresoDmgMul281(){ return 1 + twinacjachemenresoLayers281()*ACJACHEMEN281.twinacjachemenreso281.perDmg; }
 function twinacjachemenresoSpdMul281(){ return 1 + twinacjachemenresoLayers281()*ACJACHEMEN281.twinacjachemenreso281.perSpd; }
@@ -35510,9 +35519,9 @@ function rangtideTeleS280(){return _nhOpProp("xunrang280",()=>TONGVA280.rangtide
 function rangtideCycleS280(){ return TONGVA280.rangtide280.cycleS; }
 function rangtidePressS280(){return _nhPressS(()=>TONGVA280.rangtide280,()=>rangtideTeleS280());}
 function rangtidePhaseAt280(x){ return _nhPhaseAt4(x,()=>rangtidePressS280(),()=>rangtideTeleS280(),()=>TONGVA280.rangtide280.windowS,"press","tele","window"); }
-function rangPhase280(){ if(!G||!tongvaGateOpen280()) return "press"; return rangtidePhaseAt280((G.time||0)%rangtideCycleS280()); }
+function rangPhase280(){return _nhPressPhase(()=>tongvaGateOpen280(),x=>rangtidePhaseAt280(x),()=>rangtideCycleS280());}
 function rangPhaseLeftS280(){return _nhPhaseLeft(()=>rangtideCycleS280(),x=>rangtidePhaseAt280(x),()=>rangtidePressS280(),()=>rangtideTeleS280(),()=>TONGVA280.rangtide280);}
-function rangLeanAng280(){ if(!G) return 0; return (Math.floor((G.time||0)/rangtideCycleS280())%8)*Math.PI/4; } /* WAVE-280-TONGVA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function rangLeanAng280(){return _nhLeanAng(()=>rangtideCycleS280());} /* WAVE-280-TONGVA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function rangLeanArrow280(){return _nhLeanArrow(()=>rangLeanAng280());}
 function rangDriftSpd280(){return _nhGearRuneMin(()=>TONGVA280.rangtide280,"driftSpd","cairang280","rangtideWard280");}
 function rangAgainstMul280(){return _nhGearRuneMax(()=>TONGVA280.rangtide280,"againstMul","cairang280","tongvaWard280");}
@@ -35520,7 +35529,7 @@ function rangSpdMul280(v){return _nhLeanSpd(v,()=>rangPhase280(),()=>rangLeanAng
 function rangBlastDmg280(){return _nhGearProp("weirang280",()=>TONGVA280.rangtide280,"gearBlastDmg","blastDmg");}
 function rangBlastTeleS280(){return _nhGearProp("weirang280",()=>TONGVA280.rangtide280,"gearBlastTeleS","blastTeleS");}
 function rangRadius280(){ return _nhRuneProp("rangtideWard280",()=>TONGVA280.rangtide280,"runeRadius","radius"); }
-function twintongvaresoLayers280(){ const c=(G)?G.tongva280:null; return c? (c.layers||0): 0; }
+function twintongvaresoLayers280(){return _nhGCount("tongva280","layers");}
 function twintongvaresoCap280(){ return TONGVA280.twintongvareso280.maxLayers; }
 function twintongvaresoDmgMul280(){ return 1 + twintongvaresoLayers280()*TONGVA280.twintongvareso280.perDmg; }
 function twintongvaresoSpdMul280(){ return 1 + twintongvaresoLayers280()*TONGVA280.twintongvareso280.perSpd; }
@@ -35621,9 +35630,9 @@ function yingtideTeleS279(){return _nhOpProp("xunying279",()=>SERRANO279.yingtid
 function yingtideCycleS279(){ return SERRANO279.yingtide279.cycleS; }
 function yingtidePressS279(){return _nhPressS(()=>SERRANO279.yingtide279,()=>yingtideTeleS279());}
 function yingtidePhaseAt279(x){ return _nhPhaseAt4(x,()=>yingtidePressS279(),()=>yingtideTeleS279(),()=>SERRANO279.yingtide279.windowS,"press","tele","window"); }
-function yingPhase279(){ if(!G||!serranoGateOpen279()) return "press"; return yingtidePhaseAt279((G.time||0)%yingtideCycleS279()); }
+function yingPhase279(){return _nhPressPhase(()=>serranoGateOpen279(),x=>yingtidePhaseAt279(x),()=>yingtideCycleS279());}
 function yingPhaseLeftS279(){return _nhPhaseLeft(()=>yingtideCycleS279(),x=>yingtidePhaseAt279(x),()=>yingtidePressS279(),()=>yingtideTeleS279(),()=>SERRANO279.yingtide279);}
-function yingLeanAng279(){ if(!G) return 0; return (Math.floor((G.time||0)/yingtideCycleS279())%8)*Math.PI/4; } /* WAVE-279-SERRANO：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function yingLeanAng279(){return _nhLeanAng(()=>yingtideCycleS279());} /* WAVE-279-SERRANO：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function yingLeanArrow279(){return _nhLeanArrow(()=>yingLeanAng279());}
 function yingDriftSpd279(){return _nhGearRuneMin(()=>SERRANO279.yingtide279,"driftSpd","caiying279","yingtideWard279");}
 function yingAgainstMul279(){return _nhGearRuneMax(()=>SERRANO279.yingtide279,"againstMul","caiying279","serranoWard279");}
@@ -35631,7 +35640,7 @@ function yingSpdMul279(v){return _nhLeanSpd(v,()=>yingPhase279(),()=>yingLeanAng
 function yingBlastDmg279(){return _nhGearProp("weiying279",()=>SERRANO279.yingtide279,"gearBlastDmg","blastDmg");}
 function yingBlastTeleS279(){return _nhGearProp("weiying279",()=>SERRANO279.yingtide279,"gearBlastTeleS","blastTeleS");}
 function yingRadius279(){ return _nhRuneProp("yingtideWard279",()=>SERRANO279.yingtide279,"runeRadius","radius"); }
-function twinserranoresoLayers279(){ const c=(G)?G.serrano279:null; return c? (c.layers||0): 0; }
+function twinserranoresoLayers279(){return _nhGCount("serrano279","layers");}
 function twinserranoresoCap279(){ return SERRANO279.twinserranoreso279.maxLayers; }
 function twinserranoresoDmgMul279(){ return 1 + twinserranoresoLayers279()*SERRANO279.twinserranoreso279.perDmg; }
 function twinserranoresoSpdMul279(){ return 1 + twinserranoresoLayers279()*SERRANO279.twinserranoreso279.perSpd; }
@@ -35732,9 +35741,9 @@ function liantideTeleS278(){return _nhOpProp("xunlian278",()=>CAHUILLA278.lianti
 function liantideCycleS278(){ return CAHUILLA278.liantide278.cycleS; }
 function liantidePressS278(){return _nhPressS(()=>CAHUILLA278.liantide278,()=>liantideTeleS278());}
 function liantidePhaseAt278(x){ return _nhPhaseAt4(x,()=>liantidePressS278(),()=>liantideTeleS278(),()=>CAHUILLA278.liantide278.windowS,"press","tele","window"); }
-function lianPhase278(){ if(!G||!cahuillaGateOpen278()) return "press"; return liantidePhaseAt278((G.time||0)%liantideCycleS278()); }
+function lianPhase278(){return _nhPressPhase(()=>cahuillaGateOpen278(),x=>liantidePhaseAt278(x),()=>liantideCycleS278());}
 function lianPhaseLeftS278(){return _nhPhaseLeft(()=>liantideCycleS278(),x=>liantidePhaseAt278(x),()=>liantidePressS278(),()=>liantideTeleS278(),()=>CAHUILLA278.liantide278);}
-function lianLeanAng278(){ if(!G) return 0; return (Math.floor((G.time||0)/liantideCycleS278())%8)*Math.PI/4; } /* WAVE-278-CAHUILLA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function lianLeanAng278(){return _nhLeanAng(()=>liantideCycleS278());} /* WAVE-278-CAHUILLA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function lianLeanArrow278(){return _nhLeanArrow(()=>lianLeanAng278());}
 function lianDriftSpd278(){return _nhGearRuneMin(()=>CAHUILLA278.liantide278,"driftSpd","cailian278","liantideWard278");}
 function lianAgainstMul278(){return _nhGearRuneMax(()=>CAHUILLA278.liantide278,"againstMul","cailian278","cahuillaWard278");}
@@ -35742,7 +35751,7 @@ function lianSpdMul278(v){return _nhLeanSpd(v,()=>lianPhase278(),()=>lianLeanAng
 function lianBlastDmg278(){return _nhGearProp("weilian278",()=>CAHUILLA278.liantide278,"gearBlastDmg","blastDmg");}
 function lianBlastTeleS278(){return _nhGearProp("weilian278",()=>CAHUILLA278.liantide278,"gearBlastTeleS","blastTeleS");}
 function lianRadius278(){ return _nhRuneProp("liantideWard278",()=>CAHUILLA278.liantide278,"runeRadius","radius"); }
-function twincahuillaresoLayers278(){ const c=(G)?G.cahuilla278:null; return c? (c.layers||0): 0; }
+function twincahuillaresoLayers278(){return _nhGCount("cahuilla278","layers");}
 function twincahuillaresoCap278(){ return CAHUILLA278.twincahuillareso278.maxLayers; }
 function twincahuillaresoDmgMul278(){ return 1 + twincahuillaresoLayers278()*CAHUILLA278.twincahuillareso278.perDmg; }
 function twincahuillaresoSpdMul278(){ return 1 + twincahuillaresoLayers278()*CAHUILLA278.twincahuillareso278.perSpd; }
@@ -35843,9 +35852,9 @@ function kaitideTeleS277(){return _nhOpProp("xunkai277",()=>YOKUTS277.kaitide277
 function kaitideCycleS277(){ return YOKUTS277.kaitide277.cycleS; }
 function kaitidePressS277(){return _nhPressS(()=>YOKUTS277.kaitide277,()=>kaitideTeleS277());}
 function kaitidePhaseAt277(x){ return _nhPhaseAt4(x,()=>kaitidePressS277(),()=>kaitideTeleS277(),()=>YOKUTS277.kaitide277.windowS,"press","tele","window"); }
-function kaiPhase277(){ if(!G||!yokutsGateOpen277()) return "press"; return kaitidePhaseAt277((G.time||0)%kaitideCycleS277()); }
+function kaiPhase277(){return _nhPressPhase(()=>yokutsGateOpen277(),x=>kaitidePhaseAt277(x),()=>kaitideCycleS277());}
 function kaiPhaseLeftS277(){return _nhPhaseLeft(()=>kaitideCycleS277(),x=>kaitidePhaseAt277(x),()=>kaitidePressS277(),()=>kaitideTeleS277(),()=>YOKUTS277.kaitide277);}
-function kaiLeanAng277(){ if(!G) return 0; return (Math.floor((G.time||0)/kaitideCycleS277())%8)*Math.PI/4; } /* WAVE-277-YOKUTS：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function kaiLeanAng277(){return _nhLeanAng(()=>kaitideCycleS277());} /* WAVE-277-YOKUTS：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function kaiLeanArrow277(){return _nhLeanArrow(()=>kaiLeanAng277());}
 function kaiDriftSpd277(){return _nhGearRuneMin(()=>YOKUTS277.kaitide277,"driftSpd","caikai277","kaitideWard277");}
 function kaiAgainstMul277(){return _nhGearRuneMax(()=>YOKUTS277.kaitide277,"againstMul","caikai277","yokutsWard277");}
@@ -35853,7 +35862,7 @@ function kaiSpdMul277(v){return _nhLeanSpd(v,()=>kaiPhase277(),()=>kaiLeanAng277
 function kaiBlastDmg277(){return _nhGearProp("weikai277",()=>YOKUTS277.kaitide277,"gearBlastDmg","blastDmg");}
 function kaiBlastTeleS277(){return _nhGearProp("weikai277",()=>YOKUTS277.kaitide277,"gearBlastTeleS","blastTeleS");}
 function kaiRadius277(){ return _nhRuneProp("kaitideWard277",()=>YOKUTS277.kaitide277,"runeRadius","radius"); }
-function twinyokutsresoLayers277(){ const c=(G)?G.yokuts277:null; return c? (c.layers||0): 0; }
+function twinyokutsresoLayers277(){return _nhGCount("yokuts277","layers");}
 function twinyokutsresoCap277(){ return YOKUTS277.twinyokutsreso277.maxLayers; }
 function twinyokutsresoDmgMul277(){ return 1 + twinyokutsresoLayers277()*YOKUTS277.twinyokutsreso277.perDmg; }
 function twinyokutsresoSpdMul277(){ return 1 + twinyokutsresoLayers277()*YOKUTS277.twinyokutsreso277.perSpd; }
@@ -35954,9 +35963,9 @@ function huitideTeleS276(){return _nhOpProp("xunhui276",()=>OHLONE276.huitide276
 function huitideCycleS276(){ return OHLONE276.huitide276.cycleS; }
 function huitidePressS276(){return _nhPressS(()=>OHLONE276.huitide276,()=>huitideTeleS276());}
 function huitidePhaseAt276(x){ return _nhPhaseAt4(x,()=>huitidePressS276(),()=>huitideTeleS276(),()=>OHLONE276.huitide276.windowS,"press","tele","window"); }
-function huiPhase276(){ if(!G||!ohloneGateOpen276()) return "press"; return huitidePhaseAt276((G.time||0)%huitideCycleS276()); }
+function huiPhase276(){return _nhPressPhase(()=>ohloneGateOpen276(),x=>huitidePhaseAt276(x),()=>huitideCycleS276());}
 function huiPhaseLeftS276(){return _nhPhaseLeft(()=>huitideCycleS276(),x=>huitidePhaseAt276(x),()=>huitidePressS276(),()=>huitideTeleS276(),()=>OHLONE276.huitide276);}
-function huiLeanAng276(){ if(!G) return 0; return (Math.floor((G.time||0)/huitideCycleS276())%8)*Math.PI/4; } /* WAVE-276-OHLONE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function huiLeanAng276(){return _nhLeanAng(()=>huitideCycleS276());} /* WAVE-276-OHLONE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function huiLeanArrow276(){return _nhLeanArrow(()=>huiLeanAng276());}
 function huiDriftSpd276(){return _nhGearRuneMin(()=>OHLONE276.huitide276,"driftSpd","caihui276","huitideWard276");}
 function huiAgainstMul276(){return _nhGearRuneMax(()=>OHLONE276.huitide276,"againstMul","caihui276","ohloneWard276");}
@@ -35964,7 +35973,7 @@ function huiSpdMul276(v){return _nhLeanSpd(v,()=>huiPhase276(),()=>huiLeanAng276
 function huiBlastDmg276(){return _nhGearProp("weihui276",()=>OHLONE276.huitide276,"gearBlastDmg","blastDmg");}
 function huiBlastTeleS276(){return _nhGearProp("weihui276",()=>OHLONE276.huitide276,"gearBlastTeleS","blastTeleS");}
 function huiRadius276(){ return _nhRuneProp("huitideWard276",()=>OHLONE276.huitide276,"runeRadius","radius"); }
-function twinohloneresoLayers276(){ const c=(G)?G.ohlone276:null; return c? (c.layers||0): 0; }
+function twinohloneresoLayers276(){return _nhGCount("ohlone276","layers");}
 function twinohloneresoCap276(){ return OHLONE276.twinohlonereso276.maxLayers; }
 function twinohloneresoDmgMul276(){ return 1 + twinohloneresoLayers276()*OHLONE276.twinohlonereso276.perDmg; }
 function twinohloneresoSpdMul276(){ return 1 + twinohloneresoLayers276()*OHLONE276.twinohlonereso276.perSpd; }
@@ -36065,9 +36074,9 @@ function chongtideTeleS275(){return _nhOpProp("xunchong275",()=>ESSELEN275.chong
 function chongtideCycleS275(){ return ESSELEN275.chongtide275.cycleS; }
 function chongtidePressS275(){return _nhPressS(()=>ESSELEN275.chongtide275,()=>chongtideTeleS275());}
 function chongtidePhaseAt275(x){ return _nhPhaseAt4(x,()=>chongtidePressS275(),()=>chongtideTeleS275(),()=>ESSELEN275.chongtide275.windowS,"press","tele","window"); }
-function chongPhase275(){ if(!G||!esselenGateOpen275()) return "press"; return chongtidePhaseAt275((G.time||0)%chongtideCycleS275()); }
+function chongPhase275(){return _nhPressPhase(()=>esselenGateOpen275(),x=>chongtidePhaseAt275(x),()=>chongtideCycleS275());}
 function chongPhaseLeftS275(){return _nhPhaseLeft(()=>chongtideCycleS275(),x=>chongtidePhaseAt275(x),()=>chongtidePressS275(),()=>chongtideTeleS275(),()=>ESSELEN275.chongtide275);}
-function chongLeanAng275(){ if(!G) return 0; return (Math.floor((G.time||0)/chongtideCycleS275())%8)*Math.PI/4; } /* WAVE-275-ESSELEN：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function chongLeanAng275(){return _nhLeanAng(()=>chongtideCycleS275());} /* WAVE-275-ESSELEN：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function chongLeanArrow275(){return _nhLeanArrow(()=>chongLeanAng275());}
 function chongDriftSpd275(){return _nhGearRuneMin(()=>ESSELEN275.chongtide275,"driftSpd","caichong275","chongtideWard275");}
 function chongAgainstMul275(){return _nhGearRuneMax(()=>ESSELEN275.chongtide275,"againstMul","caichong275","esselenWard275");}
@@ -36075,7 +36084,7 @@ function chongSpdMul275(v){return _nhLeanSpd(v,()=>chongPhase275(),()=>chongLean
 function chongBlastDmg275(){return _nhGearProp("weichong275",()=>ESSELEN275.chongtide275,"gearBlastDmg","blastDmg");}
 function chongBlastTeleS275(){return _nhGearProp("weichong275",()=>ESSELEN275.chongtide275,"gearBlastTeleS","blastTeleS");}
 function chongRadius275(){ return _nhRuneProp("chongtideWard275",()=>ESSELEN275.chongtide275,"runeRadius","radius"); }
-function twinesselenresoLayers275(){ const c=(G)?G.esselen275:null; return c? (c.layers||0): 0; }
+function twinesselenresoLayers275(){return _nhGCount("esselen275","layers");}
 function twinesselenresoCap275(){ return ESSELEN275.twinesselenreso275.maxLayers; }
 function twinesselenresoDmgMul275(){ return 1 + twinesselenresoLayers275()*ESSELEN275.twinesselenreso275.perDmg; }
 function twinesselenresoSpdMul275(){ return 1 + twinesselenresoLayers275()*ESSELEN275.twinesselenreso275.perSpd; }
@@ -36176,9 +36185,9 @@ function jintideTeleS274(){return _nhOpProp("xunjin274",()=>SALINAN274.jintide27
 function jintideCycleS274(){ return SALINAN274.jintide274.cycleS; }
 function jintidePressS274(){return _nhPressS(()=>SALINAN274.jintide274,()=>jintideTeleS274());}
 function jintidePhaseAt274(x){ return _nhPhaseAt4(x,()=>jintidePressS274(),()=>jintideTeleS274(),()=>SALINAN274.jintide274.windowS,"press","tele","window"); }
-function jinPhase274(){ if(!G||!salinanGateOpen274()) return "press"; return jintidePhaseAt274((G.time||0)%jintideCycleS274()); }
+function jinPhase274(){return _nhPressPhase(()=>salinanGateOpen274(),x=>jintidePhaseAt274(x),()=>jintideCycleS274());}
 function jinPhaseLeftS274(){return _nhPhaseLeft(()=>jintideCycleS274(),x=>jintidePhaseAt274(x),()=>jintidePressS274(),()=>jintideTeleS274(),()=>SALINAN274.jintide274);}
-function jinLeanAng274(){ if(!G) return 0; return (Math.floor((G.time||0)/jintideCycleS274())%8)*Math.PI/4; } /* WAVE-274-SALINAN：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function jinLeanAng274(){return _nhLeanAng(()=>jintideCycleS274());} /* WAVE-274-SALINAN：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function jinLeanArrow274(){return _nhLeanArrow(()=>jinLeanAng274());}
 function jinDriftSpd274(){return _nhGearRuneMin(()=>SALINAN274.jintide274,"driftSpd","caijin274","jintideWard274");}
 function jinAgainstMul274(){return _nhGearRuneMax(()=>SALINAN274.jintide274,"againstMul","caijin274","salinanWard274");}
@@ -36186,7 +36195,7 @@ function jinSpdMul274(v){return _nhLeanSpd(v,()=>jinPhase274(),()=>jinLeanAng274
 function jinBlastDmg274(){return _nhGearProp("weijin274",()=>SALINAN274.jintide274,"gearBlastDmg","blastDmg");}
 function jinBlastTeleS274(){return _nhGearProp("weijin274",()=>SALINAN274.jintide274,"gearBlastTeleS","blastTeleS");}
 function jinRadius274(){ return _nhRuneProp("jintideWard274",()=>SALINAN274.jintide274,"runeRadius","radius"); }
-function twinsalinanresoLayers274(){ const c=(G)?G.salinan274:null; return c? (c.layers||0): 0; }
+function twinsalinanresoLayers274(){return _nhGCount("salinan274","layers");}
 function twinsalinanresoCap274(){ return SALINAN274.twinsalinanreso274.maxLayers; }
 function twinsalinanresoDmgMul274(){ return 1 + twinsalinanresoLayers274()*SALINAN274.twinsalinanreso274.perDmg; }
 function twinsalinanresoSpdMul274(){ return 1 + twinsalinanresoLayers274()*SALINAN274.twinsalinanreso274.perSpd; }
@@ -36287,9 +36296,9 @@ function jutideTeleS273(){return _nhOpProp("xunju273",()=>CHUMASH273.jutide273,"
 function jutideCycleS273(){ return CHUMASH273.jutide273.cycleS; }
 function jutidePressS273(){return _nhPressS(()=>CHUMASH273.jutide273,()=>jutideTeleS273());}
 function jutidePhaseAt273(x){ return _nhPhaseAt4(x,()=>jutidePressS273(),()=>jutideTeleS273(),()=>CHUMASH273.jutide273.windowS,"press","tele","window"); }
-function juPhase273(){ if(!G||!chumashGateOpen273()) return "press"; return jutidePhaseAt273((G.time||0)%jutideCycleS273()); }
+function juPhase273(){return _nhPressPhase(()=>chumashGateOpen273(),x=>jutidePhaseAt273(x),()=>jutideCycleS273());}
 function juPhaseLeftS273(){return _nhPhaseLeft(()=>jutideCycleS273(),x=>jutidePhaseAt273(x),()=>jutidePressS273(),()=>jutideTeleS273(),()=>CHUMASH273.jutide273);}
-function juLeanAng273(){ if(!G) return 0; return (Math.floor((G.time||0)/jutideCycleS273())%8)*Math.PI/4; } /* WAVE-273-CHUMASH：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function juLeanAng273(){return _nhLeanAng(()=>jutideCycleS273());} /* WAVE-273-CHUMASH：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function juLeanArrow273(){return _nhLeanArrow(()=>juLeanAng273());}
 function juDriftSpd273(){return _nhGearRuneMin(()=>CHUMASH273.jutide273,"driftSpd","caiju273","jutideWard273");}
 function juAgainstMul273(){return _nhGearRuneMax(()=>CHUMASH273.jutide273,"againstMul","caiju273","chumashWard273");}
@@ -36297,7 +36306,7 @@ function juSpdMul273(v){return _nhLeanSpd(v,()=>juPhase273(),()=>juLeanAng273(),
 function juBlastDmg273(){return _nhGearProp("weiju273",()=>CHUMASH273.jutide273,"gearBlastDmg","blastDmg");}
 function juBlastTeleS273(){return _nhGearProp("weiju273",()=>CHUMASH273.jutide273,"gearBlastTeleS","blastTeleS");}
 function juRadius273(){ return _nhRuneProp("jutideWard273",()=>CHUMASH273.jutide273,"runeRadius","radius"); }
-function twinjuresoLayers273(){ const c=(G)?G.chumash273:null; return c? (c.layers||0): 0; }
+function twinjuresoLayers273(){return _nhGCount("chumash273","layers");}
 function twinjuresoCap273(){ return CHUMASH273.twinjureso273.maxLayers; }
 function twinjuresoDmgMul273(){ return 1 + twinjuresoLayers273()*CHUMASH273.twinjureso273.perDmg; }
 function twinjuresoSpdMul273(){ return 1 + twinjuresoLayers273()*CHUMASH273.twinjureso273.perSpd; }
@@ -36398,9 +36407,9 @@ function yutideTeleS272(){return _nhOpProp("xunyu272",()=>MIWOK272.yutide272,"op
 function yutideCycleS272(){ return MIWOK272.yutide272.cycleS; }
 function yutidePressS272(){return _nhPressS(()=>MIWOK272.yutide272,()=>yutideTeleS272());}
 function yutidePhaseAt272(x){ return _nhPhaseAt4(x,()=>yutidePressS272(),()=>yutideTeleS272(),()=>MIWOK272.yutide272.windowS,"press","tele","window"); }
-function yuPhase272(){ if(!G||!miwokGateOpen272()) return "press"; return yutidePhaseAt272((G.time||0)%yutideCycleS272()); }
+function yuPhase272(){return _nhPressPhase(()=>miwokGateOpen272(),x=>yutidePhaseAt272(x),()=>yutideCycleS272());}
 function yuPhaseLeftS272(){return _nhPhaseLeft(()=>yutideCycleS272(),x=>yutidePhaseAt272(x),()=>yutidePressS272(),()=>yutideTeleS272(),()=>MIWOK272.yutide272);}
-function yuLeanAng272(){ if(!G) return 0; return (Math.floor((G.time||0)/yutideCycleS272())%8)*Math.PI/4; } /* WAVE-272-MIWOK：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function yuLeanAng272(){return _nhLeanAng(()=>yutideCycleS272());} /* WAVE-272-MIWOK：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function yuLeanArrow272(){return _nhLeanArrow(()=>yuLeanAng272());}
 function yuDriftSpd272(){return _nhGearRuneMin(()=>MIWOK272.yutide272,"driftSpd","caiyu272","yutideWard272");}
 function yuAgainstMul272(){return _nhGearRuneMax(()=>MIWOK272.yutide272,"againstMul","caiyu272","miwokWard272");}
@@ -36408,7 +36417,7 @@ function yuSpdMul272(v){return _nhLeanSpd(v,()=>yuPhase272(),()=>yuLeanAng272(),
 function yuBlastDmg272(){return _nhGearProp("weiyu272",()=>MIWOK272.yutide272,"gearBlastDmg","blastDmg");}
 function yuBlastTeleS272(){return _nhGearProp("weiyu272",()=>MIWOK272.yutide272,"gearBlastTeleS","blastTeleS");}
 function yuRadius272(){ return _nhRuneProp("yutideWard272",()=>MIWOK272.yutide272,"runeRadius","radius"); }
-function twinyuresoLayers272(){ const c=(G)?G.miwok272:null; return c? (c.layers||0): 0; }
+function twinyuresoLayers272(){return _nhGCount("miwok272","layers");}
 function twinyuresoCap272(){ return MIWOK272.twinyureso272.maxLayers; }
 function twinyuresoDmgMul272(){ return 1 + twinyuresoLayers272()*MIWOK272.twinyureso272.perDmg; }
 function twinyuresoSpdMul272(){ return 1 + twinyuresoLayers272()*MIWOK272.twinyureso272.perSpd; }
@@ -36509,9 +36518,9 @@ function shutideTeleS271(){return _nhOpProp("xunshu271",()=>KUMEYAAY271.shutide2
 function shutideCycleS271(){ return KUMEYAAY271.shutide271.cycleS; }
 function shutidePressS271(){return _nhPressS(()=>KUMEYAAY271.shutide271,()=>shutideTeleS271());}
 function shutidePhaseAt271(x){ return _nhPhaseAt4(x,()=>shutidePressS271(),()=>shutideTeleS271(),()=>KUMEYAAY271.shutide271.windowS,"press","tele","window"); }
-function shuPhase271(){ if(!G||!kumeyaayGateOpen271()) return "press"; return shutidePhaseAt271((G.time||0)%shutideCycleS271()); }
+function shuPhase271(){return _nhPressPhase(()=>kumeyaayGateOpen271(),x=>shutidePhaseAt271(x),()=>shutideCycleS271());}
 function shuPhaseLeftS271(){return _nhPhaseLeft(()=>shutideCycleS271(),x=>shutidePhaseAt271(x),()=>shutidePressS271(),()=>shutideTeleS271(),()=>KUMEYAAY271.shutide271);}
-function shuLeanAng271(){ if(!G) return 0; return (Math.floor((G.time||0)/shutideCycleS271())%8)*Math.PI/4; } /* WAVE-271-KUMEYAAY：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function shuLeanAng271(){return _nhLeanAng(()=>shutideCycleS271());} /* WAVE-271-KUMEYAAY：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function shuLeanArrow271(){return _nhLeanArrow(()=>shuLeanAng271());}
 function shuDriftSpd271(){return _nhGearRuneMin(()=>KUMEYAAY271.shutide271,"driftSpd","caishu271","shutideWard271");}
 function shuAgainstMul271(){return _nhGearRuneMax(()=>KUMEYAAY271.shutide271,"againstMul","caishu271","kumeyaayWard271");}
@@ -36519,7 +36528,7 @@ function shuSpdMul271(v){return _nhLeanSpd(v,()=>shuPhase271(),()=>shuLeanAng271
 function shuBlastDmg271(){return _nhGearProp("weishu271",()=>KUMEYAAY271.shutide271,"gearBlastDmg","blastDmg");}
 function shuBlastTeleS271(){return _nhGearProp("weishu271",()=>KUMEYAAY271.shutide271,"gearBlastTeleS","blastTeleS");}
 function shuRadius271(){ return _nhRuneProp("shutideWard271",()=>KUMEYAAY271.shutide271,"runeRadius","radius"); }
-function twinshuresoLayers271(){ const c=(G)?G.kumeyaay271:null; return c? (c.layers||0): 0; }
+function twinshuresoLayers271(){return _nhGCount("kumeyaay271","layers");}
 function twinshuresoCap271(){ return KUMEYAAY271.twinshureso271.maxLayers; }
 function twinshuresoDmgMul271(){ return 1 + twinshuresoLayers271()*KUMEYAAY271.twinshureso271.perDmg; }
 function twinshuresoSpdMul271(){ return 1 + twinshuresoLayers271()*KUMEYAAY271.twinshureso271.perSpd; }
@@ -36620,9 +36629,9 @@ function yuntideTeleS270(){return _nhOpProp("xunyun270",()=>QUECHAN270.yuntide27
 function yuntideCycleS270(){ return QUECHAN270.yuntide270.cycleS; }
 function yuntidePressS270(){return _nhPressS(()=>QUECHAN270.yuntide270,()=>yuntideTeleS270());}
 function yuntidePhaseAt270(x){ return _nhPhaseAt4(x,()=>yuntidePressS270(),()=>yuntideTeleS270(),()=>QUECHAN270.yuntide270.windowS,"press","tele","window"); }
-function yunPhase270(){ if(!G||!quechanGateOpen270()) return "press"; return yuntidePhaseAt270((G.time||0)%yuntideCycleS270()); }
+function yunPhase270(){return _nhPressPhase(()=>quechanGateOpen270(),x=>yuntidePhaseAt270(x),()=>yuntideCycleS270());}
 function yunPhaseLeftS270(){return _nhPhaseLeft(()=>yuntideCycleS270(),x=>yuntidePhaseAt270(x),()=>yuntidePressS270(),()=>yuntideTeleS270(),()=>QUECHAN270.yuntide270);}
-function yunLeanAng270(){ if(!G) return 0; return (Math.floor((G.time||0)/yuntideCycleS270())%8)*Math.PI/4; } /* WAVE-270-QUECHAN：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function yunLeanAng270(){return _nhLeanAng(()=>yuntideCycleS270());} /* WAVE-270-QUECHAN：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function yunLeanArrow270(){return _nhLeanArrow(()=>yunLeanAng270());}
 function yunDriftSpd270(){return _nhGearRuneMin(()=>QUECHAN270.yuntide270,"driftSpd","caiyun270","yuntideWard270");}
 function yunAgainstMul270(){return _nhGearRuneMax(()=>QUECHAN270.yuntide270,"againstMul","caiyun270","quechanWard270");}
@@ -36630,7 +36639,7 @@ function yunSpdMul270(v){return _nhLeanSpd(v,()=>yunPhase270(),()=>yunLeanAng270
 function yunBlastDmg270(){return _nhGearProp("weiyun270",()=>QUECHAN270.yuntide270,"gearBlastDmg","blastDmg");}
 function yunBlastTeleS270(){return _nhGearProp("weiyun270",()=>QUECHAN270.yuntide270,"gearBlastTeleS","blastTeleS");}
 function yunRadius270(){ return _nhRuneProp("yuntideWard270",()=>QUECHAN270.yuntide270,"runeRadius","radius"); }
-function twinyunresoLayers270(){ const c=(G)?G.quechan270:null; return c? (c.layers||0): 0; }
+function twinyunresoLayers270(){return _nhGCount("quechan270","layers");}
 function twinyunresoCap270(){ return QUECHAN270.twinyunreso270.maxLayers; }
 function twinyunresoDmgMul270(){ return 1 + twinyunresoLayers270()*QUECHAN270.twinyunreso270.perDmg; }
 function twinyunresoSpdMul270(){ return 1 + twinyunresoLayers270()*QUECHAN270.twinyunreso270.perSpd; }
@@ -36731,9 +36740,9 @@ function luotideTeleS269(){return _nhOpProp("xunluo269",()=>YAVAPAI269.luotide26
 function luotideCycleS269(){ return YAVAPAI269.luotide269.cycleS; }
 function luotidePressS269(){return _nhPressS(()=>YAVAPAI269.luotide269,()=>luotideTeleS269());}
 function luotidePhaseAt269(x){ return _nhPhaseAt4(x,()=>luotidePressS269(),()=>luotideTeleS269(),()=>YAVAPAI269.luotide269.windowS,"press","tele","window"); }
-function luoPhase269(){ if(!G||!yavapaiGateOpen269()) return "press"; return luotidePhaseAt269((G.time||0)%luotideCycleS269()); }
+function luoPhase269(){return _nhPressPhase(()=>yavapaiGateOpen269(),x=>luotidePhaseAt269(x),()=>luotideCycleS269());}
 function luoPhaseLeftS269(){return _nhPhaseLeft(()=>luotideCycleS269(),x=>luotidePhaseAt269(x),()=>luotidePressS269(),()=>luotideTeleS269(),()=>YAVAPAI269.luotide269);}
-function luoLeanAng269(){ if(!G) return 0; return (Math.floor((G.time||0)/luotideCycleS269())%8)*Math.PI/4; } /* WAVE-269-YAVAPAI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function luoLeanAng269(){return _nhLeanAng(()=>luotideCycleS269());} /* WAVE-269-YAVAPAI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function luoLeanArrow269(){return _nhLeanArrow(()=>luoLeanAng269());}
 function luoDriftSpd269(){return _nhGearRuneMin(()=>YAVAPAI269.luotide269,"driftSpd","cailuo269","luotideWard269");}
 function luoAgainstMul269(){return _nhGearRuneMax(()=>YAVAPAI269.luotide269,"againstMul","cailuo269","yavapaiWard269");}
@@ -36741,7 +36750,7 @@ function luoSpdMul269(v){return _nhLeanSpd(v,()=>luoPhase269(),()=>luoLeanAng269
 function luoBlastDmg269(){return _nhGearProp("weiluo269",()=>YAVAPAI269.luotide269,"gearBlastDmg","blastDmg");}
 function luoBlastTeleS269(){return _nhGearProp("weiluo269",()=>YAVAPAI269.luotide269,"gearBlastTeleS","blastTeleS");}
 function luoRadius269(){ return _nhRuneProp("luotideWard269",()=>YAVAPAI269.luotide269,"runeRadius","radius"); }
-function twinluoresoLayers269(){ const c=(G)?G.yavapai269:null; return c? (c.layers||0): 0; }
+function twinluoresoLayers269(){return _nhGCount("yavapai269","layers");}
 function twinluoresoCap269(){ return YAVAPAI269.twinluoreso269.maxLayers; }
 function twinluoresoDmgMul269(){ return 1 + twinluoresoLayers269()*YAVAPAI269.twinluoreso269.perDmg; }
 function twinluoresoSpdMul269(){ return 1 + twinluoresoLayers269()*YAVAPAI269.twinluoreso269.perSpd; }
@@ -36842,9 +36851,9 @@ function huitideTeleS268(){return _nhOpProp("xunhui268",()=>HAVASUPAI268.huitide
 function huitideCycleS268(){ return HAVASUPAI268.huitide268.cycleS; }
 function huitidePressS268(){return _nhPressS(()=>HAVASUPAI268.huitide268,()=>huitideTeleS268());}
 function huitidePhaseAt268(x){ return _nhPhaseAt4(x,()=>huitidePressS268(),()=>huitideTeleS268(),()=>HAVASUPAI268.huitide268.windowS,"press","tele","window"); }
-function huiPhase268(){ if(!G||!havasupaiGateOpen268()) return "press"; return huitidePhaseAt268((G.time||0)%huitideCycleS268()); }
+function huiPhase268(){return _nhPressPhase(()=>havasupaiGateOpen268(),x=>huitidePhaseAt268(x),()=>huitideCycleS268());}
 function huiPhaseLeftS268(){return _nhPhaseLeft(()=>huitideCycleS268(),x=>huitidePhaseAt268(x),()=>huitidePressS268(),()=>huitideTeleS268(),()=>HAVASUPAI268.huitide268);}
-function huiLeanAng268(){ if(!G) return 0; return (Math.floor((G.time||0)/huitideCycleS268())%8)*Math.PI/4; } /* WAVE-268-HAVASUPAI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function huiLeanAng268(){return _nhLeanAng(()=>huitideCycleS268());} /* WAVE-268-HAVASUPAI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function huiLeanArrow268(){return _nhLeanArrow(()=>huiLeanAng268());}
 function huiDriftSpd268(){return _nhGearRuneMin(()=>HAVASUPAI268.huitide268,"driftSpd","caihui268","huitideWard268");}
 function huiAgainstMul268(){return _nhGearRuneMax(()=>HAVASUPAI268.huitide268,"againstMul","caihui268","havasupaiWard268");}
@@ -36852,7 +36861,7 @@ function huiSpdMul268(v){return _nhLeanSpd(v,()=>huiPhase268(),()=>huiLeanAng268
 function huiBlastDmg268(){return _nhGearProp("weihui268",()=>HAVASUPAI268.huitide268,"gearBlastDmg","blastDmg");}
 function huiBlastTeleS268(){return _nhGearProp("weihui268",()=>HAVASUPAI268.huitide268,"gearBlastTeleS","blastTeleS");}
 function huiRadius268(){ return _nhRuneProp("huitideWard268",()=>HAVASUPAI268.huitide268,"runeRadius","radius"); }
-function twinhuiresoLayers268(){ const c=(G)?G.havasupai268:null; return c? (c.layers||0): 0; }
+function twinhuiresoLayers268(){return _nhGCount("havasupai268","layers");}
 function twinhuiresoCap268(){ return HAVASUPAI268.twinhuireso268.maxLayers; }
 function twinhuiresoDmgMul268(){ return 1 + twinhuiresoLayers268()*HAVASUPAI268.twinhuireso268.perDmg; }
 function twinhuiresoSpdMul268(){ return 1 + twinhuiresoLayers268()*HAVASUPAI268.twinhuireso268.perSpd; }
@@ -36953,9 +36962,9 @@ function langtideTeleS267(){return _nhOpProp("xunlang267",()=>HUALAPAI267.langti
 function langtideCycleS267(){ return HUALAPAI267.langtide267.cycleS; }
 function langtidePressS267(){return _nhPressS(()=>HUALAPAI267.langtide267,()=>langtideTeleS267());}
 function langtidePhaseAt267(x){ return _nhPhaseAt4(x,()=>langtidePressS267(),()=>langtideTeleS267(),()=>HUALAPAI267.langtide267.windowS,"press","tele","window"); }
-function langPhase267(){ if(!G||!hualapaiGateOpen267()) return "press"; return langtidePhaseAt267((G.time||0)%langtideCycleS267()); }
+function langPhase267(){return _nhPressPhase(()=>hualapaiGateOpen267(),x=>langtidePhaseAt267(x),()=>langtideCycleS267());}
 function langPhaseLeftS267(){return _nhPhaseLeft(()=>langtideCycleS267(),x=>langtidePhaseAt267(x),()=>langtidePressS267(),()=>langtideTeleS267(),()=>HUALAPAI267.langtide267);}
-function langLeanAng267(){ if(!G) return 0; return (Math.floor((G.time||0)/langtideCycleS267())%8)*Math.PI/4; } /* WAVE-267-HUALAPAI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function langLeanAng267(){return _nhLeanAng(()=>langtideCycleS267());} /* WAVE-267-HUALAPAI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function langLeanArrow267(){return _nhLeanArrow(()=>langLeanAng267());}
 function langDriftSpd267(){return _nhGearRuneMin(()=>HUALAPAI267.langtide267,"driftSpd","cailang267","langtideWard267");}
 function langAgainstMul267(){return _nhGearRuneMax(()=>HUALAPAI267.langtide267,"againstMul","cailang267","hualapaiWard267");}
@@ -36963,7 +36972,7 @@ function langSpdMul267(v){return _nhLeanSpd(v,()=>langPhase267(),()=>langLeanAng
 function langBlastDmg267(){return _nhGearProp("weilang267",()=>HUALAPAI267.langtide267,"gearBlastDmg","blastDmg");}
 function langBlastTeleS267(){return _nhGearProp("weilang267",()=>HUALAPAI267.langtide267,"gearBlastTeleS","blastTeleS");}
 function langRadius267(){ return _nhRuneProp("langtideWard267",()=>HUALAPAI267.langtide267,"runeRadius","radius"); }
-function twinlangresoLayers267(){ const c=(G)?G.hualapai267:null; return c? (c.layers||0): 0; }
+function twinlangresoLayers267(){return _nhGCount("hualapai267","layers");}
 function twinlangresoCap267(){ return HUALAPAI267.twinlangreso267.maxLayers; }
 function twinlangresoDmgMul267(){ return 1 + twinlangresoLayers267()*HUALAPAI267.twinlangreso267.perDmg; }
 function twinlangresoSpdMul267(){ return 1 + twinlangresoLayers267()*HUALAPAI267.twinlangreso267.perSpd; }
@@ -37064,9 +37073,9 @@ function lintideTeleS266(){return _nhOpProp("xunlin266",()=>MOJAVE266.lintide266
 function lintideCycleS266(){ return MOJAVE266.lintide266.cycleS; }
 function lintidePressS266(){return _nhPressS(()=>MOJAVE266.lintide266,()=>lintideTeleS266());}
 function lintidePhaseAt266(x){ return _nhPhaseAt4(x,()=>lintidePressS266(),()=>lintideTeleS266(),()=>MOJAVE266.lintide266.windowS,"press","tele","window"); }
-function linPhase266(){ if(!G||!mojaveGateOpen266()) return "press"; return lintidePhaseAt266((G.time||0)%lintideCycleS266()); }
+function linPhase266(){return _nhPressPhase(()=>mojaveGateOpen266(),x=>lintidePhaseAt266(x),()=>lintideCycleS266());}
 function linPhaseLeftS266(){return _nhPhaseLeft(()=>lintideCycleS266(),x=>lintidePhaseAt266(x),()=>lintidePressS266(),()=>lintideTeleS266(),()=>MOJAVE266.lintide266);}
-function linLeanAng266(){ if(!G) return 0; return (Math.floor((G.time||0)/lintideCycleS266())%8)*Math.PI/4; } /* WAVE-266-MOJAVE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function linLeanAng266(){return _nhLeanAng(()=>lintideCycleS266());} /* WAVE-266-MOJAVE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function linLeanArrow266(){return _nhLeanArrow(()=>linLeanAng266());}
 function linDriftSpd266(){return _nhGearRuneMin(()=>MOJAVE266.lintide266,"driftSpd","cailin266","lintideWard266");}
 function linAgainstMul266(){return _nhGearRuneMax(()=>MOJAVE266.lintide266,"againstMul","cailin266","mojaveWard266");}
@@ -37074,7 +37083,7 @@ function linSpdMul266(v){return _nhLeanSpd(v,()=>linPhase266(),()=>linLeanAng266
 function linBlastDmg266(){return _nhGearProp("weilin266",()=>MOJAVE266.lintide266,"gearBlastDmg","blastDmg");}
 function linBlastTeleS266(){return _nhGearProp("weilin266",()=>MOJAVE266.lintide266,"gearBlastTeleS","blastTeleS");}
 function linRadius266(){ return _nhRuneProp("lintideWard266",()=>MOJAVE266.lintide266,"runeRadius","radius"); }
-function twinlinresoLayers266(){ const c=(G)?G.mojave266:null; return c? (c.layers||0): 0; }
+function twinlinresoLayers266(){return _nhGCount("mojave266","layers");}
 function twinlinresoCap266(){ return MOJAVE266.twinlinreso266.maxLayers; }
 function twinlinresoDmgMul266(){ return 1 + twinlinresoLayers266()*MOJAVE266.twinlinreso266.perDmg; }
 function twinlinresoSpdMul266(){ return 1 + twinlinresoLayers266()*MOJAVE266.twinlinreso266.perSpd; }
@@ -37175,9 +37184,9 @@ function yingtideTeleS265(){return _nhOpProp("xunying265",()=>COCOPA265.yingtide
 function yingtideCycleS265(){ return COCOPA265.yingtide265.cycleS; }
 function yingtidePressS265(){return _nhPressS(()=>COCOPA265.yingtide265,()=>yingtideTeleS265());}
 function yingtidePhaseAt265(x){ return _nhPhaseAt4(x,()=>yingtidePressS265(),()=>yingtideTeleS265(),()=>COCOPA265.yingtide265.windowS,"press","tele","window"); }
-function yingPhase265(){ if(!G||!cocopaGateOpen265()) return "press"; return yingtidePhaseAt265((G.time||0)%yingtideCycleS265()); }
+function yingPhase265(){return _nhPressPhase(()=>cocopaGateOpen265(),x=>yingtidePhaseAt265(x),()=>yingtideCycleS265());}
 function yingPhaseLeftS265(){return _nhPhaseLeft(()=>yingtideCycleS265(),x=>yingtidePhaseAt265(x),()=>yingtidePressS265(),()=>yingtideTeleS265(),()=>COCOPA265.yingtide265);}
-function yingLeanAng265(){ if(!G) return 0; return (Math.floor((G.time||0)/yingtideCycleS265())%8)*Math.PI/4; } /* WAVE-265-COCOPA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function yingLeanAng265(){return _nhLeanAng(()=>yingtideCycleS265());} /* WAVE-265-COCOPA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function yingLeanArrow265(){return _nhLeanArrow(()=>yingLeanAng265());}
 function yingDriftSpd265(){return _nhGearRuneMin(()=>COCOPA265.yingtide265,"driftSpd","caiying265","yingtideWard265");}
 function yingAgainstMul265(){return _nhGearRuneMax(()=>COCOPA265.yingtide265,"againstMul","caiying265","cocopaWard265");}
@@ -37185,7 +37194,7 @@ function yingSpdMul265(v){return _nhLeanSpd(v,()=>yingPhase265(),()=>yingLeanAng
 function yingBlastDmg265(){return _nhGearProp("weiying265",()=>COCOPA265.yingtide265,"gearBlastDmg","blastDmg");}
 function yingBlastTeleS265(){return _nhGearProp("weiying265",()=>COCOPA265.yingtide265,"gearBlastTeleS","blastTeleS");}
 function yingRadius265(){ return _nhRuneProp("yingtideWard265",()=>COCOPA265.yingtide265,"runeRadius","radius"); }
-function twinyingresoLayers265(){ const c=(G)?G.cocopa265:null; return c? (c.layers||0): 0; }
+function twinyingresoLayers265(){return _nhGCount("cocopa265","layers");}
 function twinyingresoCap265(){ return COCOPA265.twinyingreso265.maxLayers; }
 function twinyingresoDmgMul265(){ return 1 + twinyingresoLayers265()*COCOPA265.twinyingreso265.perDmg; }
 function twinyingresoSpdMul265(){ return 1 + twinyingresoLayers265()*COCOPA265.twinyingreso265.perSpd; }
@@ -37286,9 +37295,9 @@ function liantideTeleS264(){return _nhOpProp("xunlian264",()=>PIMA264.liantide26
 function liantideCycleS264(){ return PIMA264.liantide264.cycleS; }
 function liantidePressS264(){return _nhPressS(()=>PIMA264.liantide264,()=>liantideTeleS264());}
 function liantidePhaseAt264(x){ return _nhPhaseAt4(x,()=>liantidePressS264(),()=>liantideTeleS264(),()=>PIMA264.liantide264.windowS,"press","tele","window"); }
-function lianPhase264(){ if(!G||!pimaGateOpen264()) return "press"; return liantidePhaseAt264((G.time||0)%liantideCycleS264()); }
+function lianPhase264(){return _nhPressPhase(()=>pimaGateOpen264(),x=>liantidePhaseAt264(x),()=>liantideCycleS264());}
 function lianPhaseLeftS264(){return _nhPhaseLeft(()=>liantideCycleS264(),x=>liantidePhaseAt264(x),()=>liantidePressS264(),()=>liantideTeleS264(),()=>PIMA264.liantide264);}
-function lianLeanAng264(){ if(!G) return 0; return (Math.floor((G.time||0)/liantideCycleS264())%8)*Math.PI/4; } /* WAVE-264-PIMA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function lianLeanAng264(){return _nhLeanAng(()=>liantideCycleS264());} /* WAVE-264-PIMA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function lianLeanArrow264(){return _nhLeanArrow(()=>lianLeanAng264());}
 function lianDriftSpd264(){return _nhGearRuneMin(()=>PIMA264.liantide264,"driftSpd","cailian264","liantideWard264");}
 function lianAgainstMul264(){return _nhGearRuneMax(()=>PIMA264.liantide264,"againstMul","cailian264","pimaWard264");}
@@ -37296,7 +37305,7 @@ function lianSpdMul264(v){return _nhLeanSpd(v,()=>lianPhase264(),()=>lianLeanAng
 function lianBlastDmg264(){return _nhGearProp("weilian264",()=>PIMA264.liantide264,"gearBlastDmg","blastDmg");}
 function lianBlastTeleS264(){return _nhGearProp("weilian264",()=>PIMA264.liantide264,"gearBlastTeleS","blastTeleS");}
 function lianRadius264(){ return _nhRuneProp("liantideWard264",()=>PIMA264.liantide264,"runeRadius","radius"); }
-function twinlianresoLayers264(){ const c=(G)?G.pima264:null; return c? (c.layers||0): 0; }
+function twinlianresoLayers264(){return _nhGCount("pima264","layers");}
 function twinlianresoCap264(){ return PIMA264.twinlianreso264.maxLayers; }
 function twinlianresoDmgMul264(){ return 1 + twinlianresoLayers264()*PIMA264.twinlianreso264.perDmg; }
 function twinlianresoSpdMul264(){ return 1 + twinlianresoLayers264()*PIMA264.twinlianreso264.perSpd; }
@@ -37397,9 +37406,9 @@ function ditideTeleS263(){return _nhOpProp("xundi263",()=>YAQUI263.ditide263,"op
 function ditideCycleS263(){ return YAQUI263.ditide263.cycleS; }
 function ditidePressS263(){return _nhPressS(()=>YAQUI263.ditide263,()=>ditideTeleS263());}
 function ditidePhaseAt263(x){ return _nhPhaseAt4(x,()=>ditidePressS263(),()=>ditideTeleS263(),()=>YAQUI263.ditide263.windowS,"press","tele","window"); }
-function diPhase263(){ if(!G||!yaquiGateOpen263()) return "press"; return ditidePhaseAt263((G.time||0)%ditideCycleS263()); }
+function diPhase263(){return _nhPressPhase(()=>yaquiGateOpen263(),x=>ditidePhaseAt263(x),()=>ditideCycleS263());}
 function diPhaseLeftS263(){return _nhPhaseLeft(()=>ditideCycleS263(),x=>ditidePhaseAt263(x),()=>ditidePressS263(),()=>ditideTeleS263(),()=>YAQUI263.ditide263);}
-function diLeanAng263(){ if(!G) return 0; return (Math.floor((G.time||0)/ditideCycleS263())%8)*Math.PI/4; } /* WAVE-263-YAQUI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function diLeanAng263(){return _nhLeanAng(()=>ditideCycleS263());} /* WAVE-263-YAQUI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function diLeanArrow263(){return _nhLeanArrow(()=>diLeanAng263());}
 function diDriftSpd263(){return _nhGearRuneMin(()=>YAQUI263.ditide263,"driftSpd","caidi263","ditideWard263");}
 function diAgainstMul263(){return _nhGearRuneMax(()=>YAQUI263.ditide263,"againstMul","caidi263","yaquiWard263");}
@@ -37407,7 +37416,7 @@ function diSpdMul263(v){return _nhLeanSpd(v,()=>diPhase263(),()=>diLeanAng263(),
 function diBlastDmg263(){return _nhGearProp("weidi263",()=>YAQUI263.ditide263,"gearBlastDmg","blastDmg");}
 function diBlastTeleS263(){return _nhGearProp("weidi263",()=>YAQUI263.ditide263,"gearBlastTeleS","blastTeleS");}
 function diRadius263(){ return _nhRuneProp("ditideWard263",()=>YAQUI263.ditide263,"runeRadius","radius"); }
-function twindiresoLayers263(){ const c=(G)?G.yaqui263:null; return c? (c.layers||0): 0; }
+function twindiresoLayers263(){return _nhGCount("yaqui263","layers");}
 function twindiresoCap263(){ return YAQUI263.twindireso263.maxLayers; }
 function twindiresoDmgMul263(){ return 1 + twindiresoLayers263()*YAQUI263.twindireso263.perDmg; }
 function twindiresoSpdMul263(){ return 1 + twindiresoLayers263()*YAQUI263.twindireso263.perSpd; }
@@ -37508,9 +37517,9 @@ function chengtideTeleS262(){return _nhOpProp("xuncheng262",()=>TARAHUMARA262.ch
 function chengtideCycleS262(){ return TARAHUMARA262.chengtide262.cycleS; }
 function chengtidePressS262(){return _nhPressS(()=>TARAHUMARA262.chengtide262,()=>chengtideTeleS262());}
 function chengtidePhaseAt262(x){ return _nhPhaseAt4(x,()=>chengtidePressS262(),()=>chengtideTeleS262(),()=>TARAHUMARA262.chengtide262.windowS,"press","tele","window"); }
-function chengPhase262(){ if(!G||!tarahumaraGateOpen262()) return "press"; return chengtidePhaseAt262((G.time||0)%chengtideCycleS262()); }
+function chengPhase262(){return _nhPressPhase(()=>tarahumaraGateOpen262(),x=>chengtidePhaseAt262(x),()=>chengtideCycleS262());}
 function chengPhaseLeftS262(){return _nhPhaseLeft(()=>chengtideCycleS262(),x=>chengtidePhaseAt262(x),()=>chengtidePressS262(),()=>chengtideTeleS262(),()=>TARAHUMARA262.chengtide262);}
-function chengLeanAng262(){ if(!G) return 0; return (Math.floor((G.time||0)/chengtideCycleS262())%8)*Math.PI/4; } /* WAVE-262-TARAHUMARA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function chengLeanAng262(){return _nhLeanAng(()=>chengtideCycleS262());} /* WAVE-262-TARAHUMARA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function chengLeanArrow262(){return _nhLeanArrow(()=>chengLeanAng262());}
 function chengDriftSpd262(){return _nhGearRuneMin(()=>TARAHUMARA262.chengtide262,"driftSpd","caicheng262","chengtideWard262");}
 function chengAgainstMul262(){return _nhGearRuneMax(()=>TARAHUMARA262.chengtide262,"againstMul","caicheng262","tarahumaraWard262");}
@@ -37518,7 +37527,7 @@ function chengSpdMul262(v){return _nhLeanSpd(v,()=>chengPhase262(),()=>chengLean
 function chengBlastDmg262(){return _nhGearProp("weicheng262",()=>TARAHUMARA262.chengtide262,"gearBlastDmg","blastDmg");}
 function chengBlastTeleS262(){return _nhGearProp("weicheng262",()=>TARAHUMARA262.chengtide262,"gearBlastTeleS","blastTeleS");}
 function chengRadius262(){ return _nhRuneProp("chengtideWard262",()=>TARAHUMARA262.chengtide262,"runeRadius","radius"); }
-function twinchengresoLayers262(){ const c=(G)?G.tarahumara262:null; return c? (c.layers||0): 0; }
+function twinchengresoLayers262(){return _nhGCount("tarahumara262","layers");}
 function twinchengresoCap262(){ return TARAHUMARA262.twinchengreso262.maxLayers; }
 function twinchengresoDmgMul262(){ return 1 + twinchengresoLayers262()*TARAHUMARA262.twinchengreso262.perDmg; }
 function twinchengresoSpdMul262(){ return 1 + twinchengresoLayers262()*TARAHUMARA262.twinchengreso262.perSpd; }
@@ -37619,9 +37628,9 @@ function shuitideTeleS261(){return _nhOpProp("xunshui261",()=>OPATA261.shuitide2
 function shuitideCycleS261(){ return OPATA261.shuitide261.cycleS; }
 function shuitidePressS261(){return _nhPressS(()=>OPATA261.shuitide261,()=>shuitideTeleS261());}
 function shuitidePhaseAt261(x){ return _nhPhaseAt4(x,()=>shuitidePressS261(),()=>shuitideTeleS261(),()=>OPATA261.shuitide261.windowS,"press","tele","window"); }
-function shuiPhase261(){ if(!G||!opataGateOpen261()) return "press"; return shuitidePhaseAt261((G.time||0)%shuitideCycleS261()); }
+function shuiPhase261(){return _nhPressPhase(()=>opataGateOpen261(),x=>shuitidePhaseAt261(x),()=>shuitideCycleS261());}
 function shuiPhaseLeftS261(){return _nhPhaseLeft(()=>shuitideCycleS261(),x=>shuitidePhaseAt261(x),()=>shuitidePressS261(),()=>shuitideTeleS261(),()=>OPATA261.shuitide261);}
-function shuiLeanAng261(){ if(!G) return 0; return (Math.floor((G.time||0)/shuitideCycleS261())%8)*Math.PI/4; } /* WAVE-261-OPATA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function shuiLeanAng261(){return _nhLeanAng(()=>shuitideCycleS261());} /* WAVE-261-OPATA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function shuiLeanArrow261(){return _nhLeanArrow(()=>shuiLeanAng261());}
 function shuiDriftSpd261(){return _nhGearRuneMin(()=>OPATA261.shuitide261,"driftSpd","caishui261","shuitideWard261");}
 function shuiAgainstMul261(){return _nhGearRuneMax(()=>OPATA261.shuitide261,"againstMul","caishui261","opataWard261");}
@@ -37629,7 +37638,7 @@ function shuiSpdMul261(v){return _nhLeanSpd(v,()=>shuiPhase261(),()=>shuiLeanAng
 function shuiBlastDmg261(){return _nhGearProp("weishui261",()=>OPATA261.shuitide261,"gearBlastDmg","blastDmg");}
 function shuiBlastTeleS261(){return _nhGearProp("weishui261",()=>OPATA261.shuitide261,"gearBlastTeleS","blastTeleS");}
 function shuiRadius261(){ return _nhRuneProp("shuitideWard261",()=>OPATA261.shuitide261,"runeRadius","radius"); }
-function twinshuiresoLayers261(){ const c=(G)?G.opata261:null; return c? (c.layers||0): 0; }
+function twinshuiresoLayers261(){return _nhGCount("opata261","layers");}
 function twinshuiresoCap261(){ return OPATA261.twinshuireso261.maxLayers; }
 function twinshuiresoDmgMul261(){ return 1 + twinshuiresoLayers261()*OPATA261.twinshuireso261.perDmg; }
 function twinshuiresoSpdMul261(){ return 1 + twinshuiresoLayers261()*OPATA261.twinshuireso261.perSpd; }
@@ -37730,9 +37739,9 @@ function chentideTeleS260(){return _nhOpProp("xunchen260",()=>JANOS260.chentide2
 function chentideCycleS260(){ return JANOS260.chentide260.cycleS; }
 function chentidePressS260(){return _nhPressS(()=>JANOS260.chentide260,()=>chentideTeleS260());}
 function chentidePhaseAt260(x){ return _nhPhaseAt4(x,()=>chentidePressS260(),()=>chentideTeleS260(),()=>JANOS260.chentide260.windowS,"press","tele","window"); }
-function chenPhase260(){ if(!G||!janosGateOpen260()) return "press"; return chentidePhaseAt260((G.time||0)%chentideCycleS260()); }
+function chenPhase260(){return _nhPressPhase(()=>janosGateOpen260(),x=>chentidePhaseAt260(x),()=>chentideCycleS260());}
 function chenPhaseLeftS260(){return _nhPhaseLeft(()=>chentideCycleS260(),x=>chentidePhaseAt260(x),()=>chentidePressS260(),()=>chentideTeleS260(),()=>JANOS260.chentide260);}
-function chenLeanAng260(){ if(!G) return 0; return (Math.floor((G.time||0)/chentideCycleS260())%8)*Math.PI/4; } /* WAVE-260-JANOS：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function chenLeanAng260(){return _nhLeanAng(()=>chentideCycleS260());} /* WAVE-260-JANOS：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function chenLeanArrow260(){return _nhLeanArrow(()=>chenLeanAng260());}
 function chenDriftSpd260(){return _nhGearRuneMin(()=>JANOS260.chentide260,"driftSpd","caichen260","chentideWard260");}
 function chenAgainstMul260(){return _nhGearRuneMax(()=>JANOS260.chentide260,"againstMul","caichen260","janosWard260");}
@@ -37740,7 +37749,7 @@ function chenSpdMul260(v){return _nhLeanSpd(v,()=>chenPhase260(),()=>chenLeanAng
 function chenBlastDmg260(){return _nhGearProp("weichen260",()=>JANOS260.chentide260,"gearBlastDmg","blastDmg");}
 function chenBlastTeleS260(){return _nhGearProp("weichen260",()=>JANOS260.chentide260,"gearBlastTeleS","blastTeleS");}
 function chenRadius260(){ return _nhRuneProp("chentideWard260",()=>JANOS260.chentide260,"runeRadius","radius"); }
-function twinchenresoLayers260(){ const c=(G)?G.janos260:null; return c? (c.layers||0): 0; }
+function twinchenresoLayers260(){return _nhGCount("janos260","layers");}
 function twinchenresoCap260(){ return JANOS260.twinchenreso260.maxLayers; }
 function twinchenresoDmgMul260(){ return 1 + twinchenresoLayers260()*JANOS260.twinchenreso260.perDmg; }
 function twinchenresoSpdMul260(){ return 1 + twinchenresoLayers260()*JANOS260.twinchenreso260.perSpd; }
@@ -37841,9 +37850,9 @@ function juantideTeleS259(){return _nhOpProp("xunjuan259",()=>SUMA259.juantide25
 function juantideCycleS259(){ return SUMA259.juantide259.cycleS; }
 function juantidePressS259(){return _nhPressS(()=>SUMA259.juantide259,()=>juantideTeleS259());}
 function juantidePhaseAt259(x){ return _nhPhaseAt4(x,()=>juantidePressS259(),()=>juantideTeleS259(),()=>SUMA259.juantide259.windowS,"press","tele","window"); }
-function juanPhase259(){ if(!G||!sumaGateOpen259()) return "press"; return juantidePhaseAt259((G.time||0)%juantideCycleS259()); }
+function juanPhase259(){return _nhPressPhase(()=>sumaGateOpen259(),x=>juantidePhaseAt259(x),()=>juantideCycleS259());}
 function juanPhaseLeftS259(){return _nhPhaseLeft(()=>juantideCycleS259(),x=>juantidePhaseAt259(x),()=>juantidePressS259(),()=>juantideTeleS259(),()=>SUMA259.juantide259);}
-function juanLeanAng259(){ if(!G) return 0; return (Math.floor((G.time||0)/juantideCycleS259())%8)*Math.PI/4; } /* WAVE-259-SUMA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function juanLeanAng259(){return _nhLeanAng(()=>juantideCycleS259());} /* WAVE-259-SUMA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function juanLeanArrow259(){return _nhLeanArrow(()=>juanLeanAng259());}
 function juanDriftSpd259(){return _nhGearRuneMin(()=>SUMA259.juantide259,"driftSpd","caijuan259","juantideWard259");}
 function juanAgainstMul259(){return _nhGearRuneMax(()=>SUMA259.juantide259,"againstMul","caijuan259","sumaWard259");}
@@ -37851,7 +37860,7 @@ function juanSpdMul259(v){return _nhLeanSpd(v,()=>juanPhase259(),()=>juanLeanAng
 function juanBlastDmg259(){return _nhGearProp("weijuan259",()=>SUMA259.juantide259,"gearBlastDmg","blastDmg");}
 function juanBlastTeleS259(){return _nhGearProp("weijuan259",()=>SUMA259.juantide259,"gearBlastTeleS","blastTeleS");}
 function juanRadius259(){ return _nhRuneProp("juantideWard259",()=>SUMA259.juantide259,"runeRadius","radius"); }
-function twinjuanresoLayers259(){ const c=(G)?G.suma259:null; return c? (c.layers||0): 0; }
+function twinjuanresoLayers259(){return _nhGCount("suma259","layers");}
 function twinjuanresoCap259(){ return SUMA259.twinjuanreso259.maxLayers; }
 function twinjuanresoDmgMul259(){ return 1 + twinjuanresoLayers259()*SUMA259.twinjuanreso259.perDmg; }
 function twinjuanresoSpdMul259(){ return 1 + twinjuanresoLayers259()*SUMA259.twinjuanreso259.perSpd; }
@@ -37952,9 +37961,9 @@ function chetideTeleS258(){return _nhOpProp("xunche258",()=>MANSO258.chetide258,
 function chetideCycleS258(){ return MANSO258.chetide258.cycleS; }
 function chetidePressS258(){return _nhPressS(()=>MANSO258.chetide258,()=>chetideTeleS258());}
 function chetidePhaseAt258(x){ return _nhPhaseAt4(x,()=>chetidePressS258(),()=>chetideTeleS258(),()=>MANSO258.chetide258.windowS,"press","tele","window"); }
-function chePhase258(){ if(!G||!mansoGateOpen258()) return "press"; return chetidePhaseAt258((G.time||0)%chetideCycleS258()); }
+function chePhase258(){return _nhPressPhase(()=>mansoGateOpen258(),x=>chetidePhaseAt258(x),()=>chetideCycleS258());}
 function chePhaseLeftS258(){return _nhPhaseLeft(()=>chetideCycleS258(),x=>chetidePhaseAt258(x),()=>chetidePressS258(),()=>chetideTeleS258(),()=>MANSO258.chetide258);}
-function cheLeanAng258(){ if(!G) return 0; return (Math.floor((G.time||0)/chetideCycleS258())%8)*Math.PI/4; } /* WAVE-258-MANSO：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function cheLeanAng258(){return _nhLeanAng(()=>chetideCycleS258());} /* WAVE-258-MANSO：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function cheLeanArrow258(){return _nhLeanArrow(()=>cheLeanAng258());}
 function cheDriftSpd258(){return _nhGearRuneMin(()=>MANSO258.chetide258,"driftSpd","caiche258","chetideWard258");}
 function cheAgainstMul258(){return _nhGearRuneMax(()=>MANSO258.chetide258,"againstMul","caiche258","mansoWard258");}
@@ -37962,7 +37971,7 @@ function cheSpdMul258(v){return _nhLeanSpd(v,()=>chePhase258(),()=>cheLeanAng258
 function cheBlastDmg258(){return _nhGearProp("weiche258",()=>MANSO258.chetide258,"gearBlastDmg","blastDmg");}
 function cheBlastTeleS258(){return _nhGearProp("weiche258",()=>MANSO258.chetide258,"gearBlastTeleS","blastTeleS");}
 function cheRadius258(){ return _nhRuneProp("chetideWard258",()=>MANSO258.chetide258,"runeRadius","radius"); }
-function twincheresoLayers258(){ const c=(G)?G.manso258:null; return c? (c.layers||0): 0; }
+function twincheresoLayers258(){return _nhGCount("manso258","layers");}
 function twincheresoCap258(){ return MANSO258.twinchereso258.maxLayers; }
 function twincheresoDmgMul258(){ return 1 + twincheresoLayers258()*MANSO258.twinchereso258.perDmg; }
 function twincheresoSpdMul258(){ return 1 + twincheresoLayers258()*MANSO258.twinchereso258.perSpd; }
@@ -38063,9 +38072,9 @@ function rutideTeleS257(){return _nhOpProp("xunru257",()=>JUMANO257.rutide257,"o
 function rutideCycleS257(){ return JUMANO257.rutide257.cycleS; }
 function rutidePressS257(){return _nhPressS(()=>JUMANO257.rutide257,()=>rutideTeleS257());}
 function rutidePhaseAt257(x){ return _nhPhaseAt4(x,()=>rutidePressS257(),()=>rutideTeleS257(),()=>JUMANO257.rutide257.windowS,"press","tele","window"); }
-function ruPhase257(){ if(!G||!jumanoGateOpen257()) return "press"; return rutidePhaseAt257((G.time||0)%rutideCycleS257()); }
+function ruPhase257(){return _nhPressPhase(()=>jumanoGateOpen257(),x=>rutidePhaseAt257(x),()=>rutideCycleS257());}
 function ruPhaseLeftS257(){return _nhPhaseLeft(()=>rutideCycleS257(),x=>rutidePhaseAt257(x),()=>rutidePressS257(),()=>rutideTeleS257(),()=>JUMANO257.rutide257);}
-function ruLeanAng257(){ if(!G) return 0; return (Math.floor((G.time||0)/rutideCycleS257())%8)*Math.PI/4; } /* WAVE-257-JUMANO：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function ruLeanAng257(){return _nhLeanAng(()=>rutideCycleS257());} /* WAVE-257-JUMANO：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function ruLeanArrow257(){return _nhLeanArrow(()=>ruLeanAng257());}
 function ruDriftSpd257(){return _nhGearRuneMin(()=>JUMANO257.rutide257,"driftSpd","cairu257","rutideWard257");}
 function ruAgainstMul257(){return _nhGearRuneMax(()=>JUMANO257.rutide257,"againstMul","cairu257","jumanoWard257");}
@@ -38073,7 +38082,7 @@ function ruSpdMul257(v){return _nhLeanSpd(v,()=>ruPhase257(),()=>ruLeanAng257(),
 function ruBlastDmg257(){return _nhGearProp("weiru257",()=>JUMANO257.rutide257,"gearBlastDmg","blastDmg");}
 function ruBlastTeleS257(){return _nhGearProp("weiru257",()=>JUMANO257.rutide257,"gearBlastTeleS","blastTeleS");}
 function ruRadius257(){ return _nhRuneProp("rutideWard257",()=>JUMANO257.rutide257,"runeRadius","radius"); }
-function twinruresoLayers257(){ const c=(G)?G.jumano257:null; return c? (c.layers||0): 0; }
+function twinruresoLayers257(){return _nhGCount("jumano257","layers");}
 function twinruresoCap257(){ return JUMANO257.twinrureso257.maxLayers; }
 function twinruresoDmgMul257(){ return 1 + twinruresoLayers257()*JUMANO257.twinrureso257.perDmg; }
 function twinruresoSpdMul257(){ return 1 + twinruresoLayers257()*JUMANO257.twinrureso257.perSpd; }
@@ -38174,9 +38183,9 @@ function jiantideTeleS256(){return _nhOpProp("xunjian256",()=>COAHUILTECAN256.ji
 function jiantideCycleS256(){ return COAHUILTECAN256.jiantide256.cycleS; }
 function jiantidePressS256(){return _nhPressS(()=>COAHUILTECAN256.jiantide256,()=>jiantideTeleS256());}
 function jiantidePhaseAt256(x){ return _nhPhaseAt4(x,()=>jiantidePressS256(),()=>jiantideTeleS256(),()=>COAHUILTECAN256.jiantide256.windowS,"press","tele","window"); }
-function jianPhase256(){ if(!G||!coahuiltecanGateOpen256()) return "press"; return jiantidePhaseAt256((G.time||0)%jiantideCycleS256()); }
+function jianPhase256(){return _nhPressPhase(()=>coahuiltecanGateOpen256(),x=>jiantidePhaseAt256(x),()=>jiantideCycleS256());}
 function jianPhaseLeftS256(){return _nhPhaseLeft(()=>jiantideCycleS256(),x=>jiantidePhaseAt256(x),()=>jiantidePressS256(),()=>jiantideTeleS256(),()=>COAHUILTECAN256.jiantide256);}
-function jianLeanAng256(){ if(!G) return 0; return (Math.floor((G.time||0)/jiantideCycleS256())%8)*Math.PI/4; } /* WAVE-256-COAHUILTECAN：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function jianLeanAng256(){return _nhLeanAng(()=>jiantideCycleS256());} /* WAVE-256-COAHUILTECAN：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function jianLeanArrow256(){return _nhLeanArrow(()=>jianLeanAng256());}
 function jianDriftSpd256(){return _nhGearRuneMin(()=>COAHUILTECAN256.jiantide256,"driftSpd","caijian256","jiantideWard256");}
 function jianAgainstMul256(){return _nhGearRuneMax(()=>COAHUILTECAN256.jiantide256,"againstMul","caijian256","coahuiltecanWard256");}
@@ -38184,7 +38193,7 @@ function jianSpdMul256(v){return _nhLeanSpd(v,()=>jianPhase256(),()=>jianLeanAng
 function jianBlastDmg256(){return _nhGearProp("weijian256",()=>COAHUILTECAN256.jiantide256,"gearBlastDmg","blastDmg");}
 function jianBlastTeleS256(){return _nhGearProp("weijian256",()=>COAHUILTECAN256.jiantide256,"gearBlastTeleS","blastTeleS");}
 function jianRadius256(){ return _nhRuneProp("jiantideWard256",()=>COAHUILTECAN256.jiantide256,"runeRadius","radius"); }
-function twinjianresoLayers256(){ const c=(G)?G.coahuiltecan256:null; return c? (c.layers||0): 0; }
+function twinjianresoLayers256(){return _nhGCount("coahuiltecan256","layers");}
 function twinjianresoCap256(){ return COAHUILTECAN256.twinjianreso256.maxLayers; }
 function twinjianresoDmgMul256(){ return 1 + twinjianresoLayers256()*COAHUILTECAN256.twinjianreso256.perDmg; }
 function twinjianresoSpdMul256(){ return 1 + twinjianresoLayers256()*COAHUILTECAN256.twinjianreso256.perSpd; }
@@ -38284,9 +38293,9 @@ function ningtideTeleS255(){return _nhOpProp("xunning255",()=>AKOKISA255.ningtid
 function ningtideCycleS255(){ return AKOKISA255.ningtide255.cycleS; }
 function ningtidePressS255(){return _nhPressS(()=>AKOKISA255.ningtide255,()=>ningtideTeleS255());}
 function ningtidePhaseAt255(x){ return _nhPhaseAt4(x,()=>ningtidePressS255(),()=>ningtideTeleS255(),()=>AKOKISA255.ningtide255.windowS,"press","tele","window"); }
-function ningPhase255(){ if(!G||!akokisaGateOpen255()) return "press"; return ningtidePhaseAt255((G.time||0)%ningtideCycleS255()); }
+function ningPhase255(){return _nhPressPhase(()=>akokisaGateOpen255(),x=>ningtidePhaseAt255(x),()=>ningtideCycleS255());}
 function ningPhaseLeftS255(){return _nhPhaseLeft(()=>ningtideCycleS255(),x=>ningtidePhaseAt255(x),()=>ningtidePressS255(),()=>ningtideTeleS255(),()=>AKOKISA255.ningtide255);}
-function ningLeanAng255(){ if(!G) return 0; return (Math.floor((G.time||0)/ningtideCycleS255())%8)*Math.PI/4; } /* WAVE-255-AKOKISA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function ningLeanAng255(){return _nhLeanAng(()=>ningtideCycleS255());} /* WAVE-255-AKOKISA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function ningLeanArrow255(){return _nhLeanArrow(()=>ningLeanAng255());}
 function ningDriftSpd255(){return _nhGearRuneMin(()=>AKOKISA255.ningtide255,"driftSpd","caining255","ningtideWard255");}
 function ningAgainstMul255(){return _nhGearRuneMax(()=>AKOKISA255.ningtide255,"againstMul","caining255","akokisaWard255");}
@@ -38294,7 +38303,7 @@ function ningSpdMul255(v){return _nhLeanSpd(v,()=>ningPhase255(),()=>ningLeanAng
 function ningBlastDmg255(){return _nhGearProp("weining255",()=>AKOKISA255.ningtide255,"gearBlastDmg","blastDmg");}
 function ningBlastTeleS255(){return _nhGearProp("weining255",()=>AKOKISA255.ningtide255,"gearBlastTeleS","blastTeleS");}
 function ningRadius255(){ return _nhRuneProp("ningtideWard255",()=>AKOKISA255.ningtide255,"runeRadius","radius"); }
-function twinningresoLayers255(){ const c=(G)?G.akokisa255:null; return c? (c.layers||0): 0; }
+function twinningresoLayers255(){return _nhGCount("akokisa255","layers");}
 function twinningresoCap255(){ return AKOKISA255.twinningreso255.maxLayers; }
 function twinningresoDmgMul255(){ return 1 + twinningresoLayers255()*AKOKISA255.twinningreso255.perDmg; }
 function twinningresoSpdMul255(){ return 1 + twinningresoLayers255()*AKOKISA255.twinningreso255.perSpd; }
@@ -38394,9 +38403,9 @@ function yingtideTeleS254(){return _nhOpProp("xunying254",()=>BIDAI254.yingtide2
 function yingtideCycleS254(){ return BIDAI254.yingtide254.cycleS; }
 function yingtidePressS254(){return _nhPressS(()=>BIDAI254.yingtide254,()=>yingtideTeleS254());}
 function yingtidePhaseAt254(x){ return _nhPhaseAt4(x,()=>yingtidePressS254(),()=>yingtideTeleS254(),()=>BIDAI254.yingtide254.windowS,"press","tele","window"); }
-function yingPhase254(){ if(!G||!bidaiGateOpen254()) return "press"; return yingtidePhaseAt254((G.time||0)%yingtideCycleS254()); }
+function yingPhase254(){return _nhPressPhase(()=>bidaiGateOpen254(),x=>yingtidePhaseAt254(x),()=>yingtideCycleS254());}
 function yingPhaseLeftS254(){return _nhPhaseLeft(()=>yingtideCycleS254(),x=>yingtidePhaseAt254(x),()=>yingtidePressS254(),()=>yingtideTeleS254(),()=>BIDAI254.yingtide254);}
-function yingLeanAng254(){ if(!G) return 0; return (Math.floor((G.time||0)/yingtideCycleS254())%8)*Math.PI/4; } /* WAVE-254-BIDAI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function yingLeanAng254(){return _nhLeanAng(()=>yingtideCycleS254());} /* WAVE-254-BIDAI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function yingLeanArrow254(){return _nhLeanArrow(()=>yingLeanAng254());}
 function yingDriftSpd254(){return _nhGearRuneMin(()=>BIDAI254.yingtide254,"driftSpd","caiying254","yingtideWard254");}
 function yingAgainstMul254(){return _nhGearRuneMax(()=>BIDAI254.yingtide254,"againstMul","caiying254","bidaiWard254");}
@@ -38404,7 +38413,7 @@ function yingSpdMul254(v){return _nhLeanSpd(v,()=>yingPhase254(),()=>yingLeanAng
 function yingBlastDmg254(){return _nhGearProp("weiying254",()=>BIDAI254.yingtide254,"gearBlastDmg","blastDmg");}
 function yingBlastTeleS254(){return _nhGearProp("weiying254",()=>BIDAI254.yingtide254,"gearBlastTeleS","blastTeleS");}
 function yingRadius254(){ return _nhRuneProp("yingtideWard254",()=>BIDAI254.yingtide254,"runeRadius","radius"); }
-function twinyingresoLayers254(){ const c=(G)?G.bidai254:null; return c? (c.layers||0): 0; }
+function twinyingresoLayers254(){return _nhGCount("bidai254","layers");}
 function twinyingresoCap254(){ return BIDAI254.twinyingreso254.maxLayers; }
 function twinyingresoDmgMul254(){ return 1 + twinyingresoLayers254()*BIDAI254.twinyingreso254.perDmg; }
 function twinyingresoSpdMul254(){ return 1 + twinyingresoLayers254()*BIDAI254.twinyingreso254.perSpd; }
@@ -38504,9 +38513,9 @@ function chantideTeleS253(){return _nhOpProp("xunchan253",()=>ARANAMA253.chantid
 function chantideCycleS253(){ return ARANAMA253.chantide253.cycleS; }
 function chantidePressS253(){return _nhPressS(()=>ARANAMA253.chantide253,()=>chantideTeleS253());}
 function chantidePhaseAt253(x){ return _nhPhaseAt4(x,()=>chantidePressS253(),()=>chantideTeleS253(),()=>ARANAMA253.chantide253.windowS,"press","tele","window"); }
-function chanPhase253(){ if(!G||!aranamaGateOpen253()) return "press"; return chantidePhaseAt253((G.time||0)%chantideCycleS253()); }
+function chanPhase253(){return _nhPressPhase(()=>aranamaGateOpen253(),x=>chantidePhaseAt253(x),()=>chantideCycleS253());}
 function chanPhaseLeftS253(){return _nhPhaseLeft(()=>chantideCycleS253(),x=>chantidePhaseAt253(x),()=>chantidePressS253(),()=>chantideTeleS253(),()=>ARANAMA253.chantide253);}
-function chanLeanAng253(){ if(!G) return 0; return (Math.floor((G.time||0)/chantideCycleS253())%8)*Math.PI/4; } /* WAVE-253-ARANAMA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function chanLeanAng253(){return _nhLeanAng(()=>chantideCycleS253());} /* WAVE-253-ARANAMA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function chanLeanArrow253(){return _nhLeanArrow(()=>chanLeanAng253());}
 function chanDriftSpd253(){return _nhGearRuneMin(()=>ARANAMA253.chantide253,"driftSpd","caichan253","chantideWard253");}
 function chanAgainstMul253(){return _nhGearRuneMax(()=>ARANAMA253.chantide253,"againstMul","caichan253","aranWard253");}
@@ -38514,7 +38523,7 @@ function chanSpdMul253(v){return _nhLeanSpd(v,()=>chanPhase253(),()=>chanLeanAng
 function chanBlastDmg253(){return _nhGearProp("weichan253",()=>ARANAMA253.chantide253,"gearBlastDmg","blastDmg");}
 function chanBlastTeleS253(){return _nhGearProp("weichan253",()=>ARANAMA253.chantide253,"gearBlastTeleS","blastTeleS");}
 function chanRadius253(){ return _nhRuneProp("chantideWard253",()=>ARANAMA253.chantide253,"runeRadius","radius"); }
-function twinchanresoLayers253(){ const c=(G)?G.aran253:null; return c? (c.layers||0): 0; }
+function twinchanresoLayers253(){return _nhGCount("aran253","layers");}
 function twinchanresoCap253(){ return ARANAMA253.twinchanreso253.maxLayers; }
 function twinchanresoDmgMul253(){ return 1 + twinchanresoLayers253()*ARANAMA253.twinchanreso253.perDmg; }
 function twinchanresoSpdMul253(){ return 1 + twinchanresoLayers253()*ARANAMA253.twinchanreso253.perSpd; }
@@ -38614,9 +38623,9 @@ function xuantideTeleS252(){return _nhOpProp("xunxuan252",()=>KARANKAWA252.xuant
 function xuantideCycleS252(){ return KARANKAWA252.xuantide252.cycleS; }
 function xuantidePressS252(){return _nhPressS(()=>KARANKAWA252.xuantide252,()=>xuantideTeleS252());}
 function xuantidePhaseAt252(x){ return _nhPhaseAt4(x,()=>xuantidePressS252(),()=>xuantideTeleS252(),()=>KARANKAWA252.xuantide252.windowS,"press","tele","window"); }
-function xuanPhase252(){ if(!G||!karankawaGateOpen252()) return "press"; return xuantidePhaseAt252((G.time||0)%xuantideCycleS252()); }
+function xuanPhase252(){return _nhPressPhase(()=>karankawaGateOpen252(),x=>xuantidePhaseAt252(x),()=>xuantideCycleS252());}
 function xuanPhaseLeftS252(){return _nhPhaseLeft(()=>xuantideCycleS252(),x=>xuantidePhaseAt252(x),()=>xuantidePressS252(),()=>xuantideTeleS252(),()=>KARANKAWA252.xuantide252);}
-function xuanLeanAng252(){ if(!G) return 0; return (Math.floor((G.time||0)/xuantideCycleS252())%8)*Math.PI/4; } /* WAVE-252-KARANKAWA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function xuanLeanAng252(){return _nhLeanAng(()=>xuantideCycleS252());} /* WAVE-252-KARANKAWA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function xuanLeanArrow252(){return _nhLeanArrow(()=>xuanLeanAng252());}
 function xuanDriftSpd252(){return _nhGearRuneMin(()=>KARANKAWA252.xuantide252,"driftSpd","caixuan252","xuantideWard252");}
 function xuanAgainstMul252(){return _nhGearRuneMax(()=>KARANKAWA252.xuantide252,"againstMul","caixuan252","karaWard252");}
@@ -38624,7 +38633,7 @@ function xuanSpdMul252(v){return _nhLeanSpd(v,()=>xuanPhase252(),()=>xuanLeanAng
 function xuanBlastDmg252(){return _nhGearProp("weixuan252",()=>KARANKAWA252.xuantide252,"gearBlastDmg","blastDmg");}
 function xuanBlastTeleS252(){return _nhGearProp("weixuan252",()=>KARANKAWA252.xuantide252,"gearBlastTeleS","blastTeleS");}
 function xuanRadius252(){ return _nhRuneProp("xuantideWard252",()=>KARANKAWA252.xuantide252,"runeRadius","radius"); }
-function twinxuanresoLayers252(){ const c=(G)?G.kara252:null; return c? (c.layers||0): 0; }
+function twinxuanresoLayers252(){return _nhGCount("kara252","layers");}
 function twinxuanresoCap252(){ return KARANKAWA252.twinxuanreso252.maxLayers; }
 function twinxuanresoDmgMul252(){ return 1 + twinxuanresoLayers252()*KARANKAWA252.twinxuanreso252.perDmg; }
 function twinxuanresoSpdMul252(){ return 1 + twinxuanresoLayers252()*KARANKAWA252.twinxuanreso252.perSpd; }
@@ -38724,9 +38733,9 @@ function ningtideTeleS251(){return _nhOpProp("xunning251",()=>ATAKAPA251.ningtid
 function ningtideCycleS251(){ return ATAKAPA251.ningtide251.cycleS; }
 function ningtidePressS251(){return _nhPressS(()=>ATAKAPA251.ningtide251,()=>ningtideTeleS251());}
 function ningtidePhaseAt251(x){ return _nhPhaseAt4(x,()=>ningtidePressS251(),()=>ningtideTeleS251(),()=>ATAKAPA251.ningtide251.windowS,"press","tele","window"); }
-function ningPhase251(){ if(!G||!atakapaGateOpen251()) return "press"; return ningtidePhaseAt251((G.time||0)%ningtideCycleS251()); }
+function ningPhase251(){return _nhPressPhase(()=>atakapaGateOpen251(),x=>ningtidePhaseAt251(x),()=>ningtideCycleS251());}
 function ningPhaseLeftS251(){return _nhPhaseLeft(()=>ningtideCycleS251(),x=>ningtidePhaseAt251(x),()=>ningtidePressS251(),()=>ningtideTeleS251(),()=>ATAKAPA251.ningtide251);}
-function ningLeanAng251(){ if(!G) return 0; return (Math.floor((G.time||0)/ningtideCycleS251())%8)*Math.PI/4; } /* WAVE-251-ATAKAPA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function ningLeanAng251(){return _nhLeanAng(()=>ningtideCycleS251());} /* WAVE-251-ATAKAPA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function ningLeanArrow251(){return _nhLeanArrow(()=>ningLeanAng251());}
 function ningDriftSpd251(){return _nhGearRuneMin(()=>ATAKAPA251.ningtide251,"driftSpd","caining251","ningtideWard251");}
 function ningAgainstMul251(){return _nhGearRuneMax(()=>ATAKAPA251.ningtide251,"againstMul","caining251","atakWard251");}
@@ -38734,7 +38743,7 @@ function ningSpdMul251(v){return _nhLeanSpd(v,()=>ningPhase251(),()=>ningLeanAng
 function ningBlastDmg251(){return _nhGearProp("weining251",()=>ATAKAPA251.ningtide251,"gearBlastDmg","blastDmg");}
 function ningBlastTeleS251(){return _nhGearProp("weining251",()=>ATAKAPA251.ningtide251,"gearBlastTeleS","blastTeleS");}
 function ningRadius251(){ return _nhRuneProp("ningtideWard251",()=>ATAKAPA251.ningtide251,"runeRadius","radius"); }
-function twinningresoLayers251(){ const c=(G)?G.atak251:null; return c? (c.layers||0): 0; }
+function twinningresoLayers251(){return _nhGCount("atak251","layers");}
 function twinningresoCap251(){ return ATAKAPA251.twinningreso251.maxLayers; }
 function twinningresoDmgMul251(){ return 1 + twinningresoLayers251()*ATAKAPA251.twinningreso251.perDmg; }
 function twinningresoSpdMul251(){ return 1 + twinningresoLayers251()*ATAKAPA251.twinningreso251.perSpd; }
@@ -38834,9 +38843,9 @@ function luotideTeleS250(){return _nhOpProp("xunluo250",()=>TONKAWA250.luotide25
 function luotideCycleS250(){ return TONKAWA250.luotide250.cycleS; }
 function luotidePressS250(){return _nhPressS(()=>TONKAWA250.luotide250,()=>luotideTeleS250());}
 function luotidePhaseAt250(x){ return _nhPhaseAt4(x,()=>luotidePressS250(),()=>luotideTeleS250(),()=>TONKAWA250.luotide250.windowS,"press","tele","window"); }
-function luoPhase250(){ if(!G||!tonkawaGateOpen250()) return "press"; return luotidePhaseAt250((G.time||0)%luotideCycleS250()); }
+function luoPhase250(){return _nhPressPhase(()=>tonkawaGateOpen250(),x=>luotidePhaseAt250(x),()=>luotideCycleS250());}
 function luoPhaseLeftS250(){return _nhPhaseLeft(()=>luotideCycleS250(),x=>luotidePhaseAt250(x),()=>luotidePressS250(),()=>luotideTeleS250(),()=>TONKAWA250.luotide250);}
-function luoLeanAng250(){ if(!G) return 0; return (Math.floor((G.time||0)/luotideCycleS250())%8)*Math.PI/4; } /* WAVE-250-TONKAWA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function luoLeanAng250(){return _nhLeanAng(()=>luotideCycleS250());} /* WAVE-250-TONKAWA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function luoLeanArrow250(){return _nhLeanArrow(()=>luoLeanAng250());}
 function luoDriftSpd250(){return _nhGearRuneMin(()=>TONKAWA250.luotide250,"driftSpd","cailuo250","luotideWard250");}
 function luoAgainstMul250(){return _nhGearRuneMax(()=>TONKAWA250.luotide250,"againstMul","cailuo250","tonkWard250");}
@@ -38844,7 +38853,7 @@ function luoSpdMul250(v){return _nhLeanSpd(v,()=>luoPhase250(),()=>luoLeanAng250
 function luoBlastDmg250(){return _nhGearProp("weiluo250",()=>TONKAWA250.luotide250,"gearBlastDmg","blastDmg");}
 function luoBlastTeleS250(){return _nhGearProp("weiluo250",()=>TONKAWA250.luotide250,"gearBlastTeleS","blastTeleS");}
 function luoRadius250(){ return _nhRuneProp("luotideWard250",()=>TONKAWA250.luotide250,"runeRadius","radius"); }
-function twinluoresoLayers250(){ const c=(G)?G.tonk250:null; return c? (c.layers||0): 0; }
+function twinluoresoLayers250(){return _nhGCount("tonk250","layers");}
 function twinluoresoCap250(){ return TONKAWA250.twinluoreso250.maxLayers; }
 function twinluoresoDmgMul250(){ return 1 + twinluoresoLayers250()*TONKAWA250.twinluoreso250.perDmg; }
 function twinluoresoSpdMul250(){ return 1 + twinluoresoLayers250()*TONKAWA250.twinluoreso250.perSpd; }
@@ -38944,9 +38953,9 @@ function gantideTeleS249(){return _nhOpProp("xungan249",()=>WICHITA249.gantide24
 function gantideCycleS249(){ return WICHITA249.gantide249.cycleS; }
 function gantidePressS249(){return _nhPressS(()=>WICHITA249.gantide249,()=>gantideTeleS249());}
 function gantidePhaseAt249(x){ return _nhPhaseAt4(x,()=>gantidePressS249(),()=>gantideTeleS249(),()=>WICHITA249.gantide249.windowS,"press","tele","window"); }
-function ganPhase249(){ if(!G||!wichitaGateOpen249()) return "press"; return gantidePhaseAt249((G.time||0)%gantideCycleS249()); }
+function ganPhase249(){return _nhPressPhase(()=>wichitaGateOpen249(),x=>gantidePhaseAt249(x),()=>gantideCycleS249());}
 function ganPhaseLeftS249(){return _nhPhaseLeft(()=>gantideCycleS249(),x=>gantidePhaseAt249(x),()=>gantidePressS249(),()=>gantideTeleS249(),()=>WICHITA249.gantide249);}
-function ganLeanAng249(){ if(!G) return 0; return (Math.floor((G.time||0)/gantideCycleS249())%8)*Math.PI/4; } /* WAVE-249-WICHITA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function ganLeanAng249(){return _nhLeanAng(()=>gantideCycleS249());} /* WAVE-249-WICHITA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function ganLeanArrow249(){return _nhLeanArrow(()=>ganLeanAng249());}
 function ganDriftSpd249(){return _nhGearRuneMin(()=>WICHITA249.gantide249,"driftSpd","caigan249","gantideWard249");}
 function ganAgainstMul249(){return _nhGearRuneMax(()=>WICHITA249.gantide249,"againstMul","caigan249","wichWard249");}
@@ -38954,7 +38963,7 @@ function ganSpdMul249(v){return _nhLeanSpd(v,()=>ganPhase249(),()=>ganLeanAng249
 function ganBlastDmg249(){return _nhGearProp("weigan249",()=>WICHITA249.gantide249,"gearBlastDmg","blastDmg");}
 function ganBlastTeleS249(){return _nhGearProp("weigan249",()=>WICHITA249.gantide249,"gearBlastTeleS","blastTeleS");}
 function ganRadius249(){ return _nhRuneProp("gantideWard249",()=>WICHITA249.gantide249,"runeRadius","radius"); }
-function twinganresoLayers249(){ const c=(G)?G.wich249:null; return c? (c.layers||0): 0; }
+function twinganresoLayers249(){return _nhGCount("wich249","layers");}
 function twinganresoCap249(){ return WICHITA249.twinganreso249.maxLayers; }
 function twinganresoDmgMul249(){ return 1 + twinganresoLayers249()*WICHITA249.twinganreso249.perDmg; }
 function twinganresoSpdMul249(){ return 1 + twinganresoLayers249()*WICHITA249.twinganreso249.perSpd; }
@@ -39054,9 +39063,9 @@ function gutideTeleS248(){return _nhOpProp("xungu248",()=>CADDO248.gutide248,"op
 function gutideCycleS248(){ return CADDO248.gutide248.cycleS; }
 function gutidePressS248(){return _nhPressS(()=>CADDO248.gutide248,()=>gutideTeleS248());}
 function gutidePhaseAt248(x){ return _nhPhaseAt4(x,()=>gutidePressS248(),()=>gutideTeleS248(),()=>CADDO248.gutide248.windowS,"press","tele","window"); }
-function guPhase248(){ if(!G||!caddoGateOpen248()) return "press"; return gutidePhaseAt248((G.time||0)%gutideCycleS248()); }
+function guPhase248(){return _nhPressPhase(()=>caddoGateOpen248(),x=>gutidePhaseAt248(x),()=>gutideCycleS248());}
 function guPhaseLeftS248(){return _nhPhaseLeft(()=>gutideCycleS248(),x=>gutidePhaseAt248(x),()=>gutidePressS248(),()=>gutideTeleS248(),()=>CADDO248.gutide248);}
-function guLeanAng248(){ if(!G) return 0; return (Math.floor((G.time||0)/gutideCycleS248())%8)*Math.PI/4; } /* WAVE-248-CADDO：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function guLeanAng248(){return _nhLeanAng(()=>gutideCycleS248());} /* WAVE-248-CADDO：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function guLeanArrow248(){return _nhLeanArrow(()=>guLeanAng248());}
 function guDriftSpd248(){return _nhGearRuneMin(()=>CADDO248.gutide248,"driftSpd","caigu248","gutideWard248");}
 function guAgainstMul248(){return _nhGearRuneMax(()=>CADDO248.gutide248,"againstMul","caigu248","caddWard248");}
@@ -39064,7 +39073,7 @@ function guSpdMul248(v){return _nhLeanSpd(v,()=>guPhase248(),()=>guLeanAng248(),
 function guBlastDmg248(){return _nhGearProp("weigu248",()=>CADDO248.gutide248,"gearBlastDmg","blastDmg");}
 function guBlastTeleS248(){return _nhGearProp("weigu248",()=>CADDO248.gutide248,"gearBlastTeleS","blastTeleS");}
 function guRadius248(){ return _nhRuneProp("gutideWard248",()=>CADDO248.gutide248,"runeRadius","radius"); }
-function twinguresoLayers248(){ const c=(G)?G.cadd248:null; return c? (c.layers||0): 0; }
+function twinguresoLayers248(){return _nhGCount("cadd248","layers");}
 function twinguresoCap248(){ return CADDO248.twingureso248.maxLayers; }
 function twinguresoDmgMul248(){ return 1 + twinguresoLayers248()*CADDO248.twingureso248.perDmg; }
 function twinguresoSpdMul248(){ return 1 + twinguresoLayers248()*CADDO248.twingureso248.perSpd; }
@@ -39164,9 +39173,9 @@ function mitideTeleS247(){return _nhOpProp("xunmi247",()=>BILOXI247.mitide247,"o
 function mitideCycleS247(){ return BILOXI247.mitide247.cycleS; }
 function mitidePressS247(){return _nhPressS(()=>BILOXI247.mitide247,()=>mitideTeleS247());}
 function mitidePhaseAt247(x){ return _nhPhaseAt4(x,()=>mitidePressS247(),()=>mitideTeleS247(),()=>BILOXI247.mitide247.windowS,"press","tele","window"); }
-function miPhase247(){ if(!G||!biloxiGateOpen247()) return "press"; return mitidePhaseAt247((G.time||0)%mitideCycleS247()); }
+function miPhase247(){return _nhPressPhase(()=>biloxiGateOpen247(),x=>mitidePhaseAt247(x),()=>mitideCycleS247());}
 function miPhaseLeftS247(){return _nhPhaseLeft(()=>mitideCycleS247(),x=>mitidePhaseAt247(x),()=>mitidePressS247(),()=>mitideTeleS247(),()=>BILOXI247.mitide247);}
-function miLeanAng247(){ if(!G) return 0; return (Math.floor((G.time||0)/mitideCycleS247())%8)*Math.PI/4; } /* WAVE-247-BILOXI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function miLeanAng247(){return _nhLeanAng(()=>mitideCycleS247());} /* WAVE-247-BILOXI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function miLeanArrow247(){return _nhLeanArrow(()=>miLeanAng247());}
 function miDriftSpd247(){return _nhGearRuneMin(()=>BILOXI247.mitide247,"driftSpd","caimi247","mitideWard247");}
 function miAgainstMul247(){return _nhGearRuneMax(()=>BILOXI247.mitide247,"againstMul","caimi247","biloWard247");}
@@ -39174,7 +39183,7 @@ function miSpdMul247(v){return _nhLeanSpd(v,()=>miPhase247(),()=>miLeanAng247(),
 function miBlastDmg247(){return _nhGearProp("weimi247",()=>BILOXI247.mitide247,"gearBlastDmg","blastDmg");}
 function miBlastTeleS247(){return _nhGearProp("weimi247",()=>BILOXI247.mitide247,"gearBlastTeleS","blastTeleS");}
 function miRadius247(){ return _nhRuneProp("mitideWard247",()=>BILOXI247.mitide247,"runeRadius","radius"); }
-function twinmiresoLayers247(){ const c=(G)?G.bilo247:null; return c? (c.layers||0): 0; }
+function twinmiresoLayers247(){return _nhGCount("bilo247","layers");}
 function twinmiresoCap247(){ return BILOXI247.twinmireso247.maxLayers; }
 function twinmiresoDmgMul247(){ return 1 + twinmiresoLayers247()*BILOXI247.twinmireso247.perDmg; }
 function twinmiresoSpdMul247(){ return 1 + twinmiresoLayers247()*BILOXI247.twinmireso247.perSpd; }
@@ -39274,9 +39283,9 @@ function jiatideTeleS246(){return _nhOpProp("xunjia246",()=>TUNICA246.jiatide246
 function jiatideCycleS246(){ return TUNICA246.jiatide246.cycleS; }
 function jiatidePressS246(){return _nhPressS(()=>TUNICA246.jiatide246,()=>jiatideTeleS246());}
 function jiatidePhaseAt246(x){ return _nhPhaseAt4(x,()=>jiatidePressS246(),()=>jiatideTeleS246(),()=>TUNICA246.jiatide246.windowS,"press","tele","window"); }
-function jiaPhase246(){ if(!G||!tunicaGateOpen246()) return "press"; return jiatidePhaseAt246((G.time||0)%jiatideCycleS246()); }
+function jiaPhase246(){return _nhPressPhase(()=>tunicaGateOpen246(),x=>jiatidePhaseAt246(x),()=>jiatideCycleS246());}
 function jiaPhaseLeftS246(){return _nhPhaseLeft(()=>jiatideCycleS246(),x=>jiatidePhaseAt246(x),()=>jiatidePressS246(),()=>jiatideTeleS246(),()=>TUNICA246.jiatide246);}
-function jiaLeanAng246(){ if(!G) return 0; return (Math.floor((G.time||0)/jiatideCycleS246())%8)*Math.PI/4; } /* WAVE-246-TUNICA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function jiaLeanAng246(){return _nhLeanAng(()=>jiatideCycleS246());} /* WAVE-246-TUNICA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function jiaLeanArrow246(){return _nhLeanArrow(()=>jiaLeanAng246());}
 function jiaDriftSpd246(){return _nhGearRuneMin(()=>TUNICA246.jiatide246,"driftSpd","caijia246","jiatideWard246");}
 function jiaAgainstMul246(){return _nhGearRuneMax(()=>TUNICA246.jiatide246,"againstMul","caijia246","tuniWard246");}
@@ -39284,7 +39293,7 @@ function jiaSpdMul246(v){return _nhLeanSpd(v,()=>jiaPhase246(),()=>jiaLeanAng246
 function jiaBlastDmg246(){return _nhGearProp("weijia246",()=>TUNICA246.jiatide246,"gearBlastDmg","blastDmg");}
 function jiaBlastTeleS246(){return _nhGearProp("weijia246",()=>TUNICA246.jiatide246,"gearBlastTeleS","blastTeleS");}
 function jiaRadius246(){ return _nhRuneProp("jiatideWard246",()=>TUNICA246.jiatide246,"runeRadius","radius"); }
-function twinjiaresoLayers246(){ const c=(G)?G.tuni246:null; return c? (c.layers||0): 0; }
+function twinjiaresoLayers246(){return _nhGCount("tuni246","layers");}
 function twinjiaresoCap246(){ return TUNICA246.twinjiareso246.maxLayers; }
 function twinjiaresoDmgMul246(){ return 1 + twinjiaresoLayers246()*TUNICA246.twinjiareso246.perDmg; }
 function twinjiaresoSpdMul246(){ return 1 + twinjiaresoLayers246()*TUNICA246.twinjiareso246.perSpd; }
@@ -39384,9 +39393,9 @@ function jiongtideTeleS245(){return _nhOpProp("xunjiong245",()=>NATCHEZ245.jiong
 function jiongtideCycleS245(){ return NATCHEZ245.jiongtide245.cycleS; }
 function jiongtidePressS245(){return _nhPressS(()=>NATCHEZ245.jiongtide245,()=>jiongtideTeleS245());}
 function jiongtidePhaseAt245(x){ return _nhPhaseAt4(x,()=>jiongtidePressS245(),()=>jiongtideTeleS245(),()=>NATCHEZ245.jiongtide245.windowS,"press","tele","window"); }
-function jiongPhase245(){ if(!G||!natchezGateOpen245()) return "press"; return jiongtidePhaseAt245((G.time||0)%jiongtideCycleS245()); }
+function jiongPhase245(){return _nhPressPhase(()=>natchezGateOpen245(),x=>jiongtidePhaseAt245(x),()=>jiongtideCycleS245());}
 function jiongPhaseLeftS245(){return _nhPhaseLeft(()=>jiongtideCycleS245(),x=>jiongtidePhaseAt245(x),()=>jiongtidePressS245(),()=>jiongtideTeleS245(),()=>NATCHEZ245.jiongtide245);}
-function jiongLeanAng245(){ if(!G) return 0; return (Math.floor((G.time||0)/jiongtideCycleS245())%8)*Math.PI/4; } /* WAVE-245-NATCHEZ：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function jiongLeanAng245(){return _nhLeanAng(()=>jiongtideCycleS245());} /* WAVE-245-NATCHEZ：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function jiongLeanArrow245(){return _nhLeanArrow(()=>jiongLeanAng245());}
 function jiongDriftSpd245(){return _nhGearRuneMin(()=>NATCHEZ245.jiongtide245,"driftSpd","caijiong245","jiongtideWard245");}
 function jiongAgainstMul245(){return _nhGearRuneMax(()=>NATCHEZ245.jiongtide245,"againstMul","caijiong245","natcWard245");}
@@ -39394,7 +39403,7 @@ function jiongSpdMul245(v){return _nhLeanSpd(v,()=>jiongPhase245(),()=>jiongLean
 function jiongBlastDmg245(){return _nhGearProp("weijiong245",()=>NATCHEZ245.jiongtide245,"gearBlastDmg","blastDmg");}
 function jiongBlastTeleS245(){return _nhGearProp("weijiong245",()=>NATCHEZ245.jiongtide245,"gearBlastTeleS","blastTeleS");}
 function jiongRadius245(){ return _nhRuneProp("jiongtideWard245",()=>NATCHEZ245.jiongtide245,"runeRadius","radius"); }
-function twinjiongresoLayers245(){ const c=(G)?G.natc245:null; return c? (c.layers||0): 0; }
+function twinjiongresoLayers245(){return _nhGCount("natc245","layers");}
 function twinjiongresoCap245(){ return NATCHEZ245.twinjiongreso245.maxLayers; }
 function twinjiongresoDmgMul245(){ return 1 + twinjiongresoLayers245()*NATCHEZ245.twinjiongreso245.perDmg; }
 function twinjiongresoSpdMul245(){ return 1 + twinjiongresoLayers245()*NATCHEZ245.twinjiongreso245.perSpd; }
@@ -39494,9 +39503,9 @@ function sitideTeleS244(){return _nhOpProp("xunsi244",()=>YUCHI244.sitide244,"op
 function sitideCycleS244(){ return YUCHI244.sitide244.cycleS; }
 function sitidePressS244(){return _nhPressS(()=>YUCHI244.sitide244,()=>sitideTeleS244());}
 function sitidePhaseAt244(x){ return _nhPhaseAt4(x,()=>sitidePressS244(),()=>sitideTeleS244(),()=>YUCHI244.sitide244.windowS,"press","tele","window"); }
-function siPhase244(){ if(!G||!yuchiGateOpen244()) return "press"; return sitidePhaseAt244((G.time||0)%sitideCycleS244()); }
+function siPhase244(){return _nhPressPhase(()=>yuchiGateOpen244(),x=>sitidePhaseAt244(x),()=>sitideCycleS244());}
 function siPhaseLeftS244(){return _nhPhaseLeft(()=>sitideCycleS244(),x=>sitidePhaseAt244(x),()=>sitidePressS244(),()=>sitideTeleS244(),()=>YUCHI244.sitide244);}
-function siLeanAng244(){ if(!G) return 0; return (Math.floor((G.time||0)/sitideCycleS244())%8)*Math.PI/4; } /* WAVE-244-YUCHI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function siLeanAng244(){return _nhLeanAng(()=>sitideCycleS244());} /* WAVE-244-YUCHI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function siLeanArrow244(){return _nhLeanArrow(()=>siLeanAng244());}
 function siDriftSpd244(){return _nhGearRuneMin(()=>YUCHI244.sitide244,"driftSpd","caisi244","sitideWard244");}
 function siAgainstMul244(){return _nhGearRuneMax(()=>YUCHI244.sitide244,"againstMul","caisi244","yuchWard244");}
@@ -39504,7 +39513,7 @@ function siSpdMul244(v){return _nhLeanSpd(v,()=>siPhase244(),()=>siLeanAng244(),
 function siBlastDmg244(){return _nhGearProp("weisi244",()=>YUCHI244.sitide244,"gearBlastDmg","blastDmg");}
 function siBlastTeleS244(){return _nhGearProp("weisi244",()=>YUCHI244.sitide244,"gearBlastTeleS","blastTeleS");}
 function siRadius244(){ return _nhRuneProp("sitideWard244",()=>YUCHI244.sitide244,"runeRadius","radius"); }
-function twinsiresoLayers244(){ const c=(G)?G.yuch244:null; return c? (c.layers||0): 0; }
+function twinsiresoLayers244(){return _nhGCount("yuch244","layers");}
 function twinsiresoCap244(){ return YUCHI244.twinsireso244.maxLayers; }
 function twinsiresoDmgMul244(){ return 1 + twinsiresoLayers244()*YUCHI244.twinsireso244.perDmg; }
 function twinsiresoSpdMul244(){ return 1 + twinsiresoLayers244()*YUCHI244.twinsireso244.perSpd; }
@@ -39604,9 +39613,9 @@ function tuotideTeleS243(){return _nhOpProp("xuntuo243",()=>TUSCARORA243.tuotide
 function tuotideCycleS243(){ return TUSCARORA243.tuotide243.cycleS; }
 function tuotidePressS243(){return _nhPressS(()=>TUSCARORA243.tuotide243,()=>tuotideTeleS243());}
 function tuotidePhaseAt243(x){ return _nhPhaseAt4(x,()=>tuotidePressS243(),()=>tuotideTeleS243(),()=>TUSCARORA243.tuotide243.windowS,"press","tele","window"); }
-function tuoPhase243(){ if(!G||!tuscaroraGateOpen243()) return "press"; return tuotidePhaseAt243((G.time||0)%tuotideCycleS243()); }
+function tuoPhase243(){return _nhPressPhase(()=>tuscaroraGateOpen243(),x=>tuotidePhaseAt243(x),()=>tuotideCycleS243());}
 function tuoPhaseLeftS243(){return _nhPhaseLeft(()=>tuotideCycleS243(),x=>tuotidePhaseAt243(x),()=>tuotidePressS243(),()=>tuotideTeleS243(),()=>TUSCARORA243.tuotide243);}
-function tuoLeanAng243(){ if(!G) return 0; return (Math.floor((G.time||0)/tuotideCycleS243())%8)*Math.PI/4; } /* WAVE-243-TUSCARORA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function tuoLeanAng243(){return _nhLeanAng(()=>tuotideCycleS243());} /* WAVE-243-TUSCARORA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function tuoLeanArrow243(){return _nhLeanArrow(()=>tuoLeanAng243());}
 function tuoDriftSpd243(){return _nhGearRuneMin(()=>TUSCARORA243.tuotide243,"driftSpd","caituo243","tuotideWard243");}
 function tuoAgainstMul243(){return _nhGearRuneMax(()=>TUSCARORA243.tuotide243,"againstMul","caituo243","tuscWard243");}
@@ -39614,7 +39623,7 @@ function tuoSpdMul243(v){return _nhLeanSpd(v,()=>tuoPhase243(),()=>tuoLeanAng243
 function tuoBlastDmg243(){return _nhGearProp("weituo243",()=>TUSCARORA243.tuotide243,"gearBlastDmg","blastDmg");}
 function tuoBlastTeleS243(){return _nhGearProp("weituo243",()=>TUSCARORA243.tuotide243,"gearBlastTeleS","blastTeleS");}
 function tuoRadius243(){ return _nhRuneProp("tuotideWard243",()=>TUSCARORA243.tuotide243,"runeRadius","radius"); }
-function twintuoresoLayers243(){ const c=(G)?G.tusc243:null; return c? (c.layers||0): 0; }
+function twintuoresoLayers243(){return _nhGCount("tusc243","layers");}
 function twintuoresoCap243(){ return TUSCARORA243.twintuoreso243.maxLayers; }
 function twintuoresoDmgMul243(){ return 1 + twintuoresoLayers243()*TUSCARORA243.twintuoreso243.perDmg; }
 function twintuoresoSpdMul243(){ return 1 + twintuoresoLayers243()*TUSCARORA243.twintuoreso243.perSpd; }
@@ -39714,9 +39723,9 @@ function jutideTeleS242(){return _nhOpProp("xunju242",()=>CATAWBA242.jutide242,"
 function jutideCycleS242(){ return CATAWBA242.jutide242.cycleS; }
 function jutidePressS242(){return _nhPressS(()=>CATAWBA242.jutide242,()=>jutideTeleS242());}
 function jutidePhaseAt242(x){ return _nhPhaseAt4(x,()=>jutidePressS242(),()=>jutideTeleS242(),()=>CATAWBA242.jutide242.windowS,"press","tele","window"); }
-function juPhase242(){ if(!G||!catawbaGateOpen242()) return "press"; return jutidePhaseAt242((G.time||0)%jutideCycleS242()); }
+function juPhase242(){return _nhPressPhase(()=>catawbaGateOpen242(),x=>jutidePhaseAt242(x),()=>jutideCycleS242());}
 function juPhaseLeftS242(){return _nhPhaseLeft(()=>jutideCycleS242(),x=>jutidePhaseAt242(x),()=>jutidePressS242(),()=>jutideTeleS242(),()=>CATAWBA242.jutide242);}
-function juLeanAng242(){ if(!G) return 0; return (Math.floor((G.time||0)/jutideCycleS242())%8)*Math.PI/4; } /* WAVE-242-CATAWBA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function juLeanAng242(){return _nhLeanAng(()=>jutideCycleS242());} /* WAVE-242-CATAWBA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function juLeanArrow242(){return _nhLeanArrow(()=>juLeanAng242());}
 function juDriftSpd242(){return _nhGearRuneMin(()=>CATAWBA242.jutide242,"driftSpd","caiju242","jutideWard242");}
 function juAgainstMul242(){return _nhGearRuneMax(()=>CATAWBA242.jutide242,"againstMul","caiju242","catwWard242");}
@@ -39724,7 +39733,7 @@ function juSpdMul242(v){return _nhLeanSpd(v,()=>juPhase242(),()=>juLeanAng242(),
 function juBlastDmg242(){return _nhGearProp("weiju242",()=>CATAWBA242.jutide242,"gearBlastDmg","blastDmg");}
 function juBlastTeleS242(){return _nhGearProp("weiju242",()=>CATAWBA242.jutide242,"gearBlastTeleS","blastTeleS");}
 function juRadius242(){ return _nhRuneProp("jutideWard242",()=>CATAWBA242.jutide242,"runeRadius","radius"); }
-function twinjuresoLayers242(){ const c=(G)?G.catw242:null; return c? (c.layers||0): 0; }
+function twinjuresoLayers242(){return _nhGCount("catw242","layers");}
 function twinjuresoCap242(){ return CATAWBA242.twinjureso242.maxLayers; }
 function twinjuresoDmgMul242(){ return 1 + twinjuresoLayers242()*CATAWBA242.twinjureso242.perDmg; }
 function twinjuresoSpdMul242(){ return 1 + twinjuresoLayers242()*CATAWBA242.twinjureso242.perSpd; }
@@ -39823,9 +39832,9 @@ function shutideTeleS241(){return _nhOpProp("xunshu241",()=>MUSCOGEE241.shutide2
 function shutideCycleS241(){ return MUSCOGEE241.shutide241.cycleS; }
 function shutidePressS241(){return _nhPressS(()=>MUSCOGEE241.shutide241,()=>shutideTeleS241());}
 function shutidePhaseAt241(x){ return _nhPhaseAt4(x,()=>shutidePressS241(),()=>shutideTeleS241(),()=>MUSCOGEE241.shutide241.windowS,"press","tele","window"); }
-function shuPhase241(){ if(!G||!muscogeeGateOpen241()) return "press"; return shutidePhaseAt241((G.time||0)%shutideCycleS241()); }
+function shuPhase241(){return _nhPressPhase(()=>muscogeeGateOpen241(),x=>shutidePhaseAt241(x),()=>shutideCycleS241());}
 function shuPhaseLeftS241(){return _nhPhaseLeft(()=>shutideCycleS241(),x=>shutidePhaseAt241(x),()=>shutidePressS241(),()=>shutideTeleS241(),()=>MUSCOGEE241.shutide241);}
-function shuLeanAng241(){ if(!G) return 0; return (Math.floor((G.time||0)/shutideCycleS241())%8)*Math.PI/4; } /* WAVE-241-MUSCOGEE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function shuLeanAng241(){return _nhLeanAng(()=>shutideCycleS241());} /* WAVE-241-MUSCOGEE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function shuLeanArrow241(){return _nhLeanArrow(()=>shuLeanAng241());}
 function shuDriftSpd241(){return _nhGearRuneMin(()=>MUSCOGEE241.shutide241,"driftSpd","caishu241","shutideWard241");}
 function shuAgainstMul241(){return _nhGearRuneMax(()=>MUSCOGEE241.shutide241,"againstMul","caishu241","muscWard241");}
@@ -39833,7 +39842,7 @@ function shuSpdMul241(v){return _nhLeanSpd(v,()=>shuPhase241(),()=>shuLeanAng241
 function shuBlastDmg241(){return _nhGearProp("weishu241",()=>MUSCOGEE241.shutide241,"gearBlastDmg","blastDmg");}
 function shuBlastTeleS241(){return _nhGearProp("weishu241",()=>MUSCOGEE241.shutide241,"gearBlastTeleS","blastTeleS");}
 function shuRadius241(){ return _nhRuneProp("shutideWard241",()=>MUSCOGEE241.shutide241,"runeRadius","radius"); }
-function twinshuresoLayers241(){ const c=(G)?G.musc241:null; return c? (c.layers||0): 0; }
+function twinshuresoLayers241(){return _nhGCount("musc241","layers");}
 function twinshuresoCap241(){ return MUSCOGEE241.twinshureso241.maxLayers; }
 function twinshuresoDmgMul241(){ return 1 + twinshuresoLayers241()*MUSCOGEE241.twinshureso241.perDmg; }
 function twinshuresoSpdMul241(){ return 1 + twinshuresoLayers241()*MUSCOGEE241.twinshureso241.perSpd; }
@@ -39932,9 +39941,9 @@ function meitideTeleS240(){return _nhOpProp("xunmei240",()=>SHAWNEE240.meitide24
 function meitideCycleS240(){ return SHAWNEE240.meitide240.cycleS; }
 function meitidePressS240(){return _nhPressS(()=>SHAWNEE240.meitide240,()=>meitideTeleS240());}
 function meitidePhaseAt240(x){ return _nhPhaseAt4(x,()=>meitidePressS240(),()=>meitideTeleS240(),()=>SHAWNEE240.meitide240.windowS,"press","tele","window"); }
-function meiPhase240(){ if(!G||!shawneeGateOpen240()) return "press"; return meitidePhaseAt240((G.time||0)%meitideCycleS240()); }
+function meiPhase240(){return _nhPressPhase(()=>shawneeGateOpen240(),x=>meitidePhaseAt240(x),()=>meitideCycleS240());}
 function meiPhaseLeftS240(){return _nhPhaseLeft(()=>meitideCycleS240(),x=>meitidePhaseAt240(x),()=>meitidePressS240(),()=>meitideTeleS240(),()=>SHAWNEE240.meitide240);}
-function meiLeanAng240(){ if(!G) return 0; return (Math.floor((G.time||0)/meitideCycleS240())%8)*Math.PI/4; } /* WAVE-240-SHAWNEE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function meiLeanAng240(){return _nhLeanAng(()=>meitideCycleS240());} /* WAVE-240-SHAWNEE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function meiLeanArrow240(){return _nhLeanArrow(()=>meiLeanAng240());}
 function meiDriftSpd240(){return _nhGearRuneMin(()=>SHAWNEE240.meitide240,"driftSpd","caimei240","meitideWard240");}
 function meiAgainstMul240(){return _nhGearRuneMax(()=>SHAWNEE240.meitide240,"againstMul","caimei240","shwnWard240");}
@@ -39942,7 +39951,7 @@ function meiSpdMul240(v){return _nhLeanSpd(v,()=>meiPhase240(),()=>meiLeanAng240
 function meiBlastDmg240(){return _nhGearProp("weimei240",()=>SHAWNEE240.meitide240,"gearBlastDmg","blastDmg");}
 function meiBlastTeleS240(){return _nhGearProp("weimei240",()=>SHAWNEE240.meitide240,"gearBlastTeleS","blastTeleS");}
 function meiRadius240(){ return _nhRuneProp("meitideWard240",()=>SHAWNEE240.meitide240,"runeRadius","radius"); }
-function twinmeiresoLayers240(){ const c=(G)?G.shwn240:null; return c? (c.layers||0): 0; }
+function twinmeiresoLayers240(){return _nhGCount("shwn240","layers");}
 function twinmeiresoCap240(){ return SHAWNEE240.twinmeireso240.maxLayers; }
 function twinmeiresoDmgMul240(){ return 1 + twinmeiresoLayers240()*SHAWNEE240.twinmeireso240.perDmg; }
 function twinmeiresoSpdMul240(){ return 1 + twinmeiresoLayers240()*SHAWNEE240.twinmeireso240.perSpd; }
@@ -40041,9 +40050,9 @@ function bitideTeleS239(){return _nhOpProp("xunbi239",()=>WENDAT239.bitide239,"o
 function bitideCycleS239(){ return WENDAT239.bitide239.cycleS; }
 function bitidePressS239(){return _nhPressS(()=>WENDAT239.bitide239,()=>bitideTeleS239());}
 function bitidePhaseAt239(x){ return _nhPhaseAt4(x,()=>bitidePressS239(),()=>bitideTeleS239(),()=>WENDAT239.bitide239.windowS,"press","tele","window"); }
-function biPhase239(){ if(!G||!wendatGateOpen239()) return "press"; return bitidePhaseAt239((G.time||0)%bitideCycleS239()); }
+function biPhase239(){return _nhPressPhase(()=>wendatGateOpen239(),x=>bitidePhaseAt239(x),()=>bitideCycleS239());}
 function biPhaseLeftS239(){return _nhPhaseLeft(()=>bitideCycleS239(),x=>bitidePhaseAt239(x),()=>bitidePressS239(),()=>bitideTeleS239(),()=>WENDAT239.bitide239);}
-function biLeanAng239(){ if(!G) return 0; return (Math.floor((G.time||0)/bitideCycleS239())%8)*Math.PI/4; } /* WAVE-239-WENDAT：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function biLeanAng239(){return _nhLeanAng(()=>bitideCycleS239());} /* WAVE-239-WENDAT：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function biLeanArrow239(){return _nhLeanArrow(()=>biLeanAng239());}
 function biDriftSpd239(){return _nhGearRuneMin(()=>WENDAT239.bitide239,"driftSpd","caibi239","bitideWard239");}
 function biAgainstMul239(){return _nhGearRuneMax(()=>WENDAT239.bitide239,"againstMul","caibi239","wndtWard239");}
@@ -40051,7 +40060,7 @@ function biSpdMul239(v){return _nhLeanSpd(v,()=>biPhase239(),()=>biLeanAng239(),
 function biBlastDmg239(){return _nhGearProp("weibi239",()=>WENDAT239.bitide239,"gearBlastDmg","blastDmg");}
 function biBlastTeleS239(){return _nhGearProp("weibi239",()=>WENDAT239.bitide239,"gearBlastTeleS","blastTeleS");}
 function biRadius239(){ return _nhRuneProp("bitideWard239",()=>WENDAT239.bitide239,"runeRadius","radius"); }
-function twinbiresoLayers239(){ const c=(G)?G.wndt239:null; return c? (c.layers||0): 0; }
+function twinbiresoLayers239(){return _nhGCount("wndt239","layers");}
 function twinbiresoCap239(){ return WENDAT239.twinbireso239.maxLayers; }
 function twinbiresoDmgMul239(){ return 1 + twinbiresoLayers239()*WENDAT239.twinbireso239.perDmg; }
 function twinbiresoSpdMul239(){ return 1 + twinbiresoLayers239()*WENDAT239.twinbireso239.perSpd; }
@@ -40150,9 +40159,9 @@ function wentideTeleS238(){return _nhOpProp("xunwen238",()=>ATIKAMEKW238.wentide
 function wentideCycleS238(){ return ATIKAMEKW238.wentide238.cycleS; }
 function wentidePressS238(){return _nhPressS(()=>ATIKAMEKW238.wentide238,()=>wentideTeleS238());}
 function wentidePhaseAt238(x){ return _nhPhaseAt4(x,()=>wentidePressS238(),()=>wentideTeleS238(),()=>ATIKAMEKW238.wentide238.windowS,"press","tele","window"); }
-function wenPhase238(){ if(!G||!atikamekwGateOpen238()) return "press"; return wentidePhaseAt238((G.time||0)%wentideCycleS238()); }
+function wenPhase238(){return _nhPressPhase(()=>atikamekwGateOpen238(),x=>wentidePhaseAt238(x),()=>wentideCycleS238());}
 function wenPhaseLeftS238(){return _nhPhaseLeft(()=>wentideCycleS238(),x=>wentidePhaseAt238(x),()=>wentidePressS238(),()=>wentideTeleS238(),()=>ATIKAMEKW238.wentide238);}
-function wenLeanAng238(){ if(!G) return 0; return (Math.floor((G.time||0)/wentideCycleS238())%8)*Math.PI/4; } /* WAVE-238-ATIKAMEKW：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function wenLeanAng238(){return _nhLeanAng(()=>wentideCycleS238());} /* WAVE-238-ATIKAMEKW：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function wenLeanArrow238(){return _nhLeanArrow(()=>wenLeanAng238());}
 function wenDriftSpd238(){return _nhGearRuneMin(()=>ATIKAMEKW238.wentide238,"driftSpd","caiwen238","wentideWard238");}
 function wenAgainstMul238(){return _nhGearRuneMax(()=>ATIKAMEKW238.wentide238,"againstMul","caiwen238","atkmWard238");}
@@ -40160,7 +40169,7 @@ function wenSpdMul238(v){return _nhLeanSpd(v,()=>wenPhase238(),()=>wenLeanAng238
 function wenBlastDmg238(){return _nhGearProp("weiwen238",()=>ATIKAMEKW238.wentide238,"gearBlastDmg","blastDmg");}
 function wenBlastTeleS238(){return _nhGearProp("weiwen238",()=>ATIKAMEKW238.wentide238,"gearBlastTeleS","blastTeleS");}
 function wenRadius238(){ return _nhRuneProp("wentideWard238",()=>ATIKAMEKW238.wentide238,"runeRadius","radius"); }
-function twinwenresoLayers238(){ const c=(G)?G.atkm238:null; return c? (c.layers||0): 0; }
+function twinwenresoLayers238(){return _nhGCount("atkm238","layers");}
 function twinwenresoCap238(){ return ATIKAMEKW238.twinwenreso238.maxLayers; }
 function twinwenresoDmgMul238(){ return 1 + twinwenresoLayers238()*ATIKAMEKW238.twinwenreso238.perDmg; }
 function twinwenresoSpdMul238(){ return 1 + twinwenresoLayers238()*ATIKAMEKW238.twinwenreso238.perSpd; }
@@ -40259,9 +40268,9 @@ function yitideTeleS237(){return _nhOpProp("xunyi237",()=>NASKAPI237.yitide237,"
 function yitideCycleS237(){ return NASKAPI237.yitide237.cycleS; }
 function yitidePressS237(){return _nhPressS(()=>NASKAPI237.yitide237,()=>yitideTeleS237());}
 function yitidePhaseAt237(x){ return _nhPhaseAt4(x,()=>yitidePressS237(),()=>yitideTeleS237(),()=>NASKAPI237.yitide237.windowS,"press","tele","window"); }
-function yiPhase237(){ if(!G||!naskapiGateOpen237()) return "press"; return yitidePhaseAt237((G.time||0)%yitideCycleS237()); }
+function yiPhase237(){return _nhPressPhase(()=>naskapiGateOpen237(),x=>yitidePhaseAt237(x),()=>yitideCycleS237());}
 function yiPhaseLeftS237(){return _nhPhaseLeft(()=>yitideCycleS237(),x=>yitidePhaseAt237(x),()=>yitidePressS237(),()=>yitideTeleS237(),()=>NASKAPI237.yitide237);}
-function yiLeanAng237(){ if(!G) return 0; return (Math.floor((G.time||0)/yitideCycleS237())%8)*Math.PI/4; } /* WAVE-237-NASKAPI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function yiLeanAng237(){return _nhLeanAng(()=>yitideCycleS237());} /* WAVE-237-NASKAPI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function yiLeanArrow237(){return _nhLeanArrow(()=>yiLeanAng237());}
 function yiDriftSpd237(){return _nhGearRuneMin(()=>NASKAPI237.yitide237,"driftSpd","caiyi237","yitideWard237");}
 function yiAgainstMul237(){return _nhGearRuneMax(()=>NASKAPI237.yitide237,"againstMul","caiyi237","nskWard237");}
@@ -40269,7 +40278,7 @@ function yiSpdMul237(v){return _nhLeanSpd(v,()=>yiPhase237(),()=>yiLeanAng237(),
 function yiBlastDmg237(){return _nhGearProp("weiyi237",()=>NASKAPI237.yitide237,"gearBlastDmg","blastDmg");}
 function yiBlastTeleS237(){return _nhGearProp("weiyi237",()=>NASKAPI237.yitide237,"gearBlastTeleS","blastTeleS");}
 function yiRadius237(){ return _nhRuneProp("yitideWard237",()=>NASKAPI237.yitide237,"runeRadius","radius"); }
-function twinyiresoLayers237(){ const c=(G)?G.nsk237:null; return c? (c.layers||0): 0; }
+function twinyiresoLayers237(){return _nhGCount("nsk237","layers");}
 function twinyiresoCap237(){ return NASKAPI237.twinyireso237.maxLayers; }
 function twinyiresoDmgMul237(){ return 1 + twinyiresoLayers237()*NASKAPI237.twinyireso237.perDmg; }
 function twinyiresoSpdMul237(){ return 1 + twinyiresoLayers237()*NASKAPI237.twinyireso237.perSpd; }
@@ -40368,9 +40377,9 @@ function yuantideTeleS236(){return _nhOpProp("xunyuan236",()=>MIKMAQ236.yuantide
 function yuantideCycleS236(){ return MIKMAQ236.yuantide236.cycleS; }
 function yuantidePressS236(){return _nhPressS(()=>MIKMAQ236.yuantide236,()=>yuantideTeleS236());}
 function yuantidePhaseAt236(x){ return _nhPhaseAt4(x,()=>yuantidePressS236(),()=>yuantideTeleS236(),()=>MIKMAQ236.yuantide236.windowS,"press","tele","window"); }
-function yuanPhase236(){ if(!G||!mikmaqGateOpen236()) return "press"; return yuantidePhaseAt236((G.time||0)%yuantideCycleS236()); }
+function yuanPhase236(){return _nhPressPhase(()=>mikmaqGateOpen236(),x=>yuantidePhaseAt236(x),()=>yuantideCycleS236());}
 function yuanPhaseLeftS236(){return _nhPhaseLeft(()=>yuantideCycleS236(),x=>yuantidePhaseAt236(x),()=>yuantidePressS236(),()=>yuantideTeleS236(),()=>MIKMAQ236.yuantide236);}
-function yuanLeanAng236(){ if(!G) return 0; return (Math.floor((G.time||0)/yuantideCycleS236())%8)*Math.PI/4; } /* WAVE-236-MIKMAQ：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function yuanLeanAng236(){return _nhLeanAng(()=>yuantideCycleS236());} /* WAVE-236-MIKMAQ：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function yuanLeanArrow236(){return _nhLeanArrow(()=>yuanLeanAng236());}
 function yuanDriftSpd236(){return _nhGearRuneMin(()=>MIKMAQ236.yuantide236,"driftSpd","caiyuan236","yuantideWard236");}
 function yuanAgainstMul236(){return _nhGearRuneMax(()=>MIKMAQ236.yuantide236,"againstMul","caiyuan236","mkmWard236");}
@@ -40378,7 +40387,7 @@ function yuanSpdMul236(v){return _nhLeanSpd(v,()=>yuanPhase236(),()=>yuanLeanAng
 function yuanBlastDmg236(){return _nhGearProp("weiyuan236",()=>MIKMAQ236.yuantide236,"gearBlastDmg","blastDmg");}
 function yuanBlastTeleS236(){return _nhGearProp("weiyuan236",()=>MIKMAQ236.yuantide236,"gearBlastTeleS","blastTeleS");}
 function yuanRadius236(){ return _nhRuneProp("yuantideWard236",()=>MIKMAQ236.yuantide236,"runeRadius","radius"); }
-function twinyuanresoLayers236(){ const c=(G)?G.mkm236:null; return c? (c.layers||0): 0; }
+function twinyuanresoLayers236(){return _nhGCount("mkm236","layers");}
 function twinyuanresoCap236(){ return MIKMAQ236.twinyuanreso236.maxLayers; }
 function twinyuanresoDmgMul236(){ return 1 + twinyuanresoLayers236()*MIKMAQ236.twinyuanreso236.perDmg; }
 function twinyuanresoSpdMul236(){ return 1 + twinyuanresoLayers236()*MIKMAQ236.twinyuanreso236.perSpd; }
@@ -40477,9 +40486,9 @@ function yuntideTeleS235(){return _nhOpProp("xunyun235",()=>MALISEET235.yuntide2
 function yuntideCycleS235(){ return MALISEET235.yuntide235.cycleS; }
 function yuntidePressS235(){return _nhPressS(()=>MALISEET235.yuntide235,()=>yuntideTeleS235());}
 function yuntidePhaseAt235(x){ return _nhPhaseAt4(x,()=>yuntidePressS235(),()=>yuntideTeleS235(),()=>MALISEET235.yuntide235.windowS,"press","tele","window"); }
-function yunPhase235(){ if(!G||!maliseetGateOpen235()) return "press"; return yuntidePhaseAt235((G.time||0)%yuntideCycleS235()); }
+function yunPhase235(){return _nhPressPhase(()=>maliseetGateOpen235(),x=>yuntidePhaseAt235(x),()=>yuntideCycleS235());}
 function yunPhaseLeftS235(){return _nhPhaseLeft(()=>yuntideCycleS235(),x=>yuntidePhaseAt235(x),()=>yuntidePressS235(),()=>yuntideTeleS235(),()=>MALISEET235.yuntide235);}
-function yunLeanAng235(){ if(!G) return 0; return (Math.floor((G.time||0)/yuntideCycleS235())%8)*Math.PI/4; } /* WAVE-235-MALISEET：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function yunLeanAng235(){return _nhLeanAng(()=>yuntideCycleS235());} /* WAVE-235-MALISEET：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function yunLeanArrow235(){return _nhLeanArrow(()=>yunLeanAng235());}
 function yunDriftSpd235(){return _nhGearRuneMin(()=>MALISEET235.yuntide235,"driftSpd","caiyun235","yuntideWard235");}
 function yunAgainstMul235(){return _nhGearRuneMax(()=>MALISEET235.yuntide235,"againstMul","caiyun235","mlsWard235");}
@@ -40487,7 +40496,7 @@ function yunSpdMul235(v){return _nhLeanSpd(v,()=>yunPhase235(),()=>yunLeanAng235
 function yunBlastDmg235(){return _nhGearProp("weiyun235",()=>MALISEET235.yuntide235,"gearBlastDmg","blastDmg");}
 function yunBlastTeleS235(){return _nhGearProp("weiyun235",()=>MALISEET235.yuntide235,"gearBlastTeleS","blastTeleS");}
 function yunRadius235(){ return _nhRuneProp("yuntideWard235",()=>MALISEET235.yuntide235,"runeRadius","radius"); }
-function twinyunresoLayers235(){ const c=(G)?G.mls235:null; return c? (c.layers||0): 0; }
+function twinyunresoLayers235(){return _nhGCount("mls235","layers");}
 function twinyunresoCap235(){ return MALISEET235.twinyunreso235.maxLayers; }
 function twinyunresoDmgMul235(){ return 1 + twinyunresoLayers235()*MALISEET235.twinyunreso235.perDmg; }
 function twinyunresoSpdMul235(){ return 1 + twinyunresoLayers235()*MALISEET235.twinyunreso235.perSpd; }
@@ -40586,9 +40595,9 @@ function mingtideTeleS234(){return _nhOpProp("xunming234",()=>PASSAMAQUODDY234.m
 function mingtideCycleS234(){ return PASSAMAQUODDY234.mingtide234.cycleS; }
 function mingtidePressS234(){return _nhPressS(()=>PASSAMAQUODDY234.mingtide234,()=>mingtideTeleS234());}
 function mingtidePhaseAt234(x){ return _nhPhaseAt4(x,()=>mingtidePressS234(),()=>mingtideTeleS234(),()=>PASSAMAQUODDY234.mingtide234.windowS,"press","tele","window"); }
-function mingPhase234(){ if(!G||!passamaquoddyGateOpen234()) return "press"; return mingtidePhaseAt234((G.time||0)%mingtideCycleS234()); }
+function mingPhase234(){return _nhPressPhase(()=>passamaquoddyGateOpen234(),x=>mingtidePhaseAt234(x),()=>mingtideCycleS234());}
 function mingPhaseLeftS234(){return _nhPhaseLeft(()=>mingtideCycleS234(),x=>mingtidePhaseAt234(x),()=>mingtidePressS234(),()=>mingtideTeleS234(),()=>PASSAMAQUODDY234.mingtide234);}
-function mingLeanAng234(){ if(!G) return 0; return (Math.floor((G.time||0)/mingtideCycleS234())%8)*Math.PI/4; } /* WAVE-234-PASSAMAQUODDY：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function mingLeanAng234(){return _nhLeanAng(()=>mingtideCycleS234());} /* WAVE-234-PASSAMAQUODDY：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function mingLeanArrow234(){return _nhLeanArrow(()=>mingLeanAng234());}
 function mingDriftSpd234(){return _nhGearRuneMin(()=>PASSAMAQUODDY234.mingtide234,"driftSpd","caiming234","mingtideWard234");}
 function mingAgainstMul234(){return _nhGearRuneMax(()=>PASSAMAQUODDY234.mingtide234,"againstMul","caiming234","psqWard234");}
@@ -40596,7 +40605,7 @@ function mingSpdMul234(v){return _nhLeanSpd(v,()=>mingPhase234(),()=>mingLeanAng
 function mingBlastDmg234(){return _nhGearProp("weiming234",()=>PASSAMAQUODDY234.mingtide234,"gearBlastDmg","blastDmg");}
 function mingBlastTeleS234(){return _nhGearProp("weiming234",()=>PASSAMAQUODDY234.mingtide234,"gearBlastTeleS","blastTeleS");}
 function mingRadius234(){ return _nhRuneProp("mingtideWard234",()=>PASSAMAQUODDY234.mingtide234,"runeRadius","radius"); }
-function twinmingresoLayers234(){ const c=(G)?G.psq234:null; return c? (c.layers||0): 0; }
+function twinmingresoLayers234(){return _nhGCount("psq234","layers");}
 function twinmingresoCap234(){ return PASSAMAQUODDY234.twinmingreso234.maxLayers; }
 function twinmingresoDmgMul234(){ return 1 + twinmingresoLayers234()*PASSAMAQUODDY234.twinmingreso234.perDmg; }
 function twinmingresoSpdMul234(){ return 1 + twinmingresoLayers234()*PASSAMAQUODDY234.twinmingreso234.perSpd; }
@@ -40695,9 +40704,9 @@ function lingtideTeleS233(){return _nhOpProp("xunling233",()=>PENOBSCOT233.lingt
 function lingtideCycleS233(){ return PENOBSCOT233.lingtide233.cycleS; }
 function lingtidePressS233(){return _nhPressS(()=>PENOBSCOT233.lingtide233,()=>lingtideTeleS233());}
 function lingtidePhaseAt233(x){ return _nhPhaseAt4(x,()=>lingtidePressS233(),()=>lingtideTeleS233(),()=>PENOBSCOT233.lingtide233.windowS,"press","tele","window"); }
-function lingPhase233(){ if(!G||!penobscotGateOpen233()) return "press"; return lingtidePhaseAt233((G.time||0)%lingtideCycleS233()); }
+function lingPhase233(){return _nhPressPhase(()=>penobscotGateOpen233(),x=>lingtidePhaseAt233(x),()=>lingtideCycleS233());}
 function lingPhaseLeftS233(){return _nhPhaseLeft(()=>lingtideCycleS233(),x=>lingtidePhaseAt233(x),()=>lingtidePressS233(),()=>lingtideTeleS233(),()=>PENOBSCOT233.lingtide233);}
-function lingLeanAng233(){ if(!G) return 0; return (Math.floor((G.time||0)/lingtideCycleS233())%8)*Math.PI/4; } /* WAVE-233-PENOBSCOT：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function lingLeanAng233(){return _nhLeanAng(()=>lingtideCycleS233());} /* WAVE-233-PENOBSCOT：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function lingLeanArrow233(){return _nhLeanArrow(()=>lingLeanAng233());}
 function lingDriftSpd233(){return _nhGearRuneMin(()=>PENOBSCOT233.lingtide233,"driftSpd","cailing233","lingtideWard233");}
 function lingAgainstMul233(){return _nhGearRuneMax(()=>PENOBSCOT233.lingtide233,"againstMul","cailing233","pnbWard233");}
@@ -40705,7 +40714,7 @@ function lingSpdMul233(v){return _nhLeanSpd(v,()=>lingPhase233(),()=>lingLeanAng
 function lingBlastDmg233(){return _nhGearProp("weiling233",()=>PENOBSCOT233.lingtide233,"gearBlastDmg","blastDmg");}
 function lingBlastTeleS233(){return _nhGearProp("weiling233",()=>PENOBSCOT233.lingtide233,"gearBlastTeleS","blastTeleS");}
 function lingRadius233(){ return _nhRuneProp("lingtideWard233",()=>PENOBSCOT233.lingtide233,"runeRadius","radius"); }
-function twinlingresoLayers233(){ const c=(G)?G.pnb233:null; return c? (c.layers||0): 0; }
+function twinlingresoLayers233(){return _nhGCount("pnb233","layers");}
 function twinlingresoCap233(){ return PENOBSCOT233.twinlingreso233.maxLayers; }
 function twinlingresoDmgMul233(){ return 1 + twinlingresoLayers233()*PENOBSCOT233.twinlingreso233.perDmg; }
 function twinlingresoSpdMul233(){ return 1 + twinlingresoLayers233()*PENOBSCOT233.twinlingreso233.perSpd; }
@@ -40804,9 +40813,9 @@ function yingtideTeleS232(){return _nhOpProp("xunying232",()=>PENNACOOK232.yingt
 function yingtideCycleS232(){ return PENNACOOK232.yingtide232.cycleS; }
 function yingtidePressS232(){return _nhPressS(()=>PENNACOOK232.yingtide232,()=>yingtideTeleS232());}
 function yingtidePhaseAt232(x){ return _nhPhaseAt4(x,()=>yingtidePressS232(),()=>yingtideTeleS232(),()=>PENNACOOK232.yingtide232.windowS,"press","tele","window"); }
-function yingPhase232(){ if(!G||!pennacookGateOpen232()) return "press"; return yingtidePhaseAt232((G.time||0)%yingtideCycleS232()); }
+function yingPhase232(){return _nhPressPhase(()=>pennacookGateOpen232(),x=>yingtidePhaseAt232(x),()=>yingtideCycleS232());}
 function yingPhaseLeftS232(){return _nhPhaseLeft(()=>yingtideCycleS232(),x=>yingtidePhaseAt232(x),()=>yingtidePressS232(),()=>yingtideTeleS232(),()=>PENNACOOK232.yingtide232);}
-function yingLeanAng232(){ if(!G) return 0; return (Math.floor((G.time||0)/yingtideCycleS232())%8)*Math.PI/4; } /* WAVE-232-PENNACOOK：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function yingLeanAng232(){return _nhLeanAng(()=>yingtideCycleS232());} /* WAVE-232-PENNACOOK：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function yingLeanArrow232(){return _nhLeanArrow(()=>yingLeanAng232());}
 function yingDriftSpd232(){return _nhGearRuneMin(()=>PENNACOOK232.yingtide232,"driftSpd","caiying232","yingtideWard232");}
 function yingAgainstMul232(){return _nhGearRuneMax(()=>PENNACOOK232.yingtide232,"againstMul","caiying232","penWard232");}
@@ -40814,7 +40823,7 @@ function yingSpdMul232(v){return _nhLeanSpd(v,()=>yingPhase232(),()=>yingLeanAng
 function yingBlastDmg232(){return _nhGearProp("weiying232",()=>PENNACOOK232.yingtide232,"gearBlastDmg","blastDmg");}
 function yingBlastTeleS232(){return _nhGearProp("weiying232",()=>PENNACOOK232.yingtide232,"gearBlastTeleS","blastTeleS");}
 function yingRadius232(){ return _nhRuneProp("yingtideWard232",()=>PENNACOOK232.yingtide232,"runeRadius","radius"); }
-function twinyingresoLayers232(){ const c=(G)?G.pen232:null; return c? (c.layers||0): 0; }
+function twinyingresoLayers232(){return _nhGCount("pen232","layers");}
 function twinyingresoCap232(){ return PENNACOOK232.twinyingreso232.maxLayers; }
 function twinyingresoDmgMul232(){ return 1 + twinyingresoLayers232()*PENNACOOK232.twinyingreso232.perDmg; }
 function twinyingresoSpdMul232(){ return 1 + twinyingresoLayers232()*PENNACOOK232.twinyingreso232.perSpd; }
@@ -40913,9 +40922,9 @@ function congtideTeleS231(){return _nhOpProp("xuncong231",()=>ABENAKI231.congtid
 function congtideCycleS231(){ return ABENAKI231.congtide231.cycleS; }
 function congtidePressS231(){return _nhPressS(()=>ABENAKI231.congtide231,()=>congtideTeleS231());}
 function congtidePhaseAt231(x){ return _nhPhaseAt4(x,()=>congtidePressS231(),()=>congtideTeleS231(),()=>ABENAKI231.congtide231.windowS,"press","tele","window"); }
-function congPhase231(){ if(!G||!abenakiGateOpen231()) return "press"; return congtidePhaseAt231((G.time||0)%congtideCycleS231()); }
+function congPhase231(){return _nhPressPhase(()=>abenakiGateOpen231(),x=>congtidePhaseAt231(x),()=>congtideCycleS231());}
 function congPhaseLeftS231(){return _nhPhaseLeft(()=>congtideCycleS231(),x=>congtidePhaseAt231(x),()=>congtidePressS231(),()=>congtideTeleS231(),()=>ABENAKI231.congtide231);}
-function congLeanAng231(){ if(!G) return 0; return (Math.floor((G.time||0)/congtideCycleS231())%8)*Math.PI/4; } /* WAVE-231-ABENAKI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function congLeanAng231(){return _nhLeanAng(()=>congtideCycleS231());} /* WAVE-231-ABENAKI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function congLeanArrow231(){return _nhLeanArrow(()=>congLeanAng231());}
 function congDriftSpd231(){return _nhGearRuneMin(()=>ABENAKI231.congtide231,"driftSpd","caicong231","congtideWard231");}
 function congAgainstMul231(){return _nhGearRuneMax(()=>ABENAKI231.congtide231,"againstMul","caicong231","abWard231");}
@@ -40923,7 +40932,7 @@ function congSpdMul231(v){return _nhLeanSpd(v,()=>congPhase231(),()=>congLeanAng
 function congBlastDmg231(){return _nhGearProp("weicong231",()=>ABENAKI231.congtide231,"gearBlastDmg","blastDmg");}
 function congBlastTeleS231(){return _nhGearProp("weicong231",()=>ABENAKI231.congtide231,"gearBlastTeleS","blastTeleS");}
 function congRadius231(){ return _nhRuneProp("congtideWard231",()=>ABENAKI231.congtide231,"runeRadius","radius"); }
-function twincongresoLayers231(){ const c=(G)?G.ab231:null; return c? (c.layers||0): 0; }
+function twincongresoLayers231(){return _nhGCount("ab231","layers");}
 function twincongresoCap231(){ return ABENAKI231.twincongreso231.maxLayers; }
 function twincongresoDmgMul231(){ return 1 + twincongresoLayers231()*ABENAKI231.twincongreso231.perDmg; }
 function twincongresoSpdMul231(){ return 1 + twincongresoLayers231()*ABENAKI231.twincongreso231.perSpd; }
@@ -41022,9 +41031,9 @@ function sitideTeleS230(){return _nhOpProp("xunsi230",()=>MASSACHUSETT230.sitide
 function sitideCycleS230(){ return MASSACHUSETT230.sitide230.cycleS; }
 function sitidePressS230(){return _nhPressS(()=>MASSACHUSETT230.sitide230,()=>sitideTeleS230());}
 function sitidePhaseAt230(x){ return _nhPhaseAt4(x,()=>sitidePressS230(),()=>sitideTeleS230(),()=>MASSACHUSETT230.sitide230.windowS,"press","tele","window"); }
-function siPhase230(){ if(!G||!massachusettGateOpen230()) return "press"; return sitidePhaseAt230((G.time||0)%sitideCycleS230()); }
+function siPhase230(){return _nhPressPhase(()=>massachusettGateOpen230(),x=>sitidePhaseAt230(x),()=>sitideCycleS230());}
 function siPhaseLeftS230(){return _nhPhaseLeft(()=>sitideCycleS230(),x=>sitidePhaseAt230(x),()=>sitidePressS230(),()=>sitideTeleS230(),()=>MASSACHUSETT230.sitide230);}
-function siLeanAng230(){ if(!G) return 0; return (Math.floor((G.time||0)/sitideCycleS230())%8)*Math.PI/4; } /* WAVE-230-MASSACHUSETT：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function siLeanAng230(){return _nhLeanAng(()=>sitideCycleS230());} /* WAVE-230-MASSACHUSETT：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function siLeanArrow230(){return _nhLeanArrow(()=>siLeanAng230());}
 function siDriftSpd230(){return _nhGearRuneMin(()=>MASSACHUSETT230.sitide230,"driftSpd","caisi230","sitideWard230");}
 function siAgainstMul230(){return _nhGearRuneMax(()=>MASSACHUSETT230.sitide230,"againstMul","caisi230","msWard230");}
@@ -41032,7 +41041,7 @@ function siSpdMul230(v){return _nhLeanSpd(v,()=>siPhase230(),()=>siLeanAng230(),
 function siBlastDmg230(){return _nhGearProp("weisi230",()=>MASSACHUSETT230.sitide230,"gearBlastDmg","blastDmg");}
 function siBlastTeleS230(){return _nhGearProp("weisi230",()=>MASSACHUSETT230.sitide230,"gearBlastTeleS","blastTeleS");}
 function siRadius230(){ return _nhRuneProp("sitideWard230",()=>MASSACHUSETT230.sitide230,"runeRadius","radius"); }
-function twinsiresoLayers230(){ const c=(G)?G.ms230:null; return c? (c.layers||0): 0; }
+function twinsiresoLayers230(){return _nhGCount("ms230","layers");}
 function twinsiresoCap230(){ return MASSACHUSETT230.twinsireso230.maxLayers; }
 function twinsiresoDmgMul230(){ return 1 + twinsiresoLayers230()*MASSACHUSETT230.twinsireso230.perDmg; }
 function twinsiresoSpdMul230(){ return 1 + twinsiresoLayers230()*MASSACHUSETT230.twinsireso230.perSpd; }
@@ -41131,9 +41140,9 @@ function chantideTeleS229(){return _nhOpProp("xunchan229",()=>NIPMUC229.chantide
 function chantideCycleS229(){ return NIPMUC229.chantide229.cycleS; }
 function chantidePressS229(){return _nhPressS(()=>NIPMUC229.chantide229,()=>chantideTeleS229());}
 function chantidePhaseAt229(x){ return _nhPhaseAt4(x,()=>chantidePressS229(),()=>chantideTeleS229(),()=>NIPMUC229.chantide229.windowS,"press","tele","window"); }
-function chanPhase229(){ if(!G||!nipmucGateOpen229()) return "press"; return chantidePhaseAt229((G.time||0)%chantideCycleS229()); }
+function chanPhase229(){return _nhPressPhase(()=>nipmucGateOpen229(),x=>chantidePhaseAt229(x),()=>chantideCycleS229());}
 function chanPhaseLeftS229(){return _nhPhaseLeft(()=>chantideCycleS229(),x=>chantidePhaseAt229(x),()=>chantidePressS229(),()=>chantideTeleS229(),()=>NIPMUC229.chantide229);}
-function chanLeanAng229(){ if(!G) return 0; return (Math.floor((G.time||0)/chantideCycleS229())%8)*Math.PI/4; } /* WAVE-229-NIPMUC：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function chanLeanAng229(){return _nhLeanAng(()=>chantideCycleS229());} /* WAVE-229-NIPMUC：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function chanLeanArrow229(){return _nhLeanArrow(()=>chanLeanAng229());}
 function chanDriftSpd229(){return _nhGearRuneMin(()=>NIPMUC229.chantide229,"driftSpd","caichan229","chantideWard229");}
 function chanAgainstMul229(){return _nhGearRuneMax(()=>NIPMUC229.chantide229,"againstMul","caichan229","npWard229");}
@@ -41141,7 +41150,7 @@ function chanSpdMul229(v){return _nhLeanSpd(v,()=>chanPhase229(),()=>chanLeanAng
 function chanBlastDmg229(){return _nhGearProp("weichan229",()=>NIPMUC229.chantide229,"gearBlastDmg","blastDmg");}
 function chanBlastTeleS229(){return _nhGearProp("weichan229",()=>NIPMUC229.chantide229,"gearBlastTeleS","blastTeleS");}
 function chanRadius229(){ return _nhRuneProp("chantideWard229",()=>NIPMUC229.chantide229,"runeRadius","radius"); }
-function twinchanresoLayers229(){ const c=(G)?G.np229:null; return c? (c.layers||0): 0; }
+function twinchanresoLayers229(){return _nhGCount("np229","layers");}
 function twinchanresoCap229(){ return NIPMUC229.twinchanreso229.maxLayers; }
 function twinchanresoDmgMul229(){ return 1 + twinchanresoLayers229()*NIPMUC229.twinchanreso229.perDmg; }
 function twinchanresoSpdMul229(){ return 1 + twinchanresoLayers229()*NIPMUC229.twinchanreso229.perSpd; }
@@ -41240,9 +41249,9 @@ function huantideTeleS228(){return _nhOpProp("xunhuan228",()=>MOHEGAN228.huantid
 function huantideCycleS228(){ return MOHEGAN228.huantide228.cycleS; }
 function huantidePressS228(){return _nhPressS(()=>MOHEGAN228.huantide228,()=>huantideTeleS228());}
 function huantidePhaseAt228(x){ return _nhPhaseAt4(x,()=>huantidePressS228(),()=>huantideTeleS228(),()=>MOHEGAN228.huantide228.windowS,"press","tele","window"); }
-function huanPhase228(){ if(!G||!moheganGateOpen228()) return "press"; return huantidePhaseAt228((G.time||0)%huantideCycleS228()); }
+function huanPhase228(){return _nhPressPhase(()=>moheganGateOpen228(),x=>huantidePhaseAt228(x),()=>huantideCycleS228());}
 function huanPhaseLeftS228(){return _nhPhaseLeft(()=>huantideCycleS228(),x=>huantidePhaseAt228(x),()=>huantidePressS228(),()=>huantideTeleS228(),()=>MOHEGAN228.huantide228);}
-function huanLeanAng228(){ if(!G) return 0; return (Math.floor((G.time||0)/huantideCycleS228())%8)*Math.PI/4; } /* WAVE-228-MOHEGAN：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function huanLeanAng228(){return _nhLeanAng(()=>huantideCycleS228());} /* WAVE-228-MOHEGAN：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function huanLeanArrow228(){return _nhLeanArrow(()=>huanLeanAng228());}
 function huanDriftSpd228(){return _nhGearRuneMin(()=>MOHEGAN228.huantide228,"driftSpd","caihuan228","huantideWard228");}
 function huanAgainstMul228(){return _nhGearRuneMax(()=>MOHEGAN228.huantide228,"againstMul","caihuan228","mhWard228");}
@@ -41250,7 +41259,7 @@ function huanSpdMul228(v){return _nhLeanSpd(v,()=>huanPhase228(),()=>huanLeanAng
 function huanBlastDmg228(){return _nhGearProp("weihuan228",()=>MOHEGAN228.huantide228,"gearBlastDmg","blastDmg");}
 function huanBlastTeleS228(){return _nhGearProp("weihuan228",()=>MOHEGAN228.huantide228,"gearBlastTeleS","blastTeleS");}
 function huanRadius228(){ return _nhRuneProp("huantideWard228",()=>MOHEGAN228.huantide228,"runeRadius","radius"); }
-function twinhuanresoLayers228(){ const c=(G)?G.mh228:null; return c? (c.layers||0): 0; }
+function twinhuanresoLayers228(){return _nhGCount("mh228","layers");}
 function twinhuanresoCap228(){ return MOHEGAN228.twinhuanreso228.maxLayers; }
 function twinhuanresoDmgMul228(){ return 1 + twinhuanresoLayers228()*MOHEGAN228.twinhuanreso228.perDmg; }
 function twinhuanresoSpdMul228(){ return 1 + twinhuanresoLayers228()*MOHEGAN228.twinhuanreso228.perSpd; }
@@ -41349,9 +41358,9 @@ function juntideTeleS227(){return _nhOpProp("xunjun227",()=>PEQUOT227.juntide227
 function juntideCycleS227(){ return PEQUOT227.juntide227.cycleS; }
 function juntidePressS227(){return _nhPressS(()=>PEQUOT227.juntide227,()=>juntideTeleS227());}
 function juntidePhaseAt227(x){ return _nhPhaseAt4(x,()=>juntidePressS227(),()=>juntideTeleS227(),()=>PEQUOT227.juntide227.windowS,"press","tele","window"); }
-function junPhase227(){ if(!G||!pequotGateOpen227()) return "press"; return juntidePhaseAt227((G.time||0)%juntideCycleS227()); }
+function junPhase227(){return _nhPressPhase(()=>pequotGateOpen227(),x=>juntidePhaseAt227(x),()=>juntideCycleS227());}
 function junPhaseLeftS227(){return _nhPhaseLeft(()=>juntideCycleS227(),x=>juntidePhaseAt227(x),()=>juntidePressS227(),()=>juntideTeleS227(),()=>PEQUOT227.juntide227);}
-function junLeanAng227(){ if(!G) return 0; return (Math.floor((G.time||0)/juntideCycleS227())%8)*Math.PI/4; } /* WAVE-227-PEQUOT：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function junLeanAng227(){return _nhLeanAng(()=>juntideCycleS227());} /* WAVE-227-PEQUOT：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function junLeanArrow227(){return _nhLeanArrow(()=>junLeanAng227());}
 function junDriftSpd227(){return _nhGearRuneMin(()=>PEQUOT227.juntide227,"driftSpd","caijun227","juntideWard227");}
 function junAgainstMul227(){return _nhGearRuneMax(()=>PEQUOT227.juntide227,"againstMul","caijun227","pqWard227");}
@@ -41359,7 +41368,7 @@ function junSpdMul227(v){return _nhLeanSpd(v,()=>junPhase227(),()=>junLeanAng227
 function junBlastDmg227(){return _nhGearProp("weijun227",()=>PEQUOT227.juntide227,"gearBlastDmg","blastDmg");}
 function junBlastTeleS227(){return _nhGearProp("weijun227",()=>PEQUOT227.juntide227,"gearBlastTeleS","blastTeleS");}
 function junRadius227(){ return _nhRuneProp("juntideWard227",()=>PEQUOT227.juntide227,"runeRadius","radius"); }
-function twinjunresoLayers227(){ const c=(G)?G.pq227:null; return c? (c.layers||0): 0; }
+function twinjunresoLayers227(){return _nhGCount("pq227","layers");}
 function twinjunresoCap227(){ return PEQUOT227.twinjunreso227.maxLayers; }
 function twinjunresoDmgMul227(){ return 1 + twinjunresoLayers227()*PEQUOT227.twinjunreso227.perDmg; }
 function twinjunresoSpdMul227(){ return 1 + twinjunresoLayers227()*PEQUOT227.twinjunreso227.perSpd; }
@@ -41458,9 +41467,9 @@ function dantideTeleS226(){return _nhOpProp("xundan226",()=>NARRAGANSETT226.dant
 function dantideCycleS226(){ return NARRAGANSETT226.dantide226.cycleS; }
 function dantidePressS226(){return _nhPressS(()=>NARRAGANSETT226.dantide226,()=>dantideTeleS226());}
 function dantidePhaseAt226(x){ return _nhPhaseAt4(x,()=>dantidePressS226(),()=>dantideTeleS226(),()=>NARRAGANSETT226.dantide226.windowS,"press","tele","window"); }
-function danPhase226(){ if(!G||!narragansettGateOpen226()) return "press"; return dantidePhaseAt226((G.time||0)%dantideCycleS226()); }
+function danPhase226(){return _nhPressPhase(()=>narragansettGateOpen226(),x=>dantidePhaseAt226(x),()=>dantideCycleS226());}
 function danPhaseLeftS226(){return _nhPhaseLeft(()=>dantideCycleS226(),x=>dantidePhaseAt226(x),()=>dantidePressS226(),()=>dantideTeleS226(),()=>NARRAGANSETT226.dantide226);}
-function danLeanAng226(){ if(!G) return 0; return (Math.floor((G.time||0)/dantideCycleS226())%8)*Math.PI/4; } /* WAVE-226-NARRAGANSETT：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function danLeanAng226(){return _nhLeanAng(()=>dantideCycleS226());} /* WAVE-226-NARRAGANSETT：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function danLeanArrow226(){return _nhLeanArrow(()=>danLeanAng226());}
 function danDriftSpd226(){return _nhGearRuneMin(()=>NARRAGANSETT226.dantide226,"driftSpd","caidan226","dantideWard226");}
 function danAgainstMul226(){return _nhGearRuneMax(()=>NARRAGANSETT226.dantide226,"againstMul","caidan226","nrWard226");}
@@ -41468,7 +41477,7 @@ function danSpdMul226(v){return _nhLeanSpd(v,()=>danPhase226(),()=>danLeanAng226
 function danBlastDmg226(){return _nhGearProp("weidan226",()=>NARRAGANSETT226.dantide226,"gearBlastDmg","blastDmg");}
 function danBlastTeleS226(){return _nhGearProp("weidan226",()=>NARRAGANSETT226.dantide226,"gearBlastTeleS","blastTeleS");}
 function danRadius226(){ return _nhRuneProp("dantideWard226",()=>NARRAGANSETT226.dantide226,"runeRadius","radius"); }
-function twindanresoLayers226(){ const c=(G)?G.nr226:null; return c? (c.layers||0): 0; }
+function twindanresoLayers226(){return _nhGCount("nr226","layers");}
 function twindanresoCap226(){ return NARRAGANSETT226.twindanreso226.maxLayers; }
 function twindanresoDmgMul226(){ return 1 + twindanresoLayers226()*NARRAGANSETT226.twindanreso226.perDmg; }
 function twindanresoSpdMul226(){ return 1 + twindanresoLayers226()*NARRAGANSETT226.twindanreso226.perSpd; }
@@ -41567,9 +41576,9 @@ function yangtideTeleS225(){return _nhOpProp("xunyang225",()=>LENAPE225.yangtide
 function yangtideCycleS225(){ return LENAPE225.yangtide225.cycleS; }
 function yangtidePressS225(){return _nhPressS(()=>LENAPE225.yangtide225,()=>yangtideTeleS225());}
 function yangtidePhaseAt225(x){ return _nhPhaseAt4(x,()=>yangtidePressS225(),()=>yangtideTeleS225(),()=>LENAPE225.yangtide225.windowS,"press","tele","window"); }
-function yangPhase225(){ if(!G||!lenapeGateOpen225()) return "press"; return yangtidePhaseAt225((G.time||0)%yangtideCycleS225()); }
+function yangPhase225(){return _nhPressPhase(()=>lenapeGateOpen225(),x=>yangtidePhaseAt225(x),()=>yangtideCycleS225());}
 function yangPhaseLeftS225(){return _nhPhaseLeft(()=>yangtideCycleS225(),x=>yangtidePhaseAt225(x),()=>yangtidePressS225(),()=>yangtideTeleS225(),()=>LENAPE225.yangtide225);}
-function yangLeanAng225(){ if(!G) return 0; return (Math.floor((G.time||0)/yangtideCycleS225())%8)*Math.PI/4; } /* WAVE-225-LENAPE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function yangLeanAng225(){return _nhLeanAng(()=>yangtideCycleS225());} /* WAVE-225-LENAPE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function yangLeanArrow225(){return _nhLeanArrow(()=>yangLeanAng225());}
 function yangDriftSpd225(){return _nhGearRuneMin(()=>LENAPE225.yangtide225,"driftSpd","caiyang225","yangtideWard225");}
 function yangAgainstMul225(){return _nhGearRuneMax(()=>LENAPE225.yangtide225,"againstMul","caiyang225","lnWard225");}
@@ -41577,7 +41586,7 @@ function yangSpdMul225(v){return _nhLeanSpd(v,()=>yangPhase225(),()=>yangLeanAng
 function yangBlastDmg225(){return _nhGearProp("weiyang225",()=>LENAPE225.yangtide225,"gearBlastDmg","blastDmg");}
 function yangBlastTeleS225(){return _nhGearProp("weiyang225",()=>LENAPE225.yangtide225,"gearBlastTeleS","blastTeleS");}
 function yangRadius225(){ return _nhRuneProp("yangtideWard225",()=>LENAPE225.yangtide225,"runeRadius","radius"); }
-function twinyangresoLayers225(){ const c=(G)?G.ln225:null; return c? (c.layers||0): 0; }
+function twinyangresoLayers225(){return _nhGCount("ln225","layers");}
 function twinyangresoCap225(){ return LENAPE225.twinyangreso225.maxLayers; }
 function twinyangresoDmgMul225(){ return 1 + twinyangresoLayers225()*LENAPE225.twinyangreso225.perDmg; }
 function twinyangresoSpdMul225(){ return 1 + twinyangresoLayers225()*LENAPE225.twinyangreso225.perSpd; }
@@ -41676,9 +41685,9 @@ function kangtideTeleS224(){return _nhOpProp("xunkang224",()=>MESKWAKI224.kangti
 function kangtideCycleS224(){ return MESKWAKI224.kangtide224.cycleS; }
 function kangtidePressS224(){return _nhPressS(()=>MESKWAKI224.kangtide224,()=>kangtideTeleS224());}
 function kangtidePhaseAt224(x){ return _nhPhaseAt4(x,()=>kangtidePressS224(),()=>kangtideTeleS224(),()=>MESKWAKI224.kangtide224.windowS,"press","tele","window"); }
-function kangPhase224(){ if(!G||!meskwakiGateOpen224()) return "press"; return kangtidePhaseAt224((G.time||0)%kangtideCycleS224()); }
+function kangPhase224(){return _nhPressPhase(()=>meskwakiGateOpen224(),x=>kangtidePhaseAt224(x),()=>kangtideCycleS224());}
 function kangPhaseLeftS224(){return _nhPhaseLeft(()=>kangtideCycleS224(),x=>kangtidePhaseAt224(x),()=>kangtidePressS224(),()=>kangtideTeleS224(),()=>MESKWAKI224.kangtide224);}
-function kangLeanAng224(){ if(!G) return 0; return (Math.floor((G.time||0)/kangtideCycleS224())%8)*Math.PI/4; } /* WAVE-224-MESKWAKI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function kangLeanAng224(){return _nhLeanAng(()=>kangtideCycleS224());} /* WAVE-224-MESKWAKI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function kangLeanArrow224(){return _nhLeanArrow(()=>kangLeanAng224());}
 function kangDriftSpd224(){return _nhGearRuneMin(()=>MESKWAKI224.kangtide224,"driftSpd","caikang224","kangtideWard224");}
 function kangAgainstMul224(){return _nhGearRuneMax(()=>MESKWAKI224.kangtide224,"againstMul","caikang224","mkWard224");}
@@ -41686,7 +41695,7 @@ function kangSpdMul224(v){return _nhLeanSpd(v,()=>kangPhase224(),()=>kangLeanAng
 function kangBlastDmg224(){return _nhGearProp("weikang224",()=>MESKWAKI224.kangtide224,"gearBlastDmg","blastDmg");}
 function kangBlastTeleS224(){return _nhGearProp("weikang224",()=>MESKWAKI224.kangtide224,"gearBlastTeleS","blastTeleS");}
 function kangRadius224(){ return _nhRuneProp("kangtideWard224",()=>MESKWAKI224.kangtide224,"runeRadius","radius"); }
-function twinkangresoLayers224(){ const c=(G)?G.mk224:null; return c? (c.layers||0): 0; }
+function twinkangresoLayers224(){return _nhGCount("mk224","layers");}
 function twinkangresoCap224(){ return MESKWAKI224.twinkangreso224.maxLayers; }
 function twinkangresoDmgMul224(){ return 1 + twinkangresoLayers224()*MESKWAKI224.twinkangreso224.perDmg; }
 function twinkangresoSpdMul224(){ return 1 + twinkangresoLayers224()*MESKWAKI224.twinkangreso224.perSpd; }
@@ -41785,9 +41794,9 @@ function huantideTeleS223(){return _nhOpProp("xunhuan223",()=>MIAMI223.huantide2
 function huantideCycleS223(){ return MIAMI223.huantide223.cycleS; }
 function huantidePressS223(){return _nhPressS(()=>MIAMI223.huantide223,()=>huantideTeleS223());}
 function huantidePhaseAt223(x){ return _nhPhaseAt4(x,()=>huantidePressS223(),()=>huantideTeleS223(),()=>MIAMI223.huantide223.windowS,"press","tele","window"); }
-function huanPhase223(){ if(!G||!miamiGateOpen223()) return "press"; return huantidePhaseAt223((G.time||0)%huantideCycleS223()); }
+function huanPhase223(){return _nhPressPhase(()=>miamiGateOpen223(),x=>huantidePhaseAt223(x),()=>huantideCycleS223());}
 function huanPhaseLeftS223(){return _nhPhaseLeft(()=>huantideCycleS223(),x=>huantidePhaseAt223(x),()=>huantidePressS223(),()=>huantideTeleS223(),()=>MIAMI223.huantide223);}
-function huanLeanAng223(){ if(!G) return 0; return (Math.floor((G.time||0)/huantideCycleS223())%8)*Math.PI/4; } /* WAVE-223-MIAMI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function huanLeanAng223(){return _nhLeanAng(()=>huantideCycleS223());} /* WAVE-223-MIAMI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function huanLeanArrow223(){return _nhLeanArrow(()=>huanLeanAng223());}
 function huanDriftSpd223(){return _nhGearRuneMin(()=>MIAMI223.huantide223,"driftSpd","caihuan223","huantideWard223");}
 function huanAgainstMul223(){return _nhGearRuneMax(()=>MIAMI223.huantide223,"againstMul","caihuan223","miWard223");}
@@ -41795,7 +41804,7 @@ function huanSpdMul223(v){return _nhLeanSpd(v,()=>huanPhase223(),()=>huanLeanAng
 function huanBlastDmg223(){return _nhGearProp("weihuan223",()=>MIAMI223.huantide223,"gearBlastDmg","blastDmg");}
 function huanBlastTeleS223(){return _nhGearProp("weihuan223",()=>MIAMI223.huantide223,"gearBlastTeleS","blastTeleS");}
 function huanRadius223(){ return _nhRuneProp("huantideWard223",()=>MIAMI223.huantide223,"runeRadius","radius"); }
-function twinhuanresoLayers223(){ const c=(G)?G.mi223:null; return c? (c.layers||0): 0; }
+function twinhuanresoLayers223(){return _nhGCount("mi223","layers");}
 function twinhuanresoCap223(){ return MIAMI223.twinhuanreso223.maxLayers; }
 function twinhuanresoDmgMul223(){ return 1 + twinhuanresoLayers223()*MIAMI223.twinhuanreso223.perDmg; }
 function twinhuanresoSpdMul223(){ return 1 + twinhuanresoLayers223()*MIAMI223.twinhuanreso223.perSpd; }
@@ -41894,9 +41903,9 @@ function ruitideTeleS222(){return _nhOpProp("xunrui222",()=>SAUK222.ruitide222,"
 function ruitideCycleS222(){ return SAUK222.ruitide222.cycleS; }
 function ruitidePressS222(){return _nhPressS(()=>SAUK222.ruitide222,()=>ruitideTeleS222());}
 function ruitidePhaseAt222(x){ return _nhPhaseAt4(x,()=>ruitidePressS222(),()=>ruitideTeleS222(),()=>SAUK222.ruitide222.windowS,"press","tele","window"); }
-function ruiPhase222(){ if(!G||!saukGateOpen222()) return "press"; return ruitidePhaseAt222((G.time||0)%ruitideCycleS222()); }
+function ruiPhase222(){return _nhPressPhase(()=>saukGateOpen222(),x=>ruitidePhaseAt222(x),()=>ruitideCycleS222());}
 function ruiPhaseLeftS222(){return _nhPhaseLeft(()=>ruitideCycleS222(),x=>ruitidePhaseAt222(x),()=>ruitidePressS222(),()=>ruitideTeleS222(),()=>SAUK222.ruitide222);}
-function ruiLeanAng222(){ if(!G) return 0; return (Math.floor((G.time||0)/ruitideCycleS222())%8)*Math.PI/4; } /* WAVE-222-SAUK：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function ruiLeanAng222(){return _nhLeanAng(()=>ruitideCycleS222());} /* WAVE-222-SAUK：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function ruiLeanArrow222(){return _nhLeanArrow(()=>ruiLeanAng222());}
 function ruiDriftSpd222(){return _nhGearRuneMin(()=>SAUK222.ruitide222,"driftSpd","cairui222","ruitideWard222");}
 function ruiAgainstMul222(){return _nhGearRuneMax(()=>SAUK222.ruitide222,"againstMul","cairui222","skWard222");}
@@ -41904,7 +41913,7 @@ function ruiSpdMul222(v){return _nhLeanSpd(v,()=>ruiPhase222(),()=>ruiLeanAng222
 function ruiBlastDmg222(){return _nhGearProp("weirui222",()=>SAUK222.ruitide222,"gearBlastDmg","blastDmg");}
 function ruiBlastTeleS222(){return _nhGearProp("weirui222",()=>SAUK222.ruitide222,"gearBlastTeleS","blastTeleS");}
 function ruiRadius222(){ return _nhRuneProp("ruitideWard222",()=>SAUK222.ruitide222,"runeRadius","radius"); }
-function twinruiresoLayers222(){ const c=(G)?G.sk222:null; return c? (c.layers||0): 0; }
+function twinruiresoLayers222(){return _nhGCount("sk222","layers");}
 function twinruiresoCap222(){ return SAUK222.twinruireso222.maxLayers; }
 function twinruiresoDmgMul222(){ return 1 + twinruiresoLayers222()*SAUK222.twinruireso222.perDmg; }
 function twinruiresoSpdMul222(){ return 1 + twinruiresoLayers222()*SAUK222.twinruireso222.perSpd; }
@@ -42003,9 +42012,9 @@ function chihtideTeleS221(){return _nhOpProp("xunchih221",()=>HOCHUNK221.chihtid
 function chihtideCycleS221(){ return HOCHUNK221.chihtide221.cycleS; }
 function chihtidePressS221(){return _nhPressS(()=>HOCHUNK221.chihtide221,()=>chihtideTeleS221());}
 function chihtidePhaseAt221(x){ return _nhPhaseAt4(x,()=>chihtidePressS221(),()=>chihtideTeleS221(),()=>HOCHUNK221.chihtide221.windowS,"press","tele","window"); }
-function chihPhase221(){ if(!G||!hochunkGateOpen221()) return "press"; return chihtidePhaseAt221((G.time||0)%chihtideCycleS221()); }
+function chihPhase221(){return _nhPressPhase(()=>hochunkGateOpen221(),x=>chihtidePhaseAt221(x),()=>chihtideCycleS221());}
 function chihPhaseLeftS221(){return _nhPhaseLeft(()=>chihtideCycleS221(),x=>chihtidePhaseAt221(x),()=>chihtidePressS221(),()=>chihtideTeleS221(),()=>HOCHUNK221.chihtide221);}
-function chihLeanAng221(){ if(!G) return 0; return (Math.floor((G.time||0)/chihtideCycleS221())%8)*Math.PI/4; } /* WAVE-221-HOCHUNK：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function chihLeanAng221(){return _nhLeanAng(()=>chihtideCycleS221());} /* WAVE-221-HOCHUNK：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function chihLeanArrow221(){return _nhLeanArrow(()=>chihLeanAng221());}
 function chihDriftSpd221(){return _nhGearRuneMin(()=>HOCHUNK221.chihtide221,"driftSpd","caichih221","chihtideWard221");}
 function chihAgainstMul221(){return _nhGearRuneMax(()=>HOCHUNK221.chihtide221,"againstMul","caichih221","hcWard221");}
@@ -42013,7 +42022,7 @@ function chihSpdMul221(v){return _nhLeanSpd(v,()=>chihPhase221(),()=>chihLeanAng
 function chihBlastDmg221(){return _nhGearProp("weichih221",()=>HOCHUNK221.chihtide221,"gearBlastDmg","blastDmg");}
 function chihBlastTeleS221(){return _nhGearProp("weichih221",()=>HOCHUNK221.chihtide221,"gearBlastTeleS","blastTeleS");}
 function chihRadius221(){ return _nhRuneProp("chihtideWard221",()=>HOCHUNK221.chihtide221,"runeRadius","radius"); }
-function twinchihresoLayers221(){ const c=(G)?G.hc221:null; return c? (c.layers||0): 0; }
+function twinchihresoLayers221(){return _nhGCount("hc221","layers");}
 function twinchihresoCap221(){ return HOCHUNK221.twinchihreso221.maxLayers; }
 function twinchihresoDmgMul221(){ return 1 + twinchihresoLayers221()*HOCHUNK221.twinchihreso221.perDmg; }
 function twinchihresoSpdMul221(){ return 1 + twinchihresoLayers221()*HOCHUNK221.twinchihreso221.perSpd; }
@@ -42112,9 +42121,9 @@ function hongtideTeleS220(){return _nhOpProp("xunhong220",()=>ODAWA220.hongtide2
 function hongtideCycleS220(){ return ODAWA220.hongtide220.cycleS; }
 function hongtidePressS220(){return _nhPressS(()=>ODAWA220.hongtide220,()=>hongtideTeleS220());}
 function hongtidePhaseAt220(x){ return _nhPhaseAt4(x,()=>hongtidePressS220(),()=>hongtideTeleS220(),()=>ODAWA220.hongtide220.windowS,"press","tele","window"); }
-function hongPhase220(){ if(!G||!odawaGateOpen220()) return "press"; return hongtidePhaseAt220((G.time||0)%hongtideCycleS220()); }
+function hongPhase220(){return _nhPressPhase(()=>odawaGateOpen220(),x=>hongtidePhaseAt220(x),()=>hongtideCycleS220());}
 function hongPhaseLeftS220(){return _nhPhaseLeft(()=>hongtideCycleS220(),x=>hongtidePhaseAt220(x),()=>hongtidePressS220(),()=>hongtideTeleS220(),()=>ODAWA220.hongtide220);}
-function hongLeanAng220(){ if(!G) return 0; return (Math.floor((G.time||0)/hongtideCycleS220())%8)*Math.PI/4; } /* WAVE-220-ODAWA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function hongLeanAng220(){return _nhLeanAng(()=>hongtideCycleS220());} /* WAVE-220-ODAWA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function hongLeanArrow220(){return _nhLeanArrow(()=>hongLeanAng220());}
 function hongDriftSpd220(){return _nhGearRuneMin(()=>ODAWA220.hongtide220,"driftSpd","caihong220","hongtideWard220");}
 function hongAgainstMul220(){return _nhGearRuneMax(()=>ODAWA220.hongtide220,"againstMul","caihong220","odWard220");}
@@ -42122,7 +42131,7 @@ function hongSpdMul220(v){return _nhLeanSpd(v,()=>hongPhase220(),()=>hongLeanAng
 function hongBlastDmg220(){return _nhGearProp("weihong220",()=>ODAWA220.hongtide220,"gearBlastDmg","blastDmg");}
 function hongBlastTeleS220(){return _nhGearProp("weihong220",()=>ODAWA220.hongtide220,"gearBlastTeleS","blastTeleS");}
 function hongRadius220(){ return _nhRuneProp("hongtideWard220",()=>ODAWA220.hongtide220,"runeRadius","radius"); }
-function twinhongresoLayers220(){ const c=(G)?G.od220:null; return c? (c.layers||0): 0; }
+function twinhongresoLayers220(){return _nhGCount("od220","layers");}
 function twinhongresoCap220(){ return ODAWA220.twinhongreso220.maxLayers; }
 function twinhongresoDmgMul220(){ return 1 + twinhongresoLayers220()*ODAWA220.twinhongreso220.perDmg; }
 function twinhongresoSpdMul220(){ return 1 + twinhongresoLayers220()*ODAWA220.twinhongreso220.perSpd; }
@@ -42221,9 +42230,9 @@ function guangtideTeleS219(){return _nhOpProp("xunguang219",()=>POTAWATOMI219.gu
 function guangtideCycleS219(){ return POTAWATOMI219.guangtide219.cycleS; }
 function guangtidePressS219(){return _nhPressS(()=>POTAWATOMI219.guangtide219,()=>guangtideTeleS219());}
 function guangtidePhaseAt219(x){ return _nhPhaseAt4(x,()=>guangtidePressS219(),()=>guangtideTeleS219(),()=>POTAWATOMI219.guangtide219.windowS,"press","tele","window"); }
-function guangPhase219(){ if(!G||!poGateOpen219()) return "press"; return guangtidePhaseAt219((G.time||0)%guangtideCycleS219()); }
+function guangPhase219(){return _nhPressPhase(()=>poGateOpen219(),x=>guangtidePhaseAt219(x),()=>guangtideCycleS219());}
 function guangPhaseLeftS219(){return _nhPhaseLeft(()=>guangtideCycleS219(),x=>guangtidePhaseAt219(x),()=>guangtidePressS219(),()=>guangtideTeleS219(),()=>POTAWATOMI219.guangtide219);}
-function guangLeanAng219(){ if(!G) return 0; return (Math.floor((G.time||0)/guangtideCycleS219())%8)*Math.PI/4; } /* WAVE-219-POTAWATOMI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function guangLeanAng219(){return _nhLeanAng(()=>guangtideCycleS219());} /* WAVE-219-POTAWATOMI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function guangLeanArrow219(){return _nhLeanArrow(()=>guangLeanAng219());}
 function guangDriftSpd219(){return _nhGearRuneMin(()=>POTAWATOMI219.guangtide219,"driftSpd","caiguang219","guangtideWard219");}
 function guangAgainstMul219(){return _nhGearRuneMax(()=>POTAWATOMI219.guangtide219,"againstMul","caiguang219","poWard219");}
@@ -42231,7 +42240,7 @@ function guangSpdMul219(v){return _nhLeanSpd(v,()=>guangPhase219(),()=>guangLean
 function guangBlastDmg219(){return _nhGearProp("weiguang219",()=>POTAWATOMI219.guangtide219,"gearBlastDmg","blastDmg");}
 function guangBlastTeleS219(){return _nhGearProp("weiguang219",()=>POTAWATOMI219.guangtide219,"gearBlastTeleS","blastTeleS");}
 function guangRadius219(){ return _nhRuneProp("guangtideWard219",()=>POTAWATOMI219.guangtide219,"runeRadius","radius"); }
-function twinguangresoLayers219(){ const c=(G)?G.po219:null; return c? (c.layers||0): 0; }
+function twinguangresoLayers219(){return _nhGCount("po219","layers");}
 function twinguangresoCap219(){ return POTAWATOMI219.twinguangreso219.maxLayers; }
 function twinguangresoDmgMul219(){ return 1 + twinguangresoLayers219()*POTAWATOMI219.twinguangreso219.perDmg; }
 function twinguangresoSpdMul219(){ return 1 + twinguangresoLayers219()*POTAWATOMI219.twinguangreso219.perSpd; }
@@ -42330,9 +42339,9 @@ function miantideTeleS218(){return _nhOpProp("xunmian218",()=>MENOMINEE218.miant
 function miantideCycleS218(){ return MENOMINEE218.miantide218.cycleS; }
 function miantidePressS218(){return _nhPressS(()=>MENOMINEE218.miantide218,()=>miantideTeleS218());}
 function miantidePhaseAt218(x){ return _nhPhaseAt4(x,()=>miantidePressS218(),()=>miantideTeleS218(),()=>MENOMINEE218.miantide218.windowS,"press","tele","window"); }
-function mianPhase218(){ if(!G||!meGateOpen218()) return "press"; return miantidePhaseAt218((G.time||0)%miantideCycleS218()); }
+function mianPhase218(){return _nhPressPhase(()=>meGateOpen218(),x=>miantidePhaseAt218(x),()=>miantideCycleS218());}
 function mianPhaseLeftS218(){return _nhPhaseLeft(()=>miantideCycleS218(),x=>miantidePhaseAt218(x),()=>miantidePressS218(),()=>miantideTeleS218(),()=>MENOMINEE218.miantide218);}
-function mianLeanAng218(){ if(!G) return 0; return (Math.floor((G.time||0)/miantideCycleS218())%8)*Math.PI/4; } /* WAVE-218-MENOMINEE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function mianLeanAng218(){return _nhLeanAng(()=>miantideCycleS218());} /* WAVE-218-MENOMINEE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function mianLeanArrow218(){return _nhLeanArrow(()=>mianLeanAng218());}
 function mianDriftSpd218(){return _nhGearRuneMin(()=>MENOMINEE218.miantide218,"driftSpd","caimian218","miantideWard218");}
 function mianAgainstMul218(){return _nhGearRuneMax(()=>MENOMINEE218.miantide218,"againstMul","caimian218","meWard218");}
@@ -42340,7 +42349,7 @@ function mianSpdMul218(v){return _nhLeanSpd(v,()=>mianPhase218(),()=>mianLeanAng
 function mianBlastDmg218(){return _nhGearProp("weimian218",()=>MENOMINEE218.miantide218,"gearBlastDmg","blastDmg");}
 function mianBlastTeleS218(){return _nhGearProp("weimian218",()=>MENOMINEE218.miantide218,"gearBlastTeleS","blastTeleS");}
 function mianRadius218(){ return _nhRuneProp("miantideWard218",()=>MENOMINEE218.miantide218,"runeRadius","radius"); }
-function twinmianresoLayers218(){ const c=(G)?G.me218:null; return c? (c.layers||0): 0; }
+function twinmianresoLayers218(){return _nhGCount("me218","layers");}
 function twinmianresoCap218(){ return MENOMINEE218.twinmianreso218.maxLayers; }
 function twinmianresoDmgMul218(){ return 1 + twinmianresoLayers218()*MENOMINEE218.twinmianreso218.perDmg; }
 function twinmianresoSpdMul218(){ return 1 + twinmianresoLayers218()*MENOMINEE218.twinmianreso218.perSpd; }
@@ -42439,9 +42448,9 @@ function lingtideTeleS217(){return _nhOpProp("xunling217",()=>KICKAPOO217.lingti
 function lingtideCycleS217(){ return KICKAPOO217.lingtide217.cycleS; }
 function lingtidePressS217(){return _nhPressS(()=>KICKAPOO217.lingtide217,()=>lingtideTeleS217());}
 function lingtidePhaseAt217(x){ return _nhPhaseAt4(x,()=>lingtidePressS217(),()=>lingtideTeleS217(),()=>KICKAPOO217.lingtide217.windowS,"press","tele","window"); }
-function lingPhase217(){ if(!G||!kiGateOpen217()) return "press"; return lingtidePhaseAt217((G.time||0)%lingtideCycleS217()); }
+function lingPhase217(){return _nhPressPhase(()=>kiGateOpen217(),x=>lingtidePhaseAt217(x),()=>lingtideCycleS217());}
 function lingPhaseLeftS217(){return _nhPhaseLeft(()=>lingtideCycleS217(),x=>lingtidePhaseAt217(x),()=>lingtidePressS217(),()=>lingtideTeleS217(),()=>KICKAPOO217.lingtide217);}
-function lingLeanAng217(){ if(!G) return 0; return (Math.floor((G.time||0)/lingtideCycleS217())%8)*Math.PI/4; } /* WAVE-217-KICKAPOO：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function lingLeanAng217(){return _nhLeanAng(()=>lingtideCycleS217());} /* WAVE-217-KICKAPOO：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function lingLeanArrow217(){return _nhLeanArrow(()=>lingLeanAng217());}
 function lingDriftSpd217(){return _nhGearRuneMin(()=>KICKAPOO217.lingtide217,"driftSpd","cailing217","lingtideWard217");}
 function lingAgainstMul217(){return _nhGearRuneMax(()=>KICKAPOO217.lingtide217,"againstMul","cailing217","kiWard217");}
@@ -42449,7 +42458,7 @@ function lingSpdMul217(v){return _nhLeanSpd(v,()=>lingPhase217(),()=>lingLeanAng
 function lingBlastDmg217(){return _nhGearProp("weiling217",()=>KICKAPOO217.lingtide217,"gearBlastDmg","blastDmg");}
 function lingBlastTeleS217(){return _nhGearProp("weiling217",()=>KICKAPOO217.lingtide217,"gearBlastTeleS","blastTeleS");}
 function lingRadius217(){ return _nhRuneProp("lingtideWard217",()=>KICKAPOO217.lingtide217,"runeRadius","radius"); }
-function twinlingresoLayers217(){ const c=(G)?G.ki217:null; return c? (c.layers||0): 0; }
+function twinlingresoLayers217(){return _nhGCount("ki217","layers");}
 function twinlingresoCap217(){ return KICKAPOO217.twinlingreso217.maxLayers; }
 function twinlingresoDmgMul217(){ return 1 + twinlingresoLayers217()*KICKAPOO217.twinlingreso217.perDmg; }
 function twinlingresoSpdMul217(){ return 1 + twinlingresoLayers217()*KICKAPOO217.twinlingreso217.perSpd; }
@@ -42548,9 +42557,9 @@ function zhitideTeleS216(){return _nhOpProp("xunzhi216",()=>QUAPAW216.zhitide216
 function zhitideCycleS216(){ return QUAPAW216.zhitide216.cycleS; }
 function zhitidePressS216(){return _nhPressS(()=>QUAPAW216.zhitide216,()=>zhitideTeleS216());}
 function zhitidePhaseAt216(x){ return _nhPhaseAt4(x,()=>zhitidePressS216(),()=>zhitideTeleS216(),()=>QUAPAW216.zhitide216.windowS,"press","tele","window"); }
-function zhiPhase216(){ if(!G||!quGateOpen216()) return "press"; return zhitidePhaseAt216((G.time||0)%zhitideCycleS216()); }
+function zhiPhase216(){return _nhPressPhase(()=>quGateOpen216(),x=>zhitidePhaseAt216(x),()=>zhitideCycleS216());}
 function zhiPhaseLeftS216(){return _nhPhaseLeft(()=>zhitideCycleS216(),x=>zhitidePhaseAt216(x),()=>zhitidePressS216(),()=>zhitideTeleS216(),()=>QUAPAW216.zhitide216);}
-function zhiLeanAng216(){ if(!G) return 0; return (Math.floor((G.time||0)/zhitideCycleS216())%8)*Math.PI/4; } /* WAVE-216-QUAPAW：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function zhiLeanAng216(){return _nhLeanAng(()=>zhitideCycleS216());} /* WAVE-216-QUAPAW：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function zhiLeanArrow216(){return _nhLeanArrow(()=>zhiLeanAng216());}
 function zhiDriftSpd216(){return _nhGearRuneMin(()=>QUAPAW216.zhitide216,"driftSpd","caizhi216","zhitideWard216");}
 function zhiAgainstMul216(){return _nhGearRuneMax(()=>QUAPAW216.zhitide216,"againstMul","caizhi216","quWard216");}
@@ -42558,7 +42567,7 @@ function zhiSpdMul216(v){return _nhLeanSpd(v,()=>zhiPhase216(),()=>zhiLeanAng216
 function zhiBlastDmg216(){return _nhGearProp("weizhi216",()=>QUAPAW216.zhitide216,"gearBlastDmg","blastDmg");}
 function zhiBlastTeleS216(){return _nhGearProp("weizhi216",()=>QUAPAW216.zhitide216,"gearBlastTeleS","blastTeleS");}
 function zhiRadius216(){ return _nhRuneProp("zhitideWard216",()=>QUAPAW216.zhitide216,"runeRadius","radius"); }
-function twinzhiresoLayers216(){ const c=(G)?G.qu216:null; return c? (c.layers||0): 0; }
+function twinzhiresoLayers216(){return _nhGCount("qu216","layers");}
 function twinzhiresoCap216(){ return QUAPAW216.twinzhireso216.maxLayers; }
 function twinzhiresoDmgMul216(){ return 1 + twinzhiresoLayers216()*QUAPAW216.twinzhireso216.perDmg; }
 function twinzhiresoSpdMul216(){ return 1 + twinzhiresoLayers216()*QUAPAW216.twinzhireso216.perSpd; }
@@ -42657,9 +42666,9 @@ function sitideTeleS215(){return _nhOpProp("xunsi215",()=>KANSA215.sitide215,"op
 function sitideCycleS215(){ return KANSA215.sitide215.cycleS; }
 function sitidePressS215(){return _nhPressS(()=>KANSA215.sitide215,()=>sitideTeleS215());}
 function sitidePhaseAt215(x){ return _nhPhaseAt4(x,()=>sitidePressS215(),()=>sitideTeleS215(),()=>KANSA215.sitide215.windowS,"press","tele","window"); }
-function siPhase215(){ if(!G||!kaGateOpen215()) return "press"; return sitidePhaseAt215((G.time||0)%sitideCycleS215()); }
+function siPhase215(){return _nhPressPhase(()=>kaGateOpen215(),x=>sitidePhaseAt215(x),()=>sitideCycleS215());}
 function siPhaseLeftS215(){return _nhPhaseLeft(()=>sitideCycleS215(),x=>sitidePhaseAt215(x),()=>sitidePressS215(),()=>sitideTeleS215(),()=>KANSA215.sitide215);}
-function siLeanAng215(){ if(!G) return 0; return (Math.floor((G.time||0)/sitideCycleS215())%8)*Math.PI/4; } /* WAVE-215-KANSA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function siLeanAng215(){return _nhLeanAng(()=>sitideCycleS215());} /* WAVE-215-KANSA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function siLeanArrow215(){return _nhLeanArrow(()=>siLeanAng215());}
 function siDriftSpd215(){return _nhGearRuneMin(()=>KANSA215.sitide215,"driftSpd","caisi215","sitideWard215");}
 function siAgainstMul215(){return _nhGearRuneMax(()=>KANSA215.sitide215,"againstMul","caisi215","kaWard215");}
@@ -42667,7 +42676,7 @@ function siSpdMul215(v){return _nhLeanSpd(v,()=>siPhase215(),()=>siLeanAng215(),
 function siBlastDmg215(){return _nhGearProp("weisi215",()=>KANSA215.sitide215,"gearBlastDmg","blastDmg");}
 function siBlastTeleS215(){return _nhGearProp("weisi215",()=>KANSA215.sitide215,"gearBlastTeleS","blastTeleS");}
 function siRadius215(){ return _nhRuneProp("sitideWard215",()=>KANSA215.sitide215,"runeRadius","radius"); }
-function twinsiresoLayers215(){ const c=(G)?G.ka215:null; return c? (c.layers||0): 0; }
+function twinsiresoLayers215(){return _nhGCount("ka215","layers");}
 function twinsiresoCap215(){ return KANSA215.twinsireso215.maxLayers; }
 function twinsiresoDmgMul215(){ return 1 + twinsiresoLayers215()*KANSA215.twinsireso215.perDmg; }
 function twinsiresoSpdMul215(){ return 1 + twinsiresoLayers215()*KANSA215.twinsireso215.perSpd; }
@@ -42766,9 +42775,9 @@ function yitideTeleS214(){return _nhOpProp("xunyi214",()=>IOWA214.yitide214,"opT
 function yitideCycleS214(){ return IOWA214.yitide214.cycleS; }
 function yitidePressS214(){return _nhPressS(()=>IOWA214.yitide214,()=>yitideTeleS214());}
 function yitidePhaseAt214(x){ return _nhPhaseAt4(x,()=>yitidePressS214(),()=>yitideTeleS214(),()=>IOWA214.yitide214.windowS,"press","tele","window"); }
-function yiPhase214(){ if(!G||!ioGateOpen214()) return "press"; return yitidePhaseAt214((G.time||0)%yitideCycleS214()); }
+function yiPhase214(){return _nhPressPhase(()=>ioGateOpen214(),x=>yitidePhaseAt214(x),()=>yitideCycleS214());}
 function yiPhaseLeftS214(){return _nhPhaseLeft(()=>yitideCycleS214(),x=>yitidePhaseAt214(x),()=>yitidePressS214(),()=>yitideTeleS214(),()=>IOWA214.yitide214);}
-function yiLeanAng214(){ if(!G) return 0; return (Math.floor((G.time||0)/yitideCycleS214())%8)*Math.PI/4; } /* WAVE-214-IOWA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function yiLeanAng214(){return _nhLeanAng(()=>yitideCycleS214());} /* WAVE-214-IOWA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function yiLeanArrow214(){return _nhLeanArrow(()=>yiLeanAng214());}
 function yiDriftSpd214(){return _nhGearRuneMin(()=>IOWA214.yitide214,"driftSpd","caiyi214","yitideWard214");}
 function yiAgainstMul214(){return _nhGearRuneMax(()=>IOWA214.yitide214,"againstMul","caiyi214","ioWard214");}
@@ -42776,7 +42785,7 @@ function yiSpdMul214(v){return _nhLeanSpd(v,()=>yiPhase214(),()=>yiLeanAng214(),
 function yiBlastDmg214(){return _nhGearProp("weiyi214",()=>IOWA214.yitide214,"gearBlastDmg","blastDmg");}
 function yiBlastTeleS214(){return _nhGearProp("weiyi214",()=>IOWA214.yitide214,"gearBlastTeleS","blastTeleS");}
 function yiRadius214(){ return _nhRuneProp("yitideWard214",()=>IOWA214.yitide214,"runeRadius","radius"); }
-function twinyiresoLayers214(){ const c=(G)?G.io214:null; return c? (c.layers||0): 0; }
+function twinyiresoLayers214(){return _nhGCount("io214","layers");}
 function twinyiresoCap214(){ return IOWA214.twinyireso214.maxLayers; }
 function twinyiresoDmgMul214(){ return 1 + twinyiresoLayers214()*IOWA214.twinyireso214.perDmg; }
 function twinyiresoSpdMul214(){ return 1 + twinyiresoLayers214()*IOWA214.twinyireso214.perSpd; }
@@ -42875,9 +42884,9 @@ function tuotideTeleS213(){return _nhOpProp("xuntuo213",()=>OMAHA213.tuotide213,
 function tuotideCycleS213(){ return OMAHA213.tuotide213.cycleS; }
 function tuotidePressS213(){return _nhPressS(()=>OMAHA213.tuotide213,()=>tuotideTeleS213());}
 function tuotidePhaseAt213(x){ return _nhPhaseAt4(x,()=>tuotidePressS213(),()=>tuotideTeleS213(),()=>OMAHA213.tuotide213.windowS,"press","tele","window"); }
-function tuoPhase213(){ if(!G||!omGateOpen213()) return "press"; return tuotidePhaseAt213((G.time||0)%tuotideCycleS213()); }
+function tuoPhase213(){return _nhPressPhase(()=>omGateOpen213(),x=>tuotidePhaseAt213(x),()=>tuotideCycleS213());}
 function tuoPhaseLeftS213(){return _nhPhaseLeft(()=>tuotideCycleS213(),x=>tuotidePhaseAt213(x),()=>tuotidePressS213(),()=>tuotideTeleS213(),()=>OMAHA213.tuotide213);}
-function tuoLeanAng213(){ if(!G) return 0; return (Math.floor((G.time||0)/tuotideCycleS213())%8)*Math.PI/4; } /* WAVE-213-OMAHA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function tuoLeanAng213(){return _nhLeanAng(()=>tuotideCycleS213());} /* WAVE-213-OMAHA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function tuoLeanArrow213(){return _nhLeanArrow(()=>tuoLeanAng213());}
 function tuoDriftSpd213(){return _nhGearRuneMin(()=>OMAHA213.tuotide213,"driftSpd","caituo213","tuotideWard213");}
 function tuoAgainstMul213(){return _nhGearRuneMax(()=>OMAHA213.tuotide213,"againstMul","caituo213","omWard213");}
@@ -42885,7 +42894,7 @@ function tuoSpdMul213(v){return _nhLeanSpd(v,()=>tuoPhase213(),()=>tuoLeanAng213
 function tuoBlastDmg213(){return _nhGearProp("weituo213",()=>OMAHA213.tuotide213,"gearBlastDmg","blastDmg");}
 function tuoBlastTeleS213(){return _nhGearProp("weituo213",()=>OMAHA213.tuotide213,"gearBlastTeleS","blastTeleS");}
 function tuoRadius213(){ return _nhRuneProp("tuotideWard213",()=>OMAHA213.tuotide213,"runeRadius","radius"); }
-function twintuoresoLayers213(){ const c=(G)?G.om213:null; return c? (c.layers||0): 0; }
+function twintuoresoLayers213(){return _nhGCount("om213","layers");}
 function twintuoresoCap213(){ return OMAHA213.twintuoreso213.maxLayers; }
 function twintuoresoDmgMul213(){ return 1 + twintuoresoLayers213()*OMAHA213.twintuoreso213.perDmg; }
 function twintuoresoSpdMul213(){ return 1 + twintuoresoLayers213()*OMAHA213.twintuoreso213.perSpd; }
@@ -42984,9 +42993,9 @@ function zhutideTeleS212(){return _nhOpProp("xunzhu212",()=>PONCA212.zhutide212,
 function zhutideCycleS212(){ return PONCA212.zhutide212.cycleS; }
 function zhutidePressS212(){return _nhPressS(()=>PONCA212.zhutide212,()=>zhutideTeleS212());}
 function zhutidePhaseAt212(x){ return _nhPhaseAt4(x,()=>zhutidePressS212(),()=>zhutideTeleS212(),()=>PONCA212.zhutide212.windowS,"press","tele","window"); }
-function zhuPhase212(){ if(!G||!poGateOpen212()) return "press"; return zhutidePhaseAt212((G.time||0)%zhutideCycleS212()); }
+function zhuPhase212(){return _nhPressPhase(()=>poGateOpen212(),x=>zhutidePhaseAt212(x),()=>zhutideCycleS212());}
 function zhuPhaseLeftS212(){return _nhPhaseLeft(()=>zhutideCycleS212(),x=>zhutidePhaseAt212(x),()=>zhutidePressS212(),()=>zhutideTeleS212(),()=>PONCA212.zhutide212);}
-function zhuLeanAng212(){ if(!G) return 0; return (Math.floor((G.time||0)/zhutideCycleS212())%8)*Math.PI/4; } /* WAVE-212-PONCA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function zhuLeanAng212(){return _nhLeanAng(()=>zhutideCycleS212());} /* WAVE-212-PONCA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function zhuLeanArrow212(){return _nhLeanArrow(()=>zhuLeanAng212());}
 function zhuDriftSpd212(){return _nhGearRuneMin(()=>PONCA212.zhutide212,"driftSpd","caizhu212","zhutideWard212");}
 function zhuAgainstMul212(){return _nhGearRuneMax(()=>PONCA212.zhutide212,"againstMul","caizhu212","poWard212");}
@@ -42994,7 +43003,7 @@ function zhuSpdMul212(v){return _nhLeanSpd(v,()=>zhuPhase212(),()=>zhuLeanAng212
 function zhuBlastDmg212(){return _nhGearProp("weizhu212",()=>PONCA212.zhutide212,"gearBlastDmg","blastDmg");}
 function zhuBlastTeleS212(){return _nhGearProp("weizhu212",()=>PONCA212.zhutide212,"gearBlastTeleS","blastTeleS");}
 function zhuRadius212(){ return _nhRuneProp("zhutideWard212",()=>PONCA212.zhutide212,"runeRadius","radius"); }
-function twinzhuresoLayers212(){ const c=(G)?G.po212:null; return c? (c.layers||0): 0; }
+function twinzhuresoLayers212(){return _nhGCount("po212","layers");}
 function twinzhuresoCap212(){ return PONCA212.twinzhureso212.maxLayers; }
 function twinzhuresoDmgMul212(){ return 1 + twinzhuresoLayers212()*PONCA212.twinzhureso212.perDmg; }
 function twinzhuresoSpdMul212(){ return 1 + twinzhuresoLayers212()*PONCA212.twinzhureso212.perSpd; }
@@ -43093,9 +43102,9 @@ function shutideTeleS211(){return _nhOpProp("xunshu211",()=>OSAGE211.shutide211,
 function shutideCycleS211(){ return OSAGE211.shutide211.cycleS; }
 function shutidePressS211(){return _nhPressS(()=>OSAGE211.shutide211,()=>shutideTeleS211());}
 function shutidePhaseAt211(x){ return _nhPhaseAt4(x,()=>shutidePressS211(),()=>shutideTeleS211(),()=>OSAGE211.shutide211.windowS,"press","tele","window"); }
-function shuPhase211(){ if(!G||!osGateOpen211()) return "press"; return shutidePhaseAt211((G.time||0)%shutideCycleS211()); }
+function shuPhase211(){return _nhPressPhase(()=>osGateOpen211(),x=>shutidePhaseAt211(x),()=>shutideCycleS211());}
 function shuPhaseLeftS211(){return _nhPhaseLeft(()=>shutideCycleS211(),x=>shutidePhaseAt211(x),()=>shutidePressS211(),()=>shutideTeleS211(),()=>OSAGE211.shutide211);}
-function shuLeanAng211(){ if(!G) return 0; return (Math.floor((G.time||0)/shutideCycleS211())%8)*Math.PI/4; } /* WAVE-211-OSAGE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function shuLeanAng211(){return _nhLeanAng(()=>shutideCycleS211());} /* WAVE-211-OSAGE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function shuLeanArrow211(){return _nhLeanArrow(()=>shuLeanAng211());}
 function shuDriftSpd211(){return _nhGearRuneMin(()=>OSAGE211.shutide211,"driftSpd","caishu211","shutideWard211");}
 function shuAgainstMul211(){return _nhGearRuneMax(()=>OSAGE211.shutide211,"againstMul","caishu211","osWard211");}
@@ -43103,7 +43112,7 @@ function shuSpdMul211(v){return _nhLeanSpd(v,()=>shuPhase211(),()=>shuLeanAng211
 function shuBlastDmg211(){return _nhGearProp("weishu211",()=>OSAGE211.shutide211,"gearBlastDmg","blastDmg");}
 function shuBlastTeleS211(){return _nhGearProp("weishu211",()=>OSAGE211.shutide211,"gearBlastTeleS","blastTeleS");}
 function shuRadius211(){ return _nhRuneProp("shutideWard211",()=>OSAGE211.shutide211,"runeRadius","radius"); }
-function twinshuresoLayers211(){ const c=(G)?G.os211:null; return c? (c.layers||0): 0; }
+function twinshuresoLayers211(){return _nhGCount("os211","layers");}
 function twinshuresoCap211(){ return OSAGE211.twinshureso211.maxLayers; }
 function twinshuresoDmgMul211(){ return 1 + twinshuresoLayers211()*OSAGE211.twinshureso211.perDmg; }
 function twinshuresoSpdMul211(){ return 1 + twinshuresoLayers211()*OSAGE211.twinshureso211.perSpd; }
@@ -43203,9 +43212,9 @@ function tuantideTeleS210(){return _nhOpProp("xuntuan210",()=>UMATILLA210.tuanti
 function tuantideCycleS210(){ return UMATILLA210.tuantide210.cycleS; }
 function tuantidePressS210(){return _nhPressS(()=>UMATILLA210.tuantide210,()=>tuantideTeleS210());}
 function tuantidePhaseAt210(x){ return _nhPhaseAt4(x,()=>tuantidePressS210(),()=>tuantideTeleS210(),()=>UMATILLA210.tuantide210.windowS,"press","tele","window"); }
-function tuanPhase210(){ if(!G||!umGateOpen210()) return "press"; return tuantidePhaseAt210((G.time||0)%tuantideCycleS210()); }
+function tuanPhase210(){return _nhPressPhase(()=>umGateOpen210(),x=>tuantidePhaseAt210(x),()=>tuantideCycleS210());}
 function tuanPhaseLeftS210(){return _nhPhaseLeft(()=>tuantideCycleS210(),x=>tuantidePhaseAt210(x),()=>tuantidePressS210(),()=>tuantideTeleS210(),()=>UMATILLA210.tuantide210);}
-function tuanLeanAng210(){ if(!G) return 0; return (Math.floor((G.time||0)/tuantideCycleS210())%8)*Math.PI/4; } /* WAVE-210-UMATILLA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function tuanLeanAng210(){return _nhLeanAng(()=>tuantideCycleS210());} /* WAVE-210-UMATILLA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function tuanLeanArrow210(){return _nhLeanArrow(()=>tuanLeanAng210());}
 function tuanDriftSpd210(){return _nhGearRuneMin(()=>UMATILLA210.tuantide210,"driftSpd","caituan210","tuantideWard210");}
 function tuanAgainstMul210(){return _nhGearRuneMax(()=>UMATILLA210.tuantide210,"againstMul","caituan210","umWard210");}
@@ -43213,7 +43222,7 @@ function tuanSpdMul210(v){return _nhLeanSpd(v,()=>tuanPhase210(),()=>tuanLeanAng
 function tuanBlastDmg210(){return _nhGearProp("weituan210",()=>UMATILLA210.tuantide210,"gearBlastDmg","blastDmg");}
 function tuanBlastTeleS210(){return _nhGearProp("weituan210",()=>UMATILLA210.tuantide210,"gearBlastTeleS","blastTeleS");}
 function tuanRadius210(){ return _nhRuneProp("tuantideWard210",()=>UMATILLA210.tuantide210,"runeRadius","radius"); }
-function twintuanresoLayers210(){ const c=(G)?G.um210:null; return c? (c.layers||0): 0; }
+function twintuanresoLayers210(){return _nhGCount("um210","layers");}
 function twintuanresoCap210(){ return UMATILLA210.twintuanreso210.maxLayers; }
 function twintuanresoDmgMul210(){ return 1 + twintuanresoLayers210()*UMATILLA210.twintuanreso210.perDmg; }
 function twintuanresoSpdMul210(){ return 1 + twintuanresoLayers210()*UMATILLA210.twintuanreso210.perSpd; }
@@ -43313,9 +43322,9 @@ function jitideTeleS209(){return _nhOpProp("xunji209",()=>SPOKANE209.jitide209,"
 function jitideCycleS209(){ return SPOKANE209.jitide209.cycleS; }
 function jitidePressS209(){return _nhPressS(()=>SPOKANE209.jitide209,()=>jitideTeleS209());}
 function jitidePhaseAt209(x){ return _nhPhaseAt4(x,()=>jitidePressS209(),()=>jitideTeleS209(),()=>SPOKANE209.jitide209.windowS,"press","tele","window"); }
-function jiPhase209(){ if(!G||!spGateOpen209()) return "press"; return jitidePhaseAt209((G.time||0)%jitideCycleS209()); }
+function jiPhase209(){return _nhPressPhase(()=>spGateOpen209(),x=>jitidePhaseAt209(x),()=>jitideCycleS209());}
 function jiPhaseLeftS209(){return _nhPhaseLeft(()=>jitideCycleS209(),x=>jitidePhaseAt209(x),()=>jitidePressS209(),()=>jitideTeleS209(),()=>SPOKANE209.jitide209);}
-function jiLeanAng209(){ if(!G) return 0; return (Math.floor((G.time||0)/jitideCycleS209())%8)*Math.PI/4; } /* WAVE-209-SPOKANE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function jiLeanAng209(){return _nhLeanAng(()=>jitideCycleS209());} /* WAVE-209-SPOKANE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function jiLeanArrow209(){return _nhLeanArrow(()=>jiLeanAng209());}
 function jiDriftSpd209(){return _nhGearRuneMin(()=>SPOKANE209.jitide209,"driftSpd","caiji209","jitideWard209");}
 function jiAgainstMul209(){return _nhGearRuneMax(()=>SPOKANE209.jitide209,"againstMul","caiji209","spWard209");}
@@ -43323,7 +43332,7 @@ function jiSpdMul209(v){return _nhLeanSpd(v,()=>jiPhase209(),()=>jiLeanAng209(),
 function jiBlastDmg209(){return _nhGearProp("weiji209",()=>SPOKANE209.jitide209,"gearBlastDmg","blastDmg");}
 function jiBlastTeleS209(){return _nhGearProp("weiji209",()=>SPOKANE209.jitide209,"gearBlastTeleS","blastTeleS");}
 function jiRadius209(){ return _nhRuneProp("jitideWard209",()=>SPOKANE209.jitide209,"runeRadius","radius"); }
-function twinjiresoLayers209(){ const c=(G)?G.sp209:null; return c? (c.layers||0): 0; }
+function twinjiresoLayers209(){return _nhGCount("sp209","layers");}
 function twinjiresoCap209(){ return SPOKANE209.twinjireso209.maxLayers; }
 function twinjiresoDmgMul209(){ return 1 + twinjiresoLayers209()*SPOKANE209.twinjireso209.perDmg; }
 function twinjiresoSpdMul209(){ return 1 + twinjiresoLayers209()*SPOKANE209.twinjireso209.perSpd; }
@@ -43423,9 +43432,9 @@ function jiantideTeleS208(){return _nhOpProp("xunjian208",()=>YAKAMA208.jiantide
 function jiantideCycleS208(){ return YAKAMA208.jiantide208.cycleS; }
 function jiantidePressS208(){return _nhPressS(()=>YAKAMA208.jiantide208,()=>jiantideTeleS208());}
 function jiantidePhaseAt208(x){ return _nhPhaseAt4(x,()=>jiantidePressS208(),()=>jiantideTeleS208(),()=>YAKAMA208.jiantide208.windowS,"press","tele","window"); }
-function jianPhase208(){ if(!G||!yaGateOpen208()) return "press"; return jiantidePhaseAt208((G.time||0)%jiantideCycleS208()); }
+function jianPhase208(){return _nhPressPhase(()=>yaGateOpen208(),x=>jiantidePhaseAt208(x),()=>jiantideCycleS208());}
 function jianPhaseLeftS208(){return _nhPhaseLeft(()=>jiantideCycleS208(),x=>jiantidePhaseAt208(x),()=>jiantidePressS208(),()=>jiantideTeleS208(),()=>YAKAMA208.jiantide208);}
-function jianLeanAng208(){ if(!G) return 0; return (Math.floor((G.time||0)/jiantideCycleS208())%8)*Math.PI/4; } /* WAVE-208-YAKAMA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function jianLeanAng208(){return _nhLeanAng(()=>jiantideCycleS208());} /* WAVE-208-YAKAMA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function jianLeanArrow208(){return _nhLeanArrow(()=>jianLeanAng208());}
 function jianDriftSpd208(){return _nhGearRuneMin(()=>YAKAMA208.jiantide208,"driftSpd","caijian208","jiantideWard208");}
 function jianAgainstMul208(){return _nhGearRuneMax(()=>YAKAMA208.jiantide208,"againstMul","caijian208","yaWard208");}
@@ -43433,7 +43442,7 @@ function jianSpdMul208(v){return _nhLeanSpd(v,()=>jianPhase208(),()=>jianLeanAng
 function jianBlastDmg208(){return _nhGearProp("weijian208",()=>YAKAMA208.jiantide208,"gearBlastDmg","blastDmg");}
 function jianBlastTeleS208(){return _nhGearProp("weijian208",()=>YAKAMA208.jiantide208,"gearBlastTeleS","blastTeleS");}
 function jianRadius208(){ return _nhRuneProp("jiantideWard208",()=>YAKAMA208.jiantide208,"runeRadius","radius"); }
-function twinjianresoLayers208(){ const c=(G)?G.ya208:null; return c? (c.layers||0): 0; }
+function twinjianresoLayers208(){return _nhGCount("ya208","layers");}
 function twinjianresoCap208(){ return YAKAMA208.twinjianreso208.maxLayers; }
 function twinjianresoDmgMul208(){ return 1 + twinjianresoLayers208()*YAKAMA208.twinjianreso208.perDmg; }
 function twinjianresoSpdMul208(){ return 1 + twinjianresoLayers208()*YAKAMA208.twinjianreso208.perSpd; }
@@ -43533,9 +43542,9 @@ function tantideTeleS207(){return _nhOpProp("xuntan207",()=>NEZPERCE207.tantide2
 function tantideCycleS207(){ return NEZPERCE207.tantide207.cycleS; }
 function tantidePressS207(){return _nhPressS(()=>NEZPERCE207.tantide207,()=>tantideTeleS207());}
 function tantidePhaseAt207(x){ return _nhPhaseAt4(x,()=>tantidePressS207(),()=>tantideTeleS207(),()=>NEZPERCE207.tantide207.windowS,"press","tele","window"); }
-function tanPhase207(){ if(!G||!npGateOpen207()) return "press"; return tantidePhaseAt207((G.time||0)%tantideCycleS207()); }
+function tanPhase207(){return _nhPressPhase(()=>npGateOpen207(),x=>tantidePhaseAt207(x),()=>tantideCycleS207());}
 function tanPhaseLeftS207(){return _nhPhaseLeft(()=>tantideCycleS207(),x=>tantidePhaseAt207(x),()=>tantidePressS207(),()=>tantideTeleS207(),()=>NEZPERCE207.tantide207);}
-function tanLeanAng207(){ if(!G) return 0; return (Math.floor((G.time||0)/tantideCycleS207())%8)*Math.PI/4; } /* WAVE-207-NEZPERCE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function tanLeanAng207(){return _nhLeanAng(()=>tantideCycleS207());} /* WAVE-207-NEZPERCE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function tanLeanArrow207(){return _nhLeanArrow(()=>tanLeanAng207());}
 function tanDriftSpd207(){return _nhGearRuneMin(()=>NEZPERCE207.tantide207,"driftSpd","caitan207","tantideWard207");}
 function tanAgainstMul207(){return _nhGearRuneMax(()=>NEZPERCE207.tantide207,"againstMul","caitan207","npWard207");}
@@ -43543,7 +43552,7 @@ function tanSpdMul207(v){return _nhLeanSpd(v,()=>tanPhase207(),()=>tanLeanAng207
 function tanBlastDmg207(){return _nhGearProp("weitan207",()=>NEZPERCE207.tantide207,"gearBlastDmg","blastDmg");}
 function tanBlastTeleS207(){return _nhGearProp("weitan207",()=>NEZPERCE207.tantide207,"gearBlastTeleS","blastTeleS");}
 function tanRadius207(){ return _nhRuneProp("tantideWard207",()=>NEZPERCE207.tantide207,"runeRadius","radius"); }
-function twintanresoLayers207(){ const c=(G)?G.np207:null; return c? (c.layers||0): 0; }
+function twintanresoLayers207(){return _nhGCount("np207","layers");}
 function twintanresoCap207(){ return NEZPERCE207.twintanreso207.maxLayers; }
 function twintanresoDmgMul207(){ return 1 + twintanresoLayers207()*NEZPERCE207.twintanreso207.perDmg; }
 function twintanresoSpdMul207(){ return 1 + twintanresoLayers207()*NEZPERCE207.twintanreso207.perSpd; }
@@ -43643,9 +43652,9 @@ function tingtideTeleS206(){return _nhOpProp("xunting206",()=>MODOC206.tingtide2
 function tingtideCycleS206(){ return MODOC206.tingtide206.cycleS; }
 function tingtidePressS206(){return _nhPressS(()=>MODOC206.tingtide206,()=>tingtideTeleS206());}
 function tingtidePhaseAt206(x){ return _nhPhaseAt4(x,()=>tingtidePressS206(),()=>tingtideTeleS206(),()=>MODOC206.tingtide206.windowS,"press","tele","window"); }
-function tingPhase206(){ if(!G||!moGateOpen206()) return "press"; return tingtidePhaseAt206((G.time||0)%tingtideCycleS206()); }
+function tingPhase206(){return _nhPressPhase(()=>moGateOpen206(),x=>tingtidePhaseAt206(x),()=>tingtideCycleS206());}
 function tingPhaseLeftS206(){return _nhPhaseLeft(()=>tingtideCycleS206(),x=>tingtidePhaseAt206(x),()=>tingtidePressS206(),()=>tingtideTeleS206(),()=>MODOC206.tingtide206);}
-function tingLeanAng206(){ if(!G) return 0; return (Math.floor((G.time||0)/tingtideCycleS206())%8)*Math.PI/4; } /* WAVE-206-MODOC：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function tingLeanAng206(){return _nhLeanAng(()=>tingtideCycleS206());} /* WAVE-206-MODOC：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function tingLeanArrow206(){return _nhLeanArrow(()=>tingLeanAng206());}
 function tingDriftSpd206(){return _nhGearRuneMin(()=>MODOC206.tingtide206,"driftSpd","caiting206","tingtideWard206");}
 function tingAgainstMul206(){return _nhGearRuneMax(()=>MODOC206.tingtide206,"againstMul","caiting206","moWard206");}
@@ -43653,7 +43662,7 @@ function tingSpdMul206(v){return _nhLeanSpd(v,()=>tingPhase206(),()=>tingLeanAng
 function tingBlastDmg206(){return _nhGearProp("weiting206",()=>MODOC206.tingtide206,"gearBlastDmg","blastDmg");}
 function tingBlastTeleS206(){return _nhGearProp("weiting206",()=>MODOC206.tingtide206,"gearBlastTeleS","blastTeleS");}
 function tingRadius206(){ return _nhRuneProp("tingtideWard206",()=>MODOC206.tingtide206,"runeRadius","radius"); }
-function twintingresoLayers206(){ const c=(G)?G.mo206:null; return c? (c.layers||0): 0; }
+function twintingresoLayers206(){return _nhGCount("mo206","layers");}
 function twintingresoCap206(){ return MODOC206.twintingreso206.maxLayers; }
 function twintingresoDmgMul206(){ return 1 + twintingresoLayers206()*MODOC206.twintingreso206.perDmg; }
 function twintingresoSpdMul206(){ return 1 + twintingresoLayers206()*MODOC206.twintingreso206.perSpd; }
@@ -43753,9 +43762,9 @@ function huitideTeleS205(){return _nhOpProp("xunhui205",()=>WASHOE205.huitide205
 function huitideCycleS205(){ return WASHOE205.huitide205.cycleS; }
 function huitidePressS205(){return _nhPressS(()=>WASHOE205.huitide205,()=>huitideTeleS205());}
 function huitidePhaseAt205(x){ return _nhPhaseAt4(x,()=>huitidePressS205(),()=>huitideTeleS205(),()=>WASHOE205.huitide205.windowS,"press","tele","window"); }
-function huiPhase205(){ if(!G||!waGateOpen205()) return "press"; return huitidePhaseAt205((G.time||0)%huitideCycleS205()); }
+function huiPhase205(){return _nhPressPhase(()=>waGateOpen205(),x=>huitidePhaseAt205(x),()=>huitideCycleS205());}
 function huiPhaseLeftS205(){return _nhPhaseLeft(()=>huitideCycleS205(),x=>huitidePhaseAt205(x),()=>huitidePressS205(),()=>huitideTeleS205(),()=>WASHOE205.huitide205);}
-function huiLeanAng205(){ if(!G) return 0; return (Math.floor((G.time||0)/huitideCycleS205())%8)*Math.PI/4; } /* WAVE-205-WASHOE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function huiLeanAng205(){return _nhLeanAng(()=>huitideCycleS205());} /* WAVE-205-WASHOE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function huiLeanArrow205(){return _nhLeanArrow(()=>huiLeanAng205());}
 function huiDriftSpd205(){return _nhGearRuneMin(()=>WASHOE205.huitide205,"driftSpd","caihui205","huitideWard205");}
 function huiAgainstMul205(){return _nhGearRuneMax(()=>WASHOE205.huitide205,"againstMul","caihui205","waWard205");}
@@ -43763,7 +43772,7 @@ function huiSpdMul205(v){return _nhLeanSpd(v,()=>huiPhase205(),()=>huiLeanAng205
 function huiBlastDmg205(){return _nhGearProp("weihui205",()=>WASHOE205.huitide205,"gearBlastDmg","blastDmg");}
 function huiBlastTeleS205(){return _nhGearProp("weihui205",()=>WASHOE205.huitide205,"gearBlastTeleS","blastTeleS");}
 function huiRadius205(){ return _nhRuneProp("huitideWard205",()=>WASHOE205.huitide205,"runeRadius","radius"); }
-function twinhuiresoLayers205(){ const c=(G)?G.wa205:null; return c? (c.layers||0): 0; }
+function twinhuiresoLayers205(){return _nhGCount("wa205","layers");}
 function twinhuiresoCap205(){ return WASHOE205.twinhuireso205.maxLayers; }
 function twinhuiresoDmgMul205(){ return 1 + twinhuiresoLayers205()*WASHOE205.twinhuireso205.perDmg; }
 function twinhuiresoSpdMul205(){ return 1 + twinhuiresoLayers205()*WASHOE205.twinhuireso205.perSpd; }
@@ -43863,9 +43872,9 @@ function reedtideTeleS204(){return _nhOpProp("qianwei204",()=>PAIUTE204.reedtide
 function reedtideCycleS204(){ return PAIUTE204.reedtide204.cycleS; }
 function reedtidePressS204(){return _nhPressS(()=>PAIUTE204.reedtide204,()=>reedtideTeleS204());}
 function reedtidePhaseAt204(x){ return _nhPhaseAt4(x,()=>reedtidePressS204(),()=>reedtideTeleS204(),()=>PAIUTE204.reedtide204.windowS,"press","tele","window"); }
-function reedPhase204(){ if(!G||!paGateOpen204()) return "press"; return reedtidePhaseAt204((G.time||0)%reedtideCycleS204()); }
+function reedPhase204(){return _nhPressPhase(()=>paGateOpen204(),x=>reedtidePhaseAt204(x),()=>reedtideCycleS204());}
 function reedPhaseLeftS204(){return _nhPhaseLeft(()=>reedtideCycleS204(),x=>reedtidePhaseAt204(x),()=>reedtidePressS204(),()=>reedtideTeleS204(),()=>PAIUTE204.reedtide204);}
-function reedLeanAng204(){ if(!G) return 0; return (Math.floor((G.time||0)/reedtideCycleS204())%8)*Math.PI/4; } /* WAVE-204-PAIUTE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function reedLeanAng204(){return _nhLeanAng(()=>reedtideCycleS204());} /* WAVE-204-PAIUTE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function reedLeanArrow204(){return _nhLeanArrow(()=>reedLeanAng204());}
 function reedDriftSpd204(){return _nhGearRuneMin(()=>PAIUTE204.reedtide204,"driftSpd","caiwei204","reedtideWard204");}
 function reedAgainstMul204(){return _nhGearRuneMax(()=>PAIUTE204.reedtide204,"againstMul","caiwei204","paWard204");}
@@ -43873,7 +43882,7 @@ function reedSpdMul204(v){return _nhLeanSpd(v,()=>reedPhase204(),()=>reedLeanAng
 function reedBlastDmg204(){return _nhGearProp("weiwei204",()=>PAIUTE204.reedtide204,"gearBlastDmg","blastDmg");}
 function reedBlastTeleS204(){return _nhGearProp("weiwei204",()=>PAIUTE204.reedtide204,"gearBlastTeleS","blastTeleS");}
 function reedRadius204(){ return _nhRuneProp("reedtideWard204",()=>PAIUTE204.reedtide204,"runeRadius","radius"); }
-function twinreedresoLayers204(){ const c=(G)?G.pa204:null; return c? (c.layers||0): 0; }
+function twinreedresoLayers204(){return _nhGCount("pa204","layers");}
 function twinreedresoCap204(){ return PAIUTE204.twinreedreso204.maxLayers; }
 function twinreedresoDmgMul204(){ return 1 + twinreedresoLayers204()*PAIUTE204.twinreedreso204.perDmg; }
 function twinreedresoSpdMul204(){ return 1 + twinreedresoLayers204()*PAIUTE204.twinreedreso204.perSpd; }
@@ -43973,9 +43982,9 @@ function sagetideTeleS203(){return _nhOpProp("qianhao203",()=>SHOSHONE203.sageti
 function sagetideCycleS203(){ return SHOSHONE203.sagetide203.cycleS; }
 function sagetidePressS203(){return _nhPressS(()=>SHOSHONE203.sagetide203,()=>sagetideTeleS203());}
 function sagetidePhaseAt203(x){ return _nhPhaseAt4(x,()=>sagetidePressS203(),()=>sagetideTeleS203(),()=>SHOSHONE203.sagetide203.windowS,"press","tele","window"); }
-function sagePhase203(){ if(!G||!shGateOpen203()) return "press"; return sagetidePhaseAt203((G.time||0)%sagetideCycleS203()); }
+function sagePhase203(){return _nhPressPhase(()=>shGateOpen203(),x=>sagetidePhaseAt203(x),()=>sagetideCycleS203());}
 function sagePhaseLeftS203(){return _nhPhaseLeft(()=>sagetideCycleS203(),x=>sagetidePhaseAt203(x),()=>sagetidePressS203(),()=>sagetideTeleS203(),()=>SHOSHONE203.sagetide203);}
-function sageLeanAng203(){ if(!G) return 0; return (Math.floor((G.time||0)/sagetideCycleS203())%8)*Math.PI/4; } /* WAVE-203-SHOSHONE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function sageLeanAng203(){return _nhLeanAng(()=>sagetideCycleS203());} /* WAVE-203-SHOSHONE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function sageLeanArrow203(){return _nhLeanArrow(()=>sageLeanAng203());}
 function sageDriftSpd203(){return _nhGearRuneMin(()=>SHOSHONE203.sagetide203,"driftSpd","caihao203","sagetideWard203");}
 function sageAgainstMul203(){return _nhGearRuneMax(()=>SHOSHONE203.sagetide203,"againstMul","caihao203","shWard203");}
@@ -43983,7 +43992,7 @@ function sageSpdMul203(v){return _nhLeanSpd(v,()=>sagePhase203(),()=>sageLeanAng
 function sageBlastDmg203(){return _nhGearProp("weihao203",()=>SHOSHONE203.sagetide203,"gearBlastDmg","blastDmg");}
 function sageBlastTeleS203(){return _nhGearProp("weihao203",()=>SHOSHONE203.sagetide203,"gearBlastTeleS","blastTeleS");}
 function sageRadius203(){ return _nhRuneProp("sagetideWard203",()=>SHOSHONE203.sagetide203,"runeRadius","radius"); }
-function twinsageresoLayers203(){ const c=(G)?G.sh203:null; return c? (c.layers||0): 0; }
+function twinsageresoLayers203(){return _nhGCount("sh203","layers");}
 function twinsageresoCap203(){ return SHOSHONE203.twinsagereso203.maxLayers; }
 function twinsageresoDmgMul203(){ return 1 + twinsageresoLayers203()*SHOSHONE203.twinsagereso203.perDmg; }
 function twinsageresoSpdMul203(){ return 1 + twinsageresoLayers203()*SHOSHONE203.twinsagereso203.perSpd; }
@@ -44083,9 +44092,9 @@ function hooftideTeleS202(){return _nhOpProp("xunti202",()=>BLACKFOOT202.hooftid
 function hooftideCycleS202(){ return BLACKFOOT202.hooftide202.cycleS; }
 function hooftidePressS202(){return _nhPressS(()=>BLACKFOOT202.hooftide202,()=>hooftideTeleS202());}
 function hooftidePhaseAt202(x){ return _nhPhaseAt4(x,()=>hooftidePressS202(),()=>hooftideTeleS202(),()=>BLACKFOOT202.hooftide202.windowS,"press","tele","window"); }
-function hoofPhase202(){ if(!G||!bfGateOpen202()) return "press"; return hooftidePhaseAt202((G.time||0)%hooftideCycleS202()); }
+function hoofPhase202(){return _nhPressPhase(()=>bfGateOpen202(),x=>hooftidePhaseAt202(x),()=>hooftideCycleS202());}
 function hoofPhaseLeftS202(){return _nhPhaseLeft(()=>hooftideCycleS202(),x=>hooftidePhaseAt202(x),()=>hooftidePressS202(),()=>hooftideTeleS202(),()=>BLACKFOOT202.hooftide202);}
-function hoofLeanAng202(){ if(!G) return 0; return (Math.floor((G.time||0)/hooftideCycleS202())%8)*Math.PI/4; } /* WAVE-202-BLACKFOOT：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function hoofLeanAng202(){return _nhLeanAng(()=>hooftideCycleS202());} /* WAVE-202-BLACKFOOT：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function hoofLeanArrow202(){return _nhLeanArrow(()=>hoofLeanAng202());}
 function hoofDriftSpd202(){return _nhGearRuneMin(()=>BLACKFOOT202.hooftide202,"driftSpd","caiti202","hooftideWard202");}
 function hoofAgainstMul202(){return _nhGearRuneMax(()=>BLACKFOOT202.hooftide202,"againstMul","caiti202","bfWard202");}
@@ -44093,7 +44102,7 @@ function hoofSpdMul202(v){return _nhLeanSpd(v,()=>hoofPhase202(),()=>hoofLeanAng
 function hoofBlastDmg202(){return _nhGearProp("weiti202",()=>BLACKFOOT202.hooftide202,"gearBlastDmg","blastDmg");}
 function hoofBlastTeleS202(){return _nhGearProp("weiti202",()=>BLACKFOOT202.hooftide202,"gearBlastTeleS","blastTeleS");}
 function hoofRadius202(){ return _nhRuneProp("hooftideWard202",()=>BLACKFOOT202.hooftide202,"runeRadius","radius"); }
-function twinhoofresoLayers202(){ const c=(G)?G.bf202:null; return c? (c.layers||0): 0; }
+function twinhoofresoLayers202(){return _nhGCount("bf202","layers");}
 function twinhoofresoCap202(){ return BLACKFOOT202.twinhoofreso202.maxLayers; }
 function twinhoofresoDmgMul202(){ return 1 + twinhoofresoLayers202()*BLACKFOOT202.twinhoofreso202.perDmg; }
 function twinhoofresoSpdMul202(){ return 1 + twinhoofresoLayers202()*BLACKFOOT202.twinhoofreso202.perSpd; }
@@ -44193,9 +44202,9 @@ function galloptideTeleS201(){return _nhOpProp("xunchi201",()=>COMANCHE201.gallo
 function galloptideCycleS201(){ return COMANCHE201.galloptide201.cycleS; }
 function galloptidePressS201(){return _nhPressS(()=>COMANCHE201.galloptide201,()=>galloptideTeleS201());}
 function galloptidePhaseAt201(x){ return _nhPhaseAt4(x,()=>galloptidePressS201(),()=>galloptideTeleS201(),()=>COMANCHE201.galloptide201.windowS,"press","tele","window"); }
-function gallopPhase201(){ if(!G||!comGateOpen201()) return "press"; return galloptidePhaseAt201((G.time||0)%galloptideCycleS201()); }
+function gallopPhase201(){return _nhPressPhase(()=>comGateOpen201(),x=>galloptidePhaseAt201(x),()=>galloptideCycleS201());}
 function gallopPhaseLeftS201(){return _nhPhaseLeft(()=>galloptideCycleS201(),x=>galloptidePhaseAt201(x),()=>galloptidePressS201(),()=>galloptideTeleS201(),()=>COMANCHE201.galloptide201);}
-function gallopLeanAng201(){ if(!G) return 0; return (Math.floor((G.time||0)/galloptideCycleS201())%8)*Math.PI/4; } /* WAVE-201-COMANCHE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function gallopLeanAng201(){return _nhLeanAng(()=>galloptideCycleS201());} /* WAVE-201-COMANCHE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function gallopLeanArrow201(){return _nhLeanArrow(()=>gallopLeanAng201());}
 function gallopDriftSpd201(){return _nhGearRuneMin(()=>COMANCHE201.galloptide201,"driftSpd","caichi201","galloptideWard201");}
 function gallopAgainstMul201(){return _nhGearRuneMax(()=>COMANCHE201.galloptide201,"againstMul","caichi201","comWard201");}
@@ -44203,7 +44212,7 @@ function gallopSpdMul201(v){return _nhLeanSpd(v,()=>gallopPhase201(),()=>gallopL
 function gallopBlastDmg201(){return _nhGearProp("weichi201",()=>COMANCHE201.galloptide201,"gearBlastDmg","blastDmg");}
 function gallopBlastTeleS201(){return _nhGearProp("weichi201",()=>COMANCHE201.galloptide201,"gearBlastTeleS","blastTeleS");}
 function gallopRadius201(){ return _nhRuneProp("galloptideWard201",()=>COMANCHE201.galloptide201,"runeRadius","radius"); }
-function twinsteedresoLayers201(){ const c=(G)?G.com201:null; return c? (c.layers||0): 0; }
+function twinsteedresoLayers201(){return _nhGCount("com201","layers");}
 function twinsteedresoCap201(){ return COMANCHE201.twinsteedreso201.maxLayers; }
 function twinsteedresoDmgMul201(){ return 1 + twinsteedresoLayers201()*COMANCHE201.twinsteedreso201.perDmg; }
 function twinsteedresoSpdMul201(){ return 1 + twinsteedresoLayers201()*COMANCHE201.twinsteedreso201.perSpd; }
@@ -44303,9 +44312,9 @@ function flatpipetideTeleS200(){return _nhOpProp("ceguan200",()=>ARAPAHO200.flat
 function flatpipetideCycleS200(){ return ARAPAHO200.flatpipetide200.cycleS; }
 function flatpipetidePressS200(){ return ARAPAHO200.flatpipetide200.cycleS - flatpipetideTeleS200() - ARAPAHO200.flatpipetide200.windowS - ARAPAHO200.flatpipetide200.ebbS; }
 function flatpipetidePhaseAt200(x){ return _nhPhaseAt4(x,()=>flatpipetidePressS200(),()=>flatpipetideTeleS200(),()=>ARAPAHO200.flatpipetide200.windowS,"press","tele","window","ebb"); }
-function pipePhase200(){ if(!G||!araGateOpen200()) return "press"; return flatpipetidePhaseAt200((G.time||0)%flatpipetideCycleS200()); }
+function pipePhase200(){return _nhPressPhase(()=>araGateOpen200(),x=>flatpipetidePhaseAt200(x),()=>flatpipetideCycleS200());}
 function pipePhaseLeftS200(){return _nhPhaseLeft(()=>flatpipetideCycleS200(),x=>flatpipetidePhaseAt200(x),()=>flatpipetidePressS200(),()=>flatpipetideTeleS200(),()=>ARAPAHO200.flatpipetide200);}
-function pipeLeanAng200(){ if(!G) return 0; return (Math.floor((G.time||0)/flatpipetideCycleS200())%8)*Math.PI/4; } /* WAVE-200-ARAPAHO：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function pipeLeanAng200(){return _nhLeanAng(()=>flatpipetideCycleS200());} /* WAVE-200-ARAPAHO：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function pipeLeanArrow200(){return _nhLeanArrow(()=>pipeLeanAng200());}
 function pipeDriftSpd200(){return _nhGearRuneMin(()=>ARAPAHO200.flatpipetide200,"driftSpd","qianguan200","flatpipetideWard200");}
 function pipeAgainstMul200(){return _nhGearRuneMax(()=>ARAPAHO200.flatpipetide200,"againstMul","qianguan200","araWard200");}
@@ -44313,7 +44322,7 @@ function pipeSpdMul200(v){return _nhLeanSpd(v,()=>pipePhase200(),()=>pipeLeanAng
 function pipeBlastDmg200(){return _nhGearProp("shouguan200",()=>ARAPAHO200.flatpipetide200,"gearBlastDmg","blastDmg");}
 function pipeBlastTeleS200(){return _nhGearProp("shouguan200",()=>ARAPAHO200.flatpipetide200,"gearBlastTeleS","blastTeleS");}
 function pipeRadius200(){ return _nhRuneProp("flatpipetideWard200",()=>ARAPAHO200.flatpipetide200,"runeRadius","radius"); }
-function turtleduckresoLayers200(){ const c=(G)?G.ara200:null; return c? (c.layers||0): 0; }
+function turtleduckresoLayers200(){return _nhGCount("ara200","layers");}
 function turtleduckresoCap200(){ return ARAPAHO200.turtleduckreso200.maxLayers; }
 function turtleduckresoDmgMul200(){ return 1 + turtleduckresoLayers200()*ARAPAHO200.turtleduckreso200.perDmg; }
 function turtleduckresoSpdMul200(){ return 1 + turtleduckresoLayers200()*ARAPAHO200.turtleduckreso200.perSpd; }
@@ -44423,7 +44432,7 @@ function sunSpdMul199(v){ if(!v||(!v.x&&!v.y)||sunPhase199()!=="window") return 
 function sunBlastDmg199(){return _nhGearProp("shouwu199",()=>KIOWA199.sundancetide199,"gearBlastDmg","blastDmg");}
 function sunBlastTeleS199(){return _nhGearProp("shouwu199",()=>KIOWA199.sundancetide199,"gearBlastTeleS","blastTeleS");}
 function sunRadius199(){ return _nhRuneProp("sundancetideWard199",()=>KIOWA199.sundancetide199,"runeRadius","radius"); }
-function splitresoLayers199(){ const c=(G)?G.kio199:null; return c? (c.layers||0): 0; }
+function splitresoLayers199(){return _nhGCount("kio199","layers");}
 function splitresoCap199(){ return KIOWA199.splitreso199.maxLayers; }
 function splitresoDmgMul199(){ return 1 + splitresoLayers199()*KIOWA199.splitreso199.perDmg; }
 function splitresoSpdMul199(){ return 1 + splitresoLayers199()*KIOWA199.splitreso199.perSpd; }
@@ -44527,7 +44536,7 @@ function arrowtideCalmS198(){return _nhPressS(()=>CHEYENNE198.arrowtide198,()=>a
 function arrowtidePhaseAt198(x){ return _nhPhaseAt3(x,()=>arrowtideCalmS198(),()=>arrowtideTeleS198(),"calm","tele","window"); }
 function arrowPhase198(){return _nhGatePhase(()=>cheGateOpen198(),x=>arrowtidePhaseAt198(x),()=>arrowtideCycleS198());}
 function arrowPhaseLeftS198(){ if(!G) return 0; const x=(G.time||0)%arrowtideCycleS198(); const ph=arrowtidePhaseAt198(x); if(ph==="calm") return Math.max(0, arrowtideCalmS198()-x); if(ph==="tele") return Math.max(0, arrowtideCalmS198()+arrowtideTeleS198()-x); return Math.max(0, arrowtideCycleS198()-x); }
-function arrowLeanAng198(){ if(!G) return 0; return (Math.floor((G.time||0)/arrowtideCycleS198())%8)*Math.PI/4; } /* WAVE-198-CHEYENNE：箭傾方向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function arrowLeanAng198(){return _nhLeanAng(()=>arrowtideCycleS198());} /* WAVE-198-CHEYENNE：箭傾方向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function arrowLeanArrow198(){return _nhLeanArrow(()=>arrowLeanAng198());}
 function arrowDriftSpd198(){return _nhGearRuneMin(()=>CHEYENNE198.arrowtide198,"driftSpd","suijian198","arrowtideWard198");}
 function arrowAgainstMul198(){return _nhGearRuneMax(()=>CHEYENNE198.arrowtide198,"againstMul","suijian198","cheWard198");}
@@ -44535,7 +44544,7 @@ function arrowSpdMul198(v){return _nhLeanSpd(v,()=>arrowPhase198(),()=>arrowLean
 function arrowBlastDmg198(){return _nhGearProp("shoujian198",()=>CHEYENNE198.arrowtide198,"gearBlastDmg","blastDmg");}
 function arrowBlastTeleS198(){return _nhGearProp("shoujian198",()=>CHEYENNE198.arrowtide198,"gearBlastTeleS","blastTeleS");}
 function arrowRadius198(){ return _nhRuneProp("arrowtideWard198",()=>CHEYENNE198.arrowtide198,"runeRadius","radius"); }
-function buffaloresoLayers198(){ const c=(G)?G.che198:null; return c? (c.layers||0): 0; }
+function buffaloresoLayers198(){return _nhGCount("che198","layers");}
 function buffaloresoCap198(){ return CHEYENNE198.buffaloreso198.maxLayers; }
 function buffaloresoDmgMul198(){ return 1 + buffaloresoLayers198()*CHEYENNE198.buffaloreso198.perDmg; }
 function buffaloresoSpdMul198(){ return 1 + buffaloresoLayers198()*CHEYENNE198.buffaloreso198.perSpd; }
@@ -44637,7 +44646,7 @@ function poletideCalmS197(){return _nhPressS(()=>CHICKASAW197.poletide197,()=>po
 function poletidePhaseAt197(x){ return _nhPhaseAt3(x,()=>poletideCalmS197(),()=>poletideTeleS197(),"calm","tele","window"); }
 function polePhase197(){return _nhGatePhase(()=>chiGateOpen197(),x=>poletidePhaseAt197(x),()=>poletideCycleS197());}
 function polePhaseLeftS197(){ if(!G) return 0; const x=(G.time||0)%poletideCycleS197(); const ph=poletidePhaseAt197(x); if(ph==="calm") return Math.max(0, poletideCalmS197()-x); if(ph==="tele") return Math.max(0, poletideCalmS197()+poletideTeleS197()-x); return Math.max(0, poletideCycleS197()-x); }
-function poleLeanAng197(){ if(!G) return 0; return (Math.floor((G.time||0)/poletideCycleS197())%8)*Math.PI/4; } /* WAVE-197-CHICKASAW：桿傾方向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
+function poleLeanAng197(){return _nhLeanAng(()=>poletideCycleS197());} /* WAVE-197-CHICKASAW：桿傾方向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
 function poleLeanArrow197(){return _nhLeanArrow(()=>poleLeanAng197());}
 function poleDriftSpd197(){return _nhGearRuneMin(()=>CHICKASAW197.poletide197,"driftSpd","qianxi197","poletideWard197");}
 function poleAgainstMul197(){return _nhGearRuneMax(()=>CHICKASAW197.poletide197,"againstMul","qianxi197","chiWard197");}
@@ -44645,7 +44654,7 @@ function poleSpdMul197(v){return _nhLeanSpd(v,()=>polePhase197(),()=>poleLeanAng
 function poleBlastDmg197(){return _nhGearProp("shougan197",()=>CHICKASAW197.poletide197,"gearBlastDmg","blastDmg");}
 function poleBlastTeleS197(){return _nhGearProp("shougan197",()=>CHICKASAW197.poletide197,"gearBlastTeleS","blastTeleS");}
 function poleRadius197(){ return _nhRuneProp("poletideWard197",()=>CHICKASAW197.poletide197,"runeRadius","radius"); }
-function twinresoLayers197(){ const c=(G)?G.chi197:null; return c? (c.layers||0): 0; }
+function twinresoLayers197(){return _nhGCount("chi197","layers");}
 function twinresoCap197(){ return CHICKASAW197.twinreso197.maxLayers; }
 function twinresoDmgMul197(){ return 1 + twinresoLayers197()*CHICKASAW197.twinreso197.perDmg; }
 function twinresoSpdMul197(){ return 1 + twinresoLayers197()*CHICKASAW197.twinreso197.perSpd; }
@@ -44752,7 +44761,7 @@ function pawneetideDps196(){return _nhGearRuneMin(()=>PAWNEE196.pawneetide196,"d
 function pawneetideBlastDmg196(){return _nhGearProp("caiping196",()=>PAWNEE196.pawneetide196,"gearBlastDmg","blastDmg");}
 function pawneetideBlastTeleS196(){return _nhGearProp("weiping196",()=>PAWNEE196.pawneetide196,"gearBlastTeleS","blastTeleS");}
 function pawneetideRadius196(){ return _nhRuneProp("pawneetideWard196",()=>PAWNEE196.pawneetide196,"runeRadius","radius"); }
-function pawneeresoLayers196(){ const c=(G)?G.paw196:null; return c? (c.layers||0): 0; }
+function pawneeresoLayers196(){return _nhGCount("paw196","layers");}
 function pawneeresoCap196(){ return PAWNEE196.pawneereso196.maxLayers; }
 function pawneeresoDmgMul196(){ return 1 + pawneeresoLayers196()*PAWNEE196.pawneereso196.perDmg; }
 function pawneeresoSpdMul196(){ return 1 + pawneeresoLayers196()*PAWNEE196.pawneereso196.perSpd; }
@@ -44846,7 +44855,7 @@ function zunitideDps195(){return _nhGearRuneMin(()=>ZUNI195.zunitide195,"dps","c
 function zunitideBlastDmg195(){return _nhGearProp("caitai195",()=>ZUNI195.zunitide195,"gearBlastDmg","blastDmg");}
 function zunitideBlastTeleS195(){return _nhGearProp("weitai195",()=>ZUNI195.zunitide195,"gearBlastTeleS","blastTeleS");}
 function zunitideRadius195(){ return _nhRuneProp("zunitideWard195",()=>ZUNI195.zunitide195,"runeRadius","radius"); }
-function zuniresoLayers195(){ const c=(G)?G.zun195:null; return c? (c.layers||0): 0; }
+function zuniresoLayers195(){return _nhGCount("zun195","layers");}
 function zuniresoCap195(){ return ZUNI195.zunireso195.maxLayers; }
 function zuniresoDmgMul195(){ return 1 + zuniresoLayers195()*ZUNI195.zunireso195.perDmg; }
 function zuniresoSpdMul195(){ return 1 + zuniresoLayers195()*ZUNI195.zunireso195.perSpd; }
@@ -44944,7 +44953,7 @@ function coppertideDps194(){return _nhGearRuneMin(()=>PUREPECHA194.coppertide194
 function coppertideBlastDmg194(){return _nhGearProp("caixiu194",()=>PUREPECHA194.coppertide194,"gearBlastDmg","blastDmg");}
 function coppertideBlastTeleS194(){return _nhGearProp("weixiu194",()=>PUREPECHA194.coppertide194,"gearBlastTeleS","blastTeleS");}
 function coppertideRadius194(){ return _nhRuneProp("coppertideWard194",()=>PUREPECHA194.coppertide194,"runeRadius","radius"); }
-function fishfireLayers194(){ const c=(G)?G.pur194:null; return c? (c.layers||0): 0; }
+function fishfireLayers194(){return _nhGCount("pur194","layers");}
 function fishfireCap194(){ return PUREPECHA194.fishfire194.maxLayers; }
 function fishfireDmgMul194(){ return 1 + fishfireLayers194()*PUREPECHA194.fishfire194.perDmg; }
 function fishfireSpdMul194(){ return 1 + fishfireLayers194()*PUREPECHA194.fishfire194.perSpd; }
@@ -45042,7 +45051,7 @@ function firetideDps193(){return _nhGearRuneMin(()=>CHECHEN193.firetide193,"dps"
 function firetideBlastDmg193(){return _nhGearProp("caidian193",()=>CHECHEN193.firetide193,"gearBlastDmg","blastDmg");}
 function firetideBlastTeleS193(){return _nhGearProp("weidian193",()=>CHECHEN193.firetide193,"gearBlastTeleS","blastTeleS");}
 function firetideRadius193(){ return _nhRuneProp("firetideWard193",()=>CHECHEN193.firetide193,"runeRadius","radius"); }
-function fireseedLayers193(){ const c=(G)?G.che193:null; return c? (c.layers||0): 0; }
+function fireseedLayers193(){return _nhGCount("che193","layers");}
 function fireseedCap193(){ return CHECHEN193.fireseed193.maxLayers; }
 function fireseedDmgMul193(){ return 1 + fireseedLayers193()*CHECHEN193.fireseed193.perDmg; }
 function fireseedSpdMul193(){ return 1 + fireseedLayers193()*CHECHEN193.fireseed193.perSpd; }
@@ -45140,7 +45149,7 @@ function blacktideDps192(){return _nhGearRuneMin(()=>ABKHAZ192.blacktide192,"dps
 function blacktideBlastDmg192(){return _nhGearProp("caimo192",()=>ABKHAZ192.blacktide192,"gearBlastDmg","blastDmg");}
 function blacktideBlastTeleS192(){return _nhGearProp("weimo192",()=>ABKHAZ192.blacktide192,"gearBlastTeleS","blastTeleS");}
 function blacktideRadius192(){ return _nhRuneProp("blacktideWard192",()=>ABKHAZ192.blacktide192,"runeRadius","radius"); }
-function abkresoLayers192(){ const c=(G)?G.abk192:null; return c? (c.layers||0): 0; }
+function abkresoLayers192(){return _nhGCount("abk192","layers");}
 function abkresoCap192(){ return ABKHAZ192.abkreso192.maxLayers; }
 function abkresoDmgMul192(){ return 1 + abkresoLayers192()*ABKHAZ192.abkreso192.perDmg; }
 function abkresoSpdMul192(){ return 1 + abkresoLayers192()*ABKHAZ192.abkreso192.perSpd; }
@@ -45237,7 +45246,7 @@ function wartideDps191(){return _nhGearRuneMin(()=>KYRGYZ191.wartide191,"dps","c
 function wartideBlastDmg191(){return _nhGearProp("caiying191",()=>KYRGYZ191.wartide191,"gearBlastDmg","blastDmg");}
 function wartideBlastTeleS191(){return _nhGearProp("weiying191",()=>KYRGYZ191.wartide191,"gearBlastTeleS","blastTeleS");}
 function wartideRadius191(){ return _nhRuneProp("wartideWard191",()=>KYRGYZ191.wartide191,"runeRadius","radius"); }
-function eagleresoLayers191(){ const c=(G)?G.kyr191:null; return c? (c.layers||0): 0; }
+function eagleresoLayers191(){return _nhGCount("kyr191","layers");}
 function eagleresoCap191(){ return KYRGYZ191.eaglereso191.maxLayers; }
 function eagleresoDmgMul191(){ return 1 + eagleresoLayers191()*KYRGYZ191.eaglereso191.perDmg; }
 function eagleresoSpdMul191(){ return 1 + eagleresoLayers191()*KYRGYZ191.eaglereso191.perSpd; }
@@ -45331,7 +45340,7 @@ function mingtideDps190(){return _nhGearRuneMin(()=>NUUCHAHNULTH190.mingtide190,
 function mingtideBlastDmg190(){return _nhGearProp("caiming190",()=>NUUCHAHNULTH190.mingtide190,"gearBlastDmg","blastDmg");}
 function mingtideBlastTeleS190(){return _nhGearProp("weiming190",()=>NUUCHAHNULTH190.mingtide190,"gearBlastTeleS","blastTeleS");}
 function mingtideRadius190(){ return _nhRuneProp("minglingWard190",()=>NUUCHAHNULTH190.mingtide190,"runeRadius","radius"); }
-function minglingLayers190(){ const c=(G)?G.nuu190:null; return c? (c.layers||0): 0; }
+function minglingLayers190(){return _nhGCount("nuu190","layers");}
 function minglingCap190(){ return NUUCHAHNULTH190.mingling190.maxLayers; }
 function minglingDmgMul190(){ return 1 + minglingLayers190()*NUUCHAHNULTH190.mingling190.perDmg; }
 function minglingSpdMul190(){ return 1 + minglingLayers190()*NUUCHAHNULTH190.mingling190.perSpd; }
@@ -45425,7 +45434,7 @@ function dualtideDps189(){return _nhGearRuneMin(()=>KWAK189.dualtide189,"dps","c
 function dualtideBlastDmg189(){return _nhGearProp("caitong189",()=>KWAK189.dualtide189,"gearBlastDmg","blastDmg");}
 function dualtideBlastTeleS189(){return _nhGearProp("weitong189",()=>KWAK189.dualtide189,"gearBlastTeleS","blastTeleS");}
 function dualtideRadius189(){ return _nhRuneProp("thunderlingWard189",()=>KWAK189.dualtide189,"runeRadius","radius"); }
-function thunderlingLayers189(){ const c=(G)?G.kwak189:null; return c? (c.layers||0): 0; }
+function thunderlingLayers189(){return _nhGCount("kwak189","layers");}
 function thunderlingCap189(){ return KWAK189.thunderling189.maxLayers; }
 function thunderlingDmgMul189(){ return 1 + thunderlingLayers189()*KWAK189.thunderling189.perDmg; }
 function thunderlingSpdMul189(){ return 1 + thunderlingLayers189()*KWAK189.thunderling189.perSpd; }
@@ -45519,7 +45528,7 @@ function totemtideDps188(){return _nhGearRuneMin(()=>TLINGIT188.totemtide188,"dp
 function totemtideBlastDmg188(){return _nhGearProp("caijiang188",()=>TLINGIT188.totemtide188,"gearBlastDmg","blastDmg");}
 function totemtideBlastTeleS188(){return _nhGearProp("weijiang188",()=>TLINGIT188.totemtide188,"gearBlastTeleS","blastTeleS");}
 function totemtideRadius188(){ return _nhRuneProp("whalelingWard188",()=>TLINGIT188.totemtide188,"runeRadius","radius"); }
-function whalelingLayers188(){ const c=(G)?G.tlingit188:null; return c? (c.layers||0): 0; }
+function whalelingLayers188(){return _nhGCount("tlingit188","layers");}
 function whalelingCap188(){ return TLINGIT188.whaleling188.maxLayers; }
 function whalelingDmgMul188(){ return 1 + whalelingLayers188()*TLINGIT188.whaleling188.perDmg; }
 function whalelingSpdMul188(){ return 1 + whalelingLayers188()*TLINGIT188.whaleling188.perSpd; }
@@ -45533,7 +45542,7 @@ function whalelingBurst188(){ if(!G||!G.player||!G.enemies) return 0; const c=tl
   if(c) c.bursting=0;
   return n; } /* WAVE-188-TLINGIT 鯨靈共鳴：疊滿清空＋鯨靈爆發 */
 function whalelingOnPlayerHit188(e,dmg){return _nhTwinHit("tlingit188",()=>whalelingHitLoss188(),dmg);} /* WAVE-188-TLINGIT：受擊鯨層 −1（鯨靈符 −0） */
-function totemtideBlastInside188(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=totemtideRadius188()); }
+function totemtideBlastInside188(st,p){return _nhInsideHypot(st,p,()=>totemtideRadius188());}
 function totemtideBlastResolve188(st,p){ if(!st||!p) return 0;
   if(totemtideBlastInside188(st,p)) return tlingitHurt188(totemtideBlastDmg188(),"庫什達卡重墜","#e6f4f1");
   dmgNum(p.x,p.y-46,"重爆落空・環外安全","#e6f4f1",true); return 0; } /* WAVE-188-TLINGIT 庫什達卡重墜 */
@@ -45612,7 +45621,7 @@ function drifticeDps187(){return _nhGearRuneMin(()=>YUPIK187.driftice187,"dps","
 function drifticeBlastDmg187(){return _nhGearProp("caifin187",()=>YUPIK187.driftice187,"gearBlastDmg","blastDmg");}
 function drifticeBlastTeleS187(){return _nhGearProp("weifin187",()=>YUPIK187.driftice187,"gearBlastTeleS","blastTeleS");}
 function drifticeRadius187(){ return _nhRuneProp("tuunlingWard187",()=>YUPIK187.driftice187,"runeRadius","radius"); }
-function tuunlingLayers187(){ const c=(G)?G.yupik187:null; return c? (c.layers||0): 0; }
+function tuunlingLayers187(){return _nhGCount("yupik187","layers");}
 function tuunlingCap187(){ return YUPIK187.tuunling187.maxLayers; }
 function tuunlingDmgMul187(){ return 1 + tuunlingLayers187()*YUPIK187.tuunling187.perDmg; }
 function tuunlingSpdMul187(){ return 1 + tuunlingLayers187()*YUPIK187.tuunling187.perSpd; }
@@ -45626,7 +45635,7 @@ function tuunlingBurst187(){ if(!G||!G.player||!G.enemies) return 0; const c=yup
   if(c) c.bursting=0;
   return n; } /* WAVE-187-YUPIK 圖恩共鳴：疊滿清空＋圖恩爆發 */
 function tuunlingOnPlayerHit187(e,dmg){return _nhTwinHit("yupik187",()=>tuunlingHitLoss187(),dmg);} /* WAVE-187-YUPIK：受擊圖恩層 −1（海靈符 −0） */
-function drifticeBlastInside187(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=drifticeRadius187()); }
+function drifticeBlastInside187(st,p){return _nhInsideHypot(st,p,()=>drifticeRadius187());}
 function drifticeBlastResolve187(st,p){ if(!st||!p) return 0;
   if(drifticeBlastInside187(st,p)) return yupikHurt187(drifticeBlastDmg187(),"浮冰重墜","#eaf6fb");
   dmgNum(p.x,p.y-46,"重爆落空・環外安全","#eaf6fb",true); return 0; } /* WAVE-187-YUPIK 浮冰重墜 */
@@ -45705,7 +45714,7 @@ function eruptionDps186(){return _nhGearRuneMin(()=>ITELMEN186.eruption186,"dps"
 function eruptionBlastDmg186(){return _nhGearProp("cairong186",()=>ITELMEN186.eruption186,"gearBlastDmg","blastDmg");}
 function eruptionBlastTeleS186(){return _nhGearProp("weirong186",()=>ITELMEN186.eruption186,"gearBlastTeleS","blastTeleS");}
 function eruptionRadius186(){ return _nhRuneProp("salmonlingWard186",()=>ITELMEN186.eruption186,"runeRadius","radius"); }
-function salmonlingLayers186(){ const c=(G)?G.itelmen186:null; return c? (c.layers||0): 0; }
+function salmonlingLayers186(){return _nhGCount("itelmen186","layers");}
 function salmonlingCap186(){ return ITELMEN186.salmonling186.maxLayers; }
 function salmonlingDmgMul186(){ return 1 + salmonlingLayers186()*ITELMEN186.salmonling186.perDmg; }
 function salmonlingSpdMul186(){ return 1 + salmonlingLayers186()*ITELMEN186.salmonling186.perSpd; }
@@ -45719,7 +45728,7 @@ function salmonlingBurst186(){ if(!G||!G.player||!G.enemies) return 0; const c=i
   if(c) c.bursting=0;
   return n; } /* WAVE-186-ITELMEN 鮭靈共鳴：疊滿清空＋鮭洄爆發 */
 function salmonlingOnPlayerHit186(e,dmg){return _nhTwinHit("itelmen186",()=>salmonlingHitLoss186(),dmg);} /* WAVE-186-ITELMEN：受擊鮭層 −1（鮭靈符 −0） */
-function eruptionBlastInside186(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=eruptionRadius186()); }
+function eruptionBlastInside186(st,p){return _nhInsideHypot(st,p,()=>eruptionRadius186());}
 function eruptionBlastResolve186(st,p){ if(!st||!p) return 0;
   if(eruptionBlastInside186(st,p)) return itelmenHurt186(eruptionBlastDmg186(),"熔岩重墜","#ffe9e0");
   dmgNum(p.x,p.y-46,"重爆落空・環外安全","#ffe9e0",true); return 0; } /* WAVE-186-ITELMEN 熔岩重墜 */
@@ -45797,7 +45806,7 @@ function fogtideDps185(){return _nhGearRuneMin(()=>ALEUT185.fogtide185,"dps","ca
 function fogtideBlastDmg185(){return _nhGearProp("caiwu185",()=>ALEUT185.fogtide185,"gearBlastDmg","blastDmg");}
 function fogtideBlastTeleS185(){return _nhGearProp("weiwu185",()=>ALEUT185.fogtide185,"gearBlastTeleS","blastTeleS");}
 function fogtideRadius185(){ return _nhRuneProp("foglingWard185",()=>ALEUT185.fogtide185,"runeRadius","radius"); }
-function foglingLayers185(){ const c=(G)?G.aleut185:null; return c? (c.layers||0): 0; }
+function foglingLayers185(){return _nhGCount("aleut185","layers");}
 function foglingCap185(){ return ALEUT185.fogling185.maxLayers; }
 function foglingDmgMul185(){ return 1 + foglingLayers185()*ALEUT185.fogling185.perDmg; }
 function foglingSpdMul185(){ return 1 + foglingLayers185()*ALEUT185.fogling185.perSpd; }
@@ -45811,7 +45820,7 @@ function foglingBurst185(){ if(!G||!G.player||!G.enemies) return 0; const c=aleu
   if(c) c.bursting=0;
   return n; } /* WAVE-185-ALEUT 霧靈共鳴：疊滿清空＋霧潮爆發 */
 function foglingOnPlayerHit185(e,dmg){return _nhTwinHit("aleut185",()=>foglingHitLoss185(),dmg);} /* WAVE-185-ALEUT：受擊霧層 −1（霧靈符 −0） */
-function fogtideBlastInside185(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=fogtideRadius185()); }
+function fogtideBlastInside185(st,p){return _nhInsideHypot(st,p,()=>fogtideRadius185());}
 function fogtideBlastResolve185(st,p){ if(!st||!p) return 0;
   if(fogtideBlastInside185(st,p)) return aleutHurt185(fogtideBlastDmg185(),"霧潮重墜","#eaf4f8");
   dmgNum(p.x,p.y-46,"重爆落空・環外安全","#eaf4f8",true); return 0; } /* WAVE-185-ALEUT 霧潮重墜 */
@@ -45889,7 +45898,7 @@ function volcanotideDps184(){return _nhGearRuneMin(()=>KORYAK184.volcanotide184,
 function volcanotideBlastDmg184(){return _nhGearProp("caiya184",()=>KORYAK184.volcanotide184,"gearBlastDmg","blastDmg");}
 function volcanotideBlastTeleS184(){return _nhGearProp("weiya184",()=>KORYAK184.volcanotide184,"gearBlastTeleS","blastTeleS");}
 function volcanotideRadius184(){ return _nhRuneProp("ravenlingWard184",()=>KORYAK184.volcanotide184,"runeRadius","radius"); }
-function ravenlingLayers184(){ const c=(G)?G.koryak184:null; return c? (c.layers||0): 0; }
+function ravenlingLayers184(){return _nhGCount("koryak184","layers");}
 function ravenlingCap184(){ return KORYAK184.ravenling184.maxLayers; }
 function ravenlingDmgMul184(){ return 1 + ravenlingLayers184()*KORYAK184.ravenling184.perDmg; }
 function ravenlingSpdMul184(){ return 1 + ravenlingLayers184()*KORYAK184.ravenling184.perSpd; }
@@ -45903,7 +45912,7 @@ function ravenlingBurst184(){ if(!G||!G.player||!G.enemies) return 0; const c=ko
   if(c) c.bursting=0;
   return n; } /* WAVE-184-KORYAK 鴉靈共鳴：疊滿清空＋鴉靈爆發 */
 function ravenlingOnPlayerHit184(e,dmg){return _nhTwinHit("koryak184",()=>ravenlingHitLoss184(),dmg);} /* WAVE-184-KORYAK：受擊鴉靈層 −1（鴉靈符 −0） */
-function volcanotideBlastInside184(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=volcanotideRadius184()); }
+function volcanotideBlastInside184(st,p){return _nhInsideHypot(st,p,()=>volcanotideRadius184());}
 function volcanotideBlastResolve184(st,p){ if(!st||!p) return 0;
   if(volcanotideBlastInside184(st,p)) return koryakHurt184(volcanotideBlastDmg184(),"奎金納庫重墜","#e6fff0");
   dmgNum(p.x,p.y-46,"重爆落空・環外安全","#e6fff0",true); return 0; } /* WAVE-184-KORYAK 奎金納庫重墜 */
@@ -45981,7 +45990,7 @@ function foresttideDps183(){return _nhGearRuneMin(()=>SELKUP183.foresttide183,"d
 function foresttideBlastDmg183(){return _nhGearProp("cahe183",()=>SELKUP183.foresttide183,"gearBlastDmg","blastDmg");}
 function foresttideBlastTeleS183(){return _nhGearProp("weihe183",()=>SELKUP183.foresttide183,"gearBlastTeleS","blastTeleS");}
 function foresttideRadius183(){ return _nhRuneProp("riverlingWard183",()=>SELKUP183.foresttide183,"runeRadius","radius"); }
-function riverlingLayers183(){ const c=(G)?G.selkup183:null; return c? (c.layers||0): 0; }
+function riverlingLayers183(){return _nhGCount("selkup183","layers");}
 function riverlingCap183(){ return SELKUP183.riverling183.maxLayers; }
 function riverlingDmgMul183(){ return 1 + riverlingLayers183()*SELKUP183.riverling183.perDmg; }
 function riverlingSpdMul183(){ return 1 + riverlingLayers183()*SELKUP183.riverling183.perSpd; }
@@ -45995,7 +46004,7 @@ function riverlingBurst183(){ if(!G||!G.player||!G.enemies) return 0; const c=se
   if(c) c.bursting=0;
   return n; } /* WAVE-183-SELKUP 河靈共鳴：疊滿清空＋河靈爆發 */
 function riverlingOnPlayerHit183(e,dmg){return _nhTwinHit("selkup183",()=>riverlingHitLoss183(),dmg);} /* WAVE-183-SELKUP：受擊河靈層 −1（河靈符 −0） */
-function foresttideBlastInside183(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=foresttideRadius183()); }
+function foresttideBlastInside183(st,p){return _nhInsideHypot(st,p,()=>foresttideRadius183());}
 function foresttideBlastResolve183(st,p){ if(!st||!p) return 0;
   if(foresttideBlastInside183(st,p)) return selkupHurt183(foresttideBlastDmg183(),"塔茲重湧","#e6fff0");
   dmgNum(p.x,p.y-46,"重爆落空・環外安全","#e6fff0",true); return 0; } /* WAVE-183-SELKUP 塔茲重湧 */
@@ -46073,7 +46082,7 @@ function icetideDps182(){return _nhGearRuneMin(()=>NENETS182.icetide182,"dps","c
 function icetideBlastDmg182(){return _nhGearProp("caibing182",()=>NENETS182.icetide182,"gearBlastDmg","blastDmg");}
 function icetideBlastTeleS182(){return _nhGearProp("weibing182",()=>NENETS182.icetide182,"gearBlastTeleS","blastTeleS");}
 function icetideRadius182(){ return _nhRuneProp("icelingWard182",()=>NENETS182.icetide182,"runeRadius","radius"); }
-function icelingLayers182(){ const c=(G)?G.nenets182:null; return c? (c.layers||0): 0; }
+function icelingLayers182(){return _nhGCount("nenets182","layers");}
 function icelingCap182(){ return NENETS182.iceling182.maxLayers; }
 function icelingDmgMul182(){ return 1 + icelingLayers182()*NENETS182.iceling182.perDmg; }
 function icelingSpdMul182(){ return 1 + icelingLayers182()*NENETS182.iceling182.perSpd; }
@@ -46087,7 +46096,7 @@ function icelingBurst182(){ if(!G||!G.player||!G.enemies) return 0; const c=nene
   if(c) c.bursting=0;
   return n; } /* WAVE-182-NENETS 冰靈共鳴：疊滿清空＋冰靈爆發 */
 function icelingOnPlayerHit182(e,dmg){return _nhTwinHit("nenets182",()=>icelingHitLoss182(),dmg);} /* WAVE-182-NENETS：受擊冰靈層 −1（涅涅茨符 −0） */
-function icetideBlastInside182(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=icetideRadius182()); }
+function icetideBlastInside182(st,p){return _nhInsideHypot(st,p,()=>icetideRadius182());}
 function icetideBlastResolve182(st,p){ if(!st||!p) return 0;
   if(icetideBlastInside182(st,p)) return nenetsHurt182(icetideBlastDmg182(),"亞馬爾重湧","#eaf6ff");
   dmgNum(p.x,p.y-46,"重爆落空・環外安全","#eaf6ff",true); return 0; } /* WAVE-182-NENETS 亞馬爾重湧 */
@@ -46165,7 +46174,7 @@ function tundratideDps181(){return _nhGearRuneMin(()=>NGANASAN181.tundratide181,
 function tundratideBlastDmg181(){return _nhGearProp("caotai181",()=>NGANASAN181.tundratide181,"gearBlastDmg","blastDmg");}
 function tundratideBlastTeleS181(){return _nhGearProp("weitai181",()=>NGANASAN181.tundratide181,"gearBlastTeleS","blastTeleS");}
 function tundratideRadius181(){ return _nhRuneProp("tailingWard181",()=>NGANASAN181.tundratide181,"runeRadius","radius"); }
-function tailingLayers181(){ const c=(G)?G.nganasan181:null; return c? (c.layers||0): 0; }
+function tailingLayers181(){return _nhGCount("nganasan181","layers");}
 function tailingCap181(){ return NGANASAN181.tailing181.maxLayers; }
 function tailingDmgMul181(){ return 1 + tailingLayers181()*NGANASAN181.tailing181.perDmg; }
 function tailingSpdMul181(){ return 1 + tailingLayers181()*NGANASAN181.tailing181.perSpd; }
@@ -46179,7 +46188,7 @@ function tailingBurst181(){ if(!G||!G.player||!G.enemies) return 0; const c=ngan
   if(c) c.bursting=0;
   return n; } /* WAVE-181-NGANASAN 苔靈共鳴：疊滿清空＋苔靈爆發 */
 function tailingOnPlayerHit181(e,dmg){return _nhTwinHit("nganasan181",()=>tailingHitLoss181(),dmg);} /* WAVE-181-NGANASAN：受擊苔靈層 −1（恩加納桑符 −0） */
-function tundratideBlastInside181(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=tundratideRadius181()); }
+function tundratideBlastInside181(st,p){return _nhInsideHypot(st,p,()=>tundratideRadius181());}
 function tundratideBlastResolve181(st,p){ if(!st||!p) return 0;
   if(tundratideBlastInside181(st,p)) return nganasanHurt181(tundratideBlastDmg181(),"日母重湧","#fff4e0");
   dmgNum(p.x,p.y-46,"重爆落空・環外安全","#fff4e0",true); return 0; } /* WAVE-181-NGANASAN 日母重湧 */
@@ -46257,7 +46266,7 @@ function seatideDps180(){return _nhGearRuneMin(()=>UILTA180.seatide180,"dps","ca
 function seatideBlastDmg180(){return _nhGearProp("caolu180",()=>UILTA180.seatide180,"gearBlastDmg","blastDmg");}
 function seatideBlastTeleS180(){return _nhGearProp("weilu180",()=>UILTA180.seatide180,"gearBlastTeleS","blastTeleS");}
 function seatideRadius180(){ return _nhRuneProp("deerlingWard180",()=>UILTA180.seatide180,"runeRadius","radius"); }
-function deerlingLayers180(){ const c=(G)?G.uilta180:null; return c? (c.layers||0): 0; }
+function deerlingLayers180(){return _nhGCount("uilta180","layers");}
 function deerlingCap180(){ return UILTA180.deerling180.maxLayers; }
 function deerlingDmgMul180(){ return 1 + deerlingLayers180()*UILTA180.deerling180.perDmg; }
 function deerlingSpdMul180(){ return 1 + deerlingLayers180()*UILTA180.deerling180.perSpd; }
@@ -46271,7 +46280,7 @@ function deerlingBurst180(){ if(!G||!G.player||!G.enemies) return 0; const c=uil
   if(c) c.bursting=0;
   return n; } /* WAVE-180-UILTA 鹿靈共鳴：疊滿清空＋鹿靈爆發 */
 function deerlingOnPlayerHit180(e,dmg){return _nhTwinHit("uilta180",()=>deerlingHitLoss180(),dmg);} /* WAVE-180-UILTA：受擊鹿靈層 −1（烏伊爾塔符 −0） */
-function seatideBlastInside180(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=seatideRadius180()); }
+function seatideBlastInside180(st,p){return _nhInsideHypot(st,p,()=>seatideRadius180());}
 function seatideBlastResolve180(st,p){ if(!st||!p) return 0;
   if(seatideBlastInside180(st,p)) return uiltaHurt180(seatideBlastDmg180(),"海主重湧","#fff4e0");
   dmgNum(p.x,p.y-46,"重爆落空・環外安全","#fff4e0",true); return 0; } /* WAVE-180-UILTA 海主重湧 */
@@ -46349,7 +46358,7 @@ function bikintideDps179(){return _nhGearRuneMin(()=>UDEGE179.bikintide179,"dps"
 function bikintideBlastDmg179(){return _nhGearProp("caibi179",()=>UDEGE179.bikintide179,"gearBlastDmg","blastDmg");}
 function bikintideBlastTeleS179(){return _nhGearProp("weibi179",()=>UDEGE179.bikintide179,"gearBlastTeleS","blastTeleS");}
 function bikintideRadius179(){ return _nhRuneProp("bikinWard179",()=>UDEGE179.bikintide179,"runeRadius","radius"); }
-function bearancLayers179(){ const c=(G)?G.udege179:null; return c? (c.layers||0): 0; }
+function bearancLayers179(){return _nhGCount("udege179","layers");}
 function bearancCap179(){ return UDEGE179.bearanc179.maxLayers; }
 function bearancDmgMul179(){ return 1 + bearancLayers179()*UDEGE179.bearanc179.perDmg; }
 function bearancSpdMul179(){ return 1 + bearancLayers179()*UDEGE179.bearanc179.perSpd; }
@@ -46363,7 +46372,7 @@ function bearancBurst179(){ if(!G||!G.player||!G.enemies) return 0; const c=udeg
   if(c) c.bursting=0;
   return n; } /* WAVE-179-UDEGE 熊祖共鳴：疊滿清空＋熊祖爆發 */
 function bearancOnPlayerHit179(e,dmg){return _nhTwinHit("udege179",()=>bearancHitLoss179(),dmg);} /* WAVE-179-UDEGE：受擊熊祖層 −1（烏德蓋符 −0） */
-function bikintideBlastInside179(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=bikintideRadius179()); }
+function bikintideBlastInside179(st,p){return _nhInsideHypot(st,p,()=>bikintideRadius179());}
 function bikintideBlastResolve179(st,p){ if(!st||!p) return 0;
   if(bikintideBlastInside179(st,p)) return udegeHurt179(bikintideBlastDmg179(),"雙日重射","#fff4e0");
   dmgNum(p.x,p.y-46,"重爆落空・環外安全","#fff4e0",true); return 0; } /* WAVE-179-UDEGE 雙日重射 */
@@ -46441,7 +46450,7 @@ function amguntideDps178(){return _nhGearRuneMin(()=>NEGIDAL178.amguntide178,"dp
 function amguntideBlastDmg178(){return _nhGearProp("caia178",()=>NEGIDAL178.amguntide178,"gearBlastDmg","blastDmg");}
 function amguntideBlastTeleS178(){return _nhGearProp("weia178",()=>NEGIDAL178.amguntide178,"gearBlastTeleS","blastTeleS");}
 function amguntideRadius178(){ return _nhRuneProp("amgunWard178",()=>NEGIDAL178.amguntide178,"runeRadius","radius"); }
-function sunmoonLayers178(){ const c=(G)?G.negidal178:null; return c? (c.layers||0): 0; }
+function sunmoonLayers178(){return _nhGCount("negidal178","layers");}
 function sunmoonCap178(){ return NEGIDAL178.sunmoon178.maxLayers; }
 function sunmoonDmgMul178(){ return 1 + sunmoonLayers178()*NEGIDAL178.sunmoon178.perDmg; }
 function sunmoonSpdMul178(){ return 1 + sunmoonLayers178()*NEGIDAL178.sunmoon178.perSpd; }
@@ -46455,7 +46464,7 @@ function sunmoonBurst178(){ if(!G||!G.player||!G.enemies) return 0; const c=negi
   if(c) c.bursting=0;
   return n; } /* WAVE-178-NEGIDAL 日月共鳴：疊滿清空＋日月爆發 */
 function sunmoonOnPlayerHit178(e,dmg){return _nhTwinHit("negidal178",()=>sunmoonHitLoss178(),dmg);} /* WAVE-178-NEGIDAL：受擊日月層 −1（尼格達爾符 −0） */
-function amguntideBlastInside178(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=amguntideRadius178()); }
+function amguntideBlastInside178(st,p){return _nhInsideHypot(st,p,()=>amguntideRadius178());}
 function amguntideBlastResolve178(st,p){ if(!st||!p) return 0;
   if(amguntideBlastInside178(st,p)) return negidalHurt178(amguntideBlastDmg178(),"虎韁重撲","#fff4e0");
   dmgNum(p.x,p.y-46,"重爆落空・環外安全","#fff4e0",true); return 0; } /* WAVE-178-NEGIDAL 虎韁重撲 */
@@ -46532,7 +46541,7 @@ function xuntiaoDps177(){return _nhGearRuneMin(()=>EVENKI177.xuntiao177,"dps","c
 function xuntiaoBlastDmg177(){return _nhGearProp("caixun177",()=>EVENKI177.xuntiao177,"gearBlastDmg","blastDmg");}
 function xuntiaoBlastTeleS177(){return _nhGearProp("weixun177",()=>EVENKI177.xuntiao177,"gearBlastTeleS","blastTeleS");}
 function xuntiaoRadius177(){ return _nhRuneProp("xunlingWard177",()=>EVENKI177.xuntiao177,"runeRadius","radius"); }
-function xunlingLayers177(){ const c=(G)?G.evenki177:null; return c? (c.layers||0): 0; }
+function xunlingLayers177(){return _nhGCount("evenki177","layers");}
 function xunlingCap177(){ return EVENKI177.xunling177.maxLayers; }
 function xunlingDmgMul177(){ return 1 + xunlingLayers177()*EVENKI177.xunling177.perDmg; }
 function xunlingSpdMul177(){ return 1 + xunlingLayers177()*EVENKI177.xunling177.perSpd; }
@@ -46546,7 +46555,7 @@ function xunlingBurst177(){ if(!G||!G.player||!G.enemies) return 0; const c=even
   if(c) c.bursting=0;
   return n; } /* WAVE-177-EVENKI 馴靈共鳴：疊滿清空＋馴靈爆發 */
 function xunlingOnPlayerHit177(e,dmg){return _nhTwinHit("evenki177",()=>xunlingHitLoss177(),dmg);} /* WAVE-177-EVENKI：受擊馴靈層 −1（鄂溫克符 −0） */
-function xuntiaoBlastInside177(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=xuntiaoRadius177()); }
+function xuntiaoBlastInside177(st,p){return _nhInsideHypot(st,p,()=>xuntiaoRadius177());}
 function xuntiaoBlastResolve177(st,p){ if(!st||!p) return 0;
   if(xuntiaoBlastInside177(st,p)) return evenkiHurt177(xuntiaoBlastDmg177(),"下世重撲","#fff4e0");
   dmgNum(p.x,p.y-46,"重爆落空・環外安全","#fff4e0",true); return 0; } /* WAVE-177-EVENKI 下世重撲 */
@@ -46623,7 +46632,7 @@ function shoutiaoDps176(){return _nhGearRuneMin(()=>OROQEN176.shoutiao176,"dps",
 function shoutiaoBlastDmg176(){return _nhGearProp("caishou176",()=>OROQEN176.shoutiao176,"gearBlastDmg","blastDmg");}
 function shoutiaoBlastTeleS176(){return _nhGearProp("weishou176",()=>OROQEN176.shoutiao176,"gearBlastTeleS","blastTeleS");}
 function shoutiaoRadius176(){ return _nhRuneProp("shoulingWard176",()=>OROQEN176.shoutiao176,"runeRadius","radius"); }
-function shoulingLayers176(){ const c=(G)?G.oroqen176:null; return c? (c.layers||0): 0; }
+function shoulingLayers176(){return _nhGCount("oroqen176","layers");}
 function shoulingCap176(){ return OROQEN176.shouling176.maxLayers; }
 function shoulingDmgMul176(){ return 1 + shoulingLayers176()*OROQEN176.shouling176.perDmg; }
 function shoulingSpdMul176(){ return 1 + shoulingLayers176()*OROQEN176.shouling176.perSpd; }
@@ -46637,7 +46646,7 @@ function shoulingBurst176(){ if(!G||!G.player||!G.enemies) return 0; const c=oro
   if(c) c.bursting=0;
   return n; } /* WAVE-176-OROQEN 狩靈共鳴：疊滿清空＋狩靈爆發 */
 function shoulingOnPlayerHit176(e,dmg){return _nhTwinHit("oroqen176",()=>shoulingHitLoss176(),dmg);} /* WAVE-176-OROQEN：受擊狩靈層 −1（鄂倫春符 −0） */
-function shoutiaoBlastInside176(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=shoutiaoRadius176()); }
+function shoutiaoBlastInside176(st,p){return _nhInsideHypot(st,p,()=>shoutiaoRadius176());}
 function shoutiaoBlastResolve176(st,p){ if(!st||!p) return 0;
   if(shoutiaoBlastInside176(st,p)) return oroqenHurt176(shoutiaoBlastDmg176(),"虎騎重撲","#fff4e0");
   dmgNum(p.x,p.y-46,"重爆落空・環外安全","#fff4e0",true); return 0; } /* WAVE-176-OROQEN 虎騎重撲 */
@@ -46714,7 +46723,7 @@ function huangtiaoDps175(){return _nhGearRuneMin(()=>ULCHI175.huangtiao175,"dps"
 function huangtiaoBlastDmg175(){return _nhGearProp("caihuang175",()=>ULCHI175.huangtiao175,"gearBlastDmg","blastDmg");}
 function huangtiaoBlastTeleS175(){return _nhGearProp("weihuang175",()=>ULCHI175.huangtiao175,"gearBlastTeleS","blastTeleS");}
 function huangtiaoRadius175(){ return _nhRuneProp("huanglingWard175",()=>ULCHI175.huangtiao175,"runeRadius","radius"); }
-function huanglingLayers175(){ const c=(G)?G.ulchi175:null; return c? (c.layers||0): 0; }
+function huanglingLayers175(){return _nhGCount("ulchi175","layers");}
 function huanglingCap175(){ return ULCHI175.huangling175.maxLayers; }
 function huanglingDmgMul175(){ return 1 + huanglingLayers175()*ULCHI175.huangling175.perDmg; }
 function huanglingSpdMul175(){ return 1 + huanglingLayers175()*ULCHI175.huangling175.perSpd; }
@@ -46728,7 +46737,7 @@ function huanglingBurst175(){ if(!G||!G.player||!G.enemies) return 0; const c=ul
   if(c) c.bursting=0;
   return n; } /* WAVE-175-ULCHI 鰉靈共鳴：疊滿清空＋鰉靈爆發 */
 function huanglingOnPlayerHit175(e,dmg){return _nhTwinHit("ulchi175",()=>huanglingHitLoss175(),dmg);} /* WAVE-175-ULCHI：受擊鰉靈層 −1（烏爾奇符 −0） */
-function huangtiaoBlastInside175(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=huangtiaoRadius175()); }
+function huangtiaoBlastInside175(st,p){return _nhInsideHypot(st,p,()=>huangtiaoRadius175());}
 function huangtiaoBlastResolve175(st,p){ if(!st||!p) return 0;
   if(huangtiaoBlastInside175(st,p)) return ulchiHurt175(huangtiaoBlastDmg175(),"鰉河重撲","#fff4e0");
   dmgNum(p.x,p.y-46,"重爆落空・環外安全","#fff4e0",true); return 0; } /* WAVE-175-ULCHI 鰉河重撲 */
@@ -46805,7 +46814,7 @@ function jintiaoDps174(){return _nhGearRuneMin(()=>NANAI174.jintiao174,"dps","ca
 function jintiaoBlastDmg174(){return _nhGearProp("caijin174",()=>NANAI174.jintiao174,"gearBlastDmg","blastDmg");}
 function jintiaoBlastTeleS174(){return _nhGearProp("weijin174",()=>NANAI174.jintiao174,"gearBlastTeleS","blastTeleS");}
 function jintiaoRadius174(){ return _nhRuneProp("jinlingWard174",()=>NANAI174.jintiao174,"runeRadius","radius"); }
-function jinlingLayers174(){ const c=(G)?G.nanai174:null; return c? (c.layers||0): 0; }
+function jinlingLayers174(){return _nhGCount("nanai174","layers");}
 function jinlingCap174(){ return NANAI174.jinling174.maxLayers; }
 function jinlingDmgMul174(){ return 1 + jinlingLayers174()*NANAI174.jinling174.perDmg; }
 function jinlingSpdMul174(){ return 1 + jinlingLayers174()*NANAI174.jinling174.perSpd; }
@@ -46819,7 +46828,7 @@ function jinlingBurst174(){ if(!G||!G.player||!G.enemies) return 0; const c=nana
   if(c) c.bursting=0;
   return n; } /* WAVE-174-NANAI 錦靈共鳴：疊滿清空＋錦靈爆發 */
 function jinlingOnPlayerHit174(e,dmg){return _nhTwinHit("nanai174",()=>jinlingHitLoss174(),dmg);} /* WAVE-174-NANAI：受擊錦靈層 −1（赫哲符 −0） */
-function jintiaoBlastInside174(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=jintiaoRadius174()); }
+function jintiaoBlastInside174(st,p){return _nhInsideHypot(st,p,()=>jintiaoRadius174());}
 function jintiaoBlastResolve174(st,p){ if(!st||!p) return 0;
   if(jintiaoBlastInside174(st,p)) return nanaiHurt174(jintiaoBlastDmg174(),"蛇河重撲","#fff4e0");
   dmgNum(p.x,p.y-46,"重爆落空・環外安全","#fff4e0",true); return 0; } /* WAVE-174-NANAI 蛇河重撲 */
@@ -46896,7 +46905,7 @@ function guitiaoDps173(){return _nhGearRuneMin(()=>NIVKH173.guitiao173,"dps","ca
 function guitiaoBlastDmg173(){return _nhGearProp("caigui173",()=>NIVKH173.guitiao173,"gearBlastDmg","blastDmg");}
 function guitiaoBlastTeleS173(){return _nhGearProp("weigui173",()=>NIVKH173.guitiao173,"gearBlastTeleS","blastTeleS");}
 function guitiaoRadius173(){ return _nhRuneProp("xiongkeWard173",()=>NIVKH173.guitiao173,"runeRadius","radius"); }
-function xiongkeLayers173(){ const c=(G)?G.nivkh173:null; return c? (c.layers||0): 0; }
+function xiongkeLayers173(){return _nhGCount("nivkh173","layers");}
 function xiongkeCap173(){ return NIVKH173.xiongke173.maxLayers; }
 function xiongkeDmgMul173(){ return 1 + xiongkeLayers173()*NIVKH173.xiongke173.perDmg; }
 function xiongkeSpdMul173(){ return 1 + xiongkeLayers173()*NIVKH173.xiongke173.perSpd; }
@@ -46910,7 +46919,7 @@ function xiongkeBurst173(){ if(!G||!G.player||!G.enemies) return 0; const c=nivk
   if(c) c.bursting=0;
   return n; } /* WAVE-173-NIVKH 熊客共鳴：疊滿清空＋熊客爆發 */
 function xiongkeOnPlayerHit173(e,dmg){return _nhTwinHit("nivkh173",()=>xiongkeHitLoss173(),dmg);} /* WAVE-173-NIVKH：受擊熊客層 −1（尼夫赫符 −0） */
-function guitiaoBlastInside173(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=guitiaoRadius173()); }
+function guitiaoBlastInside173(st,p){return _nhInsideHypot(st,p,()=>guitiaoRadius173());}
 function guitiaoBlastResolve173(st,p){ if(!st||!p) return 0;
   if(guitiaoBlastInside173(st,p)) return nivkhHurt173(guitiaoBlastDmg173(),"山主重撲","#eaf4ff");
   dmgNum(p.x,p.y-46,"重爆落空・環外安全","#eaf4ff",true); return 0; } /* WAVE-173-NIVKH 山主重撲 */
@@ -46987,21 +46996,21 @@ function beichaoDps172(){return _nhGearRuneMin(()=>BURYAT172.beichao172,"dps","c
 function beichaoBlastDmg172(){return _nhGearProp("caitian172",()=>BURYAT172.beichao172,"gearBlastDmg","blastDmg");}
 function beichaoBlastTeleS172(){return _nhGearProp("weitian172",()=>BURYAT172.beichao172,"gearBlastTeleS","blastTeleS");}
 function beichaoRadius172(){ return _nhRuneProp("bailingWard172",()=>BURYAT172.beichao172,"runeRadius","radius"); }
-function bailingLayers172(){ const c=(G)?G.buryat172:null; return c? (c.layers||0): 0; }
+function bailingLayers172(){return _nhGCount("buryat172","layers");}
 function bailingCap172(){ return BURYAT172.bailing172.maxLayers; }
 function bailingDmgMul172(){ return 1 + bailingLayers172()*BURYAT172.bailing172.perDmg; }
 function bailingSpdMul172(){ return 1 + bailingLayers172()*BURYAT172.bailing172.perSpd; }
 function bailingBurstDmg172(){return _nhOpProp("xuntian172",()=>BURYAT172.bailing172,"opBurstDmg","burstDmg");}
 function bailingBurstRadius172(){ return _nhOpProp("biantian172",()=>BURYAT172.bailing172,"opBurstRadius","burstRadius"); }
 function bailingHitLoss172(){ return _nhRuneProp("buryatWard172",()=>BURYAT172.bailing172,"runeHitLoss","hitLoss"); }
-function buryatHurt172(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
+function buryatHurt172(dmg,label,col){return _nhHurt(dmg,label,col);}
 function bailingBurst172(){ if(!G||!G.player||!G.enemies) return 0; const c=buryatState172(); const p=G.player, r=bailingBurstRadius172(), dmg=bailingBurstDmg172(); let n=0;
   if(c) c.bursting=1;
   for(const e of G.enemies){ if(!e||e.dead) continue; if(Math.hypot(e.x-p.x,e.y-p.y)<=r){ e.hp-=dmg; n++; dmgNum(e.x,e.y-(e.r||14)-20,"白靈爆發 −"+dmg,"#f4faff",true); if(e.hp<=0 && !e.dead){ try{ killEnemy(e); }catch(err){ e.dead=true; } } } }
   if(c) c.bursting=0;
   return n; } /* WAVE-172-BURYAT 白靈共鳴：疊滿清空＋白靈爆發 */
 function bailingOnPlayerHit172(e,dmg){return _nhTwinHit("buryat172",()=>bailingHitLoss172(),dmg);} /* WAVE-172-BURYAT：受擊白靈層 −1（布里亞特符 −0） */
-function beichaoBlastInside172(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=beichaoRadius172()); }
+function beichaoBlastInside172(st,p){return _nhInsideHypot(st,p,()=>beichaoRadius172());}
 function beichaoBlastResolve172(st,p){ if(!st||!p) return 0;
   if(beichaoBlastInside172(st,p)) return buryatHurt172(beichaoBlastDmg172(),"天女重撲","#eaf4ff");
   dmgNum(p.x,p.y-46,"重爆落空・環外安全","#eaf4ff",true); return 0; } /* WAVE-172-BURYAT 天女重撲 */
@@ -47078,21 +47087,21 @@ function yayuDps171(){return _nhGearRuneMin(()=>CHUKCHI171.yayu171,"dps","caiche
 function yayuBlastDmg171(){return _nhGearProp("caichen171",()=>CHUKCHI171.yayu171,"gearBlastDmg","blastDmg");}
 function yayuBlastTeleS171(){return _nhGearProp("shouchen171",()=>CHUKCHI171.yayu171,"gearBlastTeleS","blastTeleS");}
 function yayuRadius171(){ return _nhRuneProp("jixingWard171",()=>CHUKCHI171.yayu171,"runeRadius","radius"); }
-function jixingLayers171(){ const c=(G)?G.chukchi171:null; return c? (c.layers||0): 0; }
+function jixingLayers171(){return _nhGCount("chukchi171","layers");}
 function jixingCap171(){ return CHUKCHI171.jixing171.maxLayers; }
 function jixingDmgMul171(){ return 1 + jixingLayers171()*CHUKCHI171.jixing171.perDmg; }
 function jixingSpdMul171(){ return 1 + jixingLayers171()*CHUKCHI171.jixing171.perSpd; }
 function jixingBurstDmg171(){return _nhOpProp("xunchen171",()=>CHUKCHI171.jixing171,"opBurstDmg","burstDmg");}
 function jixingBurstRadius171(){ return _nhOpProp("bianchen171",()=>CHUKCHI171.jixing171,"opBurstRadius","burstRadius"); }
 function jixingHitLoss171(){ return _nhRuneProp("chukchiWard171",()=>CHUKCHI171.jixing171,"runeHitLoss","hitLoss"); }
-function chukchiHurt171(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
+function chukchiHurt171(dmg,label,col){return _nhHurt(dmg,label,col);}
 function jixingBurst171(){ if(!G||!G.player||!G.enemies) return 0; const c=chukchiState171(); const p=G.player, r=jixingBurstRadius171(), dmg=jixingBurstDmg171(); let n=0;
   if(c) c.bursting=1;
   for(const e of G.enemies){ if(!e||e.dead) continue; if(Math.hypot(e.x-p.x,e.y-p.y)<=r){ e.hp-=dmg; n++; dmgNum(e.x,e.y-(e.r||14)-20,"極星爆發 −"+dmg,"#fff6e6",true); if(e.hp<=0 && !e.dead){ try{ killEnemy(e); }catch(err){ e.dead=true; } } } }
   if(c) c.bursting=0;
   return n; } /* WAVE-171-CHUKCHI 極星共鳴：疊滿清空＋極星爆發 */
 function jixingOnPlayerHit171(e,dmg){return _nhTwinHit("chukchi171",()=>jixingHitLoss171(),dmg);} /* WAVE-171-CHUKCHI：受擊極星層 −1（楚科奇符 −0） */
-function yayuBlastInside171(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=yayuRadius171()); }
+function yayuBlastInside171(st,p){return _nhInsideHypot(st,p,()=>yayuRadius171());}
 function yayuBlastResolve171(st,p){ if(!st||!p) return 0;
   if(yayuBlastInside171(st,p)) return chukchiHurt171(yayuBlastDmg171(),"鴉翼重撲","#fdf0dc");
   dmgNum(p.x,p.y-46,"重爆落空・環外安全","#fdf0dc",true); return 0; } /* WAVE-171-CHUKCHI 鴉翼重撲 */
@@ -47169,21 +47178,21 @@ function baimaDps170(){return _nhGearRuneMin(()=>KHANTY170.baima170,"dps","caie1
 function baimaBlastDmg170(){return _nhGearProp("caie170",()=>KHANTY170.baima170,"gearBlastDmg","blastDmg");}
 function baimaBlastTeleS170(){return _nhGearProp("shoue170",()=>KHANTY170.baima170,"gearBlastTeleS","blastTeleS");}
 function baimaRadius170(){ return _nhRuneProp("elingWard170",()=>KHANTY170.baima170,"runeRadius","radius"); }
-function elingLayers170(){ const c=(G)?G.khanty170:null; return c? (c.layers||0): 0; }
+function elingLayers170(){return _nhGCount("khanty170","layers");}
 function elingCap170(){ return KHANTY170.eling170.maxLayers; }
 function elingDmgMul170(){ return 1 + elingLayers170()*KHANTY170.eling170.perDmg; }
 function elingSpdMul170(){ return 1 + elingLayers170()*KHANTY170.eling170.perSpd; }
 function elingBurstDmg170(){return _nhOpProp("xune170",()=>KHANTY170.eling170,"opBurstDmg","burstDmg");}
 function elingBurstRadius170(){ return _nhOpProp("biane170",()=>KHANTY170.eling170,"opBurstRadius","burstRadius"); }
 function elingHitLoss170(){ return _nhRuneProp("khantyWard170",()=>KHANTY170.eling170,"runeHitLoss","hitLoss"); }
-function khantyHurt170(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
+function khantyHurt170(dmg,label,col){return _nhHurt(dmg,label,col);}
 function elingBurst170(){ if(!G||!G.player||!G.enemies) return 0; const c=khantyState170(); const p=G.player, r=elingBurstRadius170(), dmg=elingBurstDmg170(); let n=0;
   if(c) c.bursting=1;
   for(const e of G.enemies){ if(!e||e.dead) continue; if(Math.hypot(e.x-p.x,e.y-p.y)<=r){ e.hp-=dmg; n++; dmgNum(e.x,e.y-(e.r||14)-20,"鄂靈爆發 −"+dmg,"#eef4fa",true); if(e.hp<=0 && !e.dead){ try{ killEnemy(e); }catch(err){ e.dead=true; } } } }
   if(c) c.bursting=0;
   return n; } /* WAVE-170-KHANTY 鄂靈共鳴：疊滿清空＋鄂靈爆發 */
 function elingOnPlayerHit170(e,dmg){return _nhTwinHit("khanty170",()=>elingHitLoss170(),dmg);} /* WAVE-170-KHANTY：受擊鄂靈層 −1（漢特符 −0） */
-function baimaBlastInside170(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=baimaRadius170()); }
+function baimaBlastInside170(st,p){return _nhInsideHypot(st,p,()=>baimaRadius170());}
 function baimaBlastResolve170(st,p){ if(!st||!p) return 0;
   if(baimaBlastInside170(st,p)) return khantyHurt170(baimaBlastDmg170(),"白馬重踏","#e8f0f8");
   dmgNum(p.x,p.y-46,"重爆落空・環外安全","#e8f0f8",true); return 0; } /* WAVE-170-KHANTY 白馬重踏 */
@@ -47260,21 +47269,21 @@ function songchaoDps169(){return _nhGearRuneMin(()=>UDMURT169.songchao169,"dps",
 function songchaoBlastDmg169(){return _nhGearProp("caisong169",()=>UDMURT169.songchao169,"gearBlastDmg","blastDmg");}
 function songchaoBlastTeleS169(){return _nhGearProp("shousong169",()=>UDMURT169.songchao169,"gearBlastTeleS","blastTeleS");}
 function songchaoRadius169(){ return _nhRuneProp("songlingWard169",()=>UDMURT169.songchao169,"runeRadius","radius"); }
-function linxinLayers169(){ const c=(G)?G.udmurt169:null; return c? (c.layers||0): 0; }
+function linxinLayers169(){return _nhGCount("udmurt169","layers");}
 function linxinCap169(){ return UDMURT169.linxin169.maxLayers; }
 function linxinDmgMul169(){ return 1 + linxinLayers169()*UDMURT169.linxin169.perDmg; }
 function linxinSpdMul169(){ return 1 + linxinLayers169()*UDMURT169.linxin169.perSpd; }
 function linxinBurstDmg169(){return _nhOpProp("xunsong169",()=>UDMURT169.linxin169,"opBurstDmg","burstDmg");}
 function linxinBurstRadius169(){ return _nhOpProp("biansong169",()=>UDMURT169.linxin169,"opBurstRadius","burstRadius"); }
 function linxinHitLoss169(){ return _nhRuneProp("udmurtWard169",()=>UDMURT169.linxin169,"runeHitLoss","hitLoss"); }
-function udmurtHurt169(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
+function udmurtHurt169(dmg,label,col){return _nhHurt(dmg,label,col);}
 function linxinBurst169(){ if(!G||!G.player||!G.enemies) return 0; const c=udmurtState169(); const p=G.player, r=linxinBurstRadius169(), dmg=linxinBurstDmg169(); let n=0;
   if(c) c.bursting=1;
   for(const e of G.enemies){ if(!e||e.dead) continue; if(Math.hypot(e.x-p.x,e.y-p.y)<=r){ e.hp-=dmg; n++; dmgNum(e.x,e.y-(e.r||14)-20,"松靈爆發 −"+dmg,"#e8f4d8",true); if(e.hp<=0 && !e.dead){ try{ killEnemy(e); }catch(err){ e.dead=true; } } } }
   if(c) c.bursting=0;
   return n; } /* WAVE-169-UDMURT 林心共鳴：疊滿清空＋松靈爆發 */
 function linxinOnPlayerHit169(e,dmg){return _nhTwinHit("udmurt169",()=>linxinHitLoss169(),dmg);} /* WAVE-169-UDMURT：受擊林心層 −1（烏德穆爾特符 −0） */
-function songchaoBlastInside169(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=songchaoRadius169()); }
+function songchaoBlastInside169(st,p){return _nhInsideHypot(st,p,()=>songchaoRadius169());}
 function songchaoBlastResolve169(st,p){ if(!st||!p) return 0;
   if(songchaoBlastInside169(st,p)) return udmurtHurt169(songchaoBlastDmg169(),"基爾德辛重爆","#e4f0c8");
   dmgNum(p.x,p.y-46,"重爆落空・環外安全","#e4f0c8",true); return 0; } /* WAVE-169-UDMURT 基爾德辛重爆 */
@@ -47352,21 +47361,21 @@ function juehuaDps168(){return _nhGearRuneMin(()=>MORDVIN168.juehua168,"dps","ca
 function juehuaBlastDmg168(){return _nhGearProp("caijue168",()=>MORDVIN168.juehua168,"gearBlastDmg","blastDmg");}
 function juehuaBlastTeleS168(){return _nhGearProp("shoujue168",()=>MORDVIN168.juehua168,"gearBlastTeleS","blastTeleS");}
 function juehuaRadius168(){ return _nhRuneProp("juelingWard168",()=>MORDVIN168.juehua168,"runeRadius","radius"); }
-function juelingLayers168(){ const c=(G)?G.mordvin168:null; return c? (c.layers||0): 0; }
+function juelingLayers168(){return _nhGCount("mordvin168","layers");}
 function juelingCap168(){ return MORDVIN168.jueling168.maxLayers; }
 function juelingDmgMul168(){ return 1 + juelingLayers168()*MORDVIN168.jueling168.perDmg; }
 function juelingSpdMul168(){ return 1 + juelingLayers168()*MORDVIN168.jueling168.perSpd; }
 function juelingBurstDmg168(){return _nhOpProp("xunhua168",()=>MORDVIN168.jueling168,"opBurstDmg","burstDmg");}
 function juelingBurstRadius168(){ return _nhOpProp("bianjue168",()=>MORDVIN168.jueling168,"opBurstRadius","burstRadius"); }
 function juelingHitLoss168(){ return _nhRuneProp("mordvinWard168",()=>MORDVIN168.jueling168,"runeHitLoss","hitLoss"); }
-function mordvinHurt168(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
+function mordvinHurt168(dmg,label,col){return _nhHurt(dmg,label,col);}
 function juelingBurst168(){ if(!G||!G.player||!G.enemies) return 0; const c=mordvinState168(); const p=G.player, r=juelingBurstRadius168(), dmg=juelingBurstDmg168(); let n=0;
   if(c) c.bursting=1;
   for(const e of G.enemies){ if(!e||e.dead) continue; if(Math.hypot(e.x-p.x,e.y-p.y)<=r){ e.hp-=dmg; n++; dmgNum(e.x,e.y-(e.r||14)-20,"蕨靈爆發 −"+dmg,"#e8f4d8",true); if(e.hp<=0 && !e.dead){ try{ killEnemy(e); }catch(err){ e.dead=true; } } } }
   if(c) c.bursting=0;
   return n; } /* WAVE-168-MORDVIN 蕨靈共鳴：疊滿清空＋蕨靈爆發 */
 function juelingOnPlayerHit168(e,dmg){return _nhTwinHit("mordvin168",()=>juelingHitLoss168(),dmg);} /* WAVE-168-MORDVIN：受擊蕨靈層 −1（莫爾多瓦符 −0） */
-function juehuaBlastInside168(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=juehuaRadius168()); }
+function juehuaBlastInside168(st,p){return _nhInsideHypot(st,p,()=>juehuaRadius168());}
 function juehuaBlastResolve168(st,p){ if(!st||!p) return 0;
   if(juehuaBlastInside168(st,p)) return mordvinHurt168(juehuaBlastDmg168(),"維爾阿瓦重爆","#e4f0c8");
   dmgNum(p.x,p.y-46,"重爆落空・環外安全","#e4f0c8",true); return 0; } /* WAVE-168-MORDVIN 維爾阿瓦重爆 */
@@ -47444,21 +47453,21 @@ function mengchaoDps167(){return _nhGearRuneMin(()=>CHUVASH167.mengchao167,"dps"
 function mengchaoBlastDmg167(){return _nhGearProp("po-meng167",()=>CHUVASH167.mengchao167,"gearBlastDmg","blastDmg");}
 function mengchaoBlastTeleS167(){return _nhGearProp("po-dinglin167",()=>CHUVASH167.mengchao167,"gearBlastTeleS","blastTeleS");}
 function mengchaoRadius167(){ return _nhRuneProp("linlingWard167",()=>CHUVASH167.mengchao167,"runeRadius","radius"); }
-function linlingLayers167(){ const c=(G)?G.chuvash167:null; return c? (c.layers||0): 0; }
+function linlingLayers167(){return _nhGCount("chuvash167","layers");}
 function linlingCap167(){ return CHUVASH167.linling167.maxLayers; }
 function linlingDmgMul167(){ return 1 + linlingLayers167()*CHUVASH167.linling167.perDmg; }
 function linlingSpdMul167(){ return 1 + linlingLayers167()*CHUVASH167.linling167.perSpd; }
 function linlingBurstDmg167(){return _nhOpProp("tingmeng167",()=>CHUVASH167.linling167,"opBurstDmg","burstDmg");}
 function linlingBurstRadius167(){ return _nhOpProp("shilin167",()=>CHUVASH167.linling167,"opBurstRadius","burstRadius"); }
 function linlingHitLoss167(){ return _nhRuneProp("chuvashWard167",()=>CHUVASH167.linling167,"runeHitLoss","hitLoss"); }
-function chuvashHurt167(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
+function chuvashHurt167(dmg,label,col){return _nhHurt(dmg,label,col);}
 function linlingBurst167(){ if(!G||!G.player||!G.enemies) return 0; const c=chuvashState167(); const p=G.player, r=linlingBurstRadius167(), dmg=linlingBurstDmg167(); let n=0;
   if(c) c.bursting=1;
   for(const e of G.enemies){ if(!e||e.dead) continue; if(Math.hypot(e.x-p.x,e.y-p.y)<=r){ e.hp-=dmg; n++; dmgNum(e.x,e.y-(e.r||14)-20,"林靈爆發 −"+dmg,"#e8f4d8",true); if(e.hp<=0 && !e.dead){ try{ killEnemy(e); }catch(err){ e.dead=true; } } } }
   if(c) c.bursting=0;
   return n; } /* WAVE-167-CHUVASH 林靈共鳴：疊滿清空＋林靈爆發 */
 function linlingOnPlayerHit167(e,dmg){return _nhTwinHit("chuvash167",()=>linlingHitLoss167(),dmg);} /* WAVE-167-CHUVASH：受擊林靈層 −1（楚瓦什符 −0） */
-function mengchaoBlastInside167(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=mengchaoRadius167()); }
+function mengchaoBlastInside167(st,p){return _nhInsideHypot(st,p,()=>mengchaoRadius167());}
 function mengchaoBlastResolve167(st,p){ if(!st||!p) return 0;
   if(mengchaoBlastInside167(st,p)) return chuvashHurt167(mengchaoBlastDmg167(),"阿爾舒里重爆","#e4f0c8");
   dmgNum(p.x,p.y-46,"重爆落空・環外安全","#e4f0c8",true); return 0; } /* WAVE-167-CHUVASH 阿爾舒里重爆 */
@@ -47536,21 +47545,21 @@ function tianchiDps166(){return _nhGearRuneMin(()=>MANCHU166.tianchi166,"dps","p
 function tianchiBlastDmg166(){return _nhGearProp("po-tianchi166",()=>MANCHU166.tianchi166,"gearBlastDmg","blastDmg");}
 function tianchiBlastTeleS166(){return _nhGearProp("po-tianchihear166",()=>MANCHU166.tianchi166,"gearBlastTeleS","blastTeleS");}
 function tianchiRadius166(){ return _nhRuneProp("tianchiWard166",()=>MANCHU166.tianchi166,"runeRadius","radius"); }
-function magpieLayers166(){ const c=(G)?G.manchu166:null; return c? (c.layers||0): 0; }
+function magpieLayers166(){return _nhGCount("manchu166","layers");}
 function magpieCap166(){ return MANCHU166.magpie166.maxLayers; }
 function magpieDmgMul166(){ return 1 + magpieLayers166()*MANCHU166.magpie166.perDmg; }
 function magpieSpdMul166(){ return 1 + magpieLayers166()*MANCHU166.magpie166.perSpd; }
 function magpieBurstDmg166(){return _nhOpProp("juque166",()=>MANCHU166.magpie166,"opBurstDmg","burstDmg");}
 function magpieBurstRadius166(){ return _nhOpProp("shique166",()=>MANCHU166.magpie166,"opBurstRadius","burstRadius"); }
 function magpieHitLoss166(){ return _nhRuneProp("manchuWard166",()=>MANCHU166.magpie166,"runeHitLoss","hitLoss"); }
-function manchuHurt166(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
+function manchuHurt166(dmg,label,col){return _nhHurt(dmg,label,col);}
 function magpieBurst166(){ if(!G||!G.player||!G.enemies) return 0; const c=manchuState166(); const p=G.player, r=magpieBurstRadius166(), dmg=magpieBurstDmg166(); let n=0;
   if(c) c.bursting=1;
   for(const e of G.enemies){ if(!e||e.dead) continue; if(Math.hypot(e.x-p.x,e.y-p.y)<=r){ e.hp-=dmg; n++; dmgNum(e.x,e.y-(e.r||14)-20,"鵲靈爆發 −"+dmg,"#d8f4e4",true); if(e.hp<=0 && !e.dead){ try{ killEnemy(e); }catch(err){ e.dead=true; } } } }
   if(c) c.bursting=0;
   return n; } /* WAVE-166-MANCHU 鵲靈共鳴：疊滿清空＋鵲靈爆發 */
 function magpieOnPlayerHit166(e,dmg){return _nhTwinHit("manchu166",()=>magpieHitLoss166(),dmg);} /* WAVE-166-MANCHU：受擊鵲靈層 −1（滿洲符 −0） */
-function tianchiBlastInside166(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=tianchiRadius166()); }
+function tianchiBlastInside166(st,p){return _nhInsideHypot(st,p,()=>tianchiRadius166());}
 function tianchiBlastResolve166(st,p){ if(!st||!p) return 0;
   if(tianchiBlastInside166(st,p)) return manchuHurt166(tianchiBlastDmg166(),"伊爾門重爆","#c8f0f4");
   dmgNum(p.x,p.y-46,"重爆落空・環外安全","#c8f0f4",true); return 0; } /* WAVE-166-MANCHU 伊爾門重爆 */
@@ -47628,21 +47637,21 @@ function lakeDps165(){return _nhGearRuneMin(()=>OJIBWE165.lake165,"dps","po-lake
 function lakeBlastDmg165(){return _nhGearProp("po-lake165",()=>OJIBWE165.lake165,"gearBlastDmg","blastDmg");}
 function lakeBlastTeleS165(){return _nhGearProp("po-lakehear165",()=>OJIBWE165.lake165,"gearBlastTeleS","blastTeleS");}
 function lakeRadius165(){ return _nhRuneProp("lakeWard165",()=>OJIBWE165.lake165,"runeRadius","radius"); }
-function pantherLayers165(){ const c=(G)?G.ojibwe165:null; return c? (c.layers||0): 0; }
+function pantherLayers165(){return _nhGCount("ojibwe165","layers");}
 function pantherCap165(){ return OJIBWE165.panther165.maxLayers; }
 function pantherDmgMul165(){ return 1 + pantherLayers165()*OJIBWE165.panther165.perDmg; }
 function pantherSpdMul165(){ return 1 + pantherLayers165()*OJIBWE165.panther165.perSpd; }
 function pantherBurstDmg165(){return _nhOpProp("jubao165",()=>OJIBWE165.panther165,"opBurstDmg","burstDmg");}
 function pantherBurstRadius165(){ return _nhOpProp("shibao165",()=>OJIBWE165.panther165,"opBurstRadius","burstRadius"); }
 function pantherHitLoss165(){ return _nhRuneProp("ojibweWard165",()=>OJIBWE165.panther165,"runeHitLoss","hitLoss"); }
-function ojibweHurt165(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
+function ojibweHurt165(dmg,label,col){return _nhHurt(dmg,label,col);}
 function pantherBurst165(){ if(!G||!G.player||!G.enemies) return 0; const c=ojibweState165(); const p=G.player, r=pantherBurstRadius165(), dmg=pantherBurstDmg165(); let n=0;
   if(c) c.bursting=1;
   for(const e of G.enemies){ if(!e||e.dead) continue; if(Math.hypot(e.x-p.x,e.y-p.y)<=r){ e.hp-=dmg; n++; dmgNum(e.x,e.y-(e.r||14)-20,"豹魂爆發 −"+dmg,"#d8f4e4",true); if(e.hp<=0 && !e.dead){ try{ killEnemy(e); }catch(err){ e.dead=true; } } } }
   if(c) c.bursting=0;
   return n; } /* WAVE-165-OJIBWE 豹魂共鳴：疊滿清空＋豹魂爆發 */
 function pantherOnPlayerHit165(e,dmg){return _nhTwinHit("ojibwe165",()=>pantherHitLoss165(),dmg);} /* WAVE-165-OJIBWE：受擊豹魂層 −1（奧吉布瓦符 −0） */
-function lakeBlastInside165(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=lakeRadius165()); }
+function lakeBlastInside165(st,p){return _nhInsideHypot(st,p,()=>lakeRadius165());}
 function lakeBlastResolve165(st,p){ if(!st||!p) return 0;
   if(lakeBlastInside165(st,p)) return ojibweHurt165(lakeBlastDmg165(),"湖嘯重爆","#c8f0f4");
   dmgNum(p.x,p.y-46,"重爆落空・環外安全","#c8f0f4",true); return 0; } /* WAVE-165-OJIBWE 湖嘯重爆 */
@@ -47723,13 +47732,13 @@ function orpheusBlastTeleS164(){return _nhOpProp("tingqin164",()=>THRACIAN164.or
 function orpheusRadius164(){ return _nhRuneProp("orpheusWard164",()=>THRACIAN164.orpheus164,"runeRadius","radius"); }
 function bendisMarkWindowS164(){return _nhOpProp("shiyue164",()=>THRACIAN164.bendis164,"opMarkWindowS","markWindowS");}
 function bendisMarkJade164(){return _nhGearProp("po-bendis164",()=>THRACIAN164.bendis164,"gearMarkJade","markJade");}
-function bendisLayers164(){ const c=(G)?G.thracian164:null; return c? (c.layers||0): 0; }
+function bendisLayers164(){return _nhGCount("thracian164","layers");}
 function bendisCap164(){ return THRACIAN164.bendis164.maxLayers; }
 function bendisDmgMul164(){ return 1 + bendisLayers164()*THRACIAN164.bendis164.perDmg; }
 function bendisHitLoss164(){ return _nhRuneProp("thracianWard164",()=>THRACIAN164.bendis164,"runeHitLoss","hitLoss"); }
-function thracianHurt164(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
+function thracianHurt164(dmg,label,col){return _nhHurt(dmg,label,col);}
 function bendisOnPlayerHit164(e, dmg){ const c=(G)?G.thracian164:null; if(!c||!(c.layers>0)) return 0; if(!e || e.type!=="moonhound164" || !(dmg>0)) return c.layers; c.layers=Math.max(0,(c.layers||0)-bendisHitLoss164()); return c.layers; } /* WAVE-164-THRACIAN：俾月犬打中月狩層 −1（色雷斯符 −0） */
-function orpheusBlastInside164(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=orpheusRadius164()); }
+function orpheusBlastInside164(st,p){return _nhInsideHypot(st,p,()=>orpheusRadius164());}
 function orpheusBlastResolve164(st,p){ if(!st||!p) return 0;
   if(orpheusBlastInside164(st,p)) return thracianHurt164(orpheusBlastDmg164(),"琴音重爆","#e8dcf8");
   dmgNum(p.x,p.y-46,"重爆落空・環外安全","#e8dcf8",true); return 0; } /* WAVE-164-THRACIAN 琴音重爆 */
@@ -47817,18 +47826,18 @@ function goldtouchSpdMul163(){ if(phrygiaGoldtouchPhase163()!=="pressure") retur
 function goldtouchSlamDmg163(){return _nhGearProp("po-goldtouch163",()=>PHRYGIA163.goldtouch163,"gearSlamDmg","slamDmg");}
 function goldtouchSlamTeleS163(){return _nhOpProp("tingjin163",()=>PHRYGIA163.goldtouch163,"opSlamTeleS","slamTeleS");}
 function goldtouchRadius163(){ return _nhRuneProp("goldtouchWard163",()=>PHRYGIA163.goldtouch163,"runeRadius","radius"); }
-function knotStacks163(){ const c=(G)?G.phrygia163:null; return c? (c.stacks||0): 0; }
+function knotStacks163(){return _nhGCount("phrygia163","stacks");}
 function knotCap163(){return _nhGearProp("po-knot163",()=>PHRYGIA163.knot163,"gearMaxStacks","maxStacks");}
 function knotDmgMul163(){ return 1 + knotStacks163()*PHRYGIA163.knot163.perDmg; }
 function knotSpdMul163(){ return 1 - knotStacks163()*PHRYGIA163.knot163.perSpd; }
 function knotBurstRadius163(){ return _nhOpProp("shijie163",()=>PHRYGIA163.knot163,"opBurstRadius","burstRadius"); }
 function knotHitLoss163(){ return _nhRuneProp("phrygiaWard163",()=>PHRYGIA163.knot163,"runeHitLoss","hitLoss"); }
-function phrygiaHurt163(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
+function phrygiaHurt163(dmg,label,col){return _nhHurt(dmg,label,col);}
 function knotBurst163(){ if(!G||!G.player||!G.enemies) return 0; const p=G.player, r=knotBurstRadius163(); let n=0;
   for(const e of G.enemies){ if(!e||e.dead) continue; if(Math.hypot(e.x-p.x,e.y-p.y)<=r){ e.hp-=PHRYGIA163.knot163.burstDmg; n++; dmgNum(e.x,e.y-(e.r||14)-20,"斷結爆發 −"+PHRYGIA163.knot163.burstDmg,"#ffe9a0",true); if(e.hp<=0 && !e.dead){ try{ killEnemy(e); }catch(err){ e.dead=true; } } } }
   return n; } /* WAVE-163-PHRYGIA 戈爾迪烏姆之結：疊滿清空＋斷結爆發 */
 function knotOnPlayerHit163(e, dmg){ const c=(G)?G.phrygia163:null; if(!c||!(c.stacks>0)) return 0; c.stacks=Math.max(0,(c.stacks||0)-knotHitLoss163()); return c.stacks; } /* WAVE-163-PHRYGIA：受擊結層 −1（弗里吉亞符 −0） */
-function goldtouchSlamInside163(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=goldtouchRadius163()); }
+function goldtouchSlamInside163(st,p){return _nhInsideHypot(st,p,()=>goldtouchRadius163());}
 function goldtouchSlamResolve163(st,p){ if(!st||!p) return 0;
   if(goldtouchSlamInside163(st,p)) return phrygiaHurt163(goldtouchSlamDmg163(),"金掌重砸","#fff3c4");
   dmgNum(p.x,p.y-46,"重砸落空・環外安全","#fff3c4",true); return 0; } /* WAVE-163-PHRYGIA 金掌重砸 */
@@ -47900,18 +47909,18 @@ function sharktideDps162(){return _nhGearRuneMin(()=>FIJI162.sharktide162,"dps",
 function sharktideSlamDmg162(){return _nhGearProp("po-sharktide162",()=>FIJI162.sharktide162,"gearSlamDmg","slamDmg");}
 function sharktideSlamTeleS162(){return _nhOpProp("tingsha162",()=>FIJI162.sharktide162,"opSlamTeleS","slamTeleS");}
 function sharktideRadius162(){ return _nhRuneProp("sharktideWard162",()=>FIJI162.sharktide162,"runeRadius","radius"); }
-function sharksoulStacks162(){ const c=(G)?G.fiji162:null; return c? (c.stacks||0): 0; }
+function sharksoulStacks162(){return _nhGCount("fiji162","stacks");}
 function sharksoulCap162(){return _nhGearProp("po-sharksoul162",()=>FIJI162.sharksoul162,"gearMaxStacks","maxStacks");}
 function sharksoulDmgMul162(){ return 1 + sharksoulStacks162()*FIJI162.sharksoul162.perDmg; }
 function sharksoulSpdMul162(){ return 1 + sharksoulStacks162()*FIJI162.sharksoul162.perSpd; }
 function sharksoulBurstRadius162(){ return ((hasOp("shisha162"))||(hasRuneCond("sharksoulWard162")))? FIJI162.sharksoul162.opBurstRadius : FIJI162.sharksoul162.burstRadius; }
 function sharksoulHitLoss162(){ return ((hasRuneCond("sharktideWard162")||hasRuneCond("sharksoulWard162")))? FIJI162.sharksoul162.runeHitLoss : FIJI162.sharksoul162.hitLoss; }
-function fijiHurt162(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
+function fijiHurt162(dmg,label,col){return _nhHurt(dmg,label,col);}
 function sharksoulBurst162(){ if(!G||!G.player||!G.enemies) return 0; const p=G.player, r=sharksoulBurstRadius162(); let n=0;
   for(const e of G.enemies){ if(!e||e.dead) continue; if(Math.hypot(e.x-p.x,e.y-p.y)<=r){ e.hp-=FIJI162.sharksoul162.burstDmg; n++; dmgNum(e.x,e.y-(e.r||14)-20,"鯊魂爆發 −"+FIJI162.sharksoul162.burstDmg,"#ffe9a0",true); if(e.hp<=0 && !e.dead){ try{ killEnemy(e); }catch(err){ e.dead=true; } } } }
   return n; } /* WAVE-162-FIJI 鯊魂共鳴：疊滿清空＋鯊魂爆發 */
 function sharksoulOnPlayerHit162(e, dmg){ const c=(G)?G.fiji162:null; if(!c||!(c.stacks>0)) return 0; c.stacks=Math.max(0,(c.stacks||0)-sharksoulHitLoss162()); return c.stacks; } /* WAVE-162-FIJI：受擊 −1 層（鯊潮符／鯊魂符 −0） */
-function sharktideSlamInside162(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=sharktideRadius162()); }
+function sharktideSlamInside162(st,p){return _nhInsideHypot(st,p,()=>sharktideRadius162());}
 function sharktideSlamResolve162(st,p){ if(!st||!p) return 0;
   if(sharktideSlamInside162(st,p)) return fijiHurt162(sharktideSlamDmg162(),"鯊潮重砸","#dff6f2");
   dmgNum(p.x,p.y-46,"重砸落空・環外安全","#dff6f2",true); return 0; } /* WAVE-162-FIJI 鯊潮重砸 */
@@ -47982,18 +47991,18 @@ function tsunamiDps161(){return _nhGearRuneMin(()=>SAMOA161.tsunami161,"dps","po
 function tsunamiSlamDmg161(){return _nhGearProp("po-tsunami161",()=>SAMOA161.tsunami161,"gearSlamDmg","slamDmg");}
 function tsunamiSlamTeleS161(){return _nhOpProp("tinglang161",()=>SAMOA161.tsunami161,"opSlamTeleS","slamTeleS");}
 function tsunamiRadius161(){ return _nhRuneProp("tsunamiWard161",()=>SAMOA161.tsunami161,"runeRadius","radius"); }
-function aituStacks161(){ const c=(G)?G.samoa161:null; return c? (c.stacks||0): 0; }
+function aituStacks161(){return _nhGCount("samoa161","stacks");}
 function aituCap161(){return _nhGearProp("po-aitu161",()=>SAMOA161.aitu161,"gearMaxStacks","maxStacks");}
 function aituDmgMul161(){ return 1 + aituStacks161()*SAMOA161.aitu161.perDmg; }
 function aituSpdMul161(){ return 1 + aituStacks161()*SAMOA161.aitu161.perSpd; }
 function aituBurstRadius161(){ return _nhOpProp("shiai161",()=>SAMOA161.aitu161,"opBurstRadius","burstRadius"); }
 function aituHitLoss161(){ return _nhRuneProp("tsunamiWard161",()=>SAMOA161.aitu161,"runeHitLoss","hitLoss"); }
-function samoaHurt161(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
+function samoaHurt161(dmg,label,col){return _nhHurt(dmg,label,col);}
 function aituBurst161(){ if(!G||!G.player||!G.enemies) return 0; const p=G.player, r=aituBurstRadius161(); let n=0;
   for(const e of G.enemies){ if(!e||e.dead) continue; if(Math.hypot(e.x-p.x,e.y-p.y)<=r){ e.hp-=SAMOA161.aitu161.burstDmg; n++; dmgNum(e.x,e.y-(e.r||14)-20,"艾圖爆發 −"+SAMOA161.aitu161.burstDmg,"#ffe9a0",true); if(e.hp<=0 && !e.dead){ try{ killEnemy(e); }catch(err){ e.dead=true; } } } }
   return n; } /* WAVE-161-SAMOA AITU_RESONANCE161：疊滿清空＋艾圖爆發 */
 function aituOnPlayerHit161(e, dmg){ const c=(G)?G.samoa161:null; if(!c||!(c.stacks>0)) return 0; c.stacks=Math.max(0,(c.stacks||0)-aituHitLoss161()); return c.stacks; } /* WAVE-161-SAMOA：受擊 −1 層（海嘯符 −0） */
-function tsunamiSlamInside161(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=tsunamiRadius161()); }
+function tsunamiSlamInside161(st,p){return _nhInsideHypot(st,p,()=>tsunamiRadius161());}
 function tsunamiSlamResolve161(st,p){ if(!st||!p) return 0;
   if(tsunamiSlamInside161(st,p)) return samoaHurt161(tsunamiSlamDmg161(),"海嘯重砸","#dff2f8");
   dmgNum(p.x,p.y-46,"重砸落空・環外安全","#dff2f8",true); return 0; } /* WAVE-161-SAMOA 海嘯重砸 */
@@ -48064,18 +48073,18 @@ function tideDps160(){return _nhGearRuneMin(()=>DREAM160.tide160,"dps","po-tide1
 function tideSlamDmg160(){return _nhGearProp("po-tide160",()=>DREAM160.tide160,"gearSlamDmg","slamDmg");}
 function tideSlamTeleS160(){return _nhOpProp("tingchao160",()=>DREAM160.tide160,"opSlamTeleS","slamTeleS");}
 function tideRadius160(){ return _nhRuneProp("rainbowWard160",()=>DREAM160.tide160,"runeRadius","radius"); }
-function rainbowStacks160(){ const c=(G)?G.dream160:null; return c? (c.stacks||0): 0; }
+function rainbowStacks160(){return _nhGCount("dream160","stacks");}
 function rainbowCap160(){return _nhGearProp("po-rainbow160",()=>DREAM160.rainbow160,"gearMaxStacks","maxStacks");}
 function rainbowDmgMul160(){ return 1 + rainbowStacks160()*DREAM160.rainbow160.perDmg; }
 function rainbowSpdMul160(){ return 1 + rainbowStacks160()*DREAM160.rainbow160.perSpd; }
 function rainbowBurstRadius160(){ return _nhOpProp("shihong160",()=>DREAM160.rainbow160,"opBurstRadius","burstRadius"); }
 function rainbowHitLoss160(){ return _nhRuneProp("rainbowWard160",()=>DREAM160.rainbow160,"runeHitLoss","hitLoss"); }
-function dreamHurt160(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
+function dreamHurt160(dmg,label,col){return _nhHurt(dmg,label,col);}
 function rainbowBurst160(){ if(!G||!G.player||!G.enemies) return 0; const p=G.player, r=rainbowBurstRadius160(); let n=0;
   for(const e of G.enemies){ if(!e||e.dead) continue; if(Math.hypot(e.x-p.x,e.y-p.y)<=r){ e.hp-=DREAM160.rainbow160.burstDmg; n++; dmgNum(e.x,e.y-(e.r||14)-20,"彩虹爆發 −"+DREAM160.rainbow160.burstDmg,"#ffe9a0",true); if(e.hp<=0 && !e.dead){ try{ killEnemy(e); }catch(err){ e.dead=true; } } } }
   return n; } /* WAVE-160-DREAMTIME RAINBOW_RESONANCE160：疊滿清空＋彩虹爆發 */
 function rainbowOnPlayerHit160(e, dmg){ const c=(G)?G.dream160:null; if(!c||!(c.stacks>0)) return 0; c.stacks=Math.max(0,(c.stacks||0)-rainbowHitLoss160()); return c.stacks; } /* WAVE-160-DREAMTIME：受擊 −1 層（彩虹符 −0） */
-function tideSlamInside160(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=tideRadius160()); }
+function tideSlamInside160(st,p){return _nhInsideHypot(st,p,()=>tideRadius160());}
 function tideSlamResolve160(st,p){ if(!st||!p) return 0;
   if(tideSlamInside160(st,p)) return dreamHurt160(tideSlamDmg160(),"潮汐重砸","#dff2f8");
   dmgNum(p.x,p.y-46,"重砸落空・環外安全","#dff2f8",true); return 0; } /* WAVE-160-DREAMTIME 潮汐重砸 */
@@ -48146,18 +48155,18 @@ function moonDps159(){return _nhGearRuneMin(()=>MOCHE159.moon159,"dps","po-moon1
 function moonSlamDmg159(){return _nhGearProp("po-moon159",()=>MOCHE159.moon159,"gearSlamDmg","slamDmg");}
 function moonSlamTeleS159(){return _nhOpProp("biji159",()=>MOCHE159.moon159,"opSlamTeleS","slamTeleS");}
 function moonRadius159(){ return _nhRuneProp("moonWard159",()=>MOCHE159.moon159,"runeRadius","radius"); }
-function bloodStacks159(){ const c=(G)?G.moche159:null; return c? (c.stacks||0): 0; }
+function bloodStacks159(){return _nhGCount("moche159","stacks");}
 function bloodCap159(){return _nhGearProp("po-blood159",()=>MOCHE159.blood159,"gearMaxStacks","maxStacks");}
 function bloodDmgMul159(){ return 1 + bloodStacks159()*MOCHE159.blood159.perDmg; }
 function bloodSpdMul159(){ return 1 + bloodStacks159()*MOCHE159.blood159.perSpd; }
 function bloodBurstRadius159(){ return _nhOpProp("shixue159",()=>MOCHE159.blood159,"opBurstRadius","burstRadius"); }
 function bloodHitLoss159(){ return _nhRuneProp("bloodWard159",()=>MOCHE159.blood159,"runeHitLoss","hitLoss"); }
-function mocheHurt159(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
+function mocheHurt159(dmg,label,col){return _nhHurt(dmg,label,col);}
 function bloodBurst159(){ if(!G||!G.player||!G.enemies) return 0; const p=G.player, r=bloodBurstRadius159(); let n=0;
   for(const e of G.enemies){ if(!e||e.dead) continue; if(Math.hypot(e.x-p.x,e.y-p.y)<=r){ e.hp-=MOCHE159.blood159.burstDmg; n++; dmgNum(e.x,e.y-(e.r||14)-20,"祭血爆發 −"+MOCHE159.blood159.burstDmg,"#d8c8a8",true); if(e.hp<=0 && !e.dead){ try{ killEnemy(e); }catch(err){ e.dead=true; } } } }
   return n; } /* WAVE-159-MOCHE BLOOD_RESONANCE159：疊滿清空＋祭血爆發 */
 function bloodOnPlayerHit159(e, dmg){ const c=(G)?G.moche159:null; if(!c||!(c.stacks>0)) return 0; c.stacks=Math.max(0,(c.stacks||0)-bloodHitLoss159()); return c.stacks; } /* WAVE-159-MOCHE：受擊 −1 層（祭血符 −0） */
-function moonSlamInside159(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=moonRadius159()); }
+function moonSlamInside159(st,p){return _nhInsideHypot(st,p,()=>moonRadius159());}
 function moonSlamResolve159(st,p){ if(!st||!p) return 0;
   if(moonSlamInside159(st,p)) return mocheHurt159(moonSlamDmg159(),"月祭重砸","#c8b8e8");
   dmgNum(p.x,p.y-46,"重砸落空・環外安全","#c8b8e8",true); return 0; } /* WAVE-159-MOCHE 月祭重砸 */
@@ -48228,18 +48237,18 @@ function shadowDps158(){return _nhGearRuneMin(()=>CHOCTAW158.shadow158,"dps","po
 function shadowSlamDmg158(){return _nhGearProp("po-shadow158",()=>CHOCTAW158.shadow158,"gearSlamDmg","slamDmg");}
 function shadowSlamTeleS158(){return _nhOpProp("bishi158",()=>CHOCTAW158.shadow158,"opSlamTeleS","slamTeleS");}
 function shadowRadius158(){ return _nhRuneProp("shadowWard158",()=>CHOCTAW158.shadow158,"runeRadius","radius"); }
-function moundStacks158(){ const c=(G)?G.choctaw158:null; return c? (c.stacks||0): 0; }
+function moundStacks158(){return _nhGCount("choctaw158","stacks");}
 function moundCap158(){return _nhGearProp("po-mound158",()=>CHOCTAW158.mound158,"gearMaxStacks","maxStacks");}
 function moundDmgMul158(){ return 1 + moundStacks158()*CHOCTAW158.mound158.perDmg; }
 function moundSpdMul158(){ return 1 + moundStacks158()*CHOCTAW158.mound158.perSpd; }
 function moundBurstRadius158(){ return _nhOpProp("shiqiu158",()=>CHOCTAW158.mound158,"opBurstRadius","burstRadius"); }
 function moundHitLoss158(){ return _nhRuneProp("moundWard158",()=>CHOCTAW158.mound158,"runeHitLoss","hitLoss"); }
-function choctawHurt158(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
+function choctawHurt158(dmg,label,col){return _nhHurt(dmg,label,col);}
 function moundBurst158(){ if(!G||!G.player||!G.enemies) return 0; const p=G.player, r=moundBurstRadius158(); let n=0;
   for(const e of G.enemies){ if(!e||e.dead) continue; if(Math.hypot(e.x-p.x,e.y-p.y)<=r){ e.hp-=CHOCTAW158.mound158.burstDmg; n++; dmgNum(e.x,e.y-(e.r||14)-20,"丘靈爆發 −"+CHOCTAW158.mound158.burstDmg,"#d8c8a8",true); if(e.hp<=0 && !e.dead){ try{ killEnemy(e); }catch(err){ e.dead=true; } } } }
   return n; } /* WAVE-158-CHOCTAW MOUND_RESONANCE158：疊滿清空＋丘靈爆發 */
 function moundOnPlayerHit158(e, dmg){ const c=(G)?G.choctaw158:null; if(!c||!(c.stacks>0)) return 0; c.stacks=Math.max(0,(c.stacks||0)-moundHitLoss158()); return c.stacks; } /* WAVE-158-CHOCTAW：受擊 −1 層（丘靈符 −0） */
-function shadowSlamInside158(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=shadowRadius158()); }
+function shadowSlamInside158(st,p){return _nhInsideHypot(st,p,()=>shadowRadius158());}
 function shadowSlamResolve158(st,p){ if(!st||!p) return 0;
   if(shadowSlamInside158(st,p)) return choctawHurt158(shadowSlamDmg158(),"影蝕重砸","#c8b8e8");
   dmgNum(p.x,p.y-46,"重砸落空・環外安全","#c8b8e8",true); return 0; } /* WAVE-158-CHOCTAW 影蝕重砸 */
@@ -48309,18 +48318,18 @@ function judgeDps157(){return _nhGearRuneMin(()=>HMONG157.judge157,"dps","po-jud
 function judgeSlamDmg157(){return _nhGearProp("po-judge157",()=>HMONG157.judge157,"gearSlamDmg","slamDmg");}
 function judgeSlamTeleS157(){return _nhOpProp("bipan157",()=>HMONG157.judge157,"opSlamTeleS","slamTeleS");}
 function judgeRadius157(){ return _nhRuneProp("judgeWard157",()=>HMONG157.judge157,"runeRadius","radius"); }
-function neebStacks157(){ const c=(G)?G.hmong157:null; return c? (c.stacks||0): 0; }
+function neebStacks157(){return _nhGCount("hmong157","stacks");}
 function neebCap157(){return _nhGearProp("po-neeb157",()=>HMONG157.neeb157,"gearMaxStacks","maxStacks");}
 function neebDmgMul157(){ return 1 + neebStacks157()*HMONG157.neeb157.perDmg; }
 function neebSpdMul157(){ return 1 + neebStacks157()*HMONG157.neeb157.perSpd; }
 function neebBurstRadius157(){ return _nhOpProp("shiling157",()=>HMONG157.neeb157,"opBurstRadius","burstRadius"); }
 function neebHitLoss157(){ return _nhRuneProp("neebWard157",()=>HMONG157.neeb157,"runeHitLoss","hitLoss"); }
-function hmongHurt157(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
+function hmongHurt157(dmg,label,col){return _nhHurt(dmg,label,col);}
 function neebBurst157(){ if(!G||!G.player||!G.enemies) return 0; const p=G.player, r=neebBurstRadius157(); let n=0;
   for(const e of G.enemies){ if(!e||e.dead) continue; if(Math.hypot(e.x-p.x,e.y-p.y)<=r){ e.hp-=HMONG157.neeb157.burstDmg; n++; dmgNum(e.x,e.y-(e.r||14)-20,"靈助爆發 −"+HMONG157.neeb157.burstDmg,"#a8d8e8",true); if(e.hp<=0 && !e.dead){ try{ killEnemy(e); }catch(err){ e.dead=true; } } } }
   return n; } /* WAVE-157-HMONG NEEB_RESONANCE157：疊滿清空＋小範圍魂爆 */
 function neebOnPlayerHit157(e, dmg){ const c=(G)?G.hmong157:null; if(!c||!(c.stacks>0)) return 0; c.stacks=Math.max(0,(c.stacks||0)-neebHitLoss157()); return c.stacks; } /* WAVE-157-HMONG：受擊 −2 層（靈助符 −1） */
-function judgeSlamInside157(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=judgeRadius157()); }
+function judgeSlamInside157(st,p){return _nhInsideHypot(st,p,()=>judgeRadius157());}
 function judgeSlamResolve157(st,p){ if(!st||!p) return 0;
   if(judgeSlamInside157(st,p)) return hmongHurt157(judgeSlamDmg157(),"判魂重砸","#e8d0a8");
   dmgNum(p.x,p.y-46,"重砸落空・環外安全","#e8d0a8",true); return 0; } /* WAVE-157-HMONG 判魂重砸 */
@@ -48390,16 +48399,16 @@ function seminoleSwampPhase156(){return _nhGatePhase(()=>seminoleGateOpen156(),x
 function swampPhaseLeftS156(){ if(!G) return 0; const x=(G.time||0)%swampCycleS156(); const ph=swampPhaseAt156(x); if(ph==="calm") return Math.max(0, SEMINOLE156.swamp156.calmS-x); if(ph==="warn") return Math.max(0, SEMINOLE156.swamp156.calmS+swampWarnS156()-x); return Math.max(0, swampCycleS156()-x); }
 function swampAtkMul156(e){ if(!e||!isSeminole156Type(e.type)) return 1; if(seminoleSwampPhase156()!=="swamp") return 1; let f=SEMINOLE156.swamp156.atkMul; if(gearTier("po-swamp156")>0) f=Math.min(f, SEMINOLE156.swamp156.gearAtkMul); if(hasRuneCond("swampWard156")) f=Math.min(f, SEMINOLE156.swamp156.runeAtkMul); return f; }
 function swampMarkMul156(e){ if(!e||!isSeminole156Type(e.type)) return 1; if(seminoleSwampPhase156()!=="swamp") return 1; let m=SEMINOLE156.swamp156.markMul; if(gearTier("po-swamp156")>0) m=Math.min(m, SEMINOLE156.swamp156.gearMarkMul); if(hasRuneCond("swampWard156")) m=Math.min(m, SEMINOLE156.swamp156.runeMarkMul); return m; }
-function owlStacks156(){ const c=(G)?G.seminole156:null; return c? (c.stacks||0): 0; }
+function owlStacks156(){return _nhGCount("seminole156","stacks");}
 function owlPerStack156(){return _nhGearRuneMin(()=>SEMINOLE156.owl156,"perStack","po-owl156","owlWard156");}
 function owlFullDmg156(){return _nhGearRuneMin(()=>SEMINOLE156.owl156,"fullDmg","po-owl156","owlWard156");}
 function owlSlamDmg156(){return _nhGearProp("po-owl156",()=>SEMINOLE156.owl156,"gearSlamDmg","slamDmg");}
 function owlTeleS156(){return _nhOpProp("shixiao156",()=>SEMINOLE156.owl156,"opTeleS","teleS");}
 function owlRadius156(){ return _nhRuneProp("owlWard156",()=>SEMINOLE156.owl156,"runeRadius","radius"); }
 function owlMarkMul156(e){ if(!e||!isEvil156Type(e.type)) return 1; return 1 + owlStacks156()*owlPerStack156(); }
-function seminoleHurt156(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
+function seminoleHurt156(dmg,label,col){return _nhHurt(dmg,label,col);}
 function owlOnPlayerHit156(e, dmg){ if(!e||!isEvil156Type(e.type)) return 0; if(!G||!G.player) return 0; if(!seminoleGateOpen156()) return 0; const c=seminoleState156(); if(!c) return 0; c.stacks=(c.stacks||0)+1; if(c.stacks>=SEMINOLE156.owl156.maxStacks){ c.stacks=0; seminoleHurt156(owlFullDmg156(),"梟影疊滿","#f4e8ec"); return 2; } return 1; } /* WAVE-156-SEMINOLE OWL_STACK156：疊滿清空＋爆發 */
-function owlSlamInside156(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=owlRadius156()); }
+function owlSlamInside156(st,p){return _nhInsideHypot(st,p,()=>owlRadius156());}
 function owlSlamResolve156(st,p){ if(!st||!p) return 0;
   if(owlSlamInside156(st,p)) return seminoleHurt156(owlSlamDmg156(),"梟影重砸","#e8c8d0");
   dmgNum(p.x,p.y-46,"重砸落空・環外安全","#e8c8d0",true); return 0; } /* WAVE-156-SEMINOLE OWL_SLAM156 */
@@ -48467,16 +48476,16 @@ function komiForestPhase155(){return _nhGatePhase(()=>komiGateOpen155(),x=>fores
 function forestPhaseLeftS155(){ if(!G) return 0; const x=(G.time||0)%forestCycleS155(); const ph=forestPhaseAt155(x); if(ph==="calm") return Math.max(0, KOMI155.forest155.calmS-x); if(ph==="warn") return Math.max(0, KOMI155.forest155.calmS+forestWarnS155()-x); return Math.max(0, forestCycleS155()-x); }
 function forestAtkMul155(e){ if(!e||!isKomi155Type(e.type)) return 1; if(komiForestPhase155()!=="forest") return 1; let f=KOMI155.forest155.atkMul; if(gearTier("po-forest155")>0) f=Math.min(f, KOMI155.forest155.gearAtkMul); if(hasRuneCond("forestWard155")) f=Math.min(f, KOMI155.forest155.runeAtkMul); return f; }
 function forestMarkMul155(e){ if(!e||!isKomi155Type(e.type)) return 1; if(komiForestPhase155()!=="forest") return 1; let m=KOMI155.forest155.markMul; if(gearTier("po-forest155")>0) m=Math.min(m, KOMI155.forest155.gearMarkMul); if(hasRuneCond("forestWard155")) m=Math.min(m, KOMI155.forest155.runeMarkMul); return m; }
-function evilStacks155(){ const c=(G)?G.komi155:null; return c? (c.stacks||0): 0; }
+function evilStacks155(){return _nhGCount("komi155","stacks");}
 function evilPerStack155(){return _nhGearRuneMin(()=>KOMI155.evil155,"perStack","po-evil155","evilWard155");}
 function evilFullDmg155(){return _nhGearRuneMin(()=>KOMI155.evil155,"fullDmg","po-evil155","evilWard155");}
 function evilSlamDmg155(){return _nhGearProp("po-evil155",()=>KOMI155.evil155,"gearSlamDmg","slamDmg");}
 function evilTeleS155(){return _nhOpProp("shixie155",()=>KOMI155.evil155,"opTeleS","teleS");}
 function evilRadius155(){ return _nhRuneProp("evilWard155",()=>KOMI155.evil155,"runeRadius","radius"); }
 function evilMarkMul155(e){ if(!e||!isEvil155Type(e.type)) return 1; return 1 + evilStacks155()*evilPerStack155(); }
-function komiHurt155(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
+function komiHurt155(dmg,label,col){return _nhHurt(dmg,label,col);}
 function evilOnPlayerHit155(e, dmg){ if(!e||!isEvil155Type(e.type)) return 0; if(!G||!G.player) return 0; if(!komiGateOpen155()) return 0; const c=komiState155(); if(!c) return 0; c.stacks=(c.stacks||0)+1; if(c.stacks>=KOMI155.evil155.maxStacks){ c.stacks=0; komiHurt155(evilFullDmg155(),"邪神疊滿","#f4e8ec"); return 2; } return 1; } /* WAVE-155-KOMI EVIL_STACK155：疊滿清空＋爆發 */
-function evilSlamInside155(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=evilRadius155()); }
+function evilSlamInside155(st,p){return _nhInsideHypot(st,p,()=>evilRadius155());}
 function evilSlamResolve155(st,p){ if(!st||!p) return 0;
   if(evilSlamInside155(st,p)) return komiHurt155(evilSlamDmg155(),"邪神重砸","#e8c8d0");
   dmgNum(p.x,p.y-46,"重砸落空・環外安全","#e8c8d0",true); return 0; } /* WAVE-155-KOMI EVIL_SLAM155 */
@@ -48549,12 +48558,12 @@ function coilDmg154(){return _nhGearProp("po-coil154",()=>KHASI154.coil,"gearDmg
 function fallsDmg154(){return _nhGearProp("po-coil154",()=>KHASI154.falls,"gearDmg","dmg");}
 function coilSlowMul154(){return _nhGearProp("po-coil154",()=>KHASI154.coil,"gearSlowMul","slowMul");}
 function mistSlideMul154(){return _nhGearProp("po-mist154",()=>KHASI154.mist,"gearSlideMul","slideMul");}
-function khasiHurt154(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
-function coilInside154(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=coilRadius154()); }
+function khasiHurt154(dmg,label,col){return _nhHurt(dmg,label,col);}
+function coilInside154(st,p){return _nhInsideHypot(st,p,()=>coilRadius154());}
 function coilResolve154(st,p){ if(!st||!p) return 0;
   if(coilInside154(st,p)){ const c=khasiState154(); if(c) c.slowLeft=KHASI154.coil.slowS; return khasiHurt154(coilDmg154(),"烏斯林絞圈","#e8f4f8"); }
   dmgNum(p.x,p.y-46,"絞圈落空・圈外安全","#e8f4f8",true); return 0; } /* WAVE-154-KHASI THLEN_COIL154 */
-function fallsInside154(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=fallsRadius154()); }
+function fallsInside154(st,p){return _nhInsideHypot(st,p,()=>fallsRadius154());}
 function fallsResolve154(st,p){ if(!st||!p) return 0;
   if(fallsInside154(st,p)) return khasiHurt154(fallsDmg154(),"瀑落重砸","#bfe0f0");
   dmgNum(p.x,p.y-46,"瀑落落空・環外安全","#bfe0f0",true); return 0; } /* WAVE-154-KHASI THLEN_FALLS154 */
@@ -48633,12 +48642,12 @@ function flameDmg153(){return _nhGearProp("po-flame153",()=>UZBEK153.flame,"gear
 function tailDmg153(){return _nhGearProp("po-flame153",()=>UZBEK153.tail,"gearDmg","dmg");}
 function flameSlowMul153(){return _nhGearProp("po-flame153",()=>UZBEK153.flame,"gearSlowMul","slowMul");}
 function dustSlideMul153(){return _nhGearProp("po-dust153",()=>UZBEK153.dust,"gearSlideMul","slideMul");}
-function uzbekHurt153(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
-function flameInside153(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=flameRadius153()); }
+function uzbekHurt153(dmg,label,col){return _nhHurt(dmg,label,col);}
+function flameInside153(st,p){return _nhInsideHypot(st,p,()=>flameRadius153());}
 function flameResolve153(st,p){ if(!st||!p) return 0;
   if(flameInside153(st,p)){ const c=uzbekState153(); if(c) c.slowLeft=UZBEK153.flame.slowS; return uzbekHurt153(flameDmg153(),"七首龍焰","#f6ecd8"); }
   dmgNum(p.x,p.y-46,"龍焰落空・圈外安全","#f6ecd8",true); return 0; } /* WAVE-153-UZBEK AJDAHO_FLAME153 */
-function tailInside153(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=tailRadius153()); }
+function tailInside153(st,p){return _nhInsideHypot(st,p,()=>tailRadius153());}
 function tailResolve153(st,p){ if(!st||!p) return 0;
   if(tailInside153(st,p)) return uzbekHurt153(tailDmg153(),"龍尾橫掃","#ffd8b0");
   dmgNum(p.x,p.y-46,"龍尾落空・環外安全","#ffd8b0",true); return 0; } /* WAVE-153-UZBEK AJDAHO_TAIL153 */
@@ -48716,12 +48725,12 @@ function petrifyDmg152(){return _nhGearProp("po-petrify152",()=>MALAY152.petrify
 function slamDmg152(){return _nhGearProp("po-petrify152",()=>MALAY152.slam,"gearDmg","dmg");}
 function petrifySlowMul152(){return _nhGearProp("po-petrify152",()=>MALAY152.petrify,"gearSlowMul","slowMul");}
 function oilSlideMul152(){return _nhGearProp("po-oil152",()=>MALAY152.oil,"gearSlideMul","slideMul");}
-function malayHurt152(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
-function petrifyInside152(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=petrifyRadius152()); }
+function malayHurt152(dmg,label,col){return _nhHurt(dmg,label,col);}
+function petrifyInside152(st,p){return _nhInsideHypot(st,p,()=>petrifyRadius152());}
 function petrifyResolve152(st,p){ if(!st||!p) return 0;
   if(petrifyInside152(st,p)){ const c=malayState152(); if(c) c.slowLeft=MALAY152.petrify.slowS; return malayHurt152(petrifyDmg152(),"石目凝定","#f0f6dc"); }
   dmgNum(p.x,p.y-46,"石目落空・圈外安全","#f0f6dc",true); return 0; } /* WAVE-152-MALAY SANG_PETRIFY152 */
-function slamInside152(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=slamRadius152()); }
+function slamInside152(st,p){return _nhInsideHypot(st,p,()=>slamRadius152());}
 function slamResolve152(st,p){ if(!st||!p) return 0;
   if(slamInside152(st,p)) return malayHurt152(slamDmg152(),"石拳重砸","#ffd8b0");
   dmgNum(p.x,p.y-46,"石拳落空・環外安全","#ffd8b0",true); return 0; } /* WAVE-152-MALAY SANG_SLAM152 */
@@ -48795,12 +48804,12 @@ function coilDmg151(){return _nhGearProp("po-coil151",()=>MEITEI151.coil,"gearDm
 function pounceTeleS151(){return _nhOpProp("shihu151",()=>MEITEI151.pounce,"opTeleS","teleS");} /* 識虎對策 */
 function pounceRadius151(){ return _nhRuneProp("pounceWard151",()=>MEITEI151.pounce,"runeRadius","radius"); } /* 虎撲符對策 */
 function pounceDmg151(){return _nhGearProp("po-pounce151",()=>MEITEI151.pounce,"gearDmg","dmg");} /* 避虎對策 */
-function meiteiHurt151(dmg,label,col){ const p=(G)?G.player:null; if(!p||dmg<=0) return 0; p.hp-=dmg; dmgNum(p.x,p.y-46,label+"・"+Math.round(dmg)+" 傷",col,true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } return dmg; }
+function meiteiHurt151(dmg,label,col){return _nhHurt(dmg,label,col);}
 function coilIn151(st,p){ if(!st||!p) return false; const d=Math.hypot(p.x-st.x,p.y-st.y); return d>=MEITEI151.coil.innerR && d<=coilOuterR151(); }
 function coilResolve151(st,p){ if(!st||!p) return 0;
   if(coilIn151(st,p)) return meiteiHurt151(coilDmg151(),"蛇龍盤環","#a8e8c8");
   dmgNum(p.x,p.y-46,"盤環落空・內圈／圈外安全","#a8e8c8",true); return 0; } /* WAVE-151-MEITEI PAKHANGBA_COIL151：環帶內先中盤，內圈同外圈外安全（MEITEI151.coil 單一出處，印＝計） */
-function pounceInside151(st,p){ return !!(st&&p&&Math.hypot(p.x-st.x,p.y-st.y)<=pounceRadius151()); }
+function pounceInside151(st,p){return _nhInsideHypot(st,p,()=>pounceRadius151());}
 function pounceResolve151(st,p){ if(!st||!p) return 0;
   if(pounceInside151(st,p)) return meiteiHurt151(pounceDmg151(),"虎人撲襲","#f0c8a8");
   dmgNum(p.x,p.y-46,"撲襲落空・圈外安全","#f0c8a8",true); return 0; } /* WAVE-151-MEITEI KEIBU_POUNCE151：落點圈內先中撲，圈外安全（MEITEI151.pounce 單一出處，印＝計） */
