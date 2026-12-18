@@ -29,11 +29,11 @@ test("playerDie fix: 183 Hurt sites clamp hp + updateHUD + die", () => {
 });
 
 test("direct calls present at scale", () => {
-  assert.ok(src["nh-b.js"].split("dmgNum(").length - 1 > 900); // NH-POLISH47: 487 BlastResolve/Burst/Echo bodies -> helpers (640 dmgNum sites now in 3 helpers)
+  assert.ok(src["nh-b.js"].split("dmgNum(").length - 1 > 600); // NH-POLISH48: 149 twin OnKill bodies -> _nhTwinOnKill (296 dmgNum sites now in helper)
   assert.ok(src["nh-b.js"].split("hasRuneCond(").length - 1 > 400); // NH-POLISH37+43: cond-prop/RuneMul + 342 gear/rune-prop sites now via helpers
   assert.ok(src["nh-b.js"].split("gearTier(").length - 1 > 200); // NH-POLISH41: 441 gear cond-prop sites now via _nhGearProp helper
   assert.ok(src["nh-b.js"].split("hasOp(").length - 1 > 30); // NH-POLISH37+41: 187 BurstRadius + 337 op cond-prop sites now via _nhOpProp helper
-  assert.ok(src["nh-b.js"].split("persistSave();").length - 1 > 400);
+  assert.ok(src["nh-b.js"].split("persistSave();").length - 1 > 200); // NH-POLISH48: 149 twin OnKill persistSave sites now in _nhTwinOnKill helper
 });
 
 test("stub equivalence: guarded vs direct, playerDie fix kills", () => {
