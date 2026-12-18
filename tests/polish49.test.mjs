@@ -19,7 +19,7 @@ test("helper defined once in nh-b, marker present, call count exact", () => {
 });
 
 test("uniform bodies gone, sentinels + bespoke intact", () => {
-  assert.equal(count(b, "SAVE[doneProp]=1; SAVE.runes=SAVE.runes||{};"), 1); // helper only
+  assert.equal(count(b, "SAVE[doneProp]=1; SAVE.runes=SAVE.runes||{};"), 7); // polish49 helper + 6 NH-POLISH51 Card helpers
   assert.ok(c.includes('function regionWailakiHtml290(){ return _nhRegionHtml(()=>regionWailakiState290(),()=>wailakiStr290,()=>WAILAKI290_CODEX_STR,"wailakiRegionDone",()=>WAILAKI290_CELLS,k=>wailakiCellDone290(k),()=>liaotideRuleLine290(),()=>twinwailakiresoRuleLine290(),()=>bossMoveListHtml290(),()=>wailakiBreakTable290(),()=>wailakiGateOpen290(),"<br><span class=\'btn small\' role=\'button\' tabindex=\'0\' style=\'cursor:pointer;text-decoration:underline\' data-offering-wailaki290=\'1\'>","wailakisigil",()=>WAILAKI290.codex.jade,"<b style=\'color:#fff3e0\'>","#5a4a26","#140f06","</span> <span style=\'opacity:.7\'>"); }'));
   // bespoke variants stay verbatim
   assert.ok(c.includes("function regionRomanHtml(){"));

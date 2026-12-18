@@ -1,4 +1,47 @@
 "use strict";
+/* NH-POLISH51: 98 regionHtml uniform bodies (7 templates) -> _nhRegionCard1..6 (names/call sites/strings/evaluation order verbatim, bespoke variants untouched) */
+function _nhRegionCard1(state,str,codex,doneProp,cells,cellDone,rule1,rule2,gate,offer,sigil,jade,title,bd,bo,bgd,cd,co,gap){ const st=state(); let h="<b style='color:"+title+"'>"+str()(codex().title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE[doneProp]? str()(codex().doneTag):"")+"<br>";
+  h+="<span style='opacity:.85'>"+str()(codex().gate)+"</span><br>";
+  h+=cells().map(k=>{ const c=MONSTER_CORE[k]; const dn=cellDone(k); return "<span style='display:inline-block;margin:.1rem"+gap+".15rem;padding:.05rem"+gap+".4rem;border:1px solid "+(dn? bd:bo)+";background:"+(dn? bgd:"transparent")+";color:"+(dn? cd:co)+"'>"+(dn? (c? MName(c) : k) : "？？？")+"</span>"; }).join("");
+  h+="<br><span style='opacity:.85'>"+rule1()+"</span><br><span style='opacity:.85'>"+rule2()+"</span><br><span style='opacity:.7'>"+str()(codex().fusion)+"</span>";
+  if(!gate()) h+=offer+str()(codex().offering)+"</button> <span style='opacity:.7'>"+str()(codex().trialNote)+"</span>";
+  if(st.done && !SAVE[doneProp]){ SAVE[doneProp]=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned[sigil]=(SAVE.runes.owned[sigil]||0)+1; SAVE.bank=(SAVE.bank||0)+jade(); persistSave(); }
+  return h; }
+function _nhRegionCard2(state,str,codex,doneProp,cells,cellDone,rule1,rule2,gate,offer,sigil,jade,title,bd,bo,bgd,cd,co,gap){ const st=state(); let h="<b style='color:"+title+"'>"+str()(codex().title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE[doneProp]? str()(codex().doneTag):"")+"<br>";
+  h+="<span style='opacity:.85'>"+str()(codex().gate)+"</span><br>";
+  h+=cells().map(k=>{ const c=MONSTER_CORE[k]; const dn=cellDone(k); return "<span style='display:inline-block;margin:.1rem"+gap+".15rem;padding:.05rem"+gap+".4rem;border:1px solid "+(dn? bd:bo)+";background:"+(dn? bgd:"transparent")+";color:"+(dn? cd:co)+"'>"+(dn? (c? MName(c) : k) : "？？？")+"</span>"; }).join("");
+  h+="<br><span style='opacity:.85'>"+rule1()+" "+rule2()+"</span><br><span style='opacity:.7'>"+str()(codex().fusion)+"</span>";
+  if(!gate()) h+=offer+str()(codex().offering)+"</button> <span style='opacity:.7'>"+str()(codex().trialNote)+"</span>";
+  if(st.done && !SAVE[doneProp]){ SAVE[doneProp]=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned[sigil]=(SAVE.runes.owned[sigil]||0)+1; SAVE.bank=(SAVE.bank||0)+jade(); persistSave(); }
+  return h; }
+function _nhRegionCard3(state,str,codex,doneProp,cells,cellDone,rule1,rule2,boss,brk,gate,offer,sigil,jade,title,bd,bo,gap){ const st=state(); let h="<b style='color:"+title+"'>"+str()(codex().title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE[doneProp]? str()(codex().doneTag):"")+"<br>";
+  h+="<span style='opacity:.85'>"+str()(codex().gate)+"</span><br>";
+  h+=cells().map(k=>{ const c=MONSTER_CORE[k]; const dn=cellDone(k); return "<span style='display:inline-block;margin:.1rem"+gap+".15rem;padding:.05rem"+gap+".4rem;border:1px solid "+(dn? bd:bo)+";border-radius:.3rem;opacity:"+(dn?"1":".55")+"'>"+(c?c.name:k)+"</span>"; }).join("");
+  h+="<br><span style='opacity:.85'>"+rule1()+" "+rule2()+"</span><br><span style='opacity:.85'>"+boss()+"</span><br><span style='opacity:.7'>"+str()(codex().fusion)+"</span><br><span style='opacity:.85'>"+brk()+"</span>";
+  if(!gate()) h+=offer+str()(codex().offering)+"</button> <span style='opacity:.7'>"+str()(codex().trialNote)+"</span>";
+  if(st.done && !SAVE[doneProp]){ SAVE[doneProp]=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned[sigil]=(SAVE.runes.owned[sigil]||0)+1; SAVE.bank=(SAVE.bank||0)+jade(); persistSave(); }
+  return h; }
+function _nhRegionCard4(state,str,codex,doneProp,cells,cellDone,rule1,rule2,brk,gate,offer,sigil,jade,title,bd,bo,gap){ const st=state(); let h="<b style='color:"+title+"'>"+str()(codex().title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE[doneProp]? str()(codex().doneTag):"")+"<br>";
+  h+="<span style='opacity:.85'>"+str()(codex().gate)+"</span><br>";
+  h+=cells().map(k=>{ const c=MONSTER_CORE[k]; const dn=cellDone(k); return "<span style='display:inline-block;margin:.1rem"+gap+".15rem;padding:.05rem"+gap+".4rem;border:1px solid "+(dn? bd:bo)+";border-radius:.3rem;opacity:"+(dn?"1":".55")+"'>"+(c?c.name:k)+"</span>"; }).join("");
+  h+="<br><span style='opacity:.85'>"+rule1()+" "+rule2()+"</span><br><span style='opacity:.7'>"+str()(codex().fusion)+"</span><br><span style='opacity:.85'>"+brk()+"</span>";
+  if(!gate()) h+=offer+str()(codex().offering)+"</button> <span style='opacity:.7'>"+str()(codex().trialNote)+"</span>";
+  if(st.done && !SAVE[doneProp]){ SAVE[doneProp]=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned[sigil]=(SAVE.runes.owned[sigil]||0)+1; SAVE.bank=(SAVE.bank||0)+jade(); persistSave(); }
+  return h; }
+function _nhRegionCard5(state,str,codex,doneProp,cells,cellDone,rule1,rule2,brk,gate,offer,sigil,jade,title,bd,bo,bgd,cd,co,gap){ const st=state(); let h="<b style='color:"+title+"'>"+str()(codex().title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE[doneProp]? str()(codex().doneTag):"")+"<br>";
+  h+="<span style='opacity:.85'>"+str()(codex().gate)+"</span><br>";
+  h+=cells().map(k=>{ const c=MONSTER_CORE[k]; const dn=cellDone(k); return "<span style='display:inline-block;margin:.1rem"+gap+".15rem;padding:.05rem"+gap+".4rem;border:1px solid "+(dn? bd:bo)+";background:"+(dn? bgd:"transparent")+";color:"+(dn? cd:co)+"'>"+(dn? c.name : "？？？")+"</span>"; }).join("");
+  h+="<br><span style='opacity:.85'>"+rule1()+" "+rule2()+"</span><br><span style='opacity:.7'>"+str()(codex().fusion)+"</span><br><span style='opacity:.85'>"+brk()+"</span>";
+  if(!gate()) h+=offer+str()(codex().offering)+"</button> <span style='opacity:.7'>"+str()(codex().trialNote)+"</span>";
+  if(st.done && !SAVE[doneProp]){ SAVE[doneProp]=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned[sigil]=(SAVE.runes.owned[sigil]||0)+1; SAVE.bank=(SAVE.bank||0)+jade(); persistSave(); }
+  return h; }
+function _nhRegionCard6(state,str,codex,doneProp,cells,cellDone,rule1,rule2,boss,brk,gate,offer,sigil,jade,title,bd,bo,gap){ const st=state(); let h="<b style='color:"+title+"'>"+str()(codex().title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE[doneProp]? str()(codex().doneTag):"")+"<br>";
+  h+="<span style='opacity:.85'>"+str()(codex().gate)+"</span><br>";
+  h+=cells().map(k=>{ const c=MONSTER_CORE[k]; const dn=cellDone(k); return "<span style='display:inline-block;margin:.1rem"+gap+".15rem;padding:.05rem"+gap+".4rem;border:1px solid "+(dn? bd:bo)+";border-radius:.3rem;opacity:"+(dn?"1":".55")+"'>"+(c?c.name:k)+"</span>"; }).join("");
+  h+="<br><span style='opacity:.85'>"+rule1()+" "+rule2()+" "+boss()+"</span><br><span style='opacity:.7'>"+str()(codex().fusion)+"</span><br><span style='opacity:.85'>"+brk()+"</span>";
+  if(!gate()) h+=offer+str()(codex().offering)+"</button> <span style='opacity:.7'>"+str()(codex().trialNote)+"</span>";
+  if(st.done && !SAVE[doneProp]){ SAVE[doneProp]=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned[sigil]=(SAVE.runes.owned[sigil]||0)+1; SAVE.bank=(SAVE.bank||0)+jade(); persistSave(); }
+  return h; }
 /* NH-POLISH50: 138 Tick uniform bodies (waves 208-345) -> _nhTickCore (names/call sites/strings/evaluation order verbatim, bespoke Tick variants untouched) */
 function _nhTickCore(dt,state,gate,phase,leanAng,drift,atkMul,devour,cdProp,blastTele,K,tideProp,twinProp,blastResolve,gearKey,uniqKey,riteProp,riteText,tideWrap,tideChip,phaseLeft,leanArrow,against,killText,teleText,tideWord,teleS,calmText,twinWrap,twinChip,blastText,leftType,rightType,echoText,enrageText,layers,cap){ try{
   if(!G||!G.enemies) return; const c=state(); if(!c) return;

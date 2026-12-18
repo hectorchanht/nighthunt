@@ -12986,13 +12986,7 @@ const KUSH_CODEX_STR = {
 function kushStr65(o){ return L(o); }
 function kushCellDone65(k){ return _nhCellDone(k,"apedemak","kushGateOpen"); }
 function regionKushState65(){return _nhRegionState(KUSH_CELLS,kushCellDone65);}
-function regionKushHtml65(){ const st=regionKushState65(); let h="<b style='color:#f7e3ba'>"+kushStr65(KUSH_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.kushRegionDone? kushStr65(KUSH_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+kushStr65(KUSH_CODEX_STR.gate)+"</span><br>";
-  h+=KUSH_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=kushCellDone65(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#cd7f32":"#4a3a1e")+";background:"+(dn? "#241a06":"transparent")+";color:"+(dn? "#f7e3ba":"#8a7a5c")+"'>"+(dn? (c? MName(c) : k) : "？？？")+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+kushLionRuleLine65()+"</span><br><span style='opacity:.85'>"+kushGoldRuleLine65()+"</span><br><span style='opacity:.7'>"+kushStr65(KUSH_CODEX_STR.fusion)+"</span>";
-  if(!kushGateOpen()) h+="<br><button class='btn small' data-offering-apedemak='1'>"+kushStr65(KUSH_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+kushStr65(KUSH_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.kushRegionDone){ SAVE.kushRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.kushsigil=(SAVE.runes.owned.kushsigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); }
-  return h; }
+function regionKushHtml65(){ return _nhRegionCard1(()=>regionKushState65(),()=>kushStr65,()=>KUSH_CODEX_STR,"kushRegionDone",()=>KUSH_CELLS,k=>kushCellDone65(k),()=>kushLionRuleLine65(),()=>kushGoldRuleLine65(),()=>kushGateOpen(),"<br><button class='btn small' data-offering-apedemak='1'>","kushsigil",()=>25,"#f7e3ba","#cd7f32","#4a3a1e","#241a06","#f7e3ba","#8a7a5c"," "); }
 /* ================= WAVE-66-MADAGASCAR — 巴歐巴裂境地區圖鑑（馬達加斯加「巴歐巴裂境」・守門者扎納哈里・11 格・四語・once-only 完成儀式） =================
    格：窩薩／特雷特雷／卡拉諾羅／瓦辛巴／范尼／影指猴／刺蝟靈（7 名冊）＋獠牙王・巴歐巴守衛（精英）＋巢主巴歐巴巨靈＋守門者扎納哈里（npc_god・圖鑑完成要件）＝ 11 格。
    格完成：名冊／精英／巢主見過（SAVE.seen）先算；扎納哈里格要開門（madagascarGateOpen）先算見過 — 佢唔係獵物，見到佢嗰種「見」係開門嗰一刻。
@@ -13010,13 +13004,7 @@ const MADAGASCAR_CODEX_STR = {
 function madagascarStr66(o){ return L(o); }
 function madagascarCellDone66(k){ return _nhCellDone(k,"zanahary","madagascarGateOpen"); }
 function regionMadagascarState66(){return _nhRegionState(MADAGASCAR_CELLS,madagascarCellDone66);}
-function regionMadagascarHtml66(){ const st=regionMadagascarState66(); let h="<b style='color:#eef2d8'>"+madagascarStr66(MADAGASCAR_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.madagascarRegionDone? madagascarStr66(MADAGASCAR_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+madagascarStr66(MADAGASCAR_CODEX_STR.gate)+"</span><br>";
-  h+=MADAGASCAR_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=madagascarCellDone66(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#8a9a3a":"#3a4420")+";background:"+(dn? "#1c2408":"transparent")+";color:"+(dn? "#eef2d8":"#7a8a5c")+"'>"+(dn? (c? MName(c) : k) : "？？？")+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+madagascarMonsoonRuleLine66()+"</span><br><span style='opacity:.85'>"+madagascarRingRuleLine66()+"</span><br><span style='opacity:.7'>"+madagascarStr66(MADAGASCAR_CODEX_STR.fusion)+"</span>";
-  if(!madagascarGateOpen()) h+="<br><button class='btn small' data-offering-zanahary='1'>"+madagascarStr66(MADAGASCAR_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+madagascarStr66(MADAGASCAR_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.madagascarRegionDone){ SAVE.madagascarRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.madagascarsigil=(SAVE.runes.owned.madagascarsigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); }
-  return h; }
+function regionMadagascarHtml66(){ return _nhRegionCard1(()=>regionMadagascarState66(),()=>madagascarStr66,()=>MADAGASCAR_CODEX_STR,"madagascarRegionDone",()=>MADAGASCAR_CELLS,k=>madagascarCellDone66(k),()=>madagascarMonsoonRuleLine66(),()=>madagascarRingRuleLine66(),()=>madagascarGateOpen(),"<br><button class='btn small' data-offering-zanahary='1'>","madagascarsigil",()=>25,"#eef2d8","#8a9a3a","#3a4420","#1c2408","#eef2d8","#7a8a5c"," "); }
 /* ================= WAVE-67-AZTEC — 米克特蘭裂境地區圖鑑（阿茲特克「米克特蘭裂境」・守門者特斯卡特利波卡・11 格・四語・once-only 完成儀式） =================
    格：阿維佐特爾／西帕克特里／齊齊米特爾／納瓦爾／希瓦特特奧／特拉洛克水靈／羽蛇幼體（7 名冊）＋黑曜戰士・羽蛇祭司（精英）＋巢主米克特蘭特庫特利・裂境相＋守門者特斯卡特利波卡（npc_god・圖鑑完成要件）＝ 11 格。
    格完成：名冊／精英／巢主見過（SAVE.seen）先算；特斯卡特利波卡格要開門（aztecGateOpen）先算見過 — 佢唔係獵物，見到佢嗰種「見」係開門嗰一刻。
@@ -13034,13 +13022,7 @@ const AZTEC_CODEX_STR = {
 function aztecStr67(o){ return L(o); }
 function aztecCellDone67(k){ return _nhCellDone(k,"tezcatlipoca","aztecGateOpen"); }
 function regionAztecState67(){return _nhRegionState(AZTEC_CELLS,aztecCellDone67);}
-function regionAztecHtml67(){ const st=regionAztecState67(); let h="<b style='color:#f7e8c0'>"+aztecStr67(AZTEC_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.aztecRegionDone? aztecStr67(AZTEC_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+aztecStr67(AZTEC_CODEX_STR.gate)+"</span><br>";
-  h+=AZTEC_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=aztecCellDone67(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#c99700":"#4a3a1e")+";background:"+(dn? "#241a06":"transparent")+";color:"+(dn? "#f7e8c0":"#8a7a5c")+"'>"+(dn? (c? MName(c) : k) : "？？？")+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+aztecSunRuleLine67()+"</span><br><span style='opacity:.85'>"+aztecCoilRuleLine67()+"</span><br><span style='opacity:.7'>"+aztecStr67(AZTEC_CODEX_STR.fusion)+"</span>";
-  if(!aztecGateOpen()) h+="<br><button class='btn small' data-offering-tezcatlipoca='1'>"+aztecStr67(AZTEC_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+aztecStr67(AZTEC_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.aztecRegionDone){ SAVE.aztecRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.aztecsigil=(SAVE.runes.owned.aztecsigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); }
-  return h; }
+function regionAztecHtml67(){ return _nhRegionCard1(()=>regionAztecState67(),()=>aztecStr67,()=>AZTEC_CODEX_STR,"aztecRegionDone",()=>AZTEC_CELLS,k=>aztecCellDone67(k),()=>aztecSunRuleLine67(),()=>aztecCoilRuleLine67(),()=>aztecGateOpen(),"<br><button class='btn small' data-offering-tezcatlipoca='1'>","aztecsigil",()=>25,"#f7e8c0","#c99700","#4a3a1e","#241a06","#f7e8c0","#8a7a5c"," "); }
 /* ================= WAVE-68-MANDE — 曼德裂境地區圖鑑（曼德「曼德裂境」・守門者瑪安加拉・11 格・四語・once-only 完成儀式） =================
 格：多索獵靈／科莫面具靈／比達巨蟒／尼亞瑪力靈／金尼精靈／鬣狗精／科諾面具靈（7 名冊）＋水牛女・索馬羅巫王（精英）＋巢主桑迪亞塔・裂境相＋守門者瑪安加拉（npc_god・圖鑑完成要件）＝ 11 格。
 格完成：名冊／精英／巢主見過（SAVE.seen）先算；瑪安加拉格要開門（mandeGateOpen）先算見過 — 佢唔係獵物，見到佢嗰種「見」係開門嗰一刻。
@@ -13083,13 +13065,7 @@ trialNote:{ zh:"試煉討伐西霍精英（瀾滄裂境區域）亦可開門；�
 function laosStr69(o){ return L(o);}
 function laosCellDone69(k){ return _nhCellDone(k,"phayain","laosGateOpen"); }
 function regionLaosState69(){return _nhRegionState(LAOS_CELLS,laosCellDone69);}
-function regionLaosHtml69(){ const st=regionLaosState69(); let h="<b style='color:#a8e6c8'>"+laosStr69(LAOS_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.laosRegionDone? laosStr69(LAOS_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+laosStr69(LAOS_CODEX_STR.gate)+"</span><br>";
-h+=LAOS_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=laosCellDone69(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#2a9a7a":"#1e4a3a")+";background:"+(dn? "#06231a":"transparent")+";color:"+(dn? "#a8e6c8":"#5c8a76")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+laosMekongRuleLine69()+"</span><br><span style='opacity:.85'>"+laosPhiRuleLine69()+"</span><br><span style='opacity:.7'>"+laosStr69(LAOS_CODEX_STR.fusion)+"</span>";
-if(!laosGateOpen()) h+="<br><button class='btn small' data-offering-phayain='1'>"+laosStr69(LAOS_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+laosStr69(LAOS_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.laosRegionDone){ SAVE.laosRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.laossigil=(SAVE.runes.owned.laossigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionLaosHtml69(){ return _nhRegionCard1(()=>regionLaosState69(),()=>laosStr69,()=>LAOS_CODEX_STR,"laosRegionDone",()=>LAOS_CELLS,k=>laosCellDone69(k),()=>laosMekongRuleLine69(),()=>laosPhiRuleLine69(),()=>laosGateOpen(),"<br><button class='btn small' data-offering-phayain='1'>","laossigil",()=>25,"#a8e6c8","#2a9a7a","#1e4a3a","#06231a","#a8e6c8","#5c8a76"," "); }
 /* ================= WAVE-70-ZAPOTEC — 米特拉裂境地區圖鑑（薩波特克「米特拉裂境」・守門者科西霍・11 格・四語・once-only 完成儀式） =================
 格：貝德謝／特拉夸切／特科洛特／森松特雷／馬特拉西瓦／瓜霍洛特／阿拉克蘭（7 名冊）＋關達巨豹・格雷卡石衛（精英）＋巢主貝塞勞・裂境相＋守門者科西霍（npc_god・圖鑑完成要件）＝ 11 格。
 格完成：名冊／精英／巢主見過（SAVE.seen）先算；科西霍格要開門（zapotecGateOpen70）先算見過 — 佢唔係獵物，見到佢嗰種「見」係開門嗰一刻。
@@ -13107,13 +13083,7 @@ trialNote:{ zh:"試煉討伐關達巨豹精英（米特拉裂境區域）亦可�
 function zapotecStr70(o){ return L(o);}
 function zapotecCellDone70(k){ return _nhCellDone(k,"cocijo","zapotecGateOpen70"); }
 function regionZapotecState70(){return _nhRegionState(ZAPOTEC_CELLS,zapotecCellDone70);}
-function regionZapotecHtml70(){ const st=regionZapotecState70(); let h="<b style='color:#9fc6e8'>"+zapotecStr70(ZAPOTEC_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.zapotecRegionDone? zapotecStr70(ZAPOTEC_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+zapotecStr70(ZAPOTEC_CODEX_STR.gate)+"</span><br>";
-h+=ZAPOTEC_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=zapotecCellDone70(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#3d7ea6":"#1e3a4f")+";background:"+(dn? "#081420":"transparent")+";color:"+(dn? "#9fc6e8":"#5c7a94")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+zapotecRainRuleLine70()+"</span><br><span style='opacity:.85'>"+zapotecDeadRuleLine70()+"</span><br><span style='opacity:.7'>"+zapotecStr70(ZAPOTEC_CODEX_STR.fusion)+"</span>";
-if(!zapotecGateOpen70()) h+="<br><button class='btn small' data-offering-cocijo='1'>"+zapotecStr70(ZAPOTEC_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+zapotecStr70(ZAPOTEC_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.zapotecRegionDone){ SAVE.zapotecRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.zapotecsigil=(SAVE.runes.owned.zapotecsigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionZapotecHtml70(){ return _nhRegionCard1(()=>regionZapotecState70(),()=>zapotecStr70,()=>ZAPOTEC_CODEX_STR,"zapotecRegionDone",()=>ZAPOTEC_CELLS,k=>zapotecCellDone70(k),()=>zapotecRainRuleLine70(),()=>zapotecDeadRuleLine70(),()=>zapotecGateOpen70(),"<br><button class='btn small' data-offering-cocijo='1'>","zapotecsigil",()=>25,"#9fc6e8","#3d7ea6","#1e3a4f","#081420","#9fc6e8","#5c7a94"," "); }
 /* ================= WAVE-71-SONGHAI — 桑海裂境地區圖鑑（桑海「桑海裂境」・守門者東戈・11 格・四語・once-only 完成儀式） =================
 格：津靈／霍雷附靈／尼日河靈／廷巴克圖書靈／薩赫勒鷹靈／阿斯基亞衛靈／尼日鱷靈（7 名冊）＋東戈雷使・尼日潮使（精英）＋巢主哈拉科伊・裂境相＋守門者東戈（npc_god・圖鑑完成要件）＝ 11 格。
 格完成：名冊／精英／巢主見過（SAVE.seen）先算；東戈格要開門（songhaiGateOpen71）先算見過 — 佢唔係獵物，見到佢嗰種「見」係開門嗰一刻。
@@ -13131,13 +13101,7 @@ trialNote:{ zh:"試煉討伐東戈雷使精英（桑海裂境區域）亦可開�
 function songhaiStr71(o){ return L(o);}
 function songhaiCellDone71(k){ return _nhCellDone(k,"dongo","songhaiGateOpen71"); }
 function regionSonghaiState71(){return _nhRegionState(SONGHAI_CELLS,songhaiCellDone71);}
-function regionSonghaiHtml71(){ const st=regionSonghaiState71(); let h="<b style='color:#7fd4bc'>"+songhaiStr71(SONGHAI_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.songhaiRegionDone? songhaiStr71(SONGHAI_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+songhaiStr71(SONGHAI_CODEX_STR.gate)+"</span><br>";
-h+=SONGHAI_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=songhaiCellDone71(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#27937e":"#14453a")+";background:"+(dn? "#06231c":"transparent")+";color:"+(dn? "#7fd4bc":"#5c8a7c")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+songhaiNigerRuleLine71()+"</span><br><span style='opacity:.85'>"+songhaiDuneRuleLine71()+"</span><br><span style='opacity:.7'>"+songhaiStr71(SONGHAI_CODEX_STR.fusion)+"</span>";
-if(!songhaiGateOpen71()) h+="<br><button class='btn small' data-offering-dongo='1'>"+songhaiStr71(SONGHAI_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+songhaiStr71(SONGHAI_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.songhaiRegionDone){ SAVE.songhaiRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.songhaisigil=(SAVE.runes.owned.songhaisigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionSonghaiHtml71(){ return _nhRegionCard1(()=>regionSonghaiState71(),()=>songhaiStr71,()=>SONGHAI_CODEX_STR,"songhaiRegionDone",()=>SONGHAI_CELLS,k=>songhaiCellDone71(k),()=>songhaiNigerRuleLine71(),()=>songhaiDuneRuleLine71(),()=>songhaiGateOpen71(),"<br><button class='btn small' data-offering-dongo='1'>","songhaisigil",()=>25,"#7fd4bc","#27937e","#14453a","#06231c","#7fd4bc","#5c8a7c"," "); }
 /* ================= WAVE-72-SHONA — 姆瓦里裂境地區圖鑑（紹納「姆瓦里裂境」・守門者姆瓦里・11 格・四語・once-only 完成儀式） =================
 格：恩朱祖水靈／尼亞米河蛇／沙維遊靈／恩戈齊復靈／舒姆巴獅靈／石城衛靈／葫蘆響靈（7 名冊）＋獅祖靈使・姆比拉韻使（精英）＋巢主姆瓦里・裂境相＋守門者姆瓦里（npc_god・圖鑑完成要件）＝ 11 格。
 格完成：名冊／精英／巢主見過（SAVE.seen）先算；姆瓦里格要開門（shonaGateOpen72）先算見過 — 佢唔係獵物，見到佢嗰種「見」係開門嗰一刻。
@@ -13155,13 +13119,7 @@ trialNote:{ zh:"試煉討伐獅祖靈使精英（姆瓦里裂境區域）亦可�
 function shonaStr72(o){ return L(o);}
 function shonaCellDone72(k){ return _nhCellDone(k,"mwari","shonaGateOpen72"); }
 function regionShonaState72(){return _nhRegionState(SHONA_CELLS,shonaCellDone72);}
-function regionShonaHtml72(){ const st=regionShonaState72(); let h="<b style='color:#e0aa6e'>"+shonaStr72(SHONA_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.shonaRegionDone? shonaStr72(SHONA_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+shonaStr72(SHONA_CODEX_STR.gate)+"</span><br>";
-h+=SHONA_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=shonaCellDone72(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#b26a2e":"#4a2e12")+";background:"+(dn? "#231304":"transparent")+";color:"+(dn? "#e0aa6e":"#8a6a44")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+shonaMbiraRuleLine72()+"</span><br><span style='opacity:.85'>"+shonaAncestorRuleLine72()+"</span><br><span style='opacity:.7'>"+shonaStr72(SHONA_CODEX_STR.fusion)+"</span>";
-if(!shonaGateOpen72()) h+="<br><button class='btn small' data-offering-mwari='1'>"+shonaStr72(SHONA_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+shonaStr72(SHONA_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.shonaRegionDone){ SAVE.shonaRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.shonasigil=(SAVE.runes.owned.shonasigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionShonaHtml72(){ return _nhRegionCard1(()=>regionShonaState72(),()=>shonaStr72,()=>SHONA_CODEX_STR,"shonaRegionDone",()=>SHONA_CELLS,k=>shonaCellDone72(k),()=>shonaMbiraRuleLine72(),()=>shonaAncestorRuleLine72(),()=>shonaGateOpen72(),"<br><button class='btn small' data-offering-mwari='1'>","shonasigil",()=>25,"#e0aa6e","#b26a2e","#4a2e12","#231304","#e0aa6e","#8a6a44"," "); }
 
 /* ================= WAVE-73-NEPAL — 喜馬拉雅裂境地區圖鑑（尼泊爾「喜馬拉雅裂境」・守門者拜拉布・11 格・四語・once-only 完成儀式） =================
 格：雪人／拉克／卡亞／班加克里／吉奇坎亞／古魯瑪帕／皮薩查（7 名冊）＋巨雪怪・暗夜拉克王（精英）＋巢主雪山之主・裂境相＋守門者拜拉布（npc_god・圖鑑完成要件）＝ 11 格。
@@ -13180,13 +13138,7 @@ trialNote:{ zh:"試煉討伐巨雪怪精英（喜馬拉雅裂境區域）亦可�
 function nepalStr73(o){ return L(o);}
 function nepalCellDone73(k){ return _nhCellDone(k,"bhairab73","nepalGateOpen73"); }
 function regionNepalState73(){return _nhRegionState(NEPAL_CELLS,nepalCellDone73);}
-function regionNepalHtml73(){ const st=regionNepalState73(); let h="<b style='color:#bcd8ea'>"+nepalStr73(NEPAL_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.nepalRegionDone? nepalStr73(NEPAL_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+nepalStr73(NEPAL_CODEX_STR.gate)+"</span><br>";
-h+=NEPAL_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=nepalCellDone73(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#7fb3d5":"#2c4457")+";background:"+(dn? "#0d1a26":"transparent")+";color:"+(dn? "#bcd8ea":"#5f7d94")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+nepalAvalancheRuleLine73()+"</span><br><span style='opacity:.85'>"+nepalAltitudeRuleLine73()+"</span><br><span style='opacity:.7'>"+nepalStr73(NEPAL_CODEX_STR.fusion)+"</span>";
-if(!nepalGateOpen73()) h+="<br><button class='btn small' data-offering-bhairab73='1'>"+nepalStr73(NEPAL_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+nepalStr73(NEPAL_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.nepalRegionDone){ SAVE.nepalRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.nepalsigil=(SAVE.runes.owned.nepalsigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionNepalHtml73(){ return _nhRegionCard1(()=>regionNepalState73(),()=>nepalStr73,()=>NEPAL_CODEX_STR,"nepalRegionDone",()=>NEPAL_CELLS,k=>nepalCellDone73(k),()=>nepalAvalancheRuleLine73(),()=>nepalAltitudeRuleLine73(),()=>nepalGateOpen73(),"<br><button class='btn small' data-offering-bhairab73='1'>","nepalsigil",()=>25,"#bcd8ea","#7fb3d5","#2c4457","#0d1a26","#bcd8ea","#5f7d94"," "); }
 
 /* ================= WAVE-74-BENGAL — 孫德爾本斯裂境地區圖鑑（孟加拉「孫德爾本斯裂境」・守門者達克辛・拉伊・11 格・四語・once-only 完成儀式） =================
 格：孤魂／逆足女鬼／佩特尼／魚鬼／樹鬼／婆羅門鬼／夜喚者（7 名冊）＋獨眼巨鬼・拉伊虎靈（精英）＋巢主紅樹鬼王＋守門者達克辛・拉伊（npc_god・圖鑑完成要件）＝ 11 格。
@@ -13205,13 +13157,7 @@ trialNote:{ zh:"試煉討伐拉伊虎靈精英（孫德爾本斯裂境區域）�
 function bengalStr74(o){ return L(o);}
 function bengalCellDone74(k){ return _nhCellDone(k,"dakshinrai74","bengalGateOpen74"); }
 function regionBengalState74(){return _nhRegionState(BENGAL_CELLS,bengalCellDone74);}
-function regionBengalHtml74(){ const st=regionBengalState74(); let h="<b style='color:#a8dcc4'>"+bengalStr74(BENGAL_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.bengalRegionDone? bengalStr74(BENGAL_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+bengalStr74(BENGAL_CODEX_STR.gate)+"</span><br>";
-h+=BENGAL_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=bengalCellDone74(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#2f9e7e":"#1e4a3c")+";background:"+(dn? "#0a2018":"transparent")+";color:"+(dn? "#a8dcc4":"#4f7a68")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+bengalTideRuleLine74()+"</span><br><span style='opacity:.85'>"+bengalGhostRuleLine74()+"</span><br><span style='opacity:.7'>"+bengalStr74(BENGAL_CODEX_STR.fusion)+"</span>";
-if(!bengalGateOpen74()) h+="<br><button class='btn small' data-offering-dakshinrai74='1'>"+bengalStr74(BENGAL_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+bengalStr74(BENGAL_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.bengalRegionDone){ SAVE.bengalRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.bengalsigil=(SAVE.runes.owned.bengalsigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionBengalHtml74(){ return _nhRegionCard1(()=>regionBengalState74(),()=>bengalStr74,()=>BENGAL_CODEX_STR,"bengalRegionDone",()=>BENGAL_CELLS,k=>bengalCellDone74(k),()=>bengalTideRuleLine74(),()=>bengalGhostRuleLine74(),()=>bengalGateOpen74(),"<br><button class='btn small' data-offering-dakshinrai74='1'>","bengalsigil",()=>25,"#a8dcc4","#2f9e7e","#1e4a3c","#0a2018","#a8dcc4","#4f7a68"," "); }
 
 
 /* ================= WAVE-75-TAMIL — 泰米爾裂境地區圖鑑（泰米爾「泰米爾裂境」・守門者室犍陀・11 格・四語・once-only 完成儀式） =================
@@ -13231,13 +13177,7 @@ trialNote:{ zh:"試煉討伐卡特里女王精英（泰米爾裂境區域）亦�
 function tamilStr75(o){ return L(o);}
 function tamilCellDone75(k){ return _nhCellDone(k,"murugan75","tamilGateOpen75"); }
 function regionTamilState75(){return _nhRegionState(TAMIL_CELLS,tamilCellDone75);}
-function regionTamilHtml75(){ const st=regionTamilState75(); let h="<b style='color:#f0c8a8'>"+tamilStr75(TAMIL_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.tamilRegionDone? tamilStr75(TAMIL_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+tamilStr75(TAMIL_CODEX_STR.gate)+"</span><br>";
-h+=TAMIL_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=tamilCellDone75(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#c2502e":"#5a2c1a")+";background:"+(dn? "#200f06":"transparent")+";color:"+(dn? "#f0c8a8":"#8a5f4a")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+tamilFestRuleLine75()+"</span><br><span style='opacity:.85'>"+tamilPeyRuleLine75()+"</span><br><span style='opacity:.7'>"+tamilStr75(TAMIL_CODEX_STR.fusion)+"</span>";
-if(!tamilGateOpen75()) h+="<br><button class='btn small' data-offering-murugan75='1'>"+tamilStr75(TAMIL_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+tamilStr75(TAMIL_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.tamilRegionDone){ SAVE.tamilRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.tamilsigil=(SAVE.runes.owned.tamilsigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionTamilHtml75(){ return _nhRegionCard1(()=>regionTamilState75(),()=>tamilStr75,()=>TAMIL_CODEX_STR,"tamilRegionDone",()=>TAMIL_CELLS,k=>tamilCellDone75(k),()=>tamilFestRuleLine75(),()=>tamilPeyRuleLine75(),()=>tamilGateOpen75(),"<br><button class='btn small' data-offering-murugan75='1'>","tamilsigil",()=>25,"#f0c8a8","#c2502e","#5a2c1a","#200f06","#f0c8a8","#8a5f4a"," "); }
 
 /* ================= WAVE-76-MAPUCHE — 馬普切裂境地區圖鑑（馬普切「馬普切裂境」・守門者恩格內切恩・11 格・四語・once-only 完成儀式） =================
 格：喬喬鳥／吸血蛇／狐蛇／惡靈／巫師／水靈／怪鳥（7 名冊）＋山蛇巨靈・隕火靈（精英）＋巢主海蛇凱凱・裂境相＋守門者恩格內切恩（npc_god・圖鑑完成要件）＝ 11 格。
@@ -13256,13 +13196,7 @@ trialNote:{ zh:"試煉討伐山蛇巨靈精英（馬普切裂境區域）亦可�
 function mapucheStr76(o){ return L(o);}
 function mapucheCellDone76(k){ return _nhCellDone(k,"ngenechen76","mapucheGateOpen76"); }
 function regionMapucheState76(){return _nhRegionState(MAPUCHE_CELLS,mapucheCellDone76);}
-function regionMapucheHtml76(){ const st=regionMapucheState76(); let h="<b style='color:#bfe3f2'>"+mapucheStr76(MAPUCHE_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.mapucheRegionDone? mapucheStr76(MAPUCHE_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+mapucheStr76(MAPUCHE_CODEX_STR.gate)+"</span><br>";
-h+=MAPUCHE_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=mapucheCellDone76(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#2e6f8e":"#1a3446")+";background:"+(dn? "#081820":"transparent")+";color:"+(dn? "#bfe3f2":"#4a6a7a")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+mapuchePillanRuleLine76()+"</span><br><span style='opacity:.85'>"+mapucheWekufeRuleLine76()+"</span><br><span style='opacity:.7'>"+mapucheStr76(MAPUCHE_CODEX_STR.fusion)+"</span>";
-if(!mapucheGateOpen76()) h+="<br><button class='btn small' data-offering-ngenechen76='1'>"+mapucheStr76(MAPUCHE_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+mapucheStr76(MAPUCHE_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.mapucheRegionDone){ SAVE.mapucheRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.mapuchesigil=(SAVE.runes.owned.mapuchesigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionMapucheHtml76(){ return _nhRegionCard1(()=>regionMapucheState76(),()=>mapucheStr76,()=>MAPUCHE_CODEX_STR,"mapucheRegionDone",()=>MAPUCHE_CELLS,k=>mapucheCellDone76(k),()=>mapuchePillanRuleLine76(),()=>mapucheWekufeRuleLine76(),()=>mapucheGateOpen76(),"<br><button class='btn small' data-offering-ngenechen76='1'>","mapuchesigil",()=>25,"#bfe3f2","#2e6f8e","#1a3446","#081820","#bfe3f2","#4a6a7a"," "); }
 
 /* ================= WAVE-77-ROMANIA — 特蘭西瓦尼亞裂境地區圖鑑（羅馬尼亞「特蘭西瓦尼亞裂境」・守門者薩爾莫克西斯・11 格・四語・once-only 完成儀式） =================
 格：夜行屍鬼／月蝕狼人／林間仙女／狼化人／活死人／控天氣巫師／夢魘女妖（7 名冊）＋惡龍・森林之母（精英）＋巢主七首龍巴拉烏爾＋守門者薩爾莫克西斯（npc_god・圖鑑完成要件）＝ 11 格。
@@ -13281,13 +13215,7 @@ trialNote:{ zh:"試煉討伐惡龍精英（特蘭西瓦尼亞裂境區域）亦�
 function romaniaStr77(o){ return L(o);}
 function romaniaCellDone77(k){ return _nhCellDone(k,"zalmoxis77","romaniaGateOpen77"); }
 function regionRomaniaState77(){return _nhRegionState(ROMANIA_CELLS,romaniaCellDone77);}
-function regionRomaniaHtml77(){ const st=regionRomaniaState77(); let h="<b style='color:#f2c4cc'>"+romaniaStr77(ROMANIA_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.transylvaniaRegionDone? romaniaStr77(ROMANIA_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+romaniaStr77(ROMANIA_CODEX_STR.gate)+"</span><br>";
-h+=ROMANIA_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=romaniaCellDone77(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#8e2434":"#3d1420")+";background:"+(dn? "#14060a":"transparent")+";color:"+(dn? "#f2c4cc":"#7a4a55")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+romaniaBloodmoonRuleLine77()+"</span><br><span style='opacity:.85'>"+romaniaStrigoiRuleLine77()+"</span><br><span style='opacity:.7'>"+romaniaStr77(ROMANIA_CODEX_STR.fusion)+"</span>";
-if(!romaniaGateOpen77()) h+="<br><button class='btn small' data-offering-zalmoxis77='1'>"+romaniaStr77(ROMANIA_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+romaniaStr77(ROMANIA_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.transylvaniaRegionDone){ SAVE.transylvaniaRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.romaniasigil=(SAVE.runes.owned.romaniasigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionRomaniaHtml77(){ return _nhRegionCard1(()=>regionRomaniaState77(),()=>romaniaStr77,()=>ROMANIA_CODEX_STR,"transylvaniaRegionDone",()=>ROMANIA_CELLS,k=>romaniaCellDone77(k),()=>romaniaBloodmoonRuleLine77(),()=>romaniaStrigoiRuleLine77(),()=>romaniaGateOpen77(),"<br><button class='btn small' data-offering-zalmoxis77='1'>","romaniasigil",()=>25,"#f2c4cc","#8e2434","#3d1420","#14060a","#f2c4cc","#7a4a55"," "); }
 /* ================= WAVE-78-ALBANIA — 阿爾巴尼亞裂境地區圖鑑（阿爾巴尼亞「阿爾巴尼亞裂境」・守門者天神佩倫迪・11 格・四語・once-only 完成儀式） =================
 格：山中仙靈／屍鬼女巫／夜吸鬼／幼蛇龍／惡靈／舞仙／蛇女神（7 名冊）＋大地美人・夜魔（精英）＋巢主七首蛇龍庫爾謝德拉＋守門者天神佩倫迪（npc_god・圖鑑完成要件）＝ 11 格。
 格完成：名冊／精英／巢主見過（SAVE.seen）先算；佩倫迪格要開門（albaniaGateOpen78）先算見過 — 佢唔係獵物，見到佢嗰種「見」係開門嗰一刻。
@@ -13305,13 +13233,7 @@ trialNote:{ zh:"試煉討伐大地美人精英（阿爾巴尼亞裂境區域）�
 function albaniaStr78(o){ return L(o);}
 function albaniaCellDone78(k){ return _nhCellDone(k,"perendi78","albaniaGateOpen78"); }
 function regionAlbaniaState78(){return _nhRegionState(ALBANIA_CELLS,albaniaCellDone78);}
-function regionAlbaniaHtml78(){ const st=regionAlbaniaState78(); let h="<b style='color:#ecdcb0'>"+albaniaStr78(ALBANIA_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.albaniaRegionDone? albaniaStr78(ALBANIA_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+albaniaStr78(ALBANIA_CODEX_STR.gate)+"</span><br>";
-h+=ALBANIA_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=albaniaCellDone78(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#96702a":"#3d2f10")+";background:"+(dn? "#14100a":"transparent")+";color:"+(dn? "#ecdcb0":"#8a7648")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+albaniaOraRuleLine78()+"</span><br><span style='opacity:.85'>"+albaniaLugatRuleLine78()+"</span><br><span style='opacity:.7'>"+albaniaStr78(ALBANIA_CODEX_STR.fusion)+"</span>";
-if(!albaniaGateOpen78()) h+="<br><button class='btn small' data-offering-perendi78='1'>"+albaniaStr78(ALBANIA_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+albaniaStr78(ALBANIA_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.albaniaRegionDone){ SAVE.albaniaRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.albaniasigil=(SAVE.runes.owned.albaniasigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionAlbaniaHtml78(){ return _nhRegionCard1(()=>regionAlbaniaState78(),()=>albaniaStr78,()=>ALBANIA_CODEX_STR,"albaniaRegionDone",()=>ALBANIA_CELLS,k=>albaniaCellDone78(k),()=>albaniaOraRuleLine78(),()=>albaniaLugatRuleLine78(),()=>albaniaGateOpen78(),"<br><button class='btn small' data-offering-perendi78='1'>","albaniasigil",()=>25,"#ecdcb0","#96702a","#3d2f10","#14100a","#ecdcb0","#8a7648"," "); }
 /* ================= WAVE-79-WALES — 威爾斯裂境地區圖鑑（威爾斯「威爾斯裂境」・守門者莉安儂・11 格・四語・once-only 完成儀式） =================
 格：安努恩獵犬／阿凡克／提爾威斯仙靈／布巴赫／普卡／格威利翁山婆／諾克礦精（7 名冊）＋布洛代薇茲・凱菲爾德爾水馬（精英）＋巢主阿勞恩・裂境相＋守門者莉安儂（npc_god・圖鑑完成要件）＝ 11 格。
 格完成：名冊／精英／巢主見過（SAVE.seen）先算；莉安儂格要開門（walesGateOpen79）先算見過 — 佢唔係獵物，見到佢嗰種「見」係開門嗰一刻。
@@ -13329,13 +13251,7 @@ trialNote:{ zh:"試煉討伐布洛代薇茲精英（威爾斯裂境區域）亦�
 function walesStr79(o){ return L(o);}
 function walesCellDone79(k){ return _nhCellDone(k,"rhiannon79","walesGateOpen79"); }
 function regionWalesState79(){return _nhRegionState(WALES_CELLS,walesCellDone79);}
-function regionWalesHtml79(){ const st=regionWalesState79(); let h="<b style='color:#cfe6c8'>"+walesStr79(WALES_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.walesRegionDone? walesStr79(WALES_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+walesStr79(WALES_CODEX_STR.gate)+"</span><br>";
-h+=WALES_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=walesCellDone79(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#527a52":"#24301c")+";background:"+(dn? "#101408":"transparent")+";color:"+(dn? "#cfe6c8":"#7a9a72")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+walesAnnwnRuleLine79()+"</span><br><span style='opacity:.85'>"+walesHoundRuleLine79()+"</span><br><span style='opacity:.7'>"+walesStr79(WALES_CODEX_STR.fusion)+"</span>";
-if(!walesGateOpen79()) h+="<br><button class='btn small' data-offering-rhiannon79='1'>"+walesStr79(WALES_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+walesStr79(WALES_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.walesRegionDone){ SAVE.walesRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.walessigil=(SAVE.runes.owned.walessigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionWalesHtml79(){ return _nhRegionCard1(()=>regionWalesState79(),()=>walesStr79,()=>WALES_CODEX_STR,"walesRegionDone",()=>WALES_CELLS,k=>walesCellDone79(k),()=>walesAnnwnRuleLine79(),()=>walesHoundRuleLine79(),()=>walesGateOpen79(),"<br><button class='btn small' data-offering-rhiannon79='1'>","walessigil",()=>25,"#cfe6c8","#527a52","#24301c","#101408","#cfe6c8","#7a9a72"," "); }
 /* ================= WAVE-80-SCOTLAND — 蘇格蘭高地裂境地區圖鑑（蘇格蘭「蘇格蘭高地裂境」・守門者卡莉阿克・11 格・四語・once-only 完成儀式） =================
 格：烏爾弗／格萊斯蒂／班尼格／布朗尼／吉利杜／富亞斯／芬人／藍人（8 名冊）＋尼斯湖水怪・紅帽妖（精英）＋巢主努克拉維・裂境相 ＝ 11 格。凱特西係波次池回聲，唔入呢 11 格；卡莉阿克係守門者 NPC — 冇 MONSTER_CORE 行、冇血條、永不 spawn，唔做圖鑑格（同 WAVE-13 神只做 NPC 同一條例）。
 格完成：名冊／精英／巢主見過（SAVE.seen）先算。
@@ -13353,13 +13269,7 @@ trialNote:{ zh:"試煉討伐尼斯湖水怪精英（蘇格蘭高地裂境區域�
 function scotStr80(o){ return L(o);}
 function scotCellDone80(k){ return!!(SAVE.seen && SAVE.seen[k]);}
 function regionScotlandState80(){return _nhRegionState(SCOT_CELLS,scotCellDone80);}
-function regionScotlandHtml80(){ const st=regionScotlandState80(); let h="<b style='color:#cfdde6'>"+scotStr80(SCOT_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.scotlandRegionDone? scotStr80(SCOT_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+scotStr80(SCOT_CODEX_STR.gate)+"</span><br>";
-h+=SCOT_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=scotCellDone80(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#5b7a8c":"#1c262b")+";background:"+(dn? "#0d1418":"transparent")+";color:"+(dn? "#cfdde6":"#7a97a5")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+scotMistRuleLine80()+"</span><br><span style='opacity:.85'>"+scotThistleRuleLine80()+"</span><br><span style='opacity:.7'>"+scotStr80(SCOT_CODEX_STR.fusion)+"</span>";
-if(!scotGateOpen80()) h+="<br><button class='btn small' data-offering-cailleach80='1'>"+scotStr80(SCOT_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+scotStr80(SCOT_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.scotlandRegionDone){ SAVE.scotlandRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.scotsigil=(SAVE.runes.owned.scotsigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionScotlandHtml80(){ return _nhRegionCard1(()=>regionScotlandState80(),()=>scotStr80,()=>SCOT_CODEX_STR,"scotlandRegionDone",()=>SCOT_CELLS,k=>scotCellDone80(k),()=>scotMistRuleLine80(),()=>scotThistleRuleLine80(),()=>scotGateOpen80(),"<br><button class='btn small' data-offering-cailleach80='1'>","scotsigil",()=>25,"#cfdde6","#5b7a8c","#1c262b","#0d1418","#cfdde6","#7a97a5"," "); }
 /* ================= WAVE-81-IRELAND — 愛爾蘭裂境地區圖鑑（愛爾蘭「愛爾蘭裂境」・守門者布麗吉德・11 格・四語・once-only 完成儀式） =================
 格：海妖／酒窖精／紅衣小妖／血唇女妖／饑餓幽魂／繆斯妖女／毛髮精靈（7 名冊）＋吸血矮人王・焚城妖（精英）＋巢主克羅姆・克魯阿赫・裂境相＋守門者布麗吉德 ＝ 11 格。湖獺王係波次池回聲，唔入呢 11 格；布麗吉德係守門者 NPC（npc_god 行）— 冇血條、永不 spawn，嗰格要開門（irelandGateOpen81）先算完成（照 WAVE-79 莉安儂格先例）。
 格完成：名冊／精英／巢主見過（SAVE.seen）先算；布麗吉德格要開門先算。
@@ -13377,13 +13287,7 @@ trialNote:{ zh:"試煉討伐吸血矮人王精英（愛爾蘭裂境區域）亦�
 function irelandStr81(o){ return L(o);}
 function irelandCellDone81(k){ return _nhCellDone(k,"brigid81","irelandGateOpen81"); }
 function regionIrelandState81(){return _nhRegionState(IRE_CELLS,irelandCellDone81);}
-function regionIrelandHtml81(){ const st=regionIrelandState81(); let h="<b style='color:#bfe3cd'>"+irelandStr81(IRE_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.irelandRegionDone? irelandStr81(IRE_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+irelandStr81(IRE_CODEX_STR.gate)+"</span><br>";
-h+=IRE_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=irelandCellDone81(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#35705a":"#16241b")+";background:"+(dn? "#0c1710":"transparent")+";color:"+(dn? "#bfe3cd":"#7fae8f")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+irelandSidheRuleLine81()+"</span><br><span style='opacity:.85'>"+irelandWailRuleLine81()+"</span><br><span style='opacity:.7'>"+irelandStr81(IRE_CODEX_STR.fusion)+"</span>";
-if(!irelandGateOpen81()) h+="<br><button class='btn small' data-offering-brigid81='1'>"+irelandStr81(IRE_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+irelandStr81(IRE_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.irelandRegionDone){ SAVE.irelandRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.irelandsigil=(SAVE.runes.owned.irelandsigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionIrelandHtml81(){ return _nhRegionCard1(()=>regionIrelandState81(),()=>irelandStr81,()=>IRE_CODEX_STR,"irelandRegionDone",()=>IRE_CELLS,k=>irelandCellDone81(k),()=>irelandSidheRuleLine81(),()=>irelandWailRuleLine81(),()=>irelandGateOpen81(),"<br><button class='btn small' data-offering-brigid81='1'>","irelandsigil",()=>25,"#bfe3cd","#35705a","#16241b","#0c1710","#bfe3cd","#7fae8f"," "); }
 
 /* ================= WAVE-82-POLAND — 維斯瓦裂境地區圖鑑（波蘭「維斯瓦裂境」・守門者克拉庫斯・11 格・四語・once-only 完成儀式） =================
 格：斯特日加／波武德尼察／托皮耶萊茨／夢魘佐莫拉／普瓦內特尼克／薇拉仙女／利霍厄運（7 名冊）＋博魯塔森林魔王・華沙巴西利斯克（精英）＋巢主瓦維爾龍・裂境相＋守門者克拉庫斯 ＝ 11 格。維斯瓦河靈係波次池回聲，唔入呢 11 格；克拉庫斯係守門者 NPC（npc_god 行）— 冇血條、永不 spawn，嗰格要開門（polandGateOpen82）先算完成（照 WAVE-81 布麗吉德格先例）。
@@ -13402,13 +13306,7 @@ trialNote:{ zh:"試煉討伐博魯塔森林魔王精英（維斯瓦裂境區域�
 function polandStr82(o){ return L(o);}
 function polandCellDone82(k){ return _nhCellDone(k,"krakus82","polandGateOpen82"); }
 function regionPolandState82(){return _nhRegionState(POL_CELLS,polandCellDone82);}
-function regionPolandHtml82(){ const st=regionPolandState82(); let h="<b style='color:#cfe0f2'>"+polandStr82(POL_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.polandRegionDone? polandStr82(POL_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+polandStr82(POL_CODEX_STR.gate)+"</span><br>";
-h+=POL_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=polandCellDone82(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#33608c":"#131e29")+";background:"+(dn? "#0a141f":"transparent")+";color:"+(dn? "#cfe0f2":"#7d99b5")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+polandVistulaRuleLine82()+"</span><br><span style='opacity:.85'>"+polandLichoRuleLine82()+"</span><br><span style='opacity:.7'>"+polandStr82(POL_CODEX_STR.fusion)+"</span>";
-if(!polandGateOpen82()) h+="<br><button class='btn small' data-offering-krakus82='1'>"+polandStr82(POL_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+polandStr82(POL_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.polandRegionDone){ SAVE.polandRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.polandsigil=(SAVE.runes.owned.polandsigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionPolandHtml82(){ return _nhRegionCard1(()=>regionPolandState82(),()=>polandStr82,()=>POL_CODEX_STR,"polandRegionDone",()=>POL_CELLS,k=>polandCellDone82(k),()=>polandVistulaRuleLine82(),()=>polandLichoRuleLine82(),()=>polandGateOpen82(),"<br><button class='btn small' data-offering-krakus82='1'>","polandsigil",()=>25,"#cfe0f2","#33608c","#131e29","#0a141f","#cfe0f2","#7d99b5"," "); }
 
 /* ================= WAVE-83-BULGARIA — 保加利亞裂境地區圖鑑（保加利亞「保加利亞裂境」・守門者克拉利・馬爾科・11 格・四語・once-only 完成儀式） =================
 格：薩莫迪瓦／卡拉康朱爾／塔拉薩姆／奧里絲妮察／吸血鬼／尤達／納維（7 名冊）＋拉米亞・哈拉風暴魔（精英）＋巢主茲梅龍王・裂境相＋守門者克拉利・馬爾科 ＝ 11 格。里拉山靈係波次池回聲，唔入呢 11 格；馬爾科係守門者 NPC（npc_god 行）— 冇血條、永不 spawn，嗰格要開門（bulgariaGateOpen83）先算完成（照 WAVE-82 克拉庫斯格先例）。
@@ -13427,13 +13325,7 @@ trialNote:{ zh:"試煉討伐拉米亞多首蛇精英（保加利亞裂境區域�
 function bulgariaStr83(o){ return L(o);}
 function bulgariaCellDone83(k){ return _nhCellDone(k,"marko83","bulgariaGateOpen83"); }
 function regionBulgariaState83(){return _nhRegionState(BG_CELLS,bulgariaCellDone83);}
-function regionBulgariaHtml83(){ const st=regionBulgariaState83(); let h="<b style='color:#f2d4da'>"+bulgariaStr83(BG_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.bulgariaRegionDone? bulgariaStr83(BG_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+bulgariaStr83(BG_CODEX_STR.gate)+"</span><br>";
-h+=BG_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=bulgariaCellDone83(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#8c3a4a":"#29141b")+";background:"+(dn? "#170a10":"transparent")+";color:"+(dn? "#f2d4da":"#b58a94")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+bulgariaSamodivaRuleLine83()+"</span><br><span style='opacity:.85'>"+bulgariaVampirRuleLine83()+"</span><br><span style='opacity:.7'>"+bulgariaStr83(BG_CODEX_STR.fusion)+"</span>";
-if(!bulgariaGateOpen83()) h+="<br><button class='btn small' data-offering-marko83='1'>"+bulgariaStr83(BG_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+bulgariaStr83(BG_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.bulgariaRegionDone){ SAVE.bulgariaRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.bulgariasigil=(SAVE.runes.owned.bulgariasigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionBulgariaHtml83(){ return _nhRegionCard1(()=>regionBulgariaState83(),()=>bulgariaStr83,()=>BG_CODEX_STR,"bulgariaRegionDone",()=>BG_CELLS,k=>bulgariaCellDone83(k),()=>bulgariaSamodivaRuleLine83(),()=>bulgariaVampirRuleLine83(),()=>bulgariaGateOpen83(),"<br><button class='btn small' data-offering-marko83='1'>","bulgariasigil",()=>25,"#f2d4da","#8c3a4a","#29141b","#170a10","#f2d4da","#b58a94"," "); }
 
 
 /* ================= WAVE-84-SERBIA — 塞爾維亞裂境地區圖鑑（塞爾維亞「塞爾維亞裂境」・守門者四面神・斯維托維德・11 格・四語・once-only 完成儀式） =================
@@ -13453,13 +13345,7 @@ trialNote:{ zh:"試煉討伐阿拉風暴魔精英（塞爾維亞裂境區域）�
 function serbiaStr84(o){ return L(o);}
 function serbiaCellDone84(k){ return _nhCellDone(k,"svetovid84","serbiaGateOpen84"); }
 function regionSerbiaState84(){return _nhRegionState(SR_CELLS,serbiaCellDone84);}
-function regionSerbiaHtml84(){ const st=regionSerbiaState84(); let h="<b style='color:#f2dcd8'>"+serbiaStr84(SR_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.serbiaRegionDone? serbiaStr84(SR_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+serbiaStr84(SR_CODEX_STR.gate)+"</span><br>";
-h+=SR_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=serbiaCellDone84(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#7a2e35":"#241114")+";background:"+(dn? "#160b0d":"transparent")+";color:"+(dn? "#f2dcd8":"#b58a90")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+serbiaKoloRuleLine84()+"</span><br><span style='opacity:.85'>"+serbiaBaukRuleLine84()+"</span><br><span style='opacity:.7'>"+serbiaStr84(SR_CODEX_STR.fusion)+"</span>";
-if(!serbiaGateOpen84()) h+="<br><button class='btn small' data-offering-svetovid84='1'>"+serbiaStr84(SR_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+serbiaStr84(SR_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.serbiaRegionDone){ SAVE.serbiaRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.serbiasigil=(SAVE.runes.owned.serbiasigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionSerbiaHtml84(){ return _nhRegionCard1(()=>regionSerbiaState84(),()=>serbiaStr84,()=>SR_CODEX_STR,"serbiaRegionDone",()=>SR_CELLS,k=>serbiaCellDone84(k),()=>serbiaKoloRuleLine84(),()=>serbiaBaukRuleLine84(),()=>serbiaGateOpen84(),"<br><button class='btn small' data-offering-svetovid84='1'>","serbiasigil",()=>25,"#f2dcd8","#7a2e35","#241114","#160b0d","#f2dcd8","#b58a90"," "); }
 
 /* ================= WAVE-85-CROATIA — 克羅地亞裂境地區圖鑑（克羅地亞「克羅地亞裂境」・守門者雅里洛・11 格・四語・once-only 完成儀式） =================
 格：克爾斯尼克／奧爾科／斯特麗加／沃德尼亞克／馬契奇／庫德拉克／黑狼（7 名冊）＋尤雷·格蘭多・比耶斯（精英）＋巢主布拉王・裂境相＋守門者雅里洛 ＝ 11 格。亞得里亞海靈係波次池回聲，唔入呢 11 格；雅里洛係守門者 NPC（npc_god 行）— 冇血條、永不 spawn，嗰格要開門（croatiaGateOpen85）先算完成（照 WAVE-84 斯維托維德格先例）。
@@ -13478,13 +13364,7 @@ trialNote:{ zh:"試煉討伐尤雷·格蘭多精英（克羅地亞裂境區域�
 function croatiaStr85(o){ return L(o);}
 function croatiaCellDone85(k){ return _nhCellDone(k,"jarilo85","croatiaGateOpen85"); }
 function regionCroatiaState85(){return _nhRegionState(CR_CELLS,croatiaCellDone85);}
-function regionCroatiaHtml85(){ const st=regionCroatiaState85(); let h="<b style='color:#d8eef2'>"+croatiaStr85(CR_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.croatiaRegionDone? croatiaStr85(CR_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+croatiaStr85(CR_CODEX_STR.gate)+"</span><br>";
-h+=CR_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=croatiaCellDone85(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#20606e":"#0e2026")+";background:"+(dn? "#08141a":"transparent")+";color:"+(dn? "#d8eef2":"#7fa8b0")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+croatiaBuraRuleLine85()+"</span><br><span style='opacity:.85'>"+croatiaStrigaRuleLine85()+"</span><br><span style='opacity:.7'>"+croatiaStr85(CR_CODEX_STR.fusion)+"</span>";
-if(!croatiaGateOpen85()) h+="<br><button class='btn small' data-offering-jarilo85='1'>"+croatiaStr85(CR_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+croatiaStr85(CR_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.croatiaRegionDone){ SAVE.croatiaRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.croatiasigil=(SAVE.runes.owned.croatiasigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionCroatiaHtml85(){ return _nhRegionCard1(()=>regionCroatiaState85(),()=>croatiaStr85,()=>CR_CODEX_STR,"croatiaRegionDone",()=>CR_CELLS,k=>croatiaCellDone85(k),()=>croatiaBuraRuleLine85(),()=>croatiaStrigaRuleLine85(),()=>croatiaGateOpen85(),"<br><button class='btn small' data-offering-jarilo85='1'>","croatiasigil",()=>25,"#d8eef2","#20606e","#0e2026","#08141a","#d8eef2","#7fa8b0"," "); }
 /* ================= WAVE-86-SLOVENIA — 斯洛文尼亞裂境地區圖鑑（斯洛文尼亞「斯洛文尼亞裂境」・守門者薇絲娜・11 格・四語・once-only 完成儀式） =================
 格：什克拉特／波沃德尼／庫倫特／莫拉／維多梅茨／林特維恩／帕克爾（7 名冊）＋金角茲拉托羅格・索耶尼察（精英）＋巢主特里格拉夫・裂境相＋守門者薇絲娜 ＝ 11 格。索查河靈係波次池回聲，唔入呢 11 格；薇絲娜係守門者 NPC（npc_god 行）— 冇血條、永不 spawn，嗰格要開門（sloveniaGateOpen86）先算完成（照 WAVE-85 雅里洛格先例）。
 格完成：名冊／精英／巢主見過（SAVE.seen）先算；薇絲娜格要開門先算。
@@ -13502,13 +13382,7 @@ trialNote:{ zh:"試煉討伐金角茲拉托羅格精英（斯洛文尼亞裂境�
 function sloveniaStr86(o){ return L(o);}
 function sloveniaCellDone86(k){ return _nhCellDone(k,"vesna86","sloveniaGateOpen86"); }
 function regionSloveniaState86(){return _nhRegionState(SL_CELLS,sloveniaCellDone86);}
-function regionSloveniaHtml86(){ const st=regionSloveniaState86(); let h="<b style='color:#d8f2e4'>"+sloveniaStr86(SL_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.sloveniaRegionDone? sloveniaStr86(SL_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+sloveniaStr86(SL_CODEX_STR.gate)+"</span><br>";
-h+=SL_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=sloveniaCellDone86(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#1f8a70":"#0e2620")+";background:"+(dn? "#081a12":"transparent")+";color:"+(dn? "#d8f2e4":"#7fb8a4")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+sloveniaKurentRuleLine86()+"</span><br><span style='opacity:.85'>"+sloveniaZlatorogRuleLine86()+"</span><br><span style='opacity:.7'>"+sloveniaStr86(SL_CODEX_STR.fusion)+"</span>";
-if(!sloveniaGateOpen86()) h+="<br><button class='btn small' data-offering-vesna86='1'>"+sloveniaStr86(SL_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+sloveniaStr86(SL_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.sloveniaRegionDone){ SAVE.sloveniaRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.sloveniasigil=(SAVE.runes.owned.sloveniasigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionSloveniaHtml86(){ return _nhRegionCard1(()=>regionSloveniaState86(),()=>sloveniaStr86,()=>SL_CODEX_STR,"sloveniaRegionDone",()=>SL_CELLS,k=>sloveniaCellDone86(k),()=>sloveniaKurentRuleLine86(),()=>sloveniaZlatorogRuleLine86(),()=>sloveniaGateOpen86(),"<br><button class='btn small' data-offering-vesna86='1'>","sloveniasigil",()=>25,"#d8f2e4","#1f8a70","#0e2620","#081a12","#d8f2e4","#7fb8a4"," "); }
 /* ================= WAVE-87-BOSNIA — 波斯尼亞裂境地區圖鑑（波斯尼亞「波斯尼亞裂境」・守門者達日博格・11 格・四語・once-only 完成儀式） =================
 格：鎮尼／卡拉康朱拉夜魔／風暴守護者／巨靈／瘟疫婆／幻影／山仙女（7 名冊）＋魔王使者・雷霆使者（精英）＋巢主巨蛇龍王・裂境相＋守門者達日博格 ＝ 11 格。波斯納河靈係波次池回聲，唔入呢 11 格；達日博格係守門者 NPC（npc_god 行）— 冇血條、永不 spawn，嗰格要開門（bosniaGateOpen87）先算完成（照 WAVE-86 薇絲娜格先例）。講古者阿夫多・梅傑多維奇唔入呢 11 格（照 WAVE-86 馬丁・克爾潘先例，只入融合圖材料）。
 格完成：名冊／精英／巢主見過（SAVE.seen）先算；達日博格格要開門先算。
@@ -13526,13 +13400,7 @@ trialNote:{ zh:"試煉討伐魔王使者精英（波斯尼亞裂境區域）亦�
 function bosniaStr87(o){ return L(o);}
 function bosniaCellDone87(k){ return _nhCellDone(k,"dazbog87","bosniaGateOpen87"); }
 function regionBosniaState87(){return _nhRegionState(BN_CELLS,bosniaCellDone87);}
-function regionBosniaHtml87(){ const st=regionBosniaState87(); let h="<b style='color:#dcebf7'>"+bosniaStr87(BN_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.bosniaRegionDone? bosniaStr87(BN_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+bosniaStr87(BN_CODEX_STR.gate)+"</span><br>";
-h+=BN_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=bosniaCellDone87(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#3a6ea5":"#16283c")+";background:"+(dn? "#0a141f":"transparent")+";color:"+(dn? "#dcebf7":"#7fa3c8")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+bosniaSevdaRuleLine87()+"</span><br><span style='opacity:.85'>"+bosniaDzinRuleLine87()+"</span><br><span style='opacity:.7'>"+bosniaStr87(BN_CODEX_STR.fusion)+"</span>";
-if(!bosniaGateOpen87()) h+="<br><button class='btn small' data-offering-dazbog87='1'>"+bosniaStr87(BN_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+bosniaStr87(BN_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.bosniaRegionDone){ SAVE.bosniaRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.bosniasigil=(SAVE.runes.owned.bosniasigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionBosniaHtml87(){ return _nhRegionCard1(()=>regionBosniaState87(),()=>bosniaStr87,()=>BN_CODEX_STR,"bosniaRegionDone",()=>BN_CELLS,k=>bosniaCellDone87(k),()=>bosniaSevdaRuleLine87(),()=>bosniaDzinRuleLine87(),()=>bosniaGateOpen87(),"<br><button class='btn small' data-offering-dazbog87='1'>","bosniasigil",()=>25,"#dcebf7","#3a6ea5","#16283c","#0a141f","#dcebf7","#7fa3c8"," "); }
 /* ================= WAVE-88-MONTENEGRO — 黑山裂境地區圖鑑（黑山「黑山裂境」・守門者佩倫・11 格・四語・once-only 完成儀式） =================
 格：洛夫琴仙女／澤塔龍／杜米托爾仙女／奧里耶恩石靈／魯米亞守山人／詛咒山魔／科托爾海妖（7 名冊）＋洛夫琴龍・巴爾希奇騎士（精英）＋巢主黑山龍王・裂境相＋守門者佩倫 ＝ 11 格。塔拉河靈係波次池回聲，唔入呢 11 格；佩倫係守門者 NPC（npc_god 行）— 冇血條、永不 spawn，嗰格要開門（montenegroGateOpen88）先算完成（照 WAVE-87 達日博格格先例）。講述者涅戈什唔入呢 11 格（照 WAVE-87 阿夫多先例，只入融合圖材料）。
 格完成：名冊／精英／巢主見過（SAVE.seen）先算；佩倫格要開門先算。
@@ -13550,13 +13418,7 @@ trialNote:{ zh:"試煉討伐洛夫琴龍精英（黑山裂境區域）亦可開�
 function montenegroStr88(o){ return L(o);}
 function montenegroCellDone88(k){ return _nhCellDone(k,"perun88","montenegroGateOpen88"); }
 function regionMontenegroState88(){return _nhRegionState(MN_CELLS,montenegroCellDone88);}
-function regionMontenegroHtml88(){ const st=regionMontenegroState88(); let h="<b style='color:#d8f2e6'>"+montenegroStr88(MN_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.montenegroRegionDone? montenegroStr88(MN_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+montenegroStr88(MN_CODEX_STR.gate)+"</span><br>";
-h+=MN_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=montenegroCellDone88(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#2f6e5a":"#14302a")+";background:"+(dn? "#0a1712":"transparent")+";color:"+(dn? "#d8f2e6":"#7fc8ae")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+montenegroOroRuleLine88()+"</span><br><span style='opacity:.85'>"+montenegroProkletijeRuleLine88()+"</span><br><span style='opacity:.7'>"+montenegroStr88(MN_CODEX_STR.fusion)+"</span>";
-if(!montenegroGateOpen88()) h+="<br><button class='btn small' data-offering-perun88='1'>"+montenegroStr88(MN_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+montenegroStr88(MN_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.montenegroRegionDone){ SAVE.montenegroRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.montenegrosigil=(SAVE.runes.owned.montenegrosigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionMontenegroHtml88(){ return _nhRegionCard1(()=>regionMontenegroState88(),()=>montenegroStr88,()=>MN_CODEX_STR,"montenegroRegionDone",()=>MN_CELLS,k=>montenegroCellDone88(k),()=>montenegroOroRuleLine88(),()=>montenegroProkletijeRuleLine88(),()=>montenegroGateOpen88(),"<br><button class='btn small' data-offering-perun88='1'>","montenegrosigil",()=>25,"#d8f2e6","#2f6e5a","#14302a","#0a1712","#d8f2e6","#7fc8ae"," "); }
 /* ================= WAVE-89-MACEDONIA — 馬其頓裂境地區圖鑑（馬其頓「馬其頓裂境」・守門者聖納烏姆・11 格・四語・once-only 完成儀式） =================
 格：薩莫維拉／拉米亞／卡拉康朱爾夜魔／吸血鬼／德雷卡瓦茨夜啼／巴烏克／沙爾山守護犬（7 名冊）＋茲邁龍・命運女神奧里斯尼察（精英）＋巢主奧赫里德龍王・裂境相＋守門者聖納烏姆 ＝ 11 格。塔拉蘇姆係波次池回聲，唔入呢 11 格；聖納烏姆係守門者 NPC（npc_god 行）— 冇血條、永不 spawn，嗰格要開門（macedoniaGateOpen89）先算完成（照 WAVE-88 佩倫格先例）。講述者采彭科夫唔入呢 11 格（照 WAVE-88 涅戈什先例，只入融合圖材料）。
 格完成：名冊／精英／巢主見過（SAVE.seen）先算；聖納烏姆格要開門先算。
@@ -13574,13 +13436,7 @@ trialNote:{ zh:"試煉討伐茲邁龍精英（馬其頓裂境區域）亦可開�
 function macedoniaStr89(o){ return L(o);}
 function macedoniaCellDone89(k){ return _nhCellDone(k,"svetinaum89","macedoniaGateOpen89"); }
 function regionMacedoniaState89(){return _nhRegionState(MK_CELLS,macedoniaCellDone89);}
-function regionMacedoniaHtml89(){ const st=regionMacedoniaState89(); let h="<b style='color:#f5e3bb'>"+macedoniaStr89(MK_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.macedoniaRegionDone? macedoniaStr89(MK_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+macedoniaStr89(MK_CODEX_STR.gate)+"</span><br>";
-h+=MK_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=macedoniaCellDone89(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#b8862e":"#3d2c0d")+";background:"+(dn? "#171106":"transparent")+";color:"+(dn? "#f5e3bb":"#d8b96a")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+macedoniaPelisterRuleLine89()+"</span><br><span style='opacity:.85'>"+macedoniaKuklicaRuleLine89()+"</span><br><span style='opacity:.7'>"+macedoniaStr89(MK_CODEX_STR.fusion)+"</span>";
-if(!macedoniaGateOpen89()) h+="<br><button class='btn small' data-offering-svetinaum89='1'>"+macedoniaStr89(MK_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+macedoniaStr89(MK_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.macedoniaRegionDone){ SAVE.macedoniaRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.macedoniasigil=(SAVE.runes.owned.macedoniasigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionMacedoniaHtml89(){ return _nhRegionCard1(()=>regionMacedoniaState89(),()=>macedoniaStr89,()=>MK_CODEX_STR,"macedoniaRegionDone",()=>MK_CELLS,k=>macedoniaCellDone89(k),()=>macedoniaPelisterRuleLine89(),()=>macedoniaKuklicaRuleLine89(),()=>macedoniaGateOpen89(),"<br><button class='btn small' data-offering-svetinaum89='1'>","macedoniasigil",()=>25,"#f5e3bb","#b8862e","#3d2c0d","#171106","#f5e3bb","#d8b96a"," "); }
 
 
 
@@ -13601,13 +13457,7 @@ trialNote:{ zh:"試煉討伐亡者巡行聖團精英（加利西亞裂境區域�
 function galiciaStr90(o){ return L(o);}
 function galiciaCellDone90(k){ return _nhCellDone(k,"breogan90","galiciaGateOpen90"); }
 function regionGaliciaState90(){return _nhRegionState(GA_CELLS,galiciaCellDone90);}
-function regionGaliciaHtml90(){ const st=regionGaliciaState90(); let h="<b style='color:#cfe6ec'>"+galiciaStr90(GA_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.galiciaRegionDone? galiciaStr90(GA_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+galiciaStr90(GA_CODEX_STR.gate)+"</span><br>";
-h+=GA_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=galiciaCellDone90(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#4e7d8a":"#1d3038")+";background:"+(dn? "#0e181d":"transparent")+";color:"+(dn? "#cfe6ec":"#8fb4c0")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+galiciaCompanaRuleLine90()+"</span><br><span style='opacity:.85'>"+galiciaMeigaRuleLine90()+"</span><br><span style='opacity:.7'>"+galiciaStr90(GA_CODEX_STR.fusion)+"</span>";
-if(!galiciaGateOpen90()) h+="<br><button class='btn small' data-offering-breogan90='1'>"+galiciaStr90(GA_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+galiciaStr90(GA_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.galiciaRegionDone){ SAVE.galiciaRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.galiciasigil=(SAVE.runes.owned.galiciasigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionGaliciaHtml90(){ return _nhRegionCard1(()=>regionGaliciaState90(),()=>galiciaStr90,()=>GA_CODEX_STR,"galiciaRegionDone",()=>GA_CELLS,k=>galiciaCellDone90(k),()=>galiciaCompanaRuleLine90(),()=>galiciaMeigaRuleLine90(),()=>galiciaGateOpen90(),"<br><button class='btn small' data-offering-breogan90='1'>","galiciasigil",()=>25,"#cfe6ec","#4e7d8a","#1d3038","#0e181d","#cfe6ec","#8fb4c0"," "); }
 
 
 
@@ -13628,13 +13478,7 @@ trialNote:{ zh:"試煉討伐格莉拉精英（冰島裂境區域）亦可開門�
 function icelandStr91(o){ return L(o);}
 function icelandCellDone91(k){ return _nhCellDone(k,"aegir91","icelandGateOpen91"); }
 function regionIcelandState91(){return _nhRegionState(IC_CELLS,icelandCellDone91);}
-function regionIcelandHtml91(){ const st=regionIcelandState91(); let h="<b style='color:#d6e8f5'>"+icelandStr91(IC_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.icelandRegionDone? icelandStr91(IC_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+icelandStr91(IC_CODEX_STR.gate)+"</span><br>";
-h+=IC_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=icelandCellDone91(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#4a7ca8":"#1d2f42")+";background:"+(dn? "#0a141f":"transparent")+";color:"+(dn? "#d6e8f5":"#8fb0cc")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+icelandHulduRuleLine91()+"</span><br><span style='opacity:.85'>"+icelandGrylaRuleLine91()+"</span><br><span style='opacity:.7'>"+icelandStr91(IC_CODEX_STR.fusion)+"</span>";
-if(!icelandGateOpen91()) h+="<br><button class='btn small' data-offering-aegir91='1'>"+icelandStr91(IC_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+icelandStr91(IC_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.icelandRegionDone){ SAVE.icelandRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.icelandsigil=(SAVE.runes.owned.icelandsigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionIcelandHtml91(){ return _nhRegionCard1(()=>regionIcelandState91(),()=>icelandStr91,()=>IC_CODEX_STR,"icelandRegionDone",()=>IC_CELLS,k=>icelandCellDone91(k),()=>icelandHulduRuleLine91(),()=>icelandGrylaRuleLine91(),()=>icelandGateOpen91(),"<br><button class='btn small' data-offering-aegir91='1'>","icelandsigil",()=>25,"#d6e8f5","#4a7ca8","#1d2f42","#0a141f","#d6e8f5","#8fb0cc"," "); }
 
 /* ================= WAVE-92-SARDINIA — 撒丁島裂境地區圖鑑（撒丁島「撒丁島裂境」・守門者雨主邁莫內・11 格・四語・once-only 完成儀式） =================
 格：亞納斯／埃爾基圖／帕納斯／阿蒙塔多雷／科加／伊索哈多雷斯／盧克西亞（7 名冊）＋瑪穆索內斯・阿卡巴多拉（精英）＋巢主努拉吉巨人王・裂境相＋守門者邁莫內 ＝ 11 格。穆斯卡・瑪切達係波次池回聲，唔入呢 11 格；邁莫內係守門者 NPC（npc_god 行）— 冇血條、永不 spawn，嗰格要開門（sardiniaGateOpen92）先算完成（照 WAVE-91 埃吉爾格先例）。講古者德萊達唔入呢 11 格（照 WAVE-91 史諾里先例，只入融合圖材料）。
@@ -13653,13 +13497,7 @@ trialNote:{ zh:"試煉討伐瑪穆索內斯精英（撒丁島裂境區域）亦�
 function sardiniaStr92(o){ return L(o);}
 function sardiniaCellDone92(k){ return _nhCellDone(k,"maimone92","sardiniaGateOpen92"); }
 function regionSardiniaState92(){return _nhRegionState(SD_CELLS,sardiniaCellDone92);}
-function regionSardiniaHtml92(){ const st=regionSardiniaState92(); let h="<b style='color:#f0e2cc'>"+sardiniaStr92(SD_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.sardiniaRegionDone? sardiniaStr92(SD_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+sardiniaStr92(SD_CODEX_STR.gate)+"</span><br>";
-h+=SD_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=sardiniaCellDone92(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#a8763e":"#42331d")+";background:"+(dn? "#171008":"transparent")+";color:"+(dn? "#f0e2cc":"#bfa071")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+sardiniaJanasRuleLine92()+"</span><br><span style='opacity:.85'>"+sardiniaMamuRuleLine92()+"</span><br><span style='opacity:.7'>"+sardiniaStr92(SD_CODEX_STR.fusion)+"</span>";
-if(!sardiniaGateOpen92()) h+="<br><button class='btn small' data-offering-maimone92='1'>"+sardiniaStr92(SD_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+sardiniaStr92(SD_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.sardiniaRegionDone){ SAVE.sardiniaRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.sardiniasigil=(SAVE.runes.owned.sardiniasigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionSardiniaHtml92(){ return _nhRegionCard1(()=>regionSardiniaState92(),()=>sardiniaStr92,()=>SD_CODEX_STR,"sardiniaRegionDone",()=>SD_CELLS,k=>sardiniaCellDone92(k),()=>sardiniaJanasRuleLine92(),()=>sardiniaMamuRuleLine92(),()=>sardiniaGateOpen92(),"<br><button class='btn small' data-offering-maimone92='1'>","sardiniasigil",()=>25,"#f0e2cc","#a8763e","#42331d","#171008","#f0e2cc","#bfa071"," "); }
 
 /* ================= WAVE-93-SICILY — 西西里裂境地區圖鑑（西西里「西西里裂境」・守門者半魚人科拉佩斯・11 格・四語・once-only 完成儀式） =================
 格：唐尼仙女／瑪穆卡／普皮騎士／摩根娜幻影／狼女／莫納切杜／斯卡扎穆雷杜（7 名冊）＋波呂斐摩斯・瑪拉貝卡（精英）＋巢主恩塞拉杜斯・裂境相＋守門者科拉佩斯 ＝ 11 格。埃特納火靈係波次池回聲，唔入呢 11 格；科拉佩斯係守門者 NPC（npc_god 行）— 冇血條、永不 spawn，嗰格要開門（sicilyGateOpen93）先算完成（照 WAVE-92 邁莫內格先例）。講古者昆塔斯托里耶唔入呢 11 格（照 WAVE-92 德萊達先例，只入融合圖材料）。
@@ -13678,13 +13516,7 @@ trialNote:{ zh:"試煉討伐波呂斐摩斯精英（西西里裂境區域）亦�
 function sicilyStr93(o){ return L(o);}
 function sicilyCellDone93(k){ return _nhCellDone(k,"colapesce93","sicilyGateOpen93"); }
 function regionSicilyState93(){return _nhRegionState(SC_CELLS,sicilyCellDone93);}
-function regionSicilyHtml93(){ const st=regionSicilyState93(); let h="<b style='color:#f2cdb8'>"+sicilyStr93(SC_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.sicilyRegionDone? sicilyStr93(SC_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+sicilyStr93(SC_CODEX_STR.gate)+"</span><br>";
-h+=SC_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=sicilyCellDone93(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#c2543a":"#452418")+";background:"+(dn? "#1a0d08":"transparent")+";color:"+(dn? "#f2cdb8":"#cf9a7e")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+sicilyEtnaRuleLine93()+"</span><br><span style='opacity:.85'>"+sicilyFataRuleLine93()+"</span><br><span style='opacity:.7'>"+sicilyStr93(SC_CODEX_STR.fusion)+"</span>";
-if(!sicilyGateOpen93()) h+="<br><button class='btn small' data-offering-colapesce93='1'>"+sicilyStr93(SC_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+sicilyStr93(SC_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.sicilyRegionDone){ SAVE.sicilyRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.siciliasigil=(SAVE.runes.owned.siciliasigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionSicilyHtml93(){ return _nhRegionCard1(()=>regionSicilyState93(),()=>sicilyStr93,()=>SC_CODEX_STR,"sicilyRegionDone",()=>SC_CELLS,k=>sicilyCellDone93(k),()=>sicilyEtnaRuleLine93(),()=>sicilyFataRuleLine93(),()=>sicilyGateOpen93(),"<br><button class='btn small' data-offering-colapesce93='1'>","siciliasigil",()=>25,"#f2cdb8","#c2543a","#452418","#1a0d08","#f2cdb8","#cf9a7e"," "); }
 
 
 /* ================= WAVE-94-MALTA — 馬耳他裂境地區圖鑑（馬耳他「馬耳他裂境」・守門者聖保祿・11 格・四語・once-only 完成儀式） =================
@@ -13704,13 +13536,7 @@ trialNote:{ zh:"試煉討伐沉村之影精英（馬耳他裂境區域）亦可�
 function maltaStr94(o){ return L(o);}
 function maltaCellDone94(k){ return _nhCellDone(k,"pawl94","maltaGateOpen94"); }
 function regionMaltaState94(){return _nhRegionState(MT_CELLS,maltaCellDone94);}
-function regionMaltaHtml94(){ const st=regionMaltaState94(); let h="<b style='color:#efe3c8'>"+maltaStr94(MT_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.maltaRegionDone? maltaStr94(MT_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+maltaStr94(MT_CODEX_STR.gate)+"</span><br>";
-h+=MT_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=maltaCellDone94(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#9c7c46":"#453a22")+";background:"+(dn? "#171208":"transparent")+";color:"+(dn? "#efe3c8":"#c4af7f")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+maltaGgantRuleLine94()+"</span><br><span style='opacity:.85'>"+maltaHabbaRuleLine94()+"</span><br><span style='opacity:.7'>"+maltaStr94(MT_CODEX_STR.fusion)+"</span>";
-if(!maltaGateOpen94()) h+="<br><button class='btn small' data-offering-pawl94='1'>"+maltaStr94(MT_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+maltaStr94(MT_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.maltaRegionDone){ SAVE.maltaRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.maltasigil=(SAVE.runes.owned.maltasigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionMaltaHtml94(){ return _nhRegionCard1(()=>regionMaltaState94(),()=>maltaStr94,()=>MT_CODEX_STR,"maltaRegionDone",()=>MT_CELLS,k=>maltaCellDone94(k),()=>maltaGgantRuleLine94(),()=>maltaHabbaRuleLine94(),()=>maltaGateOpen94(),"<br><button class='btn small' data-offering-pawl94='1'>","maltasigil",()=>25,"#efe3c8","#9c7c46","#453a22","#171208","#efe3c8","#c4af7f"," "); }
 
 /* ================= WAVE-95-CATALONIA — 加泰隆尼亞裂境地區圖鑑（加泰隆尼亞「加泰隆尼亞裂境」・守門者聖喬治・11 格・四語・once-only 完成儀式） =================
 格：巨人／庫卡費拉／佩桑塔／鼻子人／米奈隆／惡魔／聖誕木頭（7 名冊）＋巨龍德拉克・塔拉斯卡（精英）＋巢主原初大龍・裂境相＋守門者聖喬治 ＝ 11 格。仙女／女巫／小精靈／巨鷹／慶典火花係波次池回聲，唔入呢 11 格；聖喬治係守門者 NPC（npc_god 行）— 冇血條、永不 spawn，嗰格要開門（cataloniaGateOpen95）先算完成（照 WAVE-94 聖保祿格先例）。講古者朗達說書人唔入呢 11 格（照 WAVE-94 加納歌者先例，只入融合圖材料）。
@@ -13729,13 +13555,7 @@ trialNote:{ zh:"試煉討伐巨龍德拉克精英（加泰隆尼亞裂境區域�
 function cataloniaStr95(o){ return L(o);}
 function cataloniaCellDone95(k){ return _nhCellDone(k,"jordi95","cataloniaGateOpen95"); }
 function regionCataloniaState95(){return _nhRegionState(CT_CELLS,cataloniaCellDone95);}
-function regionCataloniaHtml95(){ const st=regionCataloniaState95(); let h="<b style='color:#f5d9c8'>"+cataloniaStr95(CT_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.cataloniaRegionDone? cataloniaStr95(CT_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+cataloniaStr95(CT_CODEX_STR.gate)+"</span><br>";
-h+=CT_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=cataloniaCellDone95(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#c2543a":"#4a2c1e")+";background:"+(dn? "#1a0d08":"transparent")+";color:"+(dn? "#f5d9c8":"#c89a7f")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+cataloniaFestaRuleLine95()+"</span><br><span style='opacity:.85'>"+cataloniaSomniRuleLine95()+"</span><br><span style='opacity:.7'>"+cataloniaStr95(CT_CODEX_STR.fusion)+"</span>";
-if(!cataloniaGateOpen95()) h+="<br><button class='btn small' data-offering-jordi95='1'>"+cataloniaStr95(CT_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+cataloniaStr95(CT_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.cataloniaRegionDone){ SAVE.cataloniaRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.cataloniasigil=(SAVE.runes.owned.cataloniasigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionCataloniaHtml95(){ return _nhRegionCard1(()=>regionCataloniaState95(),()=>cataloniaStr95,()=>CT_CODEX_STR,"cataloniaRegionDone",()=>CT_CELLS,k=>cataloniaCellDone95(k),()=>cataloniaFestaRuleLine95(),()=>cataloniaSomniRuleLine95(),()=>cataloniaGateOpen95(),"<br><button class='btn small' data-offering-jordi95='1'>","cataloniasigil",()=>25,"#f5d9c8","#c2543a","#4a2c1e","#1a0d08","#f5d9c8","#c89a7f"," "); }
 
 /* ================= WAVE-96-BRITTANY — 布列塔尼裂境地區圖鑑（布列塔尼「布列塔尼裂境」・守門者梅林・11 格・四語・once-only 完成儀式） =================
 格：科里甘／馬里摩根／夜牧者／夜洗衣婦／格羅阿赫／特茲／白衣女士（7 名冊）＋科里甘王・薇薇安（精英）＋巢主安庫・裂境相＋守門者梅林 ＝ 11 格。魯坦／布羅塞利昂德霧靈係波次池回聲，唔入呢 11 格；梅林係守門者 NPC（npc_god 行）— 冇血條、永不 spawn，嗰格要開門（brittanyGateOpen96）先算完成（照 WAVE-95 聖喬治格先例）。講古者巴爾茲歌者唔入呢 11 格（照 WAVE-95 朗達說書人先例，只入融合圖材料）。
@@ -13754,13 +13574,7 @@ trialNote:{ zh:"試煉討伐科里甘王精英（布列塔尼裂境區域）亦�
 function brittanyStr96(o){ return L(o);}
 function brittanyCellDone96(k){ return _nhCellDone(k,"merlin96","brittanyGateOpen96"); }
 function regionBrittanyState96(){return _nhRegionState(BT_CELLS,brittanyCellDone96);}
-function regionBrittanyHtml96(){ const st=regionBrittanyState96(); let h="<b style='color:#d8efe4'>"+brittanyStr96(BT_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.brittanyRegionDone? brittanyStr96(BT_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+brittanyStr96(BT_CODEX_STR.gate)+"</span><br>";
-h+=BT_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=brittanyCellDone96(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#2e6e5a":"#1e3a30")+";background:"+(dn? "#081a14":"transparent")+";color:"+(dn? "#d8efe4":"#8ab8a4")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+brittanyAnkouRuleLine96()+"</span><br><span style='opacity:.85'>"+brittanyDansRuleLine96()+"</span><br><span style='opacity:.7'>"+brittanyStr96(BT_CODEX_STR.fusion)+"</span>";
-if(!brittanyGateOpen96()) h+="<br><button class='btn small' data-offering-merlin96='1'>"+brittanyStr96(BT_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+brittanyStr96(BT_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.brittanyRegionDone){ SAVE.brittanyRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.brittanysigil=(SAVE.runes.owned.brittanysigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionBrittanyHtml96(){ return _nhRegionCard1(()=>regionBrittanyState96(),()=>brittanyStr96,()=>BT_CODEX_STR,"brittanyRegionDone",()=>BT_CELLS,k=>brittanyCellDone96(k),()=>brittanyAnkouRuleLine96(),()=>brittanyDansRuleLine96(),()=>brittanyGateOpen96(),"<br><button class='btn small' data-offering-merlin96='1'>","brittanysigil",()=>25,"#d8efe4","#2e6e5a","#1e3a30","#081a14","#d8efe4","#8ab8a4"," "); }
 
 /* ================= WAVE-97-SRILANKA — 斯里蘭卡裂境地區圖鑑（斯里蘭卡「斯里蘭卡裂境」・守門者卡塔拉加馬・11 格・四語・once-only 完成儀式） =================
 格：薩尼病魔／亞克沙／拉克沙薩／納加蛇靈／加魯達／巴希拉瓦／里里亞卡（7 名冊）＋科拉薩尼亞・拉瓦納（精英）＋巢主魔羅・裂境相＋守門者卡塔拉加馬 ＝ 11 格。佩雷塔係波次池回聲，唔入呢 11 格；卡塔拉加馬係守門者 NPC（npc_god 行）— 冇血條、永不 spawn，嗰格要開門（srilankaGateOpen97）先算完成（照 WAVE-96 梅林格先例）。講古者科拉姆舞者唔入呢 11 格（照 WAVE-96 巴爾茲歌者先例，只入融合圖材料）。
@@ -13779,13 +13593,7 @@ trialNote:{ zh:"試煉討伐科拉薩尼亞精英（斯里蘭卡裂境區域）�
 function srilankaStr97(o){ return L(o);}
 function srilankaCellDone97(k){ return _nhCellDone(k,"kataragama97","srilankaGateOpen97"); }
 function regionSrilankaState97(){return _nhRegionState(LK_CELLS,srilankaCellDone97);}
-function regionSrilankaHtml97(){ const st=regionSrilankaState97(); let h="<b style='color:#f0e0c0'>"+srilankaStr97(LK_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.srilankaRegionDone? srilankaStr97(LK_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+srilankaStr97(LK_CODEX_STR.gate)+"</span><br>";
-h+=LK_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=srilankaCellDone97(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#b07a2e":"#3a2a14")+";background:"+(dn? "#1a1208":"transparent")+";color:"+(dn? "#f0e0c0":"#c0a878")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+srilankaKolaRuleLine97()+"</span><br><span style='opacity:.85'>"+srilankaSanniRuleLine97()+"</span><br><span style='opacity:.7'>"+srilankaStr97(LK_CODEX_STR.fusion)+"</span>";
-if(!srilankaGateOpen97()) h+="<br><button class='btn small' data-offering-kataragama97='1'>"+srilankaStr97(LK_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+srilankaStr97(LK_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.srilankaRegionDone){ SAVE.srilankaRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.srilankasigil=(SAVE.runes.owned.srilankasigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionSrilankaHtml97(){ return _nhRegionCard1(()=>regionSrilankaState97(),()=>srilankaStr97,()=>LK_CODEX_STR,"srilankaRegionDone",()=>LK_CELLS,k=>srilankaCellDone97(k),()=>srilankaKolaRuleLine97(),()=>srilankaSanniRuleLine97(),()=>srilankaGateOpen97(),"<br><button class='btn small' data-offering-kataragama97='1'>","srilankasigil",()=>25,"#f0e0c0","#b07a2e","#3a2a14","#1a1208","#f0e0c0","#c0a878"," "); }
 
 
 /* ================= WAVE-98-CORNWALL — 康沃爾裂境地區圖鑑（康沃爾「康沃爾裂境」・守門者聖皮蘭・11 格・四語・once-only 完成儀式） =================
@@ -13805,13 +13613,7 @@ trialNote:{ zh:"試煉討伐摩高海蛇精英（康沃爾裂境區域）亦可�
 function cornwallStr98(o){ return L(o);}
 function cornwallCellDone98(k){ return _nhCellDone(k,"piran98","cornwallGateOpen98"); }
 function regionCornwallState98(){return _nhRegionState(CW_CELLS,cornwallCellDone98);}
-function regionCornwallHtml98(){ const st=regionCornwallState98(); let h="<b style='color:#e0eef0'>"+cornwallStr98(CW_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.cornwallRegionDone? cornwallStr98(CW_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+cornwallStr98(CW_CODEX_STR.gate)+"</span><br>";
-h+=CW_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=cornwallCellDone98(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#5a7a8a":"#1a2a32")+";background:"+(dn? "#08141a":"transparent")+";color:"+(dn? "#e0eef0":"#8aa8b8")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+cornwallFogRuleLine98()+"</span><br><span style='opacity:.85'>"+cornwallTideRuleLine98()+"</span><br><span style='opacity:.7'>"+cornwallStr98(CW_CODEX_STR.fusion)+"</span>";
-if(!cornwallGateOpen98()) h+="<br><button class='btn small' data-offering-piran98='1'>"+cornwallStr98(CW_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+cornwallStr98(CW_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.cornwallRegionDone){ SAVE.cornwallRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.cornwallsigil=(SAVE.runes.owned.cornwallsigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionCornwallHtml98(){ return _nhRegionCard1(()=>regionCornwallState98(),()=>cornwallStr98,()=>CW_CODEX_STR,"cornwallRegionDone",()=>CW_CELLS,k=>cornwallCellDone98(k),()=>cornwallFogRuleLine98(),()=>cornwallTideRuleLine98(),()=>cornwallGateOpen98(),"<br><button class='btn small' data-offering-piran98='1'>","cornwallsigil",()=>25,"#e0eef0","#5a7a8a","#1a2a32","#08141a","#e0eef0","#8aa8b8"," "); }
 
 /* ================= WAVE-99-CORSICA — 科西嘉裂境地區圖鑑（科西嘉「科西嘉裂境」・守門者聖德沃塔・11 格・四語・once-only 完成儀式） =================
 格：夢獵人馬澤里／女巫絲特雷蓋／狼人盧普・曼納魯／馬基之龍／惡眼守望者／富勒圖精靈／斯坦塔里石像（7 名冊）＋大夢獵人・大絲特雷蓋（精英）＋巢主馬基龍王・裂境相＋守門者聖德沃塔 ＝ 11 格。馬澤里回聲係波次池回聲，唔入呢 11 格；聖德沃塔係守門者 NPC（npc_god 行）— 冇血條、永不 spawn，嗰格要開門（corsicaGateOpen99）先算完成（照 WAVE-98 聖皮蘭格先例）。講古人唔入呢 11 格（照 WAVE-98 講古人先例，只入融合圖材料）。
@@ -13830,13 +13632,7 @@ trialNote:{ zh:"試煉討伐大夢獵人精英（科西嘉裂境區域）亦可�
 function corsicaStr99(o){ return L(o);}
 function corsicaCellDone99(k){ return _nhCellDone(k,"devota99","corsicaGateOpen99"); }
 function regionCorsicaState99(){return _nhRegionState(CS_CELLS,corsicaCellDone99);}
-function regionCorsicaHtml99(){ const st=regionCorsicaState99(); let h="<b style='color:#e8f0d0'>"+corsicaStr99(CS_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.corsicaRegionDone? corsicaStr99(CS_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+corsicaStr99(CS_CODEX_STR.gate)+"</span><br>";
-h+=CS_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=corsicaCellDone99(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#5a7a3a":"#22301a")+";background:"+(dn? "#101a08":"transparent")+";color:"+(dn? "#e8f0d0":"#9ab88a")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+corsicaDreamRuleLine99()+"</span><br><span style='opacity:.85'>"+corsicaMaquisRuleLine99()+"</span><br><span style='opacity:.7'>"+corsicaStr99(CS_CODEX_STR.fusion)+"</span>";
-if(!corsicaGateOpen99()) h+="<br><button class='btn small' data-offering-devota99='1'>"+corsicaStr99(CS_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+corsicaStr99(CS_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.corsicaRegionDone){ SAVE.corsicaRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.corsicasigil=(SAVE.runes.owned.corsicasigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionCorsicaHtml99(){ return _nhRegionCard1(()=>regionCorsicaState99(),()=>corsicaStr99,()=>CS_CODEX_STR,"corsicaRegionDone",()=>CS_CELLS,k=>corsicaCellDone99(k),()=>corsicaDreamRuleLine99(),()=>corsicaMaquisRuleLine99(),()=>corsicaGateOpen99(),"<br><button class='btn small' data-offering-devota99='1'>","corsicasigil",()=>25,"#e8f0d0","#5a7a3a","#22301a","#101a08","#e8f0d0","#9ab88a"," "); }
 /* ================= WAVE-100-BALEARIC — 巴利阿里裂境地區圖鑑（巴利阿里「巴利阿里裂境」・守門者聖女卡塔利娜・11 格・四語・once-only 完成儀式） =================
 格：巴利阿里投石手／塔拉約特巨石靈／納韋塔守墓人／巴利阿里迪莫尼／巴利阿里海龍／特拉蒙塔納風精靈／科瓦洞靈（7 名冊）＋大投石手・大迪莫尼（精英）＋巢主塔拉約特巨人王・裂境相＋守門者聖女卡塔利娜 ＝ 11 格。投石回聲係波次池回聲，唔入呢 11 格；聖女卡塔利娜係守門者 NPC（npc_god 行）— 冇血條、永不 spawn，嗰格要開門（balearicGateOpen100）先算完成（照 WAVE-99 聖德沃塔格先例）。巴利阿里講古人唔入呢 11 格（照 WAVE-99 講古人先例，只入融合圖材料）。
 格完成：名冊／精英／巢主見過（SAVE.seen）先算；聖女卡塔利娜格要開門先算。
@@ -13854,13 +13650,7 @@ trialNote:{ zh:"試煉討伐大投石手精英（巴利阿里裂境區域）亦�
 function balearicStr100(o){ return L(o);}
 function balearicCellDone100(k){ return _nhCellDone(k,"catalina100","balearicGateOpen100"); }
 function regionBalearicState100(){return _nhRegionState(BAL_CELLS,balearicCellDone100);}
-function regionBalearicHtml100(){ const st=regionBalearicState100(); let h="<b style='color:#f4e4c8'>"+balearicStr100(BAL_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.balearicRegionDone? balearicStr100(BAL_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+balearicStr100(BAL_CODEX_STR.gate)+"</span><br>";
-h+=BAL_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=balearicCellDone100(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#b08a4a":"#2a2012")+";background:"+(dn? "#171208":"transparent")+";color:"+(dn? "#f4e4c8":"#b8a888")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+balearicTalaiotRuleLine100()+"</span><br><span style='opacity:.85'>"+balearicWindRuleLine100()+"</span><br><span style='opacity:.7'>"+balearicStr100(BAL_CODEX_STR.fusion)+"</span>";
-if(!balearicGateOpen100()) h+="<br><button class='btn small' data-offering-catalina100='1'>"+balearicStr100(BAL_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+balearicStr100(BAL_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.balearicRegionDone){ SAVE.balearicRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.balearicsigil=(SAVE.runes.owned.balearicsigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionBalearicHtml100(){ return _nhRegionCard1(()=>regionBalearicState100(),()=>balearicStr100,()=>BAL_CODEX_STR,"balearicRegionDone",()=>BAL_CELLS,k=>balearicCellDone100(k),()=>balearicTalaiotRuleLine100(),()=>balearicWindRuleLine100(),()=>balearicGateOpen100(),"<br><button class='btn small' data-offering-catalina100='1'>","balearicsigil",()=>25,"#f4e4c8","#b08a4a","#2a2012","#171208","#f4e4c8","#b8a888"," "); }
 /* ================= WAVE-290-WAILAKI — 懷拉基區域頁（懷拉基 Wailaki 係美國加利福尼亞州西北部、伊爾河（Eel River）流域一帶原住民族，居伊爾河流經之鄉（northwestern California, the Eel River country — eel-river country）一帶（懷拉基人係活生生嘅民族；只作尊重嘅描述性 lore，唔做戲謔機制），按 Wikipedia〈Eel River Athapaskan peoples〉同〈Wailaki language〉所載；文獻所載名稱只喺 codex lore 出現；吞漻巨人相係原創描述性遊戲相形，唔係任何文獻人物；中文獸名係中文描述標籤，唔聲稱係懷拉基語言原生詞；漻原講述者只做 NPC 守門者，永不做怪／精英／寵／血條，守門者係遊戲 NPC 形，唔係任何聖物本身，gate trial target 指左漻衛精英相唔指 NPC；真實儀式同神聖名稱永不模擬、永不入怪／精英／寵／loot（never-gamified）、零儀式機制，懷拉基式手持懷拉基盾只獻懷拉基珠（遊戲珠），零獻祭、零血祭；獻納只係遊戲貨幣（玉）。
 完成儀式（once-only）：11 格全齊 → +25 玉（入銀行）＋懷拉基符 wailakisigil（SAVE.runes 冪等入袋）＋ SAVE.wailakiRegionDone=1（白名單持久）。懷拉基係美國加利福尼亞州西北部、伊爾河（Eel River）流域一帶原住民族，居伊爾河流經之鄉（northwestern California, the Eel River country — eel-river country）一帶（懷拉基人係活生生嘅民族；只作尊重嘅描述性 lore，唔做戲謔機制）；文獻所載名稱只喺 codex lore 出現），按 Wikipedia〈Eel River Athapaskan peoples〉同〈Wailaki language〉所載；入冊嘅係裂境相形，唔代表任何真實社群；真實儀式永不模擬。漻原講述者只做NPC守門者，永不做怪。
 */
@@ -16578,13 +16368,7 @@ const MORDVIN168_CODEX_STR = {
 function mordvinStr168(o){return _nhCodexStr(mordvinPick168(o),()=>MORDVIN168.codex);}
 function mordvinCellDone168(k){ return _nhCellDone(k,"nishke168","mordvinGateOpen168"); }
 function regionMordvinState168(){return _nhRegionState(MORDVIN168_CELLS,mordvinCellDone168);}
-function regionMordvinHtml168(){ const st=regionMordvinState168(); let h="<b style='color:#e8f4d8'>"+mordvinStr168(MORDVIN168_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.mordvinRegionDone? mordvinStr168(MORDVIN168_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+mordvinStr168(MORDVIN168_CODEX_STR.gate)+"</span><br>";
-  h+=MORDVIN168_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=mordvinCellDone168(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#4a7a2e":"#0a2a26")+";border-radius:.3rem;opacity:"+(dn?"1":".55")+"'>"+(c?c.name:k)+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+juehuaRuleLine168()+" "+juelingRuleLine168()+"</span><br><span style='opacity:.85'>"+bossMoveListHtml168()+"</span><br><span style='opacity:.7'>"+mordvinStr168(MORDVIN168_CODEX_STR.fusion)+"</span><br><span style='opacity:.85'>"+mordvinBreakTable168()+"</span>";
-  if(!mordvinGateOpen168()) h+="<br><button class='btn small' data-offering-mordvin168='1'>"+mordvinStr168(MORDVIN168_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+mordvinStr168(MORDVIN168_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.mordvinRegionDone){ SAVE.mordvinRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.mordvinsigil168=(SAVE.runes.owned.mordvinsigil168||0)+1; SAVE.bank=(SAVE.bank||0)+MORDVIN168.codex.jade; persistSave(); }
-  return h; }
+function regionMordvinHtml168(){ return _nhRegionCard3(()=>regionMordvinState168(),()=>mordvinStr168,()=>MORDVIN168_CODEX_STR,"mordvinRegionDone",()=>MORDVIN168_CELLS,k=>mordvinCellDone168(k),()=>juehuaRuleLine168(),()=>juelingRuleLine168(),()=>bossMoveListHtml168(),()=>mordvinBreakTable168(),()=>mordvinGateOpen168(),"<br><button class='btn small' data-offering-mordvin168='1'>","mordvinsigil168",()=>MORDVIN168.codex.jade,"#e8f4d8","#4a7a2e","#0a2a26"," "); }
 
 
 /* ================= WAVE-167-CHUVASH — 楚瓦什區域頁（楚瓦什 Chuvash／Chuvash 活傳統「楚瓦什裂境」・守門講述者 Keremet・柯雷梅特 NPC・9 格・四語・once-only 完成儀式） =================
@@ -16601,13 +16385,7 @@ const CHUVASH167_CODEX_STR = {
 function chuvashStr167(o){return _nhCodexStr(chuvashPick167(o),()=>CHUVASH167.codex);}
 function chuvashCellDone167(k){ return _nhCellDone(k,"keremet167","chuvashGateOpen167"); }
 function regionChuvashState167(){return _nhRegionState(CHUVASH167_CELLS,chuvashCellDone167);}
-function regionChuvashHtml167(){ const st=regionChuvashState167(); let h="<b style='color:#e8f4d8'>"+chuvashStr167(CHUVASH167_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.chuvashRegionDone? chuvashStr167(CHUVASH167_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+chuvashStr167(CHUVASH167_CODEX_STR.gate)+"</span><br>";
-  h+=CHUVASH167_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=chuvashCellDone167(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#4a7a2e":"#0a2a26")+";border-radius:.3rem;opacity:"+(dn?"1":".55")+"'>"+(c?c.name:k)+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+mengchaoRuleLine167()+" "+linlingRuleLine167()+"</span><br><span style='opacity:.85'>"+bossMoveListHtml167()+"</span><br><span style='opacity:.7'>"+chuvashStr167(CHUVASH167_CODEX_STR.fusion)+"</span><br><span style='opacity:.85'>"+chuvashBreakTable167()+"</span>";
-  if(!chuvashGateOpen167()) h+="<br><button class='btn small' data-offering-chuvash167='1'>"+chuvashStr167(CHUVASH167_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+chuvashStr167(CHUVASH167_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.chuvashRegionDone){ SAVE.chuvashRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.chuvashsigil167=(SAVE.runes.owned.chuvashsigil167||0)+1; SAVE.bank=(SAVE.bank||0)+CHUVASH167.codex.jade; persistSave(); }
-  return h; }
+function regionChuvashHtml167(){ return _nhRegionCard3(()=>regionChuvashState167(),()=>chuvashStr167,()=>CHUVASH167_CODEX_STR,"chuvashRegionDone",()=>CHUVASH167_CELLS,k=>chuvashCellDone167(k),()=>mengchaoRuleLine167(),()=>linlingRuleLine167(),()=>bossMoveListHtml167(),()=>chuvashBreakTable167(),()=>chuvashGateOpen167(),"<br><button class='btn small' data-offering-chuvash167='1'>","chuvashsigil167",()=>CHUVASH167.codex.jade,"#e8f4d8","#4a7a2e","#0a2a26"," "); }
 
 
 /* ================= WAVE-166-MANCHU — 滿洲區域頁（滿洲 Manchu／Manchu 活傳統「滿洲裂境」・守門講述者 Nishan・尼山薩滿 NPC・9 格・四語・once-only 完成儀式） =================
@@ -16624,13 +16402,7 @@ const MANCHU166_CODEX_STR = {
 function manchuStr166(o){return _nhCodexStr(manchuPick166(o),()=>MANCHU166.codex);}
 function manchuCellDone166(k){ return _nhCellDone(k,"nishan166","manchuGateOpen166"); }
 function regionManchuState166(){return _nhRegionState(MANCHU166_CELLS,manchuCellDone166);}
-function regionManchuHtml166(){ const st=regionManchuState166(); let h="<b style='color:#d8f4ec'>"+manchuStr166(MANCHU166_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.manchuRegionDone? manchuStr166(MANCHU166_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+manchuStr166(MANCHU166_CODEX_STR.gate)+"</span><br>";
-  h+=MANCHU166_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=manchuCellDone166(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#1f6f6b":"#0a2a26")+";border-radius:.3rem;opacity:"+(dn?"1":".55")+"'>"+(c?c.name:k)+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+tianchiRuleLine166()+" "+magpieRuleLine166()+"</span><br><span style='opacity:.85'>"+bossMoveListHtml166()+"</span><br><span style='opacity:.7'>"+manchuStr166(MANCHU166_CODEX_STR.fusion)+"</span><br><span style='opacity:.85'>"+manchuBreakTable166()+"</span>";
-  if(!manchuGateOpen166()) h+="<br><button class='btn small' data-offering-manchu166='1'>"+manchuStr166(MANCHU166_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+manchuStr166(MANCHU166_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.manchuRegionDone){ SAVE.manchuRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.manchusigil166=(SAVE.runes.owned.manchusigil166||0)+1; SAVE.bank=(SAVE.bank||0)+MANCHU166.codex.jade; persistSave(); }
-  return h; }
+function regionManchuHtml166(){ return _nhRegionCard3(()=>regionManchuState166(),()=>manchuStr166,()=>MANCHU166_CODEX_STR,"manchuRegionDone",()=>MANCHU166_CELLS,k=>manchuCellDone166(k),()=>tianchiRuleLine166(),()=>magpieRuleLine166(),()=>bossMoveListHtml166(),()=>manchuBreakTable166(),()=>manchuGateOpen166(),"<br><button class='btn small' data-offering-manchu166='1'>","manchusigil166",()=>MANCHU166.codex.jade,"#d8f4ec","#1f6f6b","#0a2a26"," "); }
 
 
 /* ================= WAVE-165-OJIBWE — 奧吉布瓦區域頁（奧吉布瓦 Ojibwe／Anishinaabe 活傳統「水下豹裂境」・守門講述者 Nanabozho・納納博佐 NPC・9 格・四語・once-only 完成儀式） =================
@@ -16647,13 +16419,7 @@ const OJIBWE165_CODEX_STR = {
 function ojibweStr165(o){return _nhCodexStr(ojibwePick165(o),()=>OJIBWE165.codex);}
 function ojibweCellDone165(k){ return _nhCellDone(k,"nanabozho165","ojibweGateOpen165"); }
 function regionOjibweState165(){return _nhRegionState(OJIBWE165_CELLS,ojibweCellDone165);}
-function regionOjibweHtml165(){ const st=regionOjibweState165(); let h="<b style='color:#c8f0f4'>"+ojibweStr165(OJIBWE165_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.ojibweRegionDone? ojibweStr165(OJIBWE165_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+ojibweStr165(OJIBWE165_CODEX_STR.gate)+"</span><br>";
-  h+=OJIBWE165_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=ojibweCellDone165(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#146b7a":"#0a2a33")+";border-radius:.3rem;opacity:"+(dn?"1":".55")+"'>"+(c?c.name:k)+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+lakeRuleLine165()+" "+pantherRuleLine165()+"</span><br><span style='opacity:.85'>"+bossMoveListHtml165()+"</span><br><span style='opacity:.7'>"+ojibweStr165(OJIBWE165_CODEX_STR.fusion)+"</span><br><span style='opacity:.85'>"+ojibweBreakTable165()+"</span>";
-  if(!ojibweGateOpen165()) h+="<br><button class='btn small' data-offering-ojibwe165='1'>"+ojibweStr165(OJIBWE165_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+ojibweStr165(OJIBWE165_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.ojibweRegionDone){ SAVE.ojibweRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.ojibwesigil165=(SAVE.runes.owned.ojibwesigil165||0)+1; SAVE.bank=(SAVE.bank||0)+OJIBWE165.codex.jade; persistSave(); }
-  return h; }
+function regionOjibweHtml165(){ return _nhRegionCard3(()=>regionOjibweState165(),()=>ojibweStr165,()=>OJIBWE165_CODEX_STR,"ojibweRegionDone",()=>OJIBWE165_CELLS,k=>ojibweCellDone165(k),()=>lakeRuleLine165(),()=>pantherRuleLine165(),()=>bossMoveListHtml165(),()=>ojibweBreakTable165(),()=>ojibweGateOpen165(),"<br><button class='btn small' data-offering-ojibwe165='1'>","ojibwesigil165",()=>OJIBWE165.codex.jade,"#c8f0f4","#146b7a","#0a2a33"," "); }
 
 
 /* ================= WAVE-164-THRACIAN — 色雷斯裂境地區圖鑑（色雷斯古代巴爾幹傳統「色雷斯裂境」・守門講述者 Thracian Bard・色雷斯歌者 NPC・11 格・四語・once-only 完成儀式） =================
@@ -16670,13 +16436,7 @@ const THRACIAN164_CODEX_STR = {
 function thracianStr164(o){return _nhCodexStr(thracianPick164(o),()=>THRACIAN164.codex);}
 function thracianCellDone164(k){ return _nhCellDone(k,"thracianbard164","thracianGateOpen164"); }
 function regionThracianState164(){return _nhRegionState(THRACIAN164_CELLS,thracianCellDone164);}
-function regionThracianHtml164(){ const st=regionThracianState164(); let h="<b style='color:#e8dcf8'>"+thracianStr164(THRACIAN164_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.thracianRegionDone? thracianStr164(THRACIAN164_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+thracianStr164(THRACIAN164_CODEX_STR.gate)+"</span><br>";
-  h+=THRACIAN164_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=thracianCellDone164(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#7a5aa0":"#2a1c44")+";border-radius:.3rem;opacity:"+(dn?"1":".55")+"'>"+(c?c.name:k)+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+orpheusRuleLine164()+" "+bendisRuleLine164()+"</span><br><span style='opacity:.85'>"+bossMoveListHtml164()+"</span><br><span style='opacity:.7'>"+thracianStr164(THRACIAN164_CODEX_STR.fusion)+"</span><br><span style='opacity:.85'>"+thracianBreakTable164()+"</span>";
-  if(!thracianGateOpen164()) h+="<br><button class='btn small' data-offering-thracian164='1'>"+thracianStr164(THRACIAN164_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+thracianStr164(THRACIAN164_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.thracianRegionDone){ SAVE.thracianRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.thraciansigil164=(SAVE.runes.owned.thraciansigil164||0)+1; SAVE.bank=(SAVE.bank||0)+THRACIAN164.codex.jade; persistSave(); }
-  return h; }
+function regionThracianHtml164(){ return _nhRegionCard3(()=>regionThracianState164(),()=>thracianStr164,()=>THRACIAN164_CODEX_STR,"thracianRegionDone",()=>THRACIAN164_CELLS,k=>thracianCellDone164(k),()=>orpheusRuleLine164(),()=>bendisRuleLine164(),()=>bossMoveListHtml164(),()=>thracianBreakTable164(),()=>thracianGateOpen164(),"<br><button class='btn small' data-offering-thracian164='1'>","thraciansigil164",()=>THRACIAN164.codex.jade,"#e8dcf8","#7a5aa0","#2a1c44"," "); }
 
 
 /* ================= WAVE-163-PHRYGIA — 弗里吉亞裂境地區圖鑑（弗里吉亞古代安納托利亞傳統「弗里吉亞裂境」・守門講述者 Gordias・戈爾迪烏姆 NPC・11 格・四語・once-only 完成儀式） =================
@@ -16693,13 +16453,7 @@ const PHRYGIA163_CODEX_STR = {
 function phrygiaStr163(o){return _nhCodexStr(phrygiaPick163(o),()=>PHRYGIA163.codex);}
 function phrygiaCellDone163(k){ return _nhCellDone(k,"gordias163","phrygiaGateOpen163"); }
 function regionPhrygiaState163(){return _nhRegionState(PHRYGIA163_CELLS,phrygiaCellDone163);}
-function regionPhrygiaHtml163(){ const st=regionPhrygiaState163(); let h="<b style='color:#fff3c4'>"+phrygiaStr163(PHRYGIA163_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.phrygiaRegionDone? phrygiaStr163(PHRYGIA163_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+phrygiaStr163(PHRYGIA163_CODEX_STR.gate)+"</span><br>";
-  h+=PHRYGIA163_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=phrygiaCellDone163(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#b8860b":"#3a2c08")+";border-radius:.3rem;opacity:"+(dn?"1":".55")+"'>"+(c?c.name:k)+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+goldtouchRuleLine163()+" "+knotRuleLine163()+"</span><br><span style='opacity:.85'>"+bossMoveListHtml163()+"</span><br><span style='opacity:.7'>"+phrygiaStr163(PHRYGIA163_CODEX_STR.fusion)+"</span><br><span style='opacity:.85'>"+phrygiaBreakTable163()+"</span>";
-  if(!phrygiaGateOpen163()) h+="<br><button class='btn small' data-offering-phrygia163='1'>"+phrygiaStr163(PHRYGIA163_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+phrygiaStr163(PHRYGIA163_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.phrygiaRegionDone){ SAVE.phrygiaRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.phrygiasigil163=(SAVE.runes.owned.phrygiasigil163||0)+1; SAVE.bank=(SAVE.bank||0)+PHRYGIA163.codex.jade; persistSave(); }
-  return h; }
+function regionPhrygiaHtml163(){ return _nhRegionCard3(()=>regionPhrygiaState163(),()=>phrygiaStr163,()=>PHRYGIA163_CODEX_STR,"phrygiaRegionDone",()=>PHRYGIA163_CELLS,k=>phrygiaCellDone163(k),()=>goldtouchRuleLine163(),()=>knotRuleLine163(),()=>bossMoveListHtml163(),()=>phrygiaBreakTable163(),()=>phrygiaGateOpen163(),"<br><button class='btn small' data-offering-phrygia163='1'>","phrygiasigil163",()=>PHRYGIA163.codex.jade,"#fff3c4","#b8860b","#3a2c08"," "); }
 
 /* ================= WAVE-162-FIJI — 貝瑙裂境地區圖鑑（斐濟傳統「貝瑙裂境」・守門者 Degei・迪蓋 NPC・9 格・四語・once-only 完成儀式） =================
 完成儀式（once-only）：9 格全齊 → +FIJI162.codex.jade 玉（入銀行）＋斐濟符 fijisigil162（SAVE.runes 冪等入袋）＋ SAVE.fijiRegionDone=1（白名單持久）。
@@ -16715,13 +16469,7 @@ const FIJI162_CODEX_STR = {
 function fijiStr162(o){return _nhCodexStr(fijiPick162(o),()=>FIJI162.codex);}
 function fijiCellDone162(k){ return _nhSeen(k); }
 function regionFijiState162(){return _nhRegionState(FIJI162_CELLS,fijiCellDone162);}
-function regionFijiHtml162(){ const st=regionFijiState162(); let h="<b style='color:#dff6f2'>"+fijiStr162(FIJI162_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.fijiRegionDone? fijiStr162(FIJI162_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+fijiStr162(FIJI162_CODEX_STR.gate)+"</span><br>";
-  h+=FIJI162_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=fijiCellDone162(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#146b7a":"#06222a")+";border-radius:.3rem;opacity:"+(dn?"1":".55")+"'>"+(c?c.name:k)+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+sharktideRuleLine162()+" "+sharksoulRuleLine162()+"</span><br><span style='opacity:.85'>"+bossMoveListHtml162()+"</span><br><span style='opacity:.7'>"+fijiStr162(FIJI162_CODEX_STR.fusion)+"</span><br><span style='opacity:.85'>"+fijiBreakTable162()+"</span>";
-  if(!fijiGateOpen162()) h+="<br><button class='btn small' data-offering-fiji162='1'>"+fijiStr162(FIJI162_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+fijiStr162(FIJI162_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.fijiRegionDone){ SAVE.fijiRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.fijisigil162=(SAVE.runes.owned.fijisigil162||0)+1; SAVE.bank=(SAVE.bank||0)+FIJI162.codex.jade; persistSave(); }
-  return h; }
+function regionFijiHtml162(){ return _nhRegionCard3(()=>regionFijiState162(),()=>fijiStr162,()=>FIJI162_CODEX_STR,"fijiRegionDone",()=>FIJI162_CELLS,k=>fijiCellDone162(k),()=>sharktideRuleLine162(),()=>sharksoulRuleLine162(),()=>bossMoveListHtml162(),()=>fijiBreakTable162(),()=>fijiGateOpen162(),"<br><button class='btn small' data-offering-fiji162='1'>","fijisigil162",()=>FIJI162.codex.jade,"#dff6f2","#146b7a","#06222a"," "); }
 
 /* ================= WAVE-161-SAMOA — 普洛圖裂境地區圖鑑（薩摩亞傳統「普洛圖裂境」・守門者 Tagaloa・塔加洛阿 NPC・9 格・四語・once-only 完成儀式） =================
 完成儀式（once-only）：9 格全齊 → +SAMOA161.codex.jade 玉（入銀行）＋薩摩亞符 samoasigil161（SAVE.runes 冪等入袋）＋ SAVE.samoaRegionDone=1（白名單持久）。
@@ -16737,13 +16485,7 @@ const SAMOA161_CODEX_STR = {
 function samoaStr161(o){return _nhCodexStr(samoaPick161(o),()=>SAMOA161.codex);}
 function samoaCellDone161(k){ return _nhSeen(k); }
 function regionSamoaState161(){return _nhRegionState(SAMOA161_CELLS,samoaCellDone161);}
-function regionSamoaHtml161(){ const st=regionSamoaState161(); let h="<b style='color:#dff2f8'>"+samoaStr161(SAMOA161_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.samoaRegionDone? samoaStr161(SAMOA161_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+samoaStr161(SAMOA161_CODEX_STR.gate)+"</span><br>";
-  h+=SAMOA161_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=samoaCellDone161(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#0e7a7a":"#06222a")+";border-radius:.3rem;opacity:"+(dn?"1":".55")+"'>"+(c?c.name:k)+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+tsunamiRuleLine161()+" "+aituRuleLine161()+"</span><br><span style='opacity:.85'>"+bossMoveListHtml161()+"</span><br><span style='opacity:.7'>"+samoaStr161(SAMOA161_CODEX_STR.fusion)+"</span><br><span style='opacity:.85'>"+samoaBreakTable161()+"</span>";
-  if(!samoaGateOpen161()) h+="<br><button class='btn small' data-offering-samoa161='1'>"+samoaStr161(SAMOA161_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+samoaStr161(SAMOA161_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.samoaRegionDone){ SAVE.samoaRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.samoasigil161=(SAVE.runes.owned.samoasigil161||0)+1; SAVE.bank=(SAVE.bank||0)+SAMOA161.codex.jade; persistSave(); }
-  return h; }
+function regionSamoaHtml161(){ return _nhRegionCard3(()=>regionSamoaState161(),()=>samoaStr161,()=>SAMOA161_CODEX_STR,"samoaRegionDone",()=>SAMOA161_CELLS,k=>samoaCellDone161(k),()=>tsunamiRuleLine161(),()=>aituRuleLine161(),()=>bossMoveListHtml161(),()=>samoaBreakTable161(),()=>samoaGateOpen161(),"<br><button class='btn small' data-offering-samoa161='1'>","samoasigil161",()=>SAMOA161.codex.jade,"#dff2f8","#0e7a7a","#06222a"," "); }
 
 /* ================= WAVE-160-DREAMTIME — 彩虹蛇水塘裂境地區圖鑑（澳洲夢時傳統「彩虹蛇水塘裂境」・守門者 Baiame・拜亞梅 NPC・9 格・四語・once-only 完成儀式） =================
 完成儀式（once-only）：9 格全齊 → +DREAM160.codex.jade 玉（入銀行）＋夢時符 dreamsigil160（SAVE.runes 冪等入袋）＋ SAVE.dreamRegionDone=1（白名單持久）。
@@ -16759,13 +16501,7 @@ const DREAM160_CODEX_STR = {
 function dreamStr160(o){return _nhCodexStr(dreamPick160(o),()=>DREAM160.codex);}
 function dreamCellDone160(k){ return _nhSeen(k); }
 function regionDreamState160(){return _nhRegionState(DREAM160_CELLS,dreamCellDone160);}
-function regionDreamHtml160(){ const st=regionDreamState160(); let h="<b style='color:#dff2f8'>"+dreamStr160(DREAM160_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.dreamRegionDone? dreamStr160(DREAM160_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+dreamStr160(DREAM160_CODEX_STR.gate)+"</span><br>";
-  h+=DREAM160_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=dreamCellDone160(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#2e6a8a":"#0a1a24")+";border-radius:.3rem;opacity:"+(dn?"1":".55")+"'>"+(c?c.name:k)+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+tideRuleLine160()+" "+rainbowRuleLine160()+"</span><br><span style='opacity:.85'>"+bossMoveListHtml160()+"</span><br><span style='opacity:.7'>"+dreamStr160(DREAM160_CODEX_STR.fusion)+"</span><br><span style='opacity:.85'>"+dreamBreakTable160()+"</span>";
-  if(!dreamGateOpen160()) h+="<br><button class='btn small' data-offering-dream160='1'>"+dreamStr160(DREAM160_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+dreamStr160(DREAM160_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.dreamRegionDone){ SAVE.dreamRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.dreamsigil160=(SAVE.runes.owned.dreamsigil160||0)+1; SAVE.bank=(SAVE.bank||0)+DREAM160.codex.jade; persistSave(); }
-  return h; }
+function regionDreamHtml160(){ return _nhRegionCard3(()=>regionDreamState160(),()=>dreamStr160,()=>DREAM160_CODEX_STR,"dreamRegionDone",()=>DREAM160_CELLS,k=>dreamCellDone160(k),()=>tideRuleLine160(),()=>rainbowRuleLine160(),()=>bossMoveListHtml160(),()=>dreamBreakTable160(),()=>dreamGateOpen160(),"<br><button class='btn small' data-offering-dream160='1'>","dreamsigil160",()=>DREAM160.codex.jade,"#dff2f8","#2e6a8a","#0a1a24"," "); }
 
 /* ================= WAVE-159-MOCHE — 月亮神廟裂境地區圖鑑（莫切古代傳統「月亮神廟裂境」・守門者 瓦卡守者 NPC・9 格・四語・once-only 完成儀式） =================
 完成儀式（once-only）：9 格全齊 → +MOCHE159.codex.jade 玉（入銀行）＋莫切符 mochesigil159（SAVE.runes 冪等入袋）＋ SAVE.mocheRegionDone=1（白名單持久）。
@@ -16781,13 +16517,7 @@ const MOCHE159_CODEX_STR = {
 function mocheStr159(o){return _nhCodexStr(mochePick159(o),()=>MOCHE159.codex);}
 function mocheCellDone159(k){ return _nhSeen(k); }
 function regionMocheState159(){return _nhRegionState(MOCHE159_CELLS,mocheCellDone159);}
-function regionMocheHtml159(){ const st=regionMocheState159(); let h="<b style='color:#e8e0f4'>"+mocheStr159(MOCHE159_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.mocheRegionDone? mocheStr159(MOCHE159_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+mocheStr159(MOCHE159_CODEX_STR.gate)+"</span><br>";
-  h+=MOCHE159_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=mocheCellDone159(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#4a3a5e":"#14101e")+";border-radius:.3rem;opacity:"+(dn?"1":".55")+"'>"+(c?c.name:k)+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+moonRuleLine159()+" "+bloodRuleLine159()+"</span><br><span style='opacity:.85'>"+bossMoveListHtml159()+"</span><br><span style='opacity:.7'>"+mocheStr159(MOCHE159_CODEX_STR.fusion)+"</span><br><span style='opacity:.85'>"+mocheBreakTable159()+"</span>";
-  if(!mocheGateOpen159()) h+="<br><button class='btn small' data-offering-moche159='1'>"+mocheStr159(MOCHE159_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+mocheStr159(MOCHE159_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.mocheRegionDone){ SAVE.mocheRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.mochesigil159=(SAVE.runes.owned.mochesigil159||0)+1; SAVE.bank=(SAVE.bank||0)+MOCHE159.codex.jade; persistSave(); }
-  return h; }
+function regionMocheHtml159(){ return _nhRegionCard3(()=>regionMocheState159(),()=>mocheStr159,()=>MOCHE159_CODEX_STR,"mocheRegionDone",()=>MOCHE159_CELLS,k=>mocheCellDone159(k),()=>moonRuleLine159(),()=>bloodRuleLine159(),()=>bossMoveListHtml159(),()=>mocheBreakTable159(),()=>mocheGateOpen159(),"<br><button class='btn small' data-offering-moche159='1'>","mochesigil159",()=>MOCHE159.codex.jade,"#e8e0f4","#4a3a5e","#14101e"," "); }
 
 /* ================= WAVE-158-CHOCTAW — 納尼瓦亞裂境地區圖鑑（喬克托民間傳說「納尼瓦亞裂境」・守門者 Nanih Waiya・納尼瓦亞・母丘 NPC・9 格・四語・once-only 完成儀式） =================
 完成儀式（once-only）：9 格全齊 → +CHOCTAW158.codex.jade 玉（入銀行）＋喬克托符 choctawsigil158（SAVE.runes 冪等入袋）＋ SAVE.choctawRegionDone=1（白名單持久）。
@@ -16803,13 +16533,7 @@ const CHOCTAW158_CODEX_STR = {
 function choctawStr158(o){return _nhCodexStr(choctawPick158(o),()=>CHOCTAW158.codex);}
 function choctawCellDone158(k){ return _nhSeen(k); }
 function regionChoctawState158(){return _nhRegionState(CHOCTAW158_CELLS,choctawCellDone158);}
-function regionChoctawHtml158(){ const st=regionChoctawState158(); let h="<b style='color:#e8e0f4'>"+choctawStr158(CHOCTAW158_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.choctawRegionDone? choctawStr158(CHOCTAW158_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+choctawStr158(CHOCTAW158_CODEX_STR.gate)+"</span><br>";
-  h+=CHOCTAW158_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=choctawCellDone158(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#4a3a5e":"#14101e")+";border-radius:.3rem;opacity:"+(dn?"1":".55")+"'>"+(c?c.name:k)+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+shadowRuleLine158()+" "+moundRuleLine158()+"</span><br><span style='opacity:.85'>"+bossMoveListHtml158()+"</span><br><span style='opacity:.7'>"+choctawStr158(CHOCTAW158_CODEX_STR.fusion)+"</span><br><span style='opacity:.85'>"+choctawBreakTable158()+"</span>";
-  if(!choctawGateOpen158()) h+="<br><button class='btn small' data-offering-choctaw158='1'>"+choctawStr158(CHOCTAW158_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+choctawStr158(CHOCTAW158_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.choctawRegionDone){ SAVE.choctawRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.choctawsigil158=(SAVE.runes.owned.choctawsigil158||0)+1; SAVE.bank=(SAVE.bank||0)+CHOCTAW158.codex.jade; persistSave(); }
-  return h; }
+function regionChoctawHtml158(){ return _nhRegionCard3(()=>regionChoctawState158(),()=>choctawStr158,()=>CHOCTAW158_CODEX_STR,"choctawRegionDone",()=>CHOCTAW158_CELLS,k=>choctawCellDone158(k),()=>shadowRuleLine158(),()=>moundRuleLine158(),()=>bossMoveListHtml158(),()=>choctawBreakTable158(),()=>choctawGateOpen158(),"<br><button class='btn small' data-offering-choctaw158='1'>","choctawsigil158",()=>CHOCTAW158.codex.jade,"#e8e0f4","#4a3a5e","#14101e"," "); }
 
 /* ================= WAVE-157-HMONG — 苗嶺裂境地區圖鑑（苗族民間傳說「苗嶺裂境」・守門者 Yawm Saub・開天者 NPC・9 格・四語・once-only 完成儀式） =================
 完成儀式（once-only）：9 格全齊 → +HMONG157.codex.jade 玉（入銀行）＋苗族符 hmongsigil157（SAVE.runes 冪等入袋）＋ SAVE.hmongRegionDone=1（白名單持久）。
@@ -16825,13 +16549,7 @@ const HMONG157_CODEX_STR = {
 function hmongStr157(o){return _nhCodexStr(hmongPick157(o),()=>HMONG157.codex);}
 function hmongCellDone157(k){ return _nhSeen(k); }
 function regionHmongState157(){return _nhRegionState(HMONG157_CELLS,hmongCellDone157);}
-function regionHmongHtml157(){ const st=regionHmongState157(); let h="<b style='color:#f4e8d8'>"+hmongStr157(HMONG157_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.hmongRegionDone? hmongStr157(HMONG157_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+hmongStr157(HMONG157_CODEX_STR.gate)+"</span><br>";
-  h+=HMONG157_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=hmongCellDone157(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#8a5a2e":"#1a120a")+";border-radius:.3rem;opacity:"+(dn?"1":".55")+"'>"+(c?c.name:k)+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+judgeRuleLine157()+" "+neebRuleLine157()+"</span><br><span style='opacity:.85'>"+bossMoveListHtml157()+"</span><br><span style='opacity:.7'>"+hmongStr157(HMONG157_CODEX_STR.fusion)+"</span><br><span style='opacity:.85'>"+hmongBreakTable157()+"</span>";
-  if(!hmongGateOpen157()) h+="<br><button class='btn small' data-offering-hmong157='1'>"+hmongStr157(HMONG157_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+hmongStr157(HMONG157_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.hmongRegionDone){ SAVE.hmongRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.hmongsigil157=(SAVE.runes.owned.hmongsigil157||0)+1; SAVE.bank=(SAVE.bank||0)+HMONG157.codex.jade; persistSave(); }
-  return h; }
+function regionHmongHtml157(){ return _nhRegionCard3(()=>regionHmongState157(),()=>hmongStr157,()=>HMONG157_CODEX_STR,"hmongRegionDone",()=>HMONG157_CELLS,k=>hmongCellDone157(k),()=>judgeRuleLine157(),()=>neebRuleLine157(),()=>bossMoveListHtml157(),()=>hmongBreakTable157(),()=>hmongGateOpen157(),"<br><button class='btn small' data-offering-hmong157='1'>","hmongsigil157",()=>HMONG157.codex.jade,"#f4e8d8","#8a5a2e","#1a120a"," "); }
 
 /* ================= WAVE-156-SEMINOLE — 塞米諾爾裂境地區圖鑑（塞米諾爾民間傳說「塞米諾爾裂境」・守門者 伊博凡加・造息相 NPC・9 格・四語・once-only 完成儀式） =================
 完成儀式（once-only）：9 格全齊 → +SEMINOLE156.codex.jade 玉（入銀行）＋塞米諾爾符 seminolesigil156（SAVE.runes 冪等入袋）＋ SAVE.seminoleRegionDone=1（白名單持久）。
@@ -16847,13 +16565,7 @@ const SEMINOLE156_CODEX_STR = {
 function seminoleStr156(o){return _nhCodexStr(seminolePick156(o),()=>SEMINOLE156.codex);}
 function seminoleCellDone156(k){ return _nhSeen(k); }
 function regionSeminoleState156(){return _nhRegionState(SEMINOLE156_CELLS,seminoleCellDone156);}
-function regionSeminoleHtml156(){ const st=regionSeminoleState156(); let h="<b style='color:#e8f4e8'>"+seminoleStr156(SEMINOLE156_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.seminoleRegionDone? seminoleStr156(SEMINOLE156_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+seminoleStr156(SEMINOLE156_CODEX_STR.gate)+"</span><br>";
-  h+=SEMINOLE156_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=seminoleCellDone156(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#2e6a3a":"#0a1a10")+";border-radius:.3rem;opacity:"+(dn?"1":".55")+"'>"+(c?c.name:k)+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+swampRuleLine156()+" "+owlRuleLine156()+"</span><br><span style='opacity:.85'>"+bossMoveListHtml156()+"</span><br><span style='opacity:.7'>"+seminoleStr156(SEMINOLE156_CODEX_STR.fusion)+"</span><br><span style='opacity:.85'>"+seminoleBreakTable156()+"</span>";
-  if(!seminoleGateOpen156()) h+="<br><button class='btn small' data-offering-seminole156='1'>"+seminoleStr156(SEMINOLE156_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+seminoleStr156(SEMINOLE156_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.seminoleRegionDone){ SAVE.seminoleRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.seminolesigil156=(SAVE.runes.owned.seminolesigil156||0)+1; SAVE.bank=(SAVE.bank||0)+SEMINOLE156.codex.jade; persistSave(); }
-  return h; }
+function regionSeminoleHtml156(){ return _nhRegionCard3(()=>regionSeminoleState156(),()=>seminoleStr156,()=>SEMINOLE156_CODEX_STR,"seminoleRegionDone",()=>SEMINOLE156_CELLS,k=>seminoleCellDone156(k),()=>swampRuleLine156(),()=>owlRuleLine156(),()=>bossMoveListHtml156(),()=>seminoleBreakTable156(),()=>seminoleGateOpen156(),"<br><button class='btn small' data-offering-seminole156='1'>","seminolesigil156",()=>SEMINOLE156.codex.jade,"#e8f4e8","#2e6a3a","#0a1a10"," "); }
 
 /* ================= WAVE-155-KOMI — 科米裂境地區圖鑑（科米民間傳說「科米裂境」・守門者 耶恩・天神相 NPC・9 格・四語・once-only 完成儀式） =================
 完成儀式（once-only）：9 格全齊 → +KOMI155.codex.jade 玉（入銀行）＋科米符 komisigil155（SAVE.runes 冪等入袋）＋ SAVE.komiRegionDone=1（白名單持久）。
@@ -16869,13 +16581,7 @@ const KOMI155_CODEX_STR = {
 function komiStr155(o){return _nhCodexStr(komiPick155(o),()=>KOMI155.codex);}
 function komiCellDone155(k){ return _nhSeen(k); }
 function regionKomiState155(){return _nhRegionState(KOMI155_CELLS,komiCellDone155);}
-function regionKomiHtml155(){ const st=regionKomiState155(); let h="<b style='color:#e8f4e8'>"+komiStr155(KOMI155_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.komiRegionDone? komiStr155(KOMI155_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+komiStr155(KOMI155_CODEX_STR.gate)+"</span><br>";
-  h+=KOMI155_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=komiCellDone155(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#2e6a3a":"#0a1a10")+";border-radius:.3rem;opacity:"+(dn?"1":".55")+"'>"+(c?c.name:k)+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+forestRuleLine155()+" "+evilRuleLine155()+"</span><br><span style='opacity:.85'>"+bossMoveListHtml155()+"</span><br><span style='opacity:.7'>"+komiStr155(KOMI155_CODEX_STR.fusion)+"</span><br><span style='opacity:.85'>"+komiBreakTable155()+"</span>";
-  if(!komiGateOpen155()) h+="<br><button class='btn small' data-offering-komi155='1'>"+komiStr155(KOMI155_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+komiStr155(KOMI155_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.komiRegionDone){ SAVE.komiRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.komisigil155=(SAVE.runes.owned.komisigil155||0)+1; SAVE.bank=(SAVE.bank||0)+KOMI155.codex.jade; persistSave(); }
-  return h; }
+function regionKomiHtml155(){ return _nhRegionCard3(()=>regionKomiState155(),()=>komiStr155,()=>KOMI155_CODEX_STR,"komiRegionDone",()=>KOMI155_CELLS,k=>komiCellDone155(k),()=>forestRuleLine155(),()=>evilRuleLine155(),()=>bossMoveListHtml155(),()=>komiBreakTable155(),()=>komiGateOpen155(),"<br><button class='btn small' data-offering-komi155='1'>","komisigil155",()=>KOMI155.codex.jade,"#e8f4e8","#2e6a3a","#0a1a10"," "); }
 
 /* ================= WAVE-154-KHASI — 卡西瀑布裂境地區圖鑑（卡西民間傳說「卡西瀑布裂境」・守門者 蘇伊德諾・守門相 NPC・9 格・四語・once-only 完成儀式） =================
 完成儀式（once-only）：9 格全齊 → +KHASI154.codex.jade 玉（入銀行）＋卡西符 khasisigil154（SAVE.runes 冪等入袋）＋ SAVE.khasiRegionDone=1（白名單持久）。
@@ -16891,13 +16597,7 @@ const KHASI154_CODEX_STR = {
 function khasiStr154(o){return _nhCodexStr(khasiPick154(o),()=>KHASI154.codex);}
 function khasiCellDone154(k){ return _nhSeen(k); }
 function regionKhasiState154(){return _nhRegionState(KHASI154_CELLS,khasiCellDone154);}
-function regionKhasiHtml154(){ const st=regionKhasiState154(); let h="<b style='color:#e8f4f8'>"+khasiStr154(KHASI154_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.khasiRegionDone? khasiStr154(KHASI154_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+khasiStr154(KHASI154_CODEX_STR.gate)+"</span><br>";
-  h+=KHASI154_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=khasiCellDone154(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#2e6a8a":"#0a1a24")+";border-radius:.3rem;opacity:"+(dn?"1":".55")+"'>"+(c?c.name:k)+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+coilRuleLine154()+" "+mistRuleLine154()+"</span><br><span style='opacity:.85'>"+bossMoveListHtml154()+"</span><br><span style='opacity:.7'>"+khasiStr154(KHASI154_CODEX_STR.fusion)+"</span><br><span style='opacity:.85'>"+khasiBreakTable154()+"</span>";
-  if(!khasiGateOpen154()) h+="<br><button class='btn small' data-offering-khasi154='1'>"+khasiStr154(KHASI154_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+khasiStr154(KHASI154_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.khasiRegionDone){ SAVE.khasiRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.khasisigil154=(SAVE.runes.owned.khasisigil154||0)+1; SAVE.bank=(SAVE.bank||0)+KHASI154.codex.jade; persistSave(); }
-  return h; }
+function regionKhasiHtml154(){ return _nhRegionCard3(()=>regionKhasiState154(),()=>khasiStr154,()=>KHASI154_CODEX_STR,"khasiRegionDone",()=>KHASI154_CELLS,k=>khasiCellDone154(k),()=>coilRuleLine154(),()=>mistRuleLine154(),()=>bossMoveListHtml154(),()=>khasiBreakTable154(),()=>khasiGateOpen154(),"<br><button class='btn small' data-offering-khasi154='1'>","khasisigil154",()=>KHASI154.codex.jade,"#e8f4f8","#2e6a8a","#0a1a24"," "); }
 
 
 /* ================= WAVE-153-UZBEK — 駿馬裂境地區圖鑑（烏茲別克民間傳說「駿馬裂境」・守門者 阿爾帕梅什・守門相 NPC・9 格・四語・once-only 完成儀式） =================
@@ -16914,13 +16614,7 @@ const UZBEK153_CODEX_STR = {
 function uzbekStr153(o){return _nhCodexStr(uzbekPick153(o),()=>UZBEK153.codex);}
 function uzbekCellDone153(k){ return _nhSeen(k); }
 function regionUzbekState153(){return _nhRegionState(UZBEK153_CELLS,uzbekCellDone153);}
-function regionUzbekHtml153(){ const st=regionUzbekState153(); let h="<b style='color:#f6ecd8'>"+uzbekStr153(UZBEK153_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.uzbekRegionDone? uzbekStr153(UZBEK153_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+uzbekStr153(UZBEK153_CODEX_STR.gate)+"</span><br>";
-  h+=UZBEK153_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=uzbekCellDone153(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#8a6a2e":"#181206")+";border-radius:.3rem;opacity:"+(dn?"1":".55")+"'>"+(c?c.name:k)+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+flameRuleLine153()+" "+dustRuleLine153()+"</span><br><span style='opacity:.85'>"+bossMoveListHtml153()+"</span><br><span style='opacity:.7'>"+uzbekStr153(UZBEK153_CODEX_STR.fusion)+"</span><br><span style='opacity:.85'>"+uzbekBreakTable153()+"</span>";
-  if(!uzbekGateOpen153()) h+="<br><button class='btn small' data-offering-uzbek153='1'>"+uzbekStr153(UZBEK153_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+uzbekStr153(UZBEK153_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.uzbekRegionDone){ SAVE.uzbekRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.uzbeksigil153=(SAVE.runes.owned.uzbeksigil153||0)+1; SAVE.bank=(SAVE.bank||0)+UZBEK153.codex.jade; persistSave(); }
-  return h; }
+function regionUzbekHtml153(){ return _nhRegionCard3(()=>regionUzbekState153(),()=>uzbekStr153,()=>UZBEK153_CODEX_STR,"uzbekRegionDone",()=>UZBEK153_CELLS,k=>uzbekCellDone153(k),()=>flameRuleLine153(),()=>dustRuleLine153(),()=>bossMoveListHtml153(),()=>uzbekBreakTable153(),()=>uzbekGateOpen153(),"<br><button class='btn small' data-offering-uzbek153='1'>","uzbeksigil153",()=>UZBEK153.codex.jade,"#f6ecd8","#8a6a2e","#181206"," "); }
 /* ================= WAVE-152-MALAY — 石化蕉林裂境地區圖鑑（馬來半島民間傳說「石化蕉林裂境」・守門者 蕉林引路人・馬來相・9 格・四語・once-only 完成儀式） =================
 完成儀式（once-only）：9 格全齊 → +MALAY152.codex.jade 玉（入銀行）＋馬來符 malaysigil152（SAVE.runes 冪等入袋）＋ SAVE.malayRegionDone=1（白名單持久）。
 蕉影譜頁：蕉林引路人・馬來相（守門者 NPC）＋桑克倫拜・石化相／漢都拉亞・禁林相／朗蘇伊爾・夜嘯相並陳印喺地區頁，係圖鑑頁面，唔模擬任何真實儀式；Pontianak／Toyol／Orang Bunian 已喺東南亞頁入冊，呢度唔重複開格。 */
@@ -16935,13 +16629,7 @@ const MALAY152_CODEX_STR = {
 function malayStr152(o){return _nhCodexStr(malayPick152(o),()=>MALAY152.codex);}
 function malayCellDone152(k){ return _nhSeen(k); }
 function regionMalayState152(){return _nhRegionState(MALAY152_CELLS,malayCellDone152);}
-function regionMalayHtml152(){ const st=regionMalayState152(); let h="<b style='color:#f0f6dc'>"+malayStr152(MALAY152_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.malayRegionDone? malayStr152(MALAY152_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+malayStr152(MALAY152_CODEX_STR.gate)+"</span><br>";
-  h+=MALAY152_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=malayCellDone152(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#7a8a3a":"#101806")+";border-radius:.3rem;opacity:"+(dn?"1":".55")+"'>"+(c?c.name:k)+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+petrifyRuleLine152()+" "+oilRuleLine152()+"</span><br><span style='opacity:.85'>"+bossMoveListHtml152()+"</span><br><span style='opacity:.7'>"+malayStr152(MALAY152_CODEX_STR.fusion)+"</span><br><span style='opacity:.85'>"+malayBreakTable152()+"</span>";
-  if(!malayGateOpen152()) h+="<br><button class='btn small' data-offering-malay152='1'>"+malayStr152(MALAY152_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+malayStr152(MALAY152_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.malayRegionDone){ SAVE.malayRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.malaysigil152=(SAVE.runes.owned.malaysigil152||0)+1; SAVE.bank=(SAVE.bank||0)+MALAY152.codex.jade; persistSave(); }
-  return h; }
+function regionMalayHtml152(){ return _nhRegionCard3(()=>regionMalayState152(),()=>malayStr152,()=>MALAY152_CODEX_STR,"malayRegionDone",()=>MALAY152_CELLS,k=>malayCellDone152(k),()=>petrifyRuleLine152(),()=>oilRuleLine152(),()=>bossMoveListHtml152(),()=>malayBreakTable152(),()=>malayGateOpen152(),"<br><button class='btn small' data-offering-malay152='1'>","malaysigil152",()=>MALAY152.codex.jade,"#f0f6dc","#7a8a3a","#101806"," "); }
 /* ================= WAVE-151-MEITEI — 康格萊帕裂境地區圖鑑（梅泰民間傳說「康格萊帕裂境」・守門者 薩納瑪希・梅泰相・10 格・四語・once-only 完成儀式） =================
 完成儀式（once-only）：10 格全齊 → +MEITEI151.codex.jade 玉（入銀行）＋梅泰符 meiteisigil151（SAVE.runes 冪等入袋）＋ SAVE.meiteiRegionDone=1（白名單持久）。
 蟒紋譜頁：薩納瑪希・梅泰相（守門者 NPC）＋萊瑪雷爾・梅泰相／馬爾京・梅泰相／潘托伊比・梅泰相（NPC 守護者，神靈／神聖存在同英雄人物永不入戰鬥名冊）＋帕杭巴・蛇龍相／儂沙巴・獅相／虎人・虎相並陳印喺地區頁，係圖鑑頁面，唔模擬任何真實儀式、唔模擬獻祭；全部戰鬥體都係裂境相影，唔係傳說本身。 */
@@ -16956,13 +16644,7 @@ const MEITEI151_CODEX_STR = {
 function meiteiStr151(o){return _nhCodexStr(meiteiPick151(o),()=>MEITEI151.codex);}
 function meiteiCellDone151(k){ return _nhSeen(k); }
 function regionMeiteiState151(){return _nhRegionState(MEITEI151_CELLS,meiteiCellDone151);}
-function regionMeiteiHtml151(){ const st=regionMeiteiState151(); let h="<b style='color:#e2f6ec'>"+meiteiStr151(MEITEI151_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.meiteiRegionDone? meiteiStr151(MEITEI151_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+meiteiStr151(MEITEI151_CODEX_STR.gate)+"</span><br>";
-  h+=MEITEI151_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=meiteiCellDone151(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#2f8a6a":"#061812")+";border-radius:.3rem;opacity:"+(dn?"1":".55")+"'>"+(c?c.name:k)+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+coilRuleLine151()+" "+pounceRuleLine151()+"</span><br><span style='opacity:.7'>"+meiteiStr151(MEITEI151_CODEX_STR.fusion)+"</span><br><span style='opacity:.85'>"+meiteiBreakTable151()+"</span>";
-  if(!meiteiGateOpen151()) h+="<br><button class='btn small' data-offering-meitei151='1'>"+meiteiStr151(MEITEI151_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+meiteiStr151(MEITEI151_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.meiteiRegionDone){ SAVE.meiteiRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.meiteisigil151=(SAVE.runes.owned.meiteisigil151||0)+1; SAVE.bank=(SAVE.bank||0)+MEITEI151.codex.jade; persistSave(); }
-  return h; }
+function regionMeiteiHtml151(){ return _nhRegionCard4(()=>regionMeiteiState151(),()=>meiteiStr151,()=>MEITEI151_CODEX_STR,"meiteiRegionDone",()=>MEITEI151_CELLS,k=>meiteiCellDone151(k),()=>coilRuleLine151(),()=>pounceRuleLine151(),()=>meiteiBreakTable151(),()=>meiteiGateOpen151(),"<br><button class='btn small' data-offering-meitei151='1'>","meiteisigil151",()=>MEITEI151.codex.jade,"#e2f6ec","#2f8a6a","#061812"," "); }
 /* ================= WAVE-150-MIXTEC — 米斯特克裂境地區圖鑑（米斯特克民間傳說「米斯特克裂境」・守門者 札維・米斯特克相・10 格・四語・once-only 完成儀式） =================
 完成儀式（once-only）：10 格全齊 → +MIXTEC150.codex.jade 玉（入銀行）＋米斯特克符 mixtecsigil150（SAVE.runes 冪等入袋）＋ SAVE.mixtecRegionDone=1（白名單持久）。
 陶紋譜頁：札維・米斯特克相（守門者 NPC）＋紐胡・米斯特克相／八鹿・米斯特克相／九草夫人・米斯特克相（NPC 守護者，神靈／神聖存在同歷史人物永不入戰鬥名冊）＋亞胡伊・陶相／金匠影・鑄相／冊鹿・鹿相並陳印喺地區頁，係圖鑑頁面，唔模擬任何真實儀式、唔模擬獻祭；全部戰鬥體都係裂境相影，唔係傳說本身。 */
@@ -16977,13 +16659,7 @@ const MIXTEC150_CODEX_STR = {
 function mixtecStr150(o){return _nhCodexStr(mixtecPick150(o),()=>MIXTEC150.codex);}
 function mixtecCellDone150(k){ return _nhSeen(k); }
 function regionMixtecState150(){return _nhRegionState(MIXTEC150_CELLS,mixtecCellDone150);}
-function regionMixtecHtml150(){ const st=regionMixtecState150(); let h="<b style='color:#f8ecd8'>"+mixtecStr150(MIXTEC150_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.mixtecRegionDone? mixtecStr150(MIXTEC150_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+mixtecStr150(MIXTEC150_CODEX_STR.gate)+"</span><br>";
-  h+=MIXTEC150_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=mixtecCellDone150(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#a85a2e":"#180f06")+";border-radius:.3rem;opacity:"+(dn?"1":".55")+"'>"+(c?c.name:k)+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+shardRuleLine150()+" "+goldringRuleLine150()+"</span><br><span style='opacity:.7'>"+mixtecStr150(MIXTEC150_CODEX_STR.fusion)+"</span><br><span style='opacity:.85'>"+mixtecBreakTable150()+"</span>";
-  if(!mixtecGateOpen150()) h+="<br><button class='btn small' data-offering-mixtec150='1'>"+mixtecStr150(MIXTEC150_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+mixtecStr150(MIXTEC150_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.mixtecRegionDone){ SAVE.mixtecRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.mixtecsigil150=(SAVE.runes.owned.mixtecsigil150||0)+1; SAVE.bank=(SAVE.bank||0)+MIXTEC150.codex.jade; persistSave(); }
-  return h; }
+function regionMixtecHtml150(){ return _nhRegionCard4(()=>regionMixtecState150(),()=>mixtecStr150,()=>MIXTEC150_CODEX_STR,"mixtecRegionDone",()=>MIXTEC150_CELLS,k=>mixtecCellDone150(k),()=>shardRuleLine150(),()=>goldringRuleLine150(),()=>mixtecBreakTable150(),()=>mixtecGateOpen150(),"<br><button class='btn small' data-offering-mixtec150='1'>","mixtecsigil150",()=>MIXTEC150.codex.jade,"#f8ecd8","#a85a2e","#180f06"," "); }
 /* ================= WAVE-149-TATAR — 喀山裂境地區圖鑑（韃靼民間傳說「喀山裂境」・守門者 森林主人・喀山相・10 格・四語・once-only 完成儀式） =================
 完成儀式（once-only）：10 格全齊 → +TATAR149.codex.jade 玉（入銀行）＋韃靼符 tatarsigil149（SAVE.runes 冪等入袋）＋ SAVE.tatarRegionDone=1（白名單持久）。
 翼影譜頁：森林主人・喀山相（守門者 NPC）＋水之母・喀山相／烏邁・韃靼相／埃爾利克・韃靼相（NPC 守護者，神靈／神聖存在永不入戰鬥名冊）＋濟蘭特・翼相／舒拉萊・林相／亞爾毛茲・多首相並陳印喺地區頁，係圖鑑頁面，唔模擬任何真實儀式、唔模擬獻祭；全部戰鬥體都係裂境相影，唔係傳說本身。 */
@@ -16998,13 +16674,7 @@ const TATAR149_CODEX_STR = {
 function tatarStr149(o){return _nhCodexStr(tatarPick149(o),()=>TATAR149.codex);}
 function tatarCellDone149(k){ return _nhSeen(k); }
 function regionTatarState149(){return _nhRegionState(TATAR149_CELLS,tatarCellDone149);}
-function regionTatarHtml149(){ const st=regionTatarState149(); let h="<b style='color:#e8f6dc'>"+tatarStr149(TATAR149_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.tatarRegionDone? tatarStr149(TATAR149_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+tatarStr149(TATAR149_CODEX_STR.gate)+"</span><br>";
-  h+=TATAR149_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=tatarCellDone149(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#4a7a3a":"#101806")+";border-radius:.3rem;opacity:"+(dn?"1":".55")+"'>"+(c?c.name:k)+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+wingRuleLine149()+" "+tickleRuleLine149()+"</span><br><span style='opacity:.7'>"+tatarStr149(TATAR149_CODEX_STR.fusion)+"</span><br><span style='opacity:.85'>"+tatarBreakTable149()+"</span>";
-  if(!tatarGateOpen149()) h+="<br><button class='btn small' data-offering-tatar149='1'>"+tatarStr149(TATAR149_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+tatarStr149(TATAR149_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.tatarRegionDone){ SAVE.tatarRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.tatarsigil149=(SAVE.runes.owned.tatarsigil149||0)+1; SAVE.bank=(SAVE.bank||0)+TATAR149.codex.jade; persistSave(); }
-  return h; }
+function regionTatarHtml149(){ return _nhRegionCard4(()=>regionTatarState149(),()=>tatarStr149,()=>TATAR149_CODEX_STR,"tatarRegionDone",()=>TATAR149_CELLS,k=>tatarCellDone149(k),()=>wingRuleLine149(),()=>tickleRuleLine149(),()=>tatarBreakTable149(),()=>tatarGateOpen149(),"<br><button class='btn small' data-offering-tatar149='1'>","tatarsigil149",()=>TATAR149.codex.jade,"#e8f6dc","#4a7a3a","#101806"," "); }
 /* ================= WAVE-148-KURD — 庫爾德裂境地區圖鑑（庫爾德民間傳說「庫爾德裂境」・守門者 卡瓦鐵匠・鍛相・10 格・四語・once-only 完成儀式） =================
 完成儀式（once-only）：10 格全齊 → +KURD148.codex.jade 玉（入銀行）＋庫爾德符 kurdsigil148（SAVE.runes 冪等入袋）＋ SAVE.kurdRegionDone=1（白名單持久）。
 鍛火譜頁：卡瓦鐵匠・鍛相（守門者 NPC）＋賈馬斯普・樵相／贊比爾弗羅什・籃相／扎格羅斯牧羊人・牧相（NPC 守護者，民族英雄／民間故事人物永不入戰鬥名冊）＋蛇后・蛇相／巨魔・岩相／帕麗仙靈・風相並陳印喺地區頁，係圖鑑頁面，唔模擬任何真實儀式、唔模擬獻祭；全部戰鬥體都係裂境相影，唔係傳說本身；boss 階段刻度圖例 BOSS_PHASE148 印喺本頁同 boss／精英圖鑑卡。 */
@@ -17040,13 +16710,7 @@ const CHILOE147_CODEX_STR = {
 function chiloeStr147(o){return _nhCodexStr(chiloePick147(o),()=>CHILOE147.codex);}
 function chiloeCellDone147(k){ return _nhSeen(k); }
 function regionChiloeState147(){return _nhRegionState(CHILOE147_CELLS,chiloeCellDone147);}
-function regionChiloeHtml147(){ const st=regionChiloeState147(); let h="<b style='color:#e2f2f8'>"+chiloeStr147(CHILOE147_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.chiloeRegionDone? chiloeStr147(CHILOE147_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+chiloeStr147(CHILOE147_CODEX_STR.gate)+"</span><br>";
-  h+=CHILOE147_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=chiloeCellDone147(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#20607a":"#08141c")+";border-radius:.3rem;opacity:"+(dn?"1":".55")+"'>"+(c?c.name:k)+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+mawRuleLine147()+" "+chargeRuleLine147()+"</span><br><span style='opacity:.7'>"+chiloeStr147(CHILOE147_CODEX_STR.fusion)+"</span><br><span style='opacity:.85'>"+chiloeBreakTable147()+"</span>";
-  if(!chiloeGateOpen147()) h+="<br><button class='btn small' data-offering-chiloe147='1'>"+chiloeStr147(CHILOE147_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+chiloeStr147(CHILOE147_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.chiloeRegionDone){ SAVE.chiloeRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.chiloesigil147=(SAVE.runes.owned.chiloesigil147||0)+1; SAVE.bank=(SAVE.bank||0)+CHILOE147.codex.jade; persistSave(); }
-  return h; }
+function regionChiloeHtml147(){ return _nhRegionCard4(()=>regionChiloeState147(),()=>chiloeStr147,()=>CHILOE147_CODEX_STR,"chiloeRegionDone",()=>CHILOE147_CELLS,k=>chiloeCellDone147(k),()=>mawRuleLine147(),()=>chargeRuleLine147(),()=>chiloeBreakTable147(),()=>chiloeGateOpen147(),"<br><button class='btn small' data-offering-chiloe147='1'>","chiloesigil147",()=>CHILOE147.codex.jade,"#e2f2f8","#20607a","#08141c"," "); }
 /* ================= WAVE-146-TAIWAN — 台灣裂境地區圖鑑（台灣原住民民間傳說「台灣裂境」・守門者 Utux・祖靈相・10 格・四語・once-only 完成儀式） =================
 完成儀式（once-only）：10 格全齊 → +TAIWAN146.codex.jade 玉（入銀行）＋台灣符 taiwansigil146（SAVE.runes 冪等入袋）＋ SAVE.taiwanRegionDone=1（白名單持久）。
 彩橋譜頁：Utux・祖靈相（守門者 NPC）＋Hanitu・靈相／Ta'ay・矮靈相／Vulung・百步蛇相（NPC 守護者，諸神永不入戰鬥名冊）＋巨鰻・洪相／水鹿・山相／雲豹・霧林相並陳印喺地區頁，係圖鑑頁面，唔模擬任何真實儀式／舞蹈、唔模擬獻祭。 */
@@ -17061,13 +16725,7 @@ const TAIWAN146_CODEX_STR = {
 function taiwanStr146(o){return _nhCodexStr(taiwanPick146(o),()=>TAIWAN146.codex);}
 function taiwanCellDone146(k){ return _nhSeen(k); }
 function regionTaiwanState146(){return _nhRegionState(TAIWAN146_CELLS,taiwanCellDone146);}
-function regionTaiwanHtml146(){ const st=regionTaiwanState146(); let h="<b style='color:#e8f6f2'>"+taiwanStr146(TAIWAN146_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.taiwanRegionDone? taiwanStr146(TAIWAN146_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+taiwanStr146(TAIWAN146_CODEX_STR.gate)+"</span><br>";
-  h+=TAIWAN146_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=taiwanCellDone146(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#2e7a6a":"#0a1814")+";border-radius:.3rem;opacity:"+(dn?"1":".55")+"'>"+(c?c.name:k)+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+bridgeRuleLine146()+" "+tideRuleLine146()+"</span><br><span style='opacity:.7'>"+taiwanStr146(TAIWAN146_CODEX_STR.fusion)+"</span><br><span style='opacity:.85'>"+taiwanBreakTable146()+"</span>";
-  if(!taiwanGateOpen146()) h+="<br><button class='btn small' data-offering-taiwan146='1'>"+taiwanStr146(TAIWAN146_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+taiwanStr146(TAIWAN146_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.taiwanRegionDone){ SAVE.taiwanRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.taiwansigil146=(SAVE.runes.owned.taiwansigil146||0)+1; SAVE.bank=(SAVE.bank||0)+TAIWAN146.codex.jade; persistSave(); }
-  return h; }
+function regionTaiwanHtml146(){ return _nhRegionCard4(()=>regionTaiwanState146(),()=>taiwanStr146,()=>TAIWAN146_CODEX_STR,"taiwanRegionDone",()=>TAIWAN146_CELLS,k=>taiwanCellDone146(k),()=>bridgeRuleLine146(),()=>tideRuleLine146(),()=>taiwanBreakTable146(),()=>taiwanGateOpen146(),"<br><button class='btn small' data-offering-taiwan146='1'>","taiwansigil146",()=>TAIWAN146.codex.jade,"#e8f6f2","#2e7a6a","#0a1814"," "); }
 /* ================= WAVE-145-LITHUANIA — 立陶宛裂境地區圖鑑（立陶宛民間傳說「立陶宛裂境」・守門者 佩爾庫納斯・雷相・10 格・四語・once-only 完成儀式） =================
 完成儀式（once-only）：10 格全齊 → +LITHUANIA145.codex.jade 玉（入銀行）＋立陶宛符 lithuaniasigil145（SAVE.runes 冪等入袋）＋ SAVE.lithuaniaRegionDone=1（白名單持久）。
 織命譜頁：佩爾庫納斯・雷相（守門者 NPC）＋萊瑪・命相／奧斯泰婭・蜂相／澤米娜・土相（NPC 守護者，諸神永不入戰鬥名冊）＋斯利比納斯・龍相／勞梅・織相／扎爾蒂斯・蛇相並陳印喺地區頁，係圖鑑頁面，唔模擬任何真實儀式／舞蹈、唔模擬獻祭。 */
@@ -17082,13 +16740,7 @@ const LITHUANIA145_CODEX_STR = {
 function lithuaniaStr145(o){return _nhCodexStr(lithuaniaPick145(o),()=>LITHUANIA145.codex);}
 function lithuaniaCellDone145(k){ return _nhSeen(k); }
 function regionLithuaniaState145(){return _nhRegionState(LITHUANIA145_CELLS,lithuaniaCellDone145);}
-function regionLithuaniaHtml145(){ const st=regionLithuaniaState145(); let h="<b style='color:#e8f4e8'>"+lithuaniaStr145(LITHUANIA145_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.lithuaniaRegionDone? lithuaniaStr145(LITHUANIA145_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+lithuaniaStr145(LITHUANIA145_CODEX_STR.gate)+"</span><br>";
-  h+=LITHUANIA145_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=lithuaniaCellDone145(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#3a6a4a":"#0c1610")+";border-radius:.3rem;opacity:"+(dn?"1":".55")+"'>"+(c?c.name:k)+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+weaveRuleLine145()+" "+emberRuleLine145()+"</span><br><span style='opacity:.7'>"+lithuaniaStr145(LITHUANIA145_CODEX_STR.fusion)+"</span><br><span style='opacity:.85'>"+lithuaniaBreakTable145()+"</span>";
-  if(!lithuaniaGateOpen145()) h+="<br><button class='btn small' data-offering-lithuania145='1'>"+lithuaniaStr145(LITHUANIA145_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+lithuaniaStr145(LITHUANIA145_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.lithuaniaRegionDone){ SAVE.lithuaniaRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.lithuaniasigil145=(SAVE.runes.owned.lithuaniasigil145||0)+1; SAVE.bank=(SAVE.bank||0)+LITHUANIA145.codex.jade; persistSave(); }
-  return h; }
+function regionLithuaniaHtml145(){ return _nhRegionCard4(()=>regionLithuaniaState145(),()=>lithuaniaStr145,()=>LITHUANIA145_CODEX_STR,"lithuaniaRegionDone",()=>LITHUANIA145_CELLS,k=>lithuaniaCellDone145(k),()=>weaveRuleLine145(),()=>emberRuleLine145(),()=>lithuaniaBreakTable145(),()=>lithuaniaGateOpen145(),"<br><button class='btn small' data-offering-lithuania145='1'>","lithuaniasigil145",()=>LITHUANIA145.codex.jade,"#e8f4e8","#3a6a4a","#0c1610"," "); }
 /* ================= WAVE-144-DAHOMEY — 達荷美裂境地區圖鑑（達荷美／豐族 Vodun「達荷美裂境」・守門者 萊格巴・阿波梅相・10 格・四語・once-only 完成儀式） =================
 完成儀式（once-only）：10 格全齊 → +DAHOMEY144.codex.jade 玉（入銀行）＋達荷美符 dahomeysigil144（SAVE.runes 冪等入袋）＋ SAVE.dahomeyRegionDone=1（白名單持久）。
 虹蛇譜頁：萊格巴・阿波梅相（守門者 NPC）＋瑪烏・月相／利薩・日相（NPC 守護者，至高神永不入戰鬥名冊）＋赫維奧索・雷斧相／丹格貝・聖蟒相／丹・虹相並陳印喺地區頁，係圖鑑頁面，唔模擬任何真實儀式、唔模擬獻祭；boss 危險相圖例 BOSS_DANGER144 印喺本頁同 boss／精英圖鑑卡。 */
@@ -17103,13 +16755,7 @@ const DAHOMEY144_CODEX_STR = {
 function dahomeyStr144(o){return _nhCodexStr(dahomeyPick144(o),()=>DAHOMEY144.codex);}
 function dahomeyCellDone144(k){ return _nhSeen(k); }
 function regionDahomeyState144(){return _nhRegionState(DAHOMEY144_CELLS,dahomeyCellDone144);}
-function regionDahomeyHtml144(){ const st=regionDahomeyState144(); let h="<b style='color:#e8f4ec'>"+dahomeyStr144(DAHOMEY144_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.dahomeyRegionDone? dahomeyStr144(DAHOMEY144_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+dahomeyStr144(DAHOMEY144_CODEX_STR.gate)+"</span><br>";
-  h+=DAHOMEY144_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=dahomeyCellDone144(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#2e6f5e":"#0c1614")+";border-radius:.3rem;opacity:"+(dn?"1":".55")+"'>"+(c?c.name:k)+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+coilRuleLine144()+" "+thunderRuleLine144()+" "+bossDangerLegend144()+"</span><br><span style='opacity:.7'>"+dahomeyStr144(DAHOMEY144_CODEX_STR.fusion)+"</span><br><span style='opacity:.85'>"+dahomeyBreakTable144()+"</span>";
-  if(!dahomeyGateOpen144()) h+="<br><button class='btn small' data-offering-dahomey144='1'>"+dahomeyStr144(DAHOMEY144_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+dahomeyStr144(DAHOMEY144_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.dahomeyRegionDone){ SAVE.dahomeyRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.dahomeysigil144=(SAVE.runes.owned.dahomeysigil144||0)+1; SAVE.bank=(SAVE.bank||0)+DAHOMEY144.codex.jade; persistSave(); }
-  return h; }
+function regionDahomeyHtml144(){ return _nhRegionCard6(()=>regionDahomeyState144(),()=>dahomeyStr144,()=>DAHOMEY144_CODEX_STR,"dahomeyRegionDone",()=>DAHOMEY144_CELLS,k=>dahomeyCellDone144(k),()=>coilRuleLine144(),()=>thunderRuleLine144(),()=>bossDangerLegend144(),()=>dahomeyBreakTable144(),()=>dahomeyGateOpen144(),"<br><button class='btn small' data-offering-dahomey144='1'>","dahomeysigil144",()=>DAHOMEY144.codex.jade,"#e8f4ec","#2e6f5e","#0c1614"," "); }
 /* ================= WAVE-143-OLMEC — 奧爾梅克裂境地區圖鑑（奧爾梅克民間傳說「奧爾梅克裂境」・守門者 拉文塔祭司・守門者・10 格・四語・once-only 完成儀式） =================
 完成儀式（once-only）：10 格全齊 → +OLMEC143.codex.jade 玉（入銀行）＋奧爾梅克符 olmecsigil143（SAVE.runes 冪等入袋）＋ SAVE.olmecRegionDone=1（白名單持久）。
 巨首譜頁：拉文塔祭司・守門者（守門者 NPC）＋聖洛倫索守護者・守台相／刻石匠・鑿痕相／玉商・玉市相（NPC）＋巨首・拉文塔相／嬰面像・陶面相／玉斧靈・玉刃相並陳印喺地區頁，係圖鑑頁面，標明學術重構，唔模擬任何真實儀式、唔模擬獻祭；聖洛倫索・石台相／拉文塔・土台相係額外名冊，唔入 10 格。 */
@@ -17124,13 +16770,7 @@ const OLMEC143_CODEX_STR = {
 function olmecStr143(o){return _nhCodexStr(olmecPick143(o),()=>OLMEC143.codex);}
 function olmecCellDone143(k){ return _nhSeen(k); }
 function regionOlmecState143(){return _nhRegionState(OLMEC143_CELLS,olmecCellDone143);}
-function regionOlmecHtml143(){ const st=regionOlmecState143(); let h="<b style='color:#e8f4e8'>"+olmecStr143(OLMEC143_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.olmecRegionDone? olmecStr143(OLMEC143_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+olmecStr143(OLMEC143_CODEX_STR.gate)+"</span><br>";
-  h+=OLMEC143_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=olmecCellDone143(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#3a7a5a":"#0c1410")+";border-radius:.3rem;opacity:"+(dn?"1":".55")+"'>"+(c?c.name:k)+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+pounceRuleLine143()+" "+slamRuleLine143()+"</span><br><span style='opacity:.7'>"+olmecStr143(OLMEC143_CODEX_STR.fusion)+"</span><br><span style='opacity:.85'>"+olmecBreakTable143()+"</span>";
-  if(!olmecGateOpen143()) h+="<br><button class='btn small' data-offering-olmec143='1'>"+olmecStr143(OLMEC143_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+olmecStr143(OLMEC143_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.olmecRegionDone){ SAVE.olmecRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.olmecsigil143=(SAVE.runes.owned.olmecsigil143||0)+1; SAVE.bank=(SAVE.bank||0)+OLMEC143.codex.jade; persistSave(); }
-  return h; }
+function regionOlmecHtml143(){ return _nhRegionCard4(()=>regionOlmecState143(),()=>olmecStr143,()=>OLMEC143_CODEX_STR,"olmecRegionDone",()=>OLMEC143_CELLS,k=>olmecCellDone143(k),()=>pounceRuleLine143(),()=>slamRuleLine143(),()=>olmecBreakTable143(),()=>olmecGateOpen143(),"<br><button class='btn small' data-offering-olmec143='1'>","olmecsigil143",()=>OLMEC143.codex.jade,"#e8f4e8","#3a7a5a","#0c1410"," "); }
 /* ================= WAVE-142-HUAXIA — 華夏裂境地區圖鑑（華夏民間傳說「華夏裂境」・守門者 土地公・守門者・10 格・四語・once-only 完成儀式） =================
 完成儀式（once-only）：10 格全齊 → +HUAXIA142.codex.jade 玉（入銀行）＋華夏符 huaxiasigil142（SAVE.runes 冪等入袋）＋ SAVE.huaxiaRegionDone=1（白名單持久）。
 陰司譜頁：城隍・陰司相／月老・紅線相／灶君・灶火相（NPC）＋土地公・守門者（守門者 NPC）＋黑無常・勾魂相／白無常・引魂相／孟婆・忘川相並陳印喺地區頁，係圖鑑頁面，唔模擬任何真實儀式；吊死鬼・懸樑相／黃仙・討封相係額外名冊，唔入 10 格；boss 階段預警圖例 BOSS_PHASE142 印喺本頁同 boss／精英圖鑑卡。 */
@@ -17145,13 +16785,7 @@ const HUAXIA142_CODEX_STR = {
 function huaxiaStr142(o){return _nhCodexStr(huaxiaPick142(o),()=>HUAXIA142.codex);}
 function huaxiaCellDone142(k){ return _nhSeen(k); }
 function regionHuaxiaState142(){return _nhRegionState(HUAXIA142_CELLS,huaxiaCellDone142);}
-function regionHuaxiaHtml142(){ const st=regionHuaxiaState142(); let h="<b style='color:#f4e8d8'>"+huaxiaStr142(HUAXIA142_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.huaxiaRegionDone? huaxiaStr142(HUAXIA142_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+huaxiaStr142(HUAXIA142_CODEX_STR.gate)+"</span><br>";
-  h+=HUAXIA142_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=huaxiaCellDone142(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#8a6a3a":"#1a120c")+";border-radius:.3rem;opacity:"+(dn?"1":".55")+"'>"+(c?c.name:k)+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+corpseRuleLine142()+" "+shedRuleLine142()+" "+bossPhaseLegend142()+"</span><br><span style='opacity:.7'>"+huaxiaStr142(HUAXIA142_CODEX_STR.fusion)+"</span><br><span style='opacity:.85'>"+huaxiaBreakTable142()+"</span>";
-  if(!huaxiaGateOpen142()) h+="<br><button class='btn small' data-offering-huaxia142='1'>"+huaxiaStr142(HUAXIA142_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+huaxiaStr142(HUAXIA142_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.huaxiaRegionDone){ SAVE.huaxiaRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.huaxiasigil142=(SAVE.runes.owned.huaxiasigil142||0)+1; SAVE.bank=(SAVE.bank||0)+HUAXIA142.codex.jade; persistSave(); }
-  return h; }
+function regionHuaxiaHtml142(){ return _nhRegionCard6(()=>regionHuaxiaState142(),()=>huaxiaStr142,()=>HUAXIA142_CODEX_STR,"huaxiaRegionDone",()=>HUAXIA142_CELLS,k=>huaxiaCellDone142(k),()=>corpseRuleLine142(),()=>shedRuleLine142(),()=>bossPhaseLegend142(),()=>huaxiaBreakTable142(),()=>huaxiaGateOpen142(),"<br><button class='btn small' data-offering-huaxia142='1'>","huaxiasigil142",()=>HUAXIA142.codex.jade,"#f4e8d8","#8a6a3a","#1a120c"," "); }
 /* ================= WAVE-141-CHEROKEE — 切羅基裂境地區圖鑑（切羅基民間傳說「切羅基裂境」・守門者 Selu 賽魯・玉米母・10 格・四語・once-only 完成儀式） =================
 完成儀式（once-only）：10 格全齊 → +CHEROKEE141.codex.jade 玉（入銀行）＋切羅基符 cherokeesigil141（SAVE.runes 冪等入袋）＋ SAVE.cherokeeRegionDone=1（白名單持久）。
 林靈譜頁：Tlanuwa 特拉努瓦・巨鷹相（巢主）＋Selu 賽魯・玉米母（守門者 NPC）＋Raven Mocker 卡拉努・竊魂相（精英）並陳印喺地區頁，係圖鑑頁面，唔模擬任何真實儀式；意圖圖例 INTENT141 印喺本頁同 boss／精英圖鑑卡。 */
@@ -17166,13 +16800,7 @@ const CHEROKEE141_CODEX_STR = {
 function cherokeeStr141(o){return _nhCodexStr(cherokeePick141(o),()=>CHEROKEE141.codex);}
 function cherokeeCellDone141(k){ return _nhSeen(k); }
 function regionCherokeeState141(){return _nhRegionState(CHEROKEE141_CELLS,cherokeeCellDone141);}
-function regionCherokeeHtml141(){ const st=regionCherokeeState141(); let h="<b style='color:#e8f4d8'>"+cherokeeStr141(CHEROKEE141_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.cherokeeRegionDone? cherokeeStr141(CHEROKEE141_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+cherokeeStr141(CHEROKEE141_CODEX_STR.gate)+"</span><br>";
-  h+=CHEROKEE141_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=cherokeeCellDone141(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#4a6a3a":"#101a0c")+";border-radius:.3rem;opacity:"+(dn?"1":".55")+"'>"+(c?c.name:k)+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+soulRuleLine141()+" "+gazeRuleLine141()+" "+intentLegend141()+"</span><br><span style='opacity:.7'>"+cherokeeStr141(CHEROKEE141_CODEX_STR.fusion)+"</span><br><span style='opacity:.85'>"+cherokeeBreakTable141()+"</span>";
-  if(!cherokeeGateOpen141()) h+="<br><button class='btn small' data-offering-cherokee141='1'>"+cherokeeStr141(CHEROKEE141_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+cherokeeStr141(CHEROKEE141_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.cherokeeRegionDone){ SAVE.cherokeeRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.cherokeesigil141=(SAVE.runes.owned.cherokeesigil141||0)+1; SAVE.bank=(SAVE.bank||0)+CHEROKEE141.codex.jade; persistSave(); }
-  return h; }
+function regionCherokeeHtml141(){ return _nhRegionCard6(()=>regionCherokeeState141(),()=>cherokeeStr141,()=>CHEROKEE141_CODEX_STR,"cherokeeRegionDone",()=>CHEROKEE141_CELLS,k=>cherokeeCellDone141(k),()=>soulRuleLine141(),()=>gazeRuleLine141(),()=>intentLegend141(),()=>cherokeeBreakTable141(),()=>cherokeeGateOpen141(),"<br><button class='btn small' data-offering-cherokee141='1'>","cherokeesigil141",()=>CHEROKEE141.codex.jade,"#e8f4d8","#4a6a3a","#101a0c"," "); }
 /* ================= WAVE-140-TRINIDAD — 特立尼達裂境地區圖鑑（特立尼達與多巴哥民間傳說「特立尼達裂境」・守門者 Mama Glo 林母・10 格・四語・once-only 完成儀式） =================
 完成儀式（once-only）：10 格全齊 → +TRINIDAD140.codex.jade 玉（入銀行）＋特立尼達符 trinidadsigil140（SAVE.runes 冪等入袋）＋ SAVE.trinidadRegionDone=1（白名單持久）。
 林守譜頁：Papa Bois 林守者・森林相（巢主）＋Mama Glo 林母（守門者 NPC）＋Maman Dlo 河母・水蛇相（精英）並陳印喺地區頁，係圖鑑頁面，唔模擬任何真實儀式或嘉年華巡遊；Maman Dlo 同 Mami Wata 係唔同體；Buck 小搗蛋靈／Jumbie 叢林精魂係額外名冊，唔入 10 格。 */
@@ -17187,13 +16815,7 @@ const TRINIDAD140_CODEX_STR = {
 function trinidadStr140(o){return _nhCodexStr(trinidadPick140(o),()=>TRINIDAD140.codex);}
 function trinidadCellDone140(k){ return _nhSeen(k); }
 function regionTrinidadState140(){return _nhRegionState(TRINIDAD140_CELLS,trinidadCellDone140);}
-function regionTrinidadHtml140(){ const st=regionTrinidadState140(); let h="<b style='color:#e8f8e8'>"+trinidadStr140(TRINIDAD140_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.trinidadRegionDone? trinidadStr140(TRINIDAD140_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+trinidadStr140(TRINIDAD140_CODEX_STR.gate)+"</span><br>";
-  h+=TRINIDAD140_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=trinidadCellDone140(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#2e7a4a":"#081a10")+";background:"+(dn? "#081a10":"transparent")+";color:"+(dn? "#e8f8e8":"#a8c8a8")+"'>"+(dn? c.name : "？？？")+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+skinRuleLine140()+" "+backRuleLine140()+"</span><br><span style='opacity:.7'>"+trinidadStr140(TRINIDAD140_CODEX_STR.fusion)+"</span><br><span style='opacity:.85'>"+trinidadBreakTable140()+"</span>";
-  if(!trinidadGateOpen140()) h+="<br><button class='btn small' data-offering-trinidad140='1'>"+trinidadStr140(TRINIDAD140_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+trinidadStr140(TRINIDAD140_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.trinidadRegionDone){ SAVE.trinidadRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.trinidadsigil140=(SAVE.runes.owned.trinidadsigil140||0)+1; SAVE.bank=(SAVE.bank||0)+TRINIDAD140.codex.jade; persistSave(); }
-  return h; }
+function regionTrinidadHtml140(){ return _nhRegionCard5(()=>regionTrinidadState140(),()=>trinidadStr140,()=>TRINIDAD140_CODEX_STR,"trinidadRegionDone",()=>TRINIDAD140_CELLS,k=>trinidadCellDone140(k),()=>skinRuleLine140(),()=>backRuleLine140(),()=>trinidadBreakTable140(),()=>trinidadGateOpen140(),"<br><button class='btn small' data-offering-trinidad140='1'>","trinidadsigil140",()=>TRINIDAD140.codex.jade,"#e8f8e8","#2e7a4a","#081a10","#081a10","#e8f8e8","#a8c8a8"," "); }
 /* ================= WAVE-139-APACHE — 阿帕奇裂境地區圖鑑（阿帕奇民間傳說「阿帕奇裂境」・守門者白貝女人・10 格・四語・once-only 完成儀式） =================
 完成儀式（once-only）：10 格全齊 → +APACHE139.codex.jade 玉（入銀行）＋阿帕奇符 apachesigil139（SAVE.runes 冪等入袋）＋ SAVE.apacheRegionDone=1（白名單持久）。
 山靈譜頁：五位山靈（巢主 Ga'an 山靈・冠舞相＋黑山靈／藍山靈／白山靈／赤山靈四舞者）並陳印喺地區頁，係圖鑑頁面，唔模擬任何真實儀式或舞蹈；白山靈／赤山靈係額外名冊，唔入 10 格。 */
@@ -17208,13 +16830,7 @@ const APACHE139_CODEX_STR = {
 function apacheStr139(o){return _nhCodexStr(apachePick139(o),()=>APACHE139.codex);}
 function apacheCellDone139(k){ return _nhSeen(k); }
 function regionApacheState139(){return _nhRegionState(APACHE139_CELLS,apacheCellDone139);}
-function regionApacheHtml139(){ const st=regionApacheState139(); let h="<b style='color:#e8eef8'>"+apacheStr139(APACHE139_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.apacheRegionDone? apacheStr139(APACHE139_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+apacheStr139(APACHE139_CODEX_STR.gate)+"</span><br>";
-  h+=APACHE139_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=apacheCellDone139(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#8a4a2e":"#1a1008")+";background:"+(dn? "#1a1008":"transparent")+";color:"+(dn? "#e8eef8":"#c8b888")+"'>"+(dn? c.name : "？？？")+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+crownRuleLine139()+" "+owlRuleLine139()+"</span><br><span style='opacity:.7'>"+apacheStr139(APACHE139_CODEX_STR.fusion)+"</span><br><span style='opacity:.85'>"+apacheBreakTable139()+"</span>";
-  if(!apacheGateOpen139()) h+="<br><button class='btn small' data-offering-apache139='1'>"+apacheStr139(APACHE139_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+apacheStr139(APACHE139_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.apacheRegionDone){ SAVE.apacheRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.apachesigil139=(SAVE.runes.owned.apachesigil139||0)+1; SAVE.bank=(SAVE.bank||0)+APACHE139.codex.jade; persistSave(); }
-  return h; }
+function regionApacheHtml139(){ return _nhRegionCard5(()=>regionApacheState139(),()=>apacheStr139,()=>APACHE139_CODEX_STR,"apacheRegionDone",()=>APACHE139_CELLS,k=>apacheCellDone139(k),()=>crownRuleLine139(),()=>owlRuleLine139(),()=>apacheBreakTable139(),()=>apacheGateOpen139(),"<br><button class='btn small' data-offering-apache139='1'>","apachesigil139",()=>APACHE139.codex.jade,"#e8eef8","#8a4a2e","#1a1008","#1a1008","#e8eef8","#c8b888"," "); }
 /* ================= WAVE-138-JEWISH — 布拉格裂境地區圖鑑（猶太民間傳說「布拉格裂境」・守門者拉比・羅夫・10 格・四語・once-only 完成儀式） =================
 完成儀式（once-only）：10 格全齊 → +JEWISH138.codex.jade 玉（入銀行）＋猶太符 jewishsigil138（SAVE.runes 冪等入袋）＋ SAVE.jewishRegionDone=1（白名單持久）。
 生命樹 Sephirot 頁：十源質（王冠 Keter／智慧 Chokhmah／理解 Binah／慈愛 Chesed／嚴厲 Gevurah／美 Tiferet／勝利 Netzach／榮耀 Hod／基礎 Yesod／王國 Malkhut）並陳印喺地區頁，係圖鑑頁面，唔模擬任何儀式。 */
@@ -17229,13 +16845,7 @@ const JEWISH138_CODEX_STR = {
 function jewishStr138(o){return _nhCodexStr(jewishPick138(o),()=>JEWISH138.codex);}
 function jewishCellDone138(k){ return _nhSeen(k); }
 function regionJewishState138(){return _nhRegionState(JEWISH138_CELLS,jewishCellDone138);}
-function regionJewishHtml138(){ const st=regionJewishState138(); let h="<b style='color:#e8eef8'>"+jewishStr138(JEWISH138_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.jewishRegionDone? jewishStr138(JEWISH138_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+jewishStr138(JEWISH138_CODEX_STR.gate)+"</span><br>";
-  h+=JEWISH138_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=jewishCellDone138(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#7a5a2e":"#171208")+";background:"+(dn? "#171208":"transparent")+";color:"+(dn? "#e8eef8":"#c8b888")+"'>"+(dn? c.name : "？？？")+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+shemRuleLine138()+" "+dybbukRuleLine138()+"</span><br><span style='opacity:.7'>"+jewishStr138(JEWISH138_CODEX_STR.fusion)+"</span><br><span style='opacity:.85'>"+jewishBreakTable138()+"</span>";
-  if(!jewishGateOpen138()) h+="<br><button class='btn small' data-offering-jewish138='1'>"+jewishStr138(JEWISH138_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+jewishStr138(JEWISH138_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.jewishRegionDone){ SAVE.jewishRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.jewishsigil138=(SAVE.runes.owned.jewishsigil138||0)+1; SAVE.bank=(SAVE.bank||0)+JEWISH138.codex.jade; persistSave(); }
-  return h; }
+function regionJewishHtml138(){ return _nhRegionCard5(()=>regionJewishState138(),()=>jewishStr138,()=>JEWISH138_CODEX_STR,"jewishRegionDone",()=>JEWISH138_CELLS,k=>jewishCellDone138(k),()=>shemRuleLine138(),()=>dybbukRuleLine138(),()=>jewishBreakTable138(),()=>jewishGateOpen138(),"<br><button class='btn small' data-offering-jewish138='1'>","jewishsigil138",()=>JEWISH138.codex.jade,"#e8eef8","#7a5a2e","#171208","#171208","#e8eef8","#c8b888"," "); }
 /* ================= WAVE-137-SERER — 塞雷爾裂境地區圖鑑（塞雷爾傳統「塞雷爾裂境」・守門者若格・至高・10 格・四語・once-only 完成儀式） =================
 格：巢主貝塚・鹽殼相＋2 精英（蒂烏拉克・財庫相／塔哈爾・裁斷相）＋7 名冊（龐古爾・祖靈相／石環・影相／鹽田・白潮相／尤尼爾・星引相／恩杜特・門影相／錫尼・河影相／貝殼・塚影相）＝ 10 格（薩盧姆・王影相／法蒂克・鹽影相係額外名冊，唔入今頁 10 格；NPC 若格・至高／明迪斯・河護／柯佩・蒂亞蒂耶・卡克／昆巴・恩賈伊唔入 10 格，照實標明）。
 格完成：名冊／精英／巢主見過（SAVE.seen）先算。
@@ -17254,13 +16864,7 @@ const SERER137_CODEX_STR = {
 function sererStr137(o){return _nhCodexStr(sererPick137(o),()=>SERER137.codex);}
 function sererCellDone137(k){ return _nhSeen(k); }
 function regionSererState137(){return _nhRegionState(SERER137_CELLS,sererCellDone137);}
-function regionSererHtml137(){ const st=regionSererState137(); let h="<b style='color:#e8eef8'>"+sererStr137(SERER137_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.sererRegionDone? sererStr137(SERER137_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+sererStr137(SERER137_CODEX_STR.gate)+"</span><br>";
-  h+=SERER137_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=sererCellDone137(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#2e4a7a":"#0a1220")+";background:"+(dn? "#0a1220":"transparent")+";color:"+(dn? "#e8eef8":"#c8b888")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+saltRuleLine137()+" "+starRuleLine137()+"</span><br><span style='opacity:.7'>"+sererStr137(SERER137_CODEX_STR.fusion)+"</span>";
-  if(!sererGateOpen137()) h+="<br><button class='btn small' data-offering-serer137='1'>"+sererStr137(SERER137_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+sererStr137(SERER137_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.sererRegionDone){ SAVE.sererRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.serersigil137=(SAVE.runes.owned.serersigil137||0)+1; SAVE.bank=(SAVE.bank||0)+SERER137.codex.jade; persistSave(); }
-  return h; }
+function regionSererHtml137(){ return _nhRegionCard2(()=>regionSererState137(),()=>sererStr137,()=>SERER137_CODEX_STR,"sererRegionDone",()=>SERER137_CELLS,k=>sererCellDone137(k),()=>saltRuleLine137(),()=>starRuleLine137(),()=>sererGateOpen137(),"<br><button class='btn small' data-offering-serer137='1'>","serersigil137",()=>SERER137.codex.jade,"#e8eef8","#2e4a7a","#0a1220","#0a1220","#e8eef8","#c8b888"," "); }
 
 
 /* ================= WAVE-136-BAGANDA — 布干達裂境地區圖鑑（布干達傳統「布干達裂境」・守門者金圖・初人・10 格・四語・once-only 完成儀式） =================
@@ -17280,13 +16884,7 @@ const BAGANDA136_CODEX_STR = {
 function bagandaStr136(o){return _nhCodexStr(bagandaPick136(o),()=>BAGANDA136.codex);}
 function bagandaCellDone136(k){ return _nhSeen(k); }
 function regionBagandaState136(){return _nhRegionState(BAGANDA136_CELLS,bagandaCellDone136);}
-function regionBagandaHtml136(){ const st=regionBagandaState136(); let h="<b style='color:#e8eef8'>"+bagandaStr136(BAGANDA136_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.bagandaRegionDone? bagandaStr136(BAGANDA136_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+bagandaStr136(BAGANDA136_CODEX_STR.gate)+"</span><br>";
-  h+=BAGANDA136_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=bagandaCellDone136(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#2e4a7a":"#0a1220")+";background:"+(dn? "#0a1220":"transparent")+";color:"+(dn? "#e8eef8":"#c8b888")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+quakeRuleLine136()+" "+tideRuleLine136()+"</span><br><span style='opacity:.7'>"+bagandaStr136(BAGANDA136_CODEX_STR.fusion)+"</span>";
-  if(!bagandaGateOpen136()) h+="<br><button class='btn small' data-offering-baganda136='1'>"+bagandaStr136(BAGANDA136_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+bagandaStr136(BAGANDA136_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.bagandaRegionDone){ SAVE.bagandaRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.ugandasigil136=(SAVE.runes.owned.ugandasigil136||0)+1; SAVE.bank=(SAVE.bank||0)+BAGANDA136.codex.jade; persistSave(); }
-  return h; }
+function regionBagandaHtml136(){ return _nhRegionCard2(()=>regionBagandaState136(),()=>bagandaStr136,()=>BAGANDA136_CODEX_STR,"bagandaRegionDone",()=>BAGANDA136_CELLS,k=>bagandaCellDone136(k),()=>quakeRuleLine136(),()=>tideRuleLine136(),()=>bagandaGateOpen136(),"<br><button class='btn small' data-offering-baganda136='1'>","ugandasigil136",()=>BAGANDA136.codex.jade,"#e8eef8","#2e4a7a","#0a1220","#0a1220","#e8eef8","#c8b888"," "); }
 
 /* ================= WAVE-135-FRANCE — 熱沃丹裂境地區圖鑑（法國民間傳說「熱沃丹裂境」・守門者佩羅・說書人・10 格・四語・once-only 完成儀式） =================
 格：巢主熱沃丹之獸＋2 精英（梅呂西娜・水靈相／加爾岡・巨人相）＋7 名冊（馬塔戈／蛇雞／滴水獸／浮火・引路相／藍鬍子／驢皮公主／熊之子）＝ 10 格（伏伊弗爾／卡拉博斯係額外名冊，唔入今頁 10 格；NPC 佩羅・說書人／拉封丹・寓言家／獵人夏斯特爾／拉伯雷・巨人傳作者唔入 10 格，照實標明）。
@@ -17305,13 +16903,7 @@ const FRANCE135_CODEX_STR = {
 function franceStr135(o){return _nhCodexStr(francePick135(o),()=>FRANCE135.codex);}
 function franceCellDone135(k){ return _nhSeen(k); }
 function regionFranceState135(){return _nhRegionState(FRANCE135_CELLS,franceCellDone135);}
-function regionFranceHtml135(){ const st=regionFranceState135(); let h="<b style='color:#e8eef8'>"+franceStr135(FRANCE135_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.franceRegionDone? franceStr135(FRANCE135_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+franceStr135(FRANCE135_CODEX_STR.gate)+"</span><br>";
-  h+=FRANCE135_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=franceCellDone135(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#2e4a7a":"#0a1220")+";background:"+(dn? "#0a1220":"transparent")+";color:"+(dn? "#e8eef8":"#c8b888")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+stompRuleLine135()+" "+lureRuleLine135()+"</span><br><span style='opacity:.7'>"+franceStr135(FRANCE135_CODEX_STR.fusion)+"</span>";
-  if(!franceGateOpen135()) h+="<br><button class='btn small' data-offering-france135='1'>"+franceStr135(FRANCE135_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+franceStr135(FRANCE135_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.franceRegionDone){ SAVE.franceRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.francesigil135=(SAVE.runes.owned.francesigil135||0)+1; SAVE.bank=(SAVE.bank||0)+FRANCE135.codex.jade; persistSave(); }
-  return h; }
+function regionFranceHtml135(){ return _nhRegionCard2(()=>regionFranceState135(),()=>franceStr135,()=>FRANCE135_CODEX_STR,"franceRegionDone",()=>FRANCE135_CELLS,k=>franceCellDone135(k),()=>stompRuleLine135(),()=>lureRuleLine135(),()=>franceGateOpen135(),"<br><button class='btn small' data-offering-france135='1'>","francesigil135",()=>FRANCE135.codex.jade,"#e8eef8","#2e4a7a","#0a1220","#0a1220","#e8eef8","#c8b888"," "); }
 
 
 /* ================= WAVE-134-MAASAI — 塞倫蓋蒂裂境地區圖鑑（馬賽傳統「塞倫蓋蒂裂境」・守門者恩卡伊・10 格・四語・once-only 完成儀式） =================
@@ -17331,13 +16923,7 @@ const MAASAI134_CODEX_STR = {
 function maasaiStr134(o){return _nhCodexStr(maasaiPick134(o),()=>MAASAI134.codex);}
 function maasaiCellDone134(k){ return _nhSeen(k); }
 function regionMaasaiState134(){return _nhRegionState(MAASAI134_CELLS,maasaiCellDone134);}
-function regionMaasaiHtml134(){ const st=regionMaasaiState134(); let h="<b style='color:#f8e0d0'>"+maasaiStr134(MAASAI134_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.maasaiRegionDone? maasaiStr134(MAASAI134_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+maasaiStr134(MAASAI134_CODEX_STR.gate)+"</span><br>";
-  h+=MAASAI134_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=maasaiCellDone134(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#a83a1e":"#1a0f08")+";background:"+(dn? "#1a0d08":"transparent")+";color:"+(dn? "#f8e0d0":"#c8b888")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+migrationRuleLine134()+" "+leapRuleLine134()+"</span><br><span style='opacity:.7'>"+maasaiStr134(MAASAI134_CODEX_STR.fusion)+"</span>";
-  if(!maasaiGateOpen134()) h+="<br><button class='btn small' data-offering-maasai134='1'>"+maasaiStr134(MAASAI134_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+maasaiStr134(MAASAI134_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.maasaiRegionDone){ SAVE.maasaiRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.maasaisigil134=(SAVE.runes.owned.maasaisigil134||0)+1; SAVE.bank=(SAVE.bank||0)+MAASAI134.codex.jade; persistSave(); }
-  return h; }
+function regionMaasaiHtml134(){ return _nhRegionCard2(()=>regionMaasaiState134(),()=>maasaiStr134,()=>MAASAI134_CODEX_STR,"maasaiRegionDone",()=>MAASAI134_CELLS,k=>maasaiCellDone134(k),()=>migrationRuleLine134(),()=>leapRuleLine134(),()=>maasaiGateOpen134(),"<br><button class='btn small' data-offering-maasai134='1'>","maasaisigil134",()=>MAASAI134.codex.jade,"#f8e0d0","#a83a1e","#1a0f08","#1a0d08","#f8e0d0","#c8b888"," "); }
 
 
 /* ================= WAVE-133-LLANOS — 奧里諾科裂境地區圖鑑（委內瑞拉平原傳統「奧里諾科裂境」・守門者 María Lionza・10 格・四語・once-only 完成儀式） =================
@@ -17357,13 +16943,7 @@ const LLANOS133_CODEX_STR = {
 function llanosStr133(o){return _nhCodexStr(llanosPick133(o),()=>LLANOS133.codex);}
 function llanosCellDone133(k){ return _nhSeen(k); }
 function regionLlanosState133(){return _nhRegionState(LLANOS133_CELLS,llanosCellDone133);}
-function regionLlanosHtml133(){ const st=regionLlanosState133(); let h="<b style='color:#f8d8e8'>"+llanosStr133(LLANOS133_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.llanosRegionDone? llanosStr133(LLANOS133_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+llanosStr133(LLANOS133_CODEX_STR.gate)+"</span><br>";
-  h+=LLANOS133_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=llanosCellDone133(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#7a3a5a":"#1a0f14")+";background:"+(dn? "#1a0a12":"transparent")+";color:"+(dn? "#f8d8e8":"#c8b888")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+silbonRuleLine133()+" "+sayonaRuleLine133()+"</span><br><span style='opacity:.7'>"+llanosStr133(LLANOS133_CODEX_STR.fusion)+"</span>";
-  if(!llanosGateOpen133()) h+="<br><button class='btn small' data-offering-llanos133='1'>"+llanosStr133(LLANOS133_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+llanosStr133(LLANOS133_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.llanosRegionDone){ SAVE.llanosRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.venezuelasigil133=(SAVE.runes.owned.venezuelasigil133||0)+1; SAVE.bank=(SAVE.bank||0)+LLANOS133.codex.jade; persistSave(); }
-  return h; }
+function regionLlanosHtml133(){ return _nhRegionCard2(()=>regionLlanosState133(),()=>llanosStr133,()=>LLANOS133_CODEX_STR,"llanosRegionDone",()=>LLANOS133_CELLS,k=>llanosCellDone133(k),()=>silbonRuleLine133(),()=>sayonaRuleLine133(),()=>llanosGateOpen133(),"<br><button class='btn small' data-offering-llanos133='1'>","venezuelasigil133",()=>LLANOS133.codex.jade,"#f8d8e8","#7a3a5a","#1a0f14","#1a0a12","#f8d8e8","#c8b888"," "); }
 
 
 /* ================= WAVE-132-IROQUOIS — 飛首裂境地區圖鑑（易洛魁傳統「飛首裂境」・守門者 Atotarho・11 格・四語・once-only 完成儀式） =================
@@ -17383,13 +16963,7 @@ const IROQUOIS132_CODEX_STR = {
 function iroquoisStr132(o){return _nhCodexStr(iroquoisPick132(o),()=>IROQUOIS132.codex);}
 function iroquoisCellDone132(k){ return _nhSeen(k); }
 function regionIroquoisState132(){return _nhRegionState(IROQUOIS132_CELLS,iroquoisCellDone132);}
-function regionIroquoisHtml132(){ const st=regionIroquoisState132(); let h="<b style='color:#f0e4f8'>"+iroquoisStr132(IROQUOIS132_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.iroquoisRegionDone? iroquoisStr132(IROQUOIS132_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+iroquoisStr132(IROQUOIS132_CODEX_STR.gate)+"</span><br>";
-  h+=IROQUOIS132_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=iroquoisCellDone132(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#7a4a8a":"#1a1024")+";background:"+(dn? "#140a1a":"transparent")+";color:"+(dn? "#f0e4f8":"#c8b888")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+hairRuleLine132()+" "+boulderRuleLine132()+"</span><br><span style='opacity:.7'>"+iroquoisStr132(IROQUOIS132_CODEX_STR.fusion)+"</span>";
-  if(!iroquoisGateOpen132()) h+="<br><button class='btn small' data-offering-iroquois132='1'>"+iroquoisStr132(IROQUOIS132_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+iroquoisStr132(IROQUOIS132_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.iroquoisRegionDone){ SAVE.iroquoisRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.iroquoissigil132=(SAVE.runes.owned.iroquoissigil132||0)+1; SAVE.bank=(SAVE.bank||0)+IROQUOIS132.codex.jade; persistSave(); }
-  return h; }
+function regionIroquoisHtml132(){ return _nhRegionCard2(()=>regionIroquoisState132(),()=>iroquoisStr132,()=>IROQUOIS132_CODEX_STR,"iroquoisRegionDone",()=>IROQUOIS132_CELLS,k=>iroquoisCellDone132(k),()=>hairRuleLine132(),()=>boulderRuleLine132(),()=>iroquoisGateOpen132(),"<br><button class='btn small' data-offering-iroquois132='1'>","iroquoissigil132",()=>IROQUOIS132.codex.jade,"#f0e4f8","#7a4a8a","#1a1024","#140a1a","#f0e4f8","#c8b888"," "); }
 
 
 /* ================= WAVE-131-KAZAKH — 七河裂境地區圖鑑（哈薩克傳統「七河裂境」・守門者 Korkyt・10 格・四語・once-only 完成儀式） =================
@@ -17409,13 +16983,7 @@ const KAZAKH131_CODEX_STR = {
 function kazakhStr131(o){return _nhCodexStr(kazakhPick131(o),()=>KAZAKH131.codex);}
 function kazakhCellDone131(k){ return _nhSeen(k); }
 function regionKazakhState131(){return _nhRegionState(KAZAKH131_CELLS,kazakhCellDone131);}
-function regionKazakhHtml131(){ const st=regionKazakhState131(); let h="<b style='color:#e8f2d8'>"+kazakhStr131(KAZAKH131_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.kazakhRegionDone? kazakhStr131(KAZAKH131_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+kazakhStr131(KAZAKH131_CODEX_STR.gate)+"</span><br>";
-  h+=KAZAKH131_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=kazakhCellDone131(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#3a7a4a":"#16241a")+";background:"+(dn? "#0a1a12":"transparent")+";color:"+(dn? "#e8f2d8":"#c8b888")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+breathRuleLine131()+" "+chargeRuleLine131()+"</span><br><span style='opacity:.7'>"+kazakhStr131(KAZAKH131_CODEX_STR.fusion)+"</span>";
-  if(!kazakhGateOpen131()) h+="<br><button class='btn small' data-offering-kazakh131='1'>"+kazakhStr131(KAZAKH131_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+kazakhStr131(KAZAKH131_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.kazakhRegionDone){ SAVE.kazakhRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.kazakhsigil131=(SAVE.runes.owned.kazakhsigil131||0)+1; SAVE.bank=(SAVE.bank||0)+KAZAKH131.codex.jade; persistSave(); }
-  return h; }
+function regionKazakhHtml131(){ return _nhRegionCard2(()=>regionKazakhState131(),()=>kazakhStr131,()=>KAZAKH131_CODEX_STR,"kazakhRegionDone",()=>KAZAKH131_CELLS,k=>kazakhCellDone131(k),()=>breathRuleLine131(),()=>chargeRuleLine131(),()=>kazakhGateOpen131(),"<br><button class='btn small' data-offering-kazakh131='1'>","kazakhsigil131",()=>KAZAKH131.codex.jade,"#e8f2d8","#3a7a4a","#16241a","#0a1a12","#e8f2d8","#c8b888"," "); }
 
 
 /* ================= WAVE-130-SLOVAKIA — 克里萬裂境地區圖鑑（斯洛伐克傳統「克里萬裂境」・塔特拉山區・守門者 Jánošík・四語・once-only 完成儀式） =================
@@ -17435,13 +17003,7 @@ const SLOVAK130_CODEX_STR = {
 function slovakStr130(o){return _nhCodexStr(slovakPick130(o),()=>SLOVAK130.codex);}
 function slovakCellDone130(k){ return _nhSeen(k); }
 function regionSlovakState130(){return _nhRegionState(SLOVAK130_CELLS,slovakCellDone130);}
-function regionSlovakHtml130(){ const st=regionSlovakState130(); let h="<b style='color:#e8f2d8'>"+slovakStr130(SLOVAK130_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.slovakRegionDone? slovakStr130(SLOVAK130_CODEX_STR.doneTag):"")+"<br>";
-  h+="<span style='opacity:.85'>"+slovakStr130(SLOVAK130_CODEX_STR.gate)+"</span><br>";
-  h+=SLOVAK130_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=slovakCellDone130(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#2e6a4a":"#16241a")+";background:"+(dn? "#0a1a12":"transparent")+";color:"+(dn? "#e8f2d8":"#c8b888")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>"; }).join("");
-  h+="<br><span style='opacity:.85'>"+echoRuleLine130()+" "+songRuleLine130()+"</span><br><span style='opacity:.7'>"+slovakStr130(SLOVAK130_CODEX_STR.fusion)+"</span>";
-  if(!slovakGateOpen130()) h+="<br><button class='btn small' data-offering-slovak130='1'>"+slovakStr130(SLOVAK130_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+slovakStr130(SLOVAK130_CODEX_STR.trialNote)+"</span>";
-  if(st.done && !SAVE.slovakRegionDone){ SAVE.slovakRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.slovaksigil130=(SAVE.runes.owned.slovaksigil130||0)+1; SAVE.bank=(SAVE.bank||0)+SLOVAK130.codex.jade; persistSave(); }
-  return h; }
+function regionSlovakHtml130(){ return _nhRegionCard2(()=>regionSlovakState130(),()=>slovakStr130,()=>SLOVAK130_CODEX_STR,"slovakRegionDone",()=>SLOVAK130_CELLS,k=>slovakCellDone130(k),()=>echoRuleLine130(),()=>songRuleLine130(),()=>slovakGateOpen130(),"<br><button class='btn small' data-offering-slovak130='1'>","slovaksigil130",()=>SLOVAK130.codex.jade,"#e8f2d8","#2e6a4a","#16241a","#0a1a12","#e8f2d8","#c8b888"," "); }
 
 
 /* ================= WAVE-129-GUANCHE — 泰德裂境地區圖鑑（關切傳統「泰德裂境」・守門者 Achamán・10 格・四語・once-only 完成儀式） =================
@@ -17462,13 +17024,7 @@ trialNote:{ zh:"試煉討伐 Bencomo・酋王相精英（泰德裂境區域）�
 function guancheStr129(o){ return guanchePick129(o);}
 function guancheCellDone129(k){ return!!(SAVE.seen && SAVE.seen[k]);}
 function regionGuancheState129(){return _nhRegionState(GUANCHE129_CELLS,guancheCellDone129);}
-function regionGuancheHtml129(){ const st=regionGuancheState129(); let h="<b style='color:#ffe9c8'>"+guancheStr129(GUANCHE129_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.guancheRegionDone? guancheStr129(GUANCHE129_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+guancheStr129(GUANCHE129_CODEX_STR.gate)+"</span><br>";
-h+=GUANCHE129_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=guancheCellDone129(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#c94a1e":"#2e2016")+";background:"+(dn? "#1c0e06":"transparent")+";color:"+(dn? "#ffe9c8":"#c8a888")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+eruptionRuleLine129()+" "+packRuleLine129()+"</span><br><span style='opacity:.7'>"+guancheStr129(GUANCHE129_CODEX_STR.fusion)+"</span>";
-if(!guancheGateOpen129()) h+="<br><button class='btn small' data-offering-guanche129='1'>"+guancheStr129(GUANCHE129_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+guancheStr129(GUANCHE129_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.guancheRegionDone){ SAVE.guancheRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.guanchesigil129=(SAVE.runes.owned.guanchesigil129||0)+1; SAVE.bank=(SAVE.bank||0)+GUANCHE129.codex.jade; persistSave();}
-return h;}
+function regionGuancheHtml129(){ return _nhRegionCard2(()=>regionGuancheState129(),()=>guancheStr129,()=>GUANCHE129_CODEX_STR,"guancheRegionDone",()=>GUANCHE129_CELLS,k=>guancheCellDone129(k),()=>eruptionRuleLine129(),()=>packRuleLine129(),()=>guancheGateOpen129(),"<br><button class='btn small' data-offering-guanche129='1'>","guanchesigil129",()=>GUANCHE129.codex.jade,"#ffe9c8","#c94a1e","#2e2016","#1c0e06","#ffe9c8","#c8a888"," "); }
 
 
 
@@ -17490,13 +17046,7 @@ trialNote:{ zh:"試煉討伐瓊鳥・不丹相精英（雷龍裂境區域）亦�
 function bhutanStr128(o){ return bhutanPick128(o);}
 function bhutanCellDone128(k){ return!!(SAVE.seen && SAVE.seen[k]);}
 function regionBhutanState128(){return _nhRegionState(BHUTAN128_CELLS,bhutanCellDone128);}
-function regionBhutanHtml128(){ const st=regionBhutanState128(); let h="<b style='color:#ffe9c8'>"+bhutanStr128(BHUTAN128_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.bhutanRegionDone? bhutanStr128(BHUTAN128_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+bhutanStr128(BHUTAN128_CODEX_STR.gate)+"</span><br>";
-h+=BHUTAN128_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=bhutanCellDone128(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#e07820":"#2e2016")+";background:"+(dn? "#1c1206":"transparent")+";color:"+(dn? "#ffe9c8":"#c8a888")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+thunderRuleLine128()+" "+veilRuleLine128()+"</span><br><span style='opacity:.7'>"+bhutanStr128(BHUTAN128_CODEX_STR.fusion)+"</span>";
-if(!bhutanGateOpen128()) h+="<br><button class='btn small' data-offering-bhutan128='1'>"+bhutanStr128(BHUTAN128_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+bhutanStr128(BHUTAN128_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.bhutanRegionDone){ SAVE.bhutanRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.bhutansigil128=(SAVE.runes.owned.bhutansigil128||0)+1; SAVE.bank=(SAVE.bank||0)+BHUTAN128.codex.jade; persistSave();}
-return h;}
+function regionBhutanHtml128(){ return _nhRegionCard2(()=>regionBhutanState128(),()=>bhutanStr128,()=>BHUTAN128_CODEX_STR,"bhutanRegionDone",()=>BHUTAN128_CELLS,k=>bhutanCellDone128(k),()=>thunderRuleLine128(),()=>veilRuleLine128(),()=>bhutanGateOpen128(),"<br><button class='btn small' data-offering-bhutan128='1'>","bhutansigil128",()=>BHUTAN128.codex.jade,"#ffe9c8","#e07820","#2e2016","#1c1206","#ffe9c8","#c8a888"," "); }
 
 
 
@@ -17518,13 +17068,7 @@ trialNote:{ zh:"試煉討伐佐諾誇・林野女相精英（海達瓜依裂境�
 function haidaStr127(o){ return haidaPick127(o);}
 function haidaCellDone127(k){ return!!(SAVE.seen && SAVE.seen[k]);}
 function regionHaidaState127(){return _nhRegionState(HAIDA127_CELLS,haidaCellDone127);}
-function regionHaidaHtml127(){ const st=regionHaidaState127(); let h="<b style='color:#dff4fb'>"+haidaStr127(HAIDA127_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.haidaRegionDone? haidaStr127(HAIDA127_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+haidaStr127(HAIDA127_CODEX_STR.gate)+"</span><br>";
-h+=HAIDA127_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=haidaCellDone127(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#2e8aa8":"#16202e")+";background:"+(dn? "#081820":"transparent")+";color:"+(dn? "#dff4fb":"#8aa8c8")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+tideRuleLine127()+" "+gripRuleLine127()+"</span><br><span style='opacity:.7'>"+haidaStr127(HAIDA127_CODEX_STR.fusion)+"</span>";
-if(!haidaGateOpen127()) h+="<br><button class='btn small' data-offering-haida127='1'>"+haidaStr127(HAIDA127_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+haidaStr127(HAIDA127_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.haidaRegionDone){ SAVE.haidaRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.haidasigil127=(SAVE.runes.owned.haidasigil127||0)+1; SAVE.bank=(SAVE.bank||0)+HAIDA127.codex.jade; persistSave();}
-return h;}
+function regionHaidaHtml127(){ return _nhRegionCard2(()=>regionHaidaState127(),()=>haidaStr127,()=>HAIDA127_CODEX_STR,"haidaRegionDone",()=>HAIDA127_CELLS,k=>haidaCellDone127(k),()=>tideRuleLine127(),()=>gripRuleLine127(),()=>haidaGateOpen127(),"<br><button class='btn small' data-offering-haida127='1'>","haidasigil127",()=>HAIDA127.codex.jade,"#dff4fb","#2e8aa8","#16202e","#081820","#dff4fb","#8aa8c8"," "); }
 
 /* ================= WAVE-126-LAKOTA — 北風荒原地區圖鑑（拉科塔口傳「北風荒原」・守門者白牛犢女子・10 格・四語・once-only 完成儀式） =================
 格：巢主瓦濟亞・冬巫相＋3 精英（伊克托米・蜘蛛騙子相／嘿約卡・反向相／阿諾格・雙面相）＋6 名冊（塔坦卡・野牛相／欣漢・梟相／津特卡拉・鳥相／桑克馬尼圖・狼相／卡諾蒂拉・林精相／伊亞・風暴相）＝ 10 格（格納斯金揚・狂相／瓦納吉・亡魂相係額外名冊、白牛犢女子係 NPC 守門者，唔入今頁 10 格，照實標明）。
@@ -17544,13 +17088,7 @@ trialNote:{ zh:"試煉討伐伊克托米・蜘蛛騙子相精英（北風荒原�
 function lakotaStr126(o){ return lakotaPick126(o);}
 function lakotaCellDone126(k){ return!!(SAVE.seen && SAVE.seen[k]);}
 function regionLakotaState126(){return _nhRegionState(LAKOTA126_CELLS,lakotaCellDone126);}
-function regionLakotaHtml126(){ const st=regionLakotaState126(); let h="<b style='color:#f8ecc8'>"+lakotaStr126(LAKOTA126_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.lakotaRegionDone? lakotaStr126(LAKOTA126_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+lakotaStr126(LAKOTA126_CODEX_STR.gate)+"</span><br>";
-h+=LAKOTA126_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=lakotaCellDone126(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#c9a13a":"#16202e")+";background:"+(dn? "#141008":"transparent")+";color:"+(dn? "#f8ecc8":"#8aa8c8")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+reverseRuleLine126()+" "+webRuleLine126()+"</span><br><span style='opacity:.7'>"+lakotaStr126(LAKOTA126_CODEX_STR.fusion)+"</span>";
-if(!lakotaGateOpen126()) h+="<br><button class='btn small' data-offering-lakota126='1'>"+lakotaStr126(LAKOTA126_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+lakotaStr126(LAKOTA126_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.lakotaRegionDone){ SAVE.lakotaRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.lakotasigil126=(SAVE.runes.owned.lakotasigil126||0)+1; SAVE.bank=(SAVE.bank||0)+LAKOTA126.codex.jade; persistSave();}
-return h;}
+function regionLakotaHtml126(){ return _nhRegionCard2(()=>regionLakotaState126(),()=>lakotaStr126,()=>LAKOTA126_CODEX_STR,"lakotaRegionDone",()=>LAKOTA126_CELLS,k=>lakotaCellDone126(k),()=>reverseRuleLine126(),()=>webRuleLine126(),()=>lakotaGateOpen126(),"<br><button class='btn small' data-offering-lakota126='1'>","lakotasigil126",()=>LAKOTA126.codex.jade,"#f8ecc8","#c9a13a","#16202e","#141008","#f8ecc8","#8aa8c8"," "); }
 
 /* ================= WAVE-125-BELARUS — 白俄羅斯裂境地區圖鑑（白俄羅斯民間傳說「白俄羅斯裂境」・守門者傑德卡・11 格・四語・once-only 完成儀式） =================
 格：瓦德茲亞尼克／列薩維克／博洛特尼克・白俄相／波列維克／茲雷德津／霍赫利克／茹扎（7 名冊）＋祖濟亞・霜相／沃達拉克・血相（精英）＋巢主莫爾扎娜・裂境相＋守門者傑德卡 ＝ 11 格（巴伊卡係 NPC 講古者，唔入今頁 11 格，照實標明）。傑德卡格要開門或者見過先算。
@@ -17570,13 +17108,7 @@ trialNote:{ zh:"試煉討伐祖濟亞・霜相精英（白俄羅斯裂境區域�
 function belarusStr125(o){ return belarusPick125(o);}
 function belarusCellDone125(k){ if(k==="dzedka125") return belarusGateOpen125() || !!(SAVE.seen && SAVE.seen[k]); return!!(SAVE.seen && SAVE.seen[k]);}
 function regionBelarusState125(){return _nhRegionState(BELARUS125_CELLS,belarusCellDone125);}
-function regionBelarusHtml125(){ const st=regionBelarusState125(); let h="<b style='color:#cfe8f2'>"+belarusStr125(BELARUS125_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.belarusRegionDone? belarusStr125(BELARUS125_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+belarusStr125(BELARUS125_CODEX_STR.gate)+"</span><br>";
-h+=BELARUS125_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=belarusCellDone125(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#9adbe8":"#16202e")+";background:"+(dn? "#0a141c":"transparent")+";color:"+(dn? "#e8f6fb":"#8aa8c8")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+snowblindRuleLine125()+" "+mireRuleLine125()+"</span><br><span style='opacity:.7'>"+belarusStr125(BELARUS125_CODEX_STR.fusion)+"</span>";
-if(!belarusGateOpen125()) h+="<br><button class='btn small' data-offering-belarus125='1'>"+belarusStr125(BELARUS125_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+belarusStr125(BELARUS125_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.belarusRegionDone){ SAVE.belarusRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.belarussigil125=(SAVE.runes.owned.belarussigil125||0)+1; SAVE.bank=(SAVE.bank||0)+BELARUS125.codex.jade; persistSave();}
-return h;}
+function regionBelarusHtml125(){ return _nhRegionCard2(()=>regionBelarusState125(),()=>belarusStr125,()=>BELARUS125_CODEX_STR,"belarusRegionDone",()=>BELARUS125_CELLS,k=>belarusCellDone125(k),()=>snowblindRuleLine125(),()=>mireRuleLine125(),()=>belarusGateOpen125(),"<br><button class='btn small' data-offering-belarus125='1'>","belarussigil125",()=>BELARUS125.codex.jade,"#cfe8f2","#9adbe8","#16202e","#0a141c","#e8f6fb","#8aa8c8"," "); }
 
 /* ================= WAVE-124-BRAZIL — 圖皮聖林地區圖鑑（巴西民間傳說「圖皮聖林」・守門者圖皮雷相・10 格・四語・once-only 完成儀式） =================
 格：巢主圖皮雷相＋庫魯皮拉・巴西相／博伊塔塔・巴西相／薩西・巴西相（精英）＋伊亞拉・巴西相／庫卡・巴西相／無頭騾・巴西相／馬平瓜里・巴西相／波托／安漢加・巴西相（6 名冊）＝ 10 格（狼人・巴西相／雅西・巴西相係額外名冊，入波次池同圖皮聖林區域，唔入今頁 10 格，照實標明）。
@@ -17596,13 +17128,7 @@ trialNote:{ zh:"試煉討伐庫魯皮拉・巴西相精英（圖皮聖林區域�
 function brazilStr124(o){ return brazilPick124(o);}
 function brazilCellDone124(k){ return !!(SAVE.seen && SAVE.seen[k]);}
 function regionBrazilState124(){return _nhRegionState(BRAZIL124_CELLS,brazilCellDone124);}
-function regionBrazilHtml124(){ const st=regionBrazilState124(); let h="<b style='color:#a8e8a0'>"+brazilStr124(BRAZIL124_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.brazilRegionDone? brazilStr124(BRAZIL124_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+brazilStr124(BRAZIL124_CODEX_STR.gate)+"</span><br>";
-h+=BRAZIL124_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=brazilCellDone124(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#3a7a3a":"#1a2410")+";background:"+(dn? "#0a1a10":"transparent")+";color:"+(dn? "#eef6e0":"#8a9a6a")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+trailRuleLine124()+" "+songRuleLine124()+"</span><br><span style='opacity:.7'>"+brazilStr124(BRAZIL124_CODEX_STR.fusion)+"</span>";
-if(!brazilGateOpen124()) h+="<br><button class='btn small' data-offering-brazil124='1'>"+brazilStr124(BRAZIL124_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+brazilStr124(BRAZIL124_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.brazilRegionDone){ SAVE.brazilRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.brazilsigil124=(SAVE.runes.owned.brazilsigil124||0)+1; SAVE.bank=(SAVE.bank||0)+BRAZIL124.codex.jade; persistSave();}
-return h;}
+function regionBrazilHtml124(){ return _nhRegionCard2(()=>regionBrazilState124(),()=>brazilStr124,()=>BRAZIL124_CODEX_STR,"brazilRegionDone",()=>BRAZIL124_CELLS,k=>brazilCellDone124(k),()=>trailRuleLine124(),()=>songRuleLine124(),()=>brazilGateOpen124(),"<br><button class='btn small' data-offering-brazil124='1'>","brazilsigil124",()=>BRAZIL124.codex.jade,"#a8e8a0","#3a7a3a","#1a2410","#0a1a10","#eef6e0","#8a9a6a"," "); }
 
 /* ================= WAVE-123-NORWAY — 多夫勒山地區圖鑑（挪威神話「多夫勒山」・守門者多夫勒王・10 格・四語・once-only 完成儀式） =================
 格：巢主多夫勒王＋阿斯凱拉登／佩斯塔／戴爾德加斯特（精英）＋歸來亡者／丘居者／維特精／海亡者／米林／圖塞（6 名冊）＝ 10 格（山巨魔／峽灣巨蛇係額外名冊，入波次池同多夫勒山區域，唔入今頁 10 格，照實標明）。
@@ -17622,13 +17148,7 @@ trialNote:{ zh:"試煉討伐佩斯塔精英（多夫勒山區域）亦可開門�
 function norwayStr123(o){ return norwayPick123(o);}
 function norwayCellDone123(k){ return !!(SAVE.seen && SAVE.seen[k]);}
 function regionNorwayState123(){return _nhRegionState(NORWAY123_CELLS,norwayCellDone123);}
-function regionNorwayHtml123(){ const st=regionNorwayState123(); let h="<b style='color:#d8e8a0'>"+norwayStr123(NORWAY123_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.norwayRegionDone? norwayStr123(NORWAY123_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+norwayStr123(NORWAY123_CODEX_STR.gate)+"</span><br>";
-h+=NORWAY123_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=norwayCellDone123(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#7a9a5a":"#1a2410")+";background:"+(dn? "#101408":"transparent")+";color:"+(dn? "#eef6e0":"#8a9a6a")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+plagueRuleLine123()+" "+boundaryRuleLine123()+"</span><br><span style='opacity:.7'>"+norwayStr123(NORWAY123_CODEX_STR.fusion)+"</span>";
-if(!norwayGateOpen123()) h+="<br><button class='btn small' data-offering-norway123='1'>"+norwayStr123(NORWAY123_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+norwayStr123(NORWAY123_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.norwayRegionDone){ SAVE.norwayRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.norwaysigil123=(SAVE.runes.owned.norwaysigil123||0)+1; SAVE.bank=(SAVE.bank||0)+NORWAY123.codex.jade; persistSave();}
-return h;}
+function regionNorwayHtml123(){ return _nhRegionCard2(()=>regionNorwayState123(),()=>norwayStr123,()=>NORWAY123_CODEX_STR,"norwayRegionDone",()=>NORWAY123_CELLS,k=>norwayCellDone123(k),()=>plagueRuleLine123(),()=>boundaryRuleLine123(),()=>norwayGateOpen123(),"<br><button class='btn small' data-offering-norway123='1'>","norwaysigil123",()=>NORWAY123.codex.jade,"#d8e8a0","#7a9a5a","#1a2410","#101408","#eef6e0","#8a9a6a"," "); }
 
 /* ================= WAVE-122-LATVIA — 聖橡林地區圖鑑（拉脫維亞神話「聖橡林」・守門者萊瑪・命運相・10 格・四語・once-only 完成儀式） =================
 格：巢主佩爾孔斯＋萊瑪・命運相／瑪拉・大地相／維爾尼亞斯・魔君相（精英）＋艾特瓦拉斯／勞梅・林仙／烏辛什・蜂馬神／尤米斯・雙穗神／拉加娜・女巫相／維爾卡蒂斯・狼人（6 名冊）＝ 10 格。
@@ -17648,13 +17168,7 @@ trialNote:{ zh:"試煉討伐維爾尼亞斯・魔君相精英（聖橡林區域�
 function latviaStr122(o){ return latviaPick122(o);}
 function latviaCellDone122(k){ return !!(SAVE.seen && SAVE.seen[k]);}
 function regionLatviaState122(){return _nhRegionState(LATVIA122_CELLS,latviaCellDone122);}
-function regionLatviaHtml122(){ const st=regionLatviaState122(); let h="<b style='color:#f2e2a0'>"+latviaStr122(LATVIA122_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.latviaRegionDone? latviaStr122(LATVIA122_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+latviaStr122(LATVIA122_CODEX_STR.gate)+"</span><br>";
-h+=LATVIA122_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=latviaCellDone122(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#d8a03a":"#2a2110")+";background:"+(dn? "#141006":"transparent")+";color:"+(dn? "#f8ecd0":"#a89060")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+twinRuleLine122()+" "+thunderRuleLine122()+"</span><br><span style='opacity:.7'>"+latviaStr122(LATVIA122_CODEX_STR.fusion)+"</span>";
-if(!latviaGateOpen122()) h+="<br><button class='btn small' data-offering-latvia122='1'>"+latviaStr122(LATVIA122_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+latviaStr122(LATVIA122_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.latviaRegionDone){ SAVE.latviaRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.latviasigil122=(SAVE.runes.owned.latviasigil122||0)+1; SAVE.bank=(SAVE.bank||0)+LATVIA122.codex.jade; persistSave();}
-return h;}
+function regionLatviaHtml122(){ return _nhRegionCard2(()=>regionLatviaState122(),()=>latviaStr122,()=>LATVIA122_CODEX_STR,"latviaRegionDone",()=>LATVIA122_CELLS,k=>latviaCellDone122(k),()=>twinRuleLine122(),()=>thunderRuleLine122(),()=>latviaGateOpen122(),"<br><button class='btn small' data-offering-latvia122='1'>","latviasigil122",()=>LATVIA122.codex.jade,"#f2e2a0","#d8a03a","#2a2110","#141006","#f8ecd0","#a89060"," "); }
 
 /* ================= WAVE-121-INUIT — 極北裂境地區圖鑑（因紐特第二切片「極北裂境」・守門者托納爾蘇克・12 格・四語・once-only 完成儀式） =================
 格：塞德娜回聲／納努克回聲／圖盧加克回聲／阿馬羅克／卡魯皮盧克／伊吉拉克回聲／馬哈哈（7 名冊）＋阿馬羅克・霜牙相・納努克・極光相（精英）＋巢主塞德娜・深淵相＋守門者托納爾蘇克＋講古者安寧古 ＝ 12 格。托納爾蘇克／安寧古格要開門或者見過先算。
@@ -17752,13 +17266,7 @@ trialNote:{ zh:"試煉討伐斯芬克斯・謎語相精英（塔爾塔羅斯裂�
 function greekStr118(o){ return greekPick118(o);}
 function greekCellDone118(k){ if(k==="hecate118") return greekGateOpen118() || !!(SAVE.seen && SAVE.seen[k]); return!!(SAVE.seen && SAVE.seen[k]);}
 function regionGreekState118(){return _nhRegionState(GREEK_CELLS,greekCellDone118);}
-function regionGreekHtml118(){ const st=regionGreekState118(); let h="<b style='color:#d8ecf8'>"+greekStr118(GREEK_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.greekRegionDone? greekStr118(GREEK_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+greekStr118(GREEK_CODEX_STR.gate)+"</span><br>";
-h+=GREEK_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=greekCellDone118(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#2e5a8a":"#16202e")+";background:"+(dn? "#0a1018":"transparent")+";color:"+(dn? "#d8ecf8":"#8aa8c8")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+greekPetrifyRuleLine118()+"</span><br><span style='opacity:.85'>"+greekSirenRuleLine118()+"</span><br><span style='opacity:.7'>"+greekStr118(GREEK_CODEX_STR.fusion)+"</span>";
-if(!greekGateOpen118()) h+="<br><button class='btn small' data-offering-greek118='1'>"+greekStr118(GREEK_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+greekStr118(GREEK_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.greekRegionDone){ SAVE.greekRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.greeksigil=(SAVE.runes.owned.greeksigil||0)+1; SAVE.bank=(SAVE.bank||0)+GREECE118.codex.jade; persistSave();}
-return h;}
+function regionGreekHtml118(){ return _nhRegionCard1(()=>regionGreekState118(),()=>greekStr118,()=>GREEK_CODEX_STR,"greekRegionDone",()=>GREEK_CELLS,k=>greekCellDone118(k),()=>greekPetrifyRuleLine118(),()=>greekSirenRuleLine118(),()=>greekGateOpen118(),"<br><button class='btn small' data-offering-greek118='1'>","greeksigil",()=>GREECE118.codex.jade,"#d8ecf8","#2e5a8a","#16202e","#0a1018","#d8ecf8","#8aa8c8"," "); }
 
 /* ================= WAVE-117-SWISS — 瑞士裂境地區圖鑑（瑞士「瑞士裂境」・守門者聖伯納德・11 格・四語・once-only 完成儀式） =================
 格：塔策爾蟲／巴貝加齊／達胡／冰女／塞嫩通奇／托格利／芳根（7 名冊）＋巴塞爾蛇怪・皮拉圖斯龍（精英）＋巢主塔策爾蟲・裂境相＋守門者聖伯納德 ＝ 11 格。海蒂係 NPC 講古者（role npc・adapter:false）— 冇血條、永不 spawn，只入 lore，唔入呢 11 格；聖伯納德格要開門或者見過先算。
@@ -17778,13 +17286,7 @@ trialNote:{ zh:"試煉討伐巴塞爾蛇怪精英（瑞士裂境區域）亦可�
 function swissStr117(o){ return swissPick117(o);}
 function swissCellDone117(k){ if(k==="saintbernard117") return swissGateOpen117() || !!(SAVE.seen && SAVE.seen[k]); return!!(SAVE.seen && SAVE.seen[k]);}
 function regionSwissState117(){return _nhRegionState(SWISS_CELLS,swissCellDone117);}
-function regionSwissHtml117(){ const st=regionSwissState117(); let h="<b style='color:#f8e2cc'>"+swissStr117(SWISS_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.swissRegionDone? swissStr117(SWISS_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+swissStr117(SWISS_CODEX_STR.gate)+"</span><br>";
-h+=SWISS_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=swissCellDone117(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#b83a2e":"#241a0c")+";background:"+(dn? "#14100a":"transparent")+";color:"+(dn? "#f8e2cc":"#c8a878")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+swissContourRuleLine117()+"</span><br><span style='opacity:.85'>"+swissFrostRuleLine117()+"</span><br><span style='opacity:.7'>"+swissStr117(SWISS_CODEX_STR.fusion)+"</span>";
-if(!swissGateOpen117()) h+="<br><button class='btn small' data-offering-swiss117='1'>"+swissStr117(SWISS_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+swissStr117(SWISS_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.swissRegionDone){ SAVE.swissRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.swisssigil=(SAVE.runes.owned.swisssigil||0)+1; SAVE.bank=(SAVE.bank||0)+SWISS117.codex.jade; persistSave();}
-return h;}
+function regionSwissHtml117(){ return _nhRegionCard1(()=>regionSwissState117(),()=>swissStr117,()=>SWISS_CODEX_STR,"swissRegionDone",()=>SWISS_CELLS,k=>swissCellDone117(k),()=>swissContourRuleLine117(),()=>swissFrostRuleLine117(),()=>swissGateOpen117(),"<br><button class='btn small' data-offering-swiss117='1'>","swisssigil",()=>SWISS117.codex.jade,"#f8e2cc","#b83a2e","#241a0c","#14100a","#f8e2cc","#c8a878"," "); }
 
 /* ================= WAVE-116-DUTCH — 荷蘭裂境地區圖鑑（荷蘭「荷蘭裂境」・守門者聖尼古拉斯・11 格・四語・once-only 完成儀式） =================
 格：白衣女巫／卡包特／夜騮／山羊騎士／艾勒特／布拉默特／迷光（7 名冊）＋飛翔荷蘭人・大皮爾（精英）＋巢主原初飛翔荷蘭人・裂境相＋守門者聖尼古拉斯 ＝ 11 格。弗里斯蘭說書人係 NPC 講古者（role npc・adapter:false）— 冇血條、永不 spawn，只入 lore，唔入呢 11 格；回聲運河霧係 pool 回聲，入池／入 IDS、唔入 11 格；聖尼古拉斯格要開門或者見過先算。
@@ -17804,13 +17306,7 @@ trialNote:{ zh:"試煉討伐飛翔荷蘭人精英（荷蘭裂境區域）亦可�
 function dutchStr116(o){ return dutchPick116(o);}
 function dutchCellDone116(k){ if(k==="sinterklaas116") return dutchGateOpen116() || !!(SAVE.seen && SAVE.seen[k]); return!!(SAVE.seen && SAVE.seen[k]);}
 function regionDutchState116(){return _nhRegionState(DUTCH_CELLS,dutchCellDone116);}
-function regionDutchHtml116(){ const st=regionDutchState116(); let h="<b style='color:#f8e2cc'>"+dutchStr116(DUTCH_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.dutchRegionDone? dutchStr116(DUTCH_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+dutchStr116(DUTCH_CODEX_STR.gate)+"</span><br>";
-h+=DUTCH_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=dutchCellDone116(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#e07a2e":"#241a0c")+";background:"+(dn? "#14100a":"transparent")+";color:"+(dn? "#f8e2cc":"#c8a878")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+dutchWindmillRuleLine116()+"</span><br><span style='opacity:.85'>"+dutchTideRuleLine116()+"</span><br><span style='opacity:.7'>"+dutchStr116(DUTCH_CODEX_STR.fusion)+"</span>";
-if(!dutchGateOpen116()) h+="<br><button class='btn small' data-offering-dutch116='1'>"+dutchStr116(DUTCH_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+dutchStr116(DUTCH_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.dutchRegionDone){ SAVE.dutchRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.dutchsigil=(SAVE.runes.owned.dutchsigil||0)+1; SAVE.bank=(SAVE.bank||0)+DUTCH116.codex.jade; persistSave();}
-return h;}
+function regionDutchHtml116(){ return _nhRegionCard1(()=>regionDutchState116(),()=>dutchStr116,()=>DUTCH_CODEX_STR,"dutchRegionDone",()=>DUTCH_CELLS,k=>dutchCellDone116(k),()=>dutchWindmillRuleLine116(),()=>dutchTideRuleLine116(),()=>dutchGateOpen116(),"<br><button class='btn small' data-offering-dutch116='1'>","dutchsigil",()=>DUTCH116.codex.jade,"#f8e2cc","#e07a2e","#241a0c","#14100a","#f8e2cc","#c8a878"," "); }
 
 /* ================= WAVE-115-SWAHILI — 斯瓦希里海岸裂境地區圖鑑（斯瓦希里海岸「斯瓦希里海岸裂境」・守門者姆甘加・11 格・四語・once-only 完成儀式） =================
 格：波波巴瓦／姆格瓦／津姆威／孔加馬托／姆齊穆／珍尼／謝塔尼（7 名冊）＋桑給巴爾豹・影相・孔加馬托・風暴相（精英）＋巢主努恩達・裂境相＋守門者姆甘加 ＝ 11 格。姆瓦娜・庫波娜係 NPC 講古者（npc_god 行・adapter:false）— 冇血條、永不 spawn，只入 lore，唔入呢 11 格；姆甘加格要開門或者見過先算。
@@ -17830,13 +17326,7 @@ trialNote:{ zh:"試煉討伐孔加馬托・風暴相精英（斯瓦希里海岸�
 function swahiliStr115(o){ return L(o);}
 function swahiliCellDone115(k){ if(k==="mganga115") return swahiliGateOpen115() || !!(SAVE.seen && SAVE.seen[k]); return!!(SAVE.seen && SAVE.seen[k]);}
 function regionSwahiliState115(){return _nhRegionState(SWAHILI_CELLS,swahiliCellDone115);}
-function regionSwahiliHtml115(){ const st=regionSwahiliState115(); let h="<b style='color:#d8f0e8'>"+swahiliStr115(SWAHILI_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.swahiliRegionDone? swahiliStr115(SWAHILI_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+swahiliStr115(SWAHILI_CODEX_STR.gate)+"</span><br>";
-h+=SWAHILI_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=swahiliCellDone115(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#2e7a6a":"#0c1e1a")+";background:"+(dn? "#0a1412":"transparent")+";color:"+(dn? "#d8f0e8":"#8ab8a8")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+swoopRuleLine115()+"</span><br><span style='opacity:.85'>"+veilRuleLine115()+"</span><br><span style='opacity:.7'>"+swahiliStr115(SWAHILI_CODEX_STR.fusion)+"</span>";
-if(!swahiliGateOpen115()) h+="<br><button class='btn small' data-offering-swahili115='1'>"+swahiliStr115(SWAHILI_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+swahiliStr115(SWAHILI_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.swahiliRegionDone){ SAVE.swahiliRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.swahilisigil=(SAVE.runes.owned.swahilisigil||0)+1; SAVE.bank=(SAVE.bank||0)+SWAHILI115.codex.jade; persistSave();}
-return h;}
+function regionSwahiliHtml115(){ return _nhRegionCard1(()=>regionSwahiliState115(),()=>swahiliStr115,()=>SWAHILI_CODEX_STR,"swahiliRegionDone",()=>SWAHILI_CELLS,k=>swahiliCellDone115(k),()=>swoopRuleLine115(),()=>veilRuleLine115(),()=>swahiliGateOpen115(),"<br><button class='btn small' data-offering-swahili115='1'>","swahilisigil",()=>SWAHILI115.codex.jade,"#d8f0e8","#2e7a6a","#0c1e1a","#0a1412","#d8f0e8","#8ab8a8"," "); }
 
 /* ================= WAVE-114-ENGLAND — 溫莎裂境地區圖鑑（英格蘭「溫莎裂境」・巢穴溫莎森林・心赫恩橡樹・守門者赫恩・11 格・四語・once-only 完成儀式） =================
 格：綠人／巴格斯特／珍妮綠牙／佩格·鮑勒／羅賓·好傢伙／波加特／皮克西（7 名冊）＋煞克・彈簧腿傑克・赫恩（精英）＋巢主蘭姆頓巨蟲 ＝ 11 格。溫莎守林人係 NPC 講古者（npc_god 行）— 冇血條、永不 spawn，只入 lore，唔入呢 11 格；赫恩格要開門或者見過先算。
@@ -17856,13 +17346,7 @@ trialNote:{ zh:"試煉討伐彈簧腿傑克精英（溫莎裂境區域）亦可�
 function englandStr114(o){ return L(o);}
 function englandCellDone114(k){ if(k==="herne114") return englandGateOpen114() || !!(SAVE.seen && SAVE.seen[k]); return!!(SAVE.seen && SAVE.seen[k]);}
 function regionEnglandState114(){return _nhRegionState(ENGLAND_CELLS,englandCellDone114);}
-function regionEnglandHtml114(){ const st=regionEnglandState114(); let h="<b style='color:#d8f0d8'>"+englandStr114(ENGLAND_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.englandRegionDone? englandStr114(ENGLAND_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+englandStr114(ENGLAND_CODEX_STR.gate)+"</span><br>";
-h+=ENGLAND_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=englandCellDone114(k); return "<span style='display:inline-block;margin:.1rem.15rem;padding:.05rem.4rem;border:1px solid "+(dn? "#3e7a4a":"#0c1e10")+";background:"+(dn? "#0a140c":"transparent")+";color:"+(dn? "#d8f0d8":"#8ab898")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+hornRuleLine114()+"</span><br><span style='opacity:.85'>"+leapRuleLine114()+"</span><br><span style='opacity:.7'>"+englandStr114(ENGLAND_CODEX_STR.fusion)+"</span>";
-if(!englandGateOpen114()) h+="<br><button class='btn small' data-offering-england114='1'>"+englandStr114(ENGLAND_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+englandStr114(ENGLAND_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.englandRegionDone){ SAVE.englandRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.englandsigil=(SAVE.runes.owned.englandsigil||0)+1; SAVE.bank=(SAVE.bank||0)+ENGLAND114.codex.jade; persistSave();}
-return h;}
+function regionEnglandHtml114(){ return _nhRegionCard1(()=>regionEnglandState114(),()=>englandStr114,()=>ENGLAND_CODEX_STR,"englandRegionDone",()=>ENGLAND_CELLS,k=>englandCellDone114(k),()=>hornRuleLine114(),()=>leapRuleLine114(),()=>englandGateOpen114(),"<br><button class='btn small' data-offering-england114='1'>","englandsigil",()=>ENGLAND114.codex.jade,"#d8f0d8","#3e7a4a","#0c1e10","#0a140c","#d8f0d8","#8ab898",""); }
 
 /* ================= WAVE-113-DOGON — 多貢裂境地區圖鑑（多貢「多貢裂境」・守門者霍貢祭司・11 格・四語・once-only 完成儀式） =================
 格：諾莫眷靈／泰萊姆崖靈／阿瓦面具回聲／錫吉舞影／邦賈加拉沙塵靈／崖鷹／崖井守（7 名冊）＋尤魯古・蒼白相・諾莫・雙子眷相（精英）＋巢主勒貝大蛇・裂境相＋守門者霍貢祭司 ＝ 11 格。奧戈泰梅利係 NPC 講古者（npc_god 行）— 冇血條、永不 spawn，只入 lore，唔入呢 11 格；霍貢祭司係守門者 NPC（npc_god 行）— 嗰格要開門先算。
@@ -17882,13 +17366,7 @@ trialNote:{ zh:"試煉討伐尤魯古・蒼白相精英（多貢裂境區域）�
 function dogonStr113(o){ return L(o);}
 function dogonCellDone113(k){ return _nhCellDone(k,"hogon113","dogonGateOpen113"); }
 function regionDogonState113(){return _nhRegionState(DOGON_CELLS,dogonCellDone113);}
-function regionDogonHtml113(){ const st=regionDogonState113(); let h="<b style='color:#d8f0f8'>"+dogonStr113(DOGON_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.dogonRegionDone? dogonStr113(DOGON_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+dogonStr113(DOGON_CODEX_STR.gate)+"</span><br>";
-h+=DOGON_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=dogonCellDone113(k); return "<span style='display:inline-block;margin:.1rem.15rem;padding:.05rem.4rem;border:1px solid "+(dn? "#3e8ea8":"#0c1e2c")+";background:"+(dn? "#0a141c":"transparent")+";color:"+(dn? "#d8f0f8":"#8aa8b8")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+siriusRuleLine113()+"</span><br><span style='opacity:.85'>"+guileRuleLine113()+"</span><br><span style='opacity:.7'>"+dogonStr113(DOGON_CODEX_STR.fusion)+"</span>";
-if(!dogonGateOpen113()) h+="<br><button class='btn small' data-offering-dogon113='1'>"+dogonStr113(DOGON_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+dogonStr113(DOGON_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.dogonRegionDone){ SAVE.dogonRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.dogonsigil=(SAVE.runes.owned.dogonsigil||0)+1; SAVE.bank=(SAVE.bank||0)+DOGON113.codex.jade; persistSave();}
-return h;}
+function regionDogonHtml113(){ return _nhRegionCard1(()=>regionDogonState113(),()=>dogonStr113,()=>DOGON_CODEX_STR,"dogonRegionDone",()=>DOGON_CELLS,k=>dogonCellDone113(k),()=>siriusRuleLine113(),()=>guileRuleLine113(),()=>dogonGateOpen113(),"<br><button class='btn small' data-offering-dogon113='1'>","dogonsigil",()=>DOGON113.codex.jade,"#d8f0f8","#3e8ea8","#0c1e2c","#0a141c","#d8f0f8","#8aa8b8",""); }
 
 /* ================= WAVE-112-HAUSA — 豪薩裂境地區圖鑑（豪薩「豪薩裂境」・守門者道拉瑪女王・11 格・四語・once-only 完成儀式） =================
 格：多多巨怪／多丹尼亞／吉佐蜘蛛／多古瓦樹靈／薩爾金拉菲／卡烏拉鬥靈／阿尤水靈（7 名冊）＋多多・食人相・加吉馬雷・雨相（精英）＋巢主薩爾基井蛇・裂境相＋守門者道拉瑪女王 ＝ 11 格。巴亞吉達係 NPC 講古者（npc_god 行）— 冇血條、永不 spawn，只入 lore，唔入呢 11 格；道拉瑪女王係守門者兼講古者 NPC（npc_god 行）— 嗰格要開門先算。
@@ -17908,13 +17386,7 @@ trialNote:{ zh:"試煉討伐多多・食人相精英（豪薩裂境區域）亦�
 function hausaStr112(o){ return L(o);}
 function hausaCellDone112(k){ return _nhCellDone(k,"daurama112","hausaGateOpen112"); }
 function regionHausaState112(){return _nhRegionState(HAUSA_CELLS,hausaCellDone112);}
-function regionHausaHtml112(){ const st=regionHausaState112(); let h="<b style='color:#f8ecc8'>"+hausaStr112(HAUSA_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.hausaRegionDone? hausaStr112(HAUSA_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+hausaStr112(HAUSA_CODEX_STR.gate)+"</span><br>";
-h+=HAUSA_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=hausaCellDone112(k); return "<span style='display:inline-block;margin:.1rem.15rem;padding:.05rem.4rem;border:1px solid "+(dn? "#d8a03a":"#2c1e0c")+";background:"+(dn? "#171006":"transparent")+";color:"+(dn? "#f8ecc8":"#c0a878")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+boriRuleLine112()+"</span><br><span style='opacity:.85'>"+kusuguRuleLine112()+"</span><br><span style='opacity:.7'>"+hausaStr112(HAUSA_CODEX_STR.fusion)+"</span>";
-if(!hausaGateOpen112()) h+="<br><button class='btn small' data-offering-hausa112='1'>"+hausaStr112(HAUSA_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+hausaStr112(HAUSA_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.hausaRegionDone){ SAVE.hausaRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.hausasigil=(SAVE.runes.owned.hausasigil||0)+1; SAVE.bank=(SAVE.bank||0)+HAUSA112.codex.jade; persistSave();}
-return h;}
+function regionHausaHtml112(){ return _nhRegionCard1(()=>regionHausaState112(),()=>hausaStr112,()=>HAUSA_CODEX_STR,"hausaRegionDone",()=>HAUSA_CELLS,k=>hausaCellDone112(k),()=>boriRuleLine112(),()=>kusuguRuleLine112(),()=>hausaGateOpen112(),"<br><button class='btn small' data-offering-hausa112='1'>","hausasigil",()=>HAUSA112.codex.jade,"#f8ecc8","#d8a03a","#2c1e0c","#171006","#f8ecc8","#c0a878",""); }
 
 /* ================= WAVE-111-COLOMBIA — 哥倫比亞裂境地區圖鑑（哥倫比亞「哥倫比亞裂境」・守門者博奇卡・11 格・四語・once-only 完成儀式） =================
 格：莫漢／瑪德雷蒙特／帕塔索拉／坎迪萊哈／埃爾西爾翁／拉薩約納／惠塔卡（7 名冊）＋莫漢・深淵相・帕塔索拉・迷途相（精英）＋巢主埃爾多拉多・裂境相＋守門者博奇卡 ＝ 11 格。巴楚埃係 NPC 講古者（npc_god 行）— 冇血條、永不 spawn，只入 lore，唔入呢 11 格；博奇卡係守門者兼講古者 NPC（npc_god 行）— 嗰格要開門先算。
@@ -17934,13 +17406,7 @@ trialNote:{ zh:"試煉討伐莫漢・深淵相精英（哥倫比亞裂境區域�
 function colombiaStr111(o){ return L(o);}
 function colombiaCellDone111(k){ return _nhCellDone(k,"bochica111","colombiaGateOpen111"); }
 function regionColombiaState111(){return _nhRegionState(COLOMBIA_CELLS,colombiaCellDone111);}
-function regionColombiaHtml111(){ const st=regionColombiaState111(); let h="<b style='color:#f8ecc8'>"+colombiaStr111(COLOMBIA_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.colombiaRegionDone? colombiaStr111(COLOMBIA_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+colombiaStr111(COLOMBIA_CODEX_STR.gate)+"</span><br>";
-h+=COLOMBIA_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=colombiaCellDone111(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#c9a13a":"#2c1e0c")+";background:"+(dn? "#141a08":"transparent")+";color:"+(dn? "#f8ecc8":"#c0a878")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+goldBodyRuleLine111()+"</span><br><span style='opacity:.85'>"+jungleWhisperRuleLine111()+"</span><br><span style='opacity:.7'>"+colombiaStr111(COLOMBIA_CODEX_STR.fusion)+"</span>";
-if(!colombiaGateOpen111()) h+="<br><button class='btn small' data-offering-colombia111='1'>"+colombiaStr111(COLOMBIA_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+colombiaStr111(COLOMBIA_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.colombiaRegionDone){ SAVE.colombiaRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.colombiasigil=(SAVE.runes.owned.colombiasigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionColombiaHtml111(){ return _nhRegionCard1(()=>regionColombiaState111(),()=>colombiaStr111,()=>COLOMBIA_CODEX_STR,"colombiaRegionDone",()=>COLOMBIA_CELLS,k=>colombiaCellDone111(k),()=>goldBodyRuleLine111(),()=>jungleWhisperRuleLine111(),()=>colombiaGateOpen111(),"<br><button class='btn small' data-offering-colombia111='1'>","colombiasigil",()=>25,"#f8ecc8","#c9a13a","#2c1e0c","#141a08","#f8ecc8","#c0a878"," "); }
 
 /* ================= WAVE-110-SWEDEN — 瑞典裂境地區圖鑑（瑞典「瑞典裂境」・守門者弗雷爾・11 格・四語・once-only 完成儀式） =================
 格：托姆特／斯庫格斯若／胡爾德拉／溪馬／瀑布精／瓦特精／斯庫拉特（7 名冊）＋托姆特・爐火相・斯庫格斯若・霧相（精英）＋巢主山王・裂境相＋守門者弗雷爾 ＝ 11 格。瑞典講古者係 NPC 講古者（npc 行）— 冇血條、永不 spawn，只入 lore，唔入呢 11 格；弗雷爾係守門者 NPC（npc_god 行）— 嗰格要開門先算。
@@ -17960,13 +17426,7 @@ trialNote:{ zh:"試煉討伐托姆特・爐火相精英（瑞典裂境區域）�
 function swedenStr110(o){ return L(o);}
 function swedenCellDone110(k){ return _nhCellDone(k,"freyr110","swedenGateOpen110"); }
 function regionSwedenState110(){return _nhRegionState(SWEDEN_CELLS,swedenCellDone110);}
-function regionSwedenHtml110(){ const st=regionSwedenState110(); let h="<b style='color:#d8f0dc'>"+swedenStr110(SWEDEN_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.swedenRegionDone? swedenStr110(SWEDEN_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+swedenStr110(SWEDEN_CODEX_STR.gate)+"</span><br>";
-h+=SWEDEN_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=swedenCellDone110(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#3a6a4a":"#2c1e0c")+";background:"+(dn? "#0a1a10":"transparent")+";color:"+(dn? "#d8f0dc":"#c0a878")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+forestMistRuleLine110()+"</span><br><span style='opacity:.85'>"+hearthEmberRuleLine110()+"</span><br><span style='opacity:.7'>"+swedenStr110(SWEDEN_CODEX_STR.fusion)+"</span>";
-if(!swedenGateOpen110()) h+="<br><button class='btn small' data-offering-sweden110='1'>"+swedenStr110(SWEDEN_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+swedenStr110(SWEDEN_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.swedenRegionDone){ SAVE.swedenRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.swedensigil=(SAVE.runes.owned.swedensigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionSwedenHtml110(){ return _nhRegionCard1(()=>regionSwedenState110(),()=>swedenStr110,()=>SWEDEN_CODEX_STR,"swedenRegionDone",()=>SWEDEN_CELLS,k=>swedenCellDone110(k),()=>forestMistRuleLine110(),()=>hearthEmberRuleLine110(),()=>swedenGateOpen110(),"<br><button class='btn small' data-offering-sweden110='1'>","swedensigil",()=>25,"#d8f0dc","#3a6a4a","#2c1e0c","#0a1a10","#d8f0dc","#c0a878"," "); }
 /* ================= WAVE-109-BOHEMIA — 波希米亞裂境地區圖鑑（捷克／波希米亞「波希米亞裂境」・守門者聖瓦茨拉夫・11 格・四語・once-only 完成儀式） =================
 格：沃德尼克／波萊德尼采／赫伊卡爾／梅露西娜／哈斯特曼／布拉尼克騎士／佩爾赫塔（7 名冊）＋沃德尼克・湖心相・波萊德尼采・正午相（精英）＋巢主克拉科諾什・裂境相＋守門者聖瓦茨拉夫 ＝ 11 格。埃爾本係 NPC 講古者（npc 行）— 冇血條、永不 spawn，只入 lore，唔入呢 11 格；聖瓦茨拉夫係守門者 NPC（npc_god 行）— 嗰格要開門先算。
 格完成：名冊／精英／巢主見過（SAVE.seen）先算；聖瓦茨拉夫格要開門先算。
@@ -17985,13 +17445,7 @@ trialNote:{ zh:"試煉討伐沃德尼克・湖心相精英（波希米亞裂境�
 function bohemiaStr109(o){ return L(o);}
 function bohemiaCellDone109(k){ return _nhCellDone(k,"wenceslas109","bohemiaGateOpen109"); }
 function regionBohemiaState109(){return _nhRegionState(BOHEMIA_CELLS,bohemiaCellDone109);}
-function regionBohemiaHtml109(){ const st=regionBohemiaState109(); let h="<b style='color:#f8ecc8'>"+bohemiaStr109(BOHEMIA_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.bohemiaRegionDone? bohemiaStr109(BOHEMIA_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+bohemiaStr109(BOHEMIA_CODEX_STR.gate)+"</span><br>";
-h+=BOHEMIA_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=bohemiaCellDone109(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#1f6f7a":"#2c1e0c")+";background:"+(dn? "#08181c":"transparent")+";color:"+(dn? "#f8ecc8":"#c0a878")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+noonBellRuleLine109()+"</span><br><span style='opacity:.85'>"+soulPotsRuleLine109()+"</span><br><span style='opacity:.7'>"+bohemiaStr109(BOHEMIA_CODEX_STR.fusion)+"</span>";
-if(!bohemiaGateOpen109()) h+="<br><button class='btn small' data-offering-bohemia109='1'>"+bohemiaStr109(BOHEMIA_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+bohemiaStr109(BOHEMIA_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.bohemiaRegionDone){ SAVE.bohemiaRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.bohemiasigil=(SAVE.runes.owned.bohemiasigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionBohemiaHtml109(){ return _nhRegionCard1(()=>regionBohemiaState109(),()=>bohemiaStr109,()=>BOHEMIA_CODEX_STR,"bohemiaRegionDone",()=>BOHEMIA_CELLS,k=>bohemiaCellDone109(k),()=>noonBellRuleLine109(),()=>soulPotsRuleLine109(),()=>bohemiaGateOpen109(),"<br><button class='btn small' data-offering-bohemia109='1'>","bohemiasigil",()=>25,"#f8ecc8","#1f6f7a","#2c1e0c","#08181c","#f8ecc8","#c0a878"," "); }
 /* ================= WAVE-108-DENMARK — 丹麥裂境地區圖鑑（丹麥「丹麥裂境」・守門者霍爾格・丹斯克・11 格・四語・once-only 完成儀式） =================
 格：尼瑟／特羅爾／艾爾弗／諾肯／瓦爾拉文／赫爾赫斯特／克拉肯（7 名冊）＋尼瑟・穀倉相・特羅爾・山岩相（精英）＋巢主克拉肯・裂境相＋守門者霍爾格・丹斯克 ＝ 11 格。安徒生係 NPC 講古者（npc 行）— 冇血條、永不 spawn，只入 lore，唔入呢 11 格；霍爾格・丹斯克係守門者 NPC（npc_god 行）— 嗰格要開門先算。
 格完成：名冊／精英／巢主見過（SAVE.seen）先算；霍爾格・丹斯克格要開門先算。
@@ -18010,13 +17464,7 @@ trialNote:{ zh:"試煉討伐尼瑟・穀倉相精英（丹麥裂境區域）亦�
 function denmarkStr108(o){ return L(o);}
 function denmarkCellDone108(k){ return _nhCellDone(k,"holger108","denmarkGateOpen108"); }
 function regionDenmarkState108(){return _nhRegionState(DENMARK_CELLS,denmarkCellDone108);}
-function regionDenmarkHtml108(){ const st=regionDenmarkState108(); let h="<b style='color:#f8ecc8'>"+denmarkStr108(DENMARK_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.denmarkRegionDone? denmarkStr108(DENMARK_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+denmarkStr108(DENMARK_CODEX_STR.gate)+"</span><br>";
-h+=DENMARK_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=denmarkCellDone108(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#b83a4a":"#2c1e0c")+";background:"+(dn? "#1a0a0e":"transparent")+";color:"+(dn? "#f8ecc8":"#c0a878")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+nisseCycleRuleLine108()+"</span><br><span style='opacity:.85'>"+nightmareStackRuleLine108()+"</span><br><span style='opacity:.7'>"+denmarkStr108(DENMARK_CODEX_STR.fusion)+"</span>";
-if(!denmarkGateOpen108()) h+="<br><button class='btn small' data-offering-denmark108='1'>"+denmarkStr108(DENMARK_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+denmarkStr108(DENMARK_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.denmarkRegionDone){ SAVE.denmarkRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.denmarksigil=(SAVE.runes.owned.denmarksigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionDenmarkHtml108(){ return _nhRegionCard1(()=>regionDenmarkState108(),()=>denmarkStr108,()=>DENMARK_CODEX_STR,"denmarkRegionDone",()=>DENMARK_CELLS,k=>denmarkCellDone108(k),()=>nisseCycleRuleLine108(),()=>nightmareStackRuleLine108(),()=>denmarkGateOpen108(),"<br><button class='btn small' data-offering-denmark108='1'>","denmarksigil",()=>25,"#f8ecc8","#b83a4a","#2c1e0c","#1a0a0e","#f8ecc8","#c0a878"," "); }
 
 /* ================= WAVE-107-PORTUGAL — 葡萄牙裂境地區圖鑑（葡萄牙「葡萄牙裂境」・守門者雷斯特洛老人・11 格・四語・once-only 完成儀式） =================
 格：盧比索門／特拉斯戈／弗拉迪紐／塞雷亞／比紹帕包／布魯莎／塔爾多（7 名冊）＋盧比索門・滿月相・比紹帕包回聲（精英）＋巢主阿達馬斯托・裂境相＋守門者雷斯特洛老人 ＝ 11 格。卡蒙斯係 NPC 講古者（npc 行）— 冇血條、永不 spawn，只入 lore，唔入呢 11 格；雷斯特洛老人係守門者兼講古者 NPC（npc 行）— 嗰格要開門先算。
@@ -18062,13 +17510,7 @@ trialNote:{ zh:"試煉討伐茲米伊・三首相精英（烏克蘭裂境區域�
 function ukraineStr106(o){ return L(o);}
 function ukraineCellDone106(k){ return _nhCellDone(k,"mokosh106","ukraineGateOpen106"); }
 function regionUkraineState106(){return _nhRegionState(UKRAINE_CELLS,ukraineCellDone106);}
-function regionUkraineHtml106(){ const st=regionUkraineState106(); let h="<b style='color:#f8ecc8'>"+ukraineStr106(UKRAINE_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.ukraineRegionDone? ukraineStr106(UKRAINE_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+ukraineStr106(UKRAINE_CODEX_STR.gate)+"</span><br>";
-h+=UKRAINE_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=ukraineCellDone106(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#4a7ab8":"#2c1e0c")+";background:"+(dn? "#0a1420":"transparent")+";color:"+(dn? "#f8ecc8":"#c0a878")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+noonPhaseRuleLine106()+"</span><br><span style='opacity:.85'>"+bludPathRuleLine106()+"</span><br><span style='opacity:.7'>"+ukraineStr106(UKRAINE_CODEX_STR.fusion)+"</span>";
-if(!ukraineGateOpen106()) h+="<br><button class='btn small' data-offering-ukraine106='1'>"+ukraineStr106(UKRAINE_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+ukraineStr106(UKRAINE_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.ukraineRegionDone){ SAVE.ukraineRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.ukrainesigil=(SAVE.runes.owned.ukrainesigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionUkraineHtml106(){ return _nhRegionCard1(()=>regionUkraineState106(),()=>ukraineStr106,()=>UKRAINE_CODEX_STR,"ukraineRegionDone",()=>UKRAINE_CELLS,k=>ukraineCellDone106(k),()=>noonPhaseRuleLine106(),()=>bludPathRuleLine106(),()=>ukraineGateOpen106(),"<br><button class='btn small' data-offering-ukraine106='1'>","ukrainesigil",()=>25,"#f8ecc8","#4a7ab8","#2c1e0c","#0a1420","#f8ecc8","#c0a878"," "); }
 
 /* ================= WAVE-105-SOMALIA — 索馬里裂境地區圖鑑（索馬里「索馬里裂境」・守門者阿剌維洛・10 格・四語・once-only 完成儀式） =================
 格：辛比爾／凱納布／伊斯馬里斯／維爾・瓦爾／古萊德／胡爾巨鳥（6 名冊）＋辛比爾王・胡爾巨鳥王（精英）＋巢主德格迪爾・裂境相＋守門者阿剌維洛 ＝ 10 格。其餘精英（伊斯馬里斯回聲／維爾・瓦爾回聲／凱納布回聲／古萊德王）喺區域段落現身，唔入呢 10 格；瓦克係 NPC 神（npc_god 行）— 冇血條、永不 spawn，只入 lore，唔入呢 10 格；阿剌維洛係守門者兼講古者 NPC（npc_god 行）— 嗰格要開門（somaliGateOpen105）先算完成。
@@ -18087,13 +17529,7 @@ trialNote:{ zh:"試煉討伐胡爾巨鳥王精英（索馬里裂境區域）亦�
 function somaliStr105(o){ return L(o);}
 function somaliCellDone105(k){ return _nhCellDone(k,"arawelo105","somaliGateOpen105"); }
 function regionSomaliState105(){return _nhRegionState(SOMALI_CELLS,somaliCellDone105);}
-function regionSomaliHtml105(){ const st=regionSomaliState105(); let h="<b style='color:#f8e8c8'>"+somaliStr105(SOMALI_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.somaliRegionDone? somaliStr105(SOMALI_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+somaliStr105(SOMALI_CODEX_STR.gate)+"</span><br>";
-h+=SOMALI_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=somaliCellDone105(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#c98a3a":"#2c1e0c")+";background:"+(dn? "#1c1206":"transparent")+";color:"+(dn? "#f8e8c8":"#c0a878")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+miragePhaseRuleLine105()+"</span><br><span style='opacity:.85'>"+longEarRuleLine105()+"</span><br><span style='opacity:.7'>"+somaliStr105(SOMALI_CODEX_STR.fusion)+"</span>";
-if(!somaliGateOpen105()) h+="<br><button class='btn small' data-offering-somali105='1'>"+somaliStr105(SOMALI_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+somaliStr105(SOMALI_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.somaliRegionDone){ SAVE.somaliRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.somalisigil=(SAVE.runes.owned.somalisigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionSomaliHtml105(){ return _nhRegionCard1(()=>regionSomaliState105(),()=>somaliStr105,()=>SOMALI_CODEX_STR,"somaliRegionDone",()=>SOMALI_CELLS,k=>somaliCellDone105(k),()=>miragePhaseRuleLine105(),()=>longEarRuleLine105(),()=>somaliGateOpen105(),"<br><button class='btn small' data-offering-somali105='1'>","somalisigil",()=>25,"#f8e8c8","#c98a3a","#2c1e0c","#1c1206","#f8e8c8","#c0a878"," "); }
 
 /* ================= WAVE-104-KONGO — 卡倫加裂境地區圖鑑（剛果「卡倫加裂境」・守門者金帕維塔・11 格・四語・once-only 完成儀式） =================
 格：恩基西／姆蓬古／恩基塔／姆彭巴／芬扎／恩庫尤／恩多基（7 名冊）＋恩孔迪・卡倫加水靈（精英）＋巢主姆本巴・裂境相＋守門者金帕維塔 ＝ 11 格。恩基西回聲／姆彭巴回聲係波次池回聲變體，唔入呢 11 格；贊比·姆蓬古／贊比西係 NPC 神（npc_god 行）— 冇血條、永不 spawn，只入 lore，唔入呢 11 格；金帕維塔係歷史先知、守門者 NPC（npc 行）— 嗰格要開門（kalungaGateOpen104）先算完成（照 WAVE-102 努貝魯格先例）。
@@ -18112,13 +17548,7 @@ trialNote:{ zh:"試煉討伐恩孔迪精英（卡倫加裂境區域）亦可開�
 function kalungaStr104(o){ return L(o);}
 function kalungaCellDone104(k){ return _nhCellDone(k,"kimpavita104","kalungaGateOpen104"); }
 function regionKalungaState104(){return _nhRegionState(KONGO_CELLS,kalungaCellDone104);}
-function regionKalungaHtml104(){ const st=regionKalungaState104(); let h="<b style='color:#d8f0f8'>"+kalungaStr104(KONGO_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.kalungaRegionDone? kalungaStr104(KONGO_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+kalungaStr104(KONGO_CODEX_STR.gate)+"</span><br>";
-h+=KONGO_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=kalungaCellDone104(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#2e6f8e":"#12202c")+";background:"+(dn? "#08141c":"transparent")+";color:"+(dn? "#d8f0f8":"#7aa8c0")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+kalungaPhaseRuleLine104()+"</span><br><span style='opacity:.85'>"+nkondiNailsRuleLine104()+"</span><br><span style='opacity:.7'>"+kalungaStr104(KONGO_CODEX_STR.fusion)+"</span>";
-if(!kalungaGateOpen104()) h+="<br><button class='btn small' data-offering-kalunga104='1'>"+kalungaStr104(KONGO_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+kalungaStr104(KONGO_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.kalungaRegionDone){ SAVE.kalungaRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.kongosigil=(SAVE.runes.owned.kongosigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionKalungaHtml104(){ return _nhRegionCard1(()=>regionKalungaState104(),()=>kalungaStr104,()=>KONGO_CODEX_STR,"kalungaRegionDone",()=>KONGO_CELLS,k=>kalungaCellDone104(k),()=>kalungaPhaseRuleLine104(),()=>nkondiNailsRuleLine104(),()=>kalungaGateOpen104(),"<br><button class='btn small' data-offering-kalunga104='1'>","kongosigil",()=>25,"#d8f0f8","#2e6f8e","#12202c","#08141c","#d8f0f8","#7aa8c0"," "); }
 
 /* ================= WAVE-103-ESTONIA — 愛沙尼亞裂境地區圖鑑（愛沙尼亞「愛沙尼亞裂境」・守門者卡列維波埃格・8 格・四語・once-only 完成儀式） =================
 格：禾草克拉特／寶龍普克／水妖納克／狼人利巴洪特／家宅亡魂／宅鬼通特（6 名冊）＋巫者諾伊德（精英）＋守門者卡列維波埃格 ＝ 8 格。其餘精英（龍尾魔／巨人希德／梅察埃瑪／圖勒埃瑪／維特埃瑪）同巢主萬納帕甘・裂境相喺區域段落現身，唔入呢 8 格；愛沙尼亞塔拉係 NPC 神（npc_god 行）— 冇血條、永不 spawn，只入 lore，唔入呢 8 格；卡列維波埃格係守門者 NPC（npc_god 行）— 嗰格要開門（estoniaGateOpen103）先算完成（照 WAVE-102 努貝魯格先例）。
@@ -18138,13 +17568,7 @@ trialNote:{ zh:"試煉討伐萬納帕甘精英（愛沙尼亞裂境區域）亦�
 function estoniaStr103(o){ return L(o);}
 function estoniaCellDone103(k){ return _nhCellDone(k,"kalevipoeg103","estoniaGateOpen103"); }
 function regionEstoniaState103(){return _nhRegionState(EST_CELLS,estoniaCellDone103);}
-function regionEstoniaHtml103(){ const st=regionEstoniaState103(); let h="<b style='color:#e8f4d0'>"+estoniaStr103(EST_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.estoniaRegionDone? estoniaStr103(EST_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+estoniaStr103(EST_CODEX_STR.gate)+"</span><br>";
-h+=EST_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=estoniaCellDone103(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#7a9a4a":"#12202c")+";background:"+(dn? "#101408":"transparent")+";color:"+(dn? "#e8f4d0":"#8ab08a")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+estoniaKrattRuleLine103()+"</span><br><span style='opacity:.85'>"+estoniaPuukRuleLine103()+"</span><br><span style='opacity:.7'>"+estoniaStr103(EST_CODEX_STR.fusion)+"</span>";
-if(!estoniaGateOpen103()) h+="<br><button class='btn small' data-offering-kalevipoeg103='1'>"+estoniaStr103(EST_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+estoniaStr103(EST_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.estoniaRegionDone){ SAVE.estoniaRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.estoniasigil=(SAVE.runes.owned.estoniasigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionEstoniaHtml103(){ return _nhRegionCard1(()=>regionEstoniaState103(),()=>estoniaStr103,()=>EST_CODEX_STR,"estoniaRegionDone",()=>EST_CELLS,k=>estoniaCellDone103(k),()=>estoniaKrattRuleLine103(),()=>estoniaPuukRuleLine103(),()=>estoniaGateOpen103(),"<br><button class='btn small' data-offering-kalevipoeg103='1'>","estoniasigil",()=>25,"#e8f4d0","#7a9a4a","#12202c","#101408","#e8f4d0","#8ab08a"," "); }
 
 /* ================= WAVE-102-ASTURIAS — 阿斯圖里亞斯裂境地區圖鑑（阿斯圖里亞斯「阿斯圖里亞斯裂境」・守門者努貝魯・11 格・四語・once-only 完成儀式） =================
 格：仙女克薩娜／庫埃萊布雷／特拉斯古／布斯戈蘇／迪亞紐／瓜克薩／蓋斯蒂亞亡魂（7 名冊）＋大庫埃萊布雷・仙女女王（精英）＋巢主蓋斯蒂亞領主・裂境相＋守門者努貝魯 ＝ 11 格。仙女回聲係波次池回聲，唔入呢 11 格；努貝魯係守門者 NPC（npc_god 行）— 冇血條、永不 spawn，嗰格要開門（asturiasGateOpen102）先算完成（照 WAVE-101 曼納南格先例）。阿斯圖里亞斯講古人唔入呢 11 格（照 WAVE-101 講古人先例，只入融合圖材料）。
@@ -18163,13 +17587,7 @@ trialNote:{ zh:"試煉討伐大庫埃萊布雷精英（阿斯圖里亞斯裂境�
 function asturiasStr102(o){ return L(o);}
 function asturiasCellDone102(k){ return _nhCellDone(k,"nuberu102","asturiasGateOpen102"); }
 function regionAsturiasState102(){return _nhRegionState(AST_CELLS,asturiasCellDone102);}
-function regionAsturiasHtml102(){ const st=regionAsturiasState102(); let h="<b style='color:#d8ecf8'>"+asturiasStr102(AST_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.asturiasRegionDone? asturiasStr102(AST_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+asturiasStr102(AST_CODEX_STR.gate)+"</span><br>";
-h+=AST_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=asturiasCellDone102(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#4a7a9e":"#12202c")+";background:"+(dn? "#0a1218":"transparent")+";color:"+(dn? "#d8ecf8":"#8ab0c8")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+asturiasStormRuleLine102()+"</span><br><span style='opacity:.85'>"+asturiasHoardRuleLine102()+"</span><br><span style='opacity:.7'>"+asturiasStr102(AST_CODEX_STR.fusion)+"</span>";
-if(!asturiasGateOpen102()) h+="<br><button class='btn small' data-offering-nuberu102='1'>"+asturiasStr102(AST_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+asturiasStr102(AST_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.asturiasRegionDone){ SAVE.asturiasRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.asturiassigil=(SAVE.runes.owned.asturiassigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionAsturiasHtml102(){ return _nhRegionCard1(()=>regionAsturiasState102(),()=>asturiasStr102,()=>AST_CODEX_STR,"asturiasRegionDone",()=>AST_CELLS,k=>asturiasCellDone102(k),()=>asturiasStormRuleLine102(),()=>asturiasHoardRuleLine102(),()=>asturiasGateOpen102(),"<br><button class='btn small' data-offering-nuberu102='1'>","asturiassigil",()=>25,"#d8ecf8","#4a7a9e","#12202c","#0a1218","#d8ecf8","#8ab0c8"," "); }
 
 /* ================= WAVE-101-ISLEOFMAN — 曼島裂境地區圖鑑（曼島「曼島裂境」・守門者曼納南・11 格・四語・once-only 完成儀式） =================
 格：布加恩巨怪／曼島黑犬／芬諾迪里／格拉什廷／塔魯水牛／利安南妖女／菲諾德里（7 名冊）＋大布加恩・黑犬王（精英）＋巢主奧里王・裂境相＋守門者曼納南 ＝ 11 格。黑犬回聲係波次池回聲，唔入呢 11 格；曼納南係守門者 NPC（npc_god 行）— 冇血條、永不 spawn，嗰格要開門（isleofmanGateOpen101）先算完成（照 WAVE-100 聖女卡塔利娜格先例）。曼島講古人唔入呢 11 格（照 WAVE-100 講古人先例，只入融合圖材料）。
@@ -18188,13 +17606,7 @@ trialNote:{ zh:"試煉討伐大布加恩精英（曼島裂境區域）亦可開�
 function isleofmanStr101(o){ return L(o);}
 function isleofmanCellDone101(k){ return _nhCellDone(k,"manannan101","isleofmanGateOpen101"); }
 function regionIsleofmanState101(){return _nhRegionState(IOM_CELLS,isleofmanCellDone101);}
-function regionIsleofmanHtml101(){ const st=regionIsleofmanState101(); let h="<b style='color:#d8f0e4'>"+isleofmanStr101(IOM_CODEX_STR.title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE.isleofmanRegionDone? isleofmanStr101(IOM_CODEX_STR.doneTag):"")+"<br>";
-h+="<span style='opacity:.85'>"+isleofmanStr101(IOM_CODEX_STR.gate)+"</span><br>";
-h+=IOM_CELLS.map(k=>{ const c=MONSTER_CORE[k]; const dn=isleofmanCellDone101(k); return "<span style='display:inline-block;margin:.1rem .15rem;padding:.05rem .4rem;border:1px solid "+(dn? "#3e8e7a":"#12241c")+";background:"+(dn? "#081410":"transparent")+";color:"+(dn? "#d8f0e4":"#8ab8a4")+"'>"+(dn? (c? MName(c): k): "？？？")+"</span>";}).join("");
-h+="<br><span style='opacity:.85'>"+isleofmanCloakRuleLine101()+"</span><br><span style='opacity:.85'>"+isleofmanTriskRuleLine101()+"</span><br><span style='opacity:.7'>"+isleofmanStr101(IOM_CODEX_STR.fusion)+"</span>";
-if(!isleofmanGateOpen101()) h+="<br><button class='btn small' data-offering-manannan101='1'>"+isleofmanStr101(IOM_CODEX_STR.offering)+"</button> <span style='opacity:.7'>"+isleofmanStr101(IOM_CODEX_STR.trialNote)+"</span>";
-if(st.done &&!SAVE.isleofmanRegionDone){ SAVE.isleofmanRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.isleofmansigil=(SAVE.runes.owned.isleofmansigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave();}
-return h;}
+function regionIsleofmanHtml101(){ return _nhRegionCard1(()=>regionIsleofmanState101(),()=>isleofmanStr101,()=>IOM_CODEX_STR,"isleofmanRegionDone",()=>IOM_CELLS,k=>isleofmanCellDone101(k),()=>isleofmanCloakRuleLine101(),()=>isleofmanTriskRuleLine101(),()=>isleofmanGateOpen101(),"<br><button class='btn small' data-offering-manannan101='1'>","isleofmansigil",()=>25,"#d8f0e4","#3e8e7a","#12241c","#081410","#d8f0e4","#8ab8a4"," "); }
 
 function regionGuaraniHtml(){ const L=LANG||"zht"; const st=regionGuaraniState(); const kinds=GUARANI_CODEX_STR.kind[L]||GUARANI_CODEX_STR.kind.zht;
   if(st.done>=st.total && !SAVE.guaraniRegionDone){ SAVE.guaraniRegionDone=1; SAVE.runes=SAVE.runes||{}; SAVE.runes.owned=SAVE.runes.owned||{}; SAVE.runes.owned.guaranisigil=(SAVE.runes.owned.guaranisigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); }

@@ -25,7 +25,8 @@ test("MName/curLang/floatNote defined once, direct calls at scale, sunDawn fixed
     assert.equal(all.split(`function ${t}(`).length - 1, 1, `def ${t}`);
     assert.ok(!all.includes(`typeof ${t}==="function"`), `guard ${t}`);
   }
-  assert.ok(src["nh-c.js"].split("MName(c)").length - 1 >= 73);
+  assert.equal(src["nh-c.js"].split("MName(c)").length - 1, 6); // bespoke only; 68 uniform sites -> _nhRegionCard1/2 in nh-b (NH-POLISH51)
+  assert.equal(src["nh-b.js"].split("MName(c)").length - 1, 2);
   assert.ok(src["nh-b.js"].split("const L=curLang();").length - 1 >= 13);
   assert.ok(all.split("floatNote(").length - 1 >= 10); // 9 sites + definition
   assert.ok(!all.includes("sunDawnSpdFactor67(") || all.includes("NH-POLISH26"));
