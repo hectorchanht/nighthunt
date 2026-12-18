@@ -26,7 +26,9 @@ const SENTINELS = [
 ];
 
 test("delegation aliases: chain gone except the 2 diff-args, sentinels aliased", () => {
-  const deleg = [...b.matchAll(/function (\w+)\(([^)]*)\)\{ return (\w+)\(([^)]*)\); \}/g)];
+  // NH-POLISH34: _nh helper wrappers are delegation-shaped by design; exclude them.
+  const deleg = [...b.matchAll(/function (\w+)\(([^)]*)\)\{ return (\w+)\(([^)]*)\); \}/g)]
+    .filter((m) => !m[3].startsWith("_nh"));
   assert.deepEqual(deleg.map((m) => m[1]), ["danceContributeSelf", "spiritSightTier"]);
   for (const [alias, target] of SENTINELS) {
     assert.ok(b.includes(`const ${alias}=${target};`), alias);
