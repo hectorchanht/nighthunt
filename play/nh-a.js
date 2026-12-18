@@ -7804,7 +7804,23 @@ const MONSTER_LORE = {
   kui:{tradition:"華夏・山海經", origin:"原文典籍", note:"《山海經・大荒東經》：夔狀如牛、一足，出入水則必風雨，其光如日月，其聲如雷"},
 };
 /* — sprite bakes：pixel 圖＋palette 喺 core 入面出世，bake 完就係共用資產 — */
-SPR.qiongqi = bake([
+/* NH-POLISH32: nh-a tail 187 SPR bake assigns -> _NH_SPR_A data table + one loop; order/rows/palette verbatim, wave comments kept between rows; player/rival + hunter/guardian aliases stay verbatim at head */
+const ONI_MAP = [
+".h........h.",
+".hh......hh.",
+"..oooooooo..",
+"..oooooooo..",
+"..oeooooeo..",
+"..ooooooo...",
+"..owwwwwo...",
+"..oooooooo..",
+"...oooooo...",
+"..oooooooo..",
+"..o..oo..o..",
+"..o..oo..o..",
+];
+const _NH_SPR_A=[
+["qiongqi",[
 ".oo......oo.",
 ".ooo....ooo.",
 "..oooooooo..",
@@ -7817,9 +7833,9 @@ SPR.qiongqi = bake([
 "...o....o...",
 "..oo....oo..",
 "............",
-], {o:"#d98a3d", O:"#8a5420", e:"#14100b"}, U);
+],{o:"#d98a3d", O:"#8a5420", e:"#14100b"}],
 /* WAVE-6-FUSION 新本體 sprite（core 出世・共用資產） */
-SPR.fei = bake([
+["fei",[
 "............",
 "..o......o..",
 "...o....o...",
@@ -7832,8 +7848,8 @@ SPR.fei = bake([
 "..oo....oo..",
 "............",
 "............",
-], {o:"#a8895a", e:"#14100b"}, U);
-SPR.qinglong = bake([
+],{o:"#a8895a", e:"#14100b"}],
+["qinglong",[
 "....hh......",
 "...oooo.....",
 "..oooooo....",
@@ -7846,8 +7862,8 @@ SPR.qinglong = bake([
 "....oooo....",
 ".....oo.....",
 "............",
-], {o:"#3fae8a", O:"#1f6e52", e:"#14100b", h:"#f2c94c"}, U);
-SPR.baihu = bake([
+],{o:"#3fae8a", O:"#1f6e52", e:"#14100b", h:"#f2c94c"}],
+["baihu",[
 ".oo......oo.",
 ".ooo....ooo.",
 "..oooooooo..",
@@ -7860,8 +7876,8 @@ SPR.baihu = bake([
 "...o....o...",
 "..oo....oo..",
 "............",
-], {o:"#e8e4da", s:"#8a8f96", e:"#14100b"}, U);
-SPR.zhuque = bake([
+],{o:"#e8e4da", s:"#8a8f96", e:"#14100b"}],
+["zhuque",[
 ".....rr.....",
 "....rrrr....",
 "..r.oooo.r..",
@@ -7874,8 +7890,8 @@ SPR.zhuque = bake([
 "....o..o....",
 "...rr..rr...",
 "............",
-], {o:"#e0684a", r:"#f2c94c", e:"#14100b"}, U);
-SPR.xuanwu = bake([
+],{o:"#e0684a", r:"#f2c94c", e:"#14100b"}],
+["xuanwu",[
 "............",
 "....ssss....",
 "...sooos....",
@@ -7888,8 +7904,8 @@ SPR.xuanwu = bake([
 "..oo....oo..",
 ".oo......oo.",
 "............",
-], {o:"#3c5a4a", s:"#c9973f", e:"#14100b"}, U);
-SPR.huanglong = bake([
+],{o:"#3c5a4a", s:"#c9973f", e:"#14100b"}],
+["huanglong",[
 "....hh......",
 "...oooo.....",
 "..oooooo....",
@@ -7902,8 +7918,8 @@ SPR.huanglong = bake([
 "....oooo....",
 ".....oo.....",
 "............",
-], {o:"#f2c94c", e:"#14100b", h:"#e0684a"}, U);
-SPR.taotie = bake([
+],{o:"#f2c94c", e:"#14100b", h:"#e0684a"}],
+["taotie",[
 ".b........b.",
 ".bb......bb.",
 "..mmmmmmmm..",
@@ -7916,8 +7932,8 @@ SPR.taotie = bake([
 "...mmmmmm...",
 "...m....m...",
 "..mm....mm..",
-], {m:"#77803c", b:"#c9973f", e:"#14100b", w:"#f5efe0", r:"#7e2f22"}, U);
-SPR.bifang = bake([
+],{m:"#77803c", b:"#c9973f", e:"#14100b", w:"#f5efe0", r:"#7e2f22"}],
+["bifang",[
 ".....rr.....",
 "....rtt.....",
 "...ttttty...",
@@ -7930,8 +7946,8 @@ SPR.bifang = bake([
 "....t.......",
 "...bb.......",
 "............",
-], {t:"#3fae8a", T:"#1e7d57", r:"#d84f35", e:"#14100b", y:"#f2c94c", b:"#c9973f"}, U);
-SPR.xuangui = bake([
+],{t:"#3fae8a", T:"#1e7d57", r:"#d84f35", e:"#14100b", y:"#f2c94c", b:"#c9973f"}],
+["xuangui",[
 "............",
 "....ssss....",
 "..ssSSSSss..",
@@ -7944,8 +7960,8 @@ SPR.xuangui = bake([
 "..ss....ss..",
 "............",
 "............",
-], {s:"#5e8f5a", S:"#3c6339", h:"#8fae6a", t:"#b0563a"}, U);
-SPR.dijiang = bake([
+],{s:"#5e8f5a", S:"#3c6339", h:"#8fae6a", t:"#b0563a"}],
+["dijiang",[
 ".w........w.",
 ".ww......ww.",
 "..rrrrrrrr..",
@@ -7958,8 +7974,8 @@ SPR.dijiang = bake([
 "..r.r..r.r..",
 "............",
 "............",
-], {r:"#c65a4a", R:"#9c3d31", w:"#e8dcc0"}, U);
-SPR.mini = bake([
+],{r:"#c65a4a", R:"#9c3d31", w:"#e8dcc0"}],
+["mini",[
 "............",
 ".w........w.",
 "..rrrrrrrr..",
@@ -7972,8 +7988,8 @@ SPR.mini = bake([
 "............",
 "............",
 "............",
-], {r:"#c65a4a", R:"#9c3d31", w:"#e8dcc0"}, U);
-SPR.luwu = bake([
+],{r:"#c65a4a", R:"#9c3d31", w:"#e8dcc0"}],
+["luwu",[
 "..t..........t..",
 ".ttt..bbbb..ttt.",
 "..t..boooob...t.",
@@ -7990,8 +8006,8 @@ SPR.luwu = bake([
 "...bb..bb..bb...",
 "................",
 "................",
-], {o:"#d98a3d", O:"#8a5420", e:"#14100b", b:"#c9973f", t:"#a8641f"}, U);
-SPR.jiuwei = bake([
+],{o:"#d98a3d", O:"#8a5420", e:"#14100b", b:"#c9973f", t:"#a8641f"}],
+["jiuwei",[
 "..w........w..",
 ".www......www.",
 "..wwwwwwwwww..",
@@ -8004,8 +8020,8 @@ SPR.jiuwei = bake([
 "..w..w..w..w..",
 "..............",
 "..............",
-], {w:"#f3e9d2", e:"#14100b"}, U);
-SPR.yingzhao = bake([
+],{w:"#f3e9d2", e:"#14100b"}],
+["yingzhao",[
 ".....hh.......",
 "....hhhh......",
 "...hhehh..ww..",
@@ -8018,8 +8034,8 @@ SPR.yingzhao = bake([
 "..............",
 "..............",
 "..............",
-], {h:"#7a9ec9", e:"#14100b", w:"#e9f5e6"}, U);
-SPR.fenghuang = bake([
+],{h:"#7a9ec9", e:"#14100b", w:"#e9f5e6"}],
+["fenghuang",[
 ".....rr.......",
 "....roor..g...",
 "...roooorggg..",
@@ -8032,8 +8048,8 @@ SPR.fenghuang = bake([
 "..............",
 "..............",
 "..............",
-], {r:"#e0683a", o:"#f2a03c", e:"#14100b", g:"#f2c94c", f:"#c9973f"}, U);
-SPR.xingtian = bake([
+],{r:"#e0683a", o:"#f2a03c", e:"#14100b", g:"#f2c94c", f:"#c9973f"}],
+["xingtian",[
 "..............",
 "...bbbbbbbb...",
 "..bbbbbbbbbb..",
@@ -8046,8 +8062,8 @@ SPR.xingtian = bake([
 "....b....b....",
 "...bb....bb...",
 "..............",
-], {b:"#5a6b4f", e:"#f2c94c", w:"#f5efe0"}, U);
-SPR.kaiming = bake([
+],{b:"#5a6b4f", e:"#f2c94c", w:"#f5efe0"}],
+["kaiming",[
 ".h..h..h..h...",
 "hhhhhhhhhhhh..",
 ".hehhehhehh...",
@@ -8060,8 +8076,8 @@ SPR.kaiming = bake([
 "..............",
 "..............",
 "..............",
-], {h:"#c9a86a", e:"#14100b"}, U);
-SPR.taowu = bake([
+],{h:"#c9a86a", e:"#14100b"}],
+["taowu",[
 "............",
 "..rr....rr..",
 "..rrrrrrrr..",
@@ -8074,8 +8090,8 @@ SPR.taowu = bake([
 "..rr.rr.rr..",
 "..rr....rr..",
 "............",
-], {r:"#9c4a3a", e:"#14100b", w:"#f5efe0"}, U);
-SPR.hundun = bake([
+],{r:"#9c4a3a", e:"#14100b", w:"#f5efe0"}],
+["hundun",[
 ".w........w.",
 ".ww..gg..ww.",
 "..gggggggg..",
@@ -8088,8 +8104,8 @@ SPR.hundun = bake([
 "............",
 "............",
 "............",
-], {g:"#b48a9a", e:"#14100b", w:"#e8dcc0"}, U);
-SPR.xiezhi = bake([
+],{g:"#b48a9a", e:"#14100b", w:"#e8dcc0"}],
+["xiezhi",[
 ".....y......",
 ".....y......",
 "....ttt.....",
@@ -8102,8 +8118,8 @@ SPR.xiezhi = bake([
 "............",
 "............",
 "............",
-], {t:"#3fae9e", e:"#14100b", y:"#f2c94c"}, U);
-SPR.zhuyan = bake([
+],{t:"#3fae9e", e:"#14100b", y:"#f2c94c"}],
+["zhuyan",[
 "............",
 "...aaaaaa...",
 "..aaaaaaaa..",
@@ -8116,8 +8132,8 @@ SPR.zhuyan = bake([
 "...a....a...",
 "..aa....aa..",
 "............",
-], {a:"#c65a4a", e:"#14100b", w:"#f5efe0"}, U);
-SPR.gudiao = bake([
+],{a:"#c65a4a", e:"#14100b", w:"#f5efe0"}],
+["gudiao",[
 ".....y......",
 "....ddd.....",
 "...dddddd...",
@@ -8130,8 +8146,8 @@ SPR.gudiao = bake([
 "..bb....bb..",
 "............",
 "............",
-], {d:"#5a6b8a", e:"#14100b", y:"#f2c94c", b:"#c9973f"}, U);
-SPR.guiche = bake([
+],{d:"#5a6b8a", e:"#14100b", y:"#f2c94c", b:"#c9973f"}],
+["guiche",[
 ".h.h.h.h.h..",
 ".hhhhhhhhh..",
 "..bbbbbbbb..",
@@ -8144,8 +8160,8 @@ SPR.guiche = bake([
 "............",
 "............",
 "............",
-], {h:"#7a4a6e", b:"#4a3a5e", e:"#f2c94c"}, U);
-SPR.feifei = bake([
+],{h:"#7a4a6e", b:"#4a3a5e", e:"#f2c94c"}],
+["feifei",[
 "............",
 "..c......c..",
 "..cccccccc..",
@@ -8158,8 +8174,8 @@ SPR.feifei = bake([
 "............",
 "............",
 "............",
-], {c:"#e8dcc0", e:"#14100b"}, U);
-SPR.chenghuang = bake([
+],{c:"#e8dcc0", e:"#14100b"}],
+["chenghuang",[
 ".y........y.",
 ".yy..oo..yy.",
 "..oooooooo..",
@@ -8172,8 +8188,8 @@ SPR.chenghuang = bake([
 "..oo....oo..",
 "............",
 "............",
-], {o:"#e0a83d", e:"#14100b", y:"#8a5420"}, U);
-SPR.baize = bake([
+],{o:"#e0a83d", e:"#14100b", y:"#8a5420"}],
+["baize",[
 ".w..y..y..w.",
 ".wwwwwwwwww.",
 "..wewwww ew..",
@@ -8186,8 +8202,8 @@ SPR.baize = bake([
 "..............",
 "..............",
 "..............",
-], {w:"#f0ead8", e:"#14100b", y:"#c9973f"}, U);
-SPR.qilin = bake([
+],{w:"#f0ead8", e:"#14100b", y:"#c9973f"}],
+["qilin",[
 ".....y......",
 "....gggg....",
 "...gggggg...",
@@ -8200,8 +8216,8 @@ SPR.qilin = bake([
 "..gg....gg...",
 "..............",
 "..............",
-], {g:"#3fae7a", G:"#f2c94c", e:"#14100b", y:"#e0683a"}, U);
-SPR.lingmu = bake([
+],{g:"#3fae7a", G:"#f2c94c", e:"#14100b", y:"#e0683a"}],
+["lingmu",[
 ".....gg.......",
 "....gggg..f...",
 "...gggggg.....",
@@ -8214,8 +8230,8 @@ SPR.lingmu = bake([
 "..............",
 "..............",
 "..............",
-], {g:"#3ec98f", t:"#6e5327", f:"#f2c94c"}, U);
-SPR.kun = bake([
+],{g:"#3ec98f", t:"#6e5327", f:"#f2c94c"}],
+["kun",[
 "............",
 ".....kk.....",
 "..kkkkkk....",
@@ -8228,8 +8244,8 @@ SPR.kun = bake([
 "..........t.",
 "............",
 "............",
-], { k:"#3f8fae", K:"#2b6a8a", e:"#14100b", w:"#cfeef8", f:"#7fd4c0", t:"#2b6a8a" }, U);
-SPR.zhulong = bake([
+],{ k:"#3f8fae", K:"#2b6a8a", e:"#14100b", w:"#cfeef8", f:"#7fd4c0", t:"#2b6a8a" }],
+["zhulong",[
 "....yyyy....",
 "...yrrrr....",
 "..rrerrr....",
@@ -8242,8 +8258,8 @@ SPR.zhulong = bake([
 "..rrrrrr....",
 "...r..r.....",
 "............",
-], { r:"#c23b2a", R:"#8a2418", e:"#14100b", y:"#f2c94c", h:"#e8b4d8" }, U);
-SPR.xiangliu = bake([
+],{ r:"#c23b2a", R:"#8a2418", e:"#14100b", y:"#f2c94c", h:"#e8b4d8" }],
+["xiangliu",[
 "gg..gg..gg..",
 "ge..ge..ge..",
 ".g...g...g..",
@@ -8256,8 +8272,8 @@ SPR.xiangliu = bake([
 ".gggggggg...",
 "............",
 "............",
-], { g:"#3fae8a", e:"#14100b" }, U);
-SPR.jiuying = bake([
+],{ g:"#3fae8a", e:"#14100b" }],
+["jiuying",[
 "oo..oo..oo..",
 "oe..oe..oe..",
 ".o...o...o..",
@@ -8270,8 +8286,8 @@ SPR.jiuying = bake([
 ".oooooooo...",
 "............",
 "............",
-], { o:"#d96a3d", e:"#14100b" }, U);
-SPR.tiangou = bake([
+],{ o:"#d96a3d", e:"#14100b" }],
+["tiangou",[
 ".ww......ww.",
 ".www....www.",
 "..wwwwwwww..",
@@ -8284,8 +8300,8 @@ SPR.tiangou = bake([
 "...w....w...",
 "..ww....ww..",
 "............",
-], { w:"#e9f0f2", e:"#14100b", r:"#d84f35" }, U);
-SPR.bashe = bake([
+],{ w:"#e9f0f2", e:"#14100b", r:"#d84f35" }],
+["bashe",[
 "....dd......",
 "...deed.....",
 "...dddd.....",
@@ -8298,8 +8314,8 @@ SPR.bashe = bake([
 "..dddddd....",
 "............",
 "............",
-], { d:"#4a5d23", D:"#33401a", y:"#d8c98a", e:"#14100b" }, U);
-SPR.yinglong = bake([
+],{ d:"#4a5d23", D:"#33401a", y:"#d8c98a", e:"#14100b" }],
+["yinglong",[
 ".....yy.....",
 "....ybb.....",
 "...bbbbbb...",
@@ -8312,8 +8328,8 @@ SPR.yinglong = bake([
 "....bb..b...",
 "...bb.......",
 "............",
-], { b:"#3f8fae", e:"#14100b", w:"#cfeef8", y:"#f2c94c" }, U);
-SPR.jiufeng = bake([
+],{ b:"#3f8fae", e:"#14100b", w:"#cfeef8", y:"#f2c94c" }],
+["jiufeng",[
 "r.r.r.r.r...",
 "rrrrrrrrr...",
 ".bbbbbbbb...",
@@ -8326,8 +8342,8 @@ SPR.jiufeng = bake([
 "............",
 "............",
 "............",
-], { b:"#c65a4a", r:"#e0683a", e:"#14100b" }, U);
-SPR.leishen = bake([
+],{ b:"#c65a4a", r:"#e0683a", e:"#14100b" }],
+["leishen",[
 "..dd......dd..",
 ".dddd....dddd.",
 "..dd..bb..dd..",
@@ -8342,8 +8358,8 @@ SPR.leishen = bake([
 "...bbb..bbb...",
 "..............",
 "..............",
-], { b:"#5a6b8a", d:"#c9973f", e:"#f2c94c" }, U);
-SPR.zheng = bake([
+],{ b:"#5a6b8a", d:"#c9973f", e:"#f2c94c" }],
+["zheng",[
 ".r.......tt..",
 ".rr......ttt.",
 "..rrrrrrtt...",
@@ -8356,8 +8372,8 @@ SPR.zheng = bake([
 "..rr....rr...",
 "............",
 "............",
-], { r:"#b03a2e", t:"#e0683a", e:"#14100b" }, U);
-SPR.yayu = bake([
+],{ r:"#b03a2e", t:"#e0683a", e:"#14100b" }],
+["yayu",[
 "....hh......",
 "...hhhh.....",
 "..hehhh.....",
@@ -8370,8 +8386,8 @@ SPR.yayu = bake([
 "...........s",
 "............",
 "............",
-], { h:"#8a6a3a", s:"#4a7a6e", e:"#14100b" }, U);
-SPR.feiyi = bake([
+],{ h:"#8a6a3a", s:"#4a7a6e", e:"#14100b" }],
+["feiyi",[
 "....ff......",
 "...deed.....",
 "....dd......",
@@ -8384,8 +8400,8 @@ SPR.feiyi = bake([
 "..........d.",
 "............",
 "............",
-], { d:"#a88a3d", w:"#d8c98a", f:"#e0683a", e:"#14100b" }, U);
-SPR.zuochi = bake([
+],{ d:"#a88a3d", w:"#d8c98a", f:"#e0683a", e:"#14100b" }],
+["zuochi",[
 "....bbbb....",
 "...bbbbbb...",
 "...bebbbb...",
@@ -8398,8 +8414,8 @@ SPR.zuochi = bake([
 "...bb....bb.",
 "............",
 "............",
-], { b:"#6e5327", w:"#f5efe0", e:"#14100b" }, U);
-SPR.longzhi = bake([
+],{ b:"#6e5327", w:"#f5efe0", e:"#14100b" }],
+["longzhi",[
 ".f........f.",
 ".ff......ff.",
 "..ffffffff..",
@@ -8412,8 +8428,8 @@ SPR.longzhi = bake([
 "..ff....ff..",
 "............",
 "............",
-], { f:"#c9973f", e:"#14100b" }, U);
-SPR.dafei = bake([
+],{ f:"#c9973f", e:"#14100b" }],
+["dafei",[
 ".....bb.....",
 "....bbbb....",
 "ww.bebbb....",
@@ -8426,8 +8442,8 @@ SPR.dafei = bake([
 "............",
 "............",
 "............",
-], { b:"#7a9ec9", w:"#e9f5e6", e:"#14100b" }, U);
-SPR.chiru = bake([
+],{ b:"#7a9ec9", w:"#e9f5e6", e:"#14100b" }],
+["chiru",[
 "............",
 ".....rr.....",
 "...rrrrrr...",
@@ -8440,8 +8456,8 @@ SPR.chiru = bake([
 "............",
 "............",
 "............",
-], { r:"#c65a4a", w:"#f5efe0", f:"#e0683a", t:"#9c3d31", e:"#14100b" }, U);
-SPR.lushu = bake([
+],{ r:"#c65a4a", w:"#f5efe0", f:"#e0683a", t:"#9c3d31", e:"#14100b" }],
+["lushu",[
 ".....y......",
 "....llll....",
 "...lelll....",
@@ -8454,8 +8470,8 @@ SPR.lushu = bake([
 "..ll....ll..",
 "............",
 "............",
-], { l:"#d8c9a3", y:"#c9973f", e:"#14100b" }, U);
-SPR.lili = bake([
+],{ l:"#d8c9a3", y:"#c9973f", e:"#14100b" }],
+["lili",[
 "............",
 "....bbbb....",
 "...bbbbbb...",
@@ -8468,8 +8484,8 @@ SPR.lili = bake([
 "...b....c...",
 "..cc....cc..",
 "............",
-], { b:"#8a6a4a", e:"#14100b", c:"#e8dcc0" }, U);
-SPR.fuzhu = bake([
+],{ b:"#8a6a4a", e:"#14100b", c:"#e8dcc0" }],
+["fuzhu",[
 ".h........h.",
 ".hh......hh.",
 ".hhh....hhh.",
@@ -8482,8 +8498,8 @@ SPR.fuzhu = bake([
 "...w....w....",
 "..ww....ww...",
 "............",
-], { w:"#eef2ee", e:"#14100b", h:"#c9973f" }, U);
-SPR.wenyao = bake([
+],{ w:"#eef2ee", e:"#14100b", h:"#c9973f" }],
+["wenyao",[
 "............",
 ".....oo.....",
 ".w..oooo....",
@@ -8496,8 +8512,8 @@ SPR.wenyao = bake([
 "............",
 "............",
 "............",
-], { o:"#e0683a", e:"#14100b", w:"#7fd4c0", f:"#f2c94c" }, U);
-SPR.ershu = bake([
+],{ o:"#e0683a", e:"#14100b", w:"#7fd4c0", f:"#f2c94c" }],
+["ershu",[
 ".ee......ee.",
 ".eeee....ee.",
 "..eeeeeeee..",
@@ -8510,8 +8526,8 @@ SPR.ershu = bake([
 "............",
 "............",
 "............",
-], { e:"#d8b48a" }, U);
-SPR.menghuai = bake([
+],{ e:"#d8b48a" }],
+["menghuai",[
 ".q.q.q.q.q..",
 "..qqqqqqq...",
 ".qeqqqqqeq..",
@@ -8524,8 +8540,8 @@ SPR.menghuai = bake([
 "............",
 "............",
 "............",
-], { q:"#5e4a3a", e:"#f2c94c" }, U);
-SPR.heluo = bake([
+],{ q:"#5e4a3a", e:"#f2c94c" }],
+["heluo",[
 "............",
 "...hh.......",
 "..hhhh..b...",
@@ -8538,8 +8554,8 @@ SPR.heluo = bake([
 "............",
 "............",
 "............",
-], { h:"#3f8fae", b:"#4aa88a", e:"#14100b", w:"#cfeef8", t:"#2b6a8a" }, U);
-SPR.xiqu = bake([
+],{ h:"#3f8fae", b:"#4aa88a", e:"#14100b", w:"#cfeef8", t:"#2b6a8a" }],
+["xiqu",[
 ".....yy.....",
 "....yxx.....",
 "...xxxxxx...",
@@ -8552,8 +8568,8 @@ SPR.xiqu = bake([
 "...x....x...",
 "..xx....xx..",
 "............",
-], { x:"#6e625a", e:"#14100b", y:"#e8dcc0" }, U);
-SPR.tianma = bake([
+],{ x:"#6e625a", e:"#14100b", y:"#e8dcc0" }],
+["tianma",[
 ".....y......",
 "....wwww..w.",
 "...wwwwww.ww",
@@ -8566,8 +8582,8 @@ SPR.tianma = bake([
 "..ww....ww..",
 "............",
 "............",
-], { w:"#f0ead8", e:"#14100b", y:"#f2c94c" }, U);
-SPR.aoyin = bake([
+],{ w:"#f0ead8", e:"#14100b", y:"#f2c94c" }],
+["aoyin",[
 ".r........r.",
 ".rr......rr.",
 "..aaaaaaaa..",
@@ -8580,8 +8596,8 @@ SPR.aoyin = bake([
 "...a....a...",
 "..aa....aa..",
 "............",
-], { a:"#7a3a2e", e:"#f2c94c", w:"#f5efe0", r:"#4a241c" }, U);
-SPR.kui = bake([
+],{ a:"#7a3a2e", e:"#f2c94c", w:"#f5efe0", r:"#4a241c" }],
+["kui",[
 ".....yy.....",
 "....ybb.....",
 "...bbbbbb...",
@@ -8594,8 +8610,8 @@ SPR.kui = bake([
 ".....bb.....",
 "....bbbb....",
 "............",
-], { b:"#5a7a9e", e:"#f2c94c", y:"#ffe9a0" }, U);
-SPR.karasu = bake([
+],{ b:"#5a7a9e", e:"#f2c94c", y:"#ffe9a0" }],
+["karasu",[
 ".....yy.....",
 "....yyyy....",
 "...kkkkkk...",
@@ -8608,8 +8624,8 @@ SPR.karasu = bake([
 "..yy...yy...",
 "............",
 "............",
-], { k:"#2b2b3a", e:"#f2c94c", y:"#e0683a", w:"#3a3a4e" }, U);
-SPR.kappa = bake([
+],{ k:"#2b2b3a", e:"#f2c94c", y:"#e0683a", w:"#3a3a4e" }],
+["kappa",[
 "....dddd....",
 "...dwwwwd...",
 "...gggggg...",
@@ -8622,8 +8638,8 @@ SPR.kappa = bake([
 "..gg....gg..",
 "............",
 "............",
-], { g:"#4aa88a", d:"#8a6a3a", w:"#cfeef8", e:"#14100b" }, U);
-SPR.tsukuyomi = bake([
+],{ g:"#4aa88a", d:"#8a6a3a", w:"#cfeef8", e:"#14100b" }],
+["tsukuyomi",[
 ".....cc.....",
 "....c.......",
 "...c..pp....",
@@ -8636,25 +8652,11 @@ SPR.tsukuyomi = bake([
 ".....p......",
 "....pp......",
 "............",
-], { p:"#d8dce8", e:"#14100b", c:"#f2e9c9" }, U);
+],{ p:"#d8dce8", e:"#14100b", c:"#f2e9c9" }],
 /* —— Wave A 日本組 sprite（鬼雙形共用圖形、換 palette 定形） —— */
-const ONI_MAP = [
-".h........h.",
-".hh......hh.",
-"..oooooooo..",
-"..oooooooo..",
-"..oeooooeo..",
-"..ooooooo...",
-"..owwwwwo...",
-"..oooooooo..",
-"...oooooo...",
-"..oooooooo..",
-"..o..oo..o..",
-"..o..oo..o..",
-];
-SPR.oni = bake(ONI_MAP, { o:"#c9402e", e:"#14100b", w:"#f5efe0", h:"#f2c94c" }, U);
-SPR.oni_ao = bake(ONI_MAP, { o:"#2e6ac9", e:"#14100b", w:"#f5efe0", h:"#f2c94c" }, U);
-SPR.tengu = bake([
+["oni",ONI_MAP,{ o:"#c9402e", e:"#14100b", w:"#f5efe0", h:"#f2c94c" }],
+["oni_ao",ONI_MAP,{ o:"#2e6ac9", e:"#14100b", w:"#f5efe0", h:"#f2c94c" }],
+["tengu",[
 ".....rr.....",
 "....rrrr....",
 "...rrrrrr...",
@@ -8667,8 +8669,8 @@ SPR.tengu = bake([
 "...r..r.....",
 "..tt..tt....",
 "............",
-], { r:"#b03a2e", e:"#14100b", n:"#e8a86a", w:"#3a3a4e", t:"#c9973f" }, U);
-SPR.tamamo = bake([
+],{ r:"#b03a2e", e:"#14100b", n:"#e8a86a", w:"#3a3a4e", t:"#c9973f" }],
+["tamamo",[
 ".g........g.",
 ".gg......gg.",
 "..gggggggg..",
@@ -8681,8 +8683,8 @@ SPR.tamamo = bake([
 "..g..gg..g..",
 "............",
 "............",
-], { g:"#e8c96a", e:"#14100b" }, U);
-SPR.bakeneko = bake([
+],{ g:"#e8c96a", e:"#14100b" }],
+["bakeneko",[
 ".k........k.",
 ".kk......kk.",
 "..kkkkkkkk..",
@@ -8695,8 +8697,8 @@ SPR.bakeneko = bake([
 "..kk....k...",
 "............",
 "............",
-], { k:"#5a4a6a", e:"#f2c94c", t:"#5a4a6a" }, U);
-SPR.orochi = bake([
+],{ k:"#5a4a6a", e:"#f2c94c", t:"#5a4a6a" }],
+["orochi",[
 ".hh..hh..hh..hh.",
 ".hh..hh..hh..hh.",
 "..bbbbbbbbbbbb..",
@@ -8713,8 +8715,8 @@ SPR.orochi = bake([
 "................",
 "................",
 "................",
-], { b:"#3f7d5a", h:"#57a877", e:"#f2c94c" }, U);
-SPR.susanoo = bake([
+],{ b:"#3f7d5a", h:"#57a877", e:"#f2c94c" }],
+["susanoo",[
 ".....ss.....",
 "....ssss....",
 "...ssssss...",
@@ -8727,8 +8729,8 @@ SPR.susanoo = bake([
 "...ss..ss...",
 ".....k......",
 "....kk......",
-], { s:"#4a6a9a", e:"#14100b", k:"#dfeaf4" }, U);
-SPR.amaterasu = bake([
+],{ s:"#4a6a9a", e:"#14100b", k:"#dfeaf4" }],
+["amaterasu",[
 ".....gg.....",
 "....gggg....",
 "...gwwwwg...",
@@ -8741,9 +8743,9 @@ SPR.amaterasu = bake([
 "...ww..ww...",
 "............",
 "............",
-], { w:"#e8e0cc", e:"#14100b", g:"#f2c94c" }, U);
+],{ w:"#e8e0cc", e:"#14100b", g:"#f2c94c" }],
 /* —— Wave B 北歐／希臘組 sprite（core 出世・共用資產） —— */
-SPR.frostgiant = bake([
+["frostgiant",[
 "..i......i..",
 "...i....i...",
 "....ffffff..",
@@ -8756,8 +8758,8 @@ SPR.frostgiant = bake([
 "....f..f....",
 "...ff..ff...",
 "............",
-], { f:"#bfe0f2", e:"#1a2a3a", i:"#7ad0e8" }, U);
-SPR.draugr = bake([
+],{ f:"#bfe0f2", e:"#1a2a3a", i:"#7ad0e8" }],
+["draugr",[
 "............",
 "....dddd....",
 "...dddddd...",
@@ -8770,8 +8772,8 @@ SPR.draugr = bake([
 "....d..d....",
 "...dd..dd...",
 "............",
-], { d:"#5a6e52", e:"#c9402e" }, U);
-SPR.valkyrie = bake([
+],{ d:"#5a6e52", e:"#c9402e" }],
+["valkyrie",[
 ".w........w.",
 ".ww......ww.",
 "..wwwwwwww..",
@@ -8784,8 +8786,8 @@ SPR.valkyrie = bake([
 "....g..g....",
 "...ss..ss...",
 "............",
-], { w:"#e8eef8", g:"#c9a84c", e:"#14100b", s:"#8a93a8" }, U);
-SPR.cerberus = bake([
+],{ w:"#e8eef8", g:"#c9a84c", e:"#14100b", s:"#8a93a8" }],
+["cerberus",[
 ".h..h..h....",
 ".hh.hh.hh...",
 "..hhhhhh....",
@@ -8798,8 +8800,8 @@ SPR.cerberus = bake([
 "..bb....bb..",
 "............",
 "............",
-], { h:"#7a3a2e", b:"#5e2f26", e:"#f2c94c", t:"#3f7d5a" }, U);
-SPR.chimera = bake([
+],{ h:"#7a3a2e", b:"#5e2f26", e:"#f2c94c", t:"#3f7d5a" }],
+["chimera",[
 "....gg......",
 "...gggg.....",
 "...gegg..s..",
@@ -8812,8 +8814,8 @@ SPR.chimera = bake([
 "............",
 "............",
 "............",
-], { o:"#d98a3d", g:"#e8e0cc", e:"#14100b", s:"#3f7d5a" }, U);
-SPR.fenrir = bake([
+],{ o:"#d98a3d", g:"#e8e0cc", e:"#14100b", s:"#3f7d5a" }],
+["fenrir",[
 "................",
 ".g............g.",
 ".gg..........gg.",
@@ -8830,8 +8832,8 @@ SPR.fenrir = bake([
 "................",
 "................",
 "................",
-], { g:"#6a7484", e:"#e0684a" }, U);
-SPR.odin = bake([
+],{ g:"#6a7484", e:"#e0684a" }],
+["odin",[
 ".....oo.....",
 "....oooo....",
 "...oooooo...",
@@ -8844,8 +8846,8 @@ SPR.odin = bake([
 "...oo..oo.s.",
 ".....o...s..",
 "....oo......",
-], { o:"#3a4a6e", e:"#f2c94c", s:"#c9d8ff" }, U);
-SPR.loki = bake([
+],{ o:"#3a4a6e", e:"#f2c94c", s:"#c9d8ff" }],
+["loki",[
 ".h........h.",
 "..h......h..",
 "...gggggg...",
@@ -8858,8 +8860,8 @@ SPR.loki = bake([
 "....g..g....",
 "...gg..gg...",
 "............",
-], { g:"#3e6b34", e:"#f2c94c", h:"#c9a84c" }, U);
-SPR.hel = bake([
+],{ g:"#3e6b34", e:"#f2c94c", h:"#c9a84c" }],
+["hel",[
 ".....hh.....",
 "....hhhh....",
 "...hhwwdd...",
@@ -8872,8 +8874,8 @@ SPR.hel = bake([
 "...ww..dd...",
 "............",
 "............",
-], { h:"#2b2b3a", w:"#d8dce8", d:"#4a3a52", e:"#14100b" }, U);
-SPR.sobek = bake([
+],{ h:"#2b2b3a", w:"#d8dce8", d:"#4a3a52", e:"#14100b" }],
+["sobek",[
 "............",
 "...gggggg...",
 "..geggggeg..",
@@ -8886,8 +8888,8 @@ SPR.sobek = bake([
 "...g....g...",
 "..tt....tt..",
 "............",
-], { g:"#3f7d5a", e:"#f2c94c", t:"#2c5a40" }, U);
-SPR.serpopard = bake([
+],{ g:"#3f7d5a", e:"#f2c94c", t:"#2c5a40" }],
+["serpopard",[
 ".....ss.....",
 "....ssss....",
 "....s..s....",
@@ -8900,8 +8902,8 @@ SPR.serpopard = bake([
 "..oo....oo..",
 "............",
 "............",
-], { s:"#3f7d5a", o:"#d98a3d" }, U);
-SPR.scarab = bake([
+],{ s:"#3f7d5a", o:"#d98a3d" }],
+["scarab",[
 "............",
 "....kkkk....",
 "...kggggk...",
@@ -8914,8 +8916,8 @@ SPR.scarab = bake([
 "............",
 "............",
 "............",
-], { k:"#2b2b3a", g:"#c9a84c" }, U);
-SPR.ammit = bake([
+],{ k:"#2b2b3a", g:"#c9a84c" }],
+["ammit",[
 "................",
 "..cc..........",
 ".cccc.........",
@@ -8932,8 +8934,8 @@ SPR.ammit = bake([
 "................",
 "................",
 "................",
-], { c:"#3f7d5a", b:"#8a5a24", e:"#e0684a" }, U);
-SPR.anubis = bake([
+],{ c:"#3f7d5a", b:"#8a5a24", e:"#e0684a" }],
+["anubis",[
 ".k........k.",
 ".kk......kk.",
 "..kkkkkkkk..",
@@ -8946,8 +8948,8 @@ SPR.anubis = bake([
 "...gg..gg...",
 "............",
 "............",
-], { k:"#2b2b3a", e:"#f2c94c", g:"#c9a84c" }, U);
-SPR.ra = bake([
+],{ k:"#2b2b3a", e:"#f2c94c", g:"#c9a84c" }],
+["ra",[
 ".....yy.....",
 "....yyyy....",
 "...yyffyy...",
@@ -8960,8 +8962,8 @@ SPR.ra = bake([
 "...ff..ff...",
 "............",
 "............",
-], { y:"#f2c94c", f:"#e8a33d" }, U);
-SPR.set = bake([
+],{ y:"#f2c94c", f:"#e8a33d" }],
+["set",[
 ".r........r.",
 ".rr......rr.",
 "..rrrrrrrr..",
@@ -8974,8 +8976,8 @@ SPR.set = bake([
 "...mm..mm.s.",
 "............",
 "............",
-], { r:"#7a3a2e", e:"#f2c94c", m:"#4a2c22", s:"#c9d8ff" }, U);
-SPR.apep = bake([
+],{ r:"#7a3a2e", e:"#f2c94c", m:"#4a2c22", s:"#c9d8ff" }],
+["apep",[
 "................",
 "..wwww..........",
 ".wwwwww.........",
@@ -8992,8 +8994,8 @@ SPR.apep = bake([
 "................",
 "................",
 "................",
-], { w:"#2e4a5e", e:"#e0684a" }, U);
-SPR.lamassu = bake([
+],{ w:"#2e4a5e", e:"#e0684a" }],
+["lamassu",[
 "............",
 "...hhhhhh...",
 "...hehheh...",
@@ -9006,9 +9008,9 @@ SPR.lamassu = bake([
 "..ww....ww..",
 "............",
 "............",
-], { h:"#e8e0cc", w:"#b8a888", e:"#14100b" }, U);
+],{ h:"#e8e0cc", w:"#b8a888", e:"#14100b" }],
 /* — WAVE-10-SHANHAI sprite bakes（同既有 bake 同格式：12×12・palette・U）— */
-SPR.bo = bake([
+["bo",[
 ".....h......",
 "....ww......",
 "...wwwwk....",
@@ -9021,8 +9023,8 @@ SPR.bo = bake([
 "..ww..ww....",
 "............",
 "............",
-], { w:"#e8e4da", k:"#14100b", h:"#f2c94c", s:"#d98a3d" }, U);
-SPR.jingwei = bake([
+],{ w:"#e8e4da", k:"#14100b", h:"#f2c94c", s:"#d98a3d" }],
+["jingwei",[
 "............",
 "....ww......",
 "...wwwwt....",
@@ -9035,8 +9037,8 @@ SPR.jingwei = bake([
 "..rr..rr....",
 "............",
 "............",
-], { w:"#e8f2e4", b:"#4a7a9c", e:"#14100b", t:"#7a4a21", r:"#e0684a" }, U);
-SPR.suanyu = bake([
+],{ w:"#e8f2e4", b:"#4a7a9c", e:"#14100b", t:"#7a4a21", r:"#e0684a" }],
+["suanyu",[
 ".w........w.",
 "..w......w..",
 "...gggggg...",
@@ -9049,8 +9051,8 @@ SPR.suanyu = bake([
 ".....gg.gg..",
 "............",
 "............",
-], { w:"#cfe8dd", g:"#3f7d5a", e:"#f2c94c" }, U);
-SPR.huan = bake([
+],{ w:"#cfe8dd", g:"#3f7d5a", e:"#f2c94c" }],
+["huan",[
 "............",
 "...oo.......",
 "..oooo...t..",
@@ -9063,8 +9065,8 @@ SPR.huan = bake([
 "..oo..oo....",
 "............",
 "............",
-], { o:"#c9853d", e:"#14100b", t:"#a86a2c" }, U);
-SPR.zaoyu = bake([
+],{ o:"#c9853d", e:"#14100b", t:"#a86a2c" }],
+["zaoyu",[
 "............",
 "............",
 "....ffff....",
@@ -9077,8 +9079,8 @@ SPR.zaoyu = bake([
 "...yy..yy...",
 "............",
 "............",
-], { f:"#35b5a6", e:"#14100b", y:"#f2c94c" }, U);
-SPR.tuofei = bake([
+],{ f:"#35b5a6", e:"#14100b", y:"#f2c94c" }],
+["tuofei",[
 "............",
 "...bbbbbb...",
 "..bffffffb..",
@@ -9091,8 +9093,8 @@ SPR.tuofei = bake([
 "...b.bb.b...",
 "...b....b...",
 "............",
-], { b:"#6a4a7a", f:"#f0c08a", e:"#14100b" }, U);
-SPR.mengji = bake([
+],{ b:"#6a4a7a", f:"#f0c08a", e:"#14100b" }],
+["mengji",[
 "............",
 "....ww......",
 "...wwww.....",
@@ -9105,8 +9107,8 @@ SPR.mengji = bake([
 "..ww..ww....",
 "............",
 "............",
-], { w:"#e8e4da", s:"#3a3444", e:"#14100b" }, U);
-SPR.paoxiao = bake([
+],{ w:"#e8e4da", s:"#3a3444", e:"#14100b" }],
+["paoxiao",[
 "............",
 "...ffffff...",
 "...feffef...",
@@ -9119,8 +9121,8 @@ SPR.paoxiao = bake([
 "...w....w...",
 "..ww....ww..",
 "............",
-], { w:"#d8cbb0", f:"#f0c08a", e:"#e0684a" }, U);
-SPR.yazhi = bake([
+],{ w:"#d8cbb0", f:"#f0c08a", e:"#e0684a" }],
+["yazhi",[
 "..h......h..",
 "...rrrrrr...",
 "..rererrer..",
@@ -9133,8 +9135,8 @@ SPR.yazhi = bake([
 "....rrrr....",
 ".....rr.....",
 "............",
-], { r:"#b03a2e", h:"#f2c94c", e:"#ffe9a0" }, U);
-SPR.xiwangmu = bake([
+],{ r:"#b03a2e", h:"#f2c94c", e:"#ffe9a0" }],
+["xiwangmu",[
 "....gggg....",
 "...ghhhhg...",
 "...hssssh...",
@@ -9147,9 +9149,9 @@ SPR.xiwangmu = bake([
 "...tttttt...",
 "...t....t...",
 "............",
-], { g:"#f2c94c", h:"#14100b", s:"#f0c08a", e:"#14100b", t:"#2a7a7a" }, U);
+],{ g:"#f2c94c", h:"#14100b", s:"#f0c08a", e:"#14100b", t:"#2a7a7a" }],
 /* WAVE-11-MESOPOTAMIA 精靈（lamassu 喺 Wave C 已 bake，唔重複） */
-SPR.pazuzu = bake([
+["pazuzu",[
 "..h......t..",
 "..hh....tt..",
 "...hhhhhh...",
@@ -9162,8 +9164,8 @@ SPR.pazuzu = bake([
 "...cc..cc...",
 "............",
 "............",
-], { h:"#8a6a4a", b:"#5a4a6a", w:"#3a3a4a", t:"#e0684a", e:"#ffe9a0", c:"#c9973f" }, U);
-SPR.humbaba = bake([
+],{ h:"#8a6a4a", b:"#5a4a6a", w:"#3a3a4a", t:"#e0684a", e:"#ffe9a0", c:"#c9973f" }],
+["humbaba",[
 "....hhhh....",
 "...hhhhhh...",
 "..hhhhhhhh..",
@@ -9176,8 +9178,8 @@ SPR.humbaba = bake([
 "..bb....bb..",
 "..bb....bb..",
 "............",
-], { h:"#9a5a34", b:"#4a2e1a", e:"#ffe9a0" }, U);
-SPR.mushussu = bake([
+],{ h:"#9a5a34", b:"#4a2e1a", e:"#ffe9a0" }],
+["mushussu",[
 ".h..........",
 ".hh.........",
 ".heh........",
@@ -9190,8 +9192,8 @@ SPR.mushussu = bake([
 "............",
 "............",
 "............",
-], { b:"#b03a2e", h:"#f2c94c", e:"#14100b", t:"#e0684a" }, U);
-SPR.ugallu = bake([
+],{ b:"#b03a2e", h:"#f2c94c", e:"#14100b", t:"#e0684a" }],
+["ugallu",[
 "....hhhh..d.",
 "...hhhhhh.d.",
 "...heheh..d.",
@@ -9204,8 +9206,8 @@ SPR.ugallu = bake([
 "...bb..bb...",
 "............",
 "............",
-], { h:"#c9973f", b:"#7a5a3a", d:"#dfe8ee", e:"#14100b" }, U);
-SPR.kusarikku = bake([
+],{ h:"#c9973f", b:"#7a5a3a", d:"#dfe8ee", e:"#14100b" }],
+["kusarikku",[
 "..h......h..",
 "...hhhhhh...",
 "...ssssss...",
@@ -9218,8 +9220,8 @@ SPR.kusarikku = bake([
 "..b..bb..b..",
 "............",
 "............",
-], { h:"#e8dcc0", s:"#f0c08a", b:"#8a5a24", e:"#14100b" }, U);
-SPR.girtablilu = bake([
+],{ h:"#e8dcc0", s:"#f0c08a", b:"#8a5a24", e:"#14100b" }],
+["girtablilu",[
 ".....ss...t.",
 "....ssss.tt.",
 "....sess....",
@@ -9232,8 +9234,8 @@ SPR.girtablilu = bake([
 "............",
 "............",
 "............",
-], { s:"#f0c08a", b:"#7a3a2e", c:"#c9973f", t:"#e0684a", e:"#14100b" }, U);
-SPR.enkidu = bake([
+],{ s:"#f0c08a", b:"#7a3a2e", c:"#c9973f", t:"#e0684a", e:"#14100b" }],
+["enkidu",[
 "....hhhh....",
 "...hhhhhh...",
 "...hhhhhh...",
@@ -9246,8 +9248,8 @@ SPR.enkidu = bake([
 "...hh..hh...",
 "............",
 "............",
-], { h:"#6a4a2a", e:"#ffe9a0" }, U);
-SPR.anzu = bake([
+],{ h:"#6a4a2a", e:"#ffe9a0" }],
+["anzu",[
 ".w........w.",
 ".ww..hh..ww.",
 "..wwhhhhww..",
@@ -9260,8 +9262,8 @@ SPR.anzu = bake([
 "....c..c....",
 "...cc..cc...",
 "............",
-], { w:"#9adbe8", h:"#c9973f", b:"#8a6a3a", e:"#14100b", c:"#f2c94c" }, U);
-SPR.marduk = bake([
+],{ w:"#9adbe8", h:"#c9973f", b:"#8a6a3a", e:"#14100b", c:"#f2c94c" }],
+["marduk",[
 "....gggg....",
 "...gggggg...",
 "...ssssss...",
@@ -9274,8 +9276,8 @@ SPR.marduk = bake([
 "...tt..tt...",
 "............",
 "............",
-], { g:"#f2c94c", s:"#f0c08a", t:"#2a4a7a", w:"#ffe9a0", e:"#14100b" }, U);
-SPR.gilgamesh = bake([
+],{ g:"#f2c94c", s:"#f0c08a", t:"#2a4a7a", w:"#ffe9a0", e:"#14100b" }],
+["gilgamesh",[
 "....hhhh....",
 "...hhhhhh...",
 "...ssssss...",
@@ -9288,8 +9290,8 @@ SPR.gilgamesh = bake([
 "...tttttt...",
 "...tt..tt...",
 "............",
-], { h:"#2a1a0e", s:"#e8a86a", b:"#2a1a0e", t:"#7a2e2e", e:"#14100b" }, U);
-SPR.utnapishtim = bake([
+],{ h:"#2a1a0e", s:"#e8a86a", b:"#2a1a0e", t:"#7a2e2e", e:"#14100b" }],
+["utnapishtim",[
 "....wwww....",
 "...wwwwww...",
 "...ssssss...",
@@ -9302,9 +9304,9 @@ SPR.utnapishtim = bake([
 "...tttttt...",
 "...tt..tt...",
 "............",
-], { w:"#e8e4da", s:"#f0c08a", t:"#3a6a8a", e:"#14100b" }, U);
+],{ w:"#e8e4da", s:"#f0c08a", t:"#3a6a8a", e:"#14100b" }],
 /* WAVE-12-INDIA sprite bakes（同既有 12×12 像素風格） */
-SPR.naga = bake([
+["naga",[
 "....gggg....",
 "...gggggg...",
 "...gegegg...",
@@ -9317,8 +9319,8 @@ SPR.naga = bake([
 "....bbbb....",
 ".....bbbb...",
 "....bb......",
-], { g:"#3f9e6a", b:"#2f7a8a", e:"#ffe9a0" }, U);
-SPR.rakshasa = bake([
+],{ g:"#3f9e6a", b:"#2f7a8a", e:"#ffe9a0" }],
+["rakshasa",[
 ".h........h.",
 ".hh......hh.",
 "...rrrrrr...",
@@ -9331,8 +9333,8 @@ SPR.rakshasa = bake([
 "...bb..bb...",
 "...bb..bb...",
 "............",
-], { h:"#e8e4da", r:"#b03a2e", b:"#5a2e1a", e:"#ffe9a0" }, U);
-SPR.asura = bake([
+],{ h:"#e8e4da", r:"#b03a2e", b:"#5a2e1a", e:"#ffe9a0" }],
+["asura",[
 "....cccc....",
 "...aaaaaa...",
 "...aeaaea...",
@@ -9345,8 +9347,8 @@ SPR.asura = bake([
 "...bb..bb...",
 "............",
 "............",
-], { c:"#f2c94c", a:"#e0683a", b:"#7a3a1a", e:"#14100b" }, U);
-SPR.yaksha = bake([
+],{ c:"#f2c94c", a:"#e0683a", b:"#7a3a1a", e:"#14100b" }],
+["yaksha",[
 "....gggg....",
 "...gggggg...",
 "...ssssss...",
@@ -9359,8 +9361,8 @@ SPR.yaksha = bake([
 "...bb..bb...",
 "............",
 "............",
-], { g:"#4a7a3a", s:"#c9a86a", b:"#3a5a2a", e:"#14100b" }, U);
-SPR.vetala = bake([
+],{ g:"#4a7a3a", s:"#c9a86a", b:"#3a5a2a", e:"#14100b" }],
+["vetala",[
 "....wwww....",
 "...wwwwww...",
 "...weweww...",
@@ -9373,8 +9375,8 @@ SPR.vetala = bake([
 "....b..b....",
 "............",
 "............",
-], { w:"#d8d4c8", b:"#3a3a44", e:"#e0684a" }, U);
-SPR.makara = bake([
+],{ w:"#d8d4c8", b:"#3a3a44", e:"#e0684a" }],
+["makara",[
 "............",
 "..tt........",
 "..ttt.......",
@@ -9387,8 +9389,8 @@ SPR.makara = bake([
 "............",
 "............",
 "............",
-], { t:"#8a9a8a", h:"#2f7a6a", b:"#275a4a", e:"#ffe9a0" }, U);
-SPR.kinnara = bake([
+],{ t:"#8a9a8a", h:"#2f7a6a", b:"#275a4a", e:"#ffe9a0" }],
+["kinnara",[
 "....hhhh....",
 "...hhhhhh...",
 "...hehehh...",
@@ -9401,8 +9403,8 @@ SPR.kinnara = bake([
 "...cc..cc...",
 "............",
 "............",
-], { h:"#e8b45a", b:"#7a9a4a", w:"#cfe8f2", e:"#14100b", c:"#c9973f" }, U);
-SPR.gandharva = bake([
+],{ h:"#e8b45a", b:"#7a9a4a", w:"#cfe8f2", e:"#14100b", c:"#c9973f" }],
+["gandharva",[
 "....vvvv....",
 "...vvvvvv...",
 "...vevevv...",
@@ -9415,8 +9417,8 @@ SPR.gandharva = bake([
 "...bb..bb...",
 "............",
 "............",
-], { v:"#8a6ab8", b:"#4a3a6a", e:"#ffe9a0" }, U);
-SPR.pishacha = bake([
+],{ v:"#8a6ab8", b:"#4a3a6a", e:"#ffe9a0" }],
+["pishacha",[
 "....gggg....",
 "...gggggg...",
 "...gegegg...",
@@ -9429,8 +9431,8 @@ SPR.pishacha = bake([
 "...b....b...",
 "............",
 "............",
-], { g:"#6a7a5a", b:"#3a4034", e:"#ffb0a0" }, U);
-SPR.airavata = bake([
+],{ g:"#6a7a5a", b:"#3a4034", e:"#ffb0a0" }],
+["airavata",[
 "..wwwwwwww..",
 "..wwwwwwww..",
 "..wewwwwww..",
@@ -9443,8 +9445,8 @@ SPR.airavata = bake([
 "..w..ww..w..",
 "..w..ww..w..",
 "............",
-], { w:"#e8e8ea", e:"#14100b" }, U);
-SPR.ganesha = bake([
+],{ w:"#e8e8ea", e:"#14100b" }],
+["ganesha",[
 "....cccc....",
 "..wwwwwwww..",
 "..wwwwwwww..",
@@ -9457,8 +9459,8 @@ SPR.ganesha = bake([
 "..bbbbbbbb..",
 "....b..b....",
 "...bb..bb...",
-], { c:"#f2c94c", w:"#d8c9b8", b:"#b8862e", e:"#14100b" }, U);
-SPR.garuda = bake([
+],{ c:"#f2c94c", w:"#d8c9b8", b:"#b8862e", e:"#14100b" }],
+["garuda",[
 "....gggg....",
 "...gggggg...",
 "...gegegg...",
@@ -9471,8 +9473,8 @@ SPR.garuda = bake([
 "....b..b....",
 "...cc..cc...",
 "............",
-], { g:"#f2c94c", b:"#b8862e", w:"#fff3b0", e:"#14100b", c:"#8a5a24" }, U);
-SPR.indra = bake([
+],{ g:"#f2c94c", b:"#b8862e", w:"#fff3b0", e:"#14100b", c:"#8a5a24" }],
+["indra",[
 "...cccccc...",
 "....iiii....",
 "...iiiiii...",
@@ -9485,8 +9487,8 @@ SPR.indra = bake([
 "....b..b....",
 "...bb..bb...",
 "............",
-], { c:"#f2c94c", i:"#7a9ac8", b:"#3a4a7a", e:"#14100b" }, U);
-SPR.tiamat = bake([
+],{ c:"#f2c94c", i:"#7a9ac8", b:"#3a4a7a", e:"#14100b" }],
+["tiamat",[
 ".hh.............",
 ".heh............",
 "..bbb...........",
@@ -9503,9 +9505,9 @@ SPR.tiamat = bake([
 "................",
 "................",
 "................",
-], { b:"#2e6a8a", h:"#f2c94c", e:"#ffe9a0", w:"#9adbe8", t:"#e0684a" }, U);
+],{ b:"#2e6a8a", h:"#f2c94c", e:"#ffe9a0", w:"#9adbe8", t:"#e0684a" }],
 /* WAVE-13-CELTIC sprite bakes（同既有 12×12 像素風格；巴羅爾巢主用大格） */
-SPR.banshee = bake([
+["banshee",[
 "....wwww....",
 "...wwwwww...",
 "...weweww...",
@@ -9518,8 +9520,8 @@ SPR.banshee = bake([
 "....w..w....",
 "....w..w....",
 "............",
-], { w:"#dfe6ea", e:"#20303a" }, U);
-SPR.kelpie = bake([
+],{ w:"#dfe6ea", e:"#20303a" }],
+["kelpie",[
 "....hhhh....",
 "...hhhhhh...",
 "...hehhhh...",
@@ -9532,8 +9534,8 @@ SPR.kelpie = bake([
 "..h.h..h.h..",
 "............",
 "............",
-], { h:"#2a3f4a", e:"#bfe8c9" }, U);
-SPR.selkie = bake([
+],{ h:"#2a3f4a", e:"#bfe8c9" }],
+["selkie",[
 "............",
 "...ssssss...",
 "...sesess...",
@@ -9546,8 +9548,8 @@ SPR.selkie = bake([
 "...ff..ff...",
 "............",
 "............",
-], { s:"#8a97a3", f:"#5a6a75", e:"#14100b" }, U);
-SPR.puca = bake([
+],{ s:"#8a97a3", f:"#5a6a75", e:"#14100b" }],
+["puca",[
 ".h........h.",
 ".hh......hh.",
 "...bbbbbb...",
@@ -9560,8 +9562,8 @@ SPR.puca = bake([
 "..bb....bb..",
 "............",
 "............",
-], { h:"#c9a86a", b:"#23202a", e:"#f2c94c" }, U);
-SPR.cusith = bake([
+],{ h:"#c9a86a", b:"#23202a", e:"#f2c94c" }],
+["cusith",[
 ".g........g.",
 ".gg......gg.",
 "...gggggg...",
@@ -9574,8 +9576,8 @@ SPR.cusith = bake([
 "..g.g..g.g..",
 "............",
 "............",
-], { g:"#4a7a3a", e:"#ffe9a0" }, U);
-SPR.fomorian = bake([
+],{ g:"#4a7a3a", e:"#ffe9a0" }],
+["fomorian",[
 "....ssss....",
 "...ssssss...",
 "...sesess...",
@@ -9588,8 +9590,8 @@ SPR.fomorian = bake([
 "...bb..bb...",
 "...bb..bb...",
 "............",
-], { s:"#7a8a94", b:"#4a3a2e", e:"#e0684a" }, U);
-SPR.eachuisge = bake([
+],{ s:"#7a8a94", b:"#4a3a2e", e:"#e0684a" }],
+["eachuisge",[
 "....hhhh....",
 "...hhhhhh...",
 "...hehhhh...",
@@ -9602,8 +9604,8 @@ SPR.eachuisge = bake([
 "..h.h..h.h..",
 "............",
 "............",
-], { h:"#1d2f3a", e:"#e0684a" }, U);
-SPR.leprechaun = bake([
+],{ h:"#1d2f3a", e:"#e0684a" }],
+["leprechaun",[
 "...gggggg...",
 "..gggggggg..",
 "....ssss....",
@@ -9616,8 +9618,8 @@ SPR.leprechaun = bake([
 "...bb..bb...",
 "............",
 "............",
-], { g:"#3f7a3a", s:"#e8b48a", b:"#5a3a1a", e:"#14100b" }, U);
-SPR.dullahan = bake([
+],{ g:"#3f7a3a", s:"#e8b48a", b:"#5a3a1a", e:"#14100b" }],
+["dullahan",[
 "............",
 "...bbbbbb...",
 "..bbbbbbbb..",
@@ -9630,8 +9632,8 @@ SPR.dullahan = bake([
 "...b....b...",
 "..hh......h.",
 ".hhhhhhhhhh.",
-], { b:"#1a1a22", h:"#3a3a44" }, U);
-SPR.balor = bake([
+],{ b:"#1a1a22", h:"#3a3a44" }],
+["balor",[
 "..hh..............",
 "..hh..............",
 "....ssssss........",
@@ -9648,8 +9650,8 @@ SPR.balor = bake([
 "..................",
 "..................",
 "..................",
-], { s:"#8a94a0", b:"#4a2e2e", h:"#5a3a1a", e:"#ff5a3a" }, U);
-SPR.dagda = bake([
+],{ s:"#8a94a0", b:"#4a2e2e", h:"#5a3a1a", e:"#ff5a3a" }],
+["dagda",[
 "....cccc....",
 "...ssssss...",
 "...sesess...",
@@ -9662,8 +9664,8 @@ SPR.dagda = bake([
 "...b..b...k.",
 "..bb...bb....",
 "............",
-], { c:"#8a6a4a", s:"#e8b48a", b:"#6a4a2e", k:"#3a2e22", e:"#14100b" }, U);
-SPR.morrigan = bake([
+],{ c:"#8a6a4a", s:"#e8b48a", b:"#6a4a2e", k:"#3a2e22", e:"#14100b" }],
+["morrigan",[
 "....bbbb....",
 "...bbbbbb...",
 "...bebebb...",
@@ -9676,8 +9678,8 @@ SPR.morrigan = bake([
 "....b..b....",
 "...bb..bb...",
 "............",
-], { b:"#23232e", k:"#101016", e:"#e0684a" }, U);
-SPR.lugh = bake([
+],{ b:"#23232e", k:"#101016", e:"#e0684a" }],
+["lugh",[
 "....gggg....",
 "...ssssss...",
 "...sesess...",
@@ -9690,9 +9692,9 @@ SPR.lugh = bake([
 "...mm..mm...",
 "............",
 "............",
-], { g:"#f2c94c", s:"#e8b48a", m:"#c8ccd4", e:"#14100b" }, U);
+],{ g:"#f2c94c", s:"#e8b48a", m:"#c8ccd4", e:"#14100b" }],
 /* WAVE-14-SLAVIC 斯拉夫組 sprites（12×12・bake 同一出處） */
-SPR.domovoi = bake([
+["domovoi",[
 "....hhhh....",
 "...hhhhhh...",
 "...hshshh...",
@@ -9705,8 +9707,8 @@ SPR.domovoi = bake([
 "..bb....bb..",
 "............",
 "............",
-], { h:"#6a4a2a", s:"#e8b48a", b:"#4a3423", e:"#14100b" }, U);
-SPR.rusalka = bake([
+],{ h:"#6a4a2a", s:"#e8b48a", b:"#4a3423", e:"#14100b" }],
+["rusalka",[
 "...hhhhhh...",
 "..hhhhhhhh..",
 "..hshhhsh...",
@@ -9719,8 +9721,8 @@ SPR.rusalka = bake([
 "...w....w...",
 "............",
 "............",
-], { h:"#3a6a72", s:"#dcebe8", w:"#7ab8b0" }, U);
-SPR.vodyanoy = bake([
+],{ h:"#3a6a72", s:"#dcebe8", w:"#7ab8b0" }],
+["vodyanoy",[
 "....gggg....",
 "...gggggg...",
 "...gegegg...",
@@ -9733,8 +9735,8 @@ SPR.vodyanoy = bake([
 "............",
 "............",
 "............",
-], { g:"#3f6a3a", e:"#ffe9a0" }, U);
-SPR.kikimora = bake([
+],{ g:"#3f6a3a", e:"#ffe9a0" }],
+["kikimora",[
 "....dddd....",
 "...dddddd...",
 "...dededd...",
@@ -9747,8 +9749,8 @@ SPR.kikimora = bake([
 "...dd..dd...",
 "............",
 "............",
-], { d:"#2e2438", e:"#c9a0e8" }, U);
-SPR.firebird = bake([
+],{ d:"#2e2438", e:"#c9a0e8" }],
+["firebird",[
 ".....ff.....",
 "....ffff....",
 "....fef.....",
@@ -9761,8 +9763,8 @@ SPR.firebird = bake([
 "............",
 "............",
 "............",
-], { f:"#f28c3a", e:"#7a2a10" }, U);
-SPR.alkonost = bake([
+],{ f:"#f28c3a", e:"#7a2a10" }],
+["alkonost",[
 "....ssss....",
 "...ssssss...",
 "...sesess...",
@@ -9775,8 +9777,8 @@ SPR.alkonost = bake([
 "..oo....oo..",
 "............",
 "............",
-], { s:"#f0d0b0", o:"#e8a04a", e:"#4a2410" }, U);
-SPR.sirin = bake([
+],{ s:"#f0d0b0", o:"#e8a04a", e:"#4a2410" }],
+["sirin",[
 "....ssss....",
 "...ssssss...",
 "...sesess...",
@@ -9789,8 +9791,8 @@ SPR.sirin = bake([
 "..bb....bb..",
 "............",
 "............",
-], { s:"#e8d8ce", b:"#4a5a78", e:"#141020" }, U);
-SPR.leshy = bake([
+],{ s:"#e8d8ce", b:"#4a5a78", e:"#141020" }],
+["leshy",[
 "....gggg....",
 "...gggggg...",
 "...gegegg...",
@@ -9803,8 +9805,8 @@ SPR.leshy = bake([
 "...tt..tt...",
 "............",
 "............",
-], { g:"#4a7a3a", t:"#5a4632", e:"#ffe9a0" }, U);
-SPR.zmey = bake([
+],{ g:"#4a7a3a", t:"#5a4632", e:"#ffe9a0" }],
+["zmey",[
 "..r..r..r...",
 "..rr.rr.rr..",
 "..rererer...",
@@ -9817,8 +9819,8 @@ SPR.zmey = bake([
 "...rr..rr...",
 "............",
 "............",
-], { r:"#a83a2a", e:"#ffe9a0" }, U);
-SPR.koschei = bake([
+],{ r:"#a83a2a", e:"#ffe9a0" }],
+["koschei",[
 "....kkkk....",
 "...kwwwwk...",
 "...weweww...",
@@ -9831,8 +9833,8 @@ SPR.koschei = bake([
 "...ww..ww...",
 "............",
 "............",
-], { k:"#c9a83a", w:"#cfd4d8", e:"#1a0d0d" }, U);
-SPR.babayaga = bake([
+],{ k:"#c9a83a", w:"#cfd4d8", e:"#1a0d0d" }],
+["babayaga",[
 "....rrrr....",
 "...rrrrrr...",
 "..rrrrrrrr..",
@@ -9845,8 +9847,8 @@ SPR.babayaga = bake([
 "..ll....ll..",
 "..l......l..",
 "............",
-], { r:"#7a3a2a", h:"#8a6a42", w:"#ffe9a0", e:"#201408", l:"#d8c9a3" }, U);
-SPR.perun = bake([
+],{ r:"#7a3a2a", h:"#8a6a42", w:"#ffe9a0", e:"#201408", l:"#d8c9a3" }],
+["perun",[
 "....hhhh....",
 "...hhhhhh...",
 "...hshshh...",
@@ -9859,8 +9861,8 @@ SPR.perun = bake([
 "...bb..bb...",
 "............",
 "............",
-], { h:"#c8ccd4", s:"#e8b48a", b:"#3a5a8a", a:"#f2c94c" }, U);
-SPR.veles = bake([
+],{ h:"#c8ccd4", s:"#e8b48a", b:"#3a5a8a", a:"#f2c94c" }],
+["veles",[
 "...k....k...",
 "...kk..kk...",
 "....hhhh....",
@@ -9873,9 +9875,9 @@ SPR.veles = bake([
 "....d..d....",
 "...dd..dd...",
 "............",
-], { k:"#8a6a42", h:"#4a3a2a", d:"#2e4634", e:"#9adbe8" }, U);
+],{ k:"#8a6a42", h:"#4a3a2a", d:"#2e4634", e:"#9adbe8" }],
 /* WAVE-15-WESTAFRICA 西非組 sprites（12×12・bake 同一出處；阿澤雙形兩張：螢形／人形 — adzeTick 切 sprOverride） */
-SPR.abiku = bake([
+["abiku",[
 "....hhhh....",
 "...hhhhhh...",
 "...hshshh...",
@@ -9888,8 +9890,8 @@ SPR.abiku = bake([
 "..gg....gg..",
 "............",
 "............",
-], { h:"#2a1c14", s:"#a86a42", g:"#7a9a4a", e:"#14100b" }, U);
-SPR.aziza = bake([
+],{ h:"#2a1c14", s:"#a86a42", g:"#7a9a4a", e:"#14100b" }],
+["aziza",[
 "....llll....",
 "...lhhhh....",
 "...hhhhhh...",
@@ -9902,8 +9904,8 @@ SPR.aziza = bake([
 "...gg..gg...",
 "............",
 "............",
-], { h:"#4a2e1a", s:"#c88a5a", g:"#4a7a3a", l:"#8ac86a" }, U);
-SPR.yumboes = bake([
+],{ h:"#4a2e1a", s:"#c88a5a", g:"#4a7a3a", l:"#8ac86a" }],
+["yumboes",[
 "....wwww....",
 "...wwwwww...",
 "...weweww...",
@@ -9916,8 +9918,8 @@ SPR.yumboes = bake([
 "...ss..ss...",
 "............",
 "............",
-], { w:"#e8ecf2", s:"#b8c4d8", e:"#2a3444" }, U);
-SPR.adze = bake([
+],{ w:"#e8ecf2", s:"#b8c4d8", e:"#2a3444" }],
+["adze",[
 "............",
 ".....ff.....",
 "....fggf....",
@@ -9930,8 +9932,8 @@ SPR.adze = bake([
 "............",
 "............",
 "............",
-], { f:"#ffb84a", g:"#ffe98a", w:"#fff6c8" }, U);
-SPR.adze_human = bake([
+],{ f:"#ffb84a", g:"#ffe98a", w:"#fff6c8" }],
+["adze_human",[
 "....hhhh....",
 "...hhhhhh...",
 "...hehehh...",
@@ -9944,8 +9946,8 @@ SPR.adze_human = bake([
 "...dd..dd...",
 "............",
 "............",
-], { h:"#1c1410", s:"#8a5a38", d:"#5a2a20", e:"#ff5a3a" }, U);
-SPR.obayifo = bake([
+],{ h:"#1c1410", s:"#8a5a38", d:"#5a2a20", e:"#ff5a3a" }],
+["obayifo",[
 "....hhhh....",
 "...hhhhhh...",
 "...hehehh...",
@@ -9958,8 +9960,8 @@ SPR.obayifo = bake([
 "...dd..dd...",
 "............",
 "............",
-], { h:"#241028", s:"#7a4a5a", d:"#3a2438", e:"#ffb84a" }, U);
-SPR.asanbosam = bake([
+],{ h:"#241028", s:"#7a4a5a", d:"#3a2438", e:"#ffb84a" }],
+["asanbosam",[
 "...hhhhhh...",
 "..hhhhhhhh..",
 "..hehhhhh...",
@@ -9972,8 +9974,8 @@ SPR.asanbosam = bake([
 "..mm....mm..",
 "............",
 "............",
-], { h:"#3a2a1a", t:"#5a4632", m:"#c8ccd4", e:"#ff5a3a" }, U);
-SPR.mamiwata = bake([
+],{ h:"#3a2a1a", t:"#5a4632", m:"#c8ccd4", e:"#ff5a3a" }],
+["mamiwata",[
 "....hhhh....",
 "...hhhhhh...",
 "...hshshh...",
@@ -9986,8 +9988,8 @@ SPR.mamiwata = bake([
 "..ss....ss..",
 "............",
 "............",
-], { h:"#1a1216", s:"#e8b48a", w:"#3a8ab8", e:"#14100b" }, U);
-SPR.egungun = bake([
+],{ h:"#1a1216", s:"#e8b48a", w:"#3a8ab8", e:"#14100b" }],
+["egungun",[
 "...rrrrrr...",
 "..rrrrrrrr..",
 "..rryyyrrr..",
@@ -10000,8 +10002,8 @@ SPR.egungun = bake([
 "............",
 "............",
 "............",
-], { r:"#c83a5a", y:"#f2c94c", b:"#7a4a9a", g:"#3a8a6a" }, U);
-SPR.gelede = bake([
+],{ r:"#c83a5a", y:"#f2c94c", b:"#7a4a9a", g:"#3a8a6a" }],
+["gelede",[
 "....mmmm....",
 "...mmmmmm...",
 "...mememm...",
@@ -10014,8 +10016,8 @@ SPR.gelede = bake([
 "...ww..ww...",
 "............",
 "............",
-], { m:"#8a5a2a", w:"#d8c9a3", e:"#14100b" }, U);
-SPR.ninki_nanka = bake([
+],{ m:"#8a5a2a", w:"#d8c9a3", e:"#14100b" }],
+["ninki_nanka",[
 "..hh........",
 ".hhhh.......",
 ".hehh.......",
@@ -10028,8 +10030,8 @@ SPR.ninki_nanka = bake([
 "....g..tt...",
 "............",
 "............",
-], { h:"#7a8a4a", g:"#3a7a72", k:"#aef2d0", t:"#2a5a52", e:"#14100b" }, U);
-SPR.eshu = bake([
+],{ h:"#7a8a4a", g:"#3a7a72", k:"#aef2d0", t:"#2a5a52", e:"#14100b" }],
+["eshu",[
 "....rrrr....",
 "...rrrrrr...",
 "...rshsrr...",
@@ -10042,8 +10044,8 @@ SPR.eshu = bake([
 "...kk..kk...",
 "............",
 "............",
-], { r:"#c83a2a", s:"#e8b48a", k:"#1c1c22", e:"#14100b" }, U);
-SPR.shango = bake([
+],{ r:"#c83a2a", s:"#e8b48a", k:"#1c1c22", e:"#14100b" }],
+["shango",[
 "....wwww....",
 "...wwwwww...",
 "...wswsww...",
@@ -10056,8 +10058,8 @@ SPR.shango = bake([
 "...rr..rr...",
 "............",
 "............",
-], { w:"#f2f2f2", s:"#8a4a2a", r:"#c83a2a", a:"#c8ccd4", e:"#14100b" }, U);
-SPR.anansi = bake([
+],{ w:"#f2f2f2", s:"#8a4a2a", r:"#c83a2a", a:"#c8ccd4", e:"#14100b" }],
+["anansi",[
 "............",
 "....bbbb....",
 "...bbbbbb...",
@@ -10070,9 +10072,9 @@ SPR.anansi = bake([
 "..b......b..",
 "............",
 "............",
-], { b:"#2a2018", e:"#f2c94c" }, U);
+],{ b:"#2a2018", e:"#f2c94c" }],
 /* WAVE-16-MESOAMERICA 中美洲組 sprites（12×12・bake 同一出處；英雄雙生兩張：胡納普形／什巴蘭克形 — twinInit 切 sprOverride） */
-SPR.camazotz = bake([
+["camazotz",[
 "..w......w..",
 "...w....w...",
 "....wwww....",
@@ -10085,8 +10087,8 @@ SPR.camazotz = bake([
 "............",
 "............",
 "............",
-], { w:"#3a2a3e", e:"#ff5a3a" }, U);
-SPR.xolotl = bake([
+],{ w:"#3a2a3e", e:"#ff5a3a" }],
+["xolotl",[
 "....hhhh....",
 "...hhhhhh...",
 "...hehehh...",
@@ -10099,8 +10101,8 @@ SPR.xolotl = bake([
 "...dd..dd...",
 "............",
 "............",
-], { h:"#4a3423", s:"#c89858", d:"#8a6a3a", e:"#ffe9a0" }, U);
-SPR.ahuizotl = bake([
+],{ h:"#4a3423", s:"#c89858", d:"#8a6a3a", e:"#ffe9a0" }],
+["ahuizotl",[
 "....hhhh....",
 "...hhhhhh...",
 "...hshshh...",
@@ -10113,8 +10115,8 @@ SPR.ahuizotl = bake([
 "...ww..ww...",
 "............",
 "............",
-], { h:"#2a2018", s:"#a87a52", w:"#3a6a7a", e:"#14100b" }, U);
-SPR.nagual = bake([
+],{ h:"#2a2018", s:"#a87a52", w:"#3a6a7a", e:"#14100b" }],
+["nagual",[
 "...hh..hh...",
 "...hhhhhh...",
 "...hehehh...",
@@ -10127,8 +10129,8 @@ SPR.nagual = bake([
 "...gg..gg...",
 "............",
 "............",
-], { h:"#5a4632", s:"#b08a5a", g:"#6a5a3a", e:"#ffb84a" }, U);
-SPR.chac = bake([
+],{ h:"#5a4632", s:"#b08a5a", g:"#6a5a3a", e:"#ffb84a" }],
+["chac",[
 "....llll....",
 "...llllll...",
 "...lelel....",
@@ -10141,8 +10143,8 @@ SPR.chac = bake([
 "...ww..ww...",
 "............",
 "............",
-], { l:"#7ab8d8", s:"#5a8ab8", w:"#3a7ab8", e:"#14100b" }, U);
-SPR.tlaloque = bake([
+],{ l:"#7ab8d8", s:"#5a8ab8", w:"#3a7ab8", e:"#14100b" }],
+["tlaloque",[
 "....tttt....",
 "...tttttt...",
 "....ssss....",
@@ -10155,8 +10157,8 @@ SPR.tlaloque = bake([
 "...ee..ee...",
 "............",
 "............",
-], { t:"#c9973f", s:"#a86a42", e:"#7a5a34", }, U);
-SPR.herotwins = bake([
+],{ t:"#c9973f", s:"#a86a42", e:"#7a5a34", }],
+["herotwins",[
 "....hhhh....",
 "...hhhhhh...",
 "...hshshh...",
@@ -10169,8 +10171,8 @@ SPR.herotwins = bake([
 "...rr..rr...",
 "............",
 "............",
-], { h:"#2a1c14", s:"#c88a5a", r:"#b83a2a", e:"#14100b" }, U);
-SPR.herotwins_b = bake([
+],{ h:"#2a1c14", s:"#c88a5a", r:"#b83a2a", e:"#14100b" }],
+["herotwins_b",[
 "....hhhh....",
 "...hhhhhh...",
 "...hshshh...",
@@ -10183,8 +10185,8 @@ SPR.herotwins_b = bake([
 "...oo..oo...",
 "............",
 "............",
-], { h:"#2a1c14", s:"#a86a42", o:"#3a7a5a", e:"#ffb84a" }, U);
-SPR.cipactli = bake([
+],{ h:"#2a1c14", s:"#a86a42", o:"#3a7a5a", e:"#ffb84a" }],
+["cipactli",[
 "............",
 "..gg....gg..",
 ".gggggggggg.",
@@ -10197,8 +10199,8 @@ SPR.cipactli = bake([
 "....g..g....",
 "...gg..gg...",
 "............",
-], { g:"#4a6a3a", t:"#e8e4da", e:"#ff5a3a" }, U);
-SPR.tzitzimitl = bake([
+],{ g:"#4a6a3a", t:"#e8e4da", e:"#ff5a3a" }],
+["tzitzimitl",[
 "....ssss....",
 "...ssssss...",
 "...sesess...",
@@ -10211,8 +10213,8 @@ SPR.tzitzimitl = bake([
 "...bb..bb...",
 "............",
 "............",
-], { s:"#e8e4da", b:"#2a2438", e:"#14100b" }, U);
-SPR.vucub_caquix = bake([
+],{ s:"#e8e4da", b:"#2a2438", e:"#14100b" }],
+["vucub_caquix",[
 ".....ff.....",
 "....ffff....",
 "...ffggff...",
@@ -10225,8 +10227,8 @@ SPR.vucub_caquix = bake([
 "..ff....ff..",
 "............",
 "............",
-], { f:"#e0684a", g:"#3fae8a", e:"#f2c94c" }, U);
-SPR.quetzalcoatl = bake([
+],{ f:"#e0684a", g:"#3fae8a", e:"#f2c94c" }],
+["quetzalcoatl",[
 "....ffff....",
 "...ffffff...",
 "....gggg....",
@@ -10239,8 +10241,8 @@ SPR.quetzalcoatl = bake([
 "....g..g....",
 "...ff..ff...",
 "............",
-], { f:"#46e0a0", g:"#3fae8a", e:"#14100b" }, U);
-SPR.tezcatlipoca = bake([
+],{ f:"#46e0a0", g:"#3fae8a", e:"#14100b" }],
+["tezcatlipoca",[
 "....mmmm....",
 "...mmmmmm...",
 "...mememm...",
@@ -10253,8 +10255,8 @@ SPR.tezcatlipoca = bake([
 "...dd..dd...",
 "............",
 "............",
-], { m:"#241f2e", d:"#3a3444", e:"#c9a0e8" }, U);
-SPR.mictlantecuhtli = bake([
+],{ m:"#241f2e", d:"#3a3444", e:"#c9a0e8" }],
+["mictlantecuhtli",[
 "....bbbb....",
 "...bbbbbb...",
 "...bebebb...",
@@ -10267,9 +10269,9 @@ SPR.mictlantecuhtli = bake([
 "...bb..bb...",
 "............",
 "............",
-], { b:"#e8e4da", e:"#14100b" }, U);
+],{ b:"#e8e4da", e:"#14100b" }],
 /* WAVE-17-SEASIA 東南亞組 sprites（12×12・bake 同一出處；飛頭系一律 pixel＋熒光，唔行血腥 — 報告 §1.10 品味線） */
-SPR.krasue = bake([
+["krasue",[
 "............",
 "....ssss....",
 "...ssssss...",
@@ -10282,8 +10284,8 @@ SPR.krasue = bake([
 ".....g......",
 "....g.......",
 "............",
-], { s:"#e8b48a", e:"#14100b", g:"#ffb84a" }, U);
-SPR.penanggalan = bake([
+],{ s:"#e8b48a", e:"#14100b", g:"#ffb84a" }],
+["penanggalan",[
 "............",
 "....ssss....",
 "...ssssss...",
@@ -10296,8 +10298,8 @@ SPR.penanggalan = bake([
 "....g..g....",
 ".....gg.....",
 "............",
-], { s:"#d89a6a", e:"#14100b", g:"#ff9a5c" }, U);
-SPR.manananggal = bake([
+],{ s:"#d89a6a", e:"#14100b", g:"#ff9a5c" }],
+["manananggal",[
 "............",
 ".ww......ww.",
 "..ww....ww..",
@@ -10310,8 +10312,8 @@ SPR.manananggal = bake([
 "............",
 "............",
 "............",
-], { s:"#c98a5a", e:"#14100b", w:"#5a3a2a" }, U);
-SPR.aswang = bake([
+],{ s:"#c98a5a", e:"#14100b", w:"#5a3a2a" }],
+["aswang",[
 "............",
 ".oo......oo.",
 "..oooooooo..",
@@ -10324,8 +10326,8 @@ SPR.aswang = bake([
 "..oo....oo..",
 "............",
 "............",
-], { o:"#4a3a34", e:"#e8c94a" }, U);
-SPR.toyol = bake([
+],{ o:"#4a3a34", e:"#e8c94a" }],
+["toyol",[
 "............",
 "............",
 "....gggg....",
@@ -10338,8 +10340,8 @@ SPR.toyol = bake([
 "...gg..gg...",
 "............",
 "............",
-], { g:"#5aa864", e:"#14100b" }, U);
-SPR.orang_bunian = bake([
+],{ g:"#5aa864", e:"#14100b" }],
+["orang_bunian",[
 ".....hh.....",
 "....hhhh....",
 "....hssh....",
@@ -10352,8 +10354,8 @@ SPR.orang_bunian = bake([
 "...cc..cc...",
 "............",
 "............",
-], { h:"#c9b894", s:"#e8d8b0", c:"#7a8a6a" }, U);
-SPR.leyak = bake([
+],{ h:"#c9b894", s:"#e8d8b0", c:"#7a8a6a" }],
+["leyak",[
 "............",
 "...mmmmmm...",
 "..mmmmmmmm..",
@@ -10366,8 +10368,8 @@ SPR.leyak = bake([
 "............",
 "............",
 "............",
-], { m:"#e8e0d0", e:"#7e1f16", f:"#e8e4da" }, U);
-SPR.tikbalang = bake([
+],{ m:"#e8e0d0", e:"#7e1f16", f:"#e8e4da" }],
+["tikbalang",[
 ".hh......hh.",
 ".hhh....hhh.",
 "..hhhhhhhh..",
@@ -10380,8 +10382,8 @@ SPR.tikbalang = bake([
 "....h..h....",
 "...hh..hh...",
 "..hh....hh..",
-], { h:"#6a4a2a", e:"#14100b" }, U);
-SPR.pontianak = bake([
+],{ h:"#6a4a2a", e:"#14100b" }],
+["pontianak",[
 "....hhhh....",
 "...hhhhhh...",
 "...hssssh...",
@@ -10394,8 +10396,8 @@ SPR.pontianak = bake([
 "..w.wwww.w..",
 "....w..w....",
 "............",
-], { h:"#14100b", s:"#e8ddd0", w:"#e8e4da" }, U);
-SPR.bakunawa = bake([
+],{ h:"#14100b", s:"#e8ddd0", w:"#e8e4da" }],
+["bakunawa",[
 "............",
 ".....mm.....",
 "....mmmm....",
@@ -10408,8 +10410,8 @@ SPR.bakunawa = bake([
 "....ssss....",
 "...s....s...",
 "............",
-], { m:"#f2c94c", e:"#14100b", s:"#3a6a8a" }, U);
-SPR.rangda = bake([
+],{ m:"#f2c94c", e:"#14100b", s:"#3a6a8a" }],
+["rangda",[
 ".hh......hh.",
 "..hh....hh..",
 "...mmmmmm...",
@@ -10422,8 +10424,8 @@ SPR.rangda = bake([
 "..m.mmmm.m..",
 "....m..m....",
 "............",
-], { h:"#2a2a2a", m:"#c9973f", e:"#7e1f16", f:"#e8e4da", t:"#c03a2a" }, U);
-SPR.barong = bake([
+],{ h:"#2a2a2a", m:"#c9973f", e:"#7e1f16", f:"#e8e4da", t:"#c03a2a" }],
+["barong",[
 "............",
 "...gggggg...",
 "..gggggggg..",
@@ -10436,8 +10438,8 @@ SPR.barong = bake([
 "..gg....gg..",
 "............",
 "............",
-], { g:"#c9973f", e:"#14100b" }, U);
-SPR.dewi_sri = bake([
+],{ g:"#c9973f", e:"#14100b" }],
+["dewi_sri",[
 ".....hh.....",
 "....hhhh....",
 "....hssh....",
@@ -10450,4 +10452,6 @@ SPR.dewi_sri = bake([
 "............",
 "............",
 "............",
-], { h:"#2a2018", s:"#e8b48a", g:"#5a8a3a", y:"#f2c94c" }, U);
+],{ h:"#2a2018", s:"#e8b48a", g:"#5a8a3a", y:"#f2c94c" }],
+];
+for(const [_k,_m,_p] of _NH_SPR_A) SPR[_k]=bake(_m,_p,U);
