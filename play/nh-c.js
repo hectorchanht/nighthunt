@@ -2363,7 +2363,7 @@ function isDutchType116(x){ return _nhIn(DUTCH_IDS,x); }
 function dutchGateOpen116(){ return _nhGatePath("dutchGateOpen116","sinterklaas116","swahili"); } /* WAVE-116-DUTCH：通關斯瓦希里海岸裂境（上一波裂境）／獻納／試煉三路開門 */
 function windmillWarnS116(){ return (hasOp("guan-windmill116")) ? WINDMILL_CYCLE.opWarnS : WINDMILL_CYCLE.warnS; }
 function windmillCycleS116(){ return WINDMILL_CYCLE.calmS + windmillWarnS116() + WINDMILL_CYCLE.windowS; }
-function windmillPhaseAt116(x){ if(x<WINDMILL_CYCLE.calmS) return "calm"; if(x<WINDMILL_CYCLE.calmS+windmillWarnS116()) return "warn"; return "wind"; }
+function windmillPhaseAt116(x){ return _nhPhaseAt3(x,()=>WINDMILL_CYCLE.calmS,()=>windmillWarnS116(),"calm","warn","wind"); }
 function dutchWindmillPhase116(){ if(!G||!dutchGateOpen116()) return "calm"; return windmillPhaseAt116((G.time||0)%windmillCycleS116()); }
 function windmillPhaseLeftS116(){ if(!G) return 0; const x=(G.time||0)%windmillCycleS116(); const ph=windmillPhaseAt116(x); if(ph==="calm") return Math.max(0, WINDMILL_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, WINDMILL_CYCLE.calmS+windmillWarnS116()-x); return Math.max(0, windmillCycleS116()-x); } /* WAVE-116-DUTCH：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function windmillAtkMul116(e){ if(!e||!isDutchType116(e.type)) return 1; if(dutchWindmillPhase116()!=="wind") return 1; let f=WINDMILL_CYCLE.atkMul; if(gearTier("po-windmill116")>0) f=Math.min(f, WINDMILL_CYCLE.gearAtkMul); if(hasRuneCond("windmillWard116")) f=Math.min(f, WINDMILL_CYCLE.runeAtkMul); return f; }
@@ -3191,7 +3191,7 @@ function isEstoniaType103(x){ return _nhIn(EST_IDS,x); }
 function estoniaGateOpen103(){ return _nhGatePath("estoniaGateOpen103","kalevipoeg103","asturias"); } /* WAVE-103-ESTONIA：通關阿斯圖里亞斯裂境（上一波裂境）／獻納／試煉三路開門 */
 function krattWarnS103(){ return (hasOp("guan-kratt103")) ? KRATT_CYCLE.opWarnS : KRATT_CYCLE.warnS; }
 function krattCycleS103(){ return KRATT_CYCLE.workS + krattWarnS103() + KRATT_CYCLE.windowS; }
-function krattPhaseAt103(x){ if(x<KRATT_CYCLE.workS) return "work"; if(x<KRATT_CYCLE.workS+krattWarnS103()) return "warn"; return "harvest"; }
+function krattPhaseAt103(x){ return _nhPhaseAt3(x,()=>KRATT_CYCLE.workS,()=>krattWarnS103(),"work","warn","harvest"); }
 function estoniaKrattPhase103(){ if(!G||!estoniaGateOpen103()) return "work"; return krattPhaseAt103((G.time||0)%krattCycleS103()); }
 function krattPhaseLeftS103(){ if(!G) return 0; const x=(G.time||0)%krattCycleS103(); const ph=krattPhaseAt103(x); if(ph==="work") return Math.max(0, KRATT_CYCLE.workS-x); if(ph==="warn") return Math.max(0, KRATT_CYCLE.workS+krattWarnS103()-x); return Math.max(0, krattCycleS103()-x); } /* WAVE-103-ESTONIA：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function krattAtkMul103(e){ if(!e||e.puukPile103||!isEstoniaType103(e.type)) return 1; if(estoniaKrattPhase103()!=="harvest") return 1; let f=KRATT_CYCLE.atkMul; if(gearTier("po-kratt103")>0) f=Math.min(f, KRATT_CYCLE.gearAtkMul); if(hasRuneCond("krattWard103")) f=Math.min(f, KRATT_CYCLE.runeAtkMul); return f; } /* WAVE-103-ESTONIA：收成窗攻速 — estonia103TickEnemy 嗰點消費（印＝計） */
@@ -3245,7 +3245,7 @@ function isAsturiasType102(x){ return _nhIn(AST_IDS,x); }
 function asturiasGateOpen102(){ return _nhGatePath("asturiasGateOpen102","nuberu102","isleofman"); }
 function stormWarnS102(){ return (hasOp("guan-storm102")) ? NUBERU_CYCLE.opWarnS : NUBERU_CYCLE.warnS; }
 function stormCycleS102(){ return NUBERU_CYCLE.calmS + stormWarnS102() + NUBERU_CYCLE.windowS; }
-function stormPhaseAt102(x){ if(x<NUBERU_CYCLE.calmS) return "calm"; if(x<NUBERU_CYCLE.calmS+stormWarnS102()) return "warn"; return "storm"; }
+function stormPhaseAt102(x){ return _nhPhaseAt3(x,()=>NUBERU_CYCLE.calmS,()=>stormWarnS102(),"calm","warn","storm"); }
 function asturiasStormPhase102(){ if(!G||!asturiasGateOpen102()) return "calm"; return stormPhaseAt102((G.time||0)%stormCycleS102()); }
 function stormPhaseLeftS102(){ if(!G) return 0; const x=(G.time||0)%stormCycleS102(); const ph=stormPhaseAt102(x); if(ph==="calm") return Math.max(0, NUBERU_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, NUBERU_CYCLE.calmS+stormWarnS102()-x); return Math.max(0, stormCycleS102()-x); } /* WAVE-102-ASTURIAS：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function stormAtkMul102(e){ if(!e||e.hoardPile102||!isAsturiasType102(e.type)) return 1; if(asturiasStormPhase102()!=="storm") return 1; let f=NUBERU_CYCLE.atkMul; if(gearTier("po-storm102")>0) f=Math.min(f, NUBERU_CYCLE.gearAtkMul); if(hasRuneCond("nuberuWard102")) f=Math.min(f, NUBERU_CYCLE.runeAtkMul); return f; }
@@ -3294,7 +3294,7 @@ function isManxType101(x){ return _nhIn(IOM_IDS,x); }
 function isleofmanGateOpen101(){ return _nhGatePath("isleofmanGateOpen101","manannan101","balearic"); }
 function cloakWarnS101(){ return (hasOp("guan-cloak101")) ? MANNANAN_CYCLE.opWarnS : MANNANAN_CYCLE.warnS; }
 function cloakCycleS101(){ return MANNANAN_CYCLE.calmS + cloakWarnS101() + MANNANAN_CYCLE.windowS; }
-function cloakPhaseAt101(x){ if(x<MANNANAN_CYCLE.calmS) return "calm"; if(x<MANNANAN_CYCLE.calmS+cloakWarnS101()) return "warn"; return "cloak"; }
+function cloakPhaseAt101(x){ return _nhPhaseAt3(x,()=>MANNANAN_CYCLE.calmS,()=>cloakWarnS101(),"calm","warn","cloak"); }
 function isleofmanCloakPhase101(){ if(!G||!isleofmanGateOpen101()) return "calm"; return cloakPhaseAt101((G.time||0)%cloakCycleS101()); }
 function cloakPhaseLeftS101(){ if(!G) return 0; const x=(G.time||0)%cloakCycleS101(); const ph=cloakPhaseAt101(x); if(ph==="calm") return Math.max(0, MANNANAN_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, MANNANAN_CYCLE.calmS+cloakWarnS101()-x); return Math.max(0, cloakCycleS101()-x); } /* WAVE-101-ISLEOFMAN：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function cloakAtkMul101(e){ if(!e||!isManxType101(e.type)) return 1; if(isleofmanCloakPhase101()!=="cloak") return 1; let f=MANNANAN_CYCLE.atkMul; if(gearTier("po-cloak101")>0) f=Math.min(f, MANNANAN_CYCLE.gearAtkMul); if(hasRuneCond("cloakWard101")) f=Math.min(f, MANNANAN_CYCLE.runeAtkMul); return f; }

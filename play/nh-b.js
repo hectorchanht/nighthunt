@@ -14,6 +14,9 @@ function _nhIn(a,x){ return a.indexOf(x)>=0; }
 function _nhRuneProp(w,o,a,b){ return hasRuneCond(w)? o()[a] : o()[b]; }
 function _nhOpProp(w,o,a,b){ return hasOp(w)? o()[a] : o()[b]; }
 function _nhRuneMul(e,isType,w,c){ if(!e||!isType(e.type)) return 1; return hasRuneCond(w)? c().sigilMul : 1; }
+/* NH-POLISH38: 146 press/tele/window + 87 three-branch PhaseAt uniform bodies -> 2 shared helpers (_nhPhaseAt4/_nhPhaseAt3; names/call sites/strings/evaluation order verbatim, bespoke variants untouched) */
+function _nhPhaseAt4(x,a,b,w,s1,s2,s3,s4){ if(x<a()) return s1; if(x<a()+b()) return s2; if(x<a()+b()+w()) return s3; return s4===undefined?s1:s4; }
+function _nhPhaseAt3(x,a,b,s1,s2,s3){ if(x<a()) return s1; if(x<a()+b()) return s2; return s3; }
 /* WAVE-18-KOREA 韓國組 sprites（12×12・bake 同一出處；升龍形係螭龍 instance 形態 sprite — ASCEND 切 sprOverride） */
 /* NH-POLISH31: 3862 SPR bake assigns -> data table + loop (order/dups/palette/rows verbatim) */
 const _NH_SPR_B=[["dokkaebi",[
@@ -26140,7 +26143,7 @@ function isAkanType(x){ return _nhIn(AKAN_IDS,x); }
 function akanGateOpen(){ return _nhGatePath("akanGateOpen","tano","taino"); }
 function webWarnS62(){ return (hasOp("guanwang62")) ? WEB_CYCLE.opWarnS : WEB_CYCLE.warnS; }
 function webCycleS62(){ return WEB_CYCLE.calmS + webWarnS62() + WEB_CYCLE.webS; }
-function webPhaseAt62(x){ if(x<WEB_CYCLE.calmS) return "calm"; if(x<WEB_CYCLE.calmS+webWarnS62()) return "warn"; return "web"; }
+function webPhaseAt62(x){ return _nhPhaseAt3(x,()=>WEB_CYCLE.calmS,()=>webWarnS62(),"calm","warn","web"); }
 function akanWebPhase(){ if(!G||!akanGateOpen()) return "calm"; return webPhaseAt62((G.time||0)%webCycleS62()); }
 function webSpdFactor62(e){ if(!e||!isAkanType(e.type)) return 1; if(akanWebPhase()!=="web") return 1; let f=WEB_CYCLE.spdMul; if(hasRuneCond("webWard")) f=Math.min(f, WEB_CYCLE.runeSpdMul); if(hasRuneCond("akanWard")) f=Math.min(f, WEB_CYCLE.sigilSpdMul); return f; }
 function playerInWebZone62(){ if(!G||!G.player) return false; const zr=G.zoneRun; if(zr && (zr.lairId==="akan" || zr.zoneId==="akan")) return true; const l=LAIRS.find(x=>x.id==="akan"); if(!l) return false; const zd=zoneDef("akan"); const r=zd?zoneRadius(zd):500; return Math.hypot(G.player.x-l.x, G.player.y-l.y)<=r; }
@@ -26193,7 +26196,7 @@ function isHaitiType(x){ return _nhIn(HAITI_IDS,x); }
 function haitiGateOpen(){ return _nhGatePath("haitiGateOpen","legba","akan"); }
 function loaWarnS63(){ return (hasOp("guanlua63")) ? LOA_CYCLE.opWarnS : LOA_CYCLE.warnS; }
 function loaCycleS63(){ return LOA_CYCLE.calmS + loaWarnS63() + LOA_CYCLE.loaS; }
-function loaPhaseAt63(x){ if(x<LOA_CYCLE.calmS) return "calm"; if(x<LOA_CYCLE.calmS+loaWarnS63()) return "warn"; return "window"; }
+function loaPhaseAt63(x){ return _nhPhaseAt3(x,()=>LOA_CYCLE.calmS,()=>loaWarnS63(),"calm","warn","window"); }
 function haitiLoaPhase(){ if(!G||!haitiGateOpen()) return "calm"; return loaPhaseAt63((G.time||0)%loaCycleS63()); }
 function loaAtkMul63(e){ if(!e||!isHaitiType(e.type)) return 1; if(haitiLoaPhase()!=="window") return 1; let f=LOA_CYCLE.atkMul; if(gearTier("polu")>0) f=Math.min(f, LOA_CYCLE.gearAtkMul); if(hasRuneCond("loaWard")) f=Math.min(f, LOA_CYCLE.runeAtkMul); return f; }
 function loaMarkMul63(src){ if(!src||!isHaitiType(src.type)) return 1; if(haitiLoaPhase()!=="window") return 1; let m=LOA_CYCLE.markMul; if(hasRuneCond("loaWard")) m=Math.min(m, LOA_CYCLE.runeMarkMul); if(hasRuneCond("haitiWard")) m=Math.min(m, LOA_CYCLE.sigilMarkMul); return m; } /* WAVE-63-HAITI：盧阿窗標記傷 — 玩家受擊結算嗰點消費（印＝計） */
@@ -26247,7 +26250,7 @@ function isIgboType(x){ return _nhIn(IGBO_IDS,x); }
 function igboGateOpen(){ return _nhGatePath("igboGateOpen","amadioha","crossroads"); }
 function igboThunderWarnS64(){ return (hasOp("guanlei64")) ? THUNDER_CYCLE.opWarnS : THUNDER_CYCLE.warnS; }
 function igboThunderCycleS64(){ return THUNDER_CYCLE.calmS + igboThunderWarnS64() + THUNDER_CYCLE.thunderS; }
-function igboThunderPhaseAt64(x){ if(x<THUNDER_CYCLE.calmS) return "calm"; if(x<THUNDER_CYCLE.calmS+igboThunderWarnS64()) return "warn"; return "thunder"; }
+function igboThunderPhaseAt64(x){ return _nhPhaseAt3(x,()=>THUNDER_CYCLE.calmS,()=>igboThunderWarnS64(),"calm","warn","thunder"); }
 function igboThunderPhase64(){ if(!G||!igboGateOpen()) return "calm"; return igboThunderPhaseAt64((G.time||0)%igboThunderCycleS64()); }
 function igboThunderTeleS64(){ if(!G) return 0; const x=(G.time||0)%igboThunderCycleS64(); const ph=igboThunderPhaseAt64(x); if(ph==="calm") return Math.max(0, THUNDER_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, THUNDER_CYCLE.calmS+igboThunderWarnS64()-x); return Math.max(0, igboThunderCycleS64()-x); } /* WAVE-64-IGBO：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function igboThunderAtkMul64(e){ if(!e||!isIgboType(e.type)) return 1; if(igboThunderPhase64()!=="thunder") return 1; let f=THUNDER_CYCLE.atkMul; if(gearTier("polei64")>0) f=Math.min(f, THUNDER_CYCLE.gearAtkMul); if(hasRuneCond("igboWard")) f=Math.min(f, THUNDER_CYCLE.sigilAtkMul); return f; }
@@ -26303,7 +26306,7 @@ function isKushType(x){ return _nhIn(KUSH_IDS,x); }
 function kushGateOpen(){ return _nhGatePath("kushGateOpen","apedemak","igbo"); }
 function lionWarnS65(){ return (hasOp("guanhou65")) ? LION_CYCLE.opWarnS : LION_CYCLE.warnS; }
 function lionCycleS65(){ return LION_CYCLE.calmS + lionWarnS65() + LION_CYCLE.roarS; }
-function lionPhaseAt65(x){ if(x<LION_CYCLE.calmS) return "calm"; if(x<LION_CYCLE.calmS+lionWarnS65()) return "warn"; return "roar"; }
+function lionPhaseAt65(x){ return _nhPhaseAt3(x,()=>LION_CYCLE.calmS,()=>lionWarnS65(),"calm","warn","roar"); }
 function kushLionPhase(){ if(!G||!kushGateOpen()) return "calm"; return lionPhaseAt65((G.time||0)%lionCycleS65()); }
 function kushLionTeleS65(){ if(!G) return 0; const x=(G.time||0)%lionCycleS65(); const ph=lionPhaseAt65(x); if(ph==="calm") return Math.max(0, LION_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, LION_CYCLE.calmS+lionWarnS65()-x); return Math.max(0, lionCycleS65()-x); } /* WAVE-65-KUSH：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function lionAtkMul65(e){ if(!e||!isKushType(e.type)) return 1; if(kushLionPhase()!=="roar") return 1; let f=LION_CYCLE.atkMul; if(gearTier("pohou65")>0) f=Math.min(f, LION_CYCLE.gearAtkMul); if(hasRuneCond("roarWard")) f=Math.min(f, LION_CYCLE.runeAtkMul); return f; }
@@ -26350,7 +26353,7 @@ function isMadagascarType66(x){ return _nhIn(MADAGASCAR_IDS,x); }
 function madagascarGateOpen(){ return _nhGatePath("madagascarGateOpen","zanahary","igbo"); }
 function monsoonWarnS66(){ return (hasOp("guanfeng66")) ? MONSOON_CYCLE.opWarnS : MONSOON_CYCLE.warnS; }
 function monsoonCycleS66(){ return MONSOON_CYCLE.calmS + monsoonWarnS66() + MONSOON_CYCLE.windowS; }
-function monsoonPhaseAt66(x){ if(x<MONSOON_CYCLE.calmS) return "calm"; if(x<MONSOON_CYCLE.calmS+monsoonWarnS66()) return "warn"; return "monsoon"; }
+function monsoonPhaseAt66(x){ return _nhPhaseAt3(x,()=>MONSOON_CYCLE.calmS,()=>monsoonWarnS66(),"calm","warn","monsoon"); }
 function madagascarMonsoonPhase66(){ if(!G||!madagascarGateOpen()) return "calm"; return monsoonPhaseAt66((G.time||0)%monsoonCycleS66()); }
 function monsoonTeleS66(){ if(!G) return 0; const x=(G.time||0)%monsoonCycleS66(); const ph=monsoonPhaseAt66(x); if(ph==="calm") return Math.max(0, MONSOON_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, MONSOON_CYCLE.calmS+monsoonWarnS66()-x); return Math.max(0, monsoonCycleS66()-x); } /* WAVE-66-MADAGASCAR：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function monsoonAtkMul66(e){ if(!e||!isMadagascarType66(e.type)) return 1; if(madagascarMonsoonPhase66()!=="monsoon") return 1; let f=MONSOON_CYCLE.atkMul; if(gearTier("pofeng66")>0) f=Math.min(f, MONSOON_CYCLE.gearAtkMul); if(hasRuneCond("monsoonWard")) f=Math.min(f, MONSOON_CYCLE.runeAtkMul); return f; }
@@ -26448,7 +26451,7 @@ function isMandeType68(x){ return _nhIn(MANDE_IDS,x); }
 function mandeGateOpen(){ return _nhGatePath("mandeGateOpen","maangala","mictlan"); }
 function epicWarnS68(){ return (hasOp("guanshi68")) ? EPIC_CYCLE.opWarnS : EPIC_CYCLE.warnS; }
 function epicCycleS68(){ return EPIC_CYCLE.calmS + epicWarnS68() + EPIC_CYCLE.windowS; }
-function epicPhaseAt68(x){ if(x<EPIC_CYCLE.calmS) return "calm"; if(x<EPIC_CYCLE.calmS+epicWarnS68()) return "warn"; return "epic"; }
+function epicPhaseAt68(x){ return _nhPhaseAt3(x,()=>EPIC_CYCLE.calmS,()=>epicWarnS68(),"calm","warn","epic"); }
 function mandeEpicPhase68(){ if(!G||!mandeGateOpen()) return "calm"; return epicPhaseAt68((G.time||0)%epicCycleS68()); }
 function epicPhaseLeftS68(){ if(!G) return 0; const x=(G.time||0)%epicCycleS68(); const ph=epicPhaseAt68(x); if(ph==="calm") return Math.max(0, EPIC_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, EPIC_CYCLE.calmS+epicWarnS68()-x); return Math.max(0, epicCycleS68()-x); } /* WAVE-68-MANDE：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function epicAtkMul68(e){ if(!e||!isMandeType68(e.type)) return 1; if(mandeEpicPhase68()!=="epic") return 1; let f=EPIC_CYCLE.atkMul; if(gearTier("poshi68")>0) f=Math.min(f, EPIC_CYCLE.gearAtkMul); if(hasRuneCond("epicWard")) f=Math.min(f, EPIC_CYCLE.runeAtkMul); return f; }
@@ -26497,7 +26500,7 @@ function isLaosType69(x){ return _nhIn(LAOS_IDS,x); }
 function laosGateOpen(){ return _nhGatePath("laosGateOpen","phayain","mande"); }
 function mekongWarnS69(){ return (hasOp("guanchao69")) ? MEKONG_CYCLE.opWarnS : MEKONG_CYCLE.warnS; }
 function mekongCycleS69(){ return MEKONG_CYCLE.calmS + mekongWarnS69() + MEKONG_CYCLE.windowS; }
-function mekongPhaseAt69(x){ if(x<MEKONG_CYCLE.calmS) return "calm"; if(x<MEKONG_CYCLE.calmS+mekongWarnS69()) return "warn"; return "tide"; }
+function mekongPhaseAt69(x){ return _nhPhaseAt3(x,()=>MEKONG_CYCLE.calmS,()=>mekongWarnS69(),"calm","warn","tide"); }
 function laosMekongPhase69(){ if(!G||!laosGateOpen()) return "calm"; return mekongPhaseAt69((G.time||0)%mekongCycleS69()); }
 function mekongPhaseLeftS69(){ if(!G) return 0; const x=(G.time||0)%mekongCycleS69(); const ph=mekongPhaseAt69(x); if(ph==="calm") return Math.max(0, MEKONG_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, MEKONG_CYCLE.calmS+mekongWarnS69()-x); return Math.max(0, mekongCycleS69()-x); } /* WAVE-69-LAOS：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function mekongAtkMul69(e){ if(!e||!isLaosType69(e.type)) return 1; if(laosMekongPhase69()!=="tide") return 1; let f=MEKONG_CYCLE.atkMul; if(gearTier("pochao69")>0) f=Math.min(f, MEKONG_CYCLE.gearAtkMul); if(hasRuneCond("mekongWard")) f=Math.min(f, MEKONG_CYCLE.runeAtkMul); return f; }
@@ -26547,7 +26550,7 @@ function isZapotecType70(x){ return _nhIn(ZAPOTEC_IDS,x); }
 function zapotecGateOpen70(){ return _nhGatePath("zapotecGateOpen","cocijo","lanxang"); }
 function rainWarnS70(){ return (hasOp("guanyu70")) ? RAIN_CYCLE.opWarnS : RAIN_CYCLE.warnS; }
 function rainCycleS70(){ return RAIN_CYCLE.calmS + rainWarnS70() + RAIN_CYCLE.windowS; }
-function rainPhaseAt70(x){ if(x<RAIN_CYCLE.calmS) return "calm"; if(x<RAIN_CYCLE.calmS+rainWarnS70()) return "warn"; return "rain"; }
+function rainPhaseAt70(x){ return _nhPhaseAt3(x,()=>RAIN_CYCLE.calmS,()=>rainWarnS70(),"calm","warn","rain"); }
 function zapotecRainPhase70(){ if(!G||!zapotecGateOpen70()) return "calm"; return rainPhaseAt70((G.time||0)%rainCycleS70()); }
 function rainPhaseLeftS70(){ if(!G) return 0; const x=(G.time||0)%rainCycleS70(); const ph=rainPhaseAt70(x); if(ph==="calm") return Math.max(0, RAIN_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, RAIN_CYCLE.calmS+rainWarnS70()-x); return Math.max(0, rainCycleS70()-x); } /* WAVE-70-ZAPOTEC：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function rainAtkMul70(e){ if(!e||!isZapotecType70(e.type)) return 1; if(zapotecRainPhase70()!=="rain") return 1; let f=RAIN_CYCLE.atkMul; if(gearTier("porain70")>0) f=Math.min(f, RAIN_CYCLE.gearAtkMul); if(hasRuneCond("rainWard")) f=Math.min(f, RAIN_CYCLE.runeAtkMul); return f; }
@@ -26596,7 +26599,7 @@ function isSonghaiType71(x){ return _nhIn(SONGHAI_IDS,x); }
 function songhaiGateOpen71(){ return _nhGatePath("songhaiGateOpen","dongo","mitla"); }
 function nigerWarnS71(){ return (hasOp("guanchao71")) ? NIGER_CYCLE.opWarnS : NIGER_CYCLE.warnS; }
 function nigerCycleS71(){ return NIGER_CYCLE.calmS + nigerWarnS71() + NIGER_CYCLE.windowS; }
-function nigerPhaseAt71(x){ if(x<NIGER_CYCLE.calmS) return "calm"; if(x<NIGER_CYCLE.calmS+nigerWarnS71()) return "warn"; return "tide"; }
+function nigerPhaseAt71(x){ return _nhPhaseAt3(x,()=>NIGER_CYCLE.calmS,()=>nigerWarnS71(),"calm","warn","tide"); }
 function songhaiNigerPhase71(){ if(!G||!songhaiGateOpen71()) return "calm"; return nigerPhaseAt71((G.time||0)%nigerCycleS71()); }
 function nigerPhaseLeftS71(){ if(!G) return 0; const x=(G.time||0)%nigerCycleS71(); const ph=nigerPhaseAt71(x); if(ph==="calm") return Math.max(0, NIGER_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, NIGER_CYCLE.calmS+nigerWarnS71()-x); return Math.max(0, nigerCycleS71()-x); } /* WAVE-71-SONGHAI：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function nigerAtkMul71(e){ if(!e||!isSonghaiType71(e.type)) return 1; if(songhaiNigerPhase71()!=="tide") return 1; let f=NIGER_CYCLE.atkMul; if(gearTier("pochiao71")>0) f=Math.min(f, NIGER_CYCLE.gearAtkMul); if(hasRuneCond("nigerWard")) f=Math.min(f, NIGER_CYCLE.runeAtkMul); return f; }
@@ -26645,7 +26648,7 @@ function isShonaType72(x){ return _nhIn(SHONA_IDS,x); }
 function shonaGateOpen72(){ return _nhGatePath("shonaGateOpen","mwari","songhai"); }
 function mbiraWarnS72(){ return (hasOp("guanyun72")) ? MBIRA_CYCLE.opWarnS : MBIRA_CYCLE.warnS; }
 function mbiraCycleS72(){ return MBIRA_CYCLE.calmS + mbiraWarnS72() + MBIRA_CYCLE.windowS; }
-function mbiraPhaseAt72(x){ if(x<MBIRA_CYCLE.calmS) return "calm"; if(x<MBIRA_CYCLE.calmS+mbiraWarnS72()) return "warn"; return "rhythm"; }
+function mbiraPhaseAt72(x){ return _nhPhaseAt3(x,()=>MBIRA_CYCLE.calmS,()=>mbiraWarnS72(),"calm","warn","rhythm"); }
 function shonaMbiraPhase72(){ if(!G||!shonaGateOpen72()) return "calm"; return mbiraPhaseAt72((G.time||0)%mbiraCycleS72()); }
 function mbiraPhaseLeftS72(){ if(!G) return 0; const x=(G.time||0)%mbiraCycleS72(); const ph=mbiraPhaseAt72(x); if(ph==="calm") return Math.max(0, MBIRA_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, MBIRA_CYCLE.calmS+mbiraWarnS72()-x); return Math.max(0, mbiraCycleS72()-x); } /* WAVE-72-SHONA：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function mbiraAtkMul72(e){ if(!e||!isShonaType72(e.type)) return 1; if(shonaMbiraPhase72()!=="rhythm") return 1; let f=MBIRA_CYCLE.atkMul; if(gearTier("poyun72")>0) f=Math.min(f, MBIRA_CYCLE.gearAtkMul); if(hasRuneCond("mbiraWard")) f=Math.min(f, MBIRA_CYCLE.runeAtkMul); return f; }
@@ -26694,7 +26697,7 @@ function isNepalType73(x){ return _nhIn(NEPAL_IDS,x); }
 function nepalGateOpen73(){ return _nhGatePath("nepalGateOpen","bhairab73","mwari"); }
 function avalancheWarnS73(){ return (hasOp("guanxue73")) ? AVALANCHE_CYCLE.opWarnS : AVALANCHE_CYCLE.warnS; }
 function avalancheCycleS73(){ return AVALANCHE_CYCLE.calmS + avalancheWarnS73() + AVALANCHE_CYCLE.windowS; }
-function avalanchePhaseAt73(x){ if(x<AVALANCHE_CYCLE.calmS) return "calm"; if(x<AVALANCHE_CYCLE.calmS+avalancheWarnS73()) return "warn"; return "avalanche"; }
+function avalanchePhaseAt73(x){ return _nhPhaseAt3(x,()=>AVALANCHE_CYCLE.calmS,()=>avalancheWarnS73(),"calm","warn","avalanche"); }
 function nepalAvalanchePhase73(){ if(!G||!nepalGateOpen73()) return "calm"; return avalanchePhaseAt73((G.time||0)%avalancheCycleS73()); }
 function avalanchePhaseLeftS73(){ if(!G) return 0; const x=(G.time||0)%avalancheCycleS73(); const ph=avalanchePhaseAt73(x); if(ph==="calm") return Math.max(0, AVALANCHE_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, AVALANCHE_CYCLE.calmS+avalancheWarnS73()-x); return Math.max(0, avalancheCycleS73()-x); } /* WAVE-73-NEPAL：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function avalancheAtkMul73(e){ if(!e||!isNepalType73(e.type)) return 1; if(nepalAvalanchePhase73()!=="avalanche") return 1; let f=AVALANCHE_CYCLE.atkMul; if(gearTier("poxue73")>0) f=Math.min(f, AVALANCHE_CYCLE.gearAtkMul); if(hasRuneCond("avalancheWard")) f=Math.min(f, AVALANCHE_CYCLE.runeAtkMul); return f; }
@@ -26743,7 +26746,7 @@ function isBengalType74(x){ return _nhIn(BENGAL_IDS,x); }
 function bengalGateOpen74(){ return _nhGatePath("bengalGateOpen","dakshinrai74","himalaya"); }
 function tideWarnS74(){ return (hasOp("guanchao74")) ? TIDE_CYCLE.opWarnS : TIDE_CYCLE.warnS; }
 function tideCycleS74(){ return TIDE_CYCLE.calmS + tideWarnS74() + TIDE_CYCLE.windowS; }
-function tidePhaseAt74(x){ if(x<TIDE_CYCLE.calmS) return "calm"; if(x<TIDE_CYCLE.calmS+tideWarnS74()) return "warn"; return "tide"; }
+function tidePhaseAt74(x){ return _nhPhaseAt3(x,()=>TIDE_CYCLE.calmS,()=>tideWarnS74(),"calm","warn","tide"); }
 function bengalTidePhase74(){ if(!G||!bengalGateOpen74()) return "calm"; return tidePhaseAt74((G.time||0)%tideCycleS74()); }
 function tidePhaseLeftS74(){ if(!G) return 0; const x=(G.time||0)%tideCycleS74(); const ph=tidePhaseAt74(x); if(ph==="calm") return Math.max(0, TIDE_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, TIDE_CYCLE.calmS+tideWarnS74()-x); return Math.max(0, tideCycleS74()-x); } /* WAVE-74-BENGAL：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function tideAtkMul74(e){ if(!e||!isBengalType74(e.type)) return 1; if(bengalTidePhase74()!=="tide") return 1; let f=TIDE_CYCLE.atkMul; if(gearTier("pochao74")>0) f=Math.min(f, TIDE_CYCLE.gearAtkMul); if(hasRuneCond("tideWard74")) f=Math.min(f, TIDE_CYCLE.runeAtkMul); return f; }
@@ -26793,7 +26796,7 @@ function isTamilType75(x){ return _nhIn(TAMIL_IDS,x); }
 function tamilGateOpen75(){ return _nhGatePath("tamilGateOpen","murugan75","sundarban"); }
 function festWarnS75(){ return (hasOp("guanfest75")) ? THIRUVIZHA_CYCLE.opWarnS : THIRUVIZHA_CYCLE.warnS; }
 function festCycleS75(){ return THIRUVIZHA_CYCLE.calmS + festWarnS75() + THIRUVIZHA_CYCLE.windowS; }
-function festPhaseAt75(x){ if(x<THIRUVIZHA_CYCLE.calmS) return "calm"; if(x<THIRUVIZHA_CYCLE.calmS+festWarnS75()) return "warn"; return "fest"; }
+function festPhaseAt75(x){ return _nhPhaseAt3(x,()=>THIRUVIZHA_CYCLE.calmS,()=>festWarnS75(),"calm","warn","fest"); }
 function tamilFestPhase75(){ if(!G||!tamilGateOpen75()) return "calm"; return festPhaseAt75((G.time||0)%festCycleS75()); }
 function festPhaseLeftS75(){ if(!G) return 0; const x=(G.time||0)%festCycleS75(); const ph=festPhaseAt75(x); if(ph==="calm") return Math.max(0, THIRUVIZHA_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, THIRUVIZHA_CYCLE.calmS+festWarnS75()-x); return Math.max(0, festCycleS75()-x); } /* WAVE-75-TAMIL：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function festAtkMul75(e){ if(!e||!isTamilType75(e.type)) return 1; if(tamilFestPhase75()!=="fest") return 1; let f=THIRUVIZHA_CYCLE.atkMul; if(gearTier("pofest75")>0) f=Math.min(f, THIRUVIZHA_CYCLE.gearAtkMul); if(hasRuneCond("festWard75")) f=Math.min(f, THIRUVIZHA_CYCLE.runeAtkMul); return f; }
@@ -26842,7 +26845,7 @@ function isMapucheType76(x){ return _nhIn(MAPUCHE_IDS,x); }
 function mapucheGateOpen76(){ return _nhGatePath("mapucheGateOpen","ngenechen76","tamil"); }
 function pillanWarnS76(){ return (hasOp("guanstorm76")) ? PILLAN_CYCLE.opWarnS : PILLAN_CYCLE.warnS; }
 function pillanCycleS76(){ return PILLAN_CYCLE.calmS + pillanWarnS76() + PILLAN_CYCLE.windowS; }
-function pillanPhaseAt76(x){ if(x<PILLAN_CYCLE.calmS) return "calm"; if(x<PILLAN_CYCLE.calmS+pillanWarnS76()) return "warn"; return "storm"; }
+function pillanPhaseAt76(x){ return _nhPhaseAt3(x,()=>PILLAN_CYCLE.calmS,()=>pillanWarnS76(),"calm","warn","storm"); }
 function mapuchePillanPhase76(){ if(!G||!mapucheGateOpen76()) return "calm"; return pillanPhaseAt76((G.time||0)%pillanCycleS76()); }
 function pillanPhaseLeftS76(){ if(!G) return 0; const x=(G.time||0)%pillanCycleS76(); const ph=pillanPhaseAt76(x); if(ph==="calm") return Math.max(0, PILLAN_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, PILLAN_CYCLE.calmS+pillanWarnS76()-x); return Math.max(0, pillanCycleS76()-x); } /* WAVE-76-MAPUCHE：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function pillanAtkMul76(e){ if(!e||!isMapucheType76(e.type)) return 1; if(mapuchePillanPhase76()!=="storm") return 1; let f=PILLAN_CYCLE.atkMul; if(gearTier("postorm76")>0) f=Math.min(f, PILLAN_CYCLE.gearAtkMul); if(hasRuneCond("pillanWard76")) f=Math.min(f, PILLAN_CYCLE.runeAtkMul); return f; }
@@ -26891,7 +26894,7 @@ function isRomaniaType77(x){ return _nhIn(ROMANIA_IDS,x); }
 function romaniaGateOpen77(){ return _nhGatePath("transylvaniaGateOpen77","zalmoxis77","mapuche"); }
 function bloodmoonWarnS77(){ return (hasOp("guanyue77")) ? BLOODMOON_CYCLE.opWarnS : BLOODMOON_CYCLE.warnS; }
 function bloodmoonCycleS77(){ return BLOODMOON_CYCLE.calmS + bloodmoonWarnS77() + BLOODMOON_CYCLE.windowS; }
-function bloodmoonPhaseAt77(x){ if(x<BLOODMOON_CYCLE.calmS) return "calm"; if(x<BLOODMOON_CYCLE.calmS+bloodmoonWarnS77()) return "warn"; return "blood"; }
+function bloodmoonPhaseAt77(x){ return _nhPhaseAt3(x,()=>BLOODMOON_CYCLE.calmS,()=>bloodmoonWarnS77(),"calm","warn","blood"); }
 function romaniaBloodmoonPhase77(){ if(!G||!romaniaGateOpen77()) return "calm"; return bloodmoonPhaseAt77((G.time||0)%bloodmoonCycleS77()); }
 function bloodmoonPhaseLeftS77(){ if(!G) return 0; const x=(G.time||0)%bloodmoonCycleS77(); const ph=bloodmoonPhaseAt77(x); if(ph==="calm") return Math.max(0, BLOODMOON_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, BLOODMOON_CYCLE.calmS+bloodmoonWarnS77()-x); return Math.max(0, bloodmoonCycleS77()-x); } /* WAVE-77-ROMANIA：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function bloodmoonAtkMul77(e){ if(!e||!isRomaniaType77(e.type)) return 1; if(romaniaBloodmoonPhase77()!=="blood") return 1; let f=BLOODMOON_CYCLE.atkMul; if(gearTier("poyue77")>0) f=Math.min(f, BLOODMOON_CYCLE.gearAtkMul); if(hasRuneCond("bloodmoonWard77")) f=Math.min(f, BLOODMOON_CYCLE.runeAtkMul); return f; }
@@ -26940,7 +26943,7 @@ function isAlbaniaType78(x){ return _nhIn(ALBANIA_IDS,x); }
 function albaniaGateOpen78(){ return _nhGatePath("albaniaGateOpen78","perendi78","transylvania"); }
 function oraWarnS78(){ return (hasOp("guanfate78")) ? ORA_CYCLE.opWarnS : ORA_CYCLE.warnS; }
 function oraCycleS78(){ return ORA_CYCLE.calmS + oraWarnS78() + ORA_CYCLE.windowS; }
-function oraPhaseAt78(x){ if(x<ORA_CYCLE.calmS) return "calm"; if(x<ORA_CYCLE.calmS+oraWarnS78()) return "warn"; return "fate"; }
+function oraPhaseAt78(x){ return _nhPhaseAt3(x,()=>ORA_CYCLE.calmS,()=>oraWarnS78(),"calm","warn","fate"); }
 function albaniaOraPhase78(){ if(!G||!albaniaGateOpen78()) return "calm"; return oraPhaseAt78((G.time||0)%oraCycleS78()); }
 function oraPhaseLeftS78(){ if(!G) return 0; const x=(G.time||0)%oraCycleS78(); const ph=oraPhaseAt78(x); if(ph==="calm") return Math.max(0, ORA_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, ORA_CYCLE.calmS+oraWarnS78()-x); return Math.max(0, oraCycleS78()-x); } /* WAVE-78-ALBANIA：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function oraAtkMul78(e){ if(!e||!isAlbaniaType78(e.type)) return 1; if(albaniaOraPhase78()!=="fate") return 1; let f=ORA_CYCLE.atkMul; if(gearTier("pofate78")>0) f=Math.min(f, ORA_CYCLE.gearAtkMul); if(hasRuneCond("fateWard78")) f=Math.min(f, ORA_CYCLE.runeAtkMul); return f; }
@@ -26988,7 +26991,7 @@ function isWalesType79(x){ return _nhIn(WALES_IDS,x); }
 function walesGateOpen79(){ return _nhGatePath("walesGateOpen79","rhiannon79","albania"); }
 function annwnWarnS79(){ return (hasOp("guanannwn79")) ? ANNWN_CYCLE.opWarnS : ANNWN_CYCLE.warnS; }
 function annwnCycleS79(){ return ANNWN_CYCLE.calmS + annwnWarnS79() + ANNWN_CYCLE.windowS; }
-function annwnPhaseAt79(x){ if(x<ANNWN_CYCLE.calmS) return "calm"; if(x<ANNWN_CYCLE.calmS+annwnWarnS79()) return "warn"; return "annwn"; }
+function annwnPhaseAt79(x){ return _nhPhaseAt3(x,()=>ANNWN_CYCLE.calmS,()=>annwnWarnS79(),"calm","warn","annwn"); }
 function walesAnnwnPhase79(){ if(!G||!walesGateOpen79()) return "calm"; return annwnPhaseAt79((G.time||0)%annwnCycleS79()); }
 function annwnPhaseLeftS79(){ if(!G) return 0; const x=(G.time||0)%annwnCycleS79(); const ph=annwnPhaseAt79(x); if(ph==="calm") return Math.max(0, ANNWN_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, ANNWN_CYCLE.calmS+annwnWarnS79()-x); return Math.max(0, annwnCycleS79()-x); } /* WAVE-79-WALES：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function annwnAtkMul79(e){ if(!e||!isWalesType79(e.type)) return 1; if(walesAnnwnPhase79()!=="annwn") return 1; let f=ANNWN_CYCLE.atkMul; if(gearTier("poannwn79")>0) f=Math.min(f, ANNWN_CYCLE.gearAtkMul); if(hasRuneCond("annwnWard79")) f=Math.min(f, ANNWN_CYCLE.runeAtkMul); return f; }
@@ -27036,7 +27039,7 @@ function isScotType80(x){ return _nhIn(SCOT_IDS,x); }
 function scotGateOpen80(){ return _nhGatePath("scotGateOpen80","cailleach80","wales"); }
 function mistWarnS80(){ return (hasOp("guanmist80")) ? MIST_CYCLE.opWarnS : MIST_CYCLE.warnS; }
 function mistCycleS80(){ return MIST_CYCLE.calmS + mistWarnS80() + MIST_CYCLE.windowS; }
-function mistPhaseAt80(x){ if(x<MIST_CYCLE.calmS) return "calm"; if(x<MIST_CYCLE.calmS+mistWarnS80()) return "warn"; return "mist"; }
+function mistPhaseAt80(x){ return _nhPhaseAt3(x,()=>MIST_CYCLE.calmS,()=>mistWarnS80(),"calm","warn","mist"); }
 function scotMistPhase80(){ if(!G||!scotGateOpen80()) return "calm"; return mistPhaseAt80((G.time||0)%mistCycleS80()); }
 function mistPhaseLeftS80(){ if(!G) return 0; const x=(G.time||0)%mistCycleS80(); const ph=mistPhaseAt80(x); if(ph==="calm") return Math.max(0, MIST_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, MIST_CYCLE.calmS+mistWarnS80()-x); return Math.max(0, mistCycleS80()-x); } /* WAVE-80-SCOTLAND：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function mistAtkMul80(e){ if(!e||!isScotType80(e.type)) return 1; if(scotMistPhase80()!=="mist") return 1; let f=MIST_CYCLE.atkMul; if(gearTier("pomist80")>0) f=Math.min(f, MIST_CYCLE.gearAtkMul); if(hasRuneCond("mistWard80")) f=Math.min(f, MIST_CYCLE.runeAtkMul); return f; }
@@ -27085,7 +27088,7 @@ function isIrelandType81(x){ return _nhIn(IRE_IDS,x); }
 function irelandGateOpen81(){ return _nhGatePath("irelandGateOpen81","brigid81","scotland"); }
 function sidheWarnS81(){ return (hasOp("guansidhe81")) ? SIDHE_CYCLE.opWarnS : SIDHE_CYCLE.warnS; }
 function sidheCycleS81(){ return SIDHE_CYCLE.calmS + sidheWarnS81() + SIDHE_CYCLE.windowS; }
-function sidhePhaseAt81(x){ if(x<SIDHE_CYCLE.calmS) return "calm"; if(x<SIDHE_CYCLE.calmS+sidheWarnS81()) return "warn"; return "sidhe"; }
+function sidhePhaseAt81(x){ return _nhPhaseAt3(x,()=>SIDHE_CYCLE.calmS,()=>sidheWarnS81(),"calm","warn","sidhe"); }
 function irelandSidhePhase81(){ if(!G||!irelandGateOpen81()) return "calm"; return sidhePhaseAt81((G.time||0)%sidheCycleS81()); }
 function sidhePhaseLeftS81(){ if(!G) return 0; const x=(G.time||0)%sidheCycleS81(); const ph=sidhePhaseAt81(x); if(ph==="calm") return Math.max(0, SIDHE_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, SIDHE_CYCLE.calmS+sidheWarnS81()-x); return Math.max(0, sidheCycleS81()-x); } /* WAVE-81-IRELAND：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function sidheAtkMul81(e){ if(!e||!isIrelandType81(e.type)) return 1; if(irelandSidhePhase81()!=="sidhe") return 1; let f=SIDHE_CYCLE.atkMul; if(gearTier("posidhe81")>0) f=Math.min(f, SIDHE_CYCLE.gearAtkMul); if(hasRuneCond("sidheWard81")) f=Math.min(f, SIDHE_CYCLE.runeAtkMul); return f; }
@@ -27135,7 +27138,7 @@ function isPolandType82(x){ return _nhIn(POL_IDS,x); }
 function polandGateOpen82(){ return _nhGatePath("polandGateOpen82","krakus82","ireland"); }
 function vistulaWarnS82(){ return (hasOp("guan-vistula82")) ? VISTULA_CYCLE.opWarnS : VISTULA_CYCLE.warnS; }
 function vistulaCycleS82(){ return VISTULA_CYCLE.calmS + vistulaWarnS82() + VISTULA_CYCLE.windowS; }
-function vistulaPhaseAt82(x){ if(x<VISTULA_CYCLE.calmS) return "calm"; if(x<VISTULA_CYCLE.calmS+vistulaWarnS82()) return "warn"; return "river"; }
+function vistulaPhaseAt82(x){ return _nhPhaseAt3(x,()=>VISTULA_CYCLE.calmS,()=>vistulaWarnS82(),"calm","warn","river"); }
 function polandVistulaPhase82(){ if(!G||!polandGateOpen82()) return "calm"; return vistulaPhaseAt82((G.time||0)%vistulaCycleS82()); }
 function vistulaPhaseLeftS82(){ if(!G) return 0; const x=(G.time||0)%vistulaCycleS82(); const ph=vistulaPhaseAt82(x); if(ph==="calm") return Math.max(0, VISTULA_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, VISTULA_CYCLE.calmS+vistulaWarnS82()-x); return Math.max(0, vistulaCycleS82()-x); } /* WAVE-82-POLAND：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function vistulaAtkMul82(e){ if(!e||!isPolandType82(e.type)) return 1; if(polandVistulaPhase82()!=="river") return 1; let f=VISTULA_CYCLE.atkMul; if(gearTier("po-vistula82")>0) f=Math.min(f, VISTULA_CYCLE.gearAtkMul); if(hasRuneCond("vistulaWard82")) f=Math.min(f, VISTULA_CYCLE.runeAtkMul); return f; }
@@ -27184,7 +27187,7 @@ function isBulgariaType83(x){ return _nhIn(BG_IDS,x); }
 function bulgariaGateOpen83(){ return _nhGatePath("bulgariaGateOpen83","marko83","poland"); }
 function samodivaWarnS83(){ return (hasOp("guan-samodiva83")) ? SAMODIVA_CYCLE.opWarnS : SAMODIVA_CYCLE.warnS; }
 function samodivaCycleS83(){ return SAMODIVA_CYCLE.calmS + samodivaWarnS83() + SAMODIVA_CYCLE.windowS; }
-function samodivaPhaseAt83(x){ if(x<SAMODIVA_CYCLE.calmS) return "calm"; if(x<SAMODIVA_CYCLE.calmS+samodivaWarnS83()) return "warn"; return "dance"; }
+function samodivaPhaseAt83(x){ return _nhPhaseAt3(x,()=>SAMODIVA_CYCLE.calmS,()=>samodivaWarnS83(),"calm","warn","dance"); }
 function bulgariaSamodivaPhase83(){ if(!G||!bulgariaGateOpen83()) return "calm"; return samodivaPhaseAt83((G.time||0)%samodivaCycleS83()); }
 function samodivaPhaseLeftS83(){ if(!G) return 0; const x=(G.time||0)%samodivaCycleS83(); const ph=samodivaPhaseAt83(x); if(ph==="calm") return Math.max(0, SAMODIVA_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, SAMODIVA_CYCLE.calmS+samodivaWarnS83()-x); return Math.max(0, samodivaCycleS83()-x); } /* WAVE-83-BULGARIA：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function samodivaAtkMul83(e){ if(!e||!isBulgariaType83(e.type)) return 1; if(bulgariaSamodivaPhase83()!=="dance") return 1; let f=SAMODIVA_CYCLE.atkMul; if(gearTier("po-samodiva83")>0) f=Math.min(f, SAMODIVA_CYCLE.gearAtkMul); if(hasRuneCond("samodivaWard83")) f=Math.min(f, SAMODIVA_CYCLE.runeAtkMul); return f; }
@@ -27235,7 +27238,7 @@ function isSerbiaType84(x){ return _nhIn(SR_IDS,x); }
 function serbiaGateOpen84(){ return _nhGatePath("serbiaGateOpen84","svetovid84","bulgaria"); }
 function koloWarnS84(){ return (hasOp("guan-kolo84")) ? KOLO_CYCLE.opWarnS : KOLO_CYCLE.warnS; }
 function koloCycleS84(){ return KOLO_CYCLE.calmS + koloWarnS84() + KOLO_CYCLE.windowS; }
-function koloPhaseAt84(x){ if(x<KOLO_CYCLE.calmS) return "calm"; if(x<KOLO_CYCLE.calmS+koloWarnS84()) return "warn"; return "dance"; }
+function koloPhaseAt84(x){ return _nhPhaseAt3(x,()=>KOLO_CYCLE.calmS,()=>koloWarnS84(),"calm","warn","dance"); }
 function serbiaKoloPhase84(){ if(!G||!serbiaGateOpen84()) return "calm"; return koloPhaseAt84((G.time||0)%koloCycleS84()); }
 function koloPhaseLeftS84(){ if(!G) return 0; const x=(G.time||0)%koloCycleS84(); const ph=koloPhaseAt84(x); if(ph==="calm") return Math.max(0, KOLO_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, KOLO_CYCLE.calmS+koloWarnS84()-x); return Math.max(0, koloCycleS84()-x); } /* WAVE-84-SERBIA：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function koloAtkMul84(e){ if(!e||!isSerbiaType84(e.type)) return 1; if(serbiaKoloPhase84()!=="dance") return 1; let f=KOLO_CYCLE.atkMul; if(gearTier("po-kolo84")>0) f=Math.min(f, KOLO_CYCLE.gearAtkMul); if(hasRuneCond("koloWard84")) f=Math.min(f, KOLO_CYCLE.runeAtkMul); return f; }
@@ -27286,7 +27289,7 @@ function isCroatiaType85(x){ return _nhIn(CR_IDS,x); }
 function croatiaGateOpen85(){ return _nhGatePath("croatiaGateOpen85","jarilo85","serbia"); }
 function buraWarnS85(){ return (hasOp("guan-bura85")) ? BURA_CYCLE.opWarnS : BURA_CYCLE.warnS; }
 function buraCycleS85(){ return BURA_CYCLE.calmS + buraWarnS85() + BURA_CYCLE.windowS; }
-function buraPhaseAt85(x){ if(x<BURA_CYCLE.calmS) return "calm"; if(x<BURA_CYCLE.calmS+buraWarnS85()) return "warn"; return "wind"; }
+function buraPhaseAt85(x){ return _nhPhaseAt3(x,()=>BURA_CYCLE.calmS,()=>buraWarnS85(),"calm","warn","wind"); }
 function croatiaBuraPhase85(){ if(!G||!croatiaGateOpen85()) return "calm"; return buraPhaseAt85((G.time||0)%buraCycleS85()); }
 function buraPhaseLeftS85(){ if(!G) return 0; const x=(G.time||0)%buraCycleS85(); const ph=buraPhaseAt85(x); if(ph==="calm") return Math.max(0, BURA_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, BURA_CYCLE.calmS+buraWarnS85()-x); return Math.max(0, buraCycleS85()-x); } /* WAVE-85-CROATIA：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function buraAtkMul85(e){ if(!e||!isCroatiaType85(e.type)) return 1; if(croatiaBuraPhase85()!=="wind") return 1; let f=BURA_CYCLE.atkMul; if(gearTier("po-bura85")>0) f=Math.min(f, BURA_CYCLE.gearAtkMul); if(hasRuneCond("buraWard85")) f=Math.min(f, BURA_CYCLE.runeAtkMul); return f; }
@@ -27335,7 +27338,7 @@ function isSloveniaType86(x){ return _nhIn(SL_IDS,x); }
 function sloveniaGateOpen86(){ return _nhGatePath("sloveniaGateOpen86","vesna86","croatia"); }
 function kurentWarnS86(){ return (hasOp("guan-kurent86")) ? KURENT_CYCLE.opWarnS : KURENT_CYCLE.warnS; }
 function kurentCycleS86(){ return KURENT_CYCLE.calmS + kurentWarnS86() + KURENT_CYCLE.windowS; }
-function kurentPhaseAt86(x){ if(x<KURENT_CYCLE.calmS) return "calm"; if(x<KURENT_CYCLE.calmS+kurentWarnS86()) return "warn"; return "carnival"; }
+function kurentPhaseAt86(x){ return _nhPhaseAt3(x,()=>KURENT_CYCLE.calmS,()=>kurentWarnS86(),"calm","warn","carnival"); }
 function sloveniaKurentPhase86(){ if(!G||!sloveniaGateOpen86()) return "calm"; return kurentPhaseAt86((G.time||0)%kurentCycleS86()); }
 function kurentPhaseLeftS86(){ if(!G) return 0; const x=(G.time||0)%kurentCycleS86(); const ph=kurentPhaseAt86(x); if(ph==="calm") return Math.max(0, KURENT_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, KURENT_CYCLE.calmS+kurentWarnS86()-x); return Math.max(0, kurentCycleS86()-x); } /* WAVE-86-SLOVENIA：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function kurentAtkMul86(e){ if(!e||!isSloveniaType86(e.type)) return 1; if(sloveniaKurentPhase86()!=="carnival") return 1; let f=KURENT_CYCLE.atkMul; if(gearTier("po-kurent86")>0) f=Math.min(f, KURENT_CYCLE.gearAtkMul); if(hasRuneCond("kurentWard86")) f=Math.min(f, KURENT_CYCLE.runeAtkMul); return f; }
@@ -27383,7 +27386,7 @@ function isBosniaType87(x){ return _nhIn(BN_IDS,x); }
 function bosniaGateOpen87(){ return _nhGatePath("bosniaGateOpen87","dazbog87","slovenia"); }
 function sevdaWarnS87(){ return (hasOp("guan-sevdah87")) ? SEVDAH_CYCLE.opWarnS : SEVDAH_CYCLE.warnS; }
 function sevdaCycleS87(){ return SEVDAH_CYCLE.calmS + sevdaWarnS87() + SEVDAH_CYCLE.windowS; }
-function sevdaPhaseAt87(x){ if(x<SEVDAH_CYCLE.calmS) return "calm"; if(x<SEVDAH_CYCLE.calmS+sevdaWarnS87()) return "warn"; return "sevda"; }
+function sevdaPhaseAt87(x){ return _nhPhaseAt3(x,()=>SEVDAH_CYCLE.calmS,()=>sevdaWarnS87(),"calm","warn","sevda"); }
 function bosniaSevdaPhase87(){ if(!G||!bosniaGateOpen87()) return "calm"; return sevdaPhaseAt87((G.time||0)%sevdaCycleS87()); }
 function sevdaPhaseLeftS87(){ if(!G) return 0; const x=(G.time||0)%sevdaCycleS87(); const ph=sevdaPhaseAt87(x); if(ph==="calm") return Math.max(0, SEVDAH_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, SEVDAH_CYCLE.calmS+sevdaWarnS87()-x); return Math.max(0, sevdaCycleS87()-x); } /* WAVE-87-BOSNIA：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function sevdaAtkMul87(e){ if(!e||!isBosniaType87(e.type)) return 1; if(bosniaSevdaPhase87()!=="sevda") return 1; let f=SEVDAH_CYCLE.atkMul; if(gearTier("po-sevdah87")>0) f=Math.min(f, SEVDAH_CYCLE.gearAtkMul); if(hasRuneCond("sevdaWard87")) f=Math.min(f, SEVDAH_CYCLE.runeAtkMul); return f; }
@@ -27431,7 +27434,7 @@ function isMontenegroType88(x){ return _nhIn(MN_IDS,x); }
 function montenegroGateOpen88(){ return _nhGatePath("montenegroGateOpen88","perun88","bosnia"); }
 function oroWarnS88(){ return (hasOp("guan-oro88")) ? ORO_CYCLE.opWarnS : ORO_CYCLE.warnS; }
 function oroCycleS88(){ return ORO_CYCLE.calmS + oroWarnS88() + ORO_CYCLE.windowS; }
-function oroPhaseAt88(x){ if(x<ORO_CYCLE.calmS) return "calm"; if(x<ORO_CYCLE.calmS+oroWarnS88()) return "warn"; return "oro"; }
+function oroPhaseAt88(x){ return _nhPhaseAt3(x,()=>ORO_CYCLE.calmS,()=>oroWarnS88(),"calm","warn","oro"); }
 function montenegroOroPhase88(){ if(!G||!montenegroGateOpen88()) return "calm"; return oroPhaseAt88((G.time||0)%oroCycleS88()); }
 function oroPhaseLeftS88(){ if(!G) return 0; const x=(G.time||0)%oroCycleS88(); const ph=oroPhaseAt88(x); if(ph==="calm") return Math.max(0, ORO_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, ORO_CYCLE.calmS+oroWarnS88()-x); return Math.max(0, oroCycleS88()-x); } /* WAVE-88-MONTENEGRO：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function oroAtkMul88(e){ if(!e||!isMontenegroType88(e.type)) return 1; if(montenegroOroPhase88()!=="oro") return 1; let f=ORO_CYCLE.atkMul; if(gearTier("po-oro88")>0) f=Math.min(f, ORO_CYCLE.gearAtkMul); if(hasRuneCond("oroWard88")) f=Math.min(f, ORO_CYCLE.runeAtkMul); return f; }
@@ -27481,7 +27484,7 @@ function isMacedoniaType89(x){ return _nhIn(MK_IDS,x); }
 function macedoniaGateOpen89(){ return _nhGatePath("macedoniaGateOpen89","svetinaum89","montenegro"); }
 function pelisterWarnS89(){ return (hasOp("guan-pelister89")) ? PELISTER_CYCLE.opWarnS : PELISTER_CYCLE.warnS; }
 function pelisterCycleS89(){ return PELISTER_CYCLE.calmS + pelisterWarnS89() + PELISTER_CYCLE.windowS; }
-function pelisterPhaseAt89(x){ if(x<PELISTER_CYCLE.calmS) return "calm"; if(x<PELISTER_CYCLE.calmS+pelisterWarnS89()) return "warn"; return "pelister"; }
+function pelisterPhaseAt89(x){ return _nhPhaseAt3(x,()=>PELISTER_CYCLE.calmS,()=>pelisterWarnS89(),"calm","warn","pelister"); }
 function macedoniaPelisterPhase89(){ if(!G||!macedoniaGateOpen89()) return "calm"; return pelisterPhaseAt89((G.time||0)%pelisterCycleS89()); }
 function pelisterPhaseLeftS89(){ if(!G) return 0; const x=(G.time||0)%pelisterCycleS89(); const ph=pelisterPhaseAt89(x); if(ph==="calm") return Math.max(0, PELISTER_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, PELISTER_CYCLE.calmS+pelisterWarnS89()-x); return Math.max(0, pelisterCycleS89()-x); } /* WAVE-89-MACEDONIA：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function pelisterAtkMul89(e){ if(!e||!isMacedoniaType89(e.type)) return 1; if(macedoniaPelisterPhase89()!=="pelister") return 1; let f=PELISTER_CYCLE.atkMul; if(gearTier("po-pelister89")>0) f=Math.min(f, PELISTER_CYCLE.gearAtkMul); if(hasRuneCond("pelisterWard89")) f=Math.min(f, PELISTER_CYCLE.runeAtkMul); return f; }
@@ -27530,7 +27533,7 @@ function isGaliciaType90(x){ return _nhIn(GA_IDS,x); }
 function galiciaGateOpen90(){ return _nhGatePath("galiciaGateOpen90","breogan90","macedonia"); }
 function companaWarnS90(){ return (hasOp("guan-compana90")) ? COMPANA_CYCLE.opWarnS : COMPANA_CYCLE.warnS; }
 function companaCycleS90(){ return COMPANA_CYCLE.calmS + companaWarnS90() + COMPANA_CYCLE.windowS; }
-function companaPhaseAt90(x){ if(x<COMPANA_CYCLE.calmS) return "calm"; if(x<COMPANA_CYCLE.calmS+companaWarnS90()) return "warn"; return "compana"; }
+function companaPhaseAt90(x){ return _nhPhaseAt3(x,()=>COMPANA_CYCLE.calmS,()=>companaWarnS90(),"calm","warn","compana"); }
 function galiciaCompanaPhase90(){ if(!G||!galiciaGateOpen90()) return "calm"; return companaPhaseAt90((G.time||0)%companaCycleS90()); }
 function companaPhaseLeftS90(){ if(!G) return 0; const x=(G.time||0)%companaCycleS90(); const ph=companaPhaseAt90(x); if(ph==="calm") return Math.max(0, COMPANA_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, COMPANA_CYCLE.calmS+companaWarnS90()-x); return Math.max(0, companaCycleS90()-x); } /* WAVE-90-GALICIA：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function companaAtkMul90(e){ if(!e||!isGaliciaType90(e.type)) return 1; if(galiciaCompanaPhase90()!=="compana") return 1; let f=COMPANA_CYCLE.atkMul; if(gearTier("po-compana90")>0) f=Math.min(f, COMPANA_CYCLE.gearAtkMul); if(hasRuneCond("companaWard90")) f=Math.min(f, COMPANA_CYCLE.runeAtkMul); return f; }
@@ -27580,7 +27583,7 @@ function isIcelandType91(x){ return _nhIn(IC_IDS,x); }
 function icelandGateOpen91(){ return _nhGatePath("icelandGateOpen91","aegir91","galicia"); }
 function hulduWarnS91(){ return (hasOp("guan-huldu91")) ? HULDU_CYCLE.opWarnS : HULDU_CYCLE.warnS; }
 function hulduCycleS91(){ return HULDU_CYCLE.calmS + hulduWarnS91() + HULDU_CYCLE.windowS; }
-function hulduPhaseAt91(x){ if(x<HULDU_CYCLE.calmS) return "calm"; if(x<HULDU_CYCLE.calmS+hulduWarnS91()) return "warn"; return "huldu"; }
+function hulduPhaseAt91(x){ return _nhPhaseAt3(x,()=>HULDU_CYCLE.calmS,()=>hulduWarnS91(),"calm","warn","huldu"); }
 function icelandHulduPhase91(){ if(!G||!icelandGateOpen91()) return "calm"; return hulduPhaseAt91((G.time||0)%hulduCycleS91()); }
 function hulduPhaseLeftS91(){ if(!G) return 0; const x=(G.time||0)%hulduCycleS91(); const ph=hulduPhaseAt91(x); if(ph==="calm") return Math.max(0, HULDU_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, HULDU_CYCLE.calmS+hulduWarnS91()-x); return Math.max(0, hulduCycleS91()-x); } /* WAVE-91-ICELAND：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function hulduAtkMul91(e){ if(!e||!isIcelandType91(e.type)) return 1; if(icelandHulduPhase91()!=="huldu") return 1; let f=HULDU_CYCLE.atkMul; if(gearTier("po-huldu91")>0) f=Math.min(f, HULDU_CYCLE.gearAtkMul); if(hasRuneCond("hulduWard91")) f=Math.min(f, HULDU_CYCLE.runeAtkMul); return f; }
@@ -27630,7 +27633,7 @@ function isSardiniaType92(x){ return _nhIn(SD_IDS,x); }
 function sardiniaGateOpen92(){ return _nhGatePath("sardiniaGateOpen92","maimone92","iceland"); }
 function janasWarnS92(){ return (hasOp("guan-janas92")) ? JANAS_CYCLE.opWarnS : JANAS_CYCLE.warnS; }
 function janasCycleS92(){ return JANAS_CYCLE.calmS + janasWarnS92() + JANAS_CYCLE.windowS; }
-function janasPhaseAt92(x){ if(x<JANAS_CYCLE.calmS) return "calm"; if(x<JANAS_CYCLE.calmS+janasWarnS92()) return "warn"; return "janas"; }
+function janasPhaseAt92(x){ return _nhPhaseAt3(x,()=>JANAS_CYCLE.calmS,()=>janasWarnS92(),"calm","warn","janas"); }
 function sardiniaJanasPhase92(){ if(!G||!sardiniaGateOpen92()) return "calm"; return janasPhaseAt92((G.time||0)%janasCycleS92()); }
 function janasPhaseLeftS92(){ if(!G) return 0; const x=(G.time||0)%janasCycleS92(); const ph=janasPhaseAt92(x); if(ph==="calm") return Math.max(0, JANAS_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, JANAS_CYCLE.calmS+janasWarnS92()-x); return Math.max(0, janasCycleS92()-x); } /* WAVE-92-SARDINIA：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function janasAtkMul92(e){ if(!e||!isSardiniaType92(e.type)) return 1; if(sardiniaJanasPhase92()!=="janas") return 1; let f=JANAS_CYCLE.atkMul; if(gearTier("po-janas92")>0) f=Math.min(f, JANAS_CYCLE.gearAtkMul); if(hasRuneCond("janasWard92")) f=Math.min(f, JANAS_CYCLE.runeAtkMul); return f; }
@@ -27680,7 +27683,7 @@ function isSicilyType93(x){ return _nhIn(SC_IDS,x); }
 function sicilyGateOpen93(){ return _nhGatePath("sicilyGateOpen93","colapesce93","sardinia"); }
 function etnaWarnS93(){ return (hasOp("guan-etna93")) ? ETNA_CYCLE.opWarnS : ETNA_CYCLE.warnS; }
 function etnaCycleS93(){ return ETNA_CYCLE.calmS + etnaWarnS93() + ETNA_CYCLE.windowS; }
-function etnaPhaseAt93(x){ if(x<ETNA_CYCLE.calmS) return "calm"; if(x<ETNA_CYCLE.calmS+etnaWarnS93()) return "warn"; return "etna"; }
+function etnaPhaseAt93(x){ return _nhPhaseAt3(x,()=>ETNA_CYCLE.calmS,()=>etnaWarnS93(),"calm","warn","etna"); }
 function sicilyEtnaPhase93(){ if(!G||!sicilyGateOpen93()) return "calm"; return etnaPhaseAt93((G.time||0)%etnaCycleS93()); }
 function etnaPhaseLeftS93(){ if(!G) return 0; const x=(G.time||0)%etnaCycleS93(); const ph=etnaPhaseAt93(x); if(ph==="calm") return Math.max(0, ETNA_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, ETNA_CYCLE.calmS+etnaWarnS93()-x); return Math.max(0, etnaCycleS93()-x); } /* WAVE-93-SICILY：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function etnaAtkMul93(e){ if(!e||!isSicilyType93(e.type)) return 1; if(sicilyEtnaPhase93()!=="etna") return 1; let f=ETNA_CYCLE.atkMul; if(gearTier("po-etna93")>0) f=Math.min(f, ETNA_CYCLE.gearAtkMul); if(hasRuneCond("etnaWard93")) f=Math.min(f, ETNA_CYCLE.runeAtkMul); return f; }
@@ -27731,7 +27734,7 @@ function isMaltaType94(x){ return _nhIn(MT_IDS,x); }
 function maltaGateOpen94(){ return _nhGatePath("maltaGateOpen94","pawl94","sicily"); }
 function ggantWarnS94(){ return (hasOp("guan-ggant94")) ? GGANTIJA_CYCLE.opWarnS : GGANTIJA_CYCLE.warnS; }
 function ggantCycleS94(){ return GGANTIJA_CYCLE.calmS + ggantWarnS94() + GGANTIJA_CYCLE.windowS; }
-function ggantPhaseAt94(x){ if(x<GGANTIJA_CYCLE.calmS) return "calm"; if(x<GGANTIJA_CYCLE.calmS+ggantWarnS94()) return "warn"; return "ggant"; }
+function ggantPhaseAt94(x){ return _nhPhaseAt3(x,()=>GGANTIJA_CYCLE.calmS,()=>ggantWarnS94(),"calm","warn","ggant"); }
 function maltaGgantPhase94(){ if(!G||!maltaGateOpen94()) return "calm"; return ggantPhaseAt94((G.time||0)%ggantCycleS94()); }
 function ggantPhaseLeftS94(){ if(!G) return 0; const x=(G.time||0)%ggantCycleS94(); const ph=ggantPhaseAt94(x); if(ph==="calm") return Math.max(0, GGANTIJA_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, GGANTIJA_CYCLE.calmS+ggantWarnS94()-x); return Math.max(0, ggantCycleS94()-x); } /* WAVE-94-MALTA：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function ggantAtkMul94(e){ if(!e||!isMaltaType94(e.type)) return 1; if(maltaGgantPhase94()!=="ggant") return 1; let f=GGANTIJA_CYCLE.atkMul; if(gearTier("po-ggant94")>0) f=Math.min(f, GGANTIJA_CYCLE.gearAtkMul); if(hasRuneCond("ggantWard94")) f=Math.min(f, GGANTIJA_CYCLE.runeAtkMul); return f; }
@@ -27782,7 +27785,7 @@ function isCataloniaType95(x){ return _nhIn(CT_IDS,x); }
 function cataloniaGateOpen95(){ return _nhGatePath("cataloniaGateOpen95","jordi95","malta"); }
 function festaWarnS95(){ return (hasOp("guan-festa95")) ? FESTA_CYCLE.opWarnS : FESTA_CYCLE.warnS; }
 function festaCycleS95(){ return FESTA_CYCLE.calmS + festaWarnS95() + FESTA_CYCLE.windowS; }
-function festaPhaseAt95(x){ if(x<FESTA_CYCLE.calmS) return "calm"; if(x<FESTA_CYCLE.calmS+festaWarnS95()) return "warn"; return "festa"; }
+function festaPhaseAt95(x){ return _nhPhaseAt3(x,()=>FESTA_CYCLE.calmS,()=>festaWarnS95(),"calm","warn","festa"); }
 function cataloniaFestaPhase95(){ if(!G||!cataloniaGateOpen95()) return "calm"; return festaPhaseAt95((G.time||0)%festaCycleS95()); }
 function festaPhaseLeftS95(){ if(!G) return 0; const x=(G.time||0)%festaCycleS95(); const ph=festaPhaseAt95(x); if(ph==="calm") return Math.max(0, FESTA_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, FESTA_CYCLE.calmS+festaWarnS95()-x); return Math.max(0, festaCycleS95()-x); } /* WAVE-95-CATALONIA：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function festaAtkMul95(e){ if(!e||!isCataloniaType95(e.type)) return 1; if(cataloniaFestaPhase95()!=="festa") return 1; let f=FESTA_CYCLE.atkMul; if(gearTier("po-festa95")>0) f=Math.min(f, FESTA_CYCLE.gearAtkMul); if(hasRuneCond("festaWard95")) f=Math.min(f, FESTA_CYCLE.runeAtkMul); return f; }
@@ -27832,7 +27835,7 @@ function isBrittanyType96(x){ return _nhIn(BT_IDS,x); }
 function brittanyGateOpen96(){ return _nhGatePath("brittanyGateOpen96","merlin96","catalonia"); }
 function ankouWarnS96(){ return (hasOp("guan-ankou96")) ? ANKOU_CYCLE.opWarnS : ANKOU_CYCLE.warnS; }
 function ankouCycleS96(){ return ANKOU_CYCLE.calmS + ankouWarnS96() + ANKOU_CYCLE.windowS; }
-function ankouPhaseAt96(x){ if(x<ANKOU_CYCLE.calmS) return "calm"; if(x<ANKOU_CYCLE.calmS+ankouWarnS96()) return "warn"; return "ankou"; }
+function ankouPhaseAt96(x){ return _nhPhaseAt3(x,()=>ANKOU_CYCLE.calmS,()=>ankouWarnS96(),"calm","warn","ankou"); }
 function brittanyAnkouPhase96(){ if(!G||!brittanyGateOpen96()) return "calm"; return ankouPhaseAt96((G.time||0)%ankouCycleS96()); }
 function ankouPhaseLeftS96(){ if(!G) return 0; const x=(G.time||0)%ankouCycleS96(); const ph=ankouPhaseAt96(x); if(ph==="calm") return Math.max(0, ANKOU_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, ANKOU_CYCLE.calmS+ankouWarnS96()-x); return Math.max(0, ankouCycleS96()-x); } /* WAVE-96-BRITTANY：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function ankouAtkMul96(e){ if(!e||!isBrittanyType96(e.type)) return 1; if(brittanyAnkouPhase96()!=="ankou") return 1; let f=ANKOU_CYCLE.atkMul; if(gearTier("po-ankou96")>0) f=Math.min(f, ANKOU_CYCLE.gearAtkMul); if(hasRuneCond("ankouWard96")) f=Math.min(f, ANKOU_CYCLE.runeAtkMul); return f; }
@@ -27883,7 +27886,7 @@ function isSrilankaType97(x){ return _nhIn(LK_IDS,x); }
 function srilankaGateOpen97(){ return _nhGatePath("srilankaGateOpen97","kataragama97","brittany"); }
 function kolaWarnS97(){ return (hasOp("guan-kola97")) ? KOLA_CYCLE.opWarnS : KOLA_CYCLE.warnS; }
 function kolaCycleS97(){ return KOLA_CYCLE.calmS + kolaWarnS97() + KOLA_CYCLE.windowS; }
-function kolaPhaseAt97(x){ if(x<KOLA_CYCLE.calmS) return "calm"; if(x<KOLA_CYCLE.calmS+kolaWarnS97()) return "warn"; return "kola"; }
+function kolaPhaseAt97(x){ return _nhPhaseAt3(x,()=>KOLA_CYCLE.calmS,()=>kolaWarnS97(),"calm","warn","kola"); }
 function srilankaKolaPhase97(){ if(!G||!srilankaGateOpen97()) return "calm"; return kolaPhaseAt97((G.time||0)%kolaCycleS97()); }
 function kolaPhaseLeftS97(){ if(!G) return 0; const x=(G.time||0)%kolaCycleS97(); const ph=kolaPhaseAt97(x); if(ph==="calm") return Math.max(0, KOLA_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, KOLA_CYCLE.calmS+kolaWarnS97()-x); return Math.max(0, kolaCycleS97()-x); } /* WAVE-97-SRILANKA：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function kolaAtkMul97(e){ if(!e||!isSrilankaType97(e.type)) return 1; if(srilankaKolaPhase97()!=="kola") return 1; let f=KOLA_CYCLE.atkMul; if(gearTier("po-kola97")>0) f=Math.min(f, KOLA_CYCLE.gearAtkMul); if(hasRuneCond("kolaWard97")) f=Math.min(f, KOLA_CYCLE.runeAtkMul); return f; }
@@ -27933,7 +27936,7 @@ function isCornwallType98(x){ return _nhIn(CW_IDS,x); }
 function cornwallGateOpen98(){ return _nhGatePath("cornwallGateOpen98","piran98","brittany"); }
 function fogWarnS98(){ return (hasOp("guan-fog98")) ? FOG_CYCLE.opWarnS : FOG_CYCLE.warnS; }
 function fogCycleS98(){ return FOG_CYCLE.calmS + fogWarnS98() + FOG_CYCLE.windowS; }
-function fogPhaseAt98(x){ if(x<FOG_CYCLE.calmS) return "calm"; if(x<FOG_CYCLE.calmS+fogWarnS98()) return "warn"; return "fog"; }
+function fogPhaseAt98(x){ return _nhPhaseAt3(x,()=>FOG_CYCLE.calmS,()=>fogWarnS98(),"calm","warn","fog"); }
 function cornwallFogPhase98(){ if(!G||!cornwallGateOpen98()) return "calm"; return fogPhaseAt98((G.time||0)%fogCycleS98()); }
 function fogPhaseLeftS98(){ if(!G) return 0; const x=(G.time||0)%fogCycleS98(); const ph=fogPhaseAt98(x); if(ph==="calm") return Math.max(0, FOG_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, FOG_CYCLE.calmS+fogWarnS98()-x); return Math.max(0, fogCycleS98()-x); } /* WAVE-98-CORNWALL：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function fogAtkMul98(e){ if(!e||!isCornwallType98(e.type)) return 1; if(cornwallFogPhase98()!=="fog") return 1; let f=FOG_CYCLE.atkMul; if(gearTier("po-fog98")>0) f=Math.min(f, FOG_CYCLE.gearAtkMul); if(hasRuneCond("fogWard98")) f=Math.min(f, FOG_CYCLE.runeAtkMul); return f; }
@@ -27983,7 +27986,7 @@ function isCorsicaType99(x){ return _nhIn(CS_IDS,x); }
 function corsicaGateOpen99(){ return _nhGatePath("corsicaGateOpen99","devota99","cornwall"); }
 function dreamWarnS99(){ return (hasOp("guan-dream99")) ? DREAM_CYCLE.opWarnS : DREAM_CYCLE.warnS; }
 function dreamCycleS99(){ return DREAM_CYCLE.calmS + dreamWarnS99() + DREAM_CYCLE.windowS; }
-function dreamPhaseAt99(x){ if(x<DREAM_CYCLE.calmS) return "calm"; if(x<DREAM_CYCLE.calmS+dreamWarnS99()) return "warn"; return "dream"; }
+function dreamPhaseAt99(x){ return _nhPhaseAt3(x,()=>DREAM_CYCLE.calmS,()=>dreamWarnS99(),"calm","warn","dream"); }
 function corsicaDreamPhase99(){ if(!G||!corsicaGateOpen99()) return "calm"; return dreamPhaseAt99((G.time||0)%dreamCycleS99()); }
 function dreamPhaseLeftS99(){ if(!G) return 0; const x=(G.time||0)%dreamCycleS99(); const ph=dreamPhaseAt99(x); if(ph==="calm") return Math.max(0, DREAM_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, DREAM_CYCLE.calmS+dreamWarnS99()-x); return Math.max(0, dreamCycleS99()-x); } /* WAVE-99-CORSICA：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function dreamAtkMul99(e){ if(!e||!isCorsicaType99(e.type)) return 1; if(corsicaDreamPhase99()!=="dream") return 1; let f=DREAM_CYCLE.atkMul; if(gearTier("po-dream99")>0) f=Math.min(f, DREAM_CYCLE.gearAtkMul); if(hasRuneCond("dreamWard99")) f=Math.min(f, DREAM_CYCLE.runeAtkMul); return f; }
@@ -28033,7 +28036,7 @@ function isBalearicType100(x){ return _nhIn(BAL_IDS,x); }
 function balearicGateOpen100(){ return _nhGatePath("balearicGateOpen100","catalina100","corsica"); }
 function talaiotWarnS100(){ return (hasOp("guan-stone100")) ? TALAIOT_CYCLE.opWarnS : TALAIOT_CYCLE.warnS; }
 function talaiotCycleS100(){ return TALAIOT_CYCLE.calmS + talaiotWarnS100() + TALAIOT_CYCLE.windowS; }
-function talaiotPhaseAt100(x){ if(x<TALAIOT_CYCLE.calmS) return "calm"; if(x<TALAIOT_CYCLE.calmS+talaiotWarnS100()) return "warn"; return "stone"; }
+function talaiotPhaseAt100(x){ return _nhPhaseAt3(x,()=>TALAIOT_CYCLE.calmS,()=>talaiotWarnS100(),"calm","warn","stone"); }
 function balearicTalaiotPhase100(){ if(!G||!balearicGateOpen100()) return "calm"; return talaiotPhaseAt100((G.time||0)%talaiotCycleS100()); }
 function talaiotPhaseLeftS100(){ if(!G) return 0; const x=(G.time||0)%talaiotCycleS100(); const ph=talaiotPhaseAt100(x); if(ph==="calm") return Math.max(0, TALAIOT_CYCLE.calmS-x); if(ph==="warn") return Math.max(0, TALAIOT_CYCLE.calmS+talaiotWarnS100()-x); return Math.max(0, talaiotCycleS100()-x); } /* WAVE-100-BALEARIC：現相位剩餘秒（HUD pill 倒數・印＝計） */
 function talaiotAtkMul100(e){ if(!e||!isBalearicType100(e.type)) return 1; if(balearicTalaiotPhase100()!=="stone") return 1; let f=TALAIOT_CYCLE.atkMul; if(gearTier("po-stone100")>0) f=Math.min(f, TALAIOT_CYCLE.gearAtkMul); if(hasRuneCond("stoneWard100")) f=Math.min(f, TALAIOT_CYCLE.runeAtkMul); return f; }
@@ -28089,7 +28092,7 @@ function wailakiState290(){ if(!G) return null; if(!G.wailaki290) G.wailaki290={
 function liaotideTeleS290(){ return (hasOp("liaoliao290"))? WAILAKI290.liaotide290.opTeleS : WAILAKI290.liaotide290.teleS; }
 function liaotideCycleS290(){ return WAILAKI290.liaotide290.cycleS; }
 function liaotidePressS290(){ return WAILAKI290.liaotide290.cycleS - liaotideTeleS290() - WAILAKI290.liaotide290.windowS; }
-function liaotidePhaseAt290(x){ if(x<liaotidePressS290()) return "press"; if(x<liaotidePressS290()+liaotideTeleS290()) return "tele"; if(x<liaotidePressS290()+liaotideTeleS290()+WAILAKI290.liaotide290.windowS) return "window"; return "press"; }
+function liaotidePhaseAt290(x){ return _nhPhaseAt4(x,()=>liaotidePressS290(),()=>liaotideTeleS290(),()=>WAILAKI290.liaotide290.windowS,"press","tele","window"); }
 function liaoPhase290(){ if(!G||!wailakiGateOpen290()) return "press"; return liaotidePhaseAt290((G.time||0)%liaotideCycleS290()); }
 function liaoPhaseLeftS290(){ if(!G) return 0; const x=(G.time||0)%liaotideCycleS290(); const ph=liaotidePhaseAt290(x); const T=WAILAKI290.liaotide290; if(ph==="press") return Math.max(0, liaotidePressS290()-x); if(ph==="tele") return Math.max(0, liaotidePressS290()+liaotideTeleS290()-x); if(ph==="window") return Math.max(0, liaotidePressS290()+liaotideTeleS290()+T.windowS-x); return Math.max(0, liaotideCycleS290()-x); }
 function liaoLeanAng290(){ if(!G) return 0; return (Math.floor((G.time||0)/liaotideCycleS290())%8)*Math.PI/4; } /* WAVE-290-WAILAKI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -28200,7 +28203,7 @@ function hupaState291(){ if(!G) return null; if(!G.hupa291) G.hupa291={ blast:nu
 function cuitideTeleS291(){ return (hasOp("cuicui291"))? HUPA291.cuitide291.opTeleS : HUPA291.cuitide291.teleS; }
 function cuitideCycleS291(){ return HUPA291.cuitide291.cycleS; }
 function cuitidePressS291(){ return HUPA291.cuitide291.cycleS - cuitideTeleS291() - HUPA291.cuitide291.windowS; }
-function cuitidePhaseAt291(x){ if(x<cuitidePressS291()) return "press"; if(x<cuitidePressS291()+cuitideTeleS291()) return "tele"; if(x<cuitidePressS291()+cuitideTeleS291()+HUPA291.cuitide291.windowS) return "window"; return "press"; }
+function cuitidePhaseAt291(x){ return _nhPhaseAt4(x,()=>cuitidePressS291(),()=>cuitideTeleS291(),()=>HUPA291.cuitide291.windowS,"press","tele","window"); }
 function cuiPhase291(){ if(!G||!hupaGateOpen291()) return "press"; return cuitidePhaseAt291((G.time||0)%cuitideCycleS291()); }
 function cuiPhaseLeftS291(){ if(!G) return 0; const x=(G.time||0)%cuitideCycleS291(); const ph=cuitidePhaseAt291(x); const T=HUPA291.cuitide291; if(ph==="press") return Math.max(0, cuitidePressS291()-x); if(ph==="tele") return Math.max(0, cuitidePressS291()+cuitideTeleS291()-x); if(ph==="window") return Math.max(0, cuitidePressS291()+cuitideTeleS291()+T.windowS-x); return Math.max(0, cuitideCycleS291()-x); }
 function cuiLeanAng291(){ if(!G) return 0; return (Math.floor((G.time||0)/cuitideCycleS291())%8)*Math.PI/4; } /* WAVE-291-HUPA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -28311,7 +28314,7 @@ function karukState292(){ if(!G) return null; if(!G.karuk292) G.karuk292={ blast
 function miantideTeleS292(){ return (hasOp("mianmian292"))? KARUK292.miantide292.opTeleS : KARUK292.miantide292.teleS; }
 function miantideCycleS292(){ return KARUK292.miantide292.cycleS; }
 function miantidePressS292(){ return KARUK292.miantide292.cycleS - miantideTeleS292() - KARUK292.miantide292.windowS; }
-function miantidePhaseAt292(x){ if(x<miantidePressS292()) return "press"; if(x<miantidePressS292()+miantideTeleS292()) return "tele"; if(x<miantidePressS292()+miantideTeleS292()+KARUK292.miantide292.windowS) return "window"; return "press"; }
+function miantidePhaseAt292(x){ return _nhPhaseAt4(x,()=>miantidePressS292(),()=>miantideTeleS292(),()=>KARUK292.miantide292.windowS,"press","tele","window"); }
 function mianPhase292(){ if(!G||!karukGateOpen292()) return "press"; return miantidePhaseAt292((G.time||0)%miantideCycleS292()); }
 function mianPhaseLeftS292(){ if(!G) return 0; const x=(G.time||0)%miantideCycleS292(); const ph=miantidePhaseAt292(x); const T=KARUK292.miantide292; if(ph==="press") return Math.max(0, miantidePressS292()-x); if(ph==="tele") return Math.max(0, miantidePressS292()+miantideTeleS292()-x); if(ph==="window") return Math.max(0, miantidePressS292()+miantideTeleS292()+T.windowS-x); return Math.max(0, miantideCycleS292()-x); }
 function mianLeanAng292(){ if(!G) return 0; return (Math.floor((G.time||0)/miantideCycleS292())%8)*Math.PI/4; } /* WAVE-292-KARUK：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -28422,7 +28425,7 @@ function yurokState293(){ if(!G) return null; if(!G.yurok293) G.yurok293={ blast
 function xietideTeleS293(){ return (hasOp("xiexie293"))? YUROK293.xietide293.opTeleS : YUROK293.xietide293.teleS; }
 function xietideCycleS293(){ return YUROK293.xietide293.cycleS; }
 function xietidePressS293(){ return YUROK293.xietide293.cycleS - xietideTeleS293() - YUROK293.xietide293.windowS; }
-function xietidePhaseAt293(x){ if(x<xietidePressS293()) return "press"; if(x<xietidePressS293()+xietideTeleS293()) return "tele"; if(x<xietidePressS293()+xietideTeleS293()+YUROK293.xietide293.windowS) return "window"; return "press"; }
+function xietidePhaseAt293(x){ return _nhPhaseAt4(x,()=>xietidePressS293(),()=>xietideTeleS293(),()=>YUROK293.xietide293.windowS,"press","tele","window"); }
 function xiePhase293(){ if(!G||!yurokGateOpen293()) return "press"; return xietidePhaseAt293((G.time||0)%xietideCycleS293()); }
 function xiePhaseLeftS293(){ if(!G) return 0; const x=(G.time||0)%xietideCycleS293(); const ph=xietidePhaseAt293(x); const T=YUROK293.xietide293; if(ph==="press") return Math.max(0, xietidePressS293()-x); if(ph==="tele") return Math.max(0, xietidePressS293()+xietideTeleS293()-x); if(ph==="window") return Math.max(0, xietidePressS293()+xietideTeleS293()+T.windowS-x); return Math.max(0, xietideCycleS293()-x); }
 function xieLeanAng293(){ if(!G) return 0; return (Math.floor((G.time||0)/xietideCycleS293())%8)*Math.PI/4; } /* WAVE-293-YUROK：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -28533,7 +28536,7 @@ function tolowaState294(){ if(!G) return null; if(!G.tolowa294) G.tolowa294={ bl
 function shitideTeleS294(){ return (hasOp("shishi294"))? TOLOWA294.shitide294.opTeleS : TOLOWA294.shitide294.teleS; }
 function shitideCycleS294(){ return TOLOWA294.shitide294.cycleS; }
 function shitidePressS294(){ return TOLOWA294.shitide294.cycleS - shitideTeleS294() - TOLOWA294.shitide294.windowS; }
-function shitidePhaseAt294(x){ if(x<shitidePressS294()) return "press"; if(x<shitidePressS294()+shitideTeleS294()) return "tele"; if(x<shitidePressS294()+shitideTeleS294()+TOLOWA294.shitide294.windowS) return "window"; return "press"; }
+function shitidePhaseAt294(x){ return _nhPhaseAt4(x,()=>shitidePressS294(),()=>shitideTeleS294(),()=>TOLOWA294.shitide294.windowS,"press","tele","window"); }
 function shiPhase294(){ if(!G||!tolowaGateOpen294()) return "press"; return shitidePhaseAt294((G.time||0)%shitideCycleS294()); }
 function shiPhaseLeftS294(){ if(!G) return 0; const x=(G.time||0)%shitideCycleS294(); const ph=shitidePhaseAt294(x); const T=TOLOWA294.shitide294; if(ph==="press") return Math.max(0, shitidePressS294()-x); if(ph==="tele") return Math.max(0, shitidePressS294()+shitideTeleS294()-x); if(ph==="window") return Math.max(0, shitidePressS294()+shitideTeleS294()+T.windowS-x); return Math.max(0, shitideCycleS294()-x); }
 function shiLeanAng294(){ if(!G) return 0; return (Math.floor((G.time||0)/shitideCycleS294())%8)*Math.PI/4; } /* WAVE-294-TOLOWA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -28644,7 +28647,7 @@ function shastaState295(){ if(!G) return null; if(!G.shasta295) G.shasta295={ bl
 function xuetideTeleS295(){ return (hasOp("xuexue295"))? SHASTA295.xuetide295.opTeleS : SHASTA295.xuetide295.teleS; }
 function xuetideCycleS295(){ return SHASTA295.xuetide295.cycleS; }
 function xuetidePressS295(){ return SHASTA295.xuetide295.cycleS - xuetideTeleS295() - SHASTA295.xuetide295.windowS; }
-function xuetidePhaseAt295(x){ if(x<xuetidePressS295()) return "press"; if(x<xuetidePressS295()+xuetideTeleS295()) return "tele"; if(x<xuetidePressS295()+xuetideTeleS295()+SHASTA295.xuetide295.windowS) return "window"; return "press"; }
+function xuetidePhaseAt295(x){ return _nhPhaseAt4(x,()=>xuetidePressS295(),()=>xuetideTeleS295(),()=>SHASTA295.xuetide295.windowS,"press","tele","window"); }
 function xuePhase295(){ if(!G||!shastaGateOpen295()) return "press"; return xuetidePhaseAt295((G.time||0)%xuetideCycleS295()); }
 function xuePhaseLeftS295(){ if(!G) return 0; const x=(G.time||0)%xuetideCycleS295(); const ph=xuetidePhaseAt295(x); const T=SHASTA295.xuetide295; if(ph==="press") return Math.max(0, xuetidePressS295()-x); if(ph==="tele") return Math.max(0, xuetidePressS295()+xuetideTeleS295()-x); if(ph==="window") return Math.max(0, xuetidePressS295()+xuetideTeleS295()+T.windowS-x); return Math.max(0, xuetideCycleS295()-x); }
 function xueLeanAng295(){ if(!G) return 0; return (Math.floor((G.time||0)/xuetideCycleS295())%8)*Math.PI/4; } /* WAVE-295-SHASTA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -28755,7 +28758,7 @@ function chimarikoState296(){ if(!G) return null; if(!G.chimariko296) G.chimarik
 function wantideTeleS296(){ return (hasOp("wanwan296"))? CHIMARIKO296.wantide296.opTeleS : CHIMARIKO296.wantide296.teleS; }
 function wantideCycleS296(){ return CHIMARIKO296.wantide296.cycleS; }
 function wantidePressS296(){ return CHIMARIKO296.wantide296.cycleS - wantideTeleS296() - CHIMARIKO296.wantide296.windowS; }
-function wantidePhaseAt296(x){ if(x<wantidePressS296()) return "press"; if(x<wantidePressS296()+wantideTeleS296()) return "tele"; if(x<wantidePressS296()+wantideTeleS296()+CHIMARIKO296.wantide296.windowS) return "window"; return "press"; }
+function wantidePhaseAt296(x){ return _nhPhaseAt4(x,()=>wantidePressS296(),()=>wantideTeleS296(),()=>CHIMARIKO296.wantide296.windowS,"press","tele","window"); }
 function wanPhase296(){ if(!G||!chimarikoGateOpen296()) return "press"; return wantidePhaseAt296((G.time||0)%wantideCycleS296()); }
 function wanPhaseLeftS296(){ if(!G) return 0; const x=(G.time||0)%wantideCycleS296(); const ph=wantidePhaseAt296(x); const T=CHIMARIKO296.wantide296; if(ph==="press") return Math.max(0, wantidePressS296()-x); if(ph==="tele") return Math.max(0, wantidePressS296()+wantideTeleS296()-x); if(ph==="window") return Math.max(0, wantidePressS296()+wantideTeleS296()+T.windowS-x); return Math.max(0, wantideCycleS296()-x); }
 function wanLeanAng296(){ if(!G) return 0; return (Math.floor((G.time||0)/wantideCycleS296())%8)*Math.PI/4; } /* WAVE-296-CHIMARIKO：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -28868,7 +28871,7 @@ function wintuState297(){ if(!G) return null; if(!G.wintu297) G.wintu297={ blast
 function zitideTeleS297(){ return (hasOp("zizi297"))? WINTU297.zitide297.opTeleS : WINTU297.zitide297.teleS; }
 function zitideCycleS297(){ return WINTU297.zitide297.cycleS; }
 function zitidePressS297(){ return WINTU297.zitide297.cycleS - zitideTeleS297() - WINTU297.zitide297.windowS; }
-function zitidePhaseAt297(x){ if(x<zitidePressS297()) return "press"; if(x<zitidePressS297()+zitideTeleS297()) return "tele"; if(x<zitidePressS297()+zitideTeleS297()+WINTU297.zitide297.windowS) return "window"; return "press"; }
+function zitidePhaseAt297(x){ return _nhPhaseAt4(x,()=>zitidePressS297(),()=>zitideTeleS297(),()=>WINTU297.zitide297.windowS,"press","tele","window"); }
 function ziPhase297(){ if(!G||!wintuGateOpen297()) return "press"; return zitidePhaseAt297((G.time||0)%zitideCycleS297()); }
 function ziPhaseLeftS297(){ if(!G) return 0; const x=(G.time||0)%zitideCycleS297(); const ph=zitidePhaseAt297(x); const T=WINTU297.zitide297; if(ph==="press") return Math.max(0, zitidePressS297()-x); if(ph==="tele") return Math.max(0, zitidePressS297()+zitideTeleS297()-x); if(ph==="window") return Math.max(0, zitidePressS297()+zitideTeleS297()+T.windowS-x); return Math.max(0, zitideCycleS297()-x); }
 function ziLeanAng297(){ if(!G) return 0; return (Math.floor((G.time||0)/zitideCycleS297())%8)*Math.PI/4; } /* WAVE-297-WINTU：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -28981,7 +28984,7 @@ function atsugewiState298(){ if(!G) return null; if(!G.atsugewi298) G.atsugewi29
 function xintideTeleS298(){ return (hasOp("xinxin298"))? ATSUGEWI298.xintide298.opTeleS : ATSUGEWI298.xintide298.teleS; }
 function xintideCycleS298(){ return ATSUGEWI298.xintide298.cycleS; }
 function xintidePressS298(){ return ATSUGEWI298.xintide298.cycleS - xintideTeleS298() - ATSUGEWI298.xintide298.windowS; }
-function xintidePhaseAt298(x){ if(x<xintidePressS298()) return "press"; if(x<xintidePressS298()+xintideTeleS298()) return "tele"; if(x<xintidePressS298()+xintideTeleS298()+ATSUGEWI298.xintide298.windowS) return "window"; return "press"; }
+function xintidePhaseAt298(x){ return _nhPhaseAt4(x,()=>xintidePressS298(),()=>xintideTeleS298(),()=>ATSUGEWI298.xintide298.windowS,"press","tele","window"); }
 function xinPhase298(){ if(!G||!atsugewiGateOpen298()) return "press"; return xintidePhaseAt298((G.time||0)%xintideCycleS298()); }
 function xinPhaseLeftS298(){ if(!G) return 0; const x=(G.time||0)%xintideCycleS298(); const ph=xintidePhaseAt298(x); const T=ATSUGEWI298.xintide298; if(ph==="press") return Math.max(0, xintidePressS298()-x); if(ph==="tele") return Math.max(0, xintidePressS298()+xintideTeleS298()-x); if(ph==="window") return Math.max(0, xintidePressS298()+xintideTeleS298()+T.windowS-x); return Math.max(0, xintideCycleS298()-x); }
 function xinLeanAng298(){ if(!G) return 0; return (Math.floor((G.time||0)/xintideCycleS298())%8)*Math.PI/4; } /* WAVE-298-ATSUGEWI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -29095,7 +29098,7 @@ function cahtoState299(){ if(!G) return null; if(!G.cahto299) G.cahto299={ blast
 function datideTeleS299(){ return (hasOp("dada299"))? CAHTO299.datide299.opTeleS : CAHTO299.datide299.teleS; }
 function datideCycleS299(){ return CAHTO299.datide299.cycleS; }
 function datidePressS299(){ return CAHTO299.datide299.cycleS - datideTeleS299() - CAHTO299.datide299.windowS; }
-function datidePhaseAt299(x){ if(x<datidePressS299()) return "press"; if(x<datidePressS299()+datideTeleS299()) return "tele"; if(x<datidePressS299()+datideTeleS299()+CAHTO299.datide299.windowS) return "window"; return "press"; }
+function datidePhaseAt299(x){ return _nhPhaseAt4(x,()=>datidePressS299(),()=>datideTeleS299(),()=>CAHTO299.datide299.windowS,"press","tele","window"); }
 function daPhase299(){ if(!G||!cahtoGateOpen299()) return "press"; return datidePhaseAt299((G.time||0)%datideCycleS299()); }
 function daPhaseLeftS299(){ if(!G) return 0; const x=(G.time||0)%datideCycleS299(); const ph=datidePhaseAt299(x); const T=CAHTO299.datide299; if(ph==="press") return Math.max(0, datidePressS299()-x); if(ph==="tele") return Math.max(0, datidePressS299()+datideTeleS299()-x); if(ph==="window") return Math.max(0, datidePressS299()+datideTeleS299()+T.windowS-x); return Math.max(0, datideCycleS299()-x); }
 function daLeanAng299(){ if(!G) return 0; return (Math.floor((G.time||0)/datideCycleS299())%8)*Math.PI/4; } /* WAVE-299-CAHTO：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -29209,7 +29212,7 @@ function tubatulabalState300(){ if(!G) return null; if(!G.tubatulabal300) G.tuba
 function tubtideTeleS300(){ return (hasOp("datu300"))? TUBATULABAL300.tubtide300.opTeleS : TUBATULABAL300.tubtide300.teleS; }
 function tubtideCycleS300(){ return TUBATULABAL300.tubtide300.cycleS; }
 function tubtidePressS300(){ return TUBATULABAL300.tubtide300.cycleS - tubtideTeleS300() - TUBATULABAL300.tubtide300.windowS; }
-function tubtidePhaseAt300(x){ if(x<tubtidePressS300()) return "press"; if(x<tubtidePressS300()+tubtideTeleS300()) return "tele"; if(x<tubtidePressS300()+tubtideTeleS300()+TUBATULABAL300.tubtide300.windowS) return "window"; return "press"; }
+function tubtidePhaseAt300(x){ return _nhPhaseAt4(x,()=>tubtidePressS300(),()=>tubtideTeleS300(),()=>TUBATULABAL300.tubtide300.windowS,"press","tele","window"); }
 function tubPhase300(){ if(!G||!tubatulabalGateOpen300()) return "press"; return tubtidePhaseAt300((G.time||0)%tubtideCycleS300()); }
 function tubPhaseLeftS300(){ if(!G) return 0; const x=(G.time||0)%tubtideCycleS300(); const ph=tubtidePhaseAt300(x); const T=TUBATULABAL300.tubtide300; if(ph==="press") return Math.max(0, tubtidePressS300()-x); if(ph==="tele") return Math.max(0, tubtidePressS300()+tubtideTeleS300()-x); if(ph==="window") return Math.max(0, tubtidePressS300()+tubtideTeleS300()+T.windowS-x); return Math.max(0, tubtideCycleS300()-x); }
 function tubLeanAng300(){ if(!G) return 0; return (Math.floor((G.time||0)/tubtideCycleS300())%8)*Math.PI/4; } /* WAVE-300-TUBATULABAL：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -29323,7 +29326,7 @@ function kawaiisuState301(){ if(!G) return null; if(!G.kawaiisu301) G.kawaiisu30
 function yitideTeleS301(){ return (hasOp("xunyi301"))? KAWAIISU301.yitide301.opTeleS : KAWAIISU301.yitide301.teleS; }
 function yitideCycleS301(){ return KAWAIISU301.yitide301.cycleS; }
 function yitidePressS301(){ return KAWAIISU301.yitide301.cycleS - yitideTeleS301() - KAWAIISU301.yitide301.windowS; }
-function yitidePhaseAt301(x){ if(x<yitidePressS301()) return "press"; if(x<yitidePressS301()+yitideTeleS301()) return "tele"; if(x<yitidePressS301()+yitideTeleS301()+KAWAIISU301.yitide301.windowS) return "window"; return "press"; }
+function yitidePhaseAt301(x){ return _nhPhaseAt4(x,()=>yitidePressS301(),()=>yitideTeleS301(),()=>KAWAIISU301.yitide301.windowS,"press","tele","window"); }
 function yiPhase301(){ if(!G||!kawaiisuGateOpen301()) return "press"; return yitidePhaseAt301((G.time||0)%yitideCycleS301()); }
 function yiPhaseLeftS301(){ if(!G) return 0; const x=(G.time||0)%yitideCycleS301(); const ph=yitidePhaseAt301(x); const T=KAWAIISU301.yitide301; if(ph==="press") return Math.max(0, yitidePressS301()-x); if(ph==="tele") return Math.max(0, yitidePressS301()+yitideTeleS301()-x); if(ph==="window") return Math.max(0, yitidePressS301()+yitideTeleS301()+T.windowS-x); return Math.max(0, yitideCycleS301()-x); }
 function yiLeanAng301(){ if(!G) return 0; return (Math.floor((G.time||0)/yitideCycleS301())%8)*Math.PI/4; } /* WAVE-301-KAWAIISU：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -29437,7 +29440,7 @@ function kitanemukState302(){ if(!G) return null; if(!G.kitanemuk302) G.kitanemu
 function tantideTeleS302(){ return (hasOp("xuntan302"))? KITANEMUK302.tantide302.opTeleS : KITANEMUK302.tantide302.teleS; }
 function tantideCycleS302(){ return KITANEMUK302.tantide302.cycleS; }
 function tantidePressS302(){ return KITANEMUK302.tantide302.cycleS - tantideTeleS302() - KITANEMUK302.tantide302.windowS; }
-function tantidePhaseAt302(x){ if(x<tantidePressS302()) return "press"; if(x<tantidePressS302()+tantideTeleS302()) return "tele"; if(x<tantidePressS302()+tantideTeleS302()+KITANEMUK302.tantide302.windowS) return "window"; return "press"; }
+function tantidePhaseAt302(x){ return _nhPhaseAt4(x,()=>tantidePressS302(),()=>tantideTeleS302(),()=>KITANEMUK302.tantide302.windowS,"press","tele","window"); }
 function tanPhase302(){ if(!G||!kitanemukGateOpen302()) return "press"; return tantidePhaseAt302((G.time||0)%tantideCycleS302()); }
 function tanPhaseLeftS302(){ if(!G) return 0; const x=(G.time||0)%tantideCycleS302(); const ph=tantidePhaseAt302(x); const T=KITANEMUK302.tantide302; if(ph==="press") return Math.max(0, tantidePressS302()-x); if(ph==="tele") return Math.max(0, tantidePressS302()+tantideTeleS302()-x); if(ph==="window") return Math.max(0, tantidePressS302()+tantideTeleS302()+T.windowS-x); return Math.max(0, tantideCycleS302()-x); }
 function tanLeanAng302(){ if(!G) return 0; return (Math.floor((G.time||0)/tantideCycleS302())%8)*Math.PI/4; } /* WAVE-302-KITANEMUK：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -29551,7 +29554,7 @@ function tataviamState303(){ if(!G) return null; if(!G.tataviam303) G.tataviam30
 function yongtideTeleS303(){ return (hasOp("xunyong303"))? TATAVIAM303.yongtide303.opTeleS : TATAVIAM303.yongtide303.teleS; }
 function yongtideCycleS303(){ return TATAVIAM303.yongtide303.cycleS; }
 function yongtidePressS303(){ return TATAVIAM303.yongtide303.cycleS - yongtideTeleS303() - TATAVIAM303.yongtide303.windowS; }
-function yongtidePhaseAt303(x){ if(x<yongtidePressS303()) return "press"; if(x<yongtidePressS303()+yongtideTeleS303()) return "tele"; if(x<yongtidePressS303()+yongtideTeleS303()+TATAVIAM303.yongtide303.windowS) return "window"; return "press"; }
+function yongtidePhaseAt303(x){ return _nhPhaseAt4(x,()=>yongtidePressS303(),()=>yongtideTeleS303(),()=>TATAVIAM303.yongtide303.windowS,"press","tele","window"); }
 function yongPhase303(){ if(!G||!tataviamGateOpen303()) return "press"; return yongtidePhaseAt303((G.time||0)%yongtideCycleS303()); }
 function yongPhaseLeftS303(){ if(!G) return 0; const x=(G.time||0)%yongtideCycleS303(); const ph=yongtidePhaseAt303(x); const T=TATAVIAM303.yongtide303; if(ph==="press") return Math.max(0, yongtidePressS303()-x); if(ph==="tele") return Math.max(0, yongtidePressS303()+yongtideTeleS303()-x); if(ph==="window") return Math.max(0, yongtidePressS303()+yongtideTeleS303()+T.windowS-x); return Math.max(0, yongtideCycleS303()-x); }
 function yongLeanAng303(){ if(!G) return 0; return (Math.floor((G.time||0)/yongtideCycleS303())%8)*Math.PI/4; } /* WAVE-303-TATAVIAM：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -29666,7 +29669,7 @@ function vanyumeState304(){ if(!G) return null; if(!G.vanyume304) G.vanyume304={
 function yutideTeleS304(){ return (hasOp("xunyu304"))? VANYUME304.yutide304.opTeleS : VANYUME304.yutide304.teleS; }
 function yutideCycleS304(){ return VANYUME304.yutide304.cycleS; }
 function yutidePressS304(){ return VANYUME304.yutide304.cycleS - yutideTeleS304() - VANYUME304.yutide304.windowS; }
-function yutidePhaseAt304(x){ if(x<yutidePressS304()) return "press"; if(x<yutidePressS304()+yutideTeleS304()) return "tele"; if(x<yutidePressS304()+yutideTeleS304()+VANYUME304.yutide304.windowS) return "window"; return "press"; }
+function yutidePhaseAt304(x){ return _nhPhaseAt4(x,()=>yutidePressS304(),()=>yutideTeleS304(),()=>VANYUME304.yutide304.windowS,"press","tele","window"); }
 function yuPhase304(){ if(!G||!vanyumeGateOpen304()) return "press"; return yutidePhaseAt304((G.time||0)%yutideCycleS304()); }
 function yuPhaseLeftS304(){ if(!G) return 0; const x=(G.time||0)%yutideCycleS304(); const ph=yutidePhaseAt304(x); const T=VANYUME304.yutide304; if(ph==="press") return Math.max(0, yutidePressS304()-x); if(ph==="tele") return Math.max(0, yutidePressS304()+yutideTeleS304()-x); if(ph==="window") return Math.max(0, yutidePressS304()+yutideTeleS304()+T.windowS-x); return Math.max(0, yutideCycleS304()-x); }
 function yuLeanAng304(){ if(!G) return 0; return (Math.floor((G.time||0)/yutideCycleS304())%8)*Math.PI/4; } /* WAVE-304-VANYUME：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -29781,7 +29784,7 @@ function chemehueviState305(){ if(!G) return null; if(!G.chemehuevi305) G.chemeh
 function qiutideTeleS305(){ return (hasOp("xunqiu305"))? CHEMEHUEVI305.qiutide305.opTeleS : CHEMEHUEVI305.qiutide305.teleS; }
 function qiutideCycleS305(){ return CHEMEHUEVI305.qiutide305.cycleS; }
 function qiutidePressS305(){ return CHEMEHUEVI305.qiutide305.cycleS - qiutideTeleS305() - CHEMEHUEVI305.qiutide305.windowS; }
-function qiutidePhaseAt305(x){ if(x<qiutidePressS305()) return "press"; if(x<qiutidePressS305()+qiutideTeleS305()) return "tele"; if(x<qiutidePressS305()+qiutideTeleS305()+CHEMEHUEVI305.qiutide305.windowS) return "window"; return "press"; }
+function qiutidePhaseAt305(x){ return _nhPhaseAt4(x,()=>qiutidePressS305(),()=>qiutideTeleS305(),()=>CHEMEHUEVI305.qiutide305.windowS,"press","tele","window"); }
 function qiuPhase305(){ if(!G||!chemehueviGateOpen305()) return "press"; return qiutidePhaseAt305((G.time||0)%qiutideCycleS305()); }
 function qiuPhaseLeftS305(){ if(!G) return 0; const x=(G.time||0)%qiutideCycleS305(); const ph=qiutidePhaseAt305(x); const T=CHEMEHUEVI305.qiutide305; if(ph==="press") return Math.max(0, qiutidePressS305()-x); if(ph==="tele") return Math.max(0, qiutidePressS305()+qiutideTeleS305()-x); if(ph==="window") return Math.max(0, qiutidePressS305()+qiutideTeleS305()+T.windowS-x); return Math.max(0, qiutideCycleS305()-x); }
 function qiuLeanAng305(){ if(!G) return 0; return (Math.floor((G.time||0)/qiutideCycleS305())%8)*Math.PI/4; } /* WAVE-305-CHEMEHUEVI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -29895,7 +29898,7 @@ function goshuteState306(){ if(!G) return null; if(!G.goshute306) G.goshute306={
 function shutideTeleS306(){ return (hasOp("xunshu306"))? GOSHUTE306.shutide306.opTeleS : GOSHUTE306.shutide306.teleS; }
 function shutideCycleS306(){ return GOSHUTE306.shutide306.cycleS; }
 function shutidePressS306(){ return GOSHUTE306.shutide306.cycleS - shutideTeleS306() - GOSHUTE306.shutide306.windowS; }
-function shutidePhaseAt306(x){ if(x<shutidePressS306()) return "press"; if(x<shutidePressS306()+shutideTeleS306()) return "tele"; if(x<shutidePressS306()+shutideTeleS306()+GOSHUTE306.shutide306.windowS) return "window"; return "press"; }
+function shutidePhaseAt306(x){ return _nhPhaseAt4(x,()=>shutidePressS306(),()=>shutideTeleS306(),()=>GOSHUTE306.shutide306.windowS,"press","tele","window"); }
 function shuPhase306(){ if(!G||!goshuteGateOpen306()) return "press"; return shutidePhaseAt306((G.time||0)%shutideCycleS306()); }
 function shuPhaseLeftS306(){ if(!G) return 0; const x=(G.time||0)%shutideCycleS306(); const ph=shutidePhaseAt306(x); const T=GOSHUTE306.shutide306; if(ph==="press") return Math.max(0, shutidePressS306()-x); if(ph==="tele") return Math.max(0, shutidePressS306()+shutideTeleS306()-x); if(ph==="window") return Math.max(0, shutidePressS306()+shutideTeleS306()+T.windowS-x); return Math.max(0, shutideCycleS306()-x); }
 function shuLeanAng306(){ if(!G) return 0; return (Math.floor((G.time||0)/shutideCycleS306())%8)*Math.PI/4; } /* WAVE-306-GOSHUTE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -30009,7 +30012,7 @@ function bannockState307(){ if(!G) return null; if(!G.bannock307) G.bannock307={
 function pitideTeleS307(){ return (hasOp("xunpi307"))? BANNOCK307.pitide307.opTeleS : BANNOCK307.pitide307.teleS; }
 function pitideCycleS307(){ return BANNOCK307.pitide307.cycleS; }
 function pitidePressS307(){ return BANNOCK307.pitide307.cycleS - pitideTeleS307() - BANNOCK307.pitide307.windowS; }
-function pitidePhaseAt307(x){ if(x<pitidePressS307()) return "press"; if(x<pitidePressS307()+pitideTeleS307()) return "tele"; if(x<pitidePressS307()+pitideTeleS307()+BANNOCK307.pitide307.windowS) return "window"; return "press"; }
+function pitidePhaseAt307(x){ return _nhPhaseAt4(x,()=>pitidePressS307(),()=>pitideTeleS307(),()=>BANNOCK307.pitide307.windowS,"press","tele","window"); }
 function piPhase307(){ if(!G||!bannockGateOpen307()) return "press"; return pitidePhaseAt307((G.time||0)%pitideCycleS307()); }
 function piPhaseLeftS307(){ if(!G) return 0; const x=(G.time||0)%pitideCycleS307(); const ph=pitidePhaseAt307(x); const T=BANNOCK307.pitide307; if(ph==="press") return Math.max(0, pitidePressS307()-x); if(ph==="tele") return Math.max(0, pitidePressS307()+pitideTeleS307()-x); if(ph==="window") return Math.max(0, pitidePressS307()+pitideTeleS307()+T.windowS-x); return Math.max(0, pitideCycleS307()-x); }
 function piLeanAng307(){ if(!G) return 0; return (Math.floor((G.time||0)/pitideCycleS307())%8)*Math.PI/4; } /* WAVE-307-BANNOCK：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -30123,7 +30126,7 @@ function cayuseState308(){ if(!G) return null; if(!G.cayuse308) G.cayuse308={ bl
 function litideTeleS308(){ return (hasOp("xunli308"))? CAYUSE308.litide308.opTeleS : CAYUSE308.litide308.teleS; }
 function litideCycleS308(){ return CAYUSE308.litide308.cycleS; }
 function litidePressS308(){ return CAYUSE308.litide308.cycleS - litideTeleS308() - CAYUSE308.litide308.windowS; }
-function litidePhaseAt308(x){ if(x<litidePressS308()) return "press"; if(x<litidePressS308()+litideTeleS308()) return "tele"; if(x<litidePressS308()+litideTeleS308()+CAYUSE308.litide308.windowS) return "window"; return "press"; }
+function litidePhaseAt308(x){ return _nhPhaseAt4(x,()=>litidePressS308(),()=>litideTeleS308(),()=>CAYUSE308.litide308.windowS,"press","tele","window"); }
 function liPhase308(){ if(!G||!cayuseGateOpen308()) return "press"; return litidePhaseAt308((G.time||0)%litideCycleS308()); }
 function liPhaseLeftS308(){ if(!G) return 0; const x=(G.time||0)%litideCycleS308(); const ph=litidePhaseAt308(x); const T=CAYUSE308.litide308; if(ph==="press") return Math.max(0, litidePressS308()-x); if(ph==="tele") return Math.max(0, litidePressS308()+litideTeleS308()-x); if(ph==="window") return Math.max(0, litidePressS308()+litideTeleS308()+T.windowS-x); return Math.max(0, litideCycleS308()-x); }
 function liLeanAng308(){ if(!G) return 0; return (Math.floor((G.time||0)/litideCycleS308())%8)*Math.PI/4; } /* WAVE-308-CAYUSE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -30237,7 +30240,7 @@ function palouseState309(){ if(!G) return null; if(!G.palouse309) G.palouse309={
 function aitideTeleS309(){ return (hasOp("xunai309"))? PALOUSE309.aitide309.opTeleS : PALOUSE309.aitide309.teleS; }
 function aitideCycleS309(){ return PALOUSE309.aitide309.cycleS; }
 function aitidePressS309(){ return PALOUSE309.aitide309.cycleS - aitideTeleS309() - PALOUSE309.aitide309.windowS; }
-function aitidePhaseAt309(x){ if(x<aitidePressS309()) return "press"; if(x<aitidePressS309()+aitideTeleS309()) return "tele"; if(x<aitidePressS309()+aitideTeleS309()+PALOUSE309.aitide309.windowS) return "window"; return "press"; }
+function aitidePhaseAt309(x){ return _nhPhaseAt4(x,()=>aitidePressS309(),()=>aitideTeleS309(),()=>PALOUSE309.aitide309.windowS,"press","tele","window"); }
 function aiPhase309(){ if(!G||!palouseGateOpen309()) return "press"; return aitidePhaseAt309((G.time||0)%aitideCycleS309()); }
 function aiPhaseLeftS309(){ if(!G) return 0; const x=(G.time||0)%aitideCycleS309(); const ph=aitidePhaseAt309(x); const T=PALOUSE309.aitide309; if(ph==="press") return Math.max(0, aitidePressS309()-x); if(ph==="tele") return Math.max(0, aitidePressS309()+aitideTeleS309()-x); if(ph==="window") return Math.max(0, aitidePressS309()+aitideTeleS309()+T.windowS-x); return Math.max(0, aitideCycleS309()-x); }
 function aiLeanAng309(){ if(!G) return 0; return (Math.floor((G.time||0)/aitideCycleS309())%8)*Math.PI/4; } /* WAVE-309-PALOUSE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -30351,7 +30354,7 @@ function coeurdaleneState310(){ if(!G) return null; if(!G.coeurdalene310) G.coeu
 function juetideTeleS310(){ return (hasOp("xunjue310"))? COEURDALENE310.juetide310.opTeleS : COEURDALENE310.juetide310.teleS; }
 function juetideCycleS310(){ return COEURDALENE310.juetide310.cycleS; }
 function juetidePressS310(){ return COEURDALENE310.juetide310.cycleS - juetideTeleS310() - COEURDALENE310.juetide310.windowS; }
-function juetidePhaseAt310(x){ if(x<juetidePressS310()) return "press"; if(x<juetidePressS310()+juetideTeleS310()) return "tele"; if(x<juetidePressS310()+juetideTeleS310()+COEURDALENE310.juetide310.windowS) return "window"; return "press"; }
+function juetidePhaseAt310(x){ return _nhPhaseAt4(x,()=>juetidePressS310(),()=>juetideTeleS310(),()=>COEURDALENE310.juetide310.windowS,"press","tele","window"); }
 function juePhase310(){ if(!G||!coeurdaleneGateOpen310()) return "press"; return juetidePhaseAt310((G.time||0)%juetideCycleS310()); }
 function juePhaseLeftS310(){ if(!G) return 0; const x=(G.time||0)%juetideCycleS310(); const ph=juetidePhaseAt310(x); const T=COEURDALENE310.juetide310; if(ph==="press") return Math.max(0, juetidePressS310()-x); if(ph==="tele") return Math.max(0, juetidePressS310()+juetideTeleS310()-x); if(ph==="window") return Math.max(0, juetidePressS310()+juetideTeleS310()+T.windowS-x); return Math.max(0, juetideCycleS310()-x); }
 function jueLeanAng310(){ if(!G) return 0; return (Math.floor((G.time||0)/juetideCycleS310())%8)*Math.PI/4; } /* WAVE-310-COEURDALENE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -30465,7 +30468,7 @@ function wiyotState311(){ if(!G) return null; if(!G.wiyot311) G.wiyot311={ blast
 function xiangtideTeleS311(){ return (hasOp("xunxiang311"))? WIYOT311.xiangtide311.opTeleS : WIYOT311.xiangtide311.teleS; }
 function xiangtideCycleS311(){ return WIYOT311.xiangtide311.cycleS; }
 function xiangtidePressS311(){ return WIYOT311.xiangtide311.cycleS - xiangtideTeleS311() - WIYOT311.xiangtide311.windowS; }
-function xiangtidePhaseAt311(x){ if(x<xiangtidePressS311()) return "press"; if(x<xiangtidePressS311()+xiangtideTeleS311()) return "tele"; if(x<xiangtidePressS311()+xiangtideTeleS311()+WIYOT311.xiangtide311.windowS) return "window"; return "press"; }
+function xiangtidePhaseAt311(x){ return _nhPhaseAt4(x,()=>xiangtidePressS311(),()=>xiangtideTeleS311(),()=>WIYOT311.xiangtide311.windowS,"press","tele","window"); }
 function xiangPhase311(){ if(!G||!wiyotGateOpen311()) return "press"; return xiangtidePhaseAt311((G.time||0)%xiangtideCycleS311()); }
 function xiangPhaseLeftS311(){ if(!G) return 0; const x=(G.time||0)%xiangtideCycleS311(); const ph=xiangtidePhaseAt311(x); const T=WIYOT311.xiangtide311; if(ph==="press") return Math.max(0, xiangtidePressS311()-x); if(ph==="tele") return Math.max(0, xiangtidePressS311()+xiangtideTeleS311()-x); if(ph==="window") return Math.max(0, xiangtidePressS311()+xiangtideTeleS311()+T.windowS-x); return Math.max(0, xiangtideCycleS311()-x); }
 function xiangLeanAng311(){ if(!G) return 0; return (Math.floor((G.time||0)/xiangtideCycleS311())%8)*Math.PI/4; } /* WAVE-311-WIYOT：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -30579,7 +30582,7 @@ function mattoleState312(){ if(!G) return null; if(!G.mattole312) G.mattole312={
 function weitideTeleS312(){ return (hasOp("xunwei312"))? MATTOLE312.weitide312.opTeleS : MATTOLE312.weitide312.teleS; }
 function weitideCycleS312(){ return MATTOLE312.weitide312.cycleS; }
 function weitidePressS312(){ return MATTOLE312.weitide312.cycleS - weitideTeleS312() - MATTOLE312.weitide312.windowS; }
-function weitidePhaseAt312(x){ if(x<weitidePressS312()) return "press"; if(x<weitidePressS312()+weitideTeleS312()) return "tele"; if(x<weitidePressS312()+weitideTeleS312()+MATTOLE312.weitide312.windowS) return "window"; return "press"; }
+function weitidePhaseAt312(x){ return _nhPhaseAt4(x,()=>weitidePressS312(),()=>weitideTeleS312(),()=>MATTOLE312.weitide312.windowS,"press","tele","window"); }
 function weiPhase312(){ if(!G||!mattoleGateOpen312()) return "press"; return weitidePhaseAt312((G.time||0)%weitideCycleS312()); }
 function weiPhaseLeftS312(){ if(!G) return 0; const x=(G.time||0)%weitideCycleS312(); const ph=weitidePhaseAt312(x); const T=MATTOLE312.weitide312; if(ph==="press") return Math.max(0, weitidePressS312()-x); if(ph==="tele") return Math.max(0, weitidePressS312()+weitideTeleS312()-x); if(ph==="window") return Math.max(0, weitidePressS312()+weitideTeleS312()+T.windowS-x); return Math.max(0, weitideCycleS312()-x); }
 function weiLeanAng312(){ if(!G) return 0; return (Math.floor((G.time||0)/weitideCycleS312())%8)*Math.PI/4; } /* WAVE-312-MATTOLE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -30693,7 +30696,7 @@ function takelmaState313(){ if(!G) return null; if(!G.takelma313) G.takelma313={
 function wuitideTeleS313(){ return (hasOp("xunwui313"))? TAKELMA313.wuitide313.opTeleS : TAKELMA313.wuitide313.teleS; }
 function wuitideCycleS313(){ return TAKELMA313.wuitide313.cycleS; }
 function wuitidePressS313(){ return TAKELMA313.wuitide313.cycleS - wuitideTeleS313() - TAKELMA313.wuitide313.windowS; }
-function wuitidePhaseAt313(x){ if(x<wuitidePressS313()) return "press"; if(x<wuitidePressS313()+wuitideTeleS313()) return "tele"; if(x<wuitidePressS313()+wuitideTeleS313()+TAKELMA313.wuitide313.windowS) return "window"; return "press"; }
+function wuitidePhaseAt313(x){ return _nhPhaseAt4(x,()=>wuitidePressS313(),()=>wuitideTeleS313(),()=>TAKELMA313.wuitide313.windowS,"press","tele","window"); }
 function wuiPhase313(){ if(!G||!takelmaGateOpen313()) return "press"; return wuitidePhaseAt313((G.time||0)%wuitideCycleS313()); }
 function wuiPhaseLeftS313(){ if(!G) return 0; const x=(G.time||0)%wuitideCycleS313(); const ph=wuitidePhaseAt313(x); const T=TAKELMA313.wuitide313; if(ph==="press") return Math.max(0, wuitidePressS313()-x); if(ph==="tele") return Math.max(0, wuitidePressS313()+wuitideTeleS313()-x); if(ph==="window") return Math.max(0, wuitidePressS313()+wuitideTeleS313()+T.windowS-x); return Math.max(0, wuitideCycleS313()-x); }
 function wuiLeanAng313(){ if(!G) return 0; return (Math.floor((G.time||0)/wuitideCycleS313())%8)*Math.PI/4; } /* WAVE-313-TAKELMA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -30807,7 +30810,7 @@ function umpquaState314(){ if(!G) return null; if(!G.umpqua314) G.umpqua314={ bl
 function yitideTeleS314(){ return (hasOp("xunyi314"))? UMPQUA314.yitide314.opTeleS : UMPQUA314.yitide314.teleS; }
 function yitideCycleS314(){ return UMPQUA314.yitide314.cycleS; }
 function yitidePressS314(){ return UMPQUA314.yitide314.cycleS - yitideTeleS314() - UMPQUA314.yitide314.windowS; }
-function yitidePhaseAt314(x){ if(x<yitidePressS314()) return "press"; if(x<yitidePressS314()+yitideTeleS314()) return "tele"; if(x<yitidePressS314()+yitideTeleS314()+UMPQUA314.yitide314.windowS) return "window"; return "press"; }
+function yitidePhaseAt314(x){ return _nhPhaseAt4(x,()=>yitidePressS314(),()=>yitideTeleS314(),()=>UMPQUA314.yitide314.windowS,"press","tele","window"); }
 function yiPhase314(){ if(!G||!umpquaGateOpen314()) return "press"; return yitidePhaseAt314((G.time||0)%yitideCycleS314()); }
 function yiPhaseLeftS314(){ if(!G) return 0; const x=(G.time||0)%yitideCycleS314(); const ph=yitidePhaseAt314(x); const T=UMPQUA314.yitide314; if(ph==="press") return Math.max(0, yitidePressS314()-x); if(ph==="tele") return Math.max(0, yitidePressS314()+yitideTeleS314()-x); if(ph==="window") return Math.max(0, yitidePressS314()+yitideTeleS314()+T.windowS-x); return Math.max(0, yitideCycleS314()-x); }
 function yiLeanAng314(){ if(!G) return 0; return (Math.floor((G.time||0)/yitideCycleS314())%8)*Math.PI/4; } /* WAVE-314-UMPQUA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -30922,7 +30925,7 @@ function kalapuyaState315(){ if(!G) return null; if(!G.kalapuya315) G.kalapuya31
 function gumistTeleS315(){ return (hasOp("xunkal315"))? KALAPUYA315.gumist315.opTeleS : KALAPUYA315.gumist315.teleS; }
 function gumistCycleS315(){ return KALAPUYA315.gumist315.cycleS; }
 function gumistPressS315(){ return KALAPUYA315.gumist315.cycleS - gumistTeleS315() - KALAPUYA315.gumist315.windowS; }
-function gumistPhaseAt315(x){ if(x<gumistPressS315()) return "press"; if(x<gumistPressS315()+gumistTeleS315()) return "tele"; if(x<gumistPressS315()+gumistTeleS315()+KALAPUYA315.gumist315.windowS) return "window"; return "press"; }
+function gumistPhaseAt315(x){ return _nhPhaseAt4(x,()=>gumistPressS315(),()=>gumistTeleS315(),()=>KALAPUYA315.gumist315.windowS,"press","tele","window"); }
 function kalPhase315(){ if(!G||!kalapuyaGateOpen315()) return "press"; return gumistPhaseAt315((G.time||0)%gumistCycleS315()); }
 function kalPhaseLeftS315(){ if(!G) return 0; const x=(G.time||0)%gumistCycleS315(); const ph=gumistPhaseAt315(x); const T=KALAPUYA315.gumist315; if(ph==="press") return Math.max(0, gumistPressS315()-x); if(ph==="tele") return Math.max(0, gumistPressS315()+gumistTeleS315()-x); if(ph==="window") return Math.max(0, gumistPressS315()+gumistTeleS315()+T.windowS-x); return Math.max(0, gumistCycleS315()-x); }
 function kalLeanAng315(){ if(!G) return 0; return (Math.floor((G.time||0)/gumistCycleS315())%8)*Math.PI/4; } /* WAVE-315-KALAPUYA：霧向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -31037,7 +31040,7 @@ function siuslawState316(){ if(!G) return null; if(!G.siuslaw316) G.siuslaw316={
 function siutideTeleS316(){ return (hasOp("xunsiu316"))? SIUSLAW316.siutide316.opTeleS : SIUSLAW316.siutide316.teleS; }
 function siutideCycleS316(){ return SIUSLAW316.siutide316.cycleS; }
 function siutidePressS316(){ return SIUSLAW316.siutide316.cycleS - siutideTeleS316() - SIUSLAW316.siutide316.windowS; }
-function siutidePhaseAt316(x){ if(x<siutidePressS316()) return "press"; if(x<siutidePressS316()+siutideTeleS316()) return "tele"; if(x<siutidePressS316()+siutideTeleS316()+SIUSLAW316.siutide316.windowS) return "window"; return "press"; }
+function siutidePhaseAt316(x){ return _nhPhaseAt4(x,()=>siutidePressS316(),()=>siutideTeleS316(),()=>SIUSLAW316.siutide316.windowS,"press","tele","window"); }
 function siuPhase316(){ if(!G||!siuslawGateOpen316()) return "press"; return siutidePhaseAt316((G.time||0)%siutideCycleS316()); }
 function siuPhaseLeftS316(){ if(!G) return 0; const x=(G.time||0)%siutideCycleS316(); const ph=siutidePhaseAt316(x); const T=SIUSLAW316.siutide316; if(ph==="press") return Math.max(0, siutidePressS316()-x); if(ph==="tele") return Math.max(0, siutidePressS316()+siutideTeleS316()-x); if(ph==="window") return Math.max(0, siutidePressS316()+siutideTeleS316()+T.windowS-x); return Math.max(0, siutideCycleS316()-x); }
 function siuLeanAng316(){ if(!G) return 0; return (Math.floor((G.time||0)/siutideCycleS316())%8)*Math.PI/4; } /* WAVE-316-SIUSLAW：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -31152,7 +31155,7 @@ function alseaState317(){ if(!G) return null; if(!G.alsea317) G.alsea317={ blast
 function alstideTeleS317(){ return (hasOp("xunals317"))? ALSEA317.alstide317.opTeleS : ALSEA317.alstide317.teleS; }
 function alstideCycleS317(){ return ALSEA317.alstide317.cycleS; }
 function alstidePressS317(){ return ALSEA317.alstide317.cycleS - alstideTeleS317() - ALSEA317.alstide317.windowS; }
-function alstidePhaseAt317(x){ if(x<alstidePressS317()) return "press"; if(x<alstidePressS317()+alstideTeleS317()) return "tele"; if(x<alstidePressS317()+alstideTeleS317()+ALSEA317.alstide317.windowS) return "window"; return "press"; }
+function alstidePhaseAt317(x){ return _nhPhaseAt4(x,()=>alstidePressS317(),()=>alstideTeleS317(),()=>ALSEA317.alstide317.windowS,"press","tele","window"); }
 function alsPhase317(){ if(!G||!alseaGateOpen317()) return "press"; return alstidePhaseAt317((G.time||0)%alstideCycleS317()); }
 function alsPhaseLeftS317(){ if(!G) return 0; const x=(G.time||0)%alstideCycleS317(); const ph=alstidePhaseAt317(x); const T=ALSEA317.alstide317; if(ph==="press") return Math.max(0, alstidePressS317()-x); if(ph==="tele") return Math.max(0, alstidePressS317()+alstideTeleS317()-x); if(ph==="window") return Math.max(0, alstidePressS317()+alstideTeleS317()+T.windowS-x); return Math.max(0, alstideCycleS317()-x); }
 function alsLeanAng317(){ if(!G) return 0; return (Math.floor((G.time||0)/alstideCycleS317())%8)*Math.PI/4; } /* WAVE-317-ALSEA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -31267,7 +31270,7 @@ function coquilleState318(){ if(!G) return null; if(!G.coquille318) G.coquille31
 function coqtideTeleS318(){ return (hasOp("xuncoq318"))? COQUILLE318.coqtide318.opTeleS : COQUILLE318.coqtide318.teleS; }
 function coqtideCycleS318(){ return COQUILLE318.coqtide318.cycleS; }
 function coqtidePressS318(){ return COQUILLE318.coqtide318.cycleS - coqtideTeleS318() - COQUILLE318.coqtide318.windowS; }
-function coqtidePhaseAt318(x){ if(x<coqtidePressS318()) return "press"; if(x<coqtidePressS318()+coqtideTeleS318()) return "tele"; if(x<coqtidePressS318()+coqtideTeleS318()+COQUILLE318.coqtide318.windowS) return "window"; return "press"; }
+function coqtidePhaseAt318(x){ return _nhPhaseAt4(x,()=>coqtidePressS318(),()=>coqtideTeleS318(),()=>COQUILLE318.coqtide318.windowS,"press","tele","window"); }
 function coqPhase318(){ if(!G||!coquilleGateOpen318()) return "press"; return coqtidePhaseAt318((G.time||0)%coqtideCycleS318()); }
 function coqPhaseLeftS318(){ if(!G) return 0; const x=(G.time||0)%coqtideCycleS318(); const ph=coqtidePhaseAt318(x); const T=COQUILLE318.coqtide318; if(ph==="press") return Math.max(0, coqtidePressS318()-x); if(ph==="tele") return Math.max(0, coqtidePressS318()+coqtideTeleS318()-x); if(ph==="window") return Math.max(0, coqtidePressS318()+coqtideTeleS318()+T.windowS-x); return Math.max(0, coqtideCycleS318()-x); }
 function coqLeanAng318(){ if(!G) return 0; return (Math.floor((G.time||0)/coqtideCycleS318())%8)*Math.PI/4; } /* WAVE-318-COQUILLE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -31382,7 +31385,7 @@ function chetcoState319(){ if(!G) return null; if(!G.chetco319) G.chetco319={ bl
 function chetideTeleS319(){ return (hasOp("xunche319"))? CHETCO319.chetide319.opTeleS : CHETCO319.chetide319.teleS; }
 function chetideCycleS319(){ return CHETCO319.chetide319.cycleS; }
 function chetidePressS319(){ return CHETCO319.chetide319.cycleS - chetideTeleS319() - CHETCO319.chetide319.windowS; }
-function chetidePhaseAt319(x){ if(x<chetidePressS319()) return "press"; if(x<chetidePressS319()+chetideTeleS319()) return "tele"; if(x<chetidePressS319()+chetideTeleS319()+CHETCO319.chetide319.windowS) return "window"; return "press"; }
+function chetidePhaseAt319(x){ return _nhPhaseAt4(x,()=>chetidePressS319(),()=>chetideTeleS319(),()=>CHETCO319.chetide319.windowS,"press","tele","window"); }
 function chePhase319(){ if(!G||!chetcoGateOpen319()) return "press"; return chetidePhaseAt319((G.time||0)%chetideCycleS319()); }
 function chePhaseLeftS319(){ if(!G) return 0; const x=(G.time||0)%chetideCycleS319(); const ph=chetidePhaseAt319(x); const T=CHETCO319.chetide319; if(ph==="press") return Math.max(0, chetidePressS319()-x); if(ph==="tele") return Math.max(0, chetidePressS319()+chetideTeleS319()-x); if(ph==="window") return Math.max(0, chetidePressS319()+chetideTeleS319()+T.windowS-x); return Math.max(0, chetideCycleS319()-x); }
 function cheLeanAng319(){ if(!G) return 0; return (Math.floor((G.time||0)/chetideCycleS319())%8)*Math.PI/4; } /* WAVE-319-CHETCO：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -31497,7 +31500,7 @@ function mohaveState320(){ if(!G) return null; if(!G.mohave320) G.mohave320={ bl
 function mohtideTeleS320(){ return (hasOp("xunmoh320"))? MOHAVE320.mohtide320.opTeleS : MOHAVE320.mohtide320.teleS; }
 function mohtideCycleS320(){ return MOHAVE320.mohtide320.cycleS; }
 function mohtidePressS320(){ return MOHAVE320.mohtide320.cycleS - mohtideTeleS320() - MOHAVE320.mohtide320.windowS; }
-function mohtidePhaseAt320(x){ if(x<mohtidePressS320()) return "press"; if(x<mohtidePressS320()+mohtideTeleS320()) return "tele"; if(x<mohtidePressS320()+mohtideTeleS320()+MOHAVE320.mohtide320.windowS) return "window"; return "press"; }
+function mohtidePhaseAt320(x){ return _nhPhaseAt4(x,()=>mohtidePressS320(),()=>mohtideTeleS320(),()=>MOHAVE320.mohtide320.windowS,"press","tele","window"); }
 function mohPhase320(){ if(!G||!mohaveGateOpen320()) return "press"; return mohtidePhaseAt320((G.time||0)%mohtideCycleS320()); }
 function mohPhaseLeftS320(){ if(!G) return 0; const x=(G.time||0)%mohtideCycleS320(); const ph=mohtidePhaseAt320(x); const T=MOHAVE320.mohtide320; if(ph==="press") return Math.max(0, mohtidePressS320()-x); if(ph==="tele") return Math.max(0, mohtidePressS320()+mohtideTeleS320()-x); if(ph==="window") return Math.max(0, mohtidePressS320()+mohtideTeleS320()+T.windowS-x); return Math.max(0, mohtideCycleS320()-x); }
 function mohLeanAng320(){ if(!G) return 0; return (Math.floor((G.time||0)/mohtideCycleS320())%8)*Math.PI/4; } /* WAVE-320-MOHAVE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -31612,7 +31615,7 @@ function chinookState321(){ if(!G) return null; if(!G.chinook321) G.chinook321={
 function chitideTeleS321(){ return (hasOp("xunchi321"))? CHINOOK321.chitide321.opTeleS : CHINOOK321.chitide321.teleS; }
 function chitideCycleS321(){ return CHINOOK321.chitide321.cycleS; }
 function chitidePressS321(){ return CHINOOK321.chitide321.cycleS - chitideTeleS321() - CHINOOK321.chitide321.windowS; }
-function chitidePhaseAt321(x){ if(x<chitidePressS321()) return "press"; if(x<chitidePressS321()+chitideTeleS321()) return "tele"; if(x<chitidePressS321()+chitideTeleS321()+CHINOOK321.chitide321.windowS) return "window"; return "press"; }
+function chitidePhaseAt321(x){ return _nhPhaseAt4(x,()=>chitidePressS321(),()=>chitideTeleS321(),()=>CHINOOK321.chitide321.windowS,"press","tele","window"); }
 function chiPhase321(){ if(!G||!chinookGateOpen321()) return "press"; return chitidePhaseAt321((G.time||0)%chitideCycleS321()); }
 function chiPhaseLeftS321(){ if(!G) return 0; const x=(G.time||0)%chitideCycleS321(); const ph=chitidePhaseAt321(x); const T=CHINOOK321.chitide321; if(ph==="press") return Math.max(0, chitidePressS321()-x); if(ph==="tele") return Math.max(0, chitidePressS321()+chitideTeleS321()-x); if(ph==="window") return Math.max(0, chitidePressS321()+chitideTeleS321()+T.windowS-x); return Math.max(0, chitideCycleS321()-x); }
 function chiLeanAng321(){ if(!G) return 0; return (Math.floor((G.time||0)/chitideCycleS321())%8)*Math.PI/4; } /* WAVE-321-CHINOOK：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -31727,7 +31730,7 @@ function clatsopState322(){ if(!G) return null; if(!G.clatsop322) G.clatsop322={
 function zhuotideTeleS322(){ return (hasOp("xunzhuo322"))? CLATSOP322.zhuotide322.opTeleS : CLATSOP322.zhuotide322.teleS; }
 function zhuotideCycleS322(){ return CLATSOP322.zhuotide322.cycleS; }
 function zhuotidePressS322(){ return CLATSOP322.zhuotide322.cycleS - zhuotideTeleS322() - CLATSOP322.zhuotide322.windowS; }
-function zhuotidePhaseAt322(x){ if(x<zhuotidePressS322()) return "press"; if(x<zhuotidePressS322()+zhuotideTeleS322()) return "tele"; if(x<zhuotidePressS322()+zhuotideTeleS322()+CLATSOP322.zhuotide322.windowS) return "window"; return "press"; }
+function zhuotidePhaseAt322(x){ return _nhPhaseAt4(x,()=>zhuotidePressS322(),()=>zhuotideTeleS322(),()=>CLATSOP322.zhuotide322.windowS,"press","tele","window"); }
 function zhuoPhase322(){ if(!G||!clatsopGateOpen322()) return "press"; return zhuotidePhaseAt322((G.time||0)%zhuotideCycleS322()); }
 function zhuoPhaseLeftS322(){ if(!G) return 0; const x=(G.time||0)%zhuotideCycleS322(); const ph=zhuotidePhaseAt322(x); const T=CLATSOP322.zhuotide322; if(ph==="press") return Math.max(0, zhuotidePressS322()-x); if(ph==="tele") return Math.max(0, zhuotidePressS322()+zhuotideTeleS322()-x); if(ph==="window") return Math.max(0, zhuotidePressS322()+zhuotideTeleS322()+T.windowS-x); return Math.max(0, zhuotideCycleS322()-x); }
 function zhuoLeanAng322(){ if(!G) return 0; return (Math.floor((G.time||0)/zhuotideCycleS322())%8)*Math.PI/4; } /* WAVE-322-CLATSOP：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -31842,7 +31845,7 @@ function tillamookState323(){ if(!G) return null; if(!G.tillamook323) G.tillamoo
 function bintideTeleS323(){ return (hasOp("xunbin323"))? TILLAMOOK323.bintide323.opTeleS : TILLAMOOK323.bintide323.teleS; }
 function bintideCycleS323(){ return TILLAMOOK323.bintide323.cycleS; }
 function bintidePressS323(){ return TILLAMOOK323.bintide323.cycleS - bintideTeleS323() - TILLAMOOK323.bintide323.windowS; }
-function bintidePhaseAt323(x){ if(x<bintidePressS323()) return "press"; if(x<bintidePressS323()+bintideTeleS323()) return "tele"; if(x<bintidePressS323()+bintideTeleS323()+TILLAMOOK323.bintide323.windowS) return "window"; return "press"; }
+function bintidePhaseAt323(x){ return _nhPhaseAt4(x,()=>bintidePressS323(),()=>bintideTeleS323(),()=>TILLAMOOK323.bintide323.windowS,"press","tele","window"); }
 function binPhase323(){ if(!G||!tillamookGateOpen323()) return "press"; return bintidePhaseAt323((G.time||0)%bintideCycleS323()); }
 function binPhaseLeftS323(){ if(!G) return 0; const x=(G.time||0)%bintideCycleS323(); const ph=bintidePhaseAt323(x); const T=TILLAMOOK323.bintide323; if(ph==="press") return Math.max(0, bintidePressS323()-x); if(ph==="tele") return Math.max(0, bintidePressS323()+bintideTeleS323()-x); if(ph==="window") return Math.max(0, bintidePressS323()+bintideTeleS323()+T.windowS-x); return Math.max(0, bintideCycleS323()-x); }
 function binLeanAng323(){ if(!G) return 0; return (Math.floor((G.time||0)/bintideCycleS323())%8)*Math.PI/4; } /* WAVE-323-TILLAMOOK：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -31957,7 +31960,7 @@ function molalaState324(){ if(!G) return null; if(!G.molala324) G.molala324={ bl
 function xutideTeleS324(){ return (hasOp("xunxu324"))? MOLALA324.xutide324.opTeleS : MOLALA324.xutide324.teleS; }
 function xutideCycleS324(){ return MOLALA324.xutide324.cycleS; }
 function xutidePressS324(){ return MOLALA324.xutide324.cycleS - xutideTeleS324() - MOLALA324.xutide324.windowS; }
-function xutidePhaseAt324(x){ if(x<xutidePressS324()) return "press"; if(x<xutidePressS324()+xutideTeleS324()) return "tele"; if(x<xutidePressS324()+xutideTeleS324()+MOLALA324.xutide324.windowS) return "window"; return "press"; }
+function xutidePhaseAt324(x){ return _nhPhaseAt4(x,()=>xutidePressS324(),()=>xutideTeleS324(),()=>MOLALA324.xutide324.windowS,"press","tele","window"); }
 function xuPhase324(){ if(!G||!molalaGateOpen324()) return "press"; return xutidePhaseAt324((G.time||0)%xutideCycleS324()); }
 function xuPhaseLeftS324(){ if(!G) return 0; const x=(G.time||0)%xutideCycleS324(); const ph=xutidePhaseAt324(x); const T=MOLALA324.xutide324; if(ph==="press") return Math.max(0, xutidePressS324()-x); if(ph==="tele") return Math.max(0, xutidePressS324()+xutideTeleS324()-x); if(ph==="window") return Math.max(0, xutidePressS324()+xutideTeleS324()+T.windowS-x); return Math.max(0, xutideCycleS324()-x); }
 function xuLeanAng324(){ if(!G) return 0; return (Math.floor((G.time||0)/xutideCycleS324())%8)*Math.PI/4; } /* WAVE-324-MOLALA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -32072,7 +32075,7 @@ function klickitatState325(){ if(!G) return null; if(!G.klickitat325) G.klickita
 function liantideTeleS325(){ return (hasOp("xunlian325"))? KLICKITAT325.liantide325.opTeleS : KLICKITAT325.liantide325.teleS; }
 function liantideCycleS325(){ return KLICKITAT325.liantide325.cycleS; }
 function liantidePressS325(){ return KLICKITAT325.liantide325.cycleS - liantideTeleS325() - KLICKITAT325.liantide325.windowS; }
-function liantidePhaseAt325(x){ if(x<liantidePressS325()) return "press"; if(x<liantidePressS325()+liantideTeleS325()) return "tele"; if(x<liantidePressS325()+liantideTeleS325()+KLICKITAT325.liantide325.windowS) return "window"; return "press"; }
+function liantidePhaseAt325(x){ return _nhPhaseAt4(x,()=>liantidePressS325(),()=>liantideTeleS325(),()=>KLICKITAT325.liantide325.windowS,"press","tele","window"); }
 function lianPhase325(){ if(!G||!klickitatGateOpen325()) return "press"; return liantidePhaseAt325((G.time||0)%liantideCycleS325()); }
 function lianPhaseLeftS325(){ if(!G) return 0; const x=(G.time||0)%liantideCycleS325(); const ph=liantidePhaseAt325(x); const T=KLICKITAT325.liantide325; if(ph==="press") return Math.max(0, liantidePressS325()-x); if(ph==="tele") return Math.max(0, liantidePressS325()+liantideTeleS325()-x); if(ph==="window") return Math.max(0, liantidePressS325()+liantideTeleS325()+T.windowS-x); return Math.max(0, liantideCycleS325()-x); }
 function lianLeanAng325(){ if(!G) return 0; return (Math.floor((G.time||0)/liantideCycleS325())%8)*Math.PI/4; } /* WAVE-325-KLICKITAT：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -32187,7 +32190,7 @@ function kalispelState326(){ if(!G) return null; if(!G.kalispel326) G.kalispel32
 function mengtideTeleS326(){ return (hasOp("xunmeng326"))? KALISPEL326.mengtide326.opTeleS : KALISPEL326.mengtide326.teleS; }
 function mengtideCycleS326(){ return KALISPEL326.mengtide326.cycleS; }
 function mengtidePressS326(){ return KALISPEL326.mengtide326.cycleS - mengtideTeleS326() - KALISPEL326.mengtide326.windowS; }
-function mengtidePhaseAt326(x){ if(x<mengtidePressS326()) return "press"; if(x<mengtidePressS326()+mengtideTeleS326()) return "tele"; if(x<mengtidePressS326()+mengtideTeleS326()+KALISPEL326.mengtide326.windowS) return "window"; return "press"; }
+function mengtidePhaseAt326(x){ return _nhPhaseAt4(x,()=>mengtidePressS326(),()=>mengtideTeleS326(),()=>KALISPEL326.mengtide326.windowS,"press","tele","window"); }
 function mengPhase326(){ if(!G||!kalispelGateOpen326()) return "press"; return mengtidePhaseAt326((G.time||0)%mengtideCycleS326()); }
 function mengPhaseLeftS326(){ if(!G) return 0; const x=(G.time||0)%mengtideCycleS326(); const ph=mengtidePhaseAt326(x); const T=KALISPEL326.mengtide326; if(ph==="press") return Math.max(0, mengtidePressS326()-x); if(ph==="tele") return Math.max(0, mengtidePressS326()+mengtideTeleS326()-x); if(ph==="window") return Math.max(0, mengtidePressS326()+mengtideTeleS326()+T.windowS-x); return Math.max(0, mengtideCycleS326()-x); }
 function mengLeanAng326(){ if(!G) return 0; return (Math.floor((G.time||0)/mengtideCycleS326())%8)*Math.PI/4; } /* WAVE-326-KALISPEL：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -32302,7 +32305,7 @@ function kootenaiState327(){ if(!G) return null; if(!G.kootenai327) G.kootenai32
 function zhantideTeleS327(){ return (hasOp("xunzhan327"))? KOOTENAI327.zhantide327.opTeleS : KOOTENAI327.zhantide327.teleS; }
 function zhantideCycleS327(){ return KOOTENAI327.zhantide327.cycleS; }
 function zhantidePressS327(){ return KOOTENAI327.zhantide327.cycleS - zhantideTeleS327() - KOOTENAI327.zhantide327.windowS; }
-function zhantidePhaseAt327(x){ if(x<zhantidePressS327()) return "press"; if(x<zhantidePressS327()+zhantideTeleS327()) return "tele"; if(x<zhantidePressS327()+zhantideTeleS327()+KOOTENAI327.zhantide327.windowS) return "window"; return "press"; }
+function zhantidePhaseAt327(x){ return _nhPhaseAt4(x,()=>zhantidePressS327(),()=>zhantideTeleS327(),()=>KOOTENAI327.zhantide327.windowS,"press","tele","window"); }
 function zhanPhase327(){ if(!G||!kootenaiGateOpen327()) return "press"; return zhantidePhaseAt327((G.time||0)%zhantideCycleS327()); }
 function zhanPhaseLeftS327(){ if(!G) return 0; const x=(G.time||0)%zhantideCycleS327(); const ph=zhantidePhaseAt327(x); const T=KOOTENAI327.zhantide327; if(ph==="press") return Math.max(0, zhantidePressS327()-x); if(ph==="tele") return Math.max(0, zhantidePressS327()+zhantideTeleS327()-x); if(ph==="window") return Math.max(0, zhantidePressS327()+zhantideTeleS327()+T.windowS-x); return Math.max(0, zhantideCycleS327()-x); }
 function zhanLeanAng327(){ if(!G) return 0; return (Math.floor((G.time||0)/zhantideCycleS327())%8)*Math.PI/4; } /* WAVE-327-KOOTENAI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -32417,7 +32420,7 @@ function secwepemcState328(){ if(!G) return null; if(!G.secwepemc328) G.secwepem
 function miaotideTeleS328(){ return (hasOp("xunmiao328"))? SECWEPEMC328.miaotide328.opTeleS : SECWEPEMC328.miaotide328.teleS; }
 function miaotideCycleS328(){ return SECWEPEMC328.miaotide328.cycleS; }
 function miaotidePressS328(){ return SECWEPEMC328.miaotide328.cycleS - miaotideTeleS328() - SECWEPEMC328.miaotide328.windowS; }
-function miaotidePhaseAt328(x){ if(x<miaotidePressS328()) return "press"; if(x<miaotidePressS328()+miaotideTeleS328()) return "tele"; if(x<miaotidePressS328()+miaotideTeleS328()+SECWEPEMC328.miaotide328.windowS) return "window"; return "press"; }
+function miaotidePhaseAt328(x){ return _nhPhaseAt4(x,()=>miaotidePressS328(),()=>miaotideTeleS328(),()=>SECWEPEMC328.miaotide328.windowS,"press","tele","window"); }
 function miaoPhase328(){ if(!G||!secwepemcGateOpen328()) return "press"; return miaotidePhaseAt328((G.time||0)%miaotideCycleS328()); }
 function miaoPhaseLeftS328(){ if(!G) return 0; const x=(G.time||0)%miaotideCycleS328(); const ph=miaotidePhaseAt328(x); const T=SECWEPEMC328.miaotide328; if(ph==="press") return Math.max(0, miaotidePressS328()-x); if(ph==="tele") return Math.max(0, miaotidePressS328()+miaotideTeleS328()-x); if(ph==="window") return Math.max(0, miaotidePressS328()+miaotideTeleS328()+T.windowS-x); return Math.max(0, miaotideCycleS328()-x); }
 function miaoLeanAng328(){ if(!G) return 0; return (Math.floor((G.time||0)/miaotideCycleS328())%8)*Math.PI/4; } /* WAVE-328-SECWEPEMC：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -32532,7 +32535,7 @@ function syilxState329(){ if(!G) return null; if(!G.syilx329) G.syilx329={ blast
 function xiaotideTeleS329(){ return (hasOp("xunxiao329"))? SYILX329.xiaotide329.opTeleS : SYILX329.xiaotide329.teleS; }
 function xiaotideCycleS329(){ return SYILX329.xiaotide329.cycleS; }
 function xiaotidePressS329(){ return SYILX329.xiaotide329.cycleS - xiaotideTeleS329() - SYILX329.xiaotide329.windowS; }
-function xiaotidePhaseAt329(x){ if(x<xiaotidePressS329()) return "press"; if(x<xiaotidePressS329()+xiaotideTeleS329()) return "tele"; if(x<xiaotidePressS329()+xiaotideTeleS329()+SYILX329.xiaotide329.windowS) return "window"; return "press"; }
+function xiaotidePhaseAt329(x){ return _nhPhaseAt4(x,()=>xiaotidePressS329(),()=>xiaotideTeleS329(),()=>SYILX329.xiaotide329.windowS,"press","tele","window"); }
 function xiaoPhase329(){ if(!G||!syilxGateOpen329()) return "press"; return xiaotidePhaseAt329((G.time||0)%xiaotideCycleS329()); }
 function xiaoPhaseLeftS329(){ if(!G) return 0; const x=(G.time||0)%xiaotideCycleS329(); const ph=xiaotidePhaseAt329(x); const T=SYILX329.xiaotide329; if(ph==="press") return Math.max(0, xiaotidePressS329()-x); if(ph==="tele") return Math.max(0, xiaotidePressS329()+xiaotideTeleS329()-x); if(ph==="window") return Math.max(0, xiaotidePressS329()+xiaotideTeleS329()+T.windowS-x); return Math.max(0, xiaotideCycleS329()-x); }
 function xiaoLeanAng329(){ if(!G) return 0; return (Math.floor((G.time||0)/xiaotideCycleS329())%8)*Math.PI/4; } /* WAVE-329-SYILX：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -32647,7 +32650,7 @@ function gitxsanState330(){ if(!G) return null; if(!G.gitxsan330) G.gitxsan330={
 function yantideTeleS330(){ return (hasOp("xunyan330"))? GITXSAN330.yantide330.opTeleS : GITXSAN330.yantide330.teleS; }
 function yantideCycleS330(){ return GITXSAN330.yantide330.cycleS; }
 function yantidePressS330(){ return GITXSAN330.yantide330.cycleS - yantideTeleS330() - GITXSAN330.yantide330.windowS; }
-function yantidePhaseAt330(x){ if(x<yantidePressS330()) return "press"; if(x<yantidePressS330()+yantideTeleS330()) return "tele"; if(x<yantidePressS330()+yantideTeleS330()+GITXSAN330.yantide330.windowS) return "window"; return "press"; }
+function yantidePhaseAt330(x){ return _nhPhaseAt4(x,()=>yantidePressS330(),()=>yantideTeleS330(),()=>GITXSAN330.yantide330.windowS,"press","tele","window"); }
 function yanPhase330(){ if(!G||!gitxsanGateOpen330()) return "press"; return yantidePhaseAt330((G.time||0)%yantideCycleS330()); }
 function yanPhaseLeftS330(){ if(!G) return 0; const x=(G.time||0)%yantideCycleS330(); const ph=yantidePhaseAt330(x); const T=GITXSAN330.yantide330; if(ph==="press") return Math.max(0, yantidePressS330()-x); if(ph==="tele") return Math.max(0, yantidePressS330()+yantideTeleS330()-x); if(ph==="window") return Math.max(0, yantidePressS330()+yantideTeleS330()+T.windowS-x); return Math.max(0, yantideCycleS330()-x); }
 function yanLeanAng330(){ if(!G) return 0; return (Math.floor((G.time||0)/yantideCycleS330())%8)*Math.PI/4; } /* WAVE-330-GITXSAN：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -32762,7 +32765,7 @@ function nisgaState331(){ if(!G) return null; if(!G.nisga331) G.nisga331={ blast
 function tantideTeleS331(){ return (hasOp("xuntan331"))? NISGA331.tantide331.opTeleS : NISGA331.tantide331.teleS; }
 function tantideCycleS331(){ return NISGA331.tantide331.cycleS; }
 function tantidePressS331(){ return NISGA331.tantide331.cycleS - tantideTeleS331() - NISGA331.tantide331.windowS; }
-function tantidePhaseAt331(x){ if(x<tantidePressS331()) return "press"; if(x<tantidePressS331()+tantideTeleS331()) return "tele"; if(x<tantidePressS331()+tantideTeleS331()+NISGA331.tantide331.windowS) return "window"; return "press"; }
+function tantidePhaseAt331(x){ return _nhPhaseAt4(x,()=>tantidePressS331(),()=>tantideTeleS331(),()=>NISGA331.tantide331.windowS,"press","tele","window"); }
 function tanPhase331(){ if(!G||!nisgaGateOpen331()) return "press"; return tantidePhaseAt331((G.time||0)%tantideCycleS331()); }
 function tanPhaseLeftS331(){ if(!G) return 0; const x=(G.time||0)%tantideCycleS331(); const ph=tantidePhaseAt331(x); const T=NISGA331.tantide331; if(ph==="press") return Math.max(0, tantidePressS331()-x); if(ph==="tele") return Math.max(0, tantidePressS331()+tantideTeleS331()-x); if(ph==="window") return Math.max(0, tantidePressS331()+tantideTeleS331()+T.windowS-x); return Math.max(0, tantideCycleS331()-x); }
 function tanLeanAng331(){ if(!G) return 0; return (Math.floor((G.time||0)/tantideCycleS331())%8)*Math.PI/4; } /* WAVE-331-NISGA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -32877,7 +32880,7 @@ function haislaState332(){ if(!G) return null; if(!G.haisla332) G.haisla332={ bl
 function pangtideTeleS332(){ return (hasOp("xunpang332"))? HAISLA332.pangtide332.opTeleS : HAISLA332.pangtide332.teleS; }
 function pangtideCycleS332(){ return HAISLA332.pangtide332.cycleS; }
 function pangtidePressS332(){ return HAISLA332.pangtide332.cycleS - pangtideTeleS332() - HAISLA332.pangtide332.windowS; }
-function pangtidePhaseAt332(x){ if(x<pangtidePressS332()) return "press"; if(x<pangtidePressS332()+pangtideTeleS332()) return "tele"; if(x<pangtidePressS332()+pangtideTeleS332()+HAISLA332.pangtide332.windowS) return "window"; return "press"; }
+function pangtidePhaseAt332(x){ return _nhPhaseAt4(x,()=>pangtidePressS332(),()=>pangtideTeleS332(),()=>HAISLA332.pangtide332.windowS,"press","tele","window"); }
 function pangPhase332(){ if(!G||!haislaGateOpen332()) return "press"; return pangtidePhaseAt332((G.time||0)%pangtideCycleS332()); }
 function pangPhaseLeftS332(){ if(!G) return 0; const x=(G.time||0)%pangtideCycleS332(); const ph=pangtidePhaseAt332(x); const T=HAISLA332.pangtide332; if(ph==="press") return Math.max(0, pangtidePressS332()-x); if(ph==="tele") return Math.max(0, pangtidePressS332()+pangtideTeleS332()-x); if(ph==="window") return Math.max(0, pangtidePressS332()+pangtideTeleS332()+T.windowS-x); return Math.max(0, pangtideCycleS332()-x); }
 function pangLeanAng332(){ if(!G) return 0; return (Math.floor((G.time||0)/pangtideCycleS332())%8)*Math.PI/4; } /* WAVE-332-HAISLA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -32992,7 +32995,7 @@ function heiltsukState333(){ if(!G) return null; if(!G.heiltsuk333) G.heiltsuk33
 function paitideTeleS333(){ return (hasOp("xunpai333"))? HEILTSUK333.paitide333.opTeleS : HEILTSUK333.paitide333.teleS; }
 function paitideCycleS333(){ return HEILTSUK333.paitide333.cycleS; }
 function paitidePressS333(){ return HEILTSUK333.paitide333.cycleS - paitideTeleS333() - HEILTSUK333.paitide333.windowS; }
-function paitidePhaseAt333(x){ if(x<paitidePressS333()) return "press"; if(x<paitidePressS333()+paitideTeleS333()) return "tele"; if(x<paitidePressS333()+paitideTeleS333()+HEILTSUK333.paitide333.windowS) return "window"; return "press"; }
+function paitidePhaseAt333(x){ return _nhPhaseAt4(x,()=>paitidePressS333(),()=>paitideTeleS333(),()=>HEILTSUK333.paitide333.windowS,"press","tele","window"); }
 function paiPhase333(){ if(!G||!heiltsukGateOpen333()) return "press"; return paitidePhaseAt333((G.time||0)%paitideCycleS333()); }
 function paiPhaseLeftS333(){ if(!G) return 0; const x=(G.time||0)%paitideCycleS333(); const ph=paitidePhaseAt333(x); const T=HEILTSUK333.paitide333; if(ph==="press") return Math.max(0, paitidePressS333()-x); if(ph==="tele") return Math.max(0, paitidePressS333()+paitideTeleS333()-x); if(ph==="window") return Math.max(0, paitidePressS333()+paitideTeleS333()+T.windowS-x); return Math.max(0, paitideCycleS333()-x); }
 function paiLeanAng333(){ if(!G) return 0; return (Math.floor((G.time||0)/paitideCycleS333())%8)*Math.PI/4; } /* WAVE-333-HEILTSUK：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -33107,7 +33110,7 @@ function makahState334(){ if(!G) return null; if(!G.makah334) G.makah334={ blast
 function taotideTeleS334(){ return (hasOp("xuntao334"))? MAKAH334.taotide334.opTeleS : MAKAH334.taotide334.teleS; }
 function taotideCycleS334(){ return MAKAH334.taotide334.cycleS; }
 function taotidePressS334(){ return MAKAH334.taotide334.cycleS - taotideTeleS334() - MAKAH334.taotide334.windowS; }
-function taotidePhaseAt334(x){ if(x<taotidePressS334()) return "press"; if(x<taotidePressS334()+taotideTeleS334()) return "tele"; if(x<taotidePressS334()+taotideTeleS334()+MAKAH334.taotide334.windowS) return "window"; return "press"; }
+function taotidePhaseAt334(x){ return _nhPhaseAt4(x,()=>taotidePressS334(),()=>taotideTeleS334(),()=>MAKAH334.taotide334.windowS,"press","tele","window"); }
 function taoPhase334(){ if(!G||!makahGateOpen334()) return "press"; return taotidePhaseAt334((G.time||0)%taotideCycleS334()); }
 function taoPhaseLeftS334(){ if(!G) return 0; const x=(G.time||0)%taotideCycleS334(); const ph=taotidePhaseAt334(x); const T=MAKAH334.taotide334; if(ph==="press") return Math.max(0, taotidePressS334()-x); if(ph==="tele") return Math.max(0, taotidePressS334()+taotideTeleS334()-x); if(ph==="window") return Math.max(0, taotidePressS334()+taotideTeleS334()+T.windowS-x); return Math.max(0, taotideCycleS334()-x); }
 function taoLeanAng334(){ if(!G) return 0; return (Math.floor((G.time||0)/taotideCycleS334())%8)*Math.PI/4; } /* WAVE-334-MAKAH：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -33222,7 +33225,7 @@ function quileuteState335(){ if(!G) return null; if(!G.quileute335) G.quileute33
 function haotideTeleS335(){ return (hasOp("xunhao335"))? QUILEUTE335.haotide335.opTeleS : QUILEUTE335.haotide335.teleS; }
 function haotideCycleS335(){ return QUILEUTE335.haotide335.cycleS; }
 function haotidePressS335(){ return QUILEUTE335.haotide335.cycleS - haotideTeleS335() - QUILEUTE335.haotide335.windowS; }
-function haotidePhaseAt335(x){ if(x<haotidePressS335()) return "press"; if(x<haotidePressS335()+haotideTeleS335()) return "tele"; if(x<haotidePressS335()+haotideTeleS335()+QUILEUTE335.haotide335.windowS) return "window"; return "press"; }
+function haotidePhaseAt335(x){ return _nhPhaseAt4(x,()=>haotidePressS335(),()=>haotideTeleS335(),()=>QUILEUTE335.haotide335.windowS,"press","tele","window"); }
 function haoPhase335(){ if(!G||!quileuteGateOpen335()) return "press"; return haotidePhaseAt335((G.time||0)%haotideCycleS335()); }
 function haoPhaseLeftS335(){ if(!G) return 0; const x=(G.time||0)%haotideCycleS335(); const ph=haotidePhaseAt335(x); const T=QUILEUTE335.haotide335; if(ph==="press") return Math.max(0, haotidePressS335()-x); if(ph==="tele") return Math.max(0, haotidePressS335()+haotideTeleS335()-x); if(ph==="window") return Math.max(0, haotidePressS335()+haotideTeleS335()+T.windowS-x); return Math.max(0, haotideCycleS335()-x); }
 function haoLeanAng335(){ if(!G) return 0; return (Math.floor((G.time||0)/haotideCycleS335())%8)*Math.PI/4; } /* WAVE-335-QUILEUTE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -33337,7 +33340,7 @@ function quinaultState336(){ if(!G) return null; if(!G.quinault336) G.quinault33
 function haotideTeleS336(){ return (hasOp("xunhao336"))? QUINAULT336.haotide336.opTeleS : QUINAULT336.haotide336.teleS; }
 function haotideCycleS336(){ return QUINAULT336.haotide336.cycleS; }
 function haotidePressS336(){ return QUINAULT336.haotide336.cycleS - haotideTeleS336() - QUINAULT336.haotide336.windowS; }
-function haotidePhaseAt336(x){ if(x<haotidePressS336()) return "press"; if(x<haotidePressS336()+haotideTeleS336()) return "tele"; if(x<haotidePressS336()+haotideTeleS336()+QUINAULT336.haotide336.windowS) return "window"; return "press"; }
+function haotidePhaseAt336(x){ return _nhPhaseAt4(x,()=>haotidePressS336(),()=>haotideTeleS336(),()=>QUINAULT336.haotide336.windowS,"press","tele","window"); }
 function haoPhase336(){ if(!G||!quinaultGateOpen336()) return "press"; return haotidePhaseAt336((G.time||0)%haotideCycleS336()); }
 function haoPhaseLeftS336(){ if(!G) return 0; const x=(G.time||0)%haotideCycleS336(); const ph=haotidePhaseAt336(x); const T=QUINAULT336.haotide336; if(ph==="press") return Math.max(0, haotidePressS336()-x); if(ph==="tele") return Math.max(0, haotidePressS336()+haotideTeleS336()-x); if(ph==="window") return Math.max(0, haotidePressS336()+haotideTeleS336()+T.windowS-x); return Math.max(0, haotideCycleS336()-x); }
 function haoLeanAng336(){ if(!G) return 0; return (Math.floor((G.time||0)/haotideCycleS336())%8)*Math.PI/4; } /* WAVE-336-QUINAULT：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -33452,7 +33455,7 @@ function chehalisState337(){ if(!G) return null; if(!G.chehalis337) G.chehalis33
 function shantideTeleS337(){ return (hasOp("xunshan337"))? CHEHALIS337.shantide337.opTeleS : CHEHALIS337.shantide337.teleS; }
 function shantideCycleS337(){ return CHEHALIS337.shantide337.cycleS; }
 function shantidePressS337(){ return CHEHALIS337.shantide337.cycleS - shantideTeleS337() - CHEHALIS337.shantide337.windowS; }
-function shantidePhaseAt337(x){ if(x<shantidePressS337()) return "press"; if(x<shantidePressS337()+shantideTeleS337()) return "tele"; if(x<shantidePressS337()+shantideTeleS337()+CHEHALIS337.shantide337.windowS) return "window"; return "press"; }
+function shantidePhaseAt337(x){ return _nhPhaseAt4(x,()=>shantidePressS337(),()=>shantideTeleS337(),()=>CHEHALIS337.shantide337.windowS,"press","tele","window"); }
 function shanPhase337(){ if(!G||!chehalisGateOpen337()) return "press"; return shantidePhaseAt337((G.time||0)%shantideCycleS337()); }
 function shanPhaseLeftS337(){ if(!G) return 0; const x=(G.time||0)%shantideCycleS337(); const ph=shantidePhaseAt337(x); const T=CHEHALIS337.shantide337; if(ph==="press") return Math.max(0, shantidePressS337()-x); if(ph==="tele") return Math.max(0, shantidePressS337()+shantideTeleS337()-x); if(ph==="window") return Math.max(0, shantidePressS337()+shantideTeleS337()+T.windowS-x); return Math.max(0, shantideCycleS337()-x); }
 function shanLeanAng337(){ if(!G) return 0; return (Math.floor((G.time||0)/shantideCycleS337())%8)*Math.PI/4; } /* WAVE-337-CHEHALIS：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -33567,7 +33570,7 @@ function skokomishState338(){ if(!G) return null; if(!G.skokomish338) G.skokomis
 function tongtideTeleS338(){ return (hasOp("xuntong338"))? SKOKOMISH338.tongtide338.opTeleS : SKOKOMISH338.tongtide338.teleS; }
 function tongtideCycleS338(){ return SKOKOMISH338.tongtide338.cycleS; }
 function tongtidePressS338(){ return SKOKOMISH338.tongtide338.cycleS - tongtideTeleS338() - SKOKOMISH338.tongtide338.windowS; }
-function tongtidePhaseAt338(x){ if(x<tongtidePressS338()) return "press"; if(x<tongtidePressS338()+tongtideTeleS338()) return "tele"; if(x<tongtidePressS338()+tongtideTeleS338()+SKOKOMISH338.tongtide338.windowS) return "window"; return "press"; }
+function tongtidePhaseAt338(x){ return _nhPhaseAt4(x,()=>tongtidePressS338(),()=>tongtideTeleS338(),()=>SKOKOMISH338.tongtide338.windowS,"press","tele","window"); }
 function tongPhase338(){ if(!G||!skokomishGateOpen338()) return "press"; return tongtidePhaseAt338((G.time||0)%tongtideCycleS338()); }
 function tongPhaseLeftS338(){ if(!G) return 0; const x=(G.time||0)%tongtideCycleS338(); const ph=tongtidePhaseAt338(x); const T=SKOKOMISH338.tongtide338; if(ph==="press") return Math.max(0, tongtidePressS338()-x); if(ph==="tele") return Math.max(0, tongtidePressS338()+tongtideTeleS338()-x); if(ph==="window") return Math.max(0, tongtidePressS338()+tongtideTeleS338()+T.windowS-x); return Math.max(0, tongtideCycleS338()-x); }
 function tongLeanAng338(){ if(!G) return 0; return (Math.floor((G.time||0)/tongtideCycleS338())%8)*Math.PI/4; } /* WAVE-338-SKOKOMISH：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -33681,7 +33684,7 @@ function squaxinState339(){ if(!G) return null; if(!G.squaxin339) G.squaxin339={
 function haotideTeleS339(){ return (hasOp("xunhao339"))? SQUAXIN339.haotide339.opTeleS : SQUAXIN339.haotide339.teleS; }
 function haotideCycleS339(){ return SQUAXIN339.haotide339.cycleS; }
 function haotidePressS339(){ return SQUAXIN339.haotide339.cycleS - haotideTeleS339() - SQUAXIN339.haotide339.windowS; }
-function haotidePhaseAt339(x){ if(x<haotidePressS339()) return "press"; if(x<haotidePressS339()+haotideTeleS339()) return "tele"; if(x<haotidePressS339()+haotideTeleS339()+SQUAXIN339.haotide339.windowS) return "window"; return "press"; }
+function haotidePhaseAt339(x){ return _nhPhaseAt4(x,()=>haotidePressS339(),()=>haotideTeleS339(),()=>SQUAXIN339.haotide339.windowS,"press","tele","window"); }
 function haoPhase339(){ if(!G||!squaxinGateOpen339()) return "press"; return haotidePhaseAt339((G.time||0)%haotideCycleS339()); }
 function haoPhaseLeftS339(){ if(!G) return 0; const x=(G.time||0)%haotideCycleS339(); const ph=haotidePhaseAt339(x); const T=SQUAXIN339.haotide339; if(ph==="press") return Math.max(0, haotidePressS339()-x); if(ph==="tele") return Math.max(0, haotidePressS339()+haotideTeleS339()-x); if(ph==="window") return Math.max(0, haotidePressS339()+haotideTeleS339()+T.windowS-x); return Math.max(0, haotideCycleS339()-x); }
 function haoLeanAng339(){ if(!G) return 0; return (Math.floor((G.time||0)/haotideCycleS339())%8)*Math.PI/4; } /* WAVE-339-SQUAXIN：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -33795,7 +33798,7 @@ function nisquallyState340(){ if(!G) return null; if(!G.nisqually340) G.nisquall
 function yingtideTeleS340(){ return (hasOp("xunying340"))? NISQUALLY340.yingtide340.opTeleS : NISQUALLY340.yingtide340.teleS; }
 function yingtideCycleS340(){ return NISQUALLY340.yingtide340.cycleS; }
 function yingtidePressS340(){ return NISQUALLY340.yingtide340.cycleS - yingtideTeleS340() - NISQUALLY340.yingtide340.windowS; }
-function yingtidePhaseAt340(x){ if(x<yingtidePressS340()) return "press"; if(x<yingtidePressS340()+yingtideTeleS340()) return "tele"; if(x<yingtidePressS340()+yingtideTeleS340()+NISQUALLY340.yingtide340.windowS) return "window"; return "press"; }
+function yingtidePhaseAt340(x){ return _nhPhaseAt4(x,()=>yingtidePressS340(),()=>yingtideTeleS340(),()=>NISQUALLY340.yingtide340.windowS,"press","tele","window"); }
 function yingPhase340(){ if(!G||!nisquallyGateOpen340()) return "press"; return yingtidePhaseAt340((G.time||0)%yingtideCycleS340()); }
 function yingPhaseLeftS340(){ if(!G) return 0; const x=(G.time||0)%yingtideCycleS340(); const ph=yingtidePhaseAt340(x); const T=NISQUALLY340.yingtide340; if(ph==="press") return Math.max(0, yingtidePressS340()-x); if(ph==="tele") return Math.max(0, yingtidePressS340()+yingtideTeleS340()-x); if(ph==="window") return Math.max(0, yingtidePressS340()+yingtideTeleS340()+T.windowS-x); return Math.max(0, yingtideCycleS340()-x); }
 function yingLeanAng340(){ if(!G) return 0; return (Math.floor((G.time||0)/yingtideCycleS340())%8)*Math.PI/4; } /* WAVE-340-NISQUALLY：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -33910,7 +33913,7 @@ function puyallupState341(){ if(!G) return null; if(!G.puyallup341) G.puyallup34
 function tingtideTeleS341(){ return (hasOp("xunting341"))? PUYALLUP341.tingtide341.opTeleS : PUYALLUP341.tingtide341.teleS; }
 function tingtideCycleS341(){ return PUYALLUP341.tingtide341.cycleS; }
 function tingtidePressS341(){ return PUYALLUP341.tingtide341.cycleS - tingtideTeleS341() - PUYALLUP341.tingtide341.windowS; }
-function tingtidePhaseAt341(x){ if(x<tingtidePressS341()) return "press"; if(x<tingtidePressS341()+tingtideTeleS341()) return "tele"; if(x<tingtidePressS341()+tingtideTeleS341()+PUYALLUP341.tingtide341.windowS) return "window"; return "press"; }
+function tingtidePhaseAt341(x){ return _nhPhaseAt4(x,()=>tingtidePressS341(),()=>tingtideTeleS341(),()=>PUYALLUP341.tingtide341.windowS,"press","tele","window"); }
 function tingPhase341(){ if(!G||!puyallupGateOpen341()) return "press"; return tingtidePhaseAt341((G.time||0)%tingtideCycleS341()); }
 function tingPhaseLeftS341(){ if(!G) return 0; const x=(G.time||0)%tingtideCycleS341(); const ph=tingtidePhaseAt341(x); const T=PUYALLUP341.tingtide341; if(ph==="press") return Math.max(0, tingtidePressS341()-x); if(ph==="tele") return Math.max(0, tingtidePressS341()+tingtideTeleS341()-x); if(ph==="window") return Math.max(0, tingtidePressS341()+tingtideTeleS341()+T.windowS-x); return Math.max(0, tingtideCycleS341()-x); }
 function tingLeanAng341(){ if(!G) return 0; return (Math.floor((G.time||0)/tingtideCycleS341())%8)*Math.PI/4; } /* WAVE-341-PUYALLUP：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -34025,7 +34028,7 @@ function snoqualmieState342(){ if(!G) return null; if(!G.snoqualmie342) G.snoqua
 function liaotideTeleS342(){ return (hasOp("xunliao342"))? SNOQUALMIE342.liaotide342.opTeleS : SNOQUALMIE342.liaotide342.teleS; }
 function liaotideCycleS342(){ return SNOQUALMIE342.liaotide342.cycleS; }
 function liaotidePressS342(){ return SNOQUALMIE342.liaotide342.cycleS - liaotideTeleS342() - SNOQUALMIE342.liaotide342.windowS; }
-function liaotidePhaseAt342(x){ if(x<liaotidePressS342()) return "press"; if(x<liaotidePressS342()+liaotideTeleS342()) return "tele"; if(x<liaotidePressS342()+liaotideTeleS342()+SNOQUALMIE342.liaotide342.windowS) return "window"; return "press"; }
+function liaotidePhaseAt342(x){ return _nhPhaseAt4(x,()=>liaotidePressS342(),()=>liaotideTeleS342(),()=>SNOQUALMIE342.liaotide342.windowS,"press","tele","window"); }
 function liaoPhase342(){ if(!G||!snoqualmieGateOpen342()) return "press"; return liaotidePhaseAt342((G.time||0)%liaotideCycleS342()); }
 function liaoPhaseLeftS342(){ if(!G) return 0; const x=(G.time||0)%liaotideCycleS342(); const ph=liaotidePhaseAt342(x); const T=SNOQUALMIE342.liaotide342; if(ph==="press") return Math.max(0, liaotidePressS342()-x); if(ph==="tele") return Math.max(0, liaotidePressS342()+liaotideTeleS342()-x); if(ph==="window") return Math.max(0, liaotidePressS342()+liaotideTeleS342()+T.windowS-x); return Math.max(0, liaotideCycleS342()-x); }
 function liaoLeanAng342(){ if(!G) return 0; return (Math.floor((G.time||0)/liaotideCycleS342())%8)*Math.PI/4; } /* WAVE-342-SNOQUALMIE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -34140,7 +34143,7 @@ function tulalipState343(){ if(!G) return null; if(!G.tulalip343) G.tulalip343={
 function shutideTeleS343(){ return (hasOp("xunshu343"))? TULALIP343.shutide343.opTeleS : TULALIP343.shutide343.teleS; }
 function shutideCycleS343(){ return TULALIP343.shutide343.cycleS; }
 function shutidePressS343(){ return TULALIP343.shutide343.cycleS - shutideTeleS343() - TULALIP343.shutide343.windowS; }
-function shutidePhaseAt343(x){ if(x<shutidePressS343()) return "press"; if(x<shutidePressS343()+shutideTeleS343()) return "tele"; if(x<shutidePressS343()+shutideTeleS343()+TULALIP343.shutide343.windowS) return "window"; return "press"; }
+function shutidePhaseAt343(x){ return _nhPhaseAt4(x,()=>shutidePressS343(),()=>shutideTeleS343(),()=>TULALIP343.shutide343.windowS,"press","tele","window"); }
 function shuPhase343(){ if(!G||!tulalipGateOpen343()) return "press"; return shutidePhaseAt343((G.time||0)%shutideCycleS343()); }
 function shuPhaseLeftS343(){ if(!G) return 0; const x=(G.time||0)%shutideCycleS343(); const ph=shutidePhaseAt343(x); const T=TULALIP343.shutide343; if(ph==="press") return Math.max(0, shutidePressS343()-x); if(ph==="tele") return Math.max(0, shutidePressS343()+shutideTeleS343()-x); if(ph==="window") return Math.max(0, shutidePressS343()+shutideTeleS343()+T.windowS-x); return Math.max(0, shutideCycleS343()-x); }
 function shuLeanAng343(){ if(!G) return 0; return (Math.floor((G.time||0)/shutideCycleS343())%8)*Math.PI/4; } /* WAVE-343-TULALIP：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -34255,7 +34258,7 @@ function swinomishState344(){ if(!G) return null; if(!G.swinomish344) G.swinomis
 function botideTeleS344(){ return (hasOp("xunbo344"))? SWINOMISH344.botide344.opTeleS : SWINOMISH344.botide344.teleS; }
 function botideCycleS344(){ return SWINOMISH344.botide344.cycleS; }
 function botidePressS344(){ return SWINOMISH344.botide344.cycleS - botideTeleS344() - SWINOMISH344.botide344.windowS; }
-function botidePhaseAt344(x){ if(x<botidePressS344()) return "press"; if(x<botidePressS344()+botideTeleS344()) return "tele"; if(x<botidePressS344()+botideTeleS344()+SWINOMISH344.botide344.windowS) return "window"; return "press"; }
+function botidePhaseAt344(x){ return _nhPhaseAt4(x,()=>botidePressS344(),()=>botideTeleS344(),()=>SWINOMISH344.botide344.windowS,"press","tele","window"); }
 function boPhase344(){ if(!G||!swinomishGateOpen344()) return "press"; return botidePhaseAt344((G.time||0)%botideCycleS344()); }
 function boPhaseLeftS344(){ if(!G) return 0; const x=(G.time||0)%botideCycleS344(); const ph=botidePhaseAt344(x); const T=SWINOMISH344.botide344; if(ph==="press") return Math.max(0, botidePressS344()-x); if(ph==="tele") return Math.max(0, botidePressS344()+botideTeleS344()-x); if(ph==="window") return Math.max(0, botidePressS344()+botideTeleS344()+T.windowS-x); return Math.max(0, botideCycleS344()-x); }
 function boLeanAng344(){ if(!G) return 0; return (Math.floor((G.time||0)/botideCycleS344())%8)*Math.PI/4; } /* WAVE-344-SWINOMISH：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -34370,7 +34373,7 @@ function lummiState345(){ if(!G) return null; if(!G.lummi345) G.lummi345={ blast
 function longtideTeleS345(){ return (hasOp("xunlong345"))? LUMMI345.longtide345.opTeleS : LUMMI345.longtide345.teleS; }
 function longtideCycleS345(){ return LUMMI345.longtide345.cycleS; }
 function longtidePressS345(){ return LUMMI345.longtide345.cycleS - longtideTeleS345() - LUMMI345.longtide345.windowS; }
-function longtidePhaseAt345(x){ if(x<longtidePressS345()) return "press"; if(x<longtidePressS345()+longtideTeleS345()) return "tele"; if(x<longtidePressS345()+longtideTeleS345()+LUMMI345.longtide345.windowS) return "window"; return "press"; }
+function longtidePhaseAt345(x){ return _nhPhaseAt4(x,()=>longtidePressS345(),()=>longtideTeleS345(),()=>LUMMI345.longtide345.windowS,"press","tele","window"); }
 function longPhase345(){ if(!G||!lummiGateOpen345()) return "press"; return longtidePhaseAt345((G.time||0)%longtideCycleS345()); }
 function longPhaseLeftS345(){ if(!G) return 0; const x=(G.time||0)%longtideCycleS345(); const ph=longtidePhaseAt345(x); const T=LUMMI345.longtide345; if(ph==="press") return Math.max(0, longtidePressS345()-x); if(ph==="tele") return Math.max(0, longtidePressS345()+longtideTeleS345()-x); if(ph==="window") return Math.max(0, longtidePressS345()+longtideTeleS345()+T.windowS-x); return Math.max(0, longtideCycleS345()-x); }
 function longLeanAng345(){ if(!G) return 0; return (Math.floor((G.time||0)/longtideCycleS345())%8)*Math.PI/4; } /* WAVE-345-LUMMI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -34483,7 +34486,7 @@ function achomawiState289(){ if(!G) return null; if(!G.achomawi289) G.achomawi28
 function shuangtideTeleS289(){ return (hasOp("shuangshuang289"))? ACHOMAWI289.shuangtide289.opTeleS : ACHOMAWI289.shuangtide289.teleS; }
 function shuangtideCycleS289(){ return ACHOMAWI289.shuangtide289.cycleS; }
 function shuangtidePressS289(){ return ACHOMAWI289.shuangtide289.cycleS - shuangtideTeleS289() - ACHOMAWI289.shuangtide289.windowS; }
-function shuangtidePhaseAt289(x){ if(x<shuangtidePressS289()) return "press"; if(x<shuangtidePressS289()+shuangtideTeleS289()) return "tele"; if(x<shuangtidePressS289()+shuangtideTeleS289()+ACHOMAWI289.shuangtide289.windowS) return "window"; return "press"; }
+function shuangtidePhaseAt289(x){ return _nhPhaseAt4(x,()=>shuangtidePressS289(),()=>shuangtideTeleS289(),()=>ACHOMAWI289.shuangtide289.windowS,"press","tele","window"); }
 function shuangPhase289(){ if(!G||!achomawiGateOpen289()) return "press"; return shuangtidePhaseAt289((G.time||0)%shuangtideCycleS289()); }
 function shuangPhaseLeftS289(){ if(!G) return 0; const x=(G.time||0)%shuangtideCycleS289(); const ph=shuangtidePhaseAt289(x); const T=ACHOMAWI289.shuangtide289; if(ph==="press") return Math.max(0, shuangtidePressS289()-x); if(ph==="tele") return Math.max(0, shuangtidePressS289()+shuangtideTeleS289()-x); if(ph==="window") return Math.max(0, shuangtidePressS289()+shuangtideTeleS289()+T.windowS-x); return Math.max(0, shuangtideCycleS289()-x); }
 function shuangLeanAng289(){ if(!G) return 0; return (Math.floor((G.time||0)/shuangtideCycleS289())%8)*Math.PI/4; } /* WAVE-289-ACHOMAWI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -34594,7 +34597,7 @@ function nisenanState288(){ if(!G) return null; if(!G.nisenan288) G.nisenan288={
 function yantideTeleS288(){ return (hasOp("yanyan288"))? NISENAN288.yantide288.opTeleS : NISENAN288.yantide288.teleS; }
 function yantideCycleS288(){ return NISENAN288.yantide288.cycleS; }
 function yantidePressS288(){ return NISENAN288.yantide288.cycleS - yantideTeleS288() - NISENAN288.yantide288.windowS; }
-function yantidePhaseAt288(x){ if(x<yantidePressS288()) return "press"; if(x<yantidePressS288()+yantideTeleS288()) return "tele"; if(x<yantidePressS288()+yantideTeleS288()+NISENAN288.yantide288.windowS) return "window"; return "press"; }
+function yantidePhaseAt288(x){ return _nhPhaseAt4(x,()=>yantidePressS288(),()=>yantideTeleS288(),()=>NISENAN288.yantide288.windowS,"press","tele","window"); }
 function yanPhase288(){ if(!G||!nisenanGateOpen288()) return "press"; return yantidePhaseAt288((G.time||0)%yantideCycleS288()); }
 function yanPhaseLeftS288(){ if(!G) return 0; const x=(G.time||0)%yantideCycleS288(); const ph=yantidePhaseAt288(x); const T=NISENAN288.yantide288; if(ph==="press") return Math.max(0, yantidePressS288()-x); if(ph==="tele") return Math.max(0, yantidePressS288()+yantideTeleS288()-x); if(ph==="window") return Math.max(0, yantidePressS288()+yantideTeleS288()+T.windowS-x); return Math.max(0, yantideCycleS288()-x); }
 function yanLeanAng288(){ if(!G) return 0; return (Math.floor((G.time||0)/yantideCycleS288())%8)*Math.PI/4; } /* WAVE-288-NISENAN：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -34705,7 +34708,7 @@ function konkowState287(){ if(!G) return null; if(!G.konkow287) G.konkow287={ bl
 function watideTeleS287(){ return (hasOp("wawa287"))? KONKOW287.watide287.opTeleS : KONKOW287.watide287.teleS; }
 function watideCycleS287(){ return KONKOW287.watide287.cycleS; }
 function watidePressS287(){ return KONKOW287.watide287.cycleS - watideTeleS287() - KONKOW287.watide287.windowS; }
-function watidePhaseAt287(x){ if(x<watidePressS287()) return "press"; if(x<watidePressS287()+watideTeleS287()) return "tele"; if(x<watidePressS287()+watideTeleS287()+KONKOW287.watide287.windowS) return "window"; return "press"; }
+function watidePhaseAt287(x){ return _nhPhaseAt4(x,()=>watidePressS287(),()=>watideTeleS287(),()=>KONKOW287.watide287.windowS,"press","tele","window"); }
 function waPhase287(){ if(!G||!konkowGateOpen287()) return "press"; return watidePhaseAt287((G.time||0)%watideCycleS287()); }
 function waPhaseLeftS287(){ if(!G) return 0; const x=(G.time||0)%watideCycleS287(); const ph=watidePhaseAt287(x); const T=KONKOW287.watide287; if(ph==="press") return Math.max(0, watidePressS287()-x); if(ph==="tele") return Math.max(0, watidePressS287()+watideTeleS287()-x); if(ph==="window") return Math.max(0, watidePressS287()+watideTeleS287()+T.windowS-x); return Math.max(0, watideCycleS287()-x); }
 function waLeanAng287(){ if(!G) return 0; return (Math.floor((G.time||0)/watideCycleS287())%8)*Math.PI/4; } /* WAVE-287-KONKOW：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -34816,7 +34819,7 @@ function nomlakiState286(){ if(!G) return null; if(!G.nomlaki286) G.nomlaki286={
 function zhentideTeleS286(){ return (hasOp("zhenzhen286"))? NOMLAKI286.zhentide286.opTeleS : NOMLAKI286.zhentide286.teleS; }
 function zhentideCycleS286(){ return NOMLAKI286.zhentide286.cycleS; }
 function zhentidePressS286(){ return NOMLAKI286.zhentide286.cycleS - zhentideTeleS286() - NOMLAKI286.zhentide286.windowS; }
-function zhentidePhaseAt286(x){ if(x<zhentidePressS286()) return "press"; if(x<zhentidePressS286()+zhentideTeleS286()) return "tele"; if(x<zhentidePressS286()+zhentideTeleS286()+NOMLAKI286.zhentide286.windowS) return "window"; return "press"; }
+function zhentidePhaseAt286(x){ return _nhPhaseAt4(x,()=>zhentidePressS286(),()=>zhentideTeleS286(),()=>NOMLAKI286.zhentide286.windowS,"press","tele","window"); }
 function zhenPhase286(){ if(!G||!nomlakiGateOpen286()) return "press"; return zhentidePhaseAt286((G.time||0)%zhentideCycleS286()); }
 function zhenPhaseLeftS286(){ if(!G) return 0; const x=(G.time||0)%zhentideCycleS286(); const ph=zhentidePhaseAt286(x); const T=NOMLAKI286.zhentide286; if(ph==="press") return Math.max(0, zhentidePressS286()-x); if(ph==="tele") return Math.max(0, zhentidePressS286()+zhentideTeleS286()-x); if(ph==="window") return Math.max(0, zhentidePressS286()+zhentideTeleS286()+T.windowS-x); return Math.max(0, zhentideCycleS286()-x); }
 function zhenLeanAng286(){ if(!G) return 0; return (Math.floor((G.time||0)/zhentideCycleS286())%8)*Math.PI/4; } /* WAVE-286-NOMLAKI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -34927,7 +34930,7 @@ function patwinState285(){ if(!G) return null; if(!G.patwin285) G.patwin285={ bl
 function xuntideTeleS285(){ return (hasOp("xunxun285"))? PATWIN285.xuntide285.opTeleS : PATWIN285.xuntide285.teleS; }
 function xuntideCycleS285(){ return PATWIN285.xuntide285.cycleS; }
 function xuntidePressS285(){ return PATWIN285.xuntide285.cycleS - xuntideTeleS285() - PATWIN285.xuntide285.windowS; }
-function xuntidePhaseAt285(x){ if(x<xuntidePressS285()) return "press"; if(x<xuntidePressS285()+xuntideTeleS285()) return "tele"; if(x<xuntidePressS285()+xuntideTeleS285()+PATWIN285.xuntide285.windowS) return "window"; return "press"; }
+function xuntidePhaseAt285(x){ return _nhPhaseAt4(x,()=>xuntidePressS285(),()=>xuntideTeleS285(),()=>PATWIN285.xuntide285.windowS,"press","tele","window"); }
 function xunPhase285(){ if(!G||!patwinGateOpen285()) return "press"; return xuntidePhaseAt285((G.time||0)%xuntideCycleS285()); }
 function xunPhaseLeftS285(){ if(!G) return 0; const x=(G.time||0)%xuntideCycleS285(); const ph=xuntidePhaseAt285(x); const T=PATWIN285.xuntide285; if(ph==="press") return Math.max(0, xuntidePressS285()-x); if(ph==="tele") return Math.max(0, xuntidePressS285()+xuntideTeleS285()-x); if(ph==="window") return Math.max(0, xuntidePressS285()+xuntideTeleS285()+T.windowS-x); return Math.max(0, xuntideCycleS285()-x); }
 function xunLeanAng285(){ if(!G) return 0; return (Math.floor((G.time||0)/xuntideCycleS285())%8)*Math.PI/4; } /* WAVE-285-PATWIN：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -35038,7 +35041,7 @@ function wappoState284(){ if(!G) return null; if(!G.wappo284) G.wappo284={ blast
 function hantideTeleS284(){ return (hasOp("xunhan284"))? WAPPO284.hantide284.opTeleS : WAPPO284.hantide284.teleS; }
 function hantideCycleS284(){ return WAPPO284.hantide284.cycleS; }
 function hantidePressS284(){ return WAPPO284.hantide284.cycleS - hantideTeleS284() - WAPPO284.hantide284.windowS; }
-function hantidePhaseAt284(x){ if(x<hantidePressS284()) return "press"; if(x<hantidePressS284()+hantideTeleS284()) return "tele"; if(x<hantidePressS284()+hantideTeleS284()+WAPPO284.hantide284.windowS) return "window"; return "press"; }
+function hantidePhaseAt284(x){ return _nhPhaseAt4(x,()=>hantidePressS284(),()=>hantideTeleS284(),()=>WAPPO284.hantide284.windowS,"press","tele","window"); }
 function hanPhase284(){ if(!G||!wappoGateOpen284()) return "press"; return hantidePhaseAt284((G.time||0)%hantideCycleS284()); }
 function hanPhaseLeftS284(){ if(!G) return 0; const x=(G.time||0)%hantideCycleS284(); const ph=hantidePhaseAt284(x); const T=WAPPO284.hantide284; if(ph==="press") return Math.max(0, hantidePressS284()-x); if(ph==="tele") return Math.max(0, hantidePressS284()+hantideTeleS284()-x); if(ph==="window") return Math.max(0, hantidePressS284()+hantideTeleS284()+T.windowS-x); return Math.max(0, hantideCycleS284()-x); }
 function hanLeanAng284(){ if(!G) return 0; return (Math.floor((G.time||0)/hantideCycleS284())%8)*Math.PI/4; } /* WAVE-284-WAPPO：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -35149,7 +35152,7 @@ function pomoState283(){ if(!G) return null; if(!G.pomo283) G.pomo283={ blast:nu
 function pengtideTeleS283(){ return (hasOp("xunpeng283"))? POMO283.pengtide283.opTeleS : POMO283.pengtide283.teleS; }
 function pengtideCycleS283(){ return POMO283.pengtide283.cycleS; }
 function pengtidePressS283(){ return POMO283.pengtide283.cycleS - pengtideTeleS283() - POMO283.pengtide283.windowS; }
-function pengtidePhaseAt283(x){ if(x<pengtidePressS283()) return "press"; if(x<pengtidePressS283()+pengtideTeleS283()) return "tele"; if(x<pengtidePressS283()+pengtideTeleS283()+POMO283.pengtide283.windowS) return "window"; return "press"; }
+function pengtidePhaseAt283(x){ return _nhPhaseAt4(x,()=>pengtidePressS283(),()=>pengtideTeleS283(),()=>POMO283.pengtide283.windowS,"press","tele","window"); }
 function pengPhase283(){ if(!G||!pomoGateOpen283()) return "press"; return pengtidePhaseAt283((G.time||0)%pengtideCycleS283()); }
 function pengPhaseLeftS283(){ if(!G) return 0; const x=(G.time||0)%pengtideCycleS283(); const ph=pengtidePhaseAt283(x); const T=POMO283.pengtide283; if(ph==="press") return Math.max(0, pengtidePressS283()-x); if(ph==="tele") return Math.max(0, pengtidePressS283()+pengtideTeleS283()-x); if(ph==="window") return Math.max(0, pengtidePressS283()+pengtideTeleS283()+T.windowS-x); return Math.max(0, pengtideCycleS283()-x); }
 function pengLeanAng283(){ if(!G) return 0; return (Math.floor((G.time||0)/pengtideCycleS283())%8)*Math.PI/4; } /* WAVE-283-POMO：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -35260,7 +35263,7 @@ function payomkawichumState282(){ if(!G) return null; if(!G.payomkawichum282) G.
 function jingtideTeleS282(){ return (hasOp("xunjing282"))? PAYOMKAWICHUM282.jingtide282.opTeleS : PAYOMKAWICHUM282.jingtide282.teleS; }
 function jingtideCycleS282(){ return PAYOMKAWICHUM282.jingtide282.cycleS; }
 function jingtidePressS282(){ return PAYOMKAWICHUM282.jingtide282.cycleS - jingtideTeleS282() - PAYOMKAWICHUM282.jingtide282.windowS; }
-function jingtidePhaseAt282(x){ if(x<jingtidePressS282()) return "press"; if(x<jingtidePressS282()+jingtideTeleS282()) return "tele"; if(x<jingtidePressS282()+jingtideTeleS282()+PAYOMKAWICHUM282.jingtide282.windowS) return "window"; return "press"; }
+function jingtidePhaseAt282(x){ return _nhPhaseAt4(x,()=>jingtidePressS282(),()=>jingtideTeleS282(),()=>PAYOMKAWICHUM282.jingtide282.windowS,"press","tele","window"); }
 function jingPhase282(){ if(!G||!payomkawichumGateOpen282()) return "press"; return jingtidePhaseAt282((G.time||0)%jingtideCycleS282()); }
 function jingPhaseLeftS282(){ if(!G) return 0; const x=(G.time||0)%jingtideCycleS282(); const ph=jingtidePhaseAt282(x); const T=PAYOMKAWICHUM282.jingtide282; if(ph==="press") return Math.max(0, jingtidePressS282()-x); if(ph==="tele") return Math.max(0, jingtidePressS282()+jingtideTeleS282()-x); if(ph==="window") return Math.max(0, jingtidePressS282()+jingtideTeleS282()+T.windowS-x); return Math.max(0, jingtideCycleS282()-x); }
 function jingLeanAng282(){ if(!G) return 0; return (Math.floor((G.time||0)/jingtideCycleS282())%8)*Math.PI/4; } /* WAVE-282-PAYOMKAWICHUM：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -35371,7 +35374,7 @@ function acjachemenState281(){ if(!G) return null; if(!G.acjachemen281) G.acjach
 function gantideTeleS281(){ return (hasOp("xungan281"))? ACJACHEMEN281.gantide281.opTeleS : ACJACHEMEN281.gantide281.teleS; }
 function gantideCycleS281(){ return ACJACHEMEN281.gantide281.cycleS; }
 function gantidePressS281(){ return ACJACHEMEN281.gantide281.cycleS - gantideTeleS281() - ACJACHEMEN281.gantide281.windowS; }
-function gantidePhaseAt281(x){ if(x<gantidePressS281()) return "press"; if(x<gantidePressS281()+gantideTeleS281()) return "tele"; if(x<gantidePressS281()+gantideTeleS281()+ACJACHEMEN281.gantide281.windowS) return "window"; return "press"; }
+function gantidePhaseAt281(x){ return _nhPhaseAt4(x,()=>gantidePressS281(),()=>gantideTeleS281(),()=>ACJACHEMEN281.gantide281.windowS,"press","tele","window"); }
 function ganPhase281(){ if(!G||!acjachemenGateOpen281()) return "press"; return gantidePhaseAt281((G.time||0)%gantideCycleS281()); }
 function ganPhaseLeftS281(){ if(!G) return 0; const x=(G.time||0)%gantideCycleS281(); const ph=gantidePhaseAt281(x); const T=ACJACHEMEN281.gantide281; if(ph==="press") return Math.max(0, gantidePressS281()-x); if(ph==="tele") return Math.max(0, gantidePressS281()+gantideTeleS281()-x); if(ph==="window") return Math.max(0, gantidePressS281()+gantideTeleS281()+T.windowS-x); return Math.max(0, gantideCycleS281()-x); }
 function ganLeanAng281(){ if(!G) return 0; return (Math.floor((G.time||0)/gantideCycleS281())%8)*Math.PI/4; } /* WAVE-281-ACJACHEMEN：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -35482,7 +35485,7 @@ function tongvaState280(){ if(!G) return null; if(!G.tongva280) G.tongva280={ bl
 function rangtideTeleS280(){ return (hasOp("xunrang280"))? TONGVA280.rangtide280.opTeleS : TONGVA280.rangtide280.teleS; }
 function rangtideCycleS280(){ return TONGVA280.rangtide280.cycleS; }
 function rangtidePressS280(){ return TONGVA280.rangtide280.cycleS - rangtideTeleS280() - TONGVA280.rangtide280.windowS; }
-function rangtidePhaseAt280(x){ if(x<rangtidePressS280()) return "press"; if(x<rangtidePressS280()+rangtideTeleS280()) return "tele"; if(x<rangtidePressS280()+rangtideTeleS280()+TONGVA280.rangtide280.windowS) return "window"; return "press"; }
+function rangtidePhaseAt280(x){ return _nhPhaseAt4(x,()=>rangtidePressS280(),()=>rangtideTeleS280(),()=>TONGVA280.rangtide280.windowS,"press","tele","window"); }
 function rangPhase280(){ if(!G||!tongvaGateOpen280()) return "press"; return rangtidePhaseAt280((G.time||0)%rangtideCycleS280()); }
 function rangPhaseLeftS280(){ if(!G) return 0; const x=(G.time||0)%rangtideCycleS280(); const ph=rangtidePhaseAt280(x); const T=TONGVA280.rangtide280; if(ph==="press") return Math.max(0, rangtidePressS280()-x); if(ph==="tele") return Math.max(0, rangtidePressS280()+rangtideTeleS280()-x); if(ph==="window") return Math.max(0, rangtidePressS280()+rangtideTeleS280()+T.windowS-x); return Math.max(0, rangtideCycleS280()-x); }
 function rangLeanAng280(){ if(!G) return 0; return (Math.floor((G.time||0)/rangtideCycleS280())%8)*Math.PI/4; } /* WAVE-280-TONGVA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -35593,7 +35596,7 @@ function serranoState279(){ if(!G) return null; if(!G.serrano279) G.serrano279={
 function yingtideTeleS279(){ return (hasOp("xunying279"))? SERRANO279.yingtide279.opTeleS : SERRANO279.yingtide279.teleS; }
 function yingtideCycleS279(){ return SERRANO279.yingtide279.cycleS; }
 function yingtidePressS279(){ return SERRANO279.yingtide279.cycleS - yingtideTeleS279() - SERRANO279.yingtide279.windowS; }
-function yingtidePhaseAt279(x){ if(x<yingtidePressS279()) return "press"; if(x<yingtidePressS279()+yingtideTeleS279()) return "tele"; if(x<yingtidePressS279()+yingtideTeleS279()+SERRANO279.yingtide279.windowS) return "window"; return "press"; }
+function yingtidePhaseAt279(x){ return _nhPhaseAt4(x,()=>yingtidePressS279(),()=>yingtideTeleS279(),()=>SERRANO279.yingtide279.windowS,"press","tele","window"); }
 function yingPhase279(){ if(!G||!serranoGateOpen279()) return "press"; return yingtidePhaseAt279((G.time||0)%yingtideCycleS279()); }
 function yingPhaseLeftS279(){ if(!G) return 0; const x=(G.time||0)%yingtideCycleS279(); const ph=yingtidePhaseAt279(x); const T=SERRANO279.yingtide279; if(ph==="press") return Math.max(0, yingtidePressS279()-x); if(ph==="tele") return Math.max(0, yingtidePressS279()+yingtideTeleS279()-x); if(ph==="window") return Math.max(0, yingtidePressS279()+yingtideTeleS279()+T.windowS-x); return Math.max(0, yingtideCycleS279()-x); }
 function yingLeanAng279(){ if(!G) return 0; return (Math.floor((G.time||0)/yingtideCycleS279())%8)*Math.PI/4; } /* WAVE-279-SERRANO：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -35704,7 +35707,7 @@ function cahuillaState278(){ if(!G) return null; if(!G.cahuilla278) G.cahuilla27
 function liantideTeleS278(){ return (hasOp("xunlian278"))? CAHUILLA278.liantide278.opTeleS : CAHUILLA278.liantide278.teleS; }
 function liantideCycleS278(){ return CAHUILLA278.liantide278.cycleS; }
 function liantidePressS278(){ return CAHUILLA278.liantide278.cycleS - liantideTeleS278() - CAHUILLA278.liantide278.windowS; }
-function liantidePhaseAt278(x){ if(x<liantidePressS278()) return "press"; if(x<liantidePressS278()+liantideTeleS278()) return "tele"; if(x<liantidePressS278()+liantideTeleS278()+CAHUILLA278.liantide278.windowS) return "window"; return "press"; }
+function liantidePhaseAt278(x){ return _nhPhaseAt4(x,()=>liantidePressS278(),()=>liantideTeleS278(),()=>CAHUILLA278.liantide278.windowS,"press","tele","window"); }
 function lianPhase278(){ if(!G||!cahuillaGateOpen278()) return "press"; return liantidePhaseAt278((G.time||0)%liantideCycleS278()); }
 function lianPhaseLeftS278(){ if(!G) return 0; const x=(G.time||0)%liantideCycleS278(); const ph=liantidePhaseAt278(x); const T=CAHUILLA278.liantide278; if(ph==="press") return Math.max(0, liantidePressS278()-x); if(ph==="tele") return Math.max(0, liantidePressS278()+liantideTeleS278()-x); if(ph==="window") return Math.max(0, liantidePressS278()+liantideTeleS278()+T.windowS-x); return Math.max(0, liantideCycleS278()-x); }
 function lianLeanAng278(){ if(!G) return 0; return (Math.floor((G.time||0)/liantideCycleS278())%8)*Math.PI/4; } /* WAVE-278-CAHUILLA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -35815,7 +35818,7 @@ function yokutsState277(){ if(!G) return null; if(!G.yokuts277) G.yokuts277={ bl
 function kaitideTeleS277(){ return (hasOp("xunkai277"))? YOKUTS277.kaitide277.opTeleS : YOKUTS277.kaitide277.teleS; }
 function kaitideCycleS277(){ return YOKUTS277.kaitide277.cycleS; }
 function kaitidePressS277(){ return YOKUTS277.kaitide277.cycleS - kaitideTeleS277() - YOKUTS277.kaitide277.windowS; }
-function kaitidePhaseAt277(x){ if(x<kaitidePressS277()) return "press"; if(x<kaitidePressS277()+kaitideTeleS277()) return "tele"; if(x<kaitidePressS277()+kaitideTeleS277()+YOKUTS277.kaitide277.windowS) return "window"; return "press"; }
+function kaitidePhaseAt277(x){ return _nhPhaseAt4(x,()=>kaitidePressS277(),()=>kaitideTeleS277(),()=>YOKUTS277.kaitide277.windowS,"press","tele","window"); }
 function kaiPhase277(){ if(!G||!yokutsGateOpen277()) return "press"; return kaitidePhaseAt277((G.time||0)%kaitideCycleS277()); }
 function kaiPhaseLeftS277(){ if(!G) return 0; const x=(G.time||0)%kaitideCycleS277(); const ph=kaitidePhaseAt277(x); const T=YOKUTS277.kaitide277; if(ph==="press") return Math.max(0, kaitidePressS277()-x); if(ph==="tele") return Math.max(0, kaitidePressS277()+kaitideTeleS277()-x); if(ph==="window") return Math.max(0, kaitidePressS277()+kaitideTeleS277()+T.windowS-x); return Math.max(0, kaitideCycleS277()-x); }
 function kaiLeanAng277(){ if(!G) return 0; return (Math.floor((G.time||0)/kaitideCycleS277())%8)*Math.PI/4; } /* WAVE-277-YOKUTS：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -35926,7 +35929,7 @@ function ohloneState276(){ if(!G) return null; if(!G.ohlone276) G.ohlone276={ bl
 function huitideTeleS276(){ return (hasOp("xunhui276"))? OHLONE276.huitide276.opTeleS : OHLONE276.huitide276.teleS; }
 function huitideCycleS276(){ return OHLONE276.huitide276.cycleS; }
 function huitidePressS276(){ return OHLONE276.huitide276.cycleS - huitideTeleS276() - OHLONE276.huitide276.windowS; }
-function huitidePhaseAt276(x){ if(x<huitidePressS276()) return "press"; if(x<huitidePressS276()+huitideTeleS276()) return "tele"; if(x<huitidePressS276()+huitideTeleS276()+OHLONE276.huitide276.windowS) return "window"; return "press"; }
+function huitidePhaseAt276(x){ return _nhPhaseAt4(x,()=>huitidePressS276(),()=>huitideTeleS276(),()=>OHLONE276.huitide276.windowS,"press","tele","window"); }
 function huiPhase276(){ if(!G||!ohloneGateOpen276()) return "press"; return huitidePhaseAt276((G.time||0)%huitideCycleS276()); }
 function huiPhaseLeftS276(){ if(!G) return 0; const x=(G.time||0)%huitideCycleS276(); const ph=huitidePhaseAt276(x); const T=OHLONE276.huitide276; if(ph==="press") return Math.max(0, huitidePressS276()-x); if(ph==="tele") return Math.max(0, huitidePressS276()+huitideTeleS276()-x); if(ph==="window") return Math.max(0, huitidePressS276()+huitideTeleS276()+T.windowS-x); return Math.max(0, huitideCycleS276()-x); }
 function huiLeanAng276(){ if(!G) return 0; return (Math.floor((G.time||0)/huitideCycleS276())%8)*Math.PI/4; } /* WAVE-276-OHLONE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -36037,7 +36040,7 @@ function esselenState275(){ if(!G) return null; if(!G.esselen275) G.esselen275={
 function chongtideTeleS275(){ return (hasOp("xunchong275"))? ESSELEN275.chongtide275.opTeleS : ESSELEN275.chongtide275.teleS; }
 function chongtideCycleS275(){ return ESSELEN275.chongtide275.cycleS; }
 function chongtidePressS275(){ return ESSELEN275.chongtide275.cycleS - chongtideTeleS275() - ESSELEN275.chongtide275.windowS; }
-function chongtidePhaseAt275(x){ if(x<chongtidePressS275()) return "press"; if(x<chongtidePressS275()+chongtideTeleS275()) return "tele"; if(x<chongtidePressS275()+chongtideTeleS275()+ESSELEN275.chongtide275.windowS) return "window"; return "press"; }
+function chongtidePhaseAt275(x){ return _nhPhaseAt4(x,()=>chongtidePressS275(),()=>chongtideTeleS275(),()=>ESSELEN275.chongtide275.windowS,"press","tele","window"); }
 function chongPhase275(){ if(!G||!esselenGateOpen275()) return "press"; return chongtidePhaseAt275((G.time||0)%chongtideCycleS275()); }
 function chongPhaseLeftS275(){ if(!G) return 0; const x=(G.time||0)%chongtideCycleS275(); const ph=chongtidePhaseAt275(x); const T=ESSELEN275.chongtide275; if(ph==="press") return Math.max(0, chongtidePressS275()-x); if(ph==="tele") return Math.max(0, chongtidePressS275()+chongtideTeleS275()-x); if(ph==="window") return Math.max(0, chongtidePressS275()+chongtideTeleS275()+T.windowS-x); return Math.max(0, chongtideCycleS275()-x); }
 function chongLeanAng275(){ if(!G) return 0; return (Math.floor((G.time||0)/chongtideCycleS275())%8)*Math.PI/4; } /* WAVE-275-ESSELEN：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -36148,7 +36151,7 @@ function salinanState274(){ if(!G) return null; if(!G.salinan274) G.salinan274={
 function jintideTeleS274(){ return (hasOp("xunjin274"))? SALINAN274.jintide274.opTeleS : SALINAN274.jintide274.teleS; }
 function jintideCycleS274(){ return SALINAN274.jintide274.cycleS; }
 function jintidePressS274(){ return SALINAN274.jintide274.cycleS - jintideTeleS274() - SALINAN274.jintide274.windowS; }
-function jintidePhaseAt274(x){ if(x<jintidePressS274()) return "press"; if(x<jintidePressS274()+jintideTeleS274()) return "tele"; if(x<jintidePressS274()+jintideTeleS274()+SALINAN274.jintide274.windowS) return "window"; return "press"; }
+function jintidePhaseAt274(x){ return _nhPhaseAt4(x,()=>jintidePressS274(),()=>jintideTeleS274(),()=>SALINAN274.jintide274.windowS,"press","tele","window"); }
 function jinPhase274(){ if(!G||!salinanGateOpen274()) return "press"; return jintidePhaseAt274((G.time||0)%jintideCycleS274()); }
 function jinPhaseLeftS274(){ if(!G) return 0; const x=(G.time||0)%jintideCycleS274(); const ph=jintidePhaseAt274(x); const T=SALINAN274.jintide274; if(ph==="press") return Math.max(0, jintidePressS274()-x); if(ph==="tele") return Math.max(0, jintidePressS274()+jintideTeleS274()-x); if(ph==="window") return Math.max(0, jintidePressS274()+jintideTeleS274()+T.windowS-x); return Math.max(0, jintideCycleS274()-x); }
 function jinLeanAng274(){ if(!G) return 0; return (Math.floor((G.time||0)/jintideCycleS274())%8)*Math.PI/4; } /* WAVE-274-SALINAN：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -36259,7 +36262,7 @@ function chumashState273(){ if(!G) return null; if(!G.chumash273) G.chumash273={
 function jutideTeleS273(){ return (hasOp("xunju273"))? CHUMASH273.jutide273.opTeleS : CHUMASH273.jutide273.teleS; }
 function jutideCycleS273(){ return CHUMASH273.jutide273.cycleS; }
 function jutidePressS273(){ return CHUMASH273.jutide273.cycleS - jutideTeleS273() - CHUMASH273.jutide273.windowS; }
-function jutidePhaseAt273(x){ if(x<jutidePressS273()) return "press"; if(x<jutidePressS273()+jutideTeleS273()) return "tele"; if(x<jutidePressS273()+jutideTeleS273()+CHUMASH273.jutide273.windowS) return "window"; return "press"; }
+function jutidePhaseAt273(x){ return _nhPhaseAt4(x,()=>jutidePressS273(),()=>jutideTeleS273(),()=>CHUMASH273.jutide273.windowS,"press","tele","window"); }
 function juPhase273(){ if(!G||!chumashGateOpen273()) return "press"; return jutidePhaseAt273((G.time||0)%jutideCycleS273()); }
 function juPhaseLeftS273(){ if(!G) return 0; const x=(G.time||0)%jutideCycleS273(); const ph=jutidePhaseAt273(x); const T=CHUMASH273.jutide273; if(ph==="press") return Math.max(0, jutidePressS273()-x); if(ph==="tele") return Math.max(0, jutidePressS273()+jutideTeleS273()-x); if(ph==="window") return Math.max(0, jutidePressS273()+jutideTeleS273()+T.windowS-x); return Math.max(0, jutideCycleS273()-x); }
 function juLeanAng273(){ if(!G) return 0; return (Math.floor((G.time||0)/jutideCycleS273())%8)*Math.PI/4; } /* WAVE-273-CHUMASH：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -36370,7 +36373,7 @@ function miwokState272(){ if(!G) return null; if(!G.miwok272) G.miwok272={ blast
 function yutideTeleS272(){ return (hasOp("xunyu272"))? MIWOK272.yutide272.opTeleS : MIWOK272.yutide272.teleS; }
 function yutideCycleS272(){ return MIWOK272.yutide272.cycleS; }
 function yutidePressS272(){ return MIWOK272.yutide272.cycleS - yutideTeleS272() - MIWOK272.yutide272.windowS; }
-function yutidePhaseAt272(x){ if(x<yutidePressS272()) return "press"; if(x<yutidePressS272()+yutideTeleS272()) return "tele"; if(x<yutidePressS272()+yutideTeleS272()+MIWOK272.yutide272.windowS) return "window"; return "press"; }
+function yutidePhaseAt272(x){ return _nhPhaseAt4(x,()=>yutidePressS272(),()=>yutideTeleS272(),()=>MIWOK272.yutide272.windowS,"press","tele","window"); }
 function yuPhase272(){ if(!G||!miwokGateOpen272()) return "press"; return yutidePhaseAt272((G.time||0)%yutideCycleS272()); }
 function yuPhaseLeftS272(){ if(!G) return 0; const x=(G.time||0)%yutideCycleS272(); const ph=yutidePhaseAt272(x); const T=MIWOK272.yutide272; if(ph==="press") return Math.max(0, yutidePressS272()-x); if(ph==="tele") return Math.max(0, yutidePressS272()+yutideTeleS272()-x); if(ph==="window") return Math.max(0, yutidePressS272()+yutideTeleS272()+T.windowS-x); return Math.max(0, yutideCycleS272()-x); }
 function yuLeanAng272(){ if(!G) return 0; return (Math.floor((G.time||0)/yutideCycleS272())%8)*Math.PI/4; } /* WAVE-272-MIWOK：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -36481,7 +36484,7 @@ function kumeyaayState271(){ if(!G) return null; if(!G.kumeyaay271) G.kumeyaay27
 function shutideTeleS271(){ return (hasOp("xunshu271"))? KUMEYAAY271.shutide271.opTeleS : KUMEYAAY271.shutide271.teleS; }
 function shutideCycleS271(){ return KUMEYAAY271.shutide271.cycleS; }
 function shutidePressS271(){ return KUMEYAAY271.shutide271.cycleS - shutideTeleS271() - KUMEYAAY271.shutide271.windowS; }
-function shutidePhaseAt271(x){ if(x<shutidePressS271()) return "press"; if(x<shutidePressS271()+shutideTeleS271()) return "tele"; if(x<shutidePressS271()+shutideTeleS271()+KUMEYAAY271.shutide271.windowS) return "window"; return "press"; }
+function shutidePhaseAt271(x){ return _nhPhaseAt4(x,()=>shutidePressS271(),()=>shutideTeleS271(),()=>KUMEYAAY271.shutide271.windowS,"press","tele","window"); }
 function shuPhase271(){ if(!G||!kumeyaayGateOpen271()) return "press"; return shutidePhaseAt271((G.time||0)%shutideCycleS271()); }
 function shuPhaseLeftS271(){ if(!G) return 0; const x=(G.time||0)%shutideCycleS271(); const ph=shutidePhaseAt271(x); const T=KUMEYAAY271.shutide271; if(ph==="press") return Math.max(0, shutidePressS271()-x); if(ph==="tele") return Math.max(0, shutidePressS271()+shutideTeleS271()-x); if(ph==="window") return Math.max(0, shutidePressS271()+shutideTeleS271()+T.windowS-x); return Math.max(0, shutideCycleS271()-x); }
 function shuLeanAng271(){ if(!G) return 0; return (Math.floor((G.time||0)/shutideCycleS271())%8)*Math.PI/4; } /* WAVE-271-KUMEYAAY：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -36592,7 +36595,7 @@ function quechanState270(){ if(!G) return null; if(!G.quechan270) G.quechan270={
 function yuntideTeleS270(){ return (hasOp("xunyun270"))? QUECHAN270.yuntide270.opTeleS : QUECHAN270.yuntide270.teleS; }
 function yuntideCycleS270(){ return QUECHAN270.yuntide270.cycleS; }
 function yuntidePressS270(){ return QUECHAN270.yuntide270.cycleS - yuntideTeleS270() - QUECHAN270.yuntide270.windowS; }
-function yuntidePhaseAt270(x){ if(x<yuntidePressS270()) return "press"; if(x<yuntidePressS270()+yuntideTeleS270()) return "tele"; if(x<yuntidePressS270()+yuntideTeleS270()+QUECHAN270.yuntide270.windowS) return "window"; return "press"; }
+function yuntidePhaseAt270(x){ return _nhPhaseAt4(x,()=>yuntidePressS270(),()=>yuntideTeleS270(),()=>QUECHAN270.yuntide270.windowS,"press","tele","window"); }
 function yunPhase270(){ if(!G||!quechanGateOpen270()) return "press"; return yuntidePhaseAt270((G.time||0)%yuntideCycleS270()); }
 function yunPhaseLeftS270(){ if(!G) return 0; const x=(G.time||0)%yuntideCycleS270(); const ph=yuntidePhaseAt270(x); const T=QUECHAN270.yuntide270; if(ph==="press") return Math.max(0, yuntidePressS270()-x); if(ph==="tele") return Math.max(0, yuntidePressS270()+yuntideTeleS270()-x); if(ph==="window") return Math.max(0, yuntidePressS270()+yuntideTeleS270()+T.windowS-x); return Math.max(0, yuntideCycleS270()-x); }
 function yunLeanAng270(){ if(!G) return 0; return (Math.floor((G.time||0)/yuntideCycleS270())%8)*Math.PI/4; } /* WAVE-270-QUECHAN：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -36703,7 +36706,7 @@ function yavapaiState269(){ if(!G) return null; if(!G.yavapai269) G.yavapai269={
 function luotideTeleS269(){ return (hasOp("xunluo269"))? YAVAPAI269.luotide269.opTeleS : YAVAPAI269.luotide269.teleS; }
 function luotideCycleS269(){ return YAVAPAI269.luotide269.cycleS; }
 function luotidePressS269(){ return YAVAPAI269.luotide269.cycleS - luotideTeleS269() - YAVAPAI269.luotide269.windowS; }
-function luotidePhaseAt269(x){ if(x<luotidePressS269()) return "press"; if(x<luotidePressS269()+luotideTeleS269()) return "tele"; if(x<luotidePressS269()+luotideTeleS269()+YAVAPAI269.luotide269.windowS) return "window"; return "press"; }
+function luotidePhaseAt269(x){ return _nhPhaseAt4(x,()=>luotidePressS269(),()=>luotideTeleS269(),()=>YAVAPAI269.luotide269.windowS,"press","tele","window"); }
 function luoPhase269(){ if(!G||!yavapaiGateOpen269()) return "press"; return luotidePhaseAt269((G.time||0)%luotideCycleS269()); }
 function luoPhaseLeftS269(){ if(!G) return 0; const x=(G.time||0)%luotideCycleS269(); const ph=luotidePhaseAt269(x); const T=YAVAPAI269.luotide269; if(ph==="press") return Math.max(0, luotidePressS269()-x); if(ph==="tele") return Math.max(0, luotidePressS269()+luotideTeleS269()-x); if(ph==="window") return Math.max(0, luotidePressS269()+luotideTeleS269()+T.windowS-x); return Math.max(0, luotideCycleS269()-x); }
 function luoLeanAng269(){ if(!G) return 0; return (Math.floor((G.time||0)/luotideCycleS269())%8)*Math.PI/4; } /* WAVE-269-YAVAPAI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -36814,7 +36817,7 @@ function havasupaiState268(){ if(!G) return null; if(!G.havasupai268) G.havasupa
 function huitideTeleS268(){ return (hasOp("xunhui268"))? HAVASUPAI268.huitide268.opTeleS : HAVASUPAI268.huitide268.teleS; }
 function huitideCycleS268(){ return HAVASUPAI268.huitide268.cycleS; }
 function huitidePressS268(){ return HAVASUPAI268.huitide268.cycleS - huitideTeleS268() - HAVASUPAI268.huitide268.windowS; }
-function huitidePhaseAt268(x){ if(x<huitidePressS268()) return "press"; if(x<huitidePressS268()+huitideTeleS268()) return "tele"; if(x<huitidePressS268()+huitideTeleS268()+HAVASUPAI268.huitide268.windowS) return "window"; return "press"; }
+function huitidePhaseAt268(x){ return _nhPhaseAt4(x,()=>huitidePressS268(),()=>huitideTeleS268(),()=>HAVASUPAI268.huitide268.windowS,"press","tele","window"); }
 function huiPhase268(){ if(!G||!havasupaiGateOpen268()) return "press"; return huitidePhaseAt268((G.time||0)%huitideCycleS268()); }
 function huiPhaseLeftS268(){ if(!G) return 0; const x=(G.time||0)%huitideCycleS268(); const ph=huitidePhaseAt268(x); const T=HAVASUPAI268.huitide268; if(ph==="press") return Math.max(0, huitidePressS268()-x); if(ph==="tele") return Math.max(0, huitidePressS268()+huitideTeleS268()-x); if(ph==="window") return Math.max(0, huitidePressS268()+huitideTeleS268()+T.windowS-x); return Math.max(0, huitideCycleS268()-x); }
 function huiLeanAng268(){ if(!G) return 0; return (Math.floor((G.time||0)/huitideCycleS268())%8)*Math.PI/4; } /* WAVE-268-HAVASUPAI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -36925,7 +36928,7 @@ function hualapaiState267(){ if(!G) return null; if(!G.hualapai267) G.hualapai26
 function langtideTeleS267(){ return (hasOp("xunlang267"))? HUALAPAI267.langtide267.opTeleS : HUALAPAI267.langtide267.teleS; }
 function langtideCycleS267(){ return HUALAPAI267.langtide267.cycleS; }
 function langtidePressS267(){ return HUALAPAI267.langtide267.cycleS - langtideTeleS267() - HUALAPAI267.langtide267.windowS; }
-function langtidePhaseAt267(x){ if(x<langtidePressS267()) return "press"; if(x<langtidePressS267()+langtideTeleS267()) return "tele"; if(x<langtidePressS267()+langtideTeleS267()+HUALAPAI267.langtide267.windowS) return "window"; return "press"; }
+function langtidePhaseAt267(x){ return _nhPhaseAt4(x,()=>langtidePressS267(),()=>langtideTeleS267(),()=>HUALAPAI267.langtide267.windowS,"press","tele","window"); }
 function langPhase267(){ if(!G||!hualapaiGateOpen267()) return "press"; return langtidePhaseAt267((G.time||0)%langtideCycleS267()); }
 function langPhaseLeftS267(){ if(!G) return 0; const x=(G.time||0)%langtideCycleS267(); const ph=langtidePhaseAt267(x); const T=HUALAPAI267.langtide267; if(ph==="press") return Math.max(0, langtidePressS267()-x); if(ph==="tele") return Math.max(0, langtidePressS267()+langtideTeleS267()-x); if(ph==="window") return Math.max(0, langtidePressS267()+langtideTeleS267()+T.windowS-x); return Math.max(0, langtideCycleS267()-x); }
 function langLeanAng267(){ if(!G) return 0; return (Math.floor((G.time||0)/langtideCycleS267())%8)*Math.PI/4; } /* WAVE-267-HUALAPAI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -37036,7 +37039,7 @@ function mojaveState266(){ if(!G) return null; if(!G.mojave266) G.mojave266={ bl
 function lintideTeleS266(){ return (hasOp("xunlin266"))? MOJAVE266.lintide266.opTeleS : MOJAVE266.lintide266.teleS; }
 function lintideCycleS266(){ return MOJAVE266.lintide266.cycleS; }
 function lintidePressS266(){ return MOJAVE266.lintide266.cycleS - lintideTeleS266() - MOJAVE266.lintide266.windowS; }
-function lintidePhaseAt266(x){ if(x<lintidePressS266()) return "press"; if(x<lintidePressS266()+lintideTeleS266()) return "tele"; if(x<lintidePressS266()+lintideTeleS266()+MOJAVE266.lintide266.windowS) return "window"; return "press"; }
+function lintidePhaseAt266(x){ return _nhPhaseAt4(x,()=>lintidePressS266(),()=>lintideTeleS266(),()=>MOJAVE266.lintide266.windowS,"press","tele","window"); }
 function linPhase266(){ if(!G||!mojaveGateOpen266()) return "press"; return lintidePhaseAt266((G.time||0)%lintideCycleS266()); }
 function linPhaseLeftS266(){ if(!G) return 0; const x=(G.time||0)%lintideCycleS266(); const ph=lintidePhaseAt266(x); const T=MOJAVE266.lintide266; if(ph==="press") return Math.max(0, lintidePressS266()-x); if(ph==="tele") return Math.max(0, lintidePressS266()+lintideTeleS266()-x); if(ph==="window") return Math.max(0, lintidePressS266()+lintideTeleS266()+T.windowS-x); return Math.max(0, lintideCycleS266()-x); }
 function linLeanAng266(){ if(!G) return 0; return (Math.floor((G.time||0)/lintideCycleS266())%8)*Math.PI/4; } /* WAVE-266-MOJAVE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -37147,7 +37150,7 @@ function cocopaState265(){ if(!G) return null; if(!G.cocopa265) G.cocopa265={ bl
 function yingtideTeleS265(){ return (hasOp("xunying265"))? COCOPA265.yingtide265.opTeleS : COCOPA265.yingtide265.teleS; }
 function yingtideCycleS265(){ return COCOPA265.yingtide265.cycleS; }
 function yingtidePressS265(){ return COCOPA265.yingtide265.cycleS - yingtideTeleS265() - COCOPA265.yingtide265.windowS; }
-function yingtidePhaseAt265(x){ if(x<yingtidePressS265()) return "press"; if(x<yingtidePressS265()+yingtideTeleS265()) return "tele"; if(x<yingtidePressS265()+yingtideTeleS265()+COCOPA265.yingtide265.windowS) return "window"; return "press"; }
+function yingtidePhaseAt265(x){ return _nhPhaseAt4(x,()=>yingtidePressS265(),()=>yingtideTeleS265(),()=>COCOPA265.yingtide265.windowS,"press","tele","window"); }
 function yingPhase265(){ if(!G||!cocopaGateOpen265()) return "press"; return yingtidePhaseAt265((G.time||0)%yingtideCycleS265()); }
 function yingPhaseLeftS265(){ if(!G) return 0; const x=(G.time||0)%yingtideCycleS265(); const ph=yingtidePhaseAt265(x); const T=COCOPA265.yingtide265; if(ph==="press") return Math.max(0, yingtidePressS265()-x); if(ph==="tele") return Math.max(0, yingtidePressS265()+yingtideTeleS265()-x); if(ph==="window") return Math.max(0, yingtidePressS265()+yingtideTeleS265()+T.windowS-x); return Math.max(0, yingtideCycleS265()-x); }
 function yingLeanAng265(){ if(!G) return 0; return (Math.floor((G.time||0)/yingtideCycleS265())%8)*Math.PI/4; } /* WAVE-265-COCOPA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -37258,7 +37261,7 @@ function pimaState264(){ if(!G) return null; if(!G.pima264) G.pima264={ blast:nu
 function liantideTeleS264(){ return (hasOp("xunlian264"))? PIMA264.liantide264.opTeleS : PIMA264.liantide264.teleS; }
 function liantideCycleS264(){ return PIMA264.liantide264.cycleS; }
 function liantidePressS264(){ return PIMA264.liantide264.cycleS - liantideTeleS264() - PIMA264.liantide264.windowS; }
-function liantidePhaseAt264(x){ if(x<liantidePressS264()) return "press"; if(x<liantidePressS264()+liantideTeleS264()) return "tele"; if(x<liantidePressS264()+liantideTeleS264()+PIMA264.liantide264.windowS) return "window"; return "press"; }
+function liantidePhaseAt264(x){ return _nhPhaseAt4(x,()=>liantidePressS264(),()=>liantideTeleS264(),()=>PIMA264.liantide264.windowS,"press","tele","window"); }
 function lianPhase264(){ if(!G||!pimaGateOpen264()) return "press"; return liantidePhaseAt264((G.time||0)%liantideCycleS264()); }
 function lianPhaseLeftS264(){ if(!G) return 0; const x=(G.time||0)%liantideCycleS264(); const ph=liantidePhaseAt264(x); const T=PIMA264.liantide264; if(ph==="press") return Math.max(0, liantidePressS264()-x); if(ph==="tele") return Math.max(0, liantidePressS264()+liantideTeleS264()-x); if(ph==="window") return Math.max(0, liantidePressS264()+liantideTeleS264()+T.windowS-x); return Math.max(0, liantideCycleS264()-x); }
 function lianLeanAng264(){ if(!G) return 0; return (Math.floor((G.time||0)/liantideCycleS264())%8)*Math.PI/4; } /* WAVE-264-PIMA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -37369,7 +37372,7 @@ function yaquiState263(){ if(!G) return null; if(!G.yaqui263) G.yaqui263={ blast
 function ditideTeleS263(){ return (hasOp("xundi263"))? YAQUI263.ditide263.opTeleS : YAQUI263.ditide263.teleS; }
 function ditideCycleS263(){ return YAQUI263.ditide263.cycleS; }
 function ditidePressS263(){ return YAQUI263.ditide263.cycleS - ditideTeleS263() - YAQUI263.ditide263.windowS; }
-function ditidePhaseAt263(x){ if(x<ditidePressS263()) return "press"; if(x<ditidePressS263()+ditideTeleS263()) return "tele"; if(x<ditidePressS263()+ditideTeleS263()+YAQUI263.ditide263.windowS) return "window"; return "press"; }
+function ditidePhaseAt263(x){ return _nhPhaseAt4(x,()=>ditidePressS263(),()=>ditideTeleS263(),()=>YAQUI263.ditide263.windowS,"press","tele","window"); }
 function diPhase263(){ if(!G||!yaquiGateOpen263()) return "press"; return ditidePhaseAt263((G.time||0)%ditideCycleS263()); }
 function diPhaseLeftS263(){ if(!G) return 0; const x=(G.time||0)%ditideCycleS263(); const ph=ditidePhaseAt263(x); const T=YAQUI263.ditide263; if(ph==="press") return Math.max(0, ditidePressS263()-x); if(ph==="tele") return Math.max(0, ditidePressS263()+ditideTeleS263()-x); if(ph==="window") return Math.max(0, ditidePressS263()+ditideTeleS263()+T.windowS-x); return Math.max(0, ditideCycleS263()-x); }
 function diLeanAng263(){ if(!G) return 0; return (Math.floor((G.time||0)/ditideCycleS263())%8)*Math.PI/4; } /* WAVE-263-YAQUI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -37480,7 +37483,7 @@ function tarahumaraState262(){ if(!G) return null; if(!G.tarahumara262) G.tarahu
 function chengtideTeleS262(){ return (hasOp("xuncheng262"))? TARAHUMARA262.chengtide262.opTeleS : TARAHUMARA262.chengtide262.teleS; }
 function chengtideCycleS262(){ return TARAHUMARA262.chengtide262.cycleS; }
 function chengtidePressS262(){ return TARAHUMARA262.chengtide262.cycleS - chengtideTeleS262() - TARAHUMARA262.chengtide262.windowS; }
-function chengtidePhaseAt262(x){ if(x<chengtidePressS262()) return "press"; if(x<chengtidePressS262()+chengtideTeleS262()) return "tele"; if(x<chengtidePressS262()+chengtideTeleS262()+TARAHUMARA262.chengtide262.windowS) return "window"; return "press"; }
+function chengtidePhaseAt262(x){ return _nhPhaseAt4(x,()=>chengtidePressS262(),()=>chengtideTeleS262(),()=>TARAHUMARA262.chengtide262.windowS,"press","tele","window"); }
 function chengPhase262(){ if(!G||!tarahumaraGateOpen262()) return "press"; return chengtidePhaseAt262((G.time||0)%chengtideCycleS262()); }
 function chengPhaseLeftS262(){ if(!G) return 0; const x=(G.time||0)%chengtideCycleS262(); const ph=chengtidePhaseAt262(x); const T=TARAHUMARA262.chengtide262; if(ph==="press") return Math.max(0, chengtidePressS262()-x); if(ph==="tele") return Math.max(0, chengtidePressS262()+chengtideTeleS262()-x); if(ph==="window") return Math.max(0, chengtidePressS262()+chengtideTeleS262()+T.windowS-x); return Math.max(0, chengtideCycleS262()-x); }
 function chengLeanAng262(){ if(!G) return 0; return (Math.floor((G.time||0)/chengtideCycleS262())%8)*Math.PI/4; } /* WAVE-262-TARAHUMARA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -37591,7 +37594,7 @@ function opataState261(){ if(!G) return null; if(!G.opata261) G.opata261={ blast
 function shuitideTeleS261(){ return (hasOp("xunshui261"))? OPATA261.shuitide261.opTeleS : OPATA261.shuitide261.teleS; }
 function shuitideCycleS261(){ return OPATA261.shuitide261.cycleS; }
 function shuitidePressS261(){ return OPATA261.shuitide261.cycleS - shuitideTeleS261() - OPATA261.shuitide261.windowS; }
-function shuitidePhaseAt261(x){ if(x<shuitidePressS261()) return "press"; if(x<shuitidePressS261()+shuitideTeleS261()) return "tele"; if(x<shuitidePressS261()+shuitideTeleS261()+OPATA261.shuitide261.windowS) return "window"; return "press"; }
+function shuitidePhaseAt261(x){ return _nhPhaseAt4(x,()=>shuitidePressS261(),()=>shuitideTeleS261(),()=>OPATA261.shuitide261.windowS,"press","tele","window"); }
 function shuiPhase261(){ if(!G||!opataGateOpen261()) return "press"; return shuitidePhaseAt261((G.time||0)%shuitideCycleS261()); }
 function shuiPhaseLeftS261(){ if(!G) return 0; const x=(G.time||0)%shuitideCycleS261(); const ph=shuitidePhaseAt261(x); const T=OPATA261.shuitide261; if(ph==="press") return Math.max(0, shuitidePressS261()-x); if(ph==="tele") return Math.max(0, shuitidePressS261()+shuitideTeleS261()-x); if(ph==="window") return Math.max(0, shuitidePressS261()+shuitideTeleS261()+T.windowS-x); return Math.max(0, shuitideCycleS261()-x); }
 function shuiLeanAng261(){ if(!G) return 0; return (Math.floor((G.time||0)/shuitideCycleS261())%8)*Math.PI/4; } /* WAVE-261-OPATA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -37702,7 +37705,7 @@ function janosState260(){ if(!G) return null; if(!G.janos260) G.janos260={ blast
 function chentideTeleS260(){ return (hasOp("xunchen260"))? JANOS260.chentide260.opTeleS : JANOS260.chentide260.teleS; }
 function chentideCycleS260(){ return JANOS260.chentide260.cycleS; }
 function chentidePressS260(){ return JANOS260.chentide260.cycleS - chentideTeleS260() - JANOS260.chentide260.windowS; }
-function chentidePhaseAt260(x){ if(x<chentidePressS260()) return "press"; if(x<chentidePressS260()+chentideTeleS260()) return "tele"; if(x<chentidePressS260()+chentideTeleS260()+JANOS260.chentide260.windowS) return "window"; return "press"; }
+function chentidePhaseAt260(x){ return _nhPhaseAt4(x,()=>chentidePressS260(),()=>chentideTeleS260(),()=>JANOS260.chentide260.windowS,"press","tele","window"); }
 function chenPhase260(){ if(!G||!janosGateOpen260()) return "press"; return chentidePhaseAt260((G.time||0)%chentideCycleS260()); }
 function chenPhaseLeftS260(){ if(!G) return 0; const x=(G.time||0)%chentideCycleS260(); const ph=chentidePhaseAt260(x); const T=JANOS260.chentide260; if(ph==="press") return Math.max(0, chentidePressS260()-x); if(ph==="tele") return Math.max(0, chentidePressS260()+chentideTeleS260()-x); if(ph==="window") return Math.max(0, chentidePressS260()+chentideTeleS260()+T.windowS-x); return Math.max(0, chentideCycleS260()-x); }
 function chenLeanAng260(){ if(!G) return 0; return (Math.floor((G.time||0)/chentideCycleS260())%8)*Math.PI/4; } /* WAVE-260-JANOS：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -37813,7 +37816,7 @@ function sumaState259(){ if(!G) return null; if(!G.suma259) G.suma259={ blast:nu
 function juantideTeleS259(){ return (hasOp("xunjuan259"))? SUMA259.juantide259.opTeleS : SUMA259.juantide259.teleS; }
 function juantideCycleS259(){ return SUMA259.juantide259.cycleS; }
 function juantidePressS259(){ return SUMA259.juantide259.cycleS - juantideTeleS259() - SUMA259.juantide259.windowS; }
-function juantidePhaseAt259(x){ if(x<juantidePressS259()) return "press"; if(x<juantidePressS259()+juantideTeleS259()) return "tele"; if(x<juantidePressS259()+juantideTeleS259()+SUMA259.juantide259.windowS) return "window"; return "press"; }
+function juantidePhaseAt259(x){ return _nhPhaseAt4(x,()=>juantidePressS259(),()=>juantideTeleS259(),()=>SUMA259.juantide259.windowS,"press","tele","window"); }
 function juanPhase259(){ if(!G||!sumaGateOpen259()) return "press"; return juantidePhaseAt259((G.time||0)%juantideCycleS259()); }
 function juanPhaseLeftS259(){ if(!G) return 0; const x=(G.time||0)%juantideCycleS259(); const ph=juantidePhaseAt259(x); const T=SUMA259.juantide259; if(ph==="press") return Math.max(0, juantidePressS259()-x); if(ph==="tele") return Math.max(0, juantidePressS259()+juantideTeleS259()-x); if(ph==="window") return Math.max(0, juantidePressS259()+juantideTeleS259()+T.windowS-x); return Math.max(0, juantideCycleS259()-x); }
 function juanLeanAng259(){ if(!G) return 0; return (Math.floor((G.time||0)/juantideCycleS259())%8)*Math.PI/4; } /* WAVE-259-SUMA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -37924,7 +37927,7 @@ function mansoState258(){ if(!G) return null; if(!G.manso258) G.manso258={ blast
 function chetideTeleS258(){ return (hasOp("xunche258"))? MANSO258.chetide258.opTeleS : MANSO258.chetide258.teleS; }
 function chetideCycleS258(){ return MANSO258.chetide258.cycleS; }
 function chetidePressS258(){ return MANSO258.chetide258.cycleS - chetideTeleS258() - MANSO258.chetide258.windowS; }
-function chetidePhaseAt258(x){ if(x<chetidePressS258()) return "press"; if(x<chetidePressS258()+chetideTeleS258()) return "tele"; if(x<chetidePressS258()+chetideTeleS258()+MANSO258.chetide258.windowS) return "window"; return "press"; }
+function chetidePhaseAt258(x){ return _nhPhaseAt4(x,()=>chetidePressS258(),()=>chetideTeleS258(),()=>MANSO258.chetide258.windowS,"press","tele","window"); }
 function chePhase258(){ if(!G||!mansoGateOpen258()) return "press"; return chetidePhaseAt258((G.time||0)%chetideCycleS258()); }
 function chePhaseLeftS258(){ if(!G) return 0; const x=(G.time||0)%chetideCycleS258(); const ph=chetidePhaseAt258(x); const T=MANSO258.chetide258; if(ph==="press") return Math.max(0, chetidePressS258()-x); if(ph==="tele") return Math.max(0, chetidePressS258()+chetideTeleS258()-x); if(ph==="window") return Math.max(0, chetidePressS258()+chetideTeleS258()+T.windowS-x); return Math.max(0, chetideCycleS258()-x); }
 function cheLeanAng258(){ if(!G) return 0; return (Math.floor((G.time||0)/chetideCycleS258())%8)*Math.PI/4; } /* WAVE-258-MANSO：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -38035,7 +38038,7 @@ function jumanoState257(){ if(!G) return null; if(!G.jumano257) G.jumano257={ bl
 function rutideTeleS257(){ return (hasOp("xunru257"))? JUMANO257.rutide257.opTeleS : JUMANO257.rutide257.teleS; }
 function rutideCycleS257(){ return JUMANO257.rutide257.cycleS; }
 function rutidePressS257(){ return JUMANO257.rutide257.cycleS - rutideTeleS257() - JUMANO257.rutide257.windowS; }
-function rutidePhaseAt257(x){ if(x<rutidePressS257()) return "press"; if(x<rutidePressS257()+rutideTeleS257()) return "tele"; if(x<rutidePressS257()+rutideTeleS257()+JUMANO257.rutide257.windowS) return "window"; return "press"; }
+function rutidePhaseAt257(x){ return _nhPhaseAt4(x,()=>rutidePressS257(),()=>rutideTeleS257(),()=>JUMANO257.rutide257.windowS,"press","tele","window"); }
 function ruPhase257(){ if(!G||!jumanoGateOpen257()) return "press"; return rutidePhaseAt257((G.time||0)%rutideCycleS257()); }
 function ruPhaseLeftS257(){ if(!G) return 0; const x=(G.time||0)%rutideCycleS257(); const ph=rutidePhaseAt257(x); const T=JUMANO257.rutide257; if(ph==="press") return Math.max(0, rutidePressS257()-x); if(ph==="tele") return Math.max(0, rutidePressS257()+rutideTeleS257()-x); if(ph==="window") return Math.max(0, rutidePressS257()+rutideTeleS257()+T.windowS-x); return Math.max(0, rutideCycleS257()-x); }
 function ruLeanAng257(){ if(!G) return 0; return (Math.floor((G.time||0)/rutideCycleS257())%8)*Math.PI/4; } /* WAVE-257-JUMANO：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -38146,7 +38149,7 @@ function coahuiltecanState256(){ if(!G) return null; if(!G.coahuiltecan256) G.co
 function jiantideTeleS256(){ return (hasOp("xunjian256"))? COAHUILTECAN256.jiantide256.opTeleS : COAHUILTECAN256.jiantide256.teleS; }
 function jiantideCycleS256(){ return COAHUILTECAN256.jiantide256.cycleS; }
 function jiantidePressS256(){ return COAHUILTECAN256.jiantide256.cycleS - jiantideTeleS256() - COAHUILTECAN256.jiantide256.windowS; }
-function jiantidePhaseAt256(x){ if(x<jiantidePressS256()) return "press"; if(x<jiantidePressS256()+jiantideTeleS256()) return "tele"; if(x<jiantidePressS256()+jiantideTeleS256()+COAHUILTECAN256.jiantide256.windowS) return "window"; return "press"; }
+function jiantidePhaseAt256(x){ return _nhPhaseAt4(x,()=>jiantidePressS256(),()=>jiantideTeleS256(),()=>COAHUILTECAN256.jiantide256.windowS,"press","tele","window"); }
 function jianPhase256(){ if(!G||!coahuiltecanGateOpen256()) return "press"; return jiantidePhaseAt256((G.time||0)%jiantideCycleS256()); }
 function jianPhaseLeftS256(){ if(!G) return 0; const x=(G.time||0)%jiantideCycleS256(); const ph=jiantidePhaseAt256(x); const T=COAHUILTECAN256.jiantide256; if(ph==="press") return Math.max(0, jiantidePressS256()-x); if(ph==="tele") return Math.max(0, jiantidePressS256()+jiantideTeleS256()-x); if(ph==="window") return Math.max(0, jiantidePressS256()+jiantideTeleS256()+T.windowS-x); return Math.max(0, jiantideCycleS256()-x); }
 function jianLeanAng256(){ if(!G) return 0; return (Math.floor((G.time||0)/jiantideCycleS256())%8)*Math.PI/4; } /* WAVE-256-COAHUILTECAN：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -38256,7 +38259,7 @@ function akokisaState255(){ if(!G) return null; if(!G.akokisa255) G.akokisa255={
 function ningtideTeleS255(){ return (hasOp("xunning255"))? AKOKISA255.ningtide255.opTeleS : AKOKISA255.ningtide255.teleS; }
 function ningtideCycleS255(){ return AKOKISA255.ningtide255.cycleS; }
 function ningtidePressS255(){ return AKOKISA255.ningtide255.cycleS - ningtideTeleS255() - AKOKISA255.ningtide255.windowS; }
-function ningtidePhaseAt255(x){ if(x<ningtidePressS255()) return "press"; if(x<ningtidePressS255()+ningtideTeleS255()) return "tele"; if(x<ningtidePressS255()+ningtideTeleS255()+AKOKISA255.ningtide255.windowS) return "window"; return "press"; }
+function ningtidePhaseAt255(x){ return _nhPhaseAt4(x,()=>ningtidePressS255(),()=>ningtideTeleS255(),()=>AKOKISA255.ningtide255.windowS,"press","tele","window"); }
 function ningPhase255(){ if(!G||!akokisaGateOpen255()) return "press"; return ningtidePhaseAt255((G.time||0)%ningtideCycleS255()); }
 function ningPhaseLeftS255(){ if(!G) return 0; const x=(G.time||0)%ningtideCycleS255(); const ph=ningtidePhaseAt255(x); const T=AKOKISA255.ningtide255; if(ph==="press") return Math.max(0, ningtidePressS255()-x); if(ph==="tele") return Math.max(0, ningtidePressS255()+ningtideTeleS255()-x); if(ph==="window") return Math.max(0, ningtidePressS255()+ningtideTeleS255()+T.windowS-x); return Math.max(0, ningtideCycleS255()-x); }
 function ningLeanAng255(){ if(!G) return 0; return (Math.floor((G.time||0)/ningtideCycleS255())%8)*Math.PI/4; } /* WAVE-255-AKOKISA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -38366,7 +38369,7 @@ function bidaiState254(){ if(!G) return null; if(!G.bidai254) G.bidai254={ blast
 function yingtideTeleS254(){ return (hasOp("xunying254"))? BIDAI254.yingtide254.opTeleS : BIDAI254.yingtide254.teleS; }
 function yingtideCycleS254(){ return BIDAI254.yingtide254.cycleS; }
 function yingtidePressS254(){ return BIDAI254.yingtide254.cycleS - yingtideTeleS254() - BIDAI254.yingtide254.windowS; }
-function yingtidePhaseAt254(x){ if(x<yingtidePressS254()) return "press"; if(x<yingtidePressS254()+yingtideTeleS254()) return "tele"; if(x<yingtidePressS254()+yingtideTeleS254()+BIDAI254.yingtide254.windowS) return "window"; return "press"; }
+function yingtidePhaseAt254(x){ return _nhPhaseAt4(x,()=>yingtidePressS254(),()=>yingtideTeleS254(),()=>BIDAI254.yingtide254.windowS,"press","tele","window"); }
 function yingPhase254(){ if(!G||!bidaiGateOpen254()) return "press"; return yingtidePhaseAt254((G.time||0)%yingtideCycleS254()); }
 function yingPhaseLeftS254(){ if(!G) return 0; const x=(G.time||0)%yingtideCycleS254(); const ph=yingtidePhaseAt254(x); const T=BIDAI254.yingtide254; if(ph==="press") return Math.max(0, yingtidePressS254()-x); if(ph==="tele") return Math.max(0, yingtidePressS254()+yingtideTeleS254()-x); if(ph==="window") return Math.max(0, yingtidePressS254()+yingtideTeleS254()+T.windowS-x); return Math.max(0, yingtideCycleS254()-x); }
 function yingLeanAng254(){ if(!G) return 0; return (Math.floor((G.time||0)/yingtideCycleS254())%8)*Math.PI/4; } /* WAVE-254-BIDAI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -38476,7 +38479,7 @@ function aranState253(){ if(!G) return null; if(!G.aran253) G.aran253={ blast:nu
 function chantideTeleS253(){ return (hasOp("xunchan253"))? ARANAMA253.chantide253.opTeleS : ARANAMA253.chantide253.teleS; }
 function chantideCycleS253(){ return ARANAMA253.chantide253.cycleS; }
 function chantidePressS253(){ return ARANAMA253.chantide253.cycleS - chantideTeleS253() - ARANAMA253.chantide253.windowS; }
-function chantidePhaseAt253(x){ if(x<chantidePressS253()) return "press"; if(x<chantidePressS253()+chantideTeleS253()) return "tele"; if(x<chantidePressS253()+chantideTeleS253()+ARANAMA253.chantide253.windowS) return "window"; return "press"; }
+function chantidePhaseAt253(x){ return _nhPhaseAt4(x,()=>chantidePressS253(),()=>chantideTeleS253(),()=>ARANAMA253.chantide253.windowS,"press","tele","window"); }
 function chanPhase253(){ if(!G||!aranamaGateOpen253()) return "press"; return chantidePhaseAt253((G.time||0)%chantideCycleS253()); }
 function chanPhaseLeftS253(){ if(!G) return 0; const x=(G.time||0)%chantideCycleS253(); const ph=chantidePhaseAt253(x); const T=ARANAMA253.chantide253; if(ph==="press") return Math.max(0, chantidePressS253()-x); if(ph==="tele") return Math.max(0, chantidePressS253()+chantideTeleS253()-x); if(ph==="window") return Math.max(0, chantidePressS253()+chantideTeleS253()+T.windowS-x); return Math.max(0, chantideCycleS253()-x); }
 function chanLeanAng253(){ if(!G) return 0; return (Math.floor((G.time||0)/chantideCycleS253())%8)*Math.PI/4; } /* WAVE-253-ARANAMA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -38586,7 +38589,7 @@ function karaState252(){ if(!G) return null; if(!G.kara252) G.kara252={ blast:nu
 function xuantideTeleS252(){ return (hasOp("xunxuan252"))? KARANKAWA252.xuantide252.opTeleS : KARANKAWA252.xuantide252.teleS; }
 function xuantideCycleS252(){ return KARANKAWA252.xuantide252.cycleS; }
 function xuantidePressS252(){ return KARANKAWA252.xuantide252.cycleS - xuantideTeleS252() - KARANKAWA252.xuantide252.windowS; }
-function xuantidePhaseAt252(x){ if(x<xuantidePressS252()) return "press"; if(x<xuantidePressS252()+xuantideTeleS252()) return "tele"; if(x<xuantidePressS252()+xuantideTeleS252()+KARANKAWA252.xuantide252.windowS) return "window"; return "press"; }
+function xuantidePhaseAt252(x){ return _nhPhaseAt4(x,()=>xuantidePressS252(),()=>xuantideTeleS252(),()=>KARANKAWA252.xuantide252.windowS,"press","tele","window"); }
 function xuanPhase252(){ if(!G||!karankawaGateOpen252()) return "press"; return xuantidePhaseAt252((G.time||0)%xuantideCycleS252()); }
 function xuanPhaseLeftS252(){ if(!G) return 0; const x=(G.time||0)%xuantideCycleS252(); const ph=xuantidePhaseAt252(x); const T=KARANKAWA252.xuantide252; if(ph==="press") return Math.max(0, xuantidePressS252()-x); if(ph==="tele") return Math.max(0, xuantidePressS252()+xuantideTeleS252()-x); if(ph==="window") return Math.max(0, xuantidePressS252()+xuantideTeleS252()+T.windowS-x); return Math.max(0, xuantideCycleS252()-x); }
 function xuanLeanAng252(){ if(!G) return 0; return (Math.floor((G.time||0)/xuantideCycleS252())%8)*Math.PI/4; } /* WAVE-252-KARANKAWA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -38696,7 +38699,7 @@ function atakState251(){ if(!G) return null; if(!G.atak251) G.atak251={ blast:nu
 function ningtideTeleS251(){ return (hasOp("xunning251"))? ATAKAPA251.ningtide251.opTeleS : ATAKAPA251.ningtide251.teleS; }
 function ningtideCycleS251(){ return ATAKAPA251.ningtide251.cycleS; }
 function ningtidePressS251(){ return ATAKAPA251.ningtide251.cycleS - ningtideTeleS251() - ATAKAPA251.ningtide251.windowS; }
-function ningtidePhaseAt251(x){ if(x<ningtidePressS251()) return "press"; if(x<ningtidePressS251()+ningtideTeleS251()) return "tele"; if(x<ningtidePressS251()+ningtideTeleS251()+ATAKAPA251.ningtide251.windowS) return "window"; return "press"; }
+function ningtidePhaseAt251(x){ return _nhPhaseAt4(x,()=>ningtidePressS251(),()=>ningtideTeleS251(),()=>ATAKAPA251.ningtide251.windowS,"press","tele","window"); }
 function ningPhase251(){ if(!G||!atakapaGateOpen251()) return "press"; return ningtidePhaseAt251((G.time||0)%ningtideCycleS251()); }
 function ningPhaseLeftS251(){ if(!G) return 0; const x=(G.time||0)%ningtideCycleS251(); const ph=ningtidePhaseAt251(x); const T=ATAKAPA251.ningtide251; if(ph==="press") return Math.max(0, ningtidePressS251()-x); if(ph==="tele") return Math.max(0, ningtidePressS251()+ningtideTeleS251()-x); if(ph==="window") return Math.max(0, ningtidePressS251()+ningtideTeleS251()+T.windowS-x); return Math.max(0, ningtideCycleS251()-x); }
 function ningLeanAng251(){ if(!G) return 0; return (Math.floor((G.time||0)/ningtideCycleS251())%8)*Math.PI/4; } /* WAVE-251-ATAKAPA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -38806,7 +38809,7 @@ function tonkState250(){ if(!G) return null; if(!G.tonk250) G.tonk250={ blast:nu
 function luotideTeleS250(){ return (hasOp("xunluo250"))? TONKAWA250.luotide250.opTeleS : TONKAWA250.luotide250.teleS; }
 function luotideCycleS250(){ return TONKAWA250.luotide250.cycleS; }
 function luotidePressS250(){ return TONKAWA250.luotide250.cycleS - luotideTeleS250() - TONKAWA250.luotide250.windowS; }
-function luotidePhaseAt250(x){ if(x<luotidePressS250()) return "press"; if(x<luotidePressS250()+luotideTeleS250()) return "tele"; if(x<luotidePressS250()+luotideTeleS250()+TONKAWA250.luotide250.windowS) return "window"; return "press"; }
+function luotidePhaseAt250(x){ return _nhPhaseAt4(x,()=>luotidePressS250(),()=>luotideTeleS250(),()=>TONKAWA250.luotide250.windowS,"press","tele","window"); }
 function luoPhase250(){ if(!G||!tonkawaGateOpen250()) return "press"; return luotidePhaseAt250((G.time||0)%luotideCycleS250()); }
 function luoPhaseLeftS250(){ if(!G) return 0; const x=(G.time||0)%luotideCycleS250(); const ph=luotidePhaseAt250(x); const T=TONKAWA250.luotide250; if(ph==="press") return Math.max(0, luotidePressS250()-x); if(ph==="tele") return Math.max(0, luotidePressS250()+luotideTeleS250()-x); if(ph==="window") return Math.max(0, luotidePressS250()+luotideTeleS250()+T.windowS-x); return Math.max(0, luotideCycleS250()-x); }
 function luoLeanAng250(){ if(!G) return 0; return (Math.floor((G.time||0)/luotideCycleS250())%8)*Math.PI/4; } /* WAVE-250-TONKAWA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -38916,7 +38919,7 @@ function wichState249(){ if(!G) return null; if(!G.wich249) G.wich249={ blast:nu
 function gantideTeleS249(){ return (hasOp("xungan249"))? WICHITA249.gantide249.opTeleS : WICHITA249.gantide249.teleS; }
 function gantideCycleS249(){ return WICHITA249.gantide249.cycleS; }
 function gantidePressS249(){ return WICHITA249.gantide249.cycleS - gantideTeleS249() - WICHITA249.gantide249.windowS; }
-function gantidePhaseAt249(x){ if(x<gantidePressS249()) return "press"; if(x<gantidePressS249()+gantideTeleS249()) return "tele"; if(x<gantidePressS249()+gantideTeleS249()+WICHITA249.gantide249.windowS) return "window"; return "press"; }
+function gantidePhaseAt249(x){ return _nhPhaseAt4(x,()=>gantidePressS249(),()=>gantideTeleS249(),()=>WICHITA249.gantide249.windowS,"press","tele","window"); }
 function ganPhase249(){ if(!G||!wichitaGateOpen249()) return "press"; return gantidePhaseAt249((G.time||0)%gantideCycleS249()); }
 function ganPhaseLeftS249(){ if(!G) return 0; const x=(G.time||0)%gantideCycleS249(); const ph=gantidePhaseAt249(x); const T=WICHITA249.gantide249; if(ph==="press") return Math.max(0, gantidePressS249()-x); if(ph==="tele") return Math.max(0, gantidePressS249()+gantideTeleS249()-x); if(ph==="window") return Math.max(0, gantidePressS249()+gantideTeleS249()+T.windowS-x); return Math.max(0, gantideCycleS249()-x); }
 function ganLeanAng249(){ if(!G) return 0; return (Math.floor((G.time||0)/gantideCycleS249())%8)*Math.PI/4; } /* WAVE-249-WICHITA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -39026,7 +39029,7 @@ function caddState248(){ if(!G) return null; if(!G.cadd248) G.cadd248={ blast:nu
 function gutideTeleS248(){ return (hasOp("xungu248"))? CADDO248.gutide248.opTeleS : CADDO248.gutide248.teleS; }
 function gutideCycleS248(){ return CADDO248.gutide248.cycleS; }
 function gutidePressS248(){ return CADDO248.gutide248.cycleS - gutideTeleS248() - CADDO248.gutide248.windowS; }
-function gutidePhaseAt248(x){ if(x<gutidePressS248()) return "press"; if(x<gutidePressS248()+gutideTeleS248()) return "tele"; if(x<gutidePressS248()+gutideTeleS248()+CADDO248.gutide248.windowS) return "window"; return "press"; }
+function gutidePhaseAt248(x){ return _nhPhaseAt4(x,()=>gutidePressS248(),()=>gutideTeleS248(),()=>CADDO248.gutide248.windowS,"press","tele","window"); }
 function guPhase248(){ if(!G||!caddoGateOpen248()) return "press"; return gutidePhaseAt248((G.time||0)%gutideCycleS248()); }
 function guPhaseLeftS248(){ if(!G) return 0; const x=(G.time||0)%gutideCycleS248(); const ph=gutidePhaseAt248(x); const T=CADDO248.gutide248; if(ph==="press") return Math.max(0, gutidePressS248()-x); if(ph==="tele") return Math.max(0, gutidePressS248()+gutideTeleS248()-x); if(ph==="window") return Math.max(0, gutidePressS248()+gutideTeleS248()+T.windowS-x); return Math.max(0, gutideCycleS248()-x); }
 function guLeanAng248(){ if(!G) return 0; return (Math.floor((G.time||0)/gutideCycleS248())%8)*Math.PI/4; } /* WAVE-248-CADDO：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -39136,7 +39139,7 @@ function biloState247(){ if(!G) return null; if(!G.bilo247) G.bilo247={ blast:nu
 function mitideTeleS247(){ return (hasOp("xunmi247"))? BILOXI247.mitide247.opTeleS : BILOXI247.mitide247.teleS; }
 function mitideCycleS247(){ return BILOXI247.mitide247.cycleS; }
 function mitidePressS247(){ return BILOXI247.mitide247.cycleS - mitideTeleS247() - BILOXI247.mitide247.windowS; }
-function mitidePhaseAt247(x){ if(x<mitidePressS247()) return "press"; if(x<mitidePressS247()+mitideTeleS247()) return "tele"; if(x<mitidePressS247()+mitideTeleS247()+BILOXI247.mitide247.windowS) return "window"; return "press"; }
+function mitidePhaseAt247(x){ return _nhPhaseAt4(x,()=>mitidePressS247(),()=>mitideTeleS247(),()=>BILOXI247.mitide247.windowS,"press","tele","window"); }
 function miPhase247(){ if(!G||!biloxiGateOpen247()) return "press"; return mitidePhaseAt247((G.time||0)%mitideCycleS247()); }
 function miPhaseLeftS247(){ if(!G) return 0; const x=(G.time||0)%mitideCycleS247(); const ph=mitidePhaseAt247(x); const T=BILOXI247.mitide247; if(ph==="press") return Math.max(0, mitidePressS247()-x); if(ph==="tele") return Math.max(0, mitidePressS247()+mitideTeleS247()-x); if(ph==="window") return Math.max(0, mitidePressS247()+mitideTeleS247()+T.windowS-x); return Math.max(0, mitideCycleS247()-x); }
 function miLeanAng247(){ if(!G) return 0; return (Math.floor((G.time||0)/mitideCycleS247())%8)*Math.PI/4; } /* WAVE-247-BILOXI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -39246,7 +39249,7 @@ function tuniState246(){ if(!G) return null; if(!G.tuni246) G.tuni246={ blast:nu
 function jiatideTeleS246(){ return (hasOp("xunjia246"))? TUNICA246.jiatide246.opTeleS : TUNICA246.jiatide246.teleS; }
 function jiatideCycleS246(){ return TUNICA246.jiatide246.cycleS; }
 function jiatidePressS246(){ return TUNICA246.jiatide246.cycleS - jiatideTeleS246() - TUNICA246.jiatide246.windowS; }
-function jiatidePhaseAt246(x){ if(x<jiatidePressS246()) return "press"; if(x<jiatidePressS246()+jiatideTeleS246()) return "tele"; if(x<jiatidePressS246()+jiatideTeleS246()+TUNICA246.jiatide246.windowS) return "window"; return "press"; }
+function jiatidePhaseAt246(x){ return _nhPhaseAt4(x,()=>jiatidePressS246(),()=>jiatideTeleS246(),()=>TUNICA246.jiatide246.windowS,"press","tele","window"); }
 function jiaPhase246(){ if(!G||!tunicaGateOpen246()) return "press"; return jiatidePhaseAt246((G.time||0)%jiatideCycleS246()); }
 function jiaPhaseLeftS246(){ if(!G) return 0; const x=(G.time||0)%jiatideCycleS246(); const ph=jiatidePhaseAt246(x); const T=TUNICA246.jiatide246; if(ph==="press") return Math.max(0, jiatidePressS246()-x); if(ph==="tele") return Math.max(0, jiatidePressS246()+jiatideTeleS246()-x); if(ph==="window") return Math.max(0, jiatidePressS246()+jiatideTeleS246()+T.windowS-x); return Math.max(0, jiatideCycleS246()-x); }
 function jiaLeanAng246(){ if(!G) return 0; return (Math.floor((G.time||0)/jiatideCycleS246())%8)*Math.PI/4; } /* WAVE-246-TUNICA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -39356,7 +39359,7 @@ function natcState245(){ if(!G) return null; if(!G.natc245) G.natc245={ blast:nu
 function jiongtideTeleS245(){ return (hasOp("xunjiong245"))? NATCHEZ245.jiongtide245.opTeleS : NATCHEZ245.jiongtide245.teleS; }
 function jiongtideCycleS245(){ return NATCHEZ245.jiongtide245.cycleS; }
 function jiongtidePressS245(){ return NATCHEZ245.jiongtide245.cycleS - jiongtideTeleS245() - NATCHEZ245.jiongtide245.windowS; }
-function jiongtidePhaseAt245(x){ if(x<jiongtidePressS245()) return "press"; if(x<jiongtidePressS245()+jiongtideTeleS245()) return "tele"; if(x<jiongtidePressS245()+jiongtideTeleS245()+NATCHEZ245.jiongtide245.windowS) return "window"; return "press"; }
+function jiongtidePhaseAt245(x){ return _nhPhaseAt4(x,()=>jiongtidePressS245(),()=>jiongtideTeleS245(),()=>NATCHEZ245.jiongtide245.windowS,"press","tele","window"); }
 function jiongPhase245(){ if(!G||!natchezGateOpen245()) return "press"; return jiongtidePhaseAt245((G.time||0)%jiongtideCycleS245()); }
 function jiongPhaseLeftS245(){ if(!G) return 0; const x=(G.time||0)%jiongtideCycleS245(); const ph=jiongtidePhaseAt245(x); const T=NATCHEZ245.jiongtide245; if(ph==="press") return Math.max(0, jiongtidePressS245()-x); if(ph==="tele") return Math.max(0, jiongtidePressS245()+jiongtideTeleS245()-x); if(ph==="window") return Math.max(0, jiongtidePressS245()+jiongtideTeleS245()+T.windowS-x); return Math.max(0, jiongtideCycleS245()-x); }
 function jiongLeanAng245(){ if(!G) return 0; return (Math.floor((G.time||0)/jiongtideCycleS245())%8)*Math.PI/4; } /* WAVE-245-NATCHEZ：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -39466,7 +39469,7 @@ function yuchState244(){ if(!G) return null; if(!G.yuch244) G.yuch244={ blast:nu
 function sitideTeleS244(){ return (hasOp("xunsi244"))? YUCHI244.sitide244.opTeleS : YUCHI244.sitide244.teleS; }
 function sitideCycleS244(){ return YUCHI244.sitide244.cycleS; }
 function sitidePressS244(){ return YUCHI244.sitide244.cycleS - sitideTeleS244() - YUCHI244.sitide244.windowS; }
-function sitidePhaseAt244(x){ if(x<sitidePressS244()) return "press"; if(x<sitidePressS244()+sitideTeleS244()) return "tele"; if(x<sitidePressS244()+sitideTeleS244()+YUCHI244.sitide244.windowS) return "window"; return "press"; }
+function sitidePhaseAt244(x){ return _nhPhaseAt4(x,()=>sitidePressS244(),()=>sitideTeleS244(),()=>YUCHI244.sitide244.windowS,"press","tele","window"); }
 function siPhase244(){ if(!G||!yuchiGateOpen244()) return "press"; return sitidePhaseAt244((G.time||0)%sitideCycleS244()); }
 function siPhaseLeftS244(){ if(!G) return 0; const x=(G.time||0)%sitideCycleS244(); const ph=sitidePhaseAt244(x); const T=YUCHI244.sitide244; if(ph==="press") return Math.max(0, sitidePressS244()-x); if(ph==="tele") return Math.max(0, sitidePressS244()+sitideTeleS244()-x); if(ph==="window") return Math.max(0, sitidePressS244()+sitideTeleS244()+T.windowS-x); return Math.max(0, sitideCycleS244()-x); }
 function siLeanAng244(){ if(!G) return 0; return (Math.floor((G.time||0)/sitideCycleS244())%8)*Math.PI/4; } /* WAVE-244-YUCHI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -39576,7 +39579,7 @@ function tuscState243(){ if(!G) return null; if(!G.tusc243) G.tusc243={ blast:nu
 function tuotideTeleS243(){ return (hasOp("xuntuo243"))? TUSCARORA243.tuotide243.opTeleS : TUSCARORA243.tuotide243.teleS; }
 function tuotideCycleS243(){ return TUSCARORA243.tuotide243.cycleS; }
 function tuotidePressS243(){ return TUSCARORA243.tuotide243.cycleS - tuotideTeleS243() - TUSCARORA243.tuotide243.windowS; }
-function tuotidePhaseAt243(x){ if(x<tuotidePressS243()) return "press"; if(x<tuotidePressS243()+tuotideTeleS243()) return "tele"; if(x<tuotidePressS243()+tuotideTeleS243()+TUSCARORA243.tuotide243.windowS) return "window"; return "press"; }
+function tuotidePhaseAt243(x){ return _nhPhaseAt4(x,()=>tuotidePressS243(),()=>tuotideTeleS243(),()=>TUSCARORA243.tuotide243.windowS,"press","tele","window"); }
 function tuoPhase243(){ if(!G||!tuscaroraGateOpen243()) return "press"; return tuotidePhaseAt243((G.time||0)%tuotideCycleS243()); }
 function tuoPhaseLeftS243(){ if(!G) return 0; const x=(G.time||0)%tuotideCycleS243(); const ph=tuotidePhaseAt243(x); const T=TUSCARORA243.tuotide243; if(ph==="press") return Math.max(0, tuotidePressS243()-x); if(ph==="tele") return Math.max(0, tuotidePressS243()+tuotideTeleS243()-x); if(ph==="window") return Math.max(0, tuotidePressS243()+tuotideTeleS243()+T.windowS-x); return Math.max(0, tuotideCycleS243()-x); }
 function tuoLeanAng243(){ if(!G) return 0; return (Math.floor((G.time||0)/tuotideCycleS243())%8)*Math.PI/4; } /* WAVE-243-TUSCARORA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -39686,7 +39689,7 @@ function catwState242(){ if(!G) return null; if(!G.catw242) G.catw242={ blast:nu
 function jutideTeleS242(){ return (hasOp("xunju242"))? CATAWBA242.jutide242.opTeleS : CATAWBA242.jutide242.teleS; }
 function jutideCycleS242(){ return CATAWBA242.jutide242.cycleS; }
 function jutidePressS242(){ return CATAWBA242.jutide242.cycleS - jutideTeleS242() - CATAWBA242.jutide242.windowS; }
-function jutidePhaseAt242(x){ if(x<jutidePressS242()) return "press"; if(x<jutidePressS242()+jutideTeleS242()) return "tele"; if(x<jutidePressS242()+jutideTeleS242()+CATAWBA242.jutide242.windowS) return "window"; return "press"; }
+function jutidePhaseAt242(x){ return _nhPhaseAt4(x,()=>jutidePressS242(),()=>jutideTeleS242(),()=>CATAWBA242.jutide242.windowS,"press","tele","window"); }
 function juPhase242(){ if(!G||!catawbaGateOpen242()) return "press"; return jutidePhaseAt242((G.time||0)%jutideCycleS242()); }
 function juPhaseLeftS242(){ if(!G) return 0; const x=(G.time||0)%jutideCycleS242(); const ph=jutidePhaseAt242(x); const T=CATAWBA242.jutide242; if(ph==="press") return Math.max(0, jutidePressS242()-x); if(ph==="tele") return Math.max(0, jutidePressS242()+jutideTeleS242()-x); if(ph==="window") return Math.max(0, jutidePressS242()+jutideTeleS242()+T.windowS-x); return Math.max(0, jutideCycleS242()-x); }
 function juLeanAng242(){ if(!G) return 0; return (Math.floor((G.time||0)/jutideCycleS242())%8)*Math.PI/4; } /* WAVE-242-CATAWBA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -39795,7 +39798,7 @@ function muscState241(){ if(!G) return null; if(!G.musc241) G.musc241={ blast:nu
 function shutideTeleS241(){ return (hasOp("xunshu241"))? MUSCOGEE241.shutide241.opTeleS : MUSCOGEE241.shutide241.teleS; }
 function shutideCycleS241(){ return MUSCOGEE241.shutide241.cycleS; }
 function shutidePressS241(){ return MUSCOGEE241.shutide241.cycleS - shutideTeleS241() - MUSCOGEE241.shutide241.windowS; }
-function shutidePhaseAt241(x){ if(x<shutidePressS241()) return "press"; if(x<shutidePressS241()+shutideTeleS241()) return "tele"; if(x<shutidePressS241()+shutideTeleS241()+MUSCOGEE241.shutide241.windowS) return "window"; return "press"; }
+function shutidePhaseAt241(x){ return _nhPhaseAt4(x,()=>shutidePressS241(),()=>shutideTeleS241(),()=>MUSCOGEE241.shutide241.windowS,"press","tele","window"); }
 function shuPhase241(){ if(!G||!muscogeeGateOpen241()) return "press"; return shutidePhaseAt241((G.time||0)%shutideCycleS241()); }
 function shuPhaseLeftS241(){ if(!G) return 0; const x=(G.time||0)%shutideCycleS241(); const ph=shutidePhaseAt241(x); const T=MUSCOGEE241.shutide241; if(ph==="press") return Math.max(0, shutidePressS241()-x); if(ph==="tele") return Math.max(0, shutidePressS241()+shutideTeleS241()-x); if(ph==="window") return Math.max(0, shutidePressS241()+shutideTeleS241()+T.windowS-x); return Math.max(0, shutideCycleS241()-x); }
 function shuLeanAng241(){ if(!G) return 0; return (Math.floor((G.time||0)/shutideCycleS241())%8)*Math.PI/4; } /* WAVE-241-MUSCOGEE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -39904,7 +39907,7 @@ function shwnState240(){ if(!G) return null; if(!G.shwn240) G.shwn240={ blast:nu
 function meitideTeleS240(){ return (hasOp("xunmei240"))? SHAWNEE240.meitide240.opTeleS : SHAWNEE240.meitide240.teleS; }
 function meitideCycleS240(){ return SHAWNEE240.meitide240.cycleS; }
 function meitidePressS240(){ return SHAWNEE240.meitide240.cycleS - meitideTeleS240() - SHAWNEE240.meitide240.windowS; }
-function meitidePhaseAt240(x){ if(x<meitidePressS240()) return "press"; if(x<meitidePressS240()+meitideTeleS240()) return "tele"; if(x<meitidePressS240()+meitideTeleS240()+SHAWNEE240.meitide240.windowS) return "window"; return "press"; }
+function meitidePhaseAt240(x){ return _nhPhaseAt4(x,()=>meitidePressS240(),()=>meitideTeleS240(),()=>SHAWNEE240.meitide240.windowS,"press","tele","window"); }
 function meiPhase240(){ if(!G||!shawneeGateOpen240()) return "press"; return meitidePhaseAt240((G.time||0)%meitideCycleS240()); }
 function meiPhaseLeftS240(){ if(!G) return 0; const x=(G.time||0)%meitideCycleS240(); const ph=meitidePhaseAt240(x); const T=SHAWNEE240.meitide240; if(ph==="press") return Math.max(0, meitidePressS240()-x); if(ph==="tele") return Math.max(0, meitidePressS240()+meitideTeleS240()-x); if(ph==="window") return Math.max(0, meitidePressS240()+meitideTeleS240()+T.windowS-x); return Math.max(0, meitideCycleS240()-x); }
 function meiLeanAng240(){ if(!G) return 0; return (Math.floor((G.time||0)/meitideCycleS240())%8)*Math.PI/4; } /* WAVE-240-SHAWNEE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -40013,7 +40016,7 @@ function wndtState239(){ if(!G) return null; if(!G.wndt239) G.wndt239={ blast:nu
 function bitideTeleS239(){ return (hasOp("xunbi239"))? WENDAT239.bitide239.opTeleS : WENDAT239.bitide239.teleS; }
 function bitideCycleS239(){ return WENDAT239.bitide239.cycleS; }
 function bitidePressS239(){ return WENDAT239.bitide239.cycleS - bitideTeleS239() - WENDAT239.bitide239.windowS; }
-function bitidePhaseAt239(x){ if(x<bitidePressS239()) return "press"; if(x<bitidePressS239()+bitideTeleS239()) return "tele"; if(x<bitidePressS239()+bitideTeleS239()+WENDAT239.bitide239.windowS) return "window"; return "press"; }
+function bitidePhaseAt239(x){ return _nhPhaseAt4(x,()=>bitidePressS239(),()=>bitideTeleS239(),()=>WENDAT239.bitide239.windowS,"press","tele","window"); }
 function biPhase239(){ if(!G||!wendatGateOpen239()) return "press"; return bitidePhaseAt239((G.time||0)%bitideCycleS239()); }
 function biPhaseLeftS239(){ if(!G) return 0; const x=(G.time||0)%bitideCycleS239(); const ph=bitidePhaseAt239(x); const T=WENDAT239.bitide239; if(ph==="press") return Math.max(0, bitidePressS239()-x); if(ph==="tele") return Math.max(0, bitidePressS239()+bitideTeleS239()-x); if(ph==="window") return Math.max(0, bitidePressS239()+bitideTeleS239()+T.windowS-x); return Math.max(0, bitideCycleS239()-x); }
 function biLeanAng239(){ if(!G) return 0; return (Math.floor((G.time||0)/bitideCycleS239())%8)*Math.PI/4; } /* WAVE-239-WENDAT：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -40122,7 +40125,7 @@ function atkmState238(){ if(!G) return null; if(!G.atkm238) G.atkm238={ blast:nu
 function wentideTeleS238(){ return (hasOp("xunwen238"))? ATIKAMEKW238.wentide238.opTeleS : ATIKAMEKW238.wentide238.teleS; }
 function wentideCycleS238(){ return ATIKAMEKW238.wentide238.cycleS; }
 function wentidePressS238(){ return ATIKAMEKW238.wentide238.cycleS - wentideTeleS238() - ATIKAMEKW238.wentide238.windowS; }
-function wentidePhaseAt238(x){ if(x<wentidePressS238()) return "press"; if(x<wentidePressS238()+wentideTeleS238()) return "tele"; if(x<wentidePressS238()+wentideTeleS238()+ATIKAMEKW238.wentide238.windowS) return "window"; return "press"; }
+function wentidePhaseAt238(x){ return _nhPhaseAt4(x,()=>wentidePressS238(),()=>wentideTeleS238(),()=>ATIKAMEKW238.wentide238.windowS,"press","tele","window"); }
 function wenPhase238(){ if(!G||!atikamekwGateOpen238()) return "press"; return wentidePhaseAt238((G.time||0)%wentideCycleS238()); }
 function wenPhaseLeftS238(){ if(!G) return 0; const x=(G.time||0)%wentideCycleS238(); const ph=wentidePhaseAt238(x); const T=ATIKAMEKW238.wentide238; if(ph==="press") return Math.max(0, wentidePressS238()-x); if(ph==="tele") return Math.max(0, wentidePressS238()+wentideTeleS238()-x); if(ph==="window") return Math.max(0, wentidePressS238()+wentideTeleS238()+T.windowS-x); return Math.max(0, wentideCycleS238()-x); }
 function wenLeanAng238(){ if(!G) return 0; return (Math.floor((G.time||0)/wentideCycleS238())%8)*Math.PI/4; } /* WAVE-238-ATIKAMEKW：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -40231,7 +40234,7 @@ function nskState237(){ if(!G) return null; if(!G.nsk237) G.nsk237={ blast:null,
 function yitideTeleS237(){ return (hasOp("xunyi237"))? NASKAPI237.yitide237.opTeleS : NASKAPI237.yitide237.teleS; }
 function yitideCycleS237(){ return NASKAPI237.yitide237.cycleS; }
 function yitidePressS237(){ return NASKAPI237.yitide237.cycleS - yitideTeleS237() - NASKAPI237.yitide237.windowS; }
-function yitidePhaseAt237(x){ if(x<yitidePressS237()) return "press"; if(x<yitidePressS237()+yitideTeleS237()) return "tele"; if(x<yitidePressS237()+yitideTeleS237()+NASKAPI237.yitide237.windowS) return "window"; return "press"; }
+function yitidePhaseAt237(x){ return _nhPhaseAt4(x,()=>yitidePressS237(),()=>yitideTeleS237(),()=>NASKAPI237.yitide237.windowS,"press","tele","window"); }
 function yiPhase237(){ if(!G||!naskapiGateOpen237()) return "press"; return yitidePhaseAt237((G.time||0)%yitideCycleS237()); }
 function yiPhaseLeftS237(){ if(!G) return 0; const x=(G.time||0)%yitideCycleS237(); const ph=yitidePhaseAt237(x); const T=NASKAPI237.yitide237; if(ph==="press") return Math.max(0, yitidePressS237()-x); if(ph==="tele") return Math.max(0, yitidePressS237()+yitideTeleS237()-x); if(ph==="window") return Math.max(0, yitidePressS237()+yitideTeleS237()+T.windowS-x); return Math.max(0, yitideCycleS237()-x); }
 function yiLeanAng237(){ if(!G) return 0; return (Math.floor((G.time||0)/yitideCycleS237())%8)*Math.PI/4; } /* WAVE-237-NASKAPI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -40340,7 +40343,7 @@ function mkmState236(){ if(!G) return null; if(!G.mkm236) G.mkm236={ blast:null,
 function yuantideTeleS236(){ return (hasOp("xunyuan236"))? MIKMAQ236.yuantide236.opTeleS : MIKMAQ236.yuantide236.teleS; }
 function yuantideCycleS236(){ return MIKMAQ236.yuantide236.cycleS; }
 function yuantidePressS236(){ return MIKMAQ236.yuantide236.cycleS - yuantideTeleS236() - MIKMAQ236.yuantide236.windowS; }
-function yuantidePhaseAt236(x){ if(x<yuantidePressS236()) return "press"; if(x<yuantidePressS236()+yuantideTeleS236()) return "tele"; if(x<yuantidePressS236()+yuantideTeleS236()+MIKMAQ236.yuantide236.windowS) return "window"; return "press"; }
+function yuantidePhaseAt236(x){ return _nhPhaseAt4(x,()=>yuantidePressS236(),()=>yuantideTeleS236(),()=>MIKMAQ236.yuantide236.windowS,"press","tele","window"); }
 function yuanPhase236(){ if(!G||!mikmaqGateOpen236()) return "press"; return yuantidePhaseAt236((G.time||0)%yuantideCycleS236()); }
 function yuanPhaseLeftS236(){ if(!G) return 0; const x=(G.time||0)%yuantideCycleS236(); const ph=yuantidePhaseAt236(x); const T=MIKMAQ236.yuantide236; if(ph==="press") return Math.max(0, yuantidePressS236()-x); if(ph==="tele") return Math.max(0, yuantidePressS236()+yuantideTeleS236()-x); if(ph==="window") return Math.max(0, yuantidePressS236()+yuantideTeleS236()+T.windowS-x); return Math.max(0, yuantideCycleS236()-x); }
 function yuanLeanAng236(){ if(!G) return 0; return (Math.floor((G.time||0)/yuantideCycleS236())%8)*Math.PI/4; } /* WAVE-236-MIKMAQ：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -40449,7 +40452,7 @@ function mlsState235(){ if(!G) return null; if(!G.mls235) G.mls235={ blast:null,
 function yuntideTeleS235(){ return (hasOp("xunyun235"))? MALISEET235.yuntide235.opTeleS : MALISEET235.yuntide235.teleS; }
 function yuntideCycleS235(){ return MALISEET235.yuntide235.cycleS; }
 function yuntidePressS235(){ return MALISEET235.yuntide235.cycleS - yuntideTeleS235() - MALISEET235.yuntide235.windowS; }
-function yuntidePhaseAt235(x){ if(x<yuntidePressS235()) return "press"; if(x<yuntidePressS235()+yuntideTeleS235()) return "tele"; if(x<yuntidePressS235()+yuntideTeleS235()+MALISEET235.yuntide235.windowS) return "window"; return "press"; }
+function yuntidePhaseAt235(x){ return _nhPhaseAt4(x,()=>yuntidePressS235(),()=>yuntideTeleS235(),()=>MALISEET235.yuntide235.windowS,"press","tele","window"); }
 function yunPhase235(){ if(!G||!maliseetGateOpen235()) return "press"; return yuntidePhaseAt235((G.time||0)%yuntideCycleS235()); }
 function yunPhaseLeftS235(){ if(!G) return 0; const x=(G.time||0)%yuntideCycleS235(); const ph=yuntidePhaseAt235(x); const T=MALISEET235.yuntide235; if(ph==="press") return Math.max(0, yuntidePressS235()-x); if(ph==="tele") return Math.max(0, yuntidePressS235()+yuntideTeleS235()-x); if(ph==="window") return Math.max(0, yuntidePressS235()+yuntideTeleS235()+T.windowS-x); return Math.max(0, yuntideCycleS235()-x); }
 function yunLeanAng235(){ if(!G) return 0; return (Math.floor((G.time||0)/yuntideCycleS235())%8)*Math.PI/4; } /* WAVE-235-MALISEET：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -40558,7 +40561,7 @@ function psqState234(){ if(!G) return null; if(!G.psq234) G.psq234={ blast:null,
 function mingtideTeleS234(){ return (hasOp("xunming234"))? PASSAMAQUODDY234.mingtide234.opTeleS : PASSAMAQUODDY234.mingtide234.teleS; }
 function mingtideCycleS234(){ return PASSAMAQUODDY234.mingtide234.cycleS; }
 function mingtidePressS234(){ return PASSAMAQUODDY234.mingtide234.cycleS - mingtideTeleS234() - PASSAMAQUODDY234.mingtide234.windowS; }
-function mingtidePhaseAt234(x){ if(x<mingtidePressS234()) return "press"; if(x<mingtidePressS234()+mingtideTeleS234()) return "tele"; if(x<mingtidePressS234()+mingtideTeleS234()+PASSAMAQUODDY234.mingtide234.windowS) return "window"; return "press"; }
+function mingtidePhaseAt234(x){ return _nhPhaseAt4(x,()=>mingtidePressS234(),()=>mingtideTeleS234(),()=>PASSAMAQUODDY234.mingtide234.windowS,"press","tele","window"); }
 function mingPhase234(){ if(!G||!passamaquoddyGateOpen234()) return "press"; return mingtidePhaseAt234((G.time||0)%mingtideCycleS234()); }
 function mingPhaseLeftS234(){ if(!G) return 0; const x=(G.time||0)%mingtideCycleS234(); const ph=mingtidePhaseAt234(x); const T=PASSAMAQUODDY234.mingtide234; if(ph==="press") return Math.max(0, mingtidePressS234()-x); if(ph==="tele") return Math.max(0, mingtidePressS234()+mingtideTeleS234()-x); if(ph==="window") return Math.max(0, mingtidePressS234()+mingtideTeleS234()+T.windowS-x); return Math.max(0, mingtideCycleS234()-x); }
 function mingLeanAng234(){ if(!G) return 0; return (Math.floor((G.time||0)/mingtideCycleS234())%8)*Math.PI/4; } /* WAVE-234-PASSAMAQUODDY：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -40667,7 +40670,7 @@ function pnbState233(){ if(!G) return null; if(!G.pnb233) G.pnb233={ blast:null,
 function lingtideTeleS233(){ return (hasOp("xunling233"))? PENOBSCOT233.lingtide233.opTeleS : PENOBSCOT233.lingtide233.teleS; }
 function lingtideCycleS233(){ return PENOBSCOT233.lingtide233.cycleS; }
 function lingtidePressS233(){ return PENOBSCOT233.lingtide233.cycleS - lingtideTeleS233() - PENOBSCOT233.lingtide233.windowS; }
-function lingtidePhaseAt233(x){ if(x<lingtidePressS233()) return "press"; if(x<lingtidePressS233()+lingtideTeleS233()) return "tele"; if(x<lingtidePressS233()+lingtideTeleS233()+PENOBSCOT233.lingtide233.windowS) return "window"; return "press"; }
+function lingtidePhaseAt233(x){ return _nhPhaseAt4(x,()=>lingtidePressS233(),()=>lingtideTeleS233(),()=>PENOBSCOT233.lingtide233.windowS,"press","tele","window"); }
 function lingPhase233(){ if(!G||!penobscotGateOpen233()) return "press"; return lingtidePhaseAt233((G.time||0)%lingtideCycleS233()); }
 function lingPhaseLeftS233(){ if(!G) return 0; const x=(G.time||0)%lingtideCycleS233(); const ph=lingtidePhaseAt233(x); const T=PENOBSCOT233.lingtide233; if(ph==="press") return Math.max(0, lingtidePressS233()-x); if(ph==="tele") return Math.max(0, lingtidePressS233()+lingtideTeleS233()-x); if(ph==="window") return Math.max(0, lingtidePressS233()+lingtideTeleS233()+T.windowS-x); return Math.max(0, lingtideCycleS233()-x); }
 function lingLeanAng233(){ if(!G) return 0; return (Math.floor((G.time||0)/lingtideCycleS233())%8)*Math.PI/4; } /* WAVE-233-PENOBSCOT：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -40776,7 +40779,7 @@ function penState232(){ if(!G) return null; if(!G.pen232) G.pen232={ blast:null,
 function yingtideTeleS232(){ return (hasOp("xunying232"))? PENNACOOK232.yingtide232.opTeleS : PENNACOOK232.yingtide232.teleS; }
 function yingtideCycleS232(){ return PENNACOOK232.yingtide232.cycleS; }
 function yingtidePressS232(){ return PENNACOOK232.yingtide232.cycleS - yingtideTeleS232() - PENNACOOK232.yingtide232.windowS; }
-function yingtidePhaseAt232(x){ if(x<yingtidePressS232()) return "press"; if(x<yingtidePressS232()+yingtideTeleS232()) return "tele"; if(x<yingtidePressS232()+yingtideTeleS232()+PENNACOOK232.yingtide232.windowS) return "window"; return "press"; }
+function yingtidePhaseAt232(x){ return _nhPhaseAt4(x,()=>yingtidePressS232(),()=>yingtideTeleS232(),()=>PENNACOOK232.yingtide232.windowS,"press","tele","window"); }
 function yingPhase232(){ if(!G||!pennacookGateOpen232()) return "press"; return yingtidePhaseAt232((G.time||0)%yingtideCycleS232()); }
 function yingPhaseLeftS232(){ if(!G) return 0; const x=(G.time||0)%yingtideCycleS232(); const ph=yingtidePhaseAt232(x); const T=PENNACOOK232.yingtide232; if(ph==="press") return Math.max(0, yingtidePressS232()-x); if(ph==="tele") return Math.max(0, yingtidePressS232()+yingtideTeleS232()-x); if(ph==="window") return Math.max(0, yingtidePressS232()+yingtideTeleS232()+T.windowS-x); return Math.max(0, yingtideCycleS232()-x); }
 function yingLeanAng232(){ if(!G) return 0; return (Math.floor((G.time||0)/yingtideCycleS232())%8)*Math.PI/4; } /* WAVE-232-PENNACOOK：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -40885,7 +40888,7 @@ function abState231(){ if(!G) return null; if(!G.ab231) G.ab231={ blast:null, la
 function congtideTeleS231(){ return (hasOp("xuncong231"))? ABENAKI231.congtide231.opTeleS : ABENAKI231.congtide231.teleS; }
 function congtideCycleS231(){ return ABENAKI231.congtide231.cycleS; }
 function congtidePressS231(){ return ABENAKI231.congtide231.cycleS - congtideTeleS231() - ABENAKI231.congtide231.windowS; }
-function congtidePhaseAt231(x){ if(x<congtidePressS231()) return "press"; if(x<congtidePressS231()+congtideTeleS231()) return "tele"; if(x<congtidePressS231()+congtideTeleS231()+ABENAKI231.congtide231.windowS) return "window"; return "press"; }
+function congtidePhaseAt231(x){ return _nhPhaseAt4(x,()=>congtidePressS231(),()=>congtideTeleS231(),()=>ABENAKI231.congtide231.windowS,"press","tele","window"); }
 function congPhase231(){ if(!G||!abenakiGateOpen231()) return "press"; return congtidePhaseAt231((G.time||0)%congtideCycleS231()); }
 function congPhaseLeftS231(){ if(!G) return 0; const x=(G.time||0)%congtideCycleS231(); const ph=congtidePhaseAt231(x); const T=ABENAKI231.congtide231; if(ph==="press") return Math.max(0, congtidePressS231()-x); if(ph==="tele") return Math.max(0, congtidePressS231()+congtideTeleS231()-x); if(ph==="window") return Math.max(0, congtidePressS231()+congtideTeleS231()+T.windowS-x); return Math.max(0, congtideCycleS231()-x); }
 function congLeanAng231(){ if(!G) return 0; return (Math.floor((G.time||0)/congtideCycleS231())%8)*Math.PI/4; } /* WAVE-231-ABENAKI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -40994,7 +40997,7 @@ function msState230(){ if(!G) return null; if(!G.ms230) G.ms230={ blast:null, la
 function sitideTeleS230(){ return (hasOp("xunsi230"))? MASSACHUSETT230.sitide230.opTeleS : MASSACHUSETT230.sitide230.teleS; }
 function sitideCycleS230(){ return MASSACHUSETT230.sitide230.cycleS; }
 function sitidePressS230(){ return MASSACHUSETT230.sitide230.cycleS - sitideTeleS230() - MASSACHUSETT230.sitide230.windowS; }
-function sitidePhaseAt230(x){ if(x<sitidePressS230()) return "press"; if(x<sitidePressS230()+sitideTeleS230()) return "tele"; if(x<sitidePressS230()+sitideTeleS230()+MASSACHUSETT230.sitide230.windowS) return "window"; return "press"; }
+function sitidePhaseAt230(x){ return _nhPhaseAt4(x,()=>sitidePressS230(),()=>sitideTeleS230(),()=>MASSACHUSETT230.sitide230.windowS,"press","tele","window"); }
 function siPhase230(){ if(!G||!massachusettGateOpen230()) return "press"; return sitidePhaseAt230((G.time||0)%sitideCycleS230()); }
 function siPhaseLeftS230(){ if(!G) return 0; const x=(G.time||0)%sitideCycleS230(); const ph=sitidePhaseAt230(x); const T=MASSACHUSETT230.sitide230; if(ph==="press") return Math.max(0, sitidePressS230()-x); if(ph==="tele") return Math.max(0, sitidePressS230()+sitideTeleS230()-x); if(ph==="window") return Math.max(0, sitidePressS230()+sitideTeleS230()+T.windowS-x); return Math.max(0, sitideCycleS230()-x); }
 function siLeanAng230(){ if(!G) return 0; return (Math.floor((G.time||0)/sitideCycleS230())%8)*Math.PI/4; } /* WAVE-230-MASSACHUSETT：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -41103,7 +41106,7 @@ function npState229(){ if(!G) return null; if(!G.np229) G.np229={ blast:null, la
 function chantideTeleS229(){ return (hasOp("xunchan229"))? NIPMUC229.chantide229.opTeleS : NIPMUC229.chantide229.teleS; }
 function chantideCycleS229(){ return NIPMUC229.chantide229.cycleS; }
 function chantidePressS229(){ return NIPMUC229.chantide229.cycleS - chantideTeleS229() - NIPMUC229.chantide229.windowS; }
-function chantidePhaseAt229(x){ if(x<chantidePressS229()) return "press"; if(x<chantidePressS229()+chantideTeleS229()) return "tele"; if(x<chantidePressS229()+chantideTeleS229()+NIPMUC229.chantide229.windowS) return "window"; return "press"; }
+function chantidePhaseAt229(x){ return _nhPhaseAt4(x,()=>chantidePressS229(),()=>chantideTeleS229(),()=>NIPMUC229.chantide229.windowS,"press","tele","window"); }
 function chanPhase229(){ if(!G||!nipmucGateOpen229()) return "press"; return chantidePhaseAt229((G.time||0)%chantideCycleS229()); }
 function chanPhaseLeftS229(){ if(!G) return 0; const x=(G.time||0)%chantideCycleS229(); const ph=chantidePhaseAt229(x); const T=NIPMUC229.chantide229; if(ph==="press") return Math.max(0, chantidePressS229()-x); if(ph==="tele") return Math.max(0, chantidePressS229()+chantideTeleS229()-x); if(ph==="window") return Math.max(0, chantidePressS229()+chantideTeleS229()+T.windowS-x); return Math.max(0, chantideCycleS229()-x); }
 function chanLeanAng229(){ if(!G) return 0; return (Math.floor((G.time||0)/chantideCycleS229())%8)*Math.PI/4; } /* WAVE-229-NIPMUC：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -41212,7 +41215,7 @@ function mhState228(){ if(!G) return null; if(!G.mh228) G.mh228={ blast:null, la
 function huantideTeleS228(){ return (hasOp("xunhuan228"))? MOHEGAN228.huantide228.opTeleS : MOHEGAN228.huantide228.teleS; }
 function huantideCycleS228(){ return MOHEGAN228.huantide228.cycleS; }
 function huantidePressS228(){ return MOHEGAN228.huantide228.cycleS - huantideTeleS228() - MOHEGAN228.huantide228.windowS; }
-function huantidePhaseAt228(x){ if(x<huantidePressS228()) return "press"; if(x<huantidePressS228()+huantideTeleS228()) return "tele"; if(x<huantidePressS228()+huantideTeleS228()+MOHEGAN228.huantide228.windowS) return "window"; return "press"; }
+function huantidePhaseAt228(x){ return _nhPhaseAt4(x,()=>huantidePressS228(),()=>huantideTeleS228(),()=>MOHEGAN228.huantide228.windowS,"press","tele","window"); }
 function huanPhase228(){ if(!G||!moheganGateOpen228()) return "press"; return huantidePhaseAt228((G.time||0)%huantideCycleS228()); }
 function huanPhaseLeftS228(){ if(!G) return 0; const x=(G.time||0)%huantideCycleS228(); const ph=huantidePhaseAt228(x); const T=MOHEGAN228.huantide228; if(ph==="press") return Math.max(0, huantidePressS228()-x); if(ph==="tele") return Math.max(0, huantidePressS228()+huantideTeleS228()-x); if(ph==="window") return Math.max(0, huantidePressS228()+huantideTeleS228()+T.windowS-x); return Math.max(0, huantideCycleS228()-x); }
 function huanLeanAng228(){ if(!G) return 0; return (Math.floor((G.time||0)/huantideCycleS228())%8)*Math.PI/4; } /* WAVE-228-MOHEGAN：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -41321,7 +41324,7 @@ function pqState227(){ if(!G) return null; if(!G.pq227) G.pq227={ blast:null, la
 function juntideTeleS227(){ return (hasOp("xunjun227"))? PEQUOT227.juntide227.opTeleS : PEQUOT227.juntide227.teleS; }
 function juntideCycleS227(){ return PEQUOT227.juntide227.cycleS; }
 function juntidePressS227(){ return PEQUOT227.juntide227.cycleS - juntideTeleS227() - PEQUOT227.juntide227.windowS; }
-function juntidePhaseAt227(x){ if(x<juntidePressS227()) return "press"; if(x<juntidePressS227()+juntideTeleS227()) return "tele"; if(x<juntidePressS227()+juntideTeleS227()+PEQUOT227.juntide227.windowS) return "window"; return "press"; }
+function juntidePhaseAt227(x){ return _nhPhaseAt4(x,()=>juntidePressS227(),()=>juntideTeleS227(),()=>PEQUOT227.juntide227.windowS,"press","tele","window"); }
 function junPhase227(){ if(!G||!pequotGateOpen227()) return "press"; return juntidePhaseAt227((G.time||0)%juntideCycleS227()); }
 function junPhaseLeftS227(){ if(!G) return 0; const x=(G.time||0)%juntideCycleS227(); const ph=juntidePhaseAt227(x); const T=PEQUOT227.juntide227; if(ph==="press") return Math.max(0, juntidePressS227()-x); if(ph==="tele") return Math.max(0, juntidePressS227()+juntideTeleS227()-x); if(ph==="window") return Math.max(0, juntidePressS227()+juntideTeleS227()+T.windowS-x); return Math.max(0, juntideCycleS227()-x); }
 function junLeanAng227(){ if(!G) return 0; return (Math.floor((G.time||0)/juntideCycleS227())%8)*Math.PI/4; } /* WAVE-227-PEQUOT：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -41430,7 +41433,7 @@ function nrState226(){ if(!G) return null; if(!G.nr226) G.nr226={ blast:null, la
 function dantideTeleS226(){ return (hasOp("xundan226"))? NARRAGANSETT226.dantide226.opTeleS : NARRAGANSETT226.dantide226.teleS; }
 function dantideCycleS226(){ return NARRAGANSETT226.dantide226.cycleS; }
 function dantidePressS226(){ return NARRAGANSETT226.dantide226.cycleS - dantideTeleS226() - NARRAGANSETT226.dantide226.windowS; }
-function dantidePhaseAt226(x){ if(x<dantidePressS226()) return "press"; if(x<dantidePressS226()+dantideTeleS226()) return "tele"; if(x<dantidePressS226()+dantideTeleS226()+NARRAGANSETT226.dantide226.windowS) return "window"; return "press"; }
+function dantidePhaseAt226(x){ return _nhPhaseAt4(x,()=>dantidePressS226(),()=>dantideTeleS226(),()=>NARRAGANSETT226.dantide226.windowS,"press","tele","window"); }
 function danPhase226(){ if(!G||!narragansettGateOpen226()) return "press"; return dantidePhaseAt226((G.time||0)%dantideCycleS226()); }
 function danPhaseLeftS226(){ if(!G) return 0; const x=(G.time||0)%dantideCycleS226(); const ph=dantidePhaseAt226(x); const T=NARRAGANSETT226.dantide226; if(ph==="press") return Math.max(0, dantidePressS226()-x); if(ph==="tele") return Math.max(0, dantidePressS226()+dantideTeleS226()-x); if(ph==="window") return Math.max(0, dantidePressS226()+dantideTeleS226()+T.windowS-x); return Math.max(0, dantideCycleS226()-x); }
 function danLeanAng226(){ if(!G) return 0; return (Math.floor((G.time||0)/dantideCycleS226())%8)*Math.PI/4; } /* WAVE-226-NARRAGANSETT：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -41539,7 +41542,7 @@ function lnState225(){ if(!G) return null; if(!G.ln225) G.ln225={ blast:null, la
 function yangtideTeleS225(){ return (hasOp("xunyang225"))? LENAPE225.yangtide225.opTeleS : LENAPE225.yangtide225.teleS; }
 function yangtideCycleS225(){ return LENAPE225.yangtide225.cycleS; }
 function yangtidePressS225(){ return LENAPE225.yangtide225.cycleS - yangtideTeleS225() - LENAPE225.yangtide225.windowS; }
-function yangtidePhaseAt225(x){ if(x<yangtidePressS225()) return "press"; if(x<yangtidePressS225()+yangtideTeleS225()) return "tele"; if(x<yangtidePressS225()+yangtideTeleS225()+LENAPE225.yangtide225.windowS) return "window"; return "press"; }
+function yangtidePhaseAt225(x){ return _nhPhaseAt4(x,()=>yangtidePressS225(),()=>yangtideTeleS225(),()=>LENAPE225.yangtide225.windowS,"press","tele","window"); }
 function yangPhase225(){ if(!G||!lenapeGateOpen225()) return "press"; return yangtidePhaseAt225((G.time||0)%yangtideCycleS225()); }
 function yangPhaseLeftS225(){ if(!G) return 0; const x=(G.time||0)%yangtideCycleS225(); const ph=yangtidePhaseAt225(x); const T=LENAPE225.yangtide225; if(ph==="press") return Math.max(0, yangtidePressS225()-x); if(ph==="tele") return Math.max(0, yangtidePressS225()+yangtideTeleS225()-x); if(ph==="window") return Math.max(0, yangtidePressS225()+yangtideTeleS225()+T.windowS-x); return Math.max(0, yangtideCycleS225()-x); }
 function yangLeanAng225(){ if(!G) return 0; return (Math.floor((G.time||0)/yangtideCycleS225())%8)*Math.PI/4; } /* WAVE-225-LENAPE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -41648,7 +41651,7 @@ function mkState224(){ if(!G) return null; if(!G.mk224) G.mk224={ blast:null, la
 function kangtideTeleS224(){ return (hasOp("xunkang224"))? MESKWAKI224.kangtide224.opTeleS : MESKWAKI224.kangtide224.teleS; }
 function kangtideCycleS224(){ return MESKWAKI224.kangtide224.cycleS; }
 function kangtidePressS224(){ return MESKWAKI224.kangtide224.cycleS - kangtideTeleS224() - MESKWAKI224.kangtide224.windowS; }
-function kangtidePhaseAt224(x){ if(x<kangtidePressS224()) return "press"; if(x<kangtidePressS224()+kangtideTeleS224()) return "tele"; if(x<kangtidePressS224()+kangtideTeleS224()+MESKWAKI224.kangtide224.windowS) return "window"; return "press"; }
+function kangtidePhaseAt224(x){ return _nhPhaseAt4(x,()=>kangtidePressS224(),()=>kangtideTeleS224(),()=>MESKWAKI224.kangtide224.windowS,"press","tele","window"); }
 function kangPhase224(){ if(!G||!meskwakiGateOpen224()) return "press"; return kangtidePhaseAt224((G.time||0)%kangtideCycleS224()); }
 function kangPhaseLeftS224(){ if(!G) return 0; const x=(G.time||0)%kangtideCycleS224(); const ph=kangtidePhaseAt224(x); const T=MESKWAKI224.kangtide224; if(ph==="press") return Math.max(0, kangtidePressS224()-x); if(ph==="tele") return Math.max(0, kangtidePressS224()+kangtideTeleS224()-x); if(ph==="window") return Math.max(0, kangtidePressS224()+kangtideTeleS224()+T.windowS-x); return Math.max(0, kangtideCycleS224()-x); }
 function kangLeanAng224(){ if(!G) return 0; return (Math.floor((G.time||0)/kangtideCycleS224())%8)*Math.PI/4; } /* WAVE-224-MESKWAKI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -41757,7 +41760,7 @@ function miState223(){ if(!G) return null; if(!G.mi223) G.mi223={ blast:null, la
 function huantideTeleS223(){ return (hasOp("xunhuan223"))? MIAMI223.huantide223.opTeleS : MIAMI223.huantide223.teleS; }
 function huantideCycleS223(){ return MIAMI223.huantide223.cycleS; }
 function huantidePressS223(){ return MIAMI223.huantide223.cycleS - huantideTeleS223() - MIAMI223.huantide223.windowS; }
-function huantidePhaseAt223(x){ if(x<huantidePressS223()) return "press"; if(x<huantidePressS223()+huantideTeleS223()) return "tele"; if(x<huantidePressS223()+huantideTeleS223()+MIAMI223.huantide223.windowS) return "window"; return "press"; }
+function huantidePhaseAt223(x){ return _nhPhaseAt4(x,()=>huantidePressS223(),()=>huantideTeleS223(),()=>MIAMI223.huantide223.windowS,"press","tele","window"); }
 function huanPhase223(){ if(!G||!miamiGateOpen223()) return "press"; return huantidePhaseAt223((G.time||0)%huantideCycleS223()); }
 function huanPhaseLeftS223(){ if(!G) return 0; const x=(G.time||0)%huantideCycleS223(); const ph=huantidePhaseAt223(x); const T=MIAMI223.huantide223; if(ph==="press") return Math.max(0, huantidePressS223()-x); if(ph==="tele") return Math.max(0, huantidePressS223()+huantideTeleS223()-x); if(ph==="window") return Math.max(0, huantidePressS223()+huantideTeleS223()+T.windowS-x); return Math.max(0, huantideCycleS223()-x); }
 function huanLeanAng223(){ if(!G) return 0; return (Math.floor((G.time||0)/huantideCycleS223())%8)*Math.PI/4; } /* WAVE-223-MIAMI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -41866,7 +41869,7 @@ function skState222(){ if(!G) return null; if(!G.sk222) G.sk222={ blast:null, la
 function ruitideTeleS222(){ return (hasOp("xunrui222"))? SAUK222.ruitide222.opTeleS : SAUK222.ruitide222.teleS; }
 function ruitideCycleS222(){ return SAUK222.ruitide222.cycleS; }
 function ruitidePressS222(){ return SAUK222.ruitide222.cycleS - ruitideTeleS222() - SAUK222.ruitide222.windowS; }
-function ruitidePhaseAt222(x){ if(x<ruitidePressS222()) return "press"; if(x<ruitidePressS222()+ruitideTeleS222()) return "tele"; if(x<ruitidePressS222()+ruitideTeleS222()+SAUK222.ruitide222.windowS) return "window"; return "press"; }
+function ruitidePhaseAt222(x){ return _nhPhaseAt4(x,()=>ruitidePressS222(),()=>ruitideTeleS222(),()=>SAUK222.ruitide222.windowS,"press","tele","window"); }
 function ruiPhase222(){ if(!G||!saukGateOpen222()) return "press"; return ruitidePhaseAt222((G.time||0)%ruitideCycleS222()); }
 function ruiPhaseLeftS222(){ if(!G) return 0; const x=(G.time||0)%ruitideCycleS222(); const ph=ruitidePhaseAt222(x); const T=SAUK222.ruitide222; if(ph==="press") return Math.max(0, ruitidePressS222()-x); if(ph==="tele") return Math.max(0, ruitidePressS222()+ruitideTeleS222()-x); if(ph==="window") return Math.max(0, ruitidePressS222()+ruitideTeleS222()+T.windowS-x); return Math.max(0, ruitideCycleS222()-x); }
 function ruiLeanAng222(){ if(!G) return 0; return (Math.floor((G.time||0)/ruitideCycleS222())%8)*Math.PI/4; } /* WAVE-222-SAUK：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -41975,7 +41978,7 @@ function hcState221(){ if(!G) return null; if(!G.hc221) G.hc221={ blast:null, la
 function chihtideTeleS221(){ return (hasOp("xunchih221"))? HOCHUNK221.chihtide221.opTeleS : HOCHUNK221.chihtide221.teleS; }
 function chihtideCycleS221(){ return HOCHUNK221.chihtide221.cycleS; }
 function chihtidePressS221(){ return HOCHUNK221.chihtide221.cycleS - chihtideTeleS221() - HOCHUNK221.chihtide221.windowS; }
-function chihtidePhaseAt221(x){ if(x<chihtidePressS221()) return "press"; if(x<chihtidePressS221()+chihtideTeleS221()) return "tele"; if(x<chihtidePressS221()+chihtideTeleS221()+HOCHUNK221.chihtide221.windowS) return "window"; return "press"; }
+function chihtidePhaseAt221(x){ return _nhPhaseAt4(x,()=>chihtidePressS221(),()=>chihtideTeleS221(),()=>HOCHUNK221.chihtide221.windowS,"press","tele","window"); }
 function chihPhase221(){ if(!G||!hochunkGateOpen221()) return "press"; return chihtidePhaseAt221((G.time||0)%chihtideCycleS221()); }
 function chihPhaseLeftS221(){ if(!G) return 0; const x=(G.time||0)%chihtideCycleS221(); const ph=chihtidePhaseAt221(x); const T=HOCHUNK221.chihtide221; if(ph==="press") return Math.max(0, chihtidePressS221()-x); if(ph==="tele") return Math.max(0, chihtidePressS221()+chihtideTeleS221()-x); if(ph==="window") return Math.max(0, chihtidePressS221()+chihtideTeleS221()+T.windowS-x); return Math.max(0, chihtideCycleS221()-x); }
 function chihLeanAng221(){ if(!G) return 0; return (Math.floor((G.time||0)/chihtideCycleS221())%8)*Math.PI/4; } /* WAVE-221-HOCHUNK：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -42084,7 +42087,7 @@ function odState220(){ if(!G) return null; if(!G.od220) G.od220={ blast:null, la
 function hongtideTeleS220(){ return (hasOp("xunhong220"))? ODAWA220.hongtide220.opTeleS : ODAWA220.hongtide220.teleS; }
 function hongtideCycleS220(){ return ODAWA220.hongtide220.cycleS; }
 function hongtidePressS220(){ return ODAWA220.hongtide220.cycleS - hongtideTeleS220() - ODAWA220.hongtide220.windowS; }
-function hongtidePhaseAt220(x){ if(x<hongtidePressS220()) return "press"; if(x<hongtidePressS220()+hongtideTeleS220()) return "tele"; if(x<hongtidePressS220()+hongtideTeleS220()+ODAWA220.hongtide220.windowS) return "window"; return "press"; }
+function hongtidePhaseAt220(x){ return _nhPhaseAt4(x,()=>hongtidePressS220(),()=>hongtideTeleS220(),()=>ODAWA220.hongtide220.windowS,"press","tele","window"); }
 function hongPhase220(){ if(!G||!odawaGateOpen220()) return "press"; return hongtidePhaseAt220((G.time||0)%hongtideCycleS220()); }
 function hongPhaseLeftS220(){ if(!G) return 0; const x=(G.time||0)%hongtideCycleS220(); const ph=hongtidePhaseAt220(x); const T=ODAWA220.hongtide220; if(ph==="press") return Math.max(0, hongtidePressS220()-x); if(ph==="tele") return Math.max(0, hongtidePressS220()+hongtideTeleS220()-x); if(ph==="window") return Math.max(0, hongtidePressS220()+hongtideTeleS220()+T.windowS-x); return Math.max(0, hongtideCycleS220()-x); }
 function hongLeanAng220(){ if(!G) return 0; return (Math.floor((G.time||0)/hongtideCycleS220())%8)*Math.PI/4; } /* WAVE-220-ODAWA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -42193,7 +42196,7 @@ function poState219(){ if(!G) return null; if(!G.po219) G.po219={ blast:null, la
 function guangtideTeleS219(){ return (hasOp("xunguang219"))? POTAWATOMI219.guangtide219.opTeleS : POTAWATOMI219.guangtide219.teleS; }
 function guangtideCycleS219(){ return POTAWATOMI219.guangtide219.cycleS; }
 function guangtidePressS219(){ return POTAWATOMI219.guangtide219.cycleS - guangtideTeleS219() - POTAWATOMI219.guangtide219.windowS; }
-function guangtidePhaseAt219(x){ if(x<guangtidePressS219()) return "press"; if(x<guangtidePressS219()+guangtideTeleS219()) return "tele"; if(x<guangtidePressS219()+guangtideTeleS219()+POTAWATOMI219.guangtide219.windowS) return "window"; return "press"; }
+function guangtidePhaseAt219(x){ return _nhPhaseAt4(x,()=>guangtidePressS219(),()=>guangtideTeleS219(),()=>POTAWATOMI219.guangtide219.windowS,"press","tele","window"); }
 function guangPhase219(){ if(!G||!poGateOpen219()) return "press"; return guangtidePhaseAt219((G.time||0)%guangtideCycleS219()); }
 function guangPhaseLeftS219(){ if(!G) return 0; const x=(G.time||0)%guangtideCycleS219(); const ph=guangtidePhaseAt219(x); const T=POTAWATOMI219.guangtide219; if(ph==="press") return Math.max(0, guangtidePressS219()-x); if(ph==="tele") return Math.max(0, guangtidePressS219()+guangtideTeleS219()-x); if(ph==="window") return Math.max(0, guangtidePressS219()+guangtideTeleS219()+T.windowS-x); return Math.max(0, guangtideCycleS219()-x); }
 function guangLeanAng219(){ if(!G) return 0; return (Math.floor((G.time||0)/guangtideCycleS219())%8)*Math.PI/4; } /* WAVE-219-POTAWATOMI：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -42302,7 +42305,7 @@ function meState218(){ if(!G) return null; if(!G.me218) G.me218={ blast:null, la
 function miantideTeleS218(){ return (hasOp("xunmian218"))? MENOMINEE218.miantide218.opTeleS : MENOMINEE218.miantide218.teleS; }
 function miantideCycleS218(){ return MENOMINEE218.miantide218.cycleS; }
 function miantidePressS218(){ return MENOMINEE218.miantide218.cycleS - miantideTeleS218() - MENOMINEE218.miantide218.windowS; }
-function miantidePhaseAt218(x){ if(x<miantidePressS218()) return "press"; if(x<miantidePressS218()+miantideTeleS218()) return "tele"; if(x<miantidePressS218()+miantideTeleS218()+MENOMINEE218.miantide218.windowS) return "window"; return "press"; }
+function miantidePhaseAt218(x){ return _nhPhaseAt4(x,()=>miantidePressS218(),()=>miantideTeleS218(),()=>MENOMINEE218.miantide218.windowS,"press","tele","window"); }
 function mianPhase218(){ if(!G||!meGateOpen218()) return "press"; return miantidePhaseAt218((G.time||0)%miantideCycleS218()); }
 function mianPhaseLeftS218(){ if(!G) return 0; const x=(G.time||0)%miantideCycleS218(); const ph=miantidePhaseAt218(x); const T=MENOMINEE218.miantide218; if(ph==="press") return Math.max(0, miantidePressS218()-x); if(ph==="tele") return Math.max(0, miantidePressS218()+miantideTeleS218()-x); if(ph==="window") return Math.max(0, miantidePressS218()+miantideTeleS218()+T.windowS-x); return Math.max(0, miantideCycleS218()-x); }
 function mianLeanAng218(){ if(!G) return 0; return (Math.floor((G.time||0)/miantideCycleS218())%8)*Math.PI/4; } /* WAVE-218-MENOMINEE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -42411,7 +42414,7 @@ function kiState217(){ if(!G) return null; if(!G.ki217) G.ki217={ blast:null, la
 function lingtideTeleS217(){ return (hasOp("xunling217"))? KICKAPOO217.lingtide217.opTeleS : KICKAPOO217.lingtide217.teleS; }
 function lingtideCycleS217(){ return KICKAPOO217.lingtide217.cycleS; }
 function lingtidePressS217(){ return KICKAPOO217.lingtide217.cycleS - lingtideTeleS217() - KICKAPOO217.lingtide217.windowS; }
-function lingtidePhaseAt217(x){ if(x<lingtidePressS217()) return "press"; if(x<lingtidePressS217()+lingtideTeleS217()) return "tele"; if(x<lingtidePressS217()+lingtideTeleS217()+KICKAPOO217.lingtide217.windowS) return "window"; return "press"; }
+function lingtidePhaseAt217(x){ return _nhPhaseAt4(x,()=>lingtidePressS217(),()=>lingtideTeleS217(),()=>KICKAPOO217.lingtide217.windowS,"press","tele","window"); }
 function lingPhase217(){ if(!G||!kiGateOpen217()) return "press"; return lingtidePhaseAt217((G.time||0)%lingtideCycleS217()); }
 function lingPhaseLeftS217(){ if(!G) return 0; const x=(G.time||0)%lingtideCycleS217(); const ph=lingtidePhaseAt217(x); const T=KICKAPOO217.lingtide217; if(ph==="press") return Math.max(0, lingtidePressS217()-x); if(ph==="tele") return Math.max(0, lingtidePressS217()+lingtideTeleS217()-x); if(ph==="window") return Math.max(0, lingtidePressS217()+lingtideTeleS217()+T.windowS-x); return Math.max(0, lingtideCycleS217()-x); }
 function lingLeanAng217(){ if(!G) return 0; return (Math.floor((G.time||0)/lingtideCycleS217())%8)*Math.PI/4; } /* WAVE-217-KICKAPOO：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -42520,7 +42523,7 @@ function quState216(){ if(!G) return null; if(!G.qu216) G.qu216={ blast:null, la
 function zhitideTeleS216(){ return (hasOp("xunzhi216"))? QUAPAW216.zhitide216.opTeleS : QUAPAW216.zhitide216.teleS; }
 function zhitideCycleS216(){ return QUAPAW216.zhitide216.cycleS; }
 function zhitidePressS216(){ return QUAPAW216.zhitide216.cycleS - zhitideTeleS216() - QUAPAW216.zhitide216.windowS; }
-function zhitidePhaseAt216(x){ if(x<zhitidePressS216()) return "press"; if(x<zhitidePressS216()+zhitideTeleS216()) return "tele"; if(x<zhitidePressS216()+zhitideTeleS216()+QUAPAW216.zhitide216.windowS) return "window"; return "press"; }
+function zhitidePhaseAt216(x){ return _nhPhaseAt4(x,()=>zhitidePressS216(),()=>zhitideTeleS216(),()=>QUAPAW216.zhitide216.windowS,"press","tele","window"); }
 function zhiPhase216(){ if(!G||!quGateOpen216()) return "press"; return zhitidePhaseAt216((G.time||0)%zhitideCycleS216()); }
 function zhiPhaseLeftS216(){ if(!G) return 0; const x=(G.time||0)%zhitideCycleS216(); const ph=zhitidePhaseAt216(x); const T=QUAPAW216.zhitide216; if(ph==="press") return Math.max(0, zhitidePressS216()-x); if(ph==="tele") return Math.max(0, zhitidePressS216()+zhitideTeleS216()-x); if(ph==="window") return Math.max(0, zhitidePressS216()+zhitideTeleS216()+T.windowS-x); return Math.max(0, zhitideCycleS216()-x); }
 function zhiLeanAng216(){ if(!G) return 0; return (Math.floor((G.time||0)/zhitideCycleS216())%8)*Math.PI/4; } /* WAVE-216-QUAPAW：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -42629,7 +42632,7 @@ function kaState215(){ if(!G) return null; if(!G.ka215) G.ka215={ blast:null, la
 function sitideTeleS215(){ return (hasOp("xunsi215"))? KANSA215.sitide215.opTeleS : KANSA215.sitide215.teleS; }
 function sitideCycleS215(){ return KANSA215.sitide215.cycleS; }
 function sitidePressS215(){ return KANSA215.sitide215.cycleS - sitideTeleS215() - KANSA215.sitide215.windowS; }
-function sitidePhaseAt215(x){ if(x<sitidePressS215()) return "press"; if(x<sitidePressS215()+sitideTeleS215()) return "tele"; if(x<sitidePressS215()+sitideTeleS215()+KANSA215.sitide215.windowS) return "window"; return "press"; }
+function sitidePhaseAt215(x){ return _nhPhaseAt4(x,()=>sitidePressS215(),()=>sitideTeleS215(),()=>KANSA215.sitide215.windowS,"press","tele","window"); }
 function siPhase215(){ if(!G||!kaGateOpen215()) return "press"; return sitidePhaseAt215((G.time||0)%sitideCycleS215()); }
 function siPhaseLeftS215(){ if(!G) return 0; const x=(G.time||0)%sitideCycleS215(); const ph=sitidePhaseAt215(x); const T=KANSA215.sitide215; if(ph==="press") return Math.max(0, sitidePressS215()-x); if(ph==="tele") return Math.max(0, sitidePressS215()+sitideTeleS215()-x); if(ph==="window") return Math.max(0, sitidePressS215()+sitideTeleS215()+T.windowS-x); return Math.max(0, sitideCycleS215()-x); }
 function siLeanAng215(){ if(!G) return 0; return (Math.floor((G.time||0)/sitideCycleS215())%8)*Math.PI/4; } /* WAVE-215-KANSA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -42738,7 +42741,7 @@ function ioState214(){ if(!G) return null; if(!G.io214) G.io214={ blast:null, la
 function yitideTeleS214(){ return (hasOp("xunyi214"))? IOWA214.yitide214.opTeleS : IOWA214.yitide214.teleS; }
 function yitideCycleS214(){ return IOWA214.yitide214.cycleS; }
 function yitidePressS214(){ return IOWA214.yitide214.cycleS - yitideTeleS214() - IOWA214.yitide214.windowS; }
-function yitidePhaseAt214(x){ if(x<yitidePressS214()) return "press"; if(x<yitidePressS214()+yitideTeleS214()) return "tele"; if(x<yitidePressS214()+yitideTeleS214()+IOWA214.yitide214.windowS) return "window"; return "press"; }
+function yitidePhaseAt214(x){ return _nhPhaseAt4(x,()=>yitidePressS214(),()=>yitideTeleS214(),()=>IOWA214.yitide214.windowS,"press","tele","window"); }
 function yiPhase214(){ if(!G||!ioGateOpen214()) return "press"; return yitidePhaseAt214((G.time||0)%yitideCycleS214()); }
 function yiPhaseLeftS214(){ if(!G) return 0; const x=(G.time||0)%yitideCycleS214(); const ph=yitidePhaseAt214(x); const T=IOWA214.yitide214; if(ph==="press") return Math.max(0, yitidePressS214()-x); if(ph==="tele") return Math.max(0, yitidePressS214()+yitideTeleS214()-x); if(ph==="window") return Math.max(0, yitidePressS214()+yitideTeleS214()+T.windowS-x); return Math.max(0, yitideCycleS214()-x); }
 function yiLeanAng214(){ if(!G) return 0; return (Math.floor((G.time||0)/yitideCycleS214())%8)*Math.PI/4; } /* WAVE-214-IOWA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -42847,7 +42850,7 @@ function omState213(){ if(!G) return null; if(!G.om213) G.om213={ blast:null, la
 function tuotideTeleS213(){ return (hasOp("xuntuo213"))? OMAHA213.tuotide213.opTeleS : OMAHA213.tuotide213.teleS; }
 function tuotideCycleS213(){ return OMAHA213.tuotide213.cycleS; }
 function tuotidePressS213(){ return OMAHA213.tuotide213.cycleS - tuotideTeleS213() - OMAHA213.tuotide213.windowS; }
-function tuotidePhaseAt213(x){ if(x<tuotidePressS213()) return "press"; if(x<tuotidePressS213()+tuotideTeleS213()) return "tele"; if(x<tuotidePressS213()+tuotideTeleS213()+OMAHA213.tuotide213.windowS) return "window"; return "press"; }
+function tuotidePhaseAt213(x){ return _nhPhaseAt4(x,()=>tuotidePressS213(),()=>tuotideTeleS213(),()=>OMAHA213.tuotide213.windowS,"press","tele","window"); }
 function tuoPhase213(){ if(!G||!omGateOpen213()) return "press"; return tuotidePhaseAt213((G.time||0)%tuotideCycleS213()); }
 function tuoPhaseLeftS213(){ if(!G) return 0; const x=(G.time||0)%tuotideCycleS213(); const ph=tuotidePhaseAt213(x); const T=OMAHA213.tuotide213; if(ph==="press") return Math.max(0, tuotidePressS213()-x); if(ph==="tele") return Math.max(0, tuotidePressS213()+tuotideTeleS213()-x); if(ph==="window") return Math.max(0, tuotidePressS213()+tuotideTeleS213()+T.windowS-x); return Math.max(0, tuotideCycleS213()-x); }
 function tuoLeanAng213(){ if(!G) return 0; return (Math.floor((G.time||0)/tuotideCycleS213())%8)*Math.PI/4; } /* WAVE-213-OMAHA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -42956,7 +42959,7 @@ function poState212(){ if(!G) return null; if(!G.po212) G.po212={ blast:null, la
 function zhutideTeleS212(){ return (hasOp("xunzhu212"))? PONCA212.zhutide212.opTeleS : PONCA212.zhutide212.teleS; }
 function zhutideCycleS212(){ return PONCA212.zhutide212.cycleS; }
 function zhutidePressS212(){ return PONCA212.zhutide212.cycleS - zhutideTeleS212() - PONCA212.zhutide212.windowS; }
-function zhutidePhaseAt212(x){ if(x<zhutidePressS212()) return "press"; if(x<zhutidePressS212()+zhutideTeleS212()) return "tele"; if(x<zhutidePressS212()+zhutideTeleS212()+PONCA212.zhutide212.windowS) return "window"; return "press"; }
+function zhutidePhaseAt212(x){ return _nhPhaseAt4(x,()=>zhutidePressS212(),()=>zhutideTeleS212(),()=>PONCA212.zhutide212.windowS,"press","tele","window"); }
 function zhuPhase212(){ if(!G||!poGateOpen212()) return "press"; return zhutidePhaseAt212((G.time||0)%zhutideCycleS212()); }
 function zhuPhaseLeftS212(){ if(!G) return 0; const x=(G.time||0)%zhutideCycleS212(); const ph=zhutidePhaseAt212(x); const T=PONCA212.zhutide212; if(ph==="press") return Math.max(0, zhutidePressS212()-x); if(ph==="tele") return Math.max(0, zhutidePressS212()+zhutideTeleS212()-x); if(ph==="window") return Math.max(0, zhutidePressS212()+zhutideTeleS212()+T.windowS-x); return Math.max(0, zhutideCycleS212()-x); }
 function zhuLeanAng212(){ if(!G) return 0; return (Math.floor((G.time||0)/zhutideCycleS212())%8)*Math.PI/4; } /* WAVE-212-PONCA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -43065,7 +43068,7 @@ function osState211(){ if(!G) return null; if(!G.os211) G.os211={ blast:null, la
 function shutideTeleS211(){ return (hasOp("xunshu211"))? OSAGE211.shutide211.opTeleS : OSAGE211.shutide211.teleS; }
 function shutideCycleS211(){ return OSAGE211.shutide211.cycleS; }
 function shutidePressS211(){ return OSAGE211.shutide211.cycleS - shutideTeleS211() - OSAGE211.shutide211.windowS; }
-function shutidePhaseAt211(x){ if(x<shutidePressS211()) return "press"; if(x<shutidePressS211()+shutideTeleS211()) return "tele"; if(x<shutidePressS211()+shutideTeleS211()+OSAGE211.shutide211.windowS) return "window"; return "press"; }
+function shutidePhaseAt211(x){ return _nhPhaseAt4(x,()=>shutidePressS211(),()=>shutideTeleS211(),()=>OSAGE211.shutide211.windowS,"press","tele","window"); }
 function shuPhase211(){ if(!G||!osGateOpen211()) return "press"; return shutidePhaseAt211((G.time||0)%shutideCycleS211()); }
 function shuPhaseLeftS211(){ if(!G) return 0; const x=(G.time||0)%shutideCycleS211(); const ph=shutidePhaseAt211(x); const T=OSAGE211.shutide211; if(ph==="press") return Math.max(0, shutidePressS211()-x); if(ph==="tele") return Math.max(0, shutidePressS211()+shutideTeleS211()-x); if(ph==="window") return Math.max(0, shutidePressS211()+shutideTeleS211()+T.windowS-x); return Math.max(0, shutideCycleS211()-x); }
 function shuLeanAng211(){ if(!G) return 0; return (Math.floor((G.time||0)/shutideCycleS211())%8)*Math.PI/4; } /* WAVE-211-OSAGE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -43175,7 +43178,7 @@ function umState210(){ if(!G) return null; if(!G.um210) G.um210={ blast:null, la
 function tuantideTeleS210(){ return (hasOp("xuntuan210"))? UMATILLA210.tuantide210.opTeleS : UMATILLA210.tuantide210.teleS; }
 function tuantideCycleS210(){ return UMATILLA210.tuantide210.cycleS; }
 function tuantidePressS210(){ return UMATILLA210.tuantide210.cycleS - tuantideTeleS210() - UMATILLA210.tuantide210.windowS; }
-function tuantidePhaseAt210(x){ if(x<tuantidePressS210()) return "press"; if(x<tuantidePressS210()+tuantideTeleS210()) return "tele"; if(x<tuantidePressS210()+tuantideTeleS210()+UMATILLA210.tuantide210.windowS) return "window"; return "press"; }
+function tuantidePhaseAt210(x){ return _nhPhaseAt4(x,()=>tuantidePressS210(),()=>tuantideTeleS210(),()=>UMATILLA210.tuantide210.windowS,"press","tele","window"); }
 function tuanPhase210(){ if(!G||!umGateOpen210()) return "press"; return tuantidePhaseAt210((G.time||0)%tuantideCycleS210()); }
 function tuanPhaseLeftS210(){ if(!G) return 0; const x=(G.time||0)%tuantideCycleS210(); const ph=tuantidePhaseAt210(x); const T=UMATILLA210.tuantide210; if(ph==="press") return Math.max(0, tuantidePressS210()-x); if(ph==="tele") return Math.max(0, tuantidePressS210()+tuantideTeleS210()-x); if(ph==="window") return Math.max(0, tuantidePressS210()+tuantideTeleS210()+T.windowS-x); return Math.max(0, tuantideCycleS210()-x); }
 function tuanLeanAng210(){ if(!G) return 0; return (Math.floor((G.time||0)/tuantideCycleS210())%8)*Math.PI/4; } /* WAVE-210-UMATILLA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -43285,7 +43288,7 @@ function spState209(){ if(!G) return null; if(!G.sp209) G.sp209={ blast:null, la
 function jitideTeleS209(){ return (hasOp("xunji209"))? SPOKANE209.jitide209.opTeleS : SPOKANE209.jitide209.teleS; }
 function jitideCycleS209(){ return SPOKANE209.jitide209.cycleS; }
 function jitidePressS209(){ return SPOKANE209.jitide209.cycleS - jitideTeleS209() - SPOKANE209.jitide209.windowS; }
-function jitidePhaseAt209(x){ if(x<jitidePressS209()) return "press"; if(x<jitidePressS209()+jitideTeleS209()) return "tele"; if(x<jitidePressS209()+jitideTeleS209()+SPOKANE209.jitide209.windowS) return "window"; return "press"; }
+function jitidePhaseAt209(x){ return _nhPhaseAt4(x,()=>jitidePressS209(),()=>jitideTeleS209(),()=>SPOKANE209.jitide209.windowS,"press","tele","window"); }
 function jiPhase209(){ if(!G||!spGateOpen209()) return "press"; return jitidePhaseAt209((G.time||0)%jitideCycleS209()); }
 function jiPhaseLeftS209(){ if(!G) return 0; const x=(G.time||0)%jitideCycleS209(); const ph=jitidePhaseAt209(x); const T=SPOKANE209.jitide209; if(ph==="press") return Math.max(0, jitidePressS209()-x); if(ph==="tele") return Math.max(0, jitidePressS209()+jitideTeleS209()-x); if(ph==="window") return Math.max(0, jitidePressS209()+jitideTeleS209()+T.windowS-x); return Math.max(0, jitideCycleS209()-x); }
 function jiLeanAng209(){ if(!G) return 0; return (Math.floor((G.time||0)/jitideCycleS209())%8)*Math.PI/4; } /* WAVE-209-SPOKANE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -43395,7 +43398,7 @@ function yaState208(){ if(!G) return null; if(!G.ya208) G.ya208={ blast:null, la
 function jiantideTeleS208(){ return (hasOp("xunjian208"))? YAKAMA208.jiantide208.opTeleS : YAKAMA208.jiantide208.teleS; }
 function jiantideCycleS208(){ return YAKAMA208.jiantide208.cycleS; }
 function jiantidePressS208(){ return YAKAMA208.jiantide208.cycleS - jiantideTeleS208() - YAKAMA208.jiantide208.windowS; }
-function jiantidePhaseAt208(x){ if(x<jiantidePressS208()) return "press"; if(x<jiantidePressS208()+jiantideTeleS208()) return "tele"; if(x<jiantidePressS208()+jiantideTeleS208()+YAKAMA208.jiantide208.windowS) return "window"; return "press"; }
+function jiantidePhaseAt208(x){ return _nhPhaseAt4(x,()=>jiantidePressS208(),()=>jiantideTeleS208(),()=>YAKAMA208.jiantide208.windowS,"press","tele","window"); }
 function jianPhase208(){ if(!G||!yaGateOpen208()) return "press"; return jiantidePhaseAt208((G.time||0)%jiantideCycleS208()); }
 function jianPhaseLeftS208(){ if(!G) return 0; const x=(G.time||0)%jiantideCycleS208(); const ph=jiantidePhaseAt208(x); const T=YAKAMA208.jiantide208; if(ph==="press") return Math.max(0, jiantidePressS208()-x); if(ph==="tele") return Math.max(0, jiantidePressS208()+jiantideTeleS208()-x); if(ph==="window") return Math.max(0, jiantidePressS208()+jiantideTeleS208()+T.windowS-x); return Math.max(0, jiantideCycleS208()-x); }
 function jianLeanAng208(){ if(!G) return 0; return (Math.floor((G.time||0)/jiantideCycleS208())%8)*Math.PI/4; } /* WAVE-208-YAKAMA：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -43505,7 +43508,7 @@ function npState207(){ if(!G) return null; if(!G.np207) G.np207={ blast:null, la
 function tantideTeleS207(){ return (hasOp("xuntan207"))? NEZPERCE207.tantide207.opTeleS : NEZPERCE207.tantide207.teleS; }
 function tantideCycleS207(){ return NEZPERCE207.tantide207.cycleS; }
 function tantidePressS207(){ return NEZPERCE207.tantide207.cycleS - tantideTeleS207() - NEZPERCE207.tantide207.windowS; }
-function tantidePhaseAt207(x){ if(x<tantidePressS207()) return "press"; if(x<tantidePressS207()+tantideTeleS207()) return "tele"; if(x<tantidePressS207()+tantideTeleS207()+NEZPERCE207.tantide207.windowS) return "window"; return "press"; }
+function tantidePhaseAt207(x){ return _nhPhaseAt4(x,()=>tantidePressS207(),()=>tantideTeleS207(),()=>NEZPERCE207.tantide207.windowS,"press","tele","window"); }
 function tanPhase207(){ if(!G||!npGateOpen207()) return "press"; return tantidePhaseAt207((G.time||0)%tantideCycleS207()); }
 function tanPhaseLeftS207(){ if(!G) return 0; const x=(G.time||0)%tantideCycleS207(); const ph=tantidePhaseAt207(x); const T=NEZPERCE207.tantide207; if(ph==="press") return Math.max(0, tantidePressS207()-x); if(ph==="tele") return Math.max(0, tantidePressS207()+tantideTeleS207()-x); if(ph==="window") return Math.max(0, tantidePressS207()+tantideTeleS207()+T.windowS-x); return Math.max(0, tantideCycleS207()-x); }
 function tanLeanAng207(){ if(!G) return 0; return (Math.floor((G.time||0)/tantideCycleS207())%8)*Math.PI/4; } /* WAVE-207-NEZPERCE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -43615,7 +43618,7 @@ function moState206(){ if(!G) return null; if(!G.mo206) G.mo206={ blast:null, la
 function tingtideTeleS206(){ return (hasOp("xunting206"))? MODOC206.tingtide206.opTeleS : MODOC206.tingtide206.teleS; }
 function tingtideCycleS206(){ return MODOC206.tingtide206.cycleS; }
 function tingtidePressS206(){ return MODOC206.tingtide206.cycleS - tingtideTeleS206() - MODOC206.tingtide206.windowS; }
-function tingtidePhaseAt206(x){ if(x<tingtidePressS206()) return "press"; if(x<tingtidePressS206()+tingtideTeleS206()) return "tele"; if(x<tingtidePressS206()+tingtideTeleS206()+MODOC206.tingtide206.windowS) return "window"; return "press"; }
+function tingtidePhaseAt206(x){ return _nhPhaseAt4(x,()=>tingtidePressS206(),()=>tingtideTeleS206(),()=>MODOC206.tingtide206.windowS,"press","tele","window"); }
 function tingPhase206(){ if(!G||!moGateOpen206()) return "press"; return tingtidePhaseAt206((G.time||0)%tingtideCycleS206()); }
 function tingPhaseLeftS206(){ if(!G) return 0; const x=(G.time||0)%tingtideCycleS206(); const ph=tingtidePhaseAt206(x); const T=MODOC206.tingtide206; if(ph==="press") return Math.max(0, tingtidePressS206()-x); if(ph==="tele") return Math.max(0, tingtidePressS206()+tingtideTeleS206()-x); if(ph==="window") return Math.max(0, tingtidePressS206()+tingtideTeleS206()+T.windowS-x); return Math.max(0, tingtideCycleS206()-x); }
 function tingLeanAng206(){ if(!G) return 0; return (Math.floor((G.time||0)/tingtideCycleS206())%8)*Math.PI/4; } /* WAVE-206-MODOC：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -43725,7 +43728,7 @@ function waState205(){ if(!G) return null; if(!G.wa205) G.wa205={ blast:null, la
 function huitideTeleS205(){ return (hasOp("xunhui205"))? WASHOE205.huitide205.opTeleS : WASHOE205.huitide205.teleS; }
 function huitideCycleS205(){ return WASHOE205.huitide205.cycleS; }
 function huitidePressS205(){ return WASHOE205.huitide205.cycleS - huitideTeleS205() - WASHOE205.huitide205.windowS; }
-function huitidePhaseAt205(x){ if(x<huitidePressS205()) return "press"; if(x<huitidePressS205()+huitideTeleS205()) return "tele"; if(x<huitidePressS205()+huitideTeleS205()+WASHOE205.huitide205.windowS) return "window"; return "press"; }
+function huitidePhaseAt205(x){ return _nhPhaseAt4(x,()=>huitidePressS205(),()=>huitideTeleS205(),()=>WASHOE205.huitide205.windowS,"press","tele","window"); }
 function huiPhase205(){ if(!G||!waGateOpen205()) return "press"; return huitidePhaseAt205((G.time||0)%huitideCycleS205()); }
 function huiPhaseLeftS205(){ if(!G) return 0; const x=(G.time||0)%huitideCycleS205(); const ph=huitidePhaseAt205(x); const T=WASHOE205.huitide205; if(ph==="press") return Math.max(0, huitidePressS205()-x); if(ph==="tele") return Math.max(0, huitidePressS205()+huitideTeleS205()-x); if(ph==="window") return Math.max(0, huitidePressS205()+huitideTeleS205()+T.windowS-x); return Math.max(0, huitideCycleS205()-x); }
 function huiLeanAng205(){ if(!G) return 0; return (Math.floor((G.time||0)/huitideCycleS205())%8)*Math.PI/4; } /* WAVE-205-WASHOE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -43835,7 +43838,7 @@ function paState204(){ if(!G) return null; if(!G.pa204) G.pa204={ blast:null, la
 function reedtideTeleS204(){ return (hasOp("qianwei204"))? PAIUTE204.reedtide204.opTeleS : PAIUTE204.reedtide204.teleS; }
 function reedtideCycleS204(){ return PAIUTE204.reedtide204.cycleS; }
 function reedtidePressS204(){ return PAIUTE204.reedtide204.cycleS - reedtideTeleS204() - PAIUTE204.reedtide204.windowS; }
-function reedtidePhaseAt204(x){ if(x<reedtidePressS204()) return "press"; if(x<reedtidePressS204()+reedtideTeleS204()) return "tele"; if(x<reedtidePressS204()+reedtideTeleS204()+PAIUTE204.reedtide204.windowS) return "window"; return "press"; }
+function reedtidePhaseAt204(x){ return _nhPhaseAt4(x,()=>reedtidePressS204(),()=>reedtideTeleS204(),()=>PAIUTE204.reedtide204.windowS,"press","tele","window"); }
 function reedPhase204(){ if(!G||!paGateOpen204()) return "press"; return reedtidePhaseAt204((G.time||0)%reedtideCycleS204()); }
 function reedPhaseLeftS204(){ if(!G) return 0; const x=(G.time||0)%reedtideCycleS204(); const ph=reedtidePhaseAt204(x); const T=PAIUTE204.reedtide204; if(ph==="press") return Math.max(0, reedtidePressS204()-x); if(ph==="tele") return Math.max(0, reedtidePressS204()+reedtideTeleS204()-x); if(ph==="window") return Math.max(0, reedtidePressS204()+reedtideTeleS204()+T.windowS-x); return Math.max(0, reedtideCycleS204()-x); }
 function reedLeanAng204(){ if(!G) return 0; return (Math.floor((G.time||0)/reedtideCycleS204())%8)*Math.PI/4; } /* WAVE-204-PAIUTE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -43945,7 +43948,7 @@ function shState203(){ if(!G) return null; if(!G.sh203) G.sh203={ blast:null, la
 function sagetideTeleS203(){ return (hasOp("qianhao203"))? SHOSHONE203.sagetide203.opTeleS : SHOSHONE203.sagetide203.teleS; }
 function sagetideCycleS203(){ return SHOSHONE203.sagetide203.cycleS; }
 function sagetidePressS203(){ return SHOSHONE203.sagetide203.cycleS - sagetideTeleS203() - SHOSHONE203.sagetide203.windowS; }
-function sagetidePhaseAt203(x){ if(x<sagetidePressS203()) return "press"; if(x<sagetidePressS203()+sagetideTeleS203()) return "tele"; if(x<sagetidePressS203()+sagetideTeleS203()+SHOSHONE203.sagetide203.windowS) return "window"; return "press"; }
+function sagetidePhaseAt203(x){ return _nhPhaseAt4(x,()=>sagetidePressS203(),()=>sagetideTeleS203(),()=>SHOSHONE203.sagetide203.windowS,"press","tele","window"); }
 function sagePhase203(){ if(!G||!shGateOpen203()) return "press"; return sagetidePhaseAt203((G.time||0)%sagetideCycleS203()); }
 function sagePhaseLeftS203(){ if(!G) return 0; const x=(G.time||0)%sagetideCycleS203(); const ph=sagetidePhaseAt203(x); const T=SHOSHONE203.sagetide203; if(ph==="press") return Math.max(0, sagetidePressS203()-x); if(ph==="tele") return Math.max(0, sagetidePressS203()+sagetideTeleS203()-x); if(ph==="window") return Math.max(0, sagetidePressS203()+sagetideTeleS203()+T.windowS-x); return Math.max(0, sagetideCycleS203()-x); }
 function sageLeanAng203(){ if(!G) return 0; return (Math.floor((G.time||0)/sagetideCycleS203())%8)*Math.PI/4; } /* WAVE-203-SHOSHONE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -44055,7 +44058,7 @@ function bfState202(){ if(!G) return null; if(!G.bf202) G.bf202={ blast:null, la
 function hooftideTeleS202(){ return (hasOp("xunti202"))? BLACKFOOT202.hooftide202.opTeleS : BLACKFOOT202.hooftide202.teleS; }
 function hooftideCycleS202(){ return BLACKFOOT202.hooftide202.cycleS; }
 function hooftidePressS202(){ return BLACKFOOT202.hooftide202.cycleS - hooftideTeleS202() - BLACKFOOT202.hooftide202.windowS; }
-function hooftidePhaseAt202(x){ if(x<hooftidePressS202()) return "press"; if(x<hooftidePressS202()+hooftideTeleS202()) return "tele"; if(x<hooftidePressS202()+hooftideTeleS202()+BLACKFOOT202.hooftide202.windowS) return "window"; return "press"; }
+function hooftidePhaseAt202(x){ return _nhPhaseAt4(x,()=>hooftidePressS202(),()=>hooftideTeleS202(),()=>BLACKFOOT202.hooftide202.windowS,"press","tele","window"); }
 function hoofPhase202(){ if(!G||!bfGateOpen202()) return "press"; return hooftidePhaseAt202((G.time||0)%hooftideCycleS202()); }
 function hoofPhaseLeftS202(){ if(!G) return 0; const x=(G.time||0)%hooftideCycleS202(); const ph=hooftidePhaseAt202(x); const T=BLACKFOOT202.hooftide202; if(ph==="press") return Math.max(0, hooftidePressS202()-x); if(ph==="tele") return Math.max(0, hooftidePressS202()+hooftideTeleS202()-x); if(ph==="window") return Math.max(0, hooftidePressS202()+hooftideTeleS202()+T.windowS-x); return Math.max(0, hooftideCycleS202()-x); }
 function hoofLeanAng202(){ if(!G) return 0; return (Math.floor((G.time||0)/hooftideCycleS202())%8)*Math.PI/4; } /* WAVE-202-BLACKFOOT：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -44165,7 +44168,7 @@ function comState201(){ if(!G) return null; if(!G.com201) G.com201={ blast:null,
 function galloptideTeleS201(){ return (hasOp("xunchi201"))? COMANCHE201.galloptide201.opTeleS : COMANCHE201.galloptide201.teleS; }
 function galloptideCycleS201(){ return COMANCHE201.galloptide201.cycleS; }
 function galloptidePressS201(){ return COMANCHE201.galloptide201.cycleS - galloptideTeleS201() - COMANCHE201.galloptide201.windowS; }
-function galloptidePhaseAt201(x){ if(x<galloptidePressS201()) return "press"; if(x<galloptidePressS201()+galloptideTeleS201()) return "tele"; if(x<galloptidePressS201()+galloptideTeleS201()+COMANCHE201.galloptide201.windowS) return "window"; return "press"; }
+function galloptidePhaseAt201(x){ return _nhPhaseAt4(x,()=>galloptidePressS201(),()=>galloptideTeleS201(),()=>COMANCHE201.galloptide201.windowS,"press","tele","window"); }
 function gallopPhase201(){ if(!G||!comGateOpen201()) return "press"; return galloptidePhaseAt201((G.time||0)%galloptideCycleS201()); }
 function gallopPhaseLeftS201(){ if(!G) return 0; const x=(G.time||0)%galloptideCycleS201(); const ph=galloptidePhaseAt201(x); const T=COMANCHE201.galloptide201; if(ph==="press") return Math.max(0, galloptidePressS201()-x); if(ph==="tele") return Math.max(0, galloptidePressS201()+galloptideTeleS201()-x); if(ph==="window") return Math.max(0, galloptidePressS201()+galloptideTeleS201()+T.windowS-x); return Math.max(0, galloptideCycleS201()-x); }
 function gallopLeanAng201(){ if(!G) return 0; return (Math.floor((G.time||0)/galloptideCycleS201())%8)*Math.PI/4; } /* WAVE-201-COMANCHE：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -44275,7 +44278,7 @@ function araState200(){ if(!G) return null; if(!G.ara200) G.ara200={ blast:null,
 function flatpipetideTeleS200(){ return (hasOp("ceguan200"))? ARAPAHO200.flatpipetide200.opTeleS : ARAPAHO200.flatpipetide200.teleS; }
 function flatpipetideCycleS200(){ return ARAPAHO200.flatpipetide200.cycleS; }
 function flatpipetidePressS200(){ return ARAPAHO200.flatpipetide200.cycleS - flatpipetideTeleS200() - ARAPAHO200.flatpipetide200.windowS - ARAPAHO200.flatpipetide200.ebbS; }
-function flatpipetidePhaseAt200(x){ if(x<flatpipetidePressS200()) return "press"; if(x<flatpipetidePressS200()+flatpipetideTeleS200()) return "tele"; if(x<flatpipetidePressS200()+flatpipetideTeleS200()+ARAPAHO200.flatpipetide200.windowS) return "window"; return "ebb"; }
+function flatpipetidePhaseAt200(x){ return _nhPhaseAt4(x,()=>flatpipetidePressS200(),()=>flatpipetideTeleS200(),()=>ARAPAHO200.flatpipetide200.windowS,"press","tele","window","ebb"); }
 function pipePhase200(){ if(!G||!araGateOpen200()) return "press"; return flatpipetidePhaseAt200((G.time||0)%flatpipetideCycleS200()); }
 function pipePhaseLeftS200(){ if(!G) return 0; const x=(G.time||0)%flatpipetideCycleS200(); const ph=flatpipetidePhaseAt200(x); const T=ARAPAHO200.flatpipetide200; if(ph==="press") return Math.max(0, flatpipetidePressS200()-x); if(ph==="tele") return Math.max(0, flatpipetidePressS200()+flatpipetideTeleS200()-x); if(ph==="window") return Math.max(0, flatpipetidePressS200()+flatpipetideTeleS200()+T.windowS-x); return Math.max(0, flatpipetideCycleS200()-x); }
 function pipeLeanAng200(){ if(!G) return 0; return (Math.floor((G.time||0)/flatpipetideCycleS200())%8)*Math.PI/4; } /* WAVE-200-ARAPAHO：潮向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -44385,7 +44388,7 @@ function kioState199(){ if(!G) return null; if(!G.kio199) G.kio199={ blast:null,
 function sundancetideTeleS199(){ return (hasOp("cewu199"))? KIOWA199.sundancetide199.opTeleS : KIOWA199.sundancetide199.teleS; }
 function sundancetideCycleS199(){ return KIOWA199.sundancetide199.cycleS; }
 function sundancetideCalmS199(){ return KIOWA199.sundancetide199.cycleS - sundancetideTeleS199() - KIOWA199.sundancetide199.windowS; }
-function sundancetidePhaseAt199(x){ if(x<sundancetideCalmS199()) return "calm"; if(x<sundancetideCalmS199()+sundancetideTeleS199()) return "tele"; return "window"; }
+function sundancetidePhaseAt199(x){ return _nhPhaseAt3(x,()=>sundancetideCalmS199(),()=>sundancetideTeleS199(),"calm","tele","window"); }
 function sunPhase199(){ if(!G||!kioGateOpen199()) return "calm"; return sundancetidePhaseAt199((G.time||0)%sundancetideCycleS199()); }
 function sunPhaseLeftS199(){ if(!G) return 0; const x=(G.time||0)%sundancetideCycleS199(); const ph=sundancetidePhaseAt199(x); if(ph==="calm") return Math.max(0, sundancetideCalmS199()-x); if(ph==="tele") return Math.max(0, sundancetideCalmS199()+sundancetideTeleS199()-x); return Math.max(0, sundancetideCycleS199()-x); }
 function sunPole199(){ const c=(G)?G.kio199:null; if(c&&c.pole) return c.pole; if(G&&G.enemies){ const b=G.enemies.find(e=>e&&!e.dead&&e.type==="suneater199"); if(b) return {x:b.x,y:b.y}; } if(G&&G.player) return {x:G.player.x+160,y:G.player.y}; return {x:0,y:0}; } /* WAVE-199-KIOWA：舞圈中心 pole（巢主在場以巢主為心，否則舞圈窗起點錨定） */
@@ -44497,7 +44500,7 @@ function cheState198(){ if(!G) return null; if(!G.che198) G.che198={ blast:null,
 function arrowtideTeleS198(){ return (hasOp("cejian198"))? CHEYENNE198.arrowtide198.opTeleS : CHEYENNE198.arrowtide198.teleS; }
 function arrowtideCycleS198(){ return CHEYENNE198.arrowtide198.cycleS; }
 function arrowtideCalmS198(){ return CHEYENNE198.arrowtide198.cycleS - arrowtideTeleS198() - CHEYENNE198.arrowtide198.windowS; }
-function arrowtidePhaseAt198(x){ if(x<arrowtideCalmS198()) return "calm"; if(x<arrowtideCalmS198()+arrowtideTeleS198()) return "tele"; return "window"; }
+function arrowtidePhaseAt198(x){ return _nhPhaseAt3(x,()=>arrowtideCalmS198(),()=>arrowtideTeleS198(),"calm","tele","window"); }
 function arrowPhase198(){ if(!G||!cheGateOpen198()) return "calm"; return arrowtidePhaseAt198((G.time||0)%arrowtideCycleS198()); }
 function arrowPhaseLeftS198(){ if(!G) return 0; const x=(G.time||0)%arrowtideCycleS198(); const ph=arrowtidePhaseAt198(x); if(ph==="calm") return Math.max(0, arrowtideCalmS198()-x); if(ph==="tele") return Math.max(0, arrowtideCalmS198()+arrowtideTeleS198()-x); return Math.max(0, arrowtideCycleS198()-x); }
 function arrowLeanAng198(){ if(!G) return 0; return (Math.floor((G.time||0)/arrowtideCycleS198())%8)*Math.PI/4; } /* WAVE-198-CHEYENNE：箭傾方向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -44607,7 +44610,7 @@ function chiState197(){ if(!G) return null; if(!G.chi197) G.chi197={ blast:null,
 function poletideTeleS197(){ return (hasOp("cegan197"))? CHICKASAW197.poletide197.opTeleS : CHICKASAW197.poletide197.teleS; }
 function poletideCycleS197(){ return CHICKASAW197.poletide197.cycleS; }
 function poletideCalmS197(){ return CHICKASAW197.poletide197.cycleS - poletideTeleS197() - CHICKASAW197.poletide197.windowS; }
-function poletidePhaseAt197(x){ if(x<poletideCalmS197()) return "calm"; if(x<poletideCalmS197()+poletideTeleS197()) return "tele"; return "window"; }
+function poletidePhaseAt197(x){ return _nhPhaseAt3(x,()=>poletideCalmS197(),()=>poletideTeleS197(),"calm","tele","window"); }
 function polePhase197(){ if(!G||!chiGateOpen197()) return "calm"; return poletidePhaseAt197((G.time||0)%poletideCycleS197()); }
 function polePhaseLeftS197(){ if(!G) return 0; const x=(G.time||0)%poletideCycleS197(); const ph=poletidePhaseAt197(x); if(ph==="calm") return Math.max(0, poletideCalmS197()-x); if(ph==="tele") return Math.max(0, poletideCalmS197()+poletideTeleS197()-x); return Math.max(0, poletideCycleS197()-x); }
 function poleLeanAng197(){ if(!G) return 0; return (Math.floor((G.time||0)/poletideCycleS197())%8)*Math.PI/4; } /* WAVE-197-CHICKASAW：桿傾方向每輪轉八方之一（telegraph 箭頭同漂移同一把尺） */
@@ -44718,7 +44721,7 @@ function pawState196(){ if(!G) return null; if(!G.paw196) G.paw196={ blast:null,
 function pawneetideTeleS196(){ return (gearTier("weiping196")>0)? PAWNEE196.pawneetide196.gearTeleS : PAWNEE196.pawneetide196.teleS; }
 function pawneetideCycleS196(){ return PAWNEE196.pawneetide196.cycleS; }
 function pawneetidePressureS196(){ return PAWNEE196.pawneetide196.cycleS - pawneetideTeleS196() - PAWNEE196.pawneetide196.windowS; }
-function pawneetidePhaseAt196(x){ if(x<pawneetidePressureS196()) return "pressure"; if(x<pawneetidePressureS196()+pawneetideTeleS196()) return "tele"; return "window"; }
+function pawneetidePhaseAt196(x){ return _nhPhaseAt3(x,()=>pawneetidePressureS196(),()=>pawneetideTeleS196(),"pressure","tele","window"); }
 function pawPawneetidePhase196(){ if(!G||!pawGateOpen196()) return "calm"; return pawneetidePhaseAt196((G.time||0)%pawneetideCycleS196()); }
 function pawneetidePhaseLeftS196(){ if(!G) return 0; const x=(G.time||0)%pawneetideCycleS196(); const ph=pawneetidePhaseAt196(x); if(ph==="pressure") return Math.max(0, pawneetidePressureS196()-x); if(ph==="tele") return Math.max(0, pawneetidePressureS196()+pawneetideTeleS196()-x); return Math.max(0, pawneetideCycleS196()-x); }
 function pawneetideDps196(){ let d=PAWNEE196.pawneetide196.dps; if(gearTier("caiping196")>0) d=Math.min(d, PAWNEE196.pawneetide196.gearDps); if(hasRuneCond("pawneetideWard196")) d=Math.min(d, PAWNEE196.pawneetide196.runeDps); return d; }
@@ -44812,7 +44815,7 @@ function zunState195(){ if(!G) return null; if(!G.zun195) G.zun195={ blast:null,
 function zunitideTeleS195(){ return (gearTier("weitai195")>0)? ZUNI195.zunitide195.gearTeleS : ZUNI195.zunitide195.teleS; }
 function zunitideCycleS195(){ return ZUNI195.zunitide195.cycleS; }
 function zunitidePressureS195(){ return ZUNI195.zunitide195.cycleS - zunitideTeleS195() - ZUNI195.zunitide195.windowS; }
-function zunitidePhaseAt195(x){ if(x<zunitidePressureS195()) return "pressure"; if(x<zunitidePressureS195()+zunitideTeleS195()) return "tele"; return "window"; }
+function zunitidePhaseAt195(x){ return _nhPhaseAt3(x,()=>zunitidePressureS195(),()=>zunitideTeleS195(),"pressure","tele","window"); }
 function zunZunitidePhase195(){ if(!G||!zunGateOpen195()) return "calm"; return zunitidePhaseAt195((G.time||0)%zunitideCycleS195()); }
 function zunitidePhaseLeftS195(){ if(!G) return 0; const x=(G.time||0)%zunitideCycleS195(); const ph=zunitidePhaseAt195(x); if(ph==="pressure") return Math.max(0, zunitidePressureS195()-x); if(ph==="tele") return Math.max(0, zunitidePressureS195()+zunitideTeleS195()-x); return Math.max(0, zunitideCycleS195()-x); }
 function zunitideDps195(){ let d=ZUNI195.zunitide195.dps; if(gearTier("caitai195")>0) d=Math.min(d, ZUNI195.zunitide195.gearDps); if(hasRuneCond("zunitideWard195")) d=Math.min(d, ZUNI195.zunitide195.runeDps); return d; }
@@ -44910,7 +44913,7 @@ function purState194(){ if(!G) return null; if(!G.pur194) G.pur194={ blast:null,
 function coppertideTeleS194(){ return (gearTier("weixiu194")>0)? PUREPECHA194.coppertide194.gearTeleS : PUREPECHA194.coppertide194.teleS; }
 function coppertideCycleS194(){ return PUREPECHA194.coppertide194.cycleS; }
 function coppertidePressureS194(){ return PUREPECHA194.coppertide194.cycleS - coppertideTeleS194() - PUREPECHA194.coppertide194.windowS; }
-function coppertidePhaseAt194(x){ if(x<coppertidePressureS194()) return "pressure"; if(x<coppertidePressureS194()+coppertideTeleS194()) return "tele"; return "window"; }
+function coppertidePhaseAt194(x){ return _nhPhaseAt3(x,()=>coppertidePressureS194(),()=>coppertideTeleS194(),"pressure","tele","window"); }
 function purCoppertidePhase194(){ if(!G||!purGateOpen194()) return "calm"; return coppertidePhaseAt194((G.time||0)%coppertideCycleS194()); }
 function coppertidePhaseLeftS194(){ if(!G) return 0; const x=(G.time||0)%coppertideCycleS194(); const ph=coppertidePhaseAt194(x); if(ph==="pressure") return Math.max(0, coppertidePressureS194()-x); if(ph==="tele") return Math.max(0, coppertidePressureS194()+coppertideTeleS194()-x); return Math.max(0, coppertideCycleS194()-x); }
 function coppertideDps194(){ let d=PUREPECHA194.coppertide194.dps; if(gearTier("caixiu194")>0) d=Math.min(d, PUREPECHA194.coppertide194.gearDps); if(hasRuneCond("coppertideWard194")) d=Math.min(d, PUREPECHA194.coppertide194.runeDps); return d; }
@@ -45008,7 +45011,7 @@ function cheState193(){ if(!G) return null; if(!G.che193) G.che193={ blast:null,
 function firetideTeleS193(){ return (gearTier("weidian193")>0)? CHECHEN193.firetide193.gearTeleS : CHECHEN193.firetide193.teleS; }
 function firetideCycleS193(){ return CHECHEN193.firetide193.cycleS; }
 function firetidePressureS193(){ return CHECHEN193.firetide193.cycleS - firetideTeleS193() - CHECHEN193.firetide193.windowS; }
-function firetidePhaseAt193(x){ if(x<firetidePressureS193()) return "pressure"; if(x<firetidePressureS193()+firetideTeleS193()) return "tele"; return "window"; }
+function firetidePhaseAt193(x){ return _nhPhaseAt3(x,()=>firetidePressureS193(),()=>firetideTeleS193(),"pressure","tele","window"); }
 function cheFiretidePhase193(){ if(!G||!cheGateOpen193()) return "calm"; return firetidePhaseAt193((G.time||0)%firetideCycleS193()); }
 function firetidePhaseLeftS193(){ if(!G) return 0; const x=(G.time||0)%firetideCycleS193(); const ph=firetidePhaseAt193(x); if(ph==="pressure") return Math.max(0, firetidePressureS193()-x); if(ph==="tele") return Math.max(0, firetidePressureS193()+firetideTeleS193()-x); return Math.max(0, firetideCycleS193()-x); }
 function firetideDps193(){ let d=CHECHEN193.firetide193.dps; if(gearTier("caidian193")>0) d=Math.min(d, CHECHEN193.firetide193.gearDps); if(hasRuneCond("firetideWard193")) d=Math.min(d, CHECHEN193.firetide193.runeDps); return d; }
@@ -45106,7 +45109,7 @@ function abkState192(){ if(!G) return null; if(!G.abk192) G.abk192={ blast:null,
 function blacktideTeleS192(){ return (gearTier("weimo192")>0)? ABKHAZ192.blacktide192.gearTeleS : ABKHAZ192.blacktide192.teleS; }
 function blacktideCycleS192(){ return ABKHAZ192.blacktide192.cycleS; }
 function blacktidePressureS192(){ return ABKHAZ192.blacktide192.cycleS - blacktideTeleS192() - ABKHAZ192.blacktide192.windowS; }
-function blacktidePhaseAt192(x){ if(x<blacktidePressureS192()) return "pressure"; if(x<blacktidePressureS192()+blacktideTeleS192()) return "tele"; return "window"; }
+function blacktidePhaseAt192(x){ return _nhPhaseAt3(x,()=>blacktidePressureS192(),()=>blacktideTeleS192(),"pressure","tele","window"); }
 function abkBlacktidePhase192(){ if(!G||!abkGateOpen192()) return "calm"; return blacktidePhaseAt192((G.time||0)%blacktideCycleS192()); }
 function blacktidePhaseLeftS192(){ if(!G) return 0; const x=(G.time||0)%blacktideCycleS192(); const ph=blacktidePhaseAt192(x); if(ph==="pressure") return Math.max(0, blacktidePressureS192()-x); if(ph==="tele") return Math.max(0, blacktidePressureS192()+blacktideTeleS192()-x); return Math.max(0, blacktideCycleS192()-x); }
 function blacktideDps192(){ let d=ABKHAZ192.blacktide192.dps; if(gearTier("caimo192")>0) d=Math.min(d, ABKHAZ192.blacktide192.gearDps); if(hasRuneCond("blacktideWard192")) d=Math.min(d, ABKHAZ192.blacktide192.runeDps); return d; }
@@ -45203,7 +45206,7 @@ function kyrState191(){ if(!G) return null; if(!G.kyr191) G.kyr191={ blast:null,
 function wartideTeleS191(){ return (gearTier("weiying191")>0)? KYRGYZ191.wartide191.gearTeleS : KYRGYZ191.wartide191.teleS; }
 function wartideCycleS191(){ return KYRGYZ191.wartide191.cycleS; }
 function wartidePressureS191(){ return KYRGYZ191.wartide191.cycleS - wartideTeleS191() - KYRGYZ191.wartide191.windowS; }
-function wartidePhaseAt191(x){ if(x<wartidePressureS191()) return "pressure"; if(x<wartidePressureS191()+wartideTeleS191()) return "tele"; return "window"; }
+function wartidePhaseAt191(x){ return _nhPhaseAt3(x,()=>wartidePressureS191(),()=>wartideTeleS191(),"pressure","tele","window"); }
 function kyrWartidePhase191(){ if(!G||!kyrGateOpen191()) return "calm"; return wartidePhaseAt191((G.time||0)%wartideCycleS191()); }
 function wartidePhaseLeftS191(){ if(!G) return 0; const x=(G.time||0)%wartideCycleS191(); const ph=wartidePhaseAt191(x); if(ph==="pressure") return Math.max(0, wartidePressureS191()-x); if(ph==="tele") return Math.max(0, wartidePressureS191()+wartideTeleS191()-x); return Math.max(0, wartideCycleS191()-x); }
 function wartideDps191(){ let d=KYRGYZ191.wartide191.dps; if(gearTier("caiying191")>0) d=Math.min(d, KYRGYZ191.wartide191.gearDps); if(hasRuneCond("wartideWard191")) d=Math.min(d, KYRGYZ191.wartide191.runeDps); return d; }
@@ -45297,7 +45300,7 @@ function nuuState190(){ if(!G) return null; if(!G.nuu190) G.nuu190={ blast:null,
 function mingtideTeleS190(){ return (gearTier("weiming190")>0)? NUUCHAHNULTH190.mingtide190.gearTeleS : NUUCHAHNULTH190.mingtide190.teleS; }
 function mingtideCycleS190(){ return NUUCHAHNULTH190.mingtide190.cycleS; }
 function mingtidePressureS190(){ return NUUCHAHNULTH190.mingtide190.cycleS - mingtideTeleS190() - NUUCHAHNULTH190.mingtide190.windowS; }
-function mingtidePhaseAt190(x){ if(x<mingtidePressureS190()) return "pressure"; if(x<mingtidePressureS190()+mingtideTeleS190()) return "tele"; return "window"; }
+function mingtidePhaseAt190(x){ return _nhPhaseAt3(x,()=>mingtidePressureS190(),()=>mingtideTeleS190(),"pressure","tele","window"); }
 function nuuMingtidePhase190(){ if(!G||!nuuGateOpen190()) return "calm"; return mingtidePhaseAt190((G.time||0)%mingtideCycleS190()); }
 function mingtidePhaseLeftS190(){ if(!G) return 0; const x=(G.time||0)%mingtideCycleS190(); const ph=mingtidePhaseAt190(x); if(ph==="pressure") return Math.max(0, mingtidePressureS190()-x); if(ph==="tele") return Math.max(0, mingtidePressureS190()+mingtideTeleS190()-x); return Math.max(0, mingtideCycleS190()-x); }
 function mingtideDps190(){ let d=NUUCHAHNULTH190.mingtide190.dps; if(gearTier("caiming190")>0) d=Math.min(d, NUUCHAHNULTH190.mingtide190.gearDps); if(hasRuneCond("minglingWard190")) d=Math.min(d, NUUCHAHNULTH190.mingtide190.runeDps); return d; }
@@ -45391,7 +45394,7 @@ function kwakState189(){ if(!G) return null; if(!G.kwak189) G.kwak189={ blast:nu
 function dualtideTeleS189(){ return (gearTier("weitong189")>0)? KWAK189.dualtide189.gearTeleS : KWAK189.dualtide189.teleS; }
 function dualtideCycleS189(){ return KWAK189.dualtide189.cycleS; }
 function dualtidePressureS189(){ return KWAK189.dualtide189.cycleS - dualtideTeleS189() - KWAK189.dualtide189.windowS; }
-function dualtidePhaseAt189(x){ if(x<dualtidePressureS189()) return "pressure"; if(x<dualtidePressureS189()+dualtideTeleS189()) return "tele"; return "window"; }
+function dualtidePhaseAt189(x){ return _nhPhaseAt3(x,()=>dualtidePressureS189(),()=>dualtideTeleS189(),"pressure","tele","window"); }
 function kwakDualtidePhase189(){ if(!G||!kwakGateOpen189()) return "calm"; return dualtidePhaseAt189((G.time||0)%dualtideCycleS189()); }
 function dualtidePhaseLeftS189(){ if(!G) return 0; const x=(G.time||0)%dualtideCycleS189(); const ph=dualtidePhaseAt189(x); if(ph==="pressure") return Math.max(0, dualtidePressureS189()-x); if(ph==="tele") return Math.max(0, dualtidePressureS189()+dualtideTeleS189()-x); return Math.max(0, dualtideCycleS189()-x); }
 function dualtideDps189(){ let d=KWAK189.dualtide189.dps; if(gearTier("caitong189")>0) d=Math.min(d, KWAK189.dualtide189.gearDps); if(hasRuneCond("thunderlingWard189")) d=Math.min(d, KWAK189.dualtide189.runeDps); return d; }
@@ -45485,7 +45488,7 @@ function tlingitState188(){ if(!G) return null; if(!G.tlingit188) G.tlingit188={
 function totemtideTeleS188(){ return (gearTier("weijiang188")>0)? TLINGIT188.totemtide188.gearTeleS : TLINGIT188.totemtide188.teleS; }
 function totemtideCycleS188(){ return TLINGIT188.totemtide188.cycleS; }
 function totemtidePressureS188(){ return TLINGIT188.totemtide188.cycleS - totemtideTeleS188() - TLINGIT188.totemtide188.windowS; }
-function totemtidePhaseAt188(x){ if(x<totemtidePressureS188()) return "pressure"; if(x<totemtidePressureS188()+totemtideTeleS188()) return "tele"; return "window"; }
+function totemtidePhaseAt188(x){ return _nhPhaseAt3(x,()=>totemtidePressureS188(),()=>totemtideTeleS188(),"pressure","tele","window"); }
 function tlingitTotemtidePhase188(){ if(!G||!tlingitGateOpen188()) return "calm"; return totemtidePhaseAt188((G.time||0)%totemtideCycleS188()); }
 function totemtidePhaseLeftS188(){ if(!G) return 0; const x=(G.time||0)%totemtideCycleS188(); const ph=totemtidePhaseAt188(x); if(ph==="pressure") return Math.max(0, totemtidePressureS188()-x); if(ph==="tele") return Math.max(0, totemtidePressureS188()+totemtideTeleS188()-x); return Math.max(0, totemtideCycleS188()-x); }
 function totemtideDps188(){ let d=TLINGIT188.totemtide188.dps; if(gearTier("caijiang188")>0) d=Math.min(d, TLINGIT188.totemtide188.gearDps); if(hasRuneCond("whalelingWard188")) d=Math.min(d, TLINGIT188.totemtide188.runeDps); return d; }
@@ -45578,7 +45581,7 @@ function yupikState187(){ if(!G) return null; if(!G.yupik187) G.yupik187={ blast
 function drifticeTeleS187(){ return (gearTier("weifin187")>0)? YUPIK187.driftice187.gearTeleS : YUPIK187.driftice187.teleS; }
 function drifticeCycleS187(){ return YUPIK187.driftice187.cycleS; }
 function drifticePressureS187(){ return YUPIK187.driftice187.cycleS - drifticeTeleS187() - YUPIK187.driftice187.windowS; }
-function drifticePhaseAt187(x){ if(x<drifticePressureS187()) return "pressure"; if(x<drifticePressureS187()+drifticeTeleS187()) return "tele"; return "window"; }
+function drifticePhaseAt187(x){ return _nhPhaseAt3(x,()=>drifticePressureS187(),()=>drifticeTeleS187(),"pressure","tele","window"); }
 function yupikDrifticePhase187(){ if(!G||!yupikGateOpen187()) return "calm"; return drifticePhaseAt187((G.time||0)%drifticeCycleS187()); }
 function drifticePhaseLeftS187(){ if(!G) return 0; const x=(G.time||0)%drifticeCycleS187(); const ph=drifticePhaseAt187(x); if(ph==="pressure") return Math.max(0, drifticePressureS187()-x); if(ph==="tele") return Math.max(0, drifticePressureS187()+drifticeTeleS187()-x); return Math.max(0, drifticeCycleS187()-x); }
 function drifticeDps187(){ let d=YUPIK187.driftice187.dps; if(gearTier("caifin187")>0) d=Math.min(d, YUPIK187.driftice187.gearDps); if(hasRuneCond("tuunlingWard187")) d=Math.min(d, YUPIK187.driftice187.runeDps); return d; }
@@ -45671,7 +45674,7 @@ function itelmenState186(){ if(!G) return null; if(!G.itelmen186) G.itelmen186={
 function eruptionTeleS186(){ return (gearTier("weirong186")>0)? ITELMEN186.eruption186.gearTeleS : ITELMEN186.eruption186.teleS; }
 function eruptionCycleS186(){ return ITELMEN186.eruption186.cycleS; }
 function eruptionPressureS186(){ return ITELMEN186.eruption186.cycleS - eruptionTeleS186() - ITELMEN186.eruption186.windowS; }
-function eruptionPhaseAt186(x){ if(x<eruptionPressureS186()) return "pressure"; if(x<eruptionPressureS186()+eruptionTeleS186()) return "tele"; return "window"; }
+function eruptionPhaseAt186(x){ return _nhPhaseAt3(x,()=>eruptionPressureS186(),()=>eruptionTeleS186(),"pressure","tele","window"); }
 function itelmenEruptionPhase186(){ if(!G||!itelmenGateOpen186()) return "calm"; return eruptionPhaseAt186((G.time||0)%eruptionCycleS186()); }
 function eruptionPhaseLeftS186(){ if(!G) return 0; const x=(G.time||0)%eruptionCycleS186(); const ph=eruptionPhaseAt186(x); if(ph==="pressure") return Math.max(0, eruptionPressureS186()-x); if(ph==="tele") return Math.max(0, eruptionPressureS186()+eruptionTeleS186()-x); return Math.max(0, eruptionCycleS186()-x); }
 function eruptionDps186(){ let d=ITELMEN186.eruption186.dps; if(gearTier("cairong186")>0) d=Math.min(d, ITELMEN186.eruption186.gearDps); if(hasRuneCond("salmonlingWard186")) d=Math.min(d, ITELMEN186.eruption186.runeDps); return d; }
@@ -45763,7 +45766,7 @@ function aleutState185(){ if(!G) return null; if(!G.aleut185) G.aleut185={ blast
 function fogtideTeleS185(){ return (gearTier("weiwu185")>0)? ALEUT185.fogtide185.gearTeleS : ALEUT185.fogtide185.teleS; }
 function fogtideCycleS185(){ return ALEUT185.fogtide185.cycleS; }
 function fogtidePressureS185(){ return ALEUT185.fogtide185.cycleS - fogtideTeleS185() - ALEUT185.fogtide185.windowS; }
-function fogtidePhaseAt185(x){ if(x<fogtidePressureS185()) return "pressure"; if(x<fogtidePressureS185()+fogtideTeleS185()) return "tele"; return "window"; }
+function fogtidePhaseAt185(x){ return _nhPhaseAt3(x,()=>fogtidePressureS185(),()=>fogtideTeleS185(),"pressure","tele","window"); }
 function aleutFogtidePhase185(){ if(!G||!aleutGateOpen185()) return "calm"; return fogtidePhaseAt185((G.time||0)%fogtideCycleS185()); }
 function fogtidePhaseLeftS185(){ if(!G) return 0; const x=(G.time||0)%fogtideCycleS185(); const ph=fogtidePhaseAt185(x); if(ph==="pressure") return Math.max(0, fogtidePressureS185()-x); if(ph==="tele") return Math.max(0, fogtidePressureS185()+fogtideTeleS185()-x); return Math.max(0, fogtideCycleS185()-x); }
 function fogtideDps185(){ let d=ALEUT185.fogtide185.dps; if(gearTier("caiwu185")>0) d=Math.min(d, ALEUT185.fogtide185.gearDps); if(hasRuneCond("foglingWard185")) d=Math.min(d, ALEUT185.fogtide185.runeDps); return d; }
@@ -45855,7 +45858,7 @@ function koryakState184(){ if(!G) return null; if(!G.koryak184) G.koryak184={ bl
 function volcanotideTeleS184(){ return (gearTier("weiya184")>0)? KORYAK184.volcanotide184.gearTeleS : KORYAK184.volcanotide184.teleS; }
 function volcanotideCycleS184(){ return KORYAK184.volcanotide184.cycleS; }
 function volcanotidePressureS184(){ return KORYAK184.volcanotide184.cycleS - volcanotideTeleS184() - KORYAK184.volcanotide184.windowS; }
-function volcanotidePhaseAt184(x){ if(x<volcanotidePressureS184()) return "pressure"; if(x<volcanotidePressureS184()+volcanotideTeleS184()) return "tele"; return "window"; }
+function volcanotidePhaseAt184(x){ return _nhPhaseAt3(x,()=>volcanotidePressureS184(),()=>volcanotideTeleS184(),"pressure","tele","window"); }
 function koryakVolcanotidePhase184(){ if(!G||!koryakGateOpen184()) return "calm"; return volcanotidePhaseAt184((G.time||0)%volcanotideCycleS184()); }
 function volcanotidePhaseLeftS184(){ if(!G) return 0; const x=(G.time||0)%volcanotideCycleS184(); const ph=volcanotidePhaseAt184(x); if(ph==="pressure") return Math.max(0, volcanotidePressureS184()-x); if(ph==="tele") return Math.max(0, volcanotidePressureS184()+volcanotideTeleS184()-x); return Math.max(0, volcanotideCycleS184()-x); }
 function volcanotideDps184(){ let d=KORYAK184.volcanotide184.dps; if(gearTier("caiya184")>0) d=Math.min(d, KORYAK184.volcanotide184.gearDps); if(hasRuneCond("ravenlingWard184")) d=Math.min(d, KORYAK184.volcanotide184.runeDps); return d; }
@@ -45947,7 +45950,7 @@ function selkupState183(){ if(!G) return null; if(!G.selkup183) G.selkup183={ bl
 function foresttideTeleS183(){ return (gearTier("weihe183")>0)? SELKUP183.foresttide183.gearTeleS : SELKUP183.foresttide183.teleS; }
 function foresttideCycleS183(){ return SELKUP183.foresttide183.cycleS; }
 function foresttidePressureS183(){ return SELKUP183.foresttide183.cycleS - foresttideTeleS183() - SELKUP183.foresttide183.windowS; }
-function foresttidePhaseAt183(x){ if(x<foresttidePressureS183()) return "pressure"; if(x<foresttidePressureS183()+foresttideTeleS183()) return "tele"; return "window"; }
+function foresttidePhaseAt183(x){ return _nhPhaseAt3(x,()=>foresttidePressureS183(),()=>foresttideTeleS183(),"pressure","tele","window"); }
 function selkupForesttidePhase183(){ if(!G||!selkupGateOpen183()) return "calm"; return foresttidePhaseAt183((G.time||0)%foresttideCycleS183()); }
 function foresttidePhaseLeftS183(){ if(!G) return 0; const x=(G.time||0)%foresttideCycleS183(); const ph=foresttidePhaseAt183(x); if(ph==="pressure") return Math.max(0, foresttidePressureS183()-x); if(ph==="tele") return Math.max(0, foresttidePressureS183()+foresttideTeleS183()-x); return Math.max(0, foresttideCycleS183()-x); }
 function foresttideDps183(){ let d=SELKUP183.foresttide183.dps; if(gearTier("cahe183")>0) d=Math.min(d, SELKUP183.foresttide183.gearDps); if(hasRuneCond("riverlingWard183")) d=Math.min(d, SELKUP183.foresttide183.runeDps); return d; }
@@ -46039,7 +46042,7 @@ function nenetsState182(){ if(!G) return null; if(!G.nenets182) G.nenets182={ bl
 function icetideTeleS182(){ return (gearTier("weibing182")>0)? NENETS182.icetide182.gearTeleS : NENETS182.icetide182.teleS; }
 function icetideCycleS182(){ return NENETS182.icetide182.cycleS; }
 function icetidePressureS182(){ return NENETS182.icetide182.cycleS - icetideTeleS182() - NENETS182.icetide182.windowS; }
-function icetidePhaseAt182(x){ if(x<icetidePressureS182()) return "pressure"; if(x<icetidePressureS182()+icetideTeleS182()) return "tele"; return "window"; }
+function icetidePhaseAt182(x){ return _nhPhaseAt3(x,()=>icetidePressureS182(),()=>icetideTeleS182(),"pressure","tele","window"); }
 function nenetsIcetidePhase182(){ if(!G||!nenetsGateOpen182()) return "calm"; return icetidePhaseAt182((G.time||0)%icetideCycleS182()); }
 function icetidePhaseLeftS182(){ if(!G) return 0; const x=(G.time||0)%icetideCycleS182(); const ph=icetidePhaseAt182(x); if(ph==="pressure") return Math.max(0, icetidePressureS182()-x); if(ph==="tele") return Math.max(0, icetidePressureS182()+icetideTeleS182()-x); return Math.max(0, icetideCycleS182()-x); }
 function icetideDps182(){ let d=NENETS182.icetide182.dps; if(gearTier("caibing182")>0) d=Math.min(d, NENETS182.icetide182.gearDps); if(hasRuneCond("icelingWard182")) d=Math.min(d, NENETS182.icetide182.runeDps); return d; }
@@ -46131,7 +46134,7 @@ function nganasanState181(){ if(!G) return null; if(!G.nganasan181) G.nganasan18
 function tundratideTeleS181(){ return (gearTier("weitai181")>0)? NGANASAN181.tundratide181.gearTeleS : NGANASAN181.tundratide181.teleS; }
 function tundratideCycleS181(){ return NGANASAN181.tundratide181.cycleS; }
 function tundratidePressureS181(){ return NGANASAN181.tundratide181.cycleS - tundratideTeleS181() - NGANASAN181.tundratide181.windowS; }
-function tundratidePhaseAt181(x){ if(x<tundratidePressureS181()) return "pressure"; if(x<tundratidePressureS181()+tundratideTeleS181()) return "tele"; return "window"; }
+function tundratidePhaseAt181(x){ return _nhPhaseAt3(x,()=>tundratidePressureS181(),()=>tundratideTeleS181(),"pressure","tele","window"); }
 function nganasanTundratidePhase181(){ if(!G||!nganasanGateOpen181()) return "calm"; return tundratidePhaseAt181((G.time||0)%tundratideCycleS181()); }
 function tundratidePhaseLeftS181(){ if(!G) return 0; const x=(G.time||0)%tundratideCycleS181(); const ph=tundratidePhaseAt181(x); if(ph==="pressure") return Math.max(0, tundratidePressureS181()-x); if(ph==="tele") return Math.max(0, tundratidePressureS181()+tundratideTeleS181()-x); return Math.max(0, tundratideCycleS181()-x); }
 function tundratideDps181(){ let d=NGANASAN181.tundratide181.dps; if(gearTier("caotai181")>0) d=Math.min(d, NGANASAN181.tundratide181.gearDps); if(hasRuneCond("tailingWard181")) d=Math.min(d, NGANASAN181.tundratide181.runeDps); return d; }
@@ -46223,7 +46226,7 @@ function uiltaState180(){ if(!G) return null; if(!G.uilta180) G.uilta180={ blast
 function seatideTeleS180(){ return (gearTier("weilu180")>0)? UILTA180.seatide180.gearTeleS : UILTA180.seatide180.teleS; }
 function seatideCycleS180(){ return UILTA180.seatide180.cycleS; }
 function seatidePressureS180(){ return UILTA180.seatide180.cycleS - seatideTeleS180() - UILTA180.seatide180.windowS; }
-function seatidePhaseAt180(x){ if(x<seatidePressureS180()) return "pressure"; if(x<seatidePressureS180()+seatideTeleS180()) return "tele"; return "window"; }
+function seatidePhaseAt180(x){ return _nhPhaseAt3(x,()=>seatidePressureS180(),()=>seatideTeleS180(),"pressure","tele","window"); }
 function uiltaSeatidePhase180(){ if(!G||!uiltaGateOpen180()) return "calm"; return seatidePhaseAt180((G.time||0)%seatideCycleS180()); }
 function seatidePhaseLeftS180(){ if(!G) return 0; const x=(G.time||0)%seatideCycleS180(); const ph=seatidePhaseAt180(x); if(ph==="pressure") return Math.max(0, seatidePressureS180()-x); if(ph==="tele") return Math.max(0, seatidePressureS180()+seatideTeleS180()-x); return Math.max(0, seatideCycleS180()-x); }
 function seatideDps180(){ let d=UILTA180.seatide180.dps; if(gearTier("caolu180")>0) d=Math.min(d, UILTA180.seatide180.gearDps); if(hasRuneCond("deerlingWard180")) d=Math.min(d, UILTA180.seatide180.runeDps); return d; }
@@ -46315,7 +46318,7 @@ function udegeState179(){ if(!G) return null; if(!G.udege179) G.udege179={ blast
 function bikintideTeleS179(){ return (gearTier("weibi179")>0)? UDEGE179.bikintide179.gearTeleS : UDEGE179.bikintide179.teleS; }
 function bikintideCycleS179(){ return UDEGE179.bikintide179.cycleS; }
 function bikintidePressureS179(){ return UDEGE179.bikintide179.cycleS - bikintideTeleS179() - UDEGE179.bikintide179.windowS; }
-function bikintidePhaseAt179(x){ if(x<bikintidePressureS179()) return "pressure"; if(x<bikintidePressureS179()+bikintideTeleS179()) return "tele"; return "window"; }
+function bikintidePhaseAt179(x){ return _nhPhaseAt3(x,()=>bikintidePressureS179(),()=>bikintideTeleS179(),"pressure","tele","window"); }
 function udegeBikintidePhase179(){ if(!G||!udegeGateOpen179()) return "calm"; return bikintidePhaseAt179((G.time||0)%bikintideCycleS179()); }
 function bikintidePhaseLeftS179(){ if(!G) return 0; const x=(G.time||0)%bikintideCycleS179(); const ph=bikintidePhaseAt179(x); if(ph==="pressure") return Math.max(0, bikintidePressureS179()-x); if(ph==="tele") return Math.max(0, bikintidePressureS179()+bikintideTeleS179()-x); return Math.max(0, bikintideCycleS179()-x); }
 function bikintideDps179(){ let d=UDEGE179.bikintide179.dps; if(gearTier("caibi179")>0) d=Math.min(d, UDEGE179.bikintide179.gearDps); if(hasRuneCond("bikinWard179")) d=Math.min(d, UDEGE179.bikintide179.runeDps); return d; }
@@ -46407,7 +46410,7 @@ function negidalState178(){ if(!G) return null; if(!G.negidal178) G.negidal178={
 function amguntideTeleS178(){ return (gearTier("weia178")>0)? NEGIDAL178.amguntide178.gearTeleS : NEGIDAL178.amguntide178.teleS; }
 function amguntideCycleS178(){ return NEGIDAL178.amguntide178.cycleS; }
 function amguntidePressureS178(){ return NEGIDAL178.amguntide178.cycleS - amguntideTeleS178() - NEGIDAL178.amguntide178.windowS; }
-function amguntidePhaseAt178(x){ if(x<amguntidePressureS178()) return "pressure"; if(x<amguntidePressureS178()+amguntideTeleS178()) return "tele"; return "window"; }
+function amguntidePhaseAt178(x){ return _nhPhaseAt3(x,()=>amguntidePressureS178(),()=>amguntideTeleS178(),"pressure","tele","window"); }
 function negidalAmguntidePhase178(){ if(!G||!negidalGateOpen178()) return "calm"; return amguntidePhaseAt178((G.time||0)%amguntideCycleS178()); }
 function amguntidePhaseLeftS178(){ if(!G) return 0; const x=(G.time||0)%amguntideCycleS178(); const ph=amguntidePhaseAt178(x); if(ph==="pressure") return Math.max(0, amguntidePressureS178()-x); if(ph==="tele") return Math.max(0, amguntidePressureS178()+amguntideTeleS178()-x); return Math.max(0, amguntideCycleS178()-x); }
 function amguntideDps178(){ let d=NEGIDAL178.amguntide178.dps; if(gearTier("caia178")>0) d=Math.min(d, NEGIDAL178.amguntide178.gearDps); if(hasRuneCond("amgunWard178")) d=Math.min(d, NEGIDAL178.amguntide178.runeDps); return d; }
@@ -46498,7 +46501,7 @@ function evenkiState177(){ if(!G) return null; if(!G.evenki177) G.evenki177={ bl
 function xuntiaoTeleS177(){ return (gearTier("weixun177")>0)? EVENKI177.xuntiao177.gearTeleS : EVENKI177.xuntiao177.teleS; }
 function xuntiaoCycleS177(){ return EVENKI177.xuntiao177.cycleS; }
 function xuntiaoPressureS177(){ return EVENKI177.xuntiao177.cycleS - xuntiaoTeleS177() - EVENKI177.xuntiao177.windowS; }
-function xuntiaoPhaseAt177(x){ if(x<xuntiaoPressureS177()) return "pressure"; if(x<xuntiaoPressureS177()+xuntiaoTeleS177()) return "tele"; return "window"; }
+function xuntiaoPhaseAt177(x){ return _nhPhaseAt3(x,()=>xuntiaoPressureS177(),()=>xuntiaoTeleS177(),"pressure","tele","window"); }
 function evenkiXuntiaoPhase177(){ if(!G||!evenkiGateOpen177()) return "calm"; return xuntiaoPhaseAt177((G.time||0)%xuntiaoCycleS177()); }
 function xuntiaoPhaseLeftS177(){ if(!G) return 0; const x=(G.time||0)%xuntiaoCycleS177(); const ph=xuntiaoPhaseAt177(x); if(ph==="pressure") return Math.max(0, xuntiaoPressureS177()-x); if(ph==="tele") return Math.max(0, xuntiaoPressureS177()+xuntiaoTeleS177()-x); return Math.max(0, xuntiaoCycleS177()-x); }
 function xuntiaoDps177(){ let d=EVENKI177.xuntiao177.dps; if(gearTier("caixun177")>0) d=Math.min(d, EVENKI177.xuntiao177.gearDps); if(hasRuneCond("xunlingWard177")) d=Math.min(d, EVENKI177.xuntiao177.runeDps); return d; }
@@ -46589,7 +46592,7 @@ function oroqenState176(){ if(!G) return null; if(!G.oroqen176) G.oroqen176={ bl
 function shoutiaoTeleS176(){ return (gearTier("weishou176")>0)? OROQEN176.shoutiao176.gearTeleS : OROQEN176.shoutiao176.teleS; }
 function shoutiaoCycleS176(){ return OROQEN176.shoutiao176.cycleS; }
 function shoutiaoPressureS176(){ return OROQEN176.shoutiao176.cycleS - shoutiaoTeleS176() - OROQEN176.shoutiao176.windowS; }
-function shoutiaoPhaseAt176(x){ if(x<shoutiaoPressureS176()) return "pressure"; if(x<shoutiaoPressureS176()+shoutiaoTeleS176()) return "tele"; return "window"; }
+function shoutiaoPhaseAt176(x){ return _nhPhaseAt3(x,()=>shoutiaoPressureS176(),()=>shoutiaoTeleS176(),"pressure","tele","window"); }
 function oroqenShoutiaoPhase176(){ if(!G||!oroqenGateOpen176()) return "calm"; return shoutiaoPhaseAt176((G.time||0)%shoutiaoCycleS176()); }
 function shoutiaoPhaseLeftS176(){ if(!G) return 0; const x=(G.time||0)%shoutiaoCycleS176(); const ph=shoutiaoPhaseAt176(x); if(ph==="pressure") return Math.max(0, shoutiaoPressureS176()-x); if(ph==="tele") return Math.max(0, shoutiaoPressureS176()+shoutiaoTeleS176()-x); return Math.max(0, shoutiaoCycleS176()-x); }
 function shoutiaoDps176(){ let d=OROQEN176.shoutiao176.dps; if(gearTier("caishou176")>0) d=Math.min(d, OROQEN176.shoutiao176.gearDps); if(hasRuneCond("shoulingWard176")) d=Math.min(d, OROQEN176.shoutiao176.runeDps); return d; }
@@ -46680,7 +46683,7 @@ function ulchiState175(){ if(!G) return null; if(!G.ulchi175) G.ulchi175={ blast
 function huangtiaoTeleS175(){ return (gearTier("weihuang175")>0)? ULCHI175.huangtiao175.gearTeleS : ULCHI175.huangtiao175.teleS; }
 function huangtiaoCycleS175(){ return ULCHI175.huangtiao175.cycleS; }
 function huangtiaoPressureS175(){ return ULCHI175.huangtiao175.cycleS - huangtiaoTeleS175() - ULCHI175.huangtiao175.windowS; }
-function huangtiaoPhaseAt175(x){ if(x<huangtiaoPressureS175()) return "pressure"; if(x<huangtiaoPressureS175()+huangtiaoTeleS175()) return "tele"; return "window"; }
+function huangtiaoPhaseAt175(x){ return _nhPhaseAt3(x,()=>huangtiaoPressureS175(),()=>huangtiaoTeleS175(),"pressure","tele","window"); }
 function ulchiHuangtiaoPhase175(){ if(!G||!ulchiGateOpen175()) return "calm"; return huangtiaoPhaseAt175((G.time||0)%huangtiaoCycleS175()); }
 function huangtiaoPhaseLeftS175(){ if(!G) return 0; const x=(G.time||0)%huangtiaoCycleS175(); const ph=huangtiaoPhaseAt175(x); if(ph==="pressure") return Math.max(0, huangtiaoPressureS175()-x); if(ph==="tele") return Math.max(0, huangtiaoPressureS175()+huangtiaoTeleS175()-x); return Math.max(0, huangtiaoCycleS175()-x); }
 function huangtiaoDps175(){ let d=ULCHI175.huangtiao175.dps; if(gearTier("caihuang175")>0) d=Math.min(d, ULCHI175.huangtiao175.gearDps); if(hasRuneCond("huanglingWard175")) d=Math.min(d, ULCHI175.huangtiao175.runeDps); return d; }
@@ -46771,7 +46774,7 @@ function nanaiState174(){ if(!G) return null; if(!G.nanai174) G.nanai174={ blast
 function jintiaoTeleS174(){ return (gearTier("weijin174")>0)? NANAI174.jintiao174.gearTeleS : NANAI174.jintiao174.teleS; }
 function jintiaoCycleS174(){ return NANAI174.jintiao174.cycleS; }
 function jintiaoPressureS174(){ return NANAI174.jintiao174.cycleS - jintiaoTeleS174() - NANAI174.jintiao174.windowS; }
-function jintiaoPhaseAt174(x){ if(x<jintiaoPressureS174()) return "pressure"; if(x<jintiaoPressureS174()+jintiaoTeleS174()) return "tele"; return "window"; }
+function jintiaoPhaseAt174(x){ return _nhPhaseAt3(x,()=>jintiaoPressureS174(),()=>jintiaoTeleS174(),"pressure","tele","window"); }
 function nanaiGuitiaoPhase174(){ if(!G||!nanaiGateOpen174()) return "calm"; return jintiaoPhaseAt174((G.time||0)%jintiaoCycleS174()); }
 function jintiaoPhaseLeftS174(){ if(!G) return 0; const x=(G.time||0)%jintiaoCycleS174(); const ph=jintiaoPhaseAt174(x); if(ph==="pressure") return Math.max(0, jintiaoPressureS174()-x); if(ph==="tele") return Math.max(0, jintiaoPressureS174()+jintiaoTeleS174()-x); return Math.max(0, jintiaoCycleS174()-x); }
 function jintiaoDps174(){ let d=NANAI174.jintiao174.dps; if(gearTier("caijin174")>0) d=Math.min(d, NANAI174.jintiao174.gearDps); if(hasRuneCond("jinlingWard174")) d=Math.min(d, NANAI174.jintiao174.runeDps); return d; }
@@ -46862,7 +46865,7 @@ function nivkhState173(){ if(!G) return null; if(!G.nivkh173) G.nivkh173={ blast
 function guitiaoTeleS173(){ return (gearTier("weigui173")>0)? NIVKH173.guitiao173.gearTeleS : NIVKH173.guitiao173.teleS; }
 function guitiaoCycleS173(){ return NIVKH173.guitiao173.cycleS; }
 function guitiaoPressureS173(){ return NIVKH173.guitiao173.cycleS - guitiaoTeleS173() - NIVKH173.guitiao173.windowS; }
-function guitiaoPhaseAt173(x){ if(x<guitiaoPressureS173()) return "pressure"; if(x<guitiaoPressureS173()+guitiaoTeleS173()) return "tele"; return "window"; }
+function guitiaoPhaseAt173(x){ return _nhPhaseAt3(x,()=>guitiaoPressureS173(),()=>guitiaoTeleS173(),"pressure","tele","window"); }
 function nivkhGuitiaoPhase173(){ if(!G||!nivkhGateOpen173()) return "calm"; return guitiaoPhaseAt173((G.time||0)%guitiaoCycleS173()); }
 function guitiaoPhaseLeftS173(){ if(!G) return 0; const x=(G.time||0)%guitiaoCycleS173(); const ph=guitiaoPhaseAt173(x); if(ph==="pressure") return Math.max(0, guitiaoPressureS173()-x); if(ph==="tele") return Math.max(0, guitiaoPressureS173()+guitiaoTeleS173()-x); return Math.max(0, guitiaoCycleS173()-x); }
 function guitiaoDps173(){ let d=NIVKH173.guitiao173.dps; if(gearTier("caigui173")>0) d=Math.min(d, NIVKH173.guitiao173.gearDps); if(hasRuneCond("xiongkeWard173")) d=Math.min(d, NIVKH173.guitiao173.runeDps); return d; }
@@ -46953,7 +46956,7 @@ function buryatState172(){ if(!G) return null; if(!G.buryat172) G.buryat172={ bl
 function beichaoTeleS172(){ return (gearTier("weitian172")>0)? BURYAT172.beichao172.gearTeleS : BURYAT172.beichao172.teleS; }
 function beichaoCycleS172(){ return BURYAT172.beichao172.cycleS; }
 function beichaoPressureS172(){ return BURYAT172.beichao172.cycleS - beichaoTeleS172() - BURYAT172.beichao172.windowS; }
-function beichaoPhaseAt172(x){ if(x<beichaoPressureS172()) return "pressure"; if(x<beichaoPressureS172()+beichaoTeleS172()) return "tele"; return "window"; }
+function beichaoPhaseAt172(x){ return _nhPhaseAt3(x,()=>beichaoPressureS172(),()=>beichaoTeleS172(),"pressure","tele","window"); }
 function buryatBeichaoPhase172(){ if(!G||!buryatGateOpen172()) return "calm"; return beichaoPhaseAt172((G.time||0)%beichaoCycleS172()); }
 function beichaoPhaseLeftS172(){ if(!G) return 0; const x=(G.time||0)%beichaoCycleS172(); const ph=beichaoPhaseAt172(x); if(ph==="pressure") return Math.max(0, beichaoPressureS172()-x); if(ph==="tele") return Math.max(0, beichaoPressureS172()+beichaoTeleS172()-x); return Math.max(0, beichaoCycleS172()-x); }
 function beichaoDps172(){ let d=BURYAT172.beichao172.dps; if(gearTier("caitian172")>0) d=Math.min(d, BURYAT172.beichao172.gearDps); if(hasRuneCond("bailingWard172")) d=Math.min(d, BURYAT172.beichao172.runeDps); return d; }
@@ -47044,7 +47047,7 @@ function chukchiState171(){ if(!G) return null; if(!G.chukchi171) G.chukchi171={
 function yayuTeleS171(){ return (gearTier("shouchen171")>0)? CHUKCHI171.yayu171.gearTeleS : CHUKCHI171.yayu171.teleS; }
 function yayuCycleS171(){ return CHUKCHI171.yayu171.cycleS; }
 function yayuPressureS171(){ return CHUKCHI171.yayu171.cycleS - yayuTeleS171() - CHUKCHI171.yayu171.windowS; }
-function yayuPhaseAt171(x){ if(x<yayuPressureS171()) return "pressure"; if(x<yayuPressureS171()+yayuTeleS171()) return "tele"; return "window"; }
+function yayuPhaseAt171(x){ return _nhPhaseAt3(x,()=>yayuPressureS171(),()=>yayuTeleS171(),"pressure","tele","window"); }
 function chukchiYayuPhase171(){ if(!G||!chukchiGateOpen171()) return "calm"; return yayuPhaseAt171((G.time||0)%yayuCycleS171()); }
 function yayuPhaseLeftS171(){ if(!G) return 0; const x=(G.time||0)%yayuCycleS171(); const ph=yayuPhaseAt171(x); if(ph==="pressure") return Math.max(0, yayuPressureS171()-x); if(ph==="tele") return Math.max(0, yayuPressureS171()+yayuTeleS171()-x); return Math.max(0, yayuCycleS171()-x); }
 function yayuDps171(){ let d=CHUKCHI171.yayu171.dps; if(gearTier("caichen171")>0) d=Math.min(d, CHUKCHI171.yayu171.gearDps); if(hasRuneCond("jixingWard171")) d=Math.min(d, CHUKCHI171.yayu171.runeDps); return d; }
@@ -47135,7 +47138,7 @@ function khantyState170(){ if(!G) return null; if(!G.khanty170) G.khanty170={ bl
 function baimaTeleS170(){ return (gearTier("shoue170")>0)? KHANTY170.baima170.gearTeleS : KHANTY170.baima170.teleS; }
 function baimaCycleS170(){ return KHANTY170.baima170.cycleS; }
 function baimaPressureS170(){ return KHANTY170.baima170.cycleS - baimaTeleS170() - KHANTY170.baima170.windowS; }
-function baimaPhaseAt170(x){ if(x<baimaPressureS170()) return "pressure"; if(x<baimaPressureS170()+baimaTeleS170()) return "tele"; return "window"; }
+function baimaPhaseAt170(x){ return _nhPhaseAt3(x,()=>baimaPressureS170(),()=>baimaTeleS170(),"pressure","tele","window"); }
 function khantyBaimaPhase170(){ if(!G||!khantyGateOpen170()) return "calm"; return baimaPhaseAt170((G.time||0)%baimaCycleS170()); }
 function baimaPhaseLeftS170(){ if(!G) return 0; const x=(G.time||0)%baimaCycleS170(); const ph=baimaPhaseAt170(x); if(ph==="pressure") return Math.max(0, baimaPressureS170()-x); if(ph==="tele") return Math.max(0, baimaPressureS170()+baimaTeleS170()-x); return Math.max(0, baimaCycleS170()-x); }
 function baimaDps170(){ let d=KHANTY170.baima170.dps; if(gearTier("caie170")>0) d=Math.min(d, KHANTY170.baima170.gearDps); if(hasRuneCond("elingWard170")) d=Math.min(d, KHANTY170.baima170.runeDps); return d; }
@@ -47226,7 +47229,7 @@ function udmurtState169(){ if(!G) return null; if(!G.udmurt169) G.udmurt169={ bl
 function songchaoTeleS169(){ return (gearTier("shousong169")>0)? UDMURT169.songchao169.gearTeleS : UDMURT169.songchao169.teleS; }
 function songchaoCycleS169(){ return UDMURT169.songchao169.cycleS; }
 function songchaoPressureS169(){ return UDMURT169.songchao169.cycleS - songchaoTeleS169() - UDMURT169.songchao169.windowS; }
-function songchaoPhaseAt169(x){ if(x<songchaoPressureS169()) return "pressure"; if(x<songchaoPressureS169()+songchaoTeleS169()) return "tele"; return "window"; }
+function songchaoPhaseAt169(x){ return _nhPhaseAt3(x,()=>songchaoPressureS169(),()=>songchaoTeleS169(),"pressure","tele","window"); }
 function udmurtSongchaoPhase169(){ if(!G||!udmurtGateOpen169()) return "calm"; return songchaoPhaseAt169((G.time||0)%songchaoCycleS169()); }
 function songchaoPhaseLeftS169(){ if(!G) return 0; const x=(G.time||0)%songchaoCycleS169(); const ph=songchaoPhaseAt169(x); if(ph==="pressure") return Math.max(0, songchaoPressureS169()-x); if(ph==="tele") return Math.max(0, songchaoPressureS169()+songchaoTeleS169()-x); return Math.max(0, songchaoCycleS169()-x); }
 function songchaoDps169(){ let d=UDMURT169.songchao169.dps; if(gearTier("caisong169")>0) d=Math.min(d, UDMURT169.songchao169.gearDps); if(hasRuneCond("songlingWard169")) d=Math.min(d, UDMURT169.songchao169.runeDps); return d; }
@@ -47318,7 +47321,7 @@ function mordvinState168(){ if(!G) return null; if(!G.mordvin168) G.mordvin168={
 function juehuaTeleS168(){ return (gearTier("shoujue168")>0)? MORDVIN168.juehua168.gearTeleS : MORDVIN168.juehua168.teleS; }
 function juehuaCycleS168(){ return MORDVIN168.juehua168.cycleS; }
 function juehuaPressureS168(){ return MORDVIN168.juehua168.cycleS - juehuaTeleS168() - MORDVIN168.juehua168.windowS; }
-function juehuaPhaseAt168(x){ if(x<juehuaPressureS168()) return "pressure"; if(x<juehuaPressureS168()+juehuaTeleS168()) return "tele"; return "window"; }
+function juehuaPhaseAt168(x){ return _nhPhaseAt3(x,()=>juehuaPressureS168(),()=>juehuaTeleS168(),"pressure","tele","window"); }
 function mordvinJuehuaPhase168(){ if(!G||!mordvinGateOpen168()) return "calm"; return juehuaPhaseAt168((G.time||0)%juehuaCycleS168()); }
 function juehuaPhaseLeftS168(){ if(!G) return 0; const x=(G.time||0)%juehuaCycleS168(); const ph=juehuaPhaseAt168(x); if(ph==="pressure") return Math.max(0, juehuaPressureS168()-x); if(ph==="tele") return Math.max(0, juehuaPressureS168()+juehuaTeleS168()-x); return Math.max(0, juehuaCycleS168()-x); }
 function juehuaDps168(){ let d=MORDVIN168.juehua168.dps; if(gearTier("caijue168")>0) d=Math.min(d, MORDVIN168.juehua168.gearDps); if(hasRuneCond("juelingWard168")) d=Math.min(d, MORDVIN168.juehua168.runeDps); return d; }
@@ -47410,7 +47413,7 @@ function chuvashState167(){ if(!G) return null; if(!G.chuvash167) G.chuvash167={
 function mengchaoTeleS167(){ return (gearTier("po-dinglin167")>0)? CHUVASH167.mengchao167.gearTeleS : CHUVASH167.mengchao167.teleS; }
 function mengchaoCycleS167(){ return CHUVASH167.mengchao167.cycleS; }
 function mengchaoPressureS167(){ return CHUVASH167.mengchao167.cycleS - mengchaoTeleS167() - CHUVASH167.mengchao167.windowS; }
-function mengchaoPhaseAt167(x){ if(x<mengchaoPressureS167()) return "pressure"; if(x<mengchaoPressureS167()+mengchaoTeleS167()) return "tele"; return "window"; }
+function mengchaoPhaseAt167(x){ return _nhPhaseAt3(x,()=>mengchaoPressureS167(),()=>mengchaoTeleS167(),"pressure","tele","window"); }
 function chuvashMengchaoPhase167(){ if(!G||!chuvashGateOpen167()) return "calm"; return mengchaoPhaseAt167((G.time||0)%mengchaoCycleS167()); }
 function mengchaoPhaseLeftS167(){ if(!G) return 0; const x=(G.time||0)%mengchaoCycleS167(); const ph=mengchaoPhaseAt167(x); if(ph==="pressure") return Math.max(0, mengchaoPressureS167()-x); if(ph==="tele") return Math.max(0, mengchaoPressureS167()+mengchaoTeleS167()-x); return Math.max(0, mengchaoCycleS167()-x); }
 function mengchaoDps167(){ let d=CHUVASH167.mengchao167.dps; if(gearTier("po-meng167")>0) d=Math.min(d, CHUVASH167.mengchao167.gearDps); if(hasRuneCond("linlingWard167")) d=Math.min(d, CHUVASH167.mengchao167.runeDps); return d; }
@@ -47502,7 +47505,7 @@ function manchuState166(){ if(!G) return null; if(!G.manchu166) G.manchu166={ bl
 function tianchiTeleS166(){ return (gearTier("po-tianchihear166")>0)? MANCHU166.tianchi166.gearTeleS : MANCHU166.tianchi166.teleS; }
 function tianchiCycleS166(){ return MANCHU166.tianchi166.cycleS; }
 function tianchiPressureS166(){ return MANCHU166.tianchi166.cycleS - tianchiTeleS166() - MANCHU166.tianchi166.windowS; }
-function tianchiPhaseAt166(x){ if(x<tianchiPressureS166()) return "pressure"; if(x<tianchiPressureS166()+tianchiTeleS166()) return "tele"; return "window"; }
+function tianchiPhaseAt166(x){ return _nhPhaseAt3(x,()=>tianchiPressureS166(),()=>tianchiTeleS166(),"pressure","tele","window"); }
 function manchuTianchiPhase166(){ if(!G||!manchuGateOpen166()) return "calm"; return tianchiPhaseAt166((G.time||0)%tianchiCycleS166()); }
 function tianchiPhaseLeftS166(){ if(!G) return 0; const x=(G.time||0)%tianchiCycleS166(); const ph=tianchiPhaseAt166(x); if(ph==="pressure") return Math.max(0, tianchiPressureS166()-x); if(ph==="tele") return Math.max(0, tianchiPressureS166()+tianchiTeleS166()-x); return Math.max(0, tianchiCycleS166()-x); }
 function tianchiDps166(){ let d=MANCHU166.tianchi166.dps; if(gearTier("po-tianchi166")>0) d=Math.min(d, MANCHU166.tianchi166.gearDps); if(hasRuneCond("tianchiWard166")) d=Math.min(d, MANCHU166.tianchi166.runeDps); return d; }
@@ -47594,7 +47597,7 @@ function ojibweState165(){ if(!G) return null; if(!G.ojibwe165) G.ojibwe165={ bl
 function lakeTeleS165(){ return (gearTier("po-lakehear165")>0)? OJIBWE165.lake165.gearTeleS : OJIBWE165.lake165.teleS; }
 function lakeCycleS165(){ return OJIBWE165.lake165.cycleS; }
 function lakePressureS165(){ return OJIBWE165.lake165.cycleS - lakeTeleS165() - OJIBWE165.lake165.windowS; }
-function lakePhaseAt165(x){ if(x<lakePressureS165()) return "pressure"; if(x<lakePressureS165()+lakeTeleS165()) return "tele"; return "window"; }
+function lakePhaseAt165(x){ return _nhPhaseAt3(x,()=>lakePressureS165(),()=>lakeTeleS165(),"pressure","tele","window"); }
 function ojibweLakePhase165(){ if(!G||!ojibweGateOpen165()) return "calm"; return lakePhaseAt165((G.time||0)%lakeCycleS165()); }
 function lakePhaseLeftS165(){ if(!G) return 0; const x=(G.time||0)%lakeCycleS165(); const ph=lakePhaseAt165(x); if(ph==="pressure") return Math.max(0, lakePressureS165()-x); if(ph==="tele") return Math.max(0, lakePressureS165()+lakeTeleS165()-x); return Math.max(0, lakeCycleS165()-x); }
 function lakeDps165(){ let d=OJIBWE165.lake165.dps; if(gearTier("po-lake165")>0) d=Math.min(d, OJIBWE165.lake165.gearDps); if(hasRuneCond("lakeWard165")) d=Math.min(d, OJIBWE165.lake165.runeDps); return d; }
@@ -47685,7 +47688,7 @@ function thracianGateOpen164(){ return thracianGatePath164() && thracianContract
 function thracianState164(){ if(!G) return null; if(!G.thracian164) G.thracian164={ blast:null, layers:0, riteDone:0, riteChannel:0, orpheusAcc:0, mark:null, markLeft:0, nextMarkAt:0 }; return G.thracian164; }
 function orpheusTeleS164(){ return (hasOp("tingqin164"))? THRACIAN164.orpheus164.opTeleS : THRACIAN164.orpheus164.teleS; }
 function orpheusCycleS164(){ return THRACIAN164.orpheus164.charmS + orpheusTeleS164() + THRACIAN164.orpheus164.windowS; }
-function orpheusPhaseAt164(x){ if(x<THRACIAN164.orpheus164.charmS) return "charm"; if(x<THRACIAN164.orpheus164.charmS+orpheusTeleS164()) return "tele"; return "window"; }
+function orpheusPhaseAt164(x){ return _nhPhaseAt3(x,()=>THRACIAN164.orpheus164.charmS,()=>orpheusTeleS164(),"charm","tele","window"); }
 function thracianOrpheusPhase164(){ if(!G||!thracianGateOpen164()) return "calm"; return orpheusPhaseAt164((G.time||0)%orpheusCycleS164()); }
 function orpheusPhaseLeftS164(){ if(!G) return 0; const x=(G.time||0)%orpheusCycleS164(); const ph=orpheusPhaseAt164(x); if(ph==="charm") return Math.max(0, THRACIAN164.orpheus164.charmS-x); if(ph==="tele") return Math.max(0, THRACIAN164.orpheus164.charmS+orpheusTeleS164()-x); return Math.max(0, orpheusCycleS164()-x); }
 function orpheusLongingDps164(){ let d=THRACIAN164.orpheus164.longingDps; if(gearTier("po-orpheus164")>0) d=Math.min(d, THRACIAN164.orpheus164.gearLongingDps); if(hasRuneCond("orpheusWard164")) d=Math.min(d, THRACIAN164.orpheus164.runeLongingDps); return d; }
@@ -47782,7 +47785,7 @@ function phrygiaGateOpen163(){ return phrygiaGatePath163() && phrygiaContractSig
 function phrygiaState163(){ if(!G) return null; if(!G.phrygia163) G.phrygia163={ slam:null, stacks:0, riteDone:0, goldtouchAcc:0 }; return G.phrygia163; }
 function goldtouchTeleS163(){ return (hasOp("tingjin163"))? PHRYGIA163.goldtouch163.opTeleS : PHRYGIA163.goldtouch163.teleS; }
 function goldtouchCycleS163(){ return PHRYGIA163.goldtouch163.calmS + goldtouchTeleS163() + PHRYGIA163.goldtouch163.windowS; }
-function goldtouchPhaseAt163(x){ if(x<PHRYGIA163.goldtouch163.calmS) return "pressure"; if(x<PHRYGIA163.goldtouch163.calmS+goldtouchTeleS163()) return "tele"; return "goldtouch"; }
+function goldtouchPhaseAt163(x){ return _nhPhaseAt3(x,()=>PHRYGIA163.goldtouch163.calmS,()=>goldtouchTeleS163(),"pressure","tele","goldtouch"); }
 function phrygiaGoldtouchPhase163(){ if(!G||!phrygiaGateOpen163()) return "calm"; return goldtouchPhaseAt163((G.time||0)%goldtouchCycleS163()); }
 function goldtouchPhaseLeftS163(){ if(!G) return 0; const x=(G.time||0)%goldtouchCycleS163(); const ph=goldtouchPhaseAt163(x); if(ph==="pressure") return Math.max(0, PHRYGIA163.goldtouch163.calmS-x); if(ph==="tele") return Math.max(0, PHRYGIA163.goldtouch163.calmS+goldtouchTeleS163()-x); return Math.max(0, goldtouchCycleS163()-x); }
 function goldtouchDps163(){ let d=PHRYGIA163.goldtouch163.dps; if(gearTier("po-goldtouch163")>0) d=Math.min(d, PHRYGIA163.goldtouch163.gearDps); if(hasRuneCond("goldtouchWard163")) d=Math.min(d, PHRYGIA163.goldtouch163.runeDps); return d; }
@@ -47866,7 +47869,7 @@ function fijiGateOpen162(){ return fijiGatePath162() && fijiContractSigned162();
 function fijiState162(){ if(!G) return null; if(!G.fiji162) G.fiji162={ slam:null, stacks:0, riteDone:0, sharktideAcc:0 }; return G.fiji162; }
 function sharktideTeleS162(){ return (hasOp("tingsha162"))? FIJI162.sharktide162.opTeleS : FIJI162.sharktide162.teleS; }
 function sharktideCycleS162(){ return FIJI162.sharktide162.calmS + sharktideTeleS162() + FIJI162.sharktide162.windowS; }
-function sharktidePhaseAt162(x){ if(x<FIJI162.sharktide162.calmS) return "pressure"; if(x<FIJI162.sharktide162.calmS+sharktideTeleS162()) return "tele"; return "sharktide"; }
+function sharktidePhaseAt162(x){ return _nhPhaseAt3(x,()=>FIJI162.sharktide162.calmS,()=>sharktideTeleS162(),"pressure","tele","sharktide"); }
 function fijiSharktidePhase162(){ if(!G||!fijiGateOpen162()) return "calm"; return sharktidePhaseAt162((G.time||0)%sharktideCycleS162()); }
 function sharktidePhaseLeftS162(){ if(!G) return 0; const x=(G.time||0)%sharktideCycleS162(); const ph=sharktidePhaseAt162(x); if(ph==="pressure") return Math.max(0, FIJI162.sharktide162.calmS-x); if(ph==="tele") return Math.max(0, FIJI162.sharktide162.calmS+sharktideTeleS162()-x); return Math.max(0, sharktideCycleS162()-x); }
 function sharktideDps162(){ let d=FIJI162.sharktide162.dps; if(gearTier("po-sharktide162")>0) d=Math.min(d, FIJI162.sharktide162.gearDps); if(hasRuneCond("sharktideWard162")) d=Math.min(d, FIJI162.sharktide162.runeDps); return d; }
@@ -47948,7 +47951,7 @@ function samoaGateOpen161(){ return _nhGatePath("samoaGateOpen161","tagaloa161",
 function samoaState161(){ if(!G) return null; if(!G.samoa161) G.samoa161={ slam:null, stacks:0, riteDone:0, tsunamiAcc:0 }; return G.samoa161; }
 function tsunamiTeleS161(){ return (hasOp("tinglang161"))? SAMOA161.tsunami161.opTeleS : SAMOA161.tsunami161.teleS; }
 function tsunamiCycleS161(){ return SAMOA161.tsunami161.calmS + tsunamiTeleS161() + SAMOA161.tsunami161.windowS; }
-function tsunamiPhaseAt161(x){ if(x<SAMOA161.tsunami161.calmS) return "pressure"; if(x<SAMOA161.tsunami161.calmS+tsunamiTeleS161()) return "tele"; return "tsunami"; }
+function tsunamiPhaseAt161(x){ return _nhPhaseAt3(x,()=>SAMOA161.tsunami161.calmS,()=>tsunamiTeleS161(),"pressure","tele","tsunami"); }
 function samoaTsunamiPhase161(){ if(!G||!samoaGateOpen161()) return "calm"; return tsunamiPhaseAt161((G.time||0)%tsunamiCycleS161()); }
 function tsunamiPhaseLeftS161(){ if(!G) return 0; const x=(G.time||0)%tsunamiCycleS161(); const ph=tsunamiPhaseAt161(x); if(ph==="pressure") return Math.max(0, SAMOA161.tsunami161.calmS-x); if(ph==="tele") return Math.max(0, SAMOA161.tsunami161.calmS+tsunamiTeleS161()-x); return Math.max(0, tsunamiCycleS161()-x); }
 function tsunamiDps161(){ let d=SAMOA161.tsunami161.dps; if(gearTier("po-tsunami161")>0) d=Math.min(d, SAMOA161.tsunami161.gearDps); if(hasRuneCond("tsunamiWard161")) d=Math.min(d, SAMOA161.tsunami161.runeDps); return d; }
@@ -48030,7 +48033,7 @@ function dreamGateOpen160(){ return _nhGatePath("dreamGateOpen160","baiame160","
 function dreamState160(){ if(!G) return null; if(!G.dream160) G.dream160={ slam:null, stacks:0, riteDone:0, tideAcc:0 }; return G.dream160; }
 function tideTeleS160(){ return (hasOp("tingchao160"))? DREAM160.tide160.opTeleS : DREAM160.tide160.teleS; }
 function tideCycleS160(){ return DREAM160.tide160.calmS + tideTeleS160() + DREAM160.tide160.windowS; }
-function tidePhaseAt160(x){ if(x<DREAM160.tide160.calmS) return "pressure"; if(x<DREAM160.tide160.calmS+tideTeleS160()) return "tele"; return "tide"; }
+function tidePhaseAt160(x){ return _nhPhaseAt3(x,()=>DREAM160.tide160.calmS,()=>tideTeleS160(),"pressure","tele","tide"); }
 function dreamTidePhase160(){ if(!G||!dreamGateOpen160()) return "calm"; return tidePhaseAt160((G.time||0)%tideCycleS160()); }
 function tidePhaseLeftS160(){ if(!G) return 0; const x=(G.time||0)%tideCycleS160(); const ph=tidePhaseAt160(x); if(ph==="pressure") return Math.max(0, DREAM160.tide160.calmS-x); if(ph==="tele") return Math.max(0, DREAM160.tide160.calmS+tideTeleS160()-x); return Math.max(0, tideCycleS160()-x); }
 function tideDps160(){ let d=DREAM160.tide160.dps; if(gearTier("po-tide160")>0) d=Math.min(d, DREAM160.tide160.gearDps); if(hasRuneCond("rainbowWard160")) d=Math.min(d, DREAM160.tide160.runeDps); return d; }
@@ -48112,7 +48115,7 @@ function mocheGateOpen159(){ return _nhGatePath("mocheGateOpen159","huacaguard15
 function mocheState159(){ if(!G) return null; if(!G.moche159) G.moche159={ slam:null, stacks:0, riteDone:0, moonAcc:0 }; return G.moche159; }
 function moonTeleS159(){ return (hasOp("biji159"))? MOCHE159.moon159.opTeleS : MOCHE159.moon159.teleS; }
 function moonCycleS159(){ return MOCHE159.moon159.calmS + moonTeleS159() + MOCHE159.moon159.windowS; }
-function moonPhaseAt159(x){ if(x<MOCHE159.moon159.calmS) return "calm"; if(x<MOCHE159.moon159.calmS+moonTeleS159()) return "tele"; return "moon"; }
+function moonPhaseAt159(x){ return _nhPhaseAt3(x,()=>MOCHE159.moon159.calmS,()=>moonTeleS159(),"calm","tele","moon"); }
 function mocheMoonPhase159(){ if(!G||!mocheGateOpen159()) return "calm"; return moonPhaseAt159((G.time||0)%moonCycleS159()); }
 function moonPhaseLeftS159(){ if(!G) return 0; const x=(G.time||0)%moonCycleS159(); const ph=moonPhaseAt159(x); if(ph==="calm") return Math.max(0, MOCHE159.moon159.calmS-x); if(ph==="tele") return Math.max(0, MOCHE159.moon159.calmS+moonTeleS159()-x); return Math.max(0, moonCycleS159()-x); }
 function moonDps159(){ let d=MOCHE159.moon159.dps; if(gearTier("po-moon159")>0) d=Math.min(d, MOCHE159.moon159.gearDps); if(hasRuneCond("moonWard159")) d=Math.min(d, MOCHE159.moon159.runeDps); return d; }
@@ -48194,7 +48197,7 @@ function choctawGateOpen158(){ return _nhGatePath("choctawGateOpen158","nanihwai
 function choctawState158(){ if(!G) return null; if(!G.choctaw158) G.choctaw158={ slam:null, stacks:0, riteDone:0, shadowAcc:0 }; return G.choctaw158; }
 function shadowTeleS158(){ return (hasOp("bishi158"))? CHOCTAW158.shadow158.opTeleS : CHOCTAW158.shadow158.teleS; }
 function shadowCycleS158(){ return CHOCTAW158.shadow158.calmS + shadowTeleS158() + CHOCTAW158.shadow158.windowS; }
-function shadowPhaseAt158(x){ if(x<CHOCTAW158.shadow158.calmS) return "calm"; if(x<CHOCTAW158.shadow158.calmS+shadowTeleS158()) return "tele"; return "shadow"; }
+function shadowPhaseAt158(x){ return _nhPhaseAt3(x,()=>CHOCTAW158.shadow158.calmS,()=>shadowTeleS158(),"calm","tele","shadow"); }
 function choctawShadowPhase158(){ if(!G||!choctawGateOpen158()) return "calm"; return shadowPhaseAt158((G.time||0)%shadowCycleS158()); }
 function shadowPhaseLeftS158(){ if(!G) return 0; const x=(G.time||0)%shadowCycleS158(); const ph=shadowPhaseAt158(x); if(ph==="calm") return Math.max(0, CHOCTAW158.shadow158.calmS-x); if(ph==="tele") return Math.max(0, CHOCTAW158.shadow158.calmS+shadowTeleS158()-x); return Math.max(0, shadowCycleS158()-x); }
 function shadowDps158(){ let d=CHOCTAW158.shadow158.dps; if(gearTier("po-shadow158")>0) d=Math.min(d, CHOCTAW158.shadow158.gearDps); if(hasRuneCond("shadowWard158")) d=Math.min(d, CHOCTAW158.shadow158.runeDps); return d; }
@@ -48275,7 +48278,7 @@ function hmongGateOpen157(){ return _nhGatePath("hmongGateOpen157","yawmsaub157"
 function hmongState157(){ if(!G) return null; if(!G.hmong157) G.hmong157={ slam:null, stacks:0, riteDone:0, judgeAcc:0 }; return G.hmong157; }
 function judgeTeleS157(){ return (hasOp("bipan157"))? HMONG157.judge157.opTeleS : HMONG157.judge157.teleS; }
 function judgeCycleS157(){ return HMONG157.judge157.calmS + judgeTeleS157() + HMONG157.judge157.windowS; }
-function judgePhaseAt157(x){ if(x<HMONG157.judge157.calmS) return "calm"; if(x<HMONG157.judge157.calmS+judgeTeleS157()) return "tele"; return "judge"; }
+function judgePhaseAt157(x){ return _nhPhaseAt3(x,()=>HMONG157.judge157.calmS,()=>judgeTeleS157(),"calm","tele","judge"); }
 function hmongJudgePhase157(){ if(!G||!hmongGateOpen157()) return "calm"; return judgePhaseAt157((G.time||0)%judgeCycleS157()); }
 function judgePhaseLeftS157(){ if(!G) return 0; const x=(G.time||0)%judgeCycleS157(); const ph=judgePhaseAt157(x); if(ph==="calm") return Math.max(0, HMONG157.judge157.calmS-x); if(ph==="tele") return Math.max(0, HMONG157.judge157.calmS+judgeTeleS157()-x); return Math.max(0, judgeCycleS157()-x); }
 function judgeDps157(){ let d=HMONG157.judge157.dps; if(gearTier("po-judge157")>0) d=Math.min(d, HMONG157.judge157.gearDps); if(hasRuneCond("judgeWard157")) d=Math.min(d, HMONG157.judge157.runeDps); return d; }
@@ -48358,7 +48361,7 @@ function seminoleGateOpen156(){ return _nhGatePath("seminoleGateOpen156","ibofan
 function seminoleState156(){ if(!G) return null; if(!G.seminole156) G.seminole156={ slam:null, stacks:0, riteDone:0 }; return G.seminole156; }
 function swampWarnS156(){ return (hasOp("guanzhao156"))? SEMINOLE156.swamp156.opWarnS : SEMINOLE156.swamp156.warnS; }
 function swampCycleS156(){ return SEMINOLE156.swamp156.calmS + swampWarnS156() + SEMINOLE156.swamp156.windowS; }
-function swampPhaseAt156(x){ if(x<SEMINOLE156.swamp156.calmS) return "calm"; if(x<SEMINOLE156.swamp156.calmS+swampWarnS156()) return "warn"; return "swamp"; }
+function swampPhaseAt156(x){ return _nhPhaseAt3(x,()=>SEMINOLE156.swamp156.calmS,()=>swampWarnS156(),"calm","warn","swamp"); }
 function seminoleSwampPhase156(){ if(!G||!seminoleGateOpen156()) return "calm"; return swampPhaseAt156((G.time||0)%swampCycleS156()); }
 function swampPhaseLeftS156(){ if(!G) return 0; const x=(G.time||0)%swampCycleS156(); const ph=swampPhaseAt156(x); if(ph==="calm") return Math.max(0, SEMINOLE156.swamp156.calmS-x); if(ph==="warn") return Math.max(0, SEMINOLE156.swamp156.calmS+swampWarnS156()-x); return Math.max(0, swampCycleS156()-x); }
 function swampAtkMul156(e){ if(!e||!isSeminole156Type(e.type)) return 1; if(seminoleSwampPhase156()!=="swamp") return 1; let f=SEMINOLE156.swamp156.atkMul; if(gearTier("po-swamp156")>0) f=Math.min(f, SEMINOLE156.swamp156.gearAtkMul); if(hasRuneCond("swampWard156")) f=Math.min(f, SEMINOLE156.swamp156.runeAtkMul); return f; }
@@ -48435,7 +48438,7 @@ function komiGateOpen155(){ return _nhGatePath("komiGateOpen155","yen155","khasi
 function komiState155(){ if(!G) return null; if(!G.komi155) G.komi155={ slam:null, stacks:0, riteDone:0 }; return G.komi155; }
 function forestWarnS155(){ return (hasOp("guanlin155"))? KOMI155.forest155.opWarnS : KOMI155.forest155.warnS; }
 function forestCycleS155(){ return KOMI155.forest155.calmS + forestWarnS155() + KOMI155.forest155.windowS; }
-function forestPhaseAt155(x){ if(x<KOMI155.forest155.calmS) return "calm"; if(x<KOMI155.forest155.calmS+forestWarnS155()) return "warn"; return "forest"; }
+function forestPhaseAt155(x){ return _nhPhaseAt3(x,()=>KOMI155.forest155.calmS,()=>forestWarnS155(),"calm","warn","forest"); }
 function komiForestPhase155(){ if(!G||!komiGateOpen155()) return "calm"; return forestPhaseAt155((G.time||0)%forestCycleS155()); }
 function forestPhaseLeftS155(){ if(!G) return 0; const x=(G.time||0)%forestCycleS155(); const ph=forestPhaseAt155(x); if(ph==="calm") return Math.max(0, KOMI155.forest155.calmS-x); if(ph==="warn") return Math.max(0, KOMI155.forest155.calmS+forestWarnS155()-x); return Math.max(0, forestCycleS155()-x); }
 function forestAtkMul155(e){ if(!e||!isKomi155Type(e.type)) return 1; if(komiForestPhase155()!=="forest") return 1; let f=KOMI155.forest155.atkMul; if(gearTier("po-forest155")>0) f=Math.min(f, KOMI155.forest155.gearAtkMul); if(hasRuneCond("forestWard155")) f=Math.min(f, KOMI155.forest155.runeAtkMul); return f; }
