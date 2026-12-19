@@ -2386,16 +2386,7 @@ function dutchOnKill116(e){ if(!e) return 0; let n=0;
   if(e.type==="flyingdutchman116" && e.elite && SAVE && !dutchGateOpen116()){ SAVE.keeper=SAVE.keeper||{}; SAVE.keeper.sinterklaas116="trial"; SAVE.dutchGateOpen116=1; SAVE.dutchPact="trial"; persistSave(); dmgNum(e.x, e.y-(e.r||14)-26, "聖尼古拉斯試煉完成 — 荷蘭裂境開門", "#f8e2cc", true); n++; }
   return n; } /* WAVE-116-DUTCH：飛翔荷蘭人試煉開門（擊殺嗰點呼叫・單一出處） */
 function dutch116TickEnemy(e, dt){ if(!e||!isDutchType116(e.type)||e.dead) return; if(e.shootT!==undefined && e.shootT>0){ const am=windmillAtkMul116(e), sm=tideAtkFactor116(); if(am>1) e.shootT-=dt*(am-1); if(sm>1) e.shootT-=dt*(sm-1); } } /* WAVE-116-DUTCH：順風窗攻速＋潮汐疊層攻速（shootT 加速・同順風窗同一禮儀） */
-function dutch116Tick(dt){ try{
-  if(!G) return;
-  if(G.mode==="play" && G.enemies){ for(const e of G.enemies){ if(e.hp>0) dutch116TickEnemy(e, dt); } }
-  const open=dutchGateOpen116();
-  const ph=dutchWindmillPhase116();
-  const cEl=document.getElementById("windmill116Wrap"), cCh=document.getElementById("windmill116Chip");
-  if(cEl&&cCh){ if(!open || ph==="calm"){ cEl.style.display="none"; } else { cEl.style.display=""; const left=windmillPhaseLeftS116(); if(ph==="warn"){ cCh.textContent="🌀 風車預警 "+left.toFixed(1)+"s — 順風窗將至（預警 "+windmillWarnS116()+" 秒）"; } else { cCh.textContent="🌀 順風窗 "+left.toFixed(1)+"s — 荷蘭系怪攻速 ×"+fmtMul(windmillAtkMul116({type:"flyingdutchman116"}))+"・標記傷 ×"+fmtMul(windmillMarkMul116({type:"flyingdutchman116"})); } } }
-  const sEl=document.getElementById("tideStack116Wrap"), sCh=document.getElementById("tideStack116Chip");
-  if(sEl&&sCh){ const n=tideStacks116(); if(!open || n<=0){ sEl.style.display="none"; } else { sEl.style.display=""; const per=tidePer116(); sCh.textContent="🌊 潮汐疊層 "+n+"/"+tideCap116()+" 層 — 荷蘭系怪移速 +"+Math.round(n*per.spd*100)+"%・攻速 +"+Math.round(n*per.atk*100)+"%" + (n>=tideCap116()-1? "・下一層即滿：定身 "+tideRootS116().toFixed(1)+" 秒" : ""); } }
-}catch(e){} }
+function dutch116Tick(dt){ try{ return _nhTickChip(dt,(a,b)=>dutch116TickEnemy(a,b),()=>dutchGateOpen116(),()=>dutchWindmillPhase116(),"windmill116Wrap","windmill116Chip",()=>windmillPhaseLeftS116(),"🌀 風車預警 ","s — 順風窗將至（預警 ",()=>windmillWarnS116(),"🌀 順風窗 ","s — 荷蘭系怪攻速 ×",(a)=>windmillAtkMul116(a),"flyingdutchman116",(a)=>windmillMarkMul116(a),"tideStack116Wrap","tideStack116Chip",()=>tideStacks116(),()=>tidePer116(),"🌊 潮汐疊層 ",()=>tideCap116()," 層 — 荷蘭系怪移速 +",()=>tideRootS116()); }catch(e){} }
 
 /* ================= WAVE-115-SWAHILI — 斯瓦希里海岸 Swahili Coast「斯瓦希里海岸裂境」蝠襲＋霧隱（守門者姆甘加・講古者姆瓦娜・庫波娜；來源並陳：桑給巴爾口傳傳統＋斯瓦希里文學層、波波巴瓦 1995 桑給巴爾現代民間傳說、姆格瓦隱獸民間傳說、孔加馬托東非報告層（贊比亞及周邊為主）、桑給巴爾豹真實亞種可能已滅絕；零獻祭機制，獻納只係遊戲貨幣）
 A. 蝠襲 BAT_SWOOP：飛翼系（波波巴瓦／孔加馬托／孔加馬托・風暴相）每 6 秒撲落一次 — 落點圈（半徑 90）提前 1.4 秒畫明，落點喺玩家身後，圈入面受 18 傷，離開個圈就避得開。數字全出 SWAHILI115 單一常數表，四語印明。
@@ -3317,16 +3308,7 @@ function isleofmanOnKill101(e){ if(!e) return 0; let n=0;
   if(e.type==="granbuggane101" && e.elite && SAVE && !isleofmanGateOpen101()){ SAVE.keeper=SAVE.keeper||{}; SAVE.keeper.manannan101="trial"; SAVE.isleofmanGateOpen101=1; persistSave(); dmgNum(e.x, e.y-(e.r||14)-26, "曼納南試煉完成 — 曼島裂境開門", "#d8f0e4", true); n++; }
   return n; } /* WAVE-101-ISLEOFMAN：大布加恩試煉開門（擊殺嗰點呼叫・單一出處） */
 function isleofman101TickEnemy(e, dt){ if(!e||!isManxType101(e.type)||e.dead) return; if(e.shootT!==undefined && e.shootT>0){ const am=cloakAtkMul101(e), sm=triskAtkFactor101(); if(am>1) e.shootT-=dt*(am-1); if(sm>1) e.shootT-=dt*(sm-1); } } /* WAVE-101-ISLEOFMAN：霧幔窗攻速＋三足疊層攻速（shootT 加速・同霧幔窗同一禮儀） */
-function isleofman101Tick(dt){ try{
-  if(!G) return;
-  if(G.mode==="play" && G.enemies){ for(const e of G.enemies){ if(e.hp>0) isleofman101TickEnemy(e, dt); } }
-  const open=isleofmanGateOpen101();
-  const ph=isleofmanCloakPhase101();
-  const cEl=document.getElementById("cloakcyc101Wrap"), cCh=document.getElementById("cloakcyc101Chip");
-  if(cEl&&cCh){ if(!open || ph==="calm"){ cEl.style.display="none"; } else { cEl.style.display=""; const left=cloakPhaseLeftS101(); if(ph==="warn"){ cCh.textContent="🌫 曼納南預警 "+left.toFixed(1)+"s — 霧幔窗將至（預警 "+cloakWarnS101()+" 秒）"; } else { cCh.textContent="🌫 霧幔窗 "+left.toFixed(1)+"s — 曼島系怪攻速 ×"+fmtMul(cloakAtkMul101({type:"granbuggane101"}))+"・標記傷 ×"+fmtMul(cloakMarkMul101({type:"granbuggane101"})); } } }
-  const sEl=document.getElementById("triskStack101Wrap"), sCh=document.getElementById("triskStack101Chip");
-  if(sEl&&sCh){ const n=triskStacks101(); if(!open || n<=0){ sEl.style.display="none"; } else { sEl.style.display=""; const per=triskPer101(); sCh.textContent="🦵 三足疊層 "+n+"/"+triskCap101()+" 層 — 曼島系怪移速 +"+Math.round(n*per.spd*100)+"%・攻速 +"+Math.round(n*per.atk*100)+"%" + (n>=triskCap101()-1? "・下一層即滿：定身 "+triskRootS101().toFixed(1)+" 秒" : ""); } }
-}catch(e){} }
+function isleofman101Tick(dt){ try{ return _nhTickChip(dt,(a,b)=>isleofman101TickEnemy(a,b),()=>isleofmanGateOpen101(),()=>isleofmanCloakPhase101(),"cloakcyc101Wrap","cloakcyc101Chip",()=>cloakPhaseLeftS101(),"🌫 曼納南預警 ","s — 霧幔窗將至（預警 ",()=>cloakWarnS101(),"🌫 霧幔窗 ","s — 曼島系怪攻速 ×",(a)=>cloakAtkMul101(a),"granbuggane101",(a)=>cloakMarkMul101(a),"triskStack101Wrap","triskStack101Chip",()=>triskStacks101(),()=>triskPer101(),"🦵 三足疊層 ",()=>triskCap101()," 層 — 曼島系怪移速 +",()=>triskRootS101()); }catch(e){} }
 
 /* ================= WAVE-3-HORDE — 獸潮層＋獸勢＋潮壓（Musou 群戰落地・研究報告 §3.3） =================
    雙層敵人：潮層（horde）＝ core 本體嘅印明倍率影體（MONSTER_CORE variantOf/mul）— 血少・冇技・唔出彈・

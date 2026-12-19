@@ -1,4 +1,10 @@
 "use strict";
+/* NH-POLISH54: 73 remaining uniform Tick bodies (34 chip + 13+11+8 rite + 7 twin) -> _nhTickChip/_nhTickRiteA/_nhTickRiteB/_nhTickRiteC/_nhTickTwin (names/call sites/strings/evaluation order/short-circuit/try-catch verbatim, bespoke variants untouched) */
+function _nhTickChip(dt,p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,p18,p19,p20,p21){try{if(!G)return;if(G.mode==="play"&&G.enemies){for(const e of G.enemies){if(e.hp>0)p0(e,dt);}}const open=p1();const ph=p2();const cEl=document.getElementById(p3),cCh=document.getElementById(p4);if(cEl&&cCh){if(!open||ph==="calm"){cEl.style.display="none";}else{cEl.style.display="";const left=p5();if(ph==="warn"){cCh.textContent=p6+left.toFixed(1)+p7+p8()+" 秒）";}else{cCh.textContent=p9+left.toFixed(1)+p10+fmtMul(p11({type:p12}))+"・標記傷 ×"+fmtMul(p13({type:p12}));}}}const sEl=document.getElementById(p14),sCh=document.getElementById(p15);if(sEl&&sCh){const n=p16();if(!open||n<=0){sEl.style.display="none";}else{sEl.style.display="";const per=p17();sCh.textContent=p18+n+"/"+p19()+p20+Math.round(n*per.spd*100)+"%・攻速 +"+Math.round(n*per.atk*100)+"%"+(n>=p19()-1?"・下一層即滿：定身 "+p21().toFixed(1)+" 秒":"");}}}catch(e){}}
+function _nhTickRiteA(dt,p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,p18,p19,p20,p21,p22,p23,p24,p25,p26,p27,p28,p29,p30,p31,p32,p33){try{if(!G||!G.enemies)return;const c=p0();if(!c)return;const p=G.player;const open=p1();for(const e of G.enemies){if(!e||e.dead)continue;if(e.type===p2){e[p3]=Math.max(0,(e[p3]||0)-dt);if(!c.blast&&e[p3]<=0&&p&&p.hp>0){c.blast={x:e.x,y:e.y,t:p4()};e[p3]=p5().cooldownS;}}}if(c.blast){c.blast.t-=dt;if(c.blast.t<=0){const st=c.blast;c.blast=null;if(p&&p.hp>0)p6(st,p);}}if(open&&p&&p.hp>0&&p7()!=="window"){c[p8]=(c[p8]||0)+p9()*dt;const whole=Math.floor(c[p8]);if(whole>0){c[p8]-=whole;p10(whole,p11,p12);}}if(!c.riteDone&&G.weapons&&G.weapons.some(w=>w&&w.key===p13)){const b=G.enemies.find(e=>e&&!e.dead&&e.type===p2);if(b){c.riteChannel=(c.riteChannel||0)+dt;if(c.riteChannel>=p14().channelS){c.riteDone=1;c.riteChannel=0;if(SAVE){SAVE[p15]=1;persistSave();}b.stunT=Math.max(b.stunT||0,p14().stunS);dmgNum(b.x,b.y-64,p16+p14().channelS+"s 滿・巢主停滯 "+p14().stunS+"s",p12,true);}}else c.riteChannel=0;}else if(!c.riteDone)c.riteChannel=0;const fEl=document.getElementById(p17),fCh=document.getElementById(p18);if(fEl&&fCh){if(!open){fEl.style.display="none";}else{const ph=p7(),left=p19();fEl.style.display="";fCh.textContent=ph==="window"?(p20+left.toFixed(1)+p21+p5().beadJade+p22):ph==="tele"?(p23+left.toFixed(1)+p24+p25()+" 秒）"):(p26+left.toFixed(1)+"s — 窗外 "+p9()+"/秒");}}const el=document.getElementById(p27),ch=document.getElementById(p28);if(el&&ch){const parts=[];if(c.blast)parts.push(p29+c.blast.t.toFixed(1)+"s・"+p5().blastDmg+" 傷・環外安全");if(open&&p30()>0)parts.push(p31+p30()+"/"+p32()+"・傷 +"+Math.round(p30()*p33().perDmg*100)+"%・移速 +"+Math.round(p30()*p33().perSpd*100)+"%");if(!parts.length){el.style.display="none";}else{el.style.display="";ch.textContent=parts.join(" ");}}}catch(err){}}
+function _nhTickRiteB(dt,p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,p18,p19,p20,p21,p22,p23,p24,p25,p26,p27,p28,p29,p30,p31,p32,p33){try{if(!G||!G.enemies)return;const c=p0();if(!c)return;const p=G.player;const open=p1();for(const e of G.enemies){if(!e||e.dead)continue;if(e.type===p2){e[p3]=Math.max(0,(e[p3]||0)-dt);if(!c.blast&&e[p3]<=0&&p&&p.hp>0){c.blast={x:e.x,y:e.y,t:p4()};e[p3]=p5().cooldownS;}}}if(c.blast){c.blast.t-=dt;if(c.blast.t<=0){const st=c.blast;c.blast=null;if(p&&p.hp>0)p6(st,p);}}if(open&&p&&p.hp>0&&p7()!=="window"){c[p8]=(c[p8]||0)+p9()*dt;const whole=Math.floor(c[p8]);if(whole>0){c[p8]-=whole;p10(whole,p11,p12);}}if(!c.riteDone&&p7()==="window"&&G.weapons&&G.weapons.some(w=>w&&w.key===p13)){const b=G.enemies.find(e=>e&&!e.dead&&e.type===p2);if(b){c.riteChannel=(c.riteChannel||0)+dt;if(c.riteChannel>=p14().channelS){c.riteDone=1;c.riteChannel=0;if(SAVE){SAVE[p15]=1;persistSave();}b.stunT=Math.max(b.stunT||0,p14().stunS);dmgNum(b.x,b.y-64,p16+p14().channelS+"s 滿・巢主停滯 "+p14().stunS+"s",p12,true);}}else c.riteChannel=0;}else if(!c.riteDone)c.riteChannel=0;const fEl=document.getElementById(p17),fCh=document.getElementById(p18);if(fEl&&fCh){if(!open){fEl.style.display="none";}else{const ph=p7(),left=p19();fEl.style.display="";fCh.textContent=ph==="window"?(p20+left.toFixed(1)+p21+p5().beadJade+p22):ph==="tele"?(p23+left.toFixed(1)+p24+p25()+" 秒）"):(p26+left.toFixed(1)+"s — 窗外 "+p9()+"/秒");}}const el=document.getElementById(p27),ch=document.getElementById(p28);if(el&&ch){const parts=[];if(c.blast)parts.push(p29+c.blast.t.toFixed(1)+"s・"+p5().blastDmg+" 傷・環外安全");if(open&&p30()>0)parts.push(p31+p30()+"/"+p32()+"・傷 +"+Math.round(p30()*p33().perDmg*100)+"%・移速 +"+Math.round(p30()*p33().perSpd*100)+"%");if(!parts.length){el.style.display="none";}else{el.style.display="";ch.textContent=parts.join(" ");}}}catch(err){}}
+function _nhTickRiteC(dt,p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,p18,p19,p20,p21,p22,p23,p24,p25,p26,p27,p28,p29,p30,p31,p32,p33){try{if(!G||!G.enemies)return;const c=p0();if(!c)return;const p=G.player;const open=p1();if(c.stoneT>0)c.stoneT=Math.max(0,c.stoneT-dt);for(const e of G.enemies){if(!e||e.dead)continue;if(e.type===p2){e[p3]=Math.max(0,(e[p3]||0)-dt);if(!c.blast&&e[p3]<=0&&p&&p.hp>0){c.blast={x:e.x,y:e.y,ang:Math.atan2((p?p.y:e.y)-e.y,(p?p.x:e.x)-e.x),t:p4()};e[p3]=p5().cooldownS;}}}if(c.blast){c.blast.t-=dt;if(c.blast.t<=0){const st=c.blast;c.blast=null;if(p&&p.hp>0)p6(st,p);}}if(open&&p&&p.hp>0&&p7()!=="window"){c[p8]=(c[p8]||0)+p9()*dt;const whole=Math.floor(c[p8]);if(whole>0){c[p8]-=whole;p10(whole,p11,p12);}}if(!c.riteDone&&p7()==="window"&&G.weapons&&G.weapons.some(w=>w&&w.key===p13)){const b=G.enemies.find(e=>e&&!e.dead&&e.type===p2);if(b){c.riteChannel=(c.riteChannel||0)+dt;if(c.riteChannel>=p14().channelS){c.riteDone=1;c.riteChannel=0;if(SAVE){SAVE[p15]=1;persistSave();}b.stunT=Math.max(b.stunT||0,p14().stunS);dmgNum(b.x,b.y-64,p16+p14().channelS+"s 滿・巢主停滯 "+p14().stunS+"s",p12,true);}}else c.riteChannel=0;}else if(!c.riteDone)c.riteChannel=0;const fEl=document.getElementById(p17),fCh=document.getElementById(p18);if(fEl&&fCh){if(!open){fEl.style.display="none";}else{const ph=p7(),left=p19();fEl.style.display="";fCh.textContent=ph==="window"?(p20+left.toFixed(1)+p21+p5().beadJade+p22):ph==="tele"?(p23+left.toFixed(1)+p24+p25()+" 秒）"):(p26+left.toFixed(1)+"s — 窗外 "+p9()+"/秒");}}const el=document.getElementById(p27),ch=document.getElementById(p28);if(el&&ch){const parts=[];if(c.blast)parts.push(p29+c.blast.t.toFixed(1)+"s・"+p5().blastDmg+" 傷・錐外安全");if(open&&p30()>0)parts.push(p31+p30()+"/"+p32()+"・傷 +"+Math.round(p30()*p33().perDmg*100)+"%・移速 +"+Math.round(p30()*p33().perSpd*100)+"%");if(!parts.length){el.style.display="none";}else{el.style.display="";ch.textContent=parts.join(" ");}}}catch(err){}}
+function _nhTickTwin(dt,p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,p18,p19,p20,p21,p22,p23,p24,p25,p26,p27,p28,p29,p30,p31,p32,p33){try{if(!G||!G.enemies)return;const c=p0();if(!c)return;const p=G.player;const open=p1();if(c.stoneT>0)c.stoneT=Math.max(0,c.stoneT-dt);const ph=p2();for(const e of G.enemies){if(!e||e.dead)continue;if(open&&ph==="window"){const core=MONSTER_CORE[e.type];const kind=core&&core.gait?core.gait.kind:"stride";if(kind!=="flap"&&kind!=="float"&&kind!=="swim"&&kind!=="still"){const a=p3(),d=p4()*dt;e.x+=Math.cos(a)*d;e.y+=Math.sin(a)*d;}}const atk=p5(e);if(atk>1){if(e.shootT>0)e.shootT=Math.max(0,e.shootT-(atk-1)*dt);if(e.hitCd>0)e.hitCd=Math.max(0,e.hitCd-(atk-1)*dt);}if(e.type===p6){e[p7]=Math.max(0,(e[p7]||0)-dt);if(!c.blast&&e[p7]<=0&&p&&p.hp>0){c.blast={x:e.x,y:e.y,ang:Math.atan2((p?p.y:e.y)-e.y,(p?p.x:e.x)-e.x),t:p8()};e[p7]=p9().cooldownS;}}}if(c.blast){c.blast.t-=dt;if(c.blast.t<=0){const st=c.blast;c.blast=null;if(p&&p.hp>0)p10(st,p);}}if(!c.riteDone&&ph==="window"&&G.weapons&&G.weapons.some(w=>w&&w.key===p11)){const b=G.enemies.find(e=>e&&!e.dead&&e.type===p6);if(b){c.riteChannel=(c.riteChannel||0)+dt;if(c.riteChannel>=p12().channelS){c.riteDone=1;c.riteChannel=0;if(SAVE){SAVE[p13]=1;persistSave();}b.stunT=Math.max(b.stunT||0,p12().stunS);dmgNum(b.x,b.y-64,p14+p12().channelS+"s 滿・巢主停滯 "+p12().stunS+"s","#fff3e0",true);}}else c.riteChannel=0;}else if(!c.riteDone)c.riteChannel=0;const fEl=document.getElementById(p15),fCh=document.getElementById(p16);if(fEl&&fCh){if(!open){fEl.style.display="none";}else{const left=p17();fEl.style.display="";fCh.textContent=ph==="window"?("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+p18()+" 漂移 "+p4()+"/秒・順潮 +"+Math.round((p9().withMul-1)*100)+"% 逆潮 −"+Math.round((1-p19())*100)+p20+p9().beadJade+" 玉"):ph==="tele"?(p21+left.toFixed(1)+"s — 潮向 "+p18()+"・潮窗將至（預警 "+p22()+" 秒）"):(p23+left.toFixed(1)+"s — 潮未起");}}const el=document.getElementById(p24),ch=document.getElementById(p25);if(el&&ch){const parts=[];if(c.blast)parts.push(p26+c.blast.t.toFixed(1)+"s・"+p9().blastDmg+" 傷・錐外安全");const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type===p27||e.type===p28)).length;if(tsAlive>=2)parts.push(p29+Math.round(p30().echoPct*100)+"%・傷 +"+Math.round((p30().twinDmgMul-1)*100)+"%");else if(tsAlive===1)parts.push(p31+p30().enrageAtkMul);if(open&&p32()>0)parts.push("共鳴層 "+p32()+"/"+p33()+"・傷 +"+Math.round(p32()*p30().perDmg*100)+"%・移速 +"+Math.round(p32()*p30().perSpd*100)+"%");if(!parts.length){el.style.display="none";}else{el.style.display="";ch.textContent=parts.join(" ");}}}catch(err){}}
 /* NH-POLISH53: 33 ceremony regionHtml uniform bodies -> _nhRegionCeremony (names/call sites/strings/evaluation order verbatim, bespoke variants untouched) */
 function _nhRegionCeremony(state,str,gate,codex,newList,doneProp,sigil,color,k1,rule1,k2,rule2){
 const st=state();
@@ -26736,16 +26742,7 @@ function laosOnKill69(e){ if(!e) return 0; let n=0;
   if(e.type==="siho" && e.elite && SAVE && !laosGateOpen()){ SAVE.keeper=SAVE.keeper||{}; SAVE.keeper.phayain="trial"; SAVE.laosGateOpen=1; persistSave(); dmgNum(e.x, e.y-(e.r||14)-26, "因陀羅試煉完成 — 瀾滄裂境開門", "#c8ecd9", true); n++; }
   return n; } /* WAVE-69-LAOS：西霍試煉開門（擊殺嗰點呼叫・單一出處） */
 function laos69TickEnemy(e, dt){ if(!e||!isLaosType69(e.type)||e.dead) return; if(e.shootT!==undefined && e.shootT>0){ const am=mekongAtkMul69(e), sm=phiAtkFactor69(); if(am>1) e.shootT-=dt*(am-1); if(sm>1) e.shootT-=dt*(sm-1); } } /* WAVE-69-LAOS：潮窗攻速＋披靈疊層攻速（shootT 加速・同史詩窗同一禮儀） */
-function laos69Tick(dt){ try{
-  if(!G) return;
-  if(G.mode==="play" && G.enemies){ for(const e of G.enemies){ if(e.hp>0) laos69TickEnemy(e, dt); } }
-  const open=laosGateOpen();
-  const ph=laosMekongPhase69();
-  const cEl=document.getElementById("tidecyc69Wrap"), cCh=document.getElementById("tidecyc69Chip");
-  if(cEl&&cCh){ if(!open || ph==="calm"){ cEl.style.display="none"; } else { cEl.style.display=""; const left=mekongPhaseLeftS69(); if(ph==="warn"){ cCh.textContent="🌊 湄公潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+mekongWarnS69()+" 秒）"; } else { cCh.textContent="🌊 湄公潮窗 "+left.toFixed(1)+"s — 寮國系怪攻速 ×"+fmtMul(mekongAtkMul69({type:"phipop"}))+"・標記傷 ×"+fmtMul(mekongMarkMul69({type:"phipop"})); } } }
-  const sEl=document.getElementById("phistack69Wrap"), sCh=document.getElementById("phistack69Chip");
-  if(sEl&&sCh){ const n=phiStacks69(); if(!open || n<=0){ sEl.style.display="none"; } else { sEl.style.display=""; const per=phiPer69(); sCh.textContent="👻 披靈疊層 "+n+"/"+phiCap69()+" 層 — 寮國系怪移速 +"+Math.round(n*per.spd*100)+"%・攻速 +"+Math.round(n*per.atk*100)+"%" + (n>=phiCap69()-1? "・下一層即滿：定身 "+phiStunS69().toFixed(1)+" 秒" : ""); } }
-}catch(e){} }
+function laos69Tick(dt){ try{ return _nhTickChip(dt,(a,b)=>laos69TickEnemy(a,b),()=>laosGateOpen(),()=>laosMekongPhase69(),"tidecyc69Wrap","tidecyc69Chip",()=>mekongPhaseLeftS69(),"🌊 湄公潮預警 ","s — 潮窗將至（預警 ",()=>mekongWarnS69(),"🌊 湄公潮窗 ","s — 寮國系怪攻速 ×",(a)=>mekongAtkMul69(a),"phipop",(a)=>mekongMarkMul69(a),"phistack69Wrap","phistack69Chip",()=>phiStacks69(),()=>phiPer69(),"👻 披靈疊層 ",()=>phiCap69()," 層 — 寮國系怪移速 +",()=>phiStunS69()); }catch(e){} }
 
 
 /* ================= WAVE-70-ZAPOTEC — 薩波特克 Zapotec「米特拉裂境」雙機制（活傳統・敬謹處理：科西霍／索納希只做 NPC，永不做怪／寵／血條；貝塞勞本體係傳說入面嗰位亡者之主，永不做討伐對象，巢主只係裂境相；零獻祭機制 — 遊戲入面冇任何供品模擬或重演，「獻納」只係遊戲貨幣（玉）；神聖儀式永不模擬、永不重演） =================
@@ -26786,16 +26783,7 @@ function zapotecOnKill70(e){ if(!e) return 0; let n=0;
   if(e.type==="guenda70" && e.elite && SAVE && !zapotecGateOpen70()){ SAVE.keeper=SAVE.keeper||{}; SAVE.keeper.cocijo="trial"; SAVE.zapotecGateOpen=1; persistSave(); dmgNum(e.x, e.y-(e.r||14)-26, "科西霍試煉完成 — 米特拉裂境開門", "#cfe4f7", true); n++; }
   return n; } /* WAVE-70-ZAPOTEC：關達巨豹試煉開門（擊殺嗰點呼叫・單一出處） */
 function zapotec70TickEnemy(e, dt){ if(!e||!isZapotecType70(e.type)||e.dead) return; if(e.shootT!==undefined && e.shootT>0){ const am=rainAtkMul70(e), sm=deadAtkFactor70(); if(am>1) e.shootT-=dt*(am-1); if(sm>1) e.shootT-=dt*(sm-1); } } /* WAVE-70-ZAPOTEC：雨電窗攻速＋亡者疊層攻速（shootT 加速・同湄公窗同一禮儀） */
-function zapotec70Tick(dt){ try{
-  if(!G) return;
-  if(G.mode==="play" && G.enemies){ for(const e of G.enemies){ if(e.hp>0) zapotec70TickEnemy(e, dt); } }
-  const open=zapotecGateOpen70();
-  const ph=zapotecRainPhase70();
-  const cEl=document.getElementById("raincyc70Wrap"), cCh=document.getElementById("raincyc70Chip");
-  if(cEl&&cCh){ if(!open || ph==="calm"){ cEl.style.display="none"; } else { cEl.style.display=""; const left=rainPhaseLeftS70(); if(ph==="warn"){ cCh.textContent="🌩 雨電預警 "+left.toFixed(1)+"s — 雨電窗將至（預警 "+rainWarnS70()+" 秒）"; } else { cCh.textContent="🌩 雨電窗 "+left.toFixed(1)+"s — 薩波特克系怪攻速 ×"+fmtMul(rainAtkMul70({type:"beedxe"}))+"・標記傷 ×"+fmtMul(rainMarkMul70({type:"beedxe"})); } } }
-  const sEl=document.getElementById("deadstack70Wrap"), sCh=document.getElementById("deadstack70Chip");
-  if(sEl&&sCh){ const n=deadStacks70(); if(!open || n<=0){ sEl.style.display="none"; } else { sEl.style.display=""; const per=deadPer70(); sCh.textContent="💀 亡者疊層 "+n+"/"+deadCap70()+" 層 — 薩波特克系怪移速 +"+Math.round(n*per.spd*100)+"%・攻速 +"+Math.round(n*per.atk*100)+"%" + (n>=deadCap70()-1? "・下一層即滿：定身 "+deadStunS70().toFixed(1)+" 秒" : ""); } }
-}catch(e){} }
+function zapotec70Tick(dt){ try{ return _nhTickChip(dt,(a,b)=>zapotec70TickEnemy(a,b),()=>zapotecGateOpen70(),()=>zapotecRainPhase70(),"raincyc70Wrap","raincyc70Chip",()=>rainPhaseLeftS70(),"🌩 雨電預警 ","s — 雨電窗將至（預警 ",()=>rainWarnS70(),"🌩 雨電窗 ","s — 薩波特克系怪攻速 ×",(a)=>rainAtkMul70(a),"beedxe",(a)=>rainMarkMul70(a),"deadstack70Wrap","deadstack70Chip",()=>deadStacks70(),()=>deadPer70(),"💀 亡者疊層 ",()=>deadCap70()," 層 — 薩波特克系怪移速 +",()=>deadStunS70()); }catch(e){} }
 
 /* ================= WAVE-71-SONGHAI — 桑海 Songhai「桑海裂境」雙機制（歷史帝國傳統・敬謹處理：東戈／哈拉科伊只做 NPC，永不做怪／寵／血條；哈拉科伊本體係傳說入面嗰位尼日河主靈，永不做討伐對象，巢主只係裂境相；零獻祭機制 — 遊戲入面冇任何供品模擬或重演，「獻納」只係遊戲貨幣（玉）；神聖儀式永不模擬、永不重演） =================
    A. NIGER_CYCLE 尼日潮週期：26 秒一轉 — 平靜（calm）15 → 預警（warn）4 → 潮窗（tide）7：潮窗入面桑海系怪攻速 ×atkMul、尼日標記傷 ×markMul（桑海系怪潮窗打你嗰份）。預警段 HUD pill 預警（telegraph 跟 NIGER_CYCLE 嗰段 warn 計）。
@@ -26835,16 +26823,7 @@ function songhaiOnKill71(e){ if(!e) return 0; let n=0;
   if(e.type==="dongo71" && e.elite && SAVE && !songhaiGateOpen71()){ SAVE.keeper=SAVE.keeper||{}; SAVE.keeper.dongo="trial"; SAVE.songhaiGateOpen=1; persistSave(); dmgNum(e.x, e.y-(e.r||14)-26, "東戈試煉完成 — 桑海裂境開門", "#cfe4f7", true); n++; }
   return n; } /* WAVE-71-SONGHAI：東戈雷使試煉開門（擊殺嗰點呼叫・單一出處） */
 function songhai71TickEnemy(e, dt){ if(!e||!isSonghaiType71(e.type)||e.dead) return; if(e.shootT!==undefined && e.shootT>0){ const am=nigerAtkMul71(e), sm=duneAtkFactor71(); if(am>1) e.shootT-=dt*(am-1); if(sm>1) e.shootT-=dt*(sm-1); } } /* WAVE-71-SONGHAI：潮窗攻速＋沙丘疊層攻速（shootT 加速・同雨電窗同一禮儀） */
-function songhai71Tick(dt){ try{
-  if(!G) return;
-  if(G.mode==="play" && G.enemies){ for(const e of G.enemies){ if(e.hp>0) songhai71TickEnemy(e, dt); } }
-  const open=songhaiGateOpen71();
-  const ph=songhaiNigerPhase71();
-  const cEl=document.getElementById("nigercyc71Wrap"), cCh=document.getElementById("nigercyc71Chip");
-  if(cEl&&cCh){ if(!open || ph==="calm"){ cEl.style.display="none"; } else { cEl.style.display=""; const left=nigerPhaseLeftS71(); if(ph==="warn"){ cCh.textContent="🌊 尼日潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+nigerWarnS71()+" 秒）"; } else { cCh.textContent="🌊 尼日潮窗 "+left.toFixed(1)+"s — 桑海系怪攻速 ×"+fmtMul(nigerAtkMul71({type:"zin71"}))+"・標記傷 ×"+fmtMul(nigerMarkMul71({type:"zin71"})); } } }
-  const sEl=document.getElementById("dunestack71Wrap"), sCh=document.getElementById("dunestack71Chip");
-  if(sEl&&sCh){ const n=duneStacks71(); if(!open || n<=0){ sEl.style.display="none"; } else { sEl.style.display=""; const per=dunePer71(); sCh.textContent="🏜 沙丘疊層 "+n+"/"+duneCap71()+" 層 — 桑海系怪移速 +"+Math.round(n*per.spd*100)+"%・攻速 +"+Math.round(n*per.atk*100)+"%"+ (n>=duneCap71()-1? "・下一層即滿：定身 "+duneStunS71().toFixed(1)+" 秒" : ""); } }
-}catch(e){} }
+function songhai71Tick(dt){ try{ return _nhTickChip(dt,(a,b)=>songhai71TickEnemy(a,b),()=>songhaiGateOpen71(),()=>songhaiNigerPhase71(),"nigercyc71Wrap","nigercyc71Chip",()=>nigerPhaseLeftS71(),"🌊 尼日潮預警 ","s — 潮窗將至（預警 ",()=>nigerWarnS71(),"🌊 尼日潮窗 ","s — 桑海系怪攻速 ×",(a)=>nigerAtkMul71(a),"zin71",(a)=>nigerMarkMul71(a),"dunestack71Wrap","dunestack71Chip",()=>duneStacks71(),()=>dunePer71(),"🏜 沙丘疊層 ",()=>duneCap71()," 層 — 桑海系怪移速 +",()=>duneStunS71()); }catch(e){} }
 
 /* ================= WAVE-72-SHONA — 紹納 Shona「姆瓦里裂境」雙機制（活傳統・敬謹處理：姆瓦里／查米努卡只做 NPC，永不做怪／寵／血條；姆瓦里本體係紹納講述入面嗰位至高神，永不做討伐對象，巢主只係裂境相；零獻祭機制 — 遊戲入面冇任何供品模擬或重演，「獻納」只係遊戲貨幣（玉）；神聖儀式（bira 靈媒儀式等）永不模擬、永不重演） =================
    A. MBIRA_CYCLE 姆比拉韻律週期：26 秒一轉 — 平靜（calm）15 → 預警（warn）4 → 韻律窗（rhythm）7：韻律窗入面紹納系怪攻速 ×atkMul、姆比拉標記傷 ×markMul（紹納系怪韻律窗打你嗰份）。預警段 HUD pill 預警（telegraph 跟 MBIRA_CYCLE 嗰段 warn 計）。
@@ -26884,16 +26863,7 @@ function shonaOnKill72(e){ if(!e) return 0; let n=0;
   if(e.type==="mhondoro72" && e.elite && SAVE && !shonaGateOpen72()){ SAVE.keeper=SAVE.keeper||{}; SAVE.keeper.mwari="trial"; SAVE.shonaGateOpen=1; persistSave(); dmgNum(e.x, e.y-(e.r||14)-26, "姆瓦里試煉完成 — 姆瓦里裂境開門", "#f2ddc4", true); n++; }
   return n; } /* WAVE-72-SHONA：獅祖靈使試煉開門（擊殺嗰點呼叫・單一出處） */
 function shona72TickEnemy(e, dt){ if(!e||!isShonaType72(e.type)||e.dead) return; if(e.shootT!==undefined && e.shootT>0){ const am=mbiraAtkMul72(e), sm=ancestorAtkFactor72(); if(am>1) e.shootT-=dt*(am-1); if(sm>1) e.shootT-=dt*(sm-1); } } /* WAVE-72-SHONA：韻律窗攻速＋祖靈疊層攻速（shootT 加速・同尼日潮窗同一禮儀） */
-function shona72Tick(dt){ try{
-  if(!G) return;
-  if(G.mode==="play" && G.enemies){ for(const e of G.enemies){ if(e.hp>0) shona72TickEnemy(e, dt); } }
-  const open=shonaGateOpen72();
-  const ph=shonaMbiraPhase72();
-  const cEl=document.getElementById("mbiracyc72Wrap"), cCh=document.getElementById("mbiracyc72Chip");
-  if(cEl&&cCh){ if(!open || ph==="calm"){ cEl.style.display="none"; } else { cEl.style.display=""; const left=mbiraPhaseLeftS72(); if(ph==="warn"){ cCh.textContent="🎵 姆比拉韻律預警 "+left.toFixed(1)+"s — 韻律窗將至（預警 "+mbiraWarnS72()+" 秒）"; } else { cCh.textContent="🎵 姆比拉韻律窗 "+left.toFixed(1)+"s — 紹納系怪攻速 ×"+fmtMul(mbiraAtkMul72({type:"njuzu72"}))+"・標記傷 ×"+fmtMul(mbiraMarkMul72({type:"njuzu72"})); } } }
-  const sEl=document.getElementById("ancestorstack72Wrap"), sCh=document.getElementById("ancestorstack72Chip");
-  if(sEl&&sCh){ const n=ancestorStacks72(); if(!open || n<=0){ sEl.style.display="none"; } else { sEl.style.display=""; const per=ancestorPer72(); sCh.textContent="🦁 祖靈疊層 "+n+"/"+ancestorCap72()+" 層 — 紹納系怪移速 +"+Math.round(n*per.spd*100)+"%・攻速 +"+Math.round(n*per.atk*100)+"%"+ (n>=ancestorCap72()-1? "・下一層即滿：定身 "+ancestorStunS72().toFixed(1)+" 秒" : ""); } }
-}catch(e){} }
+function shona72Tick(dt){ try{ return _nhTickChip(dt,(a,b)=>shona72TickEnemy(a,b),()=>shonaGateOpen72(),()=>shonaMbiraPhase72(),"mbiracyc72Wrap","mbiracyc72Chip",()=>mbiraPhaseLeftS72(),"🎵 姆比拉韻律預警 ","s — 韻律窗將至（預警 ",()=>mbiraWarnS72(),"🎵 姆比拉韻律窗 ","s — 紹納系怪攻速 ×",(a)=>mbiraAtkMul72(a),"njuzu72",(a)=>mbiraMarkMul72(a),"ancestorstack72Wrap","ancestorstack72Chip",()=>ancestorStacks72(),()=>ancestorPer72(),"🦁 祖靈疊層 ",()=>ancestorCap72()," 層 — 紹納系怪移速 +",()=>ancestorStunS72()); }catch(e){} }
 
 /* ================= WAVE-73-NEPAL — 尼泊爾 Nepal「喜馬拉雅裂境」雙機制（活傳統・敬謹處理：庫瑪麗／拜拉布只做 NPC，永不做怪／寵／血條；庫瑪麗係活女神（兒童），永不入戰鬥、永不被捕捉／合靈，連裂境相都唔為佢而設；雪山之主本人係講述入面嗰位高山嗰位主，永不做討伐對象，巢主只係裂境相；零獻祭機制 — 遊戲入面冇任何供品模擬或重演，「獻納」只係遊戲貨幣（玉）；神聖儀式（拉克面具舞、庫瑪麗瞻禮等）永不模擬、永不重演） =================
    A. AVALANCHE_CYCLE 雪崩週期：26 秒一轉 — 平靜（calm）15 → 預警（warn）4 → 雪崩窗（avalanche）7：雪崩窗入面尼泊爾系怪攻速 ×atkMul、雪崩標記傷 ×markMul（尼泊爾系怪雪崩窗打你嗰份）。預警段 HUD pill 預警（telegraph 跟 AVALANCHE_CYCLE 嗰段 warn 計）。
@@ -26933,16 +26903,7 @@ function nepalOnKill73(e){ if(!e) return 0; let n=0;
   if(e.type==="greatyeti73" && e.elite && SAVE && !nepalGateOpen73()){ SAVE.keeper=SAVE.keeper||{}; SAVE.keeper.bhairab73="trial"; SAVE.nepalGateOpen=1; persistSave(); dmgNum(e.x, e.y-(e.r||14)-26, "拜拉布試煉完成 — 喜馬拉雅裂境開門", "#d8ecfa", true); n++; }
   return n; } /* WAVE-73-NEPAL：巨雪怪試煉開門（擊殺嗰點呼叫・單一出處） */
 function nepal73TickEnemy(e, dt){ if(!e||!isNepalType73(e.type)||e.dead) return; if(e.shootT!==undefined && e.shootT>0){ const am=avalancheAtkMul73(e), sm=altitudeAtkFactor73(); if(am>1) e.shootT-=dt*(am-1); if(sm>1) e.shootT-=dt*(sm-1); } } /* WAVE-73-NEPAL：雪崩窗攻速＋高山疊層攻速（shootT 加速・同姆比拉韻律窗同一禮儀） */
-function nepal73Tick(dt){ try{
-  if(!G) return;
-  if(G.mode==="play" && G.enemies){ for(const e of G.enemies){ if(e.hp>0) nepal73TickEnemy(e, dt); } }
-  const open=nepalGateOpen73();
-  const ph=nepalAvalanchePhase73();
-  const cEl=document.getElementById("avalcyc73Wrap"), cCh=document.getElementById("avalcyc73Chip");
-  if(cEl&&cCh){ if(!open || ph==="calm"){ cEl.style.display="none"; } else { cEl.style.display=""; const left=avalanchePhaseLeftS73(); if(ph==="warn"){ cCh.textContent="❄ 雪崩預警 "+left.toFixed(1)+"s — 雪崩窗將至（預警 "+avalancheWarnS73()+" 秒）"; } else { cCh.textContent="❄ 雪崩窗 "+left.toFixed(1)+"s — 尼泊爾系怪攻速 ×"+fmtMul(avalancheAtkMul73({type:"yeti73"}))+"・標記傷 ×"+fmtMul(avalancheMarkMul73({type:"yeti73"})); } } }
-  const sEl=document.getElementById("altstack73Wrap"), sCh=document.getElementById("altstack73Chip");
-  if(sEl&&sCh){ const n=altitudeStacks73(); if(!open || n<=0){ sEl.style.display="none"; } else { sEl.style.display=""; const per=altitudePer73(); sCh.textContent="🏔 高山疊層 "+n+"/"+altitudeCap73()+" 層 — 尼泊爾系怪移速 +"+Math.round(n*per.spd*100)+"%・攻速 +"+Math.round(n*per.atk*100)+"%"+ (n>=altitudeCap73()-1? "・下一層即滿：定身 "+altitudeStunS73().toFixed(1)+" 秒" : ""); } }
-}catch(e){} }
+function nepal73Tick(dt){ try{ return _nhTickChip(dt,(a,b)=>nepal73TickEnemy(a,b),()=>nepalGateOpen73(),()=>nepalAvalanchePhase73(),"avalcyc73Wrap","avalcyc73Chip",()=>avalanchePhaseLeftS73(),"❄ 雪崩預警 ","s — 雪崩窗將至（預警 ",()=>avalancheWarnS73(),"❄ 雪崩窗 ","s — 尼泊爾系怪攻速 ×",(a)=>avalancheAtkMul73(a),"yeti73",(a)=>avalancheMarkMul73(a),"altstack73Wrap","altstack73Chip",()=>altitudeStacks73(),()=>altitudePer73(),"🏔 高山疊層 ",()=>altitudeCap73()," 層 — 尼泊爾系怪移速 +",()=>altitudeStunS73()); }catch(e){} }
 
 /* ================= WAVE-74-BENGAL — 孟加拉 Bengal「孫德爾本斯裂境」雙機制（活傳統・敬謹處理：達克辛・拉伊／邦比比只做 NPC，永不做怪／寵／血條；邦比比係活傳統入面嗰位森林女神，永不入戰鬥、永不被捕捉／合靈，連裂境相都唔為佢而設；達克辛・拉伊本人係講述入面嗰位虎神，永不做討伐對象，巢主只係裂境借鬼故事聚出嗰道王形；瑪納薩（蛇女神）只喺世界蛇母題鏈頁以參照名出現，永不入冊做怪；零獻祭機制 — 遊戲入面冇任何供品模擬或重演，「獻納」只係遊戲貨幣（玉）；神聖儀式（邦比比祭祀、瑪納薩蛇祭等）永不模擬、永不重演） =================
    A. TIDE_CYCLE 潮汐週期：26 秒一轉 — 平靜（calm）15 → 預警（warn）4 → 潮窗（tide）7：潮窗入面孟加拉系怪攻速 ×atkMul、潮汐標記傷 ×markMul（孟加拉系怪潮窗打你嗰份）。預警段 HUD pill 預警（telegraph 跟 TIDE_CYCLE 嗰段 warn 計）。
@@ -26982,16 +26943,7 @@ function bengalOnKill74(e){ if(!e) return 0; let n=0;
   if(e.type==="baghrai74" && e.elite && SAVE && !bengalGateOpen74()){ SAVE.keeper=SAVE.keeper||{}; SAVE.keeper.dakshinrai74="trial"; SAVE.bengalGateOpen=1; persistSave(); dmgNum(e.x, e.y-(e.r||14)-26, "達克辛・拉伊試煉完成 — 孫德爾本斯裂境開門", "#cdeeda", true); n++; }
   return n; } /* WAVE-74-BENGAL：拉伊虎靈試煉開門（擊殺嗰點呼叫・單一出處） */
 function bengal74TickEnemy(e, dt){ if(!e||!isBengalType74(e.type)||e.dead) return; if(e.shootT!==undefined && e.shootT>0){ const am=tideAtkMul74(e), sm=ghostAtkFactor74(); if(am>1) e.shootT-=dt*(am-1); if(sm>1) e.shootT-=dt*(sm-1); } } /* WAVE-74-BENGAL：潮窗攻速＋鬼影疊層攻速（shootT 加速・同雪崩窗同一禮儀） */
-function bengal74Tick(dt){ try{
-  if(!G) return;
-  if(G.mode==="play" && G.enemies){ for(const e of G.enemies){ if(e.hp>0) bengal74TickEnemy(e, dt); } }
-  const open=bengalGateOpen74();
-  const ph=bengalTidePhase74();
-  const cEl=document.getElementById("tidecyc74Wrap"), cCh=document.getElementById("tidecyc74Chip");
-  if(cEl&&cCh){ if(!open || ph==="calm"){ cEl.style.display="none"; } else { cEl.style.display=""; const left=tidePhaseLeftS74(); if(ph==="warn"){ cCh.textContent="🌊 潮汐預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+tideWarnS74()+" 秒）"; } else { cCh.textContent="🌊 潮窗 "+left.toFixed(1)+"s — 孟加拉系怪攻速 ×"+fmtMul(tideAtkMul74({type:"bhoot74"}))+"・標記傷 ×"+fmtMul(tideMarkMul74({type:"bhoot74"})); } } }
-  const sEl=document.getElementById("ghoststack74Wrap"), sCh=document.getElementById("ghoststack74Chip");
-  if(sEl&&sCh){ const n=ghostStacks74(); if(!open || n<=0){ sEl.style.display="none"; } else { sEl.style.display=""; const per=ghostPer74(); sCh.textContent="👻 鬼影疊層 "+n+"/"+ghostCap74()+" 層 — 孟加拉系怪移速 +"+Math.round(n*per.spd*100)+"%・攻速 +"+Math.round(n*per.atk*100)+"%"+ (n>=ghostCap74()-1? "・下一層即滿：定身 "+ghostStunS74().toFixed(1)+" 秒" : ""); } }
-}catch(e){} }
+function bengal74Tick(dt){ try{ return _nhTickChip(dt,(a,b)=>bengal74TickEnemy(a,b),()=>bengalGateOpen74(),()=>bengalTidePhase74(),"tidecyc74Wrap","tidecyc74Chip",()=>tidePhaseLeftS74(),"🌊 潮汐預警 ","s — 潮窗將至（預警 ",()=>tideWarnS74(),"🌊 潮窗 ","s — 孟加拉系怪攻速 ×",(a)=>tideAtkMul74(a),"bhoot74",(a)=>tideMarkMul74(a),"ghoststack74Wrap","ghoststack74Chip",()=>ghostStacks74(),()=>ghostPer74(),"👻 鬼影疊層 ",()=>ghostCap74()," 層 — 孟加拉系怪移速 +",()=>ghostStunS74()); }catch(e){} }
 
 
 /* ================= WAVE-75-TAMIL — 泰米爾 Tamil「泰米爾裂境」雙機制（活傳統・敬謹處理：室犍陀／米納克希只做 NPC，永不做怪／寵／血條；米納克希係活傳統入面嗰位女神，永不入戰鬥、永不被捕捉／合靈，連裂境相都唔為佢而設；室犍陀本人係講述入面嗰位山丘之主，永不做討伐對象，巢主只係裂境借孤魂講述聚出嗰道王形；艾亞納爾／卡魯普本人係活傳統入面嗰啲守村／守護神，只坐神頁受敬，入冊嘅只係裂境借形回聲；莫希尼本人係講述入面嗰位神聖幻形，永不入戰鬥，入冊嘅只係幻形回聲；零獻祭機制 — 遊戲入面冇任何供品模擬或重演，「獻納」只係遊戲貨幣（玉）；神聖儀式（泰普桑節（Thaipusam）等泰米爾廟祭）永不模擬、永不重演） =================
@@ -27032,16 +26984,7 @@ function tamilOnKill75(e){ if(!e) return 0; let n=0;
   if(e.type==="katteriqueen75" && e.elite && SAVE && !tamilGateOpen75()){ SAVE.keeper=SAVE.keeper||{}; SAVE.keeper.murugan75="trial"; SAVE.tamilGateOpen=1; persistSave(); dmgNum(e.x, e.y-(e.r||14)-26, "室犍陀試煉完成 — 泰米爾裂境開門", "#f6ddc8", true); n++; }
   return n; } /* WAVE-75-TAMIL：卡特里女王試煉開門（擊殺嗰點呼叫・單一出處） */
 function tamil75TickEnemy(e, dt){ if(!e||!isTamilType75(e.type)||e.dead) return; if(e.shootT!==undefined && e.shootT>0){ const am=festAtkMul75(e), sm=peyAtkFactor75(); if(am>1) e.shootT-=dt*(am-1); if(sm>1) e.shootT-=dt*(sm-1); } } /* WAVE-75-TAMIL：慶典窗攻速＋孤魂疊層攻速（shootT 加速・同潮窗同一禮儀） */
-function tamil75Tick(dt){ try{
-  if(!G) return;
-  if(G.mode==="play" && G.enemies){ for(const e of G.enemies){ if(e.hp>0) tamil75TickEnemy(e, dt); } }
-  const open=tamilGateOpen75();
-  const ph=tamilFestPhase75();
-  const cEl=document.getElementById("festcyc75Wrap"), cCh=document.getElementById("festcyc75Chip");
-  if(cEl&&cCh){ if(!open || ph==="calm"){ cEl.style.display="none"; } else { cEl.style.display=""; const left=festPhaseLeftS75(); if(ph==="warn"){ cCh.textContent="🪔 慶典預警 "+left.toFixed(1)+"s — 慶典窗將至（預警 "+festWarnS75()+" 秒）"; } else { cCh.textContent="🪔 慶典窗 "+left.toFixed(1)+"s — 泰米爾系怪攻速 ×"+fmtMul(festAtkMul75({type:"pey75"}))+"・標記傷 ×"+fmtMul(festMarkMul75({type:"pey75"})); } } }
-  const sEl=document.getElementById("peystack75Wrap"), sCh=document.getElementById("peystack75Chip");
-  if(sEl&&sCh){ const n=peyStacks75(); if(!open || n<=0){ sEl.style.display="none"; } else { sEl.style.display=""; const per=peyPer75(); sCh.textContent="👻 孤魂疊層 "+n+"/"+peyCap75()+" 層 — 泰米爾系怪移速 +"+Math.round(n*per.spd*100)+"%・攻速 +"+Math.round(n*per.atk*100)+"%"+ (n>=peyCap75()-1? "・下一層即滿：定身 "+peyStunS75().toFixed(1)+" 秒" : ""); } }
-}catch(e){} }
+function tamil75Tick(dt){ try{ return _nhTickChip(dt,(a,b)=>tamil75TickEnemy(a,b),()=>tamilGateOpen75(),()=>tamilFestPhase75(),"festcyc75Wrap","festcyc75Chip",()=>festPhaseLeftS75(),"🪔 慶典預警 ","s — 慶典窗將至（預警 ",()=>festWarnS75(),"🪔 慶典窗 ","s — 泰米爾系怪攻速 ×",(a)=>festAtkMul75(a),"pey75",(a)=>festMarkMul75(a),"peystack75Wrap","peystack75Chip",()=>peyStacks75(),()=>peyPer75(),"👻 孤魂疊層 ",()=>peyCap75()," 層 — 泰米爾系怪移速 +",()=>peyStunS75()); }catch(e){} }
 
 /* ================= WAVE-76-MAPUCHE — 馬普切 Mapuche「馬普切裂境」雙機制（活傳統・敬謹處理：恩格內切恩／皮延只做 NPC，永不做怪／寵／血條；恩格內切恩係活傳統入面嗰位至高之靈，永不入戰鬥、永不被捕捉／合靈，連裂境相都唔為佢而設；皮延係活傳統入面嗰啲火山聖靈，永不入戰鬥，皮延週期借嘅只係火山風暴嗰個節奏嗰個意象；恩格內切恩本人係講述入面嗰位人嗰位主人，永不做討伐對象，巢主只係裂境借洪水講述聚出嗰道海蛇王形；特倫特倫本人係講述入面嗰位救人山蛇，入冊嘅只係裂境借形回聲；machi（馬普切療癒者）只做 lore 參照名，唔入冊、唔做怪；零獻祭機制 — 遊戲入面冇任何供品模擬或重演，「獻納」只係遊戲貨幣（玉）；神聖儀式（Ngillatun 大祭等馬普切儀式）永不模擬、永不重演） =================
    A. PILLAN_CYCLE 皮延週期：26 秒一轉 — 平靜（calm）15 → 預警（warn）4 → 風暴窗（storm）7：風暴窗入面馬普切系怪攻速 ×atkMul、皮延標記傷 ×markMul（馬普切系怪風暴窗打你嗰份）。預警段 HUD pill 預警（telegraph 跟 PILLAN_CYCLE 嗰段 warn 計）。
@@ -27081,16 +27024,7 @@ function mapucheOnKill76(e){ if(!e) return 0; let n=0;
   if(e.type==="trentren76" && e.elite && SAVE && !mapucheGateOpen76()){ SAVE.keeper=SAVE.keeper||{}; SAVE.keeper.ngenechen76="trial"; SAVE.mapucheGateOpen=1; persistSave(); dmgNum(e.x, e.y-(e.r||14)-26, "恩格內切恩試煉完成 — 馬普切裂境開門", "#cfe8f4", true); n++; }
   return n; } /* WAVE-76-MAPUCHE：山蛇巨靈試煉開門（擊殺嗰點呼叫・單一出處） */
 function mapuche76TickEnemy(e, dt){ if(!e||!isMapucheType76(e.type)||e.dead) return; if(e.shootT!==undefined && e.shootT>0){ const am=pillanAtkMul76(e), sm=wekufeAtkFactor76(); if(am>1) e.shootT-=dt*(am-1); if(sm>1) e.shootT-=dt*(sm-1); } } /* WAVE-76-MAPUCHE：風暴窗攻速＋惡靈疊層攻速（shootT 加速・同慶典窗同一禮儀） */
-function mapuche76Tick(dt){ try{
-  if(!G) return;
-  if(G.mode==="play" && G.enemies){ for(const e of G.enemies){ if(e.hp>0) mapuche76TickEnemy(e, dt); } }
-  const open=mapucheGateOpen76();
-  const ph=mapuchePillanPhase76();
-  const cEl=document.getElementById("pillancyc76Wrap"), cCh=document.getElementById("pillancyc76Chip");
-  if(cEl&&cCh){ if(!open || ph==="calm"){ cEl.style.display="none"; } else { cEl.style.display=""; const left=pillanPhaseLeftS76(); if(ph==="warn"){ cCh.textContent="🌩 皮延預警 "+left.toFixed(1)+"s — 風暴窗將至（預警 "+pillanWarnS76()+" 秒）"; } else { cCh.textContent="🌩 風暴窗 "+left.toFixed(1)+"s — 馬普切系怪攻速 ×"+fmtMul(pillanAtkMul76({type:"chonchon76"}))+"・標記傷 ×"+fmtMul(pillanMarkMul76({type:"chonchon76"})); } } }
-  const sEl=document.getElementById("wekufestack76Wrap"), sCh=document.getElementById("wekufestack76Chip");
-  if(sEl&&sCh){ const n=wekufeStacks76(); if(!open || n<=0){ sEl.style.display="none"; } else { sEl.style.display=""; const per=wekufePer76(); sCh.textContent="🌑 惡靈疊層 "+n+"/"+wekufeCap76()+" 層 — 馬普切系怪移速 +"+Math.round(n*per.spd*100)+"%・攻速 +"+Math.round(n*per.atk*100)+"%"+ (n>=wekufeCap76()-1? "・下一層即滿：定身 "+wekufeStunS76().toFixed(1)+" 秒" : ""); } }
-}catch(e){} }
+function mapuche76Tick(dt){ try{ return _nhTickChip(dt,(a,b)=>mapuche76TickEnemy(a,b),()=>mapucheGateOpen76(),()=>mapuchePillanPhase76(),"pillancyc76Wrap","pillancyc76Chip",()=>pillanPhaseLeftS76(),"🌩 皮延預警 ","s — 風暴窗將至（預警 ",()=>pillanWarnS76(),"🌩 風暴窗 ","s — 馬普切系怪攻速 ×",(a)=>pillanAtkMul76(a),"chonchon76",(a)=>pillanMarkMul76(a),"wekufestack76Wrap","wekufestack76Chip",()=>wekufeStacks76(),()=>wekufePer76(),"🌑 惡靈疊層 ",()=>wekufeCap76()," 層 — 馬普切系怪移速 +",()=>wekufeStunS76()); }catch(e){} }
 
 /* ================= WAVE-77-ROMANIA — 羅馬尼亞 Romania「特蘭西瓦尼亞裂境」雙機制（活傳統・敬謹處理：薩爾莫克西斯／格貝萊基斯只做 NPC，永不做怪／寵／血條；薩爾莫克西斯係古代記錄入面蓋塔人嗰位神，永不入戰鬥、永不被捕捉／合靈，連裂境相都唔為佢而設；格貝萊基斯係古代記錄入面嗰個雷霆之名，所指未定，只以文字出現；森林之母本人係講述入面受敬畏嗰位，入冊嘅只係裂境借形回聲；控天氣巫師／狼化人入冊嘅只係講述回聲，唔係任何真實人物；唔准用 Vlad／Dracula 做角色 — 嗰位伯爵係 1897 年小說嗰個文學形象，唔係民間傳說本體；零獻祭機制 — 遊戲入面冇任何供品模擬或重演，「獻納」只係遊戲貨幣（玉）；神聖儀式（羅馬尼亞民間曆法儀節等）永不模擬、永不重演） =================
    A. BLOODMOON_CYCLE 血月週期：30 秒一轉 — 新月（calm）18 → 預警（warn）5 → 血月窗（blood）7：血月窗入面羅馬尼亞系怪攻速 ×atkMul、吸血標記傷 ×markMul（羅馬尼亞系怪血月窗打你嗰份）。預警段 HUD pill 預警（telegraph 跟 BLOODMOON_CYCLE 嗰段 warn 計）。
@@ -27130,16 +27064,7 @@ function romaniaOnKill77(e){ if(!e) return 0; let n=0;
   if(e.type==="zmeu77" && e.elite && SAVE && !romaniaGateOpen77()){ SAVE.keeper=SAVE.keeper||{}; SAVE.keeper.zalmoxis77="trial"; SAVE.transylvaniaGateOpen77=1; persistSave(); dmgNum(e.x, e.y-(e.r||14)-26, "薩爾莫克西斯試煉完成 — 特蘭西瓦尼亞裂境開門", "#f2c4cc", true); n++; }
   return n; } /* WAVE-77-ROMANIA：惡龍試煉開門（擊殺嗰點呼叫・單一出處） */
 function romania77TickEnemy(e, dt){ if(!e||!isRomaniaType77(e.type)||e.dead) return; if(e.shootT!==undefined && e.shootT>0){ const am=bloodmoonAtkMul77(e), sm=strigoiAtkFactor77(); if(am>1) e.shootT-=dt*(am-1); if(sm>1) e.shootT-=dt*(sm-1); } } /* WAVE-77-ROMANIA：血月窗攻速＋屍鬼詛咒疊層攻速（shootT 加速・同風暴窗同一禮儀） */
-function romania77Tick(dt){ try{
-  if(!G) return;
-  if(G.mode==="play" && G.enemies){ for(const e of G.enemies){ if(e.hp>0) romania77TickEnemy(e, dt); } }
-  const open=romaniaGateOpen77();
-  const ph=romaniaBloodmoonPhase77();
-  const cEl=document.getElementById("bloodmooncyc77Wrap"), cCh=document.getElementById("bloodmooncyc77Chip");
-  if(cEl&&cCh){ if(!open || ph==="calm"){ cEl.style.display="none"; } else { cEl.style.display=""; const left=bloodmoonPhaseLeftS77(); if(ph==="warn"){ cCh.textContent="🌕 血月預警 "+left.toFixed(1)+"s — 血月窗將至（預警 "+bloodmoonWarnS77()+" 秒）"; } else { cCh.textContent="🌕 血月窗 "+left.toFixed(1)+"s — 羅馬尼亞系怪攻速 ×"+fmtMul(bloodmoonAtkMul77({type:"strigoi77"}))+"・標記傷 ×"+fmtMul(bloodmoonMarkMul77({type:"strigoi77"})); } } }
-  const sEl=document.getElementById("strigoicurse77Wrap"), sCh=document.getElementById("strigoicurse77Chip");
-  if(sEl&&sCh){ const n=strigoiStacks77(); if(!open || n<=0){ sEl.style.display="none"; } else { sEl.style.display=""; const per=strigoiPer77(); sCh.textContent="🩸 屍鬼詛咒 "+n+"/"+strigoiCap77()+" 層 — 羅馬尼亞系怪移速 +"+Math.round(n*per.spd*100)+"%・攻速 +"+Math.round(n*per.atk*100)+"%"+ (n>=strigoiCap77()-1? "・下一層即滿：定身 "+strigoiStunS77().toFixed(1)+" 秒" : ""); } }
-}catch(e){} }
+function romania77Tick(dt){ try{ return _nhTickChip(dt,(a,b)=>romania77TickEnemy(a,b),()=>romaniaGateOpen77(),()=>romaniaBloodmoonPhase77(),"bloodmooncyc77Wrap","bloodmooncyc77Chip",()=>bloodmoonPhaseLeftS77(),"🌕 血月預警 ","s — 血月窗將至（預警 ",()=>bloodmoonWarnS77(),"🌕 血月窗 ","s — 羅馬尼亞系怪攻速 ×",(a)=>bloodmoonAtkMul77(a),"strigoi77",(a)=>bloodmoonMarkMul77(a),"strigoicurse77Wrap","strigoicurse77Chip",()=>strigoiStacks77(),()=>strigoiPer77(),"🩸 屍鬼詛咒 ",()=>strigoiCap77()," 層 — 羅馬尼亞系怪移速 +",()=>strigoiStunS77()); }catch(e){} }
 
 /* ================= WAVE-78-ALBANIA — 阿爾巴尼亞 Albania「阿爾巴尼亞裂境」雙機制（活傳統・敬謹處理：天神佩倫迪／屠龍者德蘭格只做 NPC，永不做怪／寵／血條；佩倫迪係阿爾巴尼亞傳統入面嗰位天神，一名兩用（天神／神之通名），永不入戰鬥、永不被捕捉／合靈，連裂境相都唔為佢而設；德蘭格係講述入面嗰位生翼屠龍者，只以文字出現，講述入面嗰場龍戰永不喺夜獵重演；大地美人／蛇女神本人係講述入面受敬畏嗰位，入冊嘅只係裂境借形回聲；屍鬼女巫／夜吸鬼入冊嘅只係講述回聲，唔係任何真實人物；零獻祭機制 — 遊戲入面冇任何供品模擬或重演，「獻納」只係遊戲貨幣（玉）；神聖儀式（阿爾巴尼亞高地習俗儀節等）永不模擬、永不重演） =================
    A. ORA_CYCLE 命運週期：26 秒一轉 — 平靜（calm）15 → 預警（warn）4 → 命運窗（fate）7：命運窗入面阿爾巴尼亞系怪攻速 ×atkMul、命運標記傷 ×markMul（阿爾巴尼亞系怪命運窗打你嗰份）。預警段 HUD pill 預警（telegraph 跟 ORA_CYCLE 嗰段 warn 計）。
@@ -27179,16 +27104,7 @@ function albaniaOnKill78(e){ if(!e) return 0; let n=0;
   if(e.type==="bukura78" && e.elite && SAVE && !albaniaGateOpen78()){ SAVE.keeper=SAVE.keeper||{}; SAVE.keeper.perendi78="trial"; SAVE.albaniaGateOpen78=1; persistSave(); dmgNum(e.x, e.y-(e.r||14)-26, "天神佩倫迪試煉完成 — 阿爾巴尼亞裂境開門", "#ecdcb0", true); n++; }
   return n; } /* WAVE-78-ALBANIA：大地美人試煉開門（擊殺嗰點呼叫・單一出處） */
 function albania78TickEnemy(e, dt){ if(!e||!isAlbaniaType78(e.type)||e.dead) return; if(e.shootT!==undefined && e.shootT>0){ const am=oraAtkMul78(e), sm=lugatAtkFactor78(); if(am>1) e.shootT-=dt*(am-1); if(sm>1) e.shootT-=dt*(sm-1); } } /* WAVE-78-ALBANIA：命運窗攻速＋夜吸疊層攻速（shootT 加速・同血月窗同一禮儀） */
-function albania78Tick(dt){ try{
-  if(!G) return;
-  if(G.mode==="play" && G.enemies){ for(const e of G.enemies){ if(e.hp>0) albania78TickEnemy(e, dt); } }
-  const open=albaniaGateOpen78();
-  const ph=albaniaOraPhase78();
-  const cEl=document.getElementById("oracyc78Wrap"), cCh=document.getElementById("oracyc78Chip");
-  if(cEl&&cCh){ if(!open || ph==="calm"){ cEl.style.display="none"; } else { cEl.style.display=""; const left=oraPhaseLeftS78(); if(ph==="warn"){ cCh.textContent="🧵 命運預警 "+left.toFixed(1)+"s — 命運窗將至（預警 "+oraWarnS78()+" 秒）"; } else { cCh.textContent="🧵 命運窗 "+left.toFixed(1)+"s — 阿爾巴尼亞系怪攻速 ×"+fmtMul(oraAtkMul78({type:"zana78"}))+"・標記傷 ×"+fmtMul(oraMarkMul78({type:"zana78"})); } } }
-  const sEl=document.getElementById("lugatstack78Wrap"), sCh=document.getElementById("lugatstack78Chip");
-  if(sEl&&sCh){ const n=lugatStacks78(); if(!open || n<=0){ sEl.style.display="none"; } else { sEl.style.display=""; const per=lugatPer78(); sCh.textContent="🌑 夜吸疊層 "+n+"/"+lugatCap78()+" 層 — 阿爾巴尼亞系怪移速 +"+Math.round(n*per.spd*100)+"%・攻速 +"+Math.round(n*per.atk*100)+"%"+ (n>=lugatCap78()-1? "・下一層即滿：定身 "+lugatStunS78().toFixed(1)+" 秒" : ""); } }
-}catch(e){} }
+function albania78Tick(dt){ try{ return _nhTickChip(dt,(a,b)=>albania78TickEnemy(a,b),()=>albaniaGateOpen78(),()=>albaniaOraPhase78(),"oracyc78Wrap","oracyc78Chip",()=>oraPhaseLeftS78(),"🧵 命運預警 ","s — 命運窗將至（預警 ",()=>oraWarnS78(),"🧵 命運窗 ","s — 阿爾巴尼亞系怪攻速 ×",(a)=>oraAtkMul78(a),"zana78",(a)=>oraMarkMul78(a),"lugatstack78Wrap","lugatstack78Chip",()=>lugatStacks78(),()=>lugatPer78(),"🌑 夜吸疊層 ",()=>lugatCap78()," 層 — 阿爾巴尼亞系怪移速 +",()=>lugatStunS78()); }catch(e){} }
 /* ================= WAVE-79-WALES — 威爾斯 Wales「威爾斯裂境」雙機制（活傳統・敬謹處理：莉安儂／格威迪恩只做 NPC，永不做怪／寵／血條；莉安儂係《馬比諾吉昂》入面嗰位女士，永不入戰鬥、永不被捕捉／合靈，連裂境相都唔為佢而設；格威迪恩係講述入面嗰位術士，只以文字出現，講述入面嗰套幻術永不喺夜獵模擬；布洛代薇茲本人係講述入面嗰位，入冊嘅只係裂境借形回聲；安努恩獵犬／普卡入冊嘅只係講述回聲，唔係任何真實人物；零獻祭機制 — 遊戲入面冇任何供品模擬或重演，「獻納」只係遊戲貨幣（玉）；神聖儀式（威爾斯民間曆法儀節等）永不模擬、永不重演） =================
    A. ANNWN_CYCLE 安努恩週期：26 秒一轉 — 平靜（calm）15 → 預警（warn）4 → 冥府窗（annwn）7：冥府窗入面威爾斯系怪攻速 ×atkMul、安努恩標記傷 ×markMul（威爾斯系怪冥府窗打你嗰份）。預警段 HUD pill 預警（telegraph 跟 ANNWN_CYCLE 嗰段 warn 計）。
       對策：破冥（裝備技 poannwn79）窗內攻速加成壓到 gearAtkMul；觀冥（算子 guanannwn79）預警拉長到 opWarnS（週期跟住拉長）；安努恩符（annwnsigil79・annwnWard79）攻速加成壓到 runeAtkMul＋標記傷壓到 runeMarkMul；威爾斯符（walessigil・walesWard）標記傷壓到 sigilMarkMul（齊備取低者）。
@@ -27227,16 +27143,7 @@ function walesOnKill79(e){ if(!e) return 0; let n=0;
   if(e.type==="blodeuwedd79" && e.elite && SAVE && !walesGateOpen79()){ SAVE.keeper=SAVE.keeper||{}; SAVE.keeper.rhiannon79="trial"; SAVE.walesGateOpen79=1; persistSave(); dmgNum(e.x, e.y-(e.r||14)-26, "莉安儂試煉完成 — 威爾斯裂境開門", "#cfe6c8", true); n++; }
   return n; } /* WAVE-79-WALES：布洛代薇茲試煉開門（擊殺嗰點呼叫・單一出處） */
 function wales79TickEnemy(e, dt){ if(!e||!isWalesType79(e.type)||e.dead) return; if(e.shootT!==undefined && e.shootT>0){ const am=annwnAtkMul79(e), sm=houndAtkFactor79(); if(am>1) e.shootT-=dt*(am-1); if(sm>1) e.shootT-=dt*(sm-1); } } /* WAVE-79-WALES：冥府窗攻速＋獵犬疊層攻速（shootT 加速・同命運窗同一禮儀） */
-function wales79Tick(dt){ try{
-  if(!G) return;
-  if(G.mode==="play" && G.enemies){ for(const e of G.enemies){ if(e.hp>0) wales79TickEnemy(e, dt); } }
-  const open=walesGateOpen79();
-  const ph=walesAnnwnPhase79();
-  const cEl=document.getElementById("annwncyc79Wrap"), cCh=document.getElementById("annwncyc79Chip");
-  if(cEl&&cCh){ if(!open || ph==="calm"){ cEl.style.display="none"; } else { cEl.style.display=""; const left=annwnPhaseLeftS79(); if(ph==="warn"){ cCh.textContent="🌘 安努恩預警 "+left.toFixed(1)+"s — 冥府窗將至（預警 "+annwnWarnS79()+" 秒）"; } else { cCh.textContent="🌘 冥府窗 "+left.toFixed(1)+"s — 威爾斯系怪攻速 ×"+fmtMul(annwnAtkMul79({type:"cwnannwn79"}))+"・標記傷 ×"+fmtMul(annwnMarkMul79({type:"cwnannwn79"})); } } }
-  const sEl=document.getElementById("houndstack79Wrap"), sCh=document.getElementById("houndstack79Chip");
-  if(sEl&&sCh){ const n=houndStacks79(); if(!open || n<=0){ sEl.style.display="none"; } else { sEl.style.display=""; const per=houndPer79(); sCh.textContent="🐺 獵犬疊層 "+n+"/"+houndCap79()+" 層 — 威爾斯系怪移速 +"+Math.round(n*per.spd*100)+"%・攻速 +"+Math.round(n*per.atk*100)+"%"+ (n>=houndCap79()-1? "・下一層即滿：定身 "+houndStunS79().toFixed(1)+" 秒" : ""); } }
-}catch(e){} }
+function wales79Tick(dt){ try{ return _nhTickChip(dt,(a,b)=>wales79TickEnemy(a,b),()=>walesGateOpen79(),()=>walesAnnwnPhase79(),"annwncyc79Wrap","annwncyc79Chip",()=>annwnPhaseLeftS79(),"🌘 安努恩預警 ","s — 冥府窗將至（預警 ",()=>annwnWarnS79(),"🌘 冥府窗 ","s — 威爾斯系怪攻速 ×",(a)=>annwnAtkMul79(a),"cwnannwn79",(a)=>annwnMarkMul79(a),"houndstack79Wrap","houndstack79Chip",()=>houndStacks79(),()=>houndPer79(),"🐺 獵犬疊層 ",()=>houndCap79()," 層 — 威爾斯系怪移速 +",()=>houndStunS79()); }catch(e){} }
 /* ================= WAVE-80-SCOTLAND — 蘇格蘭高地 Scotland「蘇格蘭高地裂境」雙機制（活傳統・敬謹處理：卡莉阿克只做 NPC 守門者，冇 MONSTER_CORE 行、冇血條、永不 spawn（同 WAVE-13 摩莉甘／達格達／盧格「神只做 NPC」同一條例）；卡莉阿克係蘇格蘭講述入面嗰位冬之老婦，永不入戰鬥、永不被捕捉／合靈，連裂境相都唔為佢而設；努克拉維／尼斯湖水怪／紅帽妖本人係講述入面嗰啲存在，入冊嘅只係裂境借形回聲；零獻祭機制 — 遊戲入面冇任何供品模擬或重演，「獻納」只係遊戲貨幣（玉）；神聖儀式（蘇格蘭民間曆法儀節等）永不模擬、永不重演） =================
    A. MIST_CYCLE 霧幕週期：26 秒一轉 — 平靜（calm）15 → 預警（warn）4 → 霧幕窗（mist）7：霧幕窗入面蘇格蘭系怪攻速 ×atkMul、霧幕標記傷 ×markMul（蘇格蘭系怪霧幕窗打你嗰份）。預警段 HUD pill 預警（telegraph 跟 MIST_CYCLE 嗰段 warn 計）。
       對策：破幕（裝備技 pomist80）窗內攻速加成壓到 gearAtkMul；望霧（算子 guanmist80）預警拉長到 opWarnS（週期跟住拉長）；霧符（mistsigil80・mistWard80）攻速加成壓到 runeAtkMul＋標記傷壓到 runeMarkMul；蘇格蘭符（scotsigil・scotWard）標記傷壓到 sigilMarkMul（齊備取低者）。
@@ -27275,16 +27182,7 @@ function scotlandOnKill80(e){ if(!e) return 0; let n=0;
   if(e.type==="nessie80" && e.elite && SAVE && !scotGateOpen80()){ SAVE.keeper=SAVE.keeper||{}; SAVE.keeper.cailleach80="trial"; SAVE.scotGateOpen80=1; persistSave(); dmgNum(e.x, e.y-(e.r||14)-26, "卡莉阿克試煉完成 — 蘇格蘭高地裂境開門", "#cfdde6", true); n++; }
   return n; } /* WAVE-80-SCOTLAND：尼斯湖水怪試煉開門（擊殺嗰點呼叫・單一出處） */
 function scotland80TickEnemy(e, dt){ if(!e||!isScotType80(e.type)||e.dead) return; if(e.shootT!==undefined && e.shootT>0){ const am=mistAtkMul80(e), sm=thistleAtkFactor80(); if(am>1) e.shootT-=dt*(am-1); if(sm>1) e.shootT-=dt*(sm-1); } } /* WAVE-80-SCOTLAND：霧幕窗攻速＋薊刺疊層攻速（shootT 加速・同安努恩窗同一禮儀） */
-function scotland80Tick(dt){ try{
-  if(!G) return;
-  if(G.mode==="play" && G.enemies){ for(const e of G.enemies){ if(e.hp>0) scotland80TickEnemy(e, dt); } }
-  const open=scotGateOpen80();
-  const ph=scotMistPhase80();
-  const cEl=document.getElementById("mistcyc80Wrap"), cCh=document.getElementById("mistcyc80Chip");
-  if(cEl&&cCh){ if(!open || ph==="calm"){ cEl.style.display="none"; } else { cEl.style.display=""; const left=mistPhaseLeftS80(); if(ph==="warn"){ cCh.textContent="🌫 霧幕預警 "+left.toFixed(1)+"s — 霧幕窗將至（預警 "+mistWarnS80()+" 秒）"; } else { cCh.textContent="🌫 霧幕窗 "+left.toFixed(1)+"s — 蘇格蘭系怪攻速 ×"+fmtMul(mistAtkMul80({type:"wulver80"}))+"・標記傷 ×"+fmtMul(mistMarkMul80({type:"wulver80"})); } } }
-  const sEl=document.getElementById("thistlestack80Wrap"), sCh=document.getElementById("thistlestack80Chip");
-  if(sEl&&sCh){ const n=thistleStacks80(); if(!open || n<=0){ sEl.style.display="none"; } else { sEl.style.display=""; const per=thistlePer80(); sCh.textContent="🌿 薊刺疊層 "+n+"/"+thistleCap80()+" 層 — 蘇格蘭系怪移速 +"+Math.round(n*per.spd*100)+"%・攻速 +"+Math.round(n*per.atk*100)+"%"+ (n>=thistleCap80()-1? "・下一層即滿：定身 "+thistleRootS80().toFixed(1)+" 秒" : ""); } }
-}catch(e){} }
+function scotland80Tick(dt){ try{ return _nhTickChip(dt,(a,b)=>scotland80TickEnemy(a,b),()=>scotGateOpen80(),()=>scotMistPhase80(),"mistcyc80Wrap","mistcyc80Chip",()=>mistPhaseLeftS80(),"🌫 霧幕預警 ","s — 霧幕窗將至（預警 ",()=>mistWarnS80(),"🌫 霧幕窗 ","s — 蘇格蘭系怪攻速 ×",(a)=>mistAtkMul80(a),"wulver80",(a)=>mistMarkMul80(a),"thistlestack80Wrap","thistlestack80Chip",()=>thistleStacks80(),()=>thistlePer80(),"🌿 薊刺疊層 ",()=>thistleCap80()," 層 — 蘇格蘭系怪移速 +",()=>thistleRootS80()); }catch(e){} }
 
 /* ================= WAVE-81-IRELAND — 愛爾蘭 Ireland「愛爾蘭裂境」雙機制（活傳統・敬謹處理：布麗吉德只做 NPC 守門者（npc_god 行・冇血條、永不 spawn、永不入戰鬥、永不被捕捉／合靈，連裂境相都唔為佢而設 — 同 WAVE-13 盧格／WAVE-79 莉安儂「神只做 NPC」同一條例）；克羅姆・克魯阿赫／吸血矮人王／焚城妖本人係講述入面嗰啲存在，入冊嘅只係裂境借形回聲；零獻祭機制 — 遊戲入面冇任何供品模擬或重演，「獻納」只係遊戲貨幣（玉）；神聖儀式（愛爾蘭民間曆法儀節等）永不模擬、永不重演） =================
    A. SIDHE_CYCLE 妖精週期：26 秒一轉 — 平靜（calm）15 → 預警（warn）4 → 妖精窗（sidhe）7：妖精窗入面愛爾蘭系怪攻速 ×atkMul、妖精標記傷 ×markMul（愛爾蘭系怪妖精窗打你嗰份）。預警段 HUD pill 預警（telegraph 跟 SIDHE_CYCLE 嗰段 warn 計）。
@@ -27324,16 +27222,7 @@ function irelandOnKill81(e){ if(!e) return 0; let n=0;
   if(e.type==="abhartach81" && e.elite && SAVE && !irelandGateOpen81()){ SAVE.keeper=SAVE.keeper||{}; SAVE.keeper.brigid81="trial"; SAVE.irelandGateOpen81=1; persistSave(); dmgNum(e.x, e.y-(e.r||14)-26, "布麗吉德試煉完成 — 愛爾蘭裂境開門", "#bfe3cd", true); n++; }
   return n; } /* WAVE-81-IRELAND：吸血矮人王試煉開門（擊殺嗰點呼叫・單一出處） */
 function ireland81TickEnemy(e, dt){ if(!e||!isIrelandType81(e.type)||e.dead) return; if(e.shootT!==undefined && e.shootT>0){ const am=sidheAtkMul81(e), sm=wailAtkFactor81(); if(am>1) e.shootT-=dt*(am-1); if(sm>1) e.shootT-=dt*(sm-1); } } /* WAVE-81-IRELAND：妖精窗攻速＋哀嚎疊層攻速（shootT 加速・同霧幕窗同一禮儀） */
-function ireland81Tick(dt){ try{
-  if(!G) return;
-  if(G.mode==="play" && G.enemies){ for(const e of G.enemies){ if(e.hp>0) ireland81TickEnemy(e, dt); } }
-  const open=irelandGateOpen81();
-  const ph=irelandSidhePhase81();
-  const cEl=document.getElementById("sidhecyc81Wrap"), cCh=document.getElementById("sidhecyc81Chip");
-  if(cEl&&cCh){ if(!open || ph==="calm"){ cEl.style.display="none"; } else { cEl.style.display=""; const left=sidhePhaseLeftS81(); if(ph==="warn"){ cCh.textContent="🌙 妖精預警 "+left.toFixed(1)+"s — 妖精窗將至（預警 "+sidheWarnS81()+" 秒）"; } else { cCh.textContent="🌙 妖精窗 "+left.toFixed(1)+"s — 愛爾蘭系怪攻速 ×"+fmtMul(sidheAtkMul81({type:"merrow81"}))+"・標記傷 ×"+fmtMul(sidheMarkMul81({type:"merrow81"})); } } }
-  const sEl=document.getElementById("wailstack81Wrap"), sCh=document.getElementById("wailstack81Chip");
-  if(sEl&&sCh){ const n=wailStacks81(); if(!open || n<=0){ sEl.style.display="none"; } else { sEl.style.display=""; const per=wailPer81(); sCh.textContent="🕯 哀嚎疊層 "+n+"/"+wailCap81()+" 層 — 愛爾蘭系怪移速 +"+Math.round(n*per.spd*100)+"%・攻速 +"+Math.round(n*per.atk*100)+"%"+ (n>=wailCap81()-1? "・下一層即滿：定身 "+wailRootS81().toFixed(1)+" 秒" : ""); } }
-}catch(e){} }
+function ireland81Tick(dt){ try{ return _nhTickChip(dt,(a,b)=>ireland81TickEnemy(a,b),()=>irelandGateOpen81(),()=>irelandSidhePhase81(),"sidhecyc81Wrap","sidhecyc81Chip",()=>sidhePhaseLeftS81(),"🌙 妖精預警 ","s — 妖精窗將至（預警 ",()=>sidheWarnS81(),"🌙 妖精窗 ","s — 愛爾蘭系怪攻速 ×",(a)=>sidheAtkMul81(a),"merrow81",(a)=>sidheMarkMul81(a),"wailstack81Wrap","wailstack81Chip",()=>wailStacks81(),()=>wailPer81(),"🕯 哀嚎疊層 ",()=>wailCap81()," 層 — 愛爾蘭系怪移速 +",()=>wailRootS81()); }catch(e){} }
 
 
 /* ================= WAVE-82-POLAND — 波蘭 Poland「維斯瓦裂境」雙機制（活傳統・敬謹處理：克拉庫斯只做 NPC 守門者（npc_god 行・冇血條、永不 spawn、永不入戰鬥、永不被捕捉／合靈，連裂境相都唔為佢而設 — 同 WAVE-13 盧格／WAVE-80 卡莉阿克「神只做 NPC」同一條例）；瓦維爾龍／博魯塔／華沙巴西利斯克本人係講述入面嗰啲存在，入冊嘅只係裂境借形回聲；零獻祭機制 — 遊戲入面冇任何供品模擬或重演，「獻納」只係遊戲貨幣（玉）；神聖儀式（波蘭民間曆法儀節等）永不模擬、永不重演） =================
@@ -27374,16 +27263,7 @@ function polandOnKill82(e){ if(!e) return 0; let n=0;
   if(e.type==="boruta82" && e.elite && SAVE && !polandGateOpen82()){ SAVE.keeper=SAVE.keeper||{}; SAVE.keeper.krakus82="trial"; SAVE.polandGateOpen82=1; persistSave(); dmgNum(e.x, e.y-(e.r||14)-26, "克拉庫斯試煉完成 — 維斯瓦裂境開門", "#cfe0f2", true); n++; }
   return n; } /* WAVE-82-POLAND：博魯塔森林魔王試煉開門（擊殺嗰點呼叫・單一出處） */
 function poland82TickEnemy(e, dt){ if(!e||!isPolandType82(e.type)||e.dead) return; if(e.shootT!==undefined && e.shootT>0){ const am=vistulaAtkMul82(e), sm=lichoAtkFactor82(); if(am>1) e.shootT-=dt*(am-1); if(sm>1) e.shootT-=dt*(sm-1); } } /* WAVE-82-POLAND：河窗攻速＋利霍疊層攻速（shootT 加速・同妖精窗同一禮儀） */
-function poland82Tick(dt){ try{
-  if(!G) return;
-  if(G.mode==="play" && G.enemies){ for(const e of G.enemies){ if(e.hp>0) poland82TickEnemy(e, dt); } }
-  const open=polandGateOpen82();
-  const ph=polandVistulaPhase82();
-  const cEl=document.getElementById("vistulacyc82Wrap"), cCh=document.getElementById("vistulacyc82Chip");
-  if(cEl&&cCh){ if(!open || ph==="calm"){ cEl.style.display="none"; } else { cEl.style.display=""; const left=vistulaPhaseLeftS82(); if(ph==="warn"){ cCh.textContent="🌊 維斯瓦預警 "+left.toFixed(1)+"s — 河窗將至（預警 "+vistulaWarnS82()+" 秒）"; } else { cCh.textContent="🌊 河窗 "+left.toFixed(1)+"s — 波蘭系怪攻速 ×"+fmtMul(vistulaAtkMul82({type:"strzyga82"}))+"・標記傷 ×"+fmtMul(vistulaMarkMul82({type:"strzyga82"})); } } }
-  const sEl=document.getElementById("lichoStack82Wrap"), sCh=document.getElementById("lichoStack82Chip");
-  if(sEl&&sCh){ const n=lichoStacks82(); if(!open || n<=0){ sEl.style.display="none"; } else { sEl.style.display=""; const per=lichoPer82(); sCh.textContent="🌀 利霍疊層 "+n+"/"+lichoCap82()+" 層 — 波蘭系怪移速 +"+Math.round(n*per.spd*100)+"%・攻速 +"+Math.round(n*per.atk*100)+"%"+ (n>=lichoCap82()-1? "・下一層即滿：定身 "+lichoRootS82().toFixed(1)+" 秒" : ""); } }
-}catch(e){} }
+function poland82Tick(dt){ try{ return _nhTickChip(dt,(a,b)=>poland82TickEnemy(a,b),()=>polandGateOpen82(),()=>polandVistulaPhase82(),"vistulacyc82Wrap","vistulacyc82Chip",()=>vistulaPhaseLeftS82(),"🌊 維斯瓦預警 ","s — 河窗將至（預警 ",()=>vistulaWarnS82(),"🌊 河窗 ","s — 波蘭系怪攻速 ×",(a)=>vistulaAtkMul82(a),"strzyga82",(a)=>vistulaMarkMul82(a),"lichoStack82Wrap","lichoStack82Chip",()=>lichoStacks82(),()=>lichoPer82(),"🌀 利霍疊層 ",()=>lichoCap82()," 層 — 波蘭系怪移速 +",()=>lichoRootS82()); }catch(e){} }
 
 /* ================= WAVE-83-BULGARIA — 保加利亞 Bulgaria「保加利亞裂境」雙機制（活傳統・敬謹處理：克拉利・馬爾科只做 NPC 守門者（npc_god 行・冇血條、永不 spawn、永不入戰鬥、永不被捕捉／合靈，連裂境相都唔為佢而設 — 同 WAVE-13 摩莉甘／WAVE-80 卡莉阿克「神只做 NPC」同一條例）；茲梅龍王／拉米亞／哈拉本人係講述入面嗰啲存在，入冊嘅只係裂境借形回聲；零獻祭機制 — 遊戲入面冇任何供品模擬或重演，「獻納」只係遊戲貨幣（玉）；神聖儀式（保加利亞民間曆法儀節等）永不模擬、永不重演） =================
    A. SAMODIVA_CYCLE 薩莫迪瓦週期：26 秒一轉 — 平靜（calm）15 → 預警（warn）4 → 舞窗（dance）7：舞窗入面保加利亞系怪攻速 ×atkMul、薩莫迪瓦標記傷 ×markMul（保加利亞系怪舞窗打你嗰份）。預警段 HUD pill 預警（telegraph 跟 SAMODIVA_CYCLE 嗰段 warn 計）。
@@ -27423,16 +27303,7 @@ function bulgariaOnKill83(e){ if(!e) return 0; let n=0;
   if(e.type==="lamya83" && e.elite && SAVE && !bulgariaGateOpen83()){ SAVE.keeper=SAVE.keeper||{}; SAVE.keeper.marko83="trial"; SAVE.bulgariaGateOpen83=1; persistSave(); dmgNum(e.x, e.y-(e.r||14)-26, "馬爾科試煉完成 — 保加利亞裂境開門", "#f2d4da", true); n++; }
   return n; } /* WAVE-83-BULGARIA：拉米亞多首蛇試煉開門（擊殺嗰點呼叫・單一出處） */
 function bulgaria83TickEnemy(e, dt){ if(!e||!isBulgariaType83(e.type)||e.dead) return; if(e.shootT!==undefined && e.shootT>0){ const am=samodivaAtkMul83(e), sm=vampirAtkFactor83(); if(am>1) e.shootT-=dt*(am-1); if(sm>1) e.shootT-=dt*(sm-1); } } /* WAVE-83-BULGARIA：舞窗攻速＋吸血疊層攻速（shootT 加速・同維斯瓦窗同一禮儀） */
-function bulgaria83Tick(dt){ try{
-  if(!G) return;
-  if(G.mode==="play" && G.enemies){ for(const e of G.enemies){ if(e.hp>0) bulgaria83TickEnemy(e, dt); } }
-  const open=bulgariaGateOpen83();
-  const ph=bulgariaSamodivaPhase83();
-  const cEl=document.getElementById("samodivacyc83Wrap"), cCh=document.getElementById("samodivacyc83Chip");
-  if(cEl&&cCh){ if(!open || ph==="calm"){ cEl.style.display="none"; } else { cEl.style.display=""; const left=samodivaPhaseLeftS83(); if(ph==="warn"){ cCh.textContent="🎭 薩莫迪瓦預警 "+left.toFixed(1)+"s — 舞窗將至（預警 "+samodivaWarnS83()+" 秒）"; } else { cCh.textContent="🎭 舞窗 "+left.toFixed(1)+"s — 保加利亞系怪攻速 ×"+fmtMul(samodivaAtkMul83({type:"samodiva83"}))+"・標記傷 ×"+fmtMul(samodivaMarkMul83({type:"samodiva83"})); } } }
-  const sEl=document.getElementById("vampirStack83Wrap"), sCh=document.getElementById("vampirStack83Chip");
-  if(sEl&&sCh){ const n=vampirStacks83(); if(!open || n<=0){ sEl.style.display="none"; } else { sEl.style.display=""; const per=vampirPer83(); sCh.textContent="🩸 吸血疊層 "+n+"/"+vampirCap83()+" 層 — 保加利亞系怪移速 +"+Math.round(n*per.spd*100)+"%・攻速 +"+Math.round(n*per.atk*100)+"%"+ (n>=vampirCap83()-1? "・下一層即滿：定身 "+vampirRootS83().toFixed(1)+" 秒" : ""); } }
-}catch(e){} }
+function bulgaria83Tick(dt){ try{ return _nhTickChip(dt,(a,b)=>bulgaria83TickEnemy(a,b),()=>bulgariaGateOpen83(),()=>bulgariaSamodivaPhase83(),"samodivacyc83Wrap","samodivacyc83Chip",()=>samodivaPhaseLeftS83(),"🎭 薩莫迪瓦預警 ","s — 舞窗將至（預警 ",()=>samodivaWarnS83(),"🎭 舞窗 ","s — 保加利亞系怪攻速 ×",(a)=>samodivaAtkMul83(a),"samodiva83",(a)=>samodivaMarkMul83(a),"vampirStack83Wrap","vampirStack83Chip",()=>vampirStacks83(),()=>vampirPer83(),"🩸 吸血疊層 ",()=>vampirCap83()," 層 — 保加利亞系怪移速 +",()=>vampirRootS83()); }catch(e){} }
 
 
 
@@ -27474,16 +27345,7 @@ function serbiaOnKill84(e){ if(!e) return 0; let n=0;
   if(e.type==="ala84" && e.elite && SAVE && !serbiaGateOpen84()){ SAVE.keeper=SAVE.keeper||{}; SAVE.keeper.svetovid84="trial"; SAVE.serbiaGateOpen84=1; persistSave(); dmgNum(e.x, e.y-(e.r||14)-26, "斯維托維德試煉完成 — 塞爾維亞裂境開門", "#f2dcd8", true); n++; }
   return n; } /* WAVE-84-SERBIA：阿拉風暴魔試煉開門（擊殺嗰點呼叫・單一出處） */
 function serbia84TickEnemy(e, dt){ if(!e||!isSerbiaType84(e.type)||e.dead) return; if(e.shootT!==undefined && e.shootT>0){ const am=koloAtkMul84(e), sm=baukAtkFactor84(); if(am>1) e.shootT-=dt*(am-1); if(sm>1) e.shootT-=dt*(sm-1); } } /* WAVE-84-SERBIA：舞窗攻速＋卜克疊層攻速（shootT 加速・同薩莫迪瓦窗同一禮儀） */
-function serbia84Tick(dt){ try{
-  if(!G) return;
-  if(G.mode==="play" && G.enemies){ for(const e of G.enemies){ if(e.hp>0) serbia84TickEnemy(e, dt); } }
-  const open=serbiaGateOpen84();
-  const ph=serbiaKoloPhase84();
-  const cEl=document.getElementById("kolocyc84Wrap"), cCh=document.getElementById("kolocyc84Chip");
-  if(cEl&&cCh){ if(!open || ph==="calm"){ cEl.style.display="none"; } else { cEl.style.display=""; const left=koloPhaseLeftS84(); if(ph==="warn"){ cCh.textContent="🪗 科洛預警 "+left.toFixed(1)+"s — 舞窗將至（預警 "+koloWarnS84()+" 秒）"; } else { cCh.textContent="🪗 舞窗 "+left.toFixed(1)+"s — 塞爾維亞系怪攻速 ×"+fmtMul(koloAtkMul84({type:"zmaj84"}))+"・標記傷 ×"+fmtMul(koloMarkMul84({type:"zmaj84"})); } } }
-  const sEl=document.getElementById("baukStack84Wrap"), sCh=document.getElementById("baukStack84Chip");
-  if(sEl&&sCh){ const n=baukStacks84(); if(!open || n<=0){ sEl.style.display="none"; } else { sEl.style.display=""; const per=baukPer84(); sCh.textContent="🌑 卜克疊層 "+n+"/"+baukCap84()+" 層 — 塞爾維亞系怪移速 +"+Math.round(n*per.spd*100)+"%・攻速 +"+Math.round(n*per.atk*100)+"%"+ (n>=baukCap84()-1? "・下一層即滿：定身 "+baukRootS84().toFixed(1)+" 秒" : ""); } }
-}catch(e){} }
+function serbia84Tick(dt){ try{ return _nhTickChip(dt,(a,b)=>serbia84TickEnemy(a,b),()=>serbiaGateOpen84(),()=>serbiaKoloPhase84(),"kolocyc84Wrap","kolocyc84Chip",()=>koloPhaseLeftS84(),"🪗 科洛預警 ","s — 舞窗將至（預警 ",()=>koloWarnS84(),"🪗 舞窗 ","s — 塞爾維亞系怪攻速 ×",(a)=>koloAtkMul84(a),"zmaj84",(a)=>koloMarkMul84(a),"baukStack84Wrap","baukStack84Chip",()=>baukStacks84(),()=>baukPer84(),"🌑 卜克疊層 ",()=>baukCap84()," 層 — 塞爾維亞系怪移速 +",()=>baukRootS84()); }catch(e){} }
 
 
 
@@ -27525,16 +27387,7 @@ function croatiaOnKill85(e){ if(!e) return 0; let n=0;
   if(e.type==="juregrando85" && e.elite && SAVE && !croatiaGateOpen85()){ SAVE.keeper=SAVE.keeper||{}; SAVE.keeper.jarilo85="trial"; SAVE.croatiaGateOpen85=1; persistSave(); dmgNum(e.x, e.y-(e.r||14)-26, "雅里洛試煉完成 — 克羅地亞裂境開門", "#d8eef2", true); n++; }
   return n; } /* WAVE-85-CROATIA：尤雷·格蘭多試煉開門（擊殺嗰點呼叫・單一出處） */
 function croatia85TickEnemy(e, dt){ if(!e||!isCroatiaType85(e.type)||e.dead) return; if(e.shootT!==undefined && e.shootT>0){ const am=buraAtkMul85(e), sm=strigaAtkFactor85(); if(am>1) e.shootT-=dt*(am-1); if(sm>1) e.shootT-=dt*(sm-1); } } /* WAVE-85-CROATIA：風窗攻速＋詛咒疊層攻速（shootT 加速・同科洛窗同一禮儀） */
-function croatia85Tick(dt){ try{
-  if(!G) return;
-  if(G.mode==="play" && G.enemies){ for(const e of G.enemies){ if(e.hp>0) croatia85TickEnemy(e, dt); } }
-  const open=croatiaGateOpen85();
-  const ph=croatiaBuraPhase85();
-  const cEl=document.getElementById("buracyc85Wrap"), cCh=document.getElementById("buracyc85Chip");
-  if(cEl&&cCh){ if(!open || ph==="calm"){ cEl.style.display="none"; } else { cEl.style.display=""; const left=buraPhaseLeftS85(); if(ph==="warn"){ cCh.textContent="🌬 布拉預警 "+left.toFixed(1)+"s — 風窗將至（預警 "+buraWarnS85()+" 秒）"; } else { cCh.textContent="🌬 風窗 "+left.toFixed(1)+"s — 克羅地亞系怪攻速 ×"+fmtMul(buraAtkMul85({type:"krsnik85"}))+"・標記傷 ×"+fmtMul(buraMarkMul85({type:"krsnik85"})); } } }
-  const sEl=document.getElementById("strigaStack85Wrap"), sCh=document.getElementById("strigaStack85Chip");
-  if(sEl&&sCh){ const n=strigaStacks85(); if(!open || n<=0){ sEl.style.display="none"; } else { sEl.style.display=""; const per=strigaPer85(); sCh.textContent="🕸 詛咒疊層 "+n+"/"+strigaCap85()+" 層 — 克羅地亞系怪移速 +"+Math.round(n*per.spd*100)+"%・攻速 +"+Math.round(n*per.atk*100)+"%"+ (n>=strigaCap85()-1? "・下一層即滿：定身 "+strigaRootS85().toFixed(1)+" 秒" : ""); } }
-}catch(e){} }
+function croatia85Tick(dt){ try{ return _nhTickChip(dt,(a,b)=>croatia85TickEnemy(a,b),()=>croatiaGateOpen85(),()=>croatiaBuraPhase85(),"buracyc85Wrap","buracyc85Chip",()=>buraPhaseLeftS85(),"🌬 布拉預警 ","s — 風窗將至（預警 ",()=>buraWarnS85(),"🌬 風窗 ","s — 克羅地亞系怪攻速 ×",(a)=>buraAtkMul85(a),"krsnik85",(a)=>buraMarkMul85(a),"strigaStack85Wrap","strigaStack85Chip",()=>strigaStacks85(),()=>strigaPer85(),"🕸 詛咒疊層 ",()=>strigaCap85()," 層 — 克羅地亞系怪移速 +",()=>strigaRootS85()); }catch(e){} }
 
 /* ================= WAVE-86-SLOVENIA — 斯洛文尼亞 Slovenia「斯洛文尼亞裂境」雙機制（活傳統・敬謹處理：薇絲娜只做 NPC 守門者（npc_god 行・冇血條、永不 spawn、永不入戰鬥、永不被捕捉／合靈，連裂境相都唔為佢而設 — 同 WAVE-85 雅里洛「神只做 NPC」同一條例）；特里格拉夫／金角茲拉托羅格／索耶尼察本人係講述入面嗰啲存在，入冊嘅只係裂境借形回聲；特里格拉夫嗰個坐鎮之形屬學術重構嗰層嘅遊戲安排，照實標明；馬丁・克爾潘嗰篇 1858 年小說屬文學轉述嗰層，唔係口傳本體，照實標明；零獻祭機制 — 遊戲入面冇任何供品模擬或重演，「獻納」只係遊戲貨幣（玉）；神聖儀式（庫倫特嘉年華巡行、民間曆法儀節等）永不模擬、永不重演） =================
    A. KURENT_CYCLE 庫倫特週期：26 秒一轉 — 平靜（calm）15 → 預警（warn）4 → 嘉年華窗（carnival）7：嘉年華窗入面斯洛文尼亞系怪攻速 ×atkMul、庫倫特標記傷 ×markMul（斯洛文尼亞系怪嘉年華窗打你嗰份）。預警段 HUD pill 預警（telegraph 跟 KURENT_CYCLE 嗰段 warn 計）。
@@ -27574,16 +27427,7 @@ function sloveniaOnKill86(e){ if(!e) return 0; let n=0;
   if(e.type==="zlatorog86" && e.elite && SAVE && !sloveniaGateOpen86()){ SAVE.keeper=SAVE.keeper||{}; SAVE.keeper.vesna86="trial"; SAVE.sloveniaGateOpen86=1; persistSave(); dmgNum(e.x, e.y-(e.r||14)-26, "薇絲娜試煉完成 — 斯洛文尼亞裂境開門", "#d8f2e4", true); n++; }
   return n; } /* WAVE-86-SLOVENIA：金角茲拉托羅格試煉開門（擊殺嗰點呼叫・單一出處） */
 function slovenia86TickEnemy(e, dt){ if(!e||!isSloveniaType86(e.type)||e.dead) return; if(e.shootT!==undefined && e.shootT>0){ const am=kurentAtkMul86(e), sm=zlatorogAtkFactor86(); if(am>1) e.shootT-=dt*(am-1); if(sm>1) e.shootT-=dt*(sm-1); } } /* WAVE-86-SLOVENIA：嘉年華窗攻速＋金角疊層攻速（shootT 加速・同布拉窗同一禮儀） */
-function slovenia86Tick(dt){ try{
-  if(!G) return;
-  if(G.mode==="play" && G.enemies){ for(const e of G.enemies){ if(e.hp>0) slovenia86TickEnemy(e, dt); } }
-  const open=sloveniaGateOpen86();
-  const ph=sloveniaKurentPhase86();
-  const cEl=document.getElementById("kurentcyc86Wrap"), cCh=document.getElementById("kurentcyc86Chip");
-  if(cEl&&cCh){ if(!open || ph==="calm"){ cEl.style.display="none"; } else { cEl.style.display=""; const left=kurentPhaseLeftS86(); if(ph==="warn"){ cCh.textContent="🔔 庫倫特預警 "+left.toFixed(1)+"s — 嘉年華窗將至（預警 "+kurentWarnS86()+" 秒）"; } else { cCh.textContent="🔔 嘉年華窗 "+left.toFixed(1)+"s — 斯洛文尼亞系怪攻速 ×"+fmtMul(kurentAtkMul86({type:"skrat86"}))+"・標記傷 ×"+fmtMul(kurentMarkMul86({type:"skrat86"})); } } }
-  const sEl=document.getElementById("zlatorogStack86Wrap"), sCh=document.getElementById("zlatorogStack86Chip");
-  if(sEl&&sCh){ const n=zlatorogStacks86(); if(!open || n<=0){ sEl.style.display="none"; } else { sEl.style.display=""; const per=zlatorogPer86(); sCh.textContent="🦌 金角疊層 "+n+"/"+zlatorogCap86()+" 層 — 斯洛文尼亞系怪移速 +"+Math.round(n*per.spd*100)+"%・攻速 +"+Math.round(n*per.atk*100)+"%"+ (n>=zlatorogCap86()-1? "・下一層即滿：定身 "+zlatorogRootS86().toFixed(1)+" 秒" : ""); } }
-}catch(e){} }
+function slovenia86Tick(dt){ try{ return _nhTickChip(dt,(a,b)=>slovenia86TickEnemy(a,b),()=>sloveniaGateOpen86(),()=>sloveniaKurentPhase86(),"kurentcyc86Wrap","kurentcyc86Chip",()=>kurentPhaseLeftS86(),"🔔 庫倫特預警 ","s — 嘉年華窗將至（預警 ",()=>kurentWarnS86(),"🔔 嘉年華窗 ","s — 斯洛文尼亞系怪攻速 ×",(a)=>kurentAtkMul86(a),"skrat86",(a)=>kurentMarkMul86(a),"zlatorogStack86Wrap","zlatorogStack86Chip",()=>zlatorogStacks86(),()=>zlatorogPer86(),"🦌 金角疊層 ",()=>zlatorogCap86()," 層 — 斯洛文尼亞系怪移速 +",()=>zlatorogRootS86()); }catch(e){} }
 /* ================= WAVE-87-BOSNIA — 波斯尼亞 Bosnia「波斯尼亞裂境」雙機制（活傳統・敬謹處理：達日博格只做 NPC 守門者（npc_god 行・冇血條、永不 spawn、永不入戰鬥、永不被捕捉／合靈，連裂境相都唔為佢而設 — 同 WAVE-86 薇絲娜「神只做 NPC」同一條例）；巨蛇龍王／魔王使者／雷霆使者本人係講述入面嗰啲存在，入冊嘅只係裂境借形回聲；巨蛇龍王嗰個「龍王」之銜屬學術重構嗰層嘅遊戲安排，照實標明；阿夫多・梅傑多維奇係真實歷史人物（約 1875–1953），今波以講古者身份入冊，嗰啲 1930 年代帕里／洛德錄音屬考古＋人類學記錄嗰層，照實標明；零獻祭機制 — 遊戲入面冇任何供品模擬或重演，「獻納」只係遊戲貨幣（玉）；神聖儀式（齋戒月同開齋節嗰啲曆法儀節、史詩傳唱場合等）永不模擬、永不重演） =================
    A. SEVDAH_CYCLE 塞夫達週期：26 秒一轉 — 平靜（calm）15 → 預警（warn）4 → 塞夫達窗（sevda）7：塞夫達窗入面波斯尼亞系怪攻速 ×atkMul、塞夫達標記傷 ×markMul（波斯尼亞系怪塞夫達窗打你嗰份）。預警段 HUD pill 預警（telegraph 跟 SEVDAH_CYCLE 嗰段 warn 計）。
       對策：破塞夫達（裝備技 po-sevdah87）窗內攻速加成壓到 gearAtkMul；觀塞夫達（算子 guan-sevdah87）預警拉長到 opWarnS（週期跟住拉長）；塞夫達符（sevdahsigil87・sevdaWard87）攻速加成壓到 runeAtkMul＋標記傷壓到 runeMarkMul；波斯尼亞符（bosniasigil・bosniaWard）標記傷壓到 sigilMarkMul（齊備取低者）。
@@ -27622,16 +27466,7 @@ function bosniaOnKill87(e){ if(!e) return 0; let n=0;
   if(e.type==="sejtan87" && e.elite && SAVE && !bosniaGateOpen87()){ SAVE.keeper=SAVE.keeper||{}; SAVE.keeper.dazbog87="trial"; SAVE.bosniaGateOpen87=1; persistSave(); dmgNum(e.x, e.y-(e.r||14)-26, "達日博格試煉完成 — 波斯尼亞裂境開門", "#dcebf7", true); n++; }
   return n; } /* WAVE-87-BOSNIA：魔王使者試煉開門（擊殺嗰點呼叫・單一出處） */
 function bosnia87TickEnemy(e, dt){ if(!e||!isBosniaType87(e.type)||e.dead) return; if(e.shootT!==undefined && e.shootT>0){ const am=sevdaAtkMul87(e), sm=dzinAtkFactor87(); if(am>1) e.shootT-=dt*(am-1); if(sm>1) e.shootT-=dt*(sm-1); } } /* WAVE-87-BOSNIA：塞夫達窗攻速＋鎮尼疊層攻速（shootT 加速・同庫倫特窗同一禮儀） */
-function bosnia87Tick(dt){ try{
-  if(!G) return;
-  if(G.mode==="play" && G.enemies){ for(const e of G.enemies){ if(e.hp>0) bosnia87TickEnemy(e, dt); } }
-  const open=bosniaGateOpen87();
-  const ph=bosniaSevdaPhase87();
-  const cEl=document.getElementById("sevdacyc87Wrap"), cCh=document.getElementById("sevdacyc87Chip");
-  if(cEl&&cCh){ if(!open || ph==="calm"){ cEl.style.display="none"; } else { cEl.style.display=""; const left=sevdaPhaseLeftS87(); if(ph==="warn"){ cCh.textContent="🎵 塞夫達預警 "+left.toFixed(1)+"s — 塞夫達窗將至（預警 "+sevdaWarnS87()+" 秒）"; } else { cCh.textContent="🎵 塞夫達窗 "+left.toFixed(1)+"s — 波斯尼亞系怪攻速 ×"+fmtMul(sevdaAtkMul87({type:"dzin87"}))+"・標記傷 ×"+fmtMul(sevdaMarkMul87({type:"dzin87"})); } } }
-  const sEl=document.getElementById("dzinStack87Wrap"), sCh=document.getElementById("dzinStack87Chip");
-  if(sEl&&sCh){ const n=dzinStacks87(); if(!open || n<=0){ sEl.style.display="none"; } else { sEl.style.display=""; const per=dzinPer87(); sCh.textContent="🪔 鎮尼疊層 "+n+"/"+dzinCap87()+" 層 — 波斯尼亞系怪移速 +"+Math.round(n*per.spd*100)+"%・攻速 +"+Math.round(n*per.atk*100)+"%"+ (n>=dzinCap87()-1? "・下一層即滿：定身 "+dzinRootS87().toFixed(1)+" 秒" : ""); } }
-}catch(e){} }
+function bosnia87Tick(dt){ try{ return _nhTickChip(dt,(a,b)=>bosnia87TickEnemy(a,b),()=>bosniaGateOpen87(),()=>bosniaSevdaPhase87(),"sevdacyc87Wrap","sevdacyc87Chip",()=>sevdaPhaseLeftS87(),"🎵 塞夫達預警 ","s — 塞夫達窗將至（預警 ",()=>sevdaWarnS87(),"🎵 塞夫達窗 ","s — 波斯尼亞系怪攻速 ×",(a)=>sevdaAtkMul87(a),"dzin87",(a)=>sevdaMarkMul87(a),"dzinStack87Wrap","dzinStack87Chip",()=>dzinStacks87(),()=>dzinPer87(),"🪔 鎮尼疊層 ",()=>dzinCap87()," 層 — 波斯尼亞系怪移速 +",()=>dzinRootS87()); }catch(e){} }
 /* ================= WAVE-88-MONTENEGRO — 黑山 Montenegro「黑山裂境」雙機制（活傳統・敬謹處理：佩倫只做 NPC 守門者（npc_god 行・冇血條、永不 spawn、永不入戰鬥、永不被捕捉／合靈，連裂境相都唔為佢而設 — 同 WAVE-87 達日博格「神只做 NPC」同一條例）；黑山龍王／洛夫琴龍／巴爾希奇騎士本人係講述入面嗰啲存在，入冊嘅只係裂境借形回聲；黑山龍王嗰個「龍王」之銜屬學術重構嗰層嘅遊戲安排，照實標明；涅戈什係真實歷史人物（1813–1851），今波以講述者身份入冊致意，唔扮本尊；《山之花環》（1847）屬後世轉述（文學）嗰層，照實標明；零獻祭機制 — 遊戲入面冇任何供品模擬或重演，「獻納」只係遊戲貨幣（玉）；神聖儀式（黑山曆法儀節、斯拉瓦家祭等）永不模擬、永不重演） =================
    A. ORO_CYCLE 奧羅舞週期：26 秒一轉 — 平靜（calm）15 → 預警（warn）4 → 舞窗（oro）7：舞窗入面黑山系怪攻速 ×atkMul、奧羅標記傷 ×markMul（黑山系怪舞窗打你嗰份）。預警段 HUD pill 預警（telegraph 跟 ORO_CYCLE 嗰段 warn 計）。
       對策：破奧羅（裝備技 po-oro88）窗內攻速加成壓到 gearAtkMul；觀奧羅（算子 guan-oro88）預警拉長到 opWarnS（週期跟住拉長）；奧羅符（orosigil88・oroWard88）攻速加成壓到 runeAtkMul＋標記傷壓到 runeMarkMul；黑山符（montenegrosigil・montenegroWard）標記傷壓到 sigilMarkMul（齊備取低者）。
@@ -27670,16 +27505,7 @@ function montenegroOnKill88(e){ if(!e) return 0; let n=0;
   if(e.type==="lovcenzmaj88" && e.elite && SAVE && !montenegroGateOpen88()){ SAVE.keeper=SAVE.keeper||{}; SAVE.keeper.perun88="trial"; SAVE.montenegroGateOpen88=1; persistSave(); dmgNum(e.x, e.y-(e.r||14)-26, "佩倫試煉完成 — 黑山裂境開門", "#d8f2e6", true); n++; }
   return n; } /* WAVE-88-MONTENEGRO：洛夫琴龍試煉開門（擊殺嗰點呼叫・單一出處） */
 function montenegro88TickEnemy(e, dt){ if(!e||!isMontenegroType88(e.type)||e.dead) return; if(e.shootT!==undefined && e.shootT>0){ const am=oroAtkMul88(e), sm=prokletijeAtkFactor88(); if(am>1) e.shootT-=dt*(am-1); if(sm>1) e.shootT-=dt*(sm-1); } } /* WAVE-88-MONTENEGRO：舞窗攻速＋詛咒疊層攻速（shootT 加速・同塞夫達窗同一禮儀） */
-function montenegro88Tick(dt){ try{
-  if(!G) return;
-  if(G.mode==="play" && G.enemies){ for(const e of G.enemies){ if(e.hp>0) montenegro88TickEnemy(e, dt); } }
-  const open=montenegroGateOpen88();
-  const ph=montenegroOroPhase88();
-  const cEl=document.getElementById("orocyc88Wrap"), cCh=document.getElementById("orocyc88Chip");
-  if(cEl&&cCh){ if(!open || ph==="calm"){ cEl.style.display="none"; } else { cEl.style.display=""; const left=oroPhaseLeftS88(); if(ph==="warn"){ cCh.textContent="🕺 奧羅預警 "+left.toFixed(1)+"s — 舞窗將至（預警 "+oroWarnS88()+" 秒）"; } else { cCh.textContent="🕺 奧羅舞窗 "+left.toFixed(1)+"s — 黑山系怪攻速 ×"+fmtMul(oroAtkMul88({type:"lovcenvila88"}))+"・標記傷 ×"+fmtMul(oroMarkMul88({type:"lovcenvila88"})); } } }
-  const sEl=document.getElementById("prokletijeStack88Wrap"), sCh=document.getElementById("prokletijeStack88Chip");
-  if(sEl&&sCh){ const n=prokletijeStacks88(); if(!open || n<=0){ sEl.style.display="none"; } else { sEl.style.display=""; const per=prokletijePer88(); sCh.textContent="⛰ 詛咒疊層 "+n+"/"+prokletijeCap88()+" 層 — 黑山系怪移速 +"+Math.round(n*per.spd*100)+"%・攻速 +"+Math.round(n*per.atk*100)+"%"+ (n>=prokletijeCap88()-1? "・下一層即滿：定身 "+prokletijeRootS88().toFixed(1)+" 秒" : ""); } }
-}catch(e){} }
+function montenegro88Tick(dt){ try{ return _nhTickChip(dt,(a,b)=>montenegro88TickEnemy(a,b),()=>montenegroGateOpen88(),()=>montenegroOroPhase88(),"orocyc88Wrap","orocyc88Chip",()=>oroPhaseLeftS88(),"🕺 奧羅預警 ","s — 舞窗將至（預警 ",()=>oroWarnS88(),"🕺 奧羅舞窗 ","s — 黑山系怪攻速 ×",(a)=>oroAtkMul88(a),"lovcenvila88",(a)=>oroMarkMul88(a),"prokletijeStack88Wrap","prokletijeStack88Chip",()=>prokletijeStacks88(),()=>prokletijePer88(),"⛰ 詛咒疊層 ",()=>prokletijeCap88()," 層 — 黑山系怪移速 +",()=>prokletijeRootS88()); }catch(e){} }
 
 /* ================= WAVE-89-MACEDONIA — 馬其頓 Macedonia「馬其頓裂境」雙機制（活傳統・敬謹處理：聖納烏姆只做 NPC 守門者（npc_god 行・冇血條、永不 spawn、永不入戰鬥、永不被捕捉／合靈，連裂境相都唔為佢而設 — 同 WAVE-88 佩倫「神只做 NPC」同一條例）；奧赫里德龍王／茲邁龍／命運女神本人係講述入面嗰啲存在，入冊嘅只係裂境借形回聲；奧赫里德龍王嗰個「龍王」之銜屬學術重構嗰層嘅遊戲安排，照實標明；采彭科夫係真實歷史人物（1829–1920），今波以講述者身份入冊致意，唔扮本尊；零獻祭機制 — 遊戲入面冇任何供品模擬或重演，「獻納」只係遊戲貨幣（玉）；神聖儀式（聖納烏姆修道院嗰啲曆法儀節、加利奇尼克婚禮習俗等）永不模擬、永不重演） =================
    A. PELISTER_CYCLE 佩利斯特風週期：28 秒一轉 — 平靜（calm）16 → 預警（warn）4 → 風窗（pelister）8：風窗入面馬其頓系怪攻速 ×atkMul、佩利斯特標記傷 ×markMul（馬其頓系怪風窗打你嗰份）。預警段 HUD pill 預警（telegraph 跟 PELISTER_CYCLE 嗰段 warn 計）。
@@ -27720,16 +27546,7 @@ function macedoniaOnKill89(e){ if(!e) return 0; let n=0;
   if(e.type==="zmaj89" && e.elite && SAVE && !macedoniaGateOpen89()){ SAVE.keeper=SAVE.keeper||{}; SAVE.keeper.svetinaum89="trial"; SAVE.macedoniaGateOpen89=1; persistSave(); dmgNum(e.x, e.y-(e.r||14)-26, "聖納烏姆試煉完成 — 馬其頓裂境開門", "#f5e3bb", true); n++; }
   return n; } /* WAVE-89-MACEDONIA：茲邁龍試煉開門（擊殺嗰點呼叫・單一出處） */
 function macedonia89TickEnemy(e, dt){ if(!e||!isMacedoniaType89(e.type)||e.dead) return; if(e.shootT!==undefined && e.shootT>0){ const am=pelisterAtkMul89(e), sm=kuklicaAtkFactor89(); if(am>1) e.shootT-=dt*(am-1); if(sm>1) e.shootT-=dt*(sm-1); } } /* WAVE-89-MACEDONIA：風窗攻速＋石人疊層攻速（shootT 加速・同奧羅窗同一禮儀） */
-function macedonia89Tick(dt){ try{
-  if(!G) return;
-  if(G.mode==="play" && G.enemies){ for(const e of G.enemies){ if(e.hp>0) macedonia89TickEnemy(e, dt); } }
-  const open=macedoniaGateOpen89();
-  const ph=macedoniaPelisterPhase89();
-  const cEl=document.getElementById("pelistercyc89Wrap"), cCh=document.getElementById("pelistercyc89Chip");
-  if(cEl&&cCh){ if(!open || ph==="calm"){ cEl.style.display="none"; } else { cEl.style.display=""; const left=pelisterPhaseLeftS89(); if(ph==="warn"){ cCh.textContent="🌬 佩利斯特預警 "+left.toFixed(1)+"s — 風窗將至（預警 "+pelisterWarnS89()+" 秒）"; } else { cCh.textContent="🌬 佩利斯特風窗 "+left.toFixed(1)+"s — 馬其頓系怪攻速 ×"+fmtMul(pelisterAtkMul89({type:"samovila89"}))+"・標記傷 ×"+fmtMul(pelisterMarkMul89({type:"samovila89"})); } } }
-  const sEl=document.getElementById("kuklicaStack89Wrap"), sCh=document.getElementById("kuklicaStack89Chip");
-  if(sEl&&sCh){ const n=kuklicaStacks89(); if(!open || n<=0){ sEl.style.display="none"; } else { sEl.style.display=""; const per=kuklicaPer89(); sCh.textContent="🗿 石人疊層 "+n+"/"+kuklicaCap89()+" 層 — 馬其頓系怪移速 +"+Math.round(n*per.spd*100)+"%・攻速 +"+Math.round(n*per.atk*100)+"%"+ (n>=kuklicaCap89()-1? "・下一層即滿：定身 "+kuklicaRootS89().toFixed(1)+" 秒" : ""); } }
-}catch(e){} }
+function macedonia89Tick(dt){ try{ return _nhTickChip(dt,(a,b)=>macedonia89TickEnemy(a,b),()=>macedoniaGateOpen89(),()=>macedoniaPelisterPhase89(),"pelistercyc89Wrap","pelistercyc89Chip",()=>pelisterPhaseLeftS89(),"🌬 佩利斯特預警 ","s — 風窗將至（預警 ",()=>pelisterWarnS89(),"🌬 佩利斯特風窗 ","s — 馬其頓系怪攻速 ×",(a)=>pelisterAtkMul89(a),"samovila89",(a)=>pelisterMarkMul89(a),"kuklicaStack89Wrap","kuklicaStack89Chip",()=>kuklicaStacks89(),()=>kuklicaPer89(),"🗿 石人疊層 ",()=>kuklicaCap89()," 層 — 馬其頓系怪移速 +",()=>kuklicaRootS89()); }catch(e){} }
 /* ================= WAVE-90-GALICIA — 加利西亞 Galicia「加利西亞裂境」雙機制（活傳統・敬謹處理：布雷奧甘只做 NPC 守門者（npc_god 行・冇血條、永不 spawn、永不入戰鬥、永不被捕捉／合靈，連裂境相都唔為佢而設 — 同 WAVE-89 聖納烏姆「神只做 NPC」同一條例）；聖團之王／亡者巡行聖團／惡龍科卡本人係講述入面嗰啲存在，入冊嘅只係裂境借形回聲；聖團之王嗰個「王」之銜屬學術重構嗰層嘅遊戲安排（加利西亞講述入面嗰隊巡行本身冇王），照實標明；羅薩莉亞係真實歷史人物（1837–1885），今波以講述者身份入冊致意，唔扮本尊；零獻祭機制 — 遊戲入面冇任何供品模擬或重演，「獻納」只係遊戲貨幣（玉）；神聖儀式（聖地亞哥朝聖儀節、聖雅各瞻禮等）永不模擬、永不重演） =================
    A. COMPANA_CYCLE 聖團巡行週期：26 秒一轉 — 平靜（calm）15 → 預警（warn）4 → 巡行窗（compana）7：巡行窗入面加利西亞系怪攻速 ×atkMul、聖團標記傷 ×markMul（加利西亞系怪巡行窗打你嗰份）。預警段 HUD pill 預警（telegraph 跟 COMPANA_CYCLE 嗰段 warn 計）。
       對策：破巡行（裝備技 po-compana90）窗內攻速加成壓到 gearAtkMul；觀巡行（算子 guan-compana90）預警拉長到 opWarnS（週期跟住拉長）；聖團符（companasigil90・companaWard90）攻速加成壓到 runeAtkMul＋標記傷壓到 runeMarkMul；加利西亞符（galiciasigil・galiciaWard）標記傷壓到 sigilMarkMul（齊備取低者）。
@@ -27769,16 +27586,7 @@ function galiciaOnKill90(e){ if(!e) return 0; let n=0;
   if(e.type==="compana90" && e.elite && SAVE && !galiciaGateOpen90()){ SAVE.keeper=SAVE.keeper||{}; SAVE.keeper.breogan90="trial"; SAVE.galiciaGateOpen90=1; persistSave(); dmgNum(e.x, e.y-(e.r||14)-26, "布雷奧甘試煉完成 — 加利西亞裂境開門", "#cfe6ec", true); n++; }
   return n; } /* WAVE-90-GALICIA：聖團試煉開門（擊殺嗰點呼叫・單一出處） */
 function galicia90TickEnemy(e, dt){ if(!e||!isGaliciaType90(e.type)||e.dead) return; if(e.shootT!==undefined && e.shootT>0){ const am=companaAtkMul90(e), sm=meigaAtkFactor90(); if(am>1) e.shootT-=dt*(am-1); if(sm>1) e.shootT-=dt*(sm-1); } } /* WAVE-90-GALICIA：巡行窗攻速＋梅加疊層攻速（shootT 加速・同佩利斯特窗同一禮儀） */
-function galicia90Tick(dt){ try{
-  if(!G) return;
-  if(G.mode==="play" && G.enemies){ for(const e of G.enemies){ if(e.hp>0) galicia90TickEnemy(e, dt); } }
-  const open=galiciaGateOpen90();
-  const ph=galiciaCompanaPhase90();
-  const cEl=document.getElementById("companacyc90Wrap"), cCh=document.getElementById("companacyc90Chip");
-  if(cEl&&cCh){ if(!open || ph==="calm"){ cEl.style.display="none"; } else { cEl.style.display=""; const left=companaPhaseLeftS90(); if(ph==="warn"){ cCh.textContent="🕯 聖團預警 "+left.toFixed(1)+"s — 巡行窗將至（預警 "+companaWarnS90()+" 秒）"; } else { cCh.textContent="🕯 聖團巡行窗 "+left.toFixed(1)+"s — 加利西亞系怪攻速 ×"+fmtMul(companaAtkMul90({type:"meiga90"}))+"・標記傷 ×"+fmtMul(companaMarkMul90({type:"meiga90"})); } } }
-  const sEl=document.getElementById("meigaStack90Wrap"), sCh=document.getElementById("meigaStack90Chip");
-  if(sEl&&sCh){ const n=meigaStacks90(); if(!open || n<=0){ sEl.style.display="none"; } else { sEl.style.display=""; const per=meigaPer90(); sCh.textContent="🌿 梅加疊層 "+n+"/"+meigaCap90()+" 層 — 加利西亞系怪移速 +"+Math.round(n*per.spd*100)+"%・攻速 +"+Math.round(n*per.atk*100)+"%"+ (n>=meigaCap90()-1? "・下一層即滿：定身 "+meigaRootS90().toFixed(1)+" 秒" : ""); } }
-}catch(e){} }
+function galicia90Tick(dt){ try{ return _nhTickChip(dt,(a,b)=>galicia90TickEnemy(a,b),()=>galiciaGateOpen90(),()=>galiciaCompanaPhase90(),"companacyc90Wrap","companacyc90Chip",()=>companaPhaseLeftS90(),"🕯 聖團預警 ","s — 巡行窗將至（預警 ",()=>companaWarnS90(),"🕯 聖團巡行窗 ","s — 加利西亞系怪攻速 ×",(a)=>companaAtkMul90(a),"meiga90",(a)=>companaMarkMul90(a),"meigaStack90Wrap","meigaStack90Chip",()=>meigaStacks90(),()=>meigaPer90(),"🌿 梅加疊層 ",()=>meigaCap90()," 層 — 加利西亞系怪移速 +",()=>meigaRootS90()); }catch(e){} }
 
 /* ================= WAVE-91-ICELAND — 冰島 Iceland「冰島裂境」雙機制（活傳統・敬謹處理：海神埃吉爾只做 NPC 守門者（npc_god 行・冇血條、永不 spawn、永不入戰鬥、永不被捕捉／合靈，連裂境相都唔為佢而設 — 同 WAVE-90 布雷奧甘「神只做 NPC」同一條例）；隱民君王／格莉拉／耶誕貓本人係講述入面嗰啲存在，入冊嘅只係裂境借形回聲；隱民君王嗰個「王」之銜屬學術重構嗰層嘅遊戲安排（冰島講述入面嗰族隱民冇一位俾講述點名嗰位君王），照實標明；史諾里係真實歷史人物（1179–1241），今波以講古者身份入冊致意，唔扮本尊；零獻祭機制 — 遊戲入面冇任何供品模擬或重演，「獻納」只係遊戲貨幣（玉）；神聖儀式（冰島嗰啲曆法節慶同教會瞻禮等）永不模擬、永不重演） =================
    A. HULDU_CYCLE 隱民週期：28 秒一轉 — 平靜（calm）16 → 預警（warn）4 → 隱現窗（huldu）8：隱現窗入面冰島系怪攻速 ×atkMul、隱民標記傷 ×markMul（冰島系怪隱現窗打你嗰份）。預警段 HUD pill 預警（telegraph 跟 HULDU_CYCLE 嗰段 warn 計）。
@@ -27819,16 +27627,7 @@ function icelandOnKill91(e){ if(!e) return 0; let n=0;
   if(e.type==="gryla91" && e.elite && SAVE && !icelandGateOpen91()){ SAVE.keeper=SAVE.keeper||{}; SAVE.keeper.aegir91="trial"; SAVE.icelandGateOpen91=1; persistSave(); dmgNum(e.x, e.y-(e.r||14)-26, "埃吉爾試煉完成 — 冰島裂境開門", "#d6e8f5", true); n++; }
   return n; } /* WAVE-91-ICELAND：格莉拉試煉開門（擊殺嗰點呼叫・單一出處） */
 function iceland91TickEnemy(e, dt){ if(!e||!isIcelandType91(e.type)||e.dead) return; if(e.shootT!==undefined && e.shootT>0){ const am=hulduAtkMul91(e), sm=grylaAtkFactor91(); if(am>1) e.shootT-=dt*(am-1); if(sm>1) e.shootT-=dt*(sm-1); } } /* WAVE-91-ICELAND：隱現窗攻速＋格莉拉疊層攻速（shootT 加速・同聖團窗同一禮儀） */
-function iceland91Tick(dt){ try{
-  if(!G) return;
-  if(G.mode==="play" && G.enemies){ for(const e of G.enemies){ if(e.hp>0) iceland91TickEnemy(e, dt); } }
-  const open=icelandGateOpen91();
-  const ph=icelandHulduPhase91();
-  const cEl=document.getElementById("hulducyc91Wrap"), cCh=document.getElementById("hulducyc91Chip");
-  if(cEl&&cCh){ if(!open || ph==="calm"){ cEl.style.display="none"; } else { cEl.style.display=""; const left=hulduPhaseLeftS91(); if(ph==="warn"){ cCh.textContent="🌫 隱民預警 "+left.toFixed(1)+"s — 隱現窗將至（預警 "+hulduWarnS91()+" 秒）"; } else { cCh.textContent="🌫 隱現窗 "+left.toFixed(1)+"s — 冰島系怪攻速 ×"+fmtMul(hulduAtkMul91({type:"huldafolk91"}))+"・標記傷 ×"+fmtMul(hulduMarkMul91({type:"huldafolk91"})); } } }
-  const sEl=document.getElementById("grylaStack91Wrap"), sCh=document.getElementById("grylaStack91Chip");
-  if(sEl&&sCh){ const n=grylaStacks91(); if(!open || n<=0){ sEl.style.display="none"; } else { sEl.style.display=""; const per=grylaPer91(); sCh.textContent="🔥 格莉拉疊層 "+n+"/"+grylaCap91()+" 層 — 冰島系怪移速 +"+Math.round(n*per.spd*100)+"%・攻速 +"+Math.round(n*per.atk*100)+"%"+ (n>=grylaCap91()-1? "・下一層即滿：定身 "+grylaRootS91().toFixed(1)+" 秒" : ""); } }
-}catch(e){} }
+function iceland91Tick(dt){ try{ return _nhTickChip(dt,(a,b)=>iceland91TickEnemy(a,b),()=>icelandGateOpen91(),()=>icelandHulduPhase91(),"hulducyc91Wrap","hulducyc91Chip",()=>hulduPhaseLeftS91(),"🌫 隱民預警 ","s — 隱現窗將至（預警 ",()=>hulduWarnS91(),"🌫 隱現窗 ","s — 冰島系怪攻速 ×",(a)=>hulduAtkMul91(a),"huldafolk91",(a)=>hulduMarkMul91(a),"grylaStack91Wrap","grylaStack91Chip",()=>grylaStacks91(),()=>grylaPer91(),"🔥 格莉拉疊層 ",()=>grylaCap91()," 層 — 冰島系怪移速 +",()=>grylaRootS91()); }catch(e){} }
 
 /* ================= WAVE-92-SARDINIA — 撒丁島 Sardinia「撒丁島裂境」雙機制（活傳統・敬謹處理：雨主邁莫內只做 NPC 守門者（npc_god 行・冇血條、永不 spawn、永不入戰鬥、永不被捕捉／合靈，連裂境相都唔為佢而設 — 同 WAVE-91 埃吉爾「神只做 NPC」同一條例）；努拉吉巨人王／瑪穆索內斯／阿卡巴多拉本人係講述／記錄入面嗰啲存在，入冊嘅只係裂境借形回聲；努拉吉巨人王嗰個「王」之銜屬學術重構嗰層嘅遊戲安排（撒丁島講述入面冇一位俾講述點名嗰位巨人王；蒙特普拉馬巨人像係真實考古出土物），照實標明；阿卡巴多拉嗰個歷史實在性學界仲喺度辯論，照實標明；瑪莫伊阿達狂歡面具巡行係活著嘅社群節慶，遊戲永不模擬、永不重演嗰場巡行；德萊達係真實歷史人物（1871–1936），今波以講古者身份入冊致意，唔扮本尊；零獻祭機制 — 遊戲入面冇任何供品模擬或重演，「獻納」只係遊戲貨幣（玉）；神聖儀式（瑪莫伊阿達狂歡面具巡行同教會瞻禮等）永不模擬、永不重演） =================
    A. JANAS_CYCLE 亞納斯織機週期：27 秒一轉 — 平靜（calm）15 → 預警（warn）4 → 織機窗（janas）8：織機窗入面撒丁島系怪攻速 ×atkMul、織機標記傷 ×markMul（撒丁島系怪織機窗打你嗰份）。預警段 HUD pill 預警（telegraph 跟 JANAS_CYCLE 嗰段 warn 計）。
@@ -27869,16 +27668,7 @@ function sardiniaOnKill92(e){ if(!e) return 0; let n=0;
   if(e.type==="mamuthones92" && e.elite && SAVE && !sardiniaGateOpen92()){ SAVE.keeper=SAVE.keeper||{}; SAVE.keeper.maimone92="trial"; SAVE.sardiniaGateOpen92=1; persistSave(); dmgNum(e.x, e.y-(e.r||14)-26, "邁莫內試煉完成 — 撒丁島裂境開門", "#f0e2cc", true); n++; }
   return n; } /* WAVE-92-SARDINIA：瑪穆索內斯試煉開門（擊殺嗰點呼叫・單一出處） */
 function sardinia92TickEnemy(e, dt){ if(!e||!isSardiniaType92(e.type)||e.dead) return; if(e.shootT!==undefined && e.shootT>0){ const am=janasAtkMul92(e), sm=mamuAtkFactor92(); if(am>1) e.shootT-=dt*(am-1); if(sm>1) e.shootT-=dt*(sm-1); } } /* WAVE-92-SARDINIA：織機窗攻速＋瑪穆鈴層攻速（shootT 加速・同隱現窗同一禮儀） */
-function sardinia92Tick(dt){ try{
-  if(!G) return;
-  if(G.mode==="play" && G.enemies){ for(const e of G.enemies){ if(e.hp>0) sardinia92TickEnemy(e, dt); } }
-  const open=sardiniaGateOpen92();
-  const ph=sardiniaJanasPhase92();
-  const cEl=document.getElementById("janascyc92Wrap"), cCh=document.getElementById("janascyc92Chip");
-  if(cEl&&cCh){ if(!open || ph==="calm"){ cEl.style.display="none"; } else { cEl.style.display=""; const left=janasPhaseLeftS92(); if(ph==="warn"){ cCh.textContent="🪡 織機預警 "+left.toFixed(1)+"s — 織機窗將至（預警 "+janasWarnS92()+" 秒）"; } else { cCh.textContent="🪡 織機窗 "+left.toFixed(1)+"s — 撒丁島系怪攻速 ×"+fmtMul(janasAtkMul92({type:"janas92"}))+"・標記傷 ×"+fmtMul(janasMarkMul92({type:"janas92"})); } } }
-  const sEl=document.getElementById("mamuStack92Wrap"), sCh=document.getElementById("mamuStack92Chip");
-  if(sEl&&sCh){ const n=mamuStacks92(); if(!open || n<=0){ sEl.style.display="none"; } else { sEl.style.display=""; const per=mamuPer92(); sCh.textContent="🔔 瑪穆鈴層 "+n+"/"+mamuCap92()+" 層 — 撒丁島系怪移速 +"+Math.round(n*per.spd*100)+"%・攻速 +"+Math.round(n*per.atk*100)+"%"+ (n>=mamuCap92()-1? "・下一層即滿：定身 "+mamuRootS92().toFixed(1)+" 秒" : ""); } }
-}catch(e){} }
+function sardinia92Tick(dt){ try{ return _nhTickChip(dt,(a,b)=>sardinia92TickEnemy(a,b),()=>sardiniaGateOpen92(),()=>sardiniaJanasPhase92(),"janascyc92Wrap","janascyc92Chip",()=>janasPhaseLeftS92(),"🪡 織機預警 ","s — 織機窗將至（預警 ",()=>janasWarnS92(),"🪡 織機窗 ","s — 撒丁島系怪攻速 ×",(a)=>janasAtkMul92(a),"janas92",(a)=>janasMarkMul92(a),"mamuStack92Wrap","mamuStack92Chip",()=>mamuStacks92(),()=>mamuPer92(),"🔔 瑪穆鈴層 ",()=>mamuCap92()," 層 — 撒丁島系怪移速 +",()=>mamuRootS92()); }catch(e){} }
 
 /* ================= WAVE-93-SICILY — 西西里 Sicily「西西里裂境」雙機制（活傳統・敬謹處理：半魚人科拉佩斯只做 NPC 守門者（npc_god 行・冇血條、永不 spawn、永不入戰鬥、永不被捕捉／合靈，連裂境相都唔為佢而設 — 同 WAVE-92 邁莫內「神只做 NPC」同一條例）；恩塞拉杜斯嗰個坐鎮之位屬學術重構嗰層嘅遊戲安排（西西里講述入面冇一位俾講述點名坐鎮嗰位巢主；恩塞拉杜斯俾壓喺埃特納山下屬古典文本嗰層），照實標明；波呂斐摩斯屬古典文本嗰層（荷馬《奧德賽》）同埃特納山村口傳嗰層兩層並陳，照實標明；西西里木偶劇（Opera dei Pupi）同說書人（cuntastorie）嗰啲說戲／說書傳統係活著嘅社群傳統，遊戲永不模擬、永不重演嗰場戲／嗰場講述；昆塔斯托里耶以講古者嗰個位入冊，唔扮任何真人；零獻祭機制 — 遊戲入面冇任何供品模擬或重演，「獻納」只係遊戲貨幣（玉）；神聖儀式（西西里嗰啲聖人瞻禮同復活節巡行等）永不模擬、永不重演） =================
    A. ETNA_CYCLE 埃特納火山週期：28 秒一轉 — 平靜（calm）16 → 預警（warn）4 → 噴發窗（etna）8：噴發窗入面西西里系怪攻速 ×atkMul、埃特納標記傷 ×markMul（西西里系怪噴發窗打你嗰份）。預警段 HUD pill 預警（telegraph 跟 ETNA_CYCLE 嗰段 warn 計）。
@@ -27919,16 +27709,7 @@ function sicilyOnKill93(e){ if(!e) return 0; let n=0;
   if(e.type==="polifemo93" && e.elite && SAVE && !sicilyGateOpen93()){ SAVE.keeper=SAVE.keeper||{}; SAVE.keeper.colapesce93="trial"; SAVE.sicilyGateOpen93=1; persistSave(); dmgNum(e.x, e.y-(e.r||14)-26, "科拉佩斯試煉完成 — 西西里裂境開門", "#f2cdb8", true); n++; }
   return n; } /* WAVE-93-SICILY：波呂斐摩斯試煉開門（擊殺嗰點呼叫・單一出處） */
 function sicily93TickEnemy(e, dt){ if(!e||!isSicilyType93(e.type)||e.dead) return; if(e.shootT!==undefined && e.shootT>0){ const am=etnaAtkMul93(e), sm=fataAtkFactor93(); if(am>1) e.shootT-=dt*(am-1); if(sm>1) e.shootT-=dt*(sm-1); } } /* WAVE-93-SICILY：噴發窗攻速＋摩根娜疊層攻速（shootT 加速・同噴發窗同一禮儀） */
-function sicily93Tick(dt){ try{
-  if(!G) return;
-  if(G.mode==="play" && G.enemies){ for(const e of G.enemies){ if(e.hp>0) sicily93TickEnemy(e, dt); } }
-  const open=sicilyGateOpen93();
-  const ph=sicilyEtnaPhase93();
-  const cEl=document.getElementById("etnacy93Wrap"), cCh=document.getElementById("etnacy93Chip");
-  if(cEl&&cCh){ if(!open || ph==="calm"){ cEl.style.display="none"; } else { cEl.style.display=""; const left=etnaPhaseLeftS93(); if(ph==="warn"){ cCh.textContent="🌋 噴發預警 "+left.toFixed(1)+"s — 噴發窗將至（預警 "+etnaWarnS93()+" 秒）"; } else { cCh.textContent="🌋 噴發窗 "+left.toFixed(1)+"s — 西西里系怪攻速 ×"+fmtMul(etnaAtkMul93({type:"donni93"}))+"・標記傷 ×"+fmtMul(etnaMarkMul93({type:"donni93"})); } } }
-  const sEl=document.getElementById("fataStack93Wrap"), sCh=document.getElementById("fataStack93Chip");
-  if(sEl&&sCh){ const n=fataStacks93(); if(!open || n<=0){ sEl.style.display="none"; } else { sEl.style.display=""; const per=fataPer93(); sCh.textContent="🪞 摩根娜疊層 "+n+"/"+fataCap93()+" 層 — 西西里系怪移速 +"+Math.round(n*per.spd*100)+"%・攻速 +"+Math.round(n*per.atk*100)+"%"+ (n>=fataCap93()-1? "・下一層即滿：定身 "+fataRootS93().toFixed(1)+" 秒" : ""); } }
-}catch(e){} }
+function sicily93Tick(dt){ try{ return _nhTickChip(dt,(a,b)=>sicily93TickEnemy(a,b),()=>sicilyGateOpen93(),()=>sicilyEtnaPhase93(),"etnacy93Wrap","etnacy93Chip",()=>etnaPhaseLeftS93(),"🌋 噴發預警 ","s — 噴發窗將至（預警 ",()=>etnaWarnS93(),"🌋 噴發窗 ","s — 西西里系怪攻速 ×",(a)=>etnaAtkMul93(a),"donni93",(a)=>etnaMarkMul93(a),"fataStack93Wrap","fataStack93Chip",()=>fataStacks93(),()=>fataPer93(),"🪞 摩根娜疊層 ",()=>fataCap93()," 層 — 西西里系怪移速 +",()=>fataRootS93()); }catch(e){} }
 
 
 /* ================= WAVE-94-MALTA — 馬耳他 Malta「馬耳他裂境」雙機制（活傳統・敬謹處理：聖保祿只做 NPC 守門者（npc_god 行・冇血條、永不 spawn、永不入戰鬥、永不被捕捉／合靈，連裂境相都唔為佢而設 — 同 WAVE-93 科拉佩斯「神／聖只做 NPC」同一條例）；巨石王嗰個坐鎮之位屬學術重構嗰層嘅遊戲安排（詹蒂賈講述入面嗰位起廟者係巨人女本人，講述入面冇一位俾講述點名坐鎮嗰位巨石王；聖保祿沉船屬聖經文本嗰層（《使徒行傳》第 28 章）同馬耳他口傳嗰層兩層並陳），照實標明；馬耳他民歌（għana）嗰啲歌唱傳統係活著嘅社群傳統，遊戲永不模擬、永不重演嗰場唱；加納歌者以講古者嗰個位入冊，唔扮任何真人；零獻祭機制 — 遊戲入面冇任何供品模擬或重演，「獻納」只係遊戲貨幣（玉）；神聖儀式（馬耳他嗰啲聖人瞻禮同村落節慶等）永不模擬、永不重演） =================
@@ -27970,16 +27751,7 @@ function maltaOnKill94(e){ if(!e) return 0; let n=0;
   if(e.type==="maqluba94" && e.elite && SAVE && !maltaGateOpen94()){ SAVE.keeper=SAVE.keeper||{}; SAVE.keeper.pawl94="trial"; SAVE.maltaGateOpen94=1; persistSave(); dmgNum(e.x, e.y-(e.r||14)-26, "聖保祿試煉完成 — 馬耳他裂境開門", "#efe3c8", true); n++; }
   return n; } /* WAVE-94-MALTA：沉村之影試煉開門（擊殺嗰點呼叫・單一出處） */
 function malta94TickEnemy(e, dt){ if(!e||!isMaltaType94(e.type)||e.dead) return; if(e.shootT!==undefined && e.shootT>0){ const am=ggantAtkMul94(e), sm=habbaAtkFactor94(); if(am>1) e.shootT-=dt*(am-1); if(sm>1) e.shootT-=dt*(sm-1); } } /* WAVE-94-MALTA：巨石窗攻速＋夜婆疊層攻速（shootT 加速・同巨石窗同一禮儀） */
-function malta94Tick(dt){ try{
-  if(!G) return;
-  if(G.mode==="play" && G.enemies){ for(const e of G.enemies){ if(e.hp>0) malta94TickEnemy(e, dt); } }
-  const open=maltaGateOpen94();
-  const ph=maltaGgantPhase94();
-  const cEl=document.getElementById("ggantcyc94Wrap"), cCh=document.getElementById("ggantcyc94Chip");
-  if(cEl&&cCh){ if(!open || ph==="calm"){ cEl.style.display="none"; } else { cEl.style.display=""; const left=ggantPhaseLeftS94(); if(ph==="warn"){ cCh.textContent="🗿 巨石預警 "+left.toFixed(1)+"s — 巨石窗將至（預警 "+ggantWarnS94()+" 秒）"; } else { cCh.textContent="🗿 巨石窗 "+left.toFixed(1)+"s — 馬耳他系怪攻速 ×"+fmtMul(ggantAtkMul94({type:"ggant94"}))+"・標記傷 ×"+fmtMul(ggantMarkMul94({type:"ggant94"})); } } }
-  const sEl=document.getElementById("habbaStack94Wrap"), sCh=document.getElementById("habbaStack94Chip");
-  if(sEl&&sCh){ const n=habbaStacks94(); if(!open || n<=0){ sEl.style.display="none"; } else { sEl.style.display=""; const per=habbaPer94(); sCh.textContent="🌙 夜婆疊層 "+n+"/"+habbaCap94()+" 層 — 馬耳他系怪移速 +"+Math.round(n*per.spd*100)+"%・攻速 +"+Math.round(n*per.atk*100)+"%"+ (n>=habbaCap94()-1? "・下一層即滿：定身 "+habbaRootS94().toFixed(1)+" 秒" : ""); } }
-}catch(e){} }
+function malta94Tick(dt){ try{ return _nhTickChip(dt,(a,b)=>malta94TickEnemy(a,b),()=>maltaGateOpen94(),()=>maltaGgantPhase94(),"ggantcyc94Wrap","ggantcyc94Chip",()=>ggantPhaseLeftS94(),"🗿 巨石預警 ","s — 巨石窗將至（預警 ",()=>ggantWarnS94(),"🗿 巨石窗 ","s — 馬耳他系怪攻速 ×",(a)=>ggantAtkMul94(a),"ggant94",(a)=>ggantMarkMul94(a),"habbaStack94Wrap","habbaStack94Chip",()=>habbaStacks94(),()=>habbaPer94(),"🌙 夜婆疊層 ",()=>habbaCap94()," 層 — 馬耳他系怪移速 +",()=>habbaRootS94()); }catch(e){} }
 
 
 /* ================= WAVE-95-CATALONIA — 加泰隆尼亞 Catalonia「加泰隆尼亞裂境」雙機制（活傳統・敬謹處理：聖喬治只做 NPC 守門者（npc_god 行・冇血條、永不 spawn、永不入戰鬥、永不被捕捉／合靈，連裂境相都唔為佢而設 — 同 WAVE-94 聖保祿「神／聖只做 NPC」同一條例）；佢嗰場龍戰只以文字出現，永不喺夜獵重演）；原初大龍嗰個坐鎮之位屬學術重構嗰層嘅遊戲安排（加泰隆尼亞講述入面嗰條俾聖喬治討伐嗰條龍係傳說入面嗰道惡嗰個形，講述入面冇一位俾講述點名坐鎮嗰位龍王；聖喬治屠龍屬中世紀文本嗰層（《黃金傳說》嗰層）同加泰隆尼亞口傳嗰層、節慶實踐嗰層並陳），照實標明；帕圖姆、火跑、巨人巡遊同聖誕木頭都係活著嘅社群節慶實踐，嗰啲實踐本身永不喺遊戲入面模擬或重演；朗達說書人以講古者嗰個位入冊，唔扮任何真人；零獻祭機制 — 遊戲入面冇任何供品模擬或重演，「獻納」只係遊戲貨幣（玉）；神聖儀式（聖喬治節嗰啲敬禮、教堂瞻禮等）永不模擬、永不重演） =================
@@ -28021,16 +27793,7 @@ function cataloniaOnKill95(e){ if(!e) return 0; let n=0;
   if(e.type==="drac95" && e.elite && SAVE && !cataloniaGateOpen95()){ SAVE.keeper=SAVE.keeper||{}; SAVE.keeper.jordi95="trial"; SAVE.cataloniaGateOpen95=1; persistSave(); dmgNum(e.x, e.y-(e.r||14)-26, "聖喬治試煉完成 — 加泰隆尼亞裂境開門", "#f5d9c8", true); n++; }
   return n; } /* WAVE-95-CATALONIA：巨龍德拉克試煉開門（擊殺嗰點呼叫・單一出處） */
 function catalonia95TickEnemy(e, dt){ if(!e||!isCataloniaType95(e.type)||e.dead) return; if(e.shootT!==undefined && e.shootT>0){ const am=festaAtkMul95(e), sm=somniAtkFactor95(); if(am>1) e.shootT-=dt*(am-1); if(sm>1) e.shootT-=dt*(sm-1); } } /* WAVE-95-CATALONIA：慶典窗攻速＋夢魘疊層攻速（shootT 加速・同慶典窗同一禮儀） */
-function catalonia95Tick(dt){ try{
-  if(!G) return;
-  if(G.mode==="play" && G.enemies){ for(const e of G.enemies){ if(e.hp>0) catalonia95TickEnemy(e, dt); } }
-  const open=cataloniaGateOpen95();
-  const ph=cataloniaFestaPhase95();
-  const cEl=document.getElementById("festacyc95Wrap"), cCh=document.getElementById("festacyc95Chip");
-  if(cEl&&cCh){ if(!open || ph==="calm"){ cEl.style.display="none"; } else { cEl.style.display=""; const left=festaPhaseLeftS95(); if(ph==="warn"){ cCh.textContent="🎆 慶典預警 "+left.toFixed(1)+"s — 慶典窗將至（預警 "+festaWarnS95()+" 秒）"; } else { cCh.textContent="🎆 慶典窗 "+left.toFixed(1)+"s — 加泰隆尼亞系怪攻速 ×"+fmtMul(festaAtkMul95({type:"drac95"}))+"・標記傷 ×"+fmtMul(festaMarkMul95({type:"drac95"})); } } }
-  const sEl=document.getElementById("somniStack95Wrap"), sCh=document.getElementById("somniStack95Chip");
-  if(sEl&&sCh){ const n=somniStacks95(); if(!open || n<=0){ sEl.style.display="none"; } else { sEl.style.display=""; const per=somniPer95(); sCh.textContent="🌙 夢魘疊層 "+n+"/"+somniCap95()+" 層 — 加泰隆尼亞系怪移速 +"+Math.round(n*per.spd*100)+"%・攻速 +"+Math.round(n*per.atk*100)+"%"+ (n>=somniCap95()-1? "・下一層即滿：定身 "+somniRootS95().toFixed(1)+" 秒" : ""); } }
-}catch(e){} }
+function catalonia95Tick(dt){ try{ return _nhTickChip(dt,(a,b)=>catalonia95TickEnemy(a,b),()=>cataloniaGateOpen95(),()=>cataloniaFestaPhase95(),"festacyc95Wrap","festacyc95Chip",()=>festaPhaseLeftS95(),"🎆 慶典預警 ","s — 慶典窗將至（預警 ",()=>festaWarnS95(),"🎆 慶典窗 ","s — 加泰隆尼亞系怪攻速 ×",(a)=>festaAtkMul95(a),"drac95",(a)=>festaMarkMul95(a),"somniStack95Wrap","somniStack95Chip",()=>somniStacks95(),()=>somniPer95(),"🌙 夢魘疊層 ",()=>somniCap95()," 層 — 加泰隆尼亞系怪移速 +",()=>somniRootS95()); }catch(e){} }
 
 /* ================= WAVE-96-BRITTANY — 布列塔尼 Brittany「布列塔尼裂境」雙機制（活傳統・敬謹處理：梅林只做 NPC 守門者（npc_god 行・冇血條、永不 spawn、永不入戰鬥、永不被捕捉／合靈，連裂境相都唔為佢而設 — 同 WAVE-95 聖喬治「傳說人物只做 NPC」同一條例）；佢嗰場沉睡只以文字出現，永不喺夜獵重演）；安庫嗰個坐鎮之位屬學術重構嗰層嘅遊戲安排（布列塔尼講述入面安庫係死神使者，講述入面冇一位俾講述點名坐鎮嗰位巢主；梅林／薇薇安屬中世紀文本嗰層（亞瑟傳說散文傳奇嗰層）同布羅塞利昂德口傳嗰層並陳），照實標明；巴爾茲歌者以講古者嗰個位入冊，唔扮任何真人；零獻祭機制 — 遊戲入面冇任何供品模擬或重演，「獻納」只係遊戲貨幣（玉）；神聖儀式（布列塔尼嗰啲寬恕節同聖人瞻禮等）永不模擬、永不重演） =================
    A. ANKOU_CYCLE 收割週期：30 秒一轉 — 平靜（calm）16 → 預警（warn）5 → 收割窗（ankou）9：收割窗入面布列塔尼系怪攻速 ×atkMul、收割標記傷 ×markMul（布列塔尼系怪收割窗打你嗰份）。預警段 HUD pill 預警（telegraph 跟 ANKOU_CYCLE 嗰段 warn 計）。
@@ -28071,16 +27834,7 @@ function brittanyOnKill96(e){ if(!e) return 0; let n=0;
   if(e.type==="korrking96" && e.elite && SAVE && !brittanyGateOpen96()){ SAVE.keeper=SAVE.keeper||{}; SAVE.keeper.merlin96="trial"; SAVE.brittanyGateOpen96=1; persistSave(); dmgNum(e.x, e.y-(e.r||14)-26, "梅林試煉完成 — 布列塔尼裂境開門", "#d8efe4", true); n++; }
   return n; } /* WAVE-96-BRITTANY：科里甘王試煉開門（擊殺嗰點呼叫・單一出處） */
 function brittany96TickEnemy(e, dt){ if(!e||!isBrittanyType96(e.type)||e.dead) return; if(e.shootT!==undefined && e.shootT>0){ const am=ankouAtkMul96(e), sm=dansAtkFactor96(); if(am>1) e.shootT-=dt*(am-1); if(sm>1) e.shootT-=dt*(sm-1); } } /* WAVE-96-BRITTANY：收割窗攻速＋舞圈疊層攻速（shootT 加速・同收割窗同一禮儀） */
-function brittany96Tick(dt){ try{
-  if(!G) return;
-  if(G.mode==="play" && G.enemies){ for(const e of G.enemies){ if(e.hp>0) brittany96TickEnemy(e, dt); } }
-  const open=brittanyGateOpen96();
-  const ph=brittanyAnkouPhase96();
-  const cEl=document.getElementById("ankoucyc96Wrap"), cCh=document.getElementById("ankoucyc96Chip");
-  if(cEl&&cCh){ if(!open || ph==="calm"){ cEl.style.display="none"; } else { cEl.style.display=""; const left=ankouPhaseLeftS96(); if(ph==="warn"){ cCh.textContent="🛒 鐮車預警 "+left.toFixed(1)+"s — 收割窗將至（預警 "+ankouWarnS96()+" 秒）"; } else { cCh.textContent="🛒 收割窗 "+left.toFixed(1)+"s — 布列塔尼系怪攻速 ×"+fmtMul(ankouAtkMul96({type:"korrking96"}))+"・標記傷 ×"+fmtMul(ankouMarkMul96({type:"korrking96"})); } } }
-  const sEl=document.getElementById("dansStack96Wrap"), sCh=document.getElementById("dansStack96Chip");
-  if(sEl&&sCh){ const n=dansStacks96(); if(!open || n<=0){ sEl.style.display="none"; } else { sEl.style.display=""; const per=dansPer96(); sCh.textContent="💃 舞圈疊層 "+n+"/"+dansCap96()+" 層 — 布列塔尼系怪移速 +"+Math.round(n*per.spd*100)+"%・攻速 +"+Math.round(n*per.atk*100)+"%" + (n>=dansCap96()-1? "・下一層即滿：定身 "+dansRootS96().toFixed(1)+" 秒" : ""); } }
-}catch(e){} }
+function brittany96Tick(dt){ try{ return _nhTickChip(dt,(a,b)=>brittany96TickEnemy(a,b),()=>brittanyGateOpen96(),()=>brittanyAnkouPhase96(),"ankoucyc96Wrap","ankoucyc96Chip",()=>ankouPhaseLeftS96(),"🛒 鐮車預警 ","s — 收割窗將至（預警 ",()=>ankouWarnS96(),"🛒 收割窗 ","s — 布列塔尼系怪攻速 ×",(a)=>ankouAtkMul96(a),"korrking96",(a)=>ankouMarkMul96(a),"dansStack96Wrap","dansStack96Chip",()=>dansStacks96(),()=>dansPer96(),"💃 舞圈疊層 ",()=>dansCap96()," 層 — 布列塔尼系怪移速 +",()=>dansRootS96()); }catch(e){} }
 
 
 /* ================= WAVE-97-SRILANKA — 斯里蘭卡 Sri Lanka「斯里蘭卡裂境」雙機制（活傳統・敬謹處理：卡塔拉加馬只做 NPC 守門者（npc_god 行・冇血條、永不 spawn、永不入戰鬥、永不被捕捉／合靈，連裂境相都唔為佢而設 — 同 WAVE-96 梅林「傳說人物只做 NPC」同一條例；同泰米爾裂境室犍陀係同一神格唔同地區形，分開登記）；魔羅嗰個坐鎮之位屬學術重構嗰層嘅遊戲安排（僧伽羅講述入面魔羅係死亡之形，講述入面冇一位俾講述點名坐鎮嗰位巢主；拉瓦納屬史詩文學轉述嗰層同島上口傳嗰層並陳），照實標明；科拉姆舞者以講古者嗰個位入冊，唔扮任何真人；零獻祭機制 — 遊戲入面冇任何供品模擬或重演，「獻納」只係遊戲貨幣（玉）；神聖儀式（薩尼面具儀式、科拉姆儀式同廟宇瞻禮等）永不模擬、永不重演） =================
@@ -28122,16 +27876,7 @@ function srilankaOnKill97(e){ if(!e) return 0; let n=0;
   if(e.type==="kolasanni97" && e.elite && SAVE && !srilankaGateOpen97()){ SAVE.keeper=SAVE.keeper||{}; SAVE.keeper.kataragama97="trial"; SAVE.srilankaGateOpen97=1; persistSave(); dmgNum(e.x, e.y-(e.r||14)-26, "卡塔拉加馬試煉完成 — 斯里蘭卡裂境開門", "#f0e0c0", true); n++; }
   return n; } /* WAVE-97-SRILANKA：科拉薩尼亞試煉開門（擊殺嗰點呼叫・單一出處） */
 function srilanka97TickEnemy(e, dt){ if(!e||!isSrilankaType97(e.type)||e.dead) return; if(e.shootT!==undefined && e.shootT>0){ const am=kolaAtkMul97(e), sm=sanniAtkFactor97(); if(am>1) e.shootT-=dt*(am-1); if(sm>1) e.shootT-=dt*(sm-1); } } /* WAVE-97-SRILANKA：面具窗攻速＋薩尼疊層攻速（shootT 加速・同面具窗同一禮儀） */
-function srilanka97Tick(dt){ try{
-  if(!G) return;
-  if(G.mode==="play" && G.enemies){ for(const e of G.enemies){ if(e.hp>0) srilanka97TickEnemy(e, dt); } }
-  const open=srilankaGateOpen97();
-  const ph=srilankaKolaPhase97();
-  const cEl=document.getElementById("kolacyc97Wrap"), cCh=document.getElementById("kolacyc97Chip");
-  if(cEl&&cCh){ if(!open || ph==="calm"){ cEl.style.display="none"; } else { cEl.style.display=""; const left=kolaPhaseLeftS97(); if(ph==="warn"){ cCh.textContent="🎭 面具預警 "+left.toFixed(1)+"s — 面具窗將至（預警 "+kolaWarnS97()+" 秒）"; } else { cCh.textContent="🎭 面具窗 "+left.toFixed(1)+"s — 斯里蘭卡系怪攻速 ×"+fmtMul(kolaAtkMul97({type:"kolasanni97"}))+"・標記傷 ×"+fmtMul(kolaMarkMul97({type:"kolasanni97"})); } } }
-  const sEl=document.getElementById("sanniStack97Wrap"), sCh=document.getElementById("sanniStack97Chip");
-  if(sEl&&sCh){ const n=sanniStacks97(); if(!open || n<=0){ sEl.style.display="none"; } else { sEl.style.display=""; const per=sanniPer97(); sCh.textContent="🤒 薩尼疊層 "+n+"/"+sanniCap97()+" 層 — 斯里蘭卡系怪移速 +"+Math.round(n*per.spd*100)+"%・攻速 +"+Math.round(n*per.atk*100)+"%" + (n>=sanniCap97()-1? "・下一層即滿：定身 "+sanniRootS97().toFixed(1)+" 秒" : ""); } }
-}catch(e){} }
+function srilanka97Tick(dt){ try{ return _nhTickChip(dt,(a,b)=>srilanka97TickEnemy(a,b),()=>srilankaGateOpen97(),()=>srilankaKolaPhase97(),"kolacyc97Wrap","kolacyc97Chip",()=>kolaPhaseLeftS97(),"🎭 面具預警 ","s — 面具窗將至（預警 ",()=>kolaWarnS97(),"🎭 面具窗 ","s — 斯里蘭卡系怪攻速 ×",(a)=>kolaAtkMul97(a),"kolasanni97",(a)=>kolaMarkMul97(a),"sanniStack97Wrap","sanniStack97Chip",()=>sanniStacks97(),()=>sanniPer97(),"🤒 薩尼疊層 ",()=>sanniCap97()," 層 — 斯里蘭卡系怪移速 +",()=>sanniRootS97()); }catch(e){} }
 
 /* ================= WAVE-98-CORNWALL — 康沃爾 Cornwall「康沃爾裂境」雙機制（活傳統・敬謹處理：聖皮蘭只做 NPC 守門者（npc_god 行・冇血條、永不 spawn、永不入戰鬥、永不被捕捉／合靈，連裂境相都唔為佢而設 — 同 WAVE-97 卡塔拉加馬「神／聖只做 NPC」同一條例）；科莫蘭嗰個坐鎮之位屬學術重構嗰層嘅遊戲安排（康沃爾講述入面科莫蘭係聖邁克爾山嗰位巨人，講述入面冇一位俾講述點名坐鎮嗰位巢主；廷塔哲一帶嘅亞瑟王傳說只作講述背景，唔入冊、唔做怪、唔做 NPC），照實標明；講古人以講古者嗰個位入冊，唔扮任何真人；來源三層並陳（口傳傳統／考古＋人類學記錄／後世轉述標明學術重構）；神聖儀式永不模擬、永不重演；獻納只係遊戲貨幣）
 A. FOG_CYCLE 海霧週期：29 秒一轉 — 平靜（calm）15 → 預警（warn）5 → 霧窗（fog）9：霧窗入面康沃爾系怪攻速 ×atkMul、霧標記傷 ×markMul（康沃爾系怪霧窗打你嗰份）。預警段 HUD pill 預警（telegraph 跟 FOG_CYCLE 嗰段 warn 計）。
@@ -28172,16 +27917,7 @@ function cornwallOnKill98(e){ if(!e) return 0; let n=0;
   if(e.type==="morgawr98" && e.elite && SAVE && !cornwallGateOpen98()){ SAVE.keeper=SAVE.keeper||{}; SAVE.keeper.piran98="trial"; SAVE.cornwallGateOpen98=1; persistSave(); dmgNum(e.x, e.y-(e.r||14)-26, "聖皮蘭試煉完成 — 康沃爾裂境開門", "#e0eef0", true); n++; }
   return n; } /* WAVE-98-CORNWALL：摩高海蛇試煉開門（擊殺嗰點呼叫・單一出處） */
 function cornwall98TickEnemy(e, dt){ if(!e||!isCornwallType98(e.type)||e.dead) return; if(e.shootT!==undefined && e.shootT>0){ const am=fogAtkMul98(e), sm=tideAtkFactor98(); if(am>1) e.shootT-=dt*(am-1); if(sm>1) e.shootT-=dt*(sm-1); } } /* WAVE-98-CORNWALL：霧窗攻速＋潮汐疊層攻速（shootT 加速・同霧窗同一禮儀） */
-function cornwall98Tick(dt){ try{
-  if(!G) return;
-  if(G.mode==="play" && G.enemies){ for(const e of G.enemies){ if(e.hp>0) cornwall98TickEnemy(e, dt); } }
-  const open=cornwallGateOpen98();
-  const ph=cornwallFogPhase98();
-  const cEl=document.getElementById("fogcyc98Wrap"), cCh=document.getElementById("fogcyc98Chip");
-  if(cEl&&cCh){ if(!open || ph==="calm"){ cEl.style.display="none"; } else { cEl.style.display=""; const left=fogPhaseLeftS98(); if(ph==="warn"){ cCh.textContent="🌫 海霧預警 "+left.toFixed(1)+"s — 霧窗將至（預警 "+fogWarnS98()+" 秒）"; } else { cCh.textContent="🌫 霧窗 "+left.toFixed(1)+"s — 康沃爾系怪攻速 ×"+fmtMul(fogAtkMul98({type:"morgawr98"}))+"・標記傷 ×"+fmtMul(fogMarkMul98({type:"morgawr98"})); } } }
-  const sEl=document.getElementById("tideStack98Wrap"), sCh=document.getElementById("tideStack98Chip");
-  if(sEl&&sCh){ const n=tideStacks98(); if(!open || n<=0){ sEl.style.display="none"; } else { sEl.style.display=""; const per=tidePer98(); sCh.textContent="🌊 潮汐疊層 "+n+"/"+tideCap98()+" 層 — 康沃爾系怪移速 +"+Math.round(n*per.spd*100)+"%・攻速 +"+Math.round(n*per.atk*100)+"%" + (n>=tideCap98()-1? "・下一層即滿：定身 "+tideRootS98().toFixed(1)+" 秒" : ""); } }
-}catch(e){} }
+function cornwall98Tick(dt){ try{ return _nhTickChip(dt,(a,b)=>cornwall98TickEnemy(a,b),()=>cornwallGateOpen98(),()=>cornwallFogPhase98(),"fogcyc98Wrap","fogcyc98Chip",()=>fogPhaseLeftS98(),"🌫 海霧預警 ","s — 霧窗將至（預警 ",()=>fogWarnS98(),"🌫 霧窗 ","s — 康沃爾系怪攻速 ×",(a)=>fogAtkMul98(a),"morgawr98",(a)=>fogMarkMul98(a),"tideStack98Wrap","tideStack98Chip",()=>tideStacks98(),()=>tidePer98(),"🌊 潮汐疊層 ",()=>tideCap98()," 層 — 康沃爾系怪移速 +",()=>tideRootS98()); }catch(e){} }
 
 /* ================= WAVE-99-CORSICA — 科西嘉 Corsica「科西嘉裂境」雙機制（活傳統・敬謹處理：聖德沃塔只做 NPC 守門者（npc_god 行・冇血條、永不 spawn、永不入戰鬥、永不被捕捉／合靈，連裂境相都唔為佢而設 — 同 WAVE-98 聖皮蘭「神／聖只做 NPC」同一條例）；馬基龍王嗰個坐鎮之位屬學術重構嗰層嘅遊戲安排（科西嘉講述入面馬基之龍係灌木深處嗰條龍，講述入面冇一位俾講述點名坐鎮嗰位巢主），照實標明；講古人以講古者嗰個位入冊，唔扮任何真人；來源三層並陳（口傳傳統／考古＋人類學記錄／後世轉述標明學術重構）；神聖儀式永不模擬、永不重演；獻納只係遊戲貨幣）
 A. DREAM_CYCLE 夢獵週期：29 秒一轉 — 清醒（calm）15 → 預警（warn）5 → 夢獵窗（dream）9：夢獵窗入面科西嘉系怪攻速 ×atkMul、夢標記傷 ×markMul（科西嘉系怪夢獵窗打你嗰份）。預警段 HUD pill 預警（telegraph 跟 DREAM_CYCLE 嗰段 warn 計）。
@@ -28222,16 +27958,7 @@ function corsicaOnKill99(e){ if(!e) return 0; let n=0;
   if(e.type==="mazzeru99" && e.elite && SAVE && !corsicaGateOpen99()){ SAVE.keeper=SAVE.keeper||{}; SAVE.keeper.devota99="trial"; SAVE.corsicaGateOpen99=1; persistSave(); dmgNum(e.x, e.y-(e.r||14)-26, "聖德沃塔試煉完成 — 科西嘉裂境開門", "#e8f0d0", true); n++; }
   return n; } /* WAVE-99-CORSICA：大夢獵人試煉開門（擊殺嗰點呼叫・單一出處） */
 function corsica99TickEnemy(e, dt){ if(!e||!isCorsicaType99(e.type)||e.dead) return; if(e.shootT!==undefined && e.shootT>0){ const am=dreamAtkMul99(e), sm=maquisAtkFactor99(); if(am>1) e.shootT-=dt*(am-1); if(sm>1) e.shootT-=dt*(sm-1); } } /* WAVE-99-CORSICA：夢獵窗攻速＋馬基疊層攻速（shootT 加速・同夢獵窗同一禮儀） */
-function corsica99Tick(dt){ try{
-  if(!G) return;
-  if(G.mode==="play" && G.enemies){ for(const e of G.enemies){ if(e.hp>0) corsica99TickEnemy(e, dt); } }
-  const open=corsicaGateOpen99();
-  const ph=corsicaDreamPhase99();
-  const cEl=document.getElementById("dreamcyc99Wrap"), cCh=document.getElementById("dreamcyc99Chip");
-  if(cEl&&cCh){ if(!open || ph==="calm"){ cEl.style.display="none"; } else { cEl.style.display=""; const left=dreamPhaseLeftS99(); if(ph==="warn"){ cCh.textContent="🌙 夢獵預警 "+left.toFixed(1)+"s — 夢獵窗將至（預警 "+dreamWarnS99()+" 秒）"; } else { cCh.textContent="🌙 夢獵窗 "+left.toFixed(1)+"s — 科西嘉系怪攻速 ×"+fmtMul(dreamAtkMul99({type:"mazzeru99"}))+"・標記傷 ×"+fmtMul(dreamMarkMul99({type:"mazzeru99"})); } } }
-  const sEl=document.getElementById("maquisStack99Wrap"), sCh=document.getElementById("maquisStack99Chip");
-  if(sEl&&sCh){ const n=maquisStacks99(); if(!open || n<=0){ sEl.style.display="none"; } else { sEl.style.display=""; const per=maquisPer99(); sCh.textContent="🌿 馬基疊層 "+n+"/"+maquisCap99()+" 層 — 科西嘉系怪移速 +"+Math.round(n*per.spd*100)+"%・攻速 +"+Math.round(n*per.atk*100)+"%" + (n>=maquisCap99()-1? "・下一層即滿：定身 "+maquisRootS99().toFixed(1)+" 秒" : ""); } }
-}catch(e){} }
+function corsica99Tick(dt){ try{ return _nhTickChip(dt,(a,b)=>corsica99TickEnemy(a,b),()=>corsicaGateOpen99(),()=>corsicaDreamPhase99(),"dreamcyc99Wrap","dreamcyc99Chip",()=>dreamPhaseLeftS99(),"🌙 夢獵預警 ","s — 夢獵窗將至（預警 ",()=>dreamWarnS99(),"🌙 夢獵窗 ","s — 科西嘉系怪攻速 ×",(a)=>dreamAtkMul99(a),"mazzeru99",(a)=>dreamMarkMul99(a),"maquisStack99Wrap","maquisStack99Chip",()=>maquisStacks99(),()=>maquisPer99(),"🌿 馬基疊層 ",()=>maquisCap99()," 層 — 科西嘉系怪移速 +",()=>maquisRootS99()); }catch(e){} }
 
 /* ================= WAVE-100-BALEARIC — 巴利阿里 Balearic Islands「巴利阿里裂境」雙機制（活傳統・敬謹處理：聖女卡塔利娜只做 NPC 守門者（npc_god 行・冇血條、永不 spawn、永不入戰鬥、永不被捕捉／合靈，連裂境相都唔為佢而設 — 同 WAVE-99 聖德沃塔「神／聖只做 NPC」同一條例）；塔拉約特巨人王嗰個坐鎮之位屬學術重構嗰層嘅遊戲安排（巴利阿里講述入面石塔同節慶巨人形各有其位，講述入面冇一位俾講述點名坐鎮嗰位巢主），照實標明；巴利阿里講古人以講古者嗰個位入冊，唔扮任何真人；來源三層並陳（口傳傳統／考古＋人類學記錄／後世轉述標明學術重構）；神聖儀式永不模擬、永不重演；獻納只係遊戲貨幣）
 A. TALAIOT_CYCLE 塔拉約特週期：29 秒一轉 — 平靜（calm）15 → 預警（warn）5 → 石塔窗（stone）9：石塔窗入面巴利阿里系怪攻速 ×atkMul、石塔標記傷 ×markMul（巴利阿里系怪石塔窗打你嗰份）。預警段 HUD pill 預警（telegraph 跟 TALAIOT_CYCLE 嗰段 warn 計）。
@@ -28272,16 +27999,7 @@ function balearicOnKill100(e){ if(!e) return 0; let n=0;
   if(e.type==="granfoner100" && e.elite && SAVE && !balearicGateOpen100()){ SAVE.keeper=SAVE.keeper||{}; SAVE.keeper.catalina100="trial"; SAVE.balearicGateOpen100=1; persistSave(); dmgNum(e.x, e.y-(e.r||14)-26, "聖女卡塔利娜試煉完成 — 巴利阿里裂境開門", "#f4e4c8", true); n++; }
   return n; } /* WAVE-100-BALEARIC：大投石手試煉開門（擊殺嗰點呼叫・單一出處） */
 function balearic100TickEnemy(e, dt){ if(!e||!isBalearicType100(e.type)||e.dead) return; if(e.shootT!==undefined && e.shootT>0){ const am=talaiotAtkMul100(e), sm=windAtkFactor100(); if(am>1) e.shootT-=dt*(am-1); if(sm>1) e.shootT-=dt*(sm-1); } } /* WAVE-100-BALEARIC：石塔窗攻速＋風疊層攻速（shootT 加速・同石塔窗同一禮儀） */
-function balearic100Tick(dt){ try{
-  if(!G) return;
-  if(G.mode==="play" && G.enemies){ for(const e of G.enemies){ if(e.hp>0) balearic100TickEnemy(e, dt); } }
-  const open=balearicGateOpen100();
-  const ph=balearicTalaiotPhase100();
-  const cEl=document.getElementById("talaiotcyc100Wrap"), cCh=document.getElementById("talaiotcyc100Chip");
-  if(cEl&&cCh){ if(!open || ph==="calm"){ cEl.style.display="none"; } else { cEl.style.display=""; const left=talaiotPhaseLeftS100(); if(ph==="warn"){ cCh.textContent="🗿 塔拉約特預警 "+left.toFixed(1)+"s — 石塔窗將至（預警 "+talaiotWarnS100()+" 秒）"; } else { cCh.textContent="🗿 石塔窗 "+left.toFixed(1)+"s — 巴利阿里系怪攻速 ×"+fmtMul(talaiotAtkMul100({type:"granfoner100"}))+"・標記傷 ×"+fmtMul(talaiotMarkMul100({type:"granfoner100"})); } } }
-  const sEl=document.getElementById("windStack100Wrap"), sCh=document.getElementById("windStack100Chip");
-  if(sEl&&sCh){ const n=windStacks100(); if(!open || n<=0){ sEl.style.display="none"; } else { sEl.style.display=""; const per=windPer100(); sCh.textContent="🌬 風疊層 "+n+"/"+windCap100()+" 層 — 巴利阿里系怪移速 +"+Math.round(n*per.spd*100)+"%・攻速 +"+Math.round(n*per.atk*100)+"%" + (n>=windCap100()-1? "・下一層即滿：定身 "+windRootS100().toFixed(1)+" 秒" : ""); } }
-}catch(e){} }
+function balearic100Tick(dt){ try{ return _nhTickChip(dt,(a,b)=>balearic100TickEnemy(a,b),()=>balearicGateOpen100(),()=>balearicTalaiotPhase100(),"talaiotcyc100Wrap","talaiotcyc100Chip",()=>talaiotPhaseLeftS100(),"🗿 塔拉約特預警 ","s — 石塔窗將至（預警 ",()=>talaiotWarnS100(),"🗿 石塔窗 ","s — 巴利阿里系怪攻速 ×",(a)=>talaiotAtkMul100(a),"granfoner100",(a)=>talaiotMarkMul100(a),"windStack100Wrap","windStack100Chip",()=>windStacks100(),()=>windPer100(),"🌬 風疊層 ",()=>windCap100()," 層 — 巴利阿里系怪移速 +",()=>windRootS100()); }catch(e){} }
 /* ================= WAVE-290-WAILAKI — 懷拉基 Wailaki・伊爾河（Eel River）流域／加利福尼亞州西北部懷拉基地帶（懷拉基 Wailaki 係美國加利福尼亞州西北部、伊爾河（Eel River）流域一帶原住民族，居伊爾河流經之鄉（northwestern California, the Eel River country — eel-river country）一帶（懷拉基人係活生生嘅民族；只作尊重嘅描述性 lore，唔做戲謔機制），按 Wikipedia〈Eel River Athapaskan peoples〉同〈Wailaki language〉所載；文獻所載名稱只喺 codex lore 出現；吞漻巨人相係原創描述性遊戲相形，唔係任何文獻人物；中文獸名係中文描述標籤，唔聲稱係懷拉基語言原生詞；漻原講述者只做 NPC 守門者，永不做怪／精英／寵／血條，守門者係遊戲 NPC 形，唔係任何聖物本身，gate trial target 指左漻衛精英相唔指 NPC；真實儀式同神聖名稱永不模擬、永不入怪／精英／寵／loot（never-gamified）、零儀式機制，神聖儀式同神聖名永不遊戲化（只喺 code comment 註明，永不入怪／精英／寵／loot）、永不做怪／精英／寵／loot，懷拉基式只獻懷拉基珠（遊戲珠），零獻祭、零血祭；獻納只係遊戲貨幣（玉）。
 A. 漻潮 phase LIAO_TIDE：每 liaotide290.cycleS 秒一輪 — 壓潮（press）liaotide290.pressS 秒、漻潮預警 liaotide290.teleS 秒（尋漻算子 liaotide290.opTeleS 秒，預警顯示潮向箭頭）、潮窗 liaotide290.windowS 秒（pressS+teleS+windowS=cycleS，印＝計）；潮窗內所有地面敵沿潮向漂移 liaotide290.driftSpd/秒（採漻裝備技 liaotide290.gearDriftSpd/秒、漻潮符 liaotide290.runeDriftSpd/秒），玩家順潮移速 ×liaotide290.withMul、逆潮 ×liaotide290.againstMul（採漻 ×liaotide290.gearAgainstMul、懷拉基符 ×liaotide290.runeAgainstMul）；窗內擊殺懷拉基系掉懷拉基珠 +liaotide290.beadJade 玉。
 B. 雙漻共鳴 TWIN_LIAO_RESONANCE：左漻衛／右漻衛雙精英共鳴鍵 — 打一隻，twinwailakireso290.echoPct 傷害迴響去另一隻；兩隻都生還各傷害 ×twinwailakireso290.twinDmgMul；殺一隻破鍵，倖存者狂怒攻速 ×twinwailakireso290.enrageAtkMul。擊殺懷拉基系 +1 共鳴層，上限 twinwailakireso290.maxLayers 層，每層全部傷害 +twinwailakireso290.perDmg・移速 +twinwailakireso290.perSpd；疊滿清空並雙漻裂擊 twinwailakireso290.burstDmg 傷・半徑 twinwailakireso290.burstRadius（辨漻半徑 twinwailakireso290.opBurstRadius）；受擊 −twinwailakireso290.hitLoss 層（懷拉基符 −twinwailakireso290.runeHitLoss 層）。
@@ -37138,37 +36856,7 @@ function tantideRuleLine207(){return _nhTideRuleLine(()=>NEZPERCE207,()=>NEZPERC
 function twintanresoRuleLine207(){return _nhTwinRuleLine(()=>NEZPERCE207,()=>NEZPERCE207_STR,()=>npPick207,"twintanreso207","tantide207","twintanreso");}
 function npBodyPill207(e){ return _nhTwinBodyPill(e,"np207","devourtan207","lefttan207","righttan207",()=>taOther207(e),()=>NEZPERCE207.twintanreso207,()=>NEZPERCE207.tantide207,()=>isNp207Type(e.type),()=>tanPhase207(),()=>tanLeanArrow207(),()=>tanDriftSpd207(),"⚠重擊・潭裂擊 ","雙潭共鳴・迴響 ","⚠雙潭狂怒・攻速 ×","潮窗・沿潮向 ","/秒・擊殺掉內茲珀斯珠 +","潭潮預警・潮向 ","・潮窗將至"); }
 function npBreakTable207(){ return _nhBreakTable(MONSTER_CORE.devourtan207,()=>NEZPERCE207.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞潭巨人相三處 — 潭原鎖（外殼部位，唔入袋）、潭原紋（可破弱點部位）、潭原紋（外殼部位，唔入袋）；潭原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物內茲珀斯珠歸潭原裂境巢穴，圖鑑完成獎勵 +"," 玉＋內茲珀斯符歸內茲珀斯區域頁。"); }
-function np207Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=npState207(); if(!c) return;
-  const p=G.player; const open=npGateOpen207(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
-  const ph=tanPhase207();
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(open && ph==="window"){ const core=MONSTER_CORE[e.type]; const kind=core&&core.gait?core.gait.kind:"stride";
-      if(kind!=="flap"&&kind!=="float"&&kind!=="swim"&&kind!=="still"){ const a=tanLeanAng207(), d=tanDriftSpd207()*dt; e.x+=Math.cos(a)*d; e.y+=Math.sin(a)*d; } } /* WAVE-207-NEZPERCE：潮窗地面敵沿潮向漂移 */
-    const atk=taAtkMul207(e); if(atk>1){ if(e.shootT>0) e.shootT=Math.max(0,e.shootT-(atk-1)*dt); if(e.hitCd>0) e.hitCd=Math.max(0,e.hitCd-(atk-1)*dt); } /* WAVE-207-NEZPERCE：雙精英狂怒攻速 ×1.3 */
-    if(e.type==="devourtan207"){ e.devourtan207Cd=Math.max(0,(e.devourtan207Cd||0)-dt);
-      if(!c.blast && e.devourtan207Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,ang:Math.atan2((p?p.y:e.y)-e.y,(p?p.x:e.x)-e.x),t:tanBlastTeleS207()}; e.devourtan207Cd=NEZPERCE207.tantide207.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) tanBlastResolve207(st,p); } }
-  if(!c.riteDone && ph==="window" && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_nezperce")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="devourtan207");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=NEZPERCE207.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.npRiteDone207=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,NEZPERCE207.rite.stunS);
-        dmgNum(b.x,b.y-64,"內茲珀斯式・獻內茲珀斯珠靜候 "+NEZPERCE207.rite.channelS+"s 滿・巢主停滯 "+NEZPERCE207.rite.stunS+"s","#fff3e0",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("tantide207Wrap"), fCh=document.getElementById("tantide207Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=tanPhaseLeftS207();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+tanLeanArrow207()+" 漂移 "+tanDriftSpd207()+"/秒・順潮 +"+Math.round((NEZPERCE207.tantide207.withMul-1)*100)+"% 逆潮 −"+Math.round((1-tanAgainstMul207())*100)+"%・擊殺內茲珀斯系掉內茲珀斯珠 +"+NEZPERCE207.tantide207.beadJade+" 玉") : ph==="tele"? ("潭潮預警 "+left.toFixed(1)+"s — 潮向 "+tanLeanArrow207()+"・潮窗將至（預警 "+tantideTeleS207()+" 秒）") : ("潭潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
-  const el=document.getElementById("twintanreso207Wrap"), ch=document.getElementById("twintanreso207Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・潭裂擊 "+c.blast.t.toFixed(1)+"s・"+NEZPERCE207.tantide207.blastDmg+" 傷・錐外安全");
-    const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="lefttan207"||e.type==="righttan207")).length;
-    if(tsAlive>=2) parts.push("雙潭共鳴・迴響 "+Math.round(NEZPERCE207.twintanreso207.echoPct*100)+"%・傷 +"+Math.round((NEZPERCE207.twintanreso207.twinDmgMul-1)*100)+"%");
-    else if(tsAlive===1) parts.push("⚠雙潭狂怒・攻速 ×"+NEZPERCE207.twintanreso207.enrageAtkMul);
-    if(open && twintanresoLayers207()>0) parts.push("共鳴層 "+twintanresoLayers207()+"/"+twintanresoCap207()+"・傷 +"+Math.round(twintanresoLayers207()*NEZPERCE207.twintanreso207.perDmg*100)+"%・移速 +"+Math.round(twintanresoLayers207()*NEZPERCE207.twintanreso207.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function np207Tick(dt){ try{ return _nhTickTwin(dt,()=>npState207(),()=>npGateOpen207(),()=>tanPhase207(),()=>tanLeanAng207(),()=>tanDriftSpd207(),(a)=>taAtkMul207(a),"devourtan207","devourtan207Cd",()=>tanBlastTeleS207(),()=>NEZPERCE207.tantide207,(a,b)=>tanBlastResolve207(a,b),"uniq_nezperce",()=>NEZPERCE207.rite,"npRiteDone207","內茲珀斯式・獻內茲珀斯珠靜候 ","tantide207Wrap","tantide207Chip",()=>tanPhaseLeftS207(),()=>tanLeanArrow207(),()=>tanAgainstMul207(),"%・擊殺內茲珀斯系掉內茲珀斯珠 +","潭潮預警 ",()=>tantideTeleS207(),"潭潮壓潮 ","twintanreso207Wrap","twintanreso207Chip","⚠重擊・潭裂擊 ","lefttan207","righttan207","雙潭共鳴・迴響 ",()=>NEZPERCE207.twintanreso207,"⚠雙潭狂怒・攻速 ×",()=>twintanresoLayers207(),()=>twintanresoCap207()); }catch(err){} } /* WAVE-207-NEZPERCE：潮窗地面敵沿潮向漂移 */ /* WAVE-207-NEZPERCE：雙精英狂怒攻速 ×1.3 */
 
 const np207Phase=tanPhase207; /* WAVE-207-NEZPERCE：潮窗函數 np207Phase（潭潮 phase 單一出處） */
 /* ================= WAVE-206-MODOC — 莫多克 Modoc・克拉馬斯盆地／熔岩床地帶（莫多克 Modoc 係克拉馬斯盆地／熔岩床地帶（Klamath Basin / lava-bed country）活原住民族，按 Wikipedia〈Modoc〉所載；文獻所載名稱只喺 codex lore 出現；吞汀巨人相係原創描述性遊戲相形，唔係任何文獻人物；中文獸名係中文描述標籤，唔聲稱係莫多克語言原生詞；汀原講述者只做 NPC 守門者，永不做怪／精英／寵／血條，守門者係遊戲 NPC 形，唔係任何聖物本身，gate trial target 指左汀衛精英相唔指 NPC；真實儀式永不模擬、零儀式機制，莫多克式只獻莫多克珠（遊戲珠），零獻祭、零血祭；獻納只係遊戲貨幣（玉）。
@@ -37230,37 +36918,7 @@ function tingtideRuleLine206(){return _nhTideRuleLine(()=>MODOC206,()=>MODOC206_
 function twintingresoRuleLine206(){return _nhTwinRuleLine(()=>MODOC206,()=>MODOC206_STR,()=>moPick206,"twintingreso206","tingtide206","twintingreso");}
 function moBodyPill206(e){ return _nhTwinBodyPill(e,"mo206","devourting206","leftting206","rightting206",()=>tiOther206(e),()=>MODOC206.twintingreso206,()=>MODOC206.tingtide206,()=>isMo206Type(e.type),()=>tingPhase206(),()=>tingLeanArrow206(),()=>tingDriftSpd206(),"⚠重擊・汀裂擊 ","雙汀共鳴・迴響 ","⚠雙汀狂怒・攻速 ×","潮窗・沿潮向 ","/秒・擊殺掉莫多克珠 +","汀潮預警・潮向 ","・潮窗將至"); }
 function moBreakTable206(){ return _nhBreakTable(MONSTER_CORE.devourting206,()=>MODOC206.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞汀巨人相三處 — 汀原鎖（外殼部位，唔入袋）、汀原紋（可破弱點部位）、汀原紋（外殼部位，唔入袋）；汀原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物莫多克珠歸汀原裂境巢穴，圖鑑完成獎勵 +"," 玉＋莫多克符歸莫多克區域頁。"); }
-function mo206Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=moState206(); if(!c) return;
-  const p=G.player; const open=moGateOpen206(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
-  const ph=tingPhase206();
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(open && ph==="window"){ const core=MONSTER_CORE[e.type]; const kind=core&&core.gait?core.gait.kind:"stride";
-      if(kind!=="flap"&&kind!=="float"&&kind!=="swim"&&kind!=="still"){ const a=tingLeanAng206(), d=tingDriftSpd206()*dt; e.x+=Math.cos(a)*d; e.y+=Math.sin(a)*d; } } /* WAVE-206-MODOC：潮窗地面敵沿潮向漂移 */
-    const atk=tiAtkMul206(e); if(atk>1){ if(e.shootT>0) e.shootT=Math.max(0,e.shootT-(atk-1)*dt); if(e.hitCd>0) e.hitCd=Math.max(0,e.hitCd-(atk-1)*dt); } /* WAVE-206-MODOC：雙精英狂怒攻速 ×1.3 */
-    if(e.type==="devourting206"){ e.devourting206Cd=Math.max(0,(e.devourting206Cd||0)-dt);
-      if(!c.blast && e.devourting206Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,ang:Math.atan2((p?p.y:e.y)-e.y,(p?p.x:e.x)-e.x),t:tingBlastTeleS206()}; e.devourting206Cd=MODOC206.tingtide206.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) tingBlastResolve206(st,p); } }
-  if(!c.riteDone && ph==="window" && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_modoc")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="devourting206");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=MODOC206.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.moRiteDone206=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,MODOC206.rite.stunS);
-        dmgNum(b.x,b.y-64,"莫多克式・獻莫多克珠靜候 "+MODOC206.rite.channelS+"s 滿・巢主停滯 "+MODOC206.rite.stunS+"s","#fff3e0",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("tingtide206Wrap"), fCh=document.getElementById("tingtide206Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=tingPhaseLeftS206();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+tingLeanArrow206()+" 漂移 "+tingDriftSpd206()+"/秒・順潮 +"+Math.round((MODOC206.tingtide206.withMul-1)*100)+"% 逆潮 −"+Math.round((1-tingAgainstMul206())*100)+"%・擊殺莫多克系掉莫多克珠 +"+MODOC206.tingtide206.beadJade+" 玉") : ph==="tele"? ("汀潮預警 "+left.toFixed(1)+"s — 潮向 "+tingLeanArrow206()+"・潮窗將至（預警 "+tingtideTeleS206()+" 秒）") : ("汀潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
-  const el=document.getElementById("twintingreso206Wrap"), ch=document.getElementById("twintingreso206Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・汀裂擊 "+c.blast.t.toFixed(1)+"s・"+MODOC206.tingtide206.blastDmg+" 傷・錐外安全");
-    const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftting206"||e.type==="rightting206")).length;
-    if(tsAlive>=2) parts.push("雙汀共鳴・迴響 "+Math.round(MODOC206.twintingreso206.echoPct*100)+"%・傷 +"+Math.round((MODOC206.twintingreso206.twinDmgMul-1)*100)+"%");
-    else if(tsAlive===1) parts.push("⚠雙汀狂怒・攻速 ×"+MODOC206.twintingreso206.enrageAtkMul);
-    if(open && twintingresoLayers206()>0) parts.push("共鳴層 "+twintingresoLayers206()+"/"+twintingresoCap206()+"・傷 +"+Math.round(twintingresoLayers206()*MODOC206.twintingreso206.perDmg*100)+"%・移速 +"+Math.round(twintingresoLayers206()*MODOC206.twintingreso206.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function mo206Tick(dt){ try{ return _nhTickTwin(dt,()=>moState206(),()=>moGateOpen206(),()=>tingPhase206(),()=>tingLeanAng206(),()=>tingDriftSpd206(),(a)=>tiAtkMul206(a),"devourting206","devourting206Cd",()=>tingBlastTeleS206(),()=>MODOC206.tingtide206,(a,b)=>tingBlastResolve206(a,b),"uniq_modoc",()=>MODOC206.rite,"moRiteDone206","莫多克式・獻莫多克珠靜候 ","tingtide206Wrap","tingtide206Chip",()=>tingPhaseLeftS206(),()=>tingLeanArrow206(),()=>tingAgainstMul206(),"%・擊殺莫多克系掉莫多克珠 +","汀潮預警 ",()=>tingtideTeleS206(),"汀潮壓潮 ","twintingreso206Wrap","twintingreso206Chip","⚠重擊・汀裂擊 ","leftting206","rightting206","雙汀共鳴・迴響 ",()=>MODOC206.twintingreso206,"⚠雙汀狂怒・攻速 ×",()=>twintingresoLayers206(),()=>twintingresoCap206()); }catch(err){} } /* WAVE-206-MODOC：潮窗地面敵沿潮向漂移 */ /* WAVE-206-MODOC：雙精英狂怒攻速 ×1.3 */
 
 const mo206Phase=tingPhase206; /* WAVE-206-MODOC：潮窗函數 mo206Phase（汀潮 phase 單一出處） */
 /* ================= WAVE-205-WASHOE — 瓦肖 Washoe・內華達山脈／大盆地（瓦肖 Washoe 係內華達山脈／大盆地（Sierra Nevada / Great Basin）活原住民族，按 Wikipedia〈Washoe people〉所載；文獻所載名稱 Wašiw 只喺 codex lore 出現；吞檜巨人相係原創描述性遊戲相形，唔係任何文獻人物；中文獸名係中文描述標籤，唔聲稱係瓦肖語言原生詞；檜原講述者只做 NPC 守門者，永不做怪／精英／寵／血條，守門者係遊戲 NPC 形，唔係任何聖物本身，gate trial target 指左檜衛精英相唔指 NPC；真實儀式永不模擬、零儀式機制，瓦肖式只獻瓦肖珠（遊戲珠），零獻祭、零血祭；獻納只係遊戲貨幣（玉）。
@@ -37322,37 +36980,7 @@ function huitideRuleLine205(){return _nhTideRuleLine(()=>WASHOE205,()=>WASHOE205
 function twinhuiresoRuleLine205(){return _nhTwinRuleLine(()=>WASHOE205,()=>WASHOE205_STR,()=>waPick205,"twinhuireso205","huitide205","twinhuireso");}
 function waBodyPill205(e){ return _nhTwinBodyPill(e,"wa205","devourhui205","lefthui205","righthui205",()=>huOther205(e),()=>WASHOE205.twinhuireso205,()=>WASHOE205.huitide205,()=>isWa205Type(e.type),()=>huiPhase205(),()=>huiLeanArrow205(),()=>huiDriftSpd205(),"⚠重擊・檜裂擊 ","雙檜共鳴・迴響 ","⚠雙檜狂怒・攻速 ×","潮窗・沿潮向 ","/秒・擊殺掉瓦肖珠 +","檜潮預警・潮向 ","・潮窗將至"); }
 function waBreakTable205(){ return _nhBreakTable(MONSTER_CORE.devourhui205,()=>WASHOE205.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞檜巨人相三處 — 檜原鎖（外殼部位，唔入袋）、檜原紋（可破弱點部位）、檜原紋（外殼部位，唔入袋）；檜原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物瓦肖珠歸檜原裂境巢穴，圖鑑完成獎勵 +"," 玉＋瓦肖符歸瓦肖區域頁。"); }
-function wa205Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=waState205(); if(!c) return;
-  const p=G.player; const open=waGateOpen205(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
-  const ph=huiPhase205();
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(open && ph==="window"){ const core=MONSTER_CORE[e.type]; const kind=core&&core.gait?core.gait.kind:"stride";
-      if(kind!=="flap"&&kind!=="float"&&kind!=="swim"&&kind!=="still"){ const a=huiLeanAng205(), d=huiDriftSpd205()*dt; e.x+=Math.cos(a)*d; e.y+=Math.sin(a)*d; } } /* WAVE-205-WASHOE：潮窗地面敵沿潮向漂移 */
-    const atk=huAtkMul205(e); if(atk>1){ if(e.shootT>0) e.shootT=Math.max(0,e.shootT-(atk-1)*dt); if(e.hitCd>0) e.hitCd=Math.max(0,e.hitCd-(atk-1)*dt); } /* WAVE-205-WASHOE：雙精英狂怒攻速 ×1.3 */
-    if(e.type==="devourhui205"){ e.devourhui205Cd=Math.max(0,(e.devourhui205Cd||0)-dt);
-      if(!c.blast && e.devourhui205Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,ang:Math.atan2((p?p.y:e.y)-e.y,(p?p.x:e.x)-e.x),t:huiBlastTeleS205()}; e.devourhui205Cd=WASHOE205.huitide205.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) huiBlastResolve205(st,p); } }
-  if(!c.riteDone && ph==="window" && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_washoe")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="devourhui205");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=WASHOE205.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.waRiteDone205=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,WASHOE205.rite.stunS);
-        dmgNum(b.x,b.y-64,"瓦肖式・獻瓦肖珠靜候 "+WASHOE205.rite.channelS+"s 滿・巢主停滯 "+WASHOE205.rite.stunS+"s","#fff3e0",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("huitide205Wrap"), fCh=document.getElementById("huitide205Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=huiPhaseLeftS205();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+huiLeanArrow205()+" 漂移 "+huiDriftSpd205()+"/秒・順潮 +"+Math.round((WASHOE205.huitide205.withMul-1)*100)+"% 逆潮 −"+Math.round((1-huiAgainstMul205())*100)+"%・擊殺瓦肖系掉瓦肖珠 +"+WASHOE205.huitide205.beadJade+" 玉") : ph==="tele"? ("檜潮預警 "+left.toFixed(1)+"s — 潮向 "+huiLeanArrow205()+"・潮窗將至（預警 "+huitideTeleS205()+" 秒）") : ("檜潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
-  const el=document.getElementById("twinhuireso205Wrap"), ch=document.getElementById("twinhuireso205Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・檜裂擊 "+c.blast.t.toFixed(1)+"s・"+WASHOE205.huitide205.blastDmg+" 傷・錐外安全");
-    const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="lefthui205"||e.type==="righthui205")).length;
-    if(tsAlive>=2) parts.push("雙檜共鳴・迴響 "+Math.round(WASHOE205.twinhuireso205.echoPct*100)+"%・傷 +"+Math.round((WASHOE205.twinhuireso205.twinDmgMul-1)*100)+"%");
-    else if(tsAlive===1) parts.push("⚠雙檜狂怒・攻速 ×"+WASHOE205.twinhuireso205.enrageAtkMul);
-    if(open && twinhuiresoLayers205()>0) parts.push("共鳴層 "+twinhuiresoLayers205()+"/"+twinhuiresoCap205()+"・傷 +"+Math.round(twinhuiresoLayers205()*WASHOE205.twinhuireso205.perDmg*100)+"%・移速 +"+Math.round(twinhuiresoLayers205()*WASHOE205.twinhuireso205.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function wa205Tick(dt){ try{ return _nhTickTwin(dt,()=>waState205(),()=>waGateOpen205(),()=>huiPhase205(),()=>huiLeanAng205(),()=>huiDriftSpd205(),(a)=>huAtkMul205(a),"devourhui205","devourhui205Cd",()=>huiBlastTeleS205(),()=>WASHOE205.huitide205,(a,b)=>huiBlastResolve205(a,b),"uniq_washoe",()=>WASHOE205.rite,"waRiteDone205","瓦肖式・獻瓦肖珠靜候 ","huitide205Wrap","huitide205Chip",()=>huiPhaseLeftS205(),()=>huiLeanArrow205(),()=>huiAgainstMul205(),"%・擊殺瓦肖系掉瓦肖珠 +","檜潮預警 ",()=>huitideTeleS205(),"檜潮壓潮 ","twinhuireso205Wrap","twinhuireso205Chip","⚠重擊・檜裂擊 ","lefthui205","righthui205","雙檜共鳴・迴響 ",()=>WASHOE205.twinhuireso205,"⚠雙檜狂怒・攻速 ×",()=>twinhuiresoLayers205(),()=>twinhuiresoCap205()); }catch(err){} } /* WAVE-205-WASHOE：潮窗地面敵沿潮向漂移 */ /* WAVE-205-WASHOE：雙精英狂怒攻速 ×1.3 */
 
 const wa205Phase=huiPhase205; /* WAVE-205-WASHOE：潮窗函數 wa205Phase（檜潮 phase 單一出處） */
 /* ================= WAVE-204-PAIUTE — 派尤特 Paiute・大盆地（派尤特 Paiute 係大盆地（Great Basin）活原住民族，按 Wikipedia〈Paiute〉所載；文獻所載名稱只喺 codex lore 出現；吞葦巨人相係原創描述性遊戲相形，唔係任何文獻人物；中文獸名係中文描述標籤，唔聲稱係派尤特語言原生詞；葦原講述者只做 NPC 守門者，永不做怪／精英／寵／血條，守門者係遊戲 NPC 形，唔係任何聖物本身，gate trial target 指左葦衛精英相唔指 NPC；真實儀式永不模擬、零儀式機制，派尤特式只獻派尤特珠（遊戲珠），零獻祭、零血祭；獻納只係遊戲貨幣（玉）。
@@ -37414,37 +37042,7 @@ function reedtideRuleLine204(){return _nhTideRuleLine(()=>PAIUTE204,()=>PAIUTE20
 function twinreedresoRuleLine204(){return _nhTwinRuleLine(()=>PAIUTE204,()=>PAIUTE204_STR,()=>paPick204,"twinreedreso204","reedtide204","twinreedreso");}
 function paBodyPill204(e){ return _nhTwinBodyPill(e,"pa204","devourreed204","leftreed204","rightreed204",()=>trOther204(e),()=>PAIUTE204.twinreedreso204,()=>PAIUTE204.reedtide204,()=>isPa204Type(e.type),()=>reedPhase204(),()=>reedLeanArrow204(),()=>reedDriftSpd204(),"⚠重擊・葦裂擊 ","雙葦共鳴・迴響 ","⚠雙葦狂怒・攻速 ×","潮窗・沿潮向 ","/秒・擊殺掉派尤特珠 +","葦潮預警・潮向 ","・潮窗將至"); }
 function paBreakTable204(){ return _nhBreakTable(MONSTER_CORE.devourreed204,()=>PAIUTE204.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞葦巨人相三處 — 葦原鎖（外殼部位，唔入袋）、葦原紋（可破弱點部位）、葦原紋（外殼部位，唔入袋）；葦原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物派尤特珠歸葦原裂境巢穴，圖鑑完成獎勵 +"," 玉＋派尤特符歸派尤特區域頁。"); }
-function pa204Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=paState204(); if(!c) return;
-  const p=G.player; const open=paGateOpen204(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
-  const ph=reedPhase204();
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(open && ph==="window"){ const core=MONSTER_CORE[e.type]; const kind=core&&core.gait?core.gait.kind:"stride";
-      if(kind!=="flap"&&kind!=="float"&&kind!=="swim"&&kind!=="still"){ const a=reedLeanAng204(), d=reedDriftSpd204()*dt; e.x+=Math.cos(a)*d; e.y+=Math.sin(a)*d; } } /* WAVE-204-PAIUTE：潮窗地面敵沿潮向漂移 */
-    const atk=trAtkMul204(e); if(atk>1){ if(e.shootT>0) e.shootT=Math.max(0,e.shootT-(atk-1)*dt); if(e.hitCd>0) e.hitCd=Math.max(0,e.hitCd-(atk-1)*dt); } /* WAVE-204-PAIUTE：雙精英狂怒攻速 ×1.3 */
-    if(e.type==="devourreed204"){ e.devourreed204Cd=Math.max(0,(e.devourreed204Cd||0)-dt);
-      if(!c.blast && e.devourreed204Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,ang:Math.atan2((p?p.y:e.y)-e.y,(p?p.x:e.x)-e.x),t:reedBlastTeleS204()}; e.devourreed204Cd=PAIUTE204.reedtide204.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) reedBlastResolve204(st,p); } }
-  if(!c.riteDone && ph==="window" && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_paiute")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="devourreed204");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=PAIUTE204.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.paRiteDone204=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,PAIUTE204.rite.stunS);
-        dmgNum(b.x,b.y-64,"派尤特式・獻派尤特珠靜候 "+PAIUTE204.rite.channelS+"s 滿・巢主停滯 "+PAIUTE204.rite.stunS+"s","#fff3e0",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("reedtide204Wrap"), fCh=document.getElementById("reedtide204Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=reedPhaseLeftS204();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+reedLeanArrow204()+" 漂移 "+reedDriftSpd204()+"/秒・順潮 +"+Math.round((PAIUTE204.reedtide204.withMul-1)*100)+"% 逆潮 −"+Math.round((1-reedAgainstMul204())*100)+"%・擊殺派尤特系掉派尤特珠 +"+PAIUTE204.reedtide204.beadJade+" 玉") : ph==="tele"? ("葦潮預警 "+left.toFixed(1)+"s — 潮向 "+reedLeanArrow204()+"・潮窗將至（預警 "+reedtideTeleS204()+" 秒）") : ("葦潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
-  const el=document.getElementById("twinreedreso204Wrap"), ch=document.getElementById("twinreedreso204Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・葦裂擊 "+c.blast.t.toFixed(1)+"s・"+PAIUTE204.reedtide204.blastDmg+" 傷・錐外安全");
-    const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftreed204"||e.type==="rightreed204")).length;
-    if(tsAlive>=2) parts.push("雙葦共鳴・迴響 "+Math.round(PAIUTE204.twinreedreso204.echoPct*100)+"%・傷 +"+Math.round((PAIUTE204.twinreedreso204.twinDmgMul-1)*100)+"%");
-    else if(tsAlive===1) parts.push("⚠雙葦狂怒・攻速 ×"+PAIUTE204.twinreedreso204.enrageAtkMul);
-    if(open && twinreedresoLayers204()>0) parts.push("共鳴層 "+twinreedresoLayers204()+"/"+twinreedresoCap204()+"・傷 +"+Math.round(twinreedresoLayers204()*PAIUTE204.twinreedreso204.perDmg*100)+"%・移速 +"+Math.round(twinreedresoLayers204()*PAIUTE204.twinreedreso204.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function pa204Tick(dt){ try{ return _nhTickTwin(dt,()=>paState204(),()=>paGateOpen204(),()=>reedPhase204(),()=>reedLeanAng204(),()=>reedDriftSpd204(),(a)=>trAtkMul204(a),"devourreed204","devourreed204Cd",()=>reedBlastTeleS204(),()=>PAIUTE204.reedtide204,(a,b)=>reedBlastResolve204(a,b),"uniq_paiute",()=>PAIUTE204.rite,"paRiteDone204","派尤特式・獻派尤特珠靜候 ","reedtide204Wrap","reedtide204Chip",()=>reedPhaseLeftS204(),()=>reedLeanArrow204(),()=>reedAgainstMul204(),"%・擊殺派尤特系掉派尤特珠 +","葦潮預警 ",()=>reedtideTeleS204(),"葦潮壓潮 ","twinreedreso204Wrap","twinreedreso204Chip","⚠重擊・葦裂擊 ","leftreed204","rightreed204","雙葦共鳴・迴響 ",()=>PAIUTE204.twinreedreso204,"⚠雙葦狂怒・攻速 ×",()=>twinreedresoLayers204(),()=>twinreedresoCap204()); }catch(err){} } /* WAVE-204-PAIUTE：潮窗地面敵沿潮向漂移 */ /* WAVE-204-PAIUTE：雙精英狂怒攻速 ×1.3 */
 
 const pa204Phase=reedPhase204; /* WAVE-204-PAIUTE：潮窗函數 pa204Phase（葦潮 phase 單一出處） */
 /* ================= WAVE-203-SHOSHONE — 肖肖尼 Shoshone・大盆地（肖肖尼 Shoshone 係大盆地（Great Basin）活原住民族，按 Wikipedia〈Shoshone〉所載；文獻所載名稱只喺 codex lore 出現；吞蒿巨人相係原創描述性遊戲相形，唔係任何文獻人物；中文獸名係中文描述標籤，唔聲稱係肖肖尼語言原生詞；蒿原講述者只做 NPC 守門者，永不做怪／精英／寵／血條，守門者係遊戲 NPC 形，唔係任何聖物本身，gate trial target 指左蒿衛精英相唔指 NPC；真實儀式永不模擬、零儀式機制，肖肖尼式只獻肖肖尼珠（遊戲珠），零獻祭、零血祭；獻納只係遊戲貨幣（玉）。
@@ -37506,37 +37104,7 @@ function sagetideRuleLine203(){return _nhTideRuleLine(()=>SHOSHONE203,()=>SHOSHO
 function twinsageresoRuleLine203(){return _nhTwinRuleLine(()=>SHOSHONE203,()=>SHOSHONE203_STR,()=>shPick203,"twinsagereso203","sagetide203","twinsagereso");}
 function shBodyPill203(e){ return _nhTwinBodyPill(e,"sh203","devoursage203","leftsage203","rightsage203",()=>tsOther203(e),()=>SHOSHONE203.twinsagereso203,()=>SHOSHONE203.sagetide203,()=>isSh203Type(e.type),()=>sagePhase203(),()=>sageLeanArrow203(),()=>sageDriftSpd203(),"⚠重擊・蒿裂擊 ","雙蒿共鳴・迴響 ","⚠雙蒿狂怒・攻速 ×","潮窗・沿潮向 ","/秒・擊殺掉肖肖尼珠 +","蒿潮預警・潮向 ","・潮窗將至"); }
 function shBreakTable203(){ return _nhBreakTable(MONSTER_CORE.devoursage203,()=>SHOSHONE203.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞蒿巨人相三處 — 蒿原鎖（外殼部位，唔入袋）、蒿原紋（可破弱點部位）、蒿原紋（外殼部位，唔入袋）；蒿原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物肖肖尼珠歸蒿原裂境巢穴，圖鑑完成獎勵 +"," 玉＋肖肖尼符歸肖肖尼區域頁。"); }
-function sh203Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=shState203(); if(!c) return;
-  const p=G.player; const open=shGateOpen203(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
-  const ph=sagePhase203();
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(open && ph==="window"){ const core=MONSTER_CORE[e.type]; const kind=core&&core.gait?core.gait.kind:"stride";
-      if(kind!=="flap"&&kind!=="float"&&kind!=="swim"&&kind!=="still"){ const a=sageLeanAng203(), d=sageDriftSpd203()*dt; e.x+=Math.cos(a)*d; e.y+=Math.sin(a)*d; } } /* WAVE-203-SHOSHONE：潮窗地面敵沿潮向漂移 */
-    const atk=tsAtkMul203(e); if(atk>1){ if(e.shootT>0) e.shootT=Math.max(0,e.shootT-(atk-1)*dt); if(e.hitCd>0) e.hitCd=Math.max(0,e.hitCd-(atk-1)*dt); } /* WAVE-203-SHOSHONE：雙精英狂怒攻速 ×1.3 */
-    if(e.type==="devoursage203"){ e.devoursage203Cd=Math.max(0,(e.devoursage203Cd||0)-dt);
-      if(!c.blast && e.devoursage203Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,ang:Math.atan2((p?p.y:e.y)-e.y,(p?p.x:e.x)-e.x),t:sageBlastTeleS203()}; e.devoursage203Cd=SHOSHONE203.sagetide203.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) sageBlastResolve203(st,p); } }
-  if(!c.riteDone && ph==="window" && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_shoshone")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="devoursage203");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=SHOSHONE203.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.shRiteDone203=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,SHOSHONE203.rite.stunS);
-        dmgNum(b.x,b.y-64,"肖肖尼式・獻肖肖尼珠靜候 "+SHOSHONE203.rite.channelS+"s 滿・巢主停滯 "+SHOSHONE203.rite.stunS+"s","#fff3e0",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("sagetide203Wrap"), fCh=document.getElementById("sagetide203Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=sagePhaseLeftS203();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+sageLeanArrow203()+" 漂移 "+sageDriftSpd203()+"/秒・順潮 +"+Math.round((SHOSHONE203.sagetide203.withMul-1)*100)+"% 逆潮 −"+Math.round((1-sageAgainstMul203())*100)+"%・擊殺肖肖尼系掉肖肖尼珠 +"+SHOSHONE203.sagetide203.beadJade+" 玉") : ph==="tele"? ("蒿潮預警 "+left.toFixed(1)+"s — 潮向 "+sageLeanArrow203()+"・潮窗將至（預警 "+sagetideTeleS203()+" 秒）") : ("蒿潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
-  const el=document.getElementById("twinsagereso203Wrap"), ch=document.getElementById("twinsagereso203Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・蒿裂擊 "+c.blast.t.toFixed(1)+"s・"+SHOSHONE203.sagetide203.blastDmg+" 傷・錐外安全");
-    const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftsage203"||e.type==="rightsage203")).length;
-    if(tsAlive>=2) parts.push("雙蒿共鳴・迴響 "+Math.round(SHOSHONE203.twinsagereso203.echoPct*100)+"%・傷 +"+Math.round((SHOSHONE203.twinsagereso203.twinDmgMul-1)*100)+"%");
-    else if(tsAlive===1) parts.push("⚠雙蒿狂怒・攻速 ×"+SHOSHONE203.twinsagereso203.enrageAtkMul);
-    if(open && twinsageresoLayers203()>0) parts.push("共鳴層 "+twinsageresoLayers203()+"/"+twinsageresoCap203()+"・傷 +"+Math.round(twinsageresoLayers203()*SHOSHONE203.twinsagereso203.perDmg*100)+"%・移速 +"+Math.round(twinsageresoLayers203()*SHOSHONE203.twinsagereso203.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function sh203Tick(dt){ try{ return _nhTickTwin(dt,()=>shState203(),()=>shGateOpen203(),()=>sagePhase203(),()=>sageLeanAng203(),()=>sageDriftSpd203(),(a)=>tsAtkMul203(a),"devoursage203","devoursage203Cd",()=>sageBlastTeleS203(),()=>SHOSHONE203.sagetide203,(a,b)=>sageBlastResolve203(a,b),"uniq_shoshone",()=>SHOSHONE203.rite,"shRiteDone203","肖肖尼式・獻肖肖尼珠靜候 ","sagetide203Wrap","sagetide203Chip",()=>sagePhaseLeftS203(),()=>sageLeanArrow203(),()=>sageAgainstMul203(),"%・擊殺肖肖尼系掉肖肖尼珠 +","蒿潮預警 ",()=>sagetideTeleS203(),"蒿潮壓潮 ","twinsagereso203Wrap","twinsagereso203Chip","⚠重擊・蒿裂擊 ","leftsage203","rightsage203","雙蒿共鳴・迴響 ",()=>SHOSHONE203.twinsagereso203,"⚠雙蒿狂怒・攻速 ×",()=>twinsageresoLayers203(),()=>twinsageresoCap203()); }catch(err){} } /* WAVE-203-SHOSHONE：潮窗地面敵沿潮向漂移 */ /* WAVE-203-SHOSHONE：雙精英狂怒攻速 ×1.3 */
 
 const sh203Phase=sagePhase203; /* WAVE-203-SHOSHONE：潮窗函數 sh203Phase（蒿潮 phase 單一出處） */
 /* ================= WAVE-202-BLACKFOOT — 黑腳聯盟 Blackfoot Confederacy・北大平原（黑腳聯盟 Blackfoot Confederacy 係北大平原（亞伯達／蒙大拿）活原住民族聯盟，按 Wikipedia〈Blackfoot Confederacy〉所載；Siksika、Piikani、Kainai 只作爲文獻所載名稱出現；吞原巨人相係原創描述性遊戲相形，唔係任何文獻人物；中文獸名係中文描述標籤，唔聲稱係黑腳聯盟語言原生詞；蹄原講述者只做 NPC 守門者，永不做怪／精英／寵／血條，守門者係遊戲 NPC 形，唔係任何聖物本身，gate trial target 指左蹄衛精英相唔指 NPC；真實儀式永不模擬、零儀式機制，黑腳式只獻黑腳珠（遊戲珠），零獻祭、零血祭；獻納只係遊戲貨幣（玉）。
@@ -37598,37 +37166,7 @@ function hooftideRuleLine202(){return _nhTideRuleLine(()=>BLACKFOOT202,()=>BLACK
 function twinhoofresoRuleLine202(){return _nhTwinRuleLine(()=>BLACKFOOT202,()=>BLACKFOOT202_STR,()=>bfPick202,"twinhoofreso202","hooftide202","twinhoofreso");}
 function bfBodyPill202(e){ return _nhTwinBodyPill(e,"bf202","devourgiant202","lefthoof202","righthoof202",()=>thOther202(e),()=>BLACKFOOT202.twinhoofreso202,()=>BLACKFOOT202.hooftide202,()=>isBf202Type(e.type),()=>hoofPhase202(),()=>hoofLeanArrow202(),()=>hoofDriftSpd202(),"⚠重擊・吞原重踏 ","雙蹄共鳴・迴響 ","⚠雙蹄狂怒・攻速 ×","潮窗・沿潮向 ","/秒・擊殺掉黑腳珠 +","蹄潮預警・潮向 ","・潮窗將至"); }
 function bfBreakTable202(){ return _nhBreakTable(MONSTER_CORE.devourgiant202,()=>BLACKFOOT202.codex.jade,"<b style='color:var(--gold)'>破位表</b>：吞原巨人相三處 — 蹄原鎖（外殼部位，唔入袋）、蹄原紋（可破弱點部位）、蹄原紋（外殼部位，唔入袋）；蹄原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物黑腳盾歸蹄原裂境巢穴，圖鑑完成獎勵 +"," 玉＋黑腳符歸黑腳區域頁。"); }
-function bf202Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=bfState202(); if(!c) return;
-  const p=G.player; const open=bfGateOpen202(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
-  const ph=hoofPhase202();
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(open && ph==="window"){ const core=MONSTER_CORE[e.type]; const kind=core&&core.gait?core.gait.kind:"stride";
-      if(kind!=="flap"&&kind!=="float"&&kind!=="swim"&&kind!=="still"){ const a=hoofLeanAng202(), d=hoofDriftSpd202()*dt; e.x+=Math.cos(a)*d; e.y+=Math.sin(a)*d; } } /* WAVE-202-BLACKFOOT：潮窗地面敵沿潮向漂移 */
-    const atk=thAtkMul202(e); if(atk>1){ if(e.shootT>0) e.shootT=Math.max(0,e.shootT-(atk-1)*dt); if(e.hitCd>0) e.hitCd=Math.max(0,e.hitCd-(atk-1)*dt); } /* WAVE-202-BLACKFOOT：雙精英狂怒攻速 ×1.3 */
-    if(e.type==="devourgiant202"){ e.devourgiant202Cd=Math.max(0,(e.devourgiant202Cd||0)-dt);
-      if(!c.blast && e.devourgiant202Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,ang:Math.atan2((p?p.y:e.y)-e.y,(p?p.x:e.x)-e.x),t:hoofBlastTeleS202()}; e.devourgiant202Cd=BLACKFOOT202.hooftide202.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) hoofBlastResolve202(st,p); } }
-  if(!c.riteDone && ph==="window" && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_blackfoot")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="devourgiant202");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=BLACKFOOT202.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.bfRiteDone202=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,BLACKFOOT202.rite.stunS);
-        dmgNum(b.x,b.y-64,"黑腳式・獻黑腳珠靜候 "+BLACKFOOT202.rite.channelS+"s 滿・巢主停滯 "+BLACKFOOT202.rite.stunS+"s","#fff3e0",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("hooftide202Wrap"), fCh=document.getElementById("hooftide202Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=hoofPhaseLeftS202();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+hoofLeanArrow202()+" 漂移 "+hoofDriftSpd202()+"/秒・順潮 +"+Math.round((BLACKFOOT202.hooftide202.withMul-1)*100)+"% 逆潮 −"+Math.round((1-hoofAgainstMul202())*100)+"%・擊殺黑腳系掉黑腳珠 +"+BLACKFOOT202.hooftide202.beadJade+" 玉") : ph==="tele"? ("蹄潮預警 "+left.toFixed(1)+"s — 潮向 "+hoofLeanArrow202()+"・潮窗將至（預警 "+hooftideTeleS202()+" 秒）") : ("蹄潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
-  const el=document.getElementById("twinhoofreso202Wrap"), ch=document.getElementById("twinhoofreso202Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・吞原重踏 "+c.blast.t.toFixed(1)+"s・"+BLACKFOOT202.hooftide202.blastDmg+" 傷・錐外安全");
-    const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="lefthoof202"||e.type==="righthoof202")).length;
-    if(tsAlive>=2) parts.push("雙蹄共鳴・迴響 "+Math.round(BLACKFOOT202.twinhoofreso202.echoPct*100)+"%・傷 +"+Math.round((BLACKFOOT202.twinhoofreso202.twinDmgMul-1)*100)+"%");
-    else if(tsAlive===1) parts.push("⚠雙蹄狂怒・攻速 ×"+BLACKFOOT202.twinhoofreso202.enrageAtkMul);
-    if(open && twinhoofresoLayers202()>0) parts.push("共鳴層 "+twinhoofresoLayers202()+"/"+twinhoofresoCap202()+"・傷 +"+Math.round(twinhoofresoLayers202()*BLACKFOOT202.twinhoofreso202.perDmg*100)+"%・移速 +"+Math.round(twinhoofresoLayers202()*BLACKFOOT202.twinhoofreso202.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function bf202Tick(dt){ try{ return _nhTickTwin(dt,()=>bfState202(),()=>bfGateOpen202(),()=>hoofPhase202(),()=>hoofLeanAng202(),()=>hoofDriftSpd202(),(a)=>thAtkMul202(a),"devourgiant202","devourgiant202Cd",()=>hoofBlastTeleS202(),()=>BLACKFOOT202.hooftide202,(a,b)=>hoofBlastResolve202(a,b),"uniq_blackfoot",()=>BLACKFOOT202.rite,"bfRiteDone202","黑腳式・獻黑腳珠靜候 ","hooftide202Wrap","hooftide202Chip",()=>hoofPhaseLeftS202(),()=>hoofLeanArrow202(),()=>hoofAgainstMul202(),"%・擊殺黑腳系掉黑腳珠 +","蹄潮預警 ",()=>hooftideTeleS202(),"蹄潮壓潮 ","twinhoofreso202Wrap","twinhoofreso202Chip","⚠重擊・吞原重踏 ","lefthoof202","righthoof202","雙蹄共鳴・迴響 ",()=>BLACKFOOT202.twinhoofreso202,"⚠雙蹄狂怒・攻速 ×",()=>twinhoofresoLayers202(),()=>twinhoofresoCap202()); }catch(err){} } /* WAVE-202-BLACKFOOT：潮窗地面敵沿潮向漂移 */ /* WAVE-202-BLACKFOOT：雙精英狂怒攻速 ×1.3 */
 
 const bf202Phase=hoofPhase202; /* WAVE-202-BLACKFOOT：潮窗函數 bf202Phase（蹄潮 phase 單一出處） */
 /* ================= WAVE-201-COMANCHE — 科曼奇 Comanche・美國大平原（科曼奇 Comanche（Nʉmʉnʉʉ「人民」自稱）係美國南部大平原活原住民族、聯邦認可部落——科曼奇國（Comanche Nation，奧克拉荷馬州，約 17,000 名登記公民），按 Wikipedia〈Comanche〉同 Piamupits 民間傳說文獻所載；文獻詞只用 Comanche、Nʉmʉnʉʉ、Piamupits、Quahadi、Penateka；Piamupits 係文獻所載科曼奇民間傳說食人巨人形，入冊嘅係描述性遊戲相形；南部大平原馬文化係活傳統脈絡；中文獸名係中文描述標籤，唔聲稱係科曼奇語原生詞；馳原講述者只做 NPC 守門者，永不做怪／精英／寵／血條，守門者係遊戲 NPC 形，唔係任何聖物本身，gate trial target 指左駿衛精英相唔指 NPC；真實儀式永不模擬、零儀式機制，科曼奇式只獻科曼奇珠（遊戲珠），零獻祭、零血祭；獻納只係遊戲貨幣（玉）。
@@ -37690,37 +37228,7 @@ function galloptideRuleLine201(){return _nhTideRuleLine(()=>COMANCHE201,()=>COMA
 function twinsteedresoRuleLine201(){return _nhTwinRuleLine(()=>COMANCHE201,()=>COMANCHE201_STR,()=>comPick201,"twinsteedreso201","galloptide201","twinsteedreso");}
 function comBodyPill201(e){ return _nhTwinBodyPill(e,"com201","piamupits201","leftsteed201","rightsteed201",()=>tsOther201(e),()=>COMANCHE201.twinsteedreso201,()=>COMANCHE201.galloptide201,()=>isCom201Type(e.type),()=>gallopPhase201(),()=>gallopLeanArrow201(),()=>gallopDriftSpd201(),"⚠重擊・噬原裂擊 ","雙駿共鳴・迴響 ","⚠雙駿狂怒・攻速 ×","潮窗・沿潮向 ","/秒・擊殺掉科曼奇珠 +","馳潮預警・潮向 ","・潮窗將至"); }
 function comBreakTable201(){ return _nhBreakTable(MONSTER_CORE.piamupits201,()=>COMANCHE201.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Piamupits・噬原巨人相三處 — 馳原鎖（外殼部位，唔入袋）、馳原紋（可破弱點部位）、馳原紋（外殼部位，唔入袋）；馳原紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物科曼奇盾歸馳原裂境巢穴，圖鑑完成獎勵 +"," 玉＋科曼奇符歸科曼奇區域頁。"); }
-function com201Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=comState201(); if(!c) return;
-  const p=G.player; const open=comGateOpen201(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
-  const ph=gallopPhase201();
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(open && ph==="window"){ const core=MONSTER_CORE[e.type]; const kind=core&&core.gait?core.gait.kind:"stride";
-      if(kind!=="flap"&&kind!=="float"&&kind!=="swim"&&kind!=="still"){ const a=gallopLeanAng201(), d=gallopDriftSpd201()*dt; e.x+=Math.cos(a)*d; e.y+=Math.sin(a)*d; } } /* WAVE-201-COMANCHE：潮窗地面敵沿潮向漂移 */
-    const atk=tsAtkMul201(e); if(atk>1){ if(e.shootT>0) e.shootT=Math.max(0,e.shootT-(atk-1)*dt); if(e.hitCd>0) e.hitCd=Math.max(0,e.hitCd-(atk-1)*dt); } /* WAVE-201-COMANCHE：雙精英狂怒攻速 ×1.3 */
-    if(e.type==="piamupits201"){ e.piamupits201Cd=Math.max(0,(e.piamupits201Cd||0)-dt);
-      if(!c.blast && e.piamupits201Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,ang:Math.atan2((p?p.y:e.y)-e.y,(p?p.x:e.x)-e.x),t:gallopBlastTeleS201()}; e.piamupits201Cd=COMANCHE201.galloptide201.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) gallopBlastResolve201(st,p); } }
-  if(!c.riteDone && ph==="window" && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_comanche")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="piamupits201");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=COMANCHE201.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.comRiteDone201=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,COMANCHE201.rite.stunS);
-        dmgNum(b.x,b.y-64,"科曼奇式・獻科曼奇珠靜候 "+COMANCHE201.rite.channelS+"s 滿・巢主停滯 "+COMANCHE201.rite.stunS+"s","#fff3e0",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("galloptide201Wrap"), fCh=document.getElementById("galloptide201Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const left=gallopPhaseLeftS201();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 沿潮向 "+gallopLeanArrow201()+" 漂移 "+gallopDriftSpd201()+"/秒・順潮 +"+Math.round((COMANCHE201.galloptide201.withMul-1)*100)+"% 逆潮 −"+Math.round((1-gallopAgainstMul201())*100)+"%・擊殺科曼奇系掉科曼奇珠 +"+COMANCHE201.galloptide201.beadJade+" 玉") : ph==="tele"? ("馳潮預警 "+left.toFixed(1)+"s — 潮向 "+gallopLeanArrow201()+"・潮窗將至（預警 "+galloptideTeleS201()+" 秒）") : ("馳潮壓潮 "+left.toFixed(1)+"s — 潮未起"); } }
-  const el=document.getElementById("twinsteedreso201Wrap"), ch=document.getElementById("twinsteedreso201Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・噬原裂擊 "+c.blast.t.toFixed(1)+"s・"+COMANCHE201.galloptide201.blastDmg+" 傷・錐外安全");
-    const tsAlive=G.enemies.filter(e=>e&&!e.dead&&(e.type==="leftsteed201"||e.type==="rightsteed201")).length;
-    if(tsAlive>=2) parts.push("雙駿共鳴・迴響 "+Math.round(COMANCHE201.twinsteedreso201.echoPct*100)+"%・傷 +"+Math.round((COMANCHE201.twinsteedreso201.twinDmgMul-1)*100)+"%");
-    else if(tsAlive===1) parts.push("⚠雙駿狂怒・攻速 ×"+COMANCHE201.twinsteedreso201.enrageAtkMul);
-    if(open && twinsteedresoLayers201()>0) parts.push("共鳴層 "+twinsteedresoLayers201()+"/"+twinsteedresoCap201()+"・傷 +"+Math.round(twinsteedresoLayers201()*COMANCHE201.twinsteedreso201.perDmg*100)+"%・移速 +"+Math.round(twinsteedresoLayers201()*COMANCHE201.twinsteedreso201.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function com201Tick(dt){ try{ return _nhTickTwin(dt,()=>comState201(),()=>comGateOpen201(),()=>gallopPhase201(),()=>gallopLeanAng201(),()=>gallopDriftSpd201(),(a)=>tsAtkMul201(a),"piamupits201","piamupits201Cd",()=>gallopBlastTeleS201(),()=>COMANCHE201.galloptide201,(a,b)=>gallopBlastResolve201(a,b),"uniq_comanche",()=>COMANCHE201.rite,"comRiteDone201","科曼奇式・獻科曼奇珠靜候 ","galloptide201Wrap","galloptide201Chip",()=>gallopPhaseLeftS201(),()=>gallopLeanArrow201(),()=>gallopAgainstMul201(),"%・擊殺科曼奇系掉科曼奇珠 +","馳潮預警 ",()=>galloptideTeleS201(),"馳潮壓潮 ","twinsteedreso201Wrap","twinsteedreso201Chip","⚠重擊・噬原裂擊 ","leftsteed201","rightsteed201","雙駿共鳴・迴響 ",()=>COMANCHE201.twinsteedreso201,"⚠雙駿狂怒・攻速 ×",()=>twinsteedresoLayers201(),()=>twinsteedresoCap201()); }catch(err){} } /* WAVE-201-COMANCHE：潮窗地面敵沿潮向漂移 */ /* WAVE-201-COMANCHE：雙精英狂怒攻速 ×1.3 */
 
 const com201Phase=gallopPhase201; /* WAVE-201-COMANCHE：潮窗函數 com201Phase（馳潮 phase 單一出處） */
 /* ================= WAVE-200-ARAPAHO — 阿拉帕霍 Arapaho・美國大平原（阿拉帕霍 Arapaho（Hinono'eino「我哋嘅人」）係美國大平原活原住民族、聯邦認可部落——北阿拉帕霍部族（Northern Arapaho Tribe，懷俄明州 Wind River）同南阿拉帕霍（Southern Arapaho，奧克拉荷馬州），按 Wikipedia〈Arapaho〉、Dorsey & Kroeber 1903《Traditions of the Arapaho》同 CU Arapaho Language Project 所載；創世講述：扁管 Se'iicooo 獨自喺水面、大靈 Be He Teiht、龜潛水帶泥上嚟、扁管以思創世；原生詞只用文獻所載 Hinono'eino、Se'iicooo、Be He Teiht、Nih'angan、Nih'a'ca；中文獸名係中文描述標籤，唔聲稱係阿拉帕霍語原生詞；Se'iicooo・扁管只做 NPC 守門者，永不做怪／精英／寵／血條，守門者係遊戲 NPC 形，唔係任何聖物本身，gate trial target 指潛水龜精英相唔指 NPC；太陽舞係真實活儀式，永不模擬、零儀式機制，潛水式只獻阿拉帕霍珠（遊戲珠），零獻祭、零血祭；獻納只係遊戲貨幣（玉）。
@@ -38175,31 +37683,7 @@ function pawBodyPill196(e){ if(!e||e.dead) return null; const c=(G)?G.paw196:nul
   if(isPaw196Type(e.type)&&pawPawneetidePhase196()==="tele") return "波尼潮預警・潮窗將至";
   return null; }
 function pawBreakTable196(){ return _nhBreakTable(MONSTER_CORE.oprikata196,()=>PAWNEE196.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Oprikata・晨星戰神三處 — 鎖冠（外殼部位，唔入袋）、平紋（可破弱點部位）、平紋（外殼部位，唔入袋）；平紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物波尼盾歸波尼裂境巢穴，圖鑑完成獎勵 +"," 玉＋平符歸波尼區域頁。"); }
-function paw196Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=pawState196(); if(!c) return;
-  const p=G.player; const open=pawGateOpen196(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(e.type==="oprikata196"){ e.oprikata196Cd=Math.max(0,(e.oprikata196Cd||0)-dt);
-      if(!c.blast && e.oprikata196Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,ang:Math.atan2((p?p.y:e.y)-e.y,(p?p.x:e.x)-e.x),t:pawneetideBlastTeleS196()}; e.oprikata196Cd=PAWNEE196.pawneetide196.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) pawneetideBlastResolve196(st,p); } }
-  if(open && p && p.hp>0 && pawPawneetidePhase196()!=="window"){ c.pawneetideAcc=(c.pawneetideAcc||0)+pawneetideDps196()*dt; const whole=Math.floor(c.pawneetideAcc); if(whole>0){ c.pawneetideAcc-=whole; pawHurt196(whole,"波尼潮壓","#fff3e0"); } }
-  if(!c.riteDone && pawPawneetidePhase196()==="window" && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_波尼盾")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="oprikata196");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=PAWNEE196.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.pawRiteDone196=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,PAWNEE196.rite.stunS);
-        dmgNum(b.x,b.y-64,"波尼式・獻波尼珠靜候 "+PAWNEE196.rite.channelS+"s 滿・巢主停滯 "+PAWNEE196.rite.stunS+"s","#fff3e0",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("pawneetide196Wrap"), fCh=document.getElementById("pawneetide196Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=pawPawneetidePhase196(), left=pawneetidePhaseLeftS196();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺波尼系掉波尼珠 +"+PAWNEE196.pawneetide196.beadJade+" 玉・潮壓 0") : ph==="tele"? ("波尼潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+pawneetideTeleS196()+" 秒）") : ("波尼潮壓 "+left.toFixed(1)+"s — 窗外 "+pawneetideDps196()+"/秒"); } }
-  const el=document.getElementById("pawneereso196Wrap"), ch=document.getElementById("pawneereso196Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・波尼裂擊 "+c.blast.t.toFixed(1)+"s・"+PAWNEE196.pawneetide196.blastDmg+" 傷・錐外安全");
-    if(open && pawneeresoLayers196()>0) parts.push("共鳴層 "+pawneeresoLayers196()+"/"+pawneeresoCap196()+"・傷 +"+Math.round(pawneeresoLayers196()*PAWNEE196.pawneereso196.perDmg*100)+"%・移速 +"+Math.round(pawneeresoLayers196()*PAWNEE196.pawneereso196.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function paw196Tick(dt){ try{ return _nhTickRiteC(dt,()=>pawState196(),()=>pawGateOpen196(),"oprikata196","oprikata196Cd",()=>pawneetideBlastTeleS196(),()=>PAWNEE196.pawneetide196,(a,b)=>pawneetideBlastResolve196(a,b),()=>pawPawneetidePhase196(),"pawneetideAcc",()=>pawneetideDps196(),(a,b,c)=>pawHurt196(a,b,c),"波尼潮壓","#fff3e0","uniq_波尼盾",()=>PAWNEE196.rite,"pawRiteDone196","波尼式・獻波尼珠靜候 ","pawneetide196Wrap","pawneetide196Chip",()=>pawneetidePhaseLeftS196(),"潮窗 ","s — 擊殺波尼系掉波尼珠 +"," 玉・潮壓 0","波尼潮預警 ","s — 潮窗將至（預警 ",()=>pawneetideTeleS196(),"波尼潮壓 ","pawneereso196Wrap","pawneereso196Chip","⚠重擊・波尼裂擊 ",()=>pawneeresoLayers196(),"共鳴層 ",()=>pawneeresoCap196(),()=>PAWNEE196.pawneereso196); }catch(err){} }
 
 const paw196Phase=pawPawneetidePhase196; /* WAVE-196-PAWNEE：潮窗函數 paw196Phase（波尼潮 phase 單一出處） */
 /* ================= WAVE-195-ZUNI — 祖尼 Zuni・新墨西哥祖尼普韋布洛（祖尼 Zuni（自稱 A:shiwi）係美國新墨西哥州祖尼普韋布洛活原住民族，人口約 10,000（Wikipedia〈Zuni people〉所載）；祖尼宗教係現行封閉宗教，按 Wikipedia〈Zuni mythology〉／〈Zuni people〉所載；原生詞只用文獻所載 Awonawilona、U'yuyewi、Atahsaia、Achiyalatopa、A:shiwi；中文獸名係中文描述相名，唔聲稱係祖尼語原生詞；唔用 Hopi 詞，祖尼 Kokko 同 Hopi 概念係兩回事、唔混淆；Awonawilona・創世日父只做 NPC 守門者，永不做怪／精英／寵／血條，gate trial target 指普雷佩查 Xaratanga 精英唔指 NPC；真實儀式永不模擬（Shalako 儀式係神聖封閉儀式，永不模擬；儀式人物唔入戰鬥體），祖尼式只獻祖尼珠（遊戲珠），無血獻禮、零獻祭；獻納只係遊戲貨幣（玉）） =================
@@ -38263,31 +37747,7 @@ function zunBodyPill195(e){ if(!e||e.dead) return null; const c=(G)?G.zun195:nul
   if(isZun195Type(e.type)&&zunZunitidePhase195()==="tele") return "祖尼潮預警・潮窗將至";
   return null; }
 function zunBreakTable195(){ return _nhBreakTable(MONSTER_CORE.uyuyewi195,()=>ZUNI195.codex.jade,"<b style='color:var(--gold)'>破位表</b>：U'yuyewi・戰雙子長兄三處 — 鎖冠（外殼部位，唔入袋）、台紋（可破弱點部位）、台紋（外殼部位，唔入袋）；台紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物祖尼盾歸祖尼裂境巢穴，圖鑑完成獎勵 +"," 玉＋台符歸祖尼區域頁。"); }
-function zun195Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=zunState195(); if(!c) return;
-  const p=G.player; const open=zunGateOpen195(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(e.type==="uyuyewi195"){ e.uyuyewi195Cd=Math.max(0,(e.uyuyewi195Cd||0)-dt);
-      if(!c.blast && e.uyuyewi195Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,ang:Math.atan2((p?p.y:e.y)-e.y,(p?p.x:e.x)-e.x),t:zunitideBlastTeleS195()}; e.uyuyewi195Cd=ZUNI195.zunitide195.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) zunitideBlastResolve195(st,p); } }
-  if(open && p && p.hp>0 && zunZunitidePhase195()!=="window"){ c.zunitideAcc=(c.zunitideAcc||0)+zunitideDps195()*dt; const whole=Math.floor(c.zunitideAcc); if(whole>0){ c.zunitideAcc-=whole; zunHurt195(whole,"祖尼潮壓","#fff3e0"); } }
-  if(!c.riteDone && zunZunitidePhase195()==="window" && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_祖尼盾")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="uyuyewi195");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=ZUNI195.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.zunRiteDone195=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,ZUNI195.rite.stunS);
-        dmgNum(b.x,b.y-64,"祖尼式・獻祖尼珠靜候 "+ZUNI195.rite.channelS+"s 滿・巢主停滯 "+ZUNI195.rite.stunS+"s","#fff3e0",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("zunitide195Wrap"), fCh=document.getElementById("zunitide195Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=zunZunitidePhase195(), left=zunitidePhaseLeftS195();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺祖尼系掉祖尼珠 +"+ZUNI195.zunitide195.beadJade+" 玉・潮壓 0") : ph==="tele"? ("祖尼潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+zunitideTeleS195()+" 秒）") : ("祖尼潮壓 "+left.toFixed(1)+"s — 窗外 "+zunitideDps195()+"/秒"); } }
-  const el=document.getElementById("zunireso195Wrap"), ch=document.getElementById("zunireso195Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・祖尼裂擊 "+c.blast.t.toFixed(1)+"s・"+ZUNI195.zunitide195.blastDmg+" 傷・錐外安全");
-    if(open && zuniresoLayers195()>0) parts.push("共鳴層 "+zuniresoLayers195()+"/"+zuniresoCap195()+"・傷 +"+Math.round(zuniresoLayers195()*ZUNI195.zunireso195.perDmg*100)+"%・移速 +"+Math.round(zuniresoLayers195()*ZUNI195.zunireso195.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function zun195Tick(dt){ try{ return _nhTickRiteC(dt,()=>zunState195(),()=>zunGateOpen195(),"uyuyewi195","uyuyewi195Cd",()=>zunitideBlastTeleS195(),()=>ZUNI195.zunitide195,(a,b)=>zunitideBlastResolve195(a,b),()=>zunZunitidePhase195(),"zunitideAcc",()=>zunitideDps195(),(a,b,c)=>zunHurt195(a,b,c),"祖尼潮壓","#fff3e0","uniq_祖尼盾",()=>ZUNI195.rite,"zunRiteDone195","祖尼式・獻祖尼珠靜候 ","zunitide195Wrap","zunitide195Chip",()=>zunitidePhaseLeftS195(),"潮窗 ","s — 擊殺祖尼系掉祖尼珠 +"," 玉・潮壓 0","祖尼潮預警 ","s — 潮窗將至（預警 ",()=>zunitideTeleS195(),"祖尼潮壓 ","zunireso195Wrap","zunireso195Chip","⚠重擊・祖尼裂擊 ",()=>zuniresoLayers195(),"共鳴層 ",()=>zuniresoCap195(),()=>ZUNI195.zunireso195); }catch(err){} }
 
 const zun195Phase=zunZunitidePhase195; /* WAVE-195-ZUNI：潮窗函數 zun195Phase（祖尼潮 phase 單一出處） */
 
@@ -38355,31 +37815,7 @@ function purBodyPill194(e){ if(!e||e.dead) return null; const c=(G)?G.pur194:nul
   if(isPur194Type(e.type)&&purCoppertidePhase194()==="tele") return "銅火潮預警・銅火窗將至";
   return null; }
 function purBreakTable194(){ return _nhBreakTable(MONSTER_CORE.curicaueri194,()=>PUREPECHA194.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Curicaueri・聖火者三處 — 鎖冠（外殼部位，唔入袋）、岫紋（可破弱點部位）、岫紋（外殼部位，唔入袋）；岫紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物普雷佩查盾歸普雷佩查裂境巢穴，圖鑑完成獎勵 +"," 玉＋岫符歸普雷佩查區域頁。"); }
-function pur194Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=purState194(); if(!c) return;
-  const p=G.player; const open=purGateOpen194(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(e.type==="curicaueri194"){ e.curicaueri194Cd=Math.max(0,(e.curicaueri194Cd||0)-dt);
-      if(!c.blast && e.curicaueri194Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,ang:Math.atan2((p?p.y:e.y)-e.y,(p?p.x:e.x)-e.x),t:coppertideBlastTeleS194()}; e.curicaueri194Cd=PUREPECHA194.coppertide194.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) coppertideBlastResolve194(st,p); } }
-  if(open && p && p.hp>0 && purCoppertidePhase194()!=="window"){ c.coppertideAcc=(c.coppertideAcc||0)+coppertideDps194()*dt; const whole=Math.floor(c.coppertideAcc); if(whole>0){ c.coppertideAcc-=whole; purHurt194(whole,"銅火壓","#fff3e0"); } }
-  if(!c.riteDone && purCoppertidePhase194()==="window" && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_普雷佩查盾")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="curicaueri194");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=PUREPECHA194.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.purRiteDone194=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,PUREPECHA194.rite.stunS);
-        dmgNum(b.x,b.y-64,"普雷佩查式・獻普雷佩查珠靜候 "+PUREPECHA194.rite.channelS+"s 滿・巢主停滯 "+PUREPECHA194.rite.stunS+"s","#fff3e0",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("coppertide194Wrap"), fCh=document.getElementById("coppertide194Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=purCoppertidePhase194(), left=coppertidePhaseLeftS194();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("銅火窗 "+left.toFixed(1)+"s — 擊殺普雷佩查系掉普雷佩查珠 +"+PUREPECHA194.coppertide194.beadJade+" 玉・銅火壓 0") : ph==="tele"? ("銅火潮預警 "+left.toFixed(1)+"s — 銅火窗將至（預警 "+coppertideTeleS194()+" 秒）") : ("銅火壓 "+left.toFixed(1)+"s — 窗外 "+coppertideDps194()+"/秒"); } }
-  const el=document.getElementById("fishfire194Wrap"), ch=document.getElementById("fishfire194Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・銅火裂擊 "+c.blast.t.toFixed(1)+"s・"+PUREPECHA194.coppertide194.blastDmg+" 傷・錐外安全");
-    if(open && fishfireLayers194()>0) parts.push("漁火層 "+fishfireLayers194()+"/"+fishfireCap194()+"・傷 +"+Math.round(fishfireLayers194()*PUREPECHA194.fishfire194.perDmg*100)+"%・移速 +"+Math.round(fishfireLayers194()*PUREPECHA194.fishfire194.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function pur194Tick(dt){ try{ return _nhTickRiteC(dt,()=>purState194(),()=>purGateOpen194(),"curicaueri194","curicaueri194Cd",()=>coppertideBlastTeleS194(),()=>PUREPECHA194.coppertide194,(a,b)=>coppertideBlastResolve194(a,b),()=>purCoppertidePhase194(),"coppertideAcc",()=>coppertideDps194(),(a,b,c)=>purHurt194(a,b,c),"銅火壓","#fff3e0","uniq_普雷佩查盾",()=>PUREPECHA194.rite,"purRiteDone194","普雷佩查式・獻普雷佩查珠靜候 ","coppertide194Wrap","coppertide194Chip",()=>coppertidePhaseLeftS194(),"銅火窗 ","s — 擊殺普雷佩查系掉普雷佩查珠 +"," 玉・銅火壓 0","銅火潮預警 ","s — 銅火窗將至（預警 ",()=>coppertideTeleS194(),"銅火壓 ","fishfire194Wrap","fishfire194Chip","⚠重擊・銅火裂擊 ",()=>fishfireLayers194(),"漁火層 ",()=>fishfireCap194(),()=>PUREPECHA194.fishfire194); }catch(err){} }
 
 const pur194Phase=purCoppertidePhase194; /* WAVE-194-PUREPECHA：銅火窗函數 pur194Phase（銅火潮 phase 單一出處） */
 
@@ -38447,31 +37883,7 @@ function cheBodyPill193(e){ if(!e||e.dead) return null; const c=(G)?G.che193:nul
   if(isChe193Type(e.type)&&cheFiretidePhase193()==="tele") return "盜火潮預警・火窗將至";
   return null; }
 function cheBreakTable193(){ return _nhBreakTable(MONSTER_CORE.pkharmat193,()=>CHECHEN193.codex.jade,"<b style='color:var(--gold)'>破位表</b>：帕哈爾馬特・盜火者三處 — 鎖冠（外殼部位，唔入袋）、車臣紋（可破弱點部位）、車臣紋（外殼部位，唔入袋）；車臣紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物車臣盾歸車臣裂境巢穴，圖鑑完成獎勵 +"," 玉＋巴什拉姆符歸車臣區域頁。"); }
-function che193Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=cheState193(); if(!c) return;
-  const p=G.player; const open=cheGateOpen193(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(e.type==="pkharmat193"){ e.pkharmat193Cd=Math.max(0,(e.pkharmat193Cd||0)-dt);
-      if(!c.blast && e.pkharmat193Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,ang:Math.atan2((p?p.y:e.y)-e.y,(p?p.x:e.x)-e.x),t:firetideBlastTeleS193()}; e.pkharmat193Cd=CHECHEN193.firetide193.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) firetideBlastResolve193(st,p); } }
-  if(open && p && p.hp>0 && cheFiretidePhase193()!=="window"){ c.firetideAcc=(c.firetideAcc||0)+firetideDps193()*dt; const whole=Math.floor(c.firetideAcc); if(whole>0){ c.firetideAcc-=whole; cheHurt193(whole,"盜火壓","#e8f4f8"); } }
-  if(!c.riteDone && cheFiretidePhase193()==="window" && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_車臣盾")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="pkharmat193");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=CHECHEN193.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.cheRiteDone193=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,CHECHEN193.rite.stunS);
-        dmgNum(b.x,b.y-64,"車臣式・獻車臣珠靜候 "+CHECHEN193.rite.channelS+"s 滿・巢主停滯 "+CHECHEN193.rite.stunS+"s","#e8f4f8",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("firetide193Wrap"), fCh=document.getElementById("firetide193Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=cheFiretidePhase193(), left=firetidePhaseLeftS193();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("火窗 "+left.toFixed(1)+"s — 擊殺車臣系掉車臣珠 +"+CHECHEN193.firetide193.beadJade+" 玉・盜火壓 0") : ph==="tele"? ("盜火潮預警 "+left.toFixed(1)+"s — 火窗將至（預警 "+firetideTeleS193()+" 秒）") : ("盜火壓 "+left.toFixed(1)+"s — 窗外 "+firetideDps193()+"/秒"); } }
-  const el=document.getElementById("fireseed193Wrap"), ch=document.getElementById("fireseed193Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・巴什拉姆裂擊 "+c.blast.t.toFixed(1)+"s・"+CHECHEN193.firetide193.blastDmg+" 傷・錐外安全");
-    if(open && fireseedLayers193()>0) parts.push("火層 "+fireseedLayers193()+"/"+fireseedCap193()+"・傷 +"+Math.round(fireseedLayers193()*CHECHEN193.fireseed193.perDmg*100)+"%・移速 +"+Math.round(fireseedLayers193()*CHECHEN193.fireseed193.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function che193Tick(dt){ try{ return _nhTickRiteC(dt,()=>cheState193(),()=>cheGateOpen193(),"pkharmat193","pkharmat193Cd",()=>firetideBlastTeleS193(),()=>CHECHEN193.firetide193,(a,b)=>firetideBlastResolve193(a,b),()=>cheFiretidePhase193(),"firetideAcc",()=>firetideDps193(),(a,b,c)=>cheHurt193(a,b,c),"盜火壓","#e8f4f8","uniq_車臣盾",()=>CHECHEN193.rite,"cheRiteDone193","車臣式・獻車臣珠靜候 ","firetide193Wrap","firetide193Chip",()=>firetidePhaseLeftS193(),"火窗 ","s — 擊殺車臣系掉車臣珠 +"," 玉・盜火壓 0","盜火潮預警 ","s — 火窗將至（預警 ",()=>firetideTeleS193(),"盜火壓 ","fireseed193Wrap","fireseed193Chip","⚠重擊・巴什拉姆裂擊 ",()=>fireseedLayers193(),"火層 ",()=>fireseedCap193(),()=>CHECHEN193.fireseed193); }catch(err){} }
 
 const che193Phase=cheFiretidePhase193; /* WAVE-193-CHECHEN：火窗函數 che193Phase（盜火潮 phase 單一出處） */
 
@@ -38539,31 +37951,7 @@ function abkBodyPill192(e){ if(!e||e.dead) return null; const c=(G)?G.abk192:nul
   if(isAbk192Type(e.type)&&abkBlacktidePhase192()==="tele") return "黑海潮預警・潮窗將至";
   return null; }
 function abkBreakTable192(){ return _nhBreakTable(MONSTER_CORE.abrskil192,()=>ABKHAZ192.codex.jade,"<b style='color:var(--gold)'>破位表</b>：阿布拉斯基爾・縛山者三處 — 鎖冠（外殼部位，唔入袋）、阿布哈茲紋（可破弱點部位）、阿布哈茲紋（外殼部位，唔入袋）；阿布哈茲紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物阿布哈茲盾歸阿布哈茲裂境巢穴，圖鑑完成獎勵 +"," 玉＋黑海符歸阿布哈茲區域頁。"); }
-function abk192Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=abkState192(); if(!c) return;
-  const p=G.player; const open=abkGateOpen192(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(e.type==="abrskil192"){ e.abrskil192Cd=Math.max(0,(e.abrskil192Cd||0)-dt);
-      if(!c.blast && e.abrskil192Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,ang:Math.atan2((p?p.y:e.y)-e.y,(p?p.x:e.x)-e.x),t:blacktideBlastTeleS192()}; e.abrskil192Cd=ABKHAZ192.blacktide192.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) blacktideBlastResolve192(st,p); } }
-  if(open && p && p.hp>0 && abkBlacktidePhase192()!=="window"){ c.blacktideAcc=(c.blacktideAcc||0)+blacktideDps192()*dt; const whole=Math.floor(c.blacktideAcc); if(whole>0){ c.blacktideAcc-=whole; abkHurt192(whole,"黑海壓","#e8f4f8"); } }
-  if(!c.riteDone && abkBlacktidePhase192()==="window" && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_阿布哈茲盾")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="abrskil192");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=ABKHAZ192.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.abkRiteDone192=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,ABKHAZ192.rite.stunS);
-        dmgNum(b.x,b.y-64,"阿布哈茲式・獻阿布哈茲珠靜候 "+ABKHAZ192.rite.channelS+"s 滿・巢主停滯 "+ABKHAZ192.rite.stunS+"s","#e8f4f8",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("blacktide192Wrap"), fCh=document.getElementById("blacktide192Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=abkBlacktidePhase192(), left=blacktidePhaseLeftS192();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺阿布哈茲系掉阿布哈茲珠 +"+ABKHAZ192.blacktide192.beadJade+" 玉・黑海壓 0") : ph==="tele"? ("黑海潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+blacktideTeleS192()+" 秒）") : ("黑海壓 "+left.toFixed(1)+"s — 窗外 "+blacktideDps192()+"/秒"); } }
-  const el=document.getElementById("abkreso192Wrap"), ch=document.getElementById("abkreso192Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・縛山裂擊 "+c.blast.t.toFixed(1)+"s・"+ABKHAZ192.blacktide192.blastDmg+" 傷・錐外安全");
-    if(open && abkresoLayers192()>0) parts.push("沫層 "+abkresoLayers192()+"/"+abkresoCap192()+"・傷 +"+Math.round(abkresoLayers192()*ABKHAZ192.abkreso192.perDmg*100)+"%・移速 +"+Math.round(abkresoLayers192()*ABKHAZ192.abkreso192.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function abk192Tick(dt){ try{ return _nhTickRiteC(dt,()=>abkState192(),()=>abkGateOpen192(),"abrskil192","abrskil192Cd",()=>blacktideBlastTeleS192(),()=>ABKHAZ192.blacktide192,(a,b)=>blacktideBlastResolve192(a,b),()=>abkBlacktidePhase192(),"blacktideAcc",()=>blacktideDps192(),(a,b,c)=>abkHurt192(a,b,c),"黑海壓","#e8f4f8","uniq_阿布哈茲盾",()=>ABKHAZ192.rite,"abkRiteDone192","阿布哈茲式・獻阿布哈茲珠靜候 ","blacktide192Wrap","blacktide192Chip",()=>blacktidePhaseLeftS192(),"潮窗 ","s — 擊殺阿布哈茲系掉阿布哈茲珠 +"," 玉・黑海壓 0","黑海潮預警 ","s — 潮窗將至（預警 ",()=>blacktideTeleS192(),"黑海壓 ","abkreso192Wrap","abkreso192Chip","⚠重擊・縛山裂擊 ",()=>abkresoLayers192(),"沫層 ",()=>abkresoCap192(),()=>ABKHAZ192.abkreso192); }catch(err){} }
 
 const abk192Phase=abkBlacktidePhase192; /* WAVE-192-ABKHAZ：潮窗函數 abk192Phase（黑海潮 phase 單一出處） */
 
@@ -38630,31 +38018,7 @@ function kyrBodyPill191(e){ if(!e||e.dead) return null; const c=(G)?G.kyr191:nul
   if(isKyr191Type(e.type)&&kyrWartidePhase191()==="tele") return "戰潮預警・潮窗將至";
   return null; }
 function kyrBreakTable191(){ return _nhBreakTable(MONSTER_CORE.manas191,()=>KYRGYZ191.codex.jade,"<b style='color:var(--gold)'>破位表</b>：瑪納斯・天山主三處 — 鷹冠（外殼部位，唔入袋）、瑪納斯紋（可破弱點部位）、瑪納斯紋（外殼部位，唔入袋）；瑪納斯紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物瑪納斯盾歸天山裂境巢穴，圖鑑完成獎勵 +"," 玉＋瑪納斯符歸吉爾吉斯區域頁。"); }
-function kyr191Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=kyrState191(); if(!c) return;
-  const p=G.player; const open=kyrGateOpen191(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(e.type==="manas191"){ e.manas191Cd=Math.max(0,(e.manas191Cd||0)-dt);
-      if(!c.blast && e.manas191Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,ang:Math.atan2((p?p.y:e.y)-e.y,(p?p.x:e.x)-e.x),t:wartideBlastTeleS191()}; e.manas191Cd=KYRGYZ191.wartide191.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) wartideBlastResolve191(st,p); } }
-  if(open && p && p.hp>0 && kyrWartidePhase191()!=="window"){ c.wartideAcc=(c.wartideAcc||0)+wartideDps191()*dt; const whole=Math.floor(c.wartideAcc); if(whole>0){ c.wartideAcc-=whole; kyrHurt191(whole,"戰潮壓","#f7e8d8"); } }
-  if(!c.riteDone && kyrWartidePhase191()==="window" && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_瑪納斯盾")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="manas191");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=KYRGYZ191.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.kyrRiteDone191=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,KYRGYZ191.rite.stunS);
-        dmgNum(b.x,b.y-64,"瑪納斯式・獻瑪納斯珠靜候 "+KYRGYZ191.rite.channelS+"s 滿・巢主停滯 "+KYRGYZ191.rite.stunS+"s","#f7e8d8",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("wartide191Wrap"), fCh=document.getElementById("wartide191Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=kyrWartidePhase191(), left=wartidePhaseLeftS191();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺吉爾吉斯系掉瑪納斯珠 +"+KYRGYZ191.wartide191.beadJade+" 玉・戰潮壓 0") : ph==="tele"? ("戰潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+wartideTeleS191()+" 秒）") : ("戰潮壓 "+left.toFixed(1)+"s — 窗外 "+wartideDps191()+"/秒"); } }
-  const el=document.getElementById("eaglereso191Wrap"), ch=document.getElementById("eaglereso191Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・天山裂擊 "+c.blast.t.toFixed(1)+"s・"+KYRGYZ191.wartide191.blastDmg+" 傷・錐外安全");
-    if(open && eagleresoLayers191()>0) parts.push("鷹層 "+eagleresoLayers191()+"/"+eagleresoCap191()+"・傷 +"+Math.round(eagleresoLayers191()*KYRGYZ191.eaglereso191.perDmg*100)+"%・移速 +"+Math.round(eagleresoLayers191()*KYRGYZ191.eaglereso191.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function kyr191Tick(dt){ try{ return _nhTickRiteC(dt,()=>kyrState191(),()=>kyrGateOpen191(),"manas191","manas191Cd",()=>wartideBlastTeleS191(),()=>KYRGYZ191.wartide191,(a,b)=>wartideBlastResolve191(a,b),()=>kyrWartidePhase191(),"wartideAcc",()=>wartideDps191(),(a,b,c)=>kyrHurt191(a,b,c),"戰潮壓","#f7e8d8","uniq_瑪納斯盾",()=>KYRGYZ191.rite,"kyrRiteDone191","瑪納斯式・獻瑪納斯珠靜候 ","wartide191Wrap","wartide191Chip",()=>wartidePhaseLeftS191(),"潮窗 ","s — 擊殺吉爾吉斯系掉瑪納斯珠 +"," 玉・戰潮壓 0","戰潮預警 ","s — 潮窗將至（預警 ",()=>wartideTeleS191(),"戰潮壓 ","eaglereso191Wrap","eaglereso191Chip","⚠重擊・天山裂擊 ",()=>eagleresoLayers191(),"鷹層 ",()=>eagleresoCap191(),()=>KYRGYZ191.eaglereso191); }catch(err){} }
 
 const kyr191Phase=kyrWartidePhase191; /* WAVE-191-KYRGYZ：潮窗函數 kyr191Phase（瑪納斯戰潮 phase 單一出處） */
 /* ================= WAVE-190-NUUCHAHNULTH — 努查努斯 Nuu-chah-nulth活傳統（溫哥華島西岸，努查努斯部落議會 14 個第一民族、註冊成員約 10,000；努查努斯語屬 UNESCO 嚴重瀕危，2021 人口普查母語者 280 人、可會話者 665 人；來源：Philip Drucker《The Northern and Central Nootkan Tribes》（1951）、Edward Sapir／Morris Swadesh《Nootka Texts》（1939）、Wikipedia〈Nuu-chah-nulth〉／〈Nuu-chah-nulth mythology〉／〈Haietlik〉、The Canadian Encyclopedia〈Nuu-chah-nulth (Nootka)〉；遊戲永不模擬真實儀式，溟式只獻溟珠（遊戲珠），零獻祭、零血祭；尤夸特 NPC-only，永不做怪／精英／寵／血條，守門者，gate trial target 指蒂克因精英唔指 NPC；中文獸名係描述相名，唔聲稱係 努查努斯語原生詞；原生詞只用文獻所載 Kwatyat、T'iick'in、Hiyitl'ik、Yuquot（地名）；海狼／狼／鮭魚／海獺／貽貝／雪松係描述相名，唔聲稱原生詞） =================
@@ -38718,31 +38082,7 @@ function nuuBodyPill190(e){ if(!e||e.dead) return null; const c=(G)?G.nuu190:nul
   if(isNuu190Type(e.type)&&nuuMingtidePhase190()==="tele") return "溟潮預警・潮窗將至";
   return null; }
 function nuuBreakTable190(){ return _nhBreakTable(MONSTER_CORE.kwatyat190,()=>NUUCHAHNULTH190.codex.jade,"<b style='color:var(--gold)'>破位表</b>：克瓦提亞特・化形主三處 — 獺冠（外殼部位，唔入袋）、溟紋（可破弱點部位）、溟紋（外殼部位，唔入袋）；溟紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物溟盾歸化形溟裂境巢穴，圖鑑完成獎勵 +"," 玉＋溟潮符歸努查努斯區域頁。"); }
-function nuu190Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=nuuState190(); if(!c) return;
-  const p=G.player; const open=nuuGateOpen190(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(e.type==="kwatyat190"){ e.kwatyat190Cd=Math.max(0,(e.kwatyat190Cd||0)-dt);
-      if(!c.blast && e.kwatyat190Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,ang:Math.atan2((p?p.y:e.y)-e.y,(p?p.x:e.x)-e.x),t:mingtideBlastTeleS190()}; e.kwatyat190Cd=NUUCHAHNULTH190.mingtide190.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) mingtideBlastResolve190(st,p); } }
-  if(open && p && p.hp>0 && nuuMingtidePhase190()!=="window"){ c.mingtideAcc=(c.mingtideAcc||0)+mingtideDps190()*dt; const whole=Math.floor(c.mingtideAcc); if(whole>0){ c.mingtideAcc-=whole; nuuHurt190(whole,"溟潮壓","#f7e8d8"); } }
-  if(!c.riteDone && nuuMingtidePhase190()==="window" && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_溟盾")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="kwatyat190");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=NUUCHAHNULTH190.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.nuuRiteDone190=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,NUUCHAHNULTH190.rite.stunS);
-        dmgNum(b.x,b.y-64,"溟式・獻溟珠靜候 "+NUUCHAHNULTH190.rite.channelS+"s 滿・巢主停滯 "+NUUCHAHNULTH190.rite.stunS+"s","#f7e8d8",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("mingtide190Wrap"), fCh=document.getElementById("mingtide190Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=nuuMingtidePhase190(), left=mingtidePhaseLeftS190();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺努查系掉溟珠 +"+NUUCHAHNULTH190.mingtide190.beadJade+" 玉・溟潮壓 0") : ph==="tele"? ("溟潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+mingtideTeleS190()+" 秒）") : ("溟潮壓 "+left.toFixed(1)+"s — 窗外 "+mingtideDps190()+"/秒"); } }
-  const el=document.getElementById("mingling190Wrap"), ch=document.getElementById("mingling190Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・化形溟瞳 "+c.blast.t.toFixed(1)+"s・"+NUUCHAHNULTH190.mingtide190.blastDmg+" 傷・錐外安全");
-    if(open && minglingLayers190()>0) parts.push("溟層 "+minglingLayers190()+"/"+minglingCap190()+"・傷 +"+Math.round(minglingLayers190()*NUUCHAHNULTH190.mingling190.perDmg*100)+"%・移速 +"+Math.round(minglingLayers190()*NUUCHAHNULTH190.mingling190.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function nuu190Tick(dt){ try{ return _nhTickRiteC(dt,()=>nuuState190(),()=>nuuGateOpen190(),"kwatyat190","kwatyat190Cd",()=>mingtideBlastTeleS190(),()=>NUUCHAHNULTH190.mingtide190,(a,b)=>mingtideBlastResolve190(a,b),()=>nuuMingtidePhase190(),"mingtideAcc",()=>mingtideDps190(),(a,b,c)=>nuuHurt190(a,b,c),"溟潮壓","#f7e8d8","uniq_溟盾",()=>NUUCHAHNULTH190.rite,"nuuRiteDone190","溟式・獻溟珠靜候 ","mingtide190Wrap","mingtide190Chip",()=>mingtidePhaseLeftS190(),"潮窗 ","s — 擊殺努查系掉溟珠 +"," 玉・溟潮壓 0","溟潮預警 ","s — 潮窗將至（預警 ",()=>mingtideTeleS190(),"溟潮壓 ","mingling190Wrap","mingling190Chip","⚠重擊・化形溟瞳 ",()=>minglingLayers190(),"溟層 ",()=>minglingCap190(),()=>NUUCHAHNULTH190.mingling190); }catch(err){} }
 
 const nuu190Phase=nuuMingtidePhase190; /* WAVE-190-NUUCHAHNULTH：潮窗函數 nuu190Phase（溟潮 phase 單一出處） */
 /* ================= WAVE-189-KWAKWAKA — 夸夸嘉夸克 Kwakwaka'wakw活傳統（BC 中央海岸／溫哥華島北部＋大陸，人口約 5,500；Kwak'wala 屬 UNESCO 極度瀕危，2021 人口普查母語者 150 人；來源：Franz Boas《The Social Organization and the Secret Societies of the Kwakiutl Indians》（1897）、G. W. Locher《The Serpent in Kwakiutl Religion》（1932）、Wikipedia〈Kwakwaka'wakw mythology〉／〈Sisiutl〉／〈Kwak'wala〉；遊戲永不模擬真實儀式，夸夸式只獻銅珠（遊戲珠），零獻祭、零血祭；科莫夸 NPC-only，永不做怪／精英／寵／血條，守門者，gate trial target 指謝卡米精英唔指 NPC；中文獸名係描述相名，唔聲稱係 Kwak'wala 原生詞；原生詞只用文獻所載 Sisiutl、Tseiqami、Komokwa、Bakwas、Pugwis、Kolus） =================
@@ -38806,31 +38146,7 @@ function kwakBodyPill189(e){ if(!e||e.dead) return null; const c=(G)?G.kwak189:n
   if(isKwak189Type(e.type)&&kwakDualtidePhase189()==="tele") return "雙首潮預警・潮窗將至";
   return null; }
 function kwakBreakTable189(){ return _nhBreakTable(MONSTER_CORE.sisiutl189,()=>KWAK189.codex.jade,"<b style='color:var(--gold)'>破位表</b>：西西尤特・雙首海蛇三處 — 獺冠（外殼部位，唔入袋）、銅紋（可破弱點部位）、雷紋（外殼部位，唔入袋）；銅紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物銅盾歸雙首海蛇裂境巢穴，圖鑑完成獎勵 +"," 玉＋銅潮符歸夸夸嘉夸克區域頁。"); }
-function kwak189Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=kwakState189(); if(!c) return;
-  const p=G.player; const open=kwakGateOpen189(); if(c.stoneT>0) c.stoneT=Math.max(0,c.stoneT-dt);
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(e.type==="sisiutl189"){ e.sisiutl189Cd=Math.max(0,(e.sisiutl189Cd||0)-dt);
-      if(!c.blast && e.sisiutl189Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,ang:Math.atan2((p?p.y:e.y)-e.y,(p?p.x:e.x)-e.x),t:dualtideBlastTeleS189()}; e.sisiutl189Cd=KWAK189.dualtide189.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) dualtideBlastResolve189(st,p); } }
-  if(open && p && p.hp>0 && kwakDualtidePhase189()!=="window"){ c.dualtideAcc=(c.dualtideAcc||0)+dualtideDps189()*dt; const whole=Math.floor(c.dualtideAcc); if(whole>0){ c.dualtideAcc-=whole; kwakHurt189(whole,"雙首潮壓","#f7e8d8"); } }
-  if(!c.riteDone && kwakDualtidePhase189()==="window" && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_銅盾")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="sisiutl189");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=KWAK189.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.kwakRiteDone189=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,KWAK189.rite.stunS);
-        dmgNum(b.x,b.y-64,"夸夸式・獻銅珠靜候 "+KWAK189.rite.channelS+"s 滿・巢主停滯 "+KWAK189.rite.stunS+"s","#f7e8d8",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("dualtide189Wrap"), fCh=document.getElementById("dualtide189Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=kwakDualtidePhase189(), left=dualtidePhaseLeftS189();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺夸夸系掉銅珠 +"+KWAK189.dualtide189.beadJade+" 玉・雙首潮壓 0") : ph==="tele"? ("雙首潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+dualtideTeleS189()+" 秒）") : ("雙首潮壓 "+left.toFixed(1)+"s — 窗外 "+dualtideDps189()+"/秒"); } }
-  const el=document.getElementById("thunderling189Wrap"), ch=document.getElementById("thunderling189Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・雙首石瞳 "+c.blast.t.toFixed(1)+"s・"+KWAK189.dualtide189.blastDmg+" 傷・錐外安全");
-    if(open && thunderlingLayers189()>0) parts.push("雷層 "+thunderlingLayers189()+"/"+thunderlingCap189()+"・傷 +"+Math.round(thunderlingLayers189()*KWAK189.thunderling189.perDmg*100)+"%・移速 +"+Math.round(thunderlingLayers189()*KWAK189.thunderling189.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function kwak189Tick(dt){ try{ return _nhTickRiteC(dt,()=>kwakState189(),()=>kwakGateOpen189(),"sisiutl189","sisiutl189Cd",()=>dualtideBlastTeleS189(),()=>KWAK189.dualtide189,(a,b)=>dualtideBlastResolve189(a,b),()=>kwakDualtidePhase189(),"dualtideAcc",()=>dualtideDps189(),(a,b,c)=>kwakHurt189(a,b,c),"雙首潮壓","#f7e8d8","uniq_銅盾",()=>KWAK189.rite,"kwakRiteDone189","夸夸式・獻銅珠靜候 ","dualtide189Wrap","dualtide189Chip",()=>dualtidePhaseLeftS189(),"潮窗 ","s — 擊殺夸夸系掉銅珠 +"," 玉・雙首潮壓 0","雙首潮預警 ","s — 潮窗將至（預警 ",()=>dualtideTeleS189(),"雙首潮壓 ","thunderling189Wrap","thunderling189Chip","⚠重擊・雙首石瞳 ",()=>thunderlingLayers189(),"雷層 ",()=>thunderlingCap189(),()=>KWAK189.thunderling189); }catch(err){} }
 
 const kwak189Phase=kwakDualtidePhase189; /* WAVE-189-KWAKWAKA：潮窗函數 kwak189Phase（雙首潮 phase 單一出處） */
 /* ================= WAVE-188-TLINGIT — 特林吉特 Tlingit（Lingít）活傳統（阿拉斯加東南狹長地帶／太平洋西北岸，人口約 15,200（美國約 14,000、加拿大約 1,200）；特林吉特語屬 UNESCO 極度瀕危，美國高流利母語者約 50 人加第二語言高流利者約 10 人（2020）、加拿大 120 人（2016 人口普查），Crippen 2019 估計美加母語者約 100–200 人；來源：Swanton《Tlingit Myths and Texts》（Smithsonian BAE Bulletin 39, 1909）、Wikipedia〈Tlingit people〉／〈Tlingit language〉；遊戲永不模擬真實儀式，特林吉特式只獻圖騰珠（遊戲珠），零獻祭、零血祭；卡哈西 NPC-only，永不做怪／精英／寵／血條，守門者，gate trial target 指虎鯨王精英唔指 NPC；中文獸名係描述相名，唔聲稱係特林吉特語原生詞；原生詞只用文獻所載 Kooshdaaḵáa、GonaqAdé't、Kéet、Cháatl、X̱áat、Taan、Jánwu、X̱'éix̱、Kahasi） =================
@@ -38895,31 +38211,7 @@ function tlingitBodyPill188(e){ if(!e||e.dead) return null; const c=(G)?G.tlingi
   if(isTlingit188Type(e.type)&&tlingitTotemtidePhase188()==="tele") return "圖騰潮預警・潮窗將至";
   return null; }
 function tlingitBreakTable188(){ return _nhBreakTable(MONSTER_CORE.kooshdaakaa188,()=>TLINGIT188.codex.jade,"<b style='color:var(--gold)'>破位表</b>：庫什達卡・陸獺人相三處 — 獺冠（外殼部位，唔入袋）、槳紋（可破弱點部位）、鯨紋（外殼部位，唔入袋）；槳紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖鯨信物歸特林吉特裂境巢穴，圖鑑完成獎勵 +"," 玉＋鯨靈符歸特林吉特區域頁。"); }
-function tlingit188Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=tlingitState188(); if(!c) return;
-  const p=G.player; const open=tlingitGateOpen188();
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(e.type==="kooshdaakaa188"){ e.kooshdaakaa188Cd=Math.max(0,(e.kooshdaakaa188Cd||0)-dt);
-      if(!c.blast && e.kooshdaakaa188Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,t:totemtideBlastTeleS188()}; e.kooshdaakaa188Cd=TLINGIT188.totemtide188.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) totemtideBlastResolve188(st,p); } }
-  if(open && p && p.hp>0 && tlingitTotemtidePhase188()!=="window"){ c.totemtideAcc=(c.totemtideAcc||0)+totemtideDps188()*dt; const whole=Math.floor(c.totemtideAcc); if(whole>0){ c.totemtideAcc-=whole; tlingitHurt188(whole,"圖騰潮壓","#e6f4f1"); } }
-  if(!c.riteDone && tlingitTotemtidePhase188()==="window" && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_聖鯨信物")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="kooshdaakaa188");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=TLINGIT188.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.tlingitRiteDone188=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,TLINGIT188.rite.stunS);
-        dmgNum(b.x,b.y-64,"特林吉特式・獻圖騰珠靜候 "+TLINGIT188.rite.channelS+"s 滿・巢主停滯 "+TLINGIT188.rite.stunS+"s","#e6f4f1",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("totemtide188Wrap"), fCh=document.getElementById("totemtide188Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=tlingitTotemtidePhase188(), left=totemtidePhaseLeftS188();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺特林吉特系掉圖騰珠 +"+TLINGIT188.totemtide188.beadJade+" 玉・圖騰潮壓 0") : ph==="tele"? ("圖騰潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+totemtideTeleS188()+" 秒）") : ("圖騰潮壓 "+left.toFixed(1)+"s — 窗外 "+totemtideDps188()+"/秒"); } }
-  const el=document.getElementById("whaleling188Wrap"), ch=document.getElementById("whaleling188Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・庫什達卡重墜 "+c.blast.t.toFixed(1)+"s・"+TLINGIT188.totemtide188.blastDmg+" 傷・環外安全");
-    if(open && whalelingLayers188()>0) parts.push("鯨層 "+whalelingLayers188()+"/"+whalelingCap188()+"・傷 +"+Math.round(whalelingLayers188()*TLINGIT188.whaleling188.perDmg*100)+"%・移速 +"+Math.round(whalelingLayers188()*TLINGIT188.whaleling188.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function tlingit188Tick(dt){ try{ return _nhTickRiteB(dt,()=>tlingitState188(),()=>tlingitGateOpen188(),"kooshdaakaa188","kooshdaakaa188Cd",()=>totemtideBlastTeleS188(),()=>TLINGIT188.totemtide188,(a,b)=>totemtideBlastResolve188(a,b),()=>tlingitTotemtidePhase188(),"totemtideAcc",()=>totemtideDps188(),(a,b,c)=>tlingitHurt188(a,b,c),"圖騰潮壓","#e6f4f1","uniq_聖鯨信物",()=>TLINGIT188.rite,"tlingitRiteDone188","特林吉特式・獻圖騰珠靜候 ","totemtide188Wrap","totemtide188Chip",()=>totemtidePhaseLeftS188(),"潮窗 ","s — 擊殺特林吉特系掉圖騰珠 +"," 玉・圖騰潮壓 0","圖騰潮預警 ","s — 潮窗將至（預警 ",()=>totemtideTeleS188(),"圖騰潮壓 ","whaleling188Wrap","whaleling188Chip","⚠重擊・庫什達卡重墜 ",()=>whalelingLayers188(),"鯨層 ",()=>whalelingCap188(),()=>TLINGIT188.whaleling188); }catch(err){} }
 
 const tlingit188Phase=tlingitTotemtidePhase188; /* WAVE-188-TLINGIT：潮窗函數 tlingit188Phase（圖騰潮 phase 單一出處） */
 /* ================= WAVE-187-YUPIK — 尤皮克 Yupik（Central Siberian Yupik／Yup'ik）活傳統（白令海峽／聖勞倫斯島錫武卡克 Sivuqaq，中西伯利亞尤皮克語／Yup'ik 語；來源：Wikipedia〈Yupik peoples〉／〈Yup'ik〉、Jacobson《Central Yup'ik dictionary》、Fienup-Riordan、Atlas KMNS；係活傳統，遊戲永不模擬真實儀式，尤皮克式只獻浮冰珠，零獻祭；埃蘭尤阿 NPC-only，永不做怪／精英／寵／血條，守門者，gate trial target 指阿米庫克精英唔指 NPC；巢主帕拉尤克 Palraiyuk 巨蛇海靈（文獻所載尤皮克海中存在）；中文名係音譯描述相名，原生詞以文獻拼寫為準；原生詞只用文獻所載 Palraiyuk、Amikuk、Tuunraq、Maklak、Asveq、Ircinrraq、Ellam Yua、Qasgiq、Sivuqaq、Nakaciuq、Kevgiq、Nalukataq、Itqiirpak、Amixsak、Uiluruyak） =================
@@ -38984,31 +38276,7 @@ function yupikBodyPill187(e){ if(!e||e.dead) return null; const c=(G)?G.yupik187
   if(isYupik187Type(e.type)&&yupikDrifticePhase187()==="tele") return "浮冰潮預警・浮冰窗將至";
   return null; }
 function yupikBreakTable187(){ return _nhBreakTable(MONSTER_CORE.palraiyuk187,()=>YUPIK187.codex.jade,"<b style='color:var(--gold)'>破位表</b>：帕拉尤克・巨蛇相三處 — 蛇冠（外殼部位，唔入袋）、浮冰紋（可破弱點部位）、鰭紋（外殼部位，唔入袋）；浮冰紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖冰信物歸尤皮克裂境巢穴，圖鑑完成獎勵 +"," 玉＋尤皮克符歸尤皮克區域頁。"); }
-function yupik187Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=yupikState187(); if(!c) return;
-  const p=G.player; const open=yupikGateOpen187();
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(e.type==="palraiyuk187"){ e.palraiyuk187Cd=Math.max(0,(e.palraiyuk187Cd||0)-dt);
-      if(!c.blast && e.palraiyuk187Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,t:drifticeBlastTeleS187()}; e.palraiyuk187Cd=YUPIK187.driftice187.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) drifticeBlastResolve187(st,p); } }
-  if(open && p && p.hp>0 && yupikDrifticePhase187()!=="window"){ c.drifticeAcc=(c.drifticeAcc||0)+drifticeDps187()*dt; const whole=Math.floor(c.drifticeAcc); if(whole>0){ c.drifticeAcc-=whole; yupikHurt187(whole,"冰壓","#eaf6fb"); } }
-  if(!c.riteDone && yupikDrifticePhase187()==="window" && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_聖冰信物")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="palraiyuk187");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=YUPIK187.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.yupikRiteDone187=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,YUPIK187.rite.stunS);
-        dmgNum(b.x,b.y-64,"尤皮克式・獻浮冰珠靜候 "+YUPIK187.rite.channelS+"s 滿・巢主停滯 "+YUPIK187.rite.stunS+"s","#eaf6fb",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("driftice187Wrap"), fCh=document.getElementById("driftice187Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=yupikDrifticePhase187(), left=drifticePhaseLeftS187();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("浮冰窗 "+left.toFixed(1)+"s — 擊殺尤皮克系掉浮冰珠 +"+YUPIK187.driftice187.beadJade+" 玉・冰壓 0") : ph==="tele"? ("浮冰潮預警 "+left.toFixed(1)+"s — 浮冰窗將至（預警 "+drifticeTeleS187()+" 秒）") : ("冰壓 "+left.toFixed(1)+"s — 窗外 "+drifticeDps187()+"/秒"); } }
-  const el=document.getElementById("tuunling187Wrap"), ch=document.getElementById("tuunling187Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・浮冰重墜 "+c.blast.t.toFixed(1)+"s・"+YUPIK187.driftice187.blastDmg+" 傷・環外安全");
-    if(open && tuunlingLayers187()>0) parts.push("圖恩層 "+tuunlingLayers187()+"/"+tuunlingCap187()+"・傷 +"+Math.round(tuunlingLayers187()*YUPIK187.tuunling187.perDmg*100)+"%・移速 +"+Math.round(tuunlingLayers187()*YUPIK187.tuunling187.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function yupik187Tick(dt){ try{ return _nhTickRiteB(dt,()=>yupikState187(),()=>yupikGateOpen187(),"palraiyuk187","palraiyuk187Cd",()=>drifticeBlastTeleS187(),()=>YUPIK187.driftice187,(a,b)=>drifticeBlastResolve187(a,b),()=>yupikDrifticePhase187(),"drifticeAcc",()=>drifticeDps187(),(a,b,c)=>yupikHurt187(a,b,c),"冰壓","#eaf6fb","uniq_聖冰信物",()=>YUPIK187.rite,"yupikRiteDone187","尤皮克式・獻浮冰珠靜候 ","driftice187Wrap","driftice187Chip",()=>drifticePhaseLeftS187(),"浮冰窗 ","s — 擊殺尤皮克系掉浮冰珠 +"," 玉・冰壓 0","浮冰潮預警 ","s — 浮冰窗將至（預警 ",()=>drifticeTeleS187(),"冰壓 ","tuunling187Wrap","tuunling187Chip","⚠重擊・浮冰重墜 ",()=>tuunlingLayers187(),"圖恩層 ",()=>tuunlingCap187(),()=>YUPIK187.tuunling187); }catch(err){} }
 
 const yupik187Phase=yupikDrifticePhase187; /* WAVE-187-YUPIK：浮冰窗函數 yupik187Phase（浮冰潮 phase 單一出處） */
 /* ================= WAVE-186-ITELMEN — 伊捷爾緬 Itelmen（Kamchadal）活傳統（堪察加半島，Chukotko-Kamchatkan 語系；來源：Wikipedia〈Kutkh〉、Krasheninnikov《堪察加記述》(1755)、Steller、Jochelson、Encyclopedia of World Cultures；係活傳統，遊戲永不模擬真實儀式，伊捷爾緬式只獻熔珠，零獻祭；哈赫伊 NPC-only，永不做怪／精英／寵／血條，守門者，gate trial target 指熔鮭王精英唔指 NPC；巢主庫特赫 Kutq 烏鴉始祖 creator+trickster；中文獸名係中文描述相名，唔聲稱係伊捷爾緬語原生詞；原生詞只用文獻所載 Kutq、Khakhy、Billukai、Tiskhanaan、Sinanevt、Khutlizhich、Kamchatka） =================
@@ -39073,31 +38341,7 @@ function itelmenBodyPill186(e){ if(!e||e.dead) return null; const c=(G)?G.itelme
   if(isItelmen186Type(e.type)&&itelmenEruptionPhase186()==="tele") return "噴發預警・靜窗將至";
   return null; }
 function itelmenBreakTable186(){ return _nhBreakTable(MONSTER_CORE.kutq186,()=>ITELMEN186.codex.jade,"<b style='color:var(--gold)'>破位表</b>：庫特赫・鴉祖相三處 — 鴉冠（外殼部位，唔入袋）、熔紋（可破弱點部位）、鮭紋（外殼部位，唔入袋）；熔紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖火信物歸伊捷爾緬裂境巢穴，圖鑑完成獎勵 +"," 玉＋鮭靈符歸伊捷爾緬區域頁。"); }
-function itelmen186Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=itelmenState186(); if(!c) return;
-  const p=G.player; const open=itelmenGateOpen186();
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(e.type==="kutq186"){ e.kutq186Cd=Math.max(0,(e.kutq186Cd||0)-dt);
-      if(!c.blast && e.kutq186Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,t:eruptionBlastTeleS186()}; e.kutq186Cd=ITELMEN186.eruption186.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) eruptionBlastResolve186(st,p); } }
-  if(open && p && p.hp>0 && itelmenEruptionPhase186()!=="window"){ c.eruptionAcc=(c.eruptionAcc||0)+eruptionDps186()*dt; const whole=Math.floor(c.eruptionAcc); if(whole>0){ c.eruptionAcc-=whole; itelmenHurt186(whole,"熔壓","#ffe9e0"); } }
-  if(!c.riteDone && itelmenEruptionPhase186()==="window" && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_聖火信物")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="kutq186");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=ITELMEN186.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.itelmenRiteDone186=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,ITELMEN186.rite.stunS);
-        dmgNum(b.x,b.y-64,"伊捷爾緬式・獻熔珠靜候 "+ITELMEN186.rite.channelS+"s 滿・巢主停滯 "+ITELMEN186.rite.stunS+"s","#ffe9e0",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("eruption186Wrap"), fCh=document.getElementById("eruption186Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=itelmenEruptionPhase186(), left=eruptionPhaseLeftS186();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("靜窗 "+left.toFixed(1)+"s — 擊殺伊捷爾緬系掉熔珠 +"+ITELMEN186.eruption186.beadJade+" 玉・熔壓 0") : ph==="tele"? ("噴發預警 "+left.toFixed(1)+"s — 靜窗將至（預警 "+eruptionTeleS186()+" 秒）") : ("熔壓 "+left.toFixed(1)+"s — 窗外 "+eruptionDps186()+"/秒"); } }
-  const el=document.getElementById("salmonling186Wrap"), ch=document.getElementById("salmonling186Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・熔岩重墜 "+c.blast.t.toFixed(1)+"s・"+ITELMEN186.eruption186.blastDmg+" 傷・環外安全");
-    if(open && salmonlingLayers186()>0) parts.push("鮭層 "+salmonlingLayers186()+"/"+salmonlingCap186()+"・傷 +"+Math.round(salmonlingLayers186()*ITELMEN186.salmonling186.perDmg*100)+"%・移速 +"+Math.round(salmonlingLayers186()*ITELMEN186.salmonling186.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function itelmen186Tick(dt){ try{ return _nhTickRiteB(dt,()=>itelmenState186(),()=>itelmenGateOpen186(),"kutq186","kutq186Cd",()=>eruptionBlastTeleS186(),()=>ITELMEN186.eruption186,(a,b)=>eruptionBlastResolve186(a,b),()=>itelmenEruptionPhase186(),"eruptionAcc",()=>eruptionDps186(),(a,b,c)=>itelmenHurt186(a,b,c),"熔壓","#ffe9e0","uniq_聖火信物",()=>ITELMEN186.rite,"itelmenRiteDone186","伊捷爾緬式・獻熔珠靜候 ","eruption186Wrap","eruption186Chip",()=>eruptionPhaseLeftS186(),"靜窗 ","s — 擊殺伊捷爾緬系掉熔珠 +"," 玉・熔壓 0","噴發預警 ","s — 靜窗將至（預警 ",()=>eruptionTeleS186(),"熔壓 ","salmonling186Wrap","salmonling186Chip","⚠重擊・熔岩重墜 ",()=>salmonlingLayers186(),"鮭層 ",()=>salmonlingCap186(),()=>ITELMEN186.salmonling186); }catch(err){} }
 
 const itelmen186Phase=itelmenEruptionPhase186; /* WAVE-186-ITELMEN：靜窗函數 itelmen186Phase（噴發 phase 單一出處） */
 /* ================= WAVE-185-ALEUT — 阿留申 Aleut／Unangan 活傳統（阿留申群島海獵人；來源：Wikipedia〈Aleut people〉／〈Unangan〉；Encyclopedia of World Cultures；Atlas KMNS；係活傳統，遊戲永不模擬真實儀式，阿留申式只獻霧潮珠（遊戲珠），零獻祭；阿格達古赫 NPC-only，永不做怪／寵／血條，守門者；海獺、海狗、毛皮海豹、北海獅、海雀、灰鯨、霧潮巨獺、北海獅王、毛皮海豹王係中文描述相名，lore 寫明，一形一角；入冊嘅係裂境相形，唔代表任何真實社群；獻納只係遊戲貨幣（玉），零獻祭，受限知識永不收錄）「阿留申裂境」霧潮＋霧靈共鳴 =================
@@ -39161,31 +38405,7 @@ function aleutBodyPill185(e){ if(!e||e.dead) return null; const c=(G)?G.aleut185
   if(isAleut185Type(e.type)&&aleutFogtidePhase185()==="tele") return "霧潮預警・潮窗將至";
   return null; }
 function aleutBreakTable185(){ return _nhBreakTable(MONSTER_CORE.fogtideotter185,()=>ALEUT185.codex.jade,"<b style='color:var(--gold)'>破位表</b>：霧潮巨獺・阿留申裂境相三處 — 霧冠（外殼部位，唔入袋）、霧紋（可破弱點部位）、潮紋（外殼部位，唔入袋）；霧紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖海信物歸阿留申裂境巢穴，圖鑑完成獎勵 +"," 玉＋霧靈符歸阿留申區域頁。"); }
-function aleut185Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=aleutState185(); if(!c) return;
-  const p=G.player; const open=aleutGateOpen185();
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(e.type==="fogtideotter185"){ e.fogtideotter185Cd=Math.max(0,(e.fogtideotter185Cd||0)-dt);
-      if(!c.blast && e.fogtideotter185Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,t:fogtideBlastTeleS185()}; e.fogtideotter185Cd=ALEUT185.fogtide185.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) fogtideBlastResolve185(st,p); } }
-  if(open && p && p.hp>0 && aleutFogtidePhase185()!=="window"){ c.fogtideAcc=(c.fogtideAcc||0)+fogtideDps185()*dt; const whole=Math.floor(c.fogtideAcc); if(whole>0){ c.fogtideAcc-=whole; aleutHurt185(whole,"霧潮壓","#eaf4f8"); } }
-  if(!c.riteDone && aleutFogtidePhase185()==="window" && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_聖海信物")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="fogtideotter185");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=ALEUT185.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.aleutRiteDone185=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,ALEUT185.rite.stunS);
-        dmgNum(b.x,b.y-64,"阿留申式・獻霧潮珠靜候 "+ALEUT185.rite.channelS+"s 滿・巢主停滯 "+ALEUT185.rite.stunS+"s","#eaf4f8",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("fogtide185Wrap"), fCh=document.getElementById("fogtide185Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=aleutFogtidePhase185(), left=fogtidePhaseLeftS185();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺阿留申系掉霧潮珠 +"+ALEUT185.fogtide185.beadJade+" 玉・霧潮壓 0") : ph==="tele"? ("霧潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+fogtideTeleS185()+" 秒）") : ("霧潮壓 "+left.toFixed(1)+"s — 窗外 "+fogtideDps185()+"/秒"); } }
-  const el=document.getElementById("fogling185Wrap"), ch=document.getElementById("fogling185Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・霧潮重墜 "+c.blast.t.toFixed(1)+"s・"+ALEUT185.fogtide185.blastDmg+" 傷・環外安全");
-    if(open && foglingLayers185()>0) parts.push("霧層 "+foglingLayers185()+"/"+foglingCap185()+"・傷 +"+Math.round(foglingLayers185()*ALEUT185.fogling185.perDmg*100)+"%・移速 +"+Math.round(foglingLayers185()*ALEUT185.fogling185.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function aleut185Tick(dt){ try{ return _nhTickRiteB(dt,()=>aleutState185(),()=>aleutGateOpen185(),"fogtideotter185","fogtideotter185Cd",()=>fogtideBlastTeleS185(),()=>ALEUT185.fogtide185,(a,b)=>fogtideBlastResolve185(a,b),()=>aleutFogtidePhase185(),"fogtideAcc",()=>fogtideDps185(),(a,b,c)=>aleutHurt185(a,b,c),"霧潮壓","#eaf4f8","uniq_聖海信物",()=>ALEUT185.rite,"aleutRiteDone185","阿留申式・獻霧潮珠靜候 ","fogtide185Wrap","fogtide185Chip",()=>fogtidePhaseLeftS185(),"潮窗 ","s — 擊殺阿留申系掉霧潮珠 +"," 玉・霧潮壓 0","霧潮預警 ","s — 潮窗將至（預警 ",()=>fogtideTeleS185(),"霧潮壓 ","fogling185Wrap","fogling185Chip","⚠重擊・霧潮重墜 ",()=>foglingLayers185(),"霧層 ",()=>foglingCap185(),()=>ALEUT185.fogling185); }catch(err){} }
 
 const aleut185Phase=aleutFogtidePhase185; /* WAVE-185-ALEUT：潮窗函數 aleut185Phase（霧潮 phase 單一出處） */
 /* ================= WAVE-184-KORYAK — 科里亞克 Koryak 活傳統（堪察加半島北部・科里亞克自治區一帶，約 7,485 人（2021 普查）、語言瀕危；來源：Wikipedia〈Koryak people〉；Jochelson, The Koryak (1908)；Encyclopedia of World Cultures；Atlas KMNS；係活傳統，遊戲永不模擬真實儀式，科里亞克式只獻火山珠（遊戲珠），零獻祭；米蒂 NPC-only，永不做怪／寵／血條，守門者；埃梅姆庫特係民間傳承形象嘅遊戲化身，卡勞、米蒂係中文描述相名，lore 寫明，一形一角；入冊嘅係裂境相形，唔代表任何真實社群；獻納只係遊戲貨幣（玉），零獻祭，受限知識永不收錄）「科里亞克裂境」火山潮＋鴉靈共鳴 =================
@@ -39249,31 +38469,7 @@ function koryakBodyPill184(e){ if(!e||e.dead) return null; const c=(G)?G.koryak1
   if(isKoryak184Type(e.type)&&koryakVolcanotidePhase184()==="tele") return "火山潮預警・潮窗將至";
   return null; }
 function koryakBreakTable184(){ return _nhBreakTable(MONSTER_CORE.quikinna184,()=>KORYAK184.codex.jade,"<b style='color:var(--gold)'>破位表</b>：奎金納庫・大鴉・科里亞克裂境相三處 — 大鴉冠（外殼部位，唔入袋）、鴉紋（可破弱點部位）、火紋（外殼部位，唔入袋）；鴉紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖鴉信物歸科里亞克裂境巢穴，圖鑑完成獎勵 +"," 玉＋鴉靈符歸科里亞克區域頁。"); }
-function koryak184Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=koryakState184(); if(!c) return;
-  const p=G.player; const open=koryakGateOpen184();
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(e.type==="quikinna184"){ e.quikinna184Cd=Math.max(0,(e.quikinna184Cd||0)-dt);
-      if(!c.blast && e.quikinna184Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,t:volcanotideBlastTeleS184()}; e.quikinna184Cd=KORYAK184.volcanotide184.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) volcanotideBlastResolve184(st,p); } }
-  if(open && p && p.hp>0 && koryakVolcanotidePhase184()!=="window"){ c.volcanotideAcc=(c.volcanotideAcc||0)+volcanotideDps184()*dt; const whole=Math.floor(c.volcanotideAcc); if(whole>0){ c.volcanotideAcc-=whole; koryakHurt184(whole,"火山潮壓","#e6fff0"); } }
-  if(!c.riteDone && koryakVolcanotidePhase184()==="window" && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_聖鴉信物")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="quikinna184");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=KORYAK184.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.koryakRiteDone184=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,KORYAK184.rite.stunS);
-        dmgNum(b.x,b.y-64,"科里亞克式・獻火山珠靜候 "+KORYAK184.rite.channelS+"s 滿・巢主停滯 "+KORYAK184.rite.stunS+"s","#e6fff0",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("volcanotide184Wrap"), fCh=document.getElementById("volcanotide184Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=koryakVolcanotidePhase184(), left=volcanotidePhaseLeftS184();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺科里亞克系掉火山珠 +"+KORYAK184.volcanotide184.beadJade+" 玉・火山潮壓 0") : ph==="tele"? ("火山潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+volcanotideTeleS184()+" 秒）") : ("火山潮壓 "+left.toFixed(1)+"s — 窗外 "+volcanotideDps184()+"/秒"); } }
-  const el=document.getElementById("ravenling184Wrap"), ch=document.getElementById("ravenling184Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・奎金納庫重墜 "+c.blast.t.toFixed(1)+"s・"+KORYAK184.volcanotide184.blastDmg+" 傷・環外安全");
-    if(open && ravenlingLayers184()>0) parts.push("鴉靈層 "+ravenlingLayers184()+"/"+ravenlingCap184()+"・傷 +"+Math.round(ravenlingLayers184()*KORYAK184.ravenling184.perDmg*100)+"%・移速 +"+Math.round(ravenlingLayers184()*KORYAK184.ravenling184.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function koryak184Tick(dt){ try{ return _nhTickRiteB(dt,()=>koryakState184(),()=>koryakGateOpen184(),"quikinna184","quikinna184Cd",()=>volcanotideBlastTeleS184(),()=>KORYAK184.volcanotide184,(a,b)=>volcanotideBlastResolve184(a,b),()=>koryakVolcanotidePhase184(),"volcanotideAcc",()=>volcanotideDps184(),(a,b,c)=>koryakHurt184(a,b,c),"火山潮壓","#e6fff0","uniq_聖鴉信物",()=>KORYAK184.rite,"koryakRiteDone184","科里亞克式・獻火山珠靜候 ","volcanotide184Wrap","volcanotide184Chip",()=>volcanotidePhaseLeftS184(),"潮窗 ","s — 擊殺科里亞克系掉火山珠 +"," 玉・火山潮壓 0","火山潮預警 ","s — 潮窗將至（預警 ",()=>volcanotideTeleS184(),"火山潮壓 ","ravenling184Wrap","ravenling184Chip","⚠重擊・奎金納庫重墜 ",()=>ravenlingLayers184(),"鴉靈層 ",()=>ravenlingCap184(),()=>KORYAK184.ravenling184); }catch(err){} }
 
 const koryak184Phase=koryakVolcanotidePhase184; /* WAVE-184-KORYAK：潮窗函數 koryak184Phase（火山潮 phase 單一出處） */
 /* ================= WAVE-183-SELKUP — 塞爾庫普 Selkup 活傳統（西西伯利亞塔茲河／托木斯克一帶・森林人，約 3,600 人（2020 普查）、語言極度瀕危；來源：Wikipedia〈Selkup people〉；Selkup mythology；Encyclopedia of World Cultures；Atlas KMNS；係活傳統，遊戲永不模擬真實儀式，塞爾庫普式只獻塞珠（遊戲珠），零獻祭；Icha・伊恰 NPC-only，永不做怪／寵／血條，守門者；奇濟、皮涅巨靈、洛濟係民間傳承形象嘅遊戲化身，lore 寫明，一形一角；入冊嘅係裂境相形，唔代表任何真實社群；獻納只係遊戲貨幣（玉），零獻祭，受限知識永不收錄）「塞爾庫普裂境」林潮＋河靈共鳴 =================
@@ -39337,31 +38533,7 @@ function selkupBodyPill183(e){ if(!e||e.dead) return null; const c=(G)?G.selkup1
   if(isSelkup183Type(e.type)&&selkupForesttidePhase183()==="tele") return "林潮預警・潮窗將至";
   return null; }
 function selkupBreakTable183(){ return _nhBreakTable(MONSTER_CORE.taz183,()=>SELKUP183.codex.jade,"<b style='color:var(--gold)'>破位表</b>：塔茲河主・塞爾庫普裂境相三處 — 河主冠（外殼部位，唔入袋）、河紋（可破弱點部位）、林紋（外殼部位，唔入袋）；河紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖河信物歸塞爾庫普裂境巢穴，圖鑑完成獎勵 +"," 玉＋河靈符歸塞爾庫普區域頁。"); }
-function selkup183Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=selkupState183(); if(!c) return;
-  const p=G.player; const open=selkupGateOpen183();
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(e.type==="taz183"){ e.taz183Cd=Math.max(0,(e.taz183Cd||0)-dt);
-      if(!c.blast && e.taz183Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,t:foresttideBlastTeleS183()}; e.taz183Cd=SELKUP183.foresttide183.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) foresttideBlastResolve183(st,p); } }
-  if(open && p && p.hp>0 && selkupForesttidePhase183()!=="window"){ c.foresttideAcc=(c.foresttideAcc||0)+foresttideDps183()*dt; const whole=Math.floor(c.foresttideAcc); if(whole>0){ c.foresttideAcc-=whole; selkupHurt183(whole,"林潮壓","#e6fff0"); } }
-  if(!c.riteDone && selkupForesttidePhase183()==="window" && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_聖河信物")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="taz183");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=SELKUP183.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.selkupRiteDone183=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,SELKUP183.rite.stunS);
-        dmgNum(b.x,b.y-64,"塞爾庫普式・獻塞珠靜候 "+SELKUP183.rite.channelS+"s 滿・巢主停滯 "+SELKUP183.rite.stunS+"s","#e6fff0",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("foresttide183Wrap"), fCh=document.getElementById("foresttide183Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=selkupForesttidePhase183(), left=foresttidePhaseLeftS183();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺塞爾庫普系掉塞珠 +"+SELKUP183.foresttide183.beadJade+" 玉・林潮壓 0") : ph==="tele"? ("林潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+foresttideTeleS183()+" 秒）") : ("林潮壓 "+left.toFixed(1)+"s — 窗外 "+foresttideDps183()+"/秒"); } }
-  const el=document.getElementById("riverling183Wrap"), ch=document.getElementById("riverling183Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・塔茲重湧 "+c.blast.t.toFixed(1)+"s・"+SELKUP183.foresttide183.blastDmg+" 傷・環外安全");
-    if(open && riverlingLayers183()>0) parts.push("河靈層 "+riverlingLayers183()+"/"+riverlingCap183()+"・傷 +"+Math.round(riverlingLayers183()*SELKUP183.riverling183.perDmg*100)+"%・移速 +"+Math.round(riverlingLayers183()*SELKUP183.riverling183.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function selkup183Tick(dt){ try{ return _nhTickRiteB(dt,()=>selkupState183(),()=>selkupGateOpen183(),"taz183","taz183Cd",()=>foresttideBlastTeleS183(),()=>SELKUP183.foresttide183,(a,b)=>foresttideBlastResolve183(a,b),()=>selkupForesttidePhase183(),"foresttideAcc",()=>foresttideDps183(),(a,b,c)=>selkupHurt183(a,b,c),"林潮壓","#e6fff0","uniq_聖河信物",()=>SELKUP183.rite,"selkupRiteDone183","塞爾庫普式・獻塞珠靜候 ","foresttide183Wrap","foresttide183Chip",()=>foresttidePhaseLeftS183(),"潮窗 ","s — 擊殺塞爾庫普系掉塞珠 +"," 玉・林潮壓 0","林潮預警 ","s — 潮窗將至（預警 ",()=>foresttideTeleS183(),"林潮壓 ","riverling183Wrap","riverling183Chip","⚠重擊・塔茲重湧 ",()=>riverlingLayers183(),"河靈層 ",()=>riverlingCap183(),()=>SELKUP183.riverling183); }catch(err){} }
 
 const selkup183Phase=selkupForesttidePhase183; /* WAVE-183-SELKUP：潮窗函數 selkup183Phase（林潮 phase 單一出處） */
 /* ================= WAVE-182-NENETS — 涅涅茨 Nenets 活傳統（亞馬爾半島 Yamal Peninsula・極北牧鹿人，半島名意謂大地盡頭；來源：Wikipedia〈Nenets people〉；Encyclopedia of World Cultures；Atlas KMNS；everyculture.com Nenets；係活傳統，遊戲永不模擬真實儀式，涅涅茨式只獻冰原珠（遊戲珠），零獻祭；Tadebya・塔德比亞 NPC-only，永不做怪／寵／血條，守門者；錫希爾蒂亞、帕爾涅、謝傑伊係民間傳承形象嘅遊戲化身，lore 寫明，一形一角；入冊嘅係裂境相形，唔代表任何真實社群；獻納只係遊戲貨幣（玉），零獻祭，受限知識永不收錄）「涅涅茨裂境」冰原潮＋冰靈共鳴 =================
@@ -39425,31 +38597,7 @@ function nenetsBodyPill182(e){ if(!e||e.dead) return null; const c=(G)?G.nenets1
   if(isNenets182Type(e.type)&&nenetsIcetidePhase182()==="tele") return "冰原潮預警・潮窗將至";
   return null; }
 function nenetsBreakTable182(){ return _nhBreakTable(MONSTER_CORE.yamal182,()=>NENETS182.codex.jade,"<b style='color:var(--gold)'>破位表</b>：亞馬爾冰主・涅涅茨裂境相三處 — 冰主冠（外殼部位，唔入袋）、冰紋（可破弱點部位）、雪紋（外殼部位，唔入袋）；冰紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖冰原信物歸涅涅茨裂境巢穴，圖鑑完成獎勵 +"," 玉＋涅涅茨符歸涅涅茨區域頁。"); }
-function nenets182Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=nenetsState182(); if(!c) return;
-  const p=G.player; const open=nenetsGateOpen182();
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(e.type==="yamal182"){ e.yamal182Cd=Math.max(0,(e.yamal182Cd||0)-dt);
-      if(!c.blast && e.yamal182Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,t:icetideBlastTeleS182()}; e.yamal182Cd=NENETS182.icetide182.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) icetideBlastResolve182(st,p); } }
-  if(open && p && p.hp>0 && nenetsIcetidePhase182()!=="window"){ c.icetideAcc=(c.icetideAcc||0)+icetideDps182()*dt; const whole=Math.floor(c.icetideAcc); if(whole>0){ c.icetideAcc-=whole; nenetsHurt182(whole,"冰原潮壓","#eaf6ff"); } }
-  if(!c.riteDone && nenetsIcetidePhase182()==="window" && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_聖冰原信物")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="yamal182");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=NENETS182.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.nenetsRiteDone182=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,NENETS182.rite.stunS);
-        dmgNum(b.x,b.y-64,"涅涅茨式・獻冰原珠靜候 "+NENETS182.rite.channelS+"s 滿・巢主停滯 "+NENETS182.rite.stunS+"s","#eaf6ff",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("icetide182Wrap"), fCh=document.getElementById("icetide182Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=nenetsIcetidePhase182(), left=icetidePhaseLeftS182();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺涅涅茨系掉冰原珠 +"+NENETS182.icetide182.beadJade+" 玉・冰原潮壓 0") : ph==="tele"? ("冰原潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+icetideTeleS182()+" 秒）") : ("冰原潮壓 "+left.toFixed(1)+"s — 窗外 "+icetideDps182()+"/秒"); } }
-  const el=document.getElementById("iceling182Wrap"), ch=document.getElementById("iceling182Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・亞馬爾重湧 "+c.blast.t.toFixed(1)+"s・"+NENETS182.icetide182.blastDmg+" 傷・環外安全");
-    if(open && icelingLayers182()>0) parts.push("冰靈層 "+icelingLayers182()+"/"+icelingCap182()+"・傷 +"+Math.round(icelingLayers182()*NENETS182.iceling182.perDmg*100)+"%・移速 +"+Math.round(icelingLayers182()*NENETS182.iceling182.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function nenets182Tick(dt){ try{ return _nhTickRiteB(dt,()=>nenetsState182(),()=>nenetsGateOpen182(),"yamal182","yamal182Cd",()=>icetideBlastTeleS182(),()=>NENETS182.icetide182,(a,b)=>icetideBlastResolve182(a,b),()=>nenetsIcetidePhase182(),"icetideAcc",()=>icetideDps182(),(a,b,c)=>nenetsHurt182(a,b,c),"冰原潮壓","#eaf6ff","uniq_聖冰原信物",()=>NENETS182.rite,"nenetsRiteDone182","涅涅茨式・獻冰原珠靜候 ","icetide182Wrap","icetide182Chip",()=>icetidePhaseLeftS182(),"潮窗 ","s — 擊殺涅涅茨系掉冰原珠 +"," 玉・冰原潮壓 0","冰原潮預警 ","s — 潮窗將至（預警 ",()=>icetideTeleS182(),"冰原潮壓 ","iceling182Wrap","iceling182Chip","⚠重擊・亞馬爾重湧 ",()=>icelingLayers182(),"冰靈層 ",()=>icelingCap182(),()=>NENETS182.iceling182); }catch(err){} }
 
 const nenets182Phase=nenetsIcetidePhase182; /* WAVE-182-NENETS：潮窗函數 nenets182Phase（冰原潮 phase 單一出處） */
 /* ================= WAVE-181-NGANASAN — 恩加納桑 Nganasan 活傳統（泰梅爾半島 Taymyr Peninsula・薩莫耶德人，歐亞大陸最北原住民族；來源：Wikipedia〈Nganasan people〉〈Nganasan language〉；A. A. Popov《The Nganasan》；Atlas KMNS；Encyclopedia of World Cultures；恩加納桑約數百人（2020 普查 693 人）、語言極度瀕危（Atlas KMNS：2020 普查 300 人表示識講恩加納桑語、完全流利者估計 20–30 人），係活傳統，遊戲永不模擬真實儀式，恩加納桑式只獻苔原珠（遊戲珠），零獻祭；Mou-Niami・莫烏尼亞米・地母相 NPC-only，永不做怪／寵／血條，守門者；Kou-Niami・苟烏尼亞米・日母相同諸母係受敬諸母形象嘅遊戲化身，lore 寫明，一怪一角；入冊嘅係裂境相形，唔代表任何真實社群；獻納只係遊戲貨幣（玉），零獻祭，受限知識永不收錄）「恩加納桑裂境」苔原潮＋苔靈共鳴 =================
@@ -39513,31 +38661,7 @@ function nganasanBodyPill181(e){ if(!e||e.dead) return null; const c=(G)?G.ngana
   if(isNganasan181Type(e.type)&&nganasanTundratidePhase181()==="tele") return "苔原潮預警・潮窗將至";
   return null; }
 function nganasanBreakTable181(){ return _nhBreakTable(MONSTER_CORE.kou181,()=>NGANASAN181.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Kou-Niami・苟烏尼亞米・日母相三處 — 日母冠（外殼部位，唔入袋）、壤紋（可破弱點部位）、苔紋（外殼部位，唔入袋）；壤紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖苔原信物歸恩加納桑裂境巢穴，圖鑑完成獎勵 +"," 玉＋恩加納桑符歸恩加納桑區域頁。"); }
-function nganasan181Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=nganasanState181(); if(!c) return;
-  const p=G.player; const open=nganasanGateOpen181();
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(e.type==="kou181"){ e.kou181Cd=Math.max(0,(e.kou181Cd||0)-dt);
-      if(!c.blast && e.kou181Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,t:tundratideBlastTeleS181()}; e.kou181Cd=NGANASAN181.tundratide181.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) tundratideBlastResolve181(st,p); } }
-  if(open && p && p.hp>0 && nganasanTundratidePhase181()!=="window"){ c.tundratideAcc=(c.tundratideAcc||0)+tundratideDps181()*dt; const whole=Math.floor(c.tundratideAcc); if(whole>0){ c.tundratideAcc-=whole; nganasanHurt181(whole,"苔原潮壓","#fff4e0"); } }
-  if(!c.riteDone && nganasanTundratidePhase181()==="window" && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_聖苔原信物")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="kou181");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=NGANASAN181.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.nganasanRiteDone181=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,NGANASAN181.rite.stunS);
-        dmgNum(b.x,b.y-64,"恩加納桑式・獻苔原珠靜候 "+NGANASAN181.rite.channelS+"s 滿・巢主停滯 "+NGANASAN181.rite.stunS+"s","#fff4e0",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("tundratide181Wrap"), fCh=document.getElementById("tundratide181Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=nganasanTundratidePhase181(), left=tundratidePhaseLeftS181();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺恩加納桑系掉苔原珠 +"+NGANASAN181.tundratide181.beadJade+" 玉・苔原潮壓 0") : ph==="tele"? ("苔原潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+tundratideTeleS181()+" 秒）") : ("苔原潮壓 "+left.toFixed(1)+"s — 窗外 "+tundratideDps181()+"/秒"); } }
-  const el=document.getElementById("tailing181Wrap"), ch=document.getElementById("tailing181Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・日母重湧 "+c.blast.t.toFixed(1)+"s・"+NGANASAN181.tundratide181.blastDmg+" 傷・環外安全");
-    if(open && tailingLayers181()>0) parts.push("苔靈層 "+tailingLayers181()+"/"+tailingCap181()+"・傷 +"+Math.round(tailingLayers181()*NGANASAN181.tailing181.perDmg*100)+"%・移速 +"+Math.round(tailingLayers181()*NGANASAN181.tailing181.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function nganasan181Tick(dt){ try{ return _nhTickRiteB(dt,()=>nganasanState181(),()=>nganasanGateOpen181(),"kou181","kou181Cd",()=>tundratideBlastTeleS181(),()=>NGANASAN181.tundratide181,(a,b)=>tundratideBlastResolve181(a,b),()=>nganasanTundratidePhase181(),"tundratideAcc",()=>tundratideDps181(),(a,b,c)=>nganasanHurt181(a,b,c),"苔原潮壓","#fff4e0","uniq_聖苔原信物",()=>NGANASAN181.rite,"nganasanRiteDone181","恩加納桑式・獻苔原珠靜候 ","tundratide181Wrap","tundratide181Chip",()=>tundratidePhaseLeftS181(),"潮窗 ","s — 擊殺恩加納桑系掉苔原珠 +"," 玉・苔原潮壓 0","苔原潮預警 ","s — 潮窗將至（預警 ",()=>tundratideTeleS181(),"苔原潮壓 ","tailing181Wrap","tailing181Chip","⚠重擊・日母重湧 ",()=>tailingLayers181(),"苔靈層 ",()=>tailingCap181(),()=>NGANASAN181.tailing181); }catch(err){} }
 
 const nganasan181Phase=nganasanTundratidePhase181; /* WAVE-181-NGANASAN：潮窗函數 nganasan181Phase（苔原潮 phase 單一出處） */
 /* ================= WAVE-180-UILTA — 烏伊爾塔 Uilta 活傳統（薩哈林島東岸 Sakhalin east coast・自稱 Ul'ta／Uilta，源自 ulaa 家鹿；外界舊稱 Orok；來源：Encyclopedia.com《Orok》；everyculture.com〈Orok — Religion and Expressive Culture〉；lepetitprince.eu〈Uilta〉；Wikipedia〈Oroks〉；烏伊爾塔人約 295–360 人（約三百人）、流利母語者約 8–10 人、語言極度瀕危，自阿姆貢河一帶遷至薩哈林東岸，獨有運輸鹿文化（馱、鞍、橇，西伯利亞諸族無類同者）、夏季鮭漁；遊戲永不模擬真實儀式，烏伊爾塔式只獻鯨珠（遊戲珠），無血獻禮、零獻祭；Xaddau・哈達烏・創世相（創世者，教手藝、獵事同相處規矩）NPC-only，永不做怪／寵／血條，守門者；Teomu・特奧穆・海主相同 Dooto・多奧托・林主相係受敬海主／林主形象嘅遊戲化身，lore 寫明；入冊嘅係裂境相形，唔代表任何真實社群；獻納只係遊戲貨幣（玉），無血獻禮，零獻祭，受限知識永不收錄；熊受敬為林主之子，熊崽只係遊戲靈相，永不做儀式獵物；海豹頭骨、骨同眼還返大海；板棺高柱葬照實標明，唔入遊戲）「烏伊爾塔裂境」海主潮＋鹿靈共鳴 =================
@@ -39601,31 +38725,7 @@ function uiltaBodyPill180(e){ if(!e||e.dead) return null; const c=(G)?G.uilta180
   if(isUilta180Type(e.type)&&uiltaSeatidePhase180()==="tele") return "海主潮預警・潮窗將至";
   return null; }
 function uiltaBreakTable180(){ return _nhBreakTable(MONSTER_CORE.teomu180,()=>UILTA180.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Teomu・特奧穆・海主相三處 — 海主冠（外殼部位，唔入袋）、橇紋（可破弱點部位）、鯨紋（外殼部位，唔入袋）；橇紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖烏伊信物歸烏伊爾塔裂境巢穴，圖鑑完成獎勵 +"," 玉＋烏伊爾塔符歸烏伊爾塔區域頁。"); }
-function uilta180Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=uiltaState180(); if(!c) return;
-  const p=G.player; const open=uiltaGateOpen180();
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(e.type==="teomu180"){ e.teomu180Cd=Math.max(0,(e.teomu180Cd||0)-dt);
-      if(!c.blast && e.teomu180Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,t:seatideBlastTeleS180()}; e.teomu180Cd=UILTA180.seatide180.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) seatideBlastResolve180(st,p); } }
-  if(open && p && p.hp>0 && uiltaSeatidePhase180()!=="window"){ c.seatideAcc=(c.seatideAcc||0)+seatideDps180()*dt; const whole=Math.floor(c.seatideAcc); if(whole>0){ c.seatideAcc-=whole; uiltaHurt180(whole,"海主潮壓","#fff4e0"); } }
-  if(!c.riteDone && uiltaSeatidePhase180()==="window" && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_聖烏伊信物")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="teomu180");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=UILTA180.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.uiltaRiteDone180=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,UILTA180.rite.stunS);
-        dmgNum(b.x,b.y-64,"烏伊爾塔式・獻鯨珠靜候 "+UILTA180.rite.channelS+"s 滿・巢主停滯 "+UILTA180.rite.stunS+"s","#fff4e0",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("seatide180Wrap"), fCh=document.getElementById("seatide180Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=uiltaSeatidePhase180(), left=seatidePhaseLeftS180();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺烏伊爾塔系掉鯨珠 +"+UILTA180.seatide180.beadJade+" 玉・海主潮壓 0") : ph==="tele"? ("海主潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+seatideTeleS180()+" 秒）") : ("海主潮壓 "+left.toFixed(1)+"s — 窗外 "+seatideDps180()+"/秒"); } }
-  const el=document.getElementById("deerling180Wrap"), ch=document.getElementById("deerling180Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・海主重湧 "+c.blast.t.toFixed(1)+"s・"+UILTA180.seatide180.blastDmg+" 傷・環外安全");
-    if(open && deerlingLayers180()>0) parts.push("鹿靈層 "+deerlingLayers180()+"/"+deerlingCap180()+"・傷 +"+Math.round(deerlingLayers180()*UILTA180.deerling180.perDmg*100)+"%・移速 +"+Math.round(deerlingLayers180()*UILTA180.deerling180.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function uilta180Tick(dt){ try{ return _nhTickRiteB(dt,()=>uiltaState180(),()=>uiltaGateOpen180(),"teomu180","teomu180Cd",()=>seatideBlastTeleS180(),()=>UILTA180.seatide180,(a,b)=>seatideBlastResolve180(a,b),()=>uiltaSeatidePhase180(),"seatideAcc",()=>seatideDps180(),(a,b,c)=>uiltaHurt180(a,b,c),"海主潮壓","#fff4e0","uniq_聖烏伊信物",()=>UILTA180.rite,"uiltaRiteDone180","烏伊爾塔式・獻鯨珠靜候 ","seatide180Wrap","seatide180Chip",()=>seatidePhaseLeftS180(),"潮窗 ","s — 擊殺烏伊爾塔系掉鯨珠 +"," 玉・海主潮壓 0","海主潮預警 ","s — 潮窗將至（預警 ",()=>seatideTeleS180(),"海主潮壓 ","deerling180Wrap","deerling180Chip","⚠重擊・海主重湧 ",()=>deerlingLayers180(),"鹿靈層 ",()=>deerlingCap180(),()=>UILTA180.deerling180); }catch(err){} }
 
 const uilta180Phase=uiltaSeatidePhase180; /* WAVE-180-UILTA：潮窗函數 uilta180Phase（海主潮 phase 單一出處） */
 /* ================= WAVE-179-UDEGE — 烏德蓋 Udege 活傳統（比金河 Bikin River・森林民族；來源：Kira Van Deusen《Tigers and the Internet》；Nikolaeva et al.《Udeghe (Udihe) Folk Tales》；dalgeotour〈Udege Legends of the Bikin River〉；Atlas KMNS；烏德蓋人約 1,600 人、母語者約百人、語言極度瀕危，遊戲永不模擬真實儀式，烏德蓋式只獻比金珠（遊戲貨幣），零獻祭；Belye・別雷耶・守門相（智女守門相）NPC-only，永不做怪／寵／血條，守門者；Yegdiga・耶格迪加・獵手相係傳說獵手英雄形象嘅遊戲化身，lore 寫明；入冊嘅係裂境相形，唔代表任何真實社群；獻納只係遊戲貨幣（玉），零獻祭，受限知識永不收錄；虎熊皆敬，唔殺唔食，虎只以婉稱出現，永不直呼真名；雙日故事、智女 Belye、作梗之父 Kanda Mafa、講述者姓氏系並陳）「烏德蓋裂境」比金潮＋熊祖共鳴 =================
@@ -39689,31 +38789,7 @@ function udegeBodyPill179(e){ if(!e||e.dead) return null; const c=(G)?G.udege179
   if(isUdege179Type(e.type)&&udegeBikintidePhase179()==="tele") return "比金潮預警・潮窗將至";
   return null; }
 function udegeBreakTable179(){ return _nhBreakTable(MONSTER_CORE.yegdiga179,()=>UDEGE179.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Yegdiga・耶格迪加・獵手相三處 — 獵手冠（外殼部位，唔入袋）、林濤紋（可破弱點部位）、雙日紋（外殼部位，唔入袋）；林濤紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖比金信物歸烏德蓋裂境巢穴，圖鑑完成獎勵 +"," 玉＋烏德蓋符歸烏德蓋區域頁。"); }
-function udege179Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=udegeState179(); if(!c) return;
-  const p=G.player; const open=udegeGateOpen179();
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(e.type==="yegdiga179"){ e.yegdiga179Cd=Math.max(0,(e.yegdiga179Cd||0)-dt);
-      if(!c.blast && e.yegdiga179Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,t:bikintideBlastTeleS179()}; e.yegdiga179Cd=UDEGE179.bikintide179.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) bikintideBlastResolve179(st,p); } }
-  if(open && p && p.hp>0 && udegeBikintidePhase179()!=="window"){ c.bikintideAcc=(c.bikintideAcc||0)+bikintideDps179()*dt; const whole=Math.floor(c.bikintideAcc); if(whole>0){ c.bikintideAcc-=whole; udegeHurt179(whole,"比金潮壓","#fff4e0"); } }
-  if(!c.riteDone && udegeBikintidePhase179()==="window" && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_聖比金信物")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="yegdiga179");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=UDEGE179.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.udegeRiteDone179=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,UDEGE179.rite.stunS);
-        dmgNum(b.x,b.y-64,"烏德蓋式・獻比金珠靜候 "+UDEGE179.rite.channelS+"s 滿・巢主停滯 "+UDEGE179.rite.stunS+"s","#fff4e0",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("bikintide179Wrap"), fCh=document.getElementById("bikintide179Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=udegeBikintidePhase179(), left=bikintidePhaseLeftS179();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺烏德蓋系掉比金珠 +"+UDEGE179.bikintide179.beadJade+" 玉・比金潮壓 0") : ph==="tele"? ("比金潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+bikintideTeleS179()+" 秒）") : ("比金潮壓 "+left.toFixed(1)+"s — 窗外 "+bikintideDps179()+"/秒"); } }
-  const el=document.getElementById("bearanc179Wrap"), ch=document.getElementById("bearanc179Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・雙日重射 "+c.blast.t.toFixed(1)+"s・"+UDEGE179.bikintide179.blastDmg+" 傷・環外安全");
-    if(open && bearancLayers179()>0) parts.push("熊祖層 "+bearancLayers179()+"/"+bearancCap179()+"・傷 +"+Math.round(bearancLayers179()*UDEGE179.bearanc179.perDmg*100)+"%・移速 +"+Math.round(bearancLayers179()*UDEGE179.bearanc179.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function udege179Tick(dt){ try{ return _nhTickRiteB(dt,()=>udegeState179(),()=>udegeGateOpen179(),"yegdiga179","yegdiga179Cd",()=>bikintideBlastTeleS179(),()=>UDEGE179.bikintide179,(a,b)=>bikintideBlastResolve179(a,b),()=>udegeBikintidePhase179(),"bikintideAcc",()=>bikintideDps179(),(a,b,c)=>udegeHurt179(a,b,c),"比金潮壓","#fff4e0","uniq_聖比金信物",()=>UDEGE179.rite,"udegeRiteDone179","烏德蓋式・獻比金珠靜候 ","bikintide179Wrap","bikintide179Chip",()=>bikintidePhaseLeftS179(),"潮窗 ","s — 擊殺烏德蓋系掉比金珠 +"," 玉・比金潮壓 0","比金潮預警 ","s — 潮窗將至（預警 ",()=>bikintideTeleS179(),"比金潮壓 ","bearanc179Wrap","bearanc179Chip","⚠重擊・雙日重射 ",()=>bearancLayers179(),"熊祖層 ",()=>bearancCap179(),()=>UDEGE179.bearanc179); }catch(err){} }
 
 const udege179Phase=udegeBikintidePhase179; /* WAVE-179-UDEGE：潮窗函數 udege179Phase（比金潮 phase 單一出處） */
 /* ================= WAVE-178-NEGIDAL — 尼格達爾 Negidal 活傳統（阿姆貢河 Amgun River・通古斯漁獵民族；來源：Khasanova & Pevnov 2003《Myths and Tales of the Negidals》（Hokkaido Univ. HUSCAP）；Atlas KMNS；theworldinfaces Negidal profile；尼格達爾人約 467 人、語言極度瀕危，遊戲永不模擬真實儀式，尼格達爾式只獻阿姆貢珠（遊戲貨幣），零獻祭；Kuty Mafa・庫提瑪法・引路相（善意虎之守護者、為人引路）NPC-only，永不做怪／寵／血條，守門者；Dussy・杜西・山主相係山主形象嘅遊戲化身，lore 寫明；入冊嘅係裂境相形，唔代表任何真實社群；獻納只係遊戲貨幣（玉），零獻祭，受限知識永不收錄；三界：上世九層、青穹之上日郎為男、月娘為女；中世人間；下世亡者之世；三個太陽神話、榛雞未聞造物者警告、獵人忌諱唔隨便直呼獸真名）「尼格達爾裂境」阿姆貢潮＋日月共鳴 =================
@@ -39777,31 +38853,7 @@ function negidalBodyPill178(e){ if(!e||e.dead) return null; const c=(G)?G.negida
   if(isNegidal178Type(e.type)&&negidalAmguntidePhase178()==="tele") return "阿姆貢潮預警・潮窗將至";
   return null; }
 function negidalBreakTable178(){ return _nhBreakTable(MONSTER_CORE.dussy178,()=>NEGIDAL178.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Dussy・杜西・山主相三處 — 山主冠（外殼部位，唔入袋）、漁紋（可破弱點部位）、虎韁紋（外殼部位，唔入袋）；漁紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖阿姆信物歸尼格達爾裂境巢穴，圖鑑完成獎勵 +"," 玉＋尼格達爾符歸尼格達爾區域頁。"); }
-function negidal178Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=negidalState178(); if(!c) return;
-  const p=G.player; const open=negidalGateOpen178();
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(e.type==="dussy178"){ e.dussy178Cd=Math.max(0,(e.dussy178Cd||0)-dt);
-      if(!c.blast && e.dussy178Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,t:amguntideBlastTeleS178()}; e.dussy178Cd=NEGIDAL178.amguntide178.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) amguntideBlastResolve178(st,p); } }
-  if(open && p && p.hp>0 && negidalAmguntidePhase178()!=="window"){ c.amguntideAcc=(c.amguntideAcc||0)+amguntideDps178()*dt; const whole=Math.floor(c.amguntideAcc); if(whole>0){ c.amguntideAcc-=whole; negidalHurt178(whole,"阿姆貢潮壓","#fff4e0"); } }
-  if(!c.riteDone && negidalAmguntidePhase178()==="window" && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_聖阿姆信物")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="dussy178");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=NEGIDAL178.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.negidalRiteDone178=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,NEGIDAL178.rite.stunS);
-        dmgNum(b.x,b.y-64,"尼格達爾式・獻阿姆貢珠靜候 "+NEGIDAL178.rite.channelS+"s 滿・巢主停滯 "+NEGIDAL178.rite.stunS+"s","#fff4e0",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("amguntide178Wrap"), fCh=document.getElementById("amguntide178Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=negidalAmguntidePhase178(), left=amguntidePhaseLeftS178();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺尼格達爾系掉阿姆貢珠 +"+NEGIDAL178.amguntide178.beadJade+" 玉・阿姆貢潮壓 0") : ph==="tele"? ("阿姆貢潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+amguntideTeleS178()+" 秒）") : ("阿姆貢潮壓 "+left.toFixed(1)+"s — 窗外 "+amguntideDps178()+"/秒"); } }
-  const el=document.getElementById("sunmoon178Wrap"), ch=document.getElementById("sunmoon178Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・虎韁重撲 "+c.blast.t.toFixed(1)+"s・"+NEGIDAL178.amguntide178.blastDmg+" 傷・環外安全");
-    if(open && sunmoonLayers178()>0) parts.push("日月層 "+sunmoonLayers178()+"/"+sunmoonCap178()+"・傷 +"+Math.round(sunmoonLayers178()*NEGIDAL178.sunmoon178.perDmg*100)+"%・移速 +"+Math.round(sunmoonLayers178()*NEGIDAL178.sunmoon178.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function negidal178Tick(dt){ try{ return _nhTickRiteB(dt,()=>negidalState178(),()=>negidalGateOpen178(),"dussy178","dussy178Cd",()=>amguntideBlastTeleS178(),()=>NEGIDAL178.amguntide178,(a,b)=>amguntideBlastResolve178(a,b),()=>negidalAmguntidePhase178(),"amguntideAcc",()=>amguntideDps178(),(a,b,c)=>negidalHurt178(a,b,c),"阿姆貢潮壓","#fff4e0","uniq_聖阿姆信物",()=>NEGIDAL178.rite,"negidalRiteDone178","尼格達爾式・獻阿姆貢珠靜候 ","amguntide178Wrap","amguntide178Chip",()=>amguntidePhaseLeftS178(),"潮窗 ","s — 擊殺尼格達爾系掉阿姆貢珠 +"," 玉・阿姆貢潮壓 0","阿姆貢潮預警 ","s — 潮窗將至（預警 ",()=>amguntideTeleS178(),"阿姆貢潮壓 ","sunmoon178Wrap","sunmoon178Chip","⚠重擊・虎韁重撲 ",()=>sunmoonLayers178(),"日月層 ",()=>sunmoonCap178(),()=>NEGIDAL178.sunmoon178); }catch(err){} }
 
 /* ================= WAVE-177-EVENKI — 鄂溫克 Evenki 活傳統（來源：Atlas KMNS《The Evenks. Spiritual culture》；Mythosphere《Evenki Mythology》（test.atlaskmns.ru/page/en/people_evenki_spirit.html；folklore.earth/culture/evenki/）；鄂溫克傳統係活傳統，「shaman」一詞本身源自鄂溫克語，遊戲永不模擬真實儀式，鄂溫克式只獻馴珠，零獻祭；Seveki・謝韋基・上世相（別名 Eksheri，善意造物靈、植物同動物守護者）NPC-only，永不做怪／寵／血條，守門者；入冊嘅係裂境相形，唔代表任何真實社群；獻納只係遊戲貨幣（玉），零獻祭，受限知識永不收錄；三界 Ugu Buga／Doolin Buga／Hergu Buga，布嘎係最高存在；尼姆嘎坎 nimngakan 史詩；Mangi Kinglen 係銀河滑雪痕）「鄂溫克裂境」馴潮＋馴靈共鳴 =================
 A. 馴潮 TAME TIDE EVENKI177.xuntiao177（XUNTIAO177）子常數表：每 xuntiao177.cycleS 秒一輪 — 馴潮壓 xuntiao177.pressureS 秒（窗外玩家受馴潮壓 xuntiao177.dps/秒，採馴 xuntiao177.gearDps/秒、馴靈符 xuntiao177.runeDps/秒，齊備取低者）、預警 xuntiao177.teleS 秒（衛馴 xuntiao177.gearTeleS 秒，預警拉長嗰陣壓力段相應縮短，一輪恆 xuntiao177.cycleS 秒）、潮窗 xuntiao177.windowS 秒；窗內擊殺鄂溫克系掉馴珠 +xuntiao177.beadJade 玉，窗內馴潮壓恆 0，未開門恆 0，印明。巢主另有下世重撲：每 xuntiao177.cooldownS 秒以佢身為心現 telegraph 環（半徑 xuntiao177.radius，馴靈符 xuntiao177.runeRadius）xuntiao177.blastTeleS 秒（衛馴 xuntiao177.gearBlastTeleS 秒）；環內 xuntiao177.blastDmg 傷（採馴 xuntiao177.gearBlastDmg），環外安全。重擊（dmg≥heavyDmg）telegraph 期間 HUD＋怪身出 ⚠重擊具名警告 pill。boss 招式表 bossMoveList177 由 EVENKI177 插值印喺巢穴卡同地區圖鑑（招名＋傷害＋蓄力秒，印＝計）。
@@ -39864,31 +38916,7 @@ function evenkiBodyPill177(e){ if(!e||e.dead) return null; const c=(G)?G.evenki1
   if(isEvenki177Type(e.type)&&evenkiXuntiaoPhase177()==="tele") return "馴潮預警・潮窗將至";
   return null; }
 function evenkiBreakTable177(){ return _nhBreakTable(MONSTER_CORE.khargi177,()=>EVENKI177.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Khargi・卡爾吉・下世相三處 — 下世冠（外殼部位，唔入袋）、馴紋（可破弱點部位）、下世紋（外殼部位，唔入袋）；馴紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖馴信物歸鄂溫克裂境巢穴，圖鑑完成獎勵 +"," 玉＋鄂溫克符歸鄂溫克區域頁。"); }
-function evenki177Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=evenkiState177(); if(!c) return;
-  const p=G.player; const open=evenkiGateOpen177();
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(e.type==="khargi177"){ e.khargi177Cd=Math.max(0,(e.khargi177Cd||0)-dt);
-      if(!c.blast && e.khargi177Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,t:xuntiaoBlastTeleS177()}; e.khargi177Cd=EVENKI177.xuntiao177.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) xuntiaoBlastResolve177(st,p); } }
-  if(open && p && p.hp>0 && evenkiXuntiaoPhase177()!=="window"){ c.xuntiaoAcc=(c.xuntiaoAcc||0)+xuntiaoDps177()*dt; const whole=Math.floor(c.xuntiaoAcc); if(whole>0){ c.xuntiaoAcc-=whole; evenkiHurt177(whole,"馴潮壓","#fff4e0"); } }
-  if(!c.riteDone && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_聖馴信物")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="khargi177");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=EVENKI177.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.evenkiRiteDone177=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,EVENKI177.rite.stunS);
-        dmgNum(b.x,b.y-64,"鄂溫克式・獻馴珠靜候 "+EVENKI177.rite.channelS+"s 滿・巢主停滯 "+EVENKI177.rite.stunS+"s","#fff4e0",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("xuntiao177Wrap"), fCh=document.getElementById("xuntiao177Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=evenkiXuntiaoPhase177(), left=xuntiaoPhaseLeftS177();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺鄂溫克系掉馴珠 +"+EVENKI177.xuntiao177.beadJade+" 玉・馴潮壓 0") : ph==="tele"? ("馴潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+xuntiaoTeleS177()+" 秒）") : ("馴潮壓 "+left.toFixed(1)+"s — 窗外 "+xuntiaoDps177()+"/秒"); } }
-  const el=document.getElementById("xunling177Wrap"), ch=document.getElementById("xunling177Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・下世重撲 "+c.blast.t.toFixed(1)+"s・"+EVENKI177.xuntiao177.blastDmg+" 傷・環外安全");
-    if(open && xunlingLayers177()>0) parts.push("馴靈層 "+xunlingLayers177()+"/"+xunlingCap177()+"・傷 +"+Math.round(xunlingLayers177()*EVENKI177.xunling177.perDmg*100)+"%・移速 +"+Math.round(xunlingLayers177()*EVENKI177.xunling177.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function evenki177Tick(dt){ try{ return _nhTickRiteA(dt,()=>evenkiState177(),()=>evenkiGateOpen177(),"khargi177","khargi177Cd",()=>xuntiaoBlastTeleS177(),()=>EVENKI177.xuntiao177,(a,b)=>xuntiaoBlastResolve177(a,b),()=>evenkiXuntiaoPhase177(),"xuntiaoAcc",()=>xuntiaoDps177(),(a,b,c)=>evenkiHurt177(a,b,c),"馴潮壓","#fff4e0","uniq_聖馴信物",()=>EVENKI177.rite,"evenkiRiteDone177","鄂溫克式・獻馴珠靜候 ","xuntiao177Wrap","xuntiao177Chip",()=>xuntiaoPhaseLeftS177(),"潮窗 ","s — 擊殺鄂溫克系掉馴珠 +"," 玉・馴潮壓 0","馴潮預警 ","s — 潮窗將至（預警 ",()=>xuntiaoTeleS177(),"馴潮壓 ","xunling177Wrap","xunling177Chip","⚠重擊・下世重撲 ",()=>xunlingLayers177(),"馴靈層 ",()=>xunlingCap177(),()=>EVENKI177.xunling177); }catch(err){} }
 
 /* ================= WAVE-176-OROQEN — 鄂倫春 Oroqen 記錄傳承（來源：MDPI "The Changes of Chinese Oroqen Shaman Culture in the Context of Social Transformation" 2023、"Tales From China's Forest Hunters: Oroqen Folktales" Asian Folklore Studies 1994、遲子建《額爾古納河右岸》（Last Quarter of the Moon，Bainacha 山靈）、everyculture.com 鄂倫春宗教；鄂倫春薩滿實踐作為活實踐隨最後一位薩滿 Chuonnasuan（卒於 2000 年）結束，儀式只存於記錄傳承，遊戲永不模擬真實儀式；Baorikan・包日坎・神相係熊嘅敬稱（熊／虎真名禁忌，只講敬稱）NPC-only，永不做怪／寵／血條，守門者；入冊嘅係裂境相形，唔代表任何真實社群；獻納只係遊戲貨幣（玉），零獻祭，受限知識永不收錄）「鄂倫春裂境」狩潮＋狩靈共鳴 =================
 A. 狩潮 HUNT TIDE OROQEN176.shoutiao176（SHOUTIAO176）子常數表：每 shoutiao176.cycleS 秒一輪 — 狩潮壓 shoutiao176.pressureS 秒（窗外玩家受狩潮壓 shoutiao176.dps/秒，採狩 shoutiao176.gearDps/秒、狩靈符 shoutiao176.runeDps/秒，齊備取低者）、預警 shoutiao176.teleS 秒（衛狩 shoutiao176.gearTeleS 秒，預警拉長嗰陣壓力段相應縮短，一輪恆 shoutiao176.cycleS 秒）、潮窗 shoutiao176.windowS 秒；窗內擊殺鄂倫春系掉狩珠 +shoutiao176.beadJade 玉，窗內狩潮壓恆 0，未開門恆 0，印明。巢主另有虎騎重撲：每 shoutiao176.cooldownS 秒以佢身為心現 telegraph 環（半徑 shoutiao176.radius，狩靈符 shoutiao176.runeRadius）shoutiao176.blastTeleS 秒（衛狩 shoutiao176.gearBlastTeleS 秒）；環內 shoutiao176.blastDmg 傷（採狩 shoutiao176.gearBlastDmg），環外安全。重擊（dmg≥heavyDmg）telegraph 期間 HUD＋怪身出 ⚠重擊具名警告 pill。boss 招式表 bossMoveList176 由 OROQEN176 插值印喺巢穴卡同地區圖鑑（招名＋傷害＋蓄力秒，印＝計）。
@@ -39951,31 +38979,7 @@ function oroqenBodyPill176(e){ if(!e||e.dead) return null; const c=(G)?G.oroqen1
   if(isOroqen176Type(e.type)&&oroqenShoutiaoPhase176()==="tele") return "狩潮預警・潮窗將至";
   return null; }
 function oroqenBreakTable176(){ return _nhBreakTable(MONSTER_CORE.bainacha176,()=>OROQEN176.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Bainacha・白那查・山相三處 — 虎騎冠（外殼部位，唔入袋）、狩紋（可破弱點部位）、山靈紋（外殼部位，唔入袋）；狩紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖狩信物歸鄂倫春裂境巢穴，圖鑑完成獎勵 +"," 玉＋鄂倫春符歸鄂倫春區域頁。"); }
-function oroqen176Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=oroqenState176(); if(!c) return;
-  const p=G.player; const open=oroqenGateOpen176();
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(e.type==="bainacha176"){ e.bainacha176Cd=Math.max(0,(e.bainacha176Cd||0)-dt);
-      if(!c.blast && e.bainacha176Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,t:shoutiaoBlastTeleS176()}; e.bainacha176Cd=OROQEN176.shoutiao176.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) shoutiaoBlastResolve176(st,p); } }
-  if(open && p && p.hp>0 && oroqenShoutiaoPhase176()!=="window"){ c.shoutiaoAcc=(c.shoutiaoAcc||0)+shoutiaoDps176()*dt; const whole=Math.floor(c.shoutiaoAcc); if(whole>0){ c.shoutiaoAcc-=whole; oroqenHurt176(whole,"狩潮壓","#fff4e0"); } }
-  if(!c.riteDone && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_聖狩信物")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="bainacha176");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=OROQEN176.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.oroqenRiteDone176=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,OROQEN176.rite.stunS);
-        dmgNum(b.x,b.y-64,"鄂倫春式・獻狩珠靜候 "+OROQEN176.rite.channelS+"s 滿・巢主停滯 "+OROQEN176.rite.stunS+"s","#fff4e0",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("shoutiao176Wrap"), fCh=document.getElementById("shoutiao176Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=oroqenShoutiaoPhase176(), left=shoutiaoPhaseLeftS176();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺鄂倫春系掉狩珠 +"+OROQEN176.shoutiao176.beadJade+" 玉・狩潮壓 0") : ph==="tele"? ("狩潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+shoutiaoTeleS176()+" 秒）") : ("狩潮壓 "+left.toFixed(1)+"s — 窗外 "+shoutiaoDps176()+"/秒"); } }
-  const el=document.getElementById("shouling176Wrap"), ch=document.getElementById("shouling176Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・虎騎重撲 "+c.blast.t.toFixed(1)+"s・"+OROQEN176.shoutiao176.blastDmg+" 傷・環外安全");
-    if(open && shoulingLayers176()>0) parts.push("狩靈層 "+shoulingLayers176()+"/"+shoulingCap176()+"・傷 +"+Math.round(shoulingLayers176()*OROQEN176.shouling176.perDmg*100)+"%・移速 +"+Math.round(shoulingLayers176()*OROQEN176.shouling176.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function oroqen176Tick(dt){ try{ return _nhTickRiteA(dt,()=>oroqenState176(),()=>oroqenGateOpen176(),"bainacha176","bainacha176Cd",()=>shoutiaoBlastTeleS176(),()=>OROQEN176.shoutiao176,(a,b)=>shoutiaoBlastResolve176(a,b),()=>oroqenShoutiaoPhase176(),"shoutiaoAcc",()=>shoutiaoDps176(),(a,b,c)=>oroqenHurt176(a,b,c),"狩潮壓","#fff4e0","uniq_聖狩信物",()=>OROQEN176.rite,"oroqenRiteDone176","鄂倫春式・獻狩珠靜候 ","shoutiao176Wrap","shoutiao176Chip",()=>shoutiaoPhaseLeftS176(),"潮窗 ","s — 擊殺鄂倫春系掉狩珠 +"," 玉・狩潮壓 0","狩潮預警 ","s — 潮窗將至（預警 ",()=>shoutiaoTeleS176(),"狩潮壓 ","shouling176Wrap","shouling176Chip","⚠重擊・虎騎重撲 ",()=>shoulingLayers176(),"狩靈層 ",()=>shoulingCap176(),()=>OROQEN176.shouling176); }catch(err){} }
 
 /* ================= WAVE-175-ULCHI — 烏爾奇 Ulchi（阿穆爾河下游）活傳統（來源：烏爾奇傳統 口傳傳統，Shternberg 阿穆爾民族誌、Atlas KMNS 烏爾奇精神文化、UNESCO 非遺魚皮技藝脈絡；Khoirakachi・科伊拉卡奇・守門講述者相（薩滿） NPC-only，永不做怪／寵／血條，守門講述者；入冊嘅係裂境相形，唔代表任何真實社群；獻納只係遊戲貨幣（玉），零獻祭，真實儀式同受限知識永不模擬、永不收錄）「烏爾奇裂境」鰉潮＋鰉靈共鳴 =================
 A. 鰉潮 KALUGA TIDE ULCHI175.huangtiao175（HUANGTIAO175）子常數表：每 huangtiao175.cycleS 秒一輪 — 鰉潮壓 huangtiao175.pressureS 秒（窗外玩家受鰉潮壓 huangtiao175.dps/秒，採鰉 huangtiao175.gearDps/秒、鰉靈符 huangtiao175.runeDps/秒，齊備取低者）、預警 huangtiao175.teleS 秒（衛鰉 huangtiao175.gearTeleS 秒，預警拉長嗰陣壓力段相應縮短，一輪恆 huangtiao175.cycleS 秒）、潮窗 huangtiao175.windowS 秒；窗內擊殺烏爾奇系掉鰉珠 +huangtiao175.beadJade 玉，窗內鰉潮壓恆 0，未開門恆 0，印明。巢主另有鰉河重撲：每 huangtiao175.cooldownS 秒以佢身為心現 telegraph 環（半徑 huangtiao175.radius，鰉靈符 huangtiao175.runeRadius）huangtiao175.blastTeleS 秒（衛鰉 huangtiao175.gearBlastTeleS 秒）；環內 huangtiao175.blastDmg 傷（採鰉 huangtiao175.gearBlastDmg），環外安全。重擊（dmg≥heavyDmg）telegraph 期間 HUD＋怪身出 ⚠重擊具名警告 pill。boss 招式表 bossMoveList175 由 ULCHI175 插值印喺巢穴卡同地區圖鑑（招名＋傷害＋蓄力秒，印＝計）。
@@ -40038,31 +39042,7 @@ function ulchiBodyPill175(e){ if(!e||e.dead) return null; const c=(G)?G.ulchi175
   if(isUlchi175Type(e.type)&&ulchiHuangtiaoPhase175()==="tele") return "鰉潮預警・潮窗將至";
   return null; }
 function ulchiBreakTable175(){ return _nhBreakTable(MONSTER_CORE.temun175,()=>ULCHI175.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Temun・特蒙・裂境相三處 — 鰉河冠（外殼部位，唔入袋）、鰉紋（可破弱點部位）、守護紋（外殼部位，唔入袋）；鰉紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖鰉信物歸烏爾奇裂境巢穴，圖鑑完成獎勵 +"," 玉＋烏爾奇符歸烏爾奇區域頁。"); }
-function ulchi175Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=ulchiState175(); if(!c) return;
-  const p=G.player; const open=ulchiGateOpen175();
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(e.type==="temun175"){ e.temun175Cd=Math.max(0,(e.temun175Cd||0)-dt);
-      if(!c.blast && e.temun175Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,t:huangtiaoBlastTeleS175()}; e.temun175Cd=ULCHI175.huangtiao175.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) huangtiaoBlastResolve175(st,p); } }
-  if(open && p && p.hp>0 && ulchiHuangtiaoPhase175()!=="window"){ c.huangtiaoAcc=(c.huangtiaoAcc||0)+huangtiaoDps175()*dt; const whole=Math.floor(c.huangtiaoAcc); if(whole>0){ c.huangtiaoAcc-=whole; ulchiHurt175(whole,"鰉潮壓","#fff4e0"); } }
-  if(!c.riteDone && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_聖鰉信物")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="temun175");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=ULCHI175.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.ulchiRiteDone175=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,ULCHI175.rite.stunS);
-        dmgNum(b.x,b.y-64,"烏爾奇式・獻鰉珠靜候 "+ULCHI175.rite.channelS+"s 滿・巢主停滯 "+ULCHI175.rite.stunS+"s","#fff4e0",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("huangtiao175Wrap"), fCh=document.getElementById("huangtiao175Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=ulchiHuangtiaoPhase175(), left=huangtiaoPhaseLeftS175();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺烏爾奇系掉鰉珠 +"+ULCHI175.huangtiao175.beadJade+" 玉・鰉潮壓 0") : ph==="tele"? ("鰉潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+huangtiaoTeleS175()+" 秒）") : ("鰉潮壓 "+left.toFixed(1)+"s — 窗外 "+huangtiaoDps175()+"/秒"); } }
-  const el=document.getElementById("huangling175Wrap"), ch=document.getElementById("huangling175Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・鰉河重撲 "+c.blast.t.toFixed(1)+"s・"+ULCHI175.huangtiao175.blastDmg+" 傷・環外安全");
-    if(open && huanglingLayers175()>0) parts.push("鰉靈層 "+huanglingLayers175()+"/"+huanglingCap175()+"・傷 +"+Math.round(huanglingLayers175()*ULCHI175.huangling175.perDmg*100)+"%・移速 +"+Math.round(huanglingLayers175()*ULCHI175.huangling175.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function ulchi175Tick(dt){ try{ return _nhTickRiteA(dt,()=>ulchiState175(),()=>ulchiGateOpen175(),"temun175","temun175Cd",()=>huangtiaoBlastTeleS175(),()=>ULCHI175.huangtiao175,(a,b)=>huangtiaoBlastResolve175(a,b),()=>ulchiHuangtiaoPhase175(),"huangtiaoAcc",()=>huangtiaoDps175(),(a,b,c)=>ulchiHurt175(a,b,c),"鰉潮壓","#fff4e0","uniq_聖鰉信物",()=>ULCHI175.rite,"ulchiRiteDone175","烏爾奇式・獻鰉珠靜候 ","huangtiao175Wrap","huangtiao175Chip",()=>huangtiaoPhaseLeftS175(),"潮窗 ","s — 擊殺烏爾奇系掉鰉珠 +"," 玉・鰉潮壓 0","鰉潮預警 ","s — 潮窗將至（預警 ",()=>huangtiaoTeleS175(),"鰉潮壓 ","huangling175Wrap","huangling175Chip","⚠重擊・鰉河重撲 ",()=>huanglingLayers175(),"鰉靈層 ",()=>huanglingCap175(),()=>ULCHI175.huangling175); }catch(err){} }
 
 /* ================= WAVE-174-NANAI — 赫哲 Nanai（阿穆爾河／烏蘇里河）活傳統（來源：赫哲傳統 口傳傳統，Shternberg 阿亞米／謝夫亨記錄、Atlas KMNS 赫哲精神文化、UNESCO 伊瑪堪名錄、魚皮製作技藝（國家級非遺 2006）；Kasata・卡薩塔・守門講述者相（薩滿） NPC-only，永不做怪／寵／血條，守門講述者；入冊嘅係裂境相形，唔代表任何真實社群；獻納只係遊戲貨幣（玉），零獻祭，真實儀式同受限知識永不模擬、永不收錄）「赫哲裂境」錦潮＋錦靈共鳴 =================
 A. 錦潮 BROCADE TIDE NANAI174.jintiao174（JINTIAO174）子常數表：每 jintiao174.cycleS 秒一輪 — 錦潮壓 jintiao174.pressureS 秒（窗外玩家受錦潮壓 jintiao174.dps/秒，採錦 jintiao174.gearDps/秒、錦靈符 jintiao174.runeDps/秒，齊備取低者）、預警 jintiao174.teleS 秒（衛錦 jintiao174.gearTeleS 秒，預警拉長嗰陣壓力段相應縮短，一輪恆 jintiao174.cycleS 秒）、潮窗 jintiao174.windowS 秒；窗內擊殺赫哲系掉錦珠 +jintiao174.beadJade 玉，窗內錦潮壓恆 0，未開門恆 0，印明。巢主另有蛇河重撲：每 jintiao174.cooldownS 秒以佢身為心現 telegraph 環（半徑 jintiao174.radius，錦靈符 jintiao174.runeRadius）jintiao174.blastTeleS 秒（衛錦 jintiao174.gearBlastTeleS 秒）；環內 jintiao174.blastDmg 傷（採錦 jintiao174.gearBlastDmg），環外安全。重擊（dmg≥heavyDmg）telegraph 期間 HUD＋怪身出 ⚠重擊具名警告 pill。boss 招式表 bossMoveList174 由 NANAI174 插值印喺巢穴卡同地區圖鑑（招名＋傷害＋蓄力秒，印＝計）。
@@ -40125,31 +39105,7 @@ function nanaiBodyPill174(e){ if(!e||e.dead) return null; const c=(G)?G.nanai174
   if(isNanai174Type(e.type)&&nanaiGuitiaoPhase174()==="tele") return "錦潮預警・潮窗將至";
   return null; }
 function nanaiBreakTable174(){ return _nhBreakTable(MONSTER_CORE.mameldi174,()=>NANAI174.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Mameldi・瑪梅爾迪・裂境相三處 — 蛇河冠（外殼部位，唔入袋）、錦紋（可破弱點部位）、豹紋（外殼部位，唔入袋）；錦紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖錦信物歸赫哲裂境巢穴，圖鑑完成獎勵 +"," 玉＋赫哲符歸赫哲區域頁。"); }
-function nanai174Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=nanaiState174(); if(!c) return;
-  const p=G.player; const open=nanaiGateOpen174();
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(e.type==="mameldi174"){ e.mameldi174Cd=Math.max(0,(e.mameldi174Cd||0)-dt);
-      if(!c.blast && e.mameldi174Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,t:jintiaoBlastTeleS174()}; e.mameldi174Cd=NANAI174.jintiao174.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) jintiaoBlastResolve174(st,p); } }
-  if(open && p && p.hp>0 && nanaiGuitiaoPhase174()!=="window"){ c.jintiaoAcc=(c.jintiaoAcc||0)+jintiaoDps174()*dt; const whole=Math.floor(c.jintiaoAcc); if(whole>0){ c.jintiaoAcc-=whole; nanaiHurt174(whole,"錦潮壓","#fff4e0"); } }
-  if(!c.riteDone && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_聖錦信物")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="mameldi174");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=NANAI174.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.nanaiRiteDone174=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,NANAI174.rite.stunS);
-        dmgNum(b.x,b.y-64,"赫哲式・獻錦珠靜候 "+NANAI174.rite.channelS+"s 滿・巢主停滯 "+NANAI174.rite.stunS+"s","#fff4e0",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("jintiao174Wrap"), fCh=document.getElementById("jintiao174Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=nanaiGuitiaoPhase174(), left=jintiaoPhaseLeftS174();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺赫哲系掉錦珠 +"+NANAI174.jintiao174.beadJade+" 玉・錦潮壓 0") : ph==="tele"? ("錦潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+jintiaoTeleS174()+" 秒）") : ("錦潮壓 "+left.toFixed(1)+"s — 窗外 "+jintiaoDps174()+"/秒"); } }
-  const el=document.getElementById("jinling174Wrap"), ch=document.getElementById("jinling174Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・蛇河重撲 "+c.blast.t.toFixed(1)+"s・"+NANAI174.jintiao174.blastDmg+" 傷・環外安全");
-    if(open && jinlingLayers174()>0) parts.push("錦靈層 "+jinlingLayers174()+"/"+jinlingCap174()+"・傷 +"+Math.round(jinlingLayers174()*NANAI174.jinling174.perDmg*100)+"%・移速 +"+Math.round(jinlingLayers174()*NANAI174.jinling174.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function nanai174Tick(dt){ try{ return _nhTickRiteA(dt,()=>nanaiState174(),()=>nanaiGateOpen174(),"mameldi174","mameldi174Cd",()=>jintiaoBlastTeleS174(),()=>NANAI174.jintiao174,(a,b)=>jintiaoBlastResolve174(a,b),()=>nanaiGuitiaoPhase174(),"jintiaoAcc",()=>jintiaoDps174(),(a,b,c)=>nanaiHurt174(a,b,c),"錦潮壓","#fff4e0","uniq_聖錦信物",()=>NANAI174.rite,"nanaiRiteDone174","赫哲式・獻錦珠靜候 ","jintiao174Wrap","jintiao174Chip",()=>jintiaoPhaseLeftS174(),"潮窗 ","s — 擊殺赫哲系掉錦珠 +"," 玉・錦潮壓 0","錦潮預警 ","s — 潮窗將至（預警 ",()=>jintiaoTeleS174(),"錦潮壓 ","jinling174Wrap","jinling174Chip","⚠重擊・蛇河重撲 ",()=>jinlingLayers174(),"錦靈層 ",()=>jinlingCap174(),()=>NANAI174.jinling174); }catch(err){} }
 
 /* ================= WAVE-173-NIVKH — 尼夫赫 Nivkh（阿穆爾河口／薩哈林）活傳統（來源：尼夫赫傳統 口傳傳統，Lev Shternberg《The Social Organization of the Gilyak》1933、Chuner Taksami 尼夫赫民族誌、口傳傳統；Chʼam・恰姆・守門講述者相（薩滿） NPC-only，永不做怪／寵／血條，守門講述者；入冊嘅係裂境相形，唔代表任何真實社群；獻納只係遊戲貨幣（玉），零獻祭，真實儀式同受限知識永不模擬、永不收錄）「尼夫赫裂境」鮭潮＋熊客共鳴 =================
 A. 鮭潮 SALMON TIDE NIVKH173.guitiao173（GUITIAO173）子常數表：每 guitiao173.cycleS 秒一輪 — 鮭潮壓 guitiao173.pressureS 秒（窗外玩家受鮭潮壓 guitiao173.dps/秒，採鮭 guitiao173.gearDps/秒、熊客符 guitiao173.runeDps/秒，齊備取低者）、預警 guitiao173.teleS 秒（衛鮭 guitiao173.gearTeleS 秒，預警拉長嗰陣壓力段相應縮短，一輪恆 guitiao173.cycleS 秒）、潮窗 guitiao173.windowS 秒；窗內擊殺尼夫赫系掉鮭珠 +guitiao173.beadJade 玉，窗內鮭潮壓恆 0，未開門恆 0，印明。巢主另有山主重撲：每 guitiao173.cooldownS 秒以佢身為心現 telegraph 環（半徑 guitiao173.radius，熊客符 guitiao173.runeRadius）guitiao173.blastTeleS 秒（衛鮭 guitiao173.gearBlastTeleS 秒）；環內 guitiao173.blastDmg 傷（採鮭 guitiao173.gearBlastDmg），環外安全。重擊（dmg≥heavyDmg）telegraph 期間 HUD＋怪身出 ⚠重擊具名警告 pill。boss 招式表 bossMoveList173 由 NIVKH173 插值印喺巢穴卡同地區圖鑑（招名＋傷害＋蓄力秒，印＝計）。
@@ -40212,31 +39168,7 @@ function nivkhBodyPill173(e){ if(!e||e.dead) return null; const c=(G)?G.nivkh173
   if(isNivkh173Type(e.type)&&nivkhGuitiaoPhase173()==="tele") return "鮭潮預警・潮窗將至";
   return null; }
 function nivkhBreakTable173(){ return _nhBreakTable(MONSTER_CORE.palyz173,()=>NIVKH173.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Palyzʼ・帕利茲・裂境相三處 — 山主冠（外殼部位，唔入袋）、鮭紋（可破弱點部位）、熊紋（外殼部位，唔入袋）；鮭紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖鮭信物歸尼夫赫裂境巢穴，圖鑑完成獎勵 +"," 玉＋尼夫赫符歸尼夫赫區域頁。"); }
-function nivkh173Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=nivkhState173(); if(!c) return;
-  const p=G.player; const open=nivkhGateOpen173();
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(e.type==="palyz173"){ e.palyz173Cd=Math.max(0,(e.palyz173Cd||0)-dt);
-      if(!c.blast && e.palyz173Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,t:guitiaoBlastTeleS173()}; e.palyz173Cd=NIVKH173.guitiao173.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) guitiaoBlastResolve173(st,p); } }
-  if(open && p && p.hp>0 && nivkhGuitiaoPhase173()!=="window"){ c.guitiaoAcc=(c.guitiaoAcc||0)+guitiaoDps173()*dt; const whole=Math.floor(c.guitiaoAcc); if(whole>0){ c.guitiaoAcc-=whole; nivkhHurt173(whole,"鮭潮壓","#eaf4ff"); } }
-  if(!c.riteDone && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_聖鮭信物")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="palyz173");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=NIVKH173.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.nivkhRiteDone173=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,NIVKH173.rite.stunS);
-        dmgNum(b.x,b.y-64,"尼夫赫式・獻鮭珠靜候 "+NIVKH173.rite.channelS+"s 滿・巢主停滯 "+NIVKH173.rite.stunS+"s","#eaf4ff",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("guitiao173Wrap"), fCh=document.getElementById("guitiao173Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=nivkhGuitiaoPhase173(), left=guitiaoPhaseLeftS173();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺尼夫赫系掉鮭珠 +"+NIVKH173.guitiao173.beadJade+" 玉・鮭潮壓 0") : ph==="tele"? ("鮭潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+guitiaoTeleS173()+" 秒）") : ("鮭潮壓 "+left.toFixed(1)+"s — 窗外 "+guitiaoDps173()+"/秒"); } }
-  const el=document.getElementById("xiongke173Wrap"), ch=document.getElementById("xiongke173Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・山主重撲 "+c.blast.t.toFixed(1)+"s・"+NIVKH173.guitiao173.blastDmg+" 傷・環外安全");
-    if(open && xiongkeLayers173()>0) parts.push("熊客層 "+xiongkeLayers173()+"/"+xiongkeCap173()+"・傷 +"+Math.round(xiongkeLayers173()*NIVKH173.xiongke173.perDmg*100)+"%・移速 +"+Math.round(xiongkeLayers173()*NIVKH173.xiongke173.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function nivkh173Tick(dt){ try{ return _nhTickRiteA(dt,()=>nivkhState173(),()=>nivkhGateOpen173(),"palyz173","palyz173Cd",()=>guitiaoBlastTeleS173(),()=>NIVKH173.guitiao173,(a,b)=>guitiaoBlastResolve173(a,b),()=>nivkhGuitiaoPhase173(),"guitiaoAcc",()=>guitiaoDps173(),(a,b,c)=>nivkhHurt173(a,b,c),"鮭潮壓","#eaf4ff","uniq_聖鮭信物",()=>NIVKH173.rite,"nivkhRiteDone173","尼夫赫式・獻鮭珠靜候 ","guitiao173Wrap","guitiao173Chip",()=>guitiaoPhaseLeftS173(),"潮窗 ","s — 擊殺尼夫赫系掉鮭珠 +"," 玉・鮭潮壓 0","鮭潮預警 ","s — 潮窗將至（預警 ",()=>guitiaoTeleS173(),"鮭潮壓 ","xiongke173Wrap","xiongke173Chip","⚠重擊・山主重撲 ",()=>xiongkeLayers173(),"熊客層 ",()=>xiongkeCap173(),()=>NIVKH173.xiongke173); }catch(err){} }
 
 /* ================= WAVE-172-BURYAT — 布里亞特 Buryat（貝加爾湖一帶）活傳統（來源：布里亞特傳統 口傳傳統，Jeremiah Curtin《A Journey in Southern Siberia》1909、口傳傳統；Esege Malaan・埃塞格·馬蘭天父相（天父） NPC-only，永不做怪／寵／血條，守門講述者；入冊嘅係裂境相形，唔代表任何真實社群；獻納只係遊戲貨幣（玉），零獻祭，真實儀式同受限知識永不模擬、永不收錄）「布里亞特裂境」貝潮＋白靈共鳴 =================
 A. 貝潮 SHELL TIDE BURYAT172.beichao172（BEICHAO172）子常數表：每 beichao172.cycleS 秒一輪 — 貝潮壓 beichao172.pressureS 秒（窗外玩家受貝潮壓 beichao172.dps/秒，採天 beichao172.gearDps/秒、白靈符 beichao172.runeDps/秒，齊備取低者）、預警 beichao172.teleS 秒（衛天 beichao172.gearTeleS 秒，預警拉長嗰陣壓力段相應縮短，一輪恆 beichao172.cycleS 秒）、潮窗 beichao172.windowS 秒；窗內擊殺布里亞特系掉貝珠 +beichao172.beadJade 玉，窗內貝潮壓恆 0，未開門恆 0，印明。巢主另有天女重撲：每 beichao172.cooldownS 秒以佢身為心現 telegraph 環（半徑 beichao172.radius，白靈符 beichao172.runeRadius）beichao172.blastTeleS 秒（衛天 beichao172.gearBlastTeleS 秒）；環內 beichao172.blastDmg 傷（採天 beichao172.gearBlastDmg），環外安全。重擊（dmg≥heavyDmg）telegraph 期間 HUD＋怪身出 ⚠重擊具名警告 pill。boss 招式表 bossMoveList172 由 BURYAT172 插值印喺巢穴卡同地區圖鑑（招名＋傷害＋蓄力秒，印＝計）。
@@ -40299,31 +39231,7 @@ function buryatBodyPill172(e){ if(!e||e.dead) return null; const c=(G)?G.buryat1
   if(isBuryat172Type(e.type)&&buryatBeichaoPhase172()==="tele") return "貝潮預警・潮窗將至";
   return null; }
 function buryatBreakTable172(){ return _nhBreakTable(MONSTER_CORE.manzangurme172,()=>BURYAT172.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Manzan Gurme Toodei・曼贊·古爾梅·托代・裂境相三處 — 天女冠（外殼部位，唔入袋）、天紋（可破弱點部位）、貝紋（外殼部位，唔入袋）；天紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖天信物歸布里亞特裂境巢穴，圖鑑完成獎勵 +"," 玉＋布里亞特符歸布里亞特區域頁。"); }
-function buryat172Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=buryatState172(); if(!c) return;
-  const p=G.player; const open=buryatGateOpen172();
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(e.type==="manzangurme172"){ e.manzangurme172Cd=Math.max(0,(e.manzangurme172Cd||0)-dt);
-      if(!c.blast && e.manzangurme172Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,t:beichaoBlastTeleS172()}; e.manzangurme172Cd=BURYAT172.beichao172.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) beichaoBlastResolve172(st,p); } }
-  if(open && p && p.hp>0 && buryatBeichaoPhase172()!=="window"){ c.beichaoAcc=(c.beichaoAcc||0)+beichaoDps172()*dt; const whole=Math.floor(c.beichaoAcc); if(whole>0){ c.beichaoAcc-=whole; buryatHurt172(whole,"貝潮壓","#eaf4ff"); } }
-  if(!c.riteDone && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_聖天信物")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="manzangurme172");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=BURYAT172.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.buryatRiteDone172=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,BURYAT172.rite.stunS);
-        dmgNum(b.x,b.y-64,"布里亞特式・獻貝珠靜候 "+BURYAT172.rite.channelS+"s 滿・巢主停滯 "+BURYAT172.rite.stunS+"s","#eaf4ff",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("beichao172Wrap"), fCh=document.getElementById("beichao172Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=buryatBeichaoPhase172(), left=beichaoPhaseLeftS172();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺布里亞特系掉貝珠 +"+BURYAT172.beichao172.beadJade+" 玉・貝潮壓 0") : ph==="tele"? ("貝潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+beichaoTeleS172()+" 秒）") : ("貝潮壓 "+left.toFixed(1)+"s — 窗外 "+beichaoDps172()+"/秒"); } }
-  const el=document.getElementById("bailing172Wrap"), ch=document.getElementById("bailing172Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・天女重撲 "+c.blast.t.toFixed(1)+"s・"+BURYAT172.beichao172.blastDmg+" 傷・環外安全");
-    if(open && bailingLayers172()>0) parts.push("白靈層 "+bailingLayers172()+"/"+bailingCap172()+"・傷 +"+Math.round(bailingLayers172()*BURYAT172.bailing172.perDmg*100)+"%・移速 +"+Math.round(bailingLayers172()*BURYAT172.bailing172.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function buryat172Tick(dt){ try{ return _nhTickRiteA(dt,()=>buryatState172(),()=>buryatGateOpen172(),"manzangurme172","manzangurme172Cd",()=>beichaoBlastTeleS172(),()=>BURYAT172.beichao172,(a,b)=>beichaoBlastResolve172(a,b),()=>buryatBeichaoPhase172(),"beichaoAcc",()=>beichaoDps172(),(a,b,c)=>buryatHurt172(a,b,c),"貝潮壓","#eaf4ff","uniq_聖天信物",()=>BURYAT172.rite,"buryatRiteDone172","布里亞特式・獻貝珠靜候 ","beichao172Wrap","beichao172Chip",()=>beichaoPhaseLeftS172(),"潮窗 ","s — 擊殺布里亞特系掉貝珠 +"," 玉・貝潮壓 0","貝潮預警 ","s — 潮窗將至（預警 ",()=>beichaoTeleS172(),"貝潮壓 ","bailing172Wrap","bailing172Chip","⚠重擊・天女重撲 ",()=>bailingLayers172(),"白靈層 ",()=>bailingCap172(),()=>BURYAT172.bailing172); }catch(err){} }
 
 /* ================= WAVE-171-CHUKCHI — 楚科奇 Chukchi（Chukotka，俄羅斯遠東）活傳統（來源：楚科奇傳統 口傳傳統，Bogoras《The Chukchee》1907、Czaplicka《Shamanism in Siberia》；Kanoirgin・卡諾伊爾金天頂相（仁慈 vairgit 之首） NPC-only，永不做怪／寵／血條，守門講述者；入冊嘅係裂境相形，唔代表任何真實社群；獻納只係遊戲貨幣（玉），零獻祭，真實儀式同受限知識永不模擬、永不收錄）「楚科奇裂境」鴉羽潮＋極星共鳴 =================
 A. 鴉羽潮 RAVEN-FEATHER TIDE CHUKCHI171.yayu171（YAYU171）子常數表：每 yayu171.cycleS 秒一輪 — 鴉羽壓 yayu171.pressureS 秒（窗外玩家受鴉羽壓 yayu171.dps/秒，採晨 yayu171.gearDps/秒、極星符 yayu171.runeDps/秒，齊備取低者）、預警 yayu171.teleS 秒（守晨 yayu171.gearTeleS 秒，預警拉長嗰陣壓力段相應縮短，一輪恆 yayu171.cycleS 秒）、潮窗 yayu171.windowS 秒；窗內擊殺楚科奇系掉鴉羽珠 +yayu171.beadJade 玉，窗內鴉羽壓恆 0，未開門恆 0，印明。巢主另有鴉翼重撲：每 yayu171.cooldownS 秒以佢身為心現 telegraph 環（半徑 yayu171.radius，極星符 yayu171.runeRadius）yayu171.blastTeleS 秒（守晨 yayu171.gearBlastTeleS 秒）；環內 yayu171.blastDmg 傷（採晨 yayu171.gearBlastDmg），環外安全。重擊（dmg≥heavyDmg）telegraph 期間 HUD＋怪身出 ⚠重擊具名警告 pill。boss 招式表 bossMoveList171 由 CHUKCHI171 插值印喺巢穴卡同地區圖鑑（招名＋傷害＋蓄力秒，印＝計）。
@@ -40386,31 +39294,7 @@ function chukchiBodyPill171(e){ if(!e||e.dead) return null; const c=(G)?G.chukch
   if(isChukchi171Type(e.type)&&chukchiYayuPhase171()==="tele") return "鴉羽潮預警・潮窗將至";
   return null; }
 function chukchiBreakTable171(){ return _nhBreakTable(MONSTER_CORE.kurkil171,()=>CHUKCHI171.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Kurkil・庫爾基爾・裂境相三處 — 鴉喙（外殼部位，唔入袋）、鴉紋（可破弱點部位）、晨紋（外殼部位，唔入袋）；鴉紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖晨信物歸楚科奇裂境巢穴，圖鑑完成獎勵 +"," 玉＋楚科奇符歸楚科奇區域頁。"); }
-function chukchi171Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=chukchiState171(); if(!c) return;
-  const p=G.player; const open=chukchiGateOpen171();
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(e.type==="kurkil171"){ e.kurkil171Cd=Math.max(0,(e.kurkil171Cd||0)-dt);
-      if(!c.blast && e.kurkil171Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,t:yayuBlastTeleS171()}; e.kurkil171Cd=CHUKCHI171.yayu171.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) yayuBlastResolve171(st,p); } }
-  if(open && p && p.hp>0 && chukchiYayuPhase171()!=="window"){ c.yayuAcc=(c.yayuAcc||0)+yayuDps171()*dt; const whole=Math.floor(c.yayuAcc); if(whole>0){ c.yayuAcc-=whole; chukchiHurt171(whole,"鴉羽壓","#fdf0dc"); } }
-  if(!c.riteDone && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_聖晨信物")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="kurkil171");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=CHUKCHI171.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.chukchiRiteDone171=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,CHUKCHI171.rite.stunS);
-        dmgNum(b.x,b.y-64,"楚科奇式・獻鴉羽珠靜候 "+CHUKCHI171.rite.channelS+"s 滿・巢主停滯 "+CHUKCHI171.rite.stunS+"s","#fdf0dc",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("yayu171Wrap"), fCh=document.getElementById("yayu171Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=chukchiYayuPhase171(), left=yayuPhaseLeftS171();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺楚科奇系掉鴉羽珠 +"+CHUKCHI171.yayu171.beadJade+" 玉・鴉羽壓 0") : ph==="tele"? ("鴉羽潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+yayuTeleS171()+" 秒）") : ("鴉羽壓 "+left.toFixed(1)+"s — 窗外 "+yayuDps171()+"/秒"); } }
-  const el=document.getElementById("jixing171Wrap"), ch=document.getElementById("jixing171Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・鴉翼重撲 "+c.blast.t.toFixed(1)+"s・"+CHUKCHI171.yayu171.blastDmg+" 傷・環外安全");
-    if(open && jixingLayers171()>0) parts.push("極星層 "+jixingLayers171()+"/"+jixingCap171()+"・傷 +"+Math.round(jixingLayers171()*CHUKCHI171.jixing171.perDmg*100)+"%・移速 +"+Math.round(jixingLayers171()*CHUKCHI171.jixing171.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function chukchi171Tick(dt){ try{ return _nhTickRiteA(dt,()=>chukchiState171(),()=>chukchiGateOpen171(),"kurkil171","kurkil171Cd",()=>yayuBlastTeleS171(),()=>CHUKCHI171.yayu171,(a,b)=>yayuBlastResolve171(a,b),()=>chukchiYayuPhase171(),"yayuAcc",()=>yayuDps171(),(a,b,c)=>chukchiHurt171(a,b,c),"鴉羽壓","#fdf0dc","uniq_聖晨信物",()=>CHUKCHI171.rite,"chukchiRiteDone171","楚科奇式・獻鴉羽珠靜候 ","yayu171Wrap","yayu171Chip",()=>yayuPhaseLeftS171(),"潮窗 ","s — 擊殺楚科奇系掉鴉羽珠 +"," 玉・鴉羽壓 0","鴉羽潮預警 ","s — 潮窗將至（預警 ",()=>yayuTeleS171(),"鴉羽壓 ","jixing171Wrap","jixing171Chip","⚠重擊・鴉翼重撲 ",()=>jixingLayers171(),"極星層 ",()=>jixingCap171(),()=>CHUKCHI171.jixing171); }catch(err){} }
 
 /* ================= WAVE-170-KHANTY — 漢特 Khanty（Ob-Ugric）活傳統（來源：漢特／曼西傳統 口傳傳統；Numi-Torum・努姆托魯姆天空神 NPC-only，永不做怪／寵／血條，守門講述者；入冊嘅係裂境相形，唔代表任何真實社群；獻納只係遊戲貨幣（玉），零獻祭，真實儀式同受限知識永不模擬、永不收錄）「漢特裂境」白馬潮＋鄂靈共鳴 =================
 A. 白馬潮 WHITE-HORSE TIDE KHANTY170.baima170（BAIMA170）子常數表：每 baima170.cycleS 秒一輪 — 潮壓 baima170.pressureS 秒（窗外玩家受潮壓 baima170.dps/秒，採鄂 baima170.gearDps/秒、鄂靈符 baima170.runeDps/秒，齊備取低者）、預警 baima170.teleS 秒（守鄂 baima170.gearTeleS 秒，預警拉長嗰陣壓力段相應縮短，一輪恆 baima170.cycleS 秒）、潮窗 baima170.windowS 秒；窗內擊殺漢特系掉白馬珠 +baima170.beadJade 玉，窗內潮壓恆 0，未開門恆 0，印明。巢主另有白馬重踏：每 baima170.cooldownS 秒以佢身為心現 telegraph 環（半徑 baima170.radius，鄂靈符 baima170.runeRadius）baima170.blastTeleS 秒（守鄂 baima170.gearBlastTeleS 秒）；環內 baima170.blastDmg 傷（採鄂 baima170.gearBlastDmg），環外安全。重擊（dmg≥heavyDmg）telegraph 期間 HUD＋怪身出 ⚠重擊具名警告 pill。boss 招式表 bossMoveList170 由 KHANTY170 插值印喺巢穴卡同地區圖鑑（招名＋傷害＋蓄力秒，印＝計）。
@@ -40473,31 +39357,7 @@ function khantyBodyPill170(e){ if(!e||e.dead) return null; const c=(G)?G.khanty1
   if(isKhanty170Type(e.type)&&khantyBaimaPhase170()==="tele") return "白馬潮預警・潮窗將至";
   return null; }
 function khantyBreakTable170(){ return _nhBreakTable(MONSTER_CORE.mirsusnekhum170,()=>KHANTY170.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Mir-Susne-Khum・米爾蘇斯涅胡姆・裂境相三處 — 白馬角（外殼部位，唔入袋）、白馬紋（可破弱點部位）、鄂紋（外殼部位，唔入袋）；白馬紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖鄂信物歸漢特裂境巢穴，圖鑑完成獎勵 +"," 玉＋漢特符歸漢特區域頁。"); }
-function khanty170Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=khantyState170(); if(!c) return;
-  const p=G.player; const open=khantyGateOpen170();
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(e.type==="mirsusnekhum170"){ e.mirsusnekhum170Cd=Math.max(0,(e.mirsusnekhum170Cd||0)-dt);
-      if(!c.blast && e.mirsusnekhum170Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,t:baimaBlastTeleS170()}; e.mirsusnekhum170Cd=KHANTY170.baima170.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) baimaBlastResolve170(st,p); } }
-  if(open && p && p.hp>0 && khantyBaimaPhase170()!=="window"){ c.baimaAcc=(c.baimaAcc||0)+baimaDps170()*dt; const whole=Math.floor(c.baimaAcc); if(whole>0){ c.baimaAcc-=whole; khantyHurt170(whole,"潮壓","#e8f0f8"); } }
-  if(!c.riteDone && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_聖鄂信物")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="mirsusnekhum170");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=KHANTY170.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.khantyRiteDone170=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,KHANTY170.rite.stunS);
-        dmgNum(b.x,b.y-64,"漢特式・獻白馬珠靜候 "+KHANTY170.rite.channelS+"s 滿・巢主停滯 "+KHANTY170.rite.stunS+"s","#e8f0f8",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("baima170Wrap"), fCh=document.getElementById("baima170Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=khantyBaimaPhase170(), left=baimaPhaseLeftS170();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺漢特系掉白馬珠 +"+KHANTY170.baima170.beadJade+" 玉・潮壓 0") : ph==="tele"? ("白馬潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+baimaTeleS170()+" 秒）") : ("潮壓 "+left.toFixed(1)+"s — 窗外 "+baimaDps170()+"/秒"); } }
-  const el=document.getElementById("eling170Wrap"), ch=document.getElementById("eling170Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・白馬重踏 "+c.blast.t.toFixed(1)+"s・"+KHANTY170.baima170.blastDmg+" 傷・環外安全");
-    if(open && elingLayers170()>0) parts.push("鄂靈層 "+elingLayers170()+"/"+elingCap170()+"・傷 +"+Math.round(elingLayers170()*KHANTY170.eling170.perDmg*100)+"%・移速 +"+Math.round(elingLayers170()*KHANTY170.eling170.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function khanty170Tick(dt){ try{ return _nhTickRiteA(dt,()=>khantyState170(),()=>khantyGateOpen170(),"mirsusnekhum170","mirsusnekhum170Cd",()=>baimaBlastTeleS170(),()=>KHANTY170.baima170,(a,b)=>baimaBlastResolve170(a,b),()=>khantyBaimaPhase170(),"baimaAcc",()=>baimaDps170(),(a,b,c)=>khantyHurt170(a,b,c),"潮壓","#e8f0f8","uniq_聖鄂信物",()=>KHANTY170.rite,"khantyRiteDone170","漢特式・獻白馬珠靜候 ","baima170Wrap","baima170Chip",()=>baimaPhaseLeftS170(),"潮窗 ","s — 擊殺漢特系掉白馬珠 +"," 玉・潮壓 0","白馬潮預警 ","s — 潮窗將至（預警 ",()=>baimaTeleS170(),"潮壓 ","eling170Wrap","eling170Chip","⚠重擊・白馬重踏 ",()=>elingLayers170(),"鄂靈層 ",()=>elingCap170(),()=>KHANTY170.eling170); }catch(err){} }
 
 /* ================= WAVE-169-UDMURT — 烏德穆爾特 Udmurt（Volga Finno-Ugric）活傳統（來源：烏德穆爾特異教 口傳傳統；Inmar・因馬爾天空神 NPC-only，永不做怪／寵／血條，守門講述者；入冊嘅係裂境相形，唔代表任何真實社群；獻納只係遊戲貨幣（玉），零獻祭，真實儀式同受限知識永不模擬、永不收錄）「烏德穆爾特裂境」烏德穆爾特潮＋林心共鳴 =================
 A. 烏德穆爾特潮 UDMURT TIDE UDMURT169.songchao169（SONGCHAO169）子常數表：每 songchao169.cycleS 秒一輪 — 松壓 songchao169.pressureS 秒（窗外玩家受松壓 songchao169.dps/秒，採松 songchao169.gearDps/秒、松靈符 songchao169.runeDps/秒，齊備取低者）、預警 songchao169.teleS 秒（守松 songchao169.gearTeleS 秒，預警拉長嗰陣壓力段相應縮短，一輪恆 songchao169.cycleS 秒）、潮窗 songchao169.windowS 秒；窗內擊殺烏德穆爾特系掉松珠 +songchao169.beadJade 玉，窗內松壓恆 0，未開門恆 0，印明。巢主另有基爾德辛重爆：每 songchao169.cooldownS 秒以佢身為心現 telegraph 環（半徑 songchao169.radius，松靈符 songchao169.runeRadius）songchao169.blastTeleS 秒（守松 songchao169.gearBlastTeleS 秒）；環內 songchao169.blastDmg 傷（採松 songchao169.gearBlastDmg），環外安全。重擊（dmg≥heavyDmg）telegraph 期間 HUD＋怪身出 ⚠重擊具名警告 pill。boss 招式表 bossMoveList169 由 UDMURT169 插值印喺巢穴卡同地區圖鑑（招名＋傷害＋蓄力秒，印＝計）。
@@ -40560,31 +39420,7 @@ function udmurtBodyPill169(e){ if(!e||e.dead) return null; const c=(G)?G.udmurt1
   if(isUdmurt169Type(e.type)&&udmurtSongchaoPhase169()==="tele") return "烏德穆爾特潮預警・潮窗將至";
   return null; }
 function udmurtBreakTable169(){ return _nhBreakTable(MONSTER_CORE.kyldysin169,()=>UDMURT169.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Kyldysin・基爾德辛・裂境相三處 — 松冠角（外殼部位，唔入袋）、松冠紋（可破弱點部位）、松紋（外殼部位，唔入袋）；松冠紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖樹信物歸烏德穆爾特裂境巢穴，圖鑑完成獎勵 +"," 玉＋烏德穆爾特符歸烏德穆爾特區域頁。"); }
-function udmurt169Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=udmurtState169(); if(!c) return;
-  const p=G.player; const open=udmurtGateOpen169();
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(e.type==="kyldysin169"){ e.kyldysin169Cd=Math.max(0,(e.kyldysin169Cd||0)-dt);
-      if(!c.blast && e.kyldysin169Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,t:songchaoBlastTeleS169()}; e.kyldysin169Cd=UDMURT169.songchao169.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) songchaoBlastResolve169(st,p); } }
-  if(open && p && p.hp>0 && udmurtSongchaoPhase169()!=="window"){ c.songchaoAcc=(c.songchaoAcc||0)+songchaoDps169()*dt; const whole=Math.floor(c.songchaoAcc); if(whole>0){ c.songchaoAcc-=whole; udmurtHurt169(whole,"松壓","#e4f0c8"); } }
-  if(!c.riteDone && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_聖樹信物")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="kyldysin169");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=UDMURT169.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.udmurtRiteDone169=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,UDMURT169.rite.stunS);
-        dmgNum(b.x,b.y-64,"烏德穆爾特式・獻玉珠靜候 "+UDMURT169.rite.channelS+"s 滿・巢主停滯 "+UDMURT169.rite.stunS+"s","#e4f0c8",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("songchao169Wrap"), fCh=document.getElementById("songchao169Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=udmurtSongchaoPhase169(), left=songchaoPhaseLeftS169();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("潮窗 "+left.toFixed(1)+"s — 擊殺烏德穆爾特系掉松珠 +"+UDMURT169.songchao169.beadJade+" 玉・松壓 0") : ph==="tele"? ("烏德穆爾特潮預警 "+left.toFixed(1)+"s — 潮窗將至（預警 "+songchaoTeleS169()+" 秒）") : ("松壓 "+left.toFixed(1)+"s — 窗外 "+songchaoDps169()+"/秒"); } }
-  const el=document.getElementById("linxin169Wrap"), ch=document.getElementById("linxin169Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・基爾德辛重爆 "+c.blast.t.toFixed(1)+"s・"+UDMURT169.songchao169.blastDmg+" 傷・環外安全");
-    if(open && linxinLayers169()>0) parts.push("林心層 "+linxinLayers169()+"/"+linxinCap169()+"・傷 +"+Math.round(linxinLayers169()*UDMURT169.linxin169.perDmg*100)+"%・移速 +"+Math.round(linxinLayers169()*UDMURT169.linxin169.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function udmurt169Tick(dt){ try{ return _nhTickRiteA(dt,()=>udmurtState169(),()=>udmurtGateOpen169(),"kyldysin169","kyldysin169Cd",()=>songchaoBlastTeleS169(),()=>UDMURT169.songchao169,(a,b)=>songchaoBlastResolve169(a,b),()=>udmurtSongchaoPhase169(),"songchaoAcc",()=>songchaoDps169(),(a,b,c)=>udmurtHurt169(a,b,c),"松壓","#e4f0c8","uniq_聖樹信物",()=>UDMURT169.rite,"udmurtRiteDone169","烏德穆爾特式・獻玉珠靜候 ","songchao169Wrap","songchao169Chip",()=>songchaoPhaseLeftS169(),"潮窗 ","s — 擊殺烏德穆爾特系掉松珠 +"," 玉・松壓 0","烏德穆爾特潮預警 ","s — 潮窗將至（預警 ",()=>songchaoTeleS169(),"松壓 ","linxin169Wrap","linxin169Chip","⚠重擊・基爾德辛重爆 ",()=>linxinLayers169(),"林心層 ",()=>linxinCap169(),()=>UDMURT169.linxin169); }catch(err){} }
 
 
 /* ================= WAVE-168-MORDVIN — 莫爾多瓦 Mordvin（Erzya, Volga Finno-Ugric）活傳統（來源：莫爾多瓦異教 口傳傳統；Nishke・尼什克天空神 NPC-only，永不做怪／寵／血條，守門講述者；入冊嘅係裂境相形，唔代表任何真實社群；獻納只係遊戲貨幣（玉），零獻祭，真實儀式同受限知識永不模擬、永不收錄）「莫爾多瓦裂境」蕨花潮＋蕨靈共鳴 =================
@@ -40648,31 +39484,7 @@ function mordvinBodyPill168(e){ if(!e||e.dead) return null; const c=(G)?G.mordvi
   if(isMordvin168Type(e.type)&&mordvinJuehuaPhase168()==="tele") return "蕨花潮預警・花窗將至";
   return null; }
 function mordvinBreakTable168(){ return _nhBreakTable(MONSTER_CORE.virava168,()=>MORDVIN168.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Vir-ava・維爾阿瓦・裂境相三處 — 蕨冠角（外殼部位，唔入袋）、蕨冠紋（可破弱點部位）、蕨紋（外殼部位，唔入袋）；蕨冠紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖蕨信物歸莫爾多瓦裂境巢穴，圖鑑完成獎勵 +"," 玉＋莫爾多瓦符歸莫爾多瓦區域頁。"); }
-function mordvin168Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=mordvinState168(); if(!c) return;
-  const p=G.player; const open=mordvinGateOpen168();
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(e.type==="virava168"){ e.virava168Cd=Math.max(0,(e.virava168Cd||0)-dt);
-      if(!c.blast && e.virava168Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,t:juehuaBlastTeleS168()}; e.virava168Cd=MORDVIN168.juehua168.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) juehuaBlastResolve168(st,p); } }
-  if(open && p && p.hp>0 && mordvinJuehuaPhase168()!=="window"){ c.juehuaAcc=(c.juehuaAcc||0)+juehuaDps168()*dt; const whole=Math.floor(c.juehuaAcc); if(whole>0){ c.juehuaAcc-=whole; mordvinHurt168(whole,"蕨花壓","#e4f0c8"); } }
-  if(!c.riteDone && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_聖蕨信物")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="virava168");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=MORDVIN168.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.mordvinRiteDone168=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,MORDVIN168.rite.stunS);
-        dmgNum(b.x,b.y-64,"莫爾多瓦式・獻玉珠靜候 "+MORDVIN168.rite.channelS+"s 滿・巢主停滯 "+MORDVIN168.rite.stunS+"s","#e4f0c8",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("juehua168Wrap"), fCh=document.getElementById("juehua168Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=mordvinJuehuaPhase168(), left=juehuaPhaseLeftS168();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("花窗 "+left.toFixed(1)+"s — 擊殺莫爾多瓦系掉蕨花珠 +"+MORDVIN168.juehua168.beadJade+" 玉・蕨花壓 0") : ph==="tele"? ("蕨花潮預警 "+left.toFixed(1)+"s — 花窗將至（預警 "+juehuaTeleS168()+" 秒）") : ("蕨花壓 "+left.toFixed(1)+"s — 窗外 "+juehuaDps168()+"/秒"); } }
-  const el=document.getElementById("jueling168Wrap"), ch=document.getElementById("jueling168Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・維爾阿瓦重爆 "+c.blast.t.toFixed(1)+"s・"+MORDVIN168.juehua168.blastDmg+" 傷・環外安全");
-    if(open && juelingLayers168()>0) parts.push("蕨靈層 "+juelingLayers168()+"/"+juelingCap168()+"・傷 +"+Math.round(juelingLayers168()*MORDVIN168.jueling168.perDmg*100)+"%・移速 +"+Math.round(juelingLayers168()*MORDVIN168.jueling168.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function mordvin168Tick(dt){ try{ return _nhTickRiteA(dt,()=>mordvinState168(),()=>mordvinGateOpen168(),"virava168","virava168Cd",()=>juehuaBlastTeleS168(),()=>MORDVIN168.juehua168,(a,b)=>juehuaBlastResolve168(a,b),()=>mordvinJuehuaPhase168(),"juehuaAcc",()=>juehuaDps168(),(a,b,c)=>mordvinHurt168(a,b,c),"蕨花壓","#e4f0c8","uniq_聖蕨信物",()=>MORDVIN168.rite,"mordvinRiteDone168","莫爾多瓦式・獻玉珠靜候 ","juehua168Wrap","juehua168Chip",()=>juehuaPhaseLeftS168(),"花窗 ","s — 擊殺莫爾多瓦系掉蕨花珠 +"," 玉・蕨花壓 0","蕨花潮預警 ","s — 花窗將至（預警 ",()=>juehuaTeleS168(),"蕨花壓 ","jueling168Wrap","jueling168Chip","⚠重擊・維爾阿瓦重爆 ",()=>juelingLayers168(),"蕨靈層 ",()=>juelingCap168(),()=>MORDVIN168.jueling168); }catch(err){} }
 
 
 /* ================= WAVE-167-CHUVASH — 楚瓦什 Chuvash（Volga Turkic pagan tradition）活傳統（來源：楚瓦什異教 口傳傳統；Keremet・柯雷梅特 NPC-only，永不做怪／寵／血條，守門講述者；入冊嘅係裂境相形，唔代表任何真實社群；獻納只係遊戲貨幣（玉），零獻祭，真實儀式同受限知識永不模擬、永不收錄）「楚瓦什裂境」夢魘潮＋林靈共鳴 =================
@@ -40736,31 +39548,7 @@ function chuvashBodyPill167(e){ if(!e||e.dead) return null; const c=(G)?G.chuvas
   if(isChuvash167Type(e.type)&&chuvashMengchaoPhase167()==="tele") return "夢魘潮預警・夢窗將至";
   return null; }
 function chuvashBreakTable167(){ return _nhBreakTable(MONSTER_CORE.arsuri167,()=>CHUVASH167.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Arśuri・阿爾舒里・裂境相三處 — 林冠角（外殼部位，唔入袋）、林冠紋（可破弱點部位）、苔紋（外殼部位，唔入袋）；林冠紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物聖林信物歸楚瓦什裂境巢穴，圖鑑完成獎勵 +"," 玉＋楚瓦什符歸楚瓦什區域頁。"); }
-function chuvash167Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=chuvashState167(); if(!c) return;
-  const p=G.player; const open=chuvashGateOpen167();
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(e.type==="arsuri167"){ e.arsuri167Cd=Math.max(0,(e.arsuri167Cd||0)-dt);
-      if(!c.blast && e.arsuri167Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,t:mengchaoBlastTeleS167()}; e.arsuri167Cd=CHUVASH167.mengchao167.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) mengchaoBlastResolve167(st,p); } }
-  if(open && p && p.hp>0 && chuvashMengchaoPhase167()!=="window"){ c.mengchaoAcc=(c.mengchaoAcc||0)+mengchaoDps167()*dt; const whole=Math.floor(c.mengchaoAcc); if(whole>0){ c.mengchaoAcc-=whole; chuvashHurt167(whole,"夢魘壓","#e4f0c8"); } }
-  if(!c.riteDone && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_聖林信物")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="arsuri167");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=CHUVASH167.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.chuvashRiteDone167=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,CHUVASH167.rite.stunS);
-        dmgNum(b.x,b.y-64,"楚瓦什式・獻玉珠靜候 "+CHUVASH167.rite.channelS+"s 滿・巢主停滯 "+CHUVASH167.rite.stunS+"s","#e4f0c8",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("mengchao167Wrap"), fCh=document.getElementById("mengchao167Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=chuvashMengchaoPhase167(), left=mengchaoPhaseLeftS167();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("夢窗 "+left.toFixed(1)+"s — 擊殺楚瓦什系掉夢魘珠 +"+CHUVASH167.mengchao167.beadJade+" 玉・夢魘壓 0") : ph==="tele"? ("夢魘潮預警 "+left.toFixed(1)+"s — 夢窗將至（預警 "+mengchaoTeleS167()+" 秒）") : ("夢魘壓 "+left.toFixed(1)+"s — 窗外 "+mengchaoDps167()+"/秒"); } }
-  const el=document.getElementById("linling167Wrap"), ch=document.getElementById("linling167Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・阿爾舒里重爆 "+c.blast.t.toFixed(1)+"s・"+CHUVASH167.mengchao167.blastDmg+" 傷・環外安全");
-    if(open && linlingLayers167()>0) parts.push("林靈層 "+linlingLayers167()+"/"+linlingCap167()+"・傷 +"+Math.round(linlingLayers167()*CHUVASH167.linling167.perDmg*100)+"%・移速 +"+Math.round(linlingLayers167()*CHUVASH167.linling167.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function chuvash167Tick(dt){ try{ return _nhTickRiteA(dt,()=>chuvashState167(),()=>chuvashGateOpen167(),"arsuri167","arsuri167Cd",()=>mengchaoBlastTeleS167(),()=>CHUVASH167.mengchao167,(a,b)=>mengchaoBlastResolve167(a,b),()=>chuvashMengchaoPhase167(),"mengchaoAcc",()=>mengchaoDps167(),(a,b,c)=>chuvashHurt167(a,b,c),"夢魘壓","#e4f0c8","uniq_聖林信物",()=>CHUVASH167.rite,"chuvashRiteDone167","楚瓦什式・獻玉珠靜候 ","mengchao167Wrap","mengchao167Chip",()=>mengchaoPhaseLeftS167(),"夢窗 ","s — 擊殺楚瓦什系掉夢魘珠 +"," 玉・夢魘壓 0","夢魘潮預警 ","s — 夢窗將至（預警 ",()=>mengchaoTeleS167(),"夢魘壓 ","linling167Wrap","linling167Chip","⚠重擊・阿爾舒里重爆 ",()=>linlingLayers167(),"林靈層 ",()=>linlingCap167(),()=>CHUVASH167.linling167); }catch(err){} }
 
 
 /* ================= WAVE-166-MANCHU — 滿洲 Manchu（Manchu, Great Tianchis）活傳統（來源：滿洲薩滿 口傳傳統；Nishan・尼山薩滿 NPC-only，永不做怪／寵／血條，守門講述者；入冊嘅係裂境相形，唔代表任何真實社群；獻納只係遊戲貨幣（玉），零獻祭，真實儀式同受限知識永不模擬、永不收錄）「滿洲裂境」天池潮＋鵲靈共鳴 =================
@@ -40824,31 +39612,7 @@ function manchuBodyPill166(e){ if(!e||e.dead) return null; const c=(G)?G.manchu1
   if(isManchu166Type(e.type)&&manchuTianchiPhase166()==="tele") return "天池潮預警・池窗將至";
   return null; }
 function manchuBreakTable166(){ return _nhBreakTable(MONSTER_CORE.ilmunhan166,()=>MANCHU166.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Ilmunhan・伊爾門汗・裂境相三處 — 冥門角（外殼部位，唔入袋）、冥門紋（可破弱點部位）、池紋（外殼部位，唔入袋）；冥門紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物紅果信物歸滿洲裂境巢穴，圖鑑完成獎勵 +"," 玉＋滿洲符歸滿洲區域頁。"); }
-function manchu166Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=manchuState166(); if(!c) return;
-  const p=G.player; const open=manchuGateOpen166();
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(e.type==="ilmunhan166"){ e.ilmunhan166Cd=Math.max(0,(e.ilmunhan166Cd||0)-dt);
-      if(!c.blast && e.ilmunhan166Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,t:tianchiBlastTeleS166()}; e.ilmunhan166Cd=MANCHU166.tianchi166.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) tianchiBlastResolve166(st,p); } }
-  if(open && p && p.hp>0 && manchuTianchiPhase166()!=="window"){ c.tianchiAcc=(c.tianchiAcc||0)+tianchiDps166()*dt; const whole=Math.floor(c.tianchiAcc); if(whole>0){ c.tianchiAcc-=whole; manchuHurt166(whole,"天池寒壓","#c8f0f4"); } }
-  if(!c.riteDone && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_紅果信物")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="ilmunhan166");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=MANCHU166.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.manchuRiteDone166=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,MANCHU166.rite.stunS);
-        dmgNum(b.x,b.y-64,"滿洲式・獻玉珠靜候 "+MANCHU166.rite.channelS+"s 滿・巢主停滯 "+MANCHU166.rite.stunS+"s","#c8f0f4",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("tianchi166Wrap"), fCh=document.getElementById("tianchi166Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=manchuTianchiPhase166(), left=tianchiPhaseLeftS166();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("池窗 "+left.toFixed(1)+"s — 擊殺滿洲系掉紅果珠 +"+MANCHU166.tianchi166.beadJade+" 玉・天池寒壓 0") : ph==="tele"? ("天池潮預警 "+left.toFixed(1)+"s — 池窗將至（預警 "+tianchiTeleS166()+" 秒）") : ("天池寒壓 "+left.toFixed(1)+"s — 窗外 "+tianchiDps166()+"/秒"); } }
-  const el=document.getElementById("magpie166Wrap"), ch=document.getElementById("magpie166Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・伊爾門重爆 "+c.blast.t.toFixed(1)+"s・"+MANCHU166.tianchi166.blastDmg+" 傷・環外安全");
-    if(open && magpieLayers166()>0) parts.push("鵲靈層 "+magpieLayers166()+"/"+magpieCap166()+"・傷 +"+Math.round(magpieLayers166()*MANCHU166.magpie166.perDmg*100)+"%・移速 +"+Math.round(magpieLayers166()*MANCHU166.magpie166.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function manchu166Tick(dt){ try{ return _nhTickRiteA(dt,()=>manchuState166(),()=>manchuGateOpen166(),"ilmunhan166","ilmunhan166Cd",()=>tianchiBlastTeleS166(),()=>MANCHU166.tianchi166,(a,b)=>tianchiBlastResolve166(a,b),()=>manchuTianchiPhase166(),"tianchiAcc",()=>tianchiDps166(),(a,b,c)=>manchuHurt166(a,b,c),"天池寒壓","#c8f0f4","uniq_紅果信物",()=>MANCHU166.rite,"manchuRiteDone166","滿洲式・獻玉珠靜候 ","tianchi166Wrap","tianchi166Chip",()=>tianchiPhaseLeftS166(),"池窗 ","s — 擊殺滿洲系掉紅果珠 +"," 玉・天池寒壓 0","天池潮預警 ","s — 池窗將至（預警 ",()=>tianchiTeleS166(),"天池寒壓 ","magpie166Wrap","magpie166Chip","⚠重擊・伊爾門重爆 ",()=>magpieLayers166(),"鵲靈層 ",()=>magpieCap166(),()=>MANCHU166.magpie166); }catch(err){} }
 
 
 /* ================= WAVE-165-OJIBWE — 奧吉布瓦 Ojibwe（Anishinaabe, Great Lakes）活傳統（來源：奧吉布瓦／Anishinaabe 口傳傳統；Nanabozho・納納博佐 NPC-only，永不做怪／寵／血條，守門講述者；入冊嘅係裂境相形，唔代表任何真實社群；獻納只係遊戲貨幣（玉），零獻祭，真實儀式同受限知識永不模擬、永不收錄）「水下豹裂境」大湖潮＋豹魂共鳴 =================
@@ -40912,31 +39676,7 @@ function ojibweBodyPill165(e){ if(!e||e.dead) return null; const c=(G)?G.ojibwe1
   if(isOjibwe165Type(e.type)&&ojibweLakePhase165()==="tele") return "大湖潮預警・湖窗將至";
   return null; }
 function ojibweBreakTable165(){ return _nhBreakTable(MONSTER_CORE.mishipeshu165,()=>OJIBWE165.codex.jade,"<b style='color:var(--gold)'>破位表</b>：Mishipeshu・密西皮舒・裂境相三處 — 湖豹角（外殼部位，唔入袋）、湖豹紋（可破弱點部位）、湖紋（外殼部位，唔入袋）；湖豹紋血＝本體 ×","（core 本體 ","）；獎勵歸屬：巢穴追逐物水豹信物歸水下豹裂境巢穴，圖鑑完成獎勵 +"," 玉＋奧吉布瓦符歸奧吉布瓦區域頁。"); }
-function ojibwe165Tick(dt){ try{
-  if(!G||!G.enemies) return; const c=ojibweState165(); if(!c) return;
-  const p=G.player; const open=ojibweGateOpen165();
-  for(const e of G.enemies){ if(!e||e.dead) continue;
-    if(e.type==="mishipeshu165"){ e.mishipeshu165Cd=Math.max(0,(e.mishipeshu165Cd||0)-dt);
-      if(!c.blast && e.mishipeshu165Cd<=0 && p && p.hp>0){ c.blast={x:e.x,y:e.y,t:lakeBlastTeleS165()}; e.mishipeshu165Cd=OJIBWE165.lake165.cooldownS; } } }
-  if(c.blast){ c.blast.t-=dt; if(c.blast.t<=0){ const st=c.blast; c.blast=null; if(p&&p.hp>0) lakeBlastResolve165(st,p); } }
-  if(open && p && p.hp>0 && ojibweLakePhase165()!=="window"){ c.lakeAcc=(c.lakeAcc||0)+lakeDps165()*dt; const whole=Math.floor(c.lakeAcc); if(whole>0){ c.lakeAcc-=whole; ojibweHurt165(whole,"湖水壓力","#c8f0f4"); } }
-  if(!c.riteDone && G.weapons && G.weapons.some(w=>w&&w.key==="uniq_水豹信物")){
-    const b=G.enemies.find(e=>e&&!e.dead&&e.type==="mishipeshu165");
-    if(b){ c.riteChannel=(c.riteChannel||0)+dt;
-      if(c.riteChannel>=OJIBWE165.rite.channelS){ c.riteDone=1; c.riteChannel=0; if(SAVE){ SAVE.ojibweRiteDone165=1; persistSave(); }
-        b.stunT=Math.max(b.stunT||0,OJIBWE165.rite.stunS);
-        dmgNum(b.x,b.y-64,"水豹式・獻玉珠吟唱 "+OJIBWE165.rite.channelS+"s 滿・巢主停滯 "+OJIBWE165.rite.stunS+"s","#c8f0f4",true); } }
-    else c.riteChannel=0; }
-  else if(!c.riteDone) c.riteChannel=0;
-  const fEl=document.getElementById("lake165Wrap"), fCh=document.getElementById("lake165Chip");
-  if(fEl&&fCh){ if(!open){ fEl.style.display="none"; } else { const ph=ojibweLakePhase165(), left=lakePhaseLeftS165();
-    fEl.style.display=""; fCh.textContent= ph==="window"? ("湖窗 "+left.toFixed(1)+"s — 擊殺奧吉布瓦系掉湖珠 +"+OJIBWE165.lake165.beadJade+" 玉・湖水壓力 0") : ph==="tele"? ("大湖潮預警 "+left.toFixed(1)+"s — 湖窗將至（預警 "+lakeTeleS165()+" 秒）") : ("湖水壓力 "+left.toFixed(1)+"s — 窗外 "+lakeDps165()+"/秒"); } }
-  const el=document.getElementById("panther165Wrap"), ch=document.getElementById("panther165Chip");
-  if(el&&ch){ const parts=[];
-    if(c.blast) parts.push("⚠重擊・湖嘯重爆 "+c.blast.t.toFixed(1)+"s・"+OJIBWE165.lake165.blastDmg+" 傷・環外安全");
-    if(open && pantherLayers165()>0) parts.push("豹魂層 "+pantherLayers165()+"/"+pantherCap165()+"・傷 +"+Math.round(pantherLayers165()*OJIBWE165.panther165.perDmg*100)+"%・移速 +"+Math.round(pantherLayers165()*OJIBWE165.panther165.perSpd*100)+"%");
-    if(!parts.length){ el.style.display="none"; } else { el.style.display=""; ch.textContent=parts.join(" "); } }
-}catch(err){} }
+function ojibwe165Tick(dt){ try{ return _nhTickRiteA(dt,()=>ojibweState165(),()=>ojibweGateOpen165(),"mishipeshu165","mishipeshu165Cd",()=>lakeBlastTeleS165(),()=>OJIBWE165.lake165,(a,b)=>lakeBlastResolve165(a,b),()=>ojibweLakePhase165(),"lakeAcc",()=>lakeDps165(),(a,b,c)=>ojibweHurt165(a,b,c),"湖水壓力","#c8f0f4","uniq_水豹信物",()=>OJIBWE165.rite,"ojibweRiteDone165","水豹式・獻玉珠吟唱 ","lake165Wrap","lake165Chip",()=>lakePhaseLeftS165(),"湖窗 ","s — 擊殺奧吉布瓦系掉湖珠 +"," 玉・湖水壓力 0","大湖潮預警 ","s — 湖窗將至（預警 ",()=>lakeTeleS165(),"湖水壓力 ","panther165Wrap","panther165Chip","⚠重擊・湖嘯重爆 ",()=>pantherLayers165(),"豹魂層 ",()=>pantherCap165(),()=>OJIBWE165.panther165); }catch(err){} }
 
 
 /* ================= WAVE-164-THRACIAN — 色雷斯古代巴爾幹傳統（Thracian；來源 Herodotus／Ovid／Strabo；Eurydice・歐律狄刻 NPC-only，永不做怪／寵／血條；Thracian Bard・色雷斯歌者守門講述者 NPC；入冊嘅係裂境相形，唔代表任何真實社群；獻納只係遊戲貨幣（玉），零獻祭，俄耳甫斯冥界之行係故事唔係儀式，唔模擬任何活儀式）「色雷斯裂境」俄耳甫斯之琴＋月狩 =================
