@@ -10890,25 +10890,7 @@ kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",e
 function andesStr(k){ return _nhStr(ANDES_STR,k); }
 function andesCellDone(c){return _nhCellGods(c,()=>andesGateOpen());}
 function regionAndesState(){return _nhRegion2(ANDES_CELLS,"inti","viracocha",c=>andesCellDone(c));}
-function regionAndesHtml(){
-const st=regionAndesState();
-let ceremony="";
-if(st.done===st.total && !SAVE.andesRegionDone){ SAVE.andesRegionDone=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned.terracesigil=(SAVE.runes.owned.terracesigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>"+andesStr("done1").split("{total}").join(st.total)+"</b></div>";}
-else if(SAVE.andesRegionDone) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>"+andesStr("done0").split("{total}").join(st.total)+"</div>";
-const godState=andesGateOpen()? andesStr("godOpenGate"): andesStr("godShut");
-return '<span class="px" style="font-size:.52rem;color:#ffe9c9">'+andesStr("title")+'</span>'
-+'<div style="margin-top:.35rem">'+andesStr("progress").replace("{done}", st.done).replace("{total}", st.total)+'</div>'
-+'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+(ANDES_STR.kind[c.kind][LANG]||ANDES_STR.kind[c.kind].zht)+'）</span>').join("")+'</div>'
-+ceremony
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+andesStr("diveTitle")+'</b>：'+diveRuleLine(LANG)+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+andesStr("terraceTitle")+'</b>：'+terraceRuleLine(LANG)+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+andesStr("bossTitle")+'</b>：'+andesStr("bossLine")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+andesStr("fusionTitle")+'</b>：'+andesStr("fusionLine")+'</div>'
-+'<div style="margin-top:.3rem">'+ANDES_NEW.map(id=>'<span class="pill sm" style="margin:0 .25rem .25rem 0">'+MONSTER_CORE[id].name+' '+fusionEdgesOf(id)+'</span>').join("")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+andesStr("godTitle")+'</b>：'+andesStr("godLine")+'</div>'
-+'<div style="margin-top:.35rem">'+andesStr("godState").replace("{st}", godState)+'</div>'
-+'<div style="margin-top:.35rem"><b style="color:var(--gold)">'+andesStr("runeLine")+'</b></div>';
-}
+function regionAndesHtml(){ return _nhRegionCeremony(()=>regionAndesState(),()=>andesStr,()=>andesGateOpen(),()=>ANDES_STR,()=>ANDES_NEW,"andesRegionDone","terracesigil","#ffe9c9","diveTitle",()=>diveRuleLine(LANG),"terraceTitle",()=>terraceRuleLine(LANG)); }
 /* ============ WAVE-21-KALEVALA 地區圖鑑・芬蘭（卡勒瓦拉裂境） — 11 格 completable（7 獸＋2 精英＋巢主＋神頁）
 守門：維納莫寧（卡勒瓦拉編纂史詩主角・敬謹處理 NPC）— 通關安第斯高原（因蒂嗰關之後）或獻納 200 玉（營地神盤）開門，未開門芬蘭獸唔入波次池、洛希唔現身（kalevalaGateOpen 單一出處）。
 行為一對：盧恩歌（RUNE_SONG — 歌者每 6 秒唱・範圍內疊歌層扣攻速；疾風清層；歌聲符／絕弦算子／澄心三路對策）＋三星磨輪（SAMPO_WHEEL — 每 20 秒轉一態・窗口增益；守磨算子／磨符兩路加深）。
@@ -10944,25 +10926,7 @@ kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",e
 function kalevalaStr(k){ return _nhStr(KALEVALA_STR,k); }
 function kalevalaCellDone(c){return _nhCellGods(c,()=>kalevalaGateOpen());}
 function regionKalevalaState(){return _nhRegion2(KALEVALA_CELLS,"vainamoinen","ilmarinen",c=>kalevalaCellDone(c));}
-function regionKalevalaHtml(){
-const st=regionKalevalaState();
-let ceremony="";
-if(st.done===st.total && !SAVE.kalevalaRegionDone){ SAVE.kalevalaRegionDone=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned.songsigil=(SAVE.runes.owned.songsigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>"+kalevalaStr("done1").split("{total}").join(st.total)+"</b></div>";}
-else if(SAVE.kalevalaRegionDone) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>"+kalevalaStr("done0").split("{total}").join(st.total)+"</div>";
-const godState=kalevalaGateOpen()? kalevalaStr("godOpenGate"): kalevalaStr("godShut");
-return '<span class="px" style="font-size:.52rem;color:#dceeff">'+kalevalaStr("title")+'</span>'
-+'<div style="margin-top:.35rem">'+kalevalaStr("progress").replace("{done}", st.done).replace("{total}", st.total)+'</div>'
-+'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+(KALEVALA_STR.kind[c.kind][LANG]||KALEVALA_STR.kind[c.kind].zht)+'）</span>').join("")+'</div>'
-+ceremony
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+kalevalaStr("songTitle")+'</b>：'+songRuleLine(LANG)+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+kalevalaStr("sampoTitle")+'</b>：'+sampoRuleLine(LANG)+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+kalevalaStr("bossTitle")+'</b>：'+kalevalaStr("bossLine")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+kalevalaStr("fusionTitle")+'</b>：'+kalevalaStr("fusionLine")+'</div>'
-+'<div style="margin-top:.3rem">'+KALEVALA_NEW.map(id=>'<span class="pill sm" style="margin:0 .25rem .25rem 0">'+MONSTER_CORE[id].name+' '+fusionEdgesOf(id)+'</span>').join("")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+kalevalaStr("godTitle")+'</b>：'+kalevalaStr("godLine")+'</div>'
-+'<div style="margin-top:.35rem">'+kalevalaStr("godState").replace("{st}", godState)+'</div>'
-+'<div style="margin-top:.35rem"><b style="color:var(--gold)">'+kalevalaStr("runeLine")+'</b></div>';
-}
+function regionKalevalaHtml(){ return _nhRegionCeremony(()=>regionKalevalaState(),()=>kalevalaStr,()=>kalevalaGateOpen(),()=>KALEVALA_STR,()=>KALEVALA_NEW,"kalevalaRegionDone","songsigil","#dceeff","songTitle",()=>songRuleLine(LANG),"sampoTitle",()=>sampoRuleLine(LANG)); }
 /* ================= WAVE-22-MONGOLIA 蒙古地區圖鑑（騰格里裂境・completable 11 格）＋ 草原風／雙生連攜規則行（四語・印＝計） ================= */
 const STEPPE_WIND_STR = { rule:{
   zht:"草原風每 "+STEPPE_WIND.cycleS+" 秒一轉：頭 "+STEPPE_WIND.activeS+" 秒風起 — 草原怪移速 +"+Math.round((STEPPE_WIND.spdMul-1)*100)+"%／攻速 +"+Math.round((STEPPE_WIND.atkMul-1)*100)+"%；轉向前 "+STEPPE_WIND.teleS+" 秒有風向 telegraph（測向算子 +"+STEPPE_WIND.opTeleS+" 秒）。逐風弓（風標）風起窗口內打草原怪 ×"+STEPPE_WIND.mark.toFixed(2)+"；破風每級 +"+Math.round(STEPPE_WIND.gearPct*100)+"%；風符令移速加成減半（+"+Math.round((STEPPE_WIND.spdMul-1)*100*STEPPE_WIND.wardFactor)+"%）。風向印喺 HUD — 企定等風過，或者趁風收割。",
@@ -11005,25 +10969,7 @@ kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",e
 function mongoliaStr(k){ return _nhStr(MONGOLIA_STR,k); }
 function mongoliaCellDone(c){return _nhCellGods(c,()=>mongoliaGateOpen());}
 function regionMongoliaState(){return _nhRegion2(MONGOLIA_CELLS,"tengri","ulgen",c=>mongoliaCellDone(c));}
-function regionMongoliaHtml(){
-const st=regionMongoliaState();
-let ceremony="";
-if(st.done===st.total && !SAVE.mongoliaRegionDone){ SAVE.mongoliaRegionDone=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned.windsigil=(SAVE.runes.owned.windsigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>"+mongoliaStr("done1").split("{total}").join(st.total)+"</b></div>";}
-else if(SAVE.mongoliaRegionDone) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>"+mongoliaStr("done0").split("{total}").join(st.total)+"</div>";
-const godState=mongoliaGateOpen()? mongoliaStr("godOpenGate"): mongoliaStr("godShut");
-return '<span class="px" style="font-size:.52rem;color:#f2d492">'+mongoliaStr("title")+'</span>'
-+'<div style="margin-top:.35rem">'+mongoliaStr("progress").replace("{done}", st.done).replace("{total}", st.total)+'</div>'
-+'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+(MONGOLIA_STR.kind[c.kind][LANG]||MONGOLIA_STR.kind[c.kind].zht)+'）</span>').join("")+'</div>'
-+ceremony
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+mongoliaStr("windTitle")+'</b>：'+windRuleLine(LANG)+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+mongoliaStr("pairTitle")+'</b>：'+pairRuleLine(LANG)+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+mongoliaStr("bossTitle")+'</b>：'+mongoliaStr("bossLine")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+mongoliaStr("fusionTitle")+'</b>：'+mongoliaStr("fusionLine")+'</div>'
-+'<div style="margin-top:.3rem">'+MONGOLIA_NEW.map(id=>'<span class="pill sm" style="margin:0 .25rem .25rem 0">'+MONSTER_CORE[id].name+' '+fusionEdgesOf(id)+'</span>').join("")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+mongoliaStr("godTitle")+'</b>：'+mongoliaStr("godLine")+'</div>'
-+'<div style="margin-top:.35rem">'+mongoliaStr("godState").replace("{st}", godState)+'</div>'
-+'<div style="margin-top:.35rem"><b style="color:var(--gold)">'+mongoliaStr("runeLine")+'</b></div>';
-}
+function regionMongoliaHtml(){ return _nhRegionCeremony(()=>regionMongoliaState(),()=>mongoliaStr,()=>mongoliaGateOpen(),()=>MONGOLIA_STR,()=>MONGOLIA_NEW,"mongoliaRegionDone","windsigil","#f2d492","windTitle",()=>windRuleLine(LANG),"pairTitle",()=>pairRuleLine(LANG)); }
 /* ================= WAVE-23-ARABIA 阿拉伯地區圖鑑（伊拉姆裂境・completable 11 格）＋ 沙暴／三願規則行（四語・印＝計） ================= */
 const SANDSTORM_STR = { rule:{
   zht:"沙暴每 "+SANDSTORM.cycleS+" 秒一轉：頭 "+SANDSTORM.activeS+" 秒風暴窗口 — 沙漠系怪移速 +"+Math.round((SANDSTORM.spdMul-1)*100)+"%／攻速 +"+Math.round((SANDSTORM.atkMul-1)*100)+"%，玩家彈道散佈加大；轉向前 "+SANDSTORM.teleS+" 秒有風向 telegraph（觀風算子 +"+SANDSTORM.opTeleS+" 秒）。西蒙之弓（沙標）沙暴窗口內打沙漠系怪 ×"+SANDSTORM.mark.toFixed(2)+"；破沙每級 +"+Math.round(SANDSTORM.gearPct*100)+"%；沙符令移速加成減半（+"+Math.round((SANDSTORM.spdMul-1)*100*SANDSTORM.wardFactor)+"%）。風向印喺 HUD — 企定等沙過，或者趁沙收割。",
@@ -11066,25 +11012,7 @@ kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",e
 function arabiaStr(k){ return _nhStr(ARABIA_STR,k); }
 function arabiaCellDone(c){return _nhCellGods(c,()=>arabiaGateOpen());}
 function regionArabiaState(){return _nhRegion2(ARABIA_CELLS,"hubal","allat",c=>arabiaCellDone(c));}
-function regionArabiaHtml(){
-const st=regionArabiaState();
-let ceremony="";
-if(st.done===st.total && !SAVE.arabiaRegionDone){ SAVE.arabiaRegionDone=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned.wishsigil=(SAVE.runes.owned.wishsigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>"+arabiaStr("done1").split("{total}").join(st.total)+"</b></div>";}
-else if(SAVE.arabiaRegionDone) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>"+arabiaStr("done0").split("{total}").join(st.total)+"</div>";
-const godState=arabiaGateOpen()? arabiaStr("godOpenGate"): arabiaStr("godShut");
-return '<span class="px" style="font-size:.52rem;color:#f2d492">'+arabiaStr("title")+'</span>'
-+'<div style="margin-top:.35rem">'+arabiaStr("progress").replace("{done}", st.done).replace("{total}", st.total)+'</div>'
-+'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+(ARABIA_STR.kind[c.kind][LANG]||ARABIA_STR.kind[c.kind].zht)+'）</span>').join("")+'</div>'
-+ceremony
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+arabiaStr("stormTitle")+'</b>：'+sandstormRuleLine(LANG)+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+arabiaStr("wishTitle")+'</b>：'+wishRuleLine(LANG)+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+arabiaStr("bossTitle")+'</b>：'+arabiaStr("bossLine")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+arabiaStr("fusionTitle")+'</b>：'+arabiaStr("fusionLine")+'</div>'
-+'<div style="margin-top:.3rem">'+ARABIA_NEW.map(id=>'<span class="pill sm" style="margin:0 .25rem .25rem 0">'+MONSTER_CORE[id].name+' '+fusionEdgesOf(id)+'</span>').join("")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+arabiaStr("godTitle")+'</b>：'+arabiaStr("godLine")+'</div>'
-+'<div style="margin-top:.35rem">'+arabiaStr("godState").replace("{st}", godState)+'</div>'
-+'<div style="margin-top:.35rem"><b style="color:var(--gold)">'+arabiaStr("runeLine")+'</b></div>';
-}
+function regionArabiaHtml(){ return _nhRegionCeremony(()=>regionArabiaState(),()=>arabiaStr,()=>arabiaGateOpen(),()=>ARABIA_STR,()=>ARABIA_NEW,"arabiaRegionDone","wishsigil","#f2d492","stormTitle",()=>sandstormRuleLine(LANG),"wishTitle",()=>wishRuleLine(LANG)); }
 const BALTIC_NEW = ["aitvaras","zaltys","laume","kaukas","ragana","slibinas","vele","zaltyking","velniashound","egle","perkunas","laima","dainius"];
 const BALTIC_CELLS = [
 { id:"aitvaras", kind:"roster"}, { id:"zaltys", kind:"roster"}, { id:"laume", kind:"roster"}, { id:"kaukas", kind:"roster"},
@@ -11114,25 +11042,7 @@ kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",e
 function balticStr(k){ return _nhStr(BALTIC_STR,k); }
 function balticCellDone(c){return _nhCellGods(c,()=>balticGateOpen());}
 function regionBalticState(){return _nhRegion2(BALTIC_CELLS,"laima","perkunas",c=>balticCellDone(c));}
-function regionBalticHtml(){
-const st=regionBalticState();
-let ceremony="";
-if(st.done===st.total && !SAVE.balticRegionDone){ SAVE.balticRegionDone=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned.ambersigil=(SAVE.runes.owned.ambersigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>"+balticStr("done1").split("{total}").join(st.total)+"</b></div>";}
-else if(SAVE.balticRegionDone) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>"+balticStr("done0").split("{total}").join(st.total)+"</div>";
-const godState=balticGateOpen()? balticStr("godOpenGate"): balticStr("godShut");
-return '<span class="px" style="font-size:.52rem;color:#f0d98a">'+balticStr("title")+'</span>'
-+'<div style="margin-top:.35rem">'+balticStr("progress").replace("{done}", st.done).replace("{total}", st.total)+'</div>'
-+'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+(BALTIC_STR.kind[c.kind][LANG]||BALTIC_STR.kind[c.kind].zht)+'）</span>').join("")+'</div>'
-+ceremony
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+balticStr("thunderTitle")+'</b>：'+thunderRuleLine(LANG)+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+balticStr("groveTitle")+'</b>：'+groveRuleLine(LANG)+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+balticStr("bossTitle")+'</b>：'+balticStr("bossLine")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+balticStr("fusionTitle")+'</b>：'+balticStr("fusionLine")+'</div>'
-+'<div style="margin-top:.3rem">'+BALTIC_NEW.map(id=>'<span class="pill sm" style="margin:0 .25rem .25rem 0">'+MONSTER_CORE[id].name+' '+fusionEdgesOf(id)+'</span>').join("")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+balticStr("godTitle")+'</b>：'+balticStr("godLine")+'</div>'
-+'<div style="margin-top:.35rem">'+balticStr("godState").replace("{st}", godState)+'</div>'
-+'<div style="margin-top:.35rem"><b style="color:var(--gold)">'+balticStr("runeLine")+'</b></div>';
-}
+function regionBalticHtml(){ return _nhRegionCeremony(()=>regionBalticState(),()=>balticStr,()=>balticGateOpen(),()=>BALTIC_STR,()=>BALTIC_NEW,"balticRegionDone","ambersigil","#f0d98a","thunderTitle",()=>thunderRuleLine(LANG),"groveTitle",()=>groveRuleLine(LANG)); }
 const NAMERICA_NEW = ["coyote","uktena","pukwudgie","sasquatch","jackalope","hodag","snallygaster","wendigo","chenoo","thunderbird","kokopelli","raven","spidergrandmother"];
 const NAMERICA_CELLS = [
 { id:"coyote", kind:"roster"}, { id:"uktena", kind:"roster"}, { id:"pukwudgie", kind:"roster"}, { id:"sasquatch", kind:"roster"},
@@ -11162,25 +11072,7 @@ kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",e
 function namericaStr(k){ return _nhStr(NAMERICA_STR,k); }
 function namericaCellDone(c){return _nhCellGods(c,()=>northAmericaGateOpen());}
 function regionNorthAmericaState(){return _nhRegion2(NAMERICA_CELLS,"raven","kokopelli",c=>namericaCellDone(c));}
-function regionNorthAmericaHtml(){
-const st=regionNorthAmericaState();
-let ceremony="";
-if(st.done===st.total && !SAVE.northAmericaRegionDone){ SAVE.northAmericaRegionDone=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned.stormsigil=(SAVE.runes.owned.stormsigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>"+namericaStr("done1").split("{total}").join(st.total)+"</b></div>";}
-else if(SAVE.northAmericaRegionDone) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>"+namericaStr("done0").split("{total}").join(st.total)+"</div>";
-const godState=northAmericaGateOpen()? namericaStr("godOpenGate"): namericaStr("godShut");
-return '<span class="px" style="font-size:.52rem;color:#e8a04a">'+namericaStr("title")+'</span>'
-+'<div style="margin-top:.35rem">'+namericaStr("progress").replace("{done}", st.done).replace("{total}", st.total)+'</div>'
-+'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+(NAMERICA_STR.kind[c.kind][LANG]||NAMERICA_STR.kind[c.kind].zht)+'）</span>').join("")+'</div>'
-+ceremony
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+namericaStr("spiritTitle")+'</b>：'+spiritRuleLine(LANG)+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+namericaStr("packTitle")+'</b>：'+packRuleLine(LANG)+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+namericaStr("bossTitle")+'</b>：'+namericaStr("bossLine")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+namericaStr("fusionTitle")+'</b>：'+namericaStr("fusionLine")+'</div>'
-+'<div style="margin-top:.3rem">'+NAMERICA_NEW.map(id=>'<span class="pill sm" style="margin:0 .25rem .25rem 0">'+MONSTER_CORE[id].name+' '+fusionEdgesOf(id)+'</span>').join("")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+namericaStr("godTitle")+'</b>：'+namericaStr("godLine")+'</div>'
-+'<div style="margin-top:.35rem">'+namericaStr("godState").replace("{st}", godState)+'</div>'
-+'<div style="margin-top:.35rem"><b style="color:var(--gold)">'+namericaStr("runeLine")+'</b></div>';
-}
+function regionNorthAmericaHtml(){ return _nhRegionCeremony(()=>regionNorthAmericaState(),()=>namericaStr,()=>northAmericaGateOpen(),()=>NAMERICA_STR,()=>NAMERICA_NEW,"northAmericaRegionDone","stormsigil","#e8a04a","spiritTitle",()=>spiritRuleLine(LANG),"packTitle",()=>packRuleLine(LANG)); }
 /* ==================== WAVE-26-AURORA 地區圖鑑：因紐特「極光裂境」（Inuit · Aurora Rift） ====================
    圖鑑格（11）：七獸常列（阿瑪洛克／卡魯帕利克／伊吉拉克／圖皮拉克／瑪哈哈／阿克魯特／阿德萊特）＋
    雙精英（阿瑪洛克王／深海女王）＋巨型圖皮拉克巢主格（人造怪・生嚟就係俾人面對，可討伐）＋神頁格（賽德娜／納努克 — 唔使打，
@@ -11271,25 +11163,7 @@ kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",e
 function vietnamStr(k){ return _nhStr(VIETNAM_CODEX_STR,k); }
 function vietnamCellDone(c){return _nhCellGods(c,()=>vietnamGateOpen());}
 function regionVietnamState(){return _nhRegion2(VIETNAM_CELLS,"laclongquan","auco",c=>vietnamCellDone(c));}
-function regionVietnamHtml(){
-const st=regionVietnamState();
-let ceremony="";
-if(st.done===st.total && !SAVE.vietnamRegionDone){ SAVE.vietnamRegionDone=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned.longtiensigil=(SAVE.runes.owned.longtiensigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>"+vietnamStr("done1").split("{total}").join(st.total)+"</b></div>";}
-else if(SAVE.vietnamRegionDone) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>"+vietnamStr("done0").split("{total}").join(st.total)+"</div>";
-const godState=vietnamGateOpen()? vietnamStr("godOpenGate"): vietnamStr("godShut");
-return '<span class="px" style="font-size:.52rem;color:#4aa8d8">'+vietnamStr("title")+'</span>'
-+'<div style="margin-top:.35rem">'+vietnamStr("progress").replace("{done}", st.done).replace("{total}", st.total)+'</div>'
-+'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+(VIETNAM_CODEX_STR.kind[c.kind][LANG]||VIETNAM_CODEX_STR.kind[c.kind].zht)+'）</span>').join("")+'</div>'
-+ceremony
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+vietnamStr("floodTitle")+'</b>：'+floodRuleLine(LANG)+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+vietnamStr("lineageTitle")+'</b>：'+lineageRuleLine(LANG)+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+vietnamStr("bossTitle")+'</b>：'+vietnamStr("bossLine")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+vietnamStr("fusionTitle")+'</b>：'+vietnamStr("fusionLine")+'</div>'
-+'<div style="margin-top:.3rem">'+VIETNAM_NEW.map(id=>'<span class="pill sm" style="margin:0 .25rem .25rem 0">'+MONSTER_CORE[id].name+' '+fusionEdgesOf(id)+'</span>').join("")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+vietnamStr("godTitle")+'</b>：'+vietnamStr("godLine")+'</div>'
-+'<div style="margin-top:.35rem">'+vietnamStr("godState").replace("{st}", godState)+'</div>'
-+'<div style="margin-top:.35rem"><b style="color:var(--gold)">'+vietnamStr("runeLine")+'</b></div>';
-}
+function regionVietnamHtml(){ return _nhRegionCeremony(()=>regionVietnamState(),()=>vietnamStr,()=>vietnamGateOpen(),()=>VIETNAM_CODEX_STR,()=>VIETNAM_NEW,"vietnamRegionDone","longtiensigil","#4aa8d8","floodTitle",()=>floodRuleLine(LANG),"lineageTitle",()=>lineageRuleLine(LANG)); }
 /* ==================== WAVE-28-THAILAND 地區圖鑑：泰國「喜瑪潘裂境」（Thailand · Himmapan Rift） ====================
    圖鑑格（11）：七獸常列（夜叉／金翅鳥／緊那羅／飛頭鬼／餓鬼／湄公娜迦／虎精）＋雙精英（夜叉王／娜迦王）＋
    羅剎王巢主格（《拉瑪堅》史詩魔王對手，可討伐）＋神頁格（因陀羅／四面佛 — 唔使打，
@@ -11410,25 +11284,7 @@ kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",e
 function ethiopiaStr(k){ return _nhStr(ETHIOPIA_CODEX_STR,k); }
 function ethiopiaCellDone(c){return _nhCellGods(c,()=>ethiopiaGateOpen());}
 function regionEthiopiaState(){return _nhRegion2(ETHIOPIA_CELLS,"makeda","ezana",c=>ethiopiaCellDone(c));}
-function regionEthiopiaHtml(){
-const st=regionEthiopiaState();
-let ceremony="";
-if(st.done===st.total && !SAVE.ethiopiaRegionDone){ SAVE.ethiopiaRegionDone=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned.aksumsigil=(SAVE.runes.owned.aksumsigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>"+ethiopiaStr("done1").split("{total}").join(st.total)+"</b></div>";}
-else if(SAVE.ethiopiaRegionDone) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>"+ethiopiaStr("done0").split("{total}").join(st.total)+"</div>";
-const godState=ethiopiaGateOpen()? ethiopiaStr("godOpenGate"): ethiopiaStr("godShut");
-return '<span class="px" style="font-size:.52rem;color:#d8a04a">'+ethiopiaStr("title")+'</span>'
-+'<div style="margin-top:.35rem">'+ethiopiaStr("progress").replace("{done}", st.done).replace("{total}", st.total)+'</div>'
-+'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+(ETHIOPIA_CODEX_STR.kind[c.kind][LANG]||ETHIOPIA_CODEX_STR.kind[c.kind].zht)+'）</span>').join("")+'</div>'
-+ceremony
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+ethiopiaStr("packTitle")+'</b>：'+budaPackRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+ethiopiaStr("tranceTitle")+'</b>：'+tranceRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+ethiopiaStr("bossTitle")+'</b>：'+ethiopiaStr("bossLine")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+ethiopiaStr("fusionTitle")+'</b>：'+ethiopiaStr("fusionLine")+'</div>'
-+'<div style="margin-top:.3rem">'+ETHIOPIA_NEW.map(id=>'<span class="pill sm" style="margin:0 .25rem .25rem 0">'+MONSTER_CORE[id].name+' '+fusionEdgesOf(id)+'</span>').join("")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+ethiopiaStr("godTitle")+'</b>：'+ethiopiaStr("godLine")+'</div>'
-+'<div style="margin-top:.35rem">'+ethiopiaStr("godState").replace("{st}", godState)+'</div>'
-+'<div style="margin-top:.35rem"><b style="color:var(--gold)">'+ethiopiaStr("runeLine")+'</b></div>';
-}
+function regionEthiopiaHtml(){ return _nhRegionCeremony(()=>regionEthiopiaState(),()=>ethiopiaStr,()=>ethiopiaGateOpen(),()=>ETHIOPIA_CODEX_STR,()=>ETHIOPIA_NEW,"ethiopiaRegionDone","aksumsigil","#d8a04a","packTitle",()=>budaPackRuleLine(),"tranceTitle",()=>tranceRuleLine()); }
 const MESOPOTAMIA31_NEW = ["pazuzu","humbaba","mushussu","ugallu","gallu","kusarikku","girtablilu","enkidu","lamassu","anzu","kingu","tiamat","gilgamesh","marduk","enheduanna"];
 const MESOPOTAMIA31_CELLS = [
 { id:"pazuzu", kind:"roster"}, { id:"humbaba", kind:"roster"}, { id:"mushussu", kind:"roster"}, { id:"ugallu", kind:"roster"},
@@ -11458,25 +11314,7 @@ kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",e
 function mesopotamiaStr(k){ return _nhStr(MESOPOTAMIA_CODEX_STR,k); }
 function mesopotamiaCellDone(c){return _nhCellGods(c,()=>mesopotamiaGateOpen());}
 function regionMesopotamiaState(){return _nhRegion2(MESOPOTAMIA31_CELLS,"gilgamesh","marduk",c=>mesopotamiaCellDone(c));}
-function regionMesopotamiaHtml(){
-const st=regionMesopotamiaState();
-let ceremony="";
-if(st.done===st.total && !SAVE.mesopotamiaRegionDone){ SAVE.mesopotamiaRegionDone=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned.mesosigil=(SAVE.runes.owned.mesosigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>"+mesopotamiaStr("done1").split("{total}").join(st.total)+"</b></div>";}
-else if(SAVE.mesopotamiaRegionDone) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>"+mesopotamiaStr("done0").split("{total}").join(st.total)+"</div>";
-const godState=mesopotamiaGateOpen()? mesopotamiaStr("godOpenGate"): mesopotamiaStr("godShut");
-return '<span class="px" style="font-size:.52rem;color:#c9a227">'+mesopotamiaStr("title")+'</span>'
-+'<div style="margin-top:.35rem">'+mesopotamiaStr("progress").replace("{done}", st.done).replace("{total}", st.total)+'</div>'
-+'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+(MESOPOTAMIA_CODEX_STR.kind[c.kind][LANG]||MESOPOTAMIA_CODEX_STR.kind[c.kind].zht)+'）</span>').join("")+'</div>'
-+ceremony
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+mesopotamiaStr("chaosTitle")+'</b>：'+chaosRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+mesopotamiaStr("sealTitle")+'</b>：'+sealRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+mesopotamiaStr("bossTitle")+'</b>：'+mesopotamiaStr("bossLine")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+mesopotamiaStr("fusionTitle")+'</b>：'+mesopotamiaStr("fusionLine")+'</div>'
-+'<div style="margin-top:.3rem">'+MESOPOTAMIA31_NEW.map(id=>'<span class="pill sm" style="margin:0 .25rem .25rem 0">'+MONSTER_CORE[id].name+' '+fusionEdgesOf(id)+'</span>').join("")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+mesopotamiaStr("godTitle")+'</b>：'+mesopotamiaStr("godLine")+'</div>'
-+'<div style="margin-top:.35rem">'+mesopotamiaStr("godState").replace("{st}", godState)+'</div>'
-+'<div style="margin-top:.35rem"><b style="color:var(--gold)">'+mesopotamiaStr("runeLine")+'</b></div>';
-}
+function regionMesopotamiaHtml(){ return _nhRegionCeremony(()=>regionMesopotamiaState(),()=>mesopotamiaStr,()=>mesopotamiaGateOpen(),()=>MESOPOTAMIA_CODEX_STR,()=>MESOPOTAMIA31_NEW,"mesopotamiaRegionDone","mesosigil","#c9a227","chaosTitle",()=>chaosRuleLine(),"sealTitle",()=>sealRuleLine()); }
 const ROMAN32_NEW = ["faunus","strix","larva","caladrius","crocotta","amphisbaena","bonnacon","cacus","alecto","orcus","janus","vesta","ovid"];
 const ROMAN32_CELLS = [
 { id:"faunus", kind:"roster"}, { id:"strix", kind:"roster"}, { id:"larva", kind:"roster"}, { id:"caladrius", kind:"roster"},
@@ -11506,25 +11344,7 @@ kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",e
 function romanStr(k){ return _nhStr(ROMAN_CODEX_STR,k); }
 function romanCellDone(c){return _nhCellGods(c,()=>romanGateOpen());}
 function regionRomanState(){return _nhRegion2(ROMAN32_CELLS,"janus","vesta",c=>romanCellDone(c));}
-function regionRomanHtml(){
-const st=regionRomanState();
-let ceremony="";
-if(st.done===st.total && !SAVE.romanRegionDone){ SAVE.romanRegionDone=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned.romansigil=(SAVE.runes.owned.romansigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>"+romanStr("done1").split("{total}").join(st.total)+"</b></div>"; }
-else if(SAVE.romanRegionDone) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>"+romanStr("done0").split("{total}").join(st.total)+"</div>";
-const godState=romanGateOpen()? romanStr("godOpenGate"): romanStr("godShut");
-return '<span class="px" style="font-size:.52rem;color:#e07a3a">'+romanStr("title")+'</span>'
-+'<div style="margin-top:.35rem">'+romanStr("progress").replace("{done}", st.done).replace("{total}", st.total)+'</div>'
-+'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+(ROMAN_CODEX_STR.kind[c.kind][LANG]||ROMAN_CODEX_STR.kind[c.kind].zht)+'）</span>').join("")+'</div>'
-+ceremony
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+romanStr("faceTitle")+'</b>：'+faceRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+romanStr("lemuresTitle")+'</b>：'+lemuresRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+romanStr("bossTitle")+'</b>：'+romanStr("bossLine")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+romanStr("fusionTitle")+'</b>：'+romanStr("fusionLine")+'</div>'
-+'<div style="margin-top:.3rem">'+ROMAN32_NEW.map(id=>'<span class="pill sm" style="margin:0 .25rem .25rem 0">'+MONSTER_CORE[id].name+' '+fusionEdgesOf(id)+'</span>').join("")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+romanStr("godTitle")+'</b>：'+romanStr("godLine")+'</div>'
-+'<div style="margin-top:.35rem">'+romanStr("godState").replace("{st}", godState)+'</div>'
-+'<div style="margin-top:.35rem"><b style="color:var(--gold)">'+romanStr("runeLine")+'</b></div>';
-}
+function regionRomanHtml(){ return _nhRegionCeremony(()=>regionRomanState(),()=>romanStr,()=>romanGateOpen(),()=>ROMAN_CODEX_STR,()=>ROMAN32_NEW,"romanRegionDone","romansigil","#e07a3a","faceTitle",()=>faceRuleLine(),"lemuresTitle",()=>lemuresRuleLine()); }
 const GEORGIA33_NEW = ["devi","kaji","ali","kudiani","gveleshapi","paskunji","qursha","ochokochi","devi_khan","amirani","dali","armazi","rustaveli"];
 const GEORGIA33_CELLS = [
 { id:"devi", kind:"roster"}, { id:"kaji", kind:"roster"}, { id:"ali", kind:"roster"}, { id:"kudiani", kind:"roster"},
@@ -11554,25 +11374,7 @@ kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",e
 function georgiaStr(k){ return _nhStr(GEORGIA_CODEX_STR,k); }
 function georgiaCellDone(c){return _nhCellGods(c,()=>georgiaGateOpen());}
 function regionGeorgiaState(){return _nhRegion2(GEORGIA33_CELLS,"dali","armazi",c=>georgiaCellDone(c));}
-function regionGeorgiaHtml(){
-const st=regionGeorgiaState();
-let ceremony="";
-if(st.done===st.total && !SAVE.georgiaRegionDone){ SAVE.georgiaRegionDone=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned.georgiasigil=(SAVE.runes.owned.georgiasigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>"+georgiaStr("done1").split("{total}").join(st.total)+"</b></div>"; }
-else if(SAVE.georgiaRegionDone) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>"+georgiaStr("done0").split("{total}").join(st.total)+"</div>";
-const godState=georgiaGateOpen()? georgiaStr("godOpenGate"): georgiaStr("godShut");
-return '<span class="px" style="font-size:.52rem;color:#b08d57">'+georgiaStr("title")+'</span>'
-+'<div style="margin-top:.35rem">'+georgiaStr("progress").replace("{done}", st.done).replace("{total}", st.total)+'</div>'
-+'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+(GEORGIA_CODEX_STR.kind[c.kind][LANG]||GEORGIA_CODEX_STR.kind[c.kind].zht)+'）</span>').join("")+'</div>'
-+ceremony
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+georgiaStr("galeTitle")+'</b>：'+galeRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+georgiaStr("chainTitle")+'</b>：'+chainRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+georgiaStr("bossTitle")+'</b>：'+georgiaStr("bossLine")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+georgiaStr("fusionTitle")+'</b>：'+georgiaStr("fusionLine")+'</div>'
-+'<div style="margin-top:.3rem">'+GEORGIA33_NEW.map(id=>'<span class="pill sm" style="margin:0 .25rem .25rem 0">'+MONSTER_CORE[id].name+' '+fusionEdgesOf(id)+'</span>').join("")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+georgiaStr("godTitle")+'</b>：'+georgiaStr("godLine")+'</div>'
-+'<div style="margin-top:.35rem">'+georgiaStr("godState").replace("{st}", godState)+'</div>'
-+'<div style="margin-top:.35rem"><b style="color:var(--gold)">'+georgiaStr("runeLine")+'</b></div>';
-}
+function regionGeorgiaHtml(){ return _nhRegionCeremony(()=>regionGeorgiaState(),()=>georgiaStr,()=>georgiaGateOpen(),()=>GEORGIA_CODEX_STR,()=>GEORGIA33_NEW,"georgiaRegionDone","georgiasigil","#b08d57","galeTitle",()=>galeRuleLine(),"chainTitle",()=>chainRuleLine()); }
 const ARMENIA34_NEW = ["armkaji","dev","al","nhang","shahapet","aralez","tsovinar","tork","mher","vishap","aramazd","anahit","movses"];
 const ARMENIA34_CELLS = [
 { id:"armkaji", kind:"roster"}, { id:"dev", kind:"roster"}, { id:"al", kind:"roster"}, { id:"nhang", kind:"roster"},
@@ -11602,25 +11404,7 @@ kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",e
 function armeniaStr(k){ return _nhStr(ARMENIA_CODEX_STR,k); }
 function armeniaCellDone(c){return _nhCellGods(c,()=>armeniaGateOpen());}
 function regionArmeniaState(){return _nhRegion2(ARMENIA34_CELLS,"aramazd","anahit",c=>armeniaCellDone(c));}
-function regionArmeniaHtml(){
-const st=regionArmeniaState();
-let ceremony="";
-if(st.done===st.total && !SAVE.armeniaRegionDone){ SAVE.armeniaRegionDone=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned.armeniasigil=(SAVE.runes.owned.armeniasigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>"+armeniaStr("done1").split("{total}").join(st.total)+"</b></div>"; }
-else if(SAVE.armeniaRegionDone) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>"+armeniaStr("done0").split("{total}").join(st.total)+"</div>";
-const godState=armeniaGateOpen()? armeniaStr("godOpenGate"): armeniaStr("godShut");
-return '<span class="px" style="font-size:.52rem;color:#8a6d3b">'+armeniaStr("title")+'</span>'
-+'<div style="margin-top:.35rem">'+armeniaStr("progress").replace("{done}", st.done).replace("{total}", st.total)+'</div>'
-+'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+(ARMENIA_CODEX_STR.kind[c.kind][LANG]||ARMENIA_CODEX_STR.kind[c.kind].zht)+'）</span>').join("")+'</div>'
-+ceremony
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+armeniaStr("scaleTitle")+'</b>：'+scaleRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+armeniaStr("howlTitle")+'</b>：'+howlRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+armeniaStr("bossTitle")+'</b>：'+armeniaStr("bossLine")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+armeniaStr("fusionTitle")+'</b>：'+armeniaStr("fusionLine")+'</div>'
-+'<div style="margin-top:.3rem">'+ARMENIA34_NEW.map(id=>'<span class="pill sm" style="margin:0 .25rem .25rem 0">'+MONSTER_CORE[id].name+' '+fusionEdgesOf(id)+'</span>').join("")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+armeniaStr("godTitle")+'</b>：'+armeniaStr("godLine")+'</div>'
-+'<div style="margin-top:.35rem">'+armeniaStr("godState").replace("{st}", godState)+'</div>'
-+'<div style="margin-top:.35rem"><b style="color:var(--gold)">'+armeniaStr("runeLine")+'</b></div>';
-}
+function regionArmeniaHtml(){ return _nhRegionCeremony(()=>regionArmeniaState(),()=>armeniaStr,()=>armeniaGateOpen(),()=>ARMENIA_CODEX_STR,()=>ARMENIA34_NEW,"armeniaRegionDone","armeniasigil","#8a6d3b","scaleTitle",()=>scaleRuleLine(),"howlTitle",()=>howlRuleLine()); }
 const INDONESIA35_NEW = ["kuntilanak","pocong","genderuwo","wewe","tuyul","leak","sundel","calonarang","batarakala","rangda","barong","nyiroro","dalang"];
 const INDONESIA35_CELLS = [
 { id:"kuntilanak", kind:"roster"}, { id:"pocong", kind:"roster"}, { id:"genderuwo", kind:"roster"}, { id:"wewe", kind:"roster"},
@@ -11702,25 +11486,7 @@ kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",e
 function zuluStr(k){ return _nhStr(ZULU_CODEX_STR,k); }
 function zuluCellDone(c){return _nhCellGods(c,()=>zuluGateOpen());}
 function regionZuluState(){return _nhRegion2(ZULU36_CELLS,"nomkhubulwane","unkulunkulu",c=>zuluCellDone(c));}
-function regionZuluHtml(){
-const st=regionZuluState();
-let ceremony="";
-if(st.done===st.total && !SAVE.zuluRegionDone){ SAVE.zuluRegionDone=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned.zulusigil=(SAVE.runes.owned.zulusigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>"+zuluStr("done1").split("{total}").join(st.total)+"</b></div>"; }
-else if(SAVE.zuluRegionDone) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>"+zuluStr("done0").split("{total}").join(st.total)+"</div>";
-const godState=zuluGateOpen()? zuluStr("godOpenGate"): zuluStr("godShut");
-return '<span class="px" style="font-size:.52rem;color:#d97b29">'+zuluStr("title")+'</span>'
-+'<div style="margin-top:.35rem">'+zuluStr("progress").replace("{done}", st.done).replace("{total}", st.total)+'</div>'
-+'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+(ZULU_CODEX_STR.kind[c.kind][LANG]||ZULU_CODEX_STR.kind[c.kind].zht)+'）</span>').join("")+'</div>'
-+ceremony
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+zuluStr("stormTitle")+'</b>：'+stormRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+zuluStr("mudTitle")+'</b>：'+mudRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+zuluStr("bossTitle")+'</b>：'+zuluStr("bossLine")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+zuluStr("fusionTitle")+'</b>：'+zuluStr("fusionLine")+'</div>'
-+'<div style="margin-top:.3rem">'+ZULU36_NEW.map(id=>'<span class="pill sm" style="margin:0 .25rem .25rem 0">'+MONSTER_CORE[id].name+' '+fusionEdgesOf(id)+'</span>').join("")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+zuluStr("godTitle")+'</b>：'+zuluStr("godLine")+'</div>'
-+'<div style="margin-top:.35rem">'+zuluStr("godState").replace("{st}", godState)+'</div>'
-+'<div style="margin-top:.35rem"><b style="color:var(--gold)">'+zuluStr("runeLine")+'</b></div>';
-}
+function regionZuluHtml(){ return _nhRegionCeremony(()=>regionZuluState(),()=>zuluStr,()=>zuluGateOpen(),()=>ZULU_CODEX_STR,()=>ZULU36_NEW,"zuluRegionDone","zulusigil","#d97b29","stormTitle",()=>stormRuleLine(),"mudTitle",()=>mudRuleLine()); }
 /* ================= WAVE-37-YORUBA — 奧里沙裂境地區圖鑑（約魯巴切片・completable 格） ================= */
 const YORUBA37_NEW = ["ibeji","shangoram","ogunhound","oshunmaid","adaba","ifaape","shango-form","oya-form","babaluaye","orunmila","olodumare","yemoja"];
 const YORUBA37_CELLS = [
@@ -11857,25 +11623,7 @@ kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",e
 function yakutStr(k){ return _nhStr(YAKUT_CODEX_STR,k); }
 function yakutCellDone(c){return _nhCellGods(c,()=>yakutGateOpen());}
 function regionYakutState(){return _nhRegion2(YAKUT39_CELLS,"yuryungaityytoyon","aanalakhchyn",c=>yakutCellDone(c));}
-function regionYakutHtml(){
-const st=regionYakutState();
-let ceremony="";
-if(st.done===st.total && !SAVE.yakutRegionDone){ SAVE.yakutRegionDone=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned.yakutsigil=(SAVE.runes.owned.yakutsigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>"+yakutStr("done1").split("{total}").join(st.total)+"</b></div>"; }
-else if(SAVE.yakutRegionDone) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>"+yakutStr("done0").split("{total}").join(st.total)+"</div>";
-const godState=yakutGateOpen()? yakutStr("godOpenGate"): yakutStr("godShut");
-return '<span class="px" style="font-size:.52rem;color:#7fb3d5">'+yakutStr("title")+'</span>'
-+'<div style="margin-top:.35rem">'+yakutStr("progress").replace("{done}", st.done).replace("{total}", st.total)+'</div>'
-+'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+(YAKUT_CODEX_STR.kind[c.kind][LANG]||YAKUT_CODEX_STR.kind[c.kind].zht)+'）</span>').join("")+'</div>'
-+ceremony
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+yakutStr("drumTitle")+'</b>：'+drumRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+yakutStr("frostTitle")+'</b>：'+frostbiteRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+yakutStr("bossTitle")+'</b>：'+yakutStr("bossLine")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+yakutStr("fusionTitle")+'</b>：'+yakutStr("fusionLine")+'</div>'
-+'<div style="margin-top:.3rem">'+YAKUT39_NEW.map(id=>'<span class="pill sm" style="margin:0 .25rem .25rem 0">'+MONSTER_CORE[id].name+' '+fusionEdgesOf(id)+'</span>').join("")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+yakutStr("godTitle")+'</b>：'+yakutStr("godLine")+'</div>'
-+'<div style="margin-top:.35rem">'+yakutStr("godState").replace("{st}", godState)+'</div>'
-+'<div style="margin-top:.35rem"><b style="color:var(--gold)">'+yakutStr("runeLine")+'</b></div>';
-}
+function regionYakutHtml(){ return _nhRegionCeremony(()=>regionYakutState(),()=>yakutStr,()=>yakutGateOpen(),()=>YAKUT_CODEX_STR,()=>YAKUT39_NEW,"yakutRegionDone","yakutsigil","#7fb3d5","drumTitle",()=>drumRuleLine(),"frostTitle",()=>frostbiteRuleLine()); }
 /* ================= WAVE-40-KHMER — 高棉裂境地區圖鑑（11 格・完成儀式） =================
    格：獸 7（阿普莎拉／那伽・涅克／普雷科神牛／緊那羅／姆倫貢維爾／哈努曼／索梵瑪查）＋精英 2（貢帕卡那／阿普）＋巢主 1（格龍瑞普）＋神頁 1（普雷瑞姆・普雷皮斯努卡）= 11 格。
    神頁格完成條件 = 普雷皮斯努卡開門（khmerGateOpen — 通關凍土裂境或獻納 200 玉）。瑞姆克頌者係 NPC 講古者，唔開格（同奧隆霍頌者同一禮儀）。
@@ -11907,25 +11655,7 @@ kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",e
 function khmerStr(k){ return _nhStr(KHMER_CODEX_STR,k); }
 function khmerCellDone(c){return _nhCellGods(c,()=>khmerGateOpen());}
 function regionKhmerState(){return _nhRegion2(KHMER40_CELLS,"preahream","preahpisnukar",c=>khmerCellDone(c));}
-function regionKhmerHtml(){
-const st=regionKhmerState();
-let ceremony="";
-if(st.done===st.total && !SAVE.khmerRegionDone){ SAVE.khmerRegionDone=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned.khmersigil=(SAVE.runes.owned.khmersigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>"+khmerStr("done1").split("{total}").join(st.total)+"</b></div>"; }
-else if(SAVE.khmerRegionDone) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>"+khmerStr("done0").split("{total}").join(st.total)+"</div>";
-const godState=khmerGateOpen()? khmerStr("godOpenGate"): khmerStr("godShut");
-return '<span class="px" style="font-size:.52rem;color:#e0a83a">'+khmerStr("title")+'</span>'
-+'<div style="margin-top:.35rem">'+khmerStr("progress").replace("{done}", st.done).replace("{total}", st.total)+'</div>'
-+'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+(KHMER_CODEX_STR.kind[c.kind][LANG]||KHMER_CODEX_STR.kind[c.kind].zht)+'）</span>').join("")+'</div>'
-+ceremony
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+khmerStr("danceTitle")+'</b>：'+apsaraDanceRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+khmerStr("coilTitle")+'</b>：'+khmerCoilRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+khmerStr("bossTitle")+'</b>：'+khmerStr("bossLine")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+khmerStr("fusionTitle")+'</b>：'+khmerStr("fusionLine")+'</div>'
-+'<div style="margin-top:.3rem">'+KHMER40_NEW.map(id=>'<span class="pill sm" style="margin:0 .25rem .25rem 0">'+MONSTER_CORE[id].name+' '+fusionEdgesOf(id)+'</span>').join("")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+khmerStr("godTitle")+'</b>：'+khmerStr("godLine")+'</div>'
-+'<div style="margin-top:.35rem">'+khmerStr("godState").replace("{st}", godState)+'</div>'
-+'<div style="margin-top:.35rem"><b style="color:var(--gold)">'+khmerStr("runeLine")+'</b></div>';
-}
+function regionKhmerHtml(){ return _nhRegionCeremony(()=>regionKhmerState(),()=>khmerStr,()=>khmerGateOpen(),()=>KHMER_CODEX_STR,()=>KHMER40_NEW,"khmerRegionDone","khmersigil","#e0a83a","danceTitle",()=>apsaraDanceRuleLine(),"coilTitle",()=>khmerCoilRuleLine()); }
 /* ================= WAVE-41-BASQUE — 巴斯克裂境地區圖鑑（11 格・完成儀式） =================
    格：獸 7（巴薩豪恩／阿克爾貝爾茨／拉米亞克／瑪馬羅／因古瑪／索爾吉納／奧倫采羅）＋精英 2（塔爾塔洛／蓋烏科）＋巢主 1（海倫蘇格）＋神頁 1（瑪麗・阿瑪魯爾）= 11 格。
    神頁格完成條件 = 瑪麗開門（basqueGateOpen — 通關高棉裂境或獻納 200 玉）。即興歌者係 NPC 講古者，唔開格（同瑞姆克頌者同一禮儀）。
@@ -11957,25 +11687,7 @@ kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",e
 function basqueStr(k){ return _nhStr(BASQUE_CODEX_STR,k); }
 function basqueCellDone(c){return _nhCellGods(c,()=>basqueGateOpen());}
 function regionBasqueState(){return _nhRegion2(BASQUE41_CELLS,"mari","amalur",c=>basqueCellDone(c));}
-function regionBasqueHtml(){
-const st=regionBasqueState();
-let ceremony="";
-if(st.done===st.total && !SAVE.basqueRegionDone){ SAVE.basqueRegionDone=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned.basquesigil=(SAVE.runes.owned.basquesigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>"+basqueStr("done1").split("{total}").join(st.total)+"</b></div>"; }
-else if(SAVE.basqueRegionDone) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>"+basqueStr("done0").split("{total}").join(st.total)+"</div>";
-const godState=basqueGateOpen()? basqueStr("godOpenGate"): basqueStr("godShut");
-return '<span class="px" style="font-size:.52rem;color:#9fb4c8">'+basqueStr("title")+'</span>'
-+'<div style="margin-top:.35rem">'+basqueStr("progress").replace("{done}", st.done).replace("{total}", st.total)+'</div>'
-+'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+(BASQUE_CODEX_STR.kind[c.kind][LANG]||BASQUE_CODEX_STR.kind[c.kind].zht)+'）</span>').join("")+'</div>'
-+ceremony
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+basqueStr("stormTitle")+'</b>：'+mariStormRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+basqueStr("charmTitle")+'</b>：'+lamiakCharmRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+basqueStr("bossTitle")+'</b>：'+basqueStr("bossLine")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+basqueStr("fusionTitle")+'</b>：'+basqueStr("fusionLine")+'</div>'
-+'<div style="margin-top:.3rem">'+BASQUE41_NEW.map(id=>'<span class="pill sm" style="margin:0 .25rem .25rem 0">'+MONSTER_CORE[id].name+' '+fusionEdgesOf(id)+'</span>').join("")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+basqueStr("godTitle")+'</b>：'+basqueStr("godLine")+'</div>'
-+'<div style="margin-top:.35rem">'+basqueStr("godState").replace("{st}", godState)+'</div>'
-+'<div style="margin-top:.35rem"><b style="color:var(--gold)">'+basqueStr("runeLine")+'</b></div>';
-}
+function regionBasqueHtml(){ return _nhRegionCeremony(()=>regionBasqueState(),()=>basqueStr,()=>basqueGateOpen(),()=>BASQUE_CODEX_STR,()=>BASQUE41_NEW,"basqueRegionDone","basquesigil","#9fb4c8","stormTitle",()=>mariStormRuleLine(),"charmTitle",()=>lamiakCharmRuleLine()); }
 /* ================= WAVE-42-TIBET — 雪域裂境地區圖鑑（11 格・完成儀式） =================
    格：獸 7（羅剎／魯／魔姆／特烏讓／雪獅／雪人／厲鬼）＋精英 2（白帳王／謝爾卡）＋巢主 1（魯贊）＋神頁 1（格薩爾王・白度母）= 11 格。
    神頁格完成條件 = 格薩爾王開門（tibetGateOpen — 通關巴斯克裂境或獻納 200 玉）。格薩爾說唱人係 NPC 講古者，唔開格（同即興歌者同一禮儀）。
@@ -12007,25 +11719,7 @@ kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",e
 function tibetStr(k){ return _nhStr(TIBET_CODEX_STR,k); }
 function tibetCellDone(c){return _nhCellGods(c,()=>tibetGateOpen());}
 function regionTibetState(){return _nhRegion2(TIBET42_CELLS,"gesar","tara",c=>tibetCellDone(c));}
-function regionTibetHtml(){
-const st=regionTibetState();
-let ceremony="";
-if(st.done===st.total && !SAVE.tibetRegionDone){ SAVE.tibetRegionDone=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned.tibetsigil=(SAVE.runes.owned.tibetsigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>"+tibetStr("done1").split("{total}").join(st.total)+"</b></div>"; }
-else if(SAVE.tibetRegionDone) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>"+tibetStr("done0").split("{total}").join(st.total)+"</div>";
-const godState=tibetGateOpen()? tibetStr("godOpenGate"): tibetStr("godShut");
-return '<span class="px" style="font-size:.52rem;color:#a8cbe0">'+tibetStr("title")+'</span>'
-+'<div style="margin-top:.35rem">'+tibetStr("progress").replace("{done}", st.done).replace("{total}", st.total)+'</div>'
-+'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+(TIBET_CODEX_STR.kind[c.kind][LANG]||TIBET_CODEX_STR.kind[c.kind].zht)+'）</span>').join("")+'</div>'
-+ceremony
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+tibetStr("blizzardTitle")+'</b>：'+blizzardRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+tibetStr("hypoxiaTitle")+'</b>：'+hypoxiaRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+tibetStr("bossTitle")+'</b>：'+tibetStr("bossLine")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+tibetStr("fusionTitle")+'</b>：'+tibetStr("fusionLine")+'</div>'
-+'<div style="margin-top:.3rem">'+TIBET42_NEW.map(id=>'<span class="pill sm" style="margin:0 .25rem .25rem 0">'+MONSTER_CORE[id].name+' '+fusionEdgesOf(id)+'</span>').join("")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+tibetStr("godTitle")+'</b>：'+tibetStr("godLine")+'</div>'
-+'<div style="margin-top:.35rem">'+tibetStr("godState").replace("{st}", godState)+'</div>'
-+'<div style="margin-top:.35rem"><b style="color:var(--gold)">'+tibetStr("runeLine")+'</b></div>';
-}
+function regionTibetHtml(){ return _nhRegionCeremony(()=>regionTibetState(),()=>tibetStr,()=>tibetGateOpen(),()=>TIBET_CODEX_STR,()=>TIBET42_NEW,"tibetRegionDone","tibetsigil","#a8cbe0","blizzardTitle",()=>blizzardRuleLine(),"hypoxiaTitle",()=>hypoxiaRuleLine()); }
 /* ================= WAVE-43-HUNGARY — 草原裂境地區圖鑑（11 格・完成儀式） =================
    格：獸 7（夢魘／女巫／遊方術士／魔鬼／鐵鼻婆婆／美人仙／林怪）＋精英 2（薩滿神馬／神鹿）＋巢主 1（七首龍）＋神頁 1（圖魯爾・哈杜爾）= 11 格。
    神頁格完成條件 = 圖魯爾開門（hungaryGateOpen — 通關西藏裂境或獻納 200 玉）。雷格什歌者係 NPC 講古者，唔開格（同格薩爾說唱人同一禮儀）。
@@ -12057,25 +11751,7 @@ kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",e
 function hungaryStr(k){ return _nhStr(HUNGARY_CODEX_STR,k); }
 function hungaryCellDone(c){return _nhCellGods(c,()=>hungaryGateOpen());}
 function regionHungaryState(){return _nhRegion2(HUNGARY43_CELLS,"turul","hadur",c=>hungaryCellDone(c));}
-function regionHungaryHtml(){
-const st=regionHungaryState();
-let ceremony="";
-if(st.done===st.total && !SAVE.hungaryRegionDone){ SAVE.hungaryRegionDone=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned.hungarysigil=(SAVE.runes.owned.hungarysigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>"+hungaryStr("done1").split("{total}").join(st.total)+"</b></div>"; }
-else if(SAVE.hungaryRegionDone) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>"+hungaryStr("done0").split("{total}").join(st.total)+"</div>";
-const godState=hungaryGateOpen()? hungaryStr("godOpenGate"): hungaryStr("godShut");
-return '<span class="px" style="font-size:.52rem;color:#e5cd7a">'+hungaryStr("title")+'</span>'
-+'<div style="margin-top:.35rem">'+hungaryStr("progress").replace("{done}", st.done).replace("{total}", st.total)+'</div>'
-+'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+(HUNGARY_CODEX_STR.kind[c.kind][LANG]||HUNGARY_CODEX_STR.kind[c.kind].zht)+'）</span>').join("")+'</div>'
-+ceremony
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+hungaryStr("fireTitle")+'</b>：'+steppeFireRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+hungaryStr("curseTitle")+'</b>：'+curseRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+hungaryStr("bossTitle")+'</b>：'+hungaryStr("bossLine")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+hungaryStr("fusionTitle")+'</b>：'+hungaryStr("fusionLine")+'</div>'
-+'<div style="margin-top:.3rem">'+HUNGARY43_NEW.map(id=>'<span class="pill sm" style="margin:0 .25rem .25rem 0">'+MONSTER_CORE[id].name+' '+fusionEdgesOf(id)+'</span>').join("")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+hungaryStr("godTitle")+'</b>：'+hungaryStr("godLine")+'</div>'
-+'<div style="margin-top:.35rem">'+hungaryStr("godState").replace("{st}", godState)+'</div>'
-+'<div style="margin-top:.35rem"><b style="color:var(--gold)">'+hungaryStr("runeLine")+'</b></div>';
-}
+function regionHungaryHtml(){ return _nhRegionCeremony(()=>regionHungaryState(),()=>hungaryStr,()=>hungaryGateOpen(),()=>HUNGARY_CODEX_STR,()=>HUNGARY43_NEW,"hungaryRegionDone","hungarysigil","#e5cd7a","fireTitle",()=>steppeFireRuleLine(),"curseTitle",()=>curseRuleLine()); }
 /* ================= WAVE-44-GERMANIC — 日耳曼裂境地區圖鑑（11 格・完成儀式） =================
    格：獸 7（林德蟲／尼伯龍矮人／克拉姆普斯／洛蕾萊／魯貝察爾／換生靈／荒野騎士）＋精英 2（阿爾貝里希／榆樹魔王）＋巢主 1（法夫尼爾）＋神頁 1（涅爾圖斯・霍勒夫人）= 11 格。
    神頁格完成條件 = 涅爾圖斯開門（germanicGateOpen — 通關匈牙利裂境或獻納 200 玉）。流浪歌伶係 NPC 講古者，唔開格（同雷格什歌者同一禮儀）。
@@ -12107,25 +11783,7 @@ kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",e
 function germanicStr(k){ return _nhStr(GERMANIC_CODEX_STR,k); }
 function germanicCellDone(c){return _nhCellGods(c,()=>germanicGateOpen());}
 function regionGermanicState(){return _nhRegion2(GERMANIC44_CELLS,"nerthus","holle",c=>germanicCellDone(c));}
-function regionGermanicHtml(){
-const st=regionGermanicState();
-let ceremony="";
-if(st.done===st.total && !SAVE.germanicRegionDone){ SAVE.germanicRegionDone=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned.germanicsigil=(SAVE.runes.owned.germanicsigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>"+germanicStr("done1").split("{total}").join(st.total)+"</b></div>"; }
-else if(SAVE.germanicRegionDone) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>"+germanicStr("done0").split("{total}").join(st.total)+"</div>";
-const godState=germanicGateOpen()? germanicStr("godOpenGate"): germanicStr("godShut");
-return '<span class="px" style="font-size:.52rem;color:#cfe0a8">'+germanicStr("title")+'</span>'
-+'<div style="margin-top:.35rem">'+germanicStr("progress").replace("{done}", st.done).replace("{total}", st.total)+'</div>'
-+'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+(GERMANIC_CODEX_STR.kind[c.kind][LANG]||GERMANIC_CODEX_STR.kind[c.kind].zht)+'）</span>').join("")+'</div>'
-+ceremony
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+germanicStr("huntTitle")+'</b>：'+wildHuntRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+germanicStr("goldTitle")+'</b>：'+cursedGoldRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+germanicStr("bossTitle")+'</b>：'+germanicStr("bossLine")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+germanicStr("fusionTitle")+'</b>：'+germanicStr("fusionLine")+'</div>'
-+'<div style="margin-top:.3rem">'+GERMANIC44_NEW.map(id=>'<span class="pill sm" style="margin:0 .25rem .25rem 0">'+MONSTER_CORE[id].name+' '+fusionEdgesOf(id)+'</span>').join("")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+germanicStr("godTitle")+'</b>：'+germanicStr("godLine")+'</div>'
-+'<div style="margin-top:.35rem">'+germanicStr("godState").replace("{st}", godState)+'</div>'
-+'<div style="margin-top:.35rem"><b style="color:var(--gold)">'+germanicStr("runeLine")+'</b></div>';
-}
+function regionGermanicHtml(){ return _nhRegionCeremony(()=>regionGermanicState(),()=>germanicStr,()=>germanicGateOpen(),()=>GERMANIC_CODEX_STR,()=>GERMANIC44_NEW,"germanicRegionDone","germanicsigil","#cfe0a8","huntTitle",()=>wildHuntRuleLine(),"goldTitle",()=>cursedGoldRuleLine()); }
 /* ================= WAVE-45-TURKIC — 突厥裂境地區圖鑑（11 格・完成儀式） =================
    格：獸 7（夢魘／紅衣女妖／食屍鬼／珮里仙女／戴夫巨人／精靈／還魂者）＋精英 2（蛇后／冬夜魔）＋巢主 1（獨眼巨人）＋神頁 1（騰格里・烏邁）= 11 格。
    神頁格完成條件 = 騰格里開門（turkicGateOpen — 通關日耳曼裂境或獻納 200 玉）。遊吟詩人係 NPC 講古者，唔開格（同流浪歌伶同一禮儀）。
@@ -12157,25 +11815,7 @@ kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",e
 function turkicStr(k){ return _nhStr(TURKIC_CODEX_STR,k); }
 function turkicCellDone(c){return _nhCellGods(c,()=>turkicGateOpen());}
 function regionTurkicState(){return _nhRegion2(TURKIC45_CELLS,"tengri","umay",c=>turkicCellDone(c));}
-function regionTurkicHtml(){
-const st=regionTurkicState();
-let ceremony="";
-if(st.done===st.total && !SAVE.turkicRegionDone){ SAVE.turkicRegionDone=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned.turkicsigil=(SAVE.runes.owned.turkicsigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>"+turkicStr("done1").split("{total}").join(st.total)+"</b></div>"; }
-else if(SAVE.turkicRegionDone) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>"+turkicStr("done0").split("{total}").join(st.total)+"</div>";
-const godState=turkicGateOpen()? turkicStr("godOpenGate"): turkicStr("godShut");
-return '<span class="px" style="font-size:.52rem;color:#f0b090">'+turkicStr("title")+'</span>'
-+'<div style="margin-top:.35rem">'+turkicStr("progress").replace("{done}", st.done).replace("{total}", st.total)+'</div>'
-+'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+(TURKIC_CODEX_STR.kind[c.kind][LANG]||TURKIC_CODEX_STR.kind[c.kind].zht)+'）</span>').join("")+'</div>'
-+ceremony
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+turkicStr("pressTitle")+'</b>：'+karabasanPressRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+turkicStr("curseTitle")+'</b>：'+alkarisiCurseRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+turkicStr("bossTitle")+'</b>：'+turkicStr("bossLine")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+turkicStr("fusionTitle")+'</b>：'+turkicStr("fusionLine")+'</div>'
-+'<div style="margin-top:.3rem">'+TURKIC45_NEW.map(id=>'<span class="pill sm" style="margin:0 .25rem .25rem 0">'+MONSTER_CORE[id].name+' '+fusionEdgesOf(id)+'</span>').join("")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+turkicStr("godTitle")+'</b>：'+turkicStr("godLine")+'</div>'
-+'<div style="margin-top:.35rem">'+turkicStr("godState").replace("{st}", godState)+'</div>'
-+'<div style="margin-top:.35rem"><b style="color:var(--gold)">'+turkicStr("runeLine")+'</b></div>';
-}
+function regionTurkicHtml(){ return _nhRegionCeremony(()=>regionTurkicState(),()=>turkicStr,()=>turkicGateOpen(),()=>TURKIC_CODEX_STR,()=>TURKIC45_NEW,"turkicRegionDone","turkicsigil","#f0b090","pressTitle",()=>karabasanPressRuleLine(),"curseTitle",()=>alkarisiCurseRuleLine()); }
 /* ================= WAVE-46-SAMI — 薩米裂境地區圖鑑（11 格・完成儀式） =================
    格：獸 7（斯塔洛／烏爾達／夜鬼／塞沃水靈／水精／甘德魔矢／別戈爾邁）＋精英 2（斯塔洛王／烏爾達女王）＋巢主 1（魯奧赫塔）＋神頁 1（貝雅薇・霍拉嘎勒斯）= 11 格。
    神頁格完成條件 = 貝雅薇開門（samiGateOpen — 通關突厥裂境或獻納 200 玉）。薩滿講古者係 NPC 講古者，唔開格（同遊吟詩人同一禮儀）。
@@ -12207,25 +11847,7 @@ kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",e
 function samiStr(k){ return _nhStr(SAMI_CODEX_STR,k); }
 function samiCellDone(c){return _nhCellGods(c,()=>samiGateOpen());}
 function regionSamiState(){return _nhRegion2(SAMI46_CELLS,"beaivi","horagalles",c=>samiCellDone(c));}
-function regionSamiHtml(){
-const st=regionSamiState();
-let ceremony="";
-if(st.done===st.total && !SAVE.samiRegionDone){ SAVE.samiRegionDone=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned.samisigil=(SAVE.runes.owned.samisigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>"+samiStr("done1").split("{total}").join(st.total)+"</b></div>"; }
-else if(SAVE.samiRegionDone) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>"+samiStr("done0").split("{total}").join(st.total)+"</div>";
-const godState=samiGateOpen()? samiStr("godOpenGate"): samiStr("godShut");
-return '<span class="px" style="font-size:.52rem;color:#f2d492">'+samiStr("title")+'</span>'
-+'<div style="margin-top:.35rem">'+samiStr("progress").replace("{done}", st.done).replace("{total}", st.total)+'</div>'
-+'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+(SAMI_CODEX_STR.kind[c.kind][LANG]||SAMI_CODEX_STR.kind[c.kind].zht)+'）</span>').join("")+'</div>'
-+ceremony
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+samiStr("polarTitle")+'</b>：'+polarNightRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+samiStr("gripTitle")+'</b>：'+stalloGripRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+samiStr("bossTitle")+'</b>：'+samiStr("bossLine")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+samiStr("fusionTitle")+'</b>：'+samiStr("fusionLine")+'</div>'
-+'<div style="margin-top:.3rem">'+SAMI46_NEW.map(id=>'<span class="pill sm" style="margin:0 .25rem .25rem 0">'+MONSTER_CORE[id].name+' '+fusionEdgesOf(id)+'</span>').join("")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+samiStr("godTitle")+'</b>：'+samiStr("godLine")+'</div>'
-+'<div style="margin-top:.35rem">'+samiStr("godState").replace("{st}", godState)+'</div>'
-+'<div style="margin-top:.35rem"><b style="color:var(--gold)">'+samiStr("runeLine")+'</b></div>';
-}
+function regionSamiHtml(){ return _nhRegionCeremony(()=>regionSamiState(),()=>samiStr,()=>samiGateOpen(),()=>SAMI_CODEX_STR,()=>SAMI46_NEW,"samiRegionDone","samisigil","#f2d492","polarTitle",()=>polarNightRuleLine(),"gripTitle",()=>stalloGripRuleLine()); }
 /* ================= WAVE-47-BERBER — 柏柏爾裂境地區圖鑑（11 格・完成儀式） =================
    格：獸 7（安扎爾雨靈／古爾濟勒戰牛／安泰俄斯巨人／伊芙莉蛇女／艾莎女妖／塔斯利岩靈／撒哈拉沙靈）＋精英 2（安泰俄斯王／艾莎女王）＋巢主 1（安扎爾・收雨臨境形）＋神頁 1（阿特拉斯・安扎爾）= 11 格。
    神頁格完成條件 = 阿特拉斯開門（berberGateOpen — 通關薩米裂境或獻納 200 玉）。阿馬齊格歌者係 NPC 講古者，唔開格（同薩滿講古者同一禮儀）。
@@ -12257,25 +11879,7 @@ kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",e
 function berberStr(k){ return _nhStr(BERBER_CODEX_STR,k); }
 function berberCellDone(c){return _nhCellGods(c,()=>berberGateOpen());}
 function regionBerberState(){return _nhRegion2(BERBER47_CELLS,"atlas","anzar_god",c=>berberCellDone(c));}
-function regionBerberHtml(){
-const st=regionBerberState();
-let ceremony="";
-if(st.done===st.total && !SAVE.berberRegionDone){ SAVE.berberRegionDone=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned.berbersigil=(SAVE.runes.owned.berbersigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>"+berberStr("done1").split("{total}").join(st.total)+"</b></div>"; }
-else if(SAVE.berberRegionDone) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>"+berberStr("done0").split("{total}").join(st.total)+"</div>";
-const godState=berberGateOpen()? berberStr("godOpenGate"): berberStr("godShut");
-return '<span class="px" style="font-size:.52rem;color:#f2d492">'+berberStr("title")+'</span>'
-+'<div style="margin-top:.35rem">'+berberStr("progress").replace("{done}", st.done).replace("{total}", st.total)+'</div>'
-+'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+(BERBER_CODEX_STR.kind[c.kind][LANG]||BERBER_CODEX_STR.kind[c.kind].zht)+'）</span>').join("")+'</div>'
-+ceremony
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+berberStr("sandTitle")+'</b>：'+berberSandstormRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+berberStr("earthTitle")+'</b>：'+earthbondRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+berberStr("bossTitle")+'</b>：'+berberStr("bossLine")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+berberStr("fusionTitle")+'</b>：'+berberStr("fusionLine")+'</div>'
-+'<div style="margin-top:.3rem">'+BERBER47_NEW.map(id=>'<span class="pill sm" style="margin:0 .25rem .25rem 0">'+MONSTER_CORE[id].name+' '+fusionEdgesOf(id)+'</span>').join("")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+berberStr("godTitle")+'</b>：'+berberStr("godLine")+'</div>'
-+'<div style="margin-top:.35rem">'+berberStr("godState").replace("{st}", godState)+'</div>'
-+'<div style="margin-top:.35rem"><b style="color:var(--gold)">'+berberStr("runeLine")+'</b></div>';
-}
+function regionBerberHtml(){ return _nhRegionCeremony(()=>regionBerberState(),()=>berberStr,()=>berberGateOpen(),()=>BERBER_CODEX_STR,()=>BERBER47_NEW,"berberRegionDone","berbersigil","#f2d492","sandTitle",()=>berberSandstormRuleLine(),"earthTitle",()=>earthbondRuleLine()); }
 /* ================= WAVE-48-PHOENICIA — 腓尼基裂境地區圖鑑（11 格・完成儀式） =================
    格：獸 7（亞衲巨人／塔寧海龍／雷沙夫疫弓手／達貢魚人／巴力雷獸／莫特夜影／梅爾卡特雄獅）＋精英 2（羅坦七首／奧格王）＋巢主 1（亞姆・怒海臨境形）＋神頁 1（巴力・阿斯塔特）= 11 格。
    神頁格完成條件 = 巴力開門（phoeniciaGateOpen — 通關柏柏爾裂境或獻納 200 玉）。推羅歌者係 NPC 講古者，唔開格（同阿馬齊格歌者同一禮儀）。
@@ -12307,25 +11911,7 @@ kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",e
 function phoeniciaStr(k){ return _nhStr(PHOENICIA_CODEX_STR,k); }
 function phoeniciaCellDone(c){return _nhCellGods(c,()=>phoeniciaGateOpen());}
 function regionPhoeniciaState(){return _nhRegion2(PHOENICIA48_CELLS,"baal","astarte",c=>phoeniciaCellDone(c));}
-function regionPhoeniciaHtml(){
-const st=regionPhoeniciaState();
-let ceremony="";
-if(st.done===st.total && !SAVE.phoeniciaRegionDone){ SAVE.phoeniciaRegionDone=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned.phoeniciasigil=(SAVE.runes.owned.phoeniciasigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>"+phoeniciaStr("done1").split("{total}").join(st.total)+"</b></div>"; }
-else if(SAVE.phoeniciaRegionDone) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>"+phoeniciaStr("done0").split("{total}").join(st.total)+"</div>";
-const godState=phoeniciaGateOpen()? phoeniciaStr("godOpenGate"): phoeniciaStr("godShut");
-return '<span class="px" style="font-size:.52rem;color:#cdb2f2">'+phoeniciaStr("title")+'</span>'
-+'<div style="margin-top:.35rem">'+phoeniciaStr("progress").replace("{done}", st.done).replace("{total}", st.total)+'</div>'
-+'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+(PHOENICIA_CODEX_STR.kind[c.kind][LANG]||PHOENICIA_CODEX_STR.kind[c.kind].zht)+'）</span>').join("")+'</div>'
-+ceremony
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+phoeniciaStr("tideTitle")+'</b>：'+tyrianTideRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+phoeniciaStr("yamTitle")+'</b>：'+yamRegenRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+phoeniciaStr("bossTitle")+'</b>：'+phoeniciaStr("bossLine")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+phoeniciaStr("fusionTitle")+'</b>：'+phoeniciaStr("fusionLine")+'</div>'
-+'<div style="margin-top:.3rem">'+PHOENICIA48_NEW.map(id=>'<span class="pill sm" style="margin:0 .25rem .25rem 0">'+MONSTER_CORE[id].name+' '+fusionEdgesOf(id)+'</span>').join("")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+phoeniciaStr("godTitle")+'</b>：'+phoeniciaStr("godLine")+'</div>'
-+'<div style="margin-top:.35rem">'+phoeniciaStr("godState").replace("{st}", godState)+'</div>'
-+'<div style="margin-top:.35rem"><b style="color:var(--gold)">'+phoeniciaStr("runeLine")+'</b></div>';
-}
+function regionPhoeniciaHtml(){ return _nhRegionCeremony(()=>regionPhoeniciaState(),()=>phoeniciaStr,()=>phoeniciaGateOpen(),()=>PHOENICIA_CODEX_STR,()=>PHOENICIA48_NEW,"phoeniciaRegionDone","phoeniciasigil","#cdb2f2","tideTitle",()=>tyrianTideRuleLine(),"yamTitle",()=>yamRegenRuleLine()); }
 /* ================= WAVE-49-MINOAN — 克里特裂境地區圖鑑（11 格・完成儀式） =================
    格：獸 7（跳牛者／雙斧衛士／蛇女祭司／庫瑞忒斯舞戰士／獅鷲／白牛／海豚靈）＋精英 2（米諾斯王／伊卡洛斯）＋巢主 1（米諾陶洛斯）＋神頁 1（歐羅巴・阿里阿德涅）= 11 格。
    神頁格完成條件 = 歐羅巴開門（minoanGateOpen — 通關腓尼基裂境或獻納 200 玉）。克諾索斯歌者係 NPC 講古者，唔開格（同推羅歌者同一禮儀）。
@@ -12357,25 +11943,7 @@ kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",e
 function minoanStr(k){ return _nhStr(MINOAN_CODEX_STR,k); }
 function minoanCellDone(c){return _nhCellGods(c,()=>minoanGateOpen());}
 function regionMinoanState(){return _nhRegion2(MINOAN49_CELLS,"europa","ariadne",c=>minoanCellDone(c));}
-function regionMinoanHtml(){
-const st=regionMinoanState();
-let ceremony="";
-if(st.done===st.total && !SAVE.minoanRegionDone){ SAVE.minoanRegionDone=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned.minoansigil=(SAVE.runes.owned.minoansigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>"+minoanStr("done1").split("{total}").join(st.total)+"</b></div>"; }
-else if(SAVE.minoanRegionDone) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>"+minoanStr("done0").split("{total}").join(st.total)+"</div>";
-const godState=minoanGateOpen()? minoanStr("godOpenGate"): minoanStr("godShut");
-return '<span class="px" style="font-size:.52rem;color:#e8cf9a">'+minoanStr("title")+'</span>'
-+'<div style="margin-top:.35rem">'+minoanStr("progress").replace("{done}", st.done).replace("{total}", st.total)+'</div>'
-+'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+(MINOAN_CODEX_STR.kind[c.kind][LANG]||MINOAN_CODEX_STR.kind[c.kind].zht)+'）</span>').join("")+'</div>'
-+ceremony
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+minoanStr("mazeTitle")+'</b>：'+labyrinthMazeRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+minoanStr("chargeTitle")+'</b>：'+minotaurChargeRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+minoanStr("bossTitle")+'</b>：'+minoanStr("bossLine")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+minoanStr("fusionTitle")+'</b>：'+minoanStr("fusionLine")+'</div>'
-+'<div style="margin-top:.3rem">'+MINOAN49_NEW.map(id=>'<span class="pill sm" style="margin:0 .25rem .25rem 0">'+MONSTER_CORE[id].name+' '+fusionEdgesOf(id)+'</span>').join("")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+minoanStr("godTitle")+'</b>：'+minoanStr("godLine")+'</div>'
-+'<div style="margin-top:.35rem">'+minoanStr("godState").replace("{st}", godState)+'</div>'
-+'<div style="margin-top:.35rem"><b style="color:var(--gold)">'+minoanStr("runeLine")+'</b></div>';
-}
+function regionMinoanHtml(){ return _nhRegionCeremony(()=>regionMinoanState(),()=>minoanStr,()=>minoanGateOpen(),()=>MINOAN_CODEX_STR,()=>MINOAN49_NEW,"minoanRegionDone","minoansigil","#e8cf9a","mazeTitle",()=>labyrinthMazeRuleLine(),"chargeTitle",()=>minotaurChargeRuleLine()); }
 /* ================= WAVE-50-MESOPOTAMIA-DEEP — 兩河裂境・洪源地區圖鑑（11 格・完成儀式） =================
    格：獸 7（烏圖克庫／拉瑪什圖／拉比蘇／埃基姆穆／阿薩格／天牛／七神子）＋精英 2（埃列什基伽勒／涅伽爾）＋巢主 1（提亞瑪特・洪源相）＋神頁 1（伊南娜・恩基）= 11 格。
    神頁格完成條件 = 恩基杜開門（delugeGateOpen — 通關克里特裂境或獻納 200 玉）。烏爾沙納比係 NPC 講古者，唔開格（同克諾索斯歌者同一禮儀）。
@@ -12407,25 +11975,7 @@ kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",e
 function delugeStr(k){ return _nhStr(DELUGE_CODEX_STR,k); }
 function delugeCellDone(c){return _nhCellGods(c,()=>delugeGateOpen());}
 function regionDelugeState(){return _nhRegion2(MESO50_CELLS,"inanna","enki",c=>delugeCellDone(c));}
-function regionDelugeHtml(){
-const st=regionDelugeState();
-let ceremony="";
-if(st.done===st.total && !SAVE.delugeRegionDone){ SAVE.delugeRegionDone=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned.mesosigil=(SAVE.runes.owned.mesosigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>"+delugeStr("done1").split("{total}").join(st.total)+"</b></div>"; }
-else if(SAVE.delugeRegionDone) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>"+delugeStr("done0").split("{total}").join(st.total)+"</div>";
-const godState=delugeGateOpen()? delugeStr("godOpenGate"): delugeStr("godShut");
-return '<span class="px" style="font-size:.52rem;color:#9adbe8">'+delugeStr("title")+'</span>'
-+'<div style="margin-top:.35rem">'+delugeStr("progress").replace("{done}", st.done).replace("{total}", st.total)+'</div>'
-+'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+(DELUGE_CODEX_STR.kind[c.kind][LANG]||DELUGE_CODEX_STR.kind[c.kind].zht)+'）</span>').join("")+'</div>'
-+ceremony
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+delugeStr("delugeTitle")+'</b>：'+delugeCycleRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+delugeStr("verdictTitle")+'</b>：'+divineVerdictRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+delugeStr("bossTitle")+'</b>：'+delugeStr("bossLine")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+delugeStr("fusionTitle")+'</b>：'+delugeStr("fusionLine")+'</div>'
-+'<div style="margin-top:.3rem">'+MESO50_NEW.map(id=>'<span class="pill sm" style="margin:0 .25rem .25rem 0">'+MONSTER_CORE[id].name+' '+fusionEdgesOf(id)+'</span>').join("")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+delugeStr("godTitle")+'</b>：'+delugeStr("godLine")+'</div>'
-+'<div style="margin-top:.35rem">'+delugeStr("godState").replace("{st}", godState)+'</div>'
-+'<div style="margin-top:.35rem"><b style="color:var(--gold)">'+delugeStr("runeLine")+'</b></div>';
-}
+function regionDelugeHtml(){ return _nhRegionCeremony(()=>regionDelugeState(),()=>delugeStr,()=>delugeGateOpen(),()=>DELUGE_CODEX_STR,()=>MESO50_NEW,"delugeRegionDone","mesosigil","#9adbe8","delugeTitle",()=>delugeCycleRuleLine(),"verdictTitle",()=>divineVerdictRuleLine()); }
 /* ================= WAVE-51-HITTITE — 安納托利亞裂境地區圖鑑（11 格・完成儀式） =================
    格：獸 7（烏利庫米／獅門衛／風暴鷹／赫梯戰車兵／赫梯神廟祭司／山地獵犬／赫梯神蜂）＋精英 2（伊盧揚卡／泰利皮努）＋巢主 1（庫瑪爾比）＋神頁 1（特舒卜・阿麗娜）= 11 格。
    神頁格完成條件 = 特舒卜開門（hittiteGateOpen — 通關兩河裂境・洪源或獻納 200 玉）。哈圖沙歌者係 NPC 講古者，唔開格（同克諾索斯歌者／烏爾沙納比同一禮儀）。
@@ -12457,25 +12007,7 @@ kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",e
 function hittiteStr(k){ return _nhStr(HITTITE_CODEX_STR,k); }
 function hittiteCellDone(c){return _nhCellGods(c,()=>hittiteGateOpen());}
 function regionHittiteState(){return _nhRegion2(HITTITE_CELLS,"teshub","arinna",c=>hittiteCellDone(c));}
-function regionHittiteHtml(){
-const st=regionHittiteState();
-let ceremony="";
-if(st.done===st.total && !SAVE.hittiteRegionDone){ SAVE.hittiteRegionDone=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned.hittitesigil=(SAVE.runes.owned.hittitesigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>"+hittiteStr("done1").split("{total}").join(st.total)+"</b></div>"; }
-else if(SAVE.hittiteRegionDone) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>"+hittiteStr("done0").split("{total}").join(st.total)+"</div>";
-const godState=hittiteGateOpen()? hittiteStr("godOpenGate"): hittiteStr("godShut");
-return '<span class="px" style="font-size:.52rem;color:#9adbe8">'+hittiteStr("title")+'</span>'
-+'<div style="margin-top:.35rem">'+hittiteStr("progress").replace("{done}", st.done).replace("{total}", st.total)+'</div>'
-+'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+(HITTITE_CODEX_STR.kind[c.kind][LANG]||HITTITE_CODEX_STR.kind[c.kind].zht)+'）</span>').join("")+'</div>'
-+ceremony
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+hittiteStr("stormTitle")+'</b>：'+hittiteStormRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+hittiteStr("wrathTitle")+'</b>：'+stoneWrathRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+hittiteStr("bossTitle")+'</b>：'+hittiteStr("bossLine")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+hittiteStr("fusionTitle")+'</b>：'+hittiteStr("fusionLine")+'</div>'
-+'<div style="margin-top:.3rem">'+HITTITE_NEW.map(id=>'<span class="pill sm" style="margin:0 .25rem .25rem 0">'+MONSTER_CORE[id].name+' '+fusionEdgesOf(id)+'</span>').join("")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+hittiteStr("godTitle")+'</b>：'+hittiteStr("godLine")+'</div>'
-+'<div style="margin-top:.35rem">'+hittiteStr("godState").replace("{st}", godState)+'</div>'
-+'<div style="margin-top:.35rem"><b style="color:var(--gold)">'+hittiteStr("runeLine")+'</b></div>';
-}
+function regionHittiteHtml(){ return _nhRegionCeremony(()=>regionHittiteState(),()=>hittiteStr,()=>hittiteGateOpen(),()=>HITTITE_CODEX_STR,()=>HITTITE_NEW,"hittiteRegionDone","hittitesigil","#9adbe8","stormTitle",()=>hittiteStormRuleLine(),"wrathTitle",()=>stoneWrathRuleLine()); }
 /* ================= WAVE-52-ETRUSCAN — 青銅鏡裂境地區圖鑑（11 格・完成儀式） =================
    格：獸 7（拉薩翼靈／瑪里斯／辛提亞爾影魂／佩爾蘇假面舞者／維提斯／卡魯／庫爾蘇守門魔女）＋精英 2（卡戎／萬斯）＋巢主 1（圖庫爾查）＋神頁 1（提尼亞・烏尼）= 11 格。
    神頁格完成條件 = 提尼亞開門（etruscanGateOpen — 通關安納托利亞裂境或獻納 200 玉）。塔爾奎尼亞壁畫師係 NPC 講古者，唔開格（同哈圖沙歌者／烏爾沙納比同一禮儀）。
@@ -12507,25 +12039,7 @@ kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",e
 function etruscanStr(k){ return _nhStr(ETRUSCAN_CODEX_STR,k); }
 function etruscanCellDone(c){return _nhCellGods(c,()=>etruscanGateOpen());}
 function regionEtruscanState(){return _nhRegion2(ETRUSCAN_CELLS,"tinia","uni",c=>etruscanCellDone(c));}
-function regionEtruscanHtml(){
-const st=regionEtruscanState();
-let ceremony="";
-if(st.done===st.total && !SAVE.etruscanRegionDone){ SAVE.etruscanRegionDone=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned.etruscansigil=(SAVE.runes.owned.etruscansigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>"+etruscanStr("done1").split("{total}").join(st.total)+"</b></div>"; }
-else if(SAVE.etruscanRegionDone) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>"+etruscanStr("done0").split("{total}").join(st.total)+"</div>";
-const godState=etruscanGateOpen()? etruscanStr("godOpenGate"): etruscanStr("godShut");
-return '<span class="px" style="font-size:.52rem;color:#9adbe8">'+etruscanStr("title")+'</span>'
-+'<div style="margin-top:.35rem">'+etruscanStr("progress").replace("{done}", st.done).replace("{total}", st.total)+'</div>'
-+'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+(ETRUSCAN_CODEX_STR.kind[c.kind][LANG]||ETRUSCAN_CODEX_STR.kind[c.kind].zht)+'）</span>').join("")+'</div>'
-+ceremony
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+etruscanStr("haruspexTitle")+'</b>：'+haruspexRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+etruscanStr("tombTitle")+'</b>：'+tombBurstRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+etruscanStr("bossTitle")+'</b>：'+etruscanStr("bossLine")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+etruscanStr("fusionTitle")+'</b>：'+etruscanStr("fusionLine")+'</div>'
-+'<div style="margin-top:.3rem">'+ETRUSCAN_NEW.map(id=>'<span class="pill sm" style="margin:0 .25rem .25rem 0">'+MONSTER_CORE[id].name+' '+fusionEdgesOf(id)+'</span>').join("")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+etruscanStr("godTitle")+'</b>：'+etruscanStr("godLine")+'</div>'
-+'<div style="margin-top:.35rem">'+etruscanStr("godState").replace("{st}", godState)+'</div>'
-+'<div style="margin-top:.35rem"><b style="color:var(--gold)">'+etruscanStr("runeLine")+'</b></div>';
-}
+function regionEtruscanHtml(){ return _nhRegionCeremony(()=>regionEtruscanState(),()=>etruscanStr,()=>etruscanGateOpen(),()=>ETRUSCAN_CODEX_STR,()=>ETRUSCAN_NEW,"etruscanRegionDone","etruscansigil","#9adbe8","haruspexTitle",()=>haruspexRuleLine(),"tombTitle",()=>tombBurstRuleLine()); }
 /* ===== WAVE-53-MYANMAR 地區圖鑑・緬甸（納特裂境）— 11 格 completable 切片 ===== */
 const MYANMAR_NEW = ["shwehpyingyi","shwehpyinlay","minkyawzwa","thonbanhla","kogyikyaw","shwekyunpin","yunbayin","mahagiri","popamedaw","thagyamin","nagaraja","canda","baganbard"];
 const MYANMAR_CELLS = [
@@ -12554,25 +12068,7 @@ kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",e
 function myanmarStr(k){ return _nhStr(MYANMAR_CODEX_STR,k); }
 function myanmarCellDone(c){return _nhCellGods(c,()=>myanmarGateOpen());}
 function regionMyanmarState(){return _nhRegion2(MYANMAR_CELLS,"nagaraja","canda",c=>myanmarCellDone(c));}
-function regionMyanmarHtml(){
-const st=regionMyanmarState();
-let ceremony="";
-if(st.done===st.total && !SAVE.myanmarRegionDone){ SAVE.myanmarRegionDone=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned.myanmarsigil=(SAVE.runes.owned.myanmarsigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>"+myanmarStr("done1").split("{total}").join(st.total)+"</b></div>"; }
-else if(SAVE.myanmarRegionDone) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>"+myanmarStr("done0").split("{total}").join(st.total)+"</div>";
-const godState=myanmarGateOpen()? myanmarStr("godOpenGate"): myanmarStr("godShut");
-return '<span class="px" style="font-size:.52rem;color:#e8c97a">'+myanmarStr("title")+'</span>'
-+'<div style="margin-top:.35rem">'+myanmarStr("progress").replace("{done}", st.done).replace("{total}", st.total)+'</div>'
-+'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+(MYANMAR_CODEX_STR.kind[c.kind][LANG]||MYANMAR_CODEX_STR.kind[c.kind].zht)+'）</span>').join("")+'</div>'
-+ceremony
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+myanmarStr("cycleTitle")+'</b>：'+natCycleRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+myanmarStr("wrathTitle")+'</b>：'+natWrathRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+myanmarStr("bossTitle")+'</b>：'+myanmarStr("bossLine")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+myanmarStr("fusionTitle")+'</b>：'+myanmarStr("fusionLine")+'</div>'
-+'<div style="margin-top:.3rem">'+MYANMAR_NEW.map(id=>'<span class="pill sm" style="margin:0 .25rem .25rem 0">'+MONSTER_CORE[id].name+' '+fusionEdgesOf(id)+'</span>').join("")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+myanmarStr("godTitle")+'</b>：'+myanmarStr("godLine")+'</div>'
-+'<div style="margin-top:.35rem">'+myanmarStr("godState").replace("{st}", godState)+'</div>'
-+'<div style="margin-top:.35rem"><b style="color:var(--gold)">'+myanmarStr("runeLine")+'</b></div>';
-}
+function regionMyanmarHtml(){ return _nhRegionCeremony(()=>regionMyanmarState(),()=>myanmarStr,()=>myanmarGateOpen(),()=>MYANMAR_CODEX_STR,()=>MYANMAR_NEW,"myanmarRegionDone","myanmarsigil","#e8c97a","cycleTitle",()=>natCycleRuleLine(),"wrathTitle",()=>natWrathRuleLine()); }
 
 /* ===== WAVE-54-AINU 地區圖鑑・阿伊努（神居裂境）— 11 格 completable 切片 ===== */
 const AINU_NEW = ["kamuychep","yukkamuy","reppunkamuy","wenkamuy","inaukamuy","cisekamuy","kimuncub","kannakamuy","kotankor","kimunkamuy","apefuchi","pasekamuy","yukarbard"];
@@ -12602,25 +12098,7 @@ kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",e
 function ainuStr(k){ return _nhStr(AINU_CODEX_STR,k); }
 function ainuCellDone(c){return _nhCellGods(c,()=>ainuGateOpen());}
 function regionAinuState(){return _nhRegion2(AINU_CELLS,"apefuchi","pasekamuy",c=>ainuCellDone(c));}
-function regionAinuHtml(){
-const st=regionAinuState();
-let ceremony="";
-if(st.done===st.total && !SAVE.ainuRegionDone){ SAVE.ainuRegionDone=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned.ainusigil=(SAVE.runes.owned.ainusigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>"+ainuStr("done1").split("{total}").join(st.total)+"</b></div>"; }
-else if(SAVE.ainuRegionDone) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>"+ainuStr("done0").split("{total}").join(st.total)+"</div>";
-const godState=ainuGateOpen()? ainuStr("godOpenGate"): ainuStr("godShut");
-return '<span class="px" style="font-size:.52rem;color:#bfe3b2">'+ainuStr("title")+'</span>'
-+'<div style="margin-top:.35rem">'+ainuStr("progress").replace("{done}", st.done).replace("{total}", st.total)+'</div>'
-+'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+(AINU_CODEX_STR.kind[c.kind][LANG]||AINU_CODEX_STR.kind[c.kind].zht)+'）</span>').join("")+'</div>'
-+ceremony
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+ainuStr("cycleTitle")+'</b>：'+kamuyCycleRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+ainuStr("wrathTitle")+'</b>：'+bearWrathRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+ainuStr("bossTitle")+'</b>：'+ainuStr("bossLine")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+ainuStr("fusionTitle")+'</b>：'+ainuStr("fusionLine")+'</div>'
-+'<div style="margin-top:.3rem">'+AINU_NEW.map(id=>'<span class="pill sm" style="margin:0 .25rem .25rem 0">'+MONSTER_CORE[id].name+' '+fusionEdgesOf(id)+'</span>').join("")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+ainuStr("godTitle")+'</b>：'+ainuStr("godLine")+'</div>'
-+'<div style="margin-top:.35rem">'+ainuStr("godState").replace("{st}", godState)+'</div>'
-+'<div style="margin-top:.35rem"><b style="color:var(--gold)">'+ainuStr("runeLine")+'</b></div>';
-}
+function regionAinuHtml(){ return _nhRegionCeremony(()=>regionAinuState(),()=>ainuStr,()=>ainuGateOpen(),()=>AINU_CODEX_STR,()=>AINU_NEW,"ainuRegionDone","ainusigil","#bfe3b2","cycleTitle",()=>kamuyCycleRuleLine(),"wrathTitle",()=>bearWrathRuleLine()); }
 
 /* ===== WAVE-55-RYUKYU 地區圖鑑・琉球（龍宮裂境）— 11 格 completable 切片 ===== */
 const RYUKYU_NEW = ["shisa","kijimuna","habu","mabuiwraith","umihabu","majimun","sangorei","akamataa","bunagaya","ryujin","unjami","amamikyu","sanshinbard"];
@@ -12650,25 +12128,7 @@ kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",e
 function ryukyuStr(k){ return _nhStr(RYUKYU_CODEX_STR,k); }
 function ryukyuCellDone(c){return _nhCellGods(c,()=>ryukyuGateOpen());}
 function regionRyukyuState(){return _nhRegion2(RYUKYU_CELLS,"unjami","amamikyu",c=>ryukyuCellDone(c));}
-function regionRyukyuHtml(){
-const st=regionRyukyuState();
-let ceremony="";
-if(st.done===st.total && !SAVE.ryukyuRegionDone){ SAVE.ryukyuRegionDone=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned.ryukyusigil=(SAVE.runes.owned.ryukyusigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>"+ryukyuStr("done1").split("{total}").join(st.total)+"</b></div>"; }
-else if(SAVE.ryukyuRegionDone) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>"+ryukyuStr("done0").split("{total}").join(st.total)+"</div>";
-const godState=ryukyuGateOpen()? ryukyuStr("godOpenGate"): ryukyuStr("godShut");
-return '<span class="px" style="font-size:.52rem;color:#a8dbe4">'+ryukyuStr("title")+'</span>'
-+'<div style="margin-top:.35rem">'+ryukyuStr("progress").replace("{done}", st.done).replace("{total}", st.total)+'</div>'
-+'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+(RYUKYU_CODEX_STR.kind[c.kind][LANG]||RYUKYU_CODEX_STR.kind[c.kind].zht)+'）</span>').join("")+'</div>'
-+ceremony
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+ryukyuStr("cycleTitle")+'</b>：'+ryuguCycleRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+ryukyuStr("scaleTitle")+'</b>：'+dragonScaleRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+ryukyuStr("bossTitle")+'</b>：'+ryukyuStr("bossLine")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+ryukyuStr("fusionTitle")+'</b>：'+ryukyuStr("fusionLine")+'</div>'
-+'<div style="margin-top:.3rem">'+RYUKYU_NEW.map(id=>'<span class="pill sm" style="margin:0 .25rem .25rem 0">'+MONSTER_CORE[id].name+' '+fusionEdgesOf(id)+'</span>').join("")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+ryukyuStr("godTitle")+'</b>：'+ryukyuStr("godLine")+'</div>'
-+'<div style="margin-top:.35rem">'+ryukyuStr("godState").replace("{st}", godState)+'</div>'
-+'<div style="margin-top:.35rem"><b style="color:var(--gold)">'+ryukyuStr("runeLine")+'</b></div>';
-}
+function regionRyukyuHtml(){ return _nhRegionCeremony(()=>regionRyukyuState(),()=>ryukyuStr,()=>ryukyuGateOpen(),()=>RYUKYU_CODEX_STR,()=>RYUKYU_NEW,"ryukyuRegionDone","ryukyusigil","#a8dbe4","cycleTitle",()=>ryuguCycleRuleLine(),"scaleTitle",()=>dragonScaleRuleLine()); }
 
 /* ===== WAVE-56-HAWAII 地區圖鑑・夏威夷（火山裂境）— 11 格 completable 切片 ===== */
 const HAWAII_NEW = ["menehune","moo","mano","pueo","huakai","pohaku","alae","kamapuaa","hiiaka","namaka","pele","kanaloa","melebard"];
@@ -12698,25 +12158,7 @@ kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",e
 function hawaiiStr(k){ return _nhStr(HAWAII_CODEX_STR,k); }
 function hawaiiCellDone(c){return _nhCellGods(c,()=>hawaiiGateOpen());}
 function regionHawaiiState(){return _nhRegion2(HAWAII_CELLS,"pele","kanaloa",c=>hawaiiCellDone(c));}
-function regionHawaiiHtml(){
-const st=regionHawaiiState();
-let ceremony="";
-if(st.done===st.total && !SAVE.hawaiiRegionDone){ SAVE.hawaiiRegionDone=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned.hawaiisigil=(SAVE.runes.owned.hawaiisigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>"+hawaiiStr("done1").split("{total}").join(st.total)+"</b></div>"; }
-else if(SAVE.hawaiiRegionDone) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>"+hawaiiStr("done0").split("{total}").join(st.total)+"</div>";
-const godState=hawaiiGateOpen()? hawaiiStr("godOpenGate"): hawaiiStr("godShut");
-return '<span class="px" style="font-size:.52rem;color:#f0a58c">'+hawaiiStr("title")+'</span>'
-+'<div style="margin-top:.35rem">'+hawaiiStr("progress").replace("{done}", st.done).replace("{total}", st.total)+'</div>'
-+'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+(HAWAII_CODEX_STR.kind[c.kind][LANG]||HAWAII_CODEX_STR.kind[c.kind].zht)+'）</span>').join("")+'</div>'
-+ceremony
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+hawaiiStr("cycleTitle")+'</b>：'+peleCycleRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+hawaiiStr("marchTitle")+'</b>：'+nightMarchRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+hawaiiStr("bossTitle")+'</b>：'+hawaiiStr("bossLine")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+hawaiiStr("fusionTitle")+'</b>：'+hawaiiStr("fusionLine")+'</div>'
-+'<div style="margin-top:.3rem">'+HAWAII_NEW.map(id=>'<span class="pill sm" style="margin:0 .25rem .25rem 0">'+MONSTER_CORE[id].name+' '+fusionEdgesOf(id)+'</span>').join("")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+hawaiiStr("godTitle")+'</b>：'+hawaiiStr("godLine")+'</div>'
-+'<div style="margin-top:.35rem">'+hawaiiStr("godState").replace("{st}", godState)+'</div>'
-+'<div style="margin-top:.35rem"><b style="color:var(--gold)">'+hawaiiStr("runeLine")+'</b></div>';
-}
+function regionHawaiiHtml(){ return _nhRegionCeremony(()=>regionHawaiiState(),()=>hawaiiStr,()=>hawaiiGateOpen(),()=>HAWAII_CODEX_STR,()=>HAWAII_NEW,"hawaiiRegionDone","hawaiisigil","#f0a58c","cycleTitle",()=>peleCycleRuleLine(),"marchTitle",()=>nightMarchRuleLine()); }
 /* ===== WAVE-57-MAYA 地區圖鑑・瑪雅（西巴爾巴裂境）— 11 格 completable 切片 ===== */
 const MAYA_NEW = ["camazotz57","alux","balam","zipacna","cabrakan","xtabay","kisin","hun-came","vucub-came","ahpuch","kukulkan","ixchel","popolbard"];
 const MAYA_CELLS = [
@@ -12745,25 +12187,7 @@ kind:{ roster:{zht:"獸",en:"beast",ja:"獣",ko:"짐승"}, elite:{zht:"精英",e
 function mayaStr(k){ return _nhStr(MAYA_CODEX_STR,k); }
 function mayaCellDone(c){return _nhCellGods(c,()=>mayaGateOpen());}
 function regionMayaState(){return _nhRegion2(MAYA_CELLS,"kukulkan","ixchel",c=>mayaCellDone(c));}
-function regionMayaHtml(){
-const st=regionMayaState();
-let ceremony="";
-if(st.done===st.total && !SAVE.mayaRegionDone){ SAVE.mayaRegionDone=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned.mayasigil=(SAVE.runes.owned.mayasigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>"+mayaStr("done1").split("{total}").join(st.total)+"</b></div>"; }
-else if(SAVE.mayaRegionDone) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>"+mayaStr("done0").split("{total}").join(st.total)+"</div>";
-const godState=mayaGateOpen()? mayaStr("godOpenGate"): mayaStr("godShut");
-return '<span class="px" style="font-size:.52rem;color:#9adbbd">'+mayaStr("title")+'</span>'
-+'<div style="margin-top:.35rem">'+mayaStr("progress").replace("{done}", st.done).replace("{total}", st.total)+'</div>'
-+'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+(MAYA_CODEX_STR.kind[c.kind][LANG]||MAYA_CODEX_STR.kind[c.kind].zht)+'）</span>').join("")+'</div>'
-+ceremony
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+mayaStr("cycleTitle")+'</b>：'+xibalbaCycleRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+mayaStr("stackTitle")+'</b>：'+balamStackRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+mayaStr("bossTitle")+'</b>：'+mayaStr("bossLine")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+mayaStr("fusionTitle")+'</b>：'+mayaStr("fusionLine")+'</div>'
-+'<div style="margin-top:.3rem">'+MAYA_NEW.map(id=>'<span class="pill sm" style="margin:0 .25rem .25rem 0">'+MONSTER_CORE[id].name+' '+fusionEdgesOf(id)+'</span>').join("")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+mayaStr("godTitle")+'</b>：'+mayaStr("godLine")+'</div>'
-+'<div style="margin-top:.35rem">'+mayaStr("godState").replace("{st}", godState)+'</div>'
-+'<div style="margin-top:.35rem"><b style="color:var(--gold)">'+mayaStr("runeLine")+'</b></div>';
-}
+function regionMayaHtml(){ return _nhRegionCeremony(()=>regionMayaState(),()=>mayaStr,()=>mayaGateOpen(),()=>MAYA_CODEX_STR,()=>MAYA_NEW,"mayaRegionDone","mayasigil","#9adbbd","cycleTitle",()=>xibalbaCycleRuleLine(),"stackTitle",()=>balamStackRuleLine()); }
 
 
 /* WAVE-58-MAORI — 「奧特亞羅瓦裂境」地區圖鑑（11 格・完成儀式一次）：名錄 7＋精英 2＋巢主＋神明格（守門者毛伊＋森林之神塔內，NPC・唔入戰鬥 — 活傳統・敬謹處理）；演說者凱科雷羅係講古者（fusion 圖外敘事格，唔計入圖鑑格 — 同 Wave 57 波波爾烏例：13 核心 = 10 戰鬥體＋演說者＋2 神）；完成獎 +25 玉＋毛利符 maorisigil 一次。 */
@@ -17628,25 +17052,7 @@ function regionGuaraniHtml(){ const L=LANG||"zht"; const st=regionGuaraniState()
   h+='<div style="margin-top:.35rem;color:#9fc6dd">'+guaraniStr(GUARANI_CODEX_STR.runeLine)+'</div>';
   return h; }
 function regionThailandState(){return _nhRegion2(THAILAND_CELLS,"phraindra","brahma",c=>thailandCellDone(c));}
-function regionThailandHtml(){
-const st=regionThailandState();
-let ceremony="";
-if(st.done===st.total && !SAVE.thailandRegionDone){ SAVE.thailandRegionDone=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned.himmapansigil=(SAVE.runes.owned.himmapansigil||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>"+thailandStr("done1").split("{total}").join(st.total)+"</b></div>";}
-else if(SAVE.thailandRegionDone) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>"+thailandStr("done0").split("{total}").join(st.total)+"</div>";
-const godState=thailandGateOpen()? thailandStr("godOpenGate"): thailandStr("godShut");
-return '<span class="px" style="font-size:.52rem;color:#e8c97a">'+thailandStr("title")+'</span>'
-+'<div style="margin-top:.35rem">'+thailandStr("progress").replace("{done}", st.done).replace("{total}", st.total)+'</div>'
-+'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+(THAILAND_CODEX_STR.kind[c.kind][LANG]||THAILAND_CODEX_STR.kind[c.kind].zht)+'）</span>').join("")+'</div>'
-+ceremony
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+thailandStr("mistTitle")+'</b>：'+himmapanMistRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+thailandStr("auraTitle")+'</b>：'+yakshaAuraRuleLine()+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+thailandStr("bossTitle")+'</b>：'+thailandStr("bossLine")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+thailandStr("fusionTitle")+'</b>：'+thailandStr("fusionLine")+'</div>'
-+'<div style="margin-top:.3rem">'+THAILAND_NEW.map(id=>'<span class="pill sm" style="margin:0 .25rem .25rem 0">'+MONSTER_CORE[id].name+' '+fusionEdgesOf(id)+'</span>').join("")+'</div>'
-+'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+thailandStr("godTitle")+'</b>：'+thailandStr("godLine")+'</div>'
-+'<div style="margin-top:.35rem">'+thailandStr("godState").replace("{st}", godState)+'</div>'
-+'<div style="margin-top:.35rem"><b style="color:var(--gold)">'+thailandStr("runeLine")+'</b></div>';
-}
+function regionThailandHtml(){ return _nhRegionCeremony(()=>regionThailandState(),()=>thailandStr,()=>thailandGateOpen(),()=>THAILAND_CODEX_STR,()=>THAILAND_NEW,"thailandRegionDone","himmapansigil","#e8c97a","mistTitle",()=>himmapanMistRuleLine(),"auraTitle",()=>yakshaAuraRuleLine()); }
 /* --- 營地・神盤：須佐之男（守門者／契主／神師）— 神喺既有節點出現（準備面／營地），每次接觸 ≤10 秒；選擇全部喺呢度 --- */
 function susanooPrepPanel(cg){ if(!cg) return;
   if((SAVE.nightsCleared||0)>=1 && keeperGateOpen()){ const lab=document.createElement("div"); lab.style.cssText="font-size:.78rem;color:#7ad0e8;margin-top:6px"; lab.textContent="神契 — 須佐之男・風暴契線（代價／補償簽之前全印；同夜契共用最多 2 張）"; cg.appendChild(lab);

@@ -1,4 +1,24 @@
 "use strict";
+/* NH-POLISH53: 33 ceremony regionHtml uniform bodies -> _nhRegionCeremony (names/call sites/strings/evaluation order verbatim, bespoke variants untouched) */
+function _nhRegionCeremony(state,str,gate,codex,newList,doneProp,sigil,color,k1,rule1,k2,rule2){
+const st=state();
+let ceremony="";
+if(st.done===st.total && !SAVE[doneProp]){ SAVE[doneProp]=1; if(!SAVE.runes) SAVE.runes={owned:{},socketed:[]}; if(!SAVE.runes.owned) SAVE.runes.owned={}; SAVE.runes.owned[sigil]=(SAVE.runes.owned[sigil]||0)+1; SAVE.bank=(SAVE.bank||0)+25; persistSave(); ceremony="<div style='margin-top:.4rem;color:var(--gold)'><b>"+str()("done1").split("{total}").join(st.total)+"</b></div>"; }
+else if(SAVE[doneProp]) ceremony="<div style='margin-top:.4rem;color:var(--ink-dim)'>"+str()("done0").split("{total}").join(st.total)+"</div>";
+const godState=gate()? str()("godOpenGate"): str()("godShut");
+return '<span class="px" style="font-size:.52rem;color:'+color+'">'+str()("title")+'</span>'
++'<div style="margin-top:.35rem">'+str()("progress").replace("{done}", st.done).replace("{total}", st.total)+'</div>'
++'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+(codex().kind[c.kind][LANG]||codex().kind[c.kind].zht)+'）</span>').join("")+'</div>'
++ceremony
++'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+str()(k1)+'</b>：'+rule1()+'</div>'
++'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+str()(k2)+'</b>：'+rule2()+'</div>'
++'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+str()("bossTitle")+'</b>：'+str()("bossLine")+'</div>'
++'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+str()("fusionTitle")+'</b>：'+str()("fusionLine")+'</div>'
++'<div style="margin-top:.3rem">'+newList().map(id=>'<span class="pill sm" style="margin:0 .25rem .25rem 0">'+MONSTER_CORE[id].name+' '+fusionEdgesOf(id)+'</span>').join("")+'</div>'
++'<div style="margin-top:.5rem"><b style="color:var(--gold)">'+str()("godTitle")+'</b>：'+str()("godLine")+'</div>'
++'<div style="margin-top:.35rem">'+str()("godState").replace("{st}", godState)+'</div>'
++'<div style="margin-top:.35rem"><b style="color:var(--gold)">'+str()("runeLine")+'</b></div>';
+}
 /* NH-POLISH52: 40 PrepPanel uniform bodies (29+9+2 templates) -> _nhPrepPanelA/B/C (names/call sites/strings/evaluation order verbatim, bespoke variants untouched) */
 function _nhPrepPanelA(cg,gate,zone,keeper,gateProp,rule1,rule2,s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13,s14,s15,s16,s17,s18,s19){ if(!cg) return;
   let gp=document.getElementById(s0); if(!gp){ gp=document.createElement("div"); gp.id=s0; const anchor=document.getElementById(s1); if(anchor) anchor.after(gp); else cg.appendChild(gp); }
