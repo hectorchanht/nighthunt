@@ -1,4 +1,70 @@
 "use strict";
+/* NH-POLISH52: 40 PrepPanel uniform bodies (29+9+2 templates) -> _nhPrepPanelA/B/C (names/call sites/strings/evaluation order verbatim, bespoke variants untouched) */
+function _nhPrepPanelA(cg,gate,zone,keeper,gateProp,rule1,rule2,s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13,s14,s15,s16,s17,s18,s19){ if(!cg) return;
+  let gp=document.getElementById(s0); if(!gp){ gp=document.createElement("div"); gp.id=s0; const anchor=document.getElementById(s1); if(anchor) anchor.after(gp); else cg.appendChild(gp); }
+  const open=gate(), riftDone=!!((SAVE.zoneClear||{})[zone]);
+  const step=(ok2,txt)=>'<div>'+(ok2?'<span class="pill sm gold">✓</span> ':'<span class="pill sm">未</span> ')+txt+'</div>';
+  gp.innerHTML=s2
+    +s3
+    +s4
+    +s5
+    +'<b style="color:var(--gold)">入場條件（二揀一・印明）</b>：現況 '+(open?('<b style="color:#7df0bb">已開門</b>（'+(SAVE.keeper&&SAVE.keeper[keeper]==="offering"?"獻納":s6)+s7):'<b style="color:#ff9a5c">未開門</b>')+'</div>'
+    +step(riftDone, s8)
+    +s9
+    +(open?'':s10+(SAVE.bank||0)+' 玉）</button>')
+    +s11
+    +s12
+    +s13
+    +s14
+    +s15+rule1()+'</div>'
+    +s16+rule2()+'</div>'
+    +'</div>';
+  const ob=gp.querySelector(s17); if(ob) ob.addEventListener("click",()=>{ if((SAVE.bank||0)<200){ const mm=$("metaMsg"); if(mm) mm.textContent="獻納未成：銀行玉唔夠 200（現 "+(SAVE.bank||0)+s18; return; } SAVE.bank-=200; if(!SAVE.keeper) SAVE.keeper={}; SAVE.keeper[keeper]="offering"; SAVE[gateProp]=1; persistSave(); campChanged(s19); });
+}
+function _nhPrepPanelB(cg,gate,zone,keeper,gateProp,rule1,rule2,s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13,s14,s15,s16,s17,s18){ if(!cg) return;
+  let gp=document.getElementById(s0); if(!gp){ gp=document.createElement("div"); gp.id=s0; const anchor=document.getElementById(s1); if(anchor) anchor.after(gp); else cg.appendChild(gp); }
+  const open=gate(), riftDone=!!((SAVE.zoneClear||{})[zone]);
+  const step=(ok2,txt)=>'<div>'+(ok2?'<span class="pill sm gold">✓</span> ':'<span class="pill sm">未</span> ')+txt+'</div>';
+  gp.innerHTML=s2
+    +s3
+    +s4
+    +s5
+    +'<b style="color:var(--gold)">入場條件（二揀一・印明）</b>：現況 '+(open?('<b style="color:#7df0bb">已開門</b>（'+(SAVE.keeper&&SAVE.keeper[keeper]==="offering"?"獻納":s6)+'）'):'<b style="color:#ff9a5c">未開門</b>')+'</div>'
+    +step(riftDone, s7)
+    +s8
+    +(open?'':s9+(SAVE.bank||0)+' 玉）</button>')
+    +s10
+    +s11
+    +s12
+    +s13
+    +s14+rule1()+'</div>'
+    +s15+rule2()+'</div>'
+    +'</div>';
+  const ob=gp.querySelector(s16); if(ob) ob.addEventListener("click",()=>{ if((SAVE.bank||0)<200){ const mm=$("metaMsg"); if(mm) mm.textContent="獻納未成：銀行玉唔夠 200（現 "+(SAVE.bank||0)+s17; return; } SAVE.bank-=200; if(!SAVE.keeper) SAVE.keeper={}; SAVE.keeper[keeper]="offering"; SAVE[gateProp]=1; persistSave(); campChanged(s18); });
+}
+function _nhPrepPanelC(cg,gate,zone,keeper,gateProp,rule1,rule2,s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13,s14,s15,s16,s17,s18,s19,s20,s21){ if(!cg) return;
+  let gp=document.getElementById(s0); if(!gp){ gp=document.createElement("div"); gp.id=s0; const anchor=document.getElementById(s1); if(anchor) anchor.after(gp); else cg.appendChild(gp); }
+  const open=gate(), riftDone=!!((SAVE.zoneClear||{})[zone]);
+  const step=(ok2,txt)=>'<div>'+(ok2?'<span class="pill sm gold">✓</span> ':'<span class="pill sm">未</span> ')+txt+'</div>';
+  gp.innerHTML=s2
+    +s3
+    +s4
+    +s5
+    +'<b style="color:var(--gold)">入場條件（二揀一・印明）</b>：現況 '+(open?('<b style="color:#7df0bb">已開門</b>（'+(SAVE.keeper&&SAVE.keeper[keeper]==="offering"?"獻納":s6)+s7):'<b style="color:#ff9a5c">未開門</b>')+'</div>'
+    +step(riftDone, s8)
+    +s9
+    +(open?'':s10+(SAVE.bank||0)+' 玉）</button>')
+    +s11
+    +s12
+    +s13
+    +s14
+    +s15
+    +s16
+    +s17+rule1()+'</div>'
+    +s18+rule2()+'</div>'
+    +'</div>';
+  const ob=gp.querySelector(s19); if(ob) ob.addEventListener("click",()=>{ if((SAVE.bank||0)<200){ const mm=$("metaMsg"); if(mm) mm.textContent="獻納未成：銀行玉唔夠 200（現 "+(SAVE.bank||0)+s20; return; } SAVE.bank-=200; if(!SAVE.keeper) SAVE.keeper={}; SAVE.keeper[keeper]="offering"; SAVE[gateProp]=1; persistSave(); campChanged(s21); });
+}
 /* NH-POLISH51: 98 regionHtml uniform bodies (7 templates) -> _nhRegionCard1..6 (names/call sites/strings/evaluation order verbatim, bespoke variants untouched) */
 function _nhRegionCard1(state,str,codex,doneProp,cells,cellDone,rule1,rule2,gate,offer,sigil,jade,title,bd,bo,bgd,cd,co,gap){ const st=state(); let h="<b style='color:"+title+"'>"+str()(codex().title)+" "+st.seen+"/"+st.total+"</b>"+(SAVE[doneProp]? str()(codex().doneTag):"")+"<br>";
   h+="<span style='opacity:.85'>"+str()(codex().gate)+"</span><br>";
