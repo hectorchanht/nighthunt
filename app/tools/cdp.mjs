@@ -8,7 +8,7 @@ import path from 'node:path'
 const CHROME = process.env.CHROME_BIN || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 const sleep = ms => new Promise(r => setTimeout(r, ms))
 
-export async function openPage (url, { width = 430, height = 932 } = {}) {
+export async function openPage (url, { width = 430, height = 932, blockedUrls = null } = {}) {
   if (!fs.existsSync(CHROME)) throw new Error('Chrome not found at ' + CHROME + ' (set CHROME_BIN)')
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nh-cdp-'))
   const port = 9300 + Math.floor(Math.random() * 500)
@@ -36,6 +36,8 @@ export async function openPage (url, { width = 430, height = 932 } = {}) {
   })
   await send('Runtime.enable'); await send('Page.enable')
   await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 2, mobile: true })
+  // blockedUrls: URL patterns the page must fail to load (a seam's "shared lib down" path)
+  if (blockedUrls) { await send('Network.enable'); await send('Network.setBlockedURLs', { urls: blockedUrls }) }
   await send('Page.navigate', { url })
   async function evaluate (expression, { awaitPromise = false, timeout } = {}) {
     const r = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise }, timeout)
