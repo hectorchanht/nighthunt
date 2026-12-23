@@ -31,7 +31,7 @@ html,body{height:100%;overflow:hidden;background:#0b0e1a;color:#eef;font-family:
 .card .g{font-size:34px;line-height:1}
 .card h2{font-size:17px;margin:6px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .core{font-size:12px;color:#aebcf0;min-height:32px}
-.card .cost{font-size:11px;color:#f0a35e;margin:4px 0 8px;min-height:26px}
+.card .cost{font-size:11px;color:#f0a35e;margin:4px 0 8px;min-height:26px}.tpl{font-size:11px;color:#8be9fd;line-height:1.5;margin:2px 0;min-width:0;overflow-wrap:anywhere}.tpl b{color:#ffe066}
 .br{display:block;width:100%;text-align:left;background:#141b3a;color:#e6ebff;border:1px solid #3a4780;border-radius:10px;padding:8px 9px;margin-top:6px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .br:active{background:#2a3770}
 #over{position:fixed;inset:0;display:none;place-items:center;background:rgba(5,8,20,.72);z-index:9;text-align:center}
@@ -113,6 +113,22 @@ const CLASSES=[
 
 const CSTATS={summoner:{dmg:.95,cd:1,aoe:1.05},plague:{dmg:.97,cd:.9,aoe:1.25},storm:{dmg:1.15,cd:1.05,aoe:.95},frost:{dmg:1.05,cd:.95,aoe:1.15},pyro:{dmg:1.2,cd:1.1,aoe:1.1},shadow:{dmg:1.25,cd:1.15,aoe:.8},guardian:{dmg:.92,cd:1.1,aoe:1.2},ranger:{dmg:.98,cd:.85,aoe:.9},priest:{dmg:.9,cd:.95,aoe:1.3},chrono:{dmg:1.0,cd:.8,aoe:1.1}};
 CLASSES.forEach(c=>Object.assign(c,CSTATS[c.id]));
+// ===== 預設範本職業（2026-12-23 Hector：即食揀、學骨唔學皮；範本係入口唔係牢籠）=====
+// alloc = build budget 100 點分配 [輸出,生存,機動,功能]，論劍台標準化用；want = AI 理想交戰距離
+const TEMPLATES={
+ summoner:{arch:"召喚軍勢",role:"前排代理／推線",kit:"骨兵追敵擋正面，屍爆清群",alloc:[37,28,13,22],want:185},
+ plague:{arch:"DoT 傳播",role:"AoE 主力／詛咒輔助",kit:"落毒傳染，詛咒放大隊友傷害",alloc:[38,27,13,22],want:190},
+ storm:{arch:"連鎖閃電",role:"爆發法師",kit:"閃電彈射成片，雷塔壓場",alloc:[52,18,14,16],want:235},
+ frost:{arch:"冰控封路",role:"控制／保護後排",kit:"凍結減速，冰牆封走位",alloc:[30,28,12,30],want:215},
+ pyro:{arch:"點燃傳播",role:"AoE 主力",kit:"燃燒擴散，越燒越旺",alloc:[40,26,14,20],want:185},
+ shadow:{arch:"流血毒刺客",role:"切後排／收割",kit:"衝刺穿身，專切殘血後排",alloc:[48,21,23,8],want:115},
+ guardian:{arch:"坦克光環",role:"前排坦克",kit:"盾擋反傷，嘲諷拉仇恨護隊友",alloc:[20,52,10,18],want:95},
+ ranger:{arch:"穿透箭雨",role:"遠程主力",kit:"邊走邊射，箭穿成排",alloc:[47,21,20,12],want:225},
+ priest:{arch:"治療光環",role:"輔助／治療",kit:"治療最低血隊友，光環續航",alloc:[22,31,17,30],want:235},
+ chrono:{arch:"時空控制",role:"功能輔助／控場",kit:"減速力場，回聲施法，倒流保命",alloc:[30,27,15,28],want:215}};
+CLASSES.forEach(c=>Object.assign(c,TEMPLATES[c.id]));
+function tplProfile(c){const d=dualNums({dmg:c.dmg,cd:c.cd,crit:0,life:0,regen:c.id==="priest"?.6:0,steal:0,taken:c.id==="guardian"?.85:1},c.hp);
+ return{out:d.out,surv:d.surv}} // 範本雙數值：同雙面板同一公式，基準係範本本身
 const MONSTERS={
  chaser:{g:"👾",n:"追擊怪",hp:34,sp:76,r:14,dmg:9,col:"#7d8cff",tip:"直線追你，走位避開"},
  fast:{g:"🦇",n:"疾行蝠",hp:20,sp:120,r:11,dmg:6,col:"#ff8fa3",tip:"快但脆，先殺佢"},
@@ -408,6 +424,9 @@ const TERMS={
  corrupt:"腐化玉：搏一搏嘅材料。35% 出專屬詞綴、25% 變垃圾，冇得返轉頭，件裝即刻鎖死。唔想賭就賣返玉——唔逼任何人賭。",
  trial:"試煉詞綴：開打前自選加難度（怪更快/更厚/更多），玉同掉落跟住加。強者自己揀風險，唔揀就係正常局。",
  disc:"獎勵打折：你已證明打到更深關，返嚟打太弱嘅內容，經驗同玉會打折（最低 ×0.40）並明示。唔係罰你——係叫你深入啲，或者加試煉詞綴。新手永遠唔打折。",
+ lun:"論劍台：公平天梯。所有人標準白板入場，build budget 總量 100 點人人相等，裝備只改分配形狀（輸出/生存/機動/功能），唔改總量。鬥操作、build 理解同團隊合作，輸咗冇藉口。",
+ sheng:"生死台：無限制天梯。原始裝備數值完整入場，唔壓縮差距，碾壓就係碾壓。差距嚟自遊戲入面刷怪同市場累積，唔賣數值、禁 RMT——強，必須嚟自呢個世界。",
+ norm:"標準化：入論劍台嗰陣，你嘅裝備詞綴翻譯成 budget 傾斜（上限 ±12 點），再歸一化到總量 100。保留打法身份，壓縮原始數值差距。",
  jade:"玉：夜獵貨幣，開路線、換製作石改裝都係佢。死咗都照計，唔白死——玉唔係用嚟儲，係用嚟變強。"};
 function term(k,label){return `<span class="term" data-term="${k}">${label||k}</span>`}
 function showTerm(k){const el=document.getElementById("termTip");if(!el||!TERMS[k])return;
@@ -637,6 +656,8 @@ if(!SAVE.orbs||typeof SAVE.orbs!=="object")SAVE.orbs={reroll:0,add:0,corrupt:0};
 if(!Array.isArray(SAVE.trial))SAVE.trial=[]; // 試煉詞綴 additive，舊存檔預設唔揀
 if(!SAVE.pvp||typeof SAVE.pvp!=="object")SAVE.pvp={elo:1000,wins:0,losses:0,streak:0,bestStreak:0,cls:0}; // 競技場 additive，舊存檔補預設唔清進度
 if(!SAVE.balance||typeof SAVE.balance!=="object")SAVE.balance={matches:0,byCls:{},byAffix:{},recent:[],jadePvp:0,durTotal:0,pve:0}; // 自動平衡統計 additive
+if(!SAVE.pvp.lun||typeof SAVE.pvp.lun!=="object")SAVE.pvp.lun={elo:1000,wins:0,losses:0}; // 論劍台 additive
+if(!SAVE.pvp.sheng||typeof SAVE.pvp.sheng!=="object")SAVE.pvp.sheng={wins:0,losses:0}; // 生死台 additive
 SAVE.pvp.elo=SAVE.pvp.elo||1000;SAVE.pvp.wins=SAVE.pvp.wins||0;SAVE.pvp.losses=SAVE.pvp.losses||0;SAVE.pvp.streak=SAVE.pvp.streak||0;SAVE.pvp.bestStreak=SAVE.pvp.bestStreak||0;
 SAVE.orbs.reroll=SAVE.orbs.reroll||0;SAVE.orbs.add=SAVE.orbs.add||0;SAVE.orbs.corrupt=SAVE.orbs.corrupt||0;
 SAVE=Object.assign({points:0,totalEarned:0,totalKills:0,bossKills:0,runs:0,routes:{},codex:{},codexNamed:{},equip:{},npc:{},loot:{bag:[],worn:{}},orbs:{reroll:0,add:0,corrupt:0},trial:[],mapsSeen:{},best:{},lastMap:0,bestStage:0,bestStageCls:{},sound:1},SAVE);
@@ -675,7 +696,8 @@ addEventListener("resize",resize);resize();
 const grid=document.getElementById("grid");
 CLASSES.forEach((c,ci)=>{const d=document.createElement("div");d.className="card";
  d.innerHTML=`<div class="g">${c.g}</div><h2 style="color:${c.c}">${c.n}</h2><div class="core">${c.core}</div>`+
- `<div class="stats">❤${c.hp} 👟${c.sp} ⚔×${c.dmg} ⏱×${c.cd} 🌀×${c.aoe}</div><div class="cost">${c.cost}</div>`+
+ `<div class="stats">❤${c.hp} 👟${c.sp} ⚔×${c.dmg} ⏱×${c.cd} 🌀×${c.aoe}</div>`+
+ `<div class="tpl">🧩 範本・${c.arch}｜定位：<b>${c.role}</b><br>${c.kit}<br>⚔ 輸出 <b>${tplProfile(c).out}</b>・🛡 生存 <b>${tplProfile(c).surv}</b></div><div class="cost">${c.cost}</div>`+
  c.br.map((b,bi)=>`<button class="br" data-c="${ci}" data-b="${bi}">▸ ${b}</button>`).join("")+
  `<button class="routeb" data-route="${ci}">🟢 路線升級（已開 ${routeOwned(c.id).length}/6）</button>`;grid.appendChild(d)});
 grid.addEventListener("click",e=>{const r=e.target.closest("[data-route]");if(r){openRoute(+r.dataset.route);return}
@@ -786,10 +808,10 @@ function start(ci,bi,mi){
  if(c.id==="ranger"&&bi===2)S.min.push({x:W/2+40,y:H/2,r:13,hp:9999,max:9999,dmg:26,sp:230,elite:true,pet:true,g:"🐺"});
  if(c.id==="shadow"&&bi===2)S.min.push({x:W/2-50,y:H/2,r:14,hp:9999,max:9999,dmg:17,sp:200,decoy:true,g:"👤"});
 }
-document.getElementById("back").onclick=()=>{if(PVP){PVP=null;document.getElementById("over").style.display="none";renderHome();document.getElementById("sel").style.display="block";document.getElementById("back").style.display="none";return}if(S&&!S.over){endGame(true);return}S=null;renderHome();document.getElementById("sel").style.display="block";document.getElementById("back").style.display="none"};
-document.getElementById("again").onclick=()=>{document.getElementById("over").style.display="none";if(PVP){const nx=PVP.next;PVP=null;if(nx){const my=SAVE.pvp.elo+balAdapt();pvpStart([pvpMakeOpponent(nx.mode==="gauntlet"?my-60+(nx.round-1)*80:my+(nx.round-1)*90)],nx.mode,nx.round,nx.carry)}else pvpOpen();return}start(S.ci,S.bi,S.mi)};
+document.getElementById("back").onclick=()=>{document.getElementById("hud").style.display="flex";if(PVP){PVP=null;document.getElementById("over").style.display="none";renderHome();document.getElementById("sel").style.display="block";document.getElementById("back").style.display="none";return}if(S&&!S.over){endGame(true);return}S=null;renderHome();document.getElementById("sel").style.display="block";document.getElementById("back").style.display="none"};
+document.getElementById("again").onclick=()=>{document.getElementById("over").style.display="none";if(PVP&&(PVP.mode==="lun5"||PVP.mode==="sheng5")){const m=PVP.mode;PVP=null;pvpStart5(m);return}if(PVP){const nx=PVP.next;PVP=null;if(nx){const my=SAVE.pvp.elo+balAdapt();pvpStart([pvpMakeOpponent(nx.mode==="gauntlet"?my-60+(nx.round-1)*80:my+(nx.round-1)*90)],nx.mode,nx.round,nx.carry)}else pvpOpen();return}start(S.ci,S.bi,S.mi)};
 document.getElementById("ovRoute").onclick=()=>openRoute(S.ci);
-document.getElementById("change").onclick=()=>{document.getElementById("over").style.display="none";if(PVP&&PVP.carry>0&&!PVP.next){}else if(PVP&&PVP.next){SAVE.points+=PVP.carry;persist()}PVP=null;S=null;document.getElementById("again").textContent="再開一局";document.getElementById("ovRoute").style.display="";document.getElementById("change").textContent="換職業/地圖";renderHome();document.getElementById("sel").style.display="block";document.getElementById("back").style.display="none"};
+document.getElementById("change").onclick=()=>{document.getElementById("hud").style.display="flex";document.getElementById("over").style.display="none";if(PVP&&PVP.carry>0&&!PVP.next){}else if(PVP&&PVP.next){SAVE.points+=PVP.carry;persist()}PVP=null;S=null;document.getElementById("again").textContent="再開一局";document.getElementById("ovRoute").style.display="";document.getElementById("change").textContent="換職業/地圖";renderHome();document.getElementById("sel").style.display="block";document.getElementById("back").style.display="none"};
 const keys={};addEventListener("keydown",e=>keys[e.key.toLowerCase()]=1);addEventListener("keyup",e=>keys[e.key.toLowerCase()]=0);
 let joy=null;const joyEl=document.getElementById("joy");
 cv.addEventListener("pointerdown",e=>{joy={x:e.clientX,y:e.clientY,dx:0,dy:0};joyEl.style.display="block";joyEl.style.left=(e.clientX-48)+"px";joyEl.style.top=(e.clientY-48)+"px"});
@@ -1234,13 +1256,28 @@ function pvpMakeOpponent(elo){
  return{name:PVP_NAMES[Math.floor(Math.random()*PVP_NAMES.length)],cls:ci,gear,elo,ai:true}}
 function pvpMySnapshot(){return{name:"你",cls:SAVE.pvp.cls||0,
  gear:Object.values(SAVE.loot.worn).filter(Boolean),elo:SAVE.pvp.elo,ai:false}}
-function pvpFighter(snap,x,y,team){
+// 論劍台標準化（2026-12-23 grill #4）：budget 總量恆定 100，裝備只改分配形狀
+function normAlloc(snap){const c=CLASSES[snap.cls],g=pvpStatsFrom(snap.gear),a=c.alloc.slice();
+ const cap=v=>Math.max(-12,Math.min(12,v));
+ a[0]+=cap((g.dmg-1)*22+g.crit*22-(g.cd-1)*12);
+ a[1]+=cap(g.life/6+(1-g.taken)*32+g.regen*4);
+ a[2]+=cap((g.sp-1)*34);
+ a[3]+=cap((g.aoe-1)*22+g.steal*18);
+ const sum=a.reduce((x,y)=>x+y,0);return a.map(v=>Math.round(v/sum*1000)/10)} // 歸一化：總量=100
+function normBudget(snap){return Math.round(normAlloc(snap).reduce((x,y)=>x+y,0))} // gate/模擬驗證用，恆=100
+function pvpFighter(snap,x,y,team,norm){
  const c=CLASSES[snap.cls],s=pvpStatsFrom(snap.gear);
  const routeN=snap.ai?Math.max(0,Math.round((snap.elo-1000)/90)):routeOwned(c.id).length;
- return{snap,c,x,y,team,r:16,hp:c.hp+s.life+routeN*6,max:c.hp+s.life+routeN*6,
+ const base={snap,c,x,y,team,r:16,atkT:R(.4,.9),skillT:R(2.6,4),dashT:R(2,4),healT:R(1,2),
+  ifr:0,flash:0,face:team?-1:1,strafe:Math.random()<.5?1:-1,strafeT:1,want:c.want||215,
+  dotT:0,dotDps:0,slowT:0,dealt:0,takenDmg:0,healed:0,kills:0};
+ if(norm){const a=normAlloc(snap); // 數值由分配推導，總量相等、形狀保留身份
+  return Object.assign(base,{alloc:a,hp:430+a[1]*6.5,max:430+a[1]*6.5,
+   sp:c.sp*(0.86+a[2]/90),dmg:(7+a[0]*.20)*c.dmg,cd:AB_CD[c.id]*c.cd*(1-a[3]/350),
+   crit:a[0]/600,taken:1-a[1]/260,regen:a[3]/60,thorns:c.id==="guardian"?6:0})}
+ return Object.assign(base,{hp:c.hp+s.life+routeN*6,max:c.hp+s.life+routeN*6,
   sp:c.sp*s.sp,dmg:15*c.dmg*s.dmg*(1+routeN*.04)*(snap.ai?(team?.82:.95):1),cd:AB_CD[c.id]*c.cd*s.cd,crit:s.crit,
-  taken:Math.max(.25,s.taken),regen:s.regen,thorns:s.thorns,atkT:R(.4,.9),skillT:R(2.6,4),dashT:R(2,4),
-  ifr:0,flash:0,face:team? -1:1,strafe:Math.random()<.5?1:-1,strafeT:1}}
+  taken:Math.max(.25,s.taken),regen:s.regen,thorns:s.thorns})}
 // 自動平衡：記錄每場數據，勝率偏離就微調配對偏移同獎勵，永遠唔改玩家已有裝備（資產神聖）
 function balRecord(kind,clsId,won,dur,gear){
  const B=SAVE.balance;B.matches=(B.matches||0)+1;
@@ -1298,6 +1335,11 @@ function pvpRender(){pvpEnsure();
   (Object.values(SAVE.loot.worn).filter(Boolean).length||0)+" 件程序裝備<br><small>"+balReport()+"</small></div>"+
   `<div style="margin:8px 0">你嘅職業：`+CLASSES.map((c,i)=>
    `<button class="lootact" data-pvpcls="${i}" style="${i===(SAVE.pvp.cls||0)?"background:#3b5bdb;color:#fff":""}">${c.g}${c.n}</button>`).join("")+"</div>"+
+  `<div class="lootdetail" style="margin-top:10px"><b>🏯 ${term("lun","論劍台")} 5v5</b>（公平天梯・${term("norm","標準化")} budget 100）ELO <b>${SAVE.pvp.lun.elo}</b>・${SAVE.pvp.lun.wins}勝 ${SAVE.pvp.losses}負<br>`+
+  `你+4 AI 隊友 vs 5 AI 對手，範本定位組隊。團滅對方／佔領中央玉壇 100 分／180 秒計分。中央有玉壇守衛怪，刷怪擊殺 +12 分全隊回血。<br>`+
+  `<button class="lootact" id="modeLun5" style="font-size:15px;padding:9px 20px">🏯 入論劍台 5v5</button></div>`+
+  `<div class="lootdetail" style="margin-top:10px"><b>🩸 ${term("sheng","生死台")} 5v5</b>（無限制・原始裝備數值，差距唔壓平）戰績 ${SAVE.pvp.sheng.wins}勝 ${SAVE.pvp.sheng.losses}負<br>`+
+  `<button class="lootact" id="modeSheng5">🩸 入生死台 5v5（唔賣數值，強靠刷）</button></div>`+
   `<div style="margin:8px 0"><button class="lootact" id="modeGauntlet">🏯 擂台連勝（贏一場對手 +80 ELO，獎勵累積）</button>`+
   `<button class="lootact" id="modeTourney">🏆 8人錦標賽（淘汰賽，冠軍大獎）</button>`+
   `<button class="lootact" id="modeTeam">👥 3v3 團隊（你+2隊友 vs 3對手）</button></div>`+
@@ -1317,6 +1359,8 @@ function pvpRender(){pvpEnsure();
   `<br><button class="lootact" id="arenaReroll">🔄 換一批對手</button> <button class="lootact" id="arenaClose">返主頁</button>`;
  document.getElementById("arenaClose").onclick=pvpClose;
  document.getElementById("arenaReroll").onclick=pvpRender;
+ document.getElementById("modeLun5").onclick=()=>pvpStart5("lun5");
+ document.getElementById("modeSheng5").onclick=()=>pvpStart5("sheng5");
  document.getElementById("modeGauntlet").onclick=()=>pvpStartMode("gauntlet",1);
  document.getElementById("modeTourney").onclick=()=>pvpStartMode("tourney",1);
  document.getElementById("modeTeam").onclick=()=>pvpStartMode("team",1);
@@ -1339,6 +1383,7 @@ function pvpStartMode(mode,round){
  else pvpStart([pvpMakeOpponent(my),pvpMakeOpponent(my-40),pvpMakeOpponent(my+40)],mode,round,0);
 }
 function pvpStart(foeSnaps,mode,round,carry){
+ document.getElementById("hud").style.display="none";
  document.getElementById("arena").style.display="none";
  document.getElementById("sel").style.display="none";
  document.getElementById("back").style.display="block";
@@ -1351,29 +1396,82 @@ function pvpStart(foeSnaps,mode,round,carry){
  const mn={duel:"⚔ 1v1",gauntlet:"🏯 擂台第 "+round+" 場",tourney:"🏆 錦標賽"+["八強","四強","決賽"][round-1],team:"👥 3v3",demo1:"🎬 Demo 第①步 初裝切磋",demo2:"🎬 Demo 第③步 新裝再戰"}[mode]||mode;
  showTip("pvp"+Date.now(),mn+"：拖動走位，攻擊自動放；技能爆發留意閃避");
 }
+// ===== 5v5 論劍台/生死台（2026-12-23 grill：範本定位組隊、玉壇目標、守衛刷怪）=====
+function pvpSnap5(cls,elo,name){const gear=["weapon","armour","jewellery"].map(slot=>{
+  for(let i=0;i<24;i++){const it=rollLoot(42,Math.random()<.5?"rare":"magic");if(it.slot===slot)return it}
+  const it=rollLoot(42,"magic");it.slot=slot;return it});
+ return{name:name||PVP_NAMES[Math.floor(Math.random()*PVP_NAMES.length)],cls,gear,elo,ai:true}}
+function pvpComp5(playerCls){ // 組隊保證坦+輔+輸出，範本唔重複，組合先有機
+ const pick=(used,want)=>{const pool=CLASSES.map((c,i)=>i).filter(i=>!used.includes(i)&&(!want||want.includes(CLASSES[i].id)));
+  return pool[Math.floor(Math.random()*pool.length)]};
+ const team=[playerCls];
+ if(!team.some(i=>CLASSES[i].id==="guardian"))team.push(pick(team,["guardian"]));
+ if(!team.some(i=>["priest","chrono"].includes(CLASSES[i].id)))team.push(pick(team,["priest","chrono"]));
+ while(team.length<5)team.push(pick(team));
+ const foe=[];foe.push(pick(foe,["guardian"]));foe.push(pick(foe,["priest","chrono"]));
+ while(foe.length<5)foe.push(pick(foe));
+ return{team,foe}}
+function make5(mode,playerCls,sim){
+ const norm=mode==="lun5",elo=SAVE.pvp.lun.elo,comp=pvpComp5(playerCls);
+ const mySnap=sim?pvpSnap5(playerCls,elo,"你"):Object.assign(pvpMySnapshot(),{cls:playerCls});
+ const allies=comp.team.map((ci,i)=>pvpFighter(i===0?mySnap:pvpSnap5(ci,elo),W*.16,H*(.22+i*.15),0,norm));
+ const foes=comp.foe.map((ci,i)=>pvpFighter(pvpSnap5(ci,elo),W*.84,H*(.22+i*.15),1,norm));
+ return{allies,foes,me:allies[0],foe:foes[0],mode,round:1,carry:0,t:0,limit:180,
+  pr:[],parts:[],nums:[],over:false,settled:false,fps:0,frames:0,ft:0,
+  cap:[0,0],beast:null,beastT:4,firstBlood:-1,winBy:"",sim:false,simResult:null}}
+function pvpStart5(mode){
+ document.getElementById("hud").style.display="none";
+ document.getElementById("arena").style.display="none";
+ document.getElementById("sel").style.display="none";
+ document.getElementById("back").style.display="block";
+ PVP=make5(mode,SAVE.pvp.cls||0);
+ showTip("pvp5"+Date.now(),(mode==="lun5"?"🏯 論劍台 5v5 開打！":"🩸 生死台 5v5 開打！")+" 團滅／佔玉壇 100 分贏")}
 function pvpHurt(target,src,dmg,col){
  if(target.ifr>0||target.hp<=0||PVP.over)return;
  let crit=false;if(src.crit&&Math.random()<src.crit){dmg*=2;crit=true}
  dmg*=target.taken;target.hp-=dmg;target.flash=.1;
+ src.dealt=(src.dealt||0)+dmg;target.takenDmg=(target.takenDmg||0)+dmg;
  if(src===PVP.me)PVP.dmgDealt=(PVP.dmgDealt||0)+dmg;
  if(target===PVP.me)PVP.dmgTaken=(PVP.dmgTaken||0)+dmg;
+ // 範本機制：DoT 掛毒/燃燒、冰控減速、連鎖濺射（定位唔係換皮）
+ if(src.c&&target.c&&target.hp>0){
+  if(["plague","pyro"].includes(src.c.id)){target.dotT=3;target.dotDps=Math.max(target.dotDps||0,dmg*(src.c.id==="pyro"?.16:.18))}
+  if(["frost","chrono"].includes(src.c.id))target.slowT=Math.max(target.slowT||0,1.2);
+  if(src.c.id==="storm"&&!src._splash){const others=(target.team?PVP.foes:PVP.allies).filter(o=>o!==target&&o.hp>0&&dist(o,target)<130);
+   if(others.length){src._splash=1;for(const o of others.slice(0,2))pvpHurt(o,src,dmg*.5,col);src._splash=0}}}
+ if(target.hp<=0&&target.c){src.kills=(src.kills||0)+1;
+  if(PVP.firstBlood!==undefined&&PVP.firstBlood<0)PVP.firstBlood=src.team}
+ if(target.beast&&target.hp<=0){ // 玉壇守衛刷怪擊殺：+12 分全隊回血
+  PVP.cap[src.team]=Math.min(100,(PVP.cap[src.team]||0)+12);
+  for(const f of(src.team?PVP.foes:PVP.allies))if(f.hp>0)f.hp=Math.min(f.max,f.hp+f.max*.15);
+  if(PVP.nums.length<40)PVP.nums.push({x:target.x,y:target.y-36,t:1.2,txt:"👹 守衛擊殺 +12",col:"#ffe066"});
+  PVP.beast=null;PVP.beastT=55;return}
  if(PVP.nums.length<40)PVP.nums.push({x:target.x+R(-14,14),y:target.y-26,t:.8,txt:(crit?"暴擊 ":"")+Math.round(dmg),col:crit?"#ffe066":col});
  if(target.thorns&&src.hp>0)src.hp-=target.thorns*.4;
- if(PVP.foes.every(f=>f.hp<=0))pvpEnd(true);
- else if(PVP.allies.every(f=>f.hp<=0))pvpEnd(false);
+ if(PVP.foes.every(f=>f.hp<=0)){PVP.winBy="wipe";PVP.sim?PVP.simResult=true:pvpEnd(true)}
+ else if(PVP.allies.every(f=>f.hp<=0)){PVP.winBy="wipe";PVP.sim?PVP.simResult=false:pvpEnd(false)}
 }
 function pvpNearest(f,list){let best=null,bd=1e9;for(const o of list){if(o.hp<=0)continue;
  const d=dist(f,o);if(d<bd){bd=d;best=o}}return best}
+function pvpPickTarget(f,foes){const alive=foes.filter(o=>o.hp>0);if(!alive.length)return null;
+ const tank=alive.find(o=>o.c.id==="guardian");
+ if(tank&&f.c.id!=="guardian"&&dist(f,tank)<205)return tank; // 坦克嘲諷：近身先打佢
+ if(f.c.id==="shadow")return alive.slice().sort((a,b)=>a.hp/a.max-b.hp/b.max)[0]; // 刺客切殘血後排
+ return pvpNearest(f,foes)}
 function pvpAiMove(f,foes,dt){
- const tgt=pvpNearest(f,foes);if(!tgt)return;
- const d=dist(f,tgt),want=215;
+ const tgt=pvpPickTarget(f,foes);if(!tgt)return;
+ const d=dist(f,tgt),want=f.want||215;
  f.strafeT-=dt;if(f.strafeT<=0){f.strafeT=R(.8,1.8);f.strafe*=-1}
  let fx=(tgt.x-f.x)/(d||1)*(d>want+30?1:d<want-50?-1:0)+(-(tgt.y-f.y)/(d||1))*f.strafe*.75;
  let fy=(tgt.y-f.y)/(d||1)*(d>want+30?1:d<want-50?-1:0)+((tgt.x-f.x)/(d||1))*f.strafe*.75;
  f.dashT-=dt;
  if(f.dashT<=0){f.dashT=R(2.4,4.2);f.ifr=.35;f.x+=fx*70;f.y+=fy*70;
   for(let i=0;i<10&&PVP.parts.length<90;i++)PVP.parts.push({x:f.x,y:f.y,vx:R(-90,90),vy:R(-90,90),t:.35,col:f.c.c,r:3})}
- const fm=Math.hypot(fx,fy)||1;f.x+=fx/fm*f.sp*.92*dt;f.y+=fy/fm*f.sp*.92*dt;f.face=tgt.x<f.x?-1:1}
+ if(f.c.id==="priest"){const mates=(f.team?PVP.foes:PVP.allies).filter(o=>o.hp>0&&o!==f);
+  if(mates.length){const low=mates.slice().sort((a,b)=>a.hp/a.max-b.hp/b.max)[0];
+   if(dist(f,low)>190){fx=(low.x-f.x)/(dist(f,low)||1);fy=(low.y-f.y)/(dist(f,low)||1)}}} // 輔助貼住要奶嘅隊友
+ const fm=Math.hypot(fx,fy)||1,spd=f.sp*.92*(f.slowT>0?.55:1);
+ f.x+=fx/fm*spd*dt;f.y+=fy/fm*spd*dt;f.face=tgt.x<f.x?-1:1}
 function pvpUpdate(dt){
  if(!PVP||PVP.over)return;
  PVP.t+=dt;PVP.frames++;PVP.ft+=dt/SPEED;
@@ -1381,40 +1479,65 @@ function pvpUpdate(dt){
  const me=PVP.me;
  let mx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),my=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
  if(joy&&(joy.dx||joy.dy)){mx=joy.dx;my=joy.dy}
- if(AUTO||PVP.mode.startsWith("demo")){const tgt=pvpNearest(me,PVP.foes);if(tgt){const d=dist(me,tgt),want=210;
+ if(PVP.sim){if(me.hp>0)pvpAiMove(me,PVP.foes,dt)}
+ else if(AUTO||PVP.mode.startsWith("demo")){const tgt=pvpNearest(me,PVP.foes);if(tgt){const d=dist(me,tgt),want=me.want||210;
   mx=(tgt.x-me.x)/(d||1)*(d>want?1:-.7)+Math.sin(PVP.t*1.7)*.5;
   my=(tgt.y-me.y)/(d||1)*(d>want?1:-.7)+Math.cos(PVP.t*1.3)*.5}}
  const mm=Math.hypot(mx,my);
- if(mm>0&&me.hp>0){me.x+=mx/Math.max(mm,1)*me.sp*dt;me.y+=my/Math.max(mm,1)*me.sp*dt;me.face=mx<0?-1:1}
+ if(mm>0&&me.hp>0&&!PVP.sim){const spd=me.sp*(me.slowT>0?.55:1);me.x+=mx/Math.max(mm,1)*spd*dt;me.y+=my/Math.max(mm,1)*spd*dt;me.face=mx<0?-1:1}
  for(const f of PVP.allies.slice(1))if(f.hp>0)pvpAiMove(f,PVP.foes,dt);
  for(const f of PVP.foes)if(f.hp>0)pvpAiMove(f,PVP.allies,dt);
  for(const f of[...PVP.allies,...PVP.foes]){f.x=Math.max(20,Math.min(W-20,f.x));f.y=Math.max(96,Math.min(H-20,f.y));
   f.ifr-=dt;f.flash-=dt;if(f.regen&&f.hp>0)f.hp=Math.min(f.max,f.hp+f.regen*dt)}
+ // 狀態：DoT/減速/輔助治療（範本機制真生效）
  for(const f of[...PVP.allies,...PVP.foes]){if(f.hp<=0)continue;
-  const foes=f.team?PVP.allies:PVP.foes,tgt=pvpNearest(f,foes);if(!tgt)continue;
+  f.slowT=Math.max(0,(f.slowT||0)-dt);
+  if(f.dotT>0){f.dotT-=dt;f.hp-=f.dotDps*dt;
+   if(f.hp<=0){if(PVP.foes.every(o=>o.hp<=0)){PVP.winBy="wipe";PVP.sim?PVP.simResult=true:pvpEnd(true)}
+    else if(PVP.allies.every(o=>o.hp<=0)){PVP.winBy="wipe";PVP.sim?PVP.simResult=false:pvpEnd(false)}}}
+  if(f.c.id==="priest"){f.healT-=dt;
+   if(f.healT<=0){f.healT=2.9;const mates=(f.team?PVP.foes:PVP.allies).filter(o=>o.hp>0&&dist(f,o)<310);
+    if(mates.length){const low=mates.slice().sort((a,b)=>a.hp/a.max-b.hp/b.max)[0];
+     const amt=Math.min(low.max-low.hp,16+(f.alloc?f.alloc[3]*.25:8));
+     low.hp+=amt;f.healed=(f.healed||0)+amt;
+     if(PVP.nums.length<40)PVP.nums.push({x:low.x,y:low.y-32,t:.8,txt:"💚+"+Math.round(amt),col:"#4ade80"})}}}}
+ if(PVP.cap){ // 玉壇佔領 + 守衛刷怪（5v5 目標，grill #2/#3）
+  if(!PVP.beast){PVP.beastT-=dt;
+   if(PVP.beastT<=0)PVP.beast={beast:true,x:W/2,y:H/2,r:24,hp:1250,max:1250,taken:1,ifr:0,thorns:0,flash:0,team:-1,g:"👹",snap:{name:"玉壇守衛"},c:{g:"👹",id:"beast",c:"#ff9f43"}}}
+  else PVP.beast.flash-=dt;
+  const inC=t=>t.filter(f=>f.hp>0&&Math.hypot(f.x-W/2,f.y-H/2)<115).length;
+  const na=inC(PVP.allies),nb=inC(PVP.foes);
+  if(na&&!nb)PVP.cap[0]+=dt*.9*na;else if(nb&&!na)PVP.cap[1]+=dt*.9*nb;
+  if(PVP.cap[0]>=100||PVP.cap[1]>=100){PVP.winBy="altar";
+   const won=PVP.cap[0]>=100;PVP.sim?PVP.simResult=won:pvpEnd(won);return}}
+ for(const f of[...PVP.allies,...PVP.foes]){if(f.hp<=0)continue;
+  const foes=f.team?PVP.allies:PVP.foes;let tgt=pvpPickTarget(f,foes);if(!tgt)continue;
+  if(PVP.beast&&PVP.beast.hp>0&&dist(f,PVP.beast)<340&&dist(f,PVP.beast)<dist(f,tgt)+70)tgt=PVP.beast; // 刷怪搶目標
   f.atkT-=dt;
-  if(f.atkT<=0&&dist(f,tgt)<360){f.atkT=f.cd*(f===me?1:1.25);
-   const dx=tgt.x-f.x,dy=tgt.y-f.y,m=Math.hypot(dx,dy)||1,sp=f===me?560:430;
+  if(f.atkT<=0&&dist(f,tgt)<380){f.atkT=f.cd*(f===me&&!PVP.sim?1:1.25);
+   const dx=tgt.x-f.x,dy=tgt.y-f.y,m=Math.hypot(dx,dy)||1,sp=(f===me&&!PVP.sim)?560:(f.c.id==="ranger"?660:445);
    PVP.pr.push({x:f.x,y:f.y,vx:dx/m*sp,vy:dy/m*sp,dmg:f.dmg,col:f.c.c,r:5,t:1.4,from:f,target:tgt})}
   f.skillT-=dt;
   if(f.skillT<=0&&dist(f,tgt)<380){f.skillT=R(3.4,4.6);
    for(let i=-1;i<=1;i++){const a=Math.atan2(tgt.y-f.y,tgt.x-f.x)+i*.22;
     PVP.pr.push({x:f.x,y:f.y,vx:Math.cos(a)*400,vy:Math.sin(a)*400,
-     dmg:f.dmg*(f===me?1.5:1.05),col:"#ffe066",r:8,t:1.4,from:f,target:tgt})}
+     dmg:f.dmg*(f===me&&!PVP.sim?1.5:1.05),col:"#ffe066",r:8,t:1.4,from:f,target:tgt})}
+   if(f.c.id==="summoner")PVP.pr.push({x:f.x,y:f.y+16,vx:(tgt.x-f.x)/(dist(f,tgt)||1)*470,vy:(tgt.y-f.y)/(dist(f,tgt)||1)*470,dmg:f.dmg*1.5,col:"#c9b8ff",r:7,t:1.4,from:f,target:tgt}); // 骨兵追擊彈
    if(PVP.nums.length<40)PVP.nums.push({x:f.x,y:f.y-34,t:.9,txt:"💥 技能！",col:"#ffe066"})}}
  for(const q of PVP.pr){q.x+=q.vx*dt;q.y+=q.vy*dt;q.t-=dt;
   if(q.t>0&&q.target.hp>0&&Math.hypot(q.x-q.target.x,q.y-q.target.y)<q.target.r+q.r){q.t=0;pvpHurt(q.target,q.from,q.dmg,q.col)}}
  PVP.pr=PVP.pr.filter(q=>q.t>0);
  for(const q of PVP.parts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.t-=dt}PVP.parts=PVP.parts.filter(q=>q.t>0);
  for(const n of PVP.nums){n.y-=34*dt;n.t-=dt}PVP.nums=PVP.nums.filter(n=>n.t>0);
- if(PVP.t>=PVP.limit){
-  const a=PVP.allies.reduce((s,f)=>s+Math.max(0,f.hp)/f.max,0),
-        b=PVP.foes.reduce((s,f)=>s+Math.max(0,f.hp)/f.max,0);
-  pvpEnd(a>=b)}
+ if(PVP.t>=PVP.limit){PVP.winBy="timeout";
+  const score=t=>t.filter(f=>f.hp>0).length*2+t.reduce((s,f)=>s+Math.max(0,f.hp)/f.max,0)+(PVP.cap?PVP.cap[t===PVP.allies?0:1]/50:0);
+  const won=score(PVP.allies)>=score(PVP.foes);
+  PVP.sim?PVP.simResult=won:pvpEnd(won)}
 }
 function pvpEnd(won){
  if(!PVP||PVP.settled)return;PVP.over=true;PVP.settled=true;
  if(PVP.mode.startsWith("demo")){demoEnd(won);return} // Demo 獨立，唔掂真存檔
+ if(PVP.mode==="lun5"||PVP.mode==="sheng5"){pvpEnd5(won);return}
  const foe=PVP.foe,oppElo=Math.round(PVP.foes.reduce((s,f)=>s+f.snap.elo,0)/PVP.foes.length);
  const rankBefore=pvpRank(SAVE.pvp.elo);
  const delta=PVP.mode==="spar"?0:pvpEloDelta(SAVE.pvp.elo,oppElo,won);
@@ -1475,6 +1598,32 @@ function pvpEnd(won){
  document.getElementById("change").textContent=nextMode?"見好就收，返主頁":"返主頁";
  document.getElementById("over").style.display="grid";
 }
+function pvpEnd5(won){ // 5v5 結算：論劍獨立 ELO、生死獨立戰績，獎勵細額防通脹
+ const lun=PVP.mode==="lun5",rec=lun?SAVE.pvp.lun:SAVE.pvp.sheng;
+ const oppElo=SAVE.pvp.lun.elo,delta=lun?pvpEloDelta(rec.elo,oppElo,won):0;
+ if(lun)rec.elo=Math.max(100,rec.elo+delta);
+ won?rec.wins++:rec.losses++;
+ const jade=won?Math.max(8,Math.min(14,8+Math.round((oppElo-1000)/120))):2;
+ SAVE.points+=jade;balRecord("pvp",PVP.me.c.id,won,PVP.t,PVP.me.snap.gear);persist();
+ const winTxt={wipe:"團滅對方",altar:"佔領玉壇",timeout:"時間到計分"}[PVP.winBy]||"";
+ document.getElementById("ovT").textContent=(won?"🏆 ":"⚔ ")+(lun?"論劍台 5v5":"生死台 5v5")+(won?"勝利！":"落敗");
+ document.getElementById("ovS").innerHTML=
+  (lun?"🏯 公平天梯・標準化 budget 100":"🩸 無限制・原始數值")+"・"+winTxt+"<br>"+
+  "你隊："+PVP.allies.map(f=>f.c.g+f.snap.name+(f.hp>0?"":"💀")).join(" ")+"<br>"+
+  "對手："+PVP.foes.map(f=>f.c.g+f.snap.name+(f.hp>0?"":"💀")).join(" ")+"<br>"+
+  "玉壇 "+Math.floor(PVP.cap[0])+" : "+Math.floor(PVP.cap[1])+"・⏱ "+PVP.t.toFixed(0)+" 秒<br>"+
+  "你嘅貢獻：傷害 "+Math.round(PVP.me.dealt||0)+"・承受 "+Math.round(PVP.me.takenDmg||0)+
+  "・擊殺 "+(PVP.me.kills||0)+"・治療 "+Math.round(PVP.me.healed||0)+"<br>"+
+  (lun?"論劍 ELO "+(delta>=0?"+":"")+delta+" → <b>"+rec.elo+"</b>・"+pvpRank(rec.elo)+"<br>":"生死台戰績 "+rec.wins+"勝 "+rec.losses+"負<br>")+
+  "🟢 +"+jade+" 玉。輸咗唔扣玉唔掉裝——返去刷怪改 build，再嚟論劍。";
+ document.getElementById("again").textContent="⚔ 再打一場 5v5";
+ const shareBtn=document.getElementById("ovRoute");shareBtn.style.display="";shareBtn.textContent="📋 複製戰報";
+ shareBtn.onclick=()=>{const txt=(lun?"🏯 夜獵論劍台":"🩸 夜獵生死台")+" 5v5"+(won?"勝利":"落敗")+"！"+winTxt+"，玉壇 "+
+  Math.floor(PVP.cap[0])+":"+Math.floor(PVP.cap[1])+"，我造成傷害 "+Math.round(PVP.me.dealt||0)+
+  (lun?"，論劍 ELO "+rec.elo:"")+"。功夫一橫一豎，贏嘅企到。";
+  if(navigator.clipboard)navigator.clipboard.writeText(txt);shareBtn.textContent="✅ 已複製"};
+ document.getElementById("change").textContent="返主頁";
+ document.getElementById("over").style.display="grid"}
 function pvpDraw(){
  ctx.fillStyle="#120e24";ctx.fillRect(0,0,W,H);
  ctx.strokeStyle="rgba(255,224,102,.10)";ctx.lineWidth=1;
@@ -1489,12 +1638,22 @@ function pvpDraw(){
   ctx.fillStyle=col;ctx.fillRect(x,44,w*Math.max(0,hp/max),14);
   ctx.fillStyle="#fff";ctx.font="bold 11px sans-serif";ctx.textAlign=align;
   ctx.fillText(label,align==="left"?x:x+w,72);ctx.textAlign="left"};
- bar(PVP.allies,12,W/2-52,"#4ade80","left",
+ bar(PVP.allies,12,W/2-52,"#4ade80","left",PVP.cap?"🏯 你隊・論劍 ELO "+SAVE.pvp.lun.elo:
   PVP.me.c.g+" 你・"+PVP.me.c.n+"・ELO "+SAVE.pvp.elo+" "+pvpRank(SAVE.pvp.elo));
- bar(PVP.foes,W/2+40,W/2-52,"#ff4757","right",
+ bar(PVP.foes,W/2+40,W/2-52,"#ff4757","right",PVP.cap?"對手隊":
   PVP.foes.map(f=>f.c.g+f.snap.name).join(" ")+"・ELO "+PVP.foe.snap.elo);
  ctx.fillStyle="#ffe066";ctx.font="bold 15px sans-serif";ctx.textAlign="center";
  ctx.fillText("VS "+Math.max(0,Math.ceil(PVP.limit-PVP.t))+"s",W/2,58);ctx.textAlign="left";
+ if(PVP.cap){ctx.strokeStyle="rgba(255,224,102,.55)";ctx.lineWidth=2.5;
+  ctx.beginPath();ctx.arc(W/2,H/2,115,0,7);ctx.stroke();
+  ctx.fillStyle="#ffe066";ctx.font="bold 13px sans-serif";ctx.textAlign="center";
+  ctx.fillText("🏯 玉壇 "+Math.floor(PVP.cap[0])+" : "+Math.floor(PVP.cap[1])+"（100 分勝）",W/2,H/2-124);ctx.textAlign="left";
+  if(PVP.beast&&PVP.beast.hp>0){const b=PVP.beast;
+   ctx.font="46px serif";ctx.textAlign="center";ctx.fillText("👹",b.x,b.y+15);ctx.textAlign="left";
+   ctx.fillStyle="rgba(0,0,0,.55)";ctx.fillRect(b.x-34,b.y-44,68,6);
+   ctx.fillStyle="#ff9f43";ctx.fillRect(b.x-34,b.y-44,68*Math.max(0,b.hp/b.max),6);
+   ctx.fillStyle="#fff";ctx.font="bold 10px sans-serif";ctx.textAlign="center";
+   ctx.fillText("玉壇守衛・刷怪 +12",b.x,b.y+38);ctx.textAlign="left"}}
  if(PVP.mode.startsWith("demo")&&DEMO){ // Demo 大字：企隔籬都睇得明
   ctx.fillStyle="rgba(0,0,0,.55)";ctx.fillRect(0,78,W,34);
   ctx.fillStyle="#ffe066";ctx.font="bold 19px sans-serif";ctx.textAlign="center";
@@ -1521,7 +1680,7 @@ window.__pvp=()=>PVP?{mode:PVP.mode,round:PVP.round,t:+PVP.t.toFixed(1),
  meHp:Math.ceil(PVP.me.hp),foeHp:Math.ceil(PVP.foe.hp),allies:PVP.allies.filter(f=>f.hp>0).length,
  foes:PVP.foes.filter(f=>f.hp>0).length,foe:PVP.foe.snap.name,foeElo:PVP.foe.snap.elo,
  over:PVP.over,fps:PVP.fps,elo:SAVE.pvp.elo,wins:SAVE.pvp.wins,losses:SAVE.pvp.losses,
- streak:SAVE.pvp.streak,carry:PVP.carry,next:!!PVP.next}:null;
+ streak:SAVE.pvp.streak,carry:PVP.carry,next:!!PVP.next,cap:PVP.cap?PVP.cap.map(Math.floor):null,winBy:PVP.winBy||null,lun:SAVE.pvp.lun,sheng:SAVE.pvp.sheng}:null;
 
 // ===== PvP 擴充（2026-12-22 Hector 授權主動加做）：排行榜/宿敵/每日挑戰/成就稱號/賽季/戰報 =====
 function pvpEnsure(){const P=SAVE.pvp;
@@ -1717,6 +1876,23 @@ window.__demo=()=>DEMO?{step:DEMO.step,elo:DEMO.elo,wins:DEMO.wins,losses:DEMO.l
  dpsNow:DEMO.dpsNow,foeDps:DEMO.foeDps,oldDps:DEMO.oldDps||null,newDps:DEMO.newDps||null,
  foe:DEMO.foe?DEMO.foe.name:null}:null;
 
+// 平衡模擬 harness：AI-vs-AI 5v5，同一引擎/同一數值，唔掂存檔結算
+window.__sim5=(n,mode)=>{n=n||200;mode=mode||"lun5";const keep=PVP;
+ const byCls={},dur=[];let blue=0,fbN=0,fbWin=0,altar=0,wipe=0,timeout=0;
+ for(let i=0;i<n;i++){PVP=make5(mode,i%10,true);PVP.sim=true;
+  let guard=0;while(PVP.simResult===null&&guard++<6000)pvpUpdate(1/30);
+  const won=!!PVP.simResult;if(won)blue++;dur.push(PVP.t);
+  if(PVP.firstBlood>=0){fbN++;if((PVP.firstBlood===0)===won)fbWin++}
+  if(PVP.winBy==="altar")altar++;else if(PVP.winBy==="timeout")timeout++;else wipe++;
+  for(const f of PVP.allies){const r=byCls[f.c.id]=byCls[f.c.id]||{g:0,w:0};r.g++;if(won)r.w++}
+  for(const f of PVP.foes){const r=byCls[f.c.id]=byCls[f.c.id]||{g:0,w:0};r.g++;if(!won)r.w++}}
+ PVP=keep;dur.sort((a,b)=>a-b);
+ const wr={};for(const id in byCls)wr[id]={games:byCls[id].g,wr:Math.round(byCls[id].w/byCls[id].g*100)};
+ return{n,mode,blueWinPct:Math.round(blue/n*100),medianDur:Math.round(dur[Math.floor(n/2)]),
+  p90Dur:Math.round(dur[Math.floor(n*.9)]),avgDur:Math.round(dur.reduce((a,b)=>a+b,0)/n),
+  firstBloodWinPct:fbN?Math.round(fbWin/fbN*100):null,winBy:{altar,wipe,timeout},byClass:wr,
+  budgetCheck:CLASSES.map((c,i)=>normBudget(pvpSnap5(i,1000)))}};
+window.__normBudget=()=>CLASSES.map((c,i)=>normBudget(pvpSnap5(i,1000)));
 // autotest hook: ?auto=1&class=0&branch=0  -> window.__state()
 window.__state=()=>S?{cls:S.c.id,branch:S.bi,t:+S.t.toFixed(1),kills:S.kills,hp:Math.ceil(S.p.hp),max:S.p.max,lv:S.lv,fps:S.fps,enemies:S.en.length,minions:S.min.length,over:S.over,bossSpawned:S.bossSpawned,bossKilled:S.bossKilled,win:S.win,evo:S.evo,picks:S.picks,hybrid:S.hybrid?S.hybrid.id+"Lv"+S.hybrid.lv:null,hitTaken:Math.round(S.hitTaken),map:S.mi,stage:S.stage,bosses:S.bosses,revives:S.revives,bestStage:SAVE.bestStage,types:[...S.seenTypes],named:[...S.seenNamed],bossName:S.bossName||null,place:placeName(S.stage),earned:S.earned,points:SAVE.points,route:routeOwned(S.c.id),equip:Object.keys(SAVE.equip),npc:Object.assign({},SAVE.npc),equipNew:S.equipNew?S.equipNew.id:null,pierce:S.bonus.pierce,heal:+S.bonus.heal.toFixed(2),minDmg:+S.bonus.minDmg.toFixed(2),minCap:S.bonus.minCap,taken:+S.bonus.taken.toFixed(2),thorns:S.thorns,dot:+S.bonus.dot.toFixed(2),slowR:+S.bonus.slowR.toFixed(2),cdMul:+S.cdMul.toFixed(3),chain:S.bonus.chain,freeze:S.bonus.freeze,burn:+S.bonus.burn.toFixed(2),sp:Math.round(S.p.sp),aoeMul:+S.aoeMul.toFixed(3),lootBag:SAVE.loot.bag.length,lootWorn:Object.keys(SAVE.loot.worn).length,lootNew:S.lootNew.length,dmgMul:+S.dmgMul.toFixed(3),crit:+S.crit.toFixed(3),orbs:Object.assign({},SAVE.orbs),trial:(S.trial||[]).slice(),trialMul:S.trialMul||1,rewardMul:+rewardMul().toFixed(2),rewardAvg:+rewardAvg().toFixed(2),sound:SAVE.sound,dps:Math.round(30*S.dmgMul/S.cdMul*(1+S.crit)),surv:survNum(S.p.max,{regen:S.regen,steal:S.lifeSteal,taken:S.bonus.taken})}:null;
 const Q=new URLSearchParams(location.search);
@@ -1728,5 +1904,7 @@ if(Q.get("pvp")==="2"){pvpRender();pvpStart([pvpOffers[1]],"duel",1,0)}
 if(Q.get("pvp")==="3")pvpStartMode("gauntlet",1);
 if(Q.get("pvp")==="4")pvpStartMode("tourney",1);
 if(Q.get("pvp")==="5")pvpStartMode("team",1);
+if(Q.get("pvp")==="6")pvpStart5("lun5");
+if(Q.get("pvp")==="7")pvpStart5("sheng5");
 if(Q.get("class")!==null)start(+Q.get("class"),+(Q.get("branch")||0),+(Q.get("map")||0));
 </script></body></html>

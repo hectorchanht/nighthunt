@@ -130,5 +130,14 @@ p404 = Path(__file__).parent / "404.html"
 check(p404.exists() and "dawn-404" in p404.read_text(encoding="utf-8", errors="ignore"),
       "404.html exists with dawn-404 stub (deploy must include it)")
 
+
+# 範本正式化 + 5v5 論劍台/生死台（2026-12-23 Hector grill 後自動開工，唔准靜默消失）
+for marker in ["TEMPLATES","tplProfile","範本・","定位：","normAlloc","normBudget","pvpStart5","pvpEnd5","lun5","sheng5","論劍台","生死台","玉壇守衛","SAVE.pvp.lun","SAVE.pvp.sheng","__sim5"]:
+    check(marker in html, f"template/5v5 marker {marker}")
+check(html.count("alloc:[") == 10, f"10 template allocs ({html.count('alloc:[')})")
+check("歸一化：總量=100" in html, "normalisation budget total pinned 100")
+check("刷怪" in html and "拆怪" not in html, "terminology 刷怪 not 拆怪")
+check("唔賣數值" in html, "no cash-bought stats boundary in game copy")
+
 print(f"\n{'GATE PASS — 可以部署' if not fails else f'GATE FAIL — 擋部署，{len(fails)} 項唔過'}")
 sys.exit(1 if fails else 0)
