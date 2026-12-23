@@ -1,146 +1,1732 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JadeFall 系列 — 夜獵 Night Hunt</title>
-<meta name="description" content="玉降・夜獵 Night Hunt：天降玉災之後，末世者在荒野點起營火、狩獵山海經群獸。一支搖桿的開放荒野 roguelite — 無限波次、多流派 build、首領巢穴、營火文明。A JadeFall wilderness-survival arena roguelite by Dawn Studio.">
-<meta property="og:title" content="JadeFall 系列 — 夜獵 Night Hunt">
-<meta property="og:description" content="天降玉災，文明碎裂。點起營火，狩獵群獸，喺末世重新開荒。One stick, endless waves, Shanhaijing beasts — a JadeFall arena roguelite.">
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>夜獵・十職業</title>
+<meta name="description" content="夜獵・十職業 — 簡單畫面，慢慢投入。死咗都唔係白死：玉、職業路線、怪物圖鑑、最佳紀錄全部累積落下一局。">
+<meta property="og:title" content="夜獵・十職業">
+<meta property="og:description" content="簡單畫面，慢慢投入。死咗都唔係白死：玉、路線、圖鑑、紀錄全部累積落下一局。">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://nighthunt.dawnstudio.app/">
-<meta property="og:site_name" content="Dawn Studio">
-<meta property="og:image" content="https://nighthunt.dawnstudio.app/og.png">
+<meta property="og:url" content="https://nighthunt-simple.pages.dev/">
+<meta property="og:site_name" content="夜獵">
+<meta property="og:image" content="https://nighthunt-simple.pages.dev/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="玉降・夜獵 Night Hunt — pixel wilderness arena with Shanhaijing beasts">
+<meta property="og:image:alt" content="夜獵・十職業 — 死咗都唔係白死">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="JadeFall 系列 — 夜獵 Night Hunt">
-<meta name="twitter:description" content="天降玉災，文明碎裂。點起營火，狩獵群獸，喺末世重新開荒。">
-<meta name="twitter:image" content="https://nighthunt.dawnstudio.app/og.png">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#0d100e">
-<link rel="canonical" href="https://nighthunt.dawnstudio.app/">
+
 <style>
-:root{--bg:#0d100e;--panel:#151a16;--panel2:#1a211b;--ink:#e8e2cc;--dim:#9aa78f;--jade:#4abe8c;--jade2:#8fe8bc;--bronze:#c79a5b;--gold:#e8c268;--red:#d96a4a;--line:#2a332a}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:"Noto Serif TC",serif;line-height:1.75;-webkit-font-smoothing:antialiased}
-.wrap{max-width:880px;margin:0 auto;padding:0 20px}
-header{padding:64px 0 8px;text-align:center}
-.kicker{letter-spacing:.35em;color:var(--bronze);font-size:12px;text-transform:uppercase}
-h1{font-size:52px;letter-spacing:.08em;margin:10px 0 2px;color:var(--ink)}
-h1 .jade{color:var(--jade2)}
-.en{color:var(--dim);letter-spacing:.28em;font-size:13px;text-transform:uppercase}
-.tagline{margin:22px auto 6px;max-width:620px;font-size:19px;color:var(--ink)}
-.tagline-en{color:var(--dim);font-size:14px;max-width:620px;margin:0 auto}
-.fire{width:14px;height:14px;margin:26px auto 0;background:var(--gold);box-shadow:0 0 0 4px #7a4a1e,0 0 22px 6px rgba(232,194,104,.45);animation:flk 1.1s steps(2) infinite}
-@keyframes flk{50%{transform:scale(.82);background:#d96a4a}}
-.cta{display:inline-block;margin:30px 0 6px;background:var(--jade);color:#08130d;font-weight:700;font-size:19px;padding:14px 42px;text-decoration:none;border:3px solid #2c7a58;box-shadow:0 4px 0 #2c7a58;letter-spacing:.12em}
-.cta:active{transform:translateY(3px);box-shadow:0 1px 0 #2c7a58}
-.cta-note{color:var(--dim);font-size:13px}
-section{padding:38px 0 6px}
-h2{font-size:24px;color:var(--jade2);letter-spacing:.1em;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:16px}
-h2 .n{color:var(--bronze);font-size:15px;margin-right:8px}
-p{margin-bottom:12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:38px}}
-.card{background:var(--panel);border:1px solid var(--line);padding:16px 18px}
-.card h3{color:var(--gold);font-size:16px;margin-bottom:6px;letter-spacing:.06em}
-.card p{font-size:14.5px;color:#cfd4bd;margin:0}
-.roster{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--line);background:var(--panel2);padding:6px 12px;font-size:14px}
-.chip b{color:var(--jade2);font-weight:600}
-.status{background:var(--panel);border:1px solid var(--line);padding:16px 18px;font-size:14.5px}
-.status b{color:var(--gold)}
-footer{padding:44px 0 54px;text-align:center;color:var(--dim);font-size:13px}
-footer a{color:var(--bronze);text-decoration:none}
-.small{font-size:13.5px;color:var(--dim)}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header>
-  <div class="kicker">Dawn Studio ・ JadeFall Universe</div>
-  <h1>玉降・<span class="jade">夜獵</span></h1>
-  <div class="en">Night Hunt — JadeFall Arena</div>
-  <img src="/logo.png" alt="玉降・夜獵 Night Hunt logo — 玉火銅環" style="width:92px;height:92px;margin-top:18px">
-  <p class="tagline">天降玉災，文明碎裂。末世者喺荒野點起第一堆營火，<br>狩獵山海經群獸 — 一步一步，將文明重新開荒。</p>
-  <p class="tagline-en">After the jade fell and the world broke, survivors light campfires in the wild and hunt the beasts of the Classic of Mountains and Seas. One stick. Endless night. Your fire spreads.</p>
-  <a class="cta" href="/play/">開始夜獵</a>
-  <div class="cta-note">免費 ・ 唔使下載 ・ 手機同電腦都玩得 ・ 全鍵盤支援</div>
-</header>
-
-<section>
-  <h2><span class="n">壹</span>玉降之劫 — 故事</h2>
-  <p>天裂，玉降。神獸失序，舊文明一夜崩塌。倖存者退入荒野，由一處廢墟、一堆營火開始，喺女媧嘅引領之下重新學識生存；而喺倒天柱之下，撞斷天柱嘅共工，仲未瞓醒。</p>
-  <p>《夜獵》係玉降宇宙嘅末世故事：你唔係嚟刷關，你係嚟令呢片土地再次有光。每點起一堆營火，黑暗就退一寸，文明就行前一步。</p>
-</section>
-
-<section>
-  <h2><span class="n">貳</span>點樣玩</h2>
-  <div class="grid">
-    <div class="card"><h3>一支搖桿，已經足夠</h3><p>一隻手指走位（桌面 WASD），武器自動索敵；疾風（Space）同玉爆（K）喺你手上。升級三選一、波次之間逛夜市 — 簡單入口，無限深度。</p></div>
-    <div class="card"><h3>死咗，都唔係白死</h3><p>每局農到嘅玉入庫，喺獵人營地買永久成長、解鎖角色同武器、起領地。下一局嘅起點，永遠比上一局高少少。</p></div>
-    <div class="card"><h3>獵績永存</h3><p>你嘅最佳波次、擊殺、討伐同 build 歷史會一直保存，更新唔會洗走 — 仲可以匯出存檔碼，自己保管自己嘅榮耀。</p></div>
-    <div class="card"><h3>戰績一鍵分享</h3><p>每局結算自動生成戰績卡同專屬 build 名，一㩒複製 — 俾全世界睇你今晚獵到邊。</p></div>
-  </div>
-</section>
-
-<section>
-  <h2><span class="n">參</span>流派 — 最強嘅係操作者</h2>
-  <p>冇最強嘅流派，只有最適合嗰個情況嘅解法。武器、改形附件、符文、技能點點樣配，係你嘅事：每個強處，都印明佢嘅代價。</p>
-  <div class="roster">
-    <span class="chip"><b>爆裂流</b> 慢而重，一擊定生死</span>
-    <span class="chip"><b>散射流</b> 滿屏彈幕，清場之王</span>
-    <span class="chip"><b>連鎖流</b> 閃電喺獸群之間跳</span>
-    <span class="chip"><b>追蹤流</b> 彈自己識搵敵人</span>
-    <span class="chip"><b>旋刃流</b> 攻速堆疊，貼身絞肉</span>
-    <span class="chip"><b>焚步流</b> 行過嘅地都燒住</span>
-    <span class="chip"><b>傀儡流</b> 靈寵同炮台替你打</span>
-    <span class="chip"><b>荊棘流</b> 越俾人打，越痛返去</span>
-    <span class="chip"><b>地形流</b> 引群獸入熔岩同荊棘</span>
-  </div>
-</section>
-
-<section>
-  <h2><span class="n">肆</span>荒野 — 地形即係難度</h2>
-  <div class="grid">
-    <div class="card"><h3>七大地形，各有脾氣</h3><p>沼澤拖慢你、熔岩裂縫預警先爆、霧林縮短視野、寒原令一切打滑 — 地形唔止係背景，仲係你可以用嚟殺敵嘅武器。天氣會變，夜會越嚟越深。</p></div>
-    <div class="card"><h3>首領巢穴，各有地址</h3><p>陸吾踞崑崙墟、開明獸守天門台 — boss 住喺固定巢穴，有重生時鐘；你可以跑過去，或者用傳送石。佢哋跌嘅，係有自己名號嘅名器。</p></div>
-    <div class="card"><h3>營火散播，文明開荒</h3><p>荒野散落未燃嘅火坑。討伐附近嘅強敵，點起營火：安全區、傳送點、勢力 — 地圖會一堆火一堆火咁亮返起嚟。</p></div>
-    <div class="card"><h3>獵手幻影，與你爭獵</h3><p>其他獵手嘅幻影同你喺同一片荒野打獵，搶玉、爭精英 — 仲可以喺對戰場同有名流派嘅獵手決鬥。</p></div>
-  </div>
-</section>
-
-<section>
-  <h2><span class="n">伍</span>獵手名冊</h2>
-  <div class="roster">
-    <span class="chip"><b>玉靈</b> 均衡・磁吸</span>
-    <span class="chip"><b>獵手</b> 疾風・暴擊（薄血）</span>
-    <span class="chip"><b>守山人</b> 重甲・荊棘（緩慢）</span>
-    <span class="chip"><b>符師</b> 符爆・持續（紙血）</span>
-    <span class="chip"><b>馭獸者</b> 靈寵・傀儡（本體弱）</span>
-    <span class="chip">…名冊會隨玉降宇宙一路生長</span>
-  </div>
-  <p class="small" style="margin-top:12px">對手名冊同樣嚟自《山海經》：窮奇、饕餮、畢方、旋龜、帝江、九尾狐、英招、鳳皇、刑天 — 全部收錄喺玉降圖鑑，一份資料核心，餵養成個宇宙嘅每一隻遊戲。</p>
-</section>
-
-<section>
-  <h2><span class="n">陸</span>而家嘅狀態</h2>
-  <div class="status">
-    <p><b>已可玩（prototype）</b>：四種模式（夜獵／速獵／每日一獵／禍亂五階）、五位獵手、十種以上武器連職業套裝同階級合併、改形附件同符文、七大地形連天氣、大世界地圖、三大首領巢穴連重生鐘、獵人營地（玉庫／戰力／領地／禮包／解鎖圖譜）、影子 PvP、獵績永久保存。</p>
-    <p style="margin-top:8px"><b>開發中</b>：真・即時 PvP 後端（對戰房、玩家 build 快照）、社交／練功分流 server、大型對戰同攻城戰、共工蘇醒。</p>
-    <p style="margin-top:8px">END GOAL：做到同市場最好嗰啲一樣好 — 最多變、又最平衡嘅 build 空間；最強嘅，永遠係操作者。</p>
-  </div>
-</section>
-
-<footer>
-  <a class="cta" href="/play/" style="margin-top:0">進入荒野</a>
-  <p style="margin-top:26px">玉降・夜獵 Night Hunt — a <a href="https://dawnstudio.app">Dawn Studio</a> game ・ 玉降宇宙 JadeFall Universe</p>
-</footer>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#0b0e1a;color:#eef;font-family:system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}
+#cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#hud{position:fixed;top:8px;left:8px;right:96px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none;z-index:5}
+.pill{background:rgba(16,20,40,.82);border:1px solid #334;border-radius:999px;padding:3px 8px;font-size:12px;font-weight:700;white-space:nowrap}
+#hpbar{width:64px;height:10px;background:#222a44;border-radius:99px;overflow:hidden;display:inline-block;vertical-align:middle}
+#hpfill{height:100%;background:#4ade80;width:100%}
+#back{position:fixed;top:8px;right:8px;z-index:6;background:rgba(16,20,40,.85);color:#cdd6ff;border:1px solid #445;border-radius:999px;padding:6px 12px;font-size:13px}
+#sel{position:fixed;inset:0;overflow-y:auto;background:radial-gradient(120% 90% at 50% 0%,#1b2350,#0b0e1a 70%);z-index:10;padding:18px 14px 30px}
+#sel h1{font-size:24px;text-align:center;letter-spacing:2px}
+#sel p{text-align:center;color:#9fb0e8;font-size:13px;margin:6px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px;max-width:860px;margin:0 auto}
+.card{background:rgba(24,30,60,.9);border:1px solid #33406e;border-radius:16px;padding:12px;min-width:0}
+.card .g{font-size:34px;line-height:1}
+.card h2{font-size:17px;margin:6px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .core{font-size:12px;color:#aebcf0;min-height:32px}
+.card .cost{font-size:11px;color:#f0a35e;margin:4px 0 8px;min-height:26px}
+.br{display:block;width:100%;text-align:left;background:#141b3a;color:#e6ebff;border:1px solid #3a4780;border-radius:10px;padding:8px 9px;margin-top:6px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br:active{background:#2a3770}
+#over{position:fixed;inset:0;display:none;place-items:center;background:rgba(5,8,20,.72);z-index:9;text-align:center}
+#over .box{background:#141b3a;border:1px solid #44579e;border-radius:18px;padding:24px 28px;max-width:88vw}
+#over button{margin-top:14px;background:#3b5bdb;color:#fff;border:0;border-radius:999px;padding:10px 22px;font-size:15px;font-weight:800}
+#draft{position:fixed;inset:0;display:none;place-items:center;background:rgba(5,8,20,.78);z-index:11;padding:14px}
+#draft .wrap{width:min(560px,94vw);text-align:center}
+#draft h2{font-size:20px;margin-bottom:4px}#draft p{color:#9fb0e8;font-size:12px;margin-bottom:12px}
+.dcards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dcard{background:#18204a;border:1px solid #46579e;border-radius:14px;padding:14px 8px;color:#eef;cursor:pointer;min-width:0}
+.dcard:active{background:#2a3770}.dcard .g{font-size:30px}.dcard b{display:block;font-size:14px;margin:6px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dcard span{font-size:11px;color:#aebcf0;line-height:1.35;display:block}
+@media(max-width:420px){.dcards{grid-template-columns:1fr}.dcard{padding:10px}.dcard .g{font-size:22px}}
+#tip{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:8;display:none;background:rgba(16,20,40,.92);border:1px solid #46579e;color:#eef;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:700;max-width:92vw;text-align:center;cursor:pointer}
+#joy{position:fixed;width:96px;height:96px;border:2px solid rgba(160,180,255,.4);border-radius:50%;display:none;z-index:4;pointer-events:none}
+#topbar{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+#maps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 auto 14px;max-width:860px}
+.mapb{background:#141b3a;color:#e6ebff;border:1px solid #3a4780;border-radius:14px;padding:10px 12px;font-size:13px;font-weight:700;cursor:pointer;text-align:left;min-width:150px}
+.mapb.on{border-color:#ffe066;background:#232c5e}.mapb.lock{opacity:.55}
+.mapb small{display:block;color:#9fb0e8;font-weight:400;margin-top:3px;line-height:1.35}
+.stats{font-size:11px;color:#8be9fd;margin:2px 0}
+.routeb{width:100%;margin-top:6px;background:#1d2a5e;color:#ffe066;border:1px solid #46579e;border-radius:10px;padding:7px;font-size:12px;font-weight:800;cursor:pointer}
+#route{position:fixed;inset:0;display:none;place-items:center;background:rgba(5,8,20,.82);z-index:12;padding:14px}
+#route .wrap{width:min(560px,94vw);background:#141b3a;border:1px solid #44579e;border-radius:18px;padding:18px;max-height:92vh;overflow-y:auto}
+.rcols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.node{display:block;width:100%;text-align:left;background:#101736;color:#e6ebff;border:1px solid #3a4780;border-radius:12px;padding:10px;margin-top:8px;cursor:pointer;font-size:13px}
+.node small{display:block;color:#9fb0e8;margin-top:3px;line-height:1.35}
+.node.owned{border-color:#4ade80;background:#14301f}.node.cant{opacity:.5}
+.lootb{background:#141b3a;color:#e6ebff;border:1px solid #3a4780;border-radius:10px;padding:5px 9px;margin:2px;font-size:12px;font-weight:700;cursor:pointer;max-width:100%;text-align:left}.lootb small{display:block;color:#9fb0e8;font-weight:400}.lootb.on{background:#232c5e}.lootdetail{max-width:520px;margin:8px auto 0;background:rgba(10,12,26,.9);border:1px solid #44579e;border-radius:12px;padding:10px 12px;text-align:left;line-height:1.7}.lootact{background:#1d2a5e;color:#ffe066;border:1px solid #46579e;border-radius:999px;padding:5px 14px;margin:6px 4px 0 0;font-size:12px;font-weight:800;cursor:pointer}#lootbox{max-width:860px;margin:12px auto 0;color:#cdd6ff;font-size:12px;text-align:center;line-height:1.7}
+.term{text-decoration:underline dotted #ffe066;text-underline-offset:3px;cursor:help;color:#ffe9a8}#termTip{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);z-index:20;display:none;background:rgba(10,12,26,.95);border:1px solid #ffe066;color:#eef;border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.6;max-width:min(440px,92vw);text-align:left}.dual{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:6px 0}.dual .dn{background:#101736;border:1px solid #3a4780;border-radius:12px;padding:8px 6px;text-align:center;min-width:0}.dual .dn b{display:block;font-size:clamp(22px,7vw,32px);line-height:1.15;white-space:nowrap;overflow:hidden}.dual .dn small{color:#9fb0e8;font-size:11px}.delta{font-weight:800}.delta.up{color:#4ade80}.delta.down{color:#ff6b81}.charpanel{max-width:520px;margin:0 auto 8px;background:rgba(16,20,40,.85);border:1px solid #33406e;border-radius:12px;padding:9px 12px;line-height:1.8}
+.npcb{background:#1d2a5e;color:#ffe066;border:1px solid #46579e;border-radius:999px;padding:4px 12px;margin:2px;font-size:12px;font-weight:800;cursor:pointer;max-width:100%}
+.corruptwarn{border:2px solid #ff4757;background:rgba(60,8,18,.92);border-radius:12px;padding:12px;margin-top:10px;text-align:center}.corruptwarn b.big{font-size:20px;color:#ff6b81;display:block;line-height:1.4}.trialb{background:#141b3a;color:#e6ebff;border:1px solid #3a4780;border-radius:12px;padding:8px 10px;margin:3px;font-size:12px;font-weight:700;cursor:pointer;max-width:100%;text-align:left}.trialb.on{border-color:#ff6b81;background:#3a1428}.trialb small{display:block;color:#9fb0e8;font-weight:400}#trialbox{max-width:860px;margin:0 auto 14px;color:#cdd6ff;font-size:12px;text-align:center;line-height:1.6}
+#codex{max-width:860px;margin:14px auto 0;color:#9fb0e8;font-size:12px;text-align:center;line-height:1.7}
+#banner{position:fixed;left:50%;top:26%;transform:translateX(-50%);z-index:8;display:none;background:rgba(16,20,40,.92);border:1px solid #ffe066;color:#ffe066;border-radius:16px;padding:14px 22px;font-size:19px;font-weight:900;text-align:center;pointer-events:none;max-width:92vw}
+#arena{position:fixed;inset:0;display:none;place-items:start center;background:rgba(5,8,20,.86);z-index:13;padding:14px;overflow-y:auto}#arenaBox{width:min(640px,96vw);background:#141b3a;border:1px solid #ffe066;border-radius:18px;padding:18px;max-height:94vh;overflow-y:auto;min-width:0}#arenaBox h2{text-align:center}
+#beginner{max-width:640px;margin:0 auto 12px;background:rgba(122,92,0,.28);border:1px solid #ffe066;border-radius:14px;padding:12px 14px;text-align:center;line-height:1.7;font-size:14px}#beginner b{color:#ffe066;font-size:16px}.pill.warn{border-color:#ff9f43;color:#ffd6a5}
+#joy i{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px;background:rgba(160,180,255,.45);border-radius:50%}
+</style></head><body>
+<canvas id="cv"></canvas>
+<div id="hud">
+ <span class="pill" id="hClass">—</span>
+ <span class="pill">❤ <span id="hpbar"><span id="hpfill" style="display:block"></span></span> <span id="hHp">0</span></span>
+ <span class="pill">⏱ <span id="hTime">0</span></span>
+ <span class="pill">☠ <span id="hKills">0</span></span>
+ <span class="pill">Lv <span id="hLv">1</span></span>
+ <span class="pill">✨ <span id="hXp">0</span></span>
+ <span class="pill">🟢玉 <span id="hPts">0</span></span>
+ <span class="pill" id="hMap">—</span>
+ <span class="pill">🏁 第 <span id="hStage">1</span> 關</span>
+ <span class="pill">⚔ 輸出 <span id="hDps">0</span></span>
+ <span class="pill">🛡 生存 <span id="hSurv">0</span></span>
+ <span class="pill" id="hObj">👹 Boss 60s</span>
+ <span class="pill warn" id="hDisc" style="display:none"></span>
 </div>
-</body>
-</html>
+<button id="back" style="display:none">⏹ 結算</button>
+<div id="joy"><i></i></div>
+<div id="tip"></div><div id="termTip"></div><div id="banner"></div>
+<div id="sel"><h1>夜獵・十職業</h1><p>揀地圖 → 揀職業一條路 → 開打。打贏 boss 晉級下一關，無盡殺落去；死咗都唔白死，玉同紀錄全部累積。</p>
+<div id="beginner" style="display:none"></div><div id="topbar"></div><div id="maps"></div><div id="trialbox"></div><div class="grid" id="grid"></div><div id="codex"></div><div id="lootbox"></div></div>
+<div id="arena"><div id="arenaBox"></div></div>
+<div id="route"><div class="wrap"><h2 id="rtT">職業路線</h2><p id="rtS" style="color:#9fb0e8;font-size:13px;margin-top:4px"></p><div class="rcols" id="rcols"></div>
+<button id="rtClose" style="margin-top:16px;background:#3b5bdb;color:#fff;border:0;border-radius:999px;padding:10px 22px;font-weight:800">完成</button></div></div>
+<div id="over"><div class="box"><h2 id="ovT">倒下</h2><p id="ovS" style="margin-top:8px;color:#aebcf0;line-height:1.6"></p><button id="again">再開一局</button> <button id="ovRoute" style="background:#7a5c00">🟢 升級路線</button> <button id="change" style="background:#2a3770">換職業/地圖</button></div></div>
+<div id="draft"><div class="wrap"><h2 id="drT">⬆ 升級！三選一</h2><p id="drS">揀一張，改變打法</p><div class="dcards" id="dcards"></div></div></div>
+<script>
+"use strict";
+const CLASSES=[
+{id:"summoner",g:"🦴",n:"喚屍者",c:"#c9b8ff",hp:110,sp:175,core:"怪死留屍，喚骨兵追敵擋正面",cost:"代價：冇屍體（boss）就弱",br:["消耗品軍勢","精英骨將","屍爆"]},
+{id:"plague",g:"☣️",n:"疫病行者",c:"#7ee787",hp:105,sp:180,core:"落毒傳染成群，行開等佢死",cost:"代價：即時傷害低，boss 慢",br:["傳染清群","詛咒光環","凋零爆發"]},
+{id:"storm",g:"⚡",n:"雷霆法師",c:"#ffe066",hp:85,sp:185,core:"閃電彈射成片，畫面最爆",cost:"代價：脆皮，企錯位就死",br:["連鎖清群","隕石暴擊","雷塔"]},
+{id:"frost",g:"❄️",n:"寒霜守望",c:"#8be9fd",hp:100,sp:175,core:"凍結控制，碎冰清群",cost:"代價：傷害要 set up",br:["凍結碎冰","冰牆封路","寒冷持續"]},
+{id:"pyro",g:"🔥",n:"烈焰狂徒",c:"#ff9f43",hp:112,sp:180,core:"點燃燃燒，越燒越旺",cost:"代價：自燃流燒自己換傷害",br:["燃燒擴散","爆炸連鎖","自燃狂怒"]},
+{id:"shadow",g:"🗡️",n:"影刃",c:"#ff6b9d",hp:106,sp:205,core:"衝刺穿身，流血毒傷",cost:"代價：貼身打，操作最難",br:["流血衝刺","毒刃刺客","分身"]},
+{id:"guardian",g:"🛡️",n:"重裝守夜",c:"#f6c453",hp:170,sp:160,core:"盾擋反傷，企定唔走",cost:"代價：清群慢，怕遠程",br:["格擋坦克","荊棘反傷","戰旗光環"]},
+{id:"ranger",g:"🏹",n:"獵手",c:"#a3e635",hp:95,sp:195,core:"遠距離箭雨，邊走邊射",cost:"代價：俾人貼身就危險",br:["穿透箭雨","陷阱地雷","精英獵寵"]},
+{id:"priest",g:"🏮",n:"提燈祭司",c:"#ffd6a5",hp:115,sp:170,core:"光環治療，企喺光入面打",cost:"代價：爆發低，靠續航",br:["治療強化","聖光打擊","淨化之地"]},
+{id:"chrono",g:"⏳",n:"時空術士",c:"#b197fc",hp:108,sp:180,core:"減速力場，重複施法",cost:"代價：傷害低，靠控制堆疊",br:["減速力場","回聲施法","時光倒流"]},
+];
+
+const CSTATS={summoner:{dmg:.95,cd:1,aoe:1.05},plague:{dmg:.97,cd:.9,aoe:1.25},storm:{dmg:1.15,cd:1.05,aoe:.95},frost:{dmg:1.05,cd:.95,aoe:1.15},pyro:{dmg:1.2,cd:1.1,aoe:1.1},shadow:{dmg:1.25,cd:1.15,aoe:.8},guardian:{dmg:.92,cd:1.1,aoe:1.2},ranger:{dmg:.98,cd:.85,aoe:.9},priest:{dmg:.9,cd:.95,aoe:1.3},chrono:{dmg:1.0,cd:.8,aoe:1.1}};
+CLASSES.forEach(c=>Object.assign(c,CSTATS[c.id]));
+const MONSTERS={
+ chaser:{g:"👾",n:"追擊怪",hp:34,sp:76,r:14,dmg:9,col:"#7d8cff",tip:"直線追你，走位避開"},
+ fast:{g:"🦇",n:"疾行蝠",hp:20,sp:120,r:11,dmg:6,col:"#ff8fa3",tip:"快但脆，先殺佢"},
+ tank:{g:"🦏",n:"重甲獸",hp:100,sp:50,r:20,dmg:14,col:"#b565d8",tip:"血厚行得慢，唔好俾佢圍"},
+ ranged:{g:"🧙",n:"咒術師",hp:30,sp:66,r:13,dmg:8,col:"#ffd166",tip:"企遠射你，貼近或者避彈"},
+ bomber:{g:"💣",n:"爆裂怪",hp:26,sp:94,r:13,dmg:14,col:"#ff7b54",tip:"埋身會自爆，見到即走開"},
+ splitter:{g:"🪼",n:"分裂體",hp:38,sp:70,r:16,dmg:8,col:"#4cc9f0",tip:"死後分裂成兩隻細嘅"},
+ shield:{g:"🛡️",n:"盾衛",hp:60,sp:58,r:16,dmg:11,col:"#adb5bd",tip:"有盾減傷，先打爆個盾"},
+};
+// 舊內容再用第一批（2026-12-19）：山海經/Jadefall 有名怪入簡單版——只換身份唔換數值，行為沿用現有 7 種
+// 第十一批（2026-12-22）：codex 天使/惡魔/災難第一批入池（s:3=第3關起先出，慢慢投入）；大紅龍入 boss 輪換
+// 第十二批（2026-12-23）：codex 第二批入池（s:4=第4關起先出）；燭陰入 boss 輪換
+// 第十三批（2026-12-23）：codex 第三批入池（s:5=第5關起先出）；鯤入 boss 輪換
+const NAMED={
+ chaser:[{id:"taotie",n:"饕餮",g:"👹",lore:"其狀如羊身人面，其目在腋下，虎齒人爪，其音如嬰兒，是食人。",src:"《山海經·北山經》"},
+         {id:"qiongqi",n:"窮奇",g:"🐅",lore:"其狀如牛，蝟毛，音如獋狗，是食人。",src:"《山海經·西山經》"},
+         {id:"beelzebub",n:"別西卜",g:"🪰",s:3,lore:"鬼王別西卜，其名源於非利士神巴力西卜，義為蠅之主。",src:"《馬太福音》12 章"},
+         {id:"lilith",n:"莉莉絲",g:"🦉",s:4,lore:"夜間之靈，經文只一詞帶過；亞當第一任妻子之說係中世紀民間附會。",src:"《以賽亞書》34 章・民間附會"},
+         {id:"jiuweihu",n:"九尾狐",g:"🦊",s:5,lore:"其狀如狐而九尾，其音如嬰兒，能食人，食者不蠱。",src:"《山海經·南山經》青丘山"}],
+ fast:[{id:"qinyuan",n:"欽原",g:"🐝",lore:"其狀如蜂，大如鴛鴦，蠚鳥獸則死，蠚木則枯。",src:"《山海經·西山經》"},
+       {id:"yingzhao",n:"英招",g:"🐴",lore:"其神狀如馬而人面，虎文而鳥翼，徇于四海。",src:"《山海經·西山經》"},
+       {id:"abaddon",n:"亞巴頓",g:"🦗",s:3,lore:"無底坑之使者，蝗蟲之王，義為毀滅者。",src:"《啟示錄》9 章"},
+       {id:"fengbo",n:"風伯",g:"🌪️",s:4,lore:"風伯名飛廉，掌八風之消息；風伯雨師係後世先成形嘅神格。",src:"風伯雨師信仰（漢代以降）"},
+       {id:"kuafu",n:"夸父",g:"🏃",s:5,lore:"夸父逐日，道渴而死，棄其杖，化為鄧林。",src:"《山海經·海外北經》"}],
+ tank:[{id:"taowu",n:"檮杌",g:"🐗",lore:"四凶之一，頑冥不化，天下謂之檮杌。",src:"《左傳·文公十八年》"},
+       {id:"reef-turtle",n:"礁岩龜",g:"🐢",lore:"甲殼潮汐，火珠轉水珠——Jadefall 原創。",src:"Jadefall"},
+       {id:"behemoth",n:"比蒙",g:"🦛",s:3,lore:"佢吃草如牛，腰骨力大，骨頭如銅管。",src:"《約伯記》40 章"},
+       {id:"leviathan",n:"利維坦",g:"🐊",s:4,lore:"你能用魚鉤釣上利維坦嗎？佢噴氣發光，鱗甲無縫，海中無物可比。",src:"《約伯記》41 章"},
+       {id:"namazu",n:"大鯰",g:"🐟",s:5,lore:"地底大鯰俾鹿島要石鎮住，守神一分心，鯰一掙扎即地震。",src:"江戶民間信仰・鯰繪（民間附會）"}],
+ ranged:[{id:"bifang",n:"畢方",g:"🦩",lore:"其狀如鶴，一足，赤文青質而白喙，見則其邑有訛火。",src:"《山海經·西山經》"},
+         {id:"jiuying",n:"九嬰",g:"🔥",lore:"水火之怪，九頭，能噴水吐火，後羿斬之於凶水。",src:"《淮南子·本經訓》"},
+         {id:"uriel",n:"烏列爾",g:"☀️",s:3,lore:"光之天使，向以斯拉解答義人受苦之問；正典冇名，次經先有。",src:"《以斯拉續篇下卷》（次經）"},
+         {id:"seraphim",n:"熾天使",g:"🔥",s:4,lore:"撒拉弗侍立寶座，各有六個翅膀，二遮臉、二遮腳、二飛翔，呼喊聖哉。",src:"《以賽亞書》6 章"},
+         {id:"perun",n:"佩倫",g:"⚡",s:5,lore:"雷電之神，立像於基輔山丘，手持銀頭金鬚，係羅斯諸神之首。",src:"斯拉夫神話·《往年紀事》"}],
+ bomber:[{id:"yayu",n:"窫窳",g:"🐊",lore:"龍首，居弱水中，蛇身人面，吃人。",src:"《山海經·海內西經》"},
+         {id:"cinder-fox",n:"燼狐",g:"🦊",lore:"引燃——Jadefall 原創，埋身就爆。",src:"Jadefall"},
+         {id:"gochihr",n:"戈奇赫",g:"☄️",s:3,lore:"末日彗星撞擊大地，熔化一切金屬，沸騰熔金如河。",src:"《Bundahishn》第 30 章"},
+         {id:"baal",n:"巴力",g:"🐂",s:4,lore:"迦南風暴之神；迦密山對決，火從天降定真偽。",src:"《列王紀上》18 章"},
+         {id:"asmodeus",n:"阿斯莫德",g:"😈",s:5,lore:"惡魔阿斯莫德，連殺新娘七任丈夫，最後俾魚膽煙燻走，縛於埃及曠野。",src:"《多俾亞傳》（次經）"}],
+ splitter:[{id:"dijiang",n:"帝江",g:"🌀",lore:"其狀如黃囊，赤如丹火，六足四翼，渾敦無面目，是識歌舞。",src:"《山海經·西山經》"},
+           {id:"bashe",n:"巴蛇",g:"🐍",lore:"巴蛇食象，三歲而出其骨，其為蛇青赤黑。",src:"《山海經·海內南經》"},
+           {id:"yamata",n:"八岐大蛇",g:"🐙",s:3,lore:"八頭八尾大蛇，年年食女；須佐之男以八甕酒灌醉斬殺。",src:"日本神話·《古事記》"},
+           {id:"kraken",n:"克拉肯",g:"🦑",s:4,lore:"大如島嶼嘅海怪，水手誤登其背，以為係陸地。",src:"挪威海傳說・民間附會"},
+           {id:"tenten-kaikai",n:"雙蛇決",g:"🌊",s:5,lore:"水蛇 Kai Kai 漲洪滅世，地蛇 Ten Ten 升山救人——智利洪水神話嘅雙蛇之戰。",src:"馬普切傳說"}],
+ shield:[{id:"kaiming",n:"開明獸",g:"🦁",lore:"身大類虎而九首，皆人面，東向立崑崙上。",src:"《山海經·海內西經》"},
+         {id:"luwu",n:"陸吾",g:"🐯",lore:"崑崙之丘，神陸吾司之：虎身而九尾，人面而虎爪。",src:"《山海經·西山經》"},
+         {id:"cherubim",n:"智天使",g:"🪽",s:3,lore:"基路伯四面四翼，守伊甸園東邊，持火焰劍守生命樹之路。",src:"《以西結書》10 章"},
+         {id:"michael",n:"米迦勒",g:"⚔️",s:4,lore:"護衛之君、天軍之首，與大龍爭戰，將佢摔落地上。",src:"《但以理書》12 章・《啟示錄》12 章"},
+         {id:"thrones",n:"座天使",g:"👁️",s:5,lore:"寶座旁嘅輪子，遍體眼睛，輪中套輪——天使位階係後世神學系統化嘅成果。",src:"《以西結書》1 章・後世演化"}],
+};
+const BOSS_NAMED=[{id:"xiangliu",n:"相柳",g:"🐍",lore:"蛇身而九頭，食人無數，所到之處，盡成澤國。",src:"《山海經·海外北經》"},
+ {id:"xingtian",n:"刑天",g:"🪓",lore:"帝斷其首，乃以乳為目，以臍為口，操干戚以舞。",src:"《山海經·海外西經》"},
+ {id:"red-dragon",n:"大紅龍",g:"🐲",lore:"大紅龍，七頭十角，尾巴拖落天上星辰三分之一。",src:"《啟示錄》12 章"},
+ {id:"zhuyin",n:"燭陰",g:"🐉",lore:"視為晝，瞑為夜，吹為冬，呼為夏，不飲不食不息。",src:"《山海經·海外北經》"},
+ {id:"kun",n:"鯤",g:"🐋",lore:"北冥有魚，其名為鯤，鯤之大，不知其幾千里也。",src:"《莊子·逍遙遊》"}];
+const NAMED_ALL=[...Object.values(NAMED).flat(),...BOSS_NAMED];
+const PLACES=["崑崙","歸墟","不周山","弱水"]; // 第 4 關起嘅地名，逐關輪換
+// 舊內容再用第二批（2026-12-19）：裝備逐件引入——名器名嚟自舊夜獵名池，只帶名唔帶舊數值。
+// 一次教一樣：用嗰個職業殺 boss 第一次就掉落，永久保留，之後安靜生效。
+const EQUIP={
+ ranger:{id:"jinfen-bow",g:"🏹",n:"金縫弓",d:"箭穿透 +2",lore:"補過嘅弓先耐用——金線縫返裂口，箭去得更深。"},
+ priest:{id:"wuyin-lantern",g:"🏮",n:"霧引燈",d:"治療 +35%，光環範圍 +8%",lore:"霧入面引路嘅燈，光唔大，但企喺光入面嘅人唔會散。"},
+ summoner:{id:"shigui-staff",g:"🪄",n:"屍鬼杖",d:"骨兵傷害 +25%，骨兵上限 +2",lore:"杖頭嗰隻手唔係雕嘅——佢指邊，骨兵就行邊。"},
+ guardian:{id:"tiebi-talisman",g:"🧿",n:"鐵壁符",d:"受傷 -15%，俾怪掂到反傷 10",lore:"一張符貼喺盾背，唔係擋住拳，係話俾拳知：呢度有人守。"},
+ plague:{id:"wenjie-talisman",g:"☣️",n:"瘟界符",d:"毒傷 +30%",lore:"符界之內，毒唔使追人——人自己會行入嚟。"},
+ storm:{id:"leiting-talisman",g:"⚡",n:"雷霆符",d:"連鎖閃電 +2 跳",lore:"雷唔係劈一次就完——符引住佢，一跳再一跳。"},
+ frost:{id:"bingling-talisman",g:"❄️",n:"冰靈符",d:"凍結更勁，範圍 +8%",lore:"冰入面有靈，凍住嘅唔止係腳，仲有想走嗰個念頭。"},
+ pyro:{id:"baolie-talisman",g:"💥",n:"爆裂符",d:"燃燒傷害 +30%",lore:"符唔係點火嘅——火自己會燒，符只係唔俾佢停。"},
+ shadow:{id:"yingbu-talisman",g:"🌑",n:"影步符",d:"衝刺冷卻 -15%，移速 +6%",lore:"影行先過人一步。貼住佢，你到嘅時候，影已經斬完。"},
+ chrono:{id:"mengshi-talisman",g:"⏳",n:"夢時符",d:"技能冷卻 -10%，減速力場 +25%",lore:"夢入面嘅一秒好長。貼住佢，嗰一秒就係你嘅。"},
+};
+// 裝備生效得一處：開局同掉落共用，逐批加裝備只加一行
+function applyEquip(cid){
+ if(cid==="ranger")S.bonus.pierce+=2;
+ if(cid==="priest"){S.bonus.heal*=1.35;S.aoeMul*=1.08}
+ if(cid==="summoner"){S.bonus.minDmg*=1.25;S.bonus.minCap+=2}
+ if(cid==="guardian"){S.bonus.taken*=.85;S.thorns+=10}
+ if(cid==="plague")S.bonus.dot*=1.3;
+ if(cid==="chrono"){S.cdMul*=.9;S.bonus.slowR*=1.25}
+ if(cid==="storm")S.bonus.chain+=2;
+ if(cid==="frost"){S.bonus.freeze+=1;S.aoeMul*=1.08}
+ if(cid==="pyro")S.bonus.burn*=1.3;
+ if(cid==="shadow"){S.cdMul*=.85;S.p.sp*=1.06}}
+function equipOf(cid){const e=EQUIP[cid];return e&&SAVE.equip[e.id]?e:null}
+// ===== 數值平衡一批（2026-12-22 PoE 比例研究落地，canon: Dawn-Numeric-Balance.md）=====
+// 原則：成長複合但有遞減、怪壓連續唔鋸齒、深關獎勵跟得上壓力、貨幣有回收口、
+// 自動平衡只調配對/獎勵唔改玩家資產。所有常數收埋一處，改平衡只改呢度。
+const NUM={stageHp:1.24,stageHpSec:65,bossHp:1.30,monDmg:1.09,bossDmg:1.10,
+ pressureFrom:4,pressureStep:.06,pressureCap:.30, // 深關濁氣：受傷壓力（抗性溢出做緩衝）
+ orbPrice:{reroll:25,add:40}}; // 玉回收口：貨幣即製作材料（PoE sink 文法）
+function numStageHp(){return Math.pow(NUM.stageHp,(S.stage-1)+Math.min(S.stageT,90)/NUM.stageHpSec)}
+function numPressure(){return S&&S.stage>=NUM.pressureFrom?1+Math.min(NUM.pressureCap,(S.stage-NUM.pressureFrom+1)*NUM.pressureStep):1}
+function numTaken(){return Math.max(.25,S.bonus.taken)*numPressure()} // 抗性上限75%後乘深關壓力，溢出仍然有用
+function buyOrb(kind){const price=NUM.orbPrice[kind];if(!price)return;
+ if(SAVE.points<price){showTip("poororb","🟢 仲差 "+(price-SAVE.points)+" 玉先買到製作石，打多一局或者賣件裝");return}
+ SAVE.points-=price;SAVE.orbs[kind]++;persist();renderHome();
+ showTip("buyor"+kind+Date.now(),"🟢 用 "+price+" 玉換咗一粒"+(kind==="reroll"?"🔮重鑄石":"✨增幅石")+"——玉唔係用嚟儲，係用嚟改裝")}
+// 程序生成裝備（2026-12-22 Hector 批准接入）：底材 × 前綴/後綴詞綴 × 階級跟 item level 解鎖 × 隨機數，
+// 文法源自 ~/workspace/dawn-loot/loot.js，數值縮放到夜獵（血 ~100、倍率 ~1），詞綴全部接真數值。
+// 三槽：武器/防具/飾品。存檔 SAVE.loot={bag:[],worn:{}} additive，舊存檔冇呢欄自動補空，唔清進度。
+const LOOT_BASES=[
+ {id:"wand",g:"🪄",n:"枯木杖",slot:"weapon"},{id:"sword",g:"🗡️",n:"符文劍",slot:"weapon"},
+ {id:"bow",g:"🏹",n:"反曲弓",slot:"weapon"},{id:"dagger",g:"🔪",n:"短匕",slot:"weapon"},
+ {id:"raiment",g:"🥋",n:"玄紋袍",slot:"armour"},{id:"plate",g:"🛡️",n:"夜巡甲",slot:"armour"},
+ {id:"boots",g:"👟",n:"疾行靴",slot:"armour"},{id:"tiara",g:"👑",n:"玉冠",slot:"armour"},
+ {id:"ring",g:"💍",n:"青玉戒",slot:"jewellery"},{id:"amulet",g:"📿",n:"平安扣",slot:"jewellery"},
+ {id:"belt",g:"🎗️",n:"束腰帶",slot:"jewellery"},{id:"charm",g:"🧿",n:"護身符",slot:"jewellery"}];
+const LOOT_SLOT_N={weapon:"武器",armour:"防具",jewellery:"飾品"};
+// tiers: [minIlvl, lo, hi]，T1 最好；高 item level 先解鎖高階（PoE 文法）
+const LOOT_PRE=[
+ {id:"dmg",nm:"破軍",slots:["weapon","jewellery"],txt:v=>"傷害 +"+v+"%",tiers:[[60,20,28],[35,14,19],[18,9,13],[1,6,9]]},
+ {id:"life",nm:"鳳凰",slots:["armour","jewellery"],txt:v=>"生命上限 +"+v,tiers:[[60,36,50],[35,25,35],[18,16,24],[1,9,15]]},
+ {id:"aoe",nm:"擴界",slots:["weapon","jewellery"],txt:v=>"範圍 +"+v+"%",tiers:[[55,16,22],[30,11,15],[1,6,10]]},
+ {id:"xp",nm:"拾玉",slots:["armour","jewellery"],txt:v=>"經驗 +"+v+"%",tiers:[[50,22,30],[25,14,21],[1,8,13]]},
+ {id:"regen",nm:"回春",slots:["armour"],txt:v=>"每秒回血 +"+(v/10),tiers:[[55,14,20],[28,9,13],[1,5,8]]},
+ {id:"thorns",nm:"荊棘",slots:["armour"],txt:v=>"反傷 +"+v,tiers:[[50,14,20],[25,9,13],[1,5,8]]}];
+const LOOT_SUF=[
+ {id:"cd",nm:"疾風",slots:["weapon","jewellery"],txt:v=>"技能冷卻 -"+v+"%",tiers:[[60,13,18],[35,9,13],[1,5,9]]},
+ {id:"sp",nm:"追風",slots:["armour","jewellery"],txt:v=>"移速 +"+v+"%",tiers:[[55,10,14],[30,7,9],[1,4,6]]},
+ {id:"crit",nm:"鷹眼",slots:["weapon","jewellery"],txt:v=>"暴擊率 +"+v+"%",tiers:[[60,15,20],[35,10,15],[1,6,10]]},
+ {id:"taken",nm:"鐵壁",slots:["armour"],txt:v=>"受傷 -"+v+"%",tiers:[[60,11,16],[35,8,11],[1,5,8]]},
+ {id:"steal",nm:"嗜血",slots:["weapon","jewellery"],txt:v=>"殺怪回血機會 +"+v+"%",tiers:[[55,12,16],[30,8,11],[1,5,7]]},
+ {id:"heal",nm:"慈光",slots:["jewellery","armour"],txt:v=>"治療/毒/燃燒 +"+v+"%",tiers:[[50,16,22],[25,10,15],[1,6,9]]}];
+const LOOT_RAR={normal:{n:"普通",c:"#c8c8c8",pre:[0,0],suf:[0,0]},magic:{n:"魔法",c:"#8888ff",pre:[0,1],suf:[0,1]},rare:{n:"稀有",c:"#ffe066",pre:[2,3],suf:[2,3]}};
+let lootSeq=Date.now()%100000;
+function lootRollAffix(pool,slot,ilvl,kind,used){
+ const cand=pool.filter(a=>a.slots.includes(slot)&&!used.has(a.id)&&a.tiers.some(t=>ilvl>=t[0]));
+ if(!cand.length)return null;
+ const a=cand[Math.floor(Math.random()*cand.length)];used.add(a.id);
+ const elig=a.tiers.map((t,i)=>({t:tierOf(a,i),min:t[0],lo:t[1],hi:t[2]})).filter(t=>ilvl>=t.min);
+ const tw=t=>1+(t.t-1)*.7;const tot=elig.reduce((s,t)=>s+tw(t),0);let r=Math.random()*tot,ch=elig[elig.length-1];
+ for(const t of elig){r-=tw(t);if(r<=0){ch=t;break}}
+ const v=ch.lo+Math.floor(Math.random()*(ch.hi-ch.lo+1));
+ return{id:a.id,kind,nm:a.nm,tier:ch.t,v,txt:a.txt(v)}}
+function tierOf(a,i){return i+1} // tiers 陣列由最好排到最差，index+1 = T 階
+function rollLoot(ilvl,rarity){
+ ilvl=Math.max(1,Math.min(100,Math.round(ilvl)));
+ if(!rarity){const r=Math.random();rarity=r<.30?"normal":r<.78?"magic":"rare"}
+ const base=LOOT_BASES[Math.floor(Math.random()*LOOT_BASES.length)];
+ const spec=LOOT_RAR[rarity];
+ let nPre=spec.pre[0]+Math.floor(Math.random()*(spec.pre[1]-spec.pre[0]+1));
+ let nSuf=spec.suf[0]+Math.floor(Math.random()*(spec.suf[1]-spec.suf[0]+1));
+ if(rarity==="magic"&&nPre+nSuf===0)nPre=1;
+ const used=new Set(),pre=[],suf=[];
+ for(let i=0;i<nPre;i++){const a=lootRollAffix(LOOT_PRE,base.slot,ilvl,"pre",used);if(a)pre.push(a)}
+ for(let i=0;i<nSuf;i++){const a=lootRollAffix(LOOT_SUF,base.slot,ilvl,"suf",used);if(a)suf.push(a)}
+ let name=base.n;
+ if(rarity==="rare")name=(pre[0]?pre[0].nm:"玉降")+"・"+(suf[0]?suf[0].nm:"遺珍");
+ else if(rarity==="magic")name=(pre[0]?pre[0].nm+" ":"")+base.n+(suf[0]?" 之"+suf[0].nm:"");
+ return{uid:"L"+(++lootSeq)+Math.floor(Math.random()*999),name,base:base.n,g:base.g,slot:base.slot,rarity,ilvl,affixes:pre.concat(suf)}}
+function lootValue(it){return Math.max(1,Math.round((it.rarity==="rare"?8:it.rarity==="magic"?4:1)+it.ilvl/10+it.affixes.length*1.5))}
+function lootTip(it){return it.g+" "+it.name+"（"+LOOT_RAR[it.rarity].n+"・"+LOOT_SLOT_N[it.slot]+"・ilvl "+it.ilvl+"）"+
+ (it.affixes.length?"："+it.affixes.map(a=>a.txt+" [T"+a.tier+"]").join("、"):"：冇詞綴，賣咗換玉")}
+function applyLoot(){ // 開局生效：著緊嘅三件，詞綴逐條接真數值
+ for(const slot in SAVE.loot.worn){const it=SAVE.loot.worn[slot];if(!it)continue;
+  for(const a of it.affixes){
+   if(a.id==="dmg")S.dmgMul*=1+a.v/100;
+   else if(a.id==="life"){S.p.max+=a.v;S.p.hp+=a.v}
+   else if(a.id==="aoe")S.aoeMul*=1+a.v/100;
+   else if(a.id==="xp")S.xpMul*=1+a.v/100;
+   else if(a.id==="regen")S.regen+=a.v/10;
+   else if(a.id==="thorns")S.thorns+=a.v;
+   else if(a.id==="cd")S.cdMul*=1-a.v/100;
+   else if(a.id==="sp")S.p.sp*=1+a.v/100;
+   else if(a.id==="crit")S.crit+=a.v/100;
+   else if(a.id==="taken")S.bonus.taken*=1-a.v/100;
+   else if(a.id==="steal")S.lifeSteal+=a.v/100;
+   else if(a.id==="heal"){S.bonus.heal*=1+a.v/100;S.bonus.dot*=1+a.v/100;S.bonus.burn*=1+a.v/100}}}}
+
+// ===== 入門容易精通艱難一批（2026-12-22 Hector 定版）：音效分級/光點引導/等級差打折 =====
+// 掉落音效分級：用耳朵做 Filter——唔同稀有度唔同聲，WebAudio 合成零外部檔。
+// 普通一聲低鳴、魔法兩音、稀有琶音、Boss/名器長琶音、製作石清脆、腐化低沉。SAVE.sound 開關，additive。
+let AC=null;const sndLast={};
+function sndUnlock(){if(SAVE.sound===0)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+ if(AC.state==="suspended")AC.resume()}catch(e){}}
+addEventListener("pointerdown",sndUnlock);addEventListener("keydown",sndUnlock);
+function tone(f,delay,dur,type,vol){if(!AC)return;const t=AC.currentTime+delay;
+ const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;
+ g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur+.02)}
+const SND_PAT={normal:[[520,0,.09,"sine",.035]],
+ magic:[[660,0,.1,"triangle",.05],[880,.07,.12,"triangle",.05]],
+ rare:[[784,0,.12,"triangle",.07],[988,.08,.12,"triangle",.07],[1175,.16,.14,"triangle",.07],[1568,.24,.22,"triangle",.08]],
+ boss:[[392,0,.16,"triangle",.08],[523,.1,.16,"triangle",.08],[659,.2,.16,"triangle",.08],[784,.3,.2,"triangle",.09],[1046,.42,.34,"triangle",.09]],
+ orb:[[1046,0,.1,"sine",.06],[1318,.08,.16,"sine",.06]],
+ corrupt:[[233,0,.22,"sawtooth",.045],[466,.12,.22,"sawtooth",.045],[932,.24,.3,"triangle",.06]]};
+function dropSound(kind){if(SAVE.sound===0)return;sndUnlock();if(!AC)return;
+ const now=performance.now(); // 同級連掉唔好疊到吵：普通/魔法 120ms 節流，稀有以上永遠出聲
+ if((kind==="normal"||kind==="magic")&&now-(sndLast[kind]||0)<120)return;
+ sndLast[kind]=now;for(const[f,d,dur,ty,v]of(SND_PAT[kind]||SND_PAT.normal))tone(f,d,dur,ty,v)}
+// 等級差打折：以最高關數做已證明實力。打低過實力 3 關以上嘅內容，經驗/玉打折並明示，
+// 推玩家深入或加試煉；新手（未證明）永遠 ×1。懲罰係引導唔係罰人（學習文件 §19）。
+function rewardMul(stage){const proven=SAVE.bestStage||0,gap=proven-(stage||(S?S.stage:1));
+ if(gap<3)return 1;return Math.max(.4,1-(gap-2)*.15)}
+function rewardAvg(){return S&&S.discT>0?S.discSum/S.discT:1}
+// 目標光點引導：下一步永遠有引導但唔強制。Boss 未出：頂部光點倒數；Boss 出咗：
+// 脈衝光圈圈住 Boss + 玩家身邊方向箭嘴指住佢，企邊都知去邊。
+function guideDraw(){if(!S||S.over)return;const p=S.p,boss=S.en.find(e=>e.boss&&e.hp>0);
+ const pulse=.55+.45*Math.sin(S.t*6);
+ if(boss){ctx.strokeStyle="rgba(255,224,102,"+(.45+.4*pulse)+")";ctx.lineWidth=3;
+  ctx.beginPath();ctx.arc(boss.x,boss.y,boss.r+14+6*pulse,0,7);ctx.stroke();
+  const a=Math.atan2(boss.y-p.y,boss.x-p.x),d=Math.hypot(boss.x-p.x,boss.y-p.y);
+  if(d>120){const ax=p.x+Math.cos(a)*52,ay=p.y+Math.sin(a)*52;
+   ctx.save();ctx.translate(ax,ay);ctx.rotate(a);ctx.fillStyle="rgba(255,224,102,"+(.6+.4*pulse)+")";
+   ctx.beginPath();ctx.moveTo(14,0);ctx.lineTo(-8,-9);ctx.lineTo(-8,9);ctx.closePath();ctx.fill();ctx.restore()}}
+ else if(!S.bossSpawned){const remain=Math.max(0,Math.ceil(60-S.stageT));
+  ctx.fillStyle="rgba(255,224,102,"+(.35+.45*pulse)+")";
+  ctx.beginPath();ctx.arc(W/2,86,7+3*pulse,0,7);ctx.fill();
+  ctx.fillStyle="#ffe9a8";ctx.font="bold 12px sans-serif";ctx.textAlign="center";
+  ctx.fillText("👹 Boss "+remain+"s 後嚟——生存到嗰陣",W/2,108);ctx.textAlign="left"}}
+function dropLoot(e){ // 掉落：boss 必掉（稀有/魔法），有名怪 25%，重甲/盾衛 6%，普通 1.2%
+ let chance=(e.boss?1:e.named?.25:(e.r>=16?.08:.016))*(S.trialMul||1);
+ if(Math.random()>=chance)return;
+ const ilvl=6+(S.stage-1)*11+S.mi*3+(e.boss?16:e.named?7:0)+((S.trial||[]).length*3); // 試煉：深啲嘅裝
+ const it=rollLoot(ilvl,e.boss?(Math.random()<.65?"rare":"magic"):null);
+ if(SAVE.loot.bag.length>=24){const v=lootValue(it);SAVE.points+=v;
+  dropSound(it.rarity);showTip("lootfull"+it.uid,"🎒 背包滿，"+it.g+it.name+" 自動賣咗 +"+v+" 玉");persist();return}
+ SAVE.loot.bag.push(it);S.lootNew.push(it);persist();dropSound(e.boss?"boss":it.rarity);
+ if(it.rarity==="rare"||e.boss)showTip("loot"+it.uid,"🎁 掉落"+lootTip(it)+"——結算後喺主頁裝備")}
+let lootSel=null; // 主頁揀緊睇邊件（uid）
+function lootFind(uid){return SAVE.loot.bag.find(x=>x.uid===uid)||Object.values(SAVE.loot.worn).find(x=>x&&x.uid===uid)||null}
+function lootAct(act,uid){
+ const it=lootFind(uid);if(!it)return;
+ if(act==="wear"){const old=SAVE.loot.worn[it.slot];
+  SAVE.loot.bag=SAVE.loot.bag.filter(x=>x.uid!==uid);
+  if(old)SAVE.loot.bag.push(old);
+  SAVE.loot.worn[it.slot]=it;showTip("wear"+uid+Date.now(),"✅ 著咗"+lootTip(it)+"，下一局生效")}
+ else if(act==="unwear"){delete SAVE.loot.worn[it.slot];SAVE.loot.bag.push(it);
+  showTip("unwear"+uid+Date.now(),"除低咗 "+it.g+it.name+"，放返背包")}
+ else if(act==="sell"){const v=lootValue(it);
+  SAVE.loot.bag=SAVE.loot.bag.filter(x=>x.uid!==uid);
+  if(SAVE.loot.worn[it.slot]&&SAVE.loot.worn[it.slot].uid===uid)delete SAVE.loot.worn[it.slot];
+  SAVE.points+=v;lootSel=null;showTip("sell"+uid,"💰 賣咗 "+it.g+it.name+"，+"+v+" 玉")}
+ else if(act==="drop"){SAVE.loot.bag=SAVE.loot.bag.filter(x=>x.uid!==uid);lootSel=null;
+  showTip("drop"+uid,"丟棄咗 "+it.g+it.name)}
+ persist();renderHome()}
+function lootBtn(it,worn){return `<button class="lootb${lootSel===it.uid?" on":""}" data-loot="${it.uid}" style="border-color:${LOOT_RAR[it.rarity].c}">${worn?"👕 ":""}${it.g} <span style="color:${LOOT_RAR[it.rarity].c}">${it.name}</span><small>${LOOT_SLOT_N[it.slot]} ilvl${it.ilvl}</small></button>`}
+function lootScore(it){ // 裝備評分 S/A/B/C：一眼知好唔好（詞綴數×階級×ilvl）
+ if(!it||!it.affixes.length)return{grade:"C",pts:0};
+ let pts=it.ilvl/6;for(const a of it.affixes)pts+=(4-a.tier)*9;
+ pts=Math.round(pts);
+ return{grade:pts>=85?"S":pts>=60?"A":pts>=35?"B":"C",pts}}
+function lootCodexHtml(){ // 裝備圖鑑：收集過嘅底材/詞綴（由背包+著緊推導，唔改存檔）
+ const bases=new Set(),affs=new Set();
+ for(const it of[...SAVE.loot.bag,...Object.values(SAVE.loot.worn).filter(Boolean)]){
+  bases.add(it.base);for(const a of it.affixes)affs.add(a.nm)}
+ return `<br><small>📚 裝備圖鑑：底材 ${bases.size}/12・詞綴 ${affs.size}/12${affs.size?"（"+[...affs].join("、")+"）":"——打怪掉裝就會收集"}</small>`}
+function lootWeakestHtml(){ // 推薦升級：邊件最弱、換咩最抵（ROI 思維）
+ const worn=Object.values(SAVE.loot.worn).filter(Boolean);
+ if(worn.length<3)return `<br><small>💡 推薦：仲有空槽未著裝，殺 boss 必掉，先著滿三件。</small>`;
+ const weak=worn.slice().sort((a,b)=>lootScore(a).pts-lootScore(b).pts)[0];
+ const better=SAVE.loot.bag.filter(it=>it.slot===weak.slot&&lootScore(it).pts>lootScore(weak).pts)
+  .sort((a,b)=>lootScore(b).pts-lootScore(a).pts)[0];
+ return `<br><small>💡 推薦升級：最弱係 ${weak.g}${weak.name}（${lootScore(weak).grade} 級 ${lootScore(weak).pts} 分）`+
+  (better?`——背包有 ${better.g}${better.name}（${lootScore(better).grade} 級 ${lootScore(better).pts} 分）更好，即刻換最抵。`
+   :`——刷 boss 掉${LOOT_SLOT_N[weak.slot]}換佢，ROI 最高。`)+`</small>`}
+function renderLoot(){
+ const el=document.getElementById("lootbox");if(!el)return;
+ const worn=Object.values(SAVE.loot.worn).filter(Boolean);
+ let h=charPanelHtml()+"<b>🎒 程序裝備</b>（怪同 boss 掉落，底材×"+term("affix","詞綴")+"×"+term("tier","階級")+"隨機生成；著三件：武器/防具/飾品，撳一件睇詳情）<br>"+
+  "著緊："+(worn.length?worn.map(it=>lootBtn(it,true)).join(" "):"未著任何嘢，殺 boss 必掉")+
+  lootWeakestHtml()+lootCodexHtml()+
+  "<br>背包 "+SAVE.loot.bag.length+"/24："+(SAVE.loot.bag.length?SAVE.loot.bag.map(it=>lootBtn(it,false)).join(" "):"空嘅，打怪掉落");
+ const it=lootSel?lootFind(lootSel):null;
+ if(it){const isWorn=SAVE.loot.worn[it.slot]&&SAVE.loot.worn[it.slot].uid===it.uid;
+  h+=`<div class="lootdetail" style="border-color:${LOOT_RAR[it.rarity].c}"><b style="color:${LOOT_RAR[it.rarity].c}">${it.g} ${it.name}</b> ${LOOT_RAR[it.rarity].n}・${it.base}・${LOOT_SLOT_N[it.slot]}・ilvl ${it.ilvl}・評分 <b>${lootScore(it).grade} 級（${lootScore(it).pts} 分）</b><br>`+
+   (it.affixes.length?it.affixes.map(a=>a.txt+" <span class=\"pill sm\">"+(a.tier===0?"🌑專屬":term("tier","T"+a.tier))+"</span>").join("<br>"):"冇詞綴")+
+   lootDeltaHtml(it)+`<br><button class="lootact" data-act="${isWorn?"unwear":"wear"}" data-uid="${it.uid}">${isWorn?"除下":"裝備"}</button>`+
+   `<button class="lootact" data-act="sell" data-uid="${it.uid}">賣 +${lootValue(it)} 玉</button>`+
+   (isWorn?"":`<button class="lootact" data-act="drop" data-uid="${it.uid}">丟棄</button>`)+
+   (SAVE.orbs.reroll>0&&it.affixes.length&&!it.corrupted?`<button class="lootact" data-craft="reroll" data-uid="${it.uid}">🔮 重鑄 (${SAVE.orbs.reroll})</button>`:"")+
+   (SAVE.orbs.add>0&&it.affixes.length<6&&!it.corrupted?`<button class="lootact" data-craft="add" data-uid="${it.uid}">✨ 增幅 (${SAVE.orbs.add})</button>`:"")+
+   (it.corrupted?"<br>🌑 <b>已腐化・鎖死</b>：唔再改得（重鑄/增幅/再腐化全部唔得）":
+    SAVE.orbs.corrupt>0?`<button class="lootact" data-corrupt="${it.uid}">🌑 腐化 (${SAVE.orbs.corrupt})</button>`:"")+
+   (!it.corrupted&&corruptArm===it.uid?`<div class="corruptwarn"><b class="big">⚠️ 腐化冇得返轉頭！</b>用一粒腐化玉搏呢件裝：<br>${CORRUPT_ODDS}<br>變垃圾就詞綴全冇；無論結果點，件裝即刻鎖死，永遠改唔返。<br>唔想賭可以賣返粒腐化玉（+8 玉），唔逼你。<br><button class="lootact" data-corrupt-go="${it.uid}">我知冇得返轉頭，腐化！</button><button class="lootact" data-corrupt-cancel="1">唔賭，收手</button></div>`:"")+"</div>"}
+ el.innerHTML=h}
+
+// PoE2 課程二（2026-12-22 Hector：「仲有啲咩值得學習你就做入去」）：
+// ①術語底線定義（撳/hover 即場睇）②即時 DPS/面板透明（著/除即刻重算）
+// ③抗性上限顯示 75% (溢出%) ④製作貨幣 lite：重鑄石/增幅石，貨幣即製作材料。
+const TERMS={
+ output:"輸出：你幾快打死怪，即估算 DPS（基準 30 × 傷害倍率 ÷ 冷卻倍率 × (1+暴擊率)）。著裝即時重算。",
+ survival:"生存：怪幾耐先打死你，即有效生命 EHP =（生命上限 + 10 秒回血）÷ 受傷倍率。回血計每秒回血 + 殺怪回血期望（以每秒殺 1 隻估）；抗性上限 75%，受傷倍率最低 0.25。數字越大越捱得。",
+ dps:"DPS：每秒傷害估算。跟你而家著緊嘅裝備即時重算——著一件加傷裝，數字即刻升，唔使估。",
+ ilvl:"ilvl（物品等級）：邊度掉就幾高。ilvl 越高，可以出嘅詞綴階級越高——深關掉嘅裝先有 T1。",
+ tier:"T 階：詞綴階級，T1 最好、數字最大。高階要高 ilvl 先解鎖，唔係運氣問題，係去邊度打嘅問題。",
+ affix:"詞綴：裝備上面一條條屬性。前綴/後綴隨機組合，稀有裝最多 6 條——名都係由詞綴名拼出嚟。",
+ res:"抗性：減低你受嘅傷害。上限 75%，括號入面係溢出——第 4 關起濁氣令你受傷逐關 +6%（上限 +30%），溢出抗性就係緩衝，唔浪費。",
+ crit:"暴擊率：攻擊有幾多機會造成雙倍傷害。",
+ cd:"技能冷卻：技能隔幾耐放一次。冷卻越短，DPS 越高。",
+ orb:"製作石：貨幣即材料。重鑄石重擲一件裝嘅詞綴數值，增幅石加一條新詞綴——石唔係用嚟儲，係用嚟改裝。",
+ elo:"ELO：競技場分數，起始 1000。贏加分輸減分——贏比你強嘅對手加得多，輸俾弱者扣得多。段位由凡人到玉帝，差距唔壓平。",
+ corrupt:"腐化玉：搏一搏嘅材料。35% 出專屬詞綴、25% 變垃圾，冇得返轉頭，件裝即刻鎖死。唔想賭就賣返玉——唔逼任何人賭。",
+ trial:"試煉詞綴：開打前自選加難度（怪更快/更厚/更多），玉同掉落跟住加。強者自己揀風險，唔揀就係正常局。",
+ disc:"獎勵打折：你已證明打到更深關，返嚟打太弱嘅內容，經驗同玉會打折（最低 ×0.40）並明示。唔係罰你——係叫你深入啲，或者加試煉詞綴。新手永遠唔打折。",
+ jade:"玉：夜獵貨幣，開路線、換製作石改裝都係佢。死咗都照計，唔白死——玉唔係用嚟儲，係用嚟變強。"};
+function term(k,label){return `<span class="term" data-term="${k}">${label||k}</span>`}
+function showTerm(k){const el=document.getElementById("termTip");if(!el||!TERMS[k])return;
+ el.textContent=TERMS[k];el.style.display="block";
+ clearTimeout(showTerm._t);showTerm._t=setTimeout(()=>el.style.display="none",6000)}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-term]");
+ if(t){showTerm(t.dataset.term)}else if(!e.target.closest("#termTip")){
+  const el=document.getElementById("termTip");if(el)el.style.display="none"}});
+document.addEventListener("mouseover",e=>{const t=e.target.closest("[data-term]");if(t)showTerm(t.dataset.term)});
+// 面板透明：由著緊裝備即時聚合，同 applyLoot 同一套數，著/除即刻變
+function lootStats(worn){const s={dmg:1,life:0,aoe:1,xp:1,regen:0,thorns:0,cd:1,sp:1,crit:0,taken:1,steal:0,heal:1};
+ worn=worn||SAVE.loot.worn;
+ for(const slot in worn){const it=worn[slot];if(!it)continue;
+  for(const a of it.affixes){
+   if(a.id==="dmg")s.dmg*=1+a.v/100;else if(a.id==="life")s.life+=a.v;
+   else if(a.id==="aoe")s.aoe*=1+a.v/100;else if(a.id==="xp")s.xp*=1+a.v/100;
+   else if(a.id==="regen")s.regen+=a.v/10;else if(a.id==="thorns")s.thorns+=a.v;
+   else if(a.id==="cd")s.cd*=1-a.v/100;else if(a.id==="sp")s.sp*=1+a.v/100;
+   else if(a.id==="crit")s.crit+=a.v/100;else if(a.id==="taken")s.taken*=1-a.v/100;
+   else if(a.id==="steal")s.steal+=a.v/100;else if(a.id==="heal")s.heal*=1+a.v/100}}
+ return s}
+function estDps(s){return Math.round(30*s.dmg/s.cd*(1+s.crit))} // 基準 30，裝備即時推郁
+function resText(taken){const total=Math.round((1-taken)*100);
+ return Math.min(75,total)+"% ("+total+"%)"} // PoE 式：生效% (總%)
+// 輸出＋生存雙數值（2026-12-23 Hector：戰鬥就係輸出同生存兩件事）
+// 輸出 = estDps（真公式）；生存 = 有效生命 EHP：(生命 + 10秒回血期望) / 受傷倍率(下限.25=抗性上限75%)
+// 回血期望 = 每秒回血 + 殺怪回血機會×2HP（每秒殺1隻估，同 applyLoot 殺怪+2HP 同一套數）。純顯示，唔改平衡。
+function survNum(hp,s){return Math.round((hp+(s.regen+s.steal*2)*10)/Math.max(.25,s.taken))}
+function dualNums(s,baseHp){return{out:estDps(s),surv:survNum((baseHp||100)+s.life,s)}}
+function dualPanelHtml(s,baseHp){const d=dualNums(s,baseHp);
+ return `<div class="dual"><div class="dn"><small>⚔ ${term("output","輸出")}</small><b>${d.out}</b><small>DPS・幾快打死怪</small></div>`+
+ `<div class="dn"><small>🛡 ${term("survival","生存")}</small><b>${d.surv}</b><small>有效生命・幾耐先俾怪打死</small></div></div>`}
+function lootDeltaHtml(it){ // 候選裝 vs 著緊嗰件：雙數值 delta，取捨一眼睇晒
+ const cur=SAVE.loot.worn[it.slot];
+ if(cur&&cur.uid===it.uid)return `<br>⚔🛡 已裝備中——上面雙數值就係著住佢嘅數`;
+ const worn2=Object.assign({},SAVE.loot.worn);worn2[it.slot]=it;
+ const a=dualNums(lootStats()),b=dualNums(lootStats(worn2));
+ const f=(label,x,y)=>{const d=y-x;return label+` <span class="delta ${d>0?"up":d<0?"down":""}">${d>0?"+":""}${d}</span>（${x}→${y}）`};
+ return `<br>換上呢件：`+f("⚔ 輸出",a.out,b.out)+"・"+f("🛡 生存",a.surv,b.surv)}
+function charPanelHtml(){const s=lootStats();
+ return `<div class="charpanel">📊 角色面板（著裝即時重算，生存以基準生命 100 計）`+dualPanelHtml(s)+
+  term("dps","估算 DPS")+" <b>"+estDps(s)+"</b> ・ 傷害 ×"+s.dmg.toFixed(2)+" ・ "+
+  term("cd","冷卻")+" ×"+s.cd.toFixed(2)+" ・ "+term("crit","暴擊")+" "+Math.round(s.crit*100)+"%<br>"+
+  "生命 +"+s.life+" ・ 範圍 ×"+s.aoe.toFixed(2)+" ・ 移速 ×"+s.sp.toFixed(2)+" ・ "+
+  term("res","抗性")+" <b>"+resText(s.taken)+"</b><br>"+
+  term("orb","製作石")+"：🔮 重鑄石 "+SAVE.orbs.reroll+" ・ ✨ 增幅石 "+SAVE.orbs.add+
+  " ・ 🌑 腐化玉 "+SAVE.orbs.corrupt+
+  (SAVE.orbs.corrupt>0?` <button class="lootact" data-sell-corrupt="1">賣腐化玉 +8 玉（唔賭都得）</button>`:"")+
+  ` <button class="lootact" data-buy-orb="reroll">玉換重鑄石 ${NUM.orbPrice.reroll}玉</button><button class="lootact" data-buy-orb="add">玉換增幅石 ${NUM.orbPrice.add}玉</button>`+
+  "<br>（boss/有名怪掉落，撳裝備詳情入面用；腐化搏專屬詞綴，可能變垃圾，冇得返轉頭）</div>"}
+
+// 腐化玉（2026-12-22 學習文件優先級4）：搏專屬詞綴、可能變垃圾、冇得返轉頭。
+// 鐵律：唔逼玩家賭——腐化玉可以賣返玉；用之前大字警告+二次確認，機率全公開。
+// 專屬詞綴重用現有 affix id（applyLoot/lootStats 零改），名用玉降意象，tier 0 = 專屬。
+const CORRUPT_EX=[
+ {id:"dmg",nm:"崑崙",v:[26,34],txt:v=>"傷害 +"+v+"%"},
+ {id:"life",nm:"歸墟",v:[46,62],txt:v=>"生命上限 +"+v},
+ {id:"crit",nm:"燭龍",v:[19,25],txt:v=>"暴擊率 +"+v+"%"},
+ {id:"cd",nm:"弱水",v:[17,22],txt:v=>"技能冷卻 -"+v+"%"},
+ {id:"taken",nm:"不周山",v:[15,20],txt:v=>"受傷 -"+v+"%"},
+ {id:"aoe",nm:"帝江",v:[23,30],txt:v=>"範圍 +"+v+"%"}];
+const CORRUPT_ODDS="專屬詞綴 35%・詞綴重擲 20%・冇事但鎖死 20%・變垃圾 25%";
+let corruptArm=null; // 二次確認狀態：撳第一次只出警告，唔消耗
+function corruptItem(uid,roll){ // roll 可注入俾測試；正式用 Math.random
+ const it=lootFind(uid);if(!it||it.corrupted||SAVE.orbs.corrupt<=0)return null;
+ SAVE.orbs.corrupt--;it.corrupted=true;corruptArm=null;
+ const r=(roll===undefined?Math.random():roll);let out;
+ if(r<.35){const ex=CORRUPT_EX[Math.floor(Math.random()*CORRUPT_EX.length)];
+  const v=ex.v[0]+Math.floor(Math.random()*(ex.v[1]-ex.v[0]+1));
+  it.affixes.push({id:ex.id,kind:"corrupt",nm:ex.nm,tier:0,v,txt:ex.txt(v)});
+  if(it.rarity==="normal")it.rarity="magic";
+  out="exclusive";showTip("corrupt"+Date.now(),"🌑 腐化成功！專屬詞綴「"+ex.nm+"」："+ex.txt(v)+"——呢件裝鎖死咗，唔再改得")}
+ else if(r<.55){for(const a of it.affixes){const pool=[...LOOT_PRE,...LOOT_SUF].find(x=>x.id===a.id);
+   if(pool&&pool.tiers[a.tier-1]){const t=pool.tiers[a.tier-1];
+    a.v=t[1]+Math.floor(Math.random()*(t[2]-t[1]+1));a.txt=pool.txt(a.v)}}
+  out="reroll";showTip("corrupt"+Date.now(),"🌑 腐化：詞綴數值全部重擲，件裝鎖死咗")}
+ else if(r<.75){out="nothing";showTip("corrupt"+Date.now(),"🌑 腐化：咩都冇發生，但件裝鎖死咗，唔再改得")}
+ else{it.affixes=[];it.rarity="normal";it.name="濁玉殘器";out="brick";
+  showTip("corrupt"+Date.now(),"💔 腐化失敗——變咗濁玉殘器，詞綴全冇。賣咗佢換玉啦")}
+ dropSound(out==="brick"?"corrupt":"rare");persist();renderHome();return out}
+function sellCorruptOrb(){if(SAVE.orbs.corrupt<=0)return;SAVE.orbs.corrupt--;SAVE.points+=8;
+ showTip("sellcorrupt"+Date.now(),"💰 賣咗一粒腐化玉，+8 玉——唔賭都係玩法");persist();renderHome()}
+// 開局試煉詞綴（學習文件優先級7）：難度自選，獎勵跟風險走。開打前揀，最多 3 條。
+const TRIALS=[
+ {id:"swift",g:"🌪️",n:"疾風試煉",d:"怪移速 +25%",rew:.20},
+ {id:"heavy",g:"🪨",n:"重甲試煉",d:"怪生命 +35%",rew:.25},
+ {id:"rage",g:"🔥",n:"狂怒試煉",d:"怪傷害 +30%",rew:.25},
+ {id:"tide",g:"🌊",n:"湧潮試煉",d:"怪數量/出生 +35%",rew:.30},
+ {id:"fog",g:"🌫️",n:"濁霧試煉",d:"你受傷 +20%",rew:.30},
+ {id:"boss",g:"👹",n:"王威試煉",d:"Boss 生命 +50%",rew:.40}];
+function trialSel(){return (SAVE.trial||[]).filter(id=>TRIALS.some(t=>t.id===id)).slice(0,3)}
+function trialMul(ids){return 1+(ids||trialSel()).reduce((s,id)=>{const t=TRIALS.find(x=>x.id===id);return s+(t?t.rew:0)},0)}
+function trialHas(id){return !!(S&&S.trial&&S.trial.includes(id))}
+function renderTrial(){const el=document.getElementById("trialbox");if(!el)return;
+ const sel=trialSel(),mul=trialMul(sel);
+ el.innerHTML="<b>⚔️ 開局試煉詞綴</b>（自選加難度，最多 3 條；唔揀就係正常局）"+
+  (sel.length?"<br>已揀 "+sel.length+" 條：玉/掉落 ×"+mul.toFixed(2)+"、掉落 ilvl +"+(sel.length*3):"")+"<br>"+
+  TRIALS.map(t=>`<button class="trialb${sel.includes(t.id)?" on":""}" data-trial="${t.id}">${t.g} ${t.n}<small>${t.d}・獎勵 +${Math.round(t.rew*100)}%</small></button>`).join("")}
+// 製作貨幣 lite：重鑄 = 同詞綴同階重擲數值；增幅 = 加一條新詞綴（上限 6，魔法升稀有）
+function lootCraft(kind,uid){const it=lootFind(uid);if(!it||it.corrupted)return; // 腐化鎖死：重鑄/增幅都唔得
+ if(kind==="reroll"){if(SAVE.orbs.reroll<=0||!it.affixes.length)return;SAVE.orbs.reroll--;
+  for(const a of it.affixes){const pool=(a.kind==="pre"?LOOT_PRE:LOOT_SUF).find(x=>x.id===a.id);
+   if(!pool)continue;const t=pool.tiers[a.tier-1];if(!t)continue;
+   a.v=t[1]+Math.floor(Math.random()*(t[2]-t[1]+1));a.txt=pool.txt(a.v)}
+  showTip("craft"+uid+Date.now(),"🔮 重鑄咗 "+it.g+it.name+"："+it.affixes.map(a=>a.txt).join("、"))}
+ else if(kind==="add"){if(SAVE.orbs.add<=0||it.affixes.length>=6)return;
+  const used=new Set(it.affixes.map(a=>a.id));
+  const a=lootRollAffix(Math.random()<.5?LOOT_PRE:LOOT_SUF,it.slot,it.ilvl,"pre",used)||
+          lootRollAffix(LOOT_SUF,it.slot,it.ilvl,"suf",used)||
+          lootRollAffix(LOOT_PRE,it.slot,it.ilvl,"pre",used);
+  if(!a){showTip("craftfull"+uid,"呢件裝冇新詞綴加得入");return}
+  SAVE.orbs.add--;a.kind=LOOT_PRE.some(x=>x.id===a.id)?"pre":"suf";it.affixes.push(a);
+  if(it.rarity==="normal")it.rarity="magic";
+  else if(it.rarity==="magic"&&it.affixes.length>2)it.rarity="rare";
+  showTip("craft"+uid+Date.now(),"✨ 增幅咗 "+it.g+it.name+"，新詞綴："+a.txt+" [T"+a.tier+"]")}
+ persist();renderHome()}
+function dropOrb(e){const r=Math.random(),tm=S&&S.trialMul?S.trialMul:1;
+ if(e.boss&&r<.15*tm){SAVE.orbs.corrupt++;dropSound("corrupt");S.orbNew.push("🌑腐化玉");persist();
+  showTip("orb"+Date.now(),"🌑 掉落腐化玉——搏專屬詞綴定賣返玉，你揀。返主頁撳裝備詳情睇警告先")}
+ else if(e.named&&r<.04*tm){SAVE.orbs.corrupt++;dropSound("corrupt");S.orbNew.push("🌑腐化玉");persist()}
+ else if(e.boss&&r<.55){SAVE.orbs.reroll++;dropSound("orb");S.orbNew.push("🔮重鑄石");persist();
+  showTip("orb"+Date.now(),"🔮 掉落重鑄石——返主頁撳裝備詳情，重擲詞綴數值")}
+ else if(e.named&&r<.14){SAVE.orbs.add++;dropSound("orb");S.orbNew.push("✨增幅石");persist();
+  showTip("orb"+Date.now(),"✨ 掉落增幅石——俾一件裝加多條詞綴")}
+ else if(!e.boss&&r<.003){SAVE.orbs.reroll++;dropSound("orb");S.orbNew.push("🔮重鑄石");persist()}}
+// 舊內容再用第七批（2026-12-21）：NPC 營地第一批；第八批同日 18:21 加陳婆婆（玩3局）/程一線（殺boss3次）；第九批 2026-12-22 加清潔阿姐/補傘；第十批同日 14:42 加補鍋（殺boss5次）/補衫（玩10局）齊補行名冊，教製作石/玉換石/評分/面板DPS，零數值——何伯（補錶・傳話派工，Jadefall 人物）
+// 一開始就喺營地，按存檔狀態一次教一樣；補鞋神行（補行名冊）殺 boss 後先嚟，教走位。
+// 傾偈即完成教學，唔加數值（冇獨大）；見過邊個永久記錄，慢慢加人。
+const NPCS=[
+ {id:"hebo",g:"⌚",n:"何伯",role:"補錶・傳話派工",unlock:null},
+ {id:"buxie",g:"👟",n:"補鞋神行",role:"補鞋・走位",unlock:{text:"殺 boss 1 次後嚟營地",test:sv=>sv.bossKills>=1}},
+ {id:"chenpo",g:"🧶",n:"陳婆婆",role:"平安扣・補過耐用",unlock:{text:"玩 3 局後嚟營地",test:sv=>sv.runs>=3}},
+ {id:"yixian",g:"🪡",n:"程一線",role:"補玉匠・金繕",unlock:{text:"殺 boss 3 次後嚟營地",test:sv=>sv.bossKills>=3}},
+ {id:"qingjie",g:"🧹",n:"清潔阿姐",role:"清潔・玉光接返手筋",unlock:{text:"玩 6 局後嚟營地",test:sv=>sv.runs>=6}},
+ {id:"busan",g:"☂️",n:"補傘",role:"補傘・遮風擋雨",unlock:{text:"到過第 2 關後嚟營地",test:sv=>(sv.bestStage||0)>=2}},
+ {id:"buguo",g:"🍲",n:"補鍋",role:"補鍋・修補唔換新",unlock:{text:"殺 boss 5 次後嚟營地",test:sv=>sv.bossKills>=5}},
+ {id:"bushan",g:"👕",n:"補衫",role:"補衫・一針一線",unlock:{text:"玩 10 局後嚟營地",test:sv=>sv.runs>=10}},
+];
+function npcLine(id){
+ const n=SAVE.npc[id]||0;
+ if(id==="hebo"){
+  if(!SAVE.runs)return "⌚ 何伯：「新嚟嘅？揀個職業、撳一條路就開打。死咗玉都照計，唔白死。」";
+  if(SAVE.points>=10)return "⌚ 何伯：「你有 "+SAVE.points+" 玉，夠開一格路線——撳職業卡下面『路線升級』，永久嘅，下一局生效。」";
+  if(!SAVE.bossKills)return "⌚ 何伯：「60 秒出 boss。紅色扇形係正面，企側邊打傷啲，唔好企正前面。」";
+  return ["⌚ 何伯：「追唔到，唔係停落嚟嘅理由。」",
+   "⌚ 何伯：「精衛填海嗰陣，冇人話佢填得完。玉都係咁，一局一局儲。」",
+   "⌚ 何伯：「用唔同職業殺 boss，會掉佢哋嘅裝備，永久保留。」",
+   "⌚ 何伯：「打唔贏就撳右上『結算』帶玉走，唔好死撐——玉先係進度。」"][n%4]}
+ if(id==="chenpo")return ["🧶 陳婆婆：「補過嘅嘢先耐用。路線開咗、裝備掉咗，都係補過嘅痕，永久留低。」",
+  "🧶 陳婆婆：「玉唔使一次儲夠。一局賺少少，慢慢補，補到下一格就開。」",
+  "🧶 陳婆婆：「死咗唔係白死——圖鑑記低你見過邊隻怪，下一局就識避。」",
+  "🧶 陳婆婆：「細路睇得最清。邊條路啱你，試多兩個職業就知，唔使跟人揀。」"][n%4];
+ if(id==="qingjie"){
+  if(SAVE.loot&&SAVE.loot.bag&&SAVE.loot.bag.length>=18)return "🧹 清潔阿姐：「背包就滿啦。唔著嘅裝賣咗換玉，留低嘅先係你嘅——滿咗會自動賣，唔好俾好裝俾人清走。」";
+  return ["🧹 清潔阿姐：「我隻手斷咗廿年，嗰晚天台有玉光，一夜接返。災難嘅另一面，從來都係恩。」",
+  "🧹 清潔阿姐：「試煉詞綴唔好一次貪晒。揀一條打得順，獎勵先係真嘅；打唔贏，倍率再高都係零。」",
+  "🧹 清潔阿姐：「打返低過自己實力好多嘅關，玉同經驗會打折。唔係罰你，係叫你去啱你嘅地方掃。」",
+  "🧹 清潔阿姐：「每日任務做完記得領玉。細數怕長計，掃地都係一格一格掃。」"][n%4]}
+ if(id==="busan")return ["☂️ 補傘：「傘遮得住雨，遮唔住 boss 正面嗰把扇——紅色一出，企側邊，唔好企正前面硬擋。」",
+  "☂️ 補傘：「抗性上限 75%，多出嚟唔係浪費，係緩衝。第 4 關起有濁氣，溢出嗰截就係你嘅傘骨。」",
+  "☂️ 補傘：「腐化玉唔一定要賭。賣返 +8 玉都係玩法——遮得住先好出門，冇把握就收傘。」",
+  "☂️ 補傘：「競技場開打前睇對手 DPS 同裝備。差太遠就揀穩陣嗰個，唔好為啖氣淋成身。」"][n%4];
+ if(id==="buguo"){
+  if(SAVE.orbs&&((SAVE.orbs.reroll||0)+(SAVE.orbs.add||0))>0)return "🍲 補鍋：「你袋入面有製作石。唔好儲到發霉——撳裝備詳情，重鑄石重擲數值，增幅石加條詞綴。補得返嘅，唔使換新。」";
+  return ["🍲 補鍋：「鍋穿咗唔使掉。裝備詞綴唔啱，重鑄一次好過打過件——玉換到重鑄石，25 玉一粒。」",
+  "🍲 補鍋：「增幅石 40 玉，加一條詞綴，上限六條。先補最弱嗰件，唔好平均用力。」",
+  "🍲 補鍋：「賣裝睇詞綴數，詞綴多賣得貴啲。唔著嘅賣咗換玉，玉再換石，石再補裝——個圈要轉。」",
+  "🍲 補鍋：「boss 必掉裝，有名怪掉率更高。想補鍋，先去打有名嘅，唔好喺普通怪度磨。」"][n%4]}
+ if(id==="bushan"){
+  if(SAVE.loot&&SAVE.loot.bag&&SAVE.loot.bag.length>=12)return "👕 補衫：「背包咁多件衫，逐件睇評分。S/A 留低，C 賣走——一針一線，唔好亂著。」";
+  return ["👕 補衫：「著裝之前睇面板 DPS。著同除即刻重算，數字升先著，唔好齋睇稀有度顏色。」",
+  "👕 補衫：「詞綴 T 階愈細愈勁，T1 要後期關先出。早期著得順就得，唔好等完美先開打。」",
+  "👕 補衫：「三槽武器防具飾品，缺邊槽補邊槽。主頁有最弱件推薦，跟住補就唔會補錯位。」",
+  "👕 補衫：「砌好一套，用 Build 分享碼俾朋友睇。衫補得好，係要俾人見到嘅。」"][n%4]}
+ if(id==="yixian")return ["🪡 程一線：「我嘅道係補，唔係奪。升級揀卡嗰陣，混搭第二職業，係補自己短處。」",
+  "🪡 程一線：「Lv5 有進化分叉，揀一條推深——冇邊條必勝，啱手先係好。」",
+  "🪡 程一線：「紋唔好俾人睇，人哋嘅紋唔好望。打怪都係，望實自己條血同走位。」",
+  "🪡 程一線：「望入去之前，先諗起你企過嘅地。去到第 4 關，地名會變，怪會有名——圖鑑慢慢齊。」"][n%4];
+ return ["👟 補鞋神行：「鞋底補好，行快唔使跑——boss 紅扇形一出，橫行一步就避開。」",
+  "👟 補鞋神行：「疾行蝠快但脆，唔好俾佢貼身，邊行邊打。」",
+  "👟 補鞋神行：「爆裂怪埋身就爆，見到佢閃，行開兩步先。」",
+  "👟 補鞋神行：「移速唔係愈快愈好，停得住先係功夫。咒術師射彈，貼近佢反而安全。」"][n%4]}
+function talkNpc(id){const npc=NPCS.find(x=>x.id===id);if(!npc)return;
+ if(npc.unlock&&!npc.unlock.test(SAVE)){showTip("npclock"+id+Date.now(),"🏕 "+npc.g+npc.n+"："+npc.unlock.text);return}
+ const line=npcLine(id);SAVE.npc[id]=(SAVE.npc[id]||0)+1;persist();
+ showTip("npc"+id+SAVE.npc[id],line);renderHome()}
+function placeName(stage){return stage>=4?PLACES[(stage-4)%PLACES.length]:""}
+const MAPS=[
+ {g:"🌾",n:"荒原",desc:"開闊冇遮擋，追擊+疾行+重甲",bg:"#0b0e1a",grid:"rgba(70,85,160,.08)",scale:1,
+  w:{chaser:45,fast:25,tank:15,ranged:15},boss:{g:"👹",n:"荒原巨獸",hp:1180,dmg:17,sp:50,r:34,cone:.62},unlock:null},
+ {g:"🪦",n:"墓園",desc:"墓碑做掩體，分裂+盾衛，屍體多",bg:"#0a120e",grid:"rgba(90,160,110,.09)",scale:1.05,obs:7,
+  w:{chaser:25,splitter:25,shield:20,fast:15,tank:15},boss:{g:"💀",n:"墓園骨王",hp:1360,dmg:18,sp:46,r:34,cone:.62,summon:true},
+  unlock:{text:"擊殺任何 boss 1 次，或累積擊殺 150",test:sv=>sv.bossKills>=1||sv.totalKills>=150}},
+ {g:"🌋",n:"熔火裂谷",desc:"熔岩池傷人傷怪，爆裂+咒術師",bg:"#160b0b",grid:"rgba(200,100,70,.09)",scale:1.0,pools:5,
+  w:{bomber:25,ranged:25,fast:20,chaser:20,tank:10},boss:{g:"🔥",n:"熔火魔",hp:1560,dmg:20,sp:48,r:36,cone:.8},
+  unlock:{text:"累積擊殺 boss 3 次",test:sv=>sv.bossKills>=3}},
+];
+const ROUTE=[
+ [{id:"a0",n:"精通 I",d:"傷害 +10%",cost:10},{id:"a1",n:"精通 II",d:"技能冷卻 -12%",cost:20},{id:"a2",n:"大師",d:"範圍 +20%，傷害 +10%",cost:35}],
+ [{id:"b0",n:"體魄",d:"生命上限 +25",cost:10},{id:"b1",n:"疾行",d:"移速 +8%，經驗 +15%",cost:20},{id:"b2",n:"不滅",d:"殺怪回血，生命 +25",cost:35}],
+];
+
+const ROUTE_U={
+ summoner:[["骨兵精銳","骨兵傷害 +35%"],["軍勢擴張","骨兵上限 +3"],["骨王號令","骨兵傷害再 +35%，範圍 +15%"],["屍身堅韌","生命 +25"],["拾屍疾行","移速 +8%，經驗 +15%"],["不死軍團","骨兵唔會消失，生命 +25"]],
+ plague:[["劇毒","毒傷 +30%"],["傳染加速","冷卻 -12%，毒傷 +15%"],["瘟疫之源","範圍 +20%，毒傷 +25%"],["抗毒體魄","生命 +25"],["行疫疾風","移速 +8%，經驗 +15%"],["凋零不滅","殺怪回血，生命 +25"]],
+ storm:[["雷霆增幅","閃電傷害 +15%"],["連鎖擴張","連鎖 +2 跳"],["雷暴之心","連鎖再 +2 跳，範圍 +15%"],["避雷體魄","生命 +25"],["疾雷步","移速 +8%，經驗 +15%"],["復活雷印","死後復活一次，生命 +25"]],
+ frost:[["寒冰精通","傷害 +12%"],["深凍","凍結機會同時間大增"],["永凍領域","範圍 +20%，傷害 +10%"],["冰甲體魄","生命 +25"],["滑冰疾行","移速 +8%，經驗 +15%"],["冰封不滅","殺怪回血，生命 +25"]],
+ pyro:[["烈焰增幅","傷害 +12%"],["燃燒加速","冷卻 -12%，燃燒更痛"],["燎原核心","範圍 +20%，傷害 +10%"],["耐火體魄","生命 +25"],["火風步","移速 +8%，經驗 +15%"],["浴火重生","死後復活一次，生命 +25"]],
+ shadow:[["利刃精通","傷害 +15%"],["影步","衝刺冷卻 -18%"],["處決者","範圍 +15%，傷害 +15%"],["夜行體魄","生命 +25"],["疾影步","移速 +10%，經驗 +15%"],["影分身護體","殺怪回血，生命 +25"]],
+ guardian:[["重擊精通","傷害 +12%"],["盾牆","受傷再減 15%"],["不動要塞","範圍 +20%，受傷減 10%"],["鋼鐵體魄","生命 +40"],["穩步推進","移速 +8%，經驗 +15%"],["不滅守夜","殺怪回血，生命 +40"]],
+ ranger:[["精準射擊","傷害 +12%"],["連射","箭 +1 支"],["箭雨大師","箭再 +1，範圍 +15%"],["獵手體魄","生命 +25"],["疾風獵步","移速 +8%，經驗 +15%"],["獵寵護主","殺怪回血，生命 +25"]],
+ priest:[["聖光精通","傷害 +12%"],["治療增幅","治療量 +60%"],["普照領域","範圍 +25%，傷害 +10%"],["虔誠體魄","生命 +25"],["朝聖疾行","移速 +8%，經驗 +15%"],["復活聖印","死後復活一次，生命 +25"]],
+ chrono:[["時序精通","傷害 +12%"],["時間加速","冷卻 -15%"],["時空領域","減速場 +30%，傷害 +10%"],["回溯體魄","生命 +25"],["時流疾行","移速 +8%，經驗 +15%"],["時光倒流","死後復活一次，生命 +25"]],
+};
+function routeNode(cid,pi,ni){const base=ROUTE[pi][ni],u=(ROUTE_U[cid]||[])[pi*3+ni];
+ return u?{id:base.id,cost:base.cost,n:u[0],d:u[1]}:base}
+let SAVE;
+try{SAVE=JSON.parse(localStorage.getItem("nh_simple_save_v1"))||null}catch(e){SAVE=null}
+if(!SAVE||typeof SAVE!=="object")SAVE={};
+if(!SAVE.codexNamed||typeof SAVE.codexNamed!=="object")SAVE.codexNamed={};
+if(!SAVE.equip||typeof SAVE.equip!=="object")SAVE.equip={};
+if(!SAVE.npc||typeof SAVE.npc!=="object")SAVE.npc={};
+if(!SAVE.loot||typeof SAVE.loot!=="object")SAVE.loot={bag:[],worn:{}}; // 程序裝備 additive，舊存檔補空唔清進度
+if(!Array.isArray(SAVE.loot.bag))SAVE.loot.bag=[];
+if(!SAVE.loot.worn||typeof SAVE.loot.worn!=="object")SAVE.loot.worn={};
+if(!SAVE.orbs||typeof SAVE.orbs!=="object")SAVE.orbs={reroll:0,add:0,corrupt:0}; // 製作石 additive
+if(!Array.isArray(SAVE.trial))SAVE.trial=[]; // 試煉詞綴 additive，舊存檔預設唔揀
+if(!SAVE.pvp||typeof SAVE.pvp!=="object")SAVE.pvp={elo:1000,wins:0,losses:0,streak:0,bestStreak:0,cls:0}; // 競技場 additive，舊存檔補預設唔清進度
+if(!SAVE.balance||typeof SAVE.balance!=="object")SAVE.balance={matches:0,byCls:{},byAffix:{},recent:[],jadePvp:0,durTotal:0,pve:0}; // 自動平衡統計 additive
+SAVE.pvp.elo=SAVE.pvp.elo||1000;SAVE.pvp.wins=SAVE.pvp.wins||0;SAVE.pvp.losses=SAVE.pvp.losses||0;SAVE.pvp.streak=SAVE.pvp.streak||0;SAVE.pvp.bestStreak=SAVE.pvp.bestStreak||0;
+SAVE.orbs.reroll=SAVE.orbs.reroll||0;SAVE.orbs.add=SAVE.orbs.add||0;SAVE.orbs.corrupt=SAVE.orbs.corrupt||0;
+SAVE=Object.assign({points:0,totalEarned:0,totalKills:0,bossKills:0,runs:0,routes:{},codex:{},codexNamed:{},equip:{},npc:{},loot:{bag:[],worn:{}},orbs:{reroll:0,add:0,corrupt:0},trial:[],mapsSeen:{},best:{},lastMap:0,bestStage:0,bestStageCls:{},sound:1},SAVE);
+for(const k in SAVE.routes)if(!Array.isArray(SAVE.routes[k]))SAVE.routes[k]=Object.keys(SAVE.routes[k]||{}); // 存檔相容：舊格式唔好令開局爆
+let selMap=Math.min(SAVE.lastMap||0,2);
+function persist(){try{localStorage.setItem("nh_simple_save_v1",JSON.stringify(SAVE))}catch(e){}}
+function mapUnlocked(i){return !MAPS[i].unlock||MAPS[i].unlock.test(SAVE)}
+function routeOwned(cid){const r=SAVE.routes[cid];return Array.isArray(r)?r:Object.keys(r||{})}
+function applyRoute(cid){
+ for(const id of routeOwned(cid)){
+  if(id==="a0")S.dmgMul*=1.12;
+  if(id==="a1"){S.cdMul*=.9;
+   if(cid==="storm")S.bonus.chain+=2; if(cid==="summoner")S.bonus.minCap+=3;
+   if(cid==="frost")S.bonus.freeze+=1; if(cid==="ranger")S.bonus.arrows+=1;
+   if(cid==="priest")S.bonus.heal*=1.6; if(cid==="guardian")S.bonus.taken*=.85;
+   if(cid==="plague")S.bonus.dot*=1.15; if(cid==="shadow")S.cdMul*=.92}
+  if(id==="a2"){S.aoeMul*=1.18;S.dmgMul*=1.1;
+   if(cid==="storm")S.bonus.chain+=2; if(cid==="summoner")S.bonus.minDmg*=1.35;
+   if(cid==="plague")S.bonus.dot*=1.25; if(cid==="ranger")S.bonus.arrows+=1;
+   if(cid==="chrono")S.bonus.slowR*=1.3; if(cid==="guardian")S.bonus.taken*=.9}
+  if(id==="b0"){const v=cid==="guardian"?40:25;S.p.max+=v;S.p.hp+=v}
+  if(id==="b1"){S.p.sp*=cid==="shadow"?1.10:1.08;S.xpMul*=1.15}
+  if(id==="b2"){const v=cid==="guardian"?40:25;S.p.max+=v;S.p.hp+=v;
+   if(["storm","pyro","priest","chrono"].includes(cid))S.revives+=1;
+   else S.lifeSteal+=.12;
+   if(cid==="summoner")S.bonus.minDmg*=1.2}}}
+function nextNode(cid){let best=null;
+ for(let pi=0;pi<2;pi++)for(let ni=0;ni<3;ni++){const nd=routeNode(cid,pi,ni),path=ROUTE[pi];if(routeOwned(cid).includes(nd.id))continue;
+  const idx=path.indexOf(nd);if(idx>0&&!routeOwned(cid).includes(path[idx-1].id))continue;
+  if(!best||nd.cost<best.cost)best=nd}
+ return best}
+const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
+let W=0,H=0,DPR=1;
+function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}
+addEventListener("resize",resize);resize();
+const grid=document.getElementById("grid");
+CLASSES.forEach((c,ci)=>{const d=document.createElement("div");d.className="card";
+ d.innerHTML=`<div class="g">${c.g}</div><h2 style="color:${c.c}">${c.n}</h2><div class="core">${c.core}</div>`+
+ `<div class="stats">❤${c.hp} 👟${c.sp} ⚔×${c.dmg} ⏱×${c.cd} 🌀×${c.aoe}</div><div class="cost">${c.cost}</div>`+
+ c.br.map((b,bi)=>`<button class="br" data-c="${ci}" data-b="${bi}">▸ ${b}</button>`).join("")+
+ `<button class="routeb" data-route="${ci}">🟢 路線升級（已開 ${routeOwned(c.id).length}/6）</button>`;grid.appendChild(d)});
+grid.addEventListener("click",e=>{const r=e.target.closest("[data-route]");if(r){openRoute(+r.dataset.route);return}
+ const b=e.target.closest(".br");if(b)start(+b.dataset.c,+b.dataset.b)});
+const PVP_RANKS=[[0,"🌑 凡人"],[900,"🪨 青石"],[1050,"🌿 青玉"],[1200,"💠 藍玉"],[1350,"🔮 紫玉"],[1500,"👑 玉王"],[1700,"🌌 玉帝"]];
+function pvpRank(elo){let r=PVP_RANKS[0][1];for(const[lo,n]of PVP_RANKS)if(elo>=lo)r=n;return r}
+function pvpEloDelta(my,opp,won){const exp=1/(1+Math.pow(10,-(my-opp)/400));return Math.round(32*((won?1:0)-exp))}
+function renderHome(){
+ document.getElementById("topbar").innerHTML=
+  `<span class="pill">🟢 玉 ${SAVE.points}</span><span class="pill">☠ 累積擊殺 ${SAVE.totalKills}</span>`+
+  `<span class="pill">👹 Boss 擊殺 ${SAVE.bossKills}</span><span class="pill">🎮 已玩 ${SAVE.runs} 局</span><span class="pill">🏁 最高第 ${SAVE.bestStage||0} 關</span><button class="npcb" id="arenaBtn" style="font-size:13px">⚔ 競技場 ELO ${SAVE.pvp.elo} ${pvpRank(SAVE.pvp.elo)}</button><button class="npcb" id="demoBtn" style="font-size:15px;background:#7a5c00;color:#fff">🎬 Demo 介紹模式</button><button class="npcb" id="sndBtn">${SAVE.sound===0?"🔇 掉落聲：關":"🔊 掉落聲：開"}</button>`;
+ const ab=document.getElementById("arenaBtn");if(ab)ab.onclick=pvpOpen;
+ const db2=document.getElementById("demoBtn");if(db2)db2.onclick=()=>demoOpen();
+ const sb=document.getElementById("sndBtn");if(sb)sb.onclick=()=>{SAVE.sound=SAVE.sound===0?1:0;persist();renderHome();
+  if(SAVE.sound!==0)dropSound("rare")};
+ // 新手第一分鐘：未玩過就收起深層面板（試煉/圖鑑/裝備），一句講明點開打；玩過一局全部返嚟
+ const isNew=!SAVE.runs,bn=document.getElementById("beginner");
+ if(bn){bn.style.display=isNew?"block":"none";
+  if(isNew)bn.innerHTML="<b>第一次玩？唔使諗咁多。</b><br>撳下面任何一個職業嘅一條路就開打——拖動移動，技能自動放。<br>生存 60 秒出 Boss，打贏晉級；死咗玉都照計，唔白死。"}
+ for(const id of["trialbox","codex","lootbox"]){const el=document.getElementById(id);
+  if(el)el.style.display=isNew?"none":""}
+ const mb=document.getElementById("maps");mb.innerHTML="";
+ MAPS.forEach((m,i)=>{const un=mapUnlocked(i);const b=document.createElement("button");
+  b.className="mapb"+(i===selMap?" on":"")+(un?"":" lock");
+  b.innerHTML=`${m.g} ${m.n}${un?"":" 🔒"}<small>${un?m.desc:"解鎖："+m.unlock.text}</small>`;
+  b.onclick=()=>{if(!un){showTip("lock"+i,"🔒 "+m.n+"："+m.unlock.text+"就開");return}
+   selMap=i;SAVE.lastMap=i;persist();renderHome();showTip("map"+i,m.g+" 已揀"+m.n+"，再揀職業開打")};
+  mb.appendChild(b)});
+ const seen=Object.keys(MONSTERS).filter(k=>SAVE.codex[k]);
+ const namedSeen=NAMED_ALL.filter(m=>SAVE.codexNamed[m.id]);
+ document.getElementById("codex").innerHTML="📖 怪物圖鑑 "+seen.length+"/7 ・ 有名怪 "+namedSeen.length+"/"+NAMED_ALL.length+"："+
+  (seen.length?seen.map(k=>MONSTERS[k].g+MONSTERS[k].n+"（"+MONSTERS[k].tip+"）").join(" ・ "):"打怪就會記低，死咗都唔會唔見")+
+  (namedSeen.length?`<details><summary>📜 有名怪 ${namedSeen.map(m=>m.g+m.n).join(" ・ ")}</summary>`+
+   namedSeen.map(m=>m.g+" <b>"+m.n+"</b> "+m.lore+"<i>"+m.src+"</i>").join("<br>")+"</details>":
+   "<br>越打越深關，有名嘅山海經怪會出現，入圖鑑永久保留")+
+  "<br>🎁 裝備 "+Object.keys(SAVE.equip).length+"/"+Object.keys(EQUIP).length+"："+
+  Object.entries(EQUIP).map(([cid,e])=>SAVE.equip[e.id]?e.g+"<b>"+e.n+"</b>（"+e.d+"）":e.g+e.n+"（用"+CLASSES.find(c=>c.id===cid).n+"殺 boss 掉落）").join(" ・ ")+
+  "<br>🏕 營地 "+NPCS.filter(x=>SAVE.npc[x.id]).length+"/"+NPCS.length+"（撳嚟傾偈，一次教一樣）："+
+  NPCS.map(x=>{const un=!x.unlock||x.unlock.test(SAVE);
+   return `<button class="npcb" data-npc="${x.id}">${un?x.g+" "+x.n+"・"+x.role+(SAVE.npc[x.id]?"（傾過 "+SAVE.npc[x.id]+" 次）":""):"🔒 "+x.g+x.n+"（"+x.unlock.text+"）"}</button>`}).join(" ");
+ document.querySelectorAll("[data-route]").forEach((el,i)=>{
+  el.textContent="🟢 路線升級（已開 "+routeOwned(CLASSES[i].id).length+"/6）"});
+ renderTrial();renderLoot();
+}
+document.getElementById("codex").addEventListener("click",e=>{const b=e.target.closest("[data-npc]");if(b)talkNpc(b.dataset.npc)});
+document.getElementById("trialbox").addEventListener("click",e=>{const b=e.target.closest("[data-trial]");if(!b)return;
+ const id=b.dataset.trial;let sel=trialSel();
+ if(sel.includes(id))sel=sel.filter(x=>x!==id);
+ else if(sel.length>=3){showTip("trialmax","⚔️ 試煉最多揀 3 條，唔好貪心");return}
+ else sel.push(id);
+ SAVE.trial=sel;persist();renderTrial();
+ showTip("trial"+id,sel.length?"⚔️ 試煉 "+sel.length+" 條：玉/掉落 ×"+trialMul(sel).toFixed(2)+"，開打前隨時改":"⚔️ 試煉全取消，正常局")});
+document.getElementById("lootbox").addEventListener("click",e=>{
+ const cg=e.target.closest("[data-corrupt-go]");if(cg){corruptItem(cg.dataset.corruptGo);return}
+ if(e.target.closest("[data-corrupt-cancel]")){corruptArm=null;renderLoot();return}
+ const cb=e.target.closest("[data-corrupt]");if(cb){corruptArm=cb.dataset.corrupt;renderLoot();return}
+ const bo=e.target.closest("[data-buy-orb]");if(bo){buyOrb(bo.dataset.buyOrb);return}
+ if(e.target.closest("[data-sell-corrupt]")){sellCorruptOrb();return}
+ const cr=e.target.closest("[data-craft]");if(cr){lootCraft(cr.dataset.craft,cr.dataset.uid);return}
+ const a=e.target.closest("[data-act]");if(a){lootAct(a.dataset.act,a.dataset.uid);return}
+ const b=e.target.closest("[data-loot]");if(b){lootSel=lootSel===b.dataset.loot?null:b.dataset.loot;renderLoot()}});
+let routeCi=0;
+function openRoute(ci){routeCi=ci;const c=CLASSES[ci];
+ document.getElementById("rtT").textContent=c.g+" "+c.n+"・路線升級";
+ document.getElementById("rtS").textContent="🟢 玉 "+SAVE.points+"。撳一格就開，永久保留，下一局即刻生效。";
+ const box=document.getElementById("rcols");box.innerHTML="";
+ ROUTE.forEach((path,pi)=>{const col=document.createElement("div");
+  col.innerHTML="<b>"+(pi===0?"⚔ 攻之道":"🛡 守之道")+"</b>";
+  path.forEach((base,ni)=>{const nd=routeNode(c.id,pi,ni);const owned=routeOwned(c.id).includes(nd.id);
+   const pre=ni===0||routeOwned(c.id).includes(path[ni-1].id);
+   const b=document.createElement("button");
+   b.className="node"+(owned?" owned":(!pre||SAVE.points<nd.cost)?" cant":"");
+   b.innerHTML=(owned?"✅ ":pre?"🟢 ":"🔒 ")+nd.n+"（"+nd.cost+" 玉）<small>"+nd.d+(owned?"":!pre?"，先開上一格":SAVE.points<nd.cost?"，仲差 "+(nd.cost-SAVE.points)+" 玉":"，撳一次即開")+"</small>";
+   b.onclick=()=>{if(owned||!pre)return;
+    if(SAVE.points<nd.cost){showTip("poor","🟢 仲差 "+(nd.cost-SAVE.points)+" 玉，打多一局就夠");return}
+    SAVE.points-=nd.cost;(SAVE.routes[c.id]=SAVE.routes[c.id]||[]).push(nd.id);persist();
+    openRoute(ci);renderHome();showTip("node"+c.id+nd.id,"✅ "+c.n+"・"+nd.n+" 開咗，下一局生效")};
+   col.appendChild(b)});
+  box.appendChild(col)});
+ document.getElementById("route").style.display="grid"}
+document.getElementById("rtClose").onclick=()=>{document.getElementById("route").style.display="none";renderHome()};
+renderHome();
+
+const R=(a,b)=>a+Math.random()*(b-a),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+let S=null;
+function start(ci,bi,mi){
+ const c=CLASSES[ci];const map=MAPS[mi===undefined?selMap:mi];selMap=MAPS.indexOf(map);
+ S={ci,bi,c,map,mi:selMap,startMi:selMap,stage:1,stageT:0,bosses:0,revives:0,crit:0,regen:0,thorns:0,bonus:{chain:0,minCap:0,minDmg:1,dot:1,burn:1,freeze:0,arrows:0,heal:1,taken:1,slowR:1,pierce:0},equipNew:null,lootNew:[],orbNew:[],t:0,kills:0,lv:1,xp:0,xpNext:9,dmgMul:c.dmg,cdMul:c.cd,aoeMul:c.aoe,xpMul:1,lifeSteal:0,seenTypes:new Set(),seenNamed:new Set(),epr:[],obs:[],pools:[],settled:false,earned:0,discT:0,discSum:0,poolT:0,paused:false,picks:[],evo:0,hybrid:null,hyT:1.2,over:false,win:false,bossSpawned:false,bossKilled:false,
+  p:{x:W/2,y:H/2,r:15,hp:c.hp,max:c.hp,sp:c.sp,ifr:0,face:1},
+  en:[],pr:[],min:[],zones:[],traps:[],corpses:[],parts:[],beams:[],spawnT:0,abT:0.4,ab2T:2,frames:0,ft:0,fps:0,hitTaken:0};
+ S.trial=trialSel();S.trialMul=trialMul(S.trial); // 試煉開局快照，局中改主頁唔影響呢局
+ applyRoute(c.id);
+ if(equipOf(c.id))applyEquip(c.id);
+ applyLoot();
+ if(trialHas("fog"))S.bonus.taken*=1.2; // 濁霧：你受傷 +20%
+ for(let i=0;i<(map.obs||0);i++)S.obs.push({x:R(50,W-50),y:R(110,H-60),r:R(20,30),g:"🪦"});
+ for(let i=0;i<(map.pools||0);i++)S.pools.push({x:R(60,W-60),y:R(120,H-70),r:R(34,52)});
+ document.getElementById("sel").style.display="none";
+ document.getElementById("back").style.display="block";
+ document.getElementById("hClass").textContent=c.g+" "+c.n+"・"+c.br[bi];
+ document.getElementById("hMap").textContent=map.g+" "+map.n;
+ document.getElementById("hStage").textContent=1;
+ document.getElementById("hPts").textContent=SAVE.points;
+ showTip("move","👆 拖動移動，技能會自動放");
+ showTip("stage","🏁 打贏 boss 就晉級下一關，唔想打撳右上「結算」帶玉走");
+ const rm0=rewardMul(1);if(rm0<1)showTip("disc","📉 你已打到第 "+SAVE.bestStage+" 關——第 1 關太弱，經驗/玉 ×"+rm0.toFixed(2)+" 打折；打深啲或者加試煉就回復足額");
+ if(S.trial.length)showTip("trialrun","⚔️ 試煉 "+S.trial.length+" 條生效：玉/掉落 ×"+S.trialMul.toFixed(2));
+ if(c.id==="ranger"&&bi===2)S.min.push({x:W/2+40,y:H/2,r:13,hp:9999,max:9999,dmg:26,sp:230,elite:true,pet:true,g:"🐺"});
+ if(c.id==="shadow"&&bi===2)S.min.push({x:W/2-50,y:H/2,r:14,hp:9999,max:9999,dmg:17,sp:200,decoy:true,g:"👤"});
+}
+document.getElementById("back").onclick=()=>{if(PVP){PVP=null;document.getElementById("over").style.display="none";renderHome();document.getElementById("sel").style.display="block";document.getElementById("back").style.display="none";return}if(S&&!S.over){endGame(true);return}S=null;renderHome();document.getElementById("sel").style.display="block";document.getElementById("back").style.display="none"};
+document.getElementById("again").onclick=()=>{document.getElementById("over").style.display="none";if(PVP){const nx=PVP.next;PVP=null;if(nx){const my=SAVE.pvp.elo+balAdapt();pvpStart([pvpMakeOpponent(nx.mode==="gauntlet"?my-60+(nx.round-1)*80:my+(nx.round-1)*90)],nx.mode,nx.round,nx.carry)}else pvpOpen();return}start(S.ci,S.bi,S.mi)};
+document.getElementById("ovRoute").onclick=()=>openRoute(S.ci);
+document.getElementById("change").onclick=()=>{document.getElementById("over").style.display="none";if(PVP&&PVP.carry>0&&!PVP.next){}else if(PVP&&PVP.next){SAVE.points+=PVP.carry;persist()}PVP=null;S=null;document.getElementById("again").textContent="再開一局";document.getElementById("ovRoute").style.display="";document.getElementById("change").textContent="換職業/地圖";renderHome();document.getElementById("sel").style.display="block";document.getElementById("back").style.display="none"};
+const keys={};addEventListener("keydown",e=>keys[e.key.toLowerCase()]=1);addEventListener("keyup",e=>keys[e.key.toLowerCase()]=0);
+let joy=null;const joyEl=document.getElementById("joy");
+cv.addEventListener("pointerdown",e=>{joy={x:e.clientX,y:e.clientY,dx:0,dy:0};joyEl.style.display="block";joyEl.style.left=(e.clientX-48)+"px";joyEl.style.top=(e.clientY-48)+"px"});
+addEventListener("pointermove",e=>{if(!joy)return;let dx=e.clientX-joy.x,dy=e.clientY-joy.y;const m=Math.hypot(dx,dy);if(m>44){dx*=44/m;dy*=44/m}joy.dx=dx/44;joy.dy=dy/44;joyEl.firstElementChild.style.transform=`translate(${dx*0.7}px,${dy*0.7}px)`});
+addEventListener("pointerup",()=>{joy=null;joyEl.style.display="none";joyEl.firstElementChild.style.transform=""});
+const seenTip=new Set();let tipTimer=null;
+function showTip(id,text){if(seenTip.has(id)||AUTO)return;seenTip.add(id);
+ const el=document.getElementById("tip");el.textContent=text;el.style.display="block";
+ clearTimeout(tipTimer);tipTimer=setTimeout(()=>el.style.display="none",5200);
+ el.onclick=()=>el.style.display="none"}
+const AUTO=new URLSearchParams(location.search).get("auto")==="1";
+
+function nearest(x,y,maxD=1e9){const boss=S.en.find(e=>e.boss&&e.hp>0&&Math.hypot(e.x-x,e.y-y)<maxD);if(boss&&Math.random()<.75)return boss;let best=null,bd=maxD;for(const e of S.en){const d=Math.hypot(e.x-x,e.y-y);if(d<bd){bd=d;best=e}}return best}
+function burst(x,y,col,n=5){for(let i=0;i<n&&S.parts.length<90;i++)S.parts.push({x,y,vx:R(-130,130),vy:R(-130,130),t:R(.25,.6),col,r:R(2,4)})}
+function hurt(e,dmg,col){if(!e||e.hp<=0)return;
+ if(e.type==="shield"&&!e.shieldBroken){e.shieldHp=(e.shieldHp===undefined?70:e.shieldHp)-dmg;dmg*=.4;
+   if(e.shieldHp<=0){e.shieldBroken=true;burst(e.x,e.y,"#adb5bd",14)}}
+ if(e.boss&&e.face!==undefined){const pa=Math.atan2(S.p.y-e.y,S.p.x-e.x);let da=Math.abs(pa-e.face);da=Math.min(da,Math.PI*2-da);
+   if(da>1.9)dmg*=1.45;if(S.c.id==="guardian"||S.c.id==="priest")dmg*=1.85} // side/back bonus: positioning matters
+ if(S.crit&&Math.random()<S.crit)dmg*=2;
+ e.hp-=dmg*S.dmgMul;e.flash=.08;
+ if(e.hp<=0){S.kills++;burst(e.x,e.y,col||"#fff",e.boss?40:9);dropLoot(e);dropOrb(e);
+  if(S.corpses.length<40)S.corpses.push({x:e.x,y:e.y,t:14});
+  if(e.boss){S.bossKilled=true;
+   const eq=EQUIP[S.c.id];
+   if(eq&&!SAVE.equip[eq.id]){SAVE.equip[eq.id]=1;S.equipNew=eq;persist();
+    applyEquip(S.c.id);
+    showTip("equip"+eq.id,"🎁 掉落裝備："+eq.g+eq.n+"（"+eq.d+"）——永久保留，已經生效")}
+   setTimeout(()=>{if(S&&!S.over)nextStage()},650)}
+  if(e.type==="splitter")for(let i=0;i<2;i++)S.en.push(mkEnemy("chaser",e.x+R(-18,18),e.y+R(-18,18),.45));
+  if(S.lifeSteal&&Math.random()<S.lifeSteal)S.p.hp=Math.min(S.p.max,S.p.hp+2);
+  gainXp(e.boss?30:e.r>17?3:1);
+  if(S.c.id==="frost"&&S.bi===0)aoe(e.x,e.y,S.evo?84:64,S.evo?26:16,"#8be9fd");
+  if(S.c.id==="pyro"&&(S.bi===1||S.evo===2))aoe(e.x,e.y,72,20,"#ff9f43");
+  if(S.c.id==="summoner"&&S.evo===1&&Math.random()<.4)aoe(e.x,e.y,70,24,"#c9b8ff");
+ }}
+function aoe(x,y,rad,dmg,col){rad*=S.aoeMul;burst(x,y,col,14);for(const e of[...S.en])if(Math.hypot(e.x-x,e.y-y)<rad+e.r)hurt(e,dmg,col)}
+function shoot(tx,ty,sp,dmg,col,r=5,pierce=0,kind=""){const dx=tx-S.p.x,dy=ty-S.p.y,m=Math.hypot(dx,dy)||1;
+ S.pr.push({x:S.p.x,y:S.p.y,vx:dx/m*sp,vy:dy/m*sp,dmg,col,r,pierce,kind,t:1.6})}
+function chain(from,n,dmg,col){let cur=from,hit=new Set(),px=S.p.x,py=S.p.y;
+ for(let i=0;i<n&&cur;i++){S.beams.push({x1:px,y1:py,x2:cur.x,y2:cur.y,t:.14,col});hit.add(cur);hurt(cur,dmg,col);px=cur.x;py=cur.y;
+  let nx=null,bd=150;for(const e of S.en)if(!hit.has(e)&&e.hp>0){const d=Math.hypot(e.x-px,e.y-py);if(d<bd){bd=d;nx=e}}cur=nx}}
+
+
+const EVO={
+ summoner:[["🦴💥","屍爆連鎖","骨兵死時爆炸，屍體連環爆"],["👑🦴","骨將統帥","精英骨將學識範圍斬擊"]],
+ plague:[["☣️🌐","瘟疫擴散","傳染跳得更遠更快"],["💀☣️","凋零君王","毒傷大增，爆發更痛"]],
+ storm:[["⚡🌩️","雷暴領域","連鎖更多，偶爾落雷"],["☄️⚡","隕石雨","隕石變多變大"]],
+ frost:[["❄️💎","永凍碎冰","凍結更耐，碎冰更痛"],["🧊🏰","冰封要塞","冰牆更闊，封路更耐"]],
+ pyro:[["🔥🌋","燎原之火","燃燒傳得更遠"],["💥🔥","爆裂核心","爆炸連鎖更勁"]],
+ shadow:[["🗡️🌑","影分身斬","衝刺留低分身斬擊"],["☠️🗡️","劇毒處決","毒傷爆發，殘血斬殺"]],
+ guardian:[["🛡️🏰","不動要塞","格擋更強，反傷更高"],["🚩⚔️","戰旗軍勢","光環範圍同傷害大增"]],
+ ranger:[["🏹🌧️","箭雨傾盆","箭更多，穿透更深"],["🐺👑","獵寵覺醒","獵寵/陷阱大幅強化"]],
+ priest:[["🏮☀️","聖光普照","治療同光環大增"],["⚖️🏮","審判之光","聖光打擊變範圍審判"]],
+ chrono:[["⏳🌀","時空漩渦","減速場更大，敵人更慢"],["🔁⏳","無限回聲","技能重複更多次"]],
+};
+function gainXp(n){if(!S||S.over)return;S.xp+=n*S.xpMul*rewardMul();
+ while(S.xp>=S.xpNext){S.xp-=S.xpNext;S.lv++;S.xpNext=Math.round(8+S.lv*5+S.lv*S.lv*.55);
+  S.p.hp=Math.min(S.p.max,S.p.hp+10+S.lv);burst(S.p.x,S.p.y,"#ffe066",20);openDraft()}}
+function cardPool(){
+ const c=S.c,others=CLASSES.filter(o=>o.id!==c.id);
+ const hy=S.hybrid?CLASSES.find(o=>o.id===S.hybrid.id):others[Math.floor(Math.random()*others.length)];
+ const pool=[
+  {g:c.g,n:c.n+"精通",d:"本職業技能冷卻 -10%，傷害 +12%",f:()=>{S.cdMul*=.90;S.dmgMul*=1.12}},
+  {g:hy.g,n:"混搭・"+hy.n,d:S.hybrid?"第二技能升一級，更痛更快":(hy.id==="chrono"?"學識時空術士：減速 + 💖死後復活一次":"學識"+hy.n+"嘅招式一齊打"),f:()=>{S.hybrid=S.hybrid?{id:hy.id,lv:S.hybrid.lv+1}:{id:hy.id,lv:1};if(hy.id==="chrono")S.revives+=1}},
+  {g:"👟",n:"疾風步",d:"移動速度 +12%，走位更靈活",f:()=>{S.p.sp*=1.12}},
+  {g:"🍎",n:"生命果實",d:"生命上限 +30，即刻回滿三成",f:()=>{S.p.max+=30;S.p.hp=Math.min(S.p.max,S.p.hp+S.p.max*.3)}},
+  {g:"🌀",n:"擴大範圍",d:"所有範圍技能 +25%",f:()=>{S.aoeMul*=1.25}},
+  {g:"🧲",n:"經驗磁石",d:"經驗 +25%，升級更快揀更多卡",f:()=>{S.xpMul*=1.25}},
+  {g:"🩸",n:"嗜血",d:"殺怪有機會回血，越戰越勇",f:()=>{S.lifeSteal+=.16}},
+  {g:"⏩",n:"急速施法",d:"所有技能冷卻 -12%",f:()=>{S.cdMul*=.88}},
+  {g:"💖",n:"復活之心",d:"死後復活一次，半血再戰",f:()=>{S.revives+=1}},
+  {g:"🎯",n:"暴擊之眼",d:"攻擊有 15% 機會雙倍傷害",f:()=>{S.crit+=.15}},
+  {g:"🌿",n:"再生",d:"每秒回血，越捱越耐",f:()=>{S.regen+=1.6}},
+  {g:"🌵",n:"荊棘甲",d:"俾怪掂到就反傷佢",f:()=>{S.thorns+=16}},
+  {g:"⚡",n:"連鎖增幅",d:"所有閃電連鎖 +2 跳",f:()=>{S.bonus.chain+=2}},
+ ];
+ // first two slots: class + hybrid (real choices), third: random generic
+ const gen=pool.slice(2);gen.sort(()=>Math.random()-.5);
+ return [pool[0],pool[1],gen[0]];
+}
+function openDraft(){
+ if(!S||S.over)return;S.paused=true;
+ const isEvo=S.lv>=5&&!S.evo;
+ document.getElementById("drT").textContent=isEvo?"🌟 分叉進化！":"⬆ 升級 Lv"+S.lv+"！三選一";
+ document.getElementById("drS").textContent=isEvo?"揀一條進化，兩條都行得通":"揀一張就得，之後照打";
+ let cards;
+ if(isEvo){cards=EVO[S.c.id].map((e,i)=>({g:e[0],n:e[1],d:e[2],f:()=>{S.evo=i+1;S.dmgMul*=1.22;applyEvo()}}))}
+ else cards=cardPool();
+ const box=document.getElementById("dcards");box.innerHTML="";
+ cards.forEach((card,i)=>{const b=document.createElement("button");b.className="dcard";
+  b.innerHTML=`<div class="g">${card.g}</div><b>${card.n}</b><span>${card.d}</span>`;
+  b.onclick=()=>pickCard(card);box.appendChild(b)});
+ document.getElementById("draft").style.display="grid";
+ if(AUTO)setTimeout(()=>{if(S&&S.paused)pickCard(cards[(S.lv+S.ci+S.bi)%cards.length])},60);
+}
+function pickCard(card){if(!S||!S.paused)return;card.f();S.picks.push(card.n);S.paused=false;
+ document.getElementById("draft").style.display="none";burst(S.p.x,S.p.y,"#ffe066",24)}
+function applyEvo(){
+ if(S.c.id==="summoner"&&S.evo===2)S.min.forEach(m=>{if(m.elite)m.dmg*=1.6});
+ if(S.c.id==="guardian"&&S.evo===1)S.p.max+=40,S.p.hp+=40;
+ if(S.c.id==="priest"&&S.evo===1)S.p.hp=Math.min(S.p.max,S.p.hp+40);
+}
+function hybridCast(){
+ if(!S.hybrid)return;const p=S.p,lv=S.hybrid.lv,near=nearest(p.x,p.y,430),d=16+lv*9;
+ switch(S.hybrid.id){
+  case "summoner":if(S.corpses.length&&S.min.length<8){const c=S.corpses.shift();S.min.push({x:c.x,y:c.y,r:11,hp:60,max:60,dmg:d,sp:215,g:"🦴",t:10})}break;
+  case "plague":for(const e of S.en)if(dist(e,p)<150){e.dot=Math.max(e.dot||0,d*.8);e.dotT=4}break;
+  case "storm":if(near)chain(near,3+lv+S.bonus.chain,d,"#ffe066");break;
+  case "frost":aoe(p.x,p.y,105*S.aoeMul,d,"#8be9fd");for(const e of S.en)if(dist(e,p)<110)e.freeze=Math.max(e.freeze,(e.boss?.2:.8)+S.bonus.freeze*(e.boss?.1:.5));break;
+  case "pyro":aoe(p.x,p.y,110*S.aoeMul,d+6,"#ff9f43");break;
+  case "shadow":if(near){S.beams.push({x1:p.x,y1:p.y,x2:near.x,y2:near.y,t:.15,col:"#ff6b9d"});hurt(near,d+12,"#ff6b9d")}break;
+  case "guardian":aoe(p.x,p.y,100*S.aoeMul,d,"#f6c453");break;
+  case "ranger":if(near)for(let i=0;i<2+lv;i++)shoot(near.x+R(-30,30),near.y+R(-30,30),540,d*.8,"#a3e635",4,2);break;
+  case "priest":p.hp=Math.min(p.max,p.hp+4+lv*2);aoe(p.x,p.y,95*S.aoeMul,d*.8,"#ffd6a5");break;
+  case "chrono":for(const e of S.en)if(dist(e,p)<170)e.slow=Math.max(e.slow,1.6);if(near)hurt(near,d,"#b197fc");break;
+ }
+}
+function showBanner(txt){const el=document.getElementById("banner");el.textContent=txt;el.style.display="block";
+ clearTimeout(showBanner._t);showBanner._t=setTimeout(()=>el.style.display="none",2600)}
+function nextStage(){
+ S.bosses++;S.stage++;S.stageT=0;S.bossSpawned=false;S.bossKilled=false;
+ const mi=(S.startMi+S.stage-1)%MAPS.length;S.mi=mi;S.map=MAPS[mi];
+ S.en=[];S.pr=[];S.epr=[];S.zones=[];S.traps=[];S.corpses=[];
+ S.obs=[];S.pools=[];
+ for(let i=0;i<(S.map.obs||0);i++)S.obs.push({x:R(50,W-50),y:R(110,H-60),r:R(20,30),g:"🪦"});
+ for(let i=0;i<(S.map.pools||0);i++)S.pools.push({x:R(60,W-60),y:R(120,H-70),r:R(34,52)});
+ S.p.hp=Math.min(S.p.max,S.p.hp+S.p.max*.35);S.p.ifr=1.5;
+ if(S.c.id==="chrono"&&S.bi===2)S.rewound=false; // 時光倒流每關刷新
+ document.getElementById("hStage").textContent=S.stage;
+ const pl=placeName(S.stage);
+ document.getElementById("hMap").textContent=S.map.g+" "+S.map.n+(pl?"・"+pl:"");
+ showBanner("🏆 第 "+(S.stage-1)+" 關過關！\n🏁 第 "+S.stage+" 關・"+S.map.g+S.map.n+(pl?"・"+pl:""));
+ showTip("nextstage","🏁 晉級第 "+S.stage+" 關，怪更勁，玉賺得更多；唔想打隨時撳「結算」");
+ if(S.stage>=NUM.pressureFrom)showTip("pressure"+S.stage,"🌫️ 濁氣：第 "+S.stage+" 關你受傷 +"+Math.round((numPressure()-1)*100)+"%——抗性溢出同生命裝開始值錢");
+ gainXp(12+S.stage*2);
+}
+function endGame(stopped){
+ if(!S||S.over)return;S.over=true;S.win=S.bosses>0;
+ document.getElementById("draft").style.display="none";S.paused=false;
+ let unlockMsg="";const win=S.bosses>0;
+ if(!S.settled){S.settled=true;
+  const bossProg=S.bossSpawned&&!S.bossKilled?5:0;
+  S.earned=Math.floor((S.kills/10+S.t/20+bossProg+S.bosses*12+(S.stage-1)*8)*(S.trialMul||1)*rewardAvg()); // 試煉加倍、等級差打折，一齊入結算並明示
+  SAVE.points+=S.earned;SAVE.totalEarned+=S.earned;SAVE.totalKills+=S.kills;SAVE.runs++;
+  SAVE.bossKills+=S.bosses;SAVE.balance.pve=(SAVE.balance.pve||0)+1;balRecord('pve',S.c.id,S.bosses>0,S.t,Object.values(SAVE.loot.worn).filter(Boolean));
+  SAVE.bestStage=Math.max(SAVE.bestStage||0,S.stage);
+  SAVE.bestStageCls[S.c.id]=Math.max(SAVE.bestStageCls[S.c.id]||0,S.stage);
+  S.seenTypes.forEach(k=>SAVE.codex[k]=1);S.seenNamed.forEach(k=>SAVE.codexNamed[k]=1);SAVE.mapsSeen[S.mi]=1;
+  const bk=S.c.id+"@"+S.mi,old=SAVE.best[bk]||{kills:0,time:0,lv:0,boss:false};
+  SAVE.best[bk]={kills:Math.max(old.kills,S.kills),time:Math.max(old.time,Math.floor(S.t)),
+   lv:Math.max(old.lv,S.lv),boss:old.boss||win};
+  MAPS.forEach((m,i)=>{if(m.unlock&&mapUnlocked(i)&&!SAVE["unlocked"+i]){SAVE["unlocked"+i]=1;unlockMsg+="🔓 新地圖開咗："+m.g+" "+m.n+"！<br>"}});
+  persist()}
+ const nd=nextNode(S.c.id);
+ const prog=nd?Math.min(100,Math.round(SAVE.points/nd.cost*100)):100;
+ document.getElementById("ovT").textContent=stopped?"⏹ 結算離開・玉帶走":"倒下 ☠ 唔白死";
+ document.getElementById("ovS").innerHTML=
+  S.c.g+" "+S.c.n+"・"+S.c.br[S.bi]+(S.evo?" → "+EVO[S.c.id][S.evo-1][1]:"")+" @ "+S.map.g+S.map.n+"<br>"+
+  "🏁 去到第 <b>"+S.stage+" 關</b>（最高紀錄第 "+SAVE.bestStage+" 關）・ 👹 殺 boss "+S.bosses+" 隻<br>"+
+  "☠ 擊殺 "+S.kills+" ・ ⏱ "+Math.floor(S.t)+" 秒 ・ Lv "+S.lv+"<br>"+
+  "🟢 今局賺咗 <b>"+S.earned+" 玉</b>（擊殺+存活+晉級"+(S.bosses?"+boss×"+S.bosses:"")+
+  ((S.trial||[]).length?"・⚔️試煉 "+S.trial.length+" 條 ×"+S.trialMul.toFixed(2):"")+(rewardAvg()<.995?"・📉等級差打折 ×"+rewardAvg().toFixed(2)+"（打深啲回復足額）":"")+"），而家有 <b>"+SAVE.points+" 玉</b><br>"+
+  (nd?("下一格「"+nd.n+"」要 "+nd.cost+" 玉：進度 "+prog+"%"+(SAVE.points>=nd.cost?"，夠買喇！撳下面升級路線":"，仲差 "+(nd.cost-SAVE.points)+" 玉")):"路線全開晒 👑")+"<br>"+
+  "📖 圖鑑 "+Object.keys(SAVE.codex).length+"/7 ・ 有名怪 "+Object.keys(SAVE.codexNamed).length+"/"+NAMED_ALL.length+" ・ 路線已開 "+routeOwned(S.c.id).length+"/6 ・ 最佳擊殺 "+(SAVE.best[S.c.id+"@"+S.mi]||{}).kills+"<br>"+
+  unlockMsg+
+  (S.equipNew?"🎁 新裝備 <b>"+S.equipNew.g+S.equipNew.n+"</b>："+S.equipNew.lore+"<br>":"")+
+  (S.orbNew.length?"🔮 掉落製作石："+S.orbNew.join("、")+"<br>":"")+
+  (S.lootNew.length?"🎒 掉落程序裝備 "+S.lootNew.length+" 件："+S.lootNew.map(it=>it.g+"<b style=\"color:"+LOOT_RAR[it.rarity].c+"\">"+it.name+"</b>").join("、")+"——返主頁撳嚟裝備/賣玉<br>":"")+
+  (S.picks.length?"揀過："+S.picks.join("、"):"");
+ document.getElementById("hPts").textContent=SAVE.points;
+ document.getElementById("over").style.display="grid";
+}
+
+
+function ability(){
+ const{id}=S.c,bi=S.bi,p=S.p,near=nearest(p.x,p.y,460);
+ switch(id){
+ case "summoner":{
+   if(bi===2){ // corpse explosion
+     const cs=S.corpses.splice(0,3);cs.forEach(c=>aoe(c.x,c.y,86,34,"#c9b8ff"));
+     if(!cs.length&&near)hurt(near,10,"#c9b8ff");return}
+   const cap=(bi===0?8:2)+S.bonus.minCap;
+   while(S.min.length<cap&&S.corpses.length){const c=S.corpses.shift();
+     S.min.push({x:c.x,y:c.y,r:bi===0?11:17,hp:bi===0?52:260,max:bi===0?52:260,dmg:(bi===0?14:38)*S.bonus.minDmg,sp:bi===0?215:185,elite:bi===1,g:"🦴",t:bi===0?11:999})}
+   if(near)shoot(near.x,near.y,420,14,"#c9b8ff",5);return}
+ case "plague":{
+   if(bi===2){let best=null;for(const e of S.en)if(e.dot>0&&(!best||e.dot>best.dot))best=e;
+     if(best&&best.dot>19){aoe(best.x,best.y,105,best.dot*1.7,"#7ee787");best.dot=0;return}}
+   if(bi===1)for(const e of S.en)if(dist(e,p)<155){e.dot=Math.max(e.dot||0,13*S.bonus.dot);e.dotT=4.5}
+   if(near){near.dot=Math.max(near.dot||0,(bi===0?20:21)*(1+S.t/160)*(S.evo===2?1.5:1)*S.bonus.dot);near.dotT=4.5;S.beams.push({x1:p.x,y1:p.y,x2:near.x,y2:near.y,t:.12,col:"#7ee787"})}return}
+ case "storm":{
+   if(bi===1){const t=near||{x:p.x+R(-160,160),y:p.y+R(-160,160)};S.zones.push({x:t.x,y:t.y,r:78,t:.55,meteor:52,col:"#ffe066"});return}
+   if(bi===2){if(!S.turret||S.turret.t<=0)S.turret={x:p.x+R(-70,70),y:p.y+R(-70,70),t:9,fire:0};if(near)shoot(near.x,near.y,460,14,"#ffe066",5);return}
+   if(near)chain(near,(S.evo===1?8:5)+S.bonus.chain,17,"#ffe066");return}
+ case "frost":{
+   if(bi===1){S.zones.push({x:p.x,y:p.y-95,r:30,t:4,wall:true,col:"#8be9fd"});S.zones.push({x:p.x-70,y:p.y-70,r:30,t:4,wall:true,col:"#8be9fd"});S.zones.push({x:p.x+70,y:p.y-70,r:30,t:4,wall:true,col:"#8be9fd"});
+     if(near)shoot(near.x,near.y,430,23,"#8be9fd",6,0,"frost");return}
+   if(near)shoot(near.x,near.y,430,bi===2?17:17,"#8be9fd",6,0,bi===2?"chill":"frost");return}
+ case "pyro":{
+   if(bi===2){p.hp=Math.max(1,p.hp-0.8);aoe(p.x,p.y,110,27,"#ff9f43");return}
+   if(near)shoot(near.x,near.y,400,15,"#ff9f43",6,0,"burn");return}
+ case "shadow":{
+   if(!near)return;const dx=near.x-p.x,dy=near.y-p.y,m=Math.hypot(dx,dy)||1;
+   S.beams.push({x1:p.x,y1:p.y,x2:near.x+dx/m*46,y2:near.y+dy/m*46,t:.16,col:"#ff6b9d"});
+   p.x=Math.max(20,Math.min(W-20,near.x+dx/m*46));p.y=Math.max(50,Math.min(H-20,near.y+dy/m*46));p.ifr=Math.max(p.ifr,.65);
+   if(bi===0){near.bleed=27;near.bleedT=3.5;hurt(near,20,"#ff6b9d")}
+   else if(bi===1){near.poison=(near.poison||0)+30;near.poisonT=4;hurt(near,20,"#a3e635")}
+   else hurt(near,28,"#ff6b9d");return}
+ case "guardian":{
+   aoe(p.x,p.y,bi===2?140:118,bi===0?24:19,"#f6c453");
+   if(bi===2)S.dmgMul=Math.min(S.dmgMul*1.004,2.2);return}
+ case "ranger":{
+   if(bi===1){if(S.traps.length<9)S.traps.push({x:p.x+R(-90,90),y:p.y+R(-90,90),r:46,t:9});if(near)shoot(near.x,near.y,540,14,"#a3e635",4);return}
+   if(near){const a=Math.atan2(near.y-p.y,near.x-p.x);const n=(bi===0?5:2)+S.bonus.arrows;
+     for(let i=0;i<n;i++){const aa=a+(i-(n-1)/2)*.13;S.pr.push({x:p.x,y:p.y,vx:Math.cos(aa)*560,vy:Math.sin(aa)*560,dmg:15,col:"#a3e635",r:4,pierce:(bi===0?3:0)+S.bonus.pierce,kind:"",t:1.1})}}return}
+ case "priest":{
+   if(bi===0){p.hp=Math.min(p.max,p.hp+7*S.bonus.heal);aoe(p.x,p.y,96,13,"#ffd6a5");return}
+   if(bi===2){S.zones.push({x:p.x,y:p.y,r:104,t:3.6,holy:true,col:"#ffd6a5"});return}
+   if(near){S.beams.push({x1:p.x,y1:p.y-70,x2:near.x,y2:near.y,t:.16,col:"#ffd6a5"});aoe(near.x,near.y,66,24,"#ffd6a5")}return}
+ case "chrono":{
+   if(near){shoot(near.x,near.y,420,29*(1+S.t/170),"#b197fc",6,0,"slow");
+     if(bi===1||S.evo===2)setTimeout(()=>{if(S&&!S.over&&near.hp>0)hurt(near,25,"#b197fc")},280)}return}
+ }}
+const AB_CD={summoner:.75,plague:.55,storm:.72,frost:.58,pyro:.6,shadow:.9,guardian:.95,ranger:.52,priest:.8,chrono:.45};
+
+function mkEnemy(type,x,y,scaleMul){
+ const m=MONSTERS[type],scale=numStageHp()*S.map.scale*(scaleMul||1)*(trialHas("heavy")?1.35:1);
+ S.seenTypes.add(type);
+ let glyph=m.g,named=null;
+ const pool=(NAMED[type]||[]).filter(m=>!m.s||S.stage>=m.s); // codex11: 新批第3關起先出
+ if(pool.length&&Math.random()<Math.min(.6,.12+(S.stage-1)*.12)){
+  named=pool[Math.floor(Math.random()*pool.length)];glyph=named.g;
+  if(!S.seenNamed.has(named.id)){S.seenNamed.add(named.id);
+   if(!SAVE.codexNamed[named.id])showTip("named","📖 新怪入圖鑑："+named.g+named.n+"——"+named.lore)}}
+ return{x,y,type,g:glyph,named:named?named.id:null,hp:m.hp*scale,max:m.hp*scale,sp:m.sp*R(.88,1.12)*(trialHas("swift")?1.25:1),r:m.r,dmg:m.dmg*Math.pow(NUM.monDmg,S.stage-1)*(trialHas("rage")?1.3:1),col:m.col,
+  flash:0,dot:0,dotT:0,freeze:0,slow:0,burn:0,burnT:0,bleed:0,bleedT:0,poison:0,poisonT:0,shootT:R(1,2.2),fuse:-1}}
+function spawn(dt){
+ S.spawnT-=dt;const cap=Math.min((22+S.stageT*.5+(S.stage-1)*4)*(trialHas("tide")?1.35:1),84);
+ if(S.spawnT<=0&&S.en.length<cap){S.spawnT=Math.max(.22,(.8-S.stageT*.006)/Math.min(1.7,1+(S.stage-1)*.09)/(trialHas("tide")?1.35:1));
+  const a=R(0,Math.PI*2),d=Math.max(W,H)*.55,x=S.p.x+Math.cos(a)*d,y=S.p.y+Math.sin(a)*d;
+  const wts={...S.map.w};
+  if(S.stage>=2){wts.bomber=(wts.bomber||0)+8;wts.ranged=(wts.ranged||0)+8}
+  if(S.stage>=3){wts.shield=(wts.shield||0)+10;wts.splitter=(wts.splitter||0)+10;wts.tank=(wts.tank||0)+6}
+  let roll=R(0,Object.values(wts).reduce((a,b)=>a+b,0)),type="chaser";
+  for(const[k,w]of Object.entries(wts)){if(roll<w){type=k;break}roll-=w}
+  S.en.push(mkEnemy(type,x,y))}
+ if(S.stageT>60&&!S.bossSpawned){S.bossSpawned=true;showTip("boss","👹 紅色扇形係 boss 正面，企側邊打最安全");
+  const b=S.map.boss;
+  const bHp=Math.round(b.hp*Math.pow(NUM.bossHp,S.stage-1)*(trialHas("boss")?1.5:1));
+  const bn=S.stage>=4?BOSS_NAMED[(S.stage-4)%BOSS_NAMED.length]:null;
+  S.bossName=bn?bn.g+" "+bn.n:b.g+" "+b.n;
+  if(bn){S.seenNamed.add(bn.id);
+   if(!SAVE.codexNamed[bn.id])showTip("namedboss","📖 "+bn.g+bn.n+"——"+bn.lore)}
+  S.en.push({x:S.p.x,y:60,type:"boss",g:bn?bn.g:b.g,hp:bHp,max:bHp,sp:b.sp,r:b.r,dmg:Math.round(b.dmg*Math.pow(NUM.bossDmg,S.stage-1)*(trialHas("rage")?1.3:1)),face:Math.PI/2,bossT:3.2,bossState:0,summonT:6,col:"#ff4757",boss:true,flash:0,dot:0,dotT:0,freeze:0,slow:0,burn:0,burnT:0,bleed:0,bleedT:0,poison:0,poisonT:0})}
+}
+
+
+function update(dt){
+ if(!S||S.over||S.paused)return;S.t+=dt;S.stageT+=dt;S.discT+=dt;S.discSum+=rewardMul()*dt;
+ if(S.regen)S.p.hp=Math.min(S.p.max,S.p.hp+S.regen*dt);S.frames++;S.ft+=dt/SPEED;if(S.ft>=1){S.fps=Math.round(S.frames/S.ft);S.frames=0;S.ft=0}
+ const p=S.p;let mx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),my=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
+ if(joy&&(joy.dx||joy.dy)){mx=joy.dx;my=joy.dy}
+ if(AUTO){ // AI player: kite away from pack centroid, orbit centre
+   let ax=0,ay=0;for(const e of S.en){const d=dist(p,e);if(d<230){ax+=(p.x-e.x)/(d+1)* (230-d);ay+=(p.y-e.y)/(d+1)*(230-d)}}
+   ax+=(W/2-p.x)*1.1;ay+=(H/2-p.y)*1.1;const m=Math.hypot(ax,ay)||1;mx=ax/m;my=ay/m}
+ const mm=Math.hypot(mx,my);if(mm>0){p.x+=mx/Math.max(mm,1)*p.sp*dt;p.y+=my/Math.max(mm,1)*p.sp*dt;p.face=mx<0?-1:1}
+ p.x=Math.max(18,Math.min(W-18,p.x));p.y=Math.max(52,Math.min(H-18,p.y));p.ifr-=dt;
+ spawn(dt);
+ S.abT-=dt;if(S.abT<=0){ability();S.abT=AB_CD[S.c.id]*S.cdMul*(S.c.id==="storm"&&S.bi===1?1.9:1)}
+ S.hyT-=dt;if(S.hyT<=0){hybridCast();S.hyT=Math.max(.9,2.1-(S.hybrid?S.hybrid.lv*.25:0))}
+ // turret
+ if(S.turret&&S.turret.t>0){S.turret.t-=dt;S.turret.fire-=dt;const n=nearest(S.turret.x,S.turret.y,330);
+   if(n&&S.turret.fire<=0){S.turret.fire=.35;chainFrom(S.turret,n)}}
+ // zones
+ for(const z of S.zones){z.t-=dt;
+   if(z.meteor&&z.t<=0&&!z.done){z.done=true;aoe(z.x,z.y,z.r,z.meteor,"#ffe066")}
+   if(z.wall){for(const e of[...S.en])if(dist(z,e)<z.r+e.r)hurt(e,9*dt,"#8be9fd")}
+   if(z.holy){p.hp=Math.min(p.max,p.hp+3.2*S.bonus.heal*dt);for(const e of[...S.en])if(dist(z,e)<z.r)hurt(e,13*dt,"#ffd6a5")}}
+ S.zones=S.zones.filter(z=>z.t>0);
+ for(const tr of S.traps){tr.t-=dt;for(const e of[...S.en])if(dist(tr,e)<tr.r+e.r){hurt(e,46,"#a3e635");e.slow=Math.max(e.slow,1.2);tr.t=0;burst(tr.x,tr.y,"#a3e635",12);break}}
+ S.traps=S.traps.filter(t=>t.t>0);
+ for(const pool of S.pools){ctx.globalAlpha=.4;ctx.fillStyle="#e8590c";ctx.beginPath();ctx.arc(pool.x,pool.y,pool.r,0,7);ctx.fill();ctx.globalAlpha=1;ctx.font="18px serif";ctx.fillText("🌋",pool.x-9,pool.y+6)}
+ for(const o of S.obs){ctx.font="30px serif";ctx.fillText(o.g,o.x-15,o.y+11)}
+ for(const c of S.c.id==="summoner"?S.corpses:[])c.t-=dt;S.corpses=S.corpses.filter(c=>c.t>0);
+ // minions
+ for(const m of S.min){if(m.t!==undefined)m.t-=dt;const n=nearest(m.x,m.y);
+   if(n){const d=dist(m,n);if(d>m.r+n.r+2){m.x+=(n.x-m.x)/d*m.sp*dt;m.y+=(n.y-m.y)/d*m.sp*dt}
+     else{m.atk=(m.atk||0)-dt;if(m.atk<=0){m.atk=.55;hurt(n,m.dmg,"#e6ddff");if(S.c.id==="summoner"&&S.evo===2&&m.elite)aoe(n.x,n.y,74,20,"#c9b8ff")}}}
+   else{m.x+=(p.x-m.x)*dt*1.6;m.y+=(p.y-m.y)*dt*1.6}}
+ S.min=S.min.filter(m=>m.hp>0&&(m.t===undefined||m.t>0));
+ // projectiles
+ for(const pr of S.pr){pr.x+=pr.vx*dt;pr.y+=pr.vy*dt;pr.t-=dt;
+   for(const e of S.en){if(e.hp>0&&Math.hypot(e.x-pr.x,e.y-pr.y)<e.r+pr.r){
+     hurt(e,pr.dmg,pr.col);
+     if(pr.kind==="frost"&&Math.random()<.45+S.bonus.freeze*.2)e.freeze=Math.max(e.freeze,e.boss?.25:1.1+S.bonus.freeze*.5);
+     if(pr.kind==="chill"){e.slow=Math.max(e.slow,1.6);e.dot=Math.max(e.dot,15);e.dotT=3.5}
+     if(pr.kind==="burn"){e.burn=19*S.bonus.burn;e.burnT=3}
+     if(pr.kind==="slow")e.slow=Math.max(e.slow,S.bi===0?2.2:1.1);
+     if(pr.pierce>0)pr.pierce--;else pr.t=0;break}}}
+ S.pr=S.pr.filter(pr=>pr.t>0&&pr.x>-40&&pr.x<W+40&&pr.y>-40&&pr.y<H+40);
+ // enemies
+ for(const e of S.en){e.flash-=dt;
+   if(e.dotT>0){e.dotT-=dt;hurt(e,e.dot*dt,"#7ee787");
+     if(S.c.id==="plague"&&S.bi===0&&Math.random()<dt*1.5){const n=S.en.find(o=>o!==e&&o.hp>0&&dist(e,o)<105&&!(o.dotT>0));if(n){n.dot=e.dot*.92;n.dotT=4.5}}}
+   if(e.burnT>0){e.burnT-=dt;hurt(e,e.burn*dt,"#ff9f43");
+     if(S.c.id==="pyro"&&S.bi===0&&Math.random()<dt*1.3){const n=S.en.find(o=>o!==e&&o.hp>0&&dist(e,o)<95&&!(o.burnT>0));if(n){n.burn=e.burn;n.burnT=3}}}
+   if(e.bleedT>0){e.bleedT-=dt;hurt(e,e.bleed*dt,"#ff6b9d")}
+   if(e.poisonT>0){e.poisonT-=dt;hurt(e,e.poison*dt,"#a3e635")}
+   if(e.hp<=0)continue;
+   let tx=p.x,ty=p.y; // decoy / minion aggro
+   const decoy=S.min.find(m=>m.decoy);if(decoy&&dist(e,decoy)<260){tx=decoy.x;ty=decoy.y}
+   else{const m=S.min.find(m=>!m.pet&&dist(e,m)<95);if(m){tx=m.x;ty=m.y}}
+   const d=Math.hypot(tx-e.x,ty-e.y)||1;let sp=e.sp;
+   if(e.type==="ranged"&&tx===p.x){e.shootT-=dt;
+     if(e.shootT<=0&&d<340){e.shootT=2.3;const a=Math.atan2(p.y-e.y,p.x-e.x);
+       S.epr.push({x:e.x,y:e.y,vx:Math.cos(a)*235,vy:Math.sin(a)*235,dmg:7,r:5,t:2.2})}
+     if(d<190){e.x-=(tx-e.x)/d*sp*dt;e.y-=(ty-e.y)/d*sp*dt;continue}}
+   if(e.type==="bomber"&&tx===p.x){if(e.fuse<0&&d<72)e.fuse=.6;
+     if(e.fuse>=0){e.fuse-=dt;sp=0;
+       if(e.fuse<=0){burst(e.x,e.y,"#ff7b54",22);
+         if(dist(e,p)<92&&p.ifr<=0){const bd2=18*Math.pow(NUM.monDmg,S.stage-1)*numTaken();p.hp-=bd2;S.hitTaken+=bd2;p.ifr=.6}
+         e.hp=0;S.kills++;gainXp(1);continue}}}
+   if(e.boss){e.bossT-=dt;
+     if(S.map.boss.summon){e.summonT-=dt;if(e.summonT<=0){e.summonT=7;
+       for(let i=0;i<3;i++)S.en.push(mkEnemy(i?"chaser":"splitter",e.x+R(-70,70),e.y+R(-50,50),.8))}}
+     if(e.bossState===0){e.face=Math.atan2(p.y-e.y,p.x-e.x);
+       if(e.bossT<=0){e.bossState=1;e.bossT=1.15}}
+     else if(e.bossState===1){sp=0; // telegraph: facing locked, frontal cone danger
+       if(e.bossT<=0){e.bossState=2;e.bossT=.45;
+         const pa=Math.atan2(p.y-e.y,p.x-e.x);let da=Math.abs(pa-e.face);da=Math.min(da,Math.PI*2-da);
+         if(dist(e,p)<215&&da<S.map.boss.cone&&p.ifr<=0){const bd=34*Math.pow(NUM.bossDmg,S.stage-1)*numTaken();p.hp-=bd;S.hitTaken+=bd;p.ifr=.7;burst(p.x,p.y,"#ff4757",18)}
+         burst(e.x+Math.cos(e.face)*120,e.y+Math.sin(e.face)*120,"#ff4757",22)}}
+     else{sp=e.sp*2.6;if(e.bossT<=0){e.bossState=0;e.bossT=3.4}}}
+   if(e.freeze>0){e.freeze-=dt;sp=0}else if(e.slow>0){e.slow-=dt;sp*=.42}
+   if(S.c.id==="plague"&&S.bi===1&&dist(e,p)<150)sp*=.55;
+   if(S.c.id==="chrono"&&S.bi===0&&dist(e,p)<165*S.bonus.slowR)sp*=.45;
+   for(const z of S.zones)if(z.wall&&dist(e,z)<z.r+e.r){sp*=.12}
+   if(d>e.r+13){e.x+=(tx-e.x)/d*sp*dt;e.y+=(ty-e.y)/d*sp*dt}
+   else{ // contact
+     const tgt=S.min.find(m=>Math.hypot(m.x-tx,m.y-ty)<4&&!m.pet);
+     if(tgt&&!(tx===p.x&&ty===p.y)){tgt.hp-=e.dmg*dt*2.2}
+     else if(p.ifr<=0){let dmg=e.dmg;
+       dmg*=numTaken(); // 抗性上限 75%，深關濁氣壓力乘上去，溢出做緩衝
+       if(S.c.id==="guardian"){dmg*=(S.bi===0?.35:.62);if(S.bi===1)hurt(e,26,"#f6c453")}
+       if(S.thorns)hurt(e,S.thorns,"#f6c453")
+       if(S.c.id==="chrono"&&S.bi===2&&p.hp-dmg<p.max*.35&&!S.rewound){S.rewound=true;p.hp=p.max*.75;burst(p.x,p.y,"#b197fc",26);dmg=0}
+       p.hp-=dmg;S.hitTaken+=dmg;p.ifr=.55;burst(p.x,p.y,"#ff6b6b",8)}}}
+ S.en=S.en.filter(e=>e.hp>0);
+ for(const q of S.epr){q.x+=q.vx*dt;q.y+=q.vy*dt;q.t-=dt;
+   if(q.t>0&&Math.hypot(q.x-p.x,q.y-p.y)<p.r+q.r){q.t=0;
+     if(p.ifr<=0){const qd=q.dmg*Math.pow(1.08,S.stage-1)*numTaken();p.hp-=qd;S.hitTaken+=qd;p.ifr=.5;burst(p.x,p.y,"#ffd166",8)}}}
+ S.epr=S.epr.filter(q=>q.t>0);
+ for(const pool of S.pools){if(dist(pool,p)<pool.r){S.poolT+=dt;
+     if(S.poolT>.5){S.poolT=0;const pd=3*Math.pow(1.08,S.stage-1);p.hp-=pd;S.hitTaken+=pd;burst(p.x,p.y,"#ff7b54",6)}}
+   for(const e of[...S.en])if(dist(pool,e)<pool.r)hurt(e,10*dt,"#ff7b54")}
+ for(const o of S.obs){for(const a of[p,...S.en,...S.min]){const d=dist(o,a);
+   if(d<o.r+a.r&&d>0){a.x=o.x+(a.x-o.x)/d*(o.r+a.r);a.y=o.y+(a.y-o.y)/d*(o.r+a.r)}}}
+ for(const b of S.beams)b.t-=dt;S.beams=S.beams.filter(b=>b.t>0);
+ for(const q of S.parts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.t-=dt}S.parts=S.parts.filter(q=>q.t>0);
+ if(p.hp<=0){
+   if(S.revives>0){S.revives--;p.hp=p.max*.55;p.ifr=2.2;burst(p.x,p.y,"#ffe066",36);
+     for(const e of S.en){const d=dist(e,p);if(d<190&&!e.boss){e.x=p.x+(e.x-p.x)/(d||1)*210;e.y=p.y+(e.y-p.y)/(d||1)*210}}
+     showBanner("💖 死後復活！\n仲有 "+S.revives+" 次");showTip("revive","💖 復活咗，半血再戰；配搭嘅力量")}
+   else{p.hp=0;endGame(false)}}
+ document.getElementById("hHp").textContent=Math.ceil(p.hp);
+ document.getElementById("hpfill").style.width=Math.max(0,p.hp/p.max*100)+"%";
+ document.getElementById("hTime").textContent=Math.floor(S.t);
+ document.getElementById("hKills").textContent=S.kills;
+ document.getElementById("hStage").textContent=S.stage;
+ document.getElementById("hDps").textContent=Math.round(30*S.dmgMul/S.cdMul*(1+S.crit));
+ document.getElementById("hSurv").textContent=survNum(p.max,{regen:S.regen,steal:S.lifeSteal,taken:S.bonus.taken});
+ const _boss=S.en.find(e=>e.boss&&e.hp>0);
+ document.getElementById("hObj").textContent=_boss?"👹 打 Boss！":S.bossSpawned?"🏁 晉級中":"👹 Boss "+Math.max(0,Math.ceil(60-S.stageT))+"s";
+ const _rm=rewardMul(),_hd=document.getElementById("hDisc");
+ _hd.style.display=_rm<1?"":"none";if(_rm<1)_hd.textContent="📉 獎勵 ×"+_rm.toFixed(2)+" 太弱";
+ document.getElementById("hLv").textContent=S.lv;document.getElementById("hXp").textContent=Math.floor(S.xp)+"/"+S.xpNext;
+}
+function chainFrom(src,n){S.beams.push({x1:src.x,y1:src.y,x2:n.x,y2:n.y,t:.12,col:"#ffe066"});hurt(n,23,"#ffe066")}
+function draw(){
+ ctx.fillStyle=S?S.map.bg:"#0b0e1a";ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle=S?S.map.grid:"rgba(70,85,160,.08)";ctx.lineWidth=1;
+ for(let x=0;x<W;x+=44){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
+ for(let y=0;y<H;y+=44){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+ if(!S)return;const p=S.p;
+ for(const z of S.zones){ctx.globalAlpha=z.meteor?.35:.22;ctx.fillStyle=z.col;ctx.beginPath();ctx.arc(z.x,z.y,z.r,0,7);ctx.fill();ctx.globalAlpha=1;
+   if(z.wall){ctx.font="24px serif";ctx.fillText("🧊",z.x-12,z.y+8)}}
+ if(S.c.id==="plague"&&S.bi===1||S.c.id==="chrono"&&S.bi===0){ctx.strokeStyle=S.c.c;ctx.globalAlpha=.5;ctx.beginPath();ctx.arc(p.x,p.y,S.c.id==="chrono"?165:150,0,7);ctx.stroke();ctx.globalAlpha=1}
+ for(const c of S.c.id==="summoner"?S.corpses:[]){ctx.globalAlpha=Math.min(.8,c.t);ctx.font="15px serif";ctx.fillText("🦴",c.x-8,c.y+5);ctx.globalAlpha=1}
+ for(const tr of S.traps){ctx.font="18px serif";ctx.fillText("🪤",tr.x-9,tr.y+6)}
+ if(S.turret&&S.turret.t>0){ctx.font="26px serif";ctx.fillText("🗼",S.turret.x-13,S.turret.y+9)}
+ for(const m of S.min){ctx.font=(m.elite?30:22)+"px serif";ctx.fillText(m.g,m.x-13,m.y+9);
+   if(m.hp<m.max){ctx.fillStyle="#333";ctx.fillRect(m.x-14,m.y-m.r-10,28,4);ctx.fillStyle="#c9b8ff";ctx.fillRect(m.x-14,m.y-m.r-10,28*Math.max(0,m.hp/m.max),4)}}
+ for(const e of S.en)if(e.boss&&e.bossState===1){ctx.fillStyle="rgba(255,60,80,.30)";ctx.beginPath();ctx.moveTo(e.x,e.y);
+   ctx.arc(e.x,e.y,215,e.face-S.map.boss.cone,e.face+S.map.boss.cone);ctx.closePath();ctx.fill();
+   ctx.strokeStyle="#ff4757";ctx.stroke()}
+ for(const e of S.en){ctx.fillStyle=e.flash>0?"#fff":e.freeze>0?"#bdefff":e.col;
+   ctx.beginPath();ctx.arc(e.x,e.y,e.r,0,7);ctx.fill();
+   ctx.font=Math.round(e.r*1.25)+"px serif";ctx.textAlign="center";ctx.fillText(e.g||"👾",e.x,e.y+e.r*.45);ctx.textAlign="left";
+   if(e.type==="bomber"&&e.fuse>=0){ctx.strokeStyle="#ff4757";ctx.lineWidth=2;ctx.beginPath();ctx.arc(e.x,e.y,92,0,7);ctx.stroke()}
+   if(e.dotT>0){ctx.fillStyle="#7ee787";ctx.beginPath();ctx.arc(e.x,e.y-e.r-6,3.4,0,7);ctx.fill()}
+   if(e.burnT>0){ctx.font="12px serif";ctx.fillText("🔥",e.x-6,e.y-e.r-4)}
+   ctx.fillStyle="rgba(0,0,0,.55)";ctx.fillRect(e.x-e.r,e.y-e.r-9,e.r*2,4);
+   ctx.fillStyle=e.boss?"#ff4757":"#4ade80";ctx.fillRect(e.x-e.r,e.y-e.r-9,e.r*2*Math.max(0,e.hp/e.max),4)}
+ for(const q of S.epr){ctx.fillStyle="#ffd166";ctx.beginPath();ctx.arc(q.x,q.y,q.r,0,7);ctx.fill()}
+ for(const pr of S.pr){ctx.fillStyle=pr.col;ctx.beginPath();ctx.arc(pr.x,pr.y,pr.r,0,7);ctx.fill()}
+ for(const b of S.beams){ctx.strokeStyle=b.col;ctx.lineWidth=2.4;ctx.globalAlpha=Math.min(.55,b.t*4);
+   ctx.beginPath();ctx.moveTo(b.x1,b.y1);ctx.lineTo((b.x1+b.x2)/2+R(-9,9),(b.y1+b.y2)/2+R(-9,9));ctx.lineTo(b.x2,b.y2);ctx.stroke();ctx.globalAlpha=1}
+ for(const q of S.parts){ctx.globalAlpha=Math.min(1,q.t*2.4);ctx.fillStyle=q.col;ctx.beginPath();ctx.arc(q.x,q.y,q.r,0,7);ctx.fill();ctx.globalAlpha=1}
+ if(p.ifr>0&&Math.floor(S.t*14)%2)ctx.globalAlpha=.45;
+ ctx.font="34px serif";ctx.fillText(S.c.g,p.x-17,p.y+12);ctx.globalAlpha=1;
+ ctx.strokeStyle=S.c.c;ctx.lineWidth=2;ctx.beginPath();ctx.arc(p.x,p.y,p.r+5,0,7);ctx.stroke();
+ const boss=S.en.find(e=>e.boss);
+ if(boss){ctx.fillStyle="rgba(0,0,0,.6)";ctx.fillRect(30,46,W-60,12);ctx.fillStyle="#ff4757";ctx.fillRect(30,46,(W-60)*Math.max(0,boss.hp/boss.max),12);
+   ctx.fillStyle="#fff";ctx.font="bold 11px sans-serif";ctx.textAlign="center";ctx.fillText("第"+S.stage+"關 "+(S.bossName||S.map.boss.g+" "+S.map.boss.n),W/2,56);ctx.textAlign="left"}
+ guideDraw();
+}
+let last=performance.now();const SPEED=+(new URLSearchParams(location.search).get("speed")||1);
+function loop(now){const dt=Math.min(.033,(now-last)/1000)*SPEED;last=now;if(PVP){pvpUpdate(dt);pvpDraw()}else{update(dt);draw()}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+// ===== PvP 競技場（2026-12-22 Hector：自己砌嘅裝備打真人，先用 AI 快照證明核心循環）=====
+// 對手 = 「玩家快照」{name,cls,gear[3],elo,ai}：AI 同將來真人快照同一格式，接後端即換真人。
+// 模式共用同一引擎/ELO/結算：1v1 快照 / 擂台連勝 / 8人錦標賽 / 3v3 團隊。
+// ELO 起始 1000，K=32，預期勝率 = 1/(1+10^(-分差/400))。
+const PVP_NAMES=["阿強","小玉","夜行者","老陳","阿May","Ken","阿珍","大舊","小芬","阿豪","Lily","阿明","夜梟","阿雪","Tommy","阿花","劍心","阿龍","小敏","阿輝"];
+function pvpStatsFrom(items){const s={dmg:1,life:0,aoe:1,regen:0,thorns:0,cd:1,sp:1,crit:0,taken:1,steal:0};
+ for(const it of items){if(!it)continue;for(const a of it.affixes){
+  if(a.id==="dmg")s.dmg*=1+a.v/100;else if(a.id==="life")s.life+=a.v;
+  else if(a.id==="aoe")s.aoe*=1+a.v/100;else if(a.id==="regen")s.regen+=a.v/10;
+  else if(a.id==="thorns")s.thorns+=a.v;else if(a.id==="cd")s.cd*=1-a.v/100;
+  else if(a.id==="sp")s.sp*=1+a.v/100;else if(a.id==="crit")s.crit+=a.v/100;
+  else if(a.id==="taken")s.taken*=1-a.v/100;else if(a.id==="steal")s.steal+=a.v/100}}
+ return s}
+// 對手裝備強度跟 ELO 走，差距唔壓平——王者真係著畢業裝
+function pvpMakeOpponent(elo){
+ const ci=Math.floor(Math.random()*CLASSES.length);
+ const ilvl=Math.max(1,Math.min(95,Math.round((elo-760)/10)));
+ const rar=elo>=1350?"rare":elo>=1100?(Math.random()<.75?"rare":"magic"):"magic";
+ const gear=["weapon","armour","jewellery"].map(slot=>{
+  for(let i=0;i<24;i++){const it=rollLoot(ilvl,rar);if(it.slot===slot)return it}
+  const it=rollLoot(ilvl,rar);it.slot=slot;return it});
+ return{name:PVP_NAMES[Math.floor(Math.random()*PVP_NAMES.length)],cls:ci,gear,elo,ai:true}}
+function pvpMySnapshot(){return{name:"你",cls:SAVE.pvp.cls||0,
+ gear:Object.values(SAVE.loot.worn).filter(Boolean),elo:SAVE.pvp.elo,ai:false}}
+function pvpFighter(snap,x,y,team){
+ const c=CLASSES[snap.cls],s=pvpStatsFrom(snap.gear);
+ const routeN=snap.ai?Math.max(0,Math.round((snap.elo-1000)/90)):routeOwned(c.id).length;
+ return{snap,c,x,y,team,r:16,hp:c.hp+s.life+routeN*6,max:c.hp+s.life+routeN*6,
+  sp:c.sp*s.sp,dmg:15*c.dmg*s.dmg*(1+routeN*.04)*(snap.ai?(team?.82:.95):1),cd:AB_CD[c.id]*c.cd*s.cd,crit:s.crit,
+  taken:Math.max(.25,s.taken),regen:s.regen,thorns:s.thorns,atkT:R(.4,.9),skillT:R(2.6,4),dashT:R(2,4),
+  ifr:0,flash:0,face:team? -1:1,strafe:Math.random()<.5?1:-1,strafeT:1}}
+// 自動平衡：記錄每場數據，勝率偏離就微調配對偏移同獎勵，永遠唔改玩家已有裝備（資產神聖）
+function balRecord(kind,clsId,won,dur,gear){
+ const B=SAVE.balance;B.matches=(B.matches||0)+1;
+ const c=B.byCls[clsId]=B.byCls[clsId]||{w:0,l:0};won?c.w++:c.l++;
+ B.durTotal=(B.durTotal||0)+dur;
+ for(const it of gear||[])for(const a of it.affixes){
+  const x=B.byAffix[a.id]=B.byAffix[a.id]||{w:0,l:0};won?x.w++:x.l++}
+ if(kind==="pvp")B.recent=(B.recent||[]).concat(won?1:0).slice(-10); // 配對適應只睇 PvP，PvE 勝負唔污染
+ const ad=balAdapt();if(ad&&B._lastAdapt!==ad){B._lastAdapt=ad;balLog('勝率偏離，配對適應調整至 '+(ad>0?'+':'')+ad+' ELO')}}
+function balAdapt(){ // 難度曲線：近10場勝率太高對手自動升，太低自動降少少；ELO 本身唔造假
+ const r=SAVE.balance.recent||[];if(r.length<5)return 0;
+ const wr=r.reduce((a,b)=>a+b,0)/r.length;
+ return Math.round(Math.max(-60,Math.min(80,(wr-.5)*160)))} // 連續適應：勝率偏離幾多，配對偏移幾多
+function balRewardMul(){return Math.min(1.6,1+Math.max(0,SAVE.pvp.elo-1000)/900)} // 經濟：獎勵跟段位縮放，防通脹有上限感
+function balReport(){
+ const B=SAVE.balance,rows=Object.entries(B.byCls||{}).map(([id,c])=>{
+  const n=c.w+c.l,wr=n?Math.round(c.w/n*100):50;
+  return CLASSES.find(x=>x.id===id).n+" 勝率 "+wr+"%（"+n+"場）"+(n>=5&&Math.abs(wr-50)>=20?" ⚠ 偏離，配對權重已微調":"")});
+ const aff=Object.entries(B.byAffix||{}).filter(([,c])=>c.w+c.l>=8)
+  .sort((a,b)=>b[1].w/(b[1].w+b[1].l)-a[1].w/(a[1].w+a[1].l))[0];
+ return "📐 自動平衡：已記錄 "+(B.matches||0)+" 場"+(rows.length?"・"+rows.join("・"):"")+
+  (aff?"・最強詞綴「"+aff[0]+"」勝率 "+Math.round(aff[1].w/(aff[1].w+aff[1].l)*100)+"%（只調對手生成，唔改你嘅裝）":"")+
+  "・配對適應 "+(balAdapt()>=0?"+":"")+balAdapt()+" ELO"}
+let PVP=null,pvpOffers=[];
+function pvpOpen(){document.getElementById("arena").style.display="grid";pvpRender()}
+function pvpClose(){document.getElementById("arena").style.display="none";renderHome()}
+const PVP_TAUNTS=["「玉不琢，不成器——你琢咗未？」","「我呢套裝，刷咗三日。」","「輸咗唔好喊，返去刷裝啦。」","「段位唔係派嘅，係打返嚟嘅。」","「你嘅 DPS，我睇唔起。」","「山海經入面冇你個名。」","「贏我，先有資格上位。」"];
+function pvpTaunt(o){let s=0;for(const ch of o.name)s+=ch.charCodeAt(0);return PVP_TAUNTS[s%PVP_TAUNTS.length]}
+function pvpDailyQuests(){ // 每日任務：進度由存檔推導，additive 記領取
+ const P=SAVE.pvp,today=new Date().toISOString().slice(0,10);
+ P.quests=P.quests&&P.quests.day===today?P.quests:{day:today,claimed:{},w0:P.wins,f0:SAVE.bossKills||0};
+ const qs=[["win2","⚔ 競技場贏 2 場",Math.min(2,P.wins-P.quests.w0),2,10],
+  ["boss1","👹 殺 1 隻 Boss",Math.min(1,(SAVE.bossKills||0)-P.quests.f0),1,8],
+  ["streak3","🔥 連勝 3 場",Math.min(3,P.streak),3,15]];
+ return `<div class="lootdetail" style="margin-top:10px"><b>📋 每日任務</b><br>`+
+  qs.map(([id,n,cur,goal,jade])=>{const done=cur>=goal,got=P.quests.claimed[id];
+   return `${got?"✅":done?"🎁":"⬜"} ${n}（${cur}/${goal}）獎勵 ${jade} 玉`+
+    (done&&!got?` <button class="lootact" data-quest="${id}" data-jade="${jade}">領取</button>`:"")}).join("<br>")+"</div>"}
+function pvpOppCard(o,label,btn){
+ const c=CLASSES[o.cls],os=pvpStatsFrom(o.gear),my=SAVE.pvp.elo;
+ return `<div class="lootdetail" style="margin-top:10px"><b>${label}：${c.g} ${o.name}</b>・${c.n}・ELO ${o.elo}・${pvpRank(o.elo)}<br>`+
+  term("dps","估算 DPS")+" <b>"+Math.round(30*c.dmg*os.dmg/(c.cd*os.cd)*(1+os.crit))+"</b>・生命約 "+(c.hp+os.life)+"・"+term("res","抗性")+" "+resText(os.taken)+"<br><i>"+pvpTaunt(o)+"</i><br>"+pvpCompare(o)+"<br>"+
+  o.gear.map(it=>`<span style="color:${LOOT_RAR[it.rarity].c}">${it.g} ${it.name}</span> ilvl${it.ilvl}（${it.affixes.map(a=>a.txt).join("、")||"冇詞綴"}）`).join("<br>")+
+  (btn?`<br><button class="lootact" data-pvpfight="${btn}">⚔ 開打（贏 +${pvpEloDelta(my,o.elo,true)} ELO／輸 ${pvpEloDelta(my,o.elo,false)} ELO）</button>`:"")+"</div>"}
+function pvpRender(){pvpEnsure();
+ const my=SAVE.pvp.elo,ad=balAdapt();
+ pvpOffers=[pvpMakeOpponent(my-120+ad),pvpMakeOpponent(my+Math.round(R(-40,40))+ad),pvpMakeOpponent(my+180+ad)];
+ const labels=["🛡 穩陣","⚖ 勢均力敵","🔥 挑戰強敵"],ps=lootStats();
+ document.getElementById("arenaBox").innerHTML=
+  `<h2>⚔ 競技場</h2><p style="color:#9fb0e8;font-size:13px;margin:4px 0 10px">用你自己砌嘅裝備打對手。贏加 ${term("elo","ELO")}、輸減分，贏強敵加得多。輸咗唔扣玉唔掉裝。</p>`+
+  `<div class="charpanel">你嘅 ${term("elo","ELO")} <b>${my}</b>・${pvpRank(my)}<br>`+
+  (SAVE.pvp.streak>=3?"🔥".repeat(Math.min(5,SAVE.pvp.streak))+" 連勝火焰 "+SAVE.pvp.streak+" 連勝！<br>":"")+
+  `第 ${SAVE.pvp.season} 賽季${SAVE.pvp.title?"・稱號 "+SAVE.pvp.title:""}・戰績 ${SAVE.pvp.wins} 勝 ${SAVE.pvp.losses} 負・連勝 ${SAVE.pvp.streak}（最高 ${SAVE.pvp.bestStreak}）・擂台最佳 ${SAVE.pvp.bestGauntlet||0} 連勝・錦標賽冠軍 ${SAVE.pvp.titles||0} 次<br>`+
+  term("dps","估算 DPS")+" <b>"+estDps(ps)+"</b>・"+term("res","抗性")+" <b>"+resText(ps.taken)+"</b>・著緊 "+
+  (Object.values(SAVE.loot.worn).filter(Boolean).length||0)+" 件程序裝備<br><small>"+balReport()+"</small></div>"+
+  `<div style="margin:8px 0">你嘅職業：`+CLASSES.map((c,i)=>
+   `<button class="lootact" data-pvpcls="${i}" style="${i===(SAVE.pvp.cls||0)?"background:#3b5bdb;color:#fff":""}">${c.g}${c.n}</button>`).join("")+"</div>"+
+  `<div style="margin:8px 0"><button class="lootact" id="modeGauntlet">🏯 擂台連勝（贏一場對手 +80 ELO，獎勵累積）</button>`+
+  `<button class="lootact" id="modeTourney">🏆 8人錦標賽（淘汰賽，冠軍大獎）</button>`+
+  `<button class="lootact" id="modeTeam">👥 3v3 團隊（你+2隊友 vs 3對手）</button></div>`+
+  pvpOffers.map((o,i)=>pvpOppCard(o,labels[i],i)).join("")+
+  pvpDailyQuests()+
+  `<div class="lootdetail" style="margin-top:10px"><b>🧬 Build 分享碼</b>：複製你嘅 build 俾朋友，佢撳連結就用你套裝打你<br><button class="lootact" id="buildShare">📋 複製我嘅 build 約戰連結</button></div>`+
+  pvpFriendsHtml()+
+  (SAVE.pvp.daily!==new Date().toISOString().slice(0,10)?
+   `<div class="lootdetail" style="margin-top:10px"><b>📅 每日挑戰</b>：今日強敵 ELO ${SAVE.pvp.elo+120}，贏咗獎勵雙倍<br><button class="lootact" id="modeDaily">⚔ 挑戰今日強敵</button></div>`:
+   `<div class="lootdetail" style="margin-top:10px">📅 今日挑戰已完成，聽日再嚟</div>`)+
+  `<div class="lootdetail" style="margin-top:10px">${pvpLeaderboard()}</div>`+
+  `<div class="lootdetail" style="margin-top:10px">🏅 成就 ${Object.keys(SAVE.pvp.ach||{}).length}/${PVP_ACH.length}：`+
+   PVP_ACH.map(a=>(SAVE.pvp.ach[a[0]]?"✅":"⬜")+a[1]).join("・")+
+   (Object.keys(SAVE.pvp.nemesis||{}).length?`<br>🗡 宿敵：${Object.entries(SAVE.pvp.nemesis).map(([n,c])=>n+"（輸過 "+c+" 次，復仇獎勵雙倍）").join("・")}`:"")+
+   (balAnomaly()?"<br>"+balAnomaly():"")+
+   ((SAVE.balance.log||[]).length?"<br>📐 平衡日誌："+SAVE.balance.log.slice(-3).join("；"):"")+"</div>"+
+  `<br><button class="lootact" id="arenaReroll">🔄 換一批對手</button> <button class="lootact" id="arenaClose">返主頁</button>`;
+ document.getElementById("arenaClose").onclick=pvpClose;
+ document.getElementById("arenaReroll").onclick=pvpRender;
+ document.getElementById("modeGauntlet").onclick=()=>pvpStartMode("gauntlet",1);
+ document.getElementById("modeTourney").onclick=()=>pvpStartMode("tourney",1);
+ document.getElementById("modeTeam").onclick=()=>pvpStartMode("team",1);
+ pvpBindFriends();
+ document.querySelectorAll("[data-quest]").forEach(b=>b.onclick=()=>{
+  SAVE.pvp.quests.claimed[b.dataset.quest]=1;SAVE.points+=+b.dataset.jade;persist();pvpRender()});
+ const bs=document.getElementById("buildShare");
+ if(bs)bs.onclick=()=>{const link=pvpChallengeLink(pvpMySnapshot());
+  if(navigator.clipboard)navigator.clipboard.writeText(link);
+  bs.textContent="✅ Build 連結已複製，send 俾朋友挑戰你"};
+ const db=document.getElementById("modeDaily");
+ if(db)db.onclick=()=>{const o=pvpDailyOpp();pvpStart([o],"daily",1,0)};
+ document.querySelectorAll("[data-pvpcls]").forEach(b=>b.onclick=()=>{SAVE.pvp.cls=+b.dataset.pvpcls;persist();pvpRender()});
+ document.querySelectorAll("[data-pvpfight]").forEach(b=>b.onclick=()=>pvpStart([pvpOffers[+b.dataset.pvpfight]],"duel",1,0));
+}
+function pvpStartMode(mode,round){
+ const my=SAVE.pvp.elo+balAdapt();
+ if(mode==="gauntlet")pvpStart([pvpMakeOpponent(my-60+(round-1)*80)],mode,round,0);
+ else if(mode==="tourney")pvpStart([pvpMakeOpponent(my+(round-1)*90)],mode,round,0);
+ else pvpStart([pvpMakeOpponent(my),pvpMakeOpponent(my-40),pvpMakeOpponent(my+40)],mode,round,0);
+}
+function pvpStart(foeSnaps,mode,round,carry){
+ document.getElementById("arena").style.display="none";
+ document.getElementById("sel").style.display="none";
+ document.getElementById("back").style.display="block";
+ const allies=[pvpFighter(mode.startsWith("demo")&&DEMO?DEMO.mySnap:pvpMySnapshot(),W*.28,H*.55,0)];
+ if(mode==="team")for(let i=0;i<2;i++)
+  allies.push(pvpFighter(pvpMakeOpponent(SAVE.pvp.elo-30+i*50),W*.2,H*(.3+i*.4),0));
+ const foes=foeSnaps.map((s,i)=>pvpFighter(s,W*.72,H*(foeSnaps.length===1?.45:.25+i*.28),1));
+ PVP={allies,foes,me:allies[0],foe:foes[0],mode,round,carry:carry||0,t:0,limit:90,
+  pr:[],parts:[],nums:[],over:false,settled:false,fps:0,frames:0,ft:0};
+ const mn={duel:"⚔ 1v1",gauntlet:"🏯 擂台第 "+round+" 場",tourney:"🏆 錦標賽"+["八強","四強","決賽"][round-1],team:"👥 3v3",demo1:"🎬 Demo 第①步 初裝切磋",demo2:"🎬 Demo 第③步 新裝再戰"}[mode]||mode;
+ showTip("pvp"+Date.now(),mn+"：拖動走位，攻擊自動放；技能爆發留意閃避");
+}
+function pvpHurt(target,src,dmg,col){
+ if(target.ifr>0||target.hp<=0||PVP.over)return;
+ let crit=false;if(src.crit&&Math.random()<src.crit){dmg*=2;crit=true}
+ dmg*=target.taken;target.hp-=dmg;target.flash=.1;
+ if(src===PVP.me)PVP.dmgDealt=(PVP.dmgDealt||0)+dmg;
+ if(target===PVP.me)PVP.dmgTaken=(PVP.dmgTaken||0)+dmg;
+ if(PVP.nums.length<40)PVP.nums.push({x:target.x+R(-14,14),y:target.y-26,t:.8,txt:(crit?"暴擊 ":"")+Math.round(dmg),col:crit?"#ffe066":col});
+ if(target.thorns&&src.hp>0)src.hp-=target.thorns*.4;
+ if(PVP.foes.every(f=>f.hp<=0))pvpEnd(true);
+ else if(PVP.allies.every(f=>f.hp<=0))pvpEnd(false);
+}
+function pvpNearest(f,list){let best=null,bd=1e9;for(const o of list){if(o.hp<=0)continue;
+ const d=dist(f,o);if(d<bd){bd=d;best=o}}return best}
+function pvpAiMove(f,foes,dt){
+ const tgt=pvpNearest(f,foes);if(!tgt)return;
+ const d=dist(f,tgt),want=215;
+ f.strafeT-=dt;if(f.strafeT<=0){f.strafeT=R(.8,1.8);f.strafe*=-1}
+ let fx=(tgt.x-f.x)/(d||1)*(d>want+30?1:d<want-50?-1:0)+(-(tgt.y-f.y)/(d||1))*f.strafe*.75;
+ let fy=(tgt.y-f.y)/(d||1)*(d>want+30?1:d<want-50?-1:0)+((tgt.x-f.x)/(d||1))*f.strafe*.75;
+ f.dashT-=dt;
+ if(f.dashT<=0){f.dashT=R(2.4,4.2);f.ifr=.35;f.x+=fx*70;f.y+=fy*70;
+  for(let i=0;i<10&&PVP.parts.length<90;i++)PVP.parts.push({x:f.x,y:f.y,vx:R(-90,90),vy:R(-90,90),t:.35,col:f.c.c,r:3})}
+ const fm=Math.hypot(fx,fy)||1;f.x+=fx/fm*f.sp*.92*dt;f.y+=fy/fm*f.sp*.92*dt;f.face=tgt.x<f.x?-1:1}
+function pvpUpdate(dt){
+ if(!PVP||PVP.over)return;
+ PVP.t+=dt;PVP.frames++;PVP.ft+=dt/SPEED;
+ if(PVP.ft>=1){PVP.fps=Math.round(PVP.frames/PVP.ft);PVP.frames=0;PVP.ft=0}
+ const me=PVP.me;
+ let mx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),my=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
+ if(joy&&(joy.dx||joy.dy)){mx=joy.dx;my=joy.dy}
+ if(AUTO||PVP.mode.startsWith("demo")){const tgt=pvpNearest(me,PVP.foes);if(tgt){const d=dist(me,tgt),want=210;
+  mx=(tgt.x-me.x)/(d||1)*(d>want?1:-.7)+Math.sin(PVP.t*1.7)*.5;
+  my=(tgt.y-me.y)/(d||1)*(d>want?1:-.7)+Math.cos(PVP.t*1.3)*.5}}
+ const mm=Math.hypot(mx,my);
+ if(mm>0&&me.hp>0){me.x+=mx/Math.max(mm,1)*me.sp*dt;me.y+=my/Math.max(mm,1)*me.sp*dt;me.face=mx<0?-1:1}
+ for(const f of PVP.allies.slice(1))if(f.hp>0)pvpAiMove(f,PVP.foes,dt);
+ for(const f of PVP.foes)if(f.hp>0)pvpAiMove(f,PVP.allies,dt);
+ for(const f of[...PVP.allies,...PVP.foes]){f.x=Math.max(20,Math.min(W-20,f.x));f.y=Math.max(96,Math.min(H-20,f.y));
+  f.ifr-=dt;f.flash-=dt;if(f.regen&&f.hp>0)f.hp=Math.min(f.max,f.hp+f.regen*dt)}
+ for(const f of[...PVP.allies,...PVP.foes]){if(f.hp<=0)continue;
+  const foes=f.team?PVP.allies:PVP.foes,tgt=pvpNearest(f,foes);if(!tgt)continue;
+  f.atkT-=dt;
+  if(f.atkT<=0&&dist(f,tgt)<360){f.atkT=f.cd*(f===me?1:1.25);
+   const dx=tgt.x-f.x,dy=tgt.y-f.y,m=Math.hypot(dx,dy)||1,sp=f===me?560:430;
+   PVP.pr.push({x:f.x,y:f.y,vx:dx/m*sp,vy:dy/m*sp,dmg:f.dmg,col:f.c.c,r:5,t:1.4,from:f,target:tgt})}
+  f.skillT-=dt;
+  if(f.skillT<=0&&dist(f,tgt)<380){f.skillT=R(3.4,4.6);
+   for(let i=-1;i<=1;i++){const a=Math.atan2(tgt.y-f.y,tgt.x-f.x)+i*.22;
+    PVP.pr.push({x:f.x,y:f.y,vx:Math.cos(a)*400,vy:Math.sin(a)*400,
+     dmg:f.dmg*(f===me?1.5:1.05),col:"#ffe066",r:8,t:1.4,from:f,target:tgt})}
+   if(PVP.nums.length<40)PVP.nums.push({x:f.x,y:f.y-34,t:.9,txt:"💥 技能！",col:"#ffe066"})}}
+ for(const q of PVP.pr){q.x+=q.vx*dt;q.y+=q.vy*dt;q.t-=dt;
+  if(q.t>0&&q.target.hp>0&&Math.hypot(q.x-q.target.x,q.y-q.target.y)<q.target.r+q.r){q.t=0;pvpHurt(q.target,q.from,q.dmg,q.col)}}
+ PVP.pr=PVP.pr.filter(q=>q.t>0);
+ for(const q of PVP.parts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.t-=dt}PVP.parts=PVP.parts.filter(q=>q.t>0);
+ for(const n of PVP.nums){n.y-=34*dt;n.t-=dt}PVP.nums=PVP.nums.filter(n=>n.t>0);
+ if(PVP.t>=PVP.limit){
+  const a=PVP.allies.reduce((s,f)=>s+Math.max(0,f.hp)/f.max,0),
+        b=PVP.foes.reduce((s,f)=>s+Math.max(0,f.hp)/f.max,0);
+  pvpEnd(a>=b)}
+}
+function pvpEnd(won){
+ if(!PVP||PVP.settled)return;PVP.over=true;PVP.settled=true;
+ if(PVP.mode.startsWith("demo")){demoEnd(won);return} // Demo 獨立，唔掂真存檔
+ const foe=PVP.foe,oppElo=Math.round(PVP.foes.reduce((s,f)=>s+f.snap.elo,0)/PVP.foes.length);
+ const rankBefore=pvpRank(SAVE.pvp.elo);
+ const delta=PVP.mode==="spar"?0:pvpEloDelta(SAVE.pvp.elo,oppElo,won);
+ SAVE.pvp.elo=Math.max(100,SAVE.pvp.elo+delta);
+ balRecord("pvp",PVP.me.c.id,won,PVP.t,PVP.me.snap.gear);
+ const friend=(SAVE.pvp.friends||[]).find(f=>f.name===foe.snap.name);
+ if(friend){won?friend.w=(friend.w||0)+1:friend.l=(friend.l||0)+1;
+  if(PVP.mode!=="spar")friend.elo=Math.max(100,friend.elo-delta)}
+ const wasNemesis=!!SAVE.pvp.nemesis[foe.snap.name];
+ if(!won&&PVP.mode==="duel")SAVE.pvp.nemesis[foe.snap.name]=(SAVE.pvp.nemesis[foe.snap.name]||0)+1;
+ if(won&&wasNemesis)delete SAVE.pvp.nemesis[foe.snap.name];
+ if(PVP.mode==="daily"&&won){SAVE.pvp.daily=new Date().toISOString().slice(0,10);
+  if(!SAVE.pvp.ach.daily){SAVE.pvp.ach.daily=1;SAVE.points+=10}}
+ let reward="",nextMode=null;
+ const jadeBase=Math.max(2,Math.round((6+Math.max(0,oppElo-900)/60)*balRewardMul()*Math.max(.5,Math.min(1.5,1+(oppElo-(SAVE.pvp.elo-delta))/300)))); // 打弱者獎勵打折，防刷玉通脹
+ if(won){SAVE.pvp.wins++;SAVE.pvp.streak++;SAVE.pvp.bestStreak=Math.max(SAVE.pvp.bestStreak,SAVE.pvp.streak);
+  let jade=jadeBase*(PVP.mode==="team"?2:1);
+  if(PVP.mode==="gauntlet"){PVP.carry+=jade;
+   SAVE.pvp.bestGauntlet=Math.max(SAVE.pvp.bestGauntlet||0,PVP.round);
+   reward="🏯 擂台第 "+PVP.round+" 場勝！累積獎勵 "+PVP.carry+" 玉（繼續守擂定見好就收？）";
+   nextMode={mode:"gauntlet",round:PVP.round+1,carry:PVP.carry}}
+  else if(PVP.mode==="tourney"&&PVP.round<3){PVP.carry+=jade;
+   reward="🏆 晉級"+["","四強","決賽"][PVP.round]+"！累積 "+PVP.carry+" 玉（其他場次 AI 已打完）";
+   nextMode={mode:"tourney",round:PVP.round+1,carry:PVP.carry}}
+  else if(PVP.mode==="tourney"){jade=PVP.carry+jade*3;SAVE.pvp.titles=(SAVE.pvp.titles||0)+1;
+   SAVE.points+=jade;reward="👑 錦標賽冠軍！大獎 +"+jade+" 玉，冠軍次數 "+SAVE.pvp.titles}
+  else{SAVE.points+=jade;reward="🟢 +"+jade+" 玉"}
+  if(!nextMode&&Math.random()<.45){const it=rollLoot(Math.max(1,Math.min(95,Math.round((oppElo-760)/10))),oppElo>=1200?"rare":"magic");
+   if(SAVE.loot.bag.length<24){SAVE.loot.bag.push(it);reward+="・🎒 掉落 "+it.g+it.name}
+   else{SAVE.points+=lootValue(it);reward+="・背包滿，掉落自動賣 +"+lootValue(it)+" 玉"}}}
+ else{SAVE.pvp.losses++;SAVE.pvp.streak=0;
+  if(PVP.carry>0){SAVE.points+=PVP.carry;reward="結算累積獎勵 +"+PVP.carry+" 玉。"}
+  reward+="輸咗唔扣玉唔掉裝，換件裝再嚟"}
+ if(won&&wasNemesis){SAVE.points+=jadeBase;reward+="・🗡 復仇獎勵雙倍 +"+jadeBase+" 玉"}
+ if(won&&PVP.mode==="daily"){SAVE.points+=jadeBase;reward+="・📅 每日挑戰雙倍 +"+jadeBase+" 玉"}
+ const achGot=pvpCheckAch(won,oppElo,wasNemesis);
+ if(achGot.length)reward+="・🏅 成就解鎖："+achGot.join("、");
+ SAVE.pvp.title=SAVE.pvp.elo>=1500?"👑 玉王":SAVE.pvp.elo>=1200?"💠 藍玉":(SAVE.pvp.titles?"🏆 冠軍":"");
+ SAVE.balance.jadePvp=(SAVE.balance.jadePvp||0)+(won?jadeBase:0);
+ persist();
+ PVP.next=nextMode;
+ const mn={duel:"1v1",gauntlet:"擂台",tourney:"錦標賽",team:"3v3",daily:"每日挑戰",spar:"切磋（唔扣分）"}[PVP.mode];
+ document.getElementById("ovT").textContent=won?"🏆 "+mn+"勝利！":"⚔ "+mn+"落敗";
+ document.getElementById("ovS").innerHTML=
+  "對手："+PVP.foes.map(f=>f.c.g+" <b>"+f.snap.name+"</b>・"+f.c.n+"・ELO "+f.snap.elo).join("、")+"<br>"+
+  "你嘅 ELO "+(delta>=0?"+":"")+delta+" → <b>"+SAVE.pvp.elo+"</b>・"+pvpRank(SAVE.pvp.elo)+"<br>"+
+  reward+"<br>戰績 "+SAVE.pvp.wins+" 勝 "+SAVE.pvp.losses+" 負・連勝 "+SAVE.pvp.streak+
+  (SAVE.pvp.streak>=3?" "+"🔥".repeat(Math.min(5,SAVE.pvp.streak)):"")+"<br>"+
+  "⏱ 戰鬥 "+PVP.t.toFixed(1)+" 秒・你造成傷害 "+Math.round(PVP.dmgDealt||0)+"・承受 "+Math.round(PVP.dmgTaken||0)+"<br>"+
+  (pvpRank(SAVE.pvp.elo)!==rankBefore?"🎉 <b>段位晉級："+rankBefore+" → "+pvpRank(SAVE.pvp.elo)+"</b><br>":"")+
+  "你著緊嘅裝備就係你嘅實力——打怪掉好裝，返嚟挑戰更高分對手。";
+ document.getElementById("again").textContent=nextMode?(PVP.mode==="gauntlet"?"🏯 繼續守擂":"🏆 打下一輪"):"⚔ 再打一場";
+ const shareBtn=document.getElementById("ovRoute");
+ shareBtn.style.display="";shareBtn.textContent="📋 複製戰報";
+ shareBtn.onclick=()=>{const txt="⚔ 夜獵競技場"+(won?"勝利":"落敗")+"！對手 "+foe.snap.name+"（ELO "+foe.snap.elo+"），我嘅 ELO "+SAVE.pvp.elo+" "+pvpRank(SAVE.pvp.elo)+"，戰績 "+SAVE.pvp.wins+"勝"+SAVE.pvp.losses+"負，連勝 "+SAVE.pvp.streak+"。自己砌嘅裝備打贏嘅，先至爽。";
+  if(navigator.clipboard)navigator.clipboard.writeText(txt);
+  shareBtn.textContent="✅ 已複製，貼出去炫耀啦"};
+ document.getElementById("change").textContent=nextMode?"見好就收，返主頁":"返主頁";
+ document.getElementById("over").style.display="grid";
+}
+function pvpDraw(){
+ ctx.fillStyle="#120e24";ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle="rgba(255,224,102,.10)";ctx.lineWidth=1;
+ for(let x=0;x<W;x+=44){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
+ for(let y=0;y<H;y+=44){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+ ctx.strokeStyle="rgba(255,224,102,.4)";ctx.lineWidth=2;
+ ctx.beginPath();ctx.arc(W/2,H/2,Math.min(W,H)*.34,0,7);ctx.stroke();
+ if(!PVP)return;
+ const bar=(list,x,w,col,align,label)=>{
+  const hp=list.reduce((s,f)=>s+Math.max(0,f.hp),0),max=list.reduce((s,f)=>s+f.max,0);
+  ctx.fillStyle="rgba(0,0,0,.6)";ctx.fillRect(x,44,w,14);
+  ctx.fillStyle=col;ctx.fillRect(x,44,w*Math.max(0,hp/max),14);
+  ctx.fillStyle="#fff";ctx.font="bold 11px sans-serif";ctx.textAlign=align;
+  ctx.fillText(label,align==="left"?x:x+w,72);ctx.textAlign="left"};
+ bar(PVP.allies,12,W/2-52,"#4ade80","left",
+  PVP.me.c.g+" 你・"+PVP.me.c.n+"・ELO "+SAVE.pvp.elo+" "+pvpRank(SAVE.pvp.elo));
+ bar(PVP.foes,W/2+40,W/2-52,"#ff4757","right",
+  PVP.foes.map(f=>f.c.g+f.snap.name).join(" ")+"・ELO "+PVP.foe.snap.elo);
+ ctx.fillStyle="#ffe066";ctx.font="bold 15px sans-serif";ctx.textAlign="center";
+ ctx.fillText("VS "+Math.max(0,Math.ceil(PVP.limit-PVP.t))+"s",W/2,58);ctx.textAlign="left";
+ if(PVP.mode.startsWith("demo")&&DEMO){ // Demo 大字：企隔籬都睇得明
+  ctx.fillStyle="rgba(0,0,0,.55)";ctx.fillRect(0,78,W,34);
+  ctx.fillStyle="#ffe066";ctx.font="bold 19px sans-serif";ctx.textAlign="center";
+  ctx.fillText((PVP.mode==="demo1"?"① 初級裝備切磋":"③ 著新裝再戰")+"・你 DPS "+DEMO.dpsNow+" vs 對手 DPS "+DEMO.foeDps,W/2,102);
+  ctx.textAlign="left"}
+ for(const q of PVP.pr){ctx.fillStyle=q.col;ctx.beginPath();ctx.arc(q.x,q.y,q.r,0,7);ctx.fill()}
+ for(const q of PVP.parts){ctx.globalAlpha=Math.min(1,q.t*2.4);ctx.fillStyle=q.col;ctx.beginPath();ctx.arc(q.x,q.y,q.r,0,7);ctx.fill();ctx.globalAlpha=1}
+ for(const f of[...PVP.foes,...PVP.allies]){
+  if(f.hp<=0){ctx.globalAlpha=.35;ctx.font="30px serif";ctx.textAlign="center";
+   ctx.fillText("💀",f.x,f.y+10);ctx.textAlign="left";ctx.globalAlpha=1;continue}
+  if(f.ifr>0&&Math.floor(PVP.t*14)%2)ctx.globalAlpha=.45;
+  ctx.font="38px serif";ctx.textAlign="center";ctx.fillText(f.c.g,f.x,f.y+13);ctx.textAlign="left";ctx.globalAlpha=1;
+  ctx.strokeStyle=f.flash>0?"#fff":f.team?"#ff4757":"#4ade80";ctx.lineWidth=2.4;
+  ctx.beginPath();ctx.arc(f.x,f.y,f.r+6,0,7);ctx.stroke();
+  ctx.fillStyle="rgba(0,0,0,.55)";ctx.fillRect(f.x-24,f.y-f.r-16,48,5);
+  ctx.fillStyle=f.team?"#ff4757":"#4ade80";ctx.fillRect(f.x-24,f.y-f.r-16,48*Math.max(0,f.hp/f.max),5);
+  ctx.fillStyle="#fff";ctx.font="bold 10px sans-serif";ctx.textAlign="center";
+  ctx.fillText(f.snap.name,f.x,f.y+f.r+20);ctx.textAlign="left"}
+ ctx.font="bold 14px sans-serif";ctx.textAlign="center";
+ for(const n of PVP.nums){ctx.globalAlpha=Math.min(1,n.t*1.6);ctx.fillStyle=n.col;ctx.fillText(n.txt,n.x,n.y)}
+ ctx.globalAlpha=1;ctx.textAlign="left";
+}
+window.__pvp=()=>PVP?{mode:PVP.mode,round:PVP.round,t:+PVP.t.toFixed(1),
+ meHp:Math.ceil(PVP.me.hp),foeHp:Math.ceil(PVP.foe.hp),allies:PVP.allies.filter(f=>f.hp>0).length,
+ foes:PVP.foes.filter(f=>f.hp>0).length,foe:PVP.foe.snap.name,foeElo:PVP.foe.snap.elo,
+ over:PVP.over,fps:PVP.fps,elo:SAVE.pvp.elo,wins:SAVE.pvp.wins,losses:SAVE.pvp.losses,
+ streak:SAVE.pvp.streak,carry:PVP.carry,next:!!PVP.next}:null;
+
+// ===== PvP 擴充（2026-12-22 Hector 授權主動加做）：排行榜/宿敵/每日挑戰/成就稱號/賽季/戰報 =====
+function pvpEnsure(){const P=SAVE.pvp;
+ P.season=P.season||1;P.seasonStart=P.seasonStart||Date.now();
+ P.nemesis=P.nemesis||{};P.ach=P.ach||{};P.daily=P.daily||"";P.title=P.title||"";
+ if(Date.now()-P.seasonStart>30*864e5){ // 賽季軟重置：ELO 向 1000 收縮一半，唔清零
+  P.elo=Math.round(1000+(P.elo-1000)/2);P.season++;P.seasonStart=Date.now();
+  balLog("賽季 "+P.season+" 開始，ELO 軟重置至 "+P.elo)}}
+function balLog(msg){const B=SAVE.balance;B.log=B.log||[];
+ B.log.push(new Date().toISOString().slice(0,10)+" "+msg);B.log=B.log.slice(-12)}
+function balAnomaly(){const B=SAVE.balance,r=B.recent||[];
+ if(r.length>=10&&(r.every(x=>x)||r.every(x=>!x)))
+  return "⚠ 異常：近10場全"+(r[0]?"勝":"負")+"，配對已自動"+(r[0]?"升":"降")+"難度";
+ if((B.jadePvp||0)>400)return "⚠ 經濟：競技場玉產出累積 "+B.jadePvp+"，獎勵縮放監察中";
+ return ""}
+const PVP_ACH=[
+ ["first","🏅 首勝","贏第一場競技場",5],["streak5","🔥 五連勝","連勝 5 場",15],
+ ["streak10","🌋 十連勝","連勝 10 場",40],["upset","⚡ 越級挑戰","贏 ELO 高你 150+ 嘅對手",20],
+ ["champ","👑 錦標賽冠軍","贏一次錦標賽",30],["gaunt5","🏯 守擂五場","擂台連勝 5 場",25],
+ ["elo1200","💠 藍玉之證","ELO 達到 1200",20],["elo1500","👑 玉王之證","ELO 達到 1500",60],
+ ["revenge","🗡 復仇成功","贏返曾經輸俾佢嘅宿敵",15],["daily","📅 每日挑戰者","完成一次每日挑戰",10]];
+function pvpCheckAch(won,oppElo,wasNemesis){
+ const P=SAVE.pvp,got=[];
+ const unlock=(id)=>{if(!P.ach[id]){const a=PVP_ACH.find(x=>x[0]===id);
+  P.ach[id]=1;SAVE.points+=a[3];got.push(a[1]+" +"+a[3]+"玉")}};
+ if(won&&P.wins>=1)unlock("first");
+ if(P.streak>=5)unlock("streak5");if(P.streak>=10)unlock("streak10");
+ if(won&&oppElo-SAVE.pvp.elo>=120)unlock("upset");
+ if((P.titles||0)>=1)unlock("champ");
+ if((P.bestGauntlet||0)>=5)unlock("gaunt5");
+ if(P.elo>=1200)unlock("elo1200");if(P.elo>=1500)unlock("elo1500");
+ if(won&&wasNemesis)unlock("revenge");
+ return got}
+function pvpLeaderboard(){
+ const rows=PVP_NAMES.slice(0,14).map((n,i)=>({name:n,elo:820+i*65+((n.charCodeAt(0)*37)%50)}));
+ rows.push({name:"你 ⭐",elo:SAVE.pvp.elo,me:true});
+ rows.sort((a,b)=>b.elo-a.elo);
+ return "🏆 排行榜（AI 榜，格式預留真人榜）<br>"+rows.map((r,i)=>
+  (i+1)+". "+(r.me?"<b>"+r.name+"</b>":r.name)+" ELO "+r.elo+" "+pvpRank(r.elo)).join("<br>")}
+function pvpDailyOpp(){
+ const day=new Date().toISOString().slice(0,10);
+ let seed=0;for(const ch of day)seed=seed*31+ch.charCodeAt(0);
+ const elo=SAVE.pvp.elo+120;
+ const o=pvpMakeOpponent(elo);o.name="📅 今日強敵・"+PVP_NAMES[seed%PVP_NAMES.length];
+ o.daily=day;return o}
+function pvpCompare(o){
+ const mine=lootStats(),os=pvpStatsFrom(o.gear),mc=CLASSES[SAVE.pvp.cls||0],oc=CLASSES[o.cls];
+ const rows=[["DPS",estDps(mine),Math.round(30*oc.dmg*os.dmg/(oc.cd*os.cd)*(1+os.crit))],
+  ["生命",mc.hp+mine.life,oc.hp+os.life],
+  ["抗性%",Math.min(75,Math.round((1-mine.taken)*100)),Math.min(75,Math.round((1-os.taken)*100))],
+  ["移速",Math.round(mc.sp*mine.sp),Math.round(oc.sp*os.sp)]];
+ return "📊 你 vs 對手："+rows.map(([n,a,b])=>n+" "+a+(a>b?"✅":a<b?"❌":"➖")+b).join("・")}
+
+// ===== 好友 + 切磋 + 約戰（2026-12-22 Hector：面對面約戰好重要）=====
+// 好友 = 快照格式 {name,cls,gear,elo,ai,w,l}，AI 好友同將來真人好友同一格式。
+// 切磋唔扣 ELO（友誼賽），約戰計分；勝負紀錄入好友頁，宿敵感。
+// 約戰連結 URL=state：?challenge=<base64 快照>，真人撳連結入同一場（今次本地證明流程）。
+function pvpFriendsEnsure(){const P=SAVE.pvp;
+ if(!Array.isArray(P.friends)||!P.friends.length){
+  P.friends=["阿強","小玉","夜行者"].map((n,i)=>{
+   const o=pvpMakeOpponent(950+i*110);o.name=n;o.w=0;o.l=0;return o});
+  persist()}
+ return P.friends}
+function pvpChallengeLink(snap){
+ const code=btoa(unescape(encodeURIComponent(JSON.stringify(
+  {name:snap.name,cls:snap.cls,gear:snap.gear,elo:snap.elo}))));
+ return location.origin+location.pathname+"?challenge="+code}
+function pvpFriendsHtml(){
+ const fr=pvpFriendsEnsure();
+ const rows=[...fr].sort((a,b)=>b.elo-a.elo);
+ return `<div class="lootdetail" style="margin-top:10px"><b>👥 好友</b>（切磋唔扣 ELO，約戰計分）<br>`+
+  rows.map(f=>{const c=CLASSES[f.cls];
+   return `${c.g} <b>${f.name}</b>・${c.n}・ELO ${f.elo} ${pvpRank(f.elo)}・你 vs 佢 ${f.w||0}勝${f.l||0}負<br>`+
+   `<small>${f.gear.map(it=>`<span style="color:${LOOT_RAR[it.rarity].c}">${it.g}${it.name}</span>`).join(" ")}</small><br>`+
+   `<button class="lootact" data-spar="${f.name}">🤝 切磋</button>`+
+   `<button class="lootact" data-challenge="${f.name}">⚔ 約戰（計分）</button>`+
+   `<button class="lootact" data-link="${f.name}">🔗 約戰連結</button>`}).join("<br>")+
+  `<br><input id="friendName" placeholder="輸入好友名字/代碼加好友" maxlength="16" style="background:#101736;color:#eef;border:1px solid #3a4780;border-radius:999px;padding:6px 12px;max-width:62%;min-width:0">`+
+  `<button class="lootact" id="addFriend">➕ 加好友</button>`+
+  `<br><small>好友榜：你 ELO ${SAVE.pvp.elo}，好友最高 ${Math.max(...fr.map(f=>f.elo))}——砌好裝，踩佢上位。</small></div>`}
+function pvpBindFriends(){
+ document.querySelectorAll("[data-spar]").forEach(b=>b.onclick=()=>{
+  const f=pvpFriendsEnsure().find(x=>x.name===b.dataset.spar);
+  if(f)pvpStart([f],"spar",1,0)});
+ document.querySelectorAll("[data-challenge]").forEach(b=>b.onclick=()=>{
+  const f=pvpFriendsEnsure().find(x=>x.name===b.dataset.challenge);
+  if(f)pvpStart([f],"duel",1,0)});
+ document.querySelectorAll("[data-link]").forEach(b=>b.onclick=()=>{
+  const f=pvpFriendsEnsure().find(x=>x.name===b.dataset.link);if(!f)return;
+  const link=pvpChallengeLink(f);
+  if(navigator.clipboard)navigator.clipboard.writeText(link);
+  b.textContent="✅ 連結已複製，send 俾朋友約戰"});
+ const add=document.getElementById("addFriend");
+ if(add)add.onclick=()=>{const inp=document.getElementById("friendName");
+  const name=(inp.value||"").trim();if(!name)return;
+  if(pvpFriendsEnsure().some(f=>f.name===name)){inp.value="";inp.placeholder="已經係好友";return}
+  const o=pvpMakeOpponent(SAVE.pvp.elo+Math.round(R(-80,80)));
+  o.name=name;o.w=0;o.l=0;SAVE.pvp.friends.push(o);persist();pvpRender()}}
+
+
+// ===== Demo 介紹模式（2026-12-22 Hector：面對面即刻 Demo 俾人睇成個循環）=====
+// 流程：①初裝切磋 → ②即場掉好裝+對比面板 → ③著新裝再戰 → ④結算 ELO/段位/戰報。
+// 獨立記憶存檔（DEMO 物件，唔寫 localStorage），隨時重置，永遠唔污染真存檔。
+let DEMO=null;
+function demoGear(ilvl,rar){return ["weapon","armour","jewellery"].map(slot=>{
+ for(let i=0;i<40;i++){const it=rollLoot(ilvl,rar);if(it.slot===slot)return it}
+ const it=rollLoot(ilvl,rar);it.slot=slot;return it})}
+function demoDps(cls,gear){const s=pvpStatsFrom(gear),c=CLASSES[cls];
+ return Math.round(30*c.dmg*s.dmg/(c.cd*s.cd)*(1+s.crit))}
+function demoOpen(){ // 30 秒入戰鬥：撳掣即入引導第一步
+ DEMO={step:1,elo:1000,wins:0,losses:0,cls:SAVE.pvp.cls||0,
+  myGear:demoGear(4,"magic"),foe:null,drop:null,dpsNow:0,foeDps:0,mySnap:null};
+ DEMO.foe=pvpMakeOpponent(1060);DEMO.foe.name="介紹對手・阿強";
+ demoScreen1()}
+function demoBox(html){document.getElementById("arena").style.display="grid";
+ document.getElementById("arenaBox").innerHTML=html}
+function demoBig(s){return `<div style="font-size:21px;line-height:1.55;font-weight:700">${s}</div>`}
+function demoBtn(id,label){return `<button class="lootact" id="${id}" style="font-size:19px;padding:12px 22px;margin:8px 4px">${label}</button>`}
+function demoGearHtml(gear){return gear.map(it=>
+ `<span style="color:${LOOT_RAR[it.rarity].c};font-size:17px">${it.g} ${it.name}</span> <small>ilvl${it.ilvl}（${it.affixes.map(a=>a.txt).join("、")||"冇詞綴"}）</small>`).join("<br>")}
+function demoScreen1(){
+ const myDps=demoDps(DEMO.cls,DEMO.myGear),foeDps=demoDps(DEMO.foe.cls,DEMO.foe.gear);
+ DEMO.dpsNow=myDps;DEMO.foeDps=foeDps;
+ demoBox(`<h2 style="font-size:30px">🎬 Demo 介紹模式</h2><div style="background:#2a2300;border:1px solid #7a5c00;border-radius:10px;padding:8px 12px;font-size:15px">🎤 講者提示：「呢個遊戲唔使課金買數值，裝備自己打、自己砌。而家俾你睇成個循環，三分鐘。」</div>`+
+  demoBig(`呢個遊戲一句講晒：<span style="color:#ffe066">打怪掉裝 → 砌強自己 → 打贏人上位。</span><br>而家即場示範俾你睇，唔使解釋。`)+
+  `<div class="lootdetail" style="margin-top:12px;font-size:17px"><b>① 初級裝備切磋</b>（輸贏唔重要，睇數值）<br>`+
+  `你嘅初裝 DPS <b style="font-size:24px">${myDps}</b><br>${demoGearHtml(DEMO.myGear)}<br><br>`+
+  `對手 ${CLASSES[DEMO.foe.cls].g} ${DEMO.foe.name}・ELO ${DEMO.foe.elo}・DPS <b style="font-size:24px">${foeDps}</b><br>${demoGearHtml(DEMO.foe.gear)}</div>`+
+  demoBtn("demoFight1","⚔ 即刻開打（拖動走位，自動攻擊）")+
+  demoBtn("demoExit","退出 Demo")+
+  `<br><small>Demo 獨立存檔，唔影響你嘅真進度；隨時可以重置再示範。</small>`);
+ document.getElementById("demoFight1").onclick=()=>{
+  DEMO.mySnap={name:"你（Demo）",cls:DEMO.cls,gear:DEMO.myGear,elo:DEMO.elo,ai:false};
+  pvpStart([DEMO.foe],"demo1",1,0)};
+ document.getElementById("demoExit").onclick=demoExit}
+function demoEnd(won){ // Demo 結算：只動 DEMO，唔掂 SAVE
+ const delta=pvpEloDelta(DEMO.elo,DEMO.foe.elo,won);
+ DEMO.elo=Math.max(100,DEMO.elo+delta);won?DEMO.wins++:DEMO.losses++;
+ if(PVP.mode==="demo1"){demoScreen2(won,delta);return}
+ demoScreen4(won,delta)}
+function demoScreen2(won,delta){ // ② 即場掉好裝 + 對比
+ let drop=null,best=-1;
+ for(let i=0;i<60;i++){const cand=demoGear(48,"rare");
+  const d=demoDps(DEMO.cls,cand);if(d>best){best=d;drop=cand}}
+ DEMO.drop=drop;const oldDps=demoDps(DEMO.cls,DEMO.myGear),newDps=best;
+ const oldS=pvpStatsFrom(DEMO.myGear),newS=pvpStatsFrom(drop);
+ DEMO.oldDps=oldDps;DEMO.newDps=newDps;
+ demoBox(`<h2 style="font-size:30px">${won?"🏆 第一場贏咗":"⚔ 第一場輸咗"}（唔重要）</h2><div style="background:#2a2300;border:1px solid #7a5c00;border-radius:10px;padding:8px 12px;font-size:15px">🎤 講者提示：「頭先嗰套係初裝。而家打怪掉咗新裝——每件都係隨機生成，詞綴唔同，名都唔同。睇 DPS 跳幾多。」</div>`+
+  demoBig(`重點嚟啦：<span style="color:#ffe066">打怪掉咗一套好裝！</span>裝備係隨機生成——底材×詞綴×階級，每件都唔同。`)+
+  `<div class="lootdetail" style="margin-top:12px;font-size:18px"><b>② 新裝備掉落</b><br>${demoGearHtml(drop)}<br><br>`+
+  `📊 DPS <b style="font-size:26px">${oldDps} → <span style="color:#4ade80">${newDps}</span></b>（+${Math.round((newDps/oldDps-1)*100)}%）<br>`+
+  `❤ 生命加成 ${oldS.life} → <b>${newS.life}</b>・🛡 抗性 ${resText(oldS.taken)} → <b>${resText(newS.taken)}</b><br>`+
+  `<small>面板即時重算，唔使估——著咗就知強咗幾多。呢個就係砌裝嘅快感。</small></div>`+
+  demoBtn("demoWear","👕 著新裝，再打同一對手")+
+  demoBtn("demoReset","🔄 重置 Demo")+
+  demoBtn("demoExit","退出"));
+ document.getElementById("demoWear").onclick=()=>{
+  DEMO.myGear=DEMO.drop;DEMO.dpsNow=DEMO.newDps;
+  DEMO.mySnap={name:"你（Demo）",cls:DEMO.cls,gear:DEMO.myGear,elo:DEMO.elo,ai:false};
+  pvpStart([DEMO.foe],"demo2",1,0)};
+ document.getElementById("demoReset").onclick=demoOpen;
+ document.getElementById("demoExit").onclick=demoExit}
+function demoScreen4(won,delta){ // ④ 結算 ELO/段位/戰報
+ const report="🎬 夜獵 Demo：初裝 DPS "+DEMO.oldDps+" 打第一場，掉裝後 DPS "+DEMO.newDps+
+  "（+"+Math.round((DEMO.newDps/DEMO.oldDps-1)*100)+"%），再戰"+(won?"勝利":"落敗")+
+  "，ELO "+DEMO.elo+" "+pvpRank(DEMO.elo)+"。打怪掉裝、砌強自己、打贏人上位——自己砌嘅裝備打贏嘅，先至爽。";
+ demoBox(`<h2 style="font-size:32px">${won?"🏆 著新裝，贏返！":"⚔ 仲差少少"}</h2><div style="background:#2a2300;border:1px solid #7a5c00;border-radius:10px;padding:8px 12px;font-size:15px">🎤 講者提示：「同一對手，換套裝就唔同結果。呢個就係點解人會一直刷裝——為咗贏人上位。你自己試下？」</div>`+
+  demoBig(`成個循環就係咁：<span style="color:#ffe066">掉裝 → 變強 → 再戰 → 上位。</span><br>`+
+  `DPS ${DEMO.oldDps} → <span style="color:#4ade80">${DEMO.newDps}</span>，數值差異即時可見，唔係感覺，係數字。`)+
+  `<div class="lootdetail" style="margin-top:12px;font-size:19px"><b>④ 結算</b><br>`+
+  `ELO ${delta>=0?"+":""}${delta} → <b style="font-size:26px">${DEMO.elo}</b>・${pvpRank(DEMO.elo)}<br>`+
+  `戰績 ${DEMO.wins} 勝 ${DEMO.losses} 負・對手 ${DEMO.foe.name} ELO ${DEMO.foe.elo}<br>`+
+  `<small>正式遊戲入面：裝備自己打、自己砌、自己買；ELO 段位由凡人到玉帝，差距唔壓平，強者有舞台。</small></div>`+
+  demoBtn("demoShare","📋 複製戰報")+
+  demoBtn("demoPlayLink","🔗 複製試玩連結（俾對方自己玩）")+
+  demoBtn("demoReset","🔄 再 Demo 一次")+
+  demoBtn("demoExit","完成，返主頁"));
+ document.getElementById("demoShare").onclick=e=>{
+  if(navigator.clipboard)navigator.clipboard.writeText(report);
+  e.target.textContent="✅ 已複製戰報"};
+ document.getElementById("demoPlayLink").onclick=e=>{
+  const link=location.origin+location.pathname+"?demo=1";
+  if(navigator.clipboard)navigator.clipboard.writeText(link);
+  e.target.textContent="✅ 連結已複製，send 俾佢自己 Demo"};
+ document.getElementById("demoReset").onclick=demoOpen;
+ document.getElementById("demoExit").onclick=demoExit}
+function demoExit(){DEMO=null;PVP=null;
+ document.getElementById("arena").style.display="none";
+ document.getElementById("over").style.display="none";
+ document.getElementById("back").style.display="none";
+ renderHome();document.getElementById("sel").style.display="block"}
+window.__demo=()=>DEMO?{step:DEMO.step,elo:DEMO.elo,wins:DEMO.wins,losses:DEMO.losses,
+ dpsNow:DEMO.dpsNow,foeDps:DEMO.foeDps,oldDps:DEMO.oldDps||null,newDps:DEMO.newDps||null,
+ foe:DEMO.foe?DEMO.foe.name:null}:null;
+
+// autotest hook: ?auto=1&class=0&branch=0  -> window.__state()
+window.__state=()=>S?{cls:S.c.id,branch:S.bi,t:+S.t.toFixed(1),kills:S.kills,hp:Math.ceil(S.p.hp),max:S.p.max,lv:S.lv,fps:S.fps,enemies:S.en.length,minions:S.min.length,over:S.over,bossSpawned:S.bossSpawned,bossKilled:S.bossKilled,win:S.win,evo:S.evo,picks:S.picks,hybrid:S.hybrid?S.hybrid.id+"Lv"+S.hybrid.lv:null,hitTaken:Math.round(S.hitTaken),map:S.mi,stage:S.stage,bosses:S.bosses,revives:S.revives,bestStage:SAVE.bestStage,types:[...S.seenTypes],named:[...S.seenNamed],bossName:S.bossName||null,place:placeName(S.stage),earned:S.earned,points:SAVE.points,route:routeOwned(S.c.id),equip:Object.keys(SAVE.equip),npc:Object.assign({},SAVE.npc),equipNew:S.equipNew?S.equipNew.id:null,pierce:S.bonus.pierce,heal:+S.bonus.heal.toFixed(2),minDmg:+S.bonus.minDmg.toFixed(2),minCap:S.bonus.minCap,taken:+S.bonus.taken.toFixed(2),thorns:S.thorns,dot:+S.bonus.dot.toFixed(2),slowR:+S.bonus.slowR.toFixed(2),cdMul:+S.cdMul.toFixed(3),chain:S.bonus.chain,freeze:S.bonus.freeze,burn:+S.bonus.burn.toFixed(2),sp:Math.round(S.p.sp),aoeMul:+S.aoeMul.toFixed(3),lootBag:SAVE.loot.bag.length,lootWorn:Object.keys(SAVE.loot.worn).length,lootNew:S.lootNew.length,dmgMul:+S.dmgMul.toFixed(3),crit:+S.crit.toFixed(3),orbs:Object.assign({},SAVE.orbs),trial:(S.trial||[]).slice(),trialMul:S.trialMul||1,rewardMul:+rewardMul().toFixed(2),rewardAvg:+rewardAvg().toFixed(2),sound:SAVE.sound,dps:Math.round(30*S.dmgMul/S.cdMul*(1+S.crit)),surv:survNum(S.p.max,{regen:S.regen,steal:S.lifeSteal,taken:S.bonus.taken})}:null;
+const Q=new URLSearchParams(location.search);
+if(Q.get("challenge")){try{const snap=JSON.parse(decodeURIComponent(escape(atob(Q.get("challenge")))));
+ snap.ai=true;pvpOpen();pvpStart([snap],"duel",1,0)}catch(e){pvpOpen()}}
+if(Q.get("pvp")==="1")pvpOpen();
+if(Q.get("demo")==="1")demoOpen();
+if(Q.get("pvp")==="2"){pvpRender();pvpStart([pvpOffers[1]],"duel",1,0)}
+if(Q.get("pvp")==="3")pvpStartMode("gauntlet",1);
+if(Q.get("pvp")==="4")pvpStartMode("tourney",1);
+if(Q.get("pvp")==="5")pvpStartMode("team",1);
+if(Q.get("class")!==null)start(+Q.get("class"),+(Q.get("branch")||0),+(Q.get("map")||0));
+</script></body></html>
