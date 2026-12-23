@@ -16,14 +16,14 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;background:#0b0e1a;color:#eef;font-family:system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}
+html,body{height:100%;overflow:hidden;background:#100b06;color:#eef;font-family:system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}
 #cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 #hud{position:fixed;top:8px;left:8px;right:96px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none;z-index:5}
 .pill{background:rgba(16,20,40,.82);border:1px solid #334;border-radius:999px;padding:3px 8px;font-size:12px;font-weight:700;white-space:nowrap}
 #hpbar{width:64px;height:10px;background:#222a44;border-radius:99px;overflow:hidden;display:inline-block;vertical-align:middle}
 #hpfill{height:100%;background:#4ade80;width:100%}
 #back{position:fixed;top:8px;right:8px;z-index:6;background:rgba(16,20,40,.85);color:#cdd6ff;border:1px solid #445;border-radius:999px;padding:6px 12px;font-size:13px}
-#sel{position:fixed;inset:0;overflow-y:auto;background:radial-gradient(120% 90% at 50% 0%,#1b2350,#0b0e1a 70%);z-index:10;padding:18px 14px 30px}
+#sel{position:fixed;inset:0;overflow-y:auto;display:none;background:radial-gradient(120% 90% at 50% 0%,#241a0e,#100b06 70%);z-index:10;padding:14px 14px 30px;color:#e8dcc4}
 #sel h1{font-size:24px;text-align:center;letter-spacing:2px}
 #sel p{text-align:center;color:#9fb0e8;font-size:13px;margin:6px 0 14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px;max-width:860px;margin:0 auto}
@@ -69,6 +69,82 @@ html,body{height:100%;overflow:hidden;background:#0b0e1a;color:#eef;font-family:
 #arena{position:fixed;inset:0;display:none;place-items:start center;background:rgba(5,8,20,.86);z-index:13;padding:14px;overflow-y:auto}#arenaBox{width:min(640px,96vw);background:#141b3a;border:1px solid #ffe066;border-radius:18px;padding:18px;max-height:94vh;overflow-y:auto;min-width:0}#arenaBox h2{text-align:center}
 #beginner{max-width:640px;margin:0 auto 12px;background:rgba(122,92,0,.28);border:1px solid #ffe066;border-radius:14px;padding:12px 14px;text-align:center;line-height:1.7;font-size:14px}#beginner b{color:#ffe066;font-size:16px}.pill.warn{border-color:#ff9f43;color:#ffd6a5}
 #joy i{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px;background:rgba(160,180,255,.45);border-radius:50%}
+
+/* ===== 營地主頁（2026-12-23 §11：根目錄=遊戲本身，場景唔係版面）===== */
+#camp{position:fixed;inset:0;overflow:hidden;z-index:10;color:#e8dcc4;
+ font-family:"Noto Serif TC","Songti TC","PingFang TC",serif;
+ background:linear-gradient(180deg,#0d0b09 0%,#171208 34%,#241a0e 58%,#171008 78%,#0d0906 100%)}
+#campMoon{position:absolute;top:9%;right:14%;width:74px;height:74px;border-radius:50%;
+ background:radial-gradient(circle at 38% 34%,#f4ecd2,#d9c896 55%,#a98f5c 100%);
+ box-shadow:0 0 60px 18px rgba(232,213,160,.20),0 0 140px 60px rgba(232,213,160,.08)}
+#campMoon::after{content:"";position:absolute;inset:26px;border-radius:50%;background:#171208;
+ box-shadow:inset 0 0 0 2px rgba(120,96,52,.55)}
+.campMtn{position:absolute;left:0;width:100%;bottom:26%}
+#campGround{position:absolute;left:0;right:0;bottom:0;height:30%;
+ background:linear-gradient(180deg,#2a1d10,#191008 45%,#0e0905);border-top:1px solid rgba(201,162,90,.25)}
+#campFire{position:absolute;left:50%;bottom:15%;width:340px;height:200px;transform:translateX(-50%);
+ background:radial-gradient(50% 50% at 50% 60%,rgba(255,150,50,.30),rgba(255,110,30,.10) 55%,transparent 72%);
+ animation:campBreathe 3.6s ease-in-out infinite}
+@keyframes campBreathe{0%,100%{opacity:.75;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.06)}}
+.campEmber{position:absolute;bottom:16%;width:3px;height:3px;border-radius:50%;background:#ffb35c;
+ box-shadow:0 0 6px 2px rgba(255,150,60,.7);animation:campRise linear infinite;opacity:0}
+@keyframes campRise{0%{transform:translate(0,0);opacity:0}12%{opacity:.95}100%{transform:translate(var(--dx),-190px);opacity:0}}
+#campHud{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:10px 12px;z-index:5}
+#campEmblem{width:34px;height:34px;flex:none;border-radius:50%;position:relative;
+ background:radial-gradient(circle at 36% 32%,#9fd8b4,#3f7d5a 58%,#22482f);
+ box-shadow:inset 0 0 0 2px #8a6d35,0 2px 8px rgba(0,0,0,.6)}
+#campEmblem::after{content:"";position:absolute;inset:11px;border-radius:50%;background:#14100c;box-shadow:inset 0 0 0 1.5px #8a6d35}
+.cres{display:flex;align-items:center;gap:5px;background:rgba(20,14,8,.72);border:1px solid rgba(201,162,90,.45);
+ border-radius:3px;padding:4px 9px;font-size:14px;font-weight:700;letter-spacing:1px;white-space:nowrap}
+.cres small{color:#b49b6d;font-weight:400;font-size:11px}
+#campHud .sp{flex:1}
+#campHero{position:absolute;left:50%;bottom:29%;transform:translateX(-50%);z-index:3;text-align:center}
+#campFigure{width:150px;height:210px;margin:0 auto;animation:campIdle 4.4s ease-in-out infinite;
+ filter:drop-shadow(0 14px 16px rgba(0,0,0,.75))}
+@keyframes campIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+#campShadow{width:130px;height:20px;margin:-6px auto 0;border-radius:50%;
+ background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.72),transparent 70%)}
+.campArrow{position:absolute;top:42%;z-index:6;width:44px;height:72px;border:0;cursor:pointer;background:transparent;
+ color:rgba(233,217,174,.75);font-size:36px;font-family:inherit}
+.campArrow:active{color:#ffe9a8}
+#campPrev{left:0}#campNext{right:0}
+#campPlaque{position:absolute;left:50%;bottom:158px;transform:translateX(-50%);z-index:4;cursor:pointer;
+ text-align:center;padding:7px 16px 8px;min-width:210px;max-width:94vw;color:#e8dcc4;font-family:inherit;
+ background:linear-gradient(180deg,rgba(38,28,16,.92),rgba(24,17,9,.94));
+ border:1px solid #8a6d35;outline:1px solid rgba(201,162,90,.35);outline-offset:3px;border-radius:2px}
+#campClsName{font-size:23px;font-weight:900;letter-spacing:5px;color:#f0e2bc}
+#campClsRole{font-size:12px;color:#b49b6d;letter-spacing:1.5px;margin-top:2px;white-space:nowrap}
+#campDual{display:flex;justify-content:center;gap:18px;margin-top:5px;font-size:14px}
+#campDual b{font-size:18px;color:#ffe9a8}
+#campDual span{color:#b49b6d;font-size:12px;letter-spacing:1px}
+#campDetail{display:none;font-size:12px;color:#cbb483;line-height:1.6;margin-top:6px;max-width:300px}
+#campPlay{position:absolute;left:50%;bottom:80px;transform:translateX(-50%);z-index:5;cursor:pointer;
+ border:1px solid #c9a25a;border-radius:2px;background:linear-gradient(180deg,#5c431a,#3d2c10);color:#ffeec2;
+ font-family:inherit;font-size:19px;font-weight:900;letter-spacing:4px;padding:11px 34px;white-space:nowrap;max-width:94vw;
+ box-shadow:0 4px 18px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,233,168,.35)}
+#campPlay:active{transform:translateX(-50%) translateY(2px)}
+#campPlaySub{position:absolute;left:50%;bottom:60px;transform:translateX(-50%);z-index:5;
+ font-size:11.5px;color:#a68d5f;letter-spacing:1.5px;white-space:nowrap;max-width:96vw;overflow:hidden;text-overflow:ellipsis}
+#campDock{position:absolute;left:0;right:0;bottom:0;z-index:6;display:flex;
+ background:linear-gradient(180deg,rgba(30,21,11,.88),rgba(16,11,6,.97));
+ border-top:1px solid rgba(201,162,90,.5);padding:6px 2px calc(6px + env(safe-area-inset-bottom))}
+.campDockB{flex:1;min-width:0;min-height:48px;border:0;background:transparent;cursor:pointer;color:#cbb483;
+ font-family:inherit;padding:3px 0 1px;text-align:center;position:relative}
+.campDockB svg{width:25px;height:25px;display:block;margin:0 auto 2px}
+.campDockB span{font-size:12px;letter-spacing:2px;font-weight:700}
+.campDockB:active{transform:translateY(1px)}
+.campDot{position:absolute;top:2px;right:calc(50% - 18px);width:8px;height:8px;border-radius:50%;
+ background:#e8b64c;box-shadow:0 0 6px rgba(232,182,76,.9);display:none}
+@media(max-width:400px){.cres{font-size:12.5px;padding:3px 6px;gap:3px}
+ #campEmblem{width:28px;height:28px}#campEmblem::after{inset:9px}#campHud{gap:5px;padding:8px}}
+@media(min-width:760px){#campFigure{width:200px;height:280px}#campHero{bottom:21%}
+ #campPlaque{bottom:172px}#campPlay{bottom:92px;font-size:21px;padding:13px 46px}
+ #campPlaySub{bottom:70px}.campDockB svg{width:30px;height:30px}.campDockB span{font-size:13px}
+ #campMoon{width:104px;height:104px}#campMoon::after{inset:37px}}
+#selHead{display:flex;align-items:center;gap:10px;max-width:860px;margin:0 auto 12px}
+#selBack{background:linear-gradient(180deg,#3d2c10,#2a1d08);color:#ffeec2;border:1px solid #8a6d35;
+ border-radius:2px;padding:8px 16px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap}
+#selTitle{font-size:19px;font-weight:900;letter-spacing:3px;color:#f0e2bc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style></head><body>
 <canvas id="cv"></canvas>
 <div id="hud">
@@ -89,7 +165,53 @@ html,body{height:100%;overflow:hidden;background:#0b0e1a;color:#eef;font-family:
 <button id="back" style="display:none">⏹ 結算</button>
 <div id="joy"><i></i></div>
 <div id="tip"></div><div id="termTip"></div><div id="banner"></div>
-<div id="sel"><h1>夜獵・十職業</h1><p>揀地圖 → 揀職業一條路 → 開打。打贏 boss 晉級下一關，無盡殺落去；死咗都唔白死，玉同紀錄全部累積。</p>
+<div id="camp">
+ <div id="campMoon"></div>
+ <svg class="campMtn" viewBox="0 0 1000 220" preserveAspectRatio="none" style="height:30%">
+  <path d="M0 220 L120 90 L230 160 L360 40 L480 150 L600 70 L720 170 L850 60 L1000 150 L1000 220 Z" fill="#1c1409"/>
+  <path d="M0 220 L180 140 L320 200 L470 110 L640 195 L800 125 L1000 200 L1000 220 Z" fill="#120c05"/></svg>
+ <div id="campGround"></div>
+ <svg style="position:absolute;left:4%;bottom:24%;width:110px" viewBox="0 0 110 80">
+  <path d="M55 4 L104 76 L6 76 Z" fill="#241708"/><path d="M55 4 L78 76 L32 76 Z" fill="#170f05"/>
+  <path d="M55 34 L68 76 L42 76 Z" fill="#0d0803"/><circle cx="55" cy="62" r="4" fill="#ffb35c" opacity=".85"/></svg>
+ <svg style="position:absolute;right:5%;bottom:23%;width:64px" viewBox="0 0 64 110">
+  <path d="M32 2 L50 44 L40 44 L56 78 L42 78 L58 106 L6 106 L22 78 L8 78 L24 44 L14 44 Z" fill="#101a12"/>
+  <rect x="29" y="104" width="6" height="8" fill="#170f05"/></svg>
+ <div id="campFire"></div>
+ <div id="campHud"><div id="campEmblem" title="夜獵"></div>
+  <div class="cres"><small>玉</small><span id="campJade">0</span></div>
+  <div class="cres" id="campRankWrap"><small>論劍</small><span id="campRank">—</span></div>
+  <div class="sp"></div>
+  <div class="cres"><small>最高</small><span id="campBest">未出發</span></div></div>
+ <div id="campHero">
+  <svg id="campFigure" viewBox="0 0 150 210">
+   <defs><radialGradient id="campLg" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#ffe9a8"/><stop offset="55%" stop-color="#ffb35c" stop-opacity=".85"/>
+    <stop offset="100%" stop-color="#ff8a30" stop-opacity="0"/></radialGradient></defs>
+   <path id="campCloak" d="M75 18 C52 30 44 58 46 92 L38 196 L58 188 L66 198 L75 188 L84 198 L92 188 L112 196 L104 92 C106 58 98 30 75 18 Z" fill="#2e3b33"/>
+   <path d="M75 18 C60 26 54 44 55 62 L95 62 C96 44 90 26 75 18 Z" fill="#1d2620"/>
+   <ellipse cx="75" cy="52" rx="13" ry="15" fill="#0f0c08"/>
+   <circle cx="70" cy="50" r="2.2" fill="#ffd98a"/><circle cx="80" cy="50" r="2.2" fill="#ffd98a"/>
+   <path d="M46 92 L104 92" stroke="#8a6d35" stroke-width="3"/>
+   <circle cx="75" cy="92" r="7" fill="none" stroke="#7fc79b" stroke-width="4"/>
+   <path d="M100 108 L118 128" stroke="#0f0c08" stroke-width="7" stroke-linecap="round"/>
+   <circle cx="122" cy="140" r="26" fill="url(#campLg)"/>
+   <rect x="114" y="128" width="16" height="22" rx="3" fill="#3d2c10" stroke="#c9a25a" stroke-width="1.6"/>
+   <circle cx="122" cy="139" r="5" fill="#ffe9a8"/>
+   <path d="M50 108 L30 150" stroke="#c9a25a" stroke-width="4" stroke-linecap="round"/></svg>
+  <div id="campShadow"></div></div>
+ <button class="campArrow" id="campPrev" aria-label="上一職業">‹</button>
+ <button class="campArrow" id="campNext" aria-label="下一職業">›</button>
+ <button id="campPlaque">
+  <div id="campClsName">喚屍者</div>
+  <div id="campClsRole">召喚軍勢・前排代理</div>
+  <div id="campDual"><div><span>輸出</span> <b id="campOut">0</b></div><div><span>生存</span> <b id="campSurv">0</b></div></div>
+  <div id="campDetail"></div></button>
+ <button id="campPlay">開始第一場</button>
+ <div id="campPlaySub"></div>
+ <nav id="campDock"></nav>
+</div>
+<div id="sel"><div id="selHead"><button id="selBack">‹ 返營地</button><div id="selTitle">出發準備</div></div><h1>夜獵・十職業</h1><p>揀地圖 → 揀職業一條路 → 開打。打贏 boss 晉級下一關，無盡殺落去；死咗都唔白死，玉同紀錄全部累積。</p>
 <div id="beginner" style="display:none"></div><div id="topbar"></div><div id="maps"></div><div id="trialbox"></div><div class="grid" id="grid"></div><div id="codex"></div><div id="lootbox"></div></div>
 <div id="arena"><div id="arenaBox"></div></div>
 <div id="route"><div class="wrap"><h2 id="rtT">職業路線</h2><p id="rtS" style="color:#9fb0e8;font-size:13px;margin-top:4px"></p><div class="rcols" id="rcols"></div>
@@ -795,7 +917,8 @@ function start(ci,bi,mi){
  if(trialHas("fog"))S.bonus.taken*=1.2; // 濁霧：你受傷 +20%
  for(let i=0;i<(map.obs||0);i++)S.obs.push({x:R(50,W-50),y:R(110,H-60),r:R(20,30),g:"🪦"});
  for(let i=0;i<(map.pools||0);i++)S.pools.push({x:R(60,W-60),y:R(120,H-70),r:R(34,52)});
- document.getElementById("sel").style.display="none";
+ document.getElementById("sel").style.display="none";document.getElementById("camp").style.display="none";
+ SAVE.lastCls=ci;SAVE.lastBranch=bi;persist();
  document.getElementById("back").style.display="block";
  document.getElementById("hClass").textContent=c.g+" "+c.n+"・"+c.br[bi];
  document.getElementById("hMap").textContent=map.g+" "+map.n;
@@ -808,10 +931,10 @@ function start(ci,bi,mi){
  if(c.id==="ranger"&&bi===2)S.min.push({x:W/2+40,y:H/2,r:13,hp:9999,max:9999,dmg:26,sp:230,elite:true,pet:true,g:"🐺"});
  if(c.id==="shadow"&&bi===2)S.min.push({x:W/2-50,y:H/2,r:14,hp:9999,max:9999,dmg:17,sp:200,decoy:true,g:"👤"});
 }
-document.getElementById("back").onclick=()=>{document.getElementById("hud").style.display="flex";if(PVP){PVP=null;document.getElementById("over").style.display="none";renderHome();document.getElementById("sel").style.display="block";document.getElementById("back").style.display="none";return}if(S&&!S.over){endGame(true);return}S=null;renderHome();document.getElementById("sel").style.display="block";document.getElementById("back").style.display="none"};
+document.getElementById("back").onclick=()=>{document.getElementById("hud").style.display="flex";if(PVP){PVP=null;document.getElementById("over").style.display="none";renderHome();showCamp();document.getElementById("back").style.display="none";return}if(S&&!S.over){endGame(true);return}S=null;renderHome();showCamp();document.getElementById("back").style.display="none"};
 document.getElementById("again").onclick=()=>{document.getElementById("over").style.display="none";if(PVP&&(PVP.mode==="lun5"||PVP.mode==="sheng5")){const m=PVP.mode;PVP=null;pvpStart5(m);return}if(PVP){const nx=PVP.next;PVP=null;if(nx){const my=SAVE.pvp.elo+balAdapt();pvpStart([pvpMakeOpponent(nx.mode==="gauntlet"?my-60+(nx.round-1)*80:my+(nx.round-1)*90)],nx.mode,nx.round,nx.carry)}else pvpOpen();return}start(S.ci,S.bi,S.mi)};
 document.getElementById("ovRoute").onclick=()=>openRoute(S.ci);
-document.getElementById("change").onclick=()=>{document.getElementById("hud").style.display="flex";document.getElementById("over").style.display="none";if(PVP&&PVP.carry>0&&!PVP.next){}else if(PVP&&PVP.next){SAVE.points+=PVP.carry;persist()}PVP=null;S=null;document.getElementById("again").textContent="再開一局";document.getElementById("ovRoute").style.display="";document.getElementById("change").textContent="換職業/地圖";renderHome();document.getElementById("sel").style.display="block";document.getElementById("back").style.display="none"};
+document.getElementById("change").onclick=()=>{document.getElementById("hud").style.display="flex";document.getElementById("over").style.display="none";if(PVP&&PVP.carry>0&&!PVP.next){}else if(PVP&&PVP.next){SAVE.points+=PVP.carry;persist()}PVP=null;S=null;document.getElementById("again").textContent="再開一局";document.getElementById("ovRoute").style.display="";document.getElementById("change").textContent="換職業/地圖";renderHome();showCamp();document.getElementById("back").style.display="none"};
 const keys={};addEventListener("keydown",e=>keys[e.key.toLowerCase()]=1);addEventListener("keyup",e=>keys[e.key.toLowerCase()]=0);
 let joy=null;const joyEl=document.getElementById("joy");
 cv.addEventListener("pointerdown",e=>{joy={x:e.clientX,y:e.clientY,dx:0,dy:0};joyEl.style.display="block";joyEl.style.left=(e.clientX-48)+"px";joyEl.style.top=(e.clientY-48)+"px"});
@@ -1302,8 +1425,8 @@ function balReport(){
   (aff?"・最強詞綴「"+aff[0]+"」勝率 "+Math.round(aff[1].w/(aff[1].w+aff[1].l)*100)+"%（只調對手生成，唔改你嘅裝）":"")+
   "・配對適應 "+(balAdapt()>=0?"+":"")+balAdapt()+" ELO"}
 let PVP=null,pvpOffers=[];
-function pvpOpen(){document.getElementById("arena").style.display="grid";pvpRender()}
-function pvpClose(){document.getElementById("arena").style.display="none";renderHome()}
+function pvpOpen(){document.getElementById("camp").style.display="none";document.getElementById("arena").style.display="grid";pvpRender()}
+function pvpClose(){document.getElementById("arena").style.display="none";renderHome();showCamp()}
 const PVP_TAUNTS=["「玉不琢，不成器——你琢咗未？」","「我呢套裝，刷咗三日。」","「輸咗唔好喊，返去刷裝啦。」","「段位唔係派嘅，係打返嚟嘅。」","「你嘅 DPS，我睇唔起。」","「山海經入面冇你個名。」","「贏我，先有資格上位。」"];
 function pvpTaunt(o){let s=0;for(const ch of o.name)s+=ch.charCodeAt(0);return PVP_TAUNTS[s%PVP_TAUNTS.length]}
 function pvpDailyQuests(){ // 每日任務：進度由存檔推導，additive 記領取
@@ -1356,7 +1479,7 @@ function pvpRender(){pvpEnsure();
    (Object.keys(SAVE.pvp.nemesis||{}).length?`<br>🗡 宿敵：${Object.entries(SAVE.pvp.nemesis).map(([n,c])=>n+"（輸過 "+c+" 次，復仇獎勵雙倍）").join("・")}`:"")+
    (balAnomaly()?"<br>"+balAnomaly():"")+
    ((SAVE.balance.log||[]).length?"<br>📐 平衡日誌："+SAVE.balance.log.slice(-3).join("；"):"")+"</div>"+
-  `<br><button class="lootact" id="arenaReroll">🔄 換一批對手</button> <button class="lootact" id="arenaClose">返主頁</button>`;
+  `<br><button class="lootact" id="arenaReroll">🔄 換一批對手</button> <button class="lootact" id="arenaClose">返營地</button>`;
  document.getElementById("arenaClose").onclick=pvpClose;
  document.getElementById("arenaReroll").onclick=pvpRender;
  document.getElementById("modeLun5").onclick=()=>pvpStart5("lun5");
@@ -1385,7 +1508,7 @@ function pvpStartMode(mode,round){
 function pvpStart(foeSnaps,mode,round,carry){
  document.getElementById("hud").style.display="none";
  document.getElementById("arena").style.display="none";
- document.getElementById("sel").style.display="none";
+ document.getElementById("sel").style.display="none";document.getElementById("camp").style.display="none";
  document.getElementById("back").style.display="block";
  const allies=[pvpFighter(mode.startsWith("demo")&&DEMO?DEMO.mySnap:pvpMySnapshot(),W*.28,H*.55,0)];
  if(mode==="team")for(let i=0;i<2;i++)
@@ -1422,7 +1545,7 @@ function make5(mode,playerCls,sim){
 function pvpStart5(mode){
  document.getElementById("hud").style.display="none";
  document.getElementById("arena").style.display="none";
- document.getElementById("sel").style.display="none";
+ document.getElementById("sel").style.display="none";document.getElementById("camp").style.display="none";
  document.getElementById("back").style.display="block";
  PVP=make5(mode,SAVE.pvp.cls||0);
  showTip("pvp5"+Date.now(),(mode==="lun5"?"🏯 論劍台 5v5 開打！":"🩸 生死台 5v5 開打！")+" 團滅／佔玉壇 100 分贏")}
@@ -1790,7 +1913,7 @@ function demoGear(ilvl,rar){return ["weapon","armour","jewellery"].map(slot=>{
  const it=rollLoot(ilvl,rar);it.slot=slot;return it})}
 function demoDps(cls,gear){const s=pvpStatsFrom(gear),c=CLASSES[cls];
  return Math.round(30*c.dmg*s.dmg/(c.cd*s.cd)*(1+s.crit))}
-function demoOpen(){ // 30 秒入戰鬥：撳掣即入引導第一步
+function demoOpen(){document.getElementById("camp").style.display="none"; // 30 秒入戰鬥：撳掣即入引導第一步
  DEMO={step:1,elo:1000,wins:0,losses:0,cls:SAVE.pvp.cls||0,
   myGear:demoGear(4,"magic"),foe:null,drop:null,dpsNow:0,foeDps:0,mySnap:null};
  DEMO.foe=pvpMakeOpponent(1060);DEMO.foe.name="介紹對手・阿強";
@@ -1871,7 +1994,7 @@ function demoExit(){DEMO=null;PVP=null;
  document.getElementById("arena").style.display="none";
  document.getElementById("over").style.display="none";
  document.getElementById("back").style.display="none";
- renderHome();document.getElementById("sel").style.display="block"}
+ renderHome();showCamp()}
 window.__demo=()=>DEMO?{step:DEMO.step,elo:DEMO.elo,wins:DEMO.wins,losses:DEMO.losses,
  dpsNow:DEMO.dpsNow,foeDps:DEMO.foeDps,oldDps:DEMO.oldDps||null,newDps:DEMO.newDps||null,
  foe:DEMO.foe?DEMO.foe.name:null}:null;
@@ -1893,6 +2016,90 @@ window.__sim5=(n,mode)=>{n=n||200;mode=mode||"lun5";const keep=PVP;
   firstBloodWinPct:fbN?Math.round(fbWin/fbN*100):null,winBy:{altar,wipe,timeout},byClass:wr,
   budgetCheck:CLASSES.map((c,i)=>normBudget(pvpSnap5(i,1000)))}};
 window.__normBudget=()=>CLASSES.map((c,i)=>normBudget(pvpSnap5(i,1000)));
+
+// ===== 營地主頁（2026-12-23 §11 實施：主角即職業、一個主行動、dock 五入口）=====
+const CAMP_CLOAK={summoner:"#2e3b33",plague:"#33402a",storm:"#3a3423",frost:"#2c3a3e",pyro:"#3d2a1c",
+ shadow:"#33262e",guardian:"#3d3222",ranger:"#2e3a24",priest:"#3d3424",chrono:"#322c3d"};
+let campCi=(SAVE.lastCls!==undefined&&CLASSES[SAVE.lastCls])?SAVE.lastCls:(SAVE.pvp.cls||0);
+function campUrl(view){try{const u=new URL(location.href);
+ u.searchParams.set("cls",CLASSES[campCi].id);
+ if(view)u.searchParams.set("view",view);else u.searchParams.delete("view");
+ history.replaceState(null,"",u)}catch(e){}}
+function renderCamp(){
+ const c=CLASSES[campCi],prof=tplProfile(c),isNew=!SAVE.runs;
+ document.getElementById("campClsName").textContent=c.n;
+ document.getElementById("campClsRole").textContent=c.arch+"・"+c.role;
+ document.getElementById("campOut").textContent=prof.out;
+ document.getElementById("campSurv").textContent=prof.surv;
+ document.getElementById("campCloak").setAttribute("fill",CAMP_CLOAK[c.id]||"#2e3b33");
+ document.getElementById("campDetail").innerHTML=c.kit+"<br>"+c.cost+
+  "<br>範本 budget：輸出 "+c.alloc[0]+"・生存 "+c.alloc[1]+"・機動 "+c.alloc[2]+"・功能 "+c.alloc[3];
+ document.getElementById("campJade").textContent=SAVE.points;
+ document.getElementById("campRankWrap").style.display=isNew?"none":"flex";
+ document.getElementById("campRank").textContent=pvpRank(SAVE.pvp.lun.elo).replace(/^\S+\s/,"")+" "+SAVE.pvp.lun.elo;
+ document.getElementById("campBest").textContent=SAVE.bestStage?("第 "+SAVE.bestStage+" 關"):"未出發";
+ const bi=(SAVE.lastBranch!==undefined&&c.br[SAVE.lastBranch])?SAVE.lastBranch:0;
+ document.getElementById("campPlay").textContent=isNew?"開始第一場":"繼續夜獵";
+ document.getElementById("campPlaySub").textContent=isNew?
+  "拖動走位・技能自動放・死咗都唔白死":
+  MAPS[selMap].n+"・"+c.br[bi]+"・左右撳換職業";
+ // 金點經濟：只喺真係有嘢做嗰陣先出現，唔濫用（red-dot blindness）
+ const gearDot=!isNew&&SAVE.loot.bag.length>0;
+ const nd=nextNode(c.id),campDot=!isNew&&!!nd&&SAVE.points>=nd.cost;
+ document.querySelectorAll(".campDot").forEach(d=>{
+  d.style.display=((d.dataset.dot==="gear"&&gearDot)||(d.dataset.dot==="camp"&&campDot))?"block":"none"})}
+function showCamp(){document.getElementById("sel").style.display="none";
+ document.getElementById("camp").style.display="block";renderCamp();campUrl(null)}
+const SEL_VIEWS={prepare:{t:"刷怪・出發準備",show:["beginner","maps","trialbox","grid"]},
+ gear:{t:"裝備",show:["lootbox"]},
+ campview:{t:"營地",show:["topbar","codex"]}};
+function openView(name){const v=SEL_VIEWS[name];if(!v)return;
+ document.getElementById("camp").style.display="none";
+ document.getElementById("sel").style.display="block";
+ document.getElementById("selTitle").textContent=v.t;
+ document.querySelectorAll("#sel h1,#sel>p").forEach(e=>e.style.display="none");
+ for(const id of["beginner","topbar","maps","trialbox","grid","codex","lootbox"]){
+  const el=document.getElementById(id);if(el)el.style.display=v.show.includes(id)?"":"none"}
+ renderHome();
+ for(const id of["beginner","topbar","maps","trialbox","grid","codex","lootbox"]){
+  const el=document.getElementById(id);if(el&&!v.show.includes(id))el.style.display="none"}
+ if(name==="prepare"&&!SAVE.runs){const bn=document.getElementById("beginner");
+  if(bn)bn.style.display="block"}
+ document.getElementById("sel").scrollTop=0;campUrl(name)}
+document.getElementById("selBack").onclick=showCamp;
+function campSwitch(d){campCi=(campCi+CLASSES.length+d)%CLASSES.length;
+ SAVE.lastCls=campCi;SAVE.pvp.cls=campCi;persist();renderCamp();campUrl(null)}
+document.getElementById("campPrev").onclick=()=>campSwitch(-1);
+document.getElementById("campNext").onclick=()=>campSwitch(1);
+document.getElementById("campPlaque").onclick=()=>{const e=document.getElementById("campDetail");
+ e.style.display=e.style.display==="block"?"none":"block"};
+document.getElementById("campPlay").onclick=()=>{
+ const c=CLASSES[campCi],bi=(SAVE.lastBranch!==undefined&&c.br[SAVE.lastBranch])?SAVE.lastBranch:0;
+ start(campCi,bi)};
+const CAMP_DOCK=[
+ {n:"刷怪",d:"M4 20 L16 6 M13 4 l7 7 M17 3 l4 4 l-3 3 l-4-4 Z",fn:()=>openView("prepare")},
+ {n:"論劍台",d:"M12 3 v18 M5 21 h14 M7 8 h10 M12 8 l-4 6 h8 Z",
+  fn:()=>{SAVE.pvp.cls=campCi;persist();campUrl("lun5");pvpStart5("lun5")}},
+ {n:"生死台",d:"M12 3 c4 5 7 8 7 12 a7 7 0 1 1 -14 0 c0-4 3-7 7-12 Z",
+  fn:()=>{SAVE.pvp.cls=campCi;persist();campUrl("sheng5");pvpStart5("sheng5")}},
+ {n:"裝備",d:"M7 4 h10 l2 6 -7 10 L5 10 Z M5 10 h14 M12 20 L9 10 M12 20 l3-10",dot:"gear",
+  fn:()=>openView("gear")},
+ {n:"營地",d:"M4 20 L12 6 L20 20 M9 20 l3-6 3 6",dot:"camp",fn:()=>openView("campview")}];
+(function(){const dock=document.getElementById("campDock");
+ CAMP_DOCK.forEach(d=>{const b=document.createElement("button");b.className="campDockB";
+  b.dataset.dock=d.n;
+  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '+
+   'stroke-linecap="round" stroke-linejoin="round"><path d="'+d.d+'"/></svg><span>'+d.n+"</span>"+
+   (d.dot?'<i class="campDot" data-dot="'+d.dot+'"></i>':"");
+  b.onclick=d.fn;dock.appendChild(b)});
+ for(let i=0;i<14;i++){const e=document.createElement("div");e.className="campEmber";
+  e.style.left=(38+Math.random()*24)+"%";
+  e.style.setProperty("--dx",(Math.random()*70-35)+"px");
+  e.style.animationDuration=(2.6+Math.random()*2.6)+"s";
+  e.style.animationDelay=(Math.random()*3)+"s";
+  document.getElementById("camp").appendChild(e)}})();
+renderCamp();
+
 // autotest hook: ?auto=1&class=0&branch=0  -> window.__state()
 window.__state=()=>S?{cls:S.c.id,branch:S.bi,t:+S.t.toFixed(1),kills:S.kills,hp:Math.ceil(S.p.hp),max:S.p.max,lv:S.lv,fps:S.fps,enemies:S.en.length,minions:S.min.length,over:S.over,bossSpawned:S.bossSpawned,bossKilled:S.bossKilled,win:S.win,evo:S.evo,picks:S.picks,hybrid:S.hybrid?S.hybrid.id+"Lv"+S.hybrid.lv:null,hitTaken:Math.round(S.hitTaken),map:S.mi,stage:S.stage,bosses:S.bosses,revives:S.revives,bestStage:SAVE.bestStage,types:[...S.seenTypes],named:[...S.seenNamed],bossName:S.bossName||null,place:placeName(S.stage),earned:S.earned,points:SAVE.points,route:routeOwned(S.c.id),equip:Object.keys(SAVE.equip),npc:Object.assign({},SAVE.npc),equipNew:S.equipNew?S.equipNew.id:null,pierce:S.bonus.pierce,heal:+S.bonus.heal.toFixed(2),minDmg:+S.bonus.minDmg.toFixed(2),minCap:S.bonus.minCap,taken:+S.bonus.taken.toFixed(2),thorns:S.thorns,dot:+S.bonus.dot.toFixed(2),slowR:+S.bonus.slowR.toFixed(2),cdMul:+S.cdMul.toFixed(3),chain:S.bonus.chain,freeze:S.bonus.freeze,burn:+S.bonus.burn.toFixed(2),sp:Math.round(S.p.sp),aoeMul:+S.aoeMul.toFixed(3),lootBag:SAVE.loot.bag.length,lootWorn:Object.keys(SAVE.loot.worn).length,lootNew:S.lootNew.length,dmgMul:+S.dmgMul.toFixed(3),crit:+S.crit.toFixed(3),orbs:Object.assign({},SAVE.orbs),trial:(S.trial||[]).slice(),trialMul:S.trialMul||1,rewardMul:+rewardMul().toFixed(2),rewardAvg:+rewardAvg().toFixed(2),sound:SAVE.sound,dps:Math.round(30*S.dmgMul/S.cdMul*(1+S.crit)),surv:survNum(S.p.max,{regen:S.regen,steal:S.lifeSteal,taken:S.bonus.taken})}:null;
 const Q=new URLSearchParams(location.search);
@@ -1906,5 +2113,7 @@ if(Q.get("pvp")==="4")pvpStartMode("tourney",1);
 if(Q.get("pvp")==="5")pvpStartMode("team",1);
 if(Q.get("pvp")==="6")pvpStart5("lun5");
 if(Q.get("pvp")==="7")pvpStart5("sheng5");
+if(Q.get("cls")){const i=CLASSES.findIndex(c=>c.id===Q.get("cls"));if(i>=0){campCi=i;renderCamp()}}
+if(Q.get("view")&&SEL_VIEWS[Q.get("view")])openView(Q.get("view"));
 if(Q.get("class")!==null)start(+Q.get("class"),+(Q.get("branch")||0),+(Q.get("map")||0));
 </script></body></html>

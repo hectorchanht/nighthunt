@@ -139,5 +139,25 @@ check("歸一化：總量=100" in html, "normalisation budget total pinned 100")
 check("刷怪" in html and "拆怪" not in html, "terminology 刷怪 not 拆怪")
 check("唔賣數值" in html, "no cash-bought stats boundary in game copy")
 
+
+# 營地主頁 + /about（2026-12-23 §11 實施，唔准靜默消失）
+for marker in ['id="camp"','id="campDock"','id="campPlay"','campSwitch','openView','showCamp',
+               "繼續夜獵","開始第一場","campDot","dataset.dock"]:
+    check(marker in html, f"camp-home marker {marker}")
+for dock in ["刷怪","論劍台","生死台","裝備","營地"]:
+    check(f'n:"{dock}"' in html, f"dock entry {dock}")
+check("#camp{position:fixed;inset:0;overflow:hidden" in html, "camp root zero-scroll scene")
+check("SAVE.lastCls" in html, "camp class persists additive")
+about_p = d / "about.html"
+check(about_p.exists(), "about.html exists")
+if about_p.exists():
+    about = about_p.read_text(encoding="utf-8", errors="replace")
+    for prop in ["og:title","og:description","og:type","og:url","og:site_name",
+                 "og:image","og:image:width","og:image:height","og:image:alt"]:
+        check(f'property="{prop}"' in about, f"about meta {prop}")
+    check('name="twitter:card" content="summary_large_image"' in about, "about twitter card")
+    check('href="/"' in about, "about play entry into game")
+    check("Calgary" not in about and "卡加利" not in about, "about no Calgary")
+
 print(f"\n{'GATE PASS — 可以部署' if not fails else f'GATE FAIL — 擋部署，{len(fails)} 項唔過'}")
 sys.exit(1 if fails else 0)
