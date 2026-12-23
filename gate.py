@@ -16,7 +16,7 @@ check(html_p.exists(), "index.html exists")
 if not html_p.exists(): sys.exit(1)
 html = html_p.read_text(encoding="utf-8", errors="replace")
 size = html_p.stat().st_size
-check(size < 200_000, f"index.html size {size} < 200KB（簡單版唔准肥）")
+check(size < 235_000, f"index.html size {size} < 235KB（2026-12-23 加 100 人困獸鬥+十職業剪影後上限，唔准無限肥）")
 
 # link card day one
 for prop in ["og:title","og:description","og:type","og:url","og:site_name",
@@ -158,6 +158,43 @@ if about_p.exists():
     check('name="twitter:card" content="summary_large_image"' in about, "about twitter card")
     check('href="/"' in about, "about play entry into game")
     check("Calgary" not in about and "卡加利" not in about, "about no Calgary")
+
+
+# 命中判定 + 魂核（2026-12-23 Hector：地面圓真相 + 玩家只中魂核，唔准靜默消失）
+for marker in ["const HIT=","groundRing","projDraw","HIT.core","drawCore","魂核","擦彈","aoeRaw","S.graze"]:
+    check(marker in html, f"hit/core marker {marker}")
+check("core:5" in html, "soul core radius pinned HIT.core=5 (drawn radius = true radius)")
+check("qd0<HIT.core+q.r" in html, "enemy projectile damage is core-only")
+check("e.r+(tx===p.x&&ty===p.y?HIT.core+2:13)" in html, "monster contact checks core")
+check(html.count("HIT.bossCone")>=2 and html.count("HIT.bomber")>=2,
+      "telegraph radius = damage radius (boss cone / bomber single constant)")
+check("r:78*S.aoeMul" in html and "aoeRaw(z.x,z.y,z.r" in html,
+      "meteor telegraph radius = damage radius")
+check("o===PVP.me&&!PVP.sim?HIT.core+q.r" in html, "pvp human core-only")
+check("o.isMe&&!CAGE.sim?HIT.core+q.r" in html, "cage human core-only")
+
+# 平衡 instrumentation（hits-per-cast / CC-uptime，唔准靜默消失）
+for marker in ["hitsPerCast","skillHitsPerCast","splashPerCast","ccDealtPerGame","ccUptimePct","healPerGame","stat:{casts"]:
+    check(marker in html, f"balance instrumentation marker {marker}")
+
+# 100 人困獸鬥（2026-12-23，唔准靜默消失）
+for marker in ["cageStart","cageUpdate","cageDraw","cageEnd","SAVE.cage","__simCage","__cage",
+               "CAGE_ZONE","困獸鬥","最後困獸圈","分散刷怪"]:
+    check(marker in html, f"cage marker {marker}")
+check('n:"困獸鬥"' in html, "dock entry 困獸鬥")
+check("CAGE.pr.length<140" in html, "cage projectile cap 140")
+check("dist(f,me)>950" in html, "cage far-AI LOD simplification")
+
+# 十職業剪影（重用 paper-doll pixel 語言，每職業 distinct map）
+for cid in ["summoner","plague","storm","frost","pyro","shadow","guardian","ranger","priest","chrono"]:
+    check(f"{cid}:[" in html, f"silhouette map {cid}")
+import hashlib
+spr_section = html.split("const CLASS_SPR={",1)[1].split("};",1)[0] if "const CLASS_SPR={" in html else ""
+maps = re.findall(r'(summoner|plague|storm|frost|pyro|shadow|guardian|ranger|priest|chrono):\[((?:"[^"]*",?)+)\]', spr_section)
+hashes = {hashlib.md5(m[1].encode()).hexdigest() for m in maps}
+check(len(maps) == 10 and len(hashes) == 10, f"10 distinct silhouette maps ({len(maps)} maps, {len(hashes)} distinct)")
+for marker in ["CLASS_SPR","classSprite","drawClassSprite","paper-doll"]:
+    check(marker in html, f"silhouette system marker {marker}")
 
 print(f"\n{'GATE PASS — 可以部署' if not fails else f'GATE FAIL — 擋部署，{len(fails)} 項唔過'}")
 sys.exit(1 if fails else 0)
