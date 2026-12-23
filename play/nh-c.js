@@ -7887,17 +7887,17 @@ function pick3(pool){
 }
 let draftBtns=[], shopBtns=[];
 function cardEl(it, price, onBuy, idx){
-  const b=document.createElement("button"); b.className="card"+(it.super?" super-card":"")+(WEAPONS[it.key]?" matB-"+materialOf(it.key):"");
+  const b=document.createElement("button"); b.className="card rar-"+rarityOf(it)+(it.super?" super-card":"")+(WEAPONS[it.key]?" matB-"+materialOf(it.key):"");
   /* WAVE 5 稀有劇場：稀有度跟價錢／種類印喺卡框 — 秘（金框）・珍（亮邊）・常 */
   const rar = (it.kind==="super"||it.kind==="evo"||(it.price||0)>=80) ? "epic" : ((it.price||0)>=50 ? "rare" : "");
   if(rar==="epic"){ b.style.borderColor="#f2c94c"; b.style.boxShadow="0 0 14px rgba(242,201,76,.45)"; }
   else if(rar==="rare"){ b.style.borderColor="#9adbe8"; b.style.boxShadow="0 0 8px rgba(154,219,232,.3)"; }
   b.innerHTML = (idx!==undefined?'<span class="key-badge">'+(idx+1)+'</span>':'')+'<div class="glyph" style="color:'+it.col+'">'+glyphSvgHtml(it,30)+'</div>'+
     '<div><div class="nm">'+locName(it)+(rar==="epic"?'<span class="tag" style="background:#8a6a14">秘</span>':(rar==="rare"?'<span class="tag" style="background:#2a5a6a">珍</span>':''))+(it.kind==="evo"?'<span class="tag" style="background:#8a6a14">'+t("evo")+'</span>':(price===0?'<span class="tag">'+t("bonus")+'</span>':''))+'</div>'+
-    '<div class="ds">'+oneLineOf(it)+'</div>'+cardPillsHtml(it)+'<div class="dc-detail" style="display:none">'+it.ds+((WEAPONS[it.key]&&(it.kind==="weapon"||it.kind==="wup"||it.kind==="evo"||it.kind==="merge"))?weaponCardExtra(it.key):"")+((WEAPONS[it.key]&&(it.kind==="weapon"||it.kind==="wup"||it.kind==="evo"||it.kind==="merge"))?' ・形態：'+weaponForm(it.key):"")+((capCostOf(it)>0)?' ・負重 '+capCostOf(it):"")+((GEAR_SKILL_OF[it.name])?' ・裝備技能【'+GEAR_SKILLS[GEAR_SKILL_OF[it.name]].name+'】+1（門檻 3／5）':"")+gearPathLine(it.name)+'</div></div>'+
+    '<div class="ds">'+oneLineOf(it)+'</div>'+cardPillsHtml(it)+'<div class="dc-detail" style="display:none">'+it.ds+((WEAPONS[it.key]&&(it.kind==="weapon"||it.kind==="wup"||it.kind==="evo"||it.kind==="merge"))?weaponCardExtra(it.key):"")+((WEAPONS[it.key]&&(it.kind==="weapon"||it.kind==="wup"||it.kind==="evo"||it.kind==="merge"))?' ・形態：'+weaponForm(it.key):"")+((capCostOf(it)>0)?' ・負重 '+capCostOf(it):"")+((GEAR_SKILL_OF[it.name])?' ・裝備技能【'+GEAR_SKILLS[GEAR_SKILL_OF[it.name]].name+'】+1（門檻 3／5）':"")+gearPathLine(it.name)+'</div>'+deltaPillsHtml(it)+'</div>'+
     (price>0?'<div class="price">'+iconSvg("gem",14)+price+'</div>':'');
   if(price>0 && G.jade<price) b.disabled=true;
-  b.addEventListener("click", e=>{ if(!flowTapOk(e)) return; onBuy(it, price, b); }); /* NH-P0B：揀牌／買牌同一道冷卻閘 — 觸發開面嗰下 tap 唔准穿落張卡度 */
+  b.addEventListener("click", e=>{ if(!flowTapOk(e)) return; openItemSheet(it,price,"買",()=>onBuy(it, price, b)); }); /* NH-P0B：揀牌／買牌同一道冷卻閘 — 觸發開面嗰下 tap 唔准穿落張卡度 */
   return b;
 }
 /* ---------- VS 式升級畫面：運勢／第 4 選／卡片解剖／睇流派 ---------- */
@@ -8101,9 +8101,7 @@ function flavorOf(it){ /* 詳細卡嘅 flavor 層：ds 剝走機械行（plainLi
 function draftStateLine(it){ /* WAVE-P0-CAP + text-zero: state = category icon bar + numbers, no sentence */
   if(!G || !G.player) return "";
   if(it.kind==="evo" && ((SAVE.lairMats&&SAVE.lairMats.essence)||0)<1) return '<div style="margin-top:.2rem">'+numPill("jade","0/1")+' <span class="pill sm" style="color:#ffb0a0">+15</span></div>';
-  const cc=capCostOf(it);
-  if(cc>0) return capBarHtml(true);
-  return "";
+  return ""; /* NH-UX：負重計數只喺 header 出一次，唔再每張卡重複 */
 }
 /* NH-FTUE-FIX 表達階梯（Hector 2026-11-30 定版：圖案／glyph 行先、數字第二、文字入詳情）：
    draft 卡面嘅元素／形態／特性一律 glyph chip（單字＋色），完整文字留喺卡內 .dc-detail 詳情層同圖鑑對照。
@@ -8123,15 +8121,123 @@ function glyphChipsHtml(it){
 }
 function draftNumOf(it){ if(WEAPONS[it.key]) return {type:"dmg", val:WEAPONS[it.key].dmg}; if(it.price) return {type:"jade", val:it.price}; if(it.kind==="evo") return {type:"level", val:"T"+((it.tier||1)+1)}; if(capCostOf(it)>0) return {type:"weight", val:capCostOf(it)}; if(it.kind==="luck") return {type:"level", val:(luckOf().total+1)}; return null; }
 function draftNumHtml(it, pill){ const n=draftNumOf(it); if(!n) return ""; if(pill && /\d/.test(pill.txt) && n.type!=="dmg") return ""; return numPill(n.type, n.val).replace("nh-num","nh-num dc-pill num"); }
+
+/* ===== NH-UX-20261223 雙面板＋PoE式卡面＋詳情/試打（Hector 試玩裁決） =====
+   輸出=武器DPS總和×傷害倍率×攻速×(1+暴擊)；生存=有效生命=(生命+護盾)÷(1-減傷估算)，減傷由護甲/格擋/閃避合成封頂75%。
+   Delta 用同一公式模擬 apply 後數值（唔真改狀態）：stat類直接乘算，武器類加該武器DPS，防禦類加生存。 */
+function dualStats(){
+  if(!G||!G.player) return {out:0,sur:0};
+  const p=G.player; let dps=0;
+  (G.weapons||[]).forEach(w=>{ const d=WEAPONS[w.key]; if(d) dps+=d.dmg/Math.max(.1,d.cd)*(1+((w.lv||1)-1)*.3)*(1+((w.tier||1)-1)*.5); });
+  const out=Math.round(dps*(p.dmgMul||1)*(p.atkMul||1)*(1+(p.crit||0)));
+  const mit=Math.min(.75, (p.armor||0)*.04 + Math.min(.5,p.block||0)*.5 + Math.min(.35,p.dodge||0)*.6);
+  const sur=Math.round(((p.maxHp||100)+(p.shieldMax||0))/Math.max(.25,1-mit));
+  return {out:out,sur:sur};
+}
+function dualDelta(it){
+  const base=dualStats(); let o=base.out, v=base.sur;
+  if(it.kind==="weapon"&&WEAPONS[it.key]){ const d=WEAPONS[it.key]; o+=Math.round(d.dmg/Math.max(.1,d.cd)*(G.player.dmgMul||1)*(G.player.atkMul||1)); }
+  else if(it.kind==="wup"&&WEAPONS[it.key]){ const d=WEAPONS[it.key]; o+=Math.round(d.dmg/Math.max(.1,d.cd)*.3); }
+  else if(it.kind==="merge"||it.kind==="evo"){ o=Math.round(o*1.25); }
+  else if(it.stat==="dmg") o=Math.round(o*1.12);
+  else if(it.stat==="atk") o=Math.round(o*1.10);
+  else if(it.stat==="crit") o=Math.round(o*1.06);
+  else if(it.stat==="maxHp") v+=20;
+  else if(it.stat==="armor") v=Math.round(v*1.09);
+  else if(it.stat==="heal") v+=Math.round((G.player.maxHp||100)*.25);
+  else if(it.defKind==="shield") v+=25;
+  else if(it.defKind==="blockshield") v+=Math.round(v*.12)+15;
+  else if(it.defKind==="dodge") v=Math.round(v*1.08);
+  else if(it.defKind==="thornplate"){ v=Math.round(v*1.05); o+=4; }
+  else if(it.kind==="mod") o=Math.round(o*1.15);
+  else if(it.kind==="super"||it.kind==="spec") o=Math.round(o*1.12);
+  return {out:o-base.out, sur:v-base.sur, base:base};
+}
+function deltaPillsHtml(it){
+  const d=dualDelta(it);
+  const f=(label,val)=>'<span class="dlt '+(val>0?"pos":(val<0?"neg":"zero"))+'">'+label+" "+(val>0?"+":"")+val+"</span>";
+  return '<div class="delta-pills">'+tierBadgeHtml(it)+f("輸出",d.out)+f("生存",d.sur)+"</div>";
+}
+function dualPanelHtml(){
+  const d=dualStats();
+  return '<div class="dual-panel"><div class="dp"><span>輸出 OUTPUT</span><b>'+d.out+'</b></div><div class="dp"><span>生存 SURVIVAL</span><b>'+d.sur+"</b></div></div>";
+}
+function rarityOf(it){
+  if(it.kind==="evo"||it.kind==="super"||(it.price||0)>=80) return "gold";
+  if(it.kind==="merge"||it.kind==="boon"||it.kind==="op") return "green";
+  if((it.price||0)>=50) return "blue";
+  return "white";
+}
+function affixLinesHtml(it){
+  const lines=[];
+  if(WEAPONS[it.key]){ const d=WEAPONS[it.key];
+    lines.push("傷害 <b>"+d.dmg+"</b> ・ 攻速 <b>"+(1/Math.max(.1,d.cd)).toFixed(1)+"/秒</b>"+(d.pierce?" ・ 穿透 <b>"+d.pierce+"</b>":"")+(d.aoe?" ・ 範圍 <b>"+d.aoe+"</b>":"")+(d.chain?" ・ 連鎖 <b>"+d.chain+"</b>":""));
+  }
+  lines.push(oneLineOf(it));
+  return lines.map(l=>"<div>"+l+"</div>").join("");
+}
+
+/* Tier 一眼分有用冇用（Hector 2026-12-23）：T1 最好（金）→ T9 最差（灰），PoE 慣例。
+   官方 tier 由輸出/生存貢獻＋價錢推導；玩家訊號記錄喺 localStorage，定期校正（見設計文件 living-tier）。 */
+function tierOf(it){
+  const d=dualDelta(it); const score=(it.price||0)+Math.max(0,d.out)*1.2+Math.max(0,d.sur)*.8;
+  if(it.kind==="evo"||it.kind==="super"||score>=95) return 1;
+  if(score>=80) return 2; if(score>=68) return 3; if(score>=56) return 4;
+  if(score>=46) return 5; if(score>=38) return 6; if(score>=30) return 7;
+  if(score>=22) return 8; return 9;
+}
+function tierBadgeHtml(it){ const t=tierOf(it);
+  return '<span class="tier-badge tier-'+t+'" title="Tier：T1 最好（金）→ T9 最差（灰）。官方 tier 由輸出/生存貢獻推導，會按玩家實際裝備/保留/試打訊號定期校正。">T'+t+"</span>"; }
+function tierSignal(it,action){
+  try{ const k="nh_tier_signals"; const log=JSON.parse(localStorage.getItem(k)||"[]");
+    log.push({t:Date.now(),item:it.name,kind:it.kind||"",tier:tierOf(it),action:action,wave:(G&&G.wave)||0});
+    localStorage.setItem(k,JSON.stringify(log.slice(-500))); window.__tierSignals=log; }catch(e){}
+}
+
+let _sheetCb=null;
+function openItemSheet(it, price, confirmLabel, onConfirm){
+  const el=$("itemSheet"); if(!el){ onConfirm(); return; }
+  _sheetCb=onConfirm;
+  const base=WEAPONS[it.key]?(WEAPONS[it.key].en||"武器"):(it.en||it.kind||"");
+  el.className="on rar-"+rarityOf(it);
+  tierSignal(it,"view");
+  el.innerHTML='<div class="is-base">'+tierBadgeHtml(it)+' '+base+(price>0?(" ・ "+price+" 玉"):" ・ 免費")+'</div>'+
+    '<div class="is-name" style="color:'+(it.col||"inherit")+'">'+locName(it)+"</div>"+
+    '<div class="is-affix">'+affixLinesHtml(it)+"</div>"+deltaPillsHtml(it)+dualPanelHtml()+
+    '<div class="is-row"><button type="button" id="isTrial">試打 15秒</button>'+
+    '<button type="button" id="isConfirm" class="big-btn">'+confirmLabel+'</button>'+
+    '<button type="button" id="isBack">返</button></div>'+
+    '<div style="font-size:.72rem;color:var(--ink-dim);margin-top:.3rem">試打唔收玉，裝備暫時生效，打完返嚟再決定。</div>';
+  $("isBack").addEventListener("click",()=>{ el.className=""; el.style.display="none"; });
+  $("isConfirm").addEventListener("click",()=>{ tierSignal(it,"equip"); el.className=""; el.style.display="none"; if(_sheetCb)_sheetCb(); });
+  $("isTrial").addEventListener("click",()=>{ tierSignal(it,"trial"); trialItem(it); });
+  el.style.display="block";
+}
+function trialItem(it){
+  const el=$("itemSheet"); if(el){ el.className=""; el.style.display="none"; }
+  const snapshot=JSON.stringify({weapons:G.weapons,upgrades:G.upgrades,capSpent:G.capSpent||0,
+    p:{maxHp:G.player.maxHp,hp:G.player.hp,dmgMul:G.player.dmgMul,atkMul:G.player.atkMul,crit:G.player.crit,spd:G.player.spd,armor:G.player.armor,magnet:G.player.magnet,dodge:G.player.dodge,block:G.player.block,shieldMax:G.player.shieldMax,shieldHp:G.player.shieldHp,thorns:G.player.thorns}});
+  const prevMode=G.mode;
+  applyItem(it); hideAll(); G.mode="play";
+  const types=Object.keys(ENEMIES).filter(k=>!ENEMIES[k].boss);
+  for(let i=0;i<8&&types.length;i++){ const a=i/8*Math.PI*2; try{ spawnEnemy(types[i%types.length], G.player.x+Math.cos(a)*260, G.player.y+Math.sin(a)*260, false); }catch(e){} }
+  dmgNum(G.player.x,G.player.y-64,"試打："+it.name+"（15秒・唔收玉）","#f2c94c",true);
+  setTimeout(()=>{
+    const s=JSON.parse(snapshot); G.weapons=s.weapons; G.upgrades=s.upgrades; G.capSpent=s.capSpent;
+    Object.assign(G.player,s.p); refreshSets(); updateHUD();
+    if(prevMode==="shop") openShop(); else if(prevMode==="draft") openDraft(); else { G.mode=prevMode; }
+  },15000);
+}
+
 function draftCardEl(it, idx, onPick){
-  const b=document.createElement("button"); b.className="card draft-card"+(it.super?" super-card":"")+(WEAPONS[it.key]?" matB-"+materialOf(it.key):"");
+  const b=document.createElement("button"); b.className="card draft-card rar-"+rarityOf(it)+(it.super?" super-card":"")+(WEAPONS[it.key]?" matB-"+materialOf(it.key):"");
   b.style.animationDelay=(idx*0.07)+"s"; /* 發牌：逐張 stagger + spring settle（動畫層） */
   const pill=draftPillOf(it);
   const numPill=draftNumHtml(it, pill);
   const fl=flavorOf(it);
   const detail='<span class="dc-effect">'+plainLine(it)+'</span> '+(fl?('<span class="dc-flavor">'+fl+'</span> '):"")+((WEAPONS[it.key]&&(it.kind==="weapon"||it.kind==="wup"||it.kind==="evo"||it.kind==="merge"))?weaponCardExtra(it.key):"")+((capCostOf(it)>0)?' <span class="pill sm">負重 '+capCostOf(it)+'</span>':"")+((GEAR_SKILL_OF[it.name])?' <span class="pill sm">裝備技能【'+GEAR_SKILLS[GEAR_SKILL_OF[it.name]].name+'】</span>':""); /* 詳細卡分層：EFFECT 機械行（一次）→ FLAVOR → 欄位 pill — 卡面嗰句係人話版，唔同呢行重複 */
-  b.innerHTML='<span class="key-badge">'+(idx+1)+'</span><div class="dc-glyph" style="color:'+it.col+'">'+glyphSvgHtml(it,34)+'</div><div class="dc-main"><div class="dc-top"><span class="nm">'+locName(it)+'</span>'+(pill?'<span class="dc-pill '+pill.cls+'">'+pill.txt+'</span>':"")+numPill+'</div><div class="dc-line">'+oneLineOf(it)+'</div>'+glyphChipsHtml(it)+draftStateLine(it)+'<div class="dc-detail" style="display:none">'+detail+'</div></div>';
-  b.addEventListener("click", ()=>onPick(it));
+  b.innerHTML='<span class="key-badge">'+(idx+1)+'</span><div class="dc-glyph" style="color:'+it.col+'">'+glyphSvgHtml(it,34)+'</div><div class="dc-main"><div class="dc-top"><span class="nm">'+locName(it)+'</span>'+(pill?'<span class="dc-pill '+pill.cls+'">'+pill.txt+'</span>':"")+numPill+'</div><div class="dc-line">'+oneLineOf(it)+'</div>'+glyphChipsHtml(it)+draftStateLine(it)+deltaPillsHtml(it)+'<div class="dc-detail" style="display:none">'+detail+'</div></div>';
+  b.addEventListener("click", ()=>openItemSheet(it,0,"揀呢張",()=>onPick(it)));
   return b; }
 function draftBuildHtml(){ if(!G) return ""; const p=G.player; const lk=luckOf();
   const ws=G.weapons.map(w=>{ const d=WEAPONS[w.key]; return d.name+" Lv."+w.lv+"・T"+(w.tier||1); }).join(" ｜ ")||"—";
@@ -18078,7 +18184,7 @@ function openPause(){
   const cc=G.classCountsCache||{}; const setTxt=Object.keys(cc).map(k=>{ const cd=WEAPON_CLASSES.find(x=>x.id===k); return (cd?cd.name:k)+"×"+cc[k]; }).join(" ");
   const lairTxt=G.lairs.map(l=>l.name+(l.alive?" 首領在":" 重生 "+fmtTime(Math.max(0,l.respawnT)))).join(" ・ ");
   const rival=G.enemies.find(e=>e.behaviour==="rival"&&!e.dead);
-  $("pauseStats").innerHTML="獵手 "+(G.heroDef?G.heroDef.name:"")+" ・ 模式 "+(MODES[G.modeId]?MODES[G.modeId].name:"")+(G.modeId==="calamity"?' <span class="pill sm red">禍亂'+G.calamity+"</span>":"")+" ・ 流派 "+detectArchetype().name+'<br/>攻擊傷害 <span class="pill sm">×'+p.dmgMul.toFixed(2)+'</span> ・ 攻速 <span class="pill sm">×'+p.atkMul.toFixed(2)+'</span> ・ 移速 <span class="pill sm">'+Math.round(p.spd)+'</span> ・ 暴擊 <span class="pill sm">'+Math.round(p.crit*100)+'%</span><br/>護甲 <span class="pill sm">'+effArmor()+'（基 '+p.armor+'＋疊 '+Math.floor(G.armorStacks||0)+' 疊）</span> ・ 護盾 <span class="pill sm">'+Math.ceil(p.shieldHp||0)+'/'+(p.shieldMax||0)+'</span> ・ 格擋 <span class="pill sm">'+Math.round(Math.min(BLOCK_CAP,p.block||0)*100)+'%</span> ・ 閃避 <span class="pill sm">'+Math.round(Math.min(DODGE_CAP,p.dodge||0)*100)+'%</span> ・ 反傷 <span class="pill sm">'+thornsDamage(null)+'</span> ・ 磁吸 <span class="pill sm">'+Math.round(p.magnet)+'</span> ・ 最大生命 <span class="pill sm">'+p.maxHp+'</span> ・ 等級 <span class="pill sm gold">Lv.'+p.level+"</span>"+(p.harvest?' ・ 採玉 <span class="pill sm">'+p.harvest+"</span>":"")+"<br/>職業套裝："+(setTxt||"—")+"<br/>地形 "+TERRAINS[G.terrainId].name+" ・ 天氣 "+weatherDef().name+' ・ 地形擊殺 <span class="pill sm">'+(G.hazardKills||0)+"</span><br/>巢穴："+lairTxt+"<br/>幻影："+(rival?('在場，攜玉 <span class="pill sm">'+(rival.carried||0)+"</span>"):"未出現")+'<br/>今局：第 <span class="pill sm gold">'+G.wave+' 波</span> ・ 擊殺 <span class="pill sm">'+G.kills+'</span> ・ 拾玉 <span class="pill sm">'+G.totalJade+'</span> ・ 最高連斬 <span class="pill sm gold">×'+G.bestCombo+"</span>";
+  $("pauseStats").innerHTML=dualPanelHtml()+"獵手 "+(G.heroDef?G.heroDef.name:"")+" ・ 模式 "+(MODES[G.modeId]?MODES[G.modeId].name:"")+(G.modeId==="calamity"?' <span class="pill sm red">禍亂'+G.calamity+"</span>":"")+" ・ 流派 "+detectArchetype().name+'<br/>攻擊傷害 <span class="pill sm">×'+p.dmgMul.toFixed(2)+'</span> ・ 攻速 <span class="pill sm">×'+p.atkMul.toFixed(2)+'</span> ・ 移速 <span class="pill sm">'+Math.round(p.spd)+'</span> ・ 暴擊 <span class="pill sm">'+Math.round(p.crit*100)+'%</span><br/>護甲 <span class="pill sm">'+effArmor()+'（基 '+p.armor+'＋疊 '+Math.floor(G.armorStacks||0)+' 疊）</span> ・ 護盾 <span class="pill sm">'+Math.ceil(p.shieldHp||0)+'/'+(p.shieldMax||0)+'</span> ・ 格擋 <span class="pill sm">'+Math.round(Math.min(BLOCK_CAP,p.block||0)*100)+'%</span> ・ 閃避 <span class="pill sm">'+Math.round(Math.min(DODGE_CAP,p.dodge||0)*100)+'%</span> ・ 反傷 <span class="pill sm">'+thornsDamage(null)+'</span> ・ 磁吸 <span class="pill sm">'+Math.round(p.magnet)+'</span> ・ 最大生命 <span class="pill sm">'+p.maxHp+'</span> ・ 等級 <span class="pill sm gold">Lv.'+p.level+"</span>"+(p.harvest?' ・ 採玉 <span class="pill sm">'+p.harvest+"</span>":"")+"<br/>職業套裝："+(setTxt||"—")+"<br/>地形 "+TERRAINS[G.terrainId].name+" ・ 天氣 "+weatherDef().name+' ・ 地形擊殺 <span class="pill sm">'+(G.hazardKills||0)+"</span><br/>巢穴："+lairTxt+"<br/>幻影："+(rival?('在場，攜玉 <span class="pill sm">'+(rival.carried||0)+"</span>"):"未出現")+'<br/>今局：第 <span class="pill sm gold">'+G.wave+' 波</span> ・ 擊殺 <span class="pill sm">'+G.kills+'</span> ・ 拾玉 <span class="pill sm">'+G.totalJade+'</span> ・ 最高連斬 <span class="pill sm gold">×'+G.bestCombo+"</span>";
   { const seP=sustainEff(); $("pauseStats").innerHTML+='<br/>攻擊模式 <span class="pill sm">'+(atkMode()==="manual"?"手動 MANUAL":"自動 AUTO")+'</span> ・ 回復 ♥ <span class="pill sm">'+(Math.round((seP.regen+seP.ooc)*10)/10)+'/秒'+(seP.ls>0?" ・ 吸血 "+Math.round(seP.ls*1000)/10+"%":"")+(seP.onKill>0?" ・ 擊殺回 "+Math.round(seP.onKill*10)/10:"")+'</span> ・ 疊甲 <span class="pill sm">'+Math.floor(G.armorStacks||0)+' / '+stackMax()+' 疊</span>'; } /* 次要讀數（攻擊模式／回復／防禦）由頂欄搬入暫停頁 — 頂欄只留必需品 */
   $("pauseStats").innerHTML+='<br/>渲染 <span class="pill sm">'+(renderFallbackReason?("Canvas 2D 備援 — Pixi 世界層已停用（"+renderFallbackReason+"）・今個 session 唔會再試"):"Pixi WebGL")+"</span>"; /* P0：備援原因入檔，唔靜默 */
   { const tcMult=TIME_CTRL.speeds[G.speedIdx||0]; $("pauseStats").innerHTML+='<br/>時間 <span class="pill sm">速 ×'+tcMult+'</span> ・ 凝時 '+(G.slowOn?('<span class="pill sm">×'+TIME_CTRL.slowRate.toFixed(2)+'・'+TIME_CTRL.slowCost+'玉/秒・餘 '+slowPool()+' 玉</span>'):'<span class="pill sm">關</span>')+' ・ '+t("breath")+' <span class="pill sm">'+(G.breathOn?(t("ps_breath_on").replace("{n}",(G.breathCycles||0))):(t("ps_breath_wait").replace("{x}",(G.noHurtT||0).toFixed(1)).replace("{n}",BREATH.need)))+'</span> ・ '+t("ps_world")+' <span class="pill sm">'+fmtTime(Math.floor(G.time||0))+'</span>'; } /* WAVE-TIME-CTRL：時間倍率／凝時狀態・價・餘玉印喺暫停頁，唔隱藏 */
@@ -20943,7 +21049,10 @@ function loop(now){
       G.endTimer-=raw;
       if(G.endTimer<=0){ const k=G.endKind; G.endTimer=-1; if(k==="boss") bossDownFlow(); else if(G.duel) finishDuel(G.duel.done?"win":"lose"); else { clearEnemiesOnly(); startSweep(()=>{ if(!G.continueUsed) showDeathChoice(); else showEnd(); }); } }
     }
-    if(G.mode==="play"){ update(simDt); drainLootQueue(); consumeDraftQueue(); /* draft／商店完結返 play嗰幀，排隊嘅 pickup 決定先呈現（序列化）；NH-P0-FIX：draft 隊列同幀經單一消費點補開 */
+    if(G.mode==="play" && G.jit && G.jit.active){ /* NH-TUT-PAUSE（Hector 2026-12-23，推翻 11-30 永不凍結）：教學暫停世界 — 怪/彈道/計時全停，戰場可見，提示喺邊；玩家做咗教嘅動作或撳跳過先回復。HP 教學期間唔可以跌。 */
+      const _v=inputVec(), _p=G.player, _sp=(_p.speed||170);
+      _p.x+=_v.x*_sp*raw; _p.y+=_v.y*_sp*raw; jitTick(raw); }
+    else if(G.mode==="play"){ update(simDt); drainLootQueue(); consumeDraftQueue(); /* draft／商店完結返 play嗰幀，排隊嘅 pickup 決定先呈現（序列化）；NH-P0-FIX：draft 隊列同幀經單一消費點補開 */
       if(!REDUCED && Math.random()<0.10 && G.parts.length<320){ const ak=ambientKind(); partPush({x:G.cam.x+Math.random()*viewW(), y:ak.vy<0?G.cam.y+viewH()+4:G.cam.y-6, vx:ak.vx+(Math.random()*8-4), vy:ak.vy, life:4.5, max:4.5, col:ak.col, size:ak.size, ember:true}); } /* ambient 粒子：個場永遠唔靜（低密度・governor 之下） */ }
   } else if(G.mode==="ceremony"){
     updateCeremony(raw); /* 世界凍結：只行儀式狀態機＋粒子（同 draft 凍結同級） */
