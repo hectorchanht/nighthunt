@@ -62,7 +62,8 @@ function _nhHudGovern(){ try{
   const esc=x=>String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
   /* interaction law (Hector 2026-12-16): single press on a glyph triggers its expression;
      long press only where single press already selects/triggers. No glyph without a way to learn its meaning. */
-  const html=items.map(it=>'<button type="button" class="nh-g '+it.cls+'" data-expr="'+esc(it.t)+'" title="'+esc(it.t)+'">'+esc(it.g)+(it.n?' <b>'+esc(it.n)+"</b>":"")+"</button>").join("");
+  const EMOJI_ICON={"🔥":"flame","🌧":"drop","🌩":"burst","🥁":"drum","⚠":"burst","👑":"spark","❄":"frostbomb","☀":"spark","🌙":"moon","💎":"gem","🛡":"aegis","⚡":"burst","🍃":"leaf","🪨":"mount","💧":"drop","🌊":"wave","⏳":"tstop","🎯":"target","🌀":"orbit","☠":"skull","🔮":"zone","🌿":"herb","🧪":"flaskfire","🏮":"lantern","⛺":"tent","🐺":"skull","🦴":"skull"}; /* NH-ICON-20261224：emoji 唔做 icon，換遊戲 icon */
+  const html=items.map(it=>'<button type="button" class="nh-g '+it.cls+'" data-expr="'+esc(it.t)+'" title="'+esc(it.t)+'">'+(EMOJI_ICON[it.g]?iconSvg(EMOJI_ICON[it.g],14):esc(it.g))+(it.n?' <b>'+esc(it.n)+"</b>":"")+"</button>").join("");
   if(strip._nhHtml!==html){ strip._nhHtml=html; strip.innerHTML=html; }
   strip.style.display=items.length?"flex":"none";
   if(!strip._nhTap){ strip._nhTap=1; strip.addEventListener("click",ev=>{
@@ -2640,6 +2641,9 @@ function specMulFor(elem){ const s=specId(); if(!s||s==="phys"||!elem) return 1;
 /* ---------- RUN CONSUMABLES 本局道具 — 只活今局，用咗先有價值 ---------- */
 /* NH-ICONS：universal SVG pictogram 系統（24 viewBox・stroke=currentColor・線寬一致）— 取代所有單字 glyph 掣面（Hector 裁決：單字冇圖像、唔跨語言、冇味道）。icon 自己講到係乜，唔靠文字補鑊。 */
 const ICON_PATHS = {
+  spark:'<path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>', /* NH-ICON-20261224 新/蛻變 */
+  chevup:'<path d="M5 15l7-7 7 7"/><path d="M5 20l7-7 7 7"/>', /* NH-ICON-20261224 升級 */
+  star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>',
   dash:'<path d="M3 8h9.5a2.8 2.8 0 1 0-2.8-2.8"/><path d="M2 12.5h14.5a2.8 2.8 0 1 1-2.8 2.8"/><path d="M3 17h6"/>',
   burst:'<circle cx="12" cy="12" r="2.2"/><path d="M12 3v3.5M12 17.5V21M3 12h3.5M17.5 12H21M5.6 5.6l2.5 2.5M15.9 15.9l2.5 2.5M18.4 5.6l-2.5 2.5M8.1 15.9l-2.5 2.5"/>',
   aegis:'<path d="M12 3l7 2.8v5.4c0 4.8-3 7.9-7 9.8-4-1.9-7-5-7-9.8V5.8z"/><path d="M9 11.5l2.2 2.2 4.3-4.2"/>',

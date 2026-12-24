@@ -850,16 +850,86 @@ button:active{transform:translateY(1px) scale(.99)}
 #saveDot{position:absolute;right:.5rem;bottom:.5rem;z-index:40;color:var(--jade-hi);font-size:.72rem;font-weight:900;opacity:0;transition:opacity .4s;pointer-events:none;text-shadow:1px 1px 0 #0d0a08}
 #saveDot.on{opacity:.9}
 #netToast{position:absolute;left:50%;top:.5rem;transform:translateX(-50%);z-index:41;background:#0d0a08;border:2px solid var(--gold);color:#ffe9b0;font-weight:900;font-size:.8rem;padding:.35rem .7rem;display:none;pointer-events:none;white-space:nowrap}
+
+/* NH-SCROLL-20261224（Hector 02:52 裁決："No need to force no scroll cause there is not enough space"）：
+   次要畫面（升級/夜市/暫停）fit-first 照舊緊湊，但空間唔夠就 scroll，永不 clip、永不擠細字。
+   推翻 NH-UX-20261223 零 scroll 嘅 overflow:hidden；戰場本身仍然永不 scroll 先玩到。 */
+#draftOverlay,#shopOverlay,#pauseOverlay{touch-action:pan-y}
+#draftOverlay .plaque,#shopOverlay .plaque,#pauseOverlay .plaque{max-height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding-bottom:calc(.7rem + env(safe-area-inset-bottom,0px));scrollbar-width:thin}
+#draftOverlay .plaque>*,#shopOverlay .plaque>*{flex:0 0 auto}
+#draftCards .card,#shopCards .card{touch-action:pan-y}
+#draftMeta{overflow:visible}
+#draftOverlay h2{position:sticky;top:-.6rem;z-index:6;background:var(--panel);padding:.35rem 0 .3rem}
+#shopOverlay .shop-head{position:sticky;top:-.6rem;z-index:6;background:var(--panel);padding-top:.35rem}
+.shop-actions{position:sticky;bottom:0;z-index:6;background:var(--panel);padding:.45rem 0 calc(.2rem + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 14px rgba(0,0,0,.5)}
+#pauseStats,#pauseItems{max-height:none;overflow:visible}
+#pauseOverlay .tab-page{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+#pauseTabBar{flex:0 0 auto}
+#draftCards{flex:1 0 auto}
+#draftCards .card{flex:1 1 0!important;min-height:6.8rem}
+#miniMapCap{display:none!important}
+#eventToast{font-size:.85rem}
+body:not(.nh-prep-open) #missionStrip{display:none!important}
+#tabPage-hunt .px.sub{display:none}
+#tabPage-hunt h1{font-size:1.25rem}
+#menuHeader .hdr-lang button{min-height:1.9rem;padding:.1rem .3rem}
+#menuHeader .hdr-chip{padding:.15rem .4rem}
+#goalChip{min-height:2.6rem}
+
+/* NH-ICON-20261224 + NH-TAG-20261224 + NH-CAMP-20261224 + NH-TEXT-20261224
+   Hector 02:54-02:57：有可能用icon就唔顯示文字；簡單tag放圖片左上；
+   營地唔好文字牆（135屏）；戰鬥太多字；空間預算——每件嘢要賺返佢佔嘅面積。 */
+/* tag overlay：圖片左上，唔遮 glyph，細實底，tap-through，唔出框 */
+.dc-glyph,.card .glyph{position:relative}
+.tag-corner{position:absolute;top:2px;left:2px;right:2px;display:flex;flex-direction:row;flex-wrap:wrap;gap:2px;pointer-events:none;z-index:2}
+.tag-corner .gchip{min-width:1rem;width:1rem;height:1rem;padding:0;margin:0;border-width:1.5px;background:rgba(13,10,8,.92)}
+#shopCards .card .glyph{flex-basis:2.7rem;width:2.7rem;height:2.7rem}
+.ol-ic{display:inline-flex;align-items:center;gap:.3rem;color:var(--gold);font-weight:900;font-size:1rem}
+.ol-ic b{font-family:var(--font-disp);font-size:.85rem}
+.dc-pill{display:inline-flex;align-items:center;gap:.2rem;color:var(--gold)}
+.dlt{display:inline-flex;align-items:center;gap:.25rem}
+/* 營地預設面：身份+目標+獵手+模式+開始+dock；說明/整備/諸神盤入披露 */
+body:not(.nh-prep-open) #prepLine,body:not(.nh-prep-open) #runClockPanel,body:not(.nh-prep-open) #wave2PrepNote,
+body:not(.nh-prep-open) #secMeal,body:not(.nh-prep-open) #mealGrid,body:not(.nh-prep-open) #secPet,body:not(.nh-prep-open) #petGrid,
+body:not(.nh-prep-open) #secContract,body:not(.nh-prep-open) #contractGrid,body:not(.nh-prep-open) #secHelper,body:not(.nh-prep-open) #helperGrid,
+body:not(.nh-prep-open) #tabPage-hunt>div[id^="godPanel"],body:not(.nh-prep-open) #fwPanel,body:not(.nh-prep-open) #petMutPanel,
+body:not(.nh-prep-open) #contractGrid~.sec-label{display:none!important}
+#prepToggle{display:flex;align-items:center;justify-content:center;gap:.4rem;width:100%;min-height:2.6rem;margin-top:.5rem;background:#14100c;border:2px solid var(--bronze-lo);color:var(--bronze-hi);font-weight:900}
+#prepToggle .nh-ico{display:inline-flex}
+body.nh-prep-open #prepToggle{border-color:var(--gold);color:var(--gold)}
+/* 營地空間預算：logo 收細、獵手/模式卡名+icon（說明入披露/長㩒） */
+#menuLogo{width:40px!important;height:40px!important}
+#tabPage-hunt .sel-btn .sd{display:none}
+#heroGrid .sel-btn,#modeGrid .sel-btn{min-height:2.5rem}
+/* 戰鬥預算：戰場做主角，HUD 一條 slim strip，minimap 細角冇 legend */
+#mmLegend{display:none!important}
+#miniMap{width:84px;height:84px}
+#hint{display:none!important}
+@media (hover:none){#kbBar{display:none!important}}
+.sk-name,.sk-key{display:none!important}
+#healBtn .sk-name{display:block!important;font-size:0!important}
+#healCount{font-size:.85rem;font-weight:900}
+#radarToast{left:auto;right:.5rem;top:7.2rem;transform:none;width:7.6rem;padding:.3rem}
+#radarToast.on{transform:none}
+#radarToast .px,#radarToastCap{display:none!important}
+#radarToastName{font-size:.85rem;letter-spacing:.04em}
+#toastRadar{width:72px!important;height:72px!important}
+#bossRadarCap{display:none!important}
+#eventToastSub{display:none!important}
+#hudMain .hud-chip{border:none;background:transparent}
+#hud{padding:2px var(--nh-sp)}
+/* header icon+數字 */
+.hdr-chip .nh-ico,.hud-chip .nh-ico{display:inline-flex;vertical-align:-3px}
  </style>
   </head>
   <body data-wave-p0="WAVE-P0-CAP" data-build="WAVE-1C-CAMERA" data-wave3="WAVE-3-HORDE" data-wave4="WAVE-4-RESONANCE" data-wave5="WAVE-5-CIV" data-wave6="WAVE-6-FUSION" data-wave-occ="WAVE-OCC-TRANSPARENT" data-wave-fullscreen="WAVE-FS-FULLSCREEN" data-wave-skill="WAVE-SKILL-PROGRESS" data-wave-zone="WAVE-ZONE-DEMO7" data-wave-meiki="WAVE-7-MEIKI" data-wave-mythc="WAVE-C-EGYPT" data-wave-10="WAVE-10-SHANHAI" data-wave-11="WAVE-11-MESOPOTAMIA" data-wave-12="WAVE-12-INDIA" data-wave-13="WAVE-13-CELTIC" data-wave-15="WAVE-15-WESTAFRICA" data-wave-16="WAVE-16-MESOAMERICA" data-wave-17="WAVE-17-SEASIA" data-wave-18="WAVE-18-KOREA" data-wave-19="WAVE-19-PERSIA" data-wave-20="WAVE-20-ANDES" data-wave-21="WAVE-21-KALEVALA" data-wave-22="WAVE-22-MONGOLIA" data-wave-23="WAVE-23-ARABIA" data-wave-24="WAVE-24-BALTIC" data-wave-25="WAVE-25-NORTHAMERICA" data-wave-26="WAVE-26-AURORA" data-wave-27="WAVE-27-VIETNAM" data-wave-28="WAVE-28-THAILAND" data-wave-29="WAVE-29-PHILIPPINES" data-wave30="WAVE-30-ETHIOPIA" data-wave31="WAVE-31-MESOPOTAMIA" data-wave32="WAVE-32-ROMAN" data-wave33="WAVE-33-GEORGIA" data-wave34="WAVE-34-ARMENIA" data-wave35="WAVE-35-NUSANTARA" data-wave36="WAVE-36-ZULU" data-wave37="WAVE-37-YORUBA" data-wave38="WAVE-38-AMAZON" data-wave39="WAVE-39-YAKUT" data-wave40="WAVE-40-KHMER" data-wave41="WAVE-41-BASQUE" data-wave42="WAVE-42-TIBET" data-wave43="WAVE-43-HUNGARY" data-wave44="WAVE-44-GERMANIC" data-wave45="WAVE-45-TURKIC" data-wave46="WAVE-46-SAMI" data-wave47="WAVE-47-BERBER" data-wave48="WAVE-48-PHOENICIA" data-wave49="WAVE-49-MINOAN" data-wave50="WAVE-50-MESOPOTAMIA-DEEP" data-wave51="WAVE-51-HITTITE" data-wave52="WAVE-52-ETRUSCAN" data-wave53="WAVE-53-MYANMAR" data-wave54="WAVE-54-AINU" data-wave55="WAVE-55-RYUKYU" data-wave56="WAVE-56-HAWAII" data-wave57="WAVE-57-MAYA" data-wave58="WAVE-58-MAORI" data-wave59="WAVE-59-GUARANI" data-wave60="WAVE-60-NAVAJO" data-wave61="WAVE-61-TAINO" data-wave62="WAVE-62-AKAN" data-wave63="WAVE-63-HAITI" data-wave64="WAVE-64-IGBO" data-wave65="WAVE-65-KUSH" data-wave66="WAVE-66-MADAGASCAR" data-wave67="WAVE-67-AZTEC" data-wave68="WAVE-68-MANDE" data-wave69="WAVE-69-LAOS" data-wave70="WAVE-70-ZAPOTEC" data-wave71="WAVE-71-SONGHAI" data-wave72="WAVE-72-SHONA" data-wave73="WAVE-73-NEPAL" data-wave74="WAVE-74-BENGAL" data-wave75="WAVE-75-TAMIL" data-wave76="WAVE-76-MAPUCHE" data-wave77="WAVE-77-ROMANIA" data-wave78="WAVE-78-ALBANIA" data-wave79="WAVE-79-WALES" data-wave80="WAVE-80-SCOTLAND" data-wave81="WAVE-81-IRELAND" data-wave82="WAVE-82-POLAND" data-wave83="WAVE-83-BULGARIA" data-wave84="WAVE-84-SERBIA" data-wave85="WAVE-85-CROATIA" data-wave86="WAVE-86-SLOVENIA" data-wave87="WAVE-87-BOSNIA" data-wave88="WAVE-88-MONTENEGRO" data-wave89="WAVE-89-MACEDONIA" data-wave90="WAVE-90-GALICIA" data-wave91="WAVE-91-ICELAND" data-wave92="WAVE-92-SARDINIA">   <div id="stage">
       <div id="hud">
         <!-- ONE slim header row: 波次／時間／玉／等級 + 暫停. HP 喺獵手腳下；流派／攻擊模式／回復／防禦詳情入暫停頁【屬性】 -->
         <div class="hud-row" id="hudMain">
-          <div class="hud-chip"><span class="px">WAVE</span><b id="waveText">—</b></div>
-          <div class="hud-chip"><span class="px">TIME</span><b id="timerText">—</b></div>
+          <div class="hud-chip" title="波次"><span class="nh-ico" data-icon="wave"></span><b id="waveText">—</b></div>
+          <div class="hud-chip" title="時間"><span class="nh-ico" data-icon="tstop"></span><b id="timerText">—</b></div>
           <div class="hud-chip jade"><span class="px nh-ico" data-icon="gem" style="color:var(--jade-hi)"></span><b id="jadeText">0</b></div>
-          <div class="hud-chip"><span class="px">LV</span><b id="lvlText">Lv.1</b></div>
+          <div class="hud-chip" title="等級"><span class="nh-ico" data-icon="star"></span><b id="lvlText">Lv.1</b></div>
           <button class="icon-btn" id="pauseBtn" aria-label="暫停">❚❚</button>
         </div>
         <div id="zoneStrip" aria-hidden="true"><div id="zoneFill"></div></div>
@@ -975,8 +1045,8 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
            <div id="menuHeader">
              <img class="hdr-avatar" src="/play/avatar.png" alt="" width="34" height="34" onerror="this.style.display='none'" />
              <span class="hdr-id"><b id="hdrLevel">獵人 Lv.0</b><span class="hdr-xp"><span id="hdrXpFill"></span></span></span>
-             <span class="hdr-chip"><span data-i18n="hdr_jade">玉</span> <b id="hdrBank">0</b></span>
-             <span class="hdr-chip gold"><span data-i18n="hdr_power">戰力</span> <b id="hdrPower">0</b></span>
+             <span class="hdr-chip" title="玉"><span class="nh-ico" data-icon="gem"></span> <b id="hdrBank">0</b></span>
+             <span class="hdr-chip gold" title="戰力"><span class="nh-ico" data-icon="burst"></span> <b id="hdrPower">0</b></span>
              <span class="hdr-lang"><button type="button" data-lang="zht">中</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="ja">日</button><button type="button" data-lang="ko">한</button></span>
              <button class="hdr-gear" id="hdrGear" type="button" aria-label="設定">⚙</button>
            </div>
@@ -991,6 +1061,7 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
             <div class="sel-grid" id="heroGrid"></div>
             <div class="sec-label px">MODE <span data-i18n="sec_mode">模式 — 全部共用同一獵績</span></div>
             <div class="sel-grid two" id="modeGrid"></div>
+            <button type="button" id="prepToggle" aria-expanded="false" aria-label="整備同說明" title="整備同說明" onclick="var o=document.body.classList.toggle('nh-prep-open');this.setAttribute('aria-expanded',o)"><span class="nh-ico" data-icon="book"></span><span class="nh-ico" data-icon="chevup" style="transform:rotate(180deg)"></span></button>
             <div id="calRow" style="display:none;text-align:left;margin-top:.45rem">
               <div style="font-size:.8rem;color:var(--ink-dim)">禍亂等級 CALAMITY <b id="calLabel" style="color:var(--gold)">1</b> ・ 已通關最高：<b id="calBest" style="color:var(--jade-hi)">0</b>（疊加：精英↑ 回復↓ 敵速↑ 敵血↑）</div>
               <div class="rec-btns"><button id="calMinus" type="button">− 禍亂</button><button id="calPlus" type="button">＋ 禍亂</button></div>
@@ -998,13 +1069,13 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
             <div id="dailyLine" style="display:none;font-size:.8rem;color:var(--ink-dim);margin-top:.4rem;text-align:left"></div>
             <div id="prepLine" style="font-size:.8rem;color:var(--ink-dim);margin-top:.4rem;text-align:left;line-height:1.8"></div>
             <div id="runClockPanel" style="font-size:.8rem;color:var(--ink-dim);margin-top:.4rem;text-align:left;line-height:1.75"></div>
-            <div class="sec-label px">MEAL 獵食 — 一餐一局・用獵獲煮（第二局起）</div>
+            <div class="sec-label px" id="secMeal">MEAL 獵食 — 一餐一局・用獵獲煮（第二局起）</div>
             <div class="sel-grid two" id="mealGrid"></div>
-            <div class="sec-label px">PET 靈寵 — 反應第二源・佔 1 護符格（通關首個巢穴後）</div>
+            <div class="sec-label px" id="secPet">PET 靈寵 — 反應第二源・佔 1 護符格（通關首個巢穴後）</div>
             <div class="sel-grid two" id="petGrid"></div>
-            <div class="sec-label px">CONTRACT 夜契 — 自己簽嘅難度・傷口同回報都印明（通夜後・最多 2 張）</div>
+            <div class="sec-label px" id="secContract">CONTRACT 夜契 — 自己簽嘅難度・傷口同回報都印明（通夜後・最多 2 張）</div>
             <div class="sel-grid two" id="contractGrid"></div>
-            <div class="sec-label px">HELPER 助戰 — 幻影助戰・最多帶一位（可唔帶）・佢嘅元素係多一個反應源</div>
+            <div class="sec-label px" id="secHelper">HELPER 助戰 — 幻影助戰・最多帶一位（可唔帶）・佢嘅元素係多一個反應源</div>
             <div class="sel-grid two" id="helperGrid"></div>
             <div id="wave2PrepNote" style="font-size:.76rem;color:var(--ink-dim);margin-top:.4rem;text-align:left;line-height:1.7"></div>
             </div>
@@ -1280,7 +1351,7 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
             <h2 data-i18n="draft_title">升級！揀一張</h2>
             <p class="dim" style="margin:0">世界已凍結 — 慢慢揀。㩒 <b>1–4</b> 或點按。</p>
             <div class="cards" id="draftCards"></div>
-            <button type="button" id="draftBuildBtn" style="margin-top:.6rem">睇流派（睇完返嚟 — 牌唔會變）</button>
+            <button type="button" id="draftBuildBtn" style="margin-top:.6rem" title="睇流派（睇完返嚟 — 牌唔會變）"><span class="nh-ico" data-icon="nodes"></span> 流派</button>
             <!-- NH-FTUE-FIX 追加2：漸進披露層 — 運勢／元素／概率／行囊解釋全部收喺呢度，㩒【睇流派】先展開；決策面唔再印段落 -->
             <div id="draftMeta">
             <div id="draftLuck" style="text-align:left;font-size:.85rem;line-height:1.6;margin-top:.4rem"></div>
