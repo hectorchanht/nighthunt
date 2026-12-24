@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" class="nh-booting">
   <head>
     <!-- WAVE-1C-CAMERA -->
     <!-- WAVE-3-HORDE -->
@@ -161,7 +161,7 @@
       .icon-btn:active{ transform:translateY(2px); }
       /* ---------- Canvas ---------- */
       #gameWrap{ position:relative; flex:1; min-height:0; }
-      canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; image-rendering:pixelated; touch-action:none; }
+      #game{ position:absolute; inset:0; width:100%; height:100%; display:block; image-rendering:pixelated; touch-action:none; } /* NH-UX2：通用 canvas absolute 令圖鑑雷達疊上搜尋欄，收窄去主畫布 */
       #joyBase,#joyKnob{ position:absolute; border-radius:50%; pointer-events:none; display:none; z-index:4; }
       #joyBase{ width:104px; height:104px; border:3px solid rgba(224,181,106,.55); background:rgba(20,14,8,.35); }
       #joyKnob{ width:46px; height:46px; background:rgba(62,201,143,.5); border:3px solid var(--jade-hi); }
@@ -289,7 +289,7 @@
       /* NH-STARTFLOW：TITLE / STORY / PREP 開局流程 */
       #titleOverlay{ background:radial-gradient(ellipse at 50% 80%, rgba(224,104,58,.30), rgba(9,6,4,.97) 64%); overflow:hidden; }
       #titleOverlay .plaque{ position:relative; z-index:2; text-align:center; margin:auto; }
-      .jade-rain{ position:absolute; inset:0; pointer-events:none; z-index:1; overflow:hidden; }
+      .jade-rain{ position:absolute; inset:0; pointer-events:none; z-index:3; overflow:hidden; } /* NH-LOAD：玉碎喺牌面之上落，首屏即見天降玉器 */
       .jade-rain i{ position:absolute; top:-6%; width:9px; height:9px; background:#7df0bb; opacity:.85; transform:rotate(45deg); box-shadow:0 0 8px rgba(125,240,187,.8); animation:jadeFall linear infinite; }
       @keyframes jadeFall{ to{ transform:rotate(45deg) translateY(115vh); } }
       .title-logo{ font-size:3rem; font-weight:900; letter-spacing:.3em; color:var(--jade-hi); text-shadow:4px 4px 0 #0d0a08, 0 0 26px rgba(125,240,187,.35); }
@@ -791,6 +791,64 @@
 #shopCards .delta-pills{gap:.25rem}#shopCards .dlt{font-size:.66rem;padding:.02rem .28rem}#shopCards .tier-badge{font-size:.72rem;padding:.02rem .3rem}
 #shopCards .delta-pills{flex-wrap:wrap;max-width:100%}
 #shopCards .card{overflow:hidden;min-width:0}
+
+/* ===== NH-UX2-20261223 全畫面 sweep（Hector）：靚畫面＋深系統；一屏/層次/唔截字 ===== */
+#stage:has(#menuOverlay.on) #radarToast,#stage:has(#menuOverlay.on) #bossCard{display:none!important}
+#menuHeader{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem}
+#menuHeader .hdr-chip,#menuHeader .hdr-lang button{min-height:2.2rem}
+#menuLogo{width:46px!important;height:46px!important;margin:0 auto .1rem!important}
+#tabPage-hunt h1{font-size:1.5rem;margin:0}
+#tabPage-hunt .goal-chip{margin-top:.35rem}
+#tabPage-hunt .mission-strip{margin-top:.35rem}
+#heroGrid .sel-card,#modeGrid .sel-card{min-height:0;padding:.45rem .4rem}
+#startBtn{position:sticky;bottom:.2rem;z-index:5;min-height:3.4rem;font-size:1.15rem;box-shadow:0 -6px 18px rgba(0,0,0,.55)}
+.codex-folders{display:flex;gap:.35rem;overflow-x:auto;flex-wrap:nowrap;padding-bottom:.2rem}
+.codex-folders button{flex:0 0 auto;min-height:2.5rem}
+#codexList{font-size:.84rem;line-height:1.55}
+#tabPage-codex .px{letter-spacing:.04em}
+#pauseOverlay .plaque{max-height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+#pauseOverlay .tab-pages{flex:1 1 auto;min-height:0}
+#pauseOverlay .tab-page{overflow-y:auto;min-height:0}
+#pauseSettings{font-size:.82rem!important;line-height:1.55!important}
+#pauseSettings .rec-btns button,#pauseSettings .atk-mode button{min-height:2.6rem}
+#deathOverlay .plaque,#nightOverlay .plaque,#endOverlay .plaque,#milestoneOverlay .plaque{max-height:100dvh;overflow-y:auto;padding:.65rem}
+#endOverlay .stat-grid{gap:.4rem}
+#endOverlay .stat-grid .cell{padding:.4rem .2rem}
+#endOverlay .stat-grid .v{font-size:1.25rem}
+#deathOverlay .big-btn,#nightOverlay .big-btn{min-height:2.9rem;margin-top:.45rem}
+#titleOverlay .plaque,#storyOverlay .plaque,#prepOverlay .plaque{max-height:100dvh;overflow:hidden}
+@media(max-width:380px){
+ #menuHeader .hdr-id b{font-size:.85rem}
+ #tabPage-hunt .sec-label{margin-top:.5rem}
+ .sel-grid{gap:.35rem}
+}
+
+/* NH-BOOT-20261223（Hector P0）：首屏只准 TITLE；JS 未 ready 前其他面一律唔准出現 */
+html.nh-booting .overlay:not(#titleOverlay){display:none!important}
+html.nh-booting #hud,html.nh-booting #skills,html.nh-booting #miniMapWrap{visibility:hidden}
+
+/* NH-LOAD-20261223：loading = 世界本身（天降玉器）；進度誠實 indeterminate，唔扮 % */
+.boot-bar{height:6px;margin:.7rem auto .35rem;max-width:15rem;background:#0d0a08;border:2px solid var(--bronze-lo);overflow:hidden}
+.boot-bar i{display:block;height:100%;width:38%;background:linear-gradient(90deg,var(--jade-lo),var(--jade-hi));animation:bootSweep 1.15s ease-in-out infinite alternate}
+@keyframes bootSweep{from{transform:translateX(-30%)}to{transform:translateX(190%)}}
+html:not(.nh-booting) .boot-bar{display:none}
+/* 畫面轉場：入夜/返營/結算淡入，永遠唔閃錯畫面 */
+.overlay.on{animation:nhScreenIn .32s ease-out}
+@keyframes nhScreenIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.jade-rain i,.boot-bar i,.overlay.on{animation:none}}
+
+/* NH-UX2 結算一屏：320px 主掣唔准跌出畫面 */
+#endOverlay .plaque{padding:.7rem .8rem}
+#endOverlay .stat-grid{gap:.4rem}
+#endOverlay .stat-cell{padding:.35rem .3rem}
+@media (max-width:400px){#endOverlay h2{font-size:1.15rem}#endOverlay .build-name{font-size:1.05rem}}
+#codexRadar,#toastRadar,#bossRadar{position:static;width:148px;height:148px;display:block;margin:.35rem auto}
+
+/* NH-CONV-20261223 行業慣例：掣面按壓回饋＋存檔指示＋離線提示 */
+button:active{transform:translateY(1px) scale(.99)}
+#saveDot{position:absolute;right:.5rem;bottom:.5rem;z-index:40;color:var(--jade-hi);font-size:.72rem;font-weight:900;opacity:0;transition:opacity .4s;pointer-events:none;text-shadow:1px 1px 0 #0d0a08}
+#saveDot.on{opacity:.9}
+#netToast{position:absolute;left:50%;top:.5rem;transform:translateX(-50%);z-index:41;background:#0d0a08;border:2px solid var(--gold);color:#ffe9b0;font-weight:900;font-size:.8rem;padding:.35rem .7rem;display:none;pointer-events:none;white-space:nowrap}
  </style>
   </head>
   <body data-wave-p0="WAVE-P0-CAP" data-build="WAVE-1C-CAMERA" data-wave3="WAVE-3-HORDE" data-wave4="WAVE-4-RESONANCE" data-wave5="WAVE-5-CIV" data-wave6="WAVE-6-FUSION" data-wave-occ="WAVE-OCC-TRANSPARENT" data-wave-fullscreen="WAVE-FS-FULLSCREEN" data-wave-skill="WAVE-SKILL-PROGRESS" data-wave-zone="WAVE-ZONE-DEMO7" data-wave-meiki="WAVE-7-MEIKI" data-wave-mythc="WAVE-C-EGYPT" data-wave-10="WAVE-10-SHANHAI" data-wave-11="WAVE-11-MESOPOTAMIA" data-wave-12="WAVE-12-INDIA" data-wave-13="WAVE-13-CELTIC" data-wave-15="WAVE-15-WESTAFRICA" data-wave-16="WAVE-16-MESOAMERICA" data-wave-17="WAVE-17-SEASIA" data-wave-18="WAVE-18-KOREA" data-wave-19="WAVE-19-PERSIA" data-wave-20="WAVE-20-ANDES" data-wave-21="WAVE-21-KALEVALA" data-wave-22="WAVE-22-MONGOLIA" data-wave-23="WAVE-23-ARABIA" data-wave-24="WAVE-24-BALTIC" data-wave-25="WAVE-25-NORTHAMERICA" data-wave-26="WAVE-26-AURORA" data-wave-27="WAVE-27-VIETNAM" data-wave-28="WAVE-28-THAILAND" data-wave-29="WAVE-29-PHILIPPINES" data-wave30="WAVE-30-ETHIOPIA" data-wave31="WAVE-31-MESOPOTAMIA" data-wave32="WAVE-32-ROMAN" data-wave33="WAVE-33-GEORGIA" data-wave34="WAVE-34-ARMENIA" data-wave35="WAVE-35-NUSANTARA" data-wave36="WAVE-36-ZULU" data-wave37="WAVE-37-YORUBA" data-wave38="WAVE-38-AMAZON" data-wave39="WAVE-39-YAKUT" data-wave40="WAVE-40-KHMER" data-wave41="WAVE-41-BASQUE" data-wave42="WAVE-42-TIBET" data-wave43="WAVE-43-HUNGARY" data-wave44="WAVE-44-GERMANIC" data-wave45="WAVE-45-TURKIC" data-wave46="WAVE-46-SAMI" data-wave47="WAVE-47-BERBER" data-wave48="WAVE-48-PHOENICIA" data-wave49="WAVE-49-MINOAN" data-wave50="WAVE-50-MESOPOTAMIA-DEEP" data-wave51="WAVE-51-HITTITE" data-wave52="WAVE-52-ETRUSCAN" data-wave53="WAVE-53-MYANMAR" data-wave54="WAVE-54-AINU" data-wave55="WAVE-55-RYUKYU" data-wave56="WAVE-56-HAWAII" data-wave57="WAVE-57-MAYA" data-wave58="WAVE-58-MAORI" data-wave59="WAVE-59-GUARANI" data-wave60="WAVE-60-NAVAJO" data-wave61="WAVE-61-TAINO" data-wave62="WAVE-62-AKAN" data-wave63="WAVE-63-HAITI" data-wave64="WAVE-64-IGBO" data-wave65="WAVE-65-KUSH" data-wave66="WAVE-66-MADAGASCAR" data-wave67="WAVE-67-AZTEC" data-wave68="WAVE-68-MANDE" data-wave69="WAVE-69-LAOS" data-wave70="WAVE-70-ZAPOTEC" data-wave71="WAVE-71-SONGHAI" data-wave72="WAVE-72-SHONA" data-wave73="WAVE-73-NEPAL" data-wave74="WAVE-74-BENGAL" data-wave75="WAVE-75-TAMIL" data-wave76="WAVE-76-MAPUCHE" data-wave77="WAVE-77-ROMANIA" data-wave78="WAVE-78-ALBANIA" data-wave79="WAVE-79-WALES" data-wave80="WAVE-80-SCOTLAND" data-wave81="WAVE-81-IRELAND" data-wave82="WAVE-82-POLAND" data-wave83="WAVE-83-BULGARIA" data-wave84="WAVE-84-SERBIA" data-wave85="WAVE-85-CROATIA" data-wave86="WAVE-86-SLOVENIA" data-wave87="WAVE-87-BOSNIA" data-wave88="WAVE-88-MONTENEGRO" data-wave89="WAVE-89-MACEDONIA" data-wave90="WAVE-90-GALICIA" data-wave91="WAVE-91-ICELAND" data-wave92="WAVE-92-SARDINIA">   <div id="stage">
@@ -868,17 +926,24 @@
         <div id="cutinOverlay" aria-hidden="true"><div class="ci-band"></div><div class="ci-in"><div id="cutinGlyph">爆</div><div id="cutinName">玉爆</div><div id="cutinSub">必殺</div></div></div>
 
         <!-- NH-STARTFLOW TITLE -->
-        <div class="overlay" id="titleOverlay">
-          <div class="jade-rain" id="jadeRain" aria-hidden="true"></div>
+        <div class="overlay on" id="titleOverlay">
+          <div class="jade-rain" id="jadeRain" aria-hidden="true"><i style="left:88.9%;animation-duration:5.07s;animation-delay:-4.46s;width:6px;height:6px"></i><i style="left:57.7%;animation-duration:3.70s;animation-delay:-2.65s;width:8px;height:8px"></i><i style="left:27.1%;animation-duration:2.64s;animation-delay:-3.10s;width:6px;height:6px"></i><i style="left:10.1%;animation-duration:4.45s;animation-delay:-2.11s;width:13px;height:11px"></i><i style="left:35.7%;animation-duration:2.75s;animation-delay:-3.92s;width:13px;height:9px"></i><i style="left:63.8%;animation-duration:4.21s;animation-delay:-4.85s;width:9px;height:13px"></i><i style="left:73.4%;animation-duration:3.56s;animation-delay:-2.86s;width:9px;height:13px"></i><i style="left:10.1%;animation-duration:3.83s;animation-delay:-3.59s;width:13px;height:11px"></i><i style="left:65.5%;animation-duration:3.03s;animation-delay:-4.00s;width:13px;height:9px"></i><i style="left:65.3%;animation-duration:3.95s;animation-delay:-2.91s;width:6px;height:6px"></i><i style="left:42.1%;animation-duration:4.08s;animation-delay:-4.70s;width:9px;height:13px"></i><i style="left:33.1%;animation-duration:3.56s;animation-delay:-1.44s;width:9px;height:11px"></i><i style="left:53.6%;animation-duration:3.27s;animation-delay:-0.54s;width:6px;height:11px"></i><i style="left:24.4%;animation-duration:4.02s;animation-delay:-4.59s;width:13px;height:6px"></i><i style="left:90.9%;animation-duration:3.03s;animation-delay:-4.88s;width:6px;height:11px"></i><i style="left:39.0%;animation-duration:3.02s;animation-delay:-1.13s;width:6px;height:8px"></i><i style="left:77.7%;animation-duration:5.07s;animation-delay:-2.69s;width:11px;height:6px"></i><i style="left:34.5%;animation-duration:5.13s;animation-delay:-1.88s;width:8px;height:6px"></i><i style="left:9.1%;animation-duration:3.81s;animation-delay:-0.98s;width:11px;height:9px"></i><i style="left:22.3%;animation-duration:2.87s;animation-delay:-2.64s;width:8px;height:13px"></i><i style="left:54.5%;animation-duration:3.22s;animation-delay:-0.50s;width:8px;height:6px"></i><i style="left:43.8%;animation-duration:3.49s;animation-delay:-4.46s;width:8px;height:13px"></i></div>
           <div class="plaque">
             <div class="px" style="font-size:.55rem;color:var(--bronze-hi)">NIGHTHUNT ・ DAWN STUDIO</div>
             <div class="title-logo">夜獵</div>
             <div class="camp-glow" aria-hidden="true"></div>
             <p class="title-pitch">天裂玉落，獸食玉成魔。<br/>你係守營火嘅獵手 — 活到天光。</p>
             <button class="big-btn" id="titleEnterBtn" type="button">入夜</button>
+            <div class="boot-bar" id="bootBar" aria-hidden="true"><i></i></div>
+            <p class="dim" id="bootStatus" style="font-size:.8rem">天降玉器・載入中…（撳定入夜，載入完自動入）</p>
             <p class="dim" style="font-size:.76rem">入夜之後：營地整備 → 出獵</p>
           </div>
         </div>
+<script>/* NH-BOOT early-tap queue: 入夜掣喺主 JS 未載入完都撳得，ready 後自動重播，冇死撳窗 */
+window.__nhBootTap=false;
+document.getElementById('titleEnterBtn').addEventListener('click',function(){
+  if(!window.__nhReady){ window.__nhBootTap=true; this.textContent='入夜…'; }
+});</script>
         <!-- NH-STARTFLOW STORY -->
         <div class="overlay" id="storyOverlay">
           <div class="plaque">
@@ -904,7 +969,7 @@
         </div>
 
         <!-- MENU -->
-        <div class="overlay on" id="menuOverlay">
+        <div class="overlay" id="menuOverlay">
           <div class="plaque" id="menuPlaque">
            <div id="menuHeader">
              <img class="hdr-avatar" src="/play/avatar.png" alt="" width="34" height="34" onerror="this.style.display='none'" />
