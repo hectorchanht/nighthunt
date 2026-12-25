@@ -9,6 +9,7 @@ import { openPage, serveDir } from './lib/cdp.mjs'
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 let srv, page
+const T = { timeout: 60000 } // a stuck page must fail here by name, not run CI into its 10-minute cancel
 const js = body => page.evaluate(`(()=>{${body}})()`)
 
 // letters left once numbers and their units are gone, for every text node a player can see under `sel`
@@ -24,14 +25,14 @@ before(async () => {
 })
 after(async () => { await page?.close(); srv?.close() })
 
-test('camp: one title, the goal is drawn, the words open behind ⓘ', async () => {
+test('camp: one title, the goal is drawn, the words open behind ⓘ', T, async () => {
   const r = await js(`newGame(); showPrep(); const face=__words('#prepOverlay','h2'); document.getElementById('prepInfoBtn').click(); const open=__words('#prepOverlay','h2').length; return {face,open,start:document.getElementById('prepStartBtn').getAttribute('aria-label')}`)
   assert.deepEqual(r.face, [])
   assert.ok(r.open > 0, 'the briefing is still readable')
   assert.equal(r.start, '開始夜獵')
 })
 
-test('battlefield: no phrase reaches the canvas as letters, a rule gives its icon', async () => {
+test('battlefield: no phrase reaches the canvas as letters, a rule gives its icon', T, async () => {
   const r = await js(`launchRun(); G.pendingLevels=0; hideAll(); G.mode='play';
     const P=CanvasRenderingContext2D.prototype, real=P.fillText, got=[];
     P.fillText=function(t){ got.push(String(t)); return real.apply(this,arguments) };
@@ -45,7 +46,7 @@ test('battlefield: no phrase reaches the canvas as letters, a rule gives its ico
   assert.equal(r.w, 0, 'a phrase with no sign takes no room')
 })
 
-test('battlefield: ten seconds of a busy fight paint no letters', async () => {
+test('battlefield: ten seconds of a busy fight paint no letters', T, async () => {
   await js(`window.__drawn=[]; const P=CanvasRenderingContext2D.prototype; window.__real={fillText:P.fillText,strokeText:P.strokeText}
     for(const k of ['fillText','strokeText']) P[k]=function(t){ if(this.canvas.id==='game'&&__letters(t)) __drawn.push(String(t)); return __real[k].apply(this,arguments) }`)
   // the hook must see a write that goes around the seam, or the test proves nothing
@@ -61,7 +62,7 @@ test('battlefield: ten seconds of a busy fight paint no letters', async () => {
   assert.ok(await js(`return NH_LOG.some(x=>x.includes('守巢者驚醒中'))`), 'the words are kept for the pause detail view')
 })
 
-test('item faces: every item, weapon, operator and upgrade is icon + number', async () => {
+test('item faces: every item, weapon, operator and upgrade is icon + number', T, async () => {
   const r = await js(`const d=document.createElement('div'); d.id='probe'; document.body.appendChild(d); const seen={}, bad=[]
     // text node by text node, after styleNumsIn: it once split "3s" and left a lone "s" on a live card
     const leaves=e=>{ const o=[],w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT); while(w.nextNode()) if(!w.currentNode.parentElement.closest('.vh')) o.push(w.currentNode.nodeValue); return o }
@@ -72,13 +73,13 @@ test('item faces: every item, weapon, operator and upgrade is icon + number', as
   assert.ok(r.n > 100 && r.kinds.length >= 3, `judged ${r.n} items of ${r.kinds}`)
 })
 
-test('upgrade: names and the title only, badges on the icon corners', async () => {
+test('upgrade: names and the title only, badges on the icon corners', T, async () => {
   const r = await js(`G.draftOffered=null; openDraft(); return {words:__words('#draftOverlay','h2,.nm'),label:document.querySelector('#draftCards .card').getAttribute('aria-label')}`)
   assert.deepEqual(r.words, [])
   assert.match(r.label, /\p{L}/u)
 })
 
-test('shop: icon + number rows, jade is a shard, the price closes the row, words are labels', async () => {
+test('shop: icon + number rows, jade is a shard, the price closes the row, words are labels', T, async () => {
   const r = await js(`G.jade=120; G.wave=3; G.forkPicked=false; openShop(); document.getAnimations().forEach(a=>{ try{a.finish()}catch{} })
     const rows=[...document.querySelectorAll('#shopCards .card')].map(c=>{ const a=c.getBoundingClientRect(), p=c.querySelector('.price'), b=p.getBoundingClientRect(); return {gap:Math.round(a.right-b.right),n:/^\\d+$/.test(p.textContent.trim()),jade:p.querySelector('svg').innerHTML===document.querySelector('#shopOverlay .hud-chip.jade svg').innerHTML,label:!!c.getAttribute('aria-label')} })
     return {words:__words('#shopOverlay','h2,.nm'),rows,gem:ICON_PATHS.gem,named:[...document.querySelectorAll('#shopOverlay button')].filter(b=>b.getClientRects().length&&!b.getAttribute('aria-label')).map(b=>b.id||b.className)}`)
@@ -89,13 +90,13 @@ test('shop: icon + number rows, jade is a shard, the price closes the row, words
   assert.deepEqual(r.named, [], 'every icon button says its name to a screen reader')
 })
 
-test('pause: chips and numbers, the full page of words is behind ⓘ', async () => {
+test('pause: chips and numbers, the full page of words is behind ⓘ', T, async () => {
   const r = await js(`G.mode='play'; hideAll(); openPause(); const face=__words('#pauseOverlay','h2'); document.getElementById('pauseInfoBtn').click(); const d=document.getElementById('pauseDetail').textContent; return {face,d}`)
   assert.deepEqual(r.face, [])
   for (const w of ['攻擊傷害', '巢穴', '今局收集', '戰報']) assert.ok(r.d.includes(w), w)
 })
 
-test('an icon that ends the run asks first', async () => {
+test('an icon that ends the run asks first', T, async () => {
   const r = await js(`const run=G; document.getElementById('restartBtn2').click(); const asked=document.getElementById('itemSheet').classList.contains('on')&&G===run; document.getElementById('isBack').click(); openShop(); document.getElementById('extractBtn').click(); const asked2=document.getElementById('itemSheet').classList.contains('on')&&!G.extracted; document.getElementById('isConfirm').click(); return {asked,asked2,done:G.extracted===true}`)
   assert.deepEqual(r, { asked: true, asked2: true, done: true })
   assert.deepEqual(page.errors, [])
