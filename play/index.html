@@ -921,7 +921,57 @@ body.nh-prep-open #prepToggle{border-color:var(--gold);color:var(--gold)}
 #hud{padding:2px var(--nh-sp)}
 /* header icon+數字 */
 .hdr-chip .nh-ico,.hud-chip .nh-ico{display:inline-flex;vertical-align:-3px}
- </style>
+ 
+/* ===== NH-ICONLAW-20261225 (conv-1771): icon + number faces for camp, upgrade, shop, pause and the toasts ===== */
+.ico-btn{display:flex!important;align-items:center;justify-content:center;gap:.5rem}
+.ico-btn .nh-ico,.ico-btn .cost,.info-btn .nh-ico,#hud .nh-ico{display:inline-flex;align-items:center}
+.ico-btn .cost{gap:.25rem}
+.info-btn{display:flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;margin:.45rem auto 0!important;flex:0 0 auto;background:#14100c;border:2px solid var(--bronze-lo);color:var(--bronze-hi)}
+.info-btn[aria-expanded="true"],.info-btn:active{border-color:var(--gold);color:var(--gold)}
+[hidden]{display:none!important}
+.nh-sign{display:inline-flex;align-items:center;gap:.35rem;line-height:1}
+.nh-sign b{font-size:1rem;letter-spacing:0}
+#eventToast,#eventToast.slim{min-width:0;padding:.35rem .55rem}
+#eventToast b{display:inline-flex;letter-spacing:0}
+#eventToast .nh-sign,#eventToast.slim .nh-sign{display:inline-flex;margin:0;color:var(--gold)}
+/* the four HUD numbers are never cut to "2..." on a 320px phone */
+@media (max-width:400px){#hudMain{gap:.15rem}#hudMain .hud-chip,#hudMain .hud-chip.jade{flex:1 1 auto;padding:0;gap:3px}#hudMain .hud-chip b{padding:0 .2rem;font-size:.74rem;max-width:none;overflow:visible}#hudMain .nh-ico svg{width:16px;height:16px}}
+.dc-top{padding-right:1.7rem}
+.prep-goal{display:flex;align-items:center;justify-content:center;gap:.8rem;margin:.8rem 0 .2rem;color:var(--jade-hi)}
+.prep-goal .nh-ico{display:inline-flex}.prep-goal .dim-ico{color:var(--bronze-lo)}
+/* badges sit ON the corners of the item icon: element top-left, form top-right */
+.tag-corner{inset:-5px -5px auto -5px;justify-content:space-between;flex-wrap:nowrap}
+.tag-corner .gchip{width:1.15rem;min-width:1.15rem;height:1.15rem;border-radius:50%}
+.tag-corner .gchip:not([style]){color:var(--bronze-hi)}
+.tag-corner .gchip svg{width:11px;height:11px;vertical-align:0}
+.dc-glyph,.card .glyph{overflow:visible}
+#itemSheet .is-row button:not(.big-btn){background:#14100c;border:2px solid var(--bronze-lo);color:var(--ink)}
+#itemSheet .is-row .big-btn{display:flex;align-items:center;justify-content:center;gap:.4rem;margin:0;padding:.4rem .5rem;font-size:1rem;letter-spacing:.04em;white-space:nowrap}
+#draftCards .card{flex:1 0 auto!important;max-height:9rem;overflow:visible}
+/* night market: one row per item, price at the row end */
+#shopCards{grid-template-columns:1fr}
+#shopCards .card{flex-direction:row;align-items:center;gap:.6rem;width:100%;min-height:4.4rem;padding:.5rem .55rem;overflow:visible}
+#shopCards .card>div:nth-of-type(2){flex:1 1 auto;min-width:0}
+#shopCards .card .glyph{flex:0 0 2.7rem}
+#shopCards .card .nm{padding-right:3.1rem}
+#shopCards .delta-pills{margin-top:.25rem;padding-right:3.9rem;flex-wrap:nowrap}
+#shopCards .card .price{position:absolute;right:.55rem;bottom:.45rem;margin:0;font-size:.9rem;padding:.08rem .45rem}
+#shopCards .card{position:relative}
+#shopCards .lock-btn{top:0;right:0;width:2.75rem;height:2.3rem;min-height:0!important;padding:0!important;display:flex;align-items:center;justify-content:center;background:transparent!important;border:none!important;color:var(--bronze-hi)!important;box-shadow:none!important}
+#shopCards .lock-btn[aria-pressed="true"]{color:var(--gold)!important}
+/* pause: icon chips and a stat grid */
+#pauseItems{display:flex;flex-wrap:wrap;gap:.35rem}
+.p-chip{display:inline-flex;align-items:center;gap:.25rem;min-height:2.3rem;padding:.2rem .45rem;border:2px solid var(--bronze-lo);background:#1a140d;font-size:.8rem;font-weight:900}
+.p-chip.off{opacity:.5}
+.p-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem}
+.p-stat{display:flex;align-items:center;gap:.4rem;min-width:0;padding:.35rem .45rem;border:2px solid var(--bronze-lo);background:#0d0a08;color:var(--bronze-hi);font-size:.85rem;line-height:1.2}
+.p-stat b{color:var(--ink)}
+.p-stat svg{flex:0 0 auto}
+#pauseDetail{margin-top:.5rem;padding:.5rem .6rem;border:2px solid var(--bronze-lo);background:#14100c;font-size:.8rem;line-height:1.6}
+#pauseDetail b{color:var(--gold)}
+.pause-actions{display:flex;gap:.45rem;margin-top:.5rem}
+.pause-actions #restartBtn2{flex:0 0 4.2rem}.pause-actions #resumeBtn{flex:1}
+</style>
   </head>
   <body data-wave-p0="WAVE-P0-CAP" data-build="WAVE-1C-CAMERA" data-wave3="WAVE-3-HORDE" data-wave4="WAVE-4-RESONANCE" data-wave5="WAVE-5-CIV" data-wave6="WAVE-6-FUSION" data-wave-occ="WAVE-OCC-TRANSPARENT" data-wave-fullscreen="WAVE-FS-FULLSCREEN" data-wave-skill="WAVE-SKILL-PROGRESS" data-wave-zone="WAVE-ZONE-DEMO7" data-wave-meiki="WAVE-7-MEIKI" data-wave-mythc="WAVE-C-EGYPT" data-wave-10="WAVE-10-SHANHAI" data-wave-11="WAVE-11-MESOPOTAMIA" data-wave-12="WAVE-12-INDIA" data-wave-13="WAVE-13-CELTIC" data-wave-15="WAVE-15-WESTAFRICA" data-wave-16="WAVE-16-MESOAMERICA" data-wave-17="WAVE-17-SEASIA" data-wave-18="WAVE-18-KOREA" data-wave-19="WAVE-19-PERSIA" data-wave-20="WAVE-20-ANDES" data-wave-21="WAVE-21-KALEVALA" data-wave-22="WAVE-22-MONGOLIA" data-wave-23="WAVE-23-ARABIA" data-wave-24="WAVE-24-BALTIC" data-wave-25="WAVE-25-NORTHAMERICA" data-wave-26="WAVE-26-AURORA" data-wave-27="WAVE-27-VIETNAM" data-wave-28="WAVE-28-THAILAND" data-wave-29="WAVE-29-PHILIPPINES" data-wave30="WAVE-30-ETHIOPIA" data-wave31="WAVE-31-MESOPOTAMIA" data-wave32="WAVE-32-ROMAN" data-wave33="WAVE-33-GEORGIA" data-wave34="WAVE-34-ARMENIA" data-wave35="WAVE-35-NUSANTARA" data-wave36="WAVE-36-ZULU" data-wave37="WAVE-37-YORUBA" data-wave38="WAVE-38-AMAZON" data-wave39="WAVE-39-YAKUT" data-wave40="WAVE-40-KHMER" data-wave41="WAVE-41-BASQUE" data-wave42="WAVE-42-TIBET" data-wave43="WAVE-43-HUNGARY" data-wave44="WAVE-44-GERMANIC" data-wave45="WAVE-45-TURKIC" data-wave46="WAVE-46-SAMI" data-wave47="WAVE-47-BERBER" data-wave48="WAVE-48-PHOENICIA" data-wave49="WAVE-49-MINOAN" data-wave50="WAVE-50-MESOPOTAMIA-DEEP" data-wave51="WAVE-51-HITTITE" data-wave52="WAVE-52-ETRUSCAN" data-wave53="WAVE-53-MYANMAR" data-wave54="WAVE-54-AINU" data-wave55="WAVE-55-RYUKYU" data-wave56="WAVE-56-HAWAII" data-wave57="WAVE-57-MAYA" data-wave58="WAVE-58-MAORI" data-wave59="WAVE-59-GUARANI" data-wave60="WAVE-60-NAVAJO" data-wave61="WAVE-61-TAINO" data-wave62="WAVE-62-AKAN" data-wave63="WAVE-63-HAITI" data-wave64="WAVE-64-IGBO" data-wave65="WAVE-65-KUSH" data-wave66="WAVE-66-MADAGASCAR" data-wave67="WAVE-67-AZTEC" data-wave68="WAVE-68-MANDE" data-wave69="WAVE-69-LAOS" data-wave70="WAVE-70-ZAPOTEC" data-wave71="WAVE-71-SONGHAI" data-wave72="WAVE-72-SHONA" data-wave73="WAVE-73-NEPAL" data-wave74="WAVE-74-BENGAL" data-wave75="WAVE-75-TAMIL" data-wave76="WAVE-76-MAPUCHE" data-wave77="WAVE-77-ROMANIA" data-wave78="WAVE-78-ALBANIA" data-wave79="WAVE-79-WALES" data-wave80="WAVE-80-SCOTLAND" data-wave81="WAVE-81-IRELAND" data-wave82="WAVE-82-POLAND" data-wave83="WAVE-83-BULGARIA" data-wave84="WAVE-84-SERBIA" data-wave85="WAVE-85-CROATIA" data-wave86="WAVE-86-SLOVENIA" data-wave87="WAVE-87-BOSNIA" data-wave88="WAVE-88-MONTENEGRO" data-wave89="WAVE-89-MACEDONIA" data-wave90="WAVE-90-GALICIA" data-wave91="WAVE-91-ICELAND" data-wave92="WAVE-92-SARDINIA">   <div id="stage">
       <div id="hud">
@@ -934,16 +984,16 @@ body.nh-prep-open #prepToggle{border-color:var(--gold);color:var(--gold)}
           <button class="icon-btn" id="pauseBtn" aria-label="暫停">❚❚</button>
         </div>
         <div id="zoneStrip" aria-hidden="true"><div id="zoneFill"></div></div>
-        <div class="hud-row" id="slamWarnWrap" style="display:none"><div class="hud-chip boss-chip" id="slamWarnChip">⚠重擊</div></div>
-        <div id="momentumStrip" aria-hidden="true"><span class="m-label"><span class="hud-glyph nh-ico" data-icon="flame" title="獸勢 Momentum"></span></span><div id="momentumTrack"><div id="momentumFill"></div></div><span id="momentumText">均勢 50</span></div>
+        <div class="hud-row" id="slamWarnWrap" style="display:none"><div class="hud-chip boss-chip" id="slamWarnChip" role="img" aria-label="重擊"><span class="nh-ico" data-icon="warn"></span></div></div>
+        <div id="momentumStrip" aria-hidden="true"><span class="m-label"><span class="hud-glyph nh-ico" data-icon="flame" title="獸勢 Momentum"></span></span><div id="momentumTrack"><div id="momentumFill"></div></div><span id="momentumText" title="均勢">50</span></div>
         <div class="hud-row" id="bossWrap">
           <div class="hud-chip" id="bossName" style="border-color:var(--gold); color:var(--gold)">陸吾</div>
           <div id="bossBar"><div id="bossFill"></div><span id="bossPhaseTicks148" aria-hidden="true" style="position:absolute; inset:0; pointer-events:none"></span><!-- WAVE-148-KURD BOSS_PHASE148：boss 血條階段刻度＋相名容器（bossPhaseTicks148 由 BOSS_PHASE148.thresholds 渲染，印＝計） --></div>
         </div>
         <div class="hud-row" id="bossPoiseWrap">
-          <div class="hud-chip" style="border-color:#9adbe8; color:#9adbe8"><span class="px">POISE 破勢</span></div>
+          <div class="hud-chip" style="border-color:#9adbe8; color:#9adbe8"><span class="nh-ico" data-icon="crack" title="破勢"></span></div>
           <div id="bossPoiseBar"><div id="bossPoiseFill"></div></div>
-          <div class="hud-chip" id="bossPoiseText" style="font-size:.72rem">控制 → 破勢</div>
+          <div class="hud-chip" id="bossPoiseText" style="font-size:.72rem">0%</div>
         </div>
       </div>
 
@@ -955,7 +1005,7 @@ body.nh-prep-open #prepToggle{border-color:var(--gold);color:var(--gold)}
         <div id="joyBase"></div><div id="joyKnob"></div>
         <div id="contractHud" aria-hidden="true"></div>
         <div id="hint">武器自動攻擊 ・ 拖動移動 ・ 㩒怪鎖定焦點</div>
-        <div id="eventToast" aria-hidden="true"><b id="eventToastName">獸潮</b><span id="eventToastSub"></span></div>
+        <div id="eventToast" role="status"><b id="eventToastName"></b><span id="eventToastSub"></span></div>
         <div id="sfxBig" aria-hidden="true"></div>
         <div id="bossCard" aria-hidden="true"><div class="px sub" style="color:var(--danger)" data-i18n="boss_coming">首領將至</div><div id="bossCardName">陸吾</div><div id="bossCardDrop"></div><canvas id="bossRadar" width="148" height="148" style="width:148px;height:148px" aria-hidden="true"></canvas><div id="bossRadarCap"></div><div id="bossCardCount">3</div></div>
         <div id="radarToast" aria-hidden="true"><div class="px sub" style="color:var(--jade-hi)" data-i18n="radar_title">RADAR 六軸接收</div><div id="radarToastName">—</div><div class="radar-flex"><canvas id="toastRadar" width="132" height="132" style="width:132px;height:132px" aria-hidden="true"></canvas></div><div id="radarToastCap"></div></div>
@@ -1032,11 +1082,12 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
         <!-- NH-STARTFLOW PREP -->
         <div class="overlay" id="prepOverlay">
           <div class="plaque">
-            <div class="px" style="font-size:.55rem;color:var(--bronze-hi)">TONIGHT 今夜準備</div>
-            <h2>營火邊・出獵前</h2>
-            <p class="story-txt" id="prepText"></p>
+            <h2>出獵前</h2>
+            <div class="prep-goal" role="img" aria-label="活到天光"><span class="nh-ico" data-icon="hunter" data-size="44"></span><span class="nh-ico dim-ico" data-icon="speed"></span><span class="nh-ico" data-icon="sun" data-size="44" style="color:var(--gold)"></span></div>
+            <button type="button" class="info-btn" id="prepInfoBtn" aria-label="今夜準備" aria-expanded="false" aria-controls="prepText"><span class="nh-ico" data-icon="info"></span></button>
+            <p class="story-txt" id="prepText" hidden></p>
             <div id="prepDraftNote" style="color:var(--gold);font-weight:900;font-size:.9rem;min-height:1.4em"></div>
-            <button class="big-btn" id="prepStartBtn" type="button">開始夜獵</button>
+            <button class="big-btn ico-btn" id="prepStartBtn" type="button" data-i18n-aria="start"><span class="nh-ico" data-icon="play" data-size="28"></span></button>
           </div>
         </div>
 
@@ -1352,7 +1403,7 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
             <h2 data-i18n="draft_title">升級！揀一張</h2>
             <p class="dim" style="margin:0">世界已凍結 — 慢慢揀。㩒 <b>1–4</b> 或點按。</p>
             <div class="cards" id="draftCards"></div>
-            <button type="button" id="draftBuildBtn" style="margin-top:.6rem" title="睇流派（睇完返嚟 — 牌唔會變）"><span class="nh-ico" data-icon="nodes"></span> 流派</button>
+            <button type="button" class="info-btn" id="draftBuildBtn" aria-label="睇流派（睇完返嚟 — 牌唔會變）" title="睇流派（睇完返嚟 — 牌唔會變）"><span class="nh-ico" data-icon="nodes"></span></button>
             <!-- NH-FTUE-FIX 追加2：漸進披露層 — 運勢／元素／概率／行囊解釋全部收喺呢度，㩒【睇流派】先展開；決策面唔再印段落 -->
             <div id="draftMeta">
             <div id="draftLuck" style="text-align:left;font-size:.85rem;line-height:1.6;margin-top:.4rem"></div>
@@ -1368,10 +1419,9 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
           <div class="plaque">
             <div class="shop-head">
               <div style="text-align:left">
-                <div class="px sub">NIGHT MARKET</div>
                 <h2 style="margin:0" data-i18n="shop_title">夜市</h2>
               </div>
-              <div class="hud-chip jade"><span class="px">JADE 玉</span><b id="shopJade">0</b></div>
+              <div class="hud-chip jade" title="玉"><span class="nh-ico" data-icon="gem" style="color:var(--jade-hi)"></span><b id="shopJade">0</b></div>
             </div>
             <p class="dim" id="shopNote" style="text-align:left">波次完結。買定裝備，下一波更兇。</p>
             <p id="shopCap" style="text-align:left;margin:.15rem 0 0;font-size:.8rem"></p>
@@ -1380,12 +1430,12 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
             <div id="sealFinds" style="text-align:left;margin-top:.5rem"></div>
             <div id="extractRow" style="text-align:left;margin-top:.5rem;background:#1d1526;border:2px solid #6a4a8a;padding:.55rem .65rem;font-size:.82rem;line-height:1.6">
               <b style="color:#e8b4d8">提早返營 EXTRACTION</b>：而家返營，身上玉同已封存收穫全數入庫；未完成嘅波次／任務獎勵作廢，未封存收穫會失去。愈深愈肥 — 貪，係有價嘅。
-              <button class="big-btn bronze" id="extractBtn" type="button" style="margin-top:.45rem">提早返營 ・ 結算今局</button>
+              <button class="big-btn bronze ico-btn" id="extractBtn" type="button" style="margin-top:.45rem" aria-label="提早返營 ・ 結算今局" title="提早返營 ・ 結算今局"><span class="nh-ico" data-icon="tent" data-size="24"></span></button>
             </div>
             <div id="attachRow" style="text-align:left;margin-top:.3rem"></div>
             <div class="shop-actions">
-              <button class="big-btn bronze" id="rerollBtn">換貨 REROLL <span class="kh">[R]</span> ・ 5 玉</button>
-              <button class="big-btn" id="nextWaveBtn"><span data-i18n="next_wave">下一波</span> → <span class="kh">[Enter]</span></button>
+              <button class="big-btn bronze ico-btn" id="rerollBtn" type="button" aria-label="換貨"></button>
+              <button class="big-btn ico-btn" id="nextWaveBtn" type="button" aria-label="下一波"><span class="nh-ico" data-icon="wave" data-size="24"></span><b id="nextWaveNum">2</b><span class="nh-ico" data-icon="play"></span> <span class="kh">[Enter]</span></button>
             </div>
             <div id="lockHint" style="font-size:.78rem;color:var(--gold);margin-top:.35rem;min-height:1em"></div><p class="dim" style="margin:.4rem 0 0">鍵盤：1-4 買貨 ・ R 換貨 ・ Enter/Space 下一波 ・ 每件貨有「鎖定」留到下間夜市</p>
           </div>
@@ -1433,16 +1483,14 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
         <!-- PAUSE -->
         <div class="overlay" id="pauseOverlay" data-wave-p0="WAVE-P0-CAP">
           <div class="plaque" id="pausePlaque" style="text-align:left">
-            <div class="px sub" style="text-align:center">PAUSED</div>
             <h2 style="text-align:center;margin-bottom:.2rem" data-i18n="paused">暫停</h2>
            <div class="tab-pages">
             <div class="tab-page on" id="ptabPage-main">
-              <div class="px sub" style="margin-top:.2rem">COLLECTED 今局收集</div>
               <div id="pauseItems" style="margin-top:.35rem"></div>
-              <div class="px sub" style="margin-top:.8rem">STATS 屬性</div>
               <div id="pauseStats" style="font-size:.88rem;line-height:1.75;margin-top:.3rem"></div>
-              <button class="big-btn" id="resumeBtn"><span data-i18n="resume">繼續夜獵</span> [Tab]</button>
-              <button class="big-btn bronze" id="restartBtn2"><span data-i18n="restart">重新開始</span></button>
+              <button type="button" class="info-btn" id="pauseInfoBtn" aria-label="詳情" aria-expanded="false" aria-controls="pauseDetail"><span class="nh-ico" data-icon="info"></span></button>
+              <div id="pauseDetail" hidden></div>
+              <div class="pause-actions"><button class="big-btn bronze ico-btn" id="restartBtn2" type="button" data-i18n-aria="restart"><span class="nh-ico" data-icon="restart" data-size="24"></span></button><button class="big-btn ico-btn" id="resumeBtn" type="button" data-i18n-aria="resume"><span class="nh-ico" data-icon="play" data-size="28"></span> <span class="kh">[Tab]</span></button></div>
             </div>
             <div class="tab-page" id="ptabPage-settings">
               <div class="px sub" style="margin-top:.2rem">SETTINGS 設定</div>
@@ -1457,7 +1505,7 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
                 <div class="atk-mode"><button id="ctlGestureBtn" type="button">操作・手勢</button><button id="ctlButtonsBtn" type="button">操作・按鈕</button></div>
                 <div class="atk-mode"><button id="hapticsBtn" type="button">觸感回饋</button></div>
                 <div style="margin-top:.55rem"><span data-i18n="set_wave1d">凝時／喘息／呈現（Wave 1d）</span> <span style="color:var(--ink-dim);font-size:.76rem" data-i18n="set_wave1d_note">凝時：㩒掣開關嘅主動技 — 開住 ×0.30 慢鏡，燒 2 玉/秒（先扣局內玉、後扣銀行），玉完自動停；閒置永不減速。加速掣免費 ×1／×2／×3。喘息：5 秒冇受擊入狀態，息環 3 秒一環回命 2%＋玉降 +6。衝擊字可揀日字／中字（預設日字）。</span></div>
-                <div class="atk-mode"><button id="flashBtn" type="button">Impact 閃幀</button><button id="impactScriptBtn" type="button">衝擊字：日字</button></div>
+                <div class="atk-mode"><button id="flashBtn" type="button">Impact 閃幀</button><button id="impactScriptBtn" type="button" hidden>衝擊字：日字</button></div>
                 <div style="margin-top:.55rem">視野 VIEW RANGE <span style="color:var(--ink-dim);font-size:.76rem">鏡頭距離 — 近＝單位大・睇近啲；遠＝VS 式大視野（預設）：單位約 ×0.60、可視範圍約 ×1.67，預早見威脅</span> <b id="setViewInfo" style="color:var(--jade-hi)"></b></div>
                 <div class="atk-mode"><button id="viewNearBtn" type="button">近 NEAR</button><button id="viewStdBtn" type="button">標準 STD</button><button id="viewFarBtn" type="button">遠 FAR</button></div>
                 <div class="atk-mode"><button id="camDriftBtn" type="button">高密度自動拉遠</button></div>

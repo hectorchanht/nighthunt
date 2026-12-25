@@ -4952,6 +4952,7 @@ function t(k){ const s=STRINGS[k]; return s?(s[LANG]||s.zht):k; }
 function locName(o){ if(!o) return ""; return LANG==="en"?(o.en||o.name):(LANG==="ja"?(o.ja||o.name):(LANG==="ko"?(o.ko||o.en||o.name):o.name)); }
 function applyLang(){
   document.querySelectorAll("[data-i18n]").forEach(el=>{ el.textContent=t(el.getAttribute("data-i18n")); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el=>{ const w=t(el.getAttribute("data-i18n-aria")); el.setAttribute("aria-label",w); el.title=w; }); /* NH-ICONLAW */
   const mml=$("mmLegend"); if(mml) mml.innerHTML='<span style="color:#e0503c">■</span> '+t("mm_lair")+' <span style="color:#f2a03c">■</span> '+t("mm_camp")+' <span style="color:#8a7a5c">■</span> '+t("mm_pit")+' <span style="color:#9adbe8">■</span> '+t("mm_stone")+' <span style="color:#fff">■</span> '+t("mm_you");
   const mpl=$("mapLegend"); if(mpl) mpl.innerHTML='<b style="color:var(--gold)">'+t("legend_title")+'</b>：<span style="color:#e0503c">■ '+t("map_c_red")+'</span> '+t("map_red")+'・<span style="color:#f2c94c">■ '+t("map_c_gold")+'</span> '+t("map_gold")+'・<span style="color:#f2a03c">■ '+t("map_c_orange")+'</span> '+t("map_orange")+'・<span style="color:#9adbe8">■ '+t("map_c_blue")+'</span> '+t("map_blue");
   document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("on", b.getAttribute("data-lang")===LANG));
@@ -5159,7 +5160,7 @@ function newGame(){
   genTerrain();
   buildFloorCache();
   { const lc=$("lootCard"); if(lc) lc.classList.remove("on"); hideBossCard(); }
-  { const pw=$("bossPoiseWrap"); if(pw) pw.classList.remove("on","broken"); const pf=$("bossPoiseFill"); if(pf) pf.style.width="0%"; const pt=$("bossPoiseText"); if(pt) pt.textContent="控制 → 破勢"; const bw=$("bossWrap"); if(bw) bw.classList.remove("on"); const lc9=$("lootChoice"); if(lc9) lc9.style.display="none"; } /* P0：POISE 初值 — 未開戰唔准顯示破防中；人手卡唔准跨局殘留 */
+  { const pw=$("bossPoiseWrap"); if(pw) pw.classList.remove("on","broken"); const pf=$("bossPoiseFill"); if(pf) pf.style.width="0%"; const pt=$("bossPoiseText"); if(pt) pt.textContent="0%"; const bw=$("bossWrap"); if(bw) bw.classList.remove("on"); const lc9=$("lootChoice"); if(lc9) lc9.style.display="none"; } /* P0：POISE 初值 — 未開戰唔准顯示破防中；人手卡唔准跨局殘留 */
   updateHUD();
   return G; /* harness pilot／draft 直接攞返回值（舊版冇 return → G=newGame() 食 undefined，pilot 量度失效） */
 }
@@ -5402,6 +5403,7 @@ const GOV = { tier:0, weaponAlpha:1 };
 const NUM_BIG_CAP = 3, NUM_KEY_WIN = 1.2; /* 大字同時存活上限／同 key 合併窗（真秒） */
 let numSeq = 0; /* 出生序：回收「最舊」用 */
 function dmgNum(x,y,txt,col,big,key){
+  nhLog(txt);
   if(G && G.player && !big){ const dx=x-G.player.x, dy=y-G.player.y, dd=Math.hypot(dx,dy); if(dd<120 && dd>0.01){ x=G.player.x+dx/dd*122; y=G.player.y+dy/dd*122; } else if(dd<=0.01){ y=G.player.y-122; } } /* calm radius: numbers spawn at the zone edge, never inside */
   const nowT = G ? G.t : 0;
   const nowRt = (typeof performance!=="undefined" && performance.now ? performance.now() : Date.now())/1000; /* 合併窗行真時間：凍結期間都唔會無限合併／無限拖 */
@@ -5426,7 +5428,7 @@ function decayNums(dt){ /* NH-STRIP：浮字衰減本體（數學同舊 update �
 }
 let _nfFrame=0, _nfMark=-1; /* 幀標記：update／updateSweep 行完衰減嗰幀標記；loop 發現今幀未標記（教學凍結提早 return／hitStop／非 play・sweep 模式）→ 以真時間（raw）補衰減 */
 function fmtNum(n){ // Balatro lesson: K/萬 step notation, readable not inflated
-  if(n>=10000) return (n/10000).toFixed(n>=100000?0:1).replace(/\.0$/,"")+"萬";
+  if(n>=1e6) return (n/1e6).toFixed(n>=1e7?0:1).replace(/\.0$/,"")+"M"; /* NH-ICONLAW: units are K / M, no written unit on the field */
   if(n>=1000) return (n/1000).toFixed(1).replace(/\.0$/,"")+"K";
   return ""+Math.round(n);
 }
@@ -5440,6 +5442,7 @@ function fmtNum(n){ // Balatro lesson: K/萬 step notation, readable not inflate
 const ANNOUNCE = { minShow:1.6, hold:2.3, maxQueue:3 }; /* minShow=最短顯示（秒）；hold=實際顯示時長（≥minShow，結構上保證最短時間）；maxQueue=排隊上限 */
 let announceQueue=[], announceCurrent=null, announceElapsed=0;
 function announceEvent(name, sub, opts){
+  nhLog(String(name||"")+(sub?" — "+sub:""));
   const item={ name:String(name==null?"":name), sub:String(sub||""), prio:!!(opts&&opts.prio), slim:!!(opts&&opts.slim) };
   if(item.prio){ announceQueue.unshift(item); }
   else announceQueue.push(item);
@@ -5464,14 +5467,14 @@ function announceTick(dt){
     if(G && G.jit && G.jit.active) return; /* NH-JIT×NH-STRIP 對賬（st1）：教學 bar 在場嗰陣公告唔起新一條 — #eventToast 同 #tutBar 同處頂帶，同框必疊字（22:10 單一表面）；只延後【開始】，已出公告嘅真時間時鐘照行（22:03 紀律不變，唔復活暫停時鐘） */
     announceCurrent=announceQueue.shift(); announceElapsed=0;
     const el=$("eventToast"); if(!el){ announceCurrent=null; return; }
-    $("eventToastName").textContent=announceCurrent.name; $("eventToastSub").textContent=announceCurrent.sub;
+    { const r=signOf(announceCurrent.name); $("eventToastName").innerHTML=signHtml(announceCurrent.name,22,r.icon||"spark"); $("eventToastName").title=announceCurrent.name; } $("eventToastSub").textContent=announceCurrent.sub; /* NH-ICONLAW: the toast is icon + number, the words are its label and stay in the pause log */
     el.classList.toggle("slim", !!announceCurrent.slim);
     el.classList.add("on");
   }
 }
 function announceVisible(){ return announceCurrent?1:0; }
 function announceDebug(){ return { current:announceCurrent?announceCurrent.name:null, queue:announceQueue.map(q=>q.name) }; }
-function announceReset(){ announceQueue=[]; announceCurrent=null; announceElapsed=0; const el=$("eventToast"); if(el) el.classList.remove("on","slim"); }
+function announceReset(){ NH_LOG.length=0; announceQueue=[]; announceCurrent=null; announceElapsed=0; const el=$("eventToast"); if(el) el.classList.remove("on","slim"); }
 /* ===== NH-STRIP 底部狀態條（Hector 22:03 提案）：接管 #hint 嗰格 — 單行、最新一條取代舊條、~3 秒自動淡出 =====
    入條嘅係【系統事件】：發現（火坑／巢穴／傳送石記錄）、形態改變、架式未醒、合成、道具入欄、凝／速狀態、天氣、傳送失敗、教學小提示。
    中央畫面只留俾關鍵嘢（驚醒警告／升級揀牌／教學指示／戰鬥回饋）— 系統事件唔再喺玩家頭頂爆大字。
@@ -5480,6 +5483,7 @@ function announceReset(){ announceQueue=[]; announceCurrent=null; announceElapse
 let stripTimer=0, stripToken=0;
 function stripSay(txt, col, holdS){
   const el=(typeof $==="function")?$("hint"):null; if(!el) return;
+  nhLog(txt);
   el.textContent=String(txt==null?"":txt);
   el.style.color=col||"";
   el.style.opacity="1";
@@ -5502,7 +5506,7 @@ function sfxBigTry(row){
   if(announceCurrent) return false; /* 公告在場 → 丟棄（共用閘） */
   if(G && G.mode && G.mode!=="play") return false; /* draft／選單／結算期間唔出，唔補 */
   const el=$("sfxBig"); if(!el) return false;
-  el.textContent=impactWordOf(row);
+  el.innerHTML=iconSvg(IMPACT_ICON[row.event]||"burst",52);
   el.style.fontSize=(2.6*(row.scale||1))+"rem";
   el.style.setProperty("--sfx-rot", (row.rot||0)+"deg");
   el.classList.remove("on"); void el.offsetWidth; el.classList.add("on");
@@ -6522,7 +6526,7 @@ function reactPop(e, glyph, col){ e.reactGlyph=glyph; e.reactCol=col; e.reactT=0
   if(e && e.hp!==undefined && hasOp("yuzhen") && !G._yuzhen && Math.random()<0.3){ G._yuzhen=1; damageEnemy(e, 10+(G.wave||1)*2, false, "reaction"); G._yuzhen=0; } } /* WAVE 5 玉降儲能：反應 +3・WAVE 7 算子・餘震 */
 function addPoise(e, v){ if(!e||e.dead||!e.poiseMax) return; if(e.breakT>0) return; e.poise=Math.min(e.poiseMax,(e.poise||0)+v);
   if(e.poise>=e.poiseMax){ e.poise=0; e.breakT=2.5; e.freezeT=0; e.stunT=Math.max(e.stunT||0,0.4); reactPop(e,"破","#f2c94c"); spawnImpact("break_poised", e.x, e.y-e.r-10); spawnFlash(e.x, e.y, "break"); G.rings.push({x:e.x,y:e.y,r:12,life:0.5,max:0.5}); burst(e.x,e.y,"#f2c94c",16,140,0.45,3); beep(220,0.2,"sawtooth",0.06,0.5); if(!REDUCED) grantHitStop(0.09); dmgNum(e.x,e.y-e.r-46,"破勢 BREAK！受傷 +30%（2.5 秒）","#f2c94c",true); }
-  const pw=$("bossPoiseWrap"); if(pw&&(e.boss||e===G.bossRef)){ pw.classList.add("on"); pw.classList.toggle("broken", (e.breakT||0)>0); const f=$("bossPoiseFill"); if(f) f.style.width=Math.round((e.poise||0)/e.poiseMax*100)+"%"; const tx=$("bossPoiseText"); if(tx) tx.textContent=(e.breakT>0)?"破防中！":"破勢 "+Math.round((e.poise||0)/e.poiseMax*100)+"%"; }
+  const pw=$("bossPoiseWrap"); if(pw&&(e.boss||e===G.bossRef)){ pw.classList.add("on"); pw.classList.toggle("broken", (e.breakT||0)>0); const f=$("bossPoiseFill"); if(f) f.style.width=Math.round((e.poise||0)/e.poiseMax*100)+"%"; const tx=$("bossPoiseText"); if(tx) tx.textContent=Math.round((e.breakT>0)?100:(e.poise||0)/e.poiseMax*100)+"%"; }
 }
 function applyFusionStatus(e, fus, dmg){
   const fd=FUSION_ELEMENTS[fus]; if(!fd||e.dead) return;
@@ -7904,9 +7908,10 @@ function cardEl(it, price, onBuy, idx){
   if(rar==="epic"){ b.style.borderColor="#f2c94c"; b.style.boxShadow="0 0 14px rgba(242,201,76,.45)"; }
   else if(rar==="rare"){ b.style.borderColor="#9adbe8"; b.style.boxShadow="0 0 8px rgba(154,219,232,.3)"; }
   b.innerHTML = (idx!==undefined?'<span class="key-badge">'+(idx+1)+'</span>':'')+'<div class="glyph" style="color:'+it.col+'">'+glyphSvgHtml(it,30)+cardPillsHtml(it)+'</div>'+
-    '<div><div class="nm">'+locName(it)+(rar==="epic"?'<span class="tag" style="background:#8a6a14" title="秘">'+iconSvg("spark",11)+'</span>':(rar==="rare"?'<span class="tag" style="background:#2a5a6a" title="珍">'+iconSvg("gem",11)+'</span>':''))+(it.kind==="evo"?'<span class="tag" style="background:#8a6a14" title="'+t("evo")+'">'+iconSvg("chevup",11)+'</span>':(price===0?'<span class="tag" title="'+t("bonus")+'">'+iconSvg("spark",11)+'</span>':''))+'</div>'+
+    '<div><div class="nm">'+locName(it)+(it.kind==="evo"?'<span class="tag" style="background:#8a6a14" title="'+t("evo")+'">'+iconSvg("chevup",11)+'</span>':"")+'</div>'+
     '<div class="ds">'+faceLineHtml(it)+'</div>'+'<div class="dc-detail" style="display:none">'+it.ds+((WEAPONS[it.key]&&(it.kind==="weapon"||it.kind==="wup"||it.kind==="evo"||it.kind==="merge"))?weaponCardExtra(it.key):"")+((WEAPONS[it.key]&&(it.kind==="weapon"||it.kind==="wup"||it.kind==="evo"||it.kind==="merge"))?' ・形態：'+weaponForm(it.key):"")+((capCostOf(it)>0)?' ・負重 '+capCostOf(it):"")+((GEAR_SKILL_OF[it.name])?' ・裝備技能【'+GEAR_SKILLS[GEAR_SKILL_OF[it.name]].name+'】+1（門檻 3／5）':"")+gearPathLine(it.name)+'</div>'+deltaPillsHtml(it)+'</div>'+
-    (price>0?'<div class="price">'+iconSvg("gem",14)+price+'</div>':'');
+    '<div class="price">'+iconSvg("gem",16)+'<b>'+(price||0)+'</b></div>'; /* NH-ICONLAW: rarity = frame, price at the row end, free = 0 */
+  b.setAttribute("aria-label", cardLabel(it)+" ・ "+(price||0)+" 玉");
   if(price>0 && G.jade<price) b.disabled=true;
   b.addEventListener("click", e=>{ if(!flowTapOk(e)) return; openItemSheet(it,price,"買",()=>onBuy(it, price, b)); }); /* NH-P0B：揀牌／買牌同一道冷卻閘 — 觸發開面嗰下 tap 唔准穿落張卡度 */
   return b;
@@ -8069,10 +8074,11 @@ function oneLineOf(it){ /* 卡面嗰一句：數據行 authored 一次，邊個�
   const byName=ITEMS.find(i=>i.name===it.name); if(byName&&byName.oneLine) return byName.oneLine;
   return plainLine(it);
 }
+function cardLabel(it){ const d=WEAPONS[it.key], def=d&&ELEMENTS[effElement(it.key)||d.element]; return nhPlain([locName(it),it.ds,d?weaponForm(it.key):"",def?def.name:"","T"+tierOf(it)].filter(Boolean).join(" ・ ")); }
 function elemPillHtml(key){ const d=WEAPONS[key]; if(!d) return ""; const wm=WMETA[key]||[]; const e=effElement(key)||d.element||wm[1]; const def=(e&&ELEMENTS[e])||(e&&FUSION_ELEMENTS[e]); if(!def) return ""; return '<span class="gchip" style="border-color:'+def.col+';color:'+def.col+'" title="'+def.name+'">'+iconSvg(ELEM_ICON[e]||"gem",13)+'</span>'; }
 function cardPillsHtml(it, opts){ /* 卡面狀態 pill 行（Hector 修正版面）：元素／形態／特性（≤3）／負重／裝備技能 — 全部細 pill 結構化，唔准寫成一串術語句 */
   let h="";
-  if(WEAPONS[it.key]&&(it.kind==="weapon"||it.kind==="wup"||it.kind==="evo"||it.kind==="merge")){ const form=weaponForm(it.key); h+=elemPillHtml(it.key)+'<span class="gchip" title="'+form+'">'+iconSvg(FORM_ICON[form]||"burst",13)+'</span>'; const tg=(WEAPONS[it.key].tags||(WMETA[it.key]||[])[3]||[]); if(tg[0]) h+='<span class="gchip" title="'+tg[0]+'">'+iconSvg("burst",13)+'</span>'; }
+  if(WEAPONS[it.key]&&(it.kind==="weapon"||it.kind==="wup"||it.kind==="evo"||it.kind==="merge")){ const form=weaponForm(it.key); h+=elemPillHtml(it.key)+'<span class="gchip" title="'+form+'">'+iconSvg(FORM_ICON[form]||"burst",13)+'</span>'; } /* NH-ICONLAW: element top-left, form top-right; the trait word is in the detail sheet */
   return h?('<div class="tag-corner">'+h+'</div>'):""; /* NH-TAG-20261224：tag 入圖片左上，負重/裝備技能文字入詳細 */
 }
 function draftPillOf(it){ if(!G) return null;
@@ -8127,7 +8133,6 @@ function glyphChipsHtml(it){
     const def=(e&&ELEMENTS[e])||(e&&typeof FUSION_ELEMENTS!=="undefined"&&FUSION_ELEMENTS[e]);
     if(def) h+='<span class="gchip" style="border-color:'+def.col+';color:'+def.col+'" title="'+def.name+'">'+iconSvg(ELEM_ICON[e]||"gem",13)+'</span>'; /* NH-ICON-20261224：元素 icon，唔出單字 */
     const form=weaponForm(it.key); h+='<span class="gchip" title="'+form+'">'+iconSvg(FORM_ICON[form]||"burst",12)+'</span>';
-    const tg=(d.tags||wm[3]||[]); if(tg[0]) h+='<span class="gchip" title="'+tg[0]+'">'+iconSvg("burst",12)+'</span>';
   }
   return h?('<div class="tag-corner">'+h+'</div>'):""; /* NH-TAG-20261224：簡單tag放圖片左上 */
 }
@@ -8185,7 +8190,9 @@ function affixLinesHtml(it){
   if(WEAPONS[it.key]){ const d=WEAPONS[it.key];
     lines.push("傷害 <b>"+d.dmg+"</b> ・ 攻速 <b>"+(1/Math.max(.1,d.cd)).toFixed(1)+"/秒</b>"+(d.pierce?" ・ 穿透 <b>"+d.pierce+"</b>":"")+(d.aoe?" ・ 範圍 <b>"+d.aoe+"</b>":"")+(d.chain?" ・ 連鎖 <b>"+d.chain+"</b>":""));
   }
-  lines.push(oneLineOf(it));
+  if(WEAPONS[it.key]){ const d=WEAPONS[it.key], def=ELEMENTS[effElement(it.key)||d.element], tg=(d.tags||(WMETA[it.key]||[])[3]||[]); lines.push([def?"屬性 "+def.name:"","形態 "+weaponForm(it.key),tg.length?"特性 "+tg.join("／"):""].filter(Boolean).join(" ・ ")); }
+  { const one=oneLineOf(it), ds=String(it.ds||""); if(ds.indexOf(one.replace(/[。…]+$/,""))!==0) lines.push(one); if(ds) lines.push(ds); } /* NH-ICONLAW: words leave the card face, they live here */
+  if(capCostOf(it)>0) lines.push("負重 <b>"+capCostOf(it)+"</b>");
   return lines.map(l=>"<div>"+l+"</div>").join("");
 }
 
@@ -8207,6 +8214,13 @@ function tierSignal(it,action){
 }
 
 let _sheetCb=null;
+function openTextSheet(title, html, icon, label, onConfirm){ /* NH-ICONLAW: the detail view of an icon button that ends a run: words first, then confirm */
+  const el=$("itemSheet"); if(!el){ onConfirm(); return; }
+  const shut=()=>{ el.className=""; el.style.display="none"; };
+  el.innerHTML='<div class="is-name">'+title+'</div><div class="is-affix">'+html+'</div><div class="is-row"><button type="button" id="isConfirm" class="big-btn">'+iconSvg(icon,20)+' '+label+'</button><button type="button" id="isBack">返</button></div>';
+  $("isBack").addEventListener("click",shut); $("isConfirm").addEventListener("click",()=>{ shut(); onConfirm(); });
+  el.className="on"; el.style.display="block"; $("isBack").focus({preventScroll:true});
+}
 function openItemSheet(it, price, confirmLabel, onConfirm){
   const el=$("itemSheet"); if(!el){ onConfirm(); return; }
   _sheetCb=onConfirm;
@@ -8241,7 +8255,12 @@ function trialItem(it){
   },15000);
 }
 
-function faceLineHtml(it){ const l=oneLineOf(it); return (l && (/\d/.test(l)||l.indexOf("ol-ic")>=0)) ? l : ""; } /* NH-ICON-20261224：卡面冇數字嘅 flavor 句唔出，入詳細 */
+const FACE_STAT={ maxHp:"heart", spd:"boot", dmg:"burst", atk:"speed", crit:"crit", magnet:"range", armor:"aegis", heal:"heart", harvest:"gem" };
+function faceLineHtml(it){ /* NH-ICONLAW-20261225: the card face is icon + number for every item kind, built here only; the sentence is in the detail sheet */
+  if(it.kind==="evo") return '<span class="ol-ic" title="蛻變">'+iconSvg("spark",16)+itemIconSvg({kind:"weapon",key:it.evo},20)+'</span>';
+  const l=oneLineOf(it); if(l.indexOf("ol-ic")>=0) return l;
+  const words=nhPlain(it.stat?it.ds:l), r=signOf(words), ic=FACE_STAT[it.stat]||r.icon; if(!r.num) return ic?'<span class="ol-ic" title="'+nhAttr(words)+'">'+iconSvg(ic,16)+'</span>':"";
+  return '<span class="ol-ic" title="'+nhAttr(words)+'">'+(ic?iconSvg(ic,16):"")+'<b>'+r.num+'</b></span>'; }
 function draftCardEl(it, idx, onPick){
   const b=document.createElement("button"); b.className="card draft-card rar-"+rarityOf(it)+(it.super?" super-card":"")+(WEAPONS[it.key]?" matB-"+materialOf(it.key):"");
   b.style.animationDelay=(idx*0.07)+"s"; /* 發牌：逐張 stagger + spring settle（動畫層） */
@@ -8250,6 +8269,7 @@ function draftCardEl(it, idx, onPick){
   const fl=flavorOf(it);
   const detail='<span class="dc-effect">'+plainLine(it)+'</span> '+(fl?('<span class="dc-flavor">'+fl+'</span> '):"")+((WEAPONS[it.key]&&(it.kind==="weapon"||it.kind==="wup"||it.kind==="evo"||it.kind==="merge"))?weaponCardExtra(it.key):"")+((capCostOf(it)>0)?' <span class="pill sm">負重 '+capCostOf(it)+'</span>':"")+((GEAR_SKILL_OF[it.name])?' <span class="pill sm">裝備技能【'+GEAR_SKILLS[GEAR_SKILL_OF[it.name]].name+'】</span>':""); /* 詳細卡分層：EFFECT 機械行（一次）→ FLAVOR → 欄位 pill — 卡面嗰句係人話版，唔同呢行重複 */
   b.innerHTML='<span class="key-badge">'+(idx+1)+'</span><div class="dc-glyph" style="color:'+it.col+'">'+glyphSvgHtml(it,34)+glyphChipsHtml(it)+'</div><div class="dc-main"><div class="dc-top"><span class="nm">'+locName(it)+'</span>'+(pill?'<span class="dc-pill '+pill.cls+'" title="'+pill.txt+'">'+pillIconHtml(pill)+'</span>':"")+numPill+'</div><div class="dc-line">'+faceLineHtml(it)+'</div>'+draftStateLine(it)+deltaPillsHtml(it)+'<div class="dc-detail" style="display:none">'+detail+'</div></div>';
+  b.setAttribute("aria-label", cardLabel(it));
   b.addEventListener("click", ()=>openItemSheet(it,0,"揀呢張",()=>onPick(it)));
   return b; }
 function draftBuildHtml(){ if(!G) return ""; const p=G.player; const lk=luckOf();
@@ -8335,7 +8355,7 @@ function rollShop(){
       if(capCostOf(chosen)>0 && !capFits(chosen)){ $("shopNote").innerHTML=capBarHtml(true); beep(160,0.12,"square",0.05); const rr=$("recycleRow"); if(rr){ rr.scrollIntoView({block:"nearest"}); rr.style.outline="2px solid var(--gold)"; setTimeout(()=>{ rr.style.outline=""; },1400); } return; }
       if(chosen.kind==="evo" && (SAVE.lairMats&&SAVE.lairMats.essence||0)<1){ $("shopNote").textContent="蛻變要巢穴精華 ×1 — 去討伐巢穴首領先。"; beep(160,0.12,"square",0.05); return; }
       G.jade-=pr; applyItem(chosen); sfx.buy(); btn.disabled=true; btn.classList.add("owned");
-      const pel=btn.querySelector(".price"); if(pel) pel.textContent="已買";
+      const pel=btn.querySelector(".price"); if(pel) { pel.innerHTML=iconSvg("check",18); pel.setAttribute("aria-label","已買"); }
       if(G.lockedItem&&chosen===G.lockedItem.ref) G.lockedItem=null;
       updateHUD(); $("shopJade").textContent=G.jade; renderRecycle();
     }, idx);
@@ -8344,12 +8364,13 @@ function rollShop(){
     shopBtns.push(el);
     const cell=document.createElement("div"); cell.className="shop-cell"; cell.appendChild(el);
     const lk=document.createElement("button"); lk.type="button"; lk.className="lock-btn";
-    lk.textContent=(G.lockedItem&&it===G.lockedItem.ref)?"🔒 "+t("locked"):"🔓 "+t("lock");
+    { const on=!!(G.lockedItem&&it===G.lockedItem.ref); lk.innerHTML=iconSvg(on?"lock":"unlock",18); lk.setAttribute("aria-label",(on?t("locked"):t("lock"))+" "+locName(it)); lk.setAttribute("aria-pressed",String(on)); lk.title=on?t("locked"):t("lock"); }
     lk.addEventListener("click", ()=>{ if(G.lockedItem&&it===G.lockedItem.ref) G.lockedItem=null; else G.lockedItem={ref:it, price:shopPrice(it)}; sfx.buy(); rollShop(); });
     cell.appendChild(lk); box.appendChild(cell);
   });
   $("shopJade").textContent=G.jade;
-  $("rerollBtn").innerHTML=t("reroll")+' <span class="kh">[R]</span> ・ '+G.rerollCost+" 玉";
+  $("rerollBtn").innerHTML=iconSvg("reroll",22)+' <span class="kh">[R]</span> <span class="cost">'+iconSvg("gem",16)+"<b>"+G.rerollCost+"</b></span>"; $("rerollBtn").setAttribute("aria-label",t("reroll")+" "+G.rerollCost+" 玉");
+  $("nextWaveNum").textContent=G.wave+1; $("nextWaveBtn").setAttribute("aria-label",t("next_wave")+" "+(G.wave+1));
   $("rerollBtn").disabled = G.jade < G.rerollCost;
   const lh=$("lockHint"); if(lh) lh.textContent=G.lockedItem?("已鎖定："+G.lockedItem.ref.name+"（"+G.lockedItem.price+" 玉，下間夜市保留）"):"";
   renderRecycle();
@@ -8802,7 +8823,7 @@ function itemIconSvg(it, sz){
   if(!d){ const pr=it.price||0; mat=pr>=80?"gold":pr>=58?"silver":pr>=50?"bronze":pr>=40?"iron":"stone"; }
   const mi=(typeof MAT_IDX!=="undefined"&&MAT_IDX[mat]!==undefined)?MAT_IDX[mat]:0;
   const fcol=(typeof MATERIALS!=="undefined"&&MATERIALS[mat])?MATERIALS[mat].col:"#9a958a";
-  const h=_nhHash(key||name), notches=h%4, mark=(h>>3)%4, flip=((h>>5)&1)?-1:1, rot=((h>>6)%3-1)*13;
+  const h=_nhHash(key||name), notches=h%4, mark=(h>>3)&3, flip=((h>>5)&1)?-1:1, rot=((h>>6)%3-1)*13;
   let frame="";
   if(mi<=1) frame='<rect x="1.6" y="1.6" width="20.8" height="20.8" rx="'+(mi?3.5:1)+'" fill="rgba(10,8,5,.72)" stroke="'+fcol+'" stroke-width="1.7"/>';
   else if(mi===2) frame='<path d="M5 1.6h14l3.4 3.4v14L19 22.4H5L1.6 19V5z" fill="rgba(10,8,5,.72)" stroke="'+fcol+'" stroke-width="1.8"/>';
@@ -9245,8 +9266,8 @@ function renderFork(){
   fr.style.display="";
   const bs="padding:.45rem .7rem;background:#0d0a08;color:var(--gold);border:2px solid var(--bronze-lo);font-weight:900;min-height:2.4rem;margin-right:.4rem";
   fr.innerHTML='<div style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:center"><span style="color:#ff9a5c">'+iconSvg("skull",18)+'</span>'
-    +'<button type="button" data-fork="risk" style="'+bs+'">\u96aa\u9053 '+numPill("flame","\u00d73")+' '+numPill("speed","+30%")+' '+numPill("jade","\u00d71.5")+'</button>'
-    +'<button type="button" data-fork="safe" style="'+bs+'">\u7a69\u9053 '+iconSvg("aegis",14)+'</button></div>';
+    +'<button type="button" data-fork="risk" style="'+bs+'" aria-label="\u96aa\u9053">'+numPill("flame","\u00d73")+' '+numPill("speed","+30%")+' '+numPill("jade","\u00d71.5")+'</button>'
+    +'<button type="button" data-fork="safe" style="'+bs+'" aria-label="\u7a69\u9053">'+iconSvg("aegis",18)+'</button></div>';
   fr.querySelectorAll("[data-fork]").forEach(b=>b.addEventListener("click",()=>{ const k=b.getAttribute("data-fork"); G.forkPicked=true; if(k==="risk"){ G.forkMod={on:1}; fr.innerHTML='<span style="color:#ff9a5c">'+iconSvg("skull",16)+'</span> '+numPill("jade","\u00d71.5"); } else { G.forkMod=null; fr.innerHTML=iconSvg("aegis",16); } sfx.buy(); }));
 }
 /* ================= WAVE-6-FUSION — 合靈／銘紋格／合靈譜 引擎（instance 層・營地／圖鑑面） =================
@@ -17665,6 +17686,8 @@ const IMPACT_WORDS = [
   {event:"pickup_rare", jp:"キラッ", zh:"耀", reading:"kira", note:"攞到稀有嘢嗰一閃", scale:0.8, rot:6, dur:450, layer:"state"},
   {event:"levelup", big:true, jp:"ドンッ", zh:"昇", reading:"don", note:"升級／進化・壓場一擊式登場", scale:1.8, rot:-4, dur:600, layer:"boss"},
 ];
+/* NH-ICONLAW: an impact is a shape, not a written sound */
+const IMPACT_ICON = { slash:"sword", crit:"crit", break_poised:"crack", kill:"skull", block:"aegis", dodge_clean:"dash", graze:"dash", burn_tick:"flame", freeze:"slow", shatter:"crack", boss_intent:"warn", silence_beat:"tstop", pickup_rare:"spark", levelup:"chevup" };
 const IMPACT_BY_EVENT = {}; for(const w of IMPACT_WORDS) IMPACT_BY_EVENT[w.event]=w;
 /* 事件級別表：hit-stop 階梯＋Impact 閃幀共用同一張（A3） */
 const HIT_TIERS = {
@@ -18095,8 +18118,8 @@ function updateHUD(){
   updateFocusChip();
   if(G.bossRef && !G.bossRef.dead){ const bf144=$("bossFill"); bf144.style.width = Math.max(0,G.bossRef.hp/G.bossRef.maxHp*100)+"%"; const dg144=bossDanger144(G.bossRef); bf144.style.background=dg144?"repeating-linear-gradient(90deg,#ff3b30 0 8px,#8f130d 8px 10px)":""; const bb144=$("bossBar"); if(bb144) bb144.style.borderColor=dg144?"#ff3b30":""; const bn144=$("bossName"); if(bn144){ const base144=bn144.textContent.replace(/ ⚠危$/,""); bn144.textContent=dg144?base144+" ⚠危":base144; bn144.style.color=dg144?"#ff6b5e":""; } } /* WAVE-144-DAHOMEY BOSS_DANGER144：boss 血條危險色＋⚠危標記（bossDanger144 單一出處，印＝計） */
   bossPhaseTicks148(); /* WAVE-148-KURD BOSS_PHASE148：boss 血條階段刻度＋相名（BOSS_PHASE148.thresholds 單一出處，印＝計；同 BOSS_DANGER144 危險色共存） */
-  { const pw=$("bossPoiseWrap"); if(pw){ let be=(G.bossRef&&!G.bossRef.dead&&G.bossRef.poiseMax)?G.bossRef:null; if(!be) for(const e of (G.enemies||[])){ if(!e.dead&&e.boss&&e.poiseMax&&(e.poise>0||e.breakT>0)){ be=e; break; } } const show=!!be && ((be.poise||0)>0 || (be.breakT||0)>0 || be===G.bossRef); if(!show){ pw.classList.remove("on","broken"); } else { pw.classList.add("on"); pw.classList.toggle("broken",(be.breakT||0)>0); const f=$("bossPoiseFill"); if(f) f.style.width=Math.round((be.poise||0)/be.poiseMax*100)+"%"; const tx=$("bossPoiseText"); if(tx) tx.textContent=(be.breakT>0)?"破防中！":("破勢 "+Math.round((be.poise||0)/be.poiseMax*100)+"%"); } } } /* P0：POISE 顯示逐幀對返真狀態 — 未受擊／未破勢唔准出「破防中」 */
-  { const mf=$("momentumFill"), mt2=$("momentumText"); if(mf&&mt2){ const m=(G.momentum===undefined?50:G.momentum), lv=momentumLevel(m); mf.style.width=Math.max(0,Math.min(100,m))+"%"; mf.style.background = lv>0 ? "repeating-linear-gradient(90deg,#46e0a0 0 8px,#2a9a68 8px 10px)" : (lv<0 ? "repeating-linear-gradient(90deg,#e0684a 0 8px,#9c3d31 8px 10px)" : "repeating-linear-gradient(90deg,#e0b56a 0 8px,#b08a4a 8px 10px)"); mt2.textContent=(lv>0?"勢盛":(lv<0?"勢危":"均勢"))+" "+Math.round(m); } } /* WAVE-3-HORDE 獸勢：HUD 邊條（永不搶中心） */
+  { const pw=$("bossPoiseWrap"); if(pw){ let be=(G.bossRef&&!G.bossRef.dead&&G.bossRef.poiseMax)?G.bossRef:null; if(!be) for(const e of (G.enemies||[])){ if(!e.dead&&e.boss&&e.poiseMax&&(e.poise>0||e.breakT>0)){ be=e; break; } } const show=!!be && ((be.poise||0)>0 || (be.breakT||0)>0 || be===G.bossRef); if(!show){ pw.classList.remove("on","broken"); } else { pw.classList.add("on"); pw.classList.toggle("broken",(be.breakT||0)>0); const f=$("bossPoiseFill"); if(f) f.style.width=Math.round((be.poise||0)/be.poiseMax*100)+"%"; const tx=$("bossPoiseText"); if(tx) tx.textContent=Math.round((be.breakT>0)?100:(be.poise||0)/be.poiseMax*100)+"%"; } } } /* P0：POISE 顯示逐幀對返真狀態 — 未受擊／未破勢唔准出「破防中」 */
+  { const mf=$("momentumFill"), mt2=$("momentumText"); if(mf&&mt2){ const m=(G.momentum===undefined?50:G.momentum), lv=momentumLevel(m); mf.style.width=Math.max(0,Math.min(100,m))+"%"; mf.style.background = lv>0 ? "repeating-linear-gradient(90deg,#46e0a0 0 8px,#2a9a68 8px 10px)" : (lv<0 ? "repeating-linear-gradient(90deg,#e0684a 0 8px,#9c3d31 8px 10px)" : "repeating-linear-gradient(90deg,#e0b56a 0 8px,#b08a4a 8px 10px)"); mt2.textContent=Math.round(m); mt2.title=lv>0?"勢盛":(lv<0?"勢危":"均勢"); } } /* WAVE-3-HORDE 獸勢：HUD 邊條（永不搶中心） */
 }
 /* ---------- NH-STARTFLOW 開局流程：TITLE →（首次）STORY×3 → PREP → HUNT ----------
    節奏法（Hector 裁決）：2–3 click 入 gameplay，唔准一開頁丟人入空白地圖，唔准快到零介紹。
@@ -18121,7 +18144,10 @@ let storyIdx=0, storyTimer=null;
 function showTitle(){ hideAll(); const jr=$("jadeRain"); if(jr && !jr.children.length){ for(let i=0;i<14;i++){ const s=document.createElement("i"); s.style.left=(Math.random()*98)+"%"; s.style.animationDuration=(2.6+Math.random()*2.8)+"s"; s.style.animationDelay=(Math.random()*3)+"s"; jr.appendChild(s); } } const to=$("titleOverlay"); if(to) to.classList.add("on"); }
 function storyShow(i){ storyIdx=i; const p=STORY_PANELS[i]; if(!p) return; const ic=$("storyIco"); if(ic){ const sp=p.spr&&SPR[ENEMIES[p.spr].spr]; if(sp){ const im=new Image(); im.src=sp.toDataURL(); im.alt=ENEMIES[p.spr].name; im.className="story-spr"; ic.replaceChildren(im); } else ic.innerHTML=iconSvg(p.icon||"zone",52); ic.classList.toggle("lair", !!sp); } const tt=$("storyTitle"); if(tt) tt.textContent=p.t; const tx=$("storyText"); if(tx) tx.textContent=p.b; const ix=$("storyIdx"); if(ix) ix.textContent=(i+1)+" / "+STORY_PANELS.length; const nb=$("storyNextBtn"); if(nb) nb.textContent = i>=STORY_PANELS.length-1 ? "去準備 →" : "下一格 →"; /* NH-P0B：故事格唔准自己跳（Hector 21:33 裁決）— 自動播計時器成個刪走，只准㩒掣推進；storyTimer 保留宣告（永遠 null）俾舊 harness 行參照唔出錯 */ }
 function storyEnd(){ if(storyTimer){ clearInterval(storyTimer); storyTimer=null; } showPrep(); }
-function showPrep(){ hideAll(); const hd=(typeof HEROES!=="undefined" && HEROES[selHero])?HEROES[selHero].name:"獵手"; const pt=$("prepText"); if(pt) pt.textContent="獵手："+hd+"。今夜目標：活到天光。第一波先學走位同自動攻擊，儲玉升級揀牌；紅圈係首領巢穴，未準備好唔好入。"; const dn=$("prepDraftNote"); if(dn) dn.textContent=(G&&(G.pendingLevels||0)>0)?("出獵整備：有 "+G.pendingLevels+" 次免費揀牌 — 㩒開始夜獵之後、入場之前揀好。"):""; const po=$("prepOverlay"); if(po) po.classList.add("on"); }
+function showPrep(){ hideAll(); const hd=(typeof HEROES!=="undefined" && HEROES[selHero])?HEROES[selHero].name:"獵手"; const pt=$("prepText"); if(pt) pt.textContent="營火邊・出獵前。獵手："+hd+"。今夜目標：活到天光。第一波先學走位同自動攻擊，儲玉升級揀牌；紅圈係首領巢穴，未準備好唔好入。"; const dn=$("prepDraftNote"); if(dn) dn.innerHTML=(G&&(G.pendingLevels||0)>0)?signHtml("出獵整備：有 "+G.pendingLevels+" 次免費揀牌 — 㩒開始夜獵之後、入場之前揀好。",20,"chevup"):""; setInfoOpen("prepInfoBtn","prepText",false); const po=$("prepOverlay"); if(po) po.classList.add("on"); }
+function setInfoOpen(btn,box,on){ const b=$(btn), x=$(box); if(!b||!x) return; x.hidden=!on; b.setAttribute("aria-expanded",String(!!on)); } /* NH-ICONLAW: one disclosure for every "words" panel */
+$("prepInfoBtn").addEventListener("click",()=>setInfoOpen("prepInfoBtn","prepText",$("prepText").hidden));
+$("pauseInfoBtn").addEventListener("click",()=>setInfoOpen("pauseInfoBtn","pauseDetail",$("pauseDetail").hidden));
 function prepGo(){ if(!G) return; if((G.pendingLevels||0)>0){ G._prepLaunch=true; hideAll(); openDraft(); } else launchRun(); }
 function enterNight(){ const fresh=((SAVE.totals&&SAVE.totals.runs)||0)===0 && SAVE.tut && SAVE.tut.state==="active"; if(fresh){ hideAll(); const so=$("storyOverlay"); if(so) so.classList.add("on"); storyShow(0); } else { hideAll(); const mo=$("menuOverlay"); if(mo) mo.classList.add("on"); G.mode="menu"; renderMenu(); } }
 $("titleEnterBtn").addEventListener("click", e=>{ if(!flowTapOk(e)) return; flowClick(); beep(523,0.1,"square",0.05); enterNight(); });
@@ -18131,7 +18157,7 @@ $("prepStartBtn").addEventListener("click", e=>{ if(!flowTapOk(e)) return; flowC
 function instantRestart(){ newGame(); launchRun(); if(G.pendingLevels>0) openDraft(); }
 $("startBtn").addEventListener("click", e=>{ if(!flowTapOk(e)) return; beep(523,0.1,"square",0.05); flowClick(); if(G.heroId!==selHero||G.modeId!==selMode||G.calamity!==((selMode==="calamity")?selCalamity:0)) newGame(); const fresh=((SAVE.totals&&SAVE.totals.runs)||0)===0 && SAVE.tut && SAVE.tut.state==="active"; if(fresh) showPrep(); else prepGo(); /* NH-STARTFLOW：首次經 PREP 面先 launch；返嚟嘅玩家直出獵（startPick draft 係 prepGo 內嘅出獵整備面，launch 前揀好） */ });
 $("restartBtn").addEventListener("click", instantRestart);
-$("restartBtn2").addEventListener("click", instantRestart);
+$("restartBtn2").addEventListener("click", ()=>openTextSheet(t("restart"),"今局進度會失去，由第 1 波再開始。","restart",t("restart"),instantRestart));
 $("copyShareBtn").addEventListener("click", ()=>{ copyText($("shareText").textContent, $("shareMsg"), "戰績已複製 ✓ 去貼俾朋友睇"); });
 $("copyCodeBtn").addEventListener("click", ()=>{ if(endBuildCode) copyText(endBuildCode, $("shareMsg"), "夜獵碼已複製 ✓ 貼俾朋友，喺【收藏】頁貼上就睇到呢個 build"); });
 $("infoToggleBtn").addEventListener("click", ()=>{ const p=$("endInfo"); p.hidden=!p.hidden; $("infoToggleBtn").textContent = p.hidden ? "ⓘ 詳情 INFO" : "ⓘ 收起 INFO"; });
@@ -18185,22 +18211,28 @@ function openPause(){
   G.mode="pause"; hideAll(); $("pauseOverlay").classList.add("on");
   refreshPauseSettings();
   const p=G.player;
-  const plaques=[];
-  G.weapons.forEach(w=>{ const d=WEAPONS[w.key]; const m=w.mods||{}; const tags=[]; if(m.split)tags.push("分裂"); if(m.chain)tags.push("連鎖"); if(m.pierce)tags.push("貫穿"); if(m.homing)tags.push("追蹤"); if(m.size)tags.push(m.size==="aoe"?"擴散":"凝聚"); plaques.push('<span style="display:inline-block;font-size:.76rem;border:2px solid var(--bronze-lo);background:#1a140d;padding:.28rem .5rem;font-weight:900;margin:0 .3rem .3rem 0">'+itemIconSvg({kind:"weapon",key:w.key,name:d.name,glyph:d.glyph,stars:w.stars},22)+' '+d.name+' T'+(w.tier||1)+(tags.length?" ＋"+tags.join("＋"):"")+'</span>'); });
-  plaques.push('<span style="display:inline-block;font-size:.76rem;border:2px solid var(--jade-lo);background:#1a140d;padding:.28rem .5rem;font-weight:900;margin:0 .3rem .3rem 0">技能 疾風 DASH ✓</span>');
-  plaques.push('<span style="display:inline-block;font-size:.76rem;border:2px solid var(--jade-lo);background:#1a140d;padding:.28rem .5rem;font-weight:900;margin:0 .3rem .3rem 0">技能 玉爆 NOVA ✓</span>');
-  plaques.push('<span style="display:inline-block;font-size:.76rem;border:2px solid var(--bronze-lo);background:#1a140d;padding:.28rem .5rem;font-weight:900;margin:0 .3rem .3rem 0;opacity:.55">技能三 未解鎖（U/I）</span>');
-  G.upgrades.forEach(u=>{ const _it=ITEMS.find(x=>x.name===u); plaques.push('<span style="display:inline-block;font-size:.76rem;border:2px solid var(--bronze);background:#0d0a08;padding:.28rem .5rem;font-weight:900;margin:0 .3rem .3rem 0;color:var(--bronze-hi)">'+(_it?itemIconSvg(_it,22)+" ":"")+u+'</span>'); });
-  (G.runesActive||[]).forEach(k=>{ const r=runeDef(k); if(r) plaques.push('<span style="display:inline-block;font-size:.76rem;border:2px solid '+r.col+';background:#0d0a08;padding:.28rem .5rem;font-weight:900;margin:0 .3rem .3rem 0;color:'+r.col+'">符文 '+r.name+'</span>'); });
-  if(G.pet) plaques.push('<span style="display:inline-block;font-size:.76rem;border:2px solid var(--jade-lo);background:#1a140d;padding:.28rem .5rem;font-weight:900;margin:0 .3rem .3rem 0">靈寵 並肩作戰中</span>');
-  $("pauseItems").innerHTML=plaques.join("")||"尚未收集任何嘢";
+  /* NH-ICONLAW-20261225: the pause face is icon chips + numbers; every word of the old page is in #pauseDetail (ⓘ) */
+  const plaques=[], owned=[], chip=(ic,num,label,col,off)=>{ owned.push(nhPlain(label)); plaques.push('<span class="p-chip'+(off?" off":"")+'" role="img" aria-label="'+nhAttr(label)+'" title="'+nhAttr(label)+'"'+(col?' style="border-color:'+col+';color:'+col+'"':"")+'>'+ic+(num?"<b>"+num+"</b>":"")+'</span>'); };
+  G.weapons.forEach(w=>{ const d=WEAPONS[w.key]; const m=w.mods||{}; const tags=[]; if(m.split)tags.push("分裂"); if(m.chain)tags.push("連鎖"); if(m.pierce)tags.push("貫穿"); if(m.homing)tags.push("追蹤"); if(m.size)tags.push(m.size==="aoe"?"擴散":"凝聚");
+    chip(itemIconSvg({kind:"weapon",key:w.key,name:d.name,glyph:d.glyph,stars:w.stars},24),"T"+(w.tier||1),d.name+" T"+(w.tier||1)+(tags.length?" ＋"+tags.join("＋"):"")); });
+  chip(iconSvg("dash",22),"","技能 疾風 DASH ✓","var(--jade-hi)");
+  chip(iconSvg("burst",22),"","技能 玉爆 NOVA ✓","var(--jade-hi)");
+  chip(iconSvg("aegis",22)+iconSvg("lock",14),"","技能三 未解鎖（U/I）","",true);
+  G.upgrades.forEach(u=>{ const _it=ITEMS.find(x=>x.name===u); chip(_it?itemIconSvg(_it,24):iconSvg("nodes",22),"",u,"var(--bronze-hi)"); });
+  (G.runesActive||[]).forEach(k=>{ const r=runeDef(k); if(r) chip(iconSvg("hex",22),"","符文 "+r.name,r.col); });
+  if(G.pet) chip(iconSvg("beast",22),"","靈寵 並肩作戰中","var(--jade-hi)");
+  $("pauseItems").innerHTML=plaques.join("");
   const cc=G.classCountsCache||{}; const setTxt=Object.keys(cc).map(k=>{ const cd=WEAPON_CLASSES.find(x=>x.id===k); return (cd?cd.name:k)+"×"+cc[k]; }).join(" ");
   const lairTxt=G.lairs.map(l=>l.name+" "+lairStateTxt(l)).join(" ・ ");
   const rival=G.enemies.find(e=>e.behaviour==="rival"&&!e.dead);
-  $("pauseStats").innerHTML=dualPanelHtml()+"獵手 "+(G.heroDef?G.heroDef.name:"")+" ・ 模式 "+(MODES[G.modeId]?MODES[G.modeId].name:"")+(G.modeId==="calamity"?' <span class="pill sm red">禍亂'+G.calamity+"</span>":"")+" ・ 流派 "+detectArchetype().name+'<br/>攻擊傷害 <span class="pill sm">×'+p.dmgMul.toFixed(2)+'</span> ・ 攻速 <span class="pill sm">×'+p.atkMul.toFixed(2)+'</span> ・ 移速 <span class="pill sm">'+Math.round(p.spd)+'</span> ・ 暴擊 <span class="pill sm">'+Math.round(p.crit*100)+'%</span><br/>護甲 <span class="pill sm">'+effArmor()+'（基 '+p.armor+'＋疊 '+Math.floor(G.armorStacks||0)+' 疊）</span> ・ 護盾 <span class="pill sm">'+Math.ceil(p.shieldHp||0)+'/'+(p.shieldMax||0)+'</span> ・ 格擋 <span class="pill sm">'+Math.round(Math.min(BLOCK_CAP,p.block||0)*100)+'%</span> ・ 閃避 <span class="pill sm">'+Math.round(Math.min(DODGE_CAP,p.dodge||0)*100)+'%</span> ・ 反傷 <span class="pill sm">'+thornsDamage(null)+'</span> ・ 磁吸 <span class="pill sm">'+Math.round(p.magnet)+'</span> ・ 最大生命 <span class="pill sm">'+p.maxHp+'</span> ・ 等級 <span class="pill sm gold">Lv.'+p.level+"</span>"+(p.harvest?' ・ 採玉 <span class="pill sm">'+p.harvest+"</span>":"")+"<br/>職業套裝："+(setTxt||"—")+"<br/>地形 "+TERRAINS[G.terrainId].name+" ・ 天氣 "+weatherDef().name+' ・ 地形擊殺 <span class="pill sm">'+(G.hazardKills||0)+"</span><br/>巢穴："+lairTxt+"<br/>幻影："+(rival?('在場，攜玉 <span class="pill sm">'+(rival.carried||0)+"</span>"):"未出現")+'<br/>今局：第 <span class="pill sm gold">'+G.wave+' 波</span> ・ 擊殺 <span class="pill sm">'+G.kills+'</span> ・ 拾玉 <span class="pill sm">'+G.totalJade+'</span> ・ 最高連斬 <span class="pill sm gold">×'+G.bestCombo+"</span>";
-  { const seP=sustainEff(); $("pauseStats").innerHTML+='<br/>攻擊模式 <span class="pill sm">'+(atkMode()==="manual"?"手動 MANUAL":"自動 AUTO")+'</span> ・ 回復 ♥ <span class="pill sm">'+(Math.round((seP.regen+seP.ooc)*10)/10)+'/秒'+(seP.ls>0?" ・ 吸血 "+Math.round(seP.ls*1000)/10+"%":"")+(seP.onKill>0?" ・ 擊殺回 "+Math.round(seP.onKill*10)/10:"")+'</span> ・ 疊甲 <span class="pill sm">'+Math.floor(G.armorStacks||0)+' / '+stackMax()+' 疊</span>'; } /* 次要讀數（攻擊模式／回復／防禦）由頂欄搬入暫停頁 — 頂欄只留必需品 */
-  $("pauseStats").innerHTML+='<br/>渲染 <span class="pill sm">'+(renderFallbackReason?("Canvas 2D 備援 — Pixi 世界層已停用（"+renderFallbackReason+"）・今個 session 唔會再試"):"Pixi WebGL")+"</span>"; /* P0：備援原因入檔，唔靜默 */
-  { const tcMult=TIME_CTRL.speeds[G.speedIdx||0]; $("pauseStats").innerHTML+='<br/>時間 <span class="pill sm">速 ×'+tcMult+'</span> ・ 凝時 '+(G.slowOn?('<span class="pill sm">×'+TIME_CTRL.slowRate.toFixed(2)+'・'+TIME_CTRL.slowCost+'玉/秒・餘 '+slowPool()+' 玉</span>'):'<span class="pill sm">關</span>')+' ・ '+t("breath")+' <span class="pill sm">'+(G.breathOn?(t("ps_breath_on").replace("{n}",(G.breathCycles||0))):(t("ps_breath_wait").replace("{x}",(G.noHurtT||0).toFixed(1)).replace("{n}",BREATH.need)))+'</span> ・ '+t("ps_world")+' <span class="pill sm">'+fmtTime(Math.floor(G.time||0))+'</span>'; } /* WAVE-TIME-CTRL：時間倍率／凝時狀態・價・餘玉印喺暫停頁，唔隱藏 */
+  { const st=(ic,val,label)=>'<span class="p-stat" role="img" aria-label="'+label+" "+val+'" title="'+label+'">'+iconSvg(ic,18)+"<b>"+val+"</b></span>";
+    $("pauseStats").innerHTML=dualPanelHtml()+'<div class="p-stats">'+st("burst","×"+p.dmgMul.toFixed(2),"攻擊傷害")+st("speed","×"+p.atkMul.toFixed(2),"攻速")+st("boot",Math.round(p.spd),"移速")+st("crit",Math.round(p.crit*100)+"%","暴擊")+st("aegis",effArmor(),"護甲")+st("heart",p.maxHp,"最大生命")+st("star","Lv."+p.level,"等級")+st("wave",G.wave,"波次")+st("skull",G.kills,"擊殺")+st("gem",G.totalJade,"拾玉")+st("sword","×"+G.bestCombo,"最高連斬")+st("tstop",fmtTime(Math.floor(G.time||0)),"世界時間")+"</div>"; }
+  $("pauseDetail").innerHTML="<b>今局收集</b><br/>"+owned.join(" ・ ")+"<br/><b>屬性</b><br/>獵手 "+(G.heroDef?G.heroDef.name:"")+" ・ 模式 "+(MODES[G.modeId]?MODES[G.modeId].name:"")+(G.modeId==="calamity"?' <span class="pill sm red">禍亂'+G.calamity+"</span>":"")+" ・ 流派 "+detectArchetype().name+'<br/>攻擊傷害 <span class="pill sm">×'+p.dmgMul.toFixed(2)+'</span> ・ 攻速 <span class="pill sm">×'+p.atkMul.toFixed(2)+'</span> ・ 移速 <span class="pill sm">'+Math.round(p.spd)+'</span> ・ 暴擊 <span class="pill sm">'+Math.round(p.crit*100)+'%</span><br/>護甲 <span class="pill sm">'+effArmor()+'（基 '+p.armor+'＋疊 '+Math.floor(G.armorStacks||0)+' 疊）</span> ・ 護盾 <span class="pill sm">'+Math.ceil(p.shieldHp||0)+'/'+(p.shieldMax||0)+'</span> ・ 格擋 <span class="pill sm">'+Math.round(Math.min(BLOCK_CAP,p.block||0)*100)+'%</span> ・ 閃避 <span class="pill sm">'+Math.round(Math.min(DODGE_CAP,p.dodge||0)*100)+'%</span> ・ 反傷 <span class="pill sm">'+thornsDamage(null)+'</span> ・ 磁吸 <span class="pill sm">'+Math.round(p.magnet)+'</span> ・ 最大生命 <span class="pill sm">'+p.maxHp+'</span> ・ 等級 <span class="pill sm gold">Lv.'+p.level+"</span>"+(p.harvest?' ・ 採玉 <span class="pill sm">'+p.harvest+"</span>":"")+"<br/>職業套裝："+(setTxt||"—")+"<br/>地形 "+TERRAINS[G.terrainId].name+" ・ 天氣 "+weatherDef().name+' ・ 地形擊殺 <span class="pill sm">'+(G.hazardKills||0)+"</span><br/>巢穴："+lairTxt+"<br/>幻影："+(rival?('在場，攜玉 <span class="pill sm">'+(rival.carried||0)+"</span>"):"未出現")+'<br/>今局：第 <span class="pill sm gold">'+G.wave+' 波</span> ・ 擊殺 <span class="pill sm">'+G.kills+'</span> ・ 拾玉 <span class="pill sm">'+G.totalJade+'</span> ・ 最高連斬 <span class="pill sm gold">×'+G.bestCombo+"</span>";
+  { const seP=sustainEff(); $("pauseDetail").innerHTML+='<br/>攻擊模式 <span class="pill sm">'+(atkMode()==="manual"?"手動 MANUAL":"自動 AUTO")+'</span> ・ 回復 ♥ <span class="pill sm">'+(Math.round((seP.regen+seP.ooc)*10)/10)+'/秒'+(seP.ls>0?" ・ 吸血 "+Math.round(seP.ls*1000)/10+"%":"")+(seP.onKill>0?" ・ 擊殺回 "+Math.round(seP.onKill*10)/10:"")+'</span> ・ 疊甲 <span class="pill sm">'+Math.floor(G.armorStacks||0)+' / '+stackMax()+' 疊</span>'; } /* 次要讀數（攻擊模式／回復／防禦）由頂欄搬入暫停頁 — 頂欄只留必需品 */
+  $("pauseDetail").innerHTML+='<br/>渲染 <span class="pill sm">'+(renderFallbackReason?("Canvas 2D 備援 — Pixi 世界層已停用（"+renderFallbackReason+"）・今個 session 唔會再試"):"Pixi WebGL")+"</span>"; /* P0：備援原因入檔，唔靜默 */
+  { const tcMult=TIME_CTRL.speeds[G.speedIdx||0]; $("pauseDetail").innerHTML+='<br/>時間 <span class="pill sm">速 ×'+tcMult+'</span> ・ 凝時 '+(G.slowOn?('<span class="pill sm">×'+TIME_CTRL.slowRate.toFixed(2)+'・'+TIME_CTRL.slowCost+'玉/秒・餘 '+slowPool()+' 玉</span>'):'<span class="pill sm">關</span>')+' ・ '+t("breath")+' <span class="pill sm">'+(G.breathOn?(t("ps_breath_on").replace("{n}",(G.breathCycles||0))):(t("ps_breath_wait").replace("{x}",(G.noHurtT||0).toFixed(1)).replace("{n}",BREATH.need)))+'</span> ・ '+t("ps_world")+' <span class="pill sm">'+fmtTime(Math.floor(G.time||0))+'</span>'; } /* WAVE-TIME-CTRL：時間倍率／凝時狀態・價・餘玉印喺暫停頁，唔隱藏 */
+  if(NH_LOG.length) $("pauseDetail").innerHTML+="<br/><b>戰報</b><br/>"+NH_LOG.slice(0,12).map(escHtml).join("<br/>"); /* what the battlefield signs said */
+  setInfoOpen("pauseInfoBtn","pauseDetail",false);
   const pm=$("pauseMapInfo"); if(pm) pm.innerHTML="地形 "+TERRAINS[G.terrainId].icon+" "+TERRAINS[G.terrainId].name+" ・ 天氣 "+weatherDef().icon+" "+weatherDef().name+"<br/>"+G.lairs.map(l=>"<b style='color:var(--gold)'>"+l.name+"</b>（"+ENEMIES[l.boss].name+"）"+" "+lairStateTxt(l)+" ・ 名器 "+WEAPONS[l.loot[0]].name+" ・ "+t("lair_rule")).join("<br/>")+'<br/>營火 已燃 <span class="pill sm">'+(G.pits||[]).filter(fp=>fp.lit).length+" / "+(G.pits||[]).length+"</span> 堆";
   const pk=$("pauseSkills"); if(pk) pk.innerHTML=SKILL_GRID.map(g=>{ const lv=(SAVE.alloc||{})[g.key]||0; return g.row+"・"+g.name+' <span class="pill sm">'+lv+"/"+g.max+"</span>"; }).join("<br/>")+'<br/>可用技能點 <span class="pill sm gold">'+Math.max(0,skillPointsTotal()-skillPointsSpent())+"</span>";
   const pv2=$("pauseVault"); if(pv2){ const sock=(SAVE.runes&&SAVE.runes.socketed)||[]; const sockNames=sock.map(k=>{ const r=runeDef(k); return r?r.name:k; }).join("、"); pv2.innerHTML="名器："+(((SAVE.vault||[]).length)?SAVE.vault.map(k=>WEAPONS[k].name).join("、"):"未有（討伐巢穴首領）")+"<br/>已鑲嵌符文："+(sock.length?sockNames:"未鑲嵌")+'<br/>故事碎片：<span class="pill sm">'+((SAVE.lore&&SAVE.lore.shards)||[]).length+" / "+LORE_SHARDS.length+"</span>"
@@ -18419,7 +18451,7 @@ function doIgnite(){
 }
 $("fireBtn").addEventListener("pointerdown", e=>{ e.preventDefault(); doIgnite(); });
 $("stanceBtn").addEventListener("pointerdown", e=>{ e.preventDefault(); doStance(); });
-$("extractBtn").addEventListener("click", ()=>{ if(!G) return; if(G.started && (G.time||0)<10) daTrack("rage_quit",{fail_context:daFailContext()}); G.extracted=true; sfx.level(); showEnd(); });
+$("extractBtn").addEventListener("click", ()=>{ if(!G) return; openTextSheet("提早返營 ・ 結算今局","而家返營，身上玉同已封存收穫全數入庫；未完成嘅波次／任務獎勵作廢，未封存收穫會失去。愈深愈肥 — 貪，係有價嘅。","tent","返營",()=>{ if(G.started && (G.time||0)<10) daTrack("rage_quit",{fail_context:daFailContext()}); G.extracted=true; sfx.level(); showEnd(); }); });
 $("dashBtn").addEventListener("pointerdown", e=>{ e.preventDefault(); skillInput("dash"); });
 $("aegisBtn").addEventListener("pointerdown", e=>{ e.preventDefault(); skillInput("aegis"); });
 $("healBtn").addEventListener("pointerdown", e=>{ e.preventDefault(); doHeal(); });
@@ -19926,7 +19958,7 @@ const _NH_PILL_DRAW=[
 ["greekBodyPill118", 10, "rgba(10,16,24,.88)", "#d8ecf8", 14, "#2e5a8a", 1],
 ["swissBodyPill117", 10, "rgba(13,10,8,.88)", "#d8f0f8", 14, "#3e8ea8", 1]
 ];
-function _nhPillDrawRun(e,a,b){ for(let i=a;i<b;i++){ const r=_NH_PILL_DRAW[i], pill=_nhPillCall(r[0],e); if(pill){ ctx.font='900 10px "Noto Serif TC",serif'; ctx.textAlign="center"; const pw=ctx.measureText(pill).width+r[1]; ctx.fillStyle=r[2]; ctx.fillRect(e.x-pw/2, e.y+e.r+4, pw, 14); if(r[5]){ ctx.strokeStyle=r[5]; if(r[6]) ctx.lineWidth=r[6]; ctx.strokeRect(e.x-pw/2, e.y+e.r+4, pw, 14); } ctx.fillStyle=r[3]; ctx.fillText(pill, e.x, e.y+e.r+r[4]); } } }
+function _nhPillDrawRun(e,a,b){ for(let i=a;i<b;i++){ const r=_NH_PILL_DRAW[i], pill=_nhPillCall(r[0],e); if(pill){ ctx.font='900 10px "Noto Serif TC",serif'; ctx.textAlign="center"; const tw=ctx.measureText(pill).width; if(!tw) continue; const pw=tw+r[1]; ctx.fillStyle=r[2]; ctx.fillRect(e.x-pw/2, e.y+e.r+4, pw, 14); if(r[5]){ ctx.strokeStyle=r[5]; if(r[6]) ctx.lineWidth=r[6]; ctx.strokeRect(e.x-pw/2, e.y+e.r+4, pw, 14); } ctx.fillStyle=r[3]; ctx.fillText(pill, e.x, e.y+e.r+r[4]); } } }
 /* NH-POLISH17: 181 per-wave blast-telegraph draw blocks in render() (148 blast
    ring + lean arrow, 33 blast ring only; ~165KB evaluated every frame) -> one
    _NH_BLAST_DRAW data table + _nhBlastDrawRun segmented runner (kioState199
@@ -20237,7 +20269,7 @@ function render(){
       if(_ic&&_ic.complete&&_ic.naturalWidth) ctx.drawImage(_ic,pk.x-13,pk.y-13+bob,26,26);
       else { ctx.fillStyle=pk.lootKind==="book"?"#2a2110":"#241c12"; ctx.strokeStyle=pk.col; ctx.lineWidth=2;
         ctx.fillRect(pk.x-9,pk.y-11+bob,18,20); ctx.strokeRect(pk.x-9,pk.y-11+bob,18,20);
-        ctx.font='900 13px "Noto Serif TC",serif'; ctx.textAlign="center"; ctx.fillStyle=pk.col; ctx.fillText(pk.glyph, pk.x, pk.y+4+bob); }
+        drawIcon(ctx,pk.lootKind==="book"?"book":"chest",pk.x,pk.y-1+bob,14,pk.col); }
     }
     else if(pk.feather){ /* WAVE-19 神鳥之羽：金羽一片，羽尖向天 — 同玉／回復包一眼分得開 */ ctx.save(); ctx.translate(pk.x,pk.y+bob); ctx.rotate(Math.sin(G.t*3+pk.ph)*0.3); ctx.fillStyle="#ffe9a0"; ctx.beginPath(); ctx.moveTo(0,-11); ctx.quadraticCurveTo(6,-2,2,8); ctx.quadraticCurveTo(0,11,-2,8); ctx.quadraticCurveTo(-6,-2,0,-11); ctx.fill(); ctx.strokeStyle="#c9973f"; ctx.lineWidth=1.4; ctx.beginPath(); ctx.moveTo(0,-9); ctx.lineTo(0,10); ctx.stroke(); ctx.restore(); }
     else if(pk.hearthEmber110){ /* WAVE-110-SWEDEN 爐邊燼：小燼一粒，燼口冒煙 — 同玉／回復包一眼分得開 */ ctx.fillStyle="rgba(0,0,0,.35)"; ctx.beginPath(); ctx.ellipse(pk.x,pk.y+9,11,4,0,0,7); ctx.fill(); ctx.fillStyle="#3a2a1a"; ctx.strokeStyle="#f7c98a"; ctx.lineWidth=1.6; ctx.beginPath(); ctx.ellipse(pk.x,pk.y+2+bob,8,7,0,0,7); ctx.fill(); ctx.stroke(); ctx.fillStyle="#ff9a3a"; ctx.beginPath(); ctx.arc(pk.x,pk.y+1+bob,3.5,0,7); ctx.fill(); ctx.font='900 10px "Noto Serif TC",serif'; ctx.textAlign="center"; ctx.fillStyle="#f7ddba"; ctx.fillText("燼", pk.x, pk.y+5+bob); }
@@ -20422,7 +20454,7 @@ function render(){
       const mel=ENEMIES[e.type].element, mec=ELEMENTS[mel];
       if(SAVE.flags&&SAVE.flags.elem){ const dotR=Math.max(6, 5.5/Z); /* WAVE-1C：元素點屏幕半徑 ≥5.5px — 細 zoom 唔縮到消失 */
       ctx.fillStyle=mec.col; ctx.beginPath(); ctx.arc(e.x+e.r+7, e.y-e.r-6, dotR, 0, 7); ctx.fill();
-      ctx.font='900 '+Math.round(8*dotR/6)+'px "Noto Serif TC",serif'; ctx.textAlign="center"; ctx.fillStyle="#0d0a08"; ctx.fillText(mec.name, e.x+e.r+7, e.y-e.r-6+Math.round(3*dotR/6)); }
+      drawIcon(ctx,ELEM_ICON[mel]||"hex",e.x+e.r+7,e.y-e.r-6,dotR*1.6,"#0d0a08",3); }
       if(e.freezeT>0){ ctx.fillStyle="rgba(160,220,245,.38)"; ctx.fillRect(e.x-e.r-2, e.y-e.r-4, e.r*2+4, e.r*2+8); ctx.strokeStyle="rgba(220,245,255,.85)"; ctx.lineWidth=2; ctx.strokeRect(e.x-e.r-2, e.y-e.r-4, e.r*2+4, e.r*2+8); }
       const icons=[];
       if(e.freezeT>0) icons.push(["凍","#9adbe8"]); if(e.burnT>0) icons.push(["燃","#ff9a5c"]); if(e.poisonT>0) icons.push(["毒","#7df0bb"]);
@@ -20432,7 +20464,7 @@ function render(){
       show.forEach((ic,ii)=>{ const ix=e.x+(ii-(show.length-1)/2)*iw, iy=e.y-e.r-24, ih=iwS/2;
         ctx.fillStyle="#0d0a08"; ctx.fillRect(ix-ih,iy-ih,iwS,iwS); ctx.strokeStyle=ic[1]; ctx.lineWidth=iwS/8; ctx.strokeRect(ix-ih,iy-ih,iwS,iwS);
         ctx.font='900 '+Math.round(9*iwS/12)+'px "Noto Serif TC",serif'; ctx.fillStyle=ic[1]; ctx.fillText(ic[0], ix, iy+3.5*iwS/12); });
-      if(e.reactT>0 && e.reactGlyph){ const rp2=1+ (0.55-e.reactT)*0.9; ctx.font='900 '+Math.round(21*rp2)+'px "Noto Serif TC",serif'; ctx.fillStyle="#0d0a08"; ctx.fillText(e.reactGlyph, e.x+2, e.y-e.r-38+2); ctx.fillStyle=e.reactCol||"#fff"; ctx.fillText(e.reactGlyph, e.x, e.y-e.r-38); }
+      if(e.reactT>0 && e.reactGlyph){ const rp2=1+ (0.55-e.reactT)*0.9; drawIcon(ctx,"burst",e.x+2,e.y-e.r-43,24*rp2,"#0d0a08",3.4); drawIcon(ctx,"burst",e.x,e.y-e.r-45,24*rp2,e.reactCol||"#fff",2.6); }
     }
   }
     _nhBlastDrawRun(0,146); /* NH-POLISH17 blast table segment 1 (kio bespoke follows) */
@@ -20590,7 +20622,7 @@ function render(){
   /* WAVE 1D A3 Impact 閃幀：命中點局部反色放射（difference 合成・半徑 ≤160・唔全屏） */
   if(G.flashes) for(const f of G.flashes){ if(f.frames<=0) continue; ctx.save(); ctx.globalCompositeOperation="difference"; const fg2=ctx.createRadialGradient(f.x,f.y,2,f.x,f.y,f.r); fg2.addColorStop(0,"rgba(255,255,255,.95)"); fg2.addColorStop(1,"rgba(255,255,255,0)"); ctx.fillStyle=fg2; ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,7); ctx.fill(); ctx.strokeStyle="rgba(255,255,255,.9)"; ctx.lineWidth=3; for(let si=0;si<4;si++){ const a2=si*Math.PI/2+0.6; ctx.beginPath(); ctx.moveTo(f.x+Math.cos(a2)*f.r*0.4, f.y+Math.sin(a2)*f.r*0.4); ctx.lineTo(f.x+Math.cos(a2)*f.r, f.y+Math.sin(a2)*f.r); ctx.stroke(); } ctx.restore(); }
   /* WAVE 1D A1 衝擊字：日文擬音原字（全語言共通打擊語言）・旋轉＋彈出縮放＋黑描邊，喺數字之上 */
-  if(G.words) for(const w of G.words){ const t01=Math.max(0, Math.min(1, (w.t||0)/(w.dur||1))); const popK=t01<0.3? (0.45+ (t01/0.3)*0.75) : (1.2-0.2*Math.min(1,(t01-0.3)/0.7)); const sc=(w.scale||1)*(1+(w.boost||0))*popK; const al=Math.max(0, Math.min(1, ((w.dur||1)-(w.t||0))/0.12)); ctx.save(); ctx.translate(w.x, w.y); ctx.rotate((w.rot||0)*(1-t01*0.4)); ctx.globalAlpha=al; ctx.font='400 '+Math.round(30*sc/Z)+'px "DotGothic16", "Noto Serif TC", sans-serif'; ctx.textAlign="center"; ctx.lineWidth=Math.max(2, 5/Z); ctx.strokeStyle="#0d0a08"; ctx.strokeText(w.txt||w.jp, 0, 0); ctx.fillStyle=w.col||"#ffffff"; ctx.fillText(w.txt||w.jp, 0, 0); ctx.restore(); } /* 彈出：0.45→1.2 overshoot 再落 1.0（easeOutBack 味）・尾 0.12 秒淡出 */
+  if(G.words) for(const w of G.words){ const t01=Math.max(0, Math.min(1, (w.t||0)/(w.dur||1))); const popK=t01<0.3? (0.45+ (t01/0.3)*0.75) : (1.2-0.2*Math.min(1,(t01-0.3)/0.7)); const sc=(w.scale||1)*(1+(w.boost||0))*popK; const al=Math.max(0, Math.min(1, ((w.dur||1)-(w.t||0))/0.12)); ctx.save(); ctx.translate(w.x, w.y); ctx.rotate((w.rot||0)*(1-t01*0.4)); ctx.globalAlpha=al; ctx.font='400 '+Math.round(30*sc/Z)+'px "DotGothic16", "Noto Serif TC", sans-serif'; ctx.textAlign="center"; ctx.lineWidth=Math.max(2, 5/Z); ctx.strokeStyle="#0d0a08"; { const wi=IMPACT_ICON[w.event]||"burst", wz=30*sc/Z; drawIcon(ctx,wi,0,-wz*0.35,wz,"#0d0a08",6.5); drawIcon(ctx,wi,0,-wz*0.35,wz,w.col||"#ffffff",2.6); } ctx.restore(); } /* 彈出：0.45→1.2 overshoot 再落 1.0（easeOutBack 味）・尾 0.12 秒淡出 */
   ctx.globalAlpha=1;
   /* 彈幕核心點：唯一判定點 — 永遠畫喺最上層，玩家用呢粒點穿彈幕 */
   if(G.mode==="play"||G.mode==="sweep"||G.mode==="draft"||G.mode==="shop"){
@@ -22523,7 +22555,7 @@ applyLang();
 renderMenu();
 setMenuTab("hunt");
 resize();
-document.querySelectorAll("[data-icon]").forEach(el=>{ el.innerHTML=iconSvg(el.getAttribute("data-icon"), el.closest(".skill-btn")?24:(el.classList.contains("ti")?26:20)); });
+document.querySelectorAll("[data-icon]").forEach(el=>{ el.innerHTML=iconSvg(el.getAttribute("data-icon"), +el.getAttribute("data-size")||(el.closest(".skill-btn")?24:(el.classList.contains("ti")?26:20))); });
 /* NH-POLISH2 nav: icon only (no text-as-icon); tap navigates, long-press = expression */
 document.querySelectorAll(".tab-bar button[data-expr]").forEach(btn=>{
   let _lt=null;

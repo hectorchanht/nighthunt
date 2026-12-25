@@ -34,7 +34,7 @@ test("card names never clipped by badge", () => {
   assert.match(html, /#shopCards \.card \.nm\{white-space:normal;overflow:visible/);
 });
 test("dual panel + delta + trial sheet exist", () => {
-  for (const k of ["function dualStats", "function dualDelta", "function openItemSheet", "function trialItem", "試打 15秒", "dualPanelHtml()+\"獵手 "])
+  for (const k of ["function dualStats", "function dualDelta", "function openItemSheet", "function trialItem", "試打 15秒", 'dualPanelHtml()+\'<div class="p-stats">'])
     assert.ok(js.includes(k), k);
   assert.ok(html.includes('id="itemSheet"'));
 });

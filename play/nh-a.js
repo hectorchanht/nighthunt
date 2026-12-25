@@ -2681,7 +2681,20 @@ const ICON_PATHS = {
   drop:'<path d="M12 3c2.8 4.3 5.8 7.9 5.8 11a5.8 5.8 0 1 1-11.6 0c0-3.1 3-6.7 5.8-11z"/><path d="M9.3 14.5a2.8 2.8 0 0 0 2 3.2"/>',
   pill:'<circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r="8" stroke-dasharray="3.5 3.2"/>',
   flame:'<path d="M12 2.8c.9 3.9-4.2 6-4.2 10.2a4.2 4.2 0 0 0 8.4 0C16.2 8.8 12.9 6.7 12 2.8z"/><path d="M12 21.2a2.4 2.4 0 0 1-2.4-2.4c0-1.8 1.6-2.6 2.4-4.2.8 1.6 2.4 2.4 2.4 4.2a2.4 2.4 0 0 1-2.4 2.4z"/>',
-  gem:'<path d="M7 4h10l3.2 5L12 20 3.8 9z"/><path d="M3.8 9h16.4M12 20L8.6 9 12 4l3.4 5L12 20"/>',
+  gem:'<path d="M13.5 2.5L18.5 9.5 16.5 19.5 9 21.5 5.5 13z"/><path d="M13.5 2.5L11.5 13.5 16.5 19.5M5.5 13l6 .5"/>', /* NH-ICONLAW-20261225: jade = a broken shard, never a cut diamond (Dawn-Glyph-Dictionary 2026-12-24) */
+  lock:'<rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/>',
+  unlock:'<rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V6.5a4 4 0 0 1 7.6-1.7M12 14.5v2.5"/>',
+  reroll:'<path d="M4 9.5h13M13.5 5.5l4 4-4 4"/><path d="M20 15.5H7M10.5 11.5l-4 4 4 4"/>',
+  restart:'<path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5"/><path d="M19.8 3v4.6h-4.6"/>',
+  check:'<path d="M4.5 12.5l5 5L19.5 6.5"/>',
+  info:'<circle cx="12" cy="12" r="8.8"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r="1.2" fill="currentColor" stroke="none"/>',
+  warn:'<path d="M12 3.5L21.5 20h-19z"/><path d="M12 9.5v5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor" stroke="none"/>',
+  stun:'<path d="M12 12a2.4 2.4 0 1 1 2.4 2.4A5 5 0 1 1 17 8.6"/><path d="M4 4.5l1.8 1.8M20 4l-1.8 1.8M4.5 20l1.8-1.8M20 20.5l-1.8-1.8"/>',
+  crack:'<path d="M12 2.5l2 5 5-2-2 5 4.5 1.5-4.5 2 2 5-5-2-2 4.5-2-4.5-5 2 2-5-4.5-2L7 10.500l-2-5 5 2z"/>',
+  thorn:'<circle cx="12" cy="12" r="4"/><path d="M12 8V2.500M12 16v5.500M8 12H2.500M16 12h5.500M9.200 9.200L5.300 5.300M14.800 14.800l3.900 3.900M14.800 9.200l3.900-3.900M9.200 14.800l-3.900 3.900"/>',
+  crit:'<path d="M4 20L20 4"/><path d="M13.500 4H20v6.500"/><path d="M6 6l3.500 3.500M14.500 14.500L18 18"/>',
+  sun:'<circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100"/>',
+  beast:'<path d="M12 11.500c-3 0-5.500 2.700-5.500 5.300 0 1.900 1.500 2.900 3 2.500 1.700-.5 3.300-.5 5 0 1.500.4 3-.6 3-2.500 0-2.600-2.500-5.300-5.500-5.300z"/><circle cx="5" cy="10.500" r="1.700"/><circle cx="9.300" cy="6" r="1.800"/><circle cx="14.700" cy="6" r="1.800"/><circle cx="19" cy="10.500" r="1.700"/>',
   chest:'<path d="M3.5 20.5v-9a8.5 6.5 0 0 1 17 0v9z"/><path d="M3.5 12.5h17M12 6v14.5"/><rect x="10.2" y="11" width="3.6" height="4.6" rx="1"/>',
   loot:'<path d="M10 6l2-3.5L14 6v7.5h-4z"/><path d="M6.5 15.5h11M12 15.5V19"/><circle cx="12" cy="20.6" r="1.1"/>',
 /* WAVE-P0-CAP Dawn Glyph Lib — 數值類型＋武器／形態 pictogram（穩定 ID・silhouette） */
@@ -2725,6 +2738,94 @@ skull:'<circle cx="12" cy="10" r="7"/><path d="M9 20v-3.5M12 20.5V17M15 20v-3.5"
   nodes:'<circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="M10.8 7L6.2 15.8M13.2 7l4.6 8.8M7.4 18h9.2"/>',
 };
 function iconSvg(n, sz){ const p=ICON_PATHS[n]||ICON_PATHS.gem; const s=sz||22; return '<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'; }
+
+/* ===== NH-ICONLAW-20261225 (conv-1771: 只要有可能用icon就不可能顯示文字) =====
+   signOf(text) is the ONE place that turns a phrase into icon + number. The battlefield context (ctx) and the DOM toasts
+   both go through it, so a new wave that calls ctx.fillText("...") or dmgNum("...") cannot put words back on the field.
+   A phrase with no rule and no number paints nothing; its words are kept in NH_LOG and read in the pause detail view. */
+const SIGN_UNIT=/(?:\bLv\.?|\bT|[×xX+\-−–~≈])?\s*\d[\d.,:/]*\s*(?:%|km\/h|m\/s|ms|[sSmMkKbBhx×](?![A-Za-z]))?/g;
+const SIGN_NUM=/(?:Lv\.?\s*|T(?=\d)|[×+\-−–~≤≥]\s*)?\d[\d.,]*(?:\s*[\/／]\s*\d[\d.,]*)?\s*(?:%|[KM](?![A-Za-z])|秒|s(?![A-Za-z]))?/;
+const SIGN_RULES=[
+  [/營火|火坑|爐/,"campfire"],
+  [/^肝$|肝兆/,"herb"],[/^心$|心兆/,"heart"],[/^羽$|羽兆/,"boot"],
+  [/第一獵|首殺|焦點|鎖定|暴露|^露$|FOCUS/,"target"],
+  [/定身|暈|眩|停滯/,"stun"],
+  [/落空|安全|閃避|避開|擦過|未中|打唔中|見切/,"dash"],
+  [/^破$|破勢|破防|破型|破位|破首|破誓|皿破|碎甲|^碎$|裂體|BREAK/i,"crack"],
+  [/⚠|重擊|將至|將切|將盡|預警|telegraph|潮向|石化|^.{0,4}危險|DANGER/i,"warn"],
+  [/^殺$|驚醒|封印|現身|首領|精英|獸潮|影獵|幻影|魂匣|攜玉|試煉（/,"skull"],
+  [/凝時|減速|緩|凍|霜|寒|冰/,"slow"],
+  [/吸血|回復|回血|生命|血包|血珠|續命|復活|返生|再臨|第二風|息環|^治|喘息/,"heart"],
+  [/燃|火|焰|焚|陽/,"flame"],
+  [/毒|咒|怨|蝕/,"skull"],
+  [/護盾|盾|格擋|減傷|護甲|疊甲|守/,"aegis"],
+  [/棘|反傷|反震|反噬/,"thorn"],
+  [/^纏$|纏|根縛|蛛網/,"leaf"],
+  [/開門|裂境|閘開|傳送|返程|^[門返]$/,"portal"],
+  [/試煉完成|通關|成形|解鎖|解放/,"star"],
+  [/負重|回收/,"weight"],
+  [/玉|珠|金粒|贓物/,"gem"],
+  [/加速|攻速|SPEED/i,"speed"],[/移速|疾風|衝鋒/,"boot"],
+  [/升級|強化|昇|Lv\./,"chevup"],
+  [/寶箱|秘藏|跌落/,"chest"],[/名器|武器|裝備|著上|劍/,"sword"],
+  [/第\s*\d+\s*波|波次|^波/,"wave"],
+  [/連斬|COMBO|狂怒|傷害|爆|雷|震|共鳴|衝撞|擊/i,"burst"],
+  [/剩|倒數|時停|秒/,"tstop"],
+  [/靈寵|助戰/,"beast"],[/運勢|願/,"spark"],
+];
+const _signCache=new Map(), NH_LOG=[];
+function signOf(txt){
+  const s=String(txt==null?"":txt), hit=_signCache.get(s); if(hit) return hit;
+  let r;
+  if(!/\p{L}/u.test(s.replace(SIGN_UNIT," "))) r={plain:true,icon:null,num:s};
+  else {
+    const rule=SIGN_RULES.find(x=>x[0].test(s)), m=s.match(SIGN_NUM);
+    r={plain:false,icon:rule?rule[1]:null,num:m?m[0].replace(/\s+/g,"").replace("秒","s").replace("／","/"):""};
+  }
+  if(_signCache.size>1500) _signCache.clear();
+  _signCache.set(s,r); return r;
+}
+function nhLog(txt){ /* the words of every sign, newest first, for the pause detail view */
+  const s=String(txt==null?"":txt).trim(); if(!s||signOf(s).plain) return;
+  const i=NH_LOG.indexOf(s); if(i>=0) NH_LOG.splice(i,1);
+  NH_LOG.unshift(s); if(NH_LOG.length>24) NH_LOG.pop();
+}
+function nhPlain(h){ return String(h==null?"":h).replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim(); }
+function nhAttr(s){ return nhPlain(s).replace(/&(?!\w+;)/g,"&amp;").replace(/"/g,"&quot;"); }
+/* DOM twin: icon + number, the words stay as the accessible name */
+function signHtml(txt, sz, icon){ const r=signOf(txt), ic=icon||r.icon; return '<span class="nh-sign" role="img" aria-label="'+nhAttr(txt)+'">'+(ic?iconSvg(ic,sz||20):"")+(r.num?"<b>"+r.num+"</b>":"")+"</span>"; }
+/* ICON_PATHS markup -> Path2D (cached): the canvas draws the same shapes as the DOM */
+const _iconPaths={};
+function iconPath2D(n){
+  if(_iconPaths[n]) return _iconPaths[n];
+  const line=new Path2D(), dots=new Path2D(), at=(m,k,d)=>{ const v=m.match(new RegExp("\\b"+k+'="([^"]*)"')); return v?parseFloat(v[1]):(d||0); };
+  for(const m of (ICON_PATHS[n]||"").match(/<(?:path|circle|ellipse|rect)[^>]*>/g)||[]){
+    const to=/fill="currentColor"/.test(m)?dots:line, p=new Path2D();
+    if(m.startsWith("<path")) p.addPath(new Path2D(m.match(/\bd="([^"]*)"/)[1]));
+    else if(m.startsWith("<circle")) p.arc(at(m,"cx"),at(m,"cy"),at(m,"r"),0,Math.PI*2);
+    else if(m.startsWith("<ellipse")){ const t=m.match(/rotate\((-?[\d.]+)/); p.ellipse(at(m,"cx"),at(m,"cy"),at(m,"rx"),at(m,"ry"),t?t[1]*Math.PI/180:0,0,Math.PI*2); }
+    else p.rect(at(m,"x"),at(m,"y"),at(m,"width"),at(m,"height"));
+    to.addPath(p);
+  }
+  return _iconPaths[n]={line,dots};
+}
+function drawIcon(c,n,cx,cy,sz,col,lw){
+  const p=iconPath2D(n), k=sz/24; c.save(); c.translate(cx-sz/2,cy-sz/2); c.scale(k,k); c.setLineDash([]);
+  c.lineCap=c.lineJoin="round"; c.lineWidth=lw||2.6; c.strokeStyle=c.fillStyle=col; c.stroke(p.line); c.fill(p.dots); c.restore();
+}
+{ /* the battlefield context: every fillText / measureText with letters in it becomes a sign */
+  const fill=ctx.fillText.bind(ctx), stroke=ctx.strokeText.bind(ctx), measure=ctx.measureText.bind(ctx);
+  const px=()=>parseFloat((ctx.font.match(/([\d.]+)px/)||[0,12])[1]);
+  const width=r=>{ const z=px(); return (r.icon?z*1.25:0)+(r.icon&&r.num?z*0.2:0)+(r.num?measure(r.num).width:0); };
+  const paint=(real,outline)=>(txt,x,y,mw)=>{
+    const r=signOf(txt); if(r.plain) return mw===undefined?real(txt,x,y):real(txt,x,y,mw);
+    const z=px(), w=width(r), a=ctx.textAlign, left=a==="center"?x-w/2:(a==="right"||a==="end"?x-w:x);
+    if(r.icon) drawIcon(ctx,r.icon,left+z*0.625,ctx.textBaseline==="middle"?y:y-z*0.35,z*1.25,outline?ctx.strokeStyle:ctx.fillStyle,outline?5:2.6);
+    if(r.num){ ctx.textAlign="left"; real(r.num,left+(r.icon?z*1.45:0),y); ctx.textAlign=a; }
+  };
+  ctx.fillText=paint(fill,false); ctx.strokeText=paint(stroke,true);
+  ctx.measureText=txt=>{ const r=signOf(txt); return r.plain?measure(txt):{width:width(r)}; };
+}
 const CONSUM_ICON = { heal:"herb", bomb:"bomb", flask_fire:"flaskfire", flask_water:"flaskwater", flask_metal:"flaskmetal", frostbomb:"frostbomb", tonic:"tonic", bursttal:"talisman", flyorder:"sword", poisondart:"mist", bloodbead:"drop", bloodsmall:"pouch", bloodbig:"pouchbig", revivepill:"pill" };
 const CONSUMABLES = [
   { id:"heal", name:"回春散", glyph:"散", col:"#7df0bb", ds:"即回 30% 生命", use:"heal" },
