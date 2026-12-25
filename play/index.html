@@ -299,6 +299,7 @@
       @keyframes glowPulse{ 0%,100%{ transform:scale(1); opacity:.85; } 50%{ transform:scale(1.12); opacity:1; } }
       #storyOverlay .plaque, #prepOverlay .plaque{ margin:auto; text-align:center; }
       .story-ico{ width:92px; height:92px; margin:0 auto .4rem; display:flex; align-items:center; justify-content:center; border:3px solid var(--bronze); background:#0d0a08; border-radius:50%; animation:glowPulse 2.6s ease-in-out infinite; }
+      .story-ico.lair{ border:3px dashed #ff5440; background:rgba(255,64,48,.14); } .story-spr{ width:64px; height:64px; object-fit:contain; image-rendering:pixelated; }
       .story-txt{ font-size:1.02rem; line-height:1.8; min-height:3.6em; }
       .flow-row{ display:flex; gap:.5rem; margin-top:.8rem; }
       .flow-row .big-btn{ margin-top:0; }
@@ -1584,6 +1585,7 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
     </div>
 <script async src="https://cdn.jsdelivr.net/npm/pixi.js@7.4.2/dist/pixi.min.js"></script>
 <!-- STRUCT-SPLIT 2026-12-15: main script split to nh-a/nh-b/nh-c.js (25MiB Pages limit); load order a->b->c, census counts html+all three -->
+<script src="/play/nh-fx.js" defer></script>
 <script src="/play/nh-a.js"></script>
 <script src="/play/nh-b.js"></script>
 <script src="/play/nh-c.js"></script>

@@ -1,5 +1,5 @@
-const CACHE = 'nighthunt-v6-20261218-polish54';
-const CORE = ['/', '/play/', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png', '/og.png', '/logo.png', '/play/avatar.png', '/play/nh-a.js', '/play/nh-b.js', '/play/nh-c.js'];
+const CACHE = 'nighthunt-v6-20261225-lairtruth';
+const CORE = ['/', '/play/', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png', '/og.png', '/logo.png', '/play/avatar.png', '/play/nh-a.js', '/play/nh-b.js', '/play/nh-c.js', '/play/nh-fx.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });

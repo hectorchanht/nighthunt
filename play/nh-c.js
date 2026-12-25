@@ -4923,6 +4923,7 @@ const STRINGS = {
   radar_morph_cap:{zht:"雷達變形中 — 睇住邊軸升咗（玉＝新・紅＝舊）",en:"Radar morphing — watch which axis rose (jade = new · red = old)",ja:"レーダー変形中 — 上がった軸を見て（玉＝新・赤＝旧）",ko:"레이더 변형 중 — 오른 축을 봐 (옥 = 새것 · 빨강 = 옛것)"},
   weak_them:{zht:"佢贏你：",en:"Beats you: ",ja:"相手が上：",ko:"상대가 위: "}, weak_you:{zht:"你贏佢：",en:"You beat it: ",ja:"あなたが上：",ko:"내가 위: "},
   boss_coming:{zht:"首領將至",en:"BOSS INCOMING",ja:"首領接近",ko:"보스 접근"},
+  lair_gated:{zht:"未開門",en:"Gate shut",ja:"未開門",ko:"문 닫힘"},
   lair_danger:{zht:"危險",en:"DANGER",ja:"危険",ko:"위험"},
   lair_rule:{zht:"企入紅圈即引出守巢者",en:"Step in and the guardian wakes",ja:"入ると守護者が目覚める",ko:"들어서면 수호자가 깨어난다"},
   lair_teach:{zht:"巢穴：紅色警戒圈 — 企入去即引出守巢者，未準備好唔好入",en:"Lair: red alert ring — stepping in wakes the guardian. Don't enter unprepared",ja:"巣窟：赤い警戒圏 — 入ると守護者が目覚める。準備なしに入るな",ko:"소굴: 빨간 경계 고리 — 들어서면 수호자가 깨어난다. 준비 없이 들어가지 마"},
@@ -5085,6 +5086,7 @@ function newGame(){
     noted1000:false, noted10000:false, crescendoDone:false, lastHurtType:null,
   };
   try{ gearUndoState=null; if(gearToastTimer){ clearTimeout(gearToastTimer); gearToastTimer=null; } const _gt0=$("gearToast"); if(_gt0){ _gt0.style.display="none"; _gt0.style.pointerEvents="none"; } }catch(e){} /* NH-STARTFLOW 開局淨化：跨局殘留決定面／復原狀態喺 newGame 一律清走 */
+  if(window.NHFX) window.NHFX.clear();
   refreshSkillFlags();
   refreshSets();
   if(SAVE.unlocks && SAVE.unlocks.deepNight) G.jade=25; /* 深夜印記（25:00 永解首領）：每局開局 +25 玉 — 印喺準備面時鐘 */
@@ -6072,6 +6074,11 @@ llanos133:llanosGateOpen133,iroquois132:iroquoisGateOpen132,kazakh131:kazakhGate
 guanche129:guancheGateOpen129,bhutan128:bhutanGateOpen128,haida127:haidaGateOpen127,lakota126:lakotaGateOpen126,
 belarus125:belarusGateOpen125
 });
+/* NH-LAIR-TRUTH（Hector 2026-11-30 實測「出雲深淵 重生 0:00」但冇怪）：守門者未放行嘅巢唔係「重生中」— 唔倒數、唔畫紅圈、唔出「首領在」。
+   紅圈在場 ⟺ 守巢者出得到；狀態字單一出處 lairStateTxt。 */
+function lairGateClosed(lair){ const g=lair&&_NH_LAIR_GATES[lair.id]; return !!(g && !g()); }
+function lairStateTxt(l){ return lairGateClosed(l) ? "🔒 "+t("lair_gated") : !lairUnlocked(l) ? "🔒 第 "+(LAIR_WAVE[l.id]||1)+" 波" : l.alive ? "首領在" : "重生 "+fmtTime(Math.max(0,l.respawnT)); }
+function lairFx(kind, e){ try{ if(e && window.NHFX && !REDUCED) window.NHFX.spawn(kind, e.x, kind==="alarm" ? e.y-e.r+30 : e.y+e.r*0.6); }catch(_){} } /* pixelfx：警報＝頭頂「！」・甦醒＝裂地（play/nh-fx.js；載入唔到就照玩） */
 function spawnLairBoss(lair){
   const _lg=_NH_LAIR_GATES[lair.id]; if(_lg && !_lg()) return null;
   const e=spawnEnemy(lair.boss, lair.x, lair.y);
@@ -18104,14 +18111,14 @@ function beginRun(){ /* 開局淨化單一出處：launch 前硬性歸零／清�
 }
 function _nhShedHeavyDom(){ try{ document.querySelectorAll('#tabPage-codex [id$="Panel"], #codexList, #mapTabList, #zonePortalList, #runeRows, #unlockMap').forEach(e=>{ e.innerHTML=""; }); }catch(e){} } /* NH-POLISH2: 重 panel DOM 唔入戰鬥 */
 function launchRun(){ beginRun(); _nhShedHeavyDom(); G.started=true; startWave(1); }
-const STORY_PANELS = [
-  { icon:"zone", t:"天裂", b:"玉由天跌落人間，獸食玉成魔，夜夜出獵。" },
-  { icon:"campfire", t:"營火", b:"廢墟營地入面，女媧守住最後一堆火 — 營火邊係安全區，亦係傳送點。" },
-  { icon:"dash", t:"點玩", b:"拖動走位、武器自動攻擊；儲玉升級揀牌。紅圈係首領巢穴 — 有準備先好入。活到天光。" }
+const STORY_PANELS = [ /* 開局故事切片：冇真相，只有觀點（JadeFall canon）；操作由局內 JIT 教，唔喺度寫說明書 */
+  { icon:"zone", t:"天裂", b:"玉由天跌落。人話係恩賜，獸話係食糧 — 食咗玉嘅獸，夜夜成魔。" },
+  { spr:"luwu", t:"守巢者", b:"人話佢霸住塊玉，佢話自己守緊個巢。踏入紅圈，佢就會醒。" },
+  { icon:"campfire", t:"營火", b:"女媧守住最後一堆火。火邊平安；火外信邊個，由你。活到天光。" }
 ];
 let storyIdx=0, storyTimer=null;
 function showTitle(){ hideAll(); const jr=$("jadeRain"); if(jr && !jr.children.length){ for(let i=0;i<14;i++){ const s=document.createElement("i"); s.style.left=(Math.random()*98)+"%"; s.style.animationDuration=(2.6+Math.random()*2.8)+"s"; s.style.animationDelay=(Math.random()*3)+"s"; jr.appendChild(s); } } const to=$("titleOverlay"); if(to) to.classList.add("on"); }
-function storyShow(i){ storyIdx=i; const p=STORY_PANELS[i]; if(!p) return; const ic=$("storyIco"); if(ic) ic.innerHTML=iconSvg(p.icon,52); const tt=$("storyTitle"); if(tt) tt.textContent=p.t; const tx=$("storyText"); if(tx) tx.textContent=p.b; const ix=$("storyIdx"); if(ix) ix.textContent=(i+1)+" / "+STORY_PANELS.length; const nb=$("storyNextBtn"); if(nb) nb.textContent = i>=STORY_PANELS.length-1 ? "去準備 →" : "下一格 →"; /* NH-P0B：故事格唔准自己跳（Hector 21:33 裁決）— 自動播計時器成個刪走，只准㩒掣推進；storyTimer 保留宣告（永遠 null）俾舊 harness 行參照唔出錯 */ }
+function storyShow(i){ storyIdx=i; const p=STORY_PANELS[i]; if(!p) return; const ic=$("storyIco"); if(ic){ const sp=p.spr&&SPR[ENEMIES[p.spr].spr]; if(sp){ const im=new Image(); im.src=sp.toDataURL(); im.alt=ENEMIES[p.spr].name; im.className="story-spr"; ic.replaceChildren(im); } else ic.innerHTML=iconSvg(p.icon||"zone",52); ic.classList.toggle("lair", !!sp); } const tt=$("storyTitle"); if(tt) tt.textContent=p.t; const tx=$("storyText"); if(tx) tx.textContent=p.b; const ix=$("storyIdx"); if(ix) ix.textContent=(i+1)+" / "+STORY_PANELS.length; const nb=$("storyNextBtn"); if(nb) nb.textContent = i>=STORY_PANELS.length-1 ? "去準備 →" : "下一格 →"; /* NH-P0B：故事格唔准自己跳（Hector 21:33 裁決）— 自動播計時器成個刪走，只准㩒掣推進；storyTimer 保留宣告（永遠 null）俾舊 harness 行參照唔出錯 */ }
 function storyEnd(){ if(storyTimer){ clearInterval(storyTimer); storyTimer=null; } showPrep(); }
 function showPrep(){ hideAll(); const hd=(typeof HEROES!=="undefined" && HEROES[selHero])?HEROES[selHero].name:"獵手"; const pt=$("prepText"); if(pt) pt.textContent="獵手："+hd+"。今夜目標：活到天光。第一波先學走位同自動攻擊，儲玉升級揀牌；紅圈係首領巢穴，未準備好唔好入。"; const dn=$("prepDraftNote"); if(dn) dn.textContent=(G&&(G.pendingLevels||0)>0)?("出獵整備：有 "+G.pendingLevels+" 次免費揀牌 — 㩒開始夜獵之後、入場之前揀好。"):""; const po=$("prepOverlay"); if(po) po.classList.add("on"); }
 function prepGo(){ if(!G) return; if((G.pendingLevels||0)>0){ G._prepLaunch=true; hideAll(); openDraft(); } else launchRun(); }
@@ -18187,13 +18194,13 @@ function openPause(){
   if(G.pet) plaques.push('<span style="display:inline-block;font-size:.76rem;border:2px solid var(--jade-lo);background:#1a140d;padding:.28rem .5rem;font-weight:900;margin:0 .3rem .3rem 0">靈寵 並肩作戰中</span>');
   $("pauseItems").innerHTML=plaques.join("")||"尚未收集任何嘢";
   const cc=G.classCountsCache||{}; const setTxt=Object.keys(cc).map(k=>{ const cd=WEAPON_CLASSES.find(x=>x.id===k); return (cd?cd.name:k)+"×"+cc[k]; }).join(" ");
-  const lairTxt=G.lairs.map(l=>l.name+(l.alive?" 首領在":" 重生 "+fmtTime(Math.max(0,l.respawnT)))).join(" ・ ");
+  const lairTxt=G.lairs.map(l=>l.name+" "+lairStateTxt(l)).join(" ・ ");
   const rival=G.enemies.find(e=>e.behaviour==="rival"&&!e.dead);
   $("pauseStats").innerHTML=dualPanelHtml()+"獵手 "+(G.heroDef?G.heroDef.name:"")+" ・ 模式 "+(MODES[G.modeId]?MODES[G.modeId].name:"")+(G.modeId==="calamity"?' <span class="pill sm red">禍亂'+G.calamity+"</span>":"")+" ・ 流派 "+detectArchetype().name+'<br/>攻擊傷害 <span class="pill sm">×'+p.dmgMul.toFixed(2)+'</span> ・ 攻速 <span class="pill sm">×'+p.atkMul.toFixed(2)+'</span> ・ 移速 <span class="pill sm">'+Math.round(p.spd)+'</span> ・ 暴擊 <span class="pill sm">'+Math.round(p.crit*100)+'%</span><br/>護甲 <span class="pill sm">'+effArmor()+'（基 '+p.armor+'＋疊 '+Math.floor(G.armorStacks||0)+' 疊）</span> ・ 護盾 <span class="pill sm">'+Math.ceil(p.shieldHp||0)+'/'+(p.shieldMax||0)+'</span> ・ 格擋 <span class="pill sm">'+Math.round(Math.min(BLOCK_CAP,p.block||0)*100)+'%</span> ・ 閃避 <span class="pill sm">'+Math.round(Math.min(DODGE_CAP,p.dodge||0)*100)+'%</span> ・ 反傷 <span class="pill sm">'+thornsDamage(null)+'</span> ・ 磁吸 <span class="pill sm">'+Math.round(p.magnet)+'</span> ・ 最大生命 <span class="pill sm">'+p.maxHp+'</span> ・ 等級 <span class="pill sm gold">Lv.'+p.level+"</span>"+(p.harvest?' ・ 採玉 <span class="pill sm">'+p.harvest+"</span>":"")+"<br/>職業套裝："+(setTxt||"—")+"<br/>地形 "+TERRAINS[G.terrainId].name+" ・ 天氣 "+weatherDef().name+' ・ 地形擊殺 <span class="pill sm">'+(G.hazardKills||0)+"</span><br/>巢穴："+lairTxt+"<br/>幻影："+(rival?('在場，攜玉 <span class="pill sm">'+(rival.carried||0)+"</span>"):"未出現")+'<br/>今局：第 <span class="pill sm gold">'+G.wave+' 波</span> ・ 擊殺 <span class="pill sm">'+G.kills+'</span> ・ 拾玉 <span class="pill sm">'+G.totalJade+'</span> ・ 最高連斬 <span class="pill sm gold">×'+G.bestCombo+"</span>";
   { const seP=sustainEff(); $("pauseStats").innerHTML+='<br/>攻擊模式 <span class="pill sm">'+(atkMode()==="manual"?"手動 MANUAL":"自動 AUTO")+'</span> ・ 回復 ♥ <span class="pill sm">'+(Math.round((seP.regen+seP.ooc)*10)/10)+'/秒'+(seP.ls>0?" ・ 吸血 "+Math.round(seP.ls*1000)/10+"%":"")+(seP.onKill>0?" ・ 擊殺回 "+Math.round(seP.onKill*10)/10:"")+'</span> ・ 疊甲 <span class="pill sm">'+Math.floor(G.armorStacks||0)+' / '+stackMax()+' 疊</span>'; } /* 次要讀數（攻擊模式／回復／防禦）由頂欄搬入暫停頁 — 頂欄只留必需品 */
   $("pauseStats").innerHTML+='<br/>渲染 <span class="pill sm">'+(renderFallbackReason?("Canvas 2D 備援 — Pixi 世界層已停用（"+renderFallbackReason+"）・今個 session 唔會再試"):"Pixi WebGL")+"</span>"; /* P0：備援原因入檔，唔靜默 */
   { const tcMult=TIME_CTRL.speeds[G.speedIdx||0]; $("pauseStats").innerHTML+='<br/>時間 <span class="pill sm">速 ×'+tcMult+'</span> ・ 凝時 '+(G.slowOn?('<span class="pill sm">×'+TIME_CTRL.slowRate.toFixed(2)+'・'+TIME_CTRL.slowCost+'玉/秒・餘 '+slowPool()+' 玉</span>'):'<span class="pill sm">關</span>')+' ・ '+t("breath")+' <span class="pill sm">'+(G.breathOn?(t("ps_breath_on").replace("{n}",(G.breathCycles||0))):(t("ps_breath_wait").replace("{x}",(G.noHurtT||0).toFixed(1)).replace("{n}",BREATH.need)))+'</span> ・ '+t("ps_world")+' <span class="pill sm">'+fmtTime(Math.floor(G.time||0))+'</span>'; } /* WAVE-TIME-CTRL：時間倍率／凝時狀態・價・餘玉印喺暫停頁，唔隱藏 */
-  const pm=$("pauseMapInfo"); if(pm) pm.innerHTML="地形 "+TERRAINS[G.terrainId].icon+" "+TERRAINS[G.terrainId].name+" ・ 天氣 "+weatherDef().icon+" "+weatherDef().name+"<br/>"+G.lairs.map(l=>"<b style='color:var(--gold)'>"+l.name+"</b>（"+ENEMIES[l.boss].name+"）"+(l.alive?" 首領在":" 重生 "+fmtTime(Math.max(0,l.respawnT)))+" ・ 名器 "+WEAPONS[l.loot[0]].name+" ・ "+t("lair_rule")).join("<br/>")+'<br/>營火 已燃 <span class="pill sm">'+(G.pits||[]).filter(fp=>fp.lit).length+" / "+(G.pits||[]).length+"</span> 堆";
+  const pm=$("pauseMapInfo"); if(pm) pm.innerHTML="地形 "+TERRAINS[G.terrainId].icon+" "+TERRAINS[G.terrainId].name+" ・ 天氣 "+weatherDef().icon+" "+weatherDef().name+"<br/>"+G.lairs.map(l=>"<b style='color:var(--gold)'>"+l.name+"</b>（"+ENEMIES[l.boss].name+"）"+" "+lairStateTxt(l)+" ・ 名器 "+WEAPONS[l.loot[0]].name+" ・ "+t("lair_rule")).join("<br/>")+'<br/>營火 已燃 <span class="pill sm">'+(G.pits||[]).filter(fp=>fp.lit).length+" / "+(G.pits||[]).length+"</span> 堆";
   const pk=$("pauseSkills"); if(pk) pk.innerHTML=SKILL_GRID.map(g=>{ const lv=(SAVE.alloc||{})[g.key]||0; return g.row+"・"+g.name+' <span class="pill sm">'+lv+"/"+g.max+"</span>"; }).join("<br/>")+'<br/>可用技能點 <span class="pill sm gold">'+Math.max(0,skillPointsTotal()-skillPointsSpent())+"</span>";
   const pv2=$("pauseVault"); if(pv2){ const sock=(SAVE.runes&&SAVE.runes.socketed)||[]; const sockNames=sock.map(k=>{ const r=runeDef(k); return r?r.name:k; }).join("、"); pv2.innerHTML="名器："+(((SAVE.vault||[]).length)?SAVE.vault.map(k=>WEAPONS[k].name).join("、"):"未有（討伐巢穴首領）")+"<br/>已鑲嵌符文："+(sock.length?sockNames:"未鑲嵌")+'<br/>故事碎片：<span class="pill sm">'+((SAVE.lore&&SAVE.lore.shards)||[]).length+" / "+LORE_SHARDS.length+"</span>"
     +capBarHtml()
@@ -19229,12 +19236,12 @@ function update(dt){
     for(const lair of G.lairs){
       if(!lair.discovered && Math.hypot(p.x-lair.x,p.y-lair.y)<320+territoryLv("tower")*140){ lair.discovered=true; stripSay("◆ "+lair.name, "#f2c94c", 1.6); /* NH-TEXT-20261224：發現=名閃一下，句子入地圖 */ }
       /* 先教後考：第一次行近警戒圈（未入圈）→ 教學 pill 講明入圈代價，只教一次 */
-      if(lair.alive && SAVE.flags && !SAVE.flags.lairTaught){ const d1=Math.hypot(p.x-lair.x,p.y-lair.y); if(d1<LAIR_WAKE_R+90 && d1>=LAIR_WAKE_R){ SAVE.flags.lairTaught=1; persistSave(); daTutStep("lair_intro",0); stripSay(t("lair_teach"), null, 4.6); } }
+      if(lair.alive && SAVE.flags && !SAVE.flags.lairTaught && lairUnlocked(lair) && !lairGateClosed(lair)){ const d1=Math.hypot(p.x-lair.x,p.y-lair.y); if(d1<LAIR_WAKE_R+90 && d1>=LAIR_WAKE_R){ SAVE.flags.lairTaught=1; persistSave(); daTutStep("lair_intro",0); stripSay(t("lair_teach"), null, 4.6); } }
       /* 觸發（印＝計）：企入警戒圈 → 守巢者出擊（唔再受 430 歸巢繩限制）— NH-P0-FIX：判定抽出做 lairWakeCheck（單一出處）；
          update 內原位照呼叫（pilot 量度路徑不變），loop() 另外每幀直行 tickLairTriggers，唔再單靠 update 呢條 mode 閘 */
       if(lair.alive) lairWakeCheck(lair);
       if(!lair.alive) lair.woken=false;
-      if(!lair.alive){ lair.respawnT-=dt; if(lair.respawnT<=0){ if(!lairUnlocked(lair)){ lair.respawnT=5; /* 波次封印中：唔准偷步重生 */ } else { const lb=spawnLairBoss(lair); if(lb){ lair.alive=true; dmgNum(p.x,p.y-58,lair.name+" 首領重生","#e0684a",true); } else lair.respawnT=5; /* 守門者未放行（出雲深淵）：靜靜等，唔扮重生 */ } } }
+      if(!lair.alive){ lair.respawnT=Math.max(0,lair.respawnT-dt); if(lair.respawnT<=0 && lairUnlocked(lair) && !lairGateClosed(lair)){ const lb=spawnLairBoss(lair); if(lb){ lair.alive=true; dmgNum(p.x,p.y-58,lair.name+" 首領重生","#e0684a",true); } } } /* 倒數到 0 嗰一 tick 即 spawn；封印／未開門就停喺 0，一解封即出（畫面顯示鎖，唔顯示倒數） */
     }
     if(G.cratePending>0 && G.mode==="play"){ G.cratePending--; G.pendingLevels++; openDraft(); return; }
   }
@@ -20192,7 +20199,8 @@ function render(){
   }
   for(const lair of G.lairs){ if(lair.x<G.cam.x-220||lair.x>G.cam.x+rvw+220||lair.y<G.cam.y-220||lair.y>G.cam.y+rvh+220) continue; /* NH-POLISH3 cull: all lairs drawn+labelled every frame */
     if(lair.discovered) drawStone(lair.x, lair.y+70, null, "#9adbe8");
-    if(lair.alive && !lairUnlocked(lair)){ /* 波次封印中：灰虛線沉睡圈＋蘇醒波數牌（打唔入、打唔醒 — 傷害閘 reason=sealed） */
+    if(lairGateClosed(lair)) continue; /* 未開門：冇守巢者就唔畫圈（全圖三百幾個巢，畫晒只會遮住真危險）；地圖／暫停列表照標 🔒 */
+    if(!lairUnlocked(lair)){ /* 波次封印中：灰虛線沉睡圈＋蘇醒波數牌（打唔入、打唔醒 — 傷害閘 reason=sealed） */
       ctx.save(); ctx.strokeStyle="rgba(140,130,110,.55)"; ctx.lineWidth=2; ctx.setLineDash([4,7]); ctx.beginPath(); ctx.arc(lair.x,lair.y,LAIR_WAKE_R,0,7); ctx.stroke(); ctx.restore();
       if(!nhCombatBusy()){ ctx.font='900 11px "Noto Serif TC",serif'; ctx.textAlign="center"; ctx.fillStyle="#0d0a08"; ctx.fillText(lair.name+" — 封印中・第 "+(LAIR_WAVE[lair.id]||1)+" 波蘇醒", lair.x+1, lair.y-55); ctx.fillStyle="#9a8a6d"; ctx.fillText(lair.name+" — 封印中・第 "+(LAIR_WAVE[lair.id]||1)+" 波蘇醒", lair.x, lair.y-56); }
     }
@@ -20489,6 +20497,7 @@ function render(){
     /* WAVE-4 殘心環：金環倒數（剩幾多窗一眼見）— 企定太耐（>0.5 秒）即散，環會閃住警告 */
     if((G.zanshinT||0)>0){ ctx.strokeStyle=(G.zanshinStill||0)>0.25?"rgba(255,120,80,.95)":"rgba(255,217,104,.9)"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(p.x, p.y, 21, -Math.PI/2, -Math.PI/2+(G.zanshinT/ZANSHIN.dur)*Math.PI*2); ctx.stroke(); }
   }
+  if(window.NHFX){ const _fn=performance.now(); window.NHFX.draw(ctx, (G.hitStop>0||G.mode==="pause")?0:Math.min(0.1,(_fn-(window.__nhFxT||_fn))/1000)); window.__nhFxT=_fn; }
   for(const e of ySorted) if(e.y>p.y && enemyInView(e, G.cam.x, G.cam.y, rvw, rvh)) drawEnemy(e); /* 南段（玩家身前）後畫 — 蓋住玩家腳邊 = 前後感・視口外剔除 */
 /* NH-POLISH33: salt137/breath131 telegraphs hoisted out of drawEnemy — once per frame, not per enemy (O(n^2) scan + alpha stacking killed) */
     if(G.enemies){ for(const e137 of G.enemies){ if(!e137||e137.dead) continue; if((e137.salt137Tele||0)>0){ ctx.strokeStyle="rgba(255,84,64,.95)"; ctx.fillStyle="rgba(255,64,48,.26)"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(e137.salt137X===undefined?e137.x:e137.salt137X,e137.salt137Y===undefined?e137.y:e137.salt137Y,saltRadius137(),0,Math.PI*2); ctx.fill(); ctx.stroke(); } if((e137.star137Tele||0)>0){ ctx.strokeStyle="rgba(160,216,248,.95)"; ctx.fillStyle="rgba(42,122,154,.16)"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(e137.star137X===undefined?e137.x:e137.star137X,e137.star137Y===undefined?e137.y:e137.star137Y,starRadius137(),0,Math.PI*2); ctx.fill(); ctx.stroke(); } } } /* WAVE-137-SERER：鹽潮落點圈／星引標記點圈預警（半徑同判定同一把尺） */     if(G.enemies){ for(const e136 of G.enemies){ if(!e136||e136.dead) continue; if((e136.quake136Tele||0)>0){ ctx.strokeStyle="rgba(255,84,64,.95)"; ctx.fillStyle="rgba(255,64,48,.26)"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(e136.quake136X===undefined?e136.x:e136.quake136X,e136.quake136Y===undefined?e136.y:e136.quake136Y,quakeRadius136(),0,Math.PI*2); ctx.fill(); ctx.stroke(); } if((e136.tide136Tele||0)>0){ ctx.strokeStyle="rgba(160,216,248,.95)"; ctx.fillStyle="rgba(42,122,154,.16)"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(e136.tide136X===undefined?e136.x:e136.tide136X,e136.tide136Y===undefined?e136.y:e136.tide136Y,tideRadius136(),0,Math.PI*2); ctx.fill(); ctx.stroke(); } } } /* WAVE-136-BAGANDA：地震落點圈／牽引標記點圈預警（半徑同判定同一把尺） */     if(G.enemies){ for(const e135 of G.enemies){ if(!e135||e135.dead) continue; if((e135.stomp135Tele||0)>0){ ctx.strokeStyle="rgba(168,192,232,.95)"; ctx.fillStyle="rgba(46,74,122,.16)"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(e135.stomp135X===undefined?e135.x:e135.stomp135X,e135.stomp135Y===undefined?e135.y:e135.stomp135Y,stompRadius135(),0,Math.PI*2); ctx.fill(); ctx.stroke(); } if((e135.lure135Tele||0)>0){ ctx.strokeStyle="rgba(248,200,160,.95)"; ctx.fillStyle="rgba(201,106,46,.16)"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(e135.lure135X===undefined?e135.x:e135.lure135X,e135.lure135Y===undefined?e135.y:e135.lure135Y,lureRadius135(),0,Math.PI*2); ctx.fill(); ctx.stroke(); } } } /* WAVE-135-FRANCE：踐踏落點圈／引誘標記點圈預警（半徑同判定同一把尺） */     if(G.enemies){ for(const e134 of G.enemies){ if(!e134||e134.dead) continue; if((e134.migration134Tele||0)>0){ const sx134=(e134.migration134X===undefined?e134.x:e134.migration134X), sy134=(e134.migration134Y===undefined?e134.y:e134.migration134Y); let ax134=(e134.migration134AX===undefined?1:e134.migration134AX), ay134=(e134.migration134AY===undefined?0:e134.migration134AY); const al134=Math.hypot(ax134,ay134)||1; ax134/=al134; ay134/=al134; const d134=migrationDist134(); ctx.strokeStyle="rgba(232,160,110,.95)"; ctx.lineWidth=MAASAI134.migration.hitR*2; ctx.beginPath(); ctx.moveTo(sx134,sy134); ctx.lineTo(sx134+ax134*d134,sy134+ay134*d134); ctx.stroke(); ctx.lineWidth=2; } if((e134.leap134Tele||0)>0){ ctx.strokeStyle="rgba(248,200,160,.95)"; ctx.fillStyle="rgba(168,58,30,.16)"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(e134.leap134X===undefined?e134.x:e134.leap134X,e134.leap134Y===undefined?e134.y:e134.leap134Y,leapRadius134(),0,Math.PI*2); ctx.fill(); ctx.stroke(); } } } /* WAVE-134-MAASAI：遷徙衝鋒線／跳躍落點影圈預警（半徑同判定同一把尺） */     if(G.enemies){ for(const e133 of G.enemies){ if(!e133||e133.dead) continue; if((e133.silbon133Tele||0)>0){ const lx133=(e133.silbon133X===undefined?e133.x:e133.silbon133X), ly133=(e133.silbon133Y===undefined?e133.y:e133.silbon133Y); let ax133=(e133.silbon133AX===undefined?1:e133.silbon133AX), ay133=(e133.silbon133AY===undefined?0:e133.silbon133AY); const al133=Math.hypot(ax133,ay133)||1; ax133/=al133; ay133/=al133; const d133=silbonDist133(); ctx.strokeStyle="rgba(200,216,232,.95)"; ctx.lineWidth=LLANOS133.silbon.hitR*2; ctx.beginPath(); ctx.moveTo(lx133-ax133*d133/2,ly133-ay133*d133/2); ctx.lineTo(lx133+ax133*d133/2,ly133+ay133*d133/2); ctx.stroke(); ctx.lineWidth=2; } if((e133.sayona133Tele||0)>0){ ctx.strokeStyle="rgba(232,160,184,.95)"; ctx.fillStyle="rgba(138,46,58,.16)"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(e133.sayona133X===undefined?e133.x:e133.sayona133X,e133.sayona133Y===undefined?e133.y:e133.sayona133Y,sayonaRadius133(),0,Math.PI*2); ctx.fill(); ctx.stroke(); } } } /* WAVE-133-LLANOS：哨聲衝刺線／尖嘯落點預警（半徑同判定同一把尺） */     if(G.enemies){ for(const e132 of G.enemies){ if(!e132||e132.dead) continue; if((e132.hair132Tele||0)>0){ ctx.strokeStyle="rgba(201,160,232,.95)"; ctx.fillStyle="rgba(154,106,184,.16)"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(e132.x,e132.y,hairRadius132(),0,Math.PI*2); ctx.fill(); ctx.stroke(); } if((e132.boulder132Tele||0)>0){ ctx.strokeStyle="rgba(216,201,160,.95)"; ctx.fillStyle="rgba(138,122,90,.16)"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(e132.boulder132X===undefined?e132.x:e132.boulder132X,e132.boulder132Y===undefined?e132.y:e132.boulder132Y,boulderRadius132(),0,Math.PI*2); ctx.fill(); ctx.stroke(); } } const iqC132=G.iroquois132; if(iqC132&&iqC132.rubble) for(const r132 of iqC132.rubble){ ctx.fillStyle="rgba(138,122,90,.35)"; ctx.beginPath(); ctx.arc(r132.x,r132.y,boulderRadius132(),0,Math.PI*2); ctx.fill(); ctx.strokeStyle="rgba(216,201,160,.7)"; ctx.stroke(); } } /* WAVE-132-IROQUOIS：髮纏半徑／投石落點／碎石 telegraph（IROQUOIS132 單一出處，印＝計） */
@@ -20643,10 +20652,10 @@ function render(){
       function edgeMark(wx,wy,col,diamond){ const ex=(wx-G.cam.x)*Z, ey=(wy-G.cam.y)*Z; if(ex>-24&&ex<W+24&&ey>-24&&ey<H+24) return; const cx2=Math.max(16,Math.min(W-16,ex)), cy2=Math.max(16,Math.min(H-16,ey)); const ang=Math.atan2(ey-H/2,ex-W/2); ctx.save(); ctx.translate(cx2,cy2); ctx.rotate(ang); ctx.fillStyle=col; ctx.beginPath(); if(diamond){ ctx.moveTo(8,0); ctx.lineTo(0,-6); ctx.lineTo(-8,0); ctx.lineTo(0,6); } else { ctx.moveTo(9,0); ctx.lineTo(-5,-5.5); ctx.lineTo(-5,5.5); } ctx.closePath(); ctx.fill(); ctx.restore(); }
       for(const e of G.enemies){ if(e.boss) edgeMark(e.x,e.y,"#f2c94c"); else if(e.behaviour==="rival") edgeMark(e.x,e.y,"#e0684a"); else if(e.elite) edgeMark(e.x,e.y,"#ff9a5c"); }
       { /* NH-POLISH3: edge marks cap — 298 lair diamonds/frame was noise+cost; nearest 6 only */
-        const _near=[]; for(const lair of G.lairs){ if(!lair.alive) continue;
+        const _near=[]; for(const lair of G.lairs){ if(!lair.alive || !lairUnlocked(lair)) continue;
           const dx=lair.x-p.x, dy=lair.y-p.y, d=dx*dx+dy*dy;
-          if(_near.length<6){ _near.push([d,lair]); if(_near.length===6)_near.sort((a,b)=>b[0]-a[0]); }
-          else if(d<_near[0][0]){ _near[0]=[d,lair]; _near.sort((a,b)=>b[0]-a[0]); } }
+          if(_near.length<6){ if(lairGateClosed(lair)) continue; _near.push([d,lair]); if(_near.length===6)_near.sort((a,b)=>b[0]-a[0]); }
+          else if(d<_near[0][0] && !lairGateClosed(lair)){ _near[0]=[d,lair]; _near.sort((a,b)=>b[0]-a[0]); } }
         for(const [,lair] of _near) edgeMark(lair.x,lair.y,"#f2c94c",true); }
       /* Wave A 殺気（A7）：視野外蓄勢中嘅威脅 — 紅菱＋「殺」字喺屏幕邊脈動，係方向前哨，唔係新操作 */
       for(const e of sakkiThreats()){ edgeMark(e.x,e.y,"#e0483a",true); const sx2=(e.x-G.cam.x)*Z, sy2=(e.y-G.cam.y)*Z; const kx2=Math.max(16,Math.min(W-16,sx2)), ky2=Math.max(16,Math.min(H-16,sy2)); ctx.save(); ctx.font="900 13px 'Noto Serif TC',serif"; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.globalAlpha=0.6+0.4*Math.sin(performance.now()/90); ctx.fillStyle="#ff6a55"; ctx.fillText("殺",kx2,ky2-17); ctx.restore(); }
@@ -20761,13 +20770,13 @@ function lairWarnStart(lair, be){
   const wDur=DORMANT.warn_repeat_s[Math.min(lair.warnTimes.length, DORMANT.warn_repeat_s.length-1)];
   lair.warnTimes.push(nowW); lair.warnCount=(lair.warnCount||0)+1;
   lair.warnAt=nowW+wDur;
-  dmgNum(G.player.x, G.player.y-58, lair.name+" — 守巢者驚醒中…（"+wDur+" 秒・離圈可取消）", "#e0684a", true, "warn:"+lair.id); sfx.boss();
+  dmgNum(G.player.x, G.player.y-58, lair.name+" — 守巢者驚醒中…（"+wDur+" 秒・離圈可取消）", "#e0684a", true, "warn:"+lair.id); sfx.boss(); lairFx("alarm", be);
   return true;
 }
 function lairWakeComplete(lair, be){
   lair.warnAt=null; lair.woken=true;
   if(be){ be.woken=true; be.engageT=G.time||0; be.lastActNearT=G.time||0; be.lastDmgT=0; be.rageUntil=(G.time||0)+DORMANT.rage_window_s; be.rageHitReady=true; } /* WAVE-ZONE-DEMO7 EXP-005 R4：初醒狂暴窗（甦醒後 2 秒內第一下命中 ×2） */
-  dmgNum(G.player.x, G.player.y-58, lair.name+" — "+t("lair_wake"), "#e0684a", true, "wake:"+lair.id); sfx.boss();
+  dmgNum(G.player.x, G.player.y-58, lair.name+" — "+t("lair_wake"), "#e0684a", true, "wake:"+lair.id); sfx.boss(); lairFx("wake", be);
 }
 function lairWarnCancel(lair, be){
   lair.warnAt=null; lair.wasIn=false;
@@ -21008,7 +21017,7 @@ window.__worldWatch = { lastT:-1, lastMove:0, fired:0, lastReason:"" };
 function worldWatchTick(raw){ /* NH-STARTFLOW world-tick watchdog：mode=play＋冇可見面嗰陣（NH-JIT 後教學永不凍結，冇「合法凍結」呢回事），G.t 停 >3 秒 = 無聲凍結 → 清阻塞源（traceJ／hitStop／殘留 pending）＋公告＋留痕 */
   const ww=window.__worldWatch; if(!ww) return;
   const nowMs=(typeof performance!=="undefined" && performance.now)?performance.now():Date.now();
-  if(!G || !G.started || G.mode!=="play" || !G.player || (G.player.hp||0)<=0 || faceAnyVisible()){ ww.lastT=G?G.t:-1; ww.lastMove=nowMs; return; }
+  if(!G || !G.started || G.mode!=="play" || !G.player || (G.player.hp||0)<=0 || faceAnyVisible() || (G.jit && G.jit.active)/* 教學停鐘（NH-TUT-PAUSE）係合法凍結：唔計死機，否則新玩家睇提示 3 秒就彈「世界已自動回復」 */){ ww.lastT=G?G.t:-1; ww.lastMove=nowMs; return; }
   if(ww.lastT!==G.t){ ww.lastT=G.t; ww.lastMove=nowMs; return; }
   if(nowMs-ww.lastMove>3000){
     ww.fired++; ww.lastMove=nowMs; ww.lastReason="G.t 停喺 "+G.t+" 超過 3 秒（mode=play・冇可見面・冇合法凍結）";
@@ -21065,7 +21074,11 @@ function loop(now){
     }
     if(G.mode==="play" && G.jit && G.jit.active){ /* NH-TUT-PAUSE（Hector 2026-12-23，推翻 11-30 永不凍結）：教學暫停世界 — 怪/彈道/計時全停，戰場可見，提示喺邊；玩家做咗教嘅動作或撳跳過先回復。HP 教學期間唔可以跌。 */
       const _v=inputVec(), _p=G.player, _sp=(_p.speed||170);
-      _p.x+=_v.x*_sp*raw; _p.y+=_v.y*_sp*raw; jitTick(raw); }
+      _p.x+=_v.x*_sp*raw; _p.y+=_v.y*_sp*raw;
+      _p.x=Math.max(18,Math.min(WORLD.w-18,_p.x)); _p.y=Math.max(18,Math.min(WORLD.h-18,_p.y)); resolveWalls(_p,14);
+      G.cam.x+=(clampCamAxis(_p.x-viewW()/2, viewW(), WORLD.w)-G.cam.x)*Math.min(1,raw*5); G.cam.y+=(clampCamAxis(_p.y-viewH()/2, viewH(), WORLD.h)-G.cam.y)*Math.min(1,raw*5); /* 鏡頭跟人：教學期間玩家行得郁，唔跟就行出畫面，見唔到隻守巢者 */
+      for(const _l of G.lairs) if(_l.warnAt) _l.warnAt=Math.max(G.time||0, _l.warnAt-raw); /* 警報鐘行真時間：響咗警就必定見到守巢者醒（Hector 2026-11-30 驗收 2）。之前世界一停，警報响完要等足 10 秒教學先有怪；怪／彈道／HP 照停 */
+      jitTick(raw); }
     else if(G.mode==="play"){ update(simDt); drainLootQueue(); consumeDraftQueue(); /* draft／商店完結返 play嗰幀，排隊嘅 pickup 決定先呈現（序列化）；NH-P0-FIX：draft 隊列同幀經單一消費點補開 */
       if(!REDUCED && Math.random()<0.10 && G.parts.length<320){ const ak=ambientKind(); partPush({x:G.cam.x+Math.random()*viewW(), y:ak.vy<0?G.cam.y+viewH()+4:G.cam.y-6, vx:ak.vx+(Math.random()*8-4), vy:ak.vy, life:4.5, max:4.5, col:ak.col, size:ak.size, ember:true}); } /* ambient 粒子：個場永遠唔靜（低密度・governor 之下） */ }
   } else if(G.mode==="ceremony"){
@@ -22414,7 +22427,7 @@ function drawMap(){
   for(const e of G.enemies){ if(e.boss){ g.fillStyle="#f2c94c"; g.fillRect(e.x*sc-2,e.y*sc-2,4,4); } else if(e.behaviour==="rival"){ g.fillStyle="#e0684a"; g.fillRect(e.x*sc-2,e.y*sc-2,4,4); } }
   const p=G.player; g.fillStyle="#fff"; g.fillRect(p.x*sc-3,p.y*sc-3,6,6); g.strokeStyle="#fff"; g.strokeRect(G.cam.x*sc,G.cam.y*sc,Math.max(6,viewW()*sc),Math.max(6,viewH()*sc));
   $("mapList").innerHTML="你喺度："+TERRAINS[G.terrainId].icon+" "+TERRAINS[G.terrainId].name+" ・ 天氣 "+weatherDef().icon+" "+weatherDef().name+" ・ 夜深 "+Math.round((G.night||0)*100)+"%<br/>"
-    +G.lairs.map(l=>"<b style='color:var(--gold)'>"+l.name+"</b>（"+ENEMIES[l.boss].name+"）— "+(l.alive?"<span style='color:var(--jade-hi)'>首領在巢</span>":"<span style='color:var(--danger)'>重生 "+fmtTime(Math.max(0,l.respawnT))+"</span>")+" ・ 傳送石："+(l.discovered?"已記錄 ✓":"未發現")+" ・ 名器："+WEAPONS[l.loot[0]].name+"<br/>　"+gradeCardHtml(l.boss, GRADE_PAR_BOSS[l.boss]||60)).join("<br/>")
+    +G.lairs.map(l=>"<b style='color:var(--gold)'>"+l.name+"</b>（"+ENEMIES[l.boss].name+"）— "+"<span style='color:var(--"+((l.alive&&lairUnlocked(l)&&!lairGateClosed(l))?"jade-hi":"danger")+")'>"+lairStateTxt(l)+"</span>"+" ・ 傳送石："+(l.discovered?"已記錄 ✓":"未發現")+" ・ 名器："+WEAPONS[l.loot[0]].name+"<br/>　"+gradeCardHtml(l.boss, GRADE_PAR_BOSS[l.boss]||60)).join("<br/>")
     +"<br/>傳送石：廢墟營地（地圖中心）＋已發現巢穴＋已燃營火 — 㩒 T／傳掣輪換傳送點。"
     +"<br/><b style='color:var(--danger)'>"+LOCKED_LAIR.name+"</b>（"+LOCKED_LAIR.bossName+"）— "+LOCKED_LAIR.note+" 🔒"
     +"<br/>營火：已燃 <b style='color:#f2a03c'>"+(G.pits||[]).filter(fp=>fp.lit).length+" / "+(G.pits||[]).length+"</b> 堆"+(territoryLv("tower")>=2?"（哨塔顯示全部火坑）":"（火坑要行近先發現；哨塔 Lv.2 起全圖顯示）")+" — 燃火條件：附近擊殺精英／首領充能 ＋ 玉。";

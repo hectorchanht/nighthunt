@@ -23,3 +23,11 @@ Both use `@dawn-studio/zh-convert` (`findScriptLeaks` / `zh-leak-lint`) over one
 **Wave exports must run the gate before the mirror push** — a mirror push replaces `play/index.html` wholesale and has deleted `tests/` before (focus-lock, ce46b8a). Run the fixer on the exported file, then the gate, then push; keep `tests/` and `tools/` in the dist mirror (and `.github/`).
 
 **Backstop:** `.github/workflows/zh-gate.yml` runs the same gate on every push (wave exports included) and turns red if a leak is back or the gate files were dropped. It cannot stop the push — Cloudflare Pages deploys `main` on its own — so a red run means: run the fixer, push again.
+
+## Lair effects (pixelfx)
+
+`play/nh-fx.js` is built from `tools/nh-fx/` (vendored pixelfx, MIT, pinned commit 5294518): `node tools/nh-fx/build.mjs`. The game runs without it. A mirror push must keep `play/nh-fx.js` and `tools/nh-fx/`.
+
+## Start-flow gate
+
+`cd tests && node --test start-flow.test.mjs` plays a fresh start in headless Chrome (`CHROME_BIN` to override); add `NH_URL=https://nighthunt.dawnstudio.app/` to check the deployed game.
