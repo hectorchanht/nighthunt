@@ -122,15 +122,25 @@ const sfx = {
 };
 
 /* ---------- pixel sprites (code-drawn, JadeFall palette) ---------- */
+/* Art painted once and kept. When a phone browser resets its GPU process, every 2D canvas comes back transparent, so all
+   monsters and the ground vanished while rings, labels and the player stayed. Repaint from the recipe when that happens. */
+function keepPainted(c, paint){
+  paint(c.getContext("2d"));
+  c.addEventListener("contextrestored", ()=>{
+    paint(c.getContext("2d"));
+    const t=typeof pixiTexCache!=="undefined" && pixiTexCache.get(c); if(t && t.baseTexture) t.baseTexture.update();
+  });
+  return c;
+}
 function bake(map, pal, unit){
   const h = map.length, w = Math.max.apply(null, map.map(r=>r.length));
   const c = document.createElement("canvas"); c.width = w*unit; c.height = h*unit;
-  const g = c.getContext("2d");
-  for(let y=0;y<h;y++) for(let x=0;x<map[y].length;x++){
-    const col = pal[map[y][x]]; if(!col) continue;
-    g.fillStyle = col; g.fillRect(x*unit, y*unit, unit, unit);
-  }
-  return c;
+  return keepPainted(c, g=>{
+    for(let y=0;y<h;y++) for(let x=0;x<map[y].length;x++){
+      const col = pal[map[y][x]]; if(!col) continue;
+      g.fillStyle = col; g.fillRect(x*unit, y*unit, unit, unit);
+    }
+  });
 }
 const U = 3; // sprite pixel unit
 const SPR = {};
@@ -386,6 +396,7 @@ function bakeDoll(){
   const s=dollState();
   const c=document.createElement("canvas"); c.width=22*DOLL_U; c.height=24*DOLL_U;
   const g=c.getContext("2d");
+  c.addEventListener("contextrestored", ()=>{ DOLL_CACHE.sig=null; }); /* GPU reset blanked it: bake a new one next frame */
   dollDrawMap(g, s.cls==="mage"?MAGE_BASE:HUNTER_BASE, DOLL_PAL);
   /* 武器層：主武 family × tier band（talisman 按職業分形） */
   let wm=null;
@@ -428,8 +439,8 @@ let DOLL_CACHE={sig:null,img:null};
 function playerDoll(){ const sig=dollSignature(); if(DOLL_CACHE.sig!==sig){ DOLL_CACHE={sig:sig,img:bakeDoll()}; } return DOLL_CACHE.img; }
 /* guardian/NPC：去特徵變體 — 同 silhouette、燈籠唔發光、冇武器層、冇琥珀（玩家唯一性） */
 SPR.guardian=(function(){ const pal=Object.assign({}, DOLL_PAL, {L:"#3d7a5e", l:"#2a5a44", A:"#8a7a5c", a:"#6a5a40", E:"#8a6a3a", J:"#3d8a6a", j:"#2a6a4e", h:"#274d3a"});
-  const c=document.createElement("canvas"); c.width=22*DOLL_U; c.height=24*DOLL_U; const g=c.getContext("2d"); dollDrawMap(g, HUNTER_BASE, pal); return c; })();
-SPR.hunter=(function(){ const c=document.createElement("canvas"); c.width=22*DOLL_U; c.height=24*DOLL_U; const g=c.getContext("2d"); dollDrawMap(g, HUNTER_BASE, DOLL_PAL); return c; })();
+  const c=document.createElement("canvas"); c.width=22*DOLL_U; c.height=24*DOLL_U; return keepPainted(c, g=>dollDrawMap(g, HUNTER_BASE, pal)); })();
+SPR.hunter=(function(){ const c=document.createElement("canvas"); c.width=22*DOLL_U; c.height=24*DOLL_U; return keepPainted(c, g=>dollDrawMap(g, HUNTER_BASE, DOLL_PAL)); })();
 /* 攻擊 tell 記帳：fireWeapon 每條成功路徑 call 一次（純視覺，唔掂數值） */
 function noteShot(a){ const p=(G)?G.player:null; if(p){ p.atkT=0.18; p.atkA=a||0; } }
 SPR.rival = bake([

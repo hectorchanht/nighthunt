@@ -70,6 +70,15 @@ test("a HUD row appearing (resize) never flashes an empty battlefield", async ()
   assert.ok(painted > 0.95, `only ${Math.round(painted * 100)}% of the battlefield is painted right after a resize`);
 });
 
+test("the alarm line stays inside a phone screen, wherever the player stands", async () => {
+  const r = await js(`const real=ctx.fillText, out=[], keep=G.cam.x; const Z=viewW();
+    ctx.fillText=function(t,x,y,mw){ if(/守巢者驚醒中/.test(t)){ const h=Math.min(mw||1e9,this.measureText(t).width)/2; out.push([x-h-G.cam.x, x+h-G.cam.x-viewW()]); } return real.apply(this,arguments); };
+    try{ for(const dx of [20, Z/2, Z-20]){ for(const m of G.nums) m.on=false; dmgNum(G.cam.x+dx, G.player.y, "相柳毒澤 — 守巢者驚醒中…（3 秒・離圈可取消）", "#e0684a", true); render(); } }
+    finally{ delete ctx.fillText; for(const m of G.nums) m.on=false; } return out;`);
+  assert.ok(r.length >= 3, "the alarm line was never drawn");
+  for (const [left, right] of r) assert.ok(left >= 0 && right <= 3, `alarm line is cut: ${left.toFixed()} left, ${right.toFixed()} past the right edge`);
+});
+
 test("alarm and wake play their pixelfx effects", async () => {
   const fx = await js("return window.NHFX && NHFX.stats");
   assert.ok(fx && fx.alarm >= 1 && fx.wake >= 1 && fx.drawn > 0 && fx.errors === 0, JSON.stringify(fx));

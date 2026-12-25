@@ -5650,7 +5650,7 @@ function lumOf(hex){ const n=parseInt(hex.slice(1),16), r=(n>>16&255)/255, g=(n>
 let floorCanvas=null;
 function buildFloorCache(){
   PIXI_FLOOR_DIRTY=true;
-  if(!floorCanvas){ floorCanvas=document.createElement("canvas"); floorCanvas.width=WORLD.w; floorCanvas.height=WORLD.h; }
+  if(!floorCanvas){ floorCanvas=document.createElement("canvas"); floorCanvas.width=WORLD.w; floorCanvas.height=WORLD.h; floorCanvas.addEventListener("contextrestored", ()=>{ if(G) buildFloorCache(); }); /* GPU reset blanked it, or it was built while the context was lost */ }
   const fc=floorCanvas.getContext("2d"); if(!fc){ floorCanvas=null; return; } /* P0：拎唔到 2D context = 地板生成失敗 — 唔好留低一張壞地板 */
   const BCOL=FLOOR_PAINT;
   fc.fillStyle="#14110d"; fc.fillRect(0,0,WORLD.w,WORLD.h);
@@ -20583,8 +20583,9 @@ function render(){
   for(const n of G.nums){
     if(!n.on) continue;
     ctx.globalAlpha=Math.max(0,Math.min(1,(n.life||0)/0.35)); const isNum=/^[0-9K萬.,+\-×%\/ ]+$/.test(n.txt); ctx.font = (n.big?"900 "+Math.round(19/Z)+"px":"900 "+Math.round(14/Z)+"px")+(isNum?' "Press Start 2P", monospace':' "Noto Serif TC", serif'); /* WAVE-1C 尺寸恆定＋字體法 §3.5：純數值行 pixel 字體、CJK 標籤行書法體 — 全宇宙同一套字，唔准裸 default 字體 */
-    ctx.fillStyle="#0d0a08"; ctx.fillText(n.txt, n.x+2, n.y+2);
-    ctx.fillStyle=n.col; ctx.fillText(n.txt, n.x, n.y); ctx.globalAlpha=1;
+    let nx=n.x, mw; if(n.big && !isNum){ mw=viewW()-24/Z; const half=Math.min(mw, ctx.measureText(n.txt).width)/2; nx=Math.max(G.cam.x+12/Z+half, Math.min(G.cam.x+viewW()-12/Z-half, nx)); } /* a big line (lair alarm) shrinks and shifts to stay inside a phone screen */
+    ctx.fillStyle="#0d0a08"; ctx.fillText(n.txt, nx+2, n.y+2, mw);
+    ctx.fillStyle=n.col; ctx.fillText(n.txt, nx, n.y, mw); ctx.globalAlpha=1;
   }
   /* WAVE 1D A3 Impact 閃幀：命中點局部反色放射（difference 合成・半徑 ≤160・唔全屏） */
   if(G.flashes) for(const f of G.flashes){ if(f.frames<=0) continue; ctx.save(); ctx.globalCompositeOperation="difference"; const fg2=ctx.createRadialGradient(f.x,f.y,2,f.x,f.y,f.r); fg2.addColorStop(0,"rgba(255,255,255,.95)"); fg2.addColorStop(1,"rgba(255,255,255,0)"); ctx.fillStyle=fg2; ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,7); ctx.fill(); ctx.strokeStyle="rgba(255,255,255,.9)"; ctx.lineWidth=3; for(let si=0;si<4;si++){ const a2=si*Math.PI/2+0.6; ctx.beginPath(); ctx.moveTo(f.x+Math.cos(a2)*f.r*0.4, f.y+Math.sin(a2)*f.r*0.4); ctx.lineTo(f.x+Math.cos(a2)*f.r, f.y+Math.sin(a2)*f.r); ctx.stroke(); } ctx.restore(); }
