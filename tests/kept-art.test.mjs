@@ -25,8 +25,12 @@ after(async () => { await page?.close(); srv?.close(); });
 test("after a GPU process crash every sprite and the floor still have pixels", async () => {
   await js('window.__lost=0; for(const c of [SPR.yazhi, floorCanvas]) c.addEventListener("contextlost",()=>window.__lost++)');
   await page.send("Browser.crashGpuProcess").catch(() => {});
-  await new Promise(r => setTimeout(r, 3000));
+  // the browser hands 4,050 canvases back one by one; without a GPU (CI) that takes several seconds
+  let r; const end = Date.now() + 30000;
+  do {
+    await new Promise(r => setTimeout(r, 1000));
+    r = await js(`${BLANK} return {n:Object.keys(SPR).length>4000, blank:Object.keys(SPR).filter(k=>blank(SPR[k])).length, floor:!floorCanvas||blank(floorCanvas)}`);
+  } while ((r.blank || r.floor || !(await js("return window.__lost"))) && Date.now() < end);
   assert.ok(await js("return window.__lost") > 0, "fixture: the crash never reached the page, so this run proves nothing");
-  const r = await js(`${BLANK} return {n:Object.keys(SPR).length>4000, blank:Object.keys(SPR).filter(k=>blank(SPR[k])).length, floor:!floorCanvas||blank(floorCanvas)}`);
   assert.deepEqual(r, { n: true, blank: 0, floor: false });
 });
