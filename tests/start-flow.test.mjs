@@ -64,6 +64,12 @@ test("stepping into a red ring: the alarm has a guardian on screen, awake within
   await sleep(300); await shot("awake");
 });
 
+test("a HUD row appearing (resize) never flashes an empty battlefield", async () => {
+  // resize() clears the canvas; the stale map layer behind it shows until the next draw
+  const painted = await js('resize(); const d=ctx.getImageData(0,0,canvas.width,canvas.height).data; let n=0; for(let i=3;i<d.length;i+=4) if(d[i]) n++; return n/(d.length/4)');
+  assert.ok(painted > 0.95, `only ${Math.round(painted * 100)}% of the battlefield is painted right after a resize`);
+});
+
 test("alarm and wake play their pixelfx effects", async () => {
   const fx = await js("return window.NHFX && NHFX.stats");
   assert.ok(fx && fx.alarm >= 1 && fx.wake >= 1 && fx.drawn > 0 && fx.errors === 0, JSON.stringify(fx));

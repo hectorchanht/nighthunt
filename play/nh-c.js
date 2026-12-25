@@ -5205,6 +5205,7 @@ function resize(){
   ctx.setTransform(DPR,0,0,DPR,0,0); ctx.imageSmoothingEnabled = false;
   if(PIXI_ON && pixiApp) pixiApp.renderer.resize(Math.round(W), Math.round(H));
   if(G){ G.player.x = Math.min(Math.max(G.player.x,20), WORLD.w-20); G.player.y = Math.min(Math.max(G.player.y,20), WORLD.h-20); }
+  if(G && G.started && window.__nhReady){ try{ render(); }catch(e){} } /* 改 canvas 尺寸即清空：即刻重畫，否則 HUD 多一行（警報／守巢者甦醒嗰刻）會閃一格底層舊地圖，人同怪都唔見 */
 }
 function vpSyncCheck(){ /* loop 同步點（兼 poison heal 入口）：W/H 同 wrap rect diverge >VP_DIVERGE_PX 即 resize() */
   const r = wrap.getBoundingClientRect();
