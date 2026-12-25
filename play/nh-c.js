@@ -10111,7 +10111,7 @@ function styleNumsIn(root){ /* 將裸數字包成 .nv（金色＋底線）；已
       if(!n.nodeValue || !/\d/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
       let el=n.parentElement; if(!el) return NodeFilter.FILTER_REJECT;
       const tag=el.tagName; if(tag==="SCRIPT"||tag==="STYLE"||tag==="TEXTAREA"||tag==="INPUT"||tag==="CANVAS") return NodeFilter.FILTER_REJECT;
-      while(el && el!==root){ if(el.classList && (el.classList.contains("nv")||el.classList.contains("hud-chip")||el.classList.contains("hdr-chip")||el.classList.contains("g-frac"))) return NodeFilter.FILTER_REJECT; el=el.parentElement; }
+      while(el && el!==root){ if(el.classList && (el.classList.contains("nv")||el.classList.contains("hud-chip")||el.classList.contains("hdr-chip")||el.classList.contains("g-frac")||el.matches(".ol-ic,.nh-sign,.p-chip,.p-stat,.price,.ico-btn"))) return NodeFilter.FILTER_REJECT; el=el.parentElement; }
       return NodeFilter.FILTER_ACCEPT;
     }});
     const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);

@@ -13,7 +13,7 @@ const js = body => page.evaluate(`(()=>{${body}})()`)
 
 // letters left once numbers and their units are gone, for every text node a player can see under `sel`
 const HELPERS = `
-  window.__letters = t => String(t).replace(/(?:\\bLv\\.?|\\bT|[×xX+\\-−–~])?\\s*\\d[\\d.,:/]*\\s*(?:%|[sKM](?![A-Za-z]))?/g,' ').replace(/[^\\p{L}]/gu,'')
+  window.__letters = t => String(t).replace(/(?:\\bLv\\.?|\\bT|[×xX+\\-−–~≈])?\\s*\\d[\\d.,:/]*\\s*(?:%|km\\/h|m\\/s|ms|[sSmMkKbBhx×](?![A-Za-z]))?/g,' ').replace(/[^\\p{L}]/gu,'').replace(/^T$/,'') // same units as design-lint T33
   window.__words = (sel, skip) => { const out=[], w=document.createTreeWalker(document.querySelector(sel),NodeFilter.SHOW_TEXT); let n; while(n=w.nextNode()){ const e=n.parentElement; if(!__letters(n.textContent)||(skip&&e.closest(skip))) continue; const g=document.createRange(); g.selectNodeContents(n); const r=g.getBoundingClientRect(); if(r.width<2||r.height<2||e.closest('.vh')||getComputedStyle(e).visibility==='hidden') continue; out.push((e.id||e.className||e.tagName)+': '+n.textContent.trim().slice(0,20)); } return out }`
 
 before(async () => {
@@ -63,7 +63,9 @@ test('battlefield: ten seconds of a busy fight paint no letters', async () => {
 
 test('item faces: every item, weapon, operator and upgrade is icon + number', async () => {
   const r = await js(`const d=document.createElement('div'); d.id='probe'; document.body.appendChild(d); const seen={}, bad=[]
-    const all=draftPool().concat(ITEMS); for(const it of all){ seen[it.kind]=1; d.innerHTML=faceLineHtml(it)+deltaPillsHtml(it); if(__letters([...d.querySelectorAll('*')].filter(e=>!e.children.length&&!e.closest('svg,.vh')).map(e=>e.textContent).join(' '))) bad.push(it.kind+' '+it.name+': '+d.textContent) }
+    // text node by text node, after styleNumsIn: it once split "3s" and left a lone "s" on a live card
+    const leaves=e=>{ const o=[],w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT); while(w.nextNode()) if(!w.currentNode.parentElement.closest('.vh')) o.push(w.currentNode.nodeValue); return o }
+    const all=draftPool().concat(ITEMS); for(const it of all){ seen[it.kind]=1; d.innerHTML=faceLineHtml(it)+deltaPillsHtml(it); styleNumsIn(d); if(leaves(d).some(__letters)) bad.push(it.kind+' '+it.name+': '+d.textContent) }
     for(const evo of Object.keys(WEAPONS).filter(k=>k.startsWith('evo_')).slice(0,5)){ d.innerHTML=faceLineHtml({kind:'evo',key:'bow',evo}); if(__letters(d.textContent.replace(d.querySelector('.vh')?.textContent||'',''))) bad.push('evo '+evo) }
     d.remove(); return {bad:bad.slice(0,8),n:all.length,kinds:Object.keys(seen)}`)
   assert.deepEqual(r.bad, [])
