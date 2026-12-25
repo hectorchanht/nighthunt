@@ -11,6 +11,14 @@ Live site files for https://nighthunt.dawnstudio.app/ — this repo is the deplo
 Do NOT direct-upload this project (pages-deploy-dir.py is rejected on git-connected projects).
 Baseline commit = byte-identical snapshot of the live site on 2026-11-30.
 
+**Ship through the scope gate (2026-12-25).** One writer at a time. Declare what the wave changes before editing, then let the gate push:
+
+    S=~/agent-board/tools/scope-gate/scope.js
+    node $S declare --op <ticket> --root <worktree> --plan '<path>=<reason>' --ship
+    node $S ship <grant>
+
+It stops a wave that touches an undeclared file, or that was built on an old base (on 2026-11-30 such an export wiped the live startflow wave), runs `tests/`, pushes, then compares the live bytes. On the Macs a direct push to `main` is refused by a hook. `gh-push-dist.py` on the Muse VM does not pass the gate yet: before using it, base the dist on `origin/main`. Runbook: agent-board `docs/runbooks/scope-gate.md`.
+
 ## zh-Hant script gate (2026-12-13)
 
 `play/index.html` is a zh-Hant page: a Simplified-only character in its Chinese text (泞 for 濘, 揾 for 搵, …) is a leak.
