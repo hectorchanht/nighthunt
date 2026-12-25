@@ -7,12 +7,9 @@
 // Battlefield itself still never scrolls to play.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
-const play = join(dirname(fileURLToPath(import.meta.url)), "..", "play");
-const html = readFileSync(join(play, "index.html"), "utf8");
-const js = readFileSync(join(play, "nh-c.js"), "utf8");
+import { playSrc } from "./lib/play-src.mjs";
+const html = playSrc("index.html");
+const js = playSrc("nh-c.js");
 
 test("secondary overlays scroll instead of clipping (NH-SCROLL-20261224)", () => {
   // the scroll-fallback block exists and is the last word on these plaques

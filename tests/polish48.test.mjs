@@ -3,14 +3,11 @@
 // evaluation order verbatim, bespoke variants untouched.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
+import { count, playSrc } from "./lib/play-src.mjs";
 
-const play = join(dirname(fileURLToPath(import.meta.url)), "..", "play");
-const b = readFileSync(join(play, "nh-b.js"), "utf8");
-const c = readFileSync(join(play, "nh-c.js"), "utf8");
-const count = (s, sub) => s.split(sub).length - 1;
+const b = playSrc("nh-b.js");
+const c = playSrc("nh-c.js");
 
 test("helpers defined once in nh-b, marker present, call counts exact", () => {
   assert.ok(b.includes("NH-POLISH48"));

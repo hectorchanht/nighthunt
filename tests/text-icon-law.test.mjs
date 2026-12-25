@@ -6,13 +6,10 @@
 // Mechanism, not memory: this gate fails if the class regresses.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const html = readFileSync(join(root, "play", "index.html"), "utf8");
-const js = readFileSync(join(root, "play", "nh-c.js"), "utf8");
-const jsA = readFileSync(join(root, "play", "nh-a.js"), "utf8");
+import { playSrc } from "./lib/play-src.mjs";
+const html = playSrc("index.html");
+const js = playSrc("nh-c.js");
+const jsA = playSrc("nh-a.js");
 
 test("card face: +1 weapon icon, no 多一件武器 prose", () => {
   assert.ok(!js.includes('return "多一件武器'), "多一件武器 banned from card face");

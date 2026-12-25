@@ -5,11 +5,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
+import { play, playSrc } from "./lib/play-src.mjs";
 
-const play = join(dirname(fileURLToPath(import.meta.url)), "..", "play");
-const a = readFileSync(join(play, "nh-a.js"), "utf8");
+const a = playSrc("nh-a.js");
 const all = ["index.html", "nh-a.js", "nh-b.js", "nh-c.js"]
   .map((f) => readFileSync(join(play, f), "utf8")).join("\n");
 

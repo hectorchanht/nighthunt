@@ -4,14 +4,10 @@
 // short-circuit/try-catch verbatim, bespoke Tick variants untouched.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
+import { count, play, playSrc } from "./lib/play-src.mjs";
 
-const play = join(dirname(fileURLToPath(import.meta.url)), "..", "play");
-const b = readFileSync(join(play, "nh-b.js"), "utf8");
-const c = readFileSync(join(play, "nh-c.js"), "utf8");
-const count = (s, sub) => s.split(sub).length - 1;
+const b = playSrc("nh-b.js");
+const c = playSrc("nh-c.js");
 function fnSrc(src, name) {
   const i = src.indexOf(`function ${name}(`);
   assert.ok(i >= 0, name);

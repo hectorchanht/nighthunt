@@ -2,12 +2,9 @@
 // combat text gating, industry conventions (save dot / offline / press feedback).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const html = readFileSync(join(root, "play", "index.html"), "utf8");
-const js = readFileSync(join(root, "play", "nh-c.js"), "utf8");
+import { playSrc } from "./lib/play-src.mjs";
+const html = playSrc("index.html");
+const js = playSrc("nh-c.js");
 
 test("boot: title is first paint, menu never default-visible", () => {
   assert.ok(html.includes('<div class="overlay on" id="titleOverlay">'));

@@ -4,13 +4,11 @@
 // (once per frame after the south enemy loop, not per drawn enemy).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
+import { playSrc } from "./lib/play-src.mjs";
 
-const play = join(dirname(fileURLToPath(import.meta.url)), "..", "play");
-const b = readFileSync(join(play, "nh-b.js"), "utf8");
-const c = readFileSync(join(play, "nh-c.js"), "utf8");
+const b = playSrc("nh-b.js");
+const c = playSrc("nh-c.js");
 
 const SENTINELS = [
   ["wailaki290Phase", "liaoPhase290"],

@@ -4,12 +4,9 @@
 // aliases stay verbatim at head; oni/oni_ao share ONI_MAP.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
+import { playSrc } from "./lib/play-src.mjs";
 
-const play = join(dirname(fileURLToPath(import.meta.url)), "..", "play");
-const a = readFileSync(join(play, "nh-a.js"), "utf8");
+const a = playSrc("nh-a.js");
 
 test("spr bake table: present, tail assign chain gone, head kept", () => {
   assert.ok(a.includes("NH-POLISH32"));
