@@ -38,6 +38,10 @@ test('only .btn paints; a tone or a size sets --btn-* values', () => {
   // .sel-btn, .consum-btn, .icon-btn … are other components with their own rule set
   const own = painters.filter(s => /\.btn\b|\.(big|small|ghost|skill|info)-btn|\.hdr-gear/.test(s.replace(/:not\([^)]*\)/g, '')))
   assert.deepEqual(own, ['.btn'])
+  // a button painted through its id is a private look too
+  const ids = new Set(buttonTags(html).filter(t => classesOf(t).includes('btn')).map(t => (t.match(/\bid="([^"]*)"/) || [])[1]).filter(Boolean))
+  const byId = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(([, sel, body]) => PAINT.test(body) && sel.split(',').some(s => ids.has((s.trim().split(/\s+/).pop().match(/^#([\w-]+)$/) || [])[1])))
+  assert.deepEqual(byId.map(m => m[1].trim()), [])
 })
 
 test('every btn class worn in the page or built by a script is defined in the source', () => {

@@ -252,6 +252,7 @@
       .btn-lg{ --btn-line:3px; --btn-drop:0 4px 0 #0d0a08; display:block; width:100%; margin-top:.8rem; padding:.8rem 1rem; font-size:1.15rem; font-weight:900; letter-spacing:.2em; }
       .btn-lg:active{ transform:translateY(3px); --btn-drop:0 1px 0 #0d0a08; }
       .btn-lg.btn-primary{ --btn-tex:repeating-linear-gradient(45deg, rgba(125,240,187,.09) 0 4px, transparent 4px 8px); } /* jade set in bronze */
+      .btn.btn-float{ --btn-drop:0 -6px 18px rgba(0,0,0,.55); } /* sticks over scrolling content, pressed or not */
       .btn-md{ --btn-line:3px; display:block; width:100%; padding:.8rem 1rem; font-size:1rem; font-weight:900; letter-spacing:.14em; }
       .btn-sm{ display:block; width:100%; margin-top:.55rem; padding:.55rem; font-weight:900; letter-spacing:.08em; }
       .btn-xs{ padding:.35rem .6rem; font-weight:900; min-height:2.2rem; }
@@ -612,7 +613,7 @@
       /* NH-FTUE-FIX2：pill 文字改兩行 wrap（line-clamp 2）— bar 幾何不變（max-height 44px 照舊），指示唔再俾 ellipsis 斬斷（步4 喺真機俾斬到「㩒『凝』（付…」） */
       #tutPillText{ font-size:.78rem; line-height:1.25; overflow:hidden; flex:1 1 auto; min-width:0; white-space:normal; max-height:2.5em; }
       #tutPillText b{ color:var(--jade-hi); font-size:.78rem; }
-      #tutSkipBtn{ flex:0 0 auto; background:#0d0a08; color:var(--jade-hi); border:2px solid var(--jade-lo); padding:.15rem .5rem; font-weight:900; font-size:.72rem; }
+      #tutSkipBtn{ flex:0 0 auto; padding:.15rem .5rem; font-weight:900; font-size:.72rem; }
       /* ===== NH-P0-FIX：面序列化＋非阻塞教學 =====
          .face-hide = 低級面俾高級面壓住嗰陣嘅唯一隱藏手段（display:none !important — 連 inline display 都壓得住，唔係半透明疊住）。
          教學面本體（tutBar／gearToast）pointer-events:none — 只有佢哋自己嘅掣（跳過／復原）攞得返事件；
@@ -817,7 +818,7 @@
 #tabPage-hunt .goal-chip{margin-top:.35rem}
 #tabPage-hunt .mission-strip{margin-top:.35rem}
 #heroGrid .sel-card,#modeGrid .sel-card{min-height:0;padding:.45rem .4rem}
-#startBtn{position:sticky;bottom:.2rem;z-index:5;min-height:3.4rem;font-size:1.15rem;box-shadow:0 -6px 18px rgba(0,0,0,.55)}
+#startBtn{position:sticky;bottom:.2rem;z-index:5;min-height:3.4rem;font-size:1.15rem}
 .codex-folders{display:flex;gap:.35rem;overflow-x:auto;flex-wrap:nowrap;padding-bottom:.2rem}
 .codex-folders button{flex:0 0 auto;min-height:2.5rem}
 #codexList{font-size:.84rem;line-height:1.55}
@@ -1396,7 +1397,7 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
             </div>
            </div>
            <div id="startDock" class="on">
-             <button class="btn btn-lg btn-primary" id="startBtn"><span data-i18n="start">開始夜獵</span> <span class="kh">[Enter]</span></button>
+             <button class="btn btn-lg btn-primary btn-float" id="startBtn"><span data-i18n="start">開始夜獵</span> <span class="kh">[Enter]</span></button>
            </div>
            <nav class="tab-bar" id="menuTabBar">
              <button type="button" data-mtab="camp" aria-label="營地" data-expr="⛺ 營地 CAMP — 整備・成長"><span class="ti nh-ico" data-icon="tent"></span><span class="tab-dot" id="dotCamp" style="display:none"></span></button>
@@ -1641,7 +1642,7 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
         </div>
       </div>
       <!-- NH-FTUE-FIX：FTUE 教學 pill（#stage 直接子層 — 疊喺所有 overlay 之上、唔同中央公告重疊） -->
-      <div id="tutBar" aria-live="polite"><span id="tutPillText"></span><button type="button" id="tutSkipBtn">跳過教學</button></div>
+      <div id="tutBar" aria-live="polite"><span id="tutPillText"></span><button type="button" class="btn btn-jade" id="tutSkipBtn">跳過教學</button></div>
     </div>
 <script async src="https://cdn.jsdelivr.net/npm/pixi.js@7.4.2/dist/pixi.min.js"></script>
 <!-- STRUCT-SPLIT 2026-12-15: main script split to nh-a/nh-b/nh-c.js (25MiB Pages limit); load order a->b->c, census counts html+all three -->
