@@ -2470,13 +2470,15 @@ function meikiForm2Factor(){ /* 玉解形代價常數：防禦／回復一律食
   if(!G || !G.form2 || !(G.form2.t>0)) return 1;
   const r=MEIKI[G.form2.key]; return r? r.defMul : 1;
 }
-function meikiEnterForm2(){ /* 入玉解形：玉降滿＋已認可名器在手（ZONE 手勢家族長撳分工呼叫；唔加掣唔加手勢） */
-  if(!G || G.mode!=="play" || !G.player) return false;
-  if(G.form2 && G.form2.t>0) return false;
-  if((G.zone||0)<100) return false;
-  if(!meikiRevealed()) return false;
-  const w=(G.weapons||[]).find(w2=>MEIKI[w2.key] && meikiTrialDone(w2.key));
-  if(!w) return false;
+function meikiForm2Weapon(){ /* 入得玉解形嗰把名器：玉降滿＋已認可；入唔得 = null（form2Btn 同入形共用） */
+  if(!G || G.mode!=="play" || !G.player) return null;
+  if(G.form2 && G.form2.t>0) return null;
+  if((G.zone||0)<100) return null;
+  if(!meikiRevealed()) return null;
+  return (G.weapons||[]).find(w2=>MEIKI[w2.key] && meikiTrialDone(w2.key))||null;
+}
+function meikiEnterForm2(){ /* 入玉解形（ZONE 長撳／雙指長撳／form2Btn 共用；conv-677：長撳之外要有睇得見嘅掣） */
+  const w=meikiForm2Weapon(); if(!w) return false;
   const r=MEIKI[w.key];
   G.zone=0; G.form2={ key:w.key, t:r.dur };
   const p=G.player;
@@ -3127,7 +3129,7 @@ function gainConsumable(id){ if(!G) return; if(!G.consumables) G.consumables={};
 function renderConsumables(){ const el=$("consumBar"); if(!el||!G) return; ensureLoadout();
 const ids=(G.loadout||[]).filter(id=>(G.consumables[id]||0)>0);
 el.innerHTML=ids.map(id=>{ const d=consumableDef(id); const off=(d.use==="tonic"&&(G.tonicT||0)>0);
-return '<button type="button" class="consum-btn" data-consum="'+id+'" aria-label="'+d.name+'" '+(off?"disabled":"")+' style="position:relative;width:54px;height:54px;flex:0 0 54px;padding:0;background:#0d0a08;color:'+d.col+';border:2px solid '+d.col+';font-weight:900;'+(off?"filter:grayscale(1);opacity:.45;":"")+'"><span class="nh-ico" style="line-height:1">'+iconSvg(CONSUM_ICON[id]||"gem",26)+'</span><span style="position:absolute;top:1px;right:3px;font-size:.66rem;color:#fff">×'+G.consumables[id]+'</span></button>';}).join("");
+return '<button type="button" class="btn consum-btn" data-consum="'+id+'" aria-label="'+d.name+'" '+(off?"disabled":"")+' style="--btn-ink:'+d.col+';--btn-edge:'+d.col+'"><span class="nh-ico" style="line-height:1">'+iconSvg(CONSUM_ICON[id]||"gem",26)+'</span><span style="position:absolute;top:1px;right:3px;font-size:.66rem;color:#fff">×'+G.consumables[id]+'</span></button>';}).join("");
 el.style.display=ids.length?"flex":"none";
 el.querySelectorAll("[data-consum]").forEach(b=>{ const id=b.getAttribute("data-consum"); let lpT=null, lpFired=false;
 b.addEventListener("pointerdown", ()=>{ lpFired=false; if(lpT) clearTimeout(lpT); lpT=setTimeout(()=>{ lpFired=true; b.dataset.lpFired="1"; openConsumDetail(id); if(navigator.vibrate){ try{ navigator.vibrate(12);}catch(_){}} setTimeout(()=>{ delete b.dataset.lpFired;}, 900);}, 400);});
@@ -3162,19 +3164,20 @@ function bagPanelHtml(){
 if(!G) return "";
 ensureLoadout();
 const held=CONSUMABLES.filter(c=>(G.consumables[c.id]||0)>0);
-let h='<div class="px" style="font-size:.52rem;color:var(--bronze-hi)">BAG 行囊 — 主動欄 '+(G.loadout||[]).length+'/'+ACTIVE_BAR_MAX+'（戰鬥欄只出上欄嗰啲・長按欄掣睇詳情）</div>';
+let h='<div class="px" style="font-size:.52rem;color:var(--bronze-hi)">BAG 行囊 — 主動欄 '+(G.loadout||[]).length+'/'+ACTIVE_BAR_MAX+'（戰鬥欄只出上欄嗰啲）</div>';
   h+=capBarHtml(); /* WAVE-P0-CAP */
 if(G.bagMsg==="full") h+='<div style="color:#ff9a5c;font-size:.78rem;margin-top:.25rem">主動欄已滿 '+ACTIVE_BAR_MAX+' 格 — 先移出一種，先換到入場。</div>';
 if(!held.length) h+='<div style="font-size:.82rem;color:var(--ink-dim);margin-top:.3rem">行囊係空嘅 — 戰鬥中拾到嘅本局道具會入嚟。</div>';
-h+=held.map(c=>{ const inBar=(G.loadout||[]).includes(c.id); return '<div class="meta-row" style="align-items:center"><span style="flex:1 1 auto;min-width:0"><b style="color:'+c.col+'"><span class="nh-ico">'+iconSvg(CONSUM_ICON[c.id]||"gem",18)+'</span> '+escHtml(c.name)+'</b> <span class="pill sm">×'+(G.consumables[c.id]||0)+'</span> '+(inBar?'<span class="pill sm">已上欄</span>':'<span class="pill sm red">喺袋</span>')+'<br/><span style="color:var(--ink-dim);font-size:.74rem">'+escHtml(c.ds)+'</span></span>'+(inBar?('<button type="button" data-bag-out="'+c.id+'" style="flex-shrink:0">移出</button>'):('<button type="button" data-bag-in="'+c.id+'" style="flex-shrink:0">帶入場</button>'))+'</div>';}).join("");
+h+=held.map(c=>{ const inBar=(G.loadout||[]).includes(c.id); return '<div class="meta-row" style="align-items:center"><span style="flex:1 1 auto;min-width:0"><b style="color:'+c.col+'"><span class="nh-ico">'+iconSvg(CONSUM_ICON[c.id]||"gem",18)+'</span> '+escHtml(c.name)+'</b> <span class="pill sm">×'+(G.consumables[c.id]||0)+'</span> '+(inBar?'<span class="pill sm">已上欄</span>':'<span class="pill sm red">喺袋</span>')+'<br/><span style="color:var(--ink-dim);font-size:.74rem">'+escHtml(c.ds)+'</span></span><button type="button" class="btn btn-xs btn-tool" data-bag-info="'+c.id+'" aria-label="詳情 '+escHtml(c.name)+'"><span class="nh-ico">'+iconSvg("info",18)+'</span></button>'+(inBar?('<button type="button" data-bag-out="'+c.id+'" style="flex-shrink:0">移出</button>'):('<button type="button" data-bag-in="'+c.id+'" style="flex-shrink:0">帶入場</button>'))+'</div>';}).join("");
 let craft="";
-if((G.consumables.bloodsmall||0)>=3 && ((SAVE.materials||{})["髓"]||0)>=1) craft+='<button type="button" data-craft="big" style="padding:.45rem .5rem;background:#2a1408;color:#ff7a4c;border:2px solid #ff7a4c;font-weight:900;font-size:.78rem;min-height:2.6rem">合成 大血包<br/><span style="font-size:.62rem;color:var(--ink-dim)">小血包×3＋血髓×1</span></button>';
-if((G.consumables.bloodbig||0)>=2 && (SAVE.fusionCores||0)>=1) craft+='<button type="button" data-craft="revive" style="padding:.45rem .5rem;background:#2a2110;color:#f2c94c;border:2px solid #f2c94c;font-weight:900;font-size:.78rem;min-height:2.6rem">合成 續命丹<br/><span style="font-size:.62rem;color:var(--ink-dim)">大血包×2＋融合核×1</span></button>';
-for(const fp of FUSION_PAIRS){ if((G.consumables[fp.a]||0)>=1 && (G.consumables[fp.b]||0)>=1) craft+='<button type="button" data-craft="fuse:'+fp.a+':'+fp.b+'" style="padding:.45rem .5rem;background:#1a1030;color:#e8b4d8;border:2px solid #e8b4d8;font-weight:900;font-size:.78rem;min-height:2.6rem">融合 '+fp.out+'<br/><span style="font-size:.62rem;color:var(--ink-dim)">'+fp.ds+'</span></button>';}
+if((G.consumables.bloodsmall||0)>=3 && ((SAVE.materials||{})["髓"]||0)>=1) craft+='<button type="button" data-craft="big" class="btn btn-craft" style="--btn-bg:#2a1408;--btn-ink:#ff7a4c;--btn-edge:#ff7a4c">合成 大血包<br/><span style="font-size:.62rem;color:var(--ink-dim)">小血包×3＋血髓×1</span></button>';
+if((G.consumables.bloodbig||0)>=2 && (SAVE.fusionCores||0)>=1) craft+='<button type="button" data-craft="revive" class="btn btn-craft" style="--btn-bg:#2a2110;--btn-ink:#f2c94c;--btn-edge:#f2c94c">合成 續命丹<br/><span style="font-size:.62rem;color:var(--ink-dim)">大血包×2＋融合核×1</span></button>';
+for(const fp of FUSION_PAIRS){ if((G.consumables[fp.a]||0)>=1 && (G.consumables[fp.b]||0)>=1) craft+='<button type="button" data-craft="fuse:'+fp.a+':'+fp.b+'" class="btn btn-craft" style="--btn-bg:#1a1030;--btn-ink:#e8b4d8;--btn-edge:#e8b4d8">融合 '+fp.out+'<br/><span style="font-size:.62rem;color:var(--ink-dim)">'+fp.ds+'</span></button>';}
 if(craft) h+='<div style="margin-top:.45rem;display:flex;gap:.4rem;flex-wrap:wrap">'+craft+'</div>';
 return h;
 }
 function bindBagPanel(el){ if(!el) return; el.innerHTML=bagPanelHtml();
+el.querySelectorAll("[data-bag-info]").forEach(b=>b.addEventListener("click", ()=>openConsumDetail(b.getAttribute("data-bag-info"))));
 el.querySelectorAll("[data-bag-in]").forEach(b=>b.addEventListener("click", ()=>{ loadoutAdd(b.getAttribute("data-bag-in")); bindBagPanels();}));
 el.querySelectorAll("[data-bag-out]").forEach(b=>b.addEventListener("click", ()=>{ loadoutRemove(b.getAttribute("data-bag-out")); bindBagPanels();}));
 el.querySelectorAll("[data-craft]").forEach(b=>b.addEventListener("click", ()=>{ craftConsumable(b.getAttribute("data-craft")); bindBagPanels();}));

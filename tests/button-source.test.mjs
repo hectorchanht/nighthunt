@@ -23,12 +23,15 @@ test('no <button> in the page is painted by an inline style', () => {
   assert.deepEqual(inlinePainted(html).map(t => t.slice(0, 120)), [])
 })
 
-// Known debt: buttons the game scripts build with their look in style="" (offerings, forge, gear). They show an edge,
-// so nothing is invisible, but they are not in the source yet. The number may only go down.
-const SCRIPT_DEBT = 76
-test('scripts build no new inline-painted button', () => {
-  const n = scripts.reduce((k, f) => k + inlinePainted(src[f]).length, 0)
-  assert.ok(n <= SCRIPT_DEBT, `${n} inline-painted buttons in the scripts, ${SCRIPT_DEBT} known: use class="btn <size> <tone>"`)
+// A script builds its buttons from strings: a look may also hide in a ternary or in a variable put into style="".
+const SCRIPT_PAINT = /(?:^|[;"'\s])(?:background|border(?!-radius)|box-shadow)[\w-]*\s*:/
+const SCRIPT_VAR = /\bstyle="(?:[^"]*;)?'\+\s*[A-Za-z_$][\w$]*\s*\+'/ // style="'+bs+'": the look lives in bs
+const scriptPainted = s => buttonTags(s).filter(t => { const at = t.indexOf('style="'); return at >= 0 && (SCRIPT_PAINT.test(t.slice(at + 6)) || SCRIPT_VAR.test(t.replace(/'\+\(/g, "'+").replace(/style="'\+([\w$]+)\+\(/, "style=\"'+$1+'"))) })
+test('no <button> a script builds is painted by its style, directly or through a variable', () => {
+  for (const t of ['<button style="x:1;background:red">', `<button style="'+(on?'--a:1;border-color:red':'')+'">`, `<button style="'+bs+'">`, `<button style="'+bs+(on?';a':'')+'">`]) assert.equal(scriptPainted(t).length, 1, t)
+  for (const t of ['<button style="--btn-bg:#111;margin:0;border-radius:9px">', `<button style="--btn-ink:'+d.col+'">`]) assert.equal(scriptPainted(t).length, 0, t)
+  assert.ok(scripts.reduce((k, f) => k + buttonTags(src[f]).length, 0) > 300, 'the scripts still build buttons')
+  assert.deepEqual(scripts.flatMap(f => scriptPainted(src[f]).map(t => f + ': ' + t.slice(0, 120))), [])
 })
 
 test('only .btn paints; a tone or a size sets --btn-* values', () => {

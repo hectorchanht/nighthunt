@@ -248,6 +248,9 @@
       .btn-jade{ --btn-ink:var(--jade-hi); --btn-edge:var(--jade-lo); }
       .btn-gold{ --btn-ink:var(--gold); --btn-edge:var(--bronze); }
       .btn-tool{ --btn-ink:var(--bronze-hi); }
+      .btn-amber{ --btn-ink:var(--gold); } /* gold ink on the quiet edge: a choice inside a panel */
+      .btn.picked{ --btn-bg:#2a2110; --btn-edge:var(--gold); }
+      /* a one-off tint (a god's offering, an element) sets --btn-bg / --btn-ink / --btn-edge in style="", never background/border */
       /* sizes */
       .btn-lg{ --btn-line:3px; --btn-drop:0 4px 0 #0d0a08; display:block; width:100%; margin-top:.8rem; padding:.8rem 1rem; font-size:1.15rem; font-weight:900; letter-spacing:.2em; }
       .btn-lg:active{ transform:translateY(3px); --btn-drop:0 1px 0 #0d0a08; }
@@ -256,6 +259,10 @@
       .btn-md{ --btn-line:3px; display:block; width:100%; padding:.8rem 1rem; font-size:1rem; font-weight:900; letter-spacing:.14em; }
       .btn-sm{ display:block; width:100%; margin-top:.55rem; padding:.55rem; font-weight:900; letter-spacing:.08em; }
       .btn-xs{ padding:.35rem .6rem; font-weight:900; min-height:2.2rem; }
+      .btn-offer{ margin-top:.35rem; padding:.45rem .7rem; font-weight:900; min-height:2.6rem; }
+      .btn-craft{ padding:.45rem .5rem; font-weight:900; font-size:.78rem; min-height:2.6rem; }
+      .btn-mini{ padding:.18rem .5rem; font-weight:900; } /* keeps the 44px tap height unless the row sets its own */
+      .btn-slot{ --btn-ink:var(--ink); height:3.4rem; font-weight:900; }
       .btn-third{ flex:1; padding:.5rem; font-weight:900; }
       .btn-gear{ flex:0 0 auto; width:2.6rem; height:2.6rem; min-height:2.6rem; font-size:1.15rem; padding:0; }
       .btn-info{ --btn-bg:#14100c; display:flex; align-items:center; justify-content:center; width:2.75rem; height:2.75rem; margin:.45rem auto 0!important; flex:0 0 auto; }
@@ -301,12 +308,14 @@
       .roster span{ font-size:.72rem; border:2px solid var(--bronze-lo); background:#1a140d; padding:.25rem .45rem; font-weight:900; }
       /* ---------- skill buttons (right thumb) ---------- */
       /* 控制佈局（Hector）：用晒成個週圍 — 右邊一條 slim rail：戰鬥技（疾風／玉爆）錨喺右下角拇指位，其餘工具沿右邊向上排；中央留空做閱讀靜區 */
-      #skills{ position:absolute; right:max(.5rem, env(safe-area-inset-right, 0px)); bottom:.5rem; z-index:6; display:flex; flex-direction:column-reverse; align-items:flex-end; gap:.38rem; max-height:calc(100% - 1rem); }
+      #skills{ position:absolute; right:max(.5rem, env(safe-area-inset-right, 0px)); bottom:.5rem; z-index:6; display:flex; flex-flow:column-reverse wrap-reverse; align-items:flex-start; align-content:flex-start; gap:.38rem; max-height:calc(100% - 1rem); } /* a short screen folds the top of the rail into a second column on its left */
       #skills .btn-skill:nth-child(n+3){ width:3rem; height:3rem; }
       .btn-skill .sk-glyph{ font-size:1.18rem; font-weight:900; line-height:1; }
       /* NH-ICONS：SVG pictogram 系統 — icon 自己講到係乜，跨語言，唔靠單字 */
       .sk-glyph svg{ display:block; }
       .nh-ico{ display:inline-flex; align-items:center; justify-content:center; vertical-align:-3px; line-height:1; }
+      .consum-btn{ position:relative; flex:0 0 54px; width:54px; height:54px; padding:0; font-weight:900; }
+      .consum-btn:disabled{ filter:grayscale(1); opacity:.45; }
       .consum-btn svg{ display:block; margin:0 auto; }
       /* NH-STARTFLOW：TITLE / STORY / PREP 開局流程 */
       #titleOverlay{ background:radial-gradient(ellipse at 50% 80%, rgba(224,104,58,.30), rgba(9,6,4,.97) 64%); overflow:hidden; }
@@ -366,7 +375,7 @@
       #sweepLine{ margin-top:.45rem; font-weight:900; color:var(--jade-hi); font-size:.92rem; }
       .sel-grid{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:.45rem; margin-top:.45rem; }
       .sel-grid.two{ grid-template-columns:1fr 1fr; }
-      .sel-btn{ background:#1a140d; border:2px solid var(--bronze-lo); color:var(--ink); padding:.55rem .4rem; text-align:left; min-height:3.2rem; }
+      /* design-lint: skip — an option card with its own rule set, like .card */ .sel-btn{ background:#1a140d; border:2px solid var(--bronze-lo); color:var(--ink); padding:.55rem .4rem; text-align:left; min-height:3.2rem; }
       .sel-btn.sel{ border-color:var(--gold); background:#2a2110; box-shadow:0 0 0 2px #0d0a08 inset; }
       .sel-btn .sn{ font-weight:900; font-size:.92rem; letter-spacing:.04em; }
       .sel-btn .sd{ font-size:.7rem; color:var(--ink-dim); line-height:1.4; margin-top:.15rem; }
@@ -376,7 +385,8 @@
       #metaPanel .px{ font-size:.52rem; color:var(--bronze-hi); }
       .meta-row{ display:flex; align-items:center; gap:.5rem; padding:.28rem 0; border-bottom:1px dashed #3a2f22; }
       .meta-row:last-child{ border-bottom:none; }
-      .meta-row button{ margin-left:auto; padding:.35rem .6rem; background:#0d0a08; color:var(--gold); border:2px solid var(--bronze); font-weight:900; font-size:.78rem; min-height:2.2rem; }
+      .meta-row .btn{ margin-left:auto; font-size:.78rem; }
+      .meta-row button:where(:not(.btn)){ margin-left:auto; padding:.35rem .6rem; background:#0d0a08; color:var(--gold); border:2px solid var(--bronze); font-weight:900; font-size:.78rem; min-height:2.2rem; }
       .meta-row button:disabled{ opacity:.4; }
       .lock-btn{ font-size:.68rem !important; padding:.2rem .45rem !important; min-height:1.8rem !important; background:#0d0a08 !important; color:var(--gold) !important; border:2px solid var(--bronze-lo) !important; margin-top:.3rem; }
       .card.locked-card{ border-color:var(--gold); }
@@ -437,7 +447,7 @@
       .codex-folders{ display:flex; gap:.35rem; flex-wrap:wrap; margin-top:.45rem; }
       .codex-folders button{ min-height:2.6rem; padding:.35rem .6rem; background:#0d0a08; border:2px solid var(--bronze-lo); color:var(--ink-dim); font-weight:900; font-size:.8rem; }
       .codex-folders button.on{ border-color:var(--gold); color:var(--gold); background:#2a2110; }
-      .codex-row .codex-ic{ flex:0 0 auto; line-height:0; } .codex-more{ display:block; width:100%; margin:.5rem 0; padding:.55rem; background:#0d0a08; color:var(--gold); border:2px solid var(--bronze-lo); font-weight:900; }
+      .codex-row .codex-ic{ flex:0 0 auto; line-height:0; }
       .codex-row{ display:flex; align-items:center; gap:.5rem; padding:.42rem 0; border-bottom:1px dashed #3a2f22; text-align:left; font-size:.88rem; }
       .codex-row .st{ margin-left:auto; font-size:.7rem; font-weight:900; border:2px solid var(--bronze-lo); border-radius:999px; background:#0d0a08; padding:.12rem .55rem; color:var(--ink-dim); white-space:nowrap; }
       .codex-row .st.own{ border-color:var(--jade-lo); color:var(--jade-hi); }
@@ -481,7 +491,7 @@
       #bossPoiseWrap .hud-chip{ display:none !important; }
       #bossName{ max-width:38%; }
       #nhGlyphStrip{ display:none; gap:6px; margin-top:4px; height:26px; align-items:center; overflow:hidden; }
-      #nhGlyphStrip .nh-g{ flex:0 0 auto; display:inline-flex; align-items:center; gap:3px; height:24px; padding:0 8px;
+      /* design-lint: skip — a status chip on the battle strip, not an action button */ #nhGlyphStrip .nh-g{ flex:0 0 auto; display:inline-flex; align-items:center; gap:3px; height:24px; padding:0 8px;
         background:#0d0a08; border:2px solid var(--bronze-lo); border-radius:999px; font-size:.8rem; line-height:1; white-space:nowrap; }
       #nhGlyphStrip .nh-g b{ font-size:.82rem; }
       #nhGlyphStrip .nh-g-danger{ border-color:var(--danger); color:#ffb0a0; }
@@ -915,7 +925,9 @@ body:not(.nh-prep-open) #contractGrid~.sec-label{display:none!important}
 body.nh-prep-open #prepToggle{border-color:var(--gold);color:var(--gold)}
 /* 營地空間預算：logo 收細、獵手/模式卡名+icon（說明入披露/長㩒） */
 #menuLogo{width:40px!important;height:40px!important}
-#tabPage-hunt .sel-btn .sd{display:none}
+#tabPage-hunt:not(.show-ds) .sel-btn .sd{display:none}
+#tabPage-hunt.show-ds .sel-btn .sd{-webkit-line-clamp:unset}
+#secHero{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
 #heroGrid .sel-btn,#modeGrid .sel-btn{min-height:2.5rem}
 /* 戰鬥預算：戰場做主角，HUD 一條 slim strip，minimap 細角冇 legend */
 #mmLegend{display:none!important}
@@ -1052,6 +1064,8 @@ body.nh-prep-open #prepToggle{border-color:var(--gold);color:var(--gold)}
           <button class="btn btn-skill" id="tpBtn" aria-label="傳送石"><span class="sk-glyph nh-ico" data-icon="portal" style="color:#9adbe8"></span><span class="sk-name">傳送石</span><span class="sk-key">T</span></button>
           <button class="btn btn-skill lit" id="fireBtn" aria-label="燃起營火" style="display:none"><span class="sk-glyph nh-ico" data-icon="campfire" style="color:#f2a03c"></span><span class="sk-name" id="fireBtnName">燃起營火</span><span class="sk-key">F</span></button>
           <button class="btn btn-skill locked" id="zoneBtn" type="button" aria-label="玉降 ZONE"><span class="sk-glyph nh-ico" data-icon="zone" style="color:#7df0bb"></span><span class="sk-name">玉降 ZONE</span><span class="sk-key" id="zonePct">0%</span></button>
+          <button class="btn btn-skill lit" id="form2Btn" type="button" aria-label="玉解形" style="display:none"><span class="sk-glyph nh-ico" data-icon="spark" style="color:var(--gold)"></span><span class="sk-name">玉解形</span></button>
+          <button class="btn btn-skill" id="holdBtn" type="button" aria-label="無敵・定（按住）" style="display:none"><span class="sk-glyph nh-ico" data-icon="lock" style="color:#e8b4d8"></span><span class="sk-name">定 HOLD</span></button>
           <button class="btn btn-skill locked" id="tstopBtn" type="button" aria-label="時停"><span class="sk-glyph nh-ico" data-icon="tstop" style="color:#9fd8ea"></span><span class="sk-name">時停 FREEZE</span><span class="sk-key" id="tstopPct">玉降 100</span></button>
           <button class="btn btn-skill locked" id="geassBtn" type="button" aria-label="令咒"><span class="sk-glyph nh-ico" data-icon="geass" style="color:#e8b4d8"></span><span class="sk-name">令咒 GEASS</span><span class="sk-key" id="geassPct">未學</span></button>
           <button class="btn btn-skill" id="slowBtn" type="button" aria-label="凝時"><span class="sk-glyph nh-ico" data-icon="slow" style="color:#9adbe8"></span><span class="sk-name">凝時 SLOW</span><span class="sk-key" id="slowInfo">2玉/秒</span></button>
@@ -1122,7 +1136,7 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
             <h1>玉降・夜獵</h1>
             <button class="goal-chip" id="goalChip" type="button"><span class="g-ic" id="goalIcon">◎</span><span class="g-main"><span class="g-label" id="goalLabel">下一目標</span><span class="g-bar"><span id="goalFill" style="width:0%"></span></span></span><b class="g-frac" id="goalFrac">0/1</b></button>
             <div class="mission-strip" id="missionStrip"></div>
-            <div class="sec-label px">HERO <span data-i18n="sec_hero">揀獵手 — 每位一個絕招性格</span></div>
+            <div class="sec-label px" id="secHero"><span>HERO <span data-i18n="sec_hero">揀獵手 — 每位一個絕招性格</span></span><button type="button" class="btn btn-mini btn-tool" id="huntInfoBtn" style="min-height:1.9rem" aria-label="詳情" aria-expanded="false" aria-controls="tabPage-hunt"><span class="nh-ico" data-icon="info" data-size="16"></span></button></div>
             <div class="sel-grid" id="heroGrid"></div>
             <div class="sec-label px">MODE <span data-i18n="sec_mode">模式 — 全部共用同一獵績</span></div>
             <div class="sel-grid two" id="modeGrid"></div>
@@ -1647,9 +1661,9 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
 <script async src="https://cdn.jsdelivr.net/npm/pixi.js@7.4.2/dist/pixi.min.js"></script>
 <!-- STRUCT-SPLIT 2026-12-15: main script split to nh-a/nh-b/nh-c.js (25MiB Pages limit); load order a->b->c, census counts html+all three -->
 <script src="/play/nh-fx.js" defer></script>
-<script src="/play/nh-a.js?v=20261226"></script>
+<script src="/play/nh-a.js?v=20261226b"></script>
 <script src="/play/nh-b.js"></script>
-<script src="/play/nh-c.js?v=20261226"></script>
+<script src="/play/nh-c.js?v=20261226b"></script>
 <script>
 /* PWA — service worker 註冊：guarded + failure-silent，註冊失敗／唔支援都絕不影響遊戲本體 */
 if("serviceWorker" in navigator){ try{ navigator.serviceWorker.register("/sw.js").catch(function(){}); }catch(e){} }
