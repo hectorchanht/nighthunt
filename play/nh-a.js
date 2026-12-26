@@ -3290,7 +3290,7 @@ function findDetailHtml(f, idx){ if(!f) return "";
       h+='<div class="find-radar-cap">'+escHtml(wa.caption)+'</div>'; } }
   if(f.sealed) h+='<div class="find-sealed-line">已封存 ✓ 永久</div>';
   else { const afford=(((SAVE&&SAVE.bank)||0)+((G&&G.jade)||0))>=cost;
-    h+='<button type="button" class="btn btn-lg btn-primary find-seal-btn" data-seal-detail="'+idx+'" '+(afford?"":"disabled")+'>封存 '+cost+' 玉</button>'; }
+    h+='<button type="button" class="big-btn find-seal-btn" data-seal-detail="'+idx+'" '+(afford?"":"disabled")+'>封存 '+cost+' 玉</button>'; }
   return h; }
 function sealFind(i){ if(!G||!G.runFinds||!G.runFinds[i]||G.runFinds[i].sealed) return; const f=G.runFinds[i], cost=sealCostFor(f.kind,f.key); let left=cost; const fromRun=Math.min(G.jade||0,left); G.jade-=fromRun; left-=fromRun; if(left>0){ if((SAVE.bank||0)<left) { G.jade+=fromRun; return; } SAVE.bank-=left; }
   f.sealed=true;

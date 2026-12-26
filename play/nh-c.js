@@ -8217,7 +8217,7 @@ let _sheetCb=null;
 function openTextSheet(title, html, icon, label, onConfirm){ /* NH-ICONLAW: the detail view of an icon button that ends a run: words first, then confirm */
   const el=$("itemSheet"); if(!el){ onConfirm(); return; }
   const shut=()=>{ el.className=""; el.style.display="none"; };
-  el.innerHTML='<div class="is-name">'+title+'</div><div class="is-affix">'+html+'</div><div class="is-row"><button type="button" id="isConfirm" class="btn btn-lg btn-primary">'+iconSvg(icon,20)+' '+label+'</button><button type="button" id="isBack">返</button></div>';
+  el.innerHTML='<div class="is-name">'+title+'</div><div class="is-affix">'+html+'</div><div class="is-row"><button type="button" id="isConfirm" class="big-btn">'+iconSvg(icon,20)+' '+label+'</button><button type="button" id="isBack">返</button></div>';
   $("isBack").addEventListener("click",shut); $("isConfirm").addEventListener("click",()=>{ shut(); onConfirm(); });
   el.className="on"; el.style.display="block"; $("isBack").focus({preventScroll:true});
 }
@@ -8231,7 +8231,7 @@ function openItemSheet(it, price, confirmLabel, onConfirm){
     '<div class="is-name" style="color:'+(it.col||"inherit")+'">'+locName(it)+"</div>"+
     '<div class="is-affix">'+affixLinesHtml(it)+"</div>"+deltaPillsHtml(it)+dualPanelHtml()+
     '<div class="is-row"><button type="button" id="isTrial">試打 15秒</button>'+
-    '<button type="button" id="isConfirm" class="btn btn-lg btn-primary">'+confirmLabel+'</button>'+
+    '<button type="button" id="isConfirm" class="big-btn">'+confirmLabel+'</button>'+
     '<button type="button" id="isBack">返</button></div>'+
     '<div style="font-size:.72rem;color:var(--ink-dim);margin-top:.3rem">試打唔收玉，裝備暫時生效，打完返嚟再決定。</div>';
   $("isBack").addEventListener("click",()=>{ el.className=""; el.style.display="none"; });
@@ -8452,6 +8452,7 @@ function buildShareText(){
 let endBuildCode="";
 /* ---------- death reframing: true near-miss + delivery + one stone-continue per run ---------- */
 function computeNearMiss(){
+  if(G.extracted) return { txt:"返營結算 — 第 "+G.wave+" 波主動撤離，身上玉同已封存收穫入庫", win:true };
   if(G.won) return { txt:"通夜成功 — 第 15 波守夜完成，今夜收穫全數入庫", win:true };
   if(G.deathBoss) return { txt:G.deathBoss.name+" 剩 "+G.deathBoss.pct+"% 血 — 差少少就改寫歷史", win:false };
   if(SAVE.best.wave>0 || SAVE.totals.runs>0){
@@ -8679,8 +8680,8 @@ function showEnd(){
   $("endInfo").hidden = true;
   $("infoToggleBtn").textContent = "ⓘ 詳情 INFO";
   $("shareMsg").textContent="";
-  $("endKicker").textContent = G.won ? "NIGHT CLEARED — 通夜" : "ENDLESS NIGHT — DEPTH REACHED";
-  $("endTitle").textContent = G.won ? "夜盡・通夜！" : (G.bossDown ? "討伐陸吾之後，歿於荒野" : "獸使倒下咗…");
+  $("endKicker").textContent = G.extracted ? "EXTRACTED — 返營結算" : (G.won ? "NIGHT CLEARED — 通夜" : "ENDLESS NIGHT — DEPTH REACHED");
+  $("endTitle").textContent = G.extracted ? "返營・滿載而歸" : (G.won ? "夜盡・通夜！" : (G.bossDown ? "討伐陸吾之後，歿於荒野" : "獸使倒下咗…"));
   $("buildName").textContent = "《"+buildTitle()+"》";
   $("stWave").textContent = "第 "+G.wave+" 波";
   $("stKills").textContent = G.kills;
@@ -21004,7 +21005,7 @@ function zonePortalHtml(){
     h+='<div style="margin-top:.35rem"><span style="color:'+z.col+';font-size:1.05rem">'+z.glyph+'</span> <b style="color:var(--gold)">'+lair.name+'</b> <span class="pill sm">T'+z.tier+' '+tierPips+'</span> '+(z.depth?' <span class="pill sm" style="border-color:#e8c9a0;color:#e8c9a0">深 '+z.depth+'</span>':'')+' '+boss.name+(cl?' <span class="pill sm gold">✓ 通關</span>':'')+(fails?' <span style="color:#e0684a">'+'✕'.repeat(fails)+'</span>':'')
       +'<br/>　掉落：<b>'+WEAPONS[lair.loot[0]].name+'</b>（首殺必跌・追逐率 <span class="pill sm">'+Math.round(pityChance(z.lair)*100)+'%</span>）・ 半徑 <span class="pill sm">'+zoneRadius(z)+'</span>'
       +(cl?' ・ 重刷：常規 bounty':' ・ 通關 → 解鎖 '+(ZONES[i+1]?LAIRS.find(l=>l.id===ZONES[i+1].lair).name:'（梯頂）'))
-      +' <button type="button" class="btn btn-sm btn-jade" data-zone-enter="'+z.id+'">'+(cl?'重刷':'入場')+'</button></div>';
+      +' <button type="button" class="small-btn" data-zone-enter="'+z.id+'">'+(cl?'重刷':'入場')+'</button></div>';
   });
   h+='<div style="margin-top:.5rem;color:var(--ink-dim);font-size:.78rem">深度軸（愈深愈古）：深 0 諸界裂境（華夏荒野 → 高天原／諸神黃昏）→ <b style="color:#e8c9a0">深 1 冥界（埃及・審判廳）</b> → 深 2 美索不達米亞（未開 — 拉瑪蘇守門・Tiamat 級威脅喺更深處）</div>'; /* Wave C：裂界圖深度軸 — 深度值印明，之後嘅傳統沿同一軸落 */
   return h;
@@ -21016,16 +21017,16 @@ function zonePrepHtml(){
   const md=MEALS[zonePrepSel.mealIdx||0]||MEALS[0];
   let h='<span class="px" style="font-size:.52rem;color:var(--bronze-hi)">備戰 PREP — '+lair.name+'（揀完即出發）</span>';
   h+='<div style="margin-top:.35rem"><span style="color:'+z.col+';font-size:1.05rem">'+z.glyph+'</span> <b style="color:var(--gold)">'+lair.name+'</b> '+boss.name+' ・ 弱點 <b style="color:'+ELEMENTS[boss.weakness].col+'">'+ELEMENTS[boss.weakness].name+'行</b></div>';
-  h+='<div style="margin-top:.3rem">獵食 <button type="button" class="btn btn-sm btn-jade" data-prep-meal>'+md.glyph+' '+md.name+'</button> <span style="font-size:.76rem;color:var(--ink-dim)">'+zoneMealLine(md)+'</span></div>';
+  h+='<div style="margin-top:.3rem">獵食 <button type="button" class="small-btn" data-prep-meal>'+md.glyph+' '+md.name+'</button> <span style="font-size:.76rem;color:var(--ink-dim)">'+zoneMealLine(md)+'</span></div>';
   if(z.id==="duat") h+='<div style="margin-top:.3rem;color:#e8c9a0">'+judgeRuleLine()+'（阿努比斯主持・結算面照印）</div>'; /* Wave C：審判規則入場前印喺巢穴卡（備戰面）— 同結算面同一出處 judgeRuleLine() */
   if(z.id==="xiangze") h+='<div style="margin-top:.3rem;color:#8ae0c0">'+pollutionRuleLine(LANG)+'</div>'; /* Wave 10：污染規則入場前印喺巢穴卡（備戰面）— 同區域頁／相柳卡同一出處 pollutionRuleLine() */
   if(z.id==="saltsea") h+='<div style="margin-top:.3rem;color:#a8d8e8">'+stealRuleLine(LANG)+'</div><div style="margin-top:.2rem;color:#ff9a8a">提亞馬特：災變母題第一格（斷裂創世）— 深淵層最深巢（深度 2）。</div>'; /* Wave 11：偷取規則＋災變登記入場前印喺巢穴卡（備戰面）— 同區域頁／安祖卡同一出處 stealRuleLine() */
-  h+='<div style="margin-top:.3rem">圖鑑 <button type="button" class="btn btn-sm btn-jade" data-prep-dex>開 '+boss.name+' 頁</button></div>';
+  h+='<div style="margin-top:.3rem">圖鑑 <button type="button" class="small-btn" data-prep-dex>開 '+boss.name+' 頁</button></div>';
   h+='<div style="margin-top:.3rem">備戰格 ';
-  for(let s=0;s<2;s++){ const it=ZONE_PREP_ITEMS[zonePrepSel.items[s]]||ZONE_PREP_ITEMS[0]; h+='<button type="button" class="btn btn-sm btn-jade" data-prep-item="'+s+'">'+it.glyph+' '+it.name+'</button> '; }
+  for(let s=0;s<2;s++){ const it=ZONE_PREP_ITEMS[zonePrepSel.items[s]]||ZONE_PREP_ITEMS[0]; h+='<button type="button" class="small-btn" data-prep-item="'+s+'">'+it.glyph+' '+it.name+'</button> '; }
   const i0=ZONE_PREP_ITEMS[zonePrepSel.items[0]]||ZONE_PREP_ITEMS[0], i1=ZONE_PREP_ITEMS[zonePrepSel.items[1]]||ZONE_PREP_ITEMS[0];
   h+='<span style="font-size:.76rem;color:var(--ink-dim)">'+[i0,i1].filter(x=>x&&x.id!=="none").map(x=>x.ds).join(" ・ ")+'</span></div>';
-  h+='<div style="margin-top:.45rem"><button type="button" class="btn btn-sm btn-jade" data-prep-go="'+z.id+'">出發 →</button> <button type="button" class="btn btn-sm btn-jade" data-prep-back>返裂界圖</button></div>';
+  h+='<div style="margin-top:.45rem"><button type="button" class="small-btn" data-prep-go="'+z.id+'">出發 →</button> <button type="button" class="small-btn" data-prep-back>返裂界圖</button></div>';
   return h;
 }
 function renderZonePortal(){ const el=$("zonePortalList"); if(!el) return; el.innerHTML = zonePrepSel ? zonePrepHtml() : zonePortalHtml(); bindZonePortal(); }
@@ -22555,7 +22556,7 @@ applyLang();
 renderMenu();
 setMenuTab("hunt");
 resize();
-document.querySelectorAll("[data-icon]").forEach(el=>{ el.innerHTML=iconSvg(el.getAttribute("data-icon"), +el.getAttribute("data-size")||(el.closest(".btn-skill")?24:(el.classList.contains("ti")?26:20))); });
+document.querySelectorAll("[data-icon]").forEach(el=>{ el.innerHTML=iconSvg(el.getAttribute("data-icon"), +el.getAttribute("data-size")||(el.closest(".skill-btn")?24:(el.classList.contains("ti")?26:20))); });
 /* NH-POLISH2 nav: icon only (no text-as-icon); tap navigates, long-press = expression */
 document.querySelectorAll(".tab-bar button[data-expr]").forEach(btn=>{
   let _lt=null;
