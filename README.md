@@ -28,9 +28,22 @@ It stops a wave that touches an undeclared file, or that was built on an old bas
 
 Both use `@dawn-studio/zh-convert` (`findScriptLeaks` / `zh-leak-lint`) over one shared view (`tests/zh-hant-view.mjs`) that leaves Japanese and Korean text alone (体 残 黄 温 静 are correct shinjitai). A false positive is fixed in the lib, never with a local table here.
 
-**Wave exports must run the gate before the mirror push** — a mirror push replaces `play/index.html` wholesale and has deleted `tests/` before (focus-lock, ce46b8a). Run the fixer on the exported file, then the gate, then push; keep `tests/` and `tools/` in the dist mirror (and `.github/`).
+**Wave exports must run the gate before the mirror push** — a mirror push replaces `play/index.html` wholesale and has deleted `tests/` before (focus-lock, ce46b8a). Run the fixer on the exported file, then the gate, then push; keep `tests/` and `tools/` in the dist mirror (and `.github/`, and the four publish guard files below).
 
 **Backstop:** `.github/workflows/zh-gate.yml` runs the same gate on every push (wave exports included) and turns red if a leak is back or the gate files were dropped. It cannot stop the push — Cloudflare Pages deploys `main` on its own — so a red run means: run the fixer, push again.
+
+## Publish allowlist (2026-12-25)
+
+Cloudflare Pages uploads this whole repo; only the paths in `_routes.json` `exclude` are served, `functions/_middleware.js` answers 404 for the rest (this README, `tests/`, `tools/`, `.github/`).
+
+**A mirror push must keep these four files:** `_routes.json`, `functions/_middleware.js`, `dawn-publish.json`, `.github/workflows/dawn-publish.yml`. Without the first three the site serves the whole repo again.
+
+New or removed site file (outside `play/`): regenerate the allowlist before the push, or the new file is a 404 on the live site.
+
+    curl -fsSLo /tmp/dawn-publish.mjs https://raw.githubusercontent.com/hectorchanht/dawn-studio/main/lib/dawn-publish/v1/dawn-publish.mjs
+    node /tmp/dawn-publish.mjs sync . && node /tmp/dawn-publish.mjs check .
+
+The `dawn-publish` workflow checks every push, the branch preview and the live site. The guard is shared: change it in dawn-studio `lib/dawn-publish`, never here.
 
 ## Lair effects (pixelfx)
 
