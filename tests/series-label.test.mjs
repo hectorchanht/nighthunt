@@ -35,8 +35,11 @@ test('series label: manifest name and description lead with the series', () => {
   assert.ok(m.description.startsWith(SERIES), `manifest description must start with "${SERIES}": ${m.description}`);
 });
 
-test('series label: README names the series and the label form', () => {
-  const md = read('README.md');
-  assert.match(md, /^\*\*JadeFall series \(玉降系列\)\*\*/m);
-  assert.ok(md.includes(`\`${LABEL}\``), `README must state the label form \`${LABEL}\``);
-});
+// README.md is the Traditional Chinese default, README.en.md the English text beside it.
+for (const f of ['README.md', 'README.en.md']) {
+  test(`series label: ${f} names the series and the label form`, () => {
+    const md = read(f);
+    assert.match(md, /^\*\*JadeFall series \(玉降系列\)\*\*/m);
+    assert.ok(md.includes(`\`${LABEL}\``), `${f} must state the label form \`${LABEL}\``);
+  });
+}
