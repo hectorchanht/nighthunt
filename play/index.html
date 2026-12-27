@@ -1044,6 +1044,7 @@ body.nh-prep-open #prepToggle{border-color:var(--gold);color:var(--gold)}
         </div>
         <button id="lootCard" type="button"><span class="l-glyph nh-ico" id="lootGlyph" data-icon="loot"></span><span><span class="l-nm" id="lootName">名器</span><span class="l-sub">㩒住領取</span></span></button>
         <div id="gearToast" style="display:none;position:absolute;top:4.8rem;left:50%;transform:translateX(-50%);z-index:24;background:#141b16;border:2px solid var(--gold);padding:.45rem .7rem;font-size:.82rem;font-weight:900;max-width:94%;text-align:center"></div>
+        <!-- a tap anywhere settles it. outside-close: play/nh-c.js "()=>skipCeremony()" -->
         <div class="overlay" id="ceremonyOverlay">
           <div class="plaque" style="text-align:center">
             <div class="px" style="font-size:.55rem;color:var(--bronze-hi)">CHEST 寶箱儀式</div>
@@ -1075,7 +1076,7 @@ body.nh-prep-open #prepToggle{border-color:var(--gold);color:var(--gold)}
         <div id="cutinOverlay" aria-hidden="true"><div class="ci-band"></div><div class="ci-in"><div id="cutinGlyph">爆</div><div id="cutinName">玉爆</div><div id="cutinSub">必殺</div></div></div>
 
         <!-- NH-STARTFLOW TITLE -->
-        <div class="overlay on" id="titleOverlay">
+        <div class="overlay on" id="titleOverlay" data-must-answer="start screen with nothing behind it">
           <div class="jade-rain" id="jadeRain" aria-hidden="true"><i style="left:88.9%;animation-duration:5.07s;animation-delay:-4.46s;width:6px;height:6px"></i><i style="left:57.7%;animation-duration:3.70s;animation-delay:-2.65s;width:8px;height:8px"></i><i style="left:27.1%;animation-duration:2.64s;animation-delay:-3.10s;width:6px;height:6px"></i><i style="left:10.1%;animation-duration:4.45s;animation-delay:-2.11s;width:13px;height:11px"></i><i style="left:35.7%;animation-duration:2.75s;animation-delay:-3.92s;width:13px;height:9px"></i><i style="left:63.8%;animation-duration:4.21s;animation-delay:-4.85s;width:9px;height:13px"></i><i style="left:73.4%;animation-duration:3.56s;animation-delay:-2.86s;width:9px;height:13px"></i><i style="left:10.1%;animation-duration:3.83s;animation-delay:-3.59s;width:13px;height:11px"></i><i style="left:65.5%;animation-duration:3.03s;animation-delay:-4.00s;width:13px;height:9px"></i><i style="left:65.3%;animation-duration:3.95s;animation-delay:-2.91s;width:6px;height:6px"></i><i style="left:42.1%;animation-duration:4.08s;animation-delay:-4.70s;width:9px;height:13px"></i><i style="left:33.1%;animation-duration:3.56s;animation-delay:-1.44s;width:9px;height:11px"></i><i style="left:53.6%;animation-duration:3.27s;animation-delay:-0.54s;width:6px;height:11px"></i><i style="left:24.4%;animation-duration:4.02s;animation-delay:-4.59s;width:13px;height:6px"></i><i style="left:90.9%;animation-duration:3.03s;animation-delay:-4.88s;width:6px;height:11px"></i><i style="left:39.0%;animation-duration:3.02s;animation-delay:-1.13s;width:6px;height:8px"></i><i style="left:77.7%;animation-duration:5.07s;animation-delay:-2.69s;width:11px;height:6px"></i><i style="left:34.5%;animation-duration:5.13s;animation-delay:-1.88s;width:8px;height:6px"></i><i style="left:9.1%;animation-duration:3.81s;animation-delay:-0.98s;width:11px;height:9px"></i><i style="left:22.3%;animation-duration:2.87s;animation-delay:-2.64s;width:8px;height:13px"></i><i style="left:54.5%;animation-duration:3.22s;animation-delay:-0.50s;width:8px;height:6px"></i><i style="left:43.8%;animation-duration:3.49s;animation-delay:-4.46s;width:8px;height:13px"></i></div>
           <div class="plaque">
             <div class="px" style="font-size:.55rem;color:var(--bronze-hi)">NIGHTHUNT ・ DAWN STUDIO</div>
@@ -1094,7 +1095,7 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
   if(!window.__nhReady){ window.__nhBootTap=true; this.textContent='入夜…'; }
 });</script>
         <!-- NH-STARTFLOW STORY -->
-        <div class="overlay" id="storyOverlay">
+        <div class="overlay" id="storyOverlay" data-must-answer="only its buttons turn the page (NH-P0B)">
           <div class="plaque">
             <div class="px" style="font-size:.55rem;color:var(--bronze-hi)">PROLOGUE 序章 <span id="storyIdx">1 / 3</span></div>
             <div class="story-ico" id="storyIco"></div>
@@ -1119,7 +1120,7 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
         </div>
 
         <!-- MENU -->
-        <div class="overlay" id="menuOverlay">
+        <div class="overlay" id="menuOverlay" data-must-answer="home screen with nothing behind it">
           <div class="plaque" id="menuPlaque">
            <div id="menuHeader">
              <img class="hdr-avatar" src="/play/avatar.png" alt="" width="34" height="34" onerror="this.style.display='none'" />
@@ -1424,7 +1425,7 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
         </div>
 
         <!-- LEVEL UP DRAFT -->
-        <div class="overlay" id="draftOverlay" data-wave-p0="WAVE-P0-CAP">
+        <div class="overlay" id="draftOverlay" data-must-answer="pick one card to go on" data-wave-p0="WAVE-P0-CAP">
           <div class="plaque">
             <div class="px sub">LEVEL UP</div>
             <h2 data-i18n="draft_title">升級！揀一張</h2>
@@ -1442,7 +1443,7 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
         </div>
 
         <!-- SHOP -->
-        <div class="overlay" id="shopOverlay" data-wave-p0="WAVE-P0-CAP">
+        <div class="overlay" id="shopOverlay" data-must-answer="choose next wave or go home" data-wave-p0="WAVE-P0-CAP">
           <div class="plaque">
             <div class="shop-head">
               <div style="text-align:left">
@@ -1481,7 +1482,7 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
         </div>
 
         <!-- NIGHT'S END (wave 15 choice: bank a WIN or delve endless) -->
-        <div class="overlay" id="nightOverlay">
+        <div class="overlay" id="nightOverlay" data-must-answer="choose bank or go deeper">
           <div class="plaque">
             <div class="px sub" style="color:var(--gold)">NIGHT'S END ・ 夜盡</div>
             <h2>第 15 波守夜完成</h2>
@@ -1492,7 +1493,7 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
         </div>
 
         <!-- DEATH CHOICE (near-miss + one stone-continue per run) -->
-        <div class="overlay" id="deathOverlay">
+        <div class="overlay" id="deathOverlay" data-must-answer="choose revive or finish">
           <div class="plaque">
             <div class="px sub" style="color:var(--danger)">NEAR MISS</div>
             <h2 id="deathTitle">差一步</h2>
@@ -1602,7 +1603,7 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
         </div>
 
         <!-- END -->
-        <div class="overlay" id="endOverlay" data-wave-p0="WAVE-P0-CAP">
+        <div class="overlay" id="endOverlay" data-must-answer="result screen, the run is over" data-wave-p0="WAVE-P0-CAP">
           <div class="plaque">
             <div class="px sub" id="endKicker">RUN COMPLETE</div>
             <h2 id="endTitle">夜獵告終</h2>
@@ -1663,7 +1664,7 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
 <script src="/play/nh-fx.js" defer></script>
 <script src="/play/nh-a.js?v=20261226b"></script>
 <script src="/play/nh-b.js"></script>
-<script src="/play/nh-c.js?v=20261227a"></script>
+<script src="/play/nh-c.js?v=20261227b"></script>
 <script>
 /* PWA — service worker 註冊：guarded + failure-silent，註冊失敗／唔支援都絕不影響遊戲本體 */
 if("serviceWorker" in navigator){ try{ navigator.serviceWorker.register("/sw.js").catch(function(){}); }catch(e){} }

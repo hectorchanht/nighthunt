@@ -18098,7 +18098,18 @@ document.addEventListener("pointerup", lpClear, true);
 document.addEventListener("pointercancel", lpClear, true);
 document.addEventListener("click", e=>{ const t=(e.target && e.target.closest) ? e.target.closest("[data-lp-fired]") : null; if(t){ e.stopImmediatePropagation(); e.preventDefault(); delete t.dataset.lpFired; } }, true);
 document.addEventListener("contextmenu", e=>{ const t=lpTarget(e); if(t){ e.preventDefault(); openDetail(t); } }, true);
-{ const dc=$("detailCloseBtn"); if(dc) dc.addEventListener("click", closeDetail); const dov=$("detailOverlay"); if(dov) dov.addEventListener("click", e=>{ if(e.target===dov) closeDetail(); }); }
+{ const dc=$("detailCloseBtn"); if(dc) dc.addEventListener("click", closeDetail); }
+/* NH-LIGHT-DISMISS (conv-679): the one outside-press handler. A press that starts and ends outside the top popup runs what its own
+   close button runs. A popup that must be answered carries data-must-answer in index.html and is not listed here. */
+const OUTSIDE_CLOSE = { detailOverlay:closeDetail, itemSheet:()=>$("isBack").click(), pauseOverlay:closePause, mapOverlay:closeMap, pvpOverlay:()=>$("pvpBackBtn").click(), milestoneOverlay:()=>$("milestoneBtn").click(), prepOverlay:prepToCamp };
+function prepToCamp(){ hideAll(); $("menuOverlay").classList.add("on"); G.mode="menu"; renderMenu(); }
+function topPopup(){ return ["detailOverlay","itemSheet"].map($).find(o=>o && o.classList.contains("on")) || document.querySelector(".overlay.on"); }
+function pressOutside(pop,x,y){ const at=document.elementFromPoint(x,y); return !!at && (pop.classList.contains("overlay") ? at===pop : !pop.contains(at)); }
+let pressedOut=null;
+document.addEventListener("pointerdown", e=>{ const pop=topPopup(); pressedOut = pop && OUTSIDE_CLOSE[pop.id] && !e.button && pressOutside(pop,e.clientX,e.clientY) ? pop : null; }, true);
+document.addEventListener("click", e=>{ const pop=pressedOut; if(!pop || !e.detail) return; pressedOut=null; if(topPopup()!==pop || !pressOutside(pop,e.clientX,e.clientY)) return;
+  e.stopPropagation(); e.preventDefault(); /* the press only closes: what lies under a sheet is not pressed too */
+  if(flowTapOk(e)) OUTSIDE_CLOSE[pop.id](); }, true);
 document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeDetail(); });
 /* ---------- 彈幕判定（Hector 定律）：玩家只有一點會中招 ----------
    核心點 4.2px；敵彈畫幾大都唔膨脹判定，只認珠芯 2.5px；擦過帶 = 核心外 32px；
