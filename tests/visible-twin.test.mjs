@@ -17,10 +17,22 @@ after(async () => { await page?.close(); srv?.close() })
 
 test('nav: a tap names the page, not only a hold', async () => {
   const r = await js(`return [...document.querySelectorAll('.tab-bar button[data-expr]')].map(b=>{ const x=document.getElementById('nhNavExpr'); if(x) x.textContent=''; b.dispatchEvent(new MouseEvent('click')); const e=document.getElementById('nhNavExpr'); return [b.dataset.expr, e&&e.style.display==='block'&&e.textContent] })`)
-  const over = await js(`hideAll(); document.getElementById('menuOverlay').classList.add('on'); document.querySelector('[data-mtab="hunt"]').click(); const a=document.getElementById('nhNavExpr').getBoundingClientRect(), b=document.getElementById('startBtn').getBoundingClientRect(); return b.height>0 && a.bottom>b.top && a.top<b.bottom`)
-  assert.equal(over, false, 'the name does not cover the start button')
   assert.ok(r.length >= 8, 'nav buttons: ' + r.length)
   for (const [want, got] of r) assert.equal(got, want)
+})
+
+test('nav: the name stays clear of the start button, also on the first switch to hunt', async () => {
+  const fresh = await openPage(srv.url.replace(/\/$/, '') + '/play/', { width: 320, height: 640 })
+  try {
+    await fresh.waitFor('window.__nhReady')
+    await fresh.evaluate(`SAVE.totals.runs=5; SAVE.tut.state='done'; hideAll(); document.getElementById('menuOverlay').classList.add('on'); renderMenu(); document.querySelector('[data-mtab="camp"]').click(); 0`)
+    await new Promise(r => setTimeout(r, 100))
+    await fresh.evaluate(`document.querySelector('[data-mtab="hunt"]').click(); 0`)
+    await new Promise(r => setTimeout(r, 500))
+    const [name, start] = JSON.parse(await fresh.evaluate(`JSON.stringify(['nhNavExpr','startBtn'].map(id=>{ const r=document.getElementById(id).getBoundingClientRect(); return [r.top,r.bottom] }))`))
+    assert.ok(name[1] > name[0] && start[1] > start[0], 'both are on screen')
+    assert.ok(name[1] <= start[0] || name[0] >= start[1], `name ${name} covers start ${start}`)
+  } finally { await fresh.close() }
 })
 
 test('hunt tab: the 詳情 button shows the hunter and mode descriptions', async () => {

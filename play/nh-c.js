@@ -22567,7 +22567,9 @@ document.querySelectorAll(".tab-bar button[data-expr]").forEach(btn=>{
     if(!ex){ ex=document.createElement("div"); ex.id="nhNavExpr";
       ex.style.cssText="position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:99;background:#0d0a08;border:2px solid var(--gold);color:#ffe9b0;font-weight:900;padding:.45rem .8rem;pointer-events:none;white-space:nowrap";
       document.body.appendChild(ex); }
-    ex.textContent=btn.getAttribute("data-expr"); { const d=document.getElementById("startDock"), r=d&&d.getBoundingClientRect(); ex.style.bottom=(r&&r.height?Math.round(innerHeight-r.top+8):96)+"px"; } ex.style.display="block";
+    ex.textContent=btn.getAttribute("data-expr"); ex.style.display="block";
+    const place=()=>{ if(ex.style.display!=="block") return; const d=document.getElementById("startDock"), r=d&&d.getBoundingClientRect(); ex.style.bottom=(r&&r.height?Math.round(innerHeight-r.top+8):96)+"px"; ex._r=requestAnimationFrame(place); }; /* the dock settles a few frames after a tab switch: follow it */
+    cancelAnimationFrame(ex._r); place();
     clearTimeout(ex._t); ex._t=setTimeout(()=>{ ex.style.display="none"; },2200); };
   btn.addEventListener("click",show); /* conv-677: the name is never behind the hold alone */
   btn.addEventListener("pointerdown",()=>{ _lt=setTimeout(show,450); });
