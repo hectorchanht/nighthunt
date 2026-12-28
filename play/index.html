@@ -235,13 +235,47 @@
       .plaque .px.sub{ font-size:.55rem; color:var(--bronze-hi); letter-spacing:.12em; }
       .plaque p{ margin:.55rem 0; font-size:.92rem; line-height:1.65; color:var(--ink); }
       .plaque p.dim{ color:var(--ink-dim); font-size:.84rem; }
-      .big-btn{
-        display:block; width:100%; margin-top:.8rem; padding:.8rem 1rem;
-        background:var(--jade-lo); color:#eafff3; border:3px solid var(--jade-hi);
-        box-shadow:0 4px 0 #0d0a08; font-size:1.15rem; font-weight:900; letter-spacing:.2em;
+      /* ---------- BUTTONS: the one source (conv-676) ----------
+         class="btn <size> <tone>". .btn paints; a tone only sets the --btn-* values; a size only sets the box and the type.
+         A new look = a new tone here, never a background/border on another class or in style="". Gate: tests/button-source.test.mjs */
+      .btn{
+        --btn-bg:#0d0a08; --btn-tex:none; --btn-ink:var(--ink-dim); --btn-edge:var(--bronze-lo); --btn-line:2px; --btn-drop:none;
+        background:var(--btn-tex) var(--btn-bg); color:var(--btn-ink); border:var(--btn-line) solid var(--btn-edge); box-shadow:var(--btn-drop);
       }
-      .big-btn:active{ transform:translateY(3px); box-shadow:0 1px 0 #0d0a08; }
-      .big-btn.bronze{ background:#7a5c26; border-color:var(--bronze-hi); color:#fff6dd; }
+      /* tones (no tone = quiet: dim ink, dark bronze edge) */
+      .btn-primary{ --btn-bg:var(--jade-lo); --btn-ink:#eafff3; --btn-edge:var(--jade-hi); }
+      .btn-bronze{ --btn-bg:#7a5c26; --btn-ink:#fff6dd; --btn-edge:var(--bronze-hi); }
+      .btn-jade{ --btn-ink:var(--jade-hi); --btn-edge:var(--jade-lo); }
+      .btn-gold{ --btn-ink:var(--gold); --btn-edge:var(--bronze); }
+      .btn-tool{ --btn-ink:var(--bronze-hi); }
+      .btn-amber{ --btn-ink:var(--gold); } /* gold ink on the quiet edge: a choice inside a panel */
+      .btn.picked{ --btn-bg:#2a2110; --btn-edge:var(--gold); }
+      /* a one-off tint (a god's offering, an element) sets --btn-bg / --btn-ink / --btn-edge in style="", never background/border */
+      /* sizes */
+      .btn-lg{ --btn-line:3px; --btn-drop:0 4px 0 #0d0a08; display:block; width:100%; margin-top:.8rem; padding:.8rem 1rem; font-size:1.15rem; font-weight:900; letter-spacing:.2em; }
+      .btn-lg:active{ transform:translateY(3px); --btn-drop:0 1px 0 #0d0a08; }
+      .btn-lg.btn-primary{ --btn-tex:repeating-linear-gradient(45deg, rgba(125,240,187,.09) 0 4px, transparent 4px 8px); } /* jade set in bronze */
+      .btn.btn-float{ --btn-drop:0 -6px 18px rgba(0,0,0,.55); } /* sticks over scrolling content, pressed or not */
+      .btn-md{ --btn-line:3px; display:block; width:100%; padding:.8rem 1rem; font-size:1rem; font-weight:900; letter-spacing:.14em; }
+      .btn-sm{ display:block; width:100%; margin-top:.55rem; padding:.55rem; font-weight:900; letter-spacing:.08em; }
+      .btn-xs{ padding:.35rem .6rem; font-weight:900; min-height:2.2rem; }
+      .btn-offer{ margin-top:.35rem; padding:.45rem .7rem; font-weight:900; min-height:2.6rem; }
+      .btn-craft{ padding:.45rem .5rem; font-weight:900; font-size:.78rem; min-height:2.6rem; }
+      .btn-mini{ padding:.18rem .5rem; font-weight:900; } /* keeps the 44px tap height unless the row sets its own */
+      .btn-slot{ --btn-ink:var(--ink); height:3.4rem; font-weight:900; }
+      .btn-third{ flex:1; padding:.5rem; font-weight:900; }
+      .btn-gear{ flex:0 0 auto; width:2.6rem; height:2.6rem; min-height:2.6rem; font-size:1.15rem; padding:0; }
+      .btn-info{ --btn-bg:#14100c; display:flex; align-items:center; justify-content:center; width:2.75rem; height:2.75rem; margin:.45rem auto 0!important; flex:0 0 auto; }
+      .btn-info[aria-expanded="true"],.btn-info:active{ --btn-edge:var(--gold); --btn-ink:var(--gold); }
+      .btn-skill{
+        --btn-bg:rgba(20,14,8,.82); --btn-ink:var(--ink); --btn-edge:var(--bronze); --btn-line:3px; --btn-drop:0 3px 0 #0d0a08;
+        position:relative; width:3.55rem; height:3.55rem; padding:0; overflow:hidden;
+        display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.1rem;
+      }
+      .btn-skill:active{ transform:translateY(2px); --btn-drop:0 1px 0 #0d0a08; }
+      .btn-skill.lit{ --btn-edge:var(--gold); }
+      .btn-skill.locked{ opacity:.45; --btn-edge:var(--bronze-lo); }
+      .btn-skill.active{ --btn-edge:#9adbe8; --btn-ink:#dff6ff; --btn-drop:0 0 0 2px rgba(154,219,232,.35) inset; }
       .cards{ display:flex; flex-direction:column; gap:.6rem; margin-top:.7rem; }
       .card{
         display:flex; gap:.7rem; align-items:center; text-align:left; width:100%;
@@ -274,18 +308,14 @@
       .roster span{ font-size:.72rem; border:2px solid var(--bronze-lo); background:#1a140d; padding:.25rem .45rem; font-weight:900; }
       /* ---------- skill buttons (right thumb) ---------- */
       /* 控制佈局（Hector）：用晒成個週圍 — 右邊一條 slim rail：戰鬥技（疾風／玉爆）錨喺右下角拇指位，其餘工具沿右邊向上排；中央留空做閱讀靜區 */
-      #skills{ position:absolute; right:max(.5rem, env(safe-area-inset-right, 0px)); bottom:.5rem; z-index:6; display:flex; flex-direction:column-reverse; align-items:flex-end; gap:.38rem; max-height:calc(100% - 1rem); }
-      #skills .skill-btn:nth-child(n+3){ width:3rem; height:3rem; }
-      .skill-btn{
-        position:relative; width:3.55rem; height:3.55rem; padding:0; overflow:hidden;
-        background:rgba(20,14,8,.82); border:3px solid var(--bronze); color:var(--ink);
-        box-shadow:0 3px 0 #0d0a08; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.1rem;
-      }
-      .skill-btn:active{ transform:translateY(2px); box-shadow:0 1px 0 #0d0a08; }
-      .skill-btn .sk-glyph{ font-size:1.18rem; font-weight:900; line-height:1; }
+      #skills{ position:absolute; right:max(.5rem, env(safe-area-inset-right, 0px)); bottom:.5rem; z-index:6; display:flex; flex-flow:column-reverse wrap-reverse; align-items:flex-start; align-content:flex-start; gap:.38rem; max-height:calc(100% - 1rem); } /* a short screen folds the top of the rail into a second column on its left */
+      #skills .btn-skill:nth-child(n+3){ width:3rem; height:3rem; }
+      .btn-skill .sk-glyph{ font-size:1.18rem; font-weight:900; line-height:1; }
       /* NH-ICONS：SVG pictogram 系統 — icon 自己講到係乜，跨語言，唔靠單字 */
       .sk-glyph svg{ display:block; }
       .nh-ico{ display:inline-flex; align-items:center; justify-content:center; vertical-align:-3px; line-height:1; }
+      .consum-btn{ position:relative; flex:0 0 54px; width:54px; height:54px; padding:0; font-weight:900; }
+      .consum-btn:disabled{ filter:grayscale(1); opacity:.45; }
       .consum-btn svg{ display:block; margin:0 auto; }
       /* NH-STARTFLOW：TITLE / STORY / PREP 開局流程 */
       #titleOverlay{ background:radial-gradient(ellipse at 50% 80%, rgba(224,104,58,.30), rgba(9,6,4,.97) 64%); overflow:hidden; }
@@ -302,12 +332,9 @@
       .story-ico.lair{ border:3px dashed #ff5440; background:rgba(255,64,48,.14); } .story-spr{ width:64px; height:64px; object-fit:contain; image-rendering:pixelated; }
       .story-txt{ font-size:1.02rem; line-height:1.8; min-height:3.6em; }
       .flow-row{ display:flex; gap:.5rem; margin-top:.8rem; }
-      .flow-row .big-btn{ margin-top:0; }
-      .ghost-btn{ display:block; width:100%; padding:.8rem 1rem; background:#0d0a08; color:var(--ink-dim); border:3px solid var(--bronze-lo); font-size:1rem; font-weight:900; letter-spacing:.14em; }
-      .skill-btn .sk-name{ font-size:.7rem; font-weight:900; letter-spacing:.04em; color:#e8dcc0; } /* 右欄字級下限＋對比：過細過暗係 defect（真機驗收） */
-      .skill-btn .sk-cd{ position:absolute; left:0; right:0; bottom:0; height:100%; background:rgba(6,4,2,.72); transform-origin:bottom; transform:scaleY(0); pointer-events:none; }
-      .skill-btn.locked{ opacity:.45; border-color:var(--bronze-lo); }
-      .skill-btn.active{border-color:#9adbe8;color:#dff6ff;box-shadow:0 0 0 2px rgba(154,219,232,.35) inset}
+      .flow-row .btn-lg{ margin-top:0; }
+      .btn-skill .sk-name{ font-size:.7rem; font-weight:900; letter-spacing:.04em; color:#e8dcc0; } /* 右欄字級下限＋對比：過細過暗係 defect（真機驗收） */
+      .btn-skill .sk-cd{ position:absolute; left:0; right:0; bottom:0; height:100%; background:rgba(6,4,2,.72); transform-origin:bottom; transform:scaleY(0); pointer-events:none; }
       #growthPanel{ text-align:left; font-size:.84rem; line-height:1.75; background:#1a140d; border:2px solid var(--bronze-lo); padding:.55rem .7rem; margin-top:.55rem; }
       #growthPanel .px{ font-size:.5rem; color:var(--bronze-hi); }
       /* keyboard + records + share */
@@ -323,7 +350,7 @@
       .sk-key{ display:none; } body.kb .sk-key{ display:block; }
       /* 手勢主導（touch）：技能 rail 縮做 ghost icon — 淨 glyph＋冷卻掃描，唔食畫面 */
       @media (pointer:coarse){
-        body.ctl-gesture #skills .skill-btn{ width:2.35rem; height:2.35rem; opacity:.62; }
+        body.ctl-gesture #skills .btn-skill{ width:2.35rem; height:2.35rem; opacity:.62; }
         body.ctl-gesture #skills .sk-name{ display:none; }
         body.ctl-gesture #skills .sk-glyph{ font-size:1.05rem; }
       }
@@ -346,10 +373,9 @@
       #newRecordLine{ display:none; margin-top:.5rem; font-size:1.05rem; font-weight:900; color:var(--gold); letter-spacing:.06em; }
       #newRecordLine.on{ display:block; }
       #sweepLine{ margin-top:.45rem; font-weight:900; color:var(--jade-hi); font-size:.92rem; }
-      .small-btn{ display:block; width:100%; margin-top:.55rem; padding:.55rem; background:#0d0a08; color:var(--jade-hi); border:2px solid var(--jade-lo); font-weight:900; letter-spacing:.08em; }
       .sel-grid{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:.45rem; margin-top:.45rem; }
       .sel-grid.two{ grid-template-columns:1fr 1fr; }
-      .sel-btn{ background:#1a140d; border:2px solid var(--bronze-lo); color:var(--ink); padding:.55rem .4rem; text-align:left; min-height:3.2rem; }
+      /* design-lint: skip — an option card with its own rule set, like .card */ .sel-btn{ background:#1a140d; border:2px solid var(--bronze-lo); color:var(--ink); padding:.55rem .4rem; text-align:left; min-height:3.2rem; }
       .sel-btn.sel{ border-color:var(--gold); background:#2a2110; box-shadow:0 0 0 2px #0d0a08 inset; }
       .sel-btn .sn{ font-weight:900; font-size:.92rem; letter-spacing:.04em; }
       .sel-btn .sd{ font-size:.7rem; color:var(--ink-dim); line-height:1.4; margin-top:.15rem; }
@@ -359,7 +385,8 @@
       #metaPanel .px{ font-size:.52rem; color:var(--bronze-hi); }
       .meta-row{ display:flex; align-items:center; gap:.5rem; padding:.28rem 0; border-bottom:1px dashed #3a2f22; }
       .meta-row:last-child{ border-bottom:none; }
-      .meta-row button{ margin-left:auto; padding:.35rem .6rem; background:#0d0a08; color:var(--gold); border:2px solid var(--bronze); font-weight:900; font-size:.78rem; min-height:2.2rem; }
+      .meta-row .btn{ margin-left:auto; font-size:.78rem; }
+      .meta-row button:where(:not(.btn)){ margin-left:auto; padding:.35rem .6rem; background:#0d0a08; color:var(--gold); border:2px solid var(--bronze); font-weight:900; font-size:.78rem; min-height:2.2rem; }
       .meta-row button:disabled{ opacity:.4; }
       .lock-btn{ font-size:.68rem !important; padding:.2rem .45rem !important; min-height:1.8rem !important; background:#0d0a08 !important; color:var(--gold) !important; border:2px solid var(--bronze-lo) !important; margin-top:.3rem; }
       .card.locked-card{ border-color:var(--gold); }
@@ -373,11 +400,11 @@
       #tabPage-hunt .sec-label{ margin-top:.5rem; }
       #tabPage-hunt .sel-btn{ min-height:2.7rem; padding:.45rem .4rem; }
       #tabPage-hunt .sel-btn .sd{ display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
-      #tabPage-hunt .big-btn{ margin-top:.6rem; }
+      #tabPage-hunt .btn-lg{ margin-top:.6rem; }
       /* start button: permanently docked above the footer tab bar, hunt tab only */
       #startDock{ flex:0 0 auto; display:none; padding-top:.55rem; }
       #startDock.on{ display:block; }
-      #startDock .big-btn{ margin-top:0; font-size:1.3rem; padding:.95rem 1rem; letter-spacing:.28em; }
+      #startDock .btn-lg{ margin-top:0; font-size:1.3rem; padding:.95rem 1rem; letter-spacing:.28em; }
       /* single-choice selectors collapse to one compact row + lock chips */
       .sel-row-wrap{ margin-top:.45rem; }
       .sel-row{ display:flex; align-items:center; gap:.6rem; width:100%; background:#2a2110; border:2px solid var(--gold); color:var(--ink); padding:.5rem .6rem; text-align:left; min-height:2.75rem; box-shadow:0 0 0 2px #0d0a08 inset; }
@@ -394,7 +421,7 @@
       #endInfo{ margin-top:.65rem; }
       #endInfo[hidden]{ display:none; }
       .end-actions{ display:flex; gap:.5rem; margin-top:.6rem; }
-      .end-actions .small-btn{ margin-top:0; flex:1 1 0; }
+      .end-actions .btn-sm{ margin-top:0; flex:1 1 0; }
       .tab-bar{ flex:0 0 auto; display:flex; border-top:3px solid var(--bronze-lo); margin-top:.55rem; background:#14100a; }
       .tab-bar button{ flex:1 1 0; min-height:3.4rem; padding:.3rem 0 .25rem; background:transparent; border:none; border-right:2px solid #2b2119; color:var(--ink-dim); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.12rem; font-weight:900; font-size:.8rem; letter-spacing:.08em; }
       .tab-bar button:last-child{ border-right:none; }
@@ -415,12 +442,12 @@
       #shopCards .card{ flex:1; flex-direction:column; align-items:flex-start; gap:.35rem; padding:.55rem .6rem; }
       #shopCards .card .price{ margin:0; }
       .shop-actions{ display:flex; gap:.5rem; margin-top:.6rem; position:sticky; bottom:0; background:var(--panel); padding-top:.4rem; }
-      .shop-actions .big-btn{ margin-top:0; flex:1; }
+      .shop-actions .btn-lg{ margin-top:0; flex:1; }
       /* codex */
       .codex-folders{ display:flex; gap:.35rem; flex-wrap:wrap; margin-top:.45rem; }
       .codex-folders button{ min-height:2.6rem; padding:.35rem .6rem; background:#0d0a08; border:2px solid var(--bronze-lo); color:var(--ink-dim); font-weight:900; font-size:.8rem; }
       .codex-folders button.on{ border-color:var(--gold); color:var(--gold); background:#2a2110; }
-      .codex-row .codex-ic{ flex:0 0 auto; line-height:0; } .codex-more{ display:block; width:100%; margin:.5rem 0; padding:.55rem; background:#0d0a08; color:var(--gold); border:2px solid var(--bronze-lo); font-weight:900; }
+      .codex-row .codex-ic{ flex:0 0 auto; line-height:0; }
       .codex-row{ display:flex; align-items:center; gap:.5rem; padding:.42rem 0; border-bottom:1px dashed #3a2f22; text-align:left; font-size:.88rem; }
       .codex-row .st{ margin-left:auto; font-size:.7rem; font-weight:900; border:2px solid var(--bronze-lo); border-radius:999px; background:#0d0a08; padding:.12rem .55rem; color:var(--ink-dim); white-space:nowrap; }
       .codex-row .st.own{ border-color:var(--jade-lo); color:var(--jade-hi); }
@@ -464,7 +491,7 @@
       #bossPoiseWrap .hud-chip{ display:none !important; }
       #bossName{ max-width:38%; }
       #nhGlyphStrip{ display:none; gap:6px; margin-top:4px; height:26px; align-items:center; overflow:hidden; }
-      #nhGlyphStrip .nh-g{ flex:0 0 auto; display:inline-flex; align-items:center; gap:3px; height:24px; padding:0 8px;
+      /* design-lint: skip — a status chip on the battle strip, not an action button */ #nhGlyphStrip .nh-g{ flex:0 0 auto; display:inline-flex; align-items:center; gap:3px; height:24px; padding:0 8px;
         background:#0d0a08; border:2px solid var(--bronze-lo); border-radius:999px; font-size:.8rem; line-height:1; white-space:nowrap; }
       #nhGlyphStrip .nh-g b{ font-size:.82rem; }
       #nhGlyphStrip .nh-g-danger{ border-color:var(--danger); color:#ffb0a0; }
@@ -508,7 +535,6 @@
       .hdr-chip.gold b{ background:#241a08; border-color:#8a6a14; }
       .hdr-chip.gold{ border-color:var(--bronze); margin-left:0; }
       .hdr-chip.gold b{ color:var(--gold); }
-      .hdr-gear{ flex:0 0 auto; width:2.6rem; height:2.6rem; min-height:2.6rem; background:#0d0a08; border:2px solid var(--bronze-lo); color:var(--bronze-hi); font-size:1.15rem; padding:0; }
       #tabPage-hunt .sel-btn .sd{ -webkit-line-clamp:2; }
       @media (max-height:920px){
         #menuLogo{ width:52px !important; height:52px !important; margin-bottom:.15rem !important; }
@@ -517,7 +543,7 @@
         #tabPage-hunt .sel-btn{ min-height:2.2rem; padding:.3rem .35rem; }
         #tabPage-hunt .sel-btn .sd{ -webkit-line-clamp:2; font-size:.66rem; }
         #tabPage-hunt .sec-label{ margin-top:.3rem; }
-        #startDock .big-btn{ padding:.62rem 1rem; }
+        #startDock .btn-lg{ padding:.62rem 1rem; }
       }
 
       @media (max-height:560px){ .plaque h1{ font-size:1.5rem; } .plaque p{ font-size:.84rem; } }
@@ -531,7 +557,7 @@
       #shopCards .card .ds{ font-size:.76rem; line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
       #shopCards .card .price{ font-size:.95rem; }
       #shopCards .lock-btn{ position:absolute; top:.3rem; right:.3rem; z-index:2; margin-top:0; background:rgba(13,10,8,.94) !important; }
-      #shopOverlay .shop-actions .big-btn{ min-height:3.3rem; padding:.5rem .6rem; font-size:1rem; letter-spacing:.06em; display:flex; align-items:center; justify-content:center; }
+      #shopOverlay .shop-actions .btn-lg{ min-height:3.3rem; padding:.5rem .6rem; font-size:1rem; letter-spacing:.06em; display:flex; align-items:center; justify-content:center; }
       #draftOverlay .card{ padding:.5rem .6rem; gap:.55rem; }
       #draftOverlay .card .glyph{ flex-basis:2.3rem; width:2.3rem; height:2.3rem; font-size:1.15rem; }
       #draftOverlay .card .nm{ font-size:.95rem; }
@@ -597,7 +623,7 @@
       /* NH-FTUE-FIX2：pill 文字改兩行 wrap（line-clamp 2）— bar 幾何不變（max-height 44px 照舊），指示唔再俾 ellipsis 斬斷（步4 喺真機俾斬到「㩒『凝』（付…」） */
       #tutPillText{ font-size:.78rem; line-height:1.25; overflow:hidden; flex:1 1 auto; min-width:0; white-space:normal; max-height:2.5em; }
       #tutPillText b{ color:var(--jade-hi); font-size:.78rem; }
-      #tutSkipBtn{ flex:0 0 auto; background:#0d0a08; color:var(--jade-hi); border:2px solid var(--jade-lo); padding:.15rem .5rem; font-weight:900; font-size:.72rem; }
+      #tutSkipBtn{ flex:0 0 auto; padding:.15rem .5rem; font-weight:900; font-size:.72rem; }
       /* ===== NH-P0-FIX：面序列化＋非阻塞教學 =====
          .face-hide = 低級面俾高級面壓住嗰陣嘅唯一隱藏手段（display:none !important — 連 inline display 都壓得住，唔係半透明疊住）。
          教學面本體（tutBar／gearToast）pointer-events:none — 只有佢哋自己嘅掣（跳過／復原）攞得返事件；
@@ -638,7 +664,6 @@
       .card.matB-gold{ border-color:#c9973f; box-shadow:0 3px 0 #0d0a08, 0 0 12px rgba(242,201,76,.35); }
       .card.matB-jade{ border-color:#3ec98f; box-shadow:0 3px 0 #0d0a08, 0 0 14px rgba(62,201,143,.45), inset 0 0 12px rgba(125,240,187,.18); }
       .plaque{ background-image:repeating-linear-gradient(45deg, rgba(176,138,74,.05) 0 4px, transparent 4px 8px); } /* bronze patina, pixel-dithered */
-      .big-btn{ background-image:repeating-linear-gradient(45deg, rgba(125,240,187,.09) 0 4px, transparent 4px 8px); } /* jade set in bronze */
       #lootCard.on{ animation:lootThud .38s steps(4) 1, goalBurst .8s ease-out 2; }
       @keyframes lootThud{ 0%{ transform:translateY(-9px); } 55%{ transform:translateY(2px); } 100%{ transform:translateY(0); } }
       .near-miss{ margin-top:.55rem; padding:.5rem .6rem; background:#231512; border:2px solid #7a3a2a; color:#ffb0a0; font-weight:900; font-size:1rem; }
@@ -753,12 +778,12 @@
 #shopCards .card .ds{-webkit-line-clamp:1;font-size:.78rem}
 #recycleRow,#sealFinds,#attachRow{max-height:3.2rem;overflow:hidden;margin-top:.35rem!important;font-size:.75rem}
 #extractRow{font-size:0!important;padding:.3rem!important;margin-top:.35rem!important}
-#extractRow .big-btn{font-size:.95rem;margin-top:0!important;min-height:2.6rem}
+#extractRow .btn-lg{font-size:.95rem;margin-top:0!important;min-height:2.6rem}
 .shop-actions{margin-top:.45rem}
-.shop-actions .big-btn{min-height:3rem}
+.shop-actions .btn-lg{min-height:3rem}
 #pauseStats{max-height:38dvh;overflow:hidden;font-size:.8rem!important;line-height:1.55!important}
 #pauseItems{max-height:4.6rem;overflow:hidden}
-#pauseOverlay .big-btn{min-height:2.8rem;margin-top:.4rem}
+#pauseOverlay .btn-lg{min-height:2.8rem;margin-top:.4rem}
 #hint{opacity:.5;font-size:.68rem;pointer-events:none}
 #radarToast{top:12%;width:min(13rem,72%)}
 .dual-panel{display:flex;gap:.5rem;margin:.45rem 0}
@@ -803,7 +828,7 @@
 #tabPage-hunt .goal-chip{margin-top:.35rem}
 #tabPage-hunt .mission-strip{margin-top:.35rem}
 #heroGrid .sel-card,#modeGrid .sel-card{min-height:0;padding:.45rem .4rem}
-#startBtn{position:sticky;bottom:.2rem;z-index:5;min-height:3.4rem;font-size:1.15rem;box-shadow:0 -6px 18px rgba(0,0,0,.55)}
+#startBtn{position:sticky;bottom:.2rem;z-index:5;min-height:3.4rem;font-size:1.15rem}
 .codex-folders{display:flex;gap:.35rem;overflow-x:auto;flex-wrap:nowrap;padding-bottom:.2rem}
 .codex-folders button{flex:0 0 auto;min-height:2.5rem}
 #codexList{font-size:.84rem;line-height:1.55}
@@ -817,7 +842,7 @@
 #endOverlay .stat-grid{gap:.4rem}
 #endOverlay .stat-grid .cell{padding:.4rem .2rem}
 #endOverlay .stat-grid .v{font-size:1.25rem}
-#deathOverlay .big-btn,#nightOverlay .big-btn{min-height:2.9rem;margin-top:.45rem}
+#deathOverlay .btn-lg,#nightOverlay .btn-lg{min-height:2.9rem;margin-top:.45rem}
 #titleOverlay .plaque,#storyOverlay .plaque,#prepOverlay .plaque{max-height:100dvh;overflow:hidden}
 @media(max-width:380px){
  #menuHeader .hdr-id b{font-size:.85rem}
@@ -900,7 +925,9 @@ body:not(.nh-prep-open) #contractGrid~.sec-label{display:none!important}
 body.nh-prep-open #prepToggle{border-color:var(--gold);color:var(--gold)}
 /* 營地空間預算：logo 收細、獵手/模式卡名+icon（說明入披露/長㩒） */
 #menuLogo{width:40px!important;height:40px!important}
-#tabPage-hunt .sel-btn .sd{display:none}
+#tabPage-hunt:not(.show-ds) .sel-btn .sd{display:none}
+#tabPage-hunt.show-ds .sel-btn .sd{-webkit-line-clamp:unset}
+#secHero{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
 #heroGrid .sel-btn,#modeGrid .sel-btn{min-height:2.5rem}
 /* 戰鬥預算：戰場做主角，HUD 一條 slim strip，minimap 細角冇 legend */
 #mmLegend{display:none!important}
@@ -924,10 +951,8 @@ body.nh-prep-open #prepToggle{border-color:var(--gold);color:var(--gold)}
  
 /* ===== NH-ICONLAW-20261225 (conv-1771): icon + number faces for camp, upgrade, shop, pause and the toasts ===== */
 .ico-btn{display:flex!important;align-items:center;justify-content:center;gap:.5rem}
-.ico-btn .nh-ico,.ico-btn .cost,.info-btn .nh-ico,#hud .nh-ico{display:inline-flex;align-items:center}
+.ico-btn .nh-ico,.ico-btn .cost,.btn-info .nh-ico,#hud .nh-ico{display:inline-flex;align-items:center}
 .ico-btn .cost{gap:.25rem}
-.info-btn{display:flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;margin:.45rem auto 0!important;flex:0 0 auto;background:#14100c;border:2px solid var(--bronze-lo);color:var(--bronze-hi)}
-.info-btn[aria-expanded="true"],.info-btn:active{border-color:var(--gold);color:var(--gold)}
 [hidden]{display:none!important}
 .nh-sign{display:inline-flex;align-items:center;gap:.35rem;line-height:1}
 .nh-sign b{font-size:1rem;letter-spacing:0}
@@ -945,9 +970,12 @@ body.nh-prep-open #prepToggle{border-color:var(--gold);color:var(--gold)}
 .tag-corner .gchip:not([style]){color:var(--bronze-hi)}
 .tag-corner .gchip svg{width:11px;height:11px;vertical-align:0}
 .dc-glyph,.card .glyph{overflow:visible}
-#itemSheet .is-row button:not(.big-btn){background:#14100c;border:2px solid var(--bronze-lo);color:var(--ink)}
-#itemSheet .is-row .big-btn{display:flex;align-items:center;justify-content:center;gap:.4rem;margin:0;padding:.4rem .5rem;font-size:1rem;letter-spacing:.04em;white-space:nowrap}
+#itemSheet .is-row button:not(.btn-lg){background:#14100c;border:2px solid var(--bronze-lo);color:var(--ink)}
+#itemSheet .is-row .btn-lg{display:flex;align-items:center;justify-content:center;gap:.4rem;margin:0;padding:.4rem .5rem;font-size:1rem;letter-spacing:.04em;white-space:nowrap}
 #draftCards .card{flex:1 0 auto!important;max-height:9rem;overflow:visible}
+/* first-draft lesson: sticks to the bottom edge, so it is in view even when four cards scroll */
+#draftLesson{position:sticky;bottom:calc(-.7rem - env(safe-area-inset-bottom,0px));z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.35rem;margin-top:.45rem;padding:.35rem 0;background:var(--panel);color:var(--gold)}
+#draftLesson .gchip{margin:0}
 /* night market: one row per item, price at the row end */
 #shopCards{grid-template-columns:1fr}
 #shopCards .card{flex-direction:row;align-items:center;gap:.6rem;width:100%;min-height:4.4rem;padding:.5rem .55rem;overflow:visible}
@@ -1012,13 +1040,14 @@ body.nh-prep-open #prepToggle{border-color:var(--gold);color:var(--gold)}
         <div id="lootChoice" style="display:none;position:absolute;left:.6rem;right:4.9rem;bottom:.6rem;z-index:31;background:#241c12;border:3px solid var(--gold);box-shadow:0 4px 0 #0d0a08;padding:.55rem .65rem">
           <div id="lootChoiceInfo" style="font-weight:900;font-size:.92rem;line-height:1.55"></div>
           <div style="display:flex;gap:.45rem;margin-top:.45rem">
-            <button type="button" id="lootEquipBtn" style="flex:1;padding:.5rem;background:var(--jade-lo);color:#eafff3;border:2px solid var(--jade-hi);font-weight:900">著上</button>
-            <button type="button" id="lootStoreBtn" style="flex:1;padding:.5rem;background:#0d0a08;color:var(--gold);border:2px solid var(--bronze);font-weight:900">入庫</button>
-            <button type="button" id="lootRecycleBtn" style="flex:1;padding:.5rem;background:#0d0a08;color:var(--ink-dim);border:2px solid var(--bronze-lo);font-weight:900">回收</button>
+            <button type="button" class="btn btn-third btn-primary" id="lootEquipBtn">著上</button>
+            <button type="button" class="btn btn-third btn-gold" id="lootStoreBtn">入庫</button>
+            <button type="button" class="btn btn-third" id="lootRecycleBtn">回收</button>
           </div>
         </div>
         <button id="lootCard" type="button"><span class="l-glyph nh-ico" id="lootGlyph" data-icon="loot"></span><span><span class="l-nm" id="lootName">名器</span><span class="l-sub">㩒住領取</span></span></button>
         <div id="gearToast" style="display:none;position:absolute;top:4.8rem;left:50%;transform:translateX(-50%);z-index:24;background:#141b16;border:2px solid var(--gold);padding:.45rem .7rem;font-size:.82rem;font-weight:900;max-width:94%;text-align:center"></div>
+        <!-- a tap anywhere settles it. outside-close: play/nh-c.js "()=>skipCeremony()" -->
         <div class="overlay" id="ceremonyOverlay">
           <div class="plaque" style="text-align:center">
             <div class="px" style="font-size:.55rem;color:var(--bronze-hi)">CHEST 寶箱儀式</div>
@@ -1031,31 +1060,33 @@ body.nh-prep-open #prepToggle{border-color:var(--gold);color:var(--gold)}
         <div id="consumBar" style="display:none;position:absolute;left:.6rem;right:5.2rem;bottom:.6rem;z-index:6;gap:.4rem"></div>
         <div id="kbBar">WASD 移動 · Space 疾風 · K 玉爆 · 1-3 揀牌 · P 暫停</div>
         <div id="skills">
-          <button class="skill-btn" id="dashBtn" aria-label="疾風衝刺"><span class="sk-glyph nh-ico" data-icon="dash" style="color:var(--jade-hi)"></span><span class="sk-name">疾風 DASH</span><span class="sk-key">SPACE / J</span><div class="sk-cd" id="dashCd"></div></button>
-          <button class="skill-btn" id="burstBtn" aria-label="玉爆"><span class="sk-glyph nh-ico" data-icon="burst" style="color:var(--gold)"></span><span class="sk-name">玉爆 NOVA</span><span class="sk-key">K / L</span><div class="sk-cd" id="burstCd"></div></button>
-          <button class="skill-btn locked" id="aegisBtn" aria-label="玉盾"><span class="sk-glyph nh-ico" data-icon="aegis" style="color:#e8b4d8"></span><span class="sk-name">玉盾 AEGIS</span><span class="sk-key">U / I</span><div class="sk-cd" id="aegisCd"></div></button>
-          <button class="skill-btn locked" id="healBtn" aria-label="血包"><span class="sk-glyph nh-ico" data-icon="pouch" style="color:#e0684a"></span><span class="sk-name">血包 ×<span id="healCount">0</span></span><span class="sk-key">H</span></button>
-          <button class="skill-btn" id="stanceBtn" aria-label="切換架式"><span class="sk-glyph nh-ico" data-icon="stance" style="color:#e0b56a"></span><span class="sk-name" id="stanceName">架式・散</span><span class="sk-key">Q</span></button>
-          <button class="skill-btn" id="tpBtn" aria-label="傳送石"><span class="sk-glyph nh-ico" data-icon="portal" style="color:#9adbe8"></span><span class="sk-name">傳送石</span><span class="sk-key">T</span></button>
-          <button class="skill-btn" id="fireBtn" aria-label="燃起營火" style="display:none;border-color:var(--gold)"><span class="sk-glyph nh-ico" data-icon="campfire" style="color:#f2a03c"></span><span class="sk-name" id="fireBtnName">燃起營火</span><span class="sk-key">F</span></button>
-          <button class="skill-btn locked" id="zoneBtn" type="button" aria-label="玉降 ZONE"><span class="sk-glyph nh-ico" data-icon="zone" style="color:#7df0bb"></span><span class="sk-name">玉降 ZONE</span><span class="sk-key" id="zonePct">0%</span></button>
-          <button class="skill-btn locked" id="tstopBtn" type="button" aria-label="時停"><span class="sk-glyph nh-ico" data-icon="tstop" style="color:#9fd8ea"></span><span class="sk-name">時停 FREEZE</span><span class="sk-key" id="tstopPct">玉降 100</span></button>
-          <button class="skill-btn locked" id="geassBtn" type="button" aria-label="令咒"><span class="sk-glyph nh-ico" data-icon="geass" style="color:#e8b4d8"></span><span class="sk-name">令咒 GEASS</span><span class="sk-key" id="geassPct">未學</span></button>
-          <button class="skill-btn" id="slowBtn" type="button" aria-label="凝時"><span class="sk-glyph nh-ico" data-icon="slow" style="color:#9adbe8"></span><span class="sk-name">凝時 SLOW</span><span class="sk-key" id="slowInfo">2玉/秒</span></button>
-          <button class="skill-btn" id="speedBtn" type="button" aria-label="加速"><span class="sk-glyph nh-ico" data-icon="speed" style="color:#ffd968"></span><span class="sk-name" id="speedName">速 ×1</span><span class="sk-key">免費 FREE</span></button>
+          <button class="btn btn-skill" id="dashBtn" aria-label="疾風衝刺"><span class="sk-glyph nh-ico" data-icon="dash" style="color:var(--jade-hi)"></span><span class="sk-name">疾風 DASH</span><span class="sk-key">SPACE / J</span><div class="sk-cd" id="dashCd"></div></button>
+          <button class="btn btn-skill" id="burstBtn" aria-label="玉爆"><span class="sk-glyph nh-ico" data-icon="burst" style="color:var(--gold)"></span><span class="sk-name">玉爆 NOVA</span><span class="sk-key">K / L</span><div class="sk-cd" id="burstCd"></div></button>
+          <button class="btn btn-skill locked" id="aegisBtn" aria-label="玉盾"><span class="sk-glyph nh-ico" data-icon="aegis" style="color:#e8b4d8"></span><span class="sk-name">玉盾 AEGIS</span><span class="sk-key">U / I</span><div class="sk-cd" id="aegisCd"></div></button>
+          <button class="btn btn-skill locked" id="healBtn" aria-label="血包"><span class="sk-glyph nh-ico" data-icon="pouch" style="color:#e0684a"></span><span class="sk-name">血包 ×<span id="healCount">0</span></span><span class="sk-key">H</span></button>
+          <button class="btn btn-skill" id="stanceBtn" aria-label="切換架式"><span class="sk-glyph nh-ico" data-icon="stance" style="color:#e0b56a"></span><span class="sk-name" id="stanceName">架式・散</span><span class="sk-key">Q</span></button>
+          <button class="btn btn-skill" id="tpBtn" aria-label="傳送石"><span class="sk-glyph nh-ico" data-icon="portal" style="color:#9adbe8"></span><span class="sk-name">傳送石</span><span class="sk-key">T</span></button>
+          <button class="btn btn-skill lit" id="fireBtn" aria-label="燃起營火" style="display:none"><span class="sk-glyph nh-ico" data-icon="campfire" style="color:#f2a03c"></span><span class="sk-name" id="fireBtnName">燃起營火</span><span class="sk-key">F</span></button>
+          <button class="btn btn-skill locked" id="zoneBtn" type="button" aria-label="玉降 ZONE"><span class="sk-glyph nh-ico" data-icon="zone" style="color:#7df0bb"></span><span class="sk-name">玉降 ZONE</span><span class="sk-key" id="zonePct">0%</span></button>
+          <button class="btn btn-skill lit" id="form2Btn" type="button" aria-label="玉解形" style="display:none"><span class="sk-glyph nh-ico" data-icon="spark" style="color:var(--gold)"></span><span class="sk-name">玉解形</span></button>
+          <button class="btn btn-skill" id="holdBtn" type="button" aria-label="無敵・定（按住）" style="display:none"><span class="sk-glyph nh-ico" data-icon="lock" style="color:#e8b4d8"></span><span class="sk-name">定 HOLD</span></button>
+          <button class="btn btn-skill locked" id="tstopBtn" type="button" aria-label="時停"><span class="sk-glyph nh-ico" data-icon="tstop" style="color:#9fd8ea"></span><span class="sk-name">時停 FREEZE</span><span class="sk-key" id="tstopPct">玉降 100</span></button>
+          <button class="btn btn-skill locked" id="geassBtn" type="button" aria-label="令咒"><span class="sk-glyph nh-ico" data-icon="geass" style="color:#e8b4d8"></span><span class="sk-name">令咒 GEASS</span><span class="sk-key" id="geassPct">未學</span></button>
+          <button class="btn btn-skill" id="slowBtn" type="button" aria-label="凝時"><span class="sk-glyph nh-ico" data-icon="slow" style="color:#9adbe8"></span><span class="sk-name">凝時 SLOW</span><span class="sk-key" id="slowInfo">2玉/秒</span></button>
+          <button class="btn btn-skill" id="speedBtn" type="button" aria-label="加速"><span class="sk-glyph nh-ico" data-icon="speed" style="color:#ffd968"></span><span class="sk-name" id="speedName">速 ×1</span><span class="sk-key">免費 FREE</span></button>
         </div>
         <div id="frostVeil" aria-hidden="true"></div>
         <div id="cutinOverlay" aria-hidden="true"><div class="ci-band"></div><div class="ci-in"><div id="cutinGlyph">爆</div><div id="cutinName">玉爆</div><div id="cutinSub">必殺</div></div></div>
 
         <!-- NH-STARTFLOW TITLE -->
-        <div class="overlay on" id="titleOverlay">
+        <div class="overlay on" id="titleOverlay" data-must-answer="start screen with nothing behind it">
           <div class="jade-rain" id="jadeRain" aria-hidden="true"><i style="left:88.9%;animation-duration:5.07s;animation-delay:-4.46s;width:6px;height:6px"></i><i style="left:57.7%;animation-duration:3.70s;animation-delay:-2.65s;width:8px;height:8px"></i><i style="left:27.1%;animation-duration:2.64s;animation-delay:-3.10s;width:6px;height:6px"></i><i style="left:10.1%;animation-duration:4.45s;animation-delay:-2.11s;width:13px;height:11px"></i><i style="left:35.7%;animation-duration:2.75s;animation-delay:-3.92s;width:13px;height:9px"></i><i style="left:63.8%;animation-duration:4.21s;animation-delay:-4.85s;width:9px;height:13px"></i><i style="left:73.4%;animation-duration:3.56s;animation-delay:-2.86s;width:9px;height:13px"></i><i style="left:10.1%;animation-duration:3.83s;animation-delay:-3.59s;width:13px;height:11px"></i><i style="left:65.5%;animation-duration:3.03s;animation-delay:-4.00s;width:13px;height:9px"></i><i style="left:65.3%;animation-duration:3.95s;animation-delay:-2.91s;width:6px;height:6px"></i><i style="left:42.1%;animation-duration:4.08s;animation-delay:-4.70s;width:9px;height:13px"></i><i style="left:33.1%;animation-duration:3.56s;animation-delay:-1.44s;width:9px;height:11px"></i><i style="left:53.6%;animation-duration:3.27s;animation-delay:-0.54s;width:6px;height:11px"></i><i style="left:24.4%;animation-duration:4.02s;animation-delay:-4.59s;width:13px;height:6px"></i><i style="left:90.9%;animation-duration:3.03s;animation-delay:-4.88s;width:6px;height:11px"></i><i style="left:39.0%;animation-duration:3.02s;animation-delay:-1.13s;width:6px;height:8px"></i><i style="left:77.7%;animation-duration:5.07s;animation-delay:-2.69s;width:11px;height:6px"></i><i style="left:34.5%;animation-duration:5.13s;animation-delay:-1.88s;width:8px;height:6px"></i><i style="left:9.1%;animation-duration:3.81s;animation-delay:-0.98s;width:11px;height:9px"></i><i style="left:22.3%;animation-duration:2.87s;animation-delay:-2.64s;width:8px;height:13px"></i><i style="left:54.5%;animation-duration:3.22s;animation-delay:-0.50s;width:8px;height:6px"></i><i style="left:43.8%;animation-duration:3.49s;animation-delay:-4.46s;width:8px;height:13px"></i></div>
           <div class="plaque">
             <div class="px" style="font-size:.55rem;color:var(--bronze-hi)">NIGHTHUNT ・ DAWN STUDIO</div>
             <div class="title-logo">夜獵</div>
             <div class="camp-glow" aria-hidden="true"></div>
             <p class="title-pitch">天裂玉落，獸食玉成魔。<br/>你係守營火嘅獵手 — 活到天光。</p>
-            <button class="big-btn" id="titleEnterBtn" type="button">入夜</button>
+            <button class="btn btn-lg btn-primary" id="titleEnterBtn" type="button">入夜</button>
             <div class="boot-bar" id="bootBar" aria-hidden="true"><i></i></div>
             <p class="dim" id="bootStatus" style="font-size:.8rem">天降玉器・載入中…（撳定入夜，載入完自動入）</p>
             <p class="dim" style="font-size:.76rem">入夜之後：營地整備 → 出獵</p>
@@ -1067,15 +1098,15 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
   if(!window.__nhReady){ window.__nhBootTap=true; this.textContent='入夜…'; }
 });</script>
         <!-- NH-STARTFLOW STORY -->
-        <div class="overlay" id="storyOverlay">
+        <div class="overlay" id="storyOverlay" data-must-answer="only its buttons turn the page (NH-P0B)">
           <div class="plaque">
             <div class="px" style="font-size:.55rem;color:var(--bronze-hi)">PROLOGUE 序章 <span id="storyIdx">1 / 3</span></div>
             <div class="story-ico" id="storyIco"></div>
             <h2 id="storyTitle">天裂</h2>
             <p class="story-txt" id="storyText"></p>
             <div class="flow-row">
-              <button class="ghost-btn" id="storySkipBtn" type="button" style="flex:0 0 38%">跳過</button>
-              <button class="big-btn" id="storyNextBtn" type="button" style="flex:1">下一格 →</button>
+              <button class="btn btn-md" id="storySkipBtn" type="button" style="flex:0 0 38%">跳過</button>
+              <button class="btn btn-lg btn-primary" id="storyNextBtn" type="button" style="flex:1">下一格 →</button>
             </div>
           </div>
         </div>
@@ -1084,15 +1115,15 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
           <div class="plaque">
             <h2>出獵前</h2>
             <div class="prep-goal" role="img" aria-label="活到天光"><span class="nh-ico" data-icon="hunter" data-size="44"></span><span class="nh-ico dim-ico" data-icon="speed"></span><span class="nh-ico" data-icon="sun" data-size="44" style="color:var(--gold)"></span></div>
-            <button type="button" class="info-btn" id="prepInfoBtn" aria-label="今夜準備" aria-expanded="false" aria-controls="prepText"><span class="nh-ico" data-icon="info"></span></button>
+            <button type="button" class="btn btn-info btn-tool" id="prepInfoBtn" aria-label="今夜準備" aria-expanded="false" aria-controls="prepText"><span class="nh-ico" data-icon="info"></span></button>
             <p class="story-txt" id="prepText" hidden></p>
             <div id="prepDraftNote" style="color:var(--gold);font-weight:900;font-size:.9rem;min-height:1.4em"></div>
-            <button class="big-btn ico-btn" id="prepStartBtn" type="button" data-i18n-aria="start"><span class="nh-ico" data-icon="play" data-size="28"></span></button>
+            <button class="btn btn-lg btn-primary ico-btn" id="prepStartBtn" type="button" data-i18n-aria="start"><span class="nh-ico" data-icon="play" data-size="28"></span></button>
           </div>
         </div>
 
         <!-- MENU -->
-        <div class="overlay" id="menuOverlay">
+        <div class="overlay" id="menuOverlay" data-must-answer="home screen with nothing behind it">
           <div class="plaque" id="menuPlaque">
            <div id="menuHeader">
              <img class="hdr-avatar" src="/play/avatar.png" alt="" width="34" height="34" onerror="this.style.display='none'" />
@@ -1100,7 +1131,7 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
              <span class="hdr-chip" title="玉"><span class="nh-ico" data-icon="gem"></span> <b id="hdrBank">0</b></span>
              <span class="hdr-chip gold" title="戰力"><span class="nh-ico" data-icon="burst"></span> <b id="hdrPower">0</b></span>
              <span class="hdr-lang"><button type="button" data-lang="zht">中</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="ja">日</button><button type="button" data-lang="ko">한</button></span>
-             <button class="hdr-gear" id="hdrGear" type="button" aria-label="設定">⚙</button>
+             <button class="btn btn-gear btn-tool" id="hdrGear" type="button" aria-label="設定">⚙</button>
            </div>
            <div class="tab-pages">
             <div class="tab-page on" id="tabPage-hunt">
@@ -1109,7 +1140,7 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
             <h1>玉降・夜獵</h1>
             <button class="goal-chip" id="goalChip" type="button"><span class="g-ic" id="goalIcon">◎</span><span class="g-main"><span class="g-label" id="goalLabel">下一目標</span><span class="g-bar"><span id="goalFill" style="width:0%"></span></span></span><b class="g-frac" id="goalFrac">0/1</b></button>
             <div class="mission-strip" id="missionStrip"></div>
-            <div class="sec-label px">HERO <span data-i18n="sec_hero">揀獵手 — 每位一個絕招性格</span></div>
+            <div class="sec-label px" id="secHero"><span>HERO <span data-i18n="sec_hero">揀獵手 — 每位一個絕招性格</span></span><button type="button" class="btn btn-mini btn-tool" id="huntInfoBtn" style="min-height:1.9rem" aria-label="詳情" aria-expanded="false" aria-controls="tabPage-hunt"><span class="nh-ico" data-icon="info" data-size="16"></span></button></div>
             <div class="sel-grid" id="heroGrid"></div>
             <div class="sec-label px">MODE <span data-i18n="sec_mode">模式 — 全部共用同一獵績</span></div>
             <div class="sel-grid two" id="modeGrid"></div>
@@ -1172,20 +1203,20 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
               </div>
               <div id="packRows"></div>
               <div id="packMsg" style="font-size:.78rem;color:var(--jade-hi);min-height:1em;margin-top:.3rem"></div>
-              <div id="testerRow" style="margin-top:.55rem;display:flex;gap:.45rem;flex-wrap:wrap;align-items:center"><span style="font-size:.76rem;color:var(--ink-dim)" data-i18n="redeem_code">兌換碼</span><input id="redeemInput" placeholder="CODE" autocomplete="off" style="background:#0d0a08;color:var(--ink);border:2px solid var(--bronze-lo);padding:.35rem .5rem;font-family:monospace;font-size:.74rem;width:8rem;text-transform:uppercase"/><button type="button" id="redeemBtn" style="padding:.35rem .6rem;background:#0d0a08;color:var(--gold);border:2px solid var(--bronze);font-weight:900;min-height:2.2rem"><span data-i18n="redeem_btn">兌換</span></button><span id="testerState" style="font-size:.76rem;color:var(--gold);font-weight:900"></span><button type="button" id="testerClearBtn" style="display:none;padding:.35rem .6rem;background:#0d0a08;color:var(--ink-dim);border:2px solid var(--bronze-lo);font-weight:900;min-height:2.2rem"><span data-i18n="tester_clear">清除測試解鎖</span></button><span id="redeemMsg" style="font-size:.76rem;color:var(--jade-hi);min-height:1em"></span></div>
+              <div id="testerRow" style="margin-top:.55rem;display:flex;gap:.45rem;flex-wrap:wrap;align-items:center"><span style="font-size:.76rem;color:var(--ink-dim)" data-i18n="redeem_code">兌換碼</span><input id="redeemInput" placeholder="CODE" autocomplete="off" style="background:#0d0a08;color:var(--ink);border:2px solid var(--bronze-lo);padding:.35rem .5rem;font-family:monospace;font-size:.74rem;width:8rem;text-transform:uppercase"/><button type="button" class="btn btn-xs btn-gold" id="redeemBtn"><span data-i18n="redeem_btn">兌換</span></button><span id="testerState" style="font-size:.76rem;color:var(--gold);font-weight:900"></span><button type="button" class="btn btn-xs" id="testerClearBtn" style="display:none"><span data-i18n="tester_clear">清除測試解鎖</span></button><span id="redeemMsg" style="font-size:.76rem;color:var(--jade-hi);min-height:1em"></span></div>
             </div>
             </div>
             <div class="tab-page" id="tabPage-map">
               <span class="px" style="font-size:.52rem;color:var(--bronze-hi)">WORLD 世界 — 巢穴・營火・傳送</span>
               <div id="zonePortalList" style="text-align:left;font-size:.84rem;line-height:1.7;margin-top:.4rem"></div>
               <div id="mapTabList" style="text-align:left;font-size:.84rem;line-height:1.7;margin-top:.4rem"></div>
-              <button class="small-btn" id="mapBtnMenu" type="button">🗺️ 開啟完整世界地圖 MAP [M]</button>
+              <button class="btn btn-sm btn-jade" id="mapBtnMenu" type="button">🗺️ 開啟完整世界地圖 MAP [M]</button>
             </div>
             <div class="tab-page" id="tabPage-codex">
               <span class="px" style="font-size:.52rem;color:var(--bronze-hi)">CODEX 圖鑑 — 山海妖獸・名器・符文</span>
               <div style="display:flex;gap:.4rem;margin-top:.45rem">
                 <input id="codexSearch" placeholder="搜尋…" style="flex:1;background:#0d0a08;color:var(--ink);border:2px solid var(--bronze-lo);padding:.45rem .6rem;font-family:inherit;font-weight:900;min-height:2.75rem"/>
-                <button type="button" id="codexSortBtn" style="min-height:2.75rem;padding:.4rem .7rem;background:#0d0a08;color:var(--gold);border:2px solid var(--bronze);font-weight:900">排序：名</button>
+                <button type="button" class="btn btn-xs btn-gold" id="codexSortBtn" style="min-height:2.75rem;padding:.4rem .7rem">排序：名</button>
               </div>
               <div class="codex-folders" id="codexFolders">
                 <button type="button" data-folder="all" class="on">全部</button>
@@ -1376,7 +1407,7 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
               <span class="px">HUNTING RECORD 獵績</span>
               <div id="recordBody">尚無獵績 — 第一獵等你開。</div>
               <div class="rec-btns"><button id="exportBtn" type="button">匯出 SAVE CODE</button><button id="importBtn" type="button">匯入</button></div>
-              <div id="saveCodeBox"><textarea id="saveCodeArea" placeholder="貼上 save code，按確認匯入"></textarea><button class="small-btn" id="importConfirmBtn" type="button">確認匯入</button></div>
+              <div id="saveCodeBox"><textarea id="saveCodeArea" placeholder="貼上 save code，按確認匯入"></textarea><button class="btn btn-sm btn-jade" id="importConfirmBtn" type="button">確認匯入</button></div>
               <div id="saveMsg" role="status"></div>
               <p class="dim" style="margin:.35rem 0 0;font-size:.72rem">匯出 code 可跨裝置還原獵績。</p>
             </div>
@@ -1384,7 +1415,7 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
             </div>
            </div>
            <div id="startDock" class="on">
-             <button class="big-btn" id="startBtn"><span data-i18n="start">開始夜獵</span> <span class="kh">[Enter]</span></button>
+             <button class="btn btn-lg btn-primary btn-float" id="startBtn"><span data-i18n="start">開始夜獵</span> <span class="kh">[Enter]</span></button>
            </div>
            <nav class="tab-bar" id="menuTabBar">
              <button type="button" data-mtab="camp" aria-label="營地" data-expr="⛺ 營地 CAMP — 整備・成長"><span class="ti nh-ico" data-icon="tent"></span><span class="tab-dot" id="dotCamp" style="display:none"></span></button>
@@ -1397,13 +1428,14 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
         </div>
 
         <!-- LEVEL UP DRAFT -->
-        <div class="overlay" id="draftOverlay" data-wave-p0="WAVE-P0-CAP">
+        <div class="overlay" id="draftOverlay" data-must-answer="pick one card to go on" data-wave-p0="WAVE-P0-CAP">
           <div class="plaque">
             <div class="px sub">LEVEL UP</div>
             <h2 data-i18n="draft_title">升級！揀一張</h2>
             <p class="dim" style="margin:0">世界已凍結 — 慢慢揀。㩒 <b>1–4</b> 或點按。</p>
             <div class="cards" id="draftCards"></div>
-            <button type="button" class="info-btn" id="draftBuildBtn" aria-label="睇流派（睇完返嚟 — 牌唔會變）" title="睇流派（睇完返嚟 — 牌唔會變）"><span class="nh-ico" data-icon="nodes"></span></button>
+            <div id="draftLesson" role="img" hidden></div>
+            <button type="button" class="btn btn-info btn-tool" id="draftBuildBtn" aria-label="睇流派（睇完返嚟 — 牌唔會變）" title="睇流派（睇完返嚟 — 牌唔會變）"><span class="nh-ico" data-icon="nodes"></span></button>
             <!-- NH-FTUE-FIX 追加2：漸進披露層 — 運勢／元素／概率／行囊解釋全部收喺呢度，㩒【睇流派】先展開；決策面唔再印段落 -->
             <div id="draftMeta">
             <div id="draftLuck" style="text-align:left;font-size:.85rem;line-height:1.6;margin-top:.4rem"></div>
@@ -1415,7 +1447,7 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
         </div>
 
         <!-- SHOP -->
-        <div class="overlay" id="shopOverlay" data-wave-p0="WAVE-P0-CAP">
+        <div class="overlay" id="shopOverlay" data-must-answer="choose next wave or go home" data-wave-p0="WAVE-P0-CAP">
           <div class="plaque">
             <div class="shop-head">
               <div style="text-align:left">
@@ -1430,12 +1462,12 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
             <div id="sealFinds" style="text-align:left;margin-top:.5rem"></div>
             <div id="extractRow" style="text-align:left;margin-top:.5rem;background:#1d1526;border:2px solid #6a4a8a;padding:.55rem .65rem;font-size:.82rem;line-height:1.6">
               <b style="color:#e8b4d8">提早返營 EXTRACTION</b>：而家返營，身上玉同已封存收穫全數入庫；未完成嘅波次／任務獎勵作廢，未封存收穫會失去。愈深愈肥 — 貪，係有價嘅。
-              <button class="big-btn bronze ico-btn" id="extractBtn" type="button" style="margin-top:.45rem" aria-label="提早返營 ・ 結算今局" title="提早返營 ・ 結算今局"><span class="nh-ico" data-icon="tent" data-size="24"></span></button>
+              <button class="btn btn-lg btn-bronze ico-btn" id="extractBtn" type="button" style="margin-top:.45rem" aria-label="提早返營 ・ 結算今局" title="提早返營 ・ 結算今局"><span class="nh-ico" data-icon="tent" data-size="24"></span></button>
             </div>
             <div id="attachRow" style="text-align:left;margin-top:.3rem"></div>
             <div class="shop-actions">
-              <button class="big-btn bronze ico-btn" id="rerollBtn" type="button" aria-label="換貨"></button>
-              <button class="big-btn ico-btn" id="nextWaveBtn" type="button" aria-label="下一波"><span class="nh-ico" data-icon="wave" data-size="24"></span><b id="nextWaveNum">2</b><span class="nh-ico" data-icon="play"></span> <span class="kh">[Enter]</span></button>
+              <button class="btn btn-lg btn-bronze ico-btn" id="rerollBtn" type="button" aria-label="換貨"></button>
+              <button class="btn btn-lg btn-primary ico-btn" id="nextWaveBtn" type="button" aria-label="下一波"><span class="nh-ico" data-icon="wave" data-size="24"></span><b id="nextWaveNum">2</b><span class="nh-ico" data-icon="play"></span> <span class="kh">[Enter]</span></button>
             </div>
             <div id="lockHint" style="font-size:.78rem;color:var(--gold);margin-top:.35rem;min-height:1em"></div><p class="dim" style="margin:.4rem 0 0">鍵盤：1-4 買貨 ・ R 換貨 ・ Enter/Space 下一波 ・ 每件貨有「鎖定」留到下間夜市</p>
           </div>
@@ -1449,23 +1481,23 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
             <h2 id="msTitle">陸吾討伐</h2>
             <p>守神既退，荒野更深處仲有更兇嘅嘢。<br/><b style="color:var(--gold)">夜獵繼續 — 無盡波次，而家先開始計深度。</b></p>
             <p class="dim" id="msStats">—</p>
-            <button class="big-btn" id="milestoneBtn">補給 ・ 繼續深入 →</button>
+            <button class="btn btn-lg btn-primary" id="milestoneBtn">補給 ・ 繼續深入 →</button>
           </div>
         </div>
 
         <!-- NIGHT'S END (wave 15 choice: bank a WIN or delve endless) -->
-        <div class="overlay" id="nightOverlay">
+        <div class="overlay" id="nightOverlay" data-must-answer="choose bank or go deeper">
           <div class="plaque">
             <div class="px sub" style="color:var(--gold)">NIGHT'S END ・ 夜盡</div>
             <h2>第 15 波守夜完成</h2>
             <p>天光將至 — 你可以收夜，將今夜全部收穫入庫，呢局計<b style="color:var(--jade-hi)">通夜勝利</b>；或者深入無盡，禍亂壓力逐步上升。</p>
-            <button class="big-btn" id="bankNightBtn" type="button">收夜 ・ 通夜 ✓</button>
-            <button class="big-btn bronze" id="delveBtn" type="button">深入 ・ 無盡繼續 →</button>
+            <button class="btn btn-lg btn-primary" id="bankNightBtn" type="button">收夜 ・ 通夜 ✓</button>
+            <button class="btn btn-lg btn-bronze" id="delveBtn" type="button">深入 ・ 無盡繼續 →</button>
           </div>
         </div>
 
         <!-- DEATH CHOICE (near-miss + one stone-continue per run) -->
-        <div class="overlay" id="deathOverlay">
+        <div class="overlay" id="deathOverlay" data-must-answer="choose revive or finish">
           <div class="plaque">
             <div class="px sub" style="color:var(--danger)">NEAR MISS</div>
             <h2 id="deathTitle">差一步</h2>
@@ -1473,10 +1505,10 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
             <div id="deathDelivery"></div>
             <p class="death-bark" id="deathBark"></p>
             <div id="deathTeach"></div>
-            <button class="big-btn" id="continueBtn" type="button">玉續一次</button>
-            <button class="big-btn" id="skyReviveBtn" type="button">天玉復活</button>
+            <button class="btn btn-lg btn-primary" id="continueBtn" type="button">玉續一次</button>
+            <button class="btn btn-lg btn-primary" id="skyReviveBtn" type="button">天玉復活</button>
             <div style="font-size:.74rem;color:var(--ink-dim);line-height:1.6;margin:.3rem 0">兩條續命路並存・唔衝突・各用一次：<b style="color:var(--ink)">玉續</b> — 返今波開頭・全血・敵人重置｜<b style="color:var(--ink)">天玉復活</b> — 原地全血・身周 170 清場（無掉落）・加 2 秒玉盾・唔返波頭。天玉係正式版 premium 貨幣，價錢印明「正式版價格」，唔會偷扣。</div>
-            <button class="big-btn bronze" id="finishBtn" type="button">收尾 ・ 睇結算</button>
+            <button class="btn btn-lg btn-bronze" id="finishBtn" type="button">收尾 ・ 睇結算</button>
           </div>
         </div>
 
@@ -1488,9 +1520,9 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
             <div class="tab-page on" id="ptabPage-main">
               <div id="pauseItems" style="margin-top:.35rem"></div>
               <div id="pauseStats" style="font-size:.88rem;line-height:1.75;margin-top:.3rem"></div>
-              <button type="button" class="info-btn" id="pauseInfoBtn" aria-label="詳情" aria-expanded="false" aria-controls="pauseDetail"><span class="nh-ico" data-icon="info"></span></button>
+              <button type="button" class="btn btn-info btn-tool" id="pauseInfoBtn" aria-label="詳情" aria-expanded="false" aria-controls="pauseDetail"><span class="nh-ico" data-icon="info"></span></button>
               <div id="pauseDetail" hidden></div>
-              <div class="pause-actions"><button class="big-btn bronze ico-btn" id="restartBtn2" type="button" data-i18n-aria="restart"><span class="nh-ico" data-icon="restart" data-size="24"></span></button><button class="big-btn ico-btn" id="resumeBtn" type="button" data-i18n-aria="resume"><span class="nh-ico" data-icon="play" data-size="28"></span> <span class="kh">[Tab]</span></button></div>
+              <div class="pause-actions"><button class="btn btn-lg btn-bronze ico-btn" id="restartBtn2" type="button" data-i18n-aria="restart"><span class="nh-ico" data-icon="restart" data-size="24"></span></button><button class="btn btn-lg btn-primary ico-btn" id="resumeBtn" type="button" data-i18n-aria="resume"><span class="nh-ico" data-icon="play" data-size="28"></span> <span class="kh">[Tab]</span></button></div>
             </div>
             <div class="tab-page" id="ptabPage-settings">
               <div class="px sub" style="margin-top:.2rem">SETTINGS 設定</div>
@@ -1523,7 +1555,7 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
             <div class="tab-page" id="ptabPage-map">
               <div class="px sub" style="margin-top:.2rem">WORLD 世界</div>
               <div id="pauseMapInfo" style="font-size:.86rem;line-height:1.75;margin-top:.3rem"></div>
-              <button class="small-btn" id="mapBtnPause" type="button">🗺️ 開啟世界地圖 [M]</button>
+              <button class="btn btn-sm btn-jade" id="mapBtnPause" type="button">🗺️ 開啟世界地圖 [M]</button>
             </div>
             <div class="tab-page" id="ptabPage-skills">
               <div class="px sub" style="margin-top:.2rem">SKILL POINTS 技能配點</div>
@@ -1553,7 +1585,7 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
             <canvas id="mapCanvas" width="300" height="300" style="width:100%;max-width:300px;display:block;margin:.4rem auto;border:2px solid var(--bronze-lo);image-rendering:pixelated"></canvas>
             <div id="mapList" style="text-align:left;font-size:.84rem;line-height:1.7"></div>
             <div id="mapLegend" style="text-align:left;font-size:.8rem;line-height:1.7;border:2px solid var(--bronze-lo);padding:.45rem .6rem;margin-top:.4rem"><b style="color:var(--gold)">圖例</b>：<span style="color:#e0503c">■ 紅圈</span> 巢穴警戒圈 — 企入即引出守巢者（危險）・<span style="color:#f2c94c">■ 金</span> 營地／營火 — 安全，唔出怪・<span style="color:#f2a03c">■ 橙</span> 火坑 — 燃起後安全＋回復・<span style="color:#9adbe8">■ 藍</span> 傳送石 — 已發現巢穴先有</div>
-            <button class="big-btn" id="mapCloseBtn">返回 [M]</button>
+            <button class="btn btn-lg btn-primary" id="mapCloseBtn">返回 [M]</button>
           </div>
         </div>
 
@@ -1569,13 +1601,13 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
             <div id="pvpList"></div>
             <div class="px sub" style="margin-top:.8rem">REAL PVP 真・即時 PvP</div>
             <p class="dim" style="font-size:.82rem">真人即時對戰、大型攻城戰需要專用後端同步——<b style="color:var(--gold)">開發中</b>，正式版開放。呢個 prototype 唔會扮有真人對戰：你打嘅影子，全部係有名有姓嘅流派 AI。</p>
-            <button class="big-btn bronze" id="pvpRealBtn" type="button" disabled style="opacity:.55">真・即時對戰 — 開發中（正式版）</button>
-            <button class="big-btn" id="pvpBackBtn" type="button">返回營地</button>
+            <button class="btn btn-lg btn-bronze" id="pvpRealBtn" type="button" disabled style="opacity:.55">真・即時對戰 — 開發中（正式版）</button>
+            <button class="btn btn-lg btn-primary" id="pvpBackBtn" type="button">返回營地</button>
           </div>
         </div>
 
         <!-- END -->
-        <div class="overlay" id="endOverlay" data-wave-p0="WAVE-P0-CAP">
+        <div class="overlay" id="endOverlay" data-must-answer="result screen, the run is over" data-wave-p0="WAVE-P0-CAP">
           <div class="plaque">
             <div class="px sub" id="endKicker">RUN COMPLETE</div>
             <h2 id="endTitle">夜獵告終</h2>
@@ -1609,11 +1641,11 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
               </div>
             </div>
             <div class="end-actions">
-              <button class="small-btn" id="copyShareBtn" type="button">複製戰績 [S]</button>
-              <button class="small-btn" id="infoToggleBtn" type="button">ⓘ 詳情 INFO</button>
+              <button class="btn btn-sm btn-jade" id="copyShareBtn" type="button">複製戰績 [S]</button>
+              <button class="btn btn-sm btn-jade" id="infoToggleBtn" type="button">ⓘ 詳情 INFO</button>
             </div>
             <div id="shareMsg" style="font-size:.78rem;color:var(--jade-hi);min-height:1em;margin-top:.3rem"></div>
-            <button class="big-btn" id="restartBtn"><span data-i18n="again">再嚟一局</span> <span class="kh">[R]</span></button>
+            <button class="btn btn-lg btn-primary" id="restartBtn"><span data-i18n="again">再嚟一局</span> <span class="kh">[R]</span></button>
             <p class="dim" style="margin:.35rem 0 0">R 即刻重開 ・ S 複製戰績</p>
           </div>
         </div>
@@ -1624,19 +1656,19 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
             <div class="px sub" style="color:var(--gold)">DETAIL ・ 詳細卡（長按開啟）</div>
             <h2 id="detailTitle">詳細</h2>
             <div id="detailBody"></div>
-            <button class="big-btn bronze" id="detailCloseBtn" type="button">關閉 ✕</button>
+            <button class="btn btn-lg btn-bronze" id="detailCloseBtn" type="button">關閉 ✕</button>
           </div>
         </div>
       </div>
       <!-- NH-FTUE-FIX：FTUE 教學 pill（#stage 直接子層 — 疊喺所有 overlay 之上、唔同中央公告重疊） -->
-      <div id="tutBar" aria-live="polite"><span id="tutPillText"></span><button type="button" id="tutSkipBtn">跳過教學</button></div>
+      <div id="tutBar" aria-live="polite"><span id="tutPillText"></span><button type="button" class="btn btn-jade" id="tutSkipBtn">跳過教學</button></div>
     </div>
 <script async src="https://cdn.jsdelivr.net/npm/pixi.js@7.4.2/dist/pixi.min.js"></script>
 <!-- STRUCT-SPLIT 2026-12-15: main script split to nh-a/nh-b/nh-c.js (25MiB Pages limit); load order a->b->c, census counts html+all three -->
 <script src="/play/nh-fx.js" defer></script>
-<script src="/play/nh-a.js"></script>
+<script src="/play/nh-a.js?v=20261228b"></script>
 <script src="/play/nh-b.js"></script>
-<script src="/play/nh-c.js"></script>
+<script src="/play/nh-c.js?v=20261228c"></script>
 <script>
 /* PWA — service worker 註冊：guarded + failure-silent，註冊失敗／唔支援都絕不影響遊戲本體 */
 if("serviceWorker" in navigator){ try{ navigator.serviceWorker.register("/sw.js").catch(function(){}); }catch(e){} }
