@@ -196,5 +196,13 @@ check(len(maps) == 10 and len(hashes) == 10, f"10 distinct silhouette maps ({len
 for marker in ["CLASS_SPR","classSprite","drawClassSprite","paper-doll"]:
     check(marker in html, f"silhouette system marker {marker}")
 
+# Poteto budget gate (2026-12-28): first download gz <=200KB, stretch 124KB; 超 = fail
+import gzip as _gz
+_gz_size=len(_gz.compress(html.encode("utf-8"),9))
+check(_gz_size<=200_000,f"Poteto budget: index.html gz {_gz_size} <= 200KB (stretch 124KB)")
+for marker in ["tipQueue","tipPump","S.caveOpen","Boss 洞穴","xpNext:25","summoner:{","elite?5:1","⏱ 時間","☠ 擊殺","✨ 經驗","initSeed","rngSpawn","rngLoot","shareChallenge","嚴謹挑戰","寬鬆挑戰"]:
+    check(marker in html,f"poteto marker {marker}")
+check('showTip("stage","🏁 打贏 boss' not in html,"no consecutive tutorial at start")
+
 print(f"\n{'GATE PASS — 可以部署' if not fails else f'GATE FAIL — 擋部署，{len(fails)} 項唔過'}")
 sys.exit(1 if fails else 0)
