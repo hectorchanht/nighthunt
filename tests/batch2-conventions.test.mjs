@@ -7,8 +7,8 @@ const html = playSrc("index.html");
 const js = playSrc("nh-c.js");
 
 test("boot: title is first paint, menu never default-visible", () => {
-  assert.ok(html.includes('<div class="overlay on" id="titleOverlay">'));
-  assert.ok(!html.includes('<div class="overlay on" id="menuOverlay">'));
+  assert.ok(html.includes('<div class="overlay on" id="titleOverlay"'));
+  assert.ok(!html.includes('<div class="overlay on" id="menuOverlay"'));
   assert.ok(html.includes('class="nh-booting"'));
   assert.match(html, /html\.nh-booting \.overlay:not\(#titleOverlay\)\{display:none!important\}/);
 });
