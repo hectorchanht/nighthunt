@@ -1,56 +1,54 @@
 # Night Hunt
 
-**[繁體中文](README.md) | [English](README.en.md)**
+**JadeFall series (玉降系列)** — Night Hunt is one entry in the JadeFall series (series name first, game name after: `JadeFall 系列 — 夜獵 Night Hunt`). Shared canon, core monsters/elements, art bible and pixel-fx live at series level, not in this repo.
 
-**JadeFall series (玉降系列)** — Night Hunt 是 JadeFall 系列其中一作（系列名在前，遊戲名在後：`JadeFall 系列 — 夜獵 Night Hunt`）。共用 canon、核心怪物／元素、art bible 及 pixel-fx 均置於系列層面，不在此 repo。
+Live site files for https://nighthunt.dawnstudio.app/ — this repo is the deploy source.
 
-此為 https://nighthunt.dawnstudio.app/ 的線上網站檔案，此 repo 即 deploy 來源。
-
-**Pipeline（自 2026-11-30 起，G1）：** Cloudflare Pages 已透過 git 連接此 repo；每次 push 到 `main` 均自動 deploy。推出新 build 的方法：匯出 artifact，將檔案寫入本機 dist mirror，然後以下列指令 push：
+**Pipeline (since 2026-11-30, G1):** Cloudflare Pages is git-connected to this repo; every push to `main` auto-deploys. To ship a new build: export the artifact, write the files into the local dist mirror, then push with
 
     ~/workspace/venvs/deploy/bin/python ~/workspace/game-sites/gh-push-dist.py nighthunt <dist-dir> "<message>"
 
-切勿直接上載（direct upload）此項目（連接 git 的項目會拒絕 pages-deploy-dir.py）。
-Baseline commit = 2026-11-30 線上網站的 snapshot，每個 byte 均相同。
+Do NOT direct-upload this project (pages-deploy-dir.py is rejected on git-connected projects).
+Baseline commit = byte-identical snapshot of the live site on 2026-11-30.
 
-**經 scope gate 推出（2026-12-25）。** 同一時間只可有一個 writer。修改之前先申報該 wave 會改動什麼，再由 gate 負責 push：
+**Ship through the scope gate (2026-12-25).** One writer at a time. Declare what the wave changes before editing, then let the gate push:
 
     S=~/agent-board/tools/scope-gate/scope.js
     node $S declare --op <ticket> --root <worktree> --plan '<path>=<reason>' --ship
     node $S ship <grant>
 
-若 wave 觸及未申報的檔案，或建基於舊 base，gate 會將其攔下（2026-11-30 曾有此類匯出抹去線上的 startflow wave）；gate 會執行 `tests/`、push，然後比對線上的 bytes。在 Mac 上，直接 push 到 `main` 會被 hook 拒絕。Muse VM 上的 `gh-push-dist.py` 尚未經過此 gate：使用之前，dist 須以 `origin/main` 為 base。Runbook：agent-board `docs/runbooks/scope-gate.md`。
+It stops a wave that touches an undeclared file, or that was built on an old base (on 2026-11-30 such an export wiped the live startflow wave), runs `tests/`, pushes, then compares the live bytes. On the Macs a direct push to `main` is refused by a hook. `gh-push-dist.py` on the Muse VM does not pass the gate yet: before using it, base the dist on `origin/main`. Runbook: agent-board `docs/runbooks/scope-gate.md`.
 
-## zh-Hant 字體 gate（2026-12-13）
+## zh-Hant script gate (2026-12-13)
 
-`play/index.html` 是 zh-Hant 頁面：其中文文字若出現簡體專用字（以「泞」代「濘」、以「揾」代「搵」等），即屬洩漏。
+`play/index.html` is a zh-Hant page: a Simplified-only character in its Chinese text (泞 for 濘, 揾 for 搵, …) is a leak.
 
     cd tests && npm install && npm test        # gate: visible HTML + every Chinese string in the game code
     node tools/zh-hant-fix.mjs play/index.html # fix: converts exactly what the lint reports
 
-兩者均使用 `@dawn-studio/zh-convert`（`findScriptLeaks` / `zh-leak-lint`），並共用同一個 view（`tests/zh-hant-view.mjs`），該 view 不會觸及日文及韓文文字（体 残 黄 温 静 均為正確的 shinjitai）。False positive 須在 lib 內修正，永不在此另設本地對照表。
+Both use `@dawn-studio/zh-convert` (`findScriptLeaks` / `zh-leak-lint`) over one shared view (`tests/zh-hant-view.mjs`) that leaves Japanese and Korean text alone (体 残 黄 温 静 are correct shinjitai). A false positive is fixed in the lib, never with a local table here.
 
-**Wave 匯出必須先通過 gate，方可作 mirror push**：mirror push 會整個取代 `play/index.html`，過往亦曾刪去 `tests/`（focus-lock，ce46b8a）。先對匯出的檔案執行 fixer，再執行 gate，然後 push；dist mirror 內須保留 `tests/` 及 `tools/`（以及 `.github/` 和下文四個 publish guard 檔案）。
+**Wave exports must run the gate before the mirror push** — a mirror push replaces `play/index.html` wholesale and has deleted `tests/` before (focus-lock, ce46b8a). Run the fixer on the exported file, then the gate, then push; keep `tests/` and `tools/` in the dist mirror (and `.github/`, and the four publish guard files below).
 
-**後備防線：** `.github/workflows/zh-gate.yml` 於每次 push（包括 wave 匯出）執行同一個 gate，若洩漏重現或 gate 檔案遭移除即轉紅。它無法阻止 push，因為 Cloudflare Pages 會自行 deploy `main`；故一旦轉紅，即須執行 fixer，再 push 一次。
+**Backstop:** `.github/workflows/zh-gate.yml` runs the same gate on every push (wave exports included) and turns red if a leak is back or the gate files were dropped. It cannot stop the push — Cloudflare Pages deploys `main` on its own — so a red run means: run the fixer, push again.
 
-## 發布 allowlist（2026-12-25）
+## Publish allowlist (2026-12-25)
 
-Cloudflare Pages 會上載整個 repo；只有 `_routes.json` 的 `exclude` 所列路徑會對外提供，其餘一律由 `functions/_middleware.js` 回應 404（此 README、`tests/`、`tools/`、`.github/`）。
+Cloudflare Pages uploads this whole repo; only the paths in `_routes.json` `exclude` are served, `functions/_middleware.js` answers 404 for the rest (this README, `tests/`, `tools/`, `.github/`).
 
-**Mirror push 必須保留以下四個檔案：** `_routes.json`、`functions/_middleware.js`、`dawn-publish.json`、`.github/workflows/dawn-publish.yml`。欠缺前三者，網站便會再次對外提供整個 repo。
+**A mirror push must keep these four files:** `_routes.json`, `functions/_middleware.js`, `dawn-publish.json`, `.github/workflows/dawn-publish.yml`. Without the first three the site serves the whole repo again.
 
-新增或移除網站檔案（`play/` 以外）時，須在 push 之前重新產生 allowlist，否則新檔案在線上網站會是 404。
+New or removed site file (outside `play/`): regenerate the allowlist before the push, or the new file is a 404 on the live site.
 
     curl -fsSLo /tmp/dawn-publish.mjs https://raw.githubusercontent.com/hectorchanht/dawn-studio/main/lib/dawn-publish/v1/dawn-publish.mjs
     node /tmp/dawn-publish.mjs sync . && node /tmp/dawn-publish.mjs check .
 
-`dawn-publish` workflow 會檢查每次 push、branch preview 及線上網站。此 guard 為共用：須在 dawn-studio 的 `lib/dawn-publish` 修改，永不在此修改。
+The `dawn-publish` workflow checks every push, the branch preview and the live site. The guard is shared: change it in dawn-studio `lib/dawn-publish`, never here.
 
-## 巢穴特效（pixelfx）
+## Lair effects (pixelfx)
 
-`play/nh-fx.js` 由 `tools/nh-fx/` build 而成（vendored pixelfx，MIT，鎖定 commit 5294518）：`node tools/nh-fx/build.mjs`。沒有它，遊戲仍可運行。Mirror push 必須保留 `play/nh-fx.js` 及 `tools/nh-fx/`。
+`play/nh-fx.js` is built from `tools/nh-fx/` (vendored pixelfx, MIT, pinned commit 5294518): `node tools/nh-fx/build.mjs`. The game runs without it. A mirror push must keep `play/nh-fx.js` and `tools/nh-fx/`.
 
 ## Start-flow gate
 
-`cd tests && node --test start-flow.test.mjs` 會在 headless Chrome 中由頭開始遊玩一次（可用 `CHROME_BIN` 覆寫）；加上 `NH_URL=https://nighthunt.dawnstudio.app/` 即可檢查已 deploy 的遊戲。
+`cd tests && node --test start-flow.test.mjs` plays a fresh start in headless Chrome (`CHROME_BIN` to override); add `NH_URL=https://nighthunt.dawnstudio.app/` to check the deployed game.
