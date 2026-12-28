@@ -4607,11 +4607,10 @@ function claimMission(listName, idx){
      - 融合行：FUSION_ELEMENTS 嘅 key（liao／rong／ci／lei／wuzhang）
      - 形態：FORM_ICON 嘅 key（環繞／地效／脈衝／連鎖／斬擊／追蹤／投射）
    字典總數 = glyphDict().length（即三表合併・讀同一常數，唔寫死）。
-   落旗時機（只此兩處・in-context 教學段完成嗰刻，見 openDraft 揀牌 handler）：
-     ① FTUE 步5（draft 揀牌完成）→ 教今次 offered 卡出現過嘅元素 id＋形態 id；
-     ② 首次 draft 教學段（draftTeach banner・跳過 FTUE 嘅玩家都經呢段）揀牌完成 → 同上。
+   落旗時機（只此一處・openDraft 揀牌 handler）：教學 draft（首次 draft，或 JIT draft 提示在場／排隊中）揀牌嗰刻，
+     #draftLesson 真係喺畫面上 → 記低嗰行出過嘅 glyph；行唔喺畫面 → 一個都唔記（draftLessonSeen）。
    冇 glyph 教學內容嘅步（步1–4／步6）唔落旗。圖鑑入面嘅 glyph 對照表（五行矩陣等）只供玩家
-   自己翻查，唔算「教」— renderCodex／識字進度面永不落旗，旗只嚟自上面兩段 in-context 教學。
+   自己翻查，唔算「教」— renderCodex／識字進度面永不落旗，旗只嚟自上面嗰行 in-context 教學。
    已識唔重教：glyphTeachSegment(ids) 只回未識嗰啲；全識 → show=false（嗰段自動跳過＝當已展示，
    FTUE 步本身嘅完成判定唔俾跳過卡住 — 步5 照樣靠揀牌完成）。 */
 function glyphIdKnown(id){ if(!id||typeof id!=="string") return false; if(ELEMENTS[id]||FUSION_ELEMENTS[id]) return true; try{ return !!FORM_ICON[id]; }catch(e){ return false; } } /* FORM_ICON 喺檔尾先定義 — 首次 loadSave 經 normalizeSave 行到呢度嗰陣佢未初始化，try/catch 兜住（嗰刻 literacy 必然係空，唔會誤殺） */
@@ -8287,6 +8286,14 @@ function draftRemedy(chosen){ /* 死 draft 永遠唔准發生（Hector 實測：
   G.jade+=15; dmgNum(G.player.x, G.player.y-58, "呢張攞唔到 — 化作補給 +15 玉", "#c9b894", true); sfx.buy(); updateHUD();
   return true;
 }
+/* NH-GLYPH-LIT: the lesson line under the cards — icons only (icon law), the words are its aria-label. Shown on a teaching draft, gone on every later one. */
+function drawDraftLesson(){ const el=$("draftLesson"); if(!el) return;
+  const teaching=!!G._draftTeach||!!(G.jit&&(G.jit.active==="draft"||G.jit.queue.indexOf("draft")>=0));
+  const seg=glyphTeachSegment(teaching?draftOfferGlyphIds(G.draftOffered):[]); G._litSeg=seg; el.hidden=!seg.show;
+  const marks=glyphDict().filter(d=>seg.fresh.indexOf(d.id)>=0);
+  el.innerHTML=seg.show?'<span class="nh-ico">'+iconSvg("book",18)+'</span>'+marks.map(d=>'<span class="gchip" style="border-color:'+d.col+';color:'+d.col+'">'+d.glyph+'</span>').join(""):"";
+  el.setAttribute("aria-label", t("lit_new")+"："+marks.map(d=>(elemDefOf(d.id)||{name:d.id}).name).join("・")); }
+function draftLessonSeen(){ const el=$("draftLesson"), r=el&&el.getBoundingClientRect(); return r&&r.height>0&&r.top>=0&&r.bottom<=innerHeight+1&&G._litSeg?G._litSeg.fresh:[]; } /* the marks the player can see right now; none when the line is off screen */
 const DRAFT_OPEN_MS = 0; /* NH-FTUE-FIX 追加3：draft 開面過渡 = 0ms — timeScale 即刻到位，唔准慢鏡 ramp／ease 拖沓 */
 const DRAFT_FACE_TEXT_MAX = 80; /* NH-FTUE-FIX 追加2：draft 決策面可見非卡文字上限（字元）— 標題＋一行提示＋流派掣，解釋一律入披露層；harness draft.face 對照 */
 function openDraft(){
@@ -8297,16 +8304,15 @@ function openDraft(){
   if(!G.draftOffered) G.draftOffered=draftOfferNew(); /* 牌一出就鎖定：睇流派來回唔重擲 */
   if(!(SAVE.firsts&&SAVE.firsts.draftTeach)){ if(!SAVE.firsts) SAVE.firsts={}; SAVE.firsts.draftTeach=1; persistSave(); G._draftTeach=true; } /* 草稿首次教學：喺 draftLuck 行前面印明點揀 */
   { const lk=luckOf(); const dl=$("draftLuck"); if(dl) dl.innerHTML=(G._draftTeach?("<b style='color:#7df0bb'>揀牌 — 先教後考</b>：升級獎勵，三揀一（有時四揀一）；㩒一張即刻生效成局，唔使留返之後。揀完返戰場。<br/>"):"")+"運勢 <b style='color:var(--gold)'>"+lk.total+"</b>（通夜 +"+lk.base+"・今局運星 +"+lk.run+"）— 第 4 選出現率 <b style='color:var(--gold)'>"+Math.round(fourthChance(lk.total)*100)+"%</b>"+(G.draftOffered.length>=4?" <span class='pill sm' style='border-color:var(--gold);color:var(--gold)'>今次出咗第 4 選！</span>":"")+"<br/><span style='color:var(--ink-dim)'>提升運勢，增加攞到 4 個選擇嘅機會。</span>"; }
-  { const seg=glyphTeachSegment(draftOfferGlyphIds(G.draftOffered)); G._litSeg=seg; if(seg.show && (G._draftTeach || (G.jit&&G.jit.active==="draft"))){ const dl2=$("draftLuck"); if(dl2){ const gm={}; glyphDict().forEach(d=>{ gm[d.id]=d; }); dl2.innerHTML+="<br/>"+t("lit_new")+"：" + seg.fresh.map(id=>{ const d=gm[id]; return d?('<span class="gchip" style="border-color:'+d.col+';color:'+d.col+'">'+d.glyph+'</span>'):""; }).join(""); } } } /* NH-GLYPH-LIT：教學段只教未識嘅 glyph（用 glyph 本身呈現）；全識 → seg.show=false，新字段成段跳過（＝當已展示，唔卡步5 完成判定） */
+  drawDraftLesson();
   { const dp=$("draftPips"); if(dp){ const counts=heldElementCounts(); const committed=committedElements(); dp.innerHTML = Object.keys(ELEMENTS).map(el=>'<span style="margin-right:.5rem;color:'+ELEMENTS[el].col+'">'+ELEMENTS[el].name+" "+"●".repeat(counts[el]||0)+"○".repeat(Math.max(0,3-(counts[el]||0)))+'</span>').join("") + '<span style="color:var(--ink-dim)">已-commit 元素線 '+committed.length+'/3 — Tier 3 要先有 Tier 1｜概率：進化必出・Super 入池 50%・專精紋 45%・其餘均等</span>'; } }
   const bp=$("draftBuildPanel"); if(bp) bp.style.display="none"; { const dm2=$("draftMeta"); if(dm2) dm2.classList.remove("on"); } /* 每次開面：披露層收起，決策面保持乾淨 */
  { const bd=$("bagPanelDraft"); if(bd) bindBagPanel(bd);} /* 主動欄行囊：波次之間換入場（共用 bagPanelHtml） */
   const box=$("draftCards"); box.innerHTML=""; draftBtns=[];
   { const offered=G.draftOffered; if(offered.some(i=>i.kind==="weapon"||i.kind==="evo") && SAVE.flags && !SAVE.flags.score){ SAVE.flags.score=true; persistSave(); }
   offered.forEach((it,idx)=>{ const el=draftCardEl(it, idx, chosen=>{
-    const litTeach=(G.jit&&(G.jit.active==="draft"||G.jit.queue.indexOf("draft")>=0))||!!G._draftTeach; /* NH-GLYPH-LIT：今次揀牌屬唔屬教學段（JIT draft 提示在場／排隊中／首次 draft 教學）— 要喺 jitDone 清走 active／queue 之前讀 */
+    teachGlyphs(draftLessonSeen()); /* NH-GLYPH-LIT：落旗 — 只記今次教學行真係喺畫面出過嘅 glyph；要喺 jitDone／hideAll 之前讀 */
     G.tutPicks=(G.tutPicks||0)+1; if(G.jit && (G.jit.active==="draft" || G.jit.queue.indexOf("draft")>=0)) jitDone("draft"); /* NH-JIT ②：真係揀咗一張 = draft 提示完成（teach-by-doing）— 提示排隊期間（俾 move 提示佔住嗰陣）已經揀咗牌，嗰課算學咗，唔准之後再彈出嚟重教 */
-    if(litTeach) teachGlyphs(draftOfferGlyphIds(offered)); /* NH-GLYPH-LIT：落旗 — 今次 offered 卡出現過嘅元素 id＋形態 id 入 SAVE.literacy（{ glyphId: true }） */
     missionEvent("draft", {});
     G._draftTeach=false; const _axesBefore=hunterAxes();
     if(applyItem(chosen)===false && !draftRemedy(chosen)) return; /* 補救都完成唔到先唔消耗揀牌（draftRemedy 設計上永遠完成） */

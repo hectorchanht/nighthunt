@@ -973,6 +973,9 @@ body.nh-prep-open #prepToggle{border-color:var(--gold);color:var(--gold)}
 #itemSheet .is-row button:not(.btn-lg){background:#14100c;border:2px solid var(--bronze-lo);color:var(--ink)}
 #itemSheet .is-row .btn-lg{display:flex;align-items:center;justify-content:center;gap:.4rem;margin:0;padding:.4rem .5rem;font-size:1rem;letter-spacing:.04em;white-space:nowrap}
 #draftCards .card{flex:1 0 auto!important;max-height:9rem;overflow:visible}
+/* first-draft lesson: sticks to the bottom edge, so it is in view even when four cards scroll */
+#draftLesson{position:sticky;bottom:calc(-.7rem - env(safe-area-inset-bottom,0px));z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.35rem;margin-top:.45rem;padding:.35rem 0;background:var(--panel);color:var(--gold)}
+#draftLesson .gchip{margin:0}
 /* night market: one row per item, price at the row end */
 #shopCards{grid-template-columns:1fr}
 #shopCards .card{flex-direction:row;align-items:center;gap:.6rem;width:100%;min-height:4.4rem;padding:.5rem .55rem;overflow:visible}
@@ -1431,6 +1434,7 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
             <h2 data-i18n="draft_title">升級！揀一張</h2>
             <p class="dim" style="margin:0">世界已凍結 — 慢慢揀。㩒 <b>1–4</b> 或點按。</p>
             <div class="cards" id="draftCards"></div>
+            <div id="draftLesson" role="img" hidden></div>
             <button type="button" class="btn btn-info btn-tool" id="draftBuildBtn" aria-label="睇流派（睇完返嚟 — 牌唔會變）" title="睇流派（睇完返嚟 — 牌唔會變）"><span class="nh-ico" data-icon="nodes"></span></button>
             <!-- NH-FTUE-FIX 追加2：漸進披露層 — 運勢／元素／概率／行囊解釋全部收喺呢度，㩒【睇流派】先展開；決策面唔再印段落 -->
             <div id="draftMeta">
@@ -1664,7 +1668,7 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
 <script src="/play/nh-fx.js" defer></script>
 <script src="/play/nh-a.js?v=20261228b"></script>
 <script src="/play/nh-b.js"></script>
-<script src="/play/nh-c.js?v=20261228b"></script>
+<script src="/play/nh-c.js?v=20261228c"></script>
 <script>
 /* PWA — service worker 註冊：guarded + failure-silent，註冊失敗／唔支援都絕不影響遊戲本體 */
 if("serviceWorker" in navigator){ try{ navigator.serviceWorker.register("/sw.js").catch(function(){}); }catch(e){} }

@@ -23,7 +23,7 @@ test('first draft: the lesson shows the same form icon as the card it explains',
   const r = await js(`SAVE.totals.runs=5; SAVE.tut.state="done"; SAVE.skills.unlocked=skillChainIds(); newGame(); launchRun(); hideAll(); G.mode="play";
     SAVE.literacy={}; SAVE.firsts={}; const key=Object.keys(WEAPONS).find(k=>weaponForm(k)==="環繞"); G.draftOffered=[{kind:"weapon",key,name:WEAPONS[key].name,col:"#fff",glyph:"",ds:""}]; openDraft();
     const shapes=q=>[...document.querySelectorAll(q)].map(s=>s.innerHTML); const want=document.createElement("div"); want.innerHTML=iconSvg(FORM_ICON["環繞"],16);
-    return {want:want.firstChild.innerHTML, lesson:shapes("#draftLuck .gchip svg"), card:shapes("#draftCards .gchip svg"), text:document.getElementById("draftLuck").textContent}`)
+    return {want:want.firstChild.innerHTML, lesson:shapes("#draftLesson .gchip svg"), card:shapes("#draftCards .gchip svg"), text:document.getElementById("draftLesson").textContent}`)
   assert.ok(r.lesson.includes(r.want), 'the lesson draws the form icon')
   assert.ok(r.card.includes(r.want), 'the card wears the same icon')
   if (process.env.NH_SHOTS) await page.screenshot(`${process.env.NH_SHOTS}/form-lesson.png`)
@@ -45,13 +45,52 @@ test('first draft: for every element the lesson shows exactly the marks on the c
       G.draftOffered=[{kind:"weapon",key,name:WEAPONS[key].name,col:"#fff",glyph:"",ds:""}]; openDraft();
       const marks=q=>[...document.querySelectorAll(q)].map(c=>{const s=c.querySelector("svg"); return s?s.innerHTML:"text:"+c.textContent}).sort();
       const want=document.createElement("div"); want.innerHTML=iconSvg(ELEM_ICON[${JSON.stringify(e)}],16);
-      return {label:cardLabel(G.draftOffered[0]), name:(ELEMENTS[${JSON.stringify(e)}]||FUSION_ELEMENTS[${JSON.stringify(e)}]).name, want:want.firstChild.innerHTML, lesson:marks("#draftLuck .gchip"), card:marks("#draftCards .tag-corner .gchip")}`)
+      return {label:cardLabel(G.draftOffered[0]), name:(ELEMENTS[${JSON.stringify(e)}]||FUSION_ELEMENTS[${JSON.stringify(e)}]).name, want:want.firstChild.innerHTML, lesson:marks("#draftLesson .gchip"), card:marks("#draftCards .tag-corner .gchip")}`)
     assert.ok(r, `${e}: a weapon carries it`)
     if (process.env.NH_SHOTS) await page.screenshot(`${process.env.NH_SHOTS}/lesson-${e}.png`)
     assert.ok(r.card.includes(r.want), `${e}: the card wears the element icon`)
     assert.ok(r.label.split(' ・ ').includes(r.name), `${e}: the card's spoken name says the same element`)
     assert.deepEqual(r.lesson, r.card, `${e}: lesson marks = card marks`)
   }
+})
+
+// A draft with no press on the details button. onScreen = every lesson mark is painted, inside the window, nothing on top of it.
+const draft = (setup, n = 3) => `SAVE.totals.runs=5; SAVE.tut.state="done"; SAVE.skills.unlocked=skillChainIds(); newGame(); launchRun(); hideAll(); G.mode="play"; G.pendingLevels=1; SAVE.literacy={}; SAVE.firsts={}; ${setup};
+  G.draftOffered=["環繞","連鎖","斬擊","追蹤"].slice(0,${n}).map(f=>{const key=Object.keys(WEAPONS).find(k=>weaponForm(k)===f); return {kind:"weapon",key,name:WEAPONS[key].name,col:"#fff",glyph:"",ds:""}}); openDraft();`
+const SEEN = `const offered=draftOfferGlyphIds(G.draftOffered).sort(); const chips=[...document.querySelectorAll("#draftLesson .gchip")];
+  const onScreen=chips.length>0&&chips.every(c=>{const r=c.getBoundingClientRect(); return r.width>0&&r.top>=0&&r.left>=0&&r.bottom<=innerHeight&&r.right<=innerWidth&&c.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))});`
+const PICK = `document.querySelector("#draftCards .card").click(); document.getElementById("isConfirm").click(); const learned=Object.keys(SAVE.literacy).sort();`
+
+test('first draft: the lesson is on screen without a press, and the pick marks exactly what it showed', async () => {
+  for (const [height, n] of [[640, 3], [640, 4], [568, 4]]) {
+    await page.send('Emulation.setDeviceMetricsOverride', { width: 320, height, deviceScaleFactor: 1, mobile: true })
+    await js(draft('', n)); await new Promise(r => setTimeout(r, 900)) // the plaque slides in first
+    const open = await js(`${SEEN} return {onScreen, marks:chips.length, offered, label:document.getElementById("draftLesson").getAttribute("aria-label"), details:getComputedStyle(document.getElementById("draftMeta")).display}`)
+    if (process.env.NH_SHOTS) await page.screenshot(`${process.env.NH_SHOTS}/first-${height}-${n}.png`)
+    assert.equal(open.details, 'none', 'the details stay closed')
+    assert.equal(open.onScreen, true, `320x${height}, ${n} cards: the lesson is in view`)
+    assert.equal(open.marks, open.offered.length)
+    assert.match(open.label, /新字/)
+    assert.deepEqual((await js(`${PICK} return {learned}`)).learned, open.offered)
+  }
+  await page.send('Emulation.setDeviceMetricsOverride', { width: 320, height: 640, deviceScaleFactor: 1, mobile: true })
+})
+
+test('a lesson that waits behind another hint is still shown and marked', async () => {
+  await js(draft('SAVE.firsts.draftTeach=1; SAVE.tut={state:"active",step:1,jit:{}}; G.jit.active="move"; G.jit.queue=["draft"]')); await new Promise(r => setTimeout(r, 900))
+  const r = await js(`${SEEN} ${PICK} return {onScreen, offered, learned}`)
+  assert.equal(r.onScreen, true)
+  assert.deepEqual(r.learned, r.offered)
+})
+
+test('a lesson that is not on screen marks nothing', async () => {
+  const r = await js(`${draft('')} const el=document.getElementById("draftLesson"); if(el) el.style.display="none"; ${PICK} if(el) el.style.display=""; return {learned}`)
+  assert.deepEqual(r.learned, [])
+})
+
+test('later drafts carry no lesson line and mark nothing', async () => {
+  const r = await js(`${draft('SAVE.firsts.draftTeach=1')} const el=document.getElementById("draftLesson"); const h=el?el.getBoundingClientRect().height:-1; ${PICK} return {h, learned}`)
+  assert.deepEqual(r, { h: 0, learned: [] })
 })
 
 test('literacy panel: every learned mark is drawn, none is a character', async () => {
