@@ -2,18 +2,12 @@
 // conv-484/485: one registered glyph per meaning, no private map). Real Chrome at 320x640; NH_URL=https://… judges a deployed copy.
 import { test, before, after } from 'node:test'
 import assert from 'node:assert/strict'
-import { root } from './lib/play-src.mjs'
-import { openPage, serveDir } from './lib/cdp.mjs'
+import { openPlay } from './lib/play-page.mjs'
 
 const FORMS = ['環繞', '地效', '脈衝', '連鎖', '斬擊', '追蹤', '投射'] // save keys: SAVE.literacy already holds them, never rename
-let srv, page
-const js = body => page.evaluate(`JSON.stringify((()=>{${body}})()??null)`).then(JSON.parse)
-before(async () => {
-  srv = process.env.NH_URL ? { url: process.env.NH_URL, close () {} } : await serveDir(root)
-  page = await openPage(srv.url.replace(/\/(play\/)?$/, '') + '/play/', { width: 320, height: 640 })
-  await page.waitFor('document.readyState==="complete" && window.__nhReady')
-}, { timeout: 90000 })
-after(async () => { await page?.close(); srv?.close() })
+let game, page, js
+before(async () => { game = await openPlay(); ({ page, js } = game) }, { timeout: 90000 })
+after(() => game?.close())
 
 test('every form is taught with a real icon, and no form is lost from the save', async () => {
   const r = await js(`const d=Object.fromEntries(glyphDict().map(x=>[x.id,x.glyph])); const shape=h=>(h.match(/<svg[^>]*>(.*)<\\/svg>/)||[])[1];

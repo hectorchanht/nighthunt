@@ -2,18 +2,12 @@
 // NH_URL=https://… judges a deployed copy; NH_SHOTS=<dir> keeps a picture of every open popup.
 import { test, before, after } from 'node:test'
 import assert from 'node:assert/strict'
-import { root } from './lib/play-src.mjs'
-import { openPage, serveDir } from './lib/cdp.mjs'
+import { openPlay } from './lib/play-page.mjs'
 
 const sleep = ms => new Promise(r => setTimeout(r, ms))
-let srv, page
-const js = body => page.evaluate(`JSON.stringify((()=>{${body}})()??null)`).then(JSON.parse)
-before(async () => {
-  srv = process.env.NH_URL ? { url: process.env.NH_URL, close () {} } : await serveDir(root)
-  page = await openPage(srv.url.replace(/\/(play\/)?$/, '') + '/play/', { width: 320, height: 640 })
-  await page.waitFor('document.readyState==="complete" && window.__nhReady')
-}, { timeout: 90000 })
-after(async () => { await page?.close(); srv?.close() })
+let game, page, js
+before(async () => { game = await openPlay(); ({ page, js } = game) }, { timeout: 90000 })
+after(() => game?.close())
 
 const isOpen = id => js(`return document.getElementById("${id}").classList.contains("on")`)
 const mouse = (type, p) => page.send('Input.dispatchMouseEvent', { type, x: p[0], y: p[1], button: 'left', clickCount: 1 })
