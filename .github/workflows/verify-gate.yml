@@ -1,0 +1,22 @@
+# Pre-ship verify gate (Hector 2026-12-28): boots the real game headless and
+# walks title→序章→出獵→戰場, tutorial anti-deadlock, old-save compat.
+# CF Pages deploys main on push, so this cannot block that deploy — it makes a
+# broken ship loud immediately; tools/verify/deploy-gate.sh is the blocking gate.
+name: verify-gate
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: browser-actions/setup-chrome@v1
+        id: chrome
+      - name: Boot + checklist gate
+        env: { CHROME_BIN: "${{ steps.chrome.outputs.chrome-path }}" }
+        run: node tools/verify/verify.mjs --out /tmp/nh-evidence
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: verify-evidence, path: /tmp/nh-evidence }
