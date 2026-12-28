@@ -4615,14 +4615,16 @@ function claimMission(listName, idx){
    已識唔重教：glyphTeachSegment(ids) 只回未識嗰啲；全識 → show=false（嗰段自動跳過＝當已展示，
    FTUE 步本身嘅完成判定唔俾跳過卡住 — 步5 照樣靠揀牌完成）。 */
 function glyphIdKnown(id){ if(!id||typeof id!=="string") return false; if(ELEMENTS[id]||FUSION_ELEMENTS[id]) return true; try{ return !!FORM_ICON[id]; }catch(e){ return false; } } /* FORM_ICON 喺檔尾先定義 — 首次 loadSave 經 normalizeSave 行到呢度嗰陣佢未初始化，try/catch 兜住（嗰刻 literacy 必然係空，唔會誤殺） */
-function glyphDict(){ const out=[]; for(const k in ELEMENTS) out.push({id:k, glyph:ELEMENTS[k].name, col:ELEMENTS[k].col}); for(const k in FUSION_ELEMENTS) out.push({id:k, glyph:FUSION_ELEMENTS[k].glyph, col:FUSION_ELEMENTS[k].col}); let fi=null; try{ fi=FORM_ICON; }catch(e){} if(fi) for(const k in fi) out.push({id:k, glyph:iconSvg(fi[k],16), col:"#c9b894"}); return out; } /* 形態教嘅係卡面同一個 icon（Dawn-Glyph-Dictionary 登記 id），唔另造單字 */
+function glyphDict(){ const out=[]; for(const src of [ELEMENTS,FUSION_ELEMENTS]) for(const k in src) out.push({id:k, glyph:iconSvg(ELEM_ICON[k],16), col:src[k].col}); let fi=null; try{ fi=FORM_ICON; }catch(e){} if(fi) for(const k in fi) out.push({id:k, glyph:iconSvg(fi[k],16), col:"#c9b894"}); return out; } /* 元素同形態教嘅都係卡面同一個 icon（Dawn-Glyph-Dictionary 登記 id），唔另造單字 */
 function glyphTotal(){ return glyphDict().length; }
 function glyphTaught(id){ return !!((SAVE&&SAVE.literacy)||{})[id]; }
 function literacyCount(){ const l=(SAVE&&SAVE.literacy)||{}; return Object.keys(l).length; }
 function untaughtOf(ids){ return (ids||[]).filter((id,i,a)=>id&&a.indexOf(id)===i&&!glyphTaught(id)); }
 function glyphTeachSegment(ids){ const fresh=untaughtOf(ids); return { show:fresh.length>0, fresh:fresh }; } /* 教學段守門：fresh 空 = 成段跳過 */
 function teachGlyphs(ids){ if(!SAVE) return 0; if(!SAVE.literacy||typeof SAVE.literacy!=="object") SAVE.literacy={}; let added=0; for(const id of (ids||[])){ if(glyphIdKnown(id)&&!SAVE.literacy[id]){ SAVE.literacy[id]=true; added++; } } if(added>0) persistSave(); return added; }
-function draftOfferGlyphIds(offered){ const ids=[]; for(const it of (offered||[])){ if(!it||!it.key||!WEAPONS[it.key]) continue; const e=effElement(it.key); if(e&&(ELEMENTS[e]||FUSION_ELEMENTS[e])) ids.push(e); const f=weaponForm(it.key); if(f) ids.push(f); } return ids.filter((v,i,a)=>a.indexOf(v)===i); } /* draft 卡 glyph chip 嘅同一套出處（glyphChipsHtml）：元素 id＋形態 id */
+function cardElemOf(key){ const d=WEAPONS[key]; return d?(fusionElemOf(key)||effElement(key)||d.element||(WMETA[key]||[])[1]||null):null; } /* the element a card wears and the lesson teaches: a fusion wins over its parents, as in combat (applyFusionStatus) */
+function elemDefOf(e){ return (e&&(ELEMENTS[e]||FUSION_ELEMENTS[e]))||null; }
+function draftOfferGlyphIds(offered){ const ids=[]; for(const it of (offered||[])){ if(!it||!it.key||!WEAPONS[it.key]) continue; const e=cardElemOf(it.key); if(elemDefOf(e)) ids.push(e); const f=weaponForm(it.key); if(f) ids.push(f); } return ids.filter((v,i,a)=>a.indexOf(v)===i); } /* draft 卡 glyph chip 嘅同一套出處（glyphChipsHtml）：元素 id＋形態 id */
 function renderLiteracy(){ const el=$("literacyPanel"); if(!el) return; const dict=glyphDict(), total=dict.length, known=literacyCount();
   let cells=""; for(const d of dict){ if(glyphTaught(d.id)) cells+='<span class="lit-cell known" style="border-color:'+d.col+';color:'+d.col+'">'+d.glyph+'</span>'; else cells+='<span class="lit-cell unknown">？</span>'; } /* 已識用 glyph 本身列（唔用文字名）；未識只出問號 — 唔劇透未見 glyph 嘅形同義（漸進披露） */
   el.innerHTML='<span class="px" style="font-size:.52rem;color:var(--jade-hi)">GLYPH LITERACY '+t("lit_title")+'</span><div style="margin-top:.35rem">'+t("lit_known")+' <b style="color:var(--jade-hi)">'+known+'</b> / '+total+'</div><div class="lit-grid">'+cells+'</div>'; }
@@ -8074,8 +8076,8 @@ function oneLineOf(it){ /* 卡面嗰一句：數據行 authored 一次，邊個�
   const byName=ITEMS.find(i=>i.name===it.name); if(byName&&byName.oneLine) return byName.oneLine;
   return plainLine(it);
 }
-function cardLabel(it){ const d=WEAPONS[it.key], def=d&&ELEMENTS[effElement(it.key)||d.element]; return nhPlain([locName(it),it.ds,d?weaponForm(it.key):"",def?def.name:"","T"+tierOf(it)].filter(Boolean).join(" ・ ")); }
-function elemPillHtml(key){ const d=WEAPONS[key]; if(!d) return ""; const wm=WMETA[key]||[]; const e=effElement(key)||d.element||wm[1]; const def=(e&&ELEMENTS[e])||(e&&FUSION_ELEMENTS[e]); if(!def) return ""; return '<span class="gchip" style="border-color:'+def.col+';color:'+def.col+'" title="'+def.name+'">'+iconSvg(ELEM_ICON[e]||"gem",13)+'</span>'; }
+function cardLabel(it){ const d=WEAPONS[it.key], def=elemDefOf(cardElemOf(it.key)); return nhPlain([locName(it),it.ds,d?weaponForm(it.key):"",def?def.name:"","T"+tierOf(it)].filter(Boolean).join(" ・ ")); }
+function elemPillHtml(key){ const e=cardElemOf(key), def=elemDefOf(e); if(!def) return ""; return '<span class="gchip" style="border-color:'+def.col+';color:'+def.col+'" title="'+def.name+'">'+iconSvg(ELEM_ICON[e],13)+'</span>'; }
 function cardPillsHtml(it, opts){ /* 卡面狀態 pill 行（Hector 修正版面）：元素／形態／特性（≤3）／負重／裝備技能 — 全部細 pill 結構化，唔准寫成一串術語句 */
   let h="";
   if(WEAPONS[it.key]&&(it.kind==="weapon"||it.kind==="wup"||it.kind==="evo"||it.kind==="merge")){ const form=weaponForm(it.key); h+=elemPillHtml(it.key)+'<span class="gchip" title="'+form+'">'+iconSvg(FORM_ICON[form]||"burst",13)+'</span>'; } /* NH-ICONLAW: element top-left, form top-right; the trait word is in the detail sheet */
@@ -8123,14 +8125,11 @@ function draftStateLine(it){ /* WAVE-P0-CAP + text-zero: state = category icon b
 }
 /* NH-FTUE-FIX 表達階梯（Hector 2026-11-30 定版：圖案／glyph 行先、數字第二、文字入詳情）：
    draft 卡面嘅元素／形態／特性一律 glyph chip（單字＋色），完整文字留喺卡內 .dc-detail 詳情層同圖鑑對照。
-   對照單一出處：元素 = ELEMENTS／FUSION 名首字（五行字本身）、形態 = FORM_ICON（登記 id）、特性 = 詞綴首字。 */
+   對照單一出處：元素 = ELEM_ICON（登記 id，十行齊）、形態 = FORM_ICON（登記 id）、特性 = 詞綴首字。 */
 function glyphChipsHtml(it){
   let h="";
   if(WEAPONS[it.key]){ /* 凡武器系卡（weapon／wup／evo／merge／super 等變體）都出 chip — 元素／形態／特性係武器 data 屬性，唔跟 kind 分 */
-    const wm=WMETA[it.key]||[]; const d=WEAPONS[it.key];
-    const e=effElement(it.key)||d.element||wm[1];
-    const def=(e&&ELEMENTS[e])||(e&&typeof FUSION_ELEMENTS!=="undefined"&&FUSION_ELEMENTS[e]);
-    if(def) h+='<span class="gchip" style="border-color:'+def.col+';color:'+def.col+'" title="'+def.name+'">'+iconSvg(ELEM_ICON[e]||"gem",13)+'</span>'; /* NH-ICON-20261224：元素 icon，唔出單字 */
+    h+=elemPillHtml(it.key);
     const form=weaponForm(it.key); h+='<span class="gchip" title="'+form+'">'+iconSvg(FORM_ICON[form]||"burst",12)+'</span>';
   }
   return h?('<div class="tag-corner">'+h+'</div>'):""; /* NH-TAG-20261224：簡單tag放圖片左上 */
@@ -8780,7 +8779,7 @@ function capGateBlock(it){ const c=capCostOf(it); if(c<=0) return null; const ca
 const NUM_ICON = { jade:"gem", price:"gem", weight:"weight", dmg:"burst", range:"range", speed:"speed", level:"star", time:"tstop", wave:"wave", flame:"flame" };
 const NUM_COL = { jade:"#46e0a0", price:"#46e0a0", weight:"#d8c9a3", dmg:"#ff9a5c", range:"#9adbe8", speed:"#cfe8dd", level:"#ffe9a0", time:"#c9b8f0", wave:"#7fd4c0", flame:"#e0684a" };
 function numPill(type, val){ return '<span class="pill sm nh-num" data-numtype="'+type+'" style="color:'+(NUM_COL[type]||"#d8c9a3")+'">'+iconSvg(NUM_ICON[type]||"gem",13)+'<b>'+val+'</b></span>'; }
-const ELEM_ICON = { metal:"hex", wood:"leaf", water:"drop", fire:"flame", earth:"mount" };
+const ELEM_ICON = { metal:"hex", wood:"leaf", water:"drop", fire:"flame", earth:"mount", liao:"elem-blaze", rong:"elem-molten", ci:"elem-magnet", lei:"elem-thunder", wuzhang:"elem-miasma" };
 const FORM_ICON = { "\u74b0\u7e5e":"orbit", "\u5730\u6548":"ground", "\u8108\u885d":"pulse", "\u9023\u9396":"chain", "\u65ac\u64ca":"sword", "\u8ffd\u8e64":"target", "\u6295\u5c04":"arrow" };
 const WEAPON_ICON = { sword:"sword", bow:"bow", talisman:"talisman", ice:"frostbomb", thunder:"burst", spear:"spear", fan:"fan", hammer:"hammer", bell:"bell", dart:"dart", dagger:"dagger", chainblade:"chain", repeater:"bow", boomerang:"wheel", frosttal:"talisman", drum:"drum", stoneaxe:"axe", jadepin:"pin", jadeshot:"bow", flysword:"sword", flysabre:"sword", warstaff:"staff", flameseal:"flame", froststaff:"frostbomb", moonring:"wheel", halberd:"spear", chaodao:"wave", luanshi:"bomb", panlong:"hammer", wuyin:"lantern", garudablade:"sword", ganeshchu:"hammer", mistsickle:"sword", fragarach:"sword", uniq_misteye:"burst", perunaxe:"axe", yagamortar:"hammer", uniq_needle:"pin", crossmark:"dart", storyweb:"bell", uniq_nanka:"chain" , macuahuitl:"sword", echosong:"bell", uniq_vucub:"chain", eclipseblade:"sword", barongblade:"sword", uniq_bakunawa:"chain", uniq_rangda:"burst", seungnyongdo:"sword", dokkaebibang:"hammer", uniq_bulgasari:"chain", venombane:"sword", featherbow:"bow", uniq_zahhak:"chain", condorbow:"bow", terracehammer:"hammer", songbow:"bow", sampohammer:"hammer", uniq_louhi:"talisman", uniq_amaru:"chain", windbow:"bow", twinrepeater:"bow", uniq_erlik:"talisman", simoom:"bow", jinlamp:"lantern", uniq_shaddad:"talisman", perkunasaxe:"axe", laimabow:"bow", uniq_egle:"talisman", stormspear:"spear", packdart:"dart", uniq_thunderbird:"talisman", aurorabow:"bow", chillhammer:"hammer", uniq_tupilak:"talisman"};
 function weaponIconOf(key){ if(WEAPON_ICON[key]) return WEAPON_ICON[key]; const d=WEAPONS[key]; if(!d) return "gem"; if(d.aoePulse) return "bell"; if(d.chain) return "chain"; const f=weaponForm(key); if(FORM_ICON[f]) return FORM_ICON[f]; if(d.aoe) return "burst"; return "sword"; }

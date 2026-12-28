@@ -2737,6 +2737,12 @@ skull:'<circle cx="12" cy="10" r="7"/><path d="M9 20v-3.5M12 20.5V17M15 20v-3.5"
   play:'<path d="M7 4.5l13 7.5-13 7.5z"/>',
   gear:'<circle cx="12" cy="12" r="3.4"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/>',
   map:'<path d="M4 5.5l5-2 6 2 5-2v14l-5 2-6-2-5 2z"/><path d="M9 3.5v14M15 5.5v14"/>',
+  /* fusion elements: same ids and shapes as the shared Dawn Glyph Lib v1.13 */
+  'elem-blaze':'<path d="M12.5 2c.3 3 5 4.5 5 8.5a5.5 5.5 0 0 1-11 0c0-2 .8-3.5 2-5 .5 1.5 1 2.2 2 2.5 0-2.5.5-4.5 2-6z"/><path d="M8.5 16l2 5.5h3l2-5.5"/>',
+  'elem-molten':'<path d="M3.5 4h17v6.5a2 2 0 0 1-4 0 2 2 0 0 0-4 0V18a2 2 0 0 1-4 0v-5a2.5 2.5 0 0 0-5 0z"/>',
+  'elem-magnet':'<path d="M4.5 3.5V12a7.5 7.5 0 0 0 15 0V3.5H15V12a3 3 0 0 1-6 0V3.5z"/><path d="M4.5 8H9M15 8h4.5"/>',
+  'elem-thunder':'<path d="M13.5 2.5L5 13.5h6L9.5 21.5 19 10h-6.5z"/>',
+  'elem-miasma':'<path d="M6 16.5c-2.5-3 2.5-4.5 0-7.5S7.5 5 6 3M12 16.5c-2.5-3 2.5-4.5 0-7.5s1.5-4 0-6M18 16.5c-2.5-3 2.5-4.5 0-7.5s1.5-4 0-6"/><path d="M3 20.5h18"/>',
   nodes:'<circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="M10.8 7L6.2 15.8M13.2 7l4.6 8.8M7.4 18h9.2"/>',
 };
 function iconSvg(n, sz){ const p=ICON_PATHS[n]||ICON_PATHS.gem; const s=sz||22; return '<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'; }
