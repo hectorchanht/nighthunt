@@ -1,4 +1,4 @@
-const CACHE = 'nighthunt-v10-20261227-light-dismiss';
+const CACHE = 'nighthunt-v11-20261227-icon-edge';
 const CORE = ['/', '/play/', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png', '/og.png', '/logo.png', '/play/avatar.png', '/play/nh-a.js?v=20261226b', '/play/nh-b.js', '/play/nh-c.js?v=20261227b', '/play/nh-fx.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
