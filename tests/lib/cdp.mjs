@@ -9,17 +9,20 @@ import path from 'node:path'
 const CHROME = [process.env.CHROME_BIN, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].find(p => p && fs.existsSync(p))
 const sleep = ms => new Promise(r => setTimeout(r, ms))
 
-export async function openPage (url, { width = 430, height = 932, blockedUrls = null } = {}) {
+// A test player is not a player: the page's analytics hosts never load, or every run adds sessions to production PostHog.
+const ANALYTICS = ['*posthog.com*', '*cloudflareinsights.com*']
+
+export async function openPage (url, { width = 430, height = 932, blockedUrls = [] } = {}) {
   if (!CHROME) throw new Error('Chrome not found (set CHROME_BIN)')
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nh-cdp-'))
-  const port = 9300 + Math.floor(Math.random() * 500)
-  const chrome = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${dir}`,
+  const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${dir}`,
     '--no-first-run', ...(process.env.CI ? ['--no-sandbox'] : []), '--no-default-browser-check', ...(process.platform === 'darwin' ? ['--use-angle=metal'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']),
     `--window-size=${width},${height}`, 'about:blank'], { stdio: 'ignore' })
   let target
   for (let i = 0; i < 60 && !target; i++) {
     await sleep(250)
-    try { target = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(t => t.type === 'page') } catch { /* not up yet */ }
+    // Chrome picks a free port and writes it here. A random one of ours could belong to another test's Chrome, and drive its page.
+    try { const port = fs.readFileSync(path.join(dir, 'DevToolsActivePort'), 'utf8').split('\n')[0]; target = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(t => t.type === 'page') } catch { /* not up yet */ }
   }
   if (!target) { chrome.kill('SIGKILL'); throw new Error('Chrome did not start') }
   const ws = new WebSocket(target.webSocketDebuggerUrl)
@@ -40,7 +43,7 @@ export async function openPage (url, { width = 430, height = 932, blockedUrls = 
   await send('Runtime.enable'); await send('Page.enable')
   await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: true })
   // blockedUrls: URL patterns the page must fail to load (a seam's "shared lib down" path)
-  if (blockedUrls) { await send('Network.enable'); await send('Network.setBlockedURLs', { urls: blockedUrls }) }
+  await send('Network.enable'); await send('Network.setBlockedURLs', { urls: [...ANALYTICS, ...blockedUrls] })
   await send('Emulation.setTouchEmulationEnabled', { enabled: true })
   await send('Page.navigate', { url })
   async function evaluate (expression, { awaitPromise = false, timeout } = {}) {
