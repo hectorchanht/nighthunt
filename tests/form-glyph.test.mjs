@@ -59,8 +59,10 @@ const draft = (setup, n = 3) => `SAVE.totals.runs=5; SAVE.tut.state="done"; SAVE
   G.draftOffered=["環繞","連鎖","斬擊","追蹤"].slice(0,${n}).map(f=>{const key=Object.keys(WEAPONS).find(k=>weaponForm(k)===f); return {kind:"weapon",key,name:WEAPONS[key].name,col:"#fff",glyph:"",ds:""}}); openDraft();`
 const SEEN = `const offered=draftOfferGlyphIds(G.draftOffered).sort(); const chips=[...document.querySelectorAll("#draftLesson .gchip")];
   const onScreen=chips.length>0&&chips.every(c=>{const r=c.getBoundingClientRect(); return r.width>0&&r.top>=0&&r.left>=0&&r.bottom<=innerHeight&&r.right<=innerWidth&&c.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))});`
-// the plaque slides in first, and a machine without a GPU needs more than a fixed pause for it; the world stands still meanwhile
-const lessonIn = () => page.waitFor(`(()=>{${SEEN} return onScreen})()`, 8000).catch(() => {}) // the test's own assert reports a miss
+// The plaque slides in (CSS animation) while the world stands still. Wait for the slide to end, not for a fixed time: a machine
+// without a GPU needs longer. In mid-slide the marks can be in view while the line is not, and a pick then rightly marks nothing.
+const lessonIn = () => page.waitFor(`(()=>{const el=document.getElementById("draftLesson"); if(document.getAnimations().some(a=>a.playState!=="finished"&&a.effect?.target?.contains?.(el))) return false; ${SEEN} return onScreen})()`, 8000)
+  .catch(() => {}) // the test's own assert reports a miss
 const PICK = `document.querySelector("#draftCards .card").click(); document.getElementById("isConfirm").click(); const learned=Object.keys(SAVE.literacy).sort();`
 
 test('first draft: the lesson is on screen without a press, and the pick marks exactly what it showed', async () => {
