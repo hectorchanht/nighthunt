@@ -55,8 +55,11 @@ test("boss death leads to the milestone, then the market; from wave 15 the playe
 });
 
 test("the killed boss really triggers that flow from the running game", async () => {
-  await js(`NW.run(5); NW.until(()=>G.bossRef,10); G.bossRef.spawnGuardT=0; G.bossRef.engageT=G.time; G.enemies=G.enemies.filter(e=>e===G.bossRef); G.bossRef.x=G.player.x+60; G.bossRef.y=G.player.y; damageEnemy(G.bossRef,1e9,false,null); return 1`);
-  await game.page.waitFor(`["milestone","draft"].includes(G.mode)`, 20000);
+  // the real loop(), fed our own time and with drawing off: on a machine without a GPU real frames are too slow to wait for
+  const r = await js(`NW.run(5); NW.until(()=>G.bossRef,10); const b=G.bossRef; b.spawnGuardT=0; b.engageT=G.time; b.x=G.player.x+60; b.y=G.player.y; G.enemies=[b]; damageEnemy(b,1e9,false,null); const o={dead:b.dead,kind:G.endKind,at:G.mode};
+    const keep={render:window.render,safePixiSync:window.safePixiSync,requestAnimationFrame:window.requestAnimationFrame}; window.render=window.safePixiSync=()=>{}; window.requestAnimationFrame=()=>0; let n=0, t=performance.now();
+    try{ while(G.mode!=="milestone"&&G.mode!=="draft"&&n<400){ loop(t+=33); n++; } } finally { Object.assign(window,keep); } o.end=G.mode==="milestone"||G.mode==="draft"||G.mode; return o`);
+  assert.deepEqual(r, { dead: true, kind: "boss", at: "play", end: true });
 });
 
 test("the monster cap holds: a full field gets no ordinary spawn, and room lets them in again", async () => {
