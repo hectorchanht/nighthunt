@@ -59,12 +59,14 @@ const draft = (setup, n = 3) => `SAVE.totals.runs=5; SAVE.tut.state="done"; SAVE
   G.draftOffered=["環繞","連鎖","斬擊","追蹤"].slice(0,${n}).map(f=>{const key=Object.keys(WEAPONS).find(k=>weaponForm(k)===f); return {kind:"weapon",key,name:WEAPONS[key].name,col:"#fff",glyph:"",ds:""}}); openDraft();`
 const SEEN = `const offered=draftOfferGlyphIds(G.draftOffered).sort(); const chips=[...document.querySelectorAll("#draftLesson .gchip")];
   const onScreen=chips.length>0&&chips.every(c=>{const r=c.getBoundingClientRect(); return r.width>0&&r.top>=0&&r.left>=0&&r.bottom<=innerHeight&&r.right<=innerWidth&&c.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))});`
+// the plaque slides in first, and a machine without a GPU needs more than a fixed pause for it; the world stands still meanwhile
+const lessonIn = () => page.waitFor(`(()=>{${SEEN} return onScreen})()`, 8000).catch(() => {}) // the test's own assert reports a miss
 const PICK = `document.querySelector("#draftCards .card").click(); document.getElementById("isConfirm").click(); const learned=Object.keys(SAVE.literacy).sort();`
 
 test('first draft: the lesson is on screen without a press, and the pick marks exactly what it showed', async () => {
   for (const [height, n] of [[640, 3], [640, 4], [568, 4]]) {
     await page.send('Emulation.setDeviceMetricsOverride', { width: 320, height, deviceScaleFactor: 1, mobile: true })
-    await js(draft('', n)); await new Promise(r => setTimeout(r, 900)) // the plaque slides in first
+    await js(draft('', n)); await lessonIn()
     const open = await js(`${SEEN} return {onScreen, marks:chips.length, offered, label:document.getElementById("draftLesson").getAttribute("aria-label"), details:getComputedStyle(document.getElementById("draftMeta")).display}`)
     if (process.env.NH_SHOTS) await page.screenshot(`${process.env.NH_SHOTS}/first-${height}-${n}.png`)
     assert.equal(open.details, 'none', 'the details stay closed')
@@ -77,7 +79,7 @@ test('first draft: the lesson is on screen without a press, and the pick marks e
 })
 
 test('a lesson that waits behind another hint is still shown and marked', async () => {
-  await js(draft('SAVE.firsts.draftTeach=1; SAVE.tut={state:"active",step:1,jit:{}}; G.jit.active="move"; G.jit.queue=["draft"]')); await new Promise(r => setTimeout(r, 900))
+  await js(draft('SAVE.firsts.draftTeach=1; SAVE.tut={state:"active",step:1,jit:{}}; G.jit.active="move"; G.jit.queue=["draft"]')); await lessonIn()
   const r = await js(`${SEEN} ${PICK} return {onScreen, offered, learned}`)
   assert.equal(r.onScreen, true)
   assert.deepEqual(r.learned, r.offered)

@@ -10,6 +10,8 @@ GitHub run 52443890795 on d73fa24 failed at `npm test`; that commit changed only
 
 One cause of random failures is fixed in `tests/lib/cdp.mjs`: each test picked a random debug port, so two Chromes could share one and drive each other's page. Whether that was the cause in CI is not proven.
 
+**Found on 2026-12-29:** `tests/form-glyph.test.mjs`, "first draft: the lesson is on screen without a press". It waited a fixed 900 ms for the lesson to slide in; GitHub machines have no GPU and sometimes need more. Three full runs on a throwaway branch: one failed, on this test only. With a wait for the lesson itself, five of five passed. Whether every older red run had this cause is not known.
+
 ## Done when
-- The next five runs on main are green, or the failing test is named from the log and fixed.
+- The next five runs on main are green.
 - A red run reaches someone: today nothing reads the result.
