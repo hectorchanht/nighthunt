@@ -24,8 +24,15 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0d100e">
 <link rel="canonical" href="https://nighthunt.dawnstudio.app/">
+<script>try{var t=localStorage.getItem("dawn-theme");if(["dark","light"].indexOf(t)<0){t="dark";}var r=document.documentElement;r.setAttribute("data-theme",t);r.style.colorScheme=({"dark":"dark","light":"light"}[t]||"light");var m=document.querySelector('meta[name="theme-color"]');if(m){var col=({"dark":"#0d100e","light":"#f8f3e6"}[t]||{"dark":"#0d100e","light":"#f8f3e6"}["dark"]);if(col)m.setAttribute("content",col);}var fav=({}[t]);if(fav){var l=document.querySelector('link[rel="icon"]');if(l)l.href=fav;}}catch(e){}</script>
 <style>
-:root{--bg:#0d100e;--panel:#151a16;--panel2:#1a211b;--ink:#e8e2cc;--dim:#9aa78f;--jade:#4abe8c;--jade2:#8fe8bc;--bronze:#c79a5b;--gold:#e8c268;--red:#d96a4a;--line:#2a332a}
+:root{--bg:#0d100e;--panel:#151a16;--panel2:#1a211b;--ink:#e8e2cc;--dim:#9aa78f;--jade:#4abe8c;--jade2:#8fe8bc;--bronze:#c79a5b;--gold:#e8c268;--red:#d96a4a;--line:#2a332a;--body:#cfd4bd}
+/* light theme: the landing page. The game itself opens at /play/ */
+:root[data-theme="light"]{--bg:#f8f3e6;--panel:#fdfaf2;--panel2:#efe8d5;--ink:#1f2a22;--dim:#56644f;--jade:#17694a;--jade2:#17694a;--bronze:#80551c;--gold:#7a5608;--red:#a63a1e;--line:#d5cbb2;--body:#38463b}
+:root[data-theme="light"] .cta{color:#fdfaf2;border-color:#0f4c35;box-shadow:0 4px 0 #0f4c35}
+#themeBtn{position:absolute;top:10px;right:10px;width:44px;height:44px;display:grid;place-items:center;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;cursor:pointer}
+#themeBtn:focus-visible{outline:2px solid var(--jade2);outline-offset:2px}
+:root[data-theme="light"] #themeBtn .moon,:root:not([data-theme="light"]) #themeBtn .sun{display:none;}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font-family:"Noto Serif TC",serif;line-height:1.75;-webkit-font-smoothing:antialiased}
 .wrap{max-width:880px;margin:0 auto;padding:0 20px}
@@ -49,7 +56,7 @@ p{margin-bottom:12px}
 @media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:38px}}
 .card{background:var(--panel);border:1px solid var(--line);padding:16px 18px}
 .card h3{color:var(--gold);font-size:16px;margin-bottom:6px;letter-spacing:.06em}
-.card p{font-size:14.5px;color:#cfd4bd;margin:0}
+.card p{font-size:14.5px;color:var(--body);margin:0}
 .roster{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1px solid var(--line);background:var(--panel2);padding:6px 12px;font-size:14px}
 .chip b{color:var(--jade2);font-weight:600}
@@ -61,6 +68,7 @@ footer a{color:var(--bronze);text-decoration:none}
 
 @media(max-width:640px){
  header{padding:26px 0 4px} h1{font-size:34px} .kicker{font-size:10px;letter-spacing:.22em}
+ header .kicker{padding:0 38px;letter-spacing:.04em}
  .en{font-size:11px;letter-spacing:.18em} header img{width:60px!important;height:60px!important;margin-top:10px!important}
  .tagline{font-size:16px;margin:12px auto 4px;line-height:1.6} .tagline-en{display:none}
  .cta{display:block;margin:16px 0 6px;padding:15px 20px;font-size:20px}
@@ -69,6 +77,7 @@ footer a{color:var(--bronze);text-decoration:none}
 </style>
 </head>
 <body>
+<button type="button" id="themeBtn" class="btn" role="switch" aria-checked="false" aria-label="淺色主題 · Light theme"><svg class="moon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg class="sun" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
 <div class="wrap">
 <header>
   <div class="kicker">Dawn Studio ・ JadeFall Universe</div>
@@ -150,5 +159,15 @@ footer a{color:var(--bronze);text-decoration:none}
   <p style="margin-top:26px">玉降・夜獵 Night Hunt — a <a href="https://dawnstudio.app">Dawn Studio</a> game ・ 玉降宇宙 JadeFall Universe</p>
 </footer>
 </div>
+<!-- LIGHT / DARK: the shared @dawn-studio/theme, loaded by URL only. Dark opens first, a saved choice wins (first script in <head>).
+     The choice is shared with /play/ (same key, same site). -->
+<script type="module">
+import { applyTheme, nextTheme, parseTheme, readTheme } from "https://dawnstudio.app/lib/dawn-theme/v1/dawn-theme.js";
+const THEME = { colors: { dark: "#0d100e", light: "#f8f3e6" } }, btn = document.getElementById("themeBtn");
+const show = () => btn.setAttribute("aria-checked", String(readTheme(THEME) === "light"));
+btn.addEventListener("click", () => { applyTheme(nextTheme(readTheme(THEME)), THEME); show(); });
+addEventListener("storage", (e) => { if (e.key === "dawn-theme") { applyTheme(parseTheme(e.newValue), THEME); show(); } }); // another tab
+show();
+</script>
 </body>
 </html>

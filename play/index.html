@@ -40,6 +40,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DotGothic16&family=Noto+Serif+TC:wght@600;900&family=Noto+Serif+KR:wght@600;900&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
     <noscript><link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DotGothic16&family=Noto+Serif+TC:wght@600;900&family=Noto+Serif+KR:wght@600;900&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet" /></noscript>
+    <script>try{var t=localStorage.getItem("dawn-theme");if(["dark","light"].indexOf(t)<0){t="dark";}var r=document.documentElement;r.setAttribute("data-theme",t);r.style.colorScheme=({"dark":"dark","light":"light"}[t]||"light");var m=document.querySelector('meta[name="theme-color"]');if(m){var col=({"dark":"#0b0e13","light":"#0b0e13"}[t]||{"dark":"#0b0e13","light":"#0b0e13"}["dark"]);if(col)m.setAttribute("content",col);}var fav=({}[t]);if(fav){var l=document.querySelector('link[rel="icon"]');if(l)l.href=fav;}}catch(e){}</script>
     <style>
       :root{
         --basalt:#171310; --basalt2:#211a14; --stone:#2b2119;
@@ -48,6 +49,27 @@
         --gold:#f2c94c; --ink:#f3e9d2;
         --ink-dim:#c9b894; --danger:#e0684a; --panel:#241c12;
       }
+      /* light theme: the pause and settings plaque. The hunt, its HUD, the camp and every card tinted by an item's own colour are painted dark in both
+         themes, so the plaque's item boxes keep the dark tokens too. */
+      :root[data-theme="light"] #pausePlaque{
+        --bronze:#a07a3a; --bronze-hi:#7a5316; --bronze-lo:#c2a56c; --jade-hi:#14603f; --gold:#7a5200; --ink:#2a2013; --ink-dim:#63523a; --danger:#a5341a; --panel:#f8f1e0;
+        color:var(--ink); background:var(--panel); box-shadow:0 0 0 3px #d9c69c, inset 0 0 0 4px #e6d7b3;
+      }
+      :root[data-theme="light"] #pausePlaque .nv{ color:#7a5200; text-decoration-color:currentColor; }
+      :root[data-theme="light"] #pausePlaque #tierCap{ color:var(--ink-dim) !important; }
+      :root[data-theme="light"] #pausePlaque :is(.rec-btns,.atk-mode) button{ background:#efe5cb; }
+      :root[data-theme="light"] #pausePlaque .atk-mode button.on{ background:#d3e8d8; }
+      :root[data-theme="light"] #pausePlaque .btn:not(.btn-primary,.btn-bronze){ --btn-bg:#efe5cb; }
+      :root[data-theme="light"] #pausePlaque .tab-bar{ background:#efe5cb; }
+      :root[data-theme="light"] #pausePlaque .tab-bar button{ border-right-color:#dccca3; }
+      :root[data-theme="light"] #pausePlaque .tab-bar button.on{ color:var(--ink); background:#e6d6ac; }
+      :root[data-theme="light"] :is(#pauseItems,#pauseStats,#pauseDetail,#pauseMapInfo,#pauseSkills,#pauseVault):not(:empty){
+        --bronze:#b08a4a; --bronze-hi:#e0b56a; --bronze-lo:#6e5327; --jade-hi:#7df0bb; --gold:#f2c94c; --ink:#f3e9d2; --ink-dim:#c9b894; --danger:#e0684a; --panel:#241c12;
+        color:var(--ink); background:#1a140d; padding:.5rem .6rem;
+      }
+      :root[data-theme="light"] :is(#pauseItems,#pauseStats,#pauseDetail,#pauseMapInfo,#pauseSkills,#pauseVault) .nv{ color:#ffd968 !important; }
+      #pausePlaque #themeBtn{ display:grid; place-items:center; color:var(--ink); min-height:2.75rem; }
+      :root[data-theme="light"] #themeBtn .moon,:root:not([data-theme="light"]) #themeBtn .sun{display:none;}
       *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
       html,body{ height:100%; }
       body{
@@ -1531,6 +1553,7 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
                 <div id="tierCap" class="px" style="margin-top:.3rem;font-size:.52rem;color:#9a8a6d">QUALITY ULTRA</div>
                 <div class="rec-btns"><button id="qualityAutoBtn" type="button">自動畫質：開</button><button id="qualityCycleBtn" type="button">手動切換畫質</button></div>
                 <div class="rec-btns"><button id="setSoundBtn" type="button">聲音：開</button><button id="setMotionBtn" type="button">減少動態：關</button></div>
+                <div class="rec-btns"><button type="button" id="themeBtn" role="switch" aria-checked="false" aria-label="淺色主題 · Light theme"><svg class="moon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg class="sun" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button></div>
                 <div class="rec-btns"><button id="setAnalyticsBtn" type="button">分享匿名遊玩數據：開</button></div>
                 <div style="margin-top:.5rem">攻擊模式 ATTACK MODE <span style="color:var(--ink-dim);font-size:.76rem">自動＝武器自動打最近目標 ・ 手動＝只打你㩒中嘅焦點（冇焦點就停火）</span></div>
                 <div class="atk-mode"><button id="atkAutoBtn" type="button">自動 AUTO</button><button id="atkManualBtn" type="button">手動 MANUAL</button></div>
@@ -2060,5 +2083,15 @@ if("serviceWorker" in navigator){ try{ navigator.serviceWorker.register("/sw.js"
 if (window.DA) { DA.init({ game: 'nighthunt', version: 'nighthunt-v6-20261130-eng1b' }); window.__daInitEvents = DA._state.queue.map(function (e) { return e.event; }); }
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b378318d057440a7a6bae24ecde52416"}'></script>
-  </body>
+  <!-- LIGHT / DARK: the shared @dawn-studio/theme, loaded by URL only. Dark opens first, a saved choice wins (first script in <head>).
+     Light repaints the pause and settings plaque; the choice is shared with the landing page. -->
+<script type="module">
+import { applyTheme, nextTheme, parseTheme, readTheme } from "https://dawnstudio.app/lib/dawn-theme/v1/dawn-theme.js";
+const THEME = { colors: { dark: "#0b0e13", light: "#0b0e13" } }, btn = document.getElementById("themeBtn");
+const show = () => btn.setAttribute("aria-checked", String(readTheme(THEME) === "light"));
+btn.addEventListener("click", () => { applyTheme(nextTheme(readTheme(THEME)), THEME); show(); });
+addEventListener("storage", (e) => { if (e.key === "dawn-theme") { applyTheme(parseTheme(e.newValue), THEME); show(); } }); // another tab
+show();
+</script>
+</body>
 </html>
