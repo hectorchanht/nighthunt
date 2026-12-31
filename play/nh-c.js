@@ -5699,7 +5699,7 @@ function buildFloorCache(){
   function fstone(sx,sy,i){ fc.fillRect(sx-9,sy-6,18,12); fc.strokeRect(sx-9,sy-6,18,12); if(i%3===0){ fc.fillStyle="#f2c94c"; fc.fillRect(sx-1,sy-1,2,2); fc.fillStyle="#3a2f22"; } }
   for(let sx=step/2,i=0; sx<WORLD.w; sx+=step,i++){ fstone(sx,7,i); fstone(sx,WORLD.h-7,i+2); }
   for(let sy=step/2+10,i=0; sy<WORLD.h; sy+=step,i++){ fstone(7,sy,i+1); fstone(WORLD.w-7,sy,i+3); }
-  if(floorLooksBlank(floorCanvas)) floorCanvas=null; /* P0：畫完都係全透明 = 生成失敗 — 唔俾壞地板上 Pixi／2D 蓋住世界；render 改行底色＋格線，世界照畫 */
+  { const c=floorCanvas; clearTimeout(buildFloorCache._t); buildFloorCache._t=setTimeout(()=>{ if(floorCanvas===c && floorLooksBlank(c)) floorCanvas=null; },1000); } /* NH-PERF 2026-12-31：讀像素要等 GPU 畫完成塊地（開局阻塞主線程 ~170ms）— 遲一秒先驗，守門照舊 */ /* P0：畫完都係全透明 = 生成失敗 — 唔俾壞地板上 Pixi／2D 蓋住世界；render 改行底色＋格線，世界照畫 */
 }
 function genTerrain(){
   const rnd=mulberry(runId*3313+seedFromStr("world")%1000);
@@ -19745,6 +19745,14 @@ function pixiWatchdogProbe(){
   }catch(e){ pixiFallback("開局探測出錯："+String(e&&e.message||e)); }
 }
 function enemyInView(e, vx, vy, vw, vh){ const M=170; return e.x>=vx-M && e.x<=vx+vw+M && e.y>=vy-M && e.y<=vy+vh+M; } /* PERF 視口剔除（render 單一出處）：M=170 世界單位 — 蓋最大 sprite＋落地影＋頭頂標籤，寧闊勿窄防 pop-in。drawEnemy 純繪圖、冇狀態副作用；離屏邊標（sakkiThreats）係 render 後段獨立系統，唔經 drawEnemy */
+/* NH-PERF 2026-12-31: the rows worth asking for this enemy, or null = ask all 227. _nhPillCall answers null for every row its type has
+   never shown, unless this enemy is the one being probed (or a boss/elite): skip those rows without 227 lookups per enemy per frame. */
+function _nhPillRows(e){
+  const type=e&&e.type; if(!type||e.boss||e.elite) return null;
+  const pr=_nhPillProbe.get(type), rel=_nhPillRel.get(type); if(!pr||!rel||pr.e===e||_nfFrame-pr.fr>=120) return null;
+  if(rel.rowsAt!==rel.size){ rel.rowsAt=rel.size; rel.rows=[]; _NH_PILL_DRAW.forEach((r,i)=>{ if(rel.has(r[0])) rel.rows.push(i); }); }
+  return rel.rows;
+}
 /* NH-POLISH18: 227 per-wave body-pill draw blocks in render() (~77KB
    evaluated per enemy per frame) -> one _NH_PILL_DRAW data table +
    _nhPillDrawRun segmented runner (owl telegraph + greek gaze-cone gap
@@ -19980,7 +19988,7 @@ const _NH_PILL_DRAW=[
 ["greekBodyPill118", 10, "rgba(10,16,24,.88)", "#d8ecf8", 14, "#2e5a8a", 1],
 ["swissBodyPill117", 10, "rgba(13,10,8,.88)", "#d8f0f8", 14, "#3e8ea8", 1]
 ];
-function _nhPillDrawRun(e,a,b){ for(let i=a;i<b;i++){ const r=_NH_PILL_DRAW[i], pill=_nhPillCall(r[0],e); if(pill){ ctx.font='900 10px "Noto Serif TC",serif'; ctx.textAlign="center"; const tw=ctx.measureText(pill).width; if(!tw) continue; const pw=tw+r[1]; ctx.fillStyle=r[2]; ctx.fillRect(e.x-pw/2, e.y+e.r+4, pw, 14); if(r[5]){ ctx.strokeStyle=r[5]; if(r[6]) ctx.lineWidth=r[6]; ctx.strokeRect(e.x-pw/2, e.y+e.r+4, pw, 14); } ctx.fillStyle=r[3]; ctx.fillText(pill, e.x, e.y+e.r+r[4]); } } }
+function _nhPillDrawRun(e,a,b){ const only=typeof _nhPillRows==="function"?_nhPillRows(e):null; for(let k=only?0:a, n=only?only.length:b;k<n;k++){ const i=only?only[k]:k; if(i<a||i>=b) continue; const r=_NH_PILL_DRAW[i], pill=_nhPillCall(r[0],e); if(pill){ ctx.font='900 10px "Noto Serif TC",serif'; ctx.textAlign="center"; const tw=ctx.measureText(pill).width; if(!tw) continue; const pw=tw+r[1]; ctx.fillStyle=r[2]; ctx.fillRect(e.x-pw/2, e.y+e.r+4, pw, 14); if(r[5]){ ctx.strokeStyle=r[5]; if(r[6]) ctx.lineWidth=r[6]; ctx.strokeRect(e.x-pw/2, e.y+e.r+4, pw, 14); } ctx.fillStyle=r[3]; ctx.fillText(pill, e.x, e.y+e.r+r[4]); } } }
 /* NH-POLISH17: 181 per-wave blast-telegraph draw blocks in render() (148 blast
    ring + lean arrow, 33 blast ring only; ~165KB evaluated every frame) -> one
    _NH_BLAST_DRAW data table + _nhBlastDrawRun segmented runner (kioState199

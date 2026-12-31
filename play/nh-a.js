@@ -135,15 +135,17 @@ function keepPainted(c, paint){
 function bake(map, pal, unit){
   const h = map.length, w = Math.max.apply(null, map.map(r=>r.length));
   const c = document.createElement("canvas"); c.width = w*unit; c.height = h*unit;
-  return keepPainted(c, g=>{
+  /* NH-PERF 2026-12-31: painted when SPR first hands it out. All 4049 at boot cost ~0.5 s on a mid-range phone; a night shows a few dozen. */
+  c._bake = ()=>{ c._bake = null; keepPainted(c, g=>{
     for(let y=0;y<h;y++) for(let x=0;x<map[y].length;x++){
       const col = pal[map[y][x]]; if(!col) continue;
       g.fillStyle = col; g.fillRect(x*unit, y*unit, unit, unit);
     }
-  });
+  }); };
+  return c;
 }
 const U = 3; // sprite pixel unit
-const SPR = {};
+const SPR = new Proxy({}, { get(t,k){ const c = t[k]; if(c && c._bake) c._bake(); return c; } }); // the only way to a sprite: see bake()
 SPR.player = bake([
 "....jjjj....",
 "...jwwwwj...",

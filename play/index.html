@@ -38,7 +38,6 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>玉降・夜獵 JadeFall Arena</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DotGothic16&family=Noto+Serif+TC:wght@600;900&family=Noto+Serif+KR:wght@600;900&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
     <noscript><link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DotGothic16&family=Noto+Serif+TC:wght@600;900&family=Noto+Serif+KR:wght@600;900&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet" /></noscript>
     <script>try{var t=localStorage.getItem("dawn-theme");if(["dark","light"].indexOf(t)<0){t="dark";}var r=document.documentElement;r.setAttribute("data-theme",t);r.style.colorScheme=({"dark":"dark","light":"light"}[t]||"light");var m=document.querySelector('meta[name="theme-color"]');if(m){var col=({"dark":"#0b0e13","light":"#0b0e13"}[t]||{"dark":"#0b0e13","light":"#0b0e13"}["dark"]);if(col)m.setAttribute("content",col);}var fav=({}[t]);if(fav){var l=document.querySelector('link[rel="icon"]');if(l)l.href=fav;}}catch(e){}</script>
     <style>
@@ -749,7 +748,7 @@
       .draft-card{ animation:dealIn .38s cubic-bezier(.22,1.35,.36,1) both; }
       .card{ transition:transform .12s ease-out; }
       .card:active{ transform:scale(.97); }
-      @keyframes sheetUp { from { opacity:0; transform:translateY(34px); } to { opacity:1; transform:translateY(0); } }
+      @keyframes sheetUp { from { opacity:.01; transform:translateY(34px); } to { opacity:1; transform:translateY(0); } }
       .overlay.on .plaque{ animation:sheetUp .34s cubic-bezier(.22,1.25,.36,1) both; }
       @keyframes tabSlideR { from { opacity:0; transform:translateX(26px); } to { opacity:1; transform:translateX(0); } }
       @keyframes tabSlideL { from { opacity:0; transform:translateX(-26px); } to { opacity:1; transform:translateX(0); } }
@@ -883,7 +882,7 @@ html.nh-booting #hud,html.nh-booting #skills,html.nh-booting #miniMapWrap{visibi
 html:not(.nh-booting) .boot-bar{display:none}
 /* 畫面轉場：入夜/返營/結算淡入，永遠唔閃錯畫面 */
 .overlay.on{animation:nhScreenIn .32s ease-out}
-@keyframes nhScreenIn{from{opacity:0}to{opacity:1}}
+@keyframes nhScreenIn{from{opacity:.01}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.jade-rain i,.boot-bar i,.overlay.on{animation:none}}
 
 /* NH-UX2 結算一屏：320px 主掣唔准跌出畫面 */
@@ -1686,12 +1685,16 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
       <!-- NH-FTUE-FIX：FTUE 教學 pill（#stage 直接子層 — 疊喺所有 overlay 之上、唔同中央公告重疊） -->
       <div id="tutBar" aria-live="polite"><span id="tutPillText"></span><button type="button" class="btn btn-jade" id="tutSkipBtn">跳過教學</button></div>
     </div>
-<script async src="https://cdn.jsdelivr.net/npm/pixi.js@7.4.2/dist/pixi.min.js"></script>
 <!-- STRUCT-SPLIT 2026-12-15: main script split to nh-a/nh-b/nh-c.js (25MiB Pages limit); load order a->b->c, census counts html+all three -->
 <script src="/play/nh-fx.js" defer></script>
-<script src="/play/nh-a.js?v=20261228b"></script>
+<script src="/play/nh-a.js?v=20261231p"></script>
 <script src="/play/nh-b.js"></script>
-<script src="/play/nh-c.js?v=20261228c"></script>
+<script src="/play/nh-c.js?v=20261231p"></script>
+<script>
+/* NH-PERF 2026-12-31: the web fonts are 2.2 MB in 31 requests. They start after the first playable frame, so the game code has the
+   phone's connection to itself; until then the title shows in the system font (it always did on a cold load). */
+requestAnimationFrame(function(){ requestAnimationFrame(function(){ var l=document.createElement("link"); l.rel="stylesheet"; l.id="nhFonts"; l.href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DotGothic16&family=Noto+Serif+TC:wght@600;900&family=Noto+Serif+KR:wght@600;900&family=Noto+Sans+TC:wght@400;700;900&display=swap"; document.head.appendChild(l); }); });
+</script>
 <script>
 /* PWA — service worker 註冊：guarded + failure-silent，註冊失敗／唔支援都絕不影響遊戲本體 */
 if("serviceWorker" in navigator){ try{ navigator.serviceWorker.register("/sw.js").catch(function(){}); }catch(e){} }

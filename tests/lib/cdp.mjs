@@ -12,7 +12,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms))
 // A test player is not a player: the page's analytics hosts never load, or every run adds sessions to production PostHog.
 const ANALYTICS = ['*posthog.com*', '*cloudflareinsights.com*']
 
-export async function openPage (url, { width = 430, height = 932, blockedUrls = [] } = {}) {
+export async function openPage (url, { width = 430, height = 932, blockedUrls = [], onEvent = null } = {}) {
   if (!CHROME) throw new Error('Chrome not found (set CHROME_BIN)')
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nh-cdp-'))
   const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${dir}`,
@@ -31,6 +31,7 @@ export async function openPage (url, { width = 430, height = 932, blockedUrls = 
   ws.onmessage = ev => {
     const m = JSON.parse(ev.data)
     if (m.id && pending.has(m.id)) { const p = pending.get(m.id); pending.delete(m.id); m.error ? p.rej(new Error(m.error.message)) : p.res(m.result) }
+    if (m.method && onEvent) onEvent(m) // the profiler reads network and trace events
     if (m.method === 'Runtime.exceptionThrown') errors.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text)
   }
   const send = (method, params = {}, timeout = 120000) => new Promise((res, rej) => {
