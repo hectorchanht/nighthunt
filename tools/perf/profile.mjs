@@ -34,8 +34,8 @@ const srv = opt('url') ? { url: opt('url'), close () {} } : await serve()
 const SEED = `(()=>{ let a=20261231; Math.random=()=>{ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; };
   window.__beacons=[]; navigator.sendBeacon=(u,b)=>{ __beacons.push([new URL(u).host,b&&(b.size||b.length)||0,Math.round(performance.now())]); return true; }; })()`
 
-async function open ({ cpu = 1, net = null, onEvent } = {}) {
-  const page = await openPage('about:blank', { width: 390, height: 844, onEvent })
+async function open ({ cpu = 1, net = null, onEvent, args } = {}) {
+  const page = await openPage('about:blank', { width: 390, height: 844, onEvent, args })
   await page.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 3, mobile: true })
   await page.send('Page.addScriptToEvaluateOnNewDocument', { source: SEED })
   await page.send('Network.setCacheDisabled', { cacheDisabled: true })
@@ -55,7 +55,7 @@ const FILL = `window.__fill=()=>{ G.waveT=60; G.haunt=false; const kinds=["qiong
 const ARM = `(()=>{ for(const k of Object.keys(WEAPONS)){ if(G.weapons.length>=6) break; if(!G.weapons.some(w=>w.key===k))G.weapons.push(rollInstance({key:k,lv:1,tier:2,cd:0})); } refreshSets(); })()`
 
 async function scene (kind) {
-  const cpu = +opt('cpu', 4), secs = +opt('secs', 12), page = await open({ cpu: 1 })
+  const cpu = +opt('cpu', 4), secs = +opt('secs', 12), page = await open({ args: ['--disable-frame-rate-limit', '--disable-gpu-vsync'] }) // no display limit: a headless Mac gives even a blank page ~20 fps
   await go(page); await ready(page); await page.waitFor('!!window.PIXI', 15000).catch(() => {})
   await press(page); await page.evaluate(RUN(kind === 'boss' ? 5 : 8)); await page.evaluate(ARM)
   await page.evaluate(FILL)
@@ -159,10 +159,10 @@ const sections = {
     const req = new Map(), secs = +opt('secs', 40)
     const page = await open({ onEvent: m => { const p = m.params; if (m.method === 'Network.requestWillBeSent') req.set(p.requestId, { host: new URL(p.request.url).host, url: p.request.url, bytes: 0 }); if (m.method === 'Network.loadingFinished' && req.has(p.requestId)) req.get(p.requestId).bytes = p.encodedDataLength; if (m.method === 'Network.loadingFailed' && req.has(p.requestId)) req.get(p.requestId).blocked = p.blockedReason || p.errorText } })
     await go(page); await ready(page); await sleep(2000); const atLoad = req.size
-    await page.evaluate(RUN(1)); await page.evaluate('setInterval(__calm,50),0'); await sleep(secs * 1000)
-    const beacons = JSON.parse(await page.evaluate('JSON.stringify(__beacons)')), own = new URL(srv.url).host; await page.close()
+    await page.evaluate('window.__ev={}; DA.track=(f=>(e,p)=>{ __ev[e]=(__ev[e]||0)+1; return f(e,p); })(DA.track); 0'); await page.evaluate(RUN(1)); await page.evaluate('setInterval(()=>{ G.player.hp=G.player.maxHp=1e9; },50),0'); await sleep(secs * 1000)
+    const events = JSON.parse(await page.evaluate('JSON.stringify(__ev)')); const beacons = JSON.parse(await page.evaluate('JSON.stringify(__beacons)')), own = new URL(srv.url).host; await page.close()
     const hosts = {}; for (const r of req.values()) { if (!r.host) continue; const h = r.host === own ? '(own)' : r.host; const o = hosts[h] ||= { n: 0, kb: 0 }; o.n++; o.kb = round(o.kb + r.bytes / 1024); if (r.blocked) o.blocked = r.blocked }
-    return { atLoad, total: req.size, secs, hosts, beacons: { n: beacons.length, bytes: beacons.reduce((a, b) => a + b[1], 0), at: beacons.map(b => b[2]) } }
+    return { atLoad, total: req.size, secs, hosts, beacons: { n: beacons.length, bytes: beacons.reduce((a, b) => a + b[1], 0), at: beacons.map(b => b[2]) }, events }
   }
 }
 if (!sections[section]) { console.error('sections: ' + Object.keys(sections).join(' ')); process.exit(2) }
