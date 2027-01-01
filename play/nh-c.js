@@ -8294,7 +8294,7 @@ function drawDraftLesson(){ const el=$("draftLesson"); if(!el) return;
   const teaching=!!G._draftTeach||!!(G.jit&&(G.jit.active==="draft"||G.jit.queue.indexOf("draft")>=0));
   const seg=glyphTeachSegment(teaching?draftOfferGlyphIds(G.draftOffered):[]); G._litSeg=seg; el.hidden=!seg.show;
   const marks=glyphDict().filter(d=>seg.fresh.indexOf(d.id)>=0);
-  el.innerHTML=seg.show?'<span class="nh-ico">'+iconSvg("book",18)+'</span>'+marks.map(d=>'<span class="gchip" style="border-color:'+d.col+';color:'+d.col+'">'+d.glyph+'</span>').join(""):"";
+  el.innerHTML=seg.show?'<span class="nh-ico">'+iconSvg("album",18)+'</span>'+marks.map(d=>'<span class="gchip" style="border-color:'+d.col+';color:'+d.col+'">'+d.glyph+'</span>').join(""):"";
   el.setAttribute("aria-label", t("lit_new")+"："+marks.map(d=>(elemDefOf(d.id)||{name:d.id}).name).join("・")); }
 function draftLessonSeen(){ const el=$("draftLesson"), r=el&&el.getBoundingClientRect(); return r&&r.height>0&&r.top>=0&&r.bottom<=innerHeight+1&&G._litSeg?G._litSeg.fresh:[]; } /* the marks the player can see right now; none when the line is off screen */
 const DRAFT_OPEN_MS = 0; /* NH-FTUE-FIX 追加3：draft 開面過渡 = 0ms — timeScale 即刻到位，唔准慢鏡 ramp／ease 拖沓 */
@@ -17696,7 +17696,7 @@ const IMPACT_WORDS = [
   {event:"levelup", big:true, jp:"ドンッ", zh:"昇", reading:"don", note:"升級／進化・壓場一擊式登場", scale:1.8, rot:-4, dur:600, layer:"boss"},
 ];
 /* NH-ICONLAW: an impact is a shape, not a written sound */
-const IMPACT_ICON = { slash:"sword", crit:"crit", break_poised:"crack", kill:"skull", block:"aegis", dodge_clean:"dash", graze:"dash", burn_tick:"flame", freeze:"slow", shatter:"crack", boss_intent:"warn", silence_beat:"tstop", pickup_rare:"spark", levelup:"chevup" };
+const IMPACT_ICON = { slash:"sword", crit:"crit", break_poised:"poise-break", kill:"skull", block:"aegis", dodge_clean:"dash", graze:"dash", burn_tick:"flame", freeze:"slow", shatter:"poise-break", boss_intent:"warn", silence_beat:"tstop", pickup_rare:"spark", levelup:"chevup" };
 const IMPACT_BY_EVENT = {}; for(const w of IMPACT_WORDS) IMPACT_BY_EVENT[w.event]=w;
 /* 事件級別表：hit-stop 階梯＋Impact 閃幀共用同一張（A3） */
 const HIT_TIERS = {
@@ -18178,7 +18178,7 @@ $("prepStartBtn").addEventListener("click", e=>{ if(!flowTapOk(e)) return; flowC
 function instantRestart(){ newGame(); launchRun(); if(G.pendingLevels>0) openDraft(); }
 $("startBtn").addEventListener("click", e=>{ if(!flowTapOk(e)) return; beep(523,0.1,"square",0.05); flowClick(); if(G.heroId!==selHero||G.modeId!==selMode||G.calamity!==((selMode==="calamity")?selCalamity:0)) newGame(); const fresh=((SAVE.totals&&SAVE.totals.runs)||0)===0 && SAVE.tut && SAVE.tut.state==="active"; if(fresh) showPrep(); else prepGo(); /* NH-STARTFLOW：首次經 PREP 面先 launch；返嚟嘅玩家直出獵（startPick draft 係 prepGo 內嘅出獵整備面，launch 前揀好） */ });
 $("restartBtn").addEventListener("click", instantRestart);
-$("restartBtn2").addEventListener("click", ()=>openTextSheet(t("restart"),"今局進度會失去，由第 1 波再開始。","restart",t("restart"),instantRestart));
+$("restartBtn2").addEventListener("click", ()=>openTextSheet(t("restart"),"今局進度會失去，由第 1 波再開始。","retry",t("restart"),instantRestart));
 $("copyShareBtn").addEventListener("click", ()=>{ copyText($("shareText").textContent, $("shareMsg"), "戰績已複製 ✓ 去貼俾朋友睇"); });
 $("copyCodeBtn").addEventListener("click", ()=>{ if(endBuildCode) copyText(endBuildCode, $("shareMsg"), "夜獵碼已複製 ✓ 貼俾朋友，喺【收藏】頁貼上就睇到呢個 build"); });
 $("infoToggleBtn").addEventListener("click", ()=>{ const p=$("endInfo"); p.hidden=!p.hidden; $("infoToggleBtn").textContent = p.hidden ? "ⓘ 詳情 INFO" : "ⓘ 收起 INFO"; });
@@ -18472,7 +18472,7 @@ function doIgnite(){
 }
 $("fireBtn").addEventListener("pointerdown", e=>{ e.preventDefault(); doIgnite(); });
 $("stanceBtn").addEventListener("pointerdown", e=>{ e.preventDefault(); doStance(); });
-$("extractBtn").addEventListener("click", ()=>{ if(!G) return; openTextSheet("提早返營 ・ 結算今局","而家返營，身上玉同已封存收穫全數入庫；未完成嘅波次／任務獎勵作廢，未封存收穫會失去。愈深愈肥 — 貪，係有價嘅。","tent","返營",()=>{ if(G.started && (G.time||0)<10) daTrack("rage_quit",{fail_context:daFailContext()}); G.extracted=true; sfx.level(); showEnd(); }); });
+$("extractBtn").addEventListener("click", ()=>{ if(!G) return; openTextSheet("提早返營 ・ 結算今局","而家返營，身上玉同已封存收穫全數入庫；未完成嘅波次／任務獎勵作廢，未封存收穫會失去。愈深愈肥 — 貪，係有價嘅。","camp","返營",()=>{ if(G.started && (G.time||0)<10) daTrack("rage_quit",{fail_context:daFailContext()}); G.extracted=true; sfx.level(); showEnd(); }); });
 $("dashBtn").addEventListener("pointerdown", e=>{ e.preventDefault(); skillInput("dash"); });
 $("aegisBtn").addEventListener("pointerdown", e=>{ e.preventDefault(); skillInput("aegis"); });
 $("healBtn").addEventListener("pointerdown", e=>{ e.preventDefault(); doHeal(); });
