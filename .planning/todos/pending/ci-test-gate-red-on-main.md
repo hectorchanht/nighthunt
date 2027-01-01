@@ -15,3 +15,5 @@ One cause of random failures is fixed in `tests/lib/cdp.mjs`: each test picked a
 ## Done when
 - The next five runs on main are green.
 - A red run reaches someone: today nothing reads the result.
+
+**Added 2027-01-01 (drift sweep):** not done yet. Last five runs on main: 46eea0a, 54b4595, edf328f and d581367 green, 349a83d stopped at the 10 minute limit. 46eea0a failed on branch `worktree-glyph-registry-w2` (check run 164452288771) and passed on main four minutes later, so a random failure remains. f4af69d probably fixed the hang (a test file that never closed its server); no run has hit the limit since. 14 page test files set no time limit of their own, so a hang still costs 10 minutes and hides the name of the test.
