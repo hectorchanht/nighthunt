@@ -26,7 +26,7 @@ test("after a GPU process crash every sprite and the floor still have pixels", a
   await js('window.__lost=0; for(const c of [SPR.yazhi, floorCanvas]) c.addEventListener("contextlost",()=>window.__lost++)');
   await page.send("Browser.crashGpuProcess").catch(() => {});
   // the browser hands 4,050 canvases back one by one; without a GPU (CI) that takes several seconds
-  let r; const end = Date.now() + 90000; // 4-27 s measured at host load 16-29, more above that
+  let r; const end = Date.now() + 240000; // 4-27 s measured at host load 16-29; one pass took 147 s at load 40
   do {
     await new Promise(r => setTimeout(r, 1000));
     r = await js(`${BLANK} return {n:Object.keys(SPR).length>4000, blank:Object.keys(SPR).filter(k=>blank(SPR[k])).length, floor:!floorCanvas||blank(floorCanvas)}`);

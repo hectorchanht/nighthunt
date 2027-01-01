@@ -12,8 +12,8 @@ before(async () => { game = await openPlay(); });
 after(() => game?.close());
 
 test("nothing but the game itself loads before it can be played: fonts come after, Pixi not at all", async () => {
-  await game.page.waitFor('!!document.getElementById("nhFonts")', 10000);
-  await game.page.waitFor('performance.getEntriesByType("resource").some(e=>e.name.includes("fonts.googleapis.com"))', 15000);
+  await game.page.waitFor('!!document.getElementById("nhFonts")', 60000);
+  await game.page.waitFor('performance.getEntriesByType("resource").some(e=>e.name.includes("fonts.googleapis.com"))', 60000);
   const r = await js(`const e=performance.getEntriesByType("resource"), c=e.find(x=>x.name.includes("/play/nh-c.js")), f=e.filter(x=>/fonts\\.(googleapis|gstatic)\\.com/.test(x.name));
     return {early:f.filter(x=>x.startTime<c.responseEnd).length, pixi:e.filter(x=>/pixi/i.test(x.name)).length}`);
   assert.deepEqual(r, { early: 0, pixi: 0 });
@@ -58,8 +58,8 @@ test("a floor that failed to paint is still thrown away, a good one stays", asyn
 test("a GPU reset that the floor check mistakes for a failed floor still gives the floor back", async () => {
   // the check reads a transparent canvas twice, and no contextrestored ever comes: a canvas whose pixels were read may not get one
   await js("window.__f=floorLooksBlank; window.__n=0; window.floorLooksBlank=c=>++__n<3||__f(c); buildFloorCache(); return 1");
-  await game.page.waitFor("__n>=2 && floorCanvas===null", 15000);
-  await game.page.waitFor("!!floorCanvas && !__f(floorCanvas)", 15000);
+  await game.page.waitFor("__n>=2 && floorCanvas===null", 60000);
+  await game.page.waitFor("!!floorCanvas && !__f(floorCanvas)", 60000);
   await js("window.floorLooksBlank=__f; return 1");
 });
 
