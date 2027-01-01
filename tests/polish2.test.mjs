@@ -23,7 +23,7 @@ test("60/120Hz quality governor present", () => {
 
 test("nav is icon-only, no text-as-icon", () => {
   assert.equal(src["index.html"].includes('class="ti">'), false);
-  for (const icon of ["tent", "lantern", "hunter", "book", "grid"])
+  for (const icon of ["camp", "lantern", "person", "album", "menu"])
     assert.ok(src["index.html"].includes(`data-icon="${icon}"`), icon);
 });
 

@@ -62,7 +62,7 @@ function _nhHudGovern(){ try{
   const esc=x=>String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
   /* interaction law (Hector 2026-12-16): single press on a glyph triggers its expression;
      long press only where single press already selects/triggers. No glyph without a way to learn its meaning. */
-  const EMOJI_ICON={"🔥":"flame","🌧":"drop","🌩":"burst","🥁":"drum","⚠":"burst","👑":"spark","❄":"frostbomb","☀":"spark","🌙":"moon","💎":"gem","🛡":"aegis","⚡":"burst","🍃":"leaf","🪨":"mount","💧":"drop","🌊":"wave","⏳":"tstop","🎯":"target","🌀":"orbit","☠":"skull","🔮":"zone","🌿":"herb","🧪":"flaskfire","🏮":"lantern","⛺":"tent","🐺":"skull","🦴":"skull"}; /* NH-ICON-20261224：emoji 唔做 icon，換遊戲 icon */
+  const EMOJI_ICON={"🔥":"flame","🌧":"drop","🌩":"burst","🥁":"drum","⚠":"burst","👑":"spark","❄":"frostbomb","☀":"spark","🌙":"moon","💎":"gem","🛡":"aegis","⚡":"burst","🍃":"leaf","🪨":"mount","💧":"drop","🌊":"wave","⏳":"tstop","🎯":"target","🌀":"orbit","☠":"skull","🔮":"zone","🌿":"herb","🧪":"flaskfire","🏮":"lantern","⛺":"camp","🐺":"skull","🦴":"skull"}; /* NH-ICON-20261224：emoji 唔做 icon，換遊戲 icon */
   const html=items.map(it=>'<button type="button" class="nh-g '+it.cls+'" data-expr="'+esc(it.t)+'" title="'+esc(it.t)+'">'+(EMOJI_ICON[it.g]?iconSvg(EMOJI_ICON[it.g],14):esc(it.g))+(it.n?' <b>'+esc(it.n)+"</b>":"")+"</button>").join("");
   if(strip._nhHtml!==html){ strip._nhHtml=html; strip.innerHTML=html; }
   strip.style.display=items.length?"flex":"none";
@@ -2689,12 +2689,12 @@ const ICON_PATHS = {
   lock:'<rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/>',
   unlock:'<rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V6.5a4 4 0 0 1 7.6-1.7M12 14.5v2.5"/>',
   reroll:'<path d="M4 9.5h13M13.5 5.5l4 4-4 4"/><path d="M20 15.5H7M10.5 11.5l-4 4 4 4"/>',
-  restart:'<path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5"/><path d="M19.8 3v4.6h-4.6"/>',
+  retry:'<path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5"/><path d="M19.8 3v4.6h-4.6"/>',
   check:'<path d="M4.5 12.5l5 5L19.5 6.5"/>',
   info:'<circle cx="12" cy="12" r="8.8"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r="1.2" fill="currentColor" stroke="none"/>',
   warn:'<path d="M12 3.5L21.5 20h-19z"/><path d="M12 9.5v5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor" stroke="none"/>',
   stun:'<path d="M12 12a2.4 2.4 0 1 1 2.4 2.4A5 5 0 1 1 17 8.6"/><path d="M4 4.5l1.8 1.8M20 4l-1.8 1.8M4.5 20l1.8-1.8M20 20.5l-1.8-1.8"/>',
-  crack:'<path d="M12 2.5l2 5 5-2-2 5 4.5 1.5-4.5 2 2 5-5-2-2 4.5-2-4.5-5 2 2-5-4.5-2L7 10.500l-2-5 5 2z"/>',
+  'poise-break':'<path d="M12 2.5l2 5 5-2-2 5 4.5 1.5-4.5 2 2 5-5-2-2 4.5-2-4.5-5 2 2-5-4.5-2L7 10.500l-2-5 5 2z"/>',
   thorn:'<circle cx="12" cy="12" r="4"/><path d="M12 8V2.500M12 16v5.500M8 12H2.500M16 12h5.500M9.200 9.200L5.300 5.300M14.800 14.800l3.900 3.900M14.800 9.200l3.900-3.900M9.200 14.800l-3.900 3.900"/>',
   crit:'<path d="M4 20L20 4"/><path d="M13.500 4H20v6.500"/><path d="M6 6l3.500 3.500M14.500 14.500L18 18"/>',
   sun:'<circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100"/>',
@@ -2732,12 +2732,14 @@ leaf:'<path d="M5.5 19.5C5.5 11 11.5 4.8 20 4.3c-.4 8.4-6.3 14.7-14.5 15.2z"/><p
 mount:'<path d="M3 20L10 7l3.5 5.5L16 9l5 11z"/>',
 moon:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/>',
 skull:'<circle cx="12" cy="10" r="7"/><path d="M9 20v-3.5M12 20.5V17M15 20v-3.5"/><circle cx="9.2" cy="10.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="14.8" cy="10.5" r="1.2" fill="currentColor" stroke="none"/>',
-  tent:'<path d="M12 3.5L22 20H2z"/><path d="M12 11l4.5 9h-9z"/><circle cx="12" cy="16.5" r="1.2" fill="currentColor" stroke="none"/>',
-  hunter:'<circle cx="9.5" cy="7.5" r="3.6"/><path d="M3.5 21c.4-4.2 2.8-6.5 6-6.5s5.6 2.3 6 6.5"/><path d="M18.5 2.8c2.8 3.4 2.8 15 0 18.4M18.5 2.8v18.4"/>',
+  /* ids below follow the Dawn Glyph Lib v1.14 / Dawn-Glyph-Dictionary: a data-icon in the page names a registered glyph (design lint T23) */
+  camp:'<path d="M12 3.5L22 20H2z"/><path d="M12 11l4.5 9h-9z"/><circle cx="12" cy="16.5" r="1.2" fill="currentColor" stroke="none"/>',
+  person:'<circle cx="12" cy="7.5" r="4"/><path d="M4.5 21c.5-4.6 3.5-7 7.500-7s7 2.4 7.500 7"/>',
   book:'<path d="M12 6c-2-1.6-5-2.2-8-2.2v14.4c3 0 6 .6 8 2.2 2-1.6 5-2.2 8-2.2V3.8c-3 0-6 .6-8 2.2z"/><path d="M12 6v14.4"/>',
-  grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+  menu:'<path d="M4 6.5h16M4 12h16M4 17.5h16"/>',
+  expand:'<path d="M5 9l7 7 7-7"/>',
   play:'<path d="M7 4.5l13 7.5-13 7.5z"/>',
-  gear:'<circle cx="12" cy="12" r="3.4"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/>',
+  settings:'<path d="M10.1 4.9L10.2 1.8H13.8L13.9 4.9L15.7 5.6L18 3.5L20.5 6L18.4 8.3L19.1 10.1L22.2 10.2V13.8L19.1 13.9L18.4 15.7L20.5 18L18 20.5L15.7 18.4L13.9 19.1L13.8 22.2H10.2L10.1 19.1L8.3 18.4L6 20.5L3.5 18L5.6 15.7L4.9 13.9L1.8 13.8V10.2L4.9 10.1L5.6 8.3L3.5 6L6 3.5L8.3 5.6z"/><circle cx="12" cy="12" r="3.4"/>',
   map:'<path d="M4 5.5l5-2 6 2 5-2v14l-5 2-6-2-5 2z"/><path d="M9 3.5v14M15 5.5v14"/>',
   /* fusion elements: same ids and shapes as the shared Dawn Glyph Lib v1.13 */
   'elem-blaze':'<path d="M12.5 2c.3 3 5 4.5 5 8.5a5.5 5.5 0 0 1-11 0c0-2 .8-3.5 2-5 .5 1.5 1 2.2 2 2.5 0-2.5.5-4.5 2-6z"/><path d="M8.5 16l2 5.5h3l2-5.5"/>',
@@ -2747,6 +2749,7 @@ skull:'<circle cx="12" cy="10" r="7"/><path d="M9 20v-3.5M12 20.5V17M15 20v-3.5"
   'elem-miasma':'<path d="M6 16.5c-2.5-3 2.5-4.5 0-7.5S7.5 5 6 3M12 16.5c-2.5-3 2.5-4.5 0-7.5s1.5-4 0-6M18 16.5c-2.5-3 2.5-4.5 0-7.5s1.5-4 0-6"/><path d="M3 20.5h18"/>',
   nodes:'<circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="M10.8 7L6.2 15.8M13.2 7l4.6 8.8M7.4 18h9.2"/>',
 };
+ICON_PATHS.album=ICON_PATHS.book; ICON_PATHS['act-skill']=ICON_PATHS.spark; /* codex tab, skill signs: the registered id for the same drawing */
 function iconSvg(n, sz){ const p=ICON_PATHS[n]||ICON_PATHS.gem; const s=sz||22; return '<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'; }
 
 /* ===== NH-ICONLAW-20261225 (conv-1771: 只要有可能用icon就不可能顯示文字) =====
@@ -2761,7 +2764,7 @@ const SIGN_RULES=[
   [/第一獵|首殺|焦點|鎖定|暴露|^露$|FOCUS/,"target"],
   [/定身|暈|眩|停滯/,"stun"],
   [/落空|安全|閃避|避開|擦過|未中|打唔中|見切/,"dash"],
-  [/^破$|破勢|破防|破型|破位|破首|破誓|皿破|碎甲|^碎$|裂體|BREAK/i,"crack"],
+  [/^破$|破勢|破防|破型|破位|破首|破誓|皿破|碎甲|^碎$|裂體|BREAK/i,"poise-break"],
   [/⚠|重擊|將至|將切|將盡|預警|telegraph|潮向|石化|^.{0,4}危險|DANGER/i,"warn"],
   [/^殺$|驚醒|封印|現身|首領|精英|獸潮|影獵|幻影|魂匣|攜玉|試煉（/,"skull"],
   [/凝時|減速|緩|凍|霜|寒|冰/,"slow"],

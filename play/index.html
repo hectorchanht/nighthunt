@@ -1041,7 +1041,7 @@ body.nh-prep-open #prepToggle{border-color:var(--gold);color:var(--gold)}
           <div id="bossBar"><div id="bossFill"></div><span id="bossPhaseTicks148" aria-hidden="true" style="position:absolute; inset:0; pointer-events:none"></span><!-- WAVE-148-KURD BOSS_PHASE148：boss 血條階段刻度＋相名容器（bossPhaseTicks148 由 BOSS_PHASE148.thresholds 渲染，印＝計） --></div>
         </div>
         <div class="hud-row" id="bossPoiseWrap">
-          <div class="hud-chip" style="border-color:#9adbe8; color:#9adbe8"><span class="nh-ico" data-icon="crack" title="破勢"></span></div>
+          <div class="hud-chip" style="border-color:#9adbe8; color:#9adbe8"><span class="nh-ico" data-icon="poise-break" title="破勢"></span></div>
           <div id="bossPoiseBar"><div id="bossPoiseFill"></div></div>
           <div class="hud-chip" id="bossPoiseText" style="font-size:.72rem">0%</div>
         </div>
@@ -1090,7 +1090,7 @@ body.nh-prep-open #prepToggle{border-color:var(--gold);color:var(--gold)}
           <button class="btn btn-skill" id="tpBtn" aria-label="傳送石"><span class="sk-glyph nh-ico" data-icon="portal" style="color:#9adbe8"></span><span class="sk-name">傳送石</span><span class="sk-key">T</span></button>
           <button class="btn btn-skill lit" id="fireBtn" aria-label="燃起營火" style="display:none"><span class="sk-glyph nh-ico" data-icon="campfire" style="color:#f2a03c"></span><span class="sk-name" id="fireBtnName">燃起營火</span><span class="sk-key">F</span></button>
           <button class="btn btn-skill locked" id="zoneBtn" type="button" aria-label="玉降 ZONE"><span class="sk-glyph nh-ico" data-icon="zone" style="color:#7df0bb"></span><span class="sk-name">玉降 ZONE</span><span class="sk-key" id="zonePct">0%</span></button>
-          <button class="btn btn-skill lit" id="form2Btn" type="button" aria-label="玉解形" style="display:none"><span class="sk-glyph nh-ico" data-icon="spark" style="color:var(--gold)"></span><span class="sk-name">玉解形</span></button>
+          <button class="btn btn-skill lit" id="form2Btn" type="button" aria-label="玉解形" style="display:none"><span class="sk-glyph nh-ico" data-icon="act-skill" style="color:var(--gold)"></span><span class="sk-name">玉解形</span></button>
           <button class="btn btn-skill" id="holdBtn" type="button" aria-label="無敵・定（按住）" style="display:none"><span class="sk-glyph nh-ico" data-icon="lock" style="color:#e8b4d8"></span><span class="sk-name">定 HOLD</span></button>
           <button class="btn btn-skill locked" id="tstopBtn" type="button" aria-label="時停"><span class="sk-glyph nh-ico" data-icon="tstop" style="color:#9fd8ea"></span><span class="sk-name">時停 FREEZE</span><span class="sk-key" id="tstopPct">玉降 100</span></button>
           <button class="btn btn-skill locked" id="geassBtn" type="button" aria-label="令咒"><span class="sk-glyph nh-ico" data-icon="geass" style="color:#e8b4d8"></span><span class="sk-name">令咒 GEASS</span><span class="sk-key" id="geassPct">未學</span></button>
@@ -1136,7 +1136,7 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
         <div class="overlay" id="prepOverlay">
           <div class="plaque">
             <h2>出獵前</h2>
-            <div class="prep-goal" role="img" aria-label="活到天光"><span class="nh-ico" data-icon="hunter" data-size="44"></span><span class="nh-ico dim-ico" data-icon="speed"></span><span class="nh-ico" data-icon="sun" data-size="44" style="color:var(--gold)"></span></div>
+            <div class="prep-goal" role="img" aria-label="活到天光"><span class="nh-ico" data-icon="person" data-size="44"></span><span class="nh-ico dim-ico" data-icon="speed"></span><span class="nh-ico" data-icon="sun" data-size="44" style="color:var(--gold)"></span></div>
             <button type="button" class="btn btn-info btn-tool" id="prepInfoBtn" aria-label="今夜準備" aria-expanded="false" aria-controls="prepText"><span class="nh-ico" data-icon="info"></span></button>
             <p class="story-txt" id="prepText" hidden></p>
             <div id="prepDraftNote" style="color:var(--gold);font-weight:900;font-size:.9rem;min-height:1.4em"></div>
@@ -1166,7 +1166,7 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
             <div class="sel-grid" id="heroGrid"></div>
             <div class="sec-label px">MODE <span data-i18n="sec_mode">模式 — 全部共用同一獵績</span></div>
             <div class="sel-grid two" id="modeGrid"></div>
-            <button type="button" id="prepToggle" aria-expanded="false" aria-label="整備同說明" title="整備同說明" onclick="var o=document.body.classList.toggle('nh-prep-open');this.setAttribute('aria-expanded',o)"><span class="nh-ico" data-icon="book"></span><span class="nh-ico" data-icon="chevup" style="transform:rotate(180deg)"></span></button>
+            <button type="button" id="prepToggle" aria-expanded="false" aria-label="整備同說明" title="整備同說明" onclick="var o=document.body.classList.toggle('nh-prep-open');this.setAttribute('aria-expanded',o)"><span class="nh-ico" data-icon="info"></span><span class="nh-ico" data-icon="expand"></span></button>
             <div id="calRow" style="display:none;text-align:left;margin-top:.45rem">
               <div style="font-size:.8rem;color:var(--ink-dim)">禍亂等級 CALAMITY <b id="calLabel" style="color:var(--gold)">1</b> ・ 已通關最高：<b id="calBest" style="color:var(--jade-hi)">0</b>（疊加：精英↑ 回復↓ 敵速↑ 敵血↑）</div>
               <div class="rec-btns"><button id="calMinus" type="button">− 禍亂</button><button id="calPlus" type="button">＋ 禍亂</button></div>
@@ -1440,11 +1440,11 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
              <button class="btn btn-lg btn-primary btn-float" id="startBtn"><span data-i18n="start">開始夜獵</span> <span class="kh">[Enter]</span></button>
            </div>
            <nav class="tab-bar" id="menuTabBar">
-             <button type="button" data-mtab="camp" aria-label="營地" data-expr="⛺ 營地 CAMP — 整備・成長"><span class="ti nh-ico" data-icon="tent"></span><span class="tab-dot" id="dotCamp" style="display:none"></span></button>
+             <button type="button" data-mtab="camp" aria-label="營地" data-expr="⛺ 營地 CAMP — 整備・成長"><span class="ti nh-ico" data-icon="camp"></span><span class="tab-dot" id="dotCamp" style="display:none"></span></button>
              <button type="button" data-mtab="hunt" class="on" aria-label="出獵" data-expr="🏮 出獵 HUNT — 開始夜獵"><span class="ti nh-ico" data-icon="lantern"></span></button>
-             <button type="button" data-mtab="hunter" aria-label="獵手" data-expr="🏹 獵手 HUNTER — 技能配點"><span class="ti nh-ico" data-icon="hunter"></span><span class="tab-dot" id="dotHunter" style="display:none"></span></button>
-             <button type="button" data-mtab="codex" aria-label="圖鑑" data-expr="📖 圖鑑 CODEX — 妖獸・名器・符文"><span class="ti nh-ico" data-icon="book"></span></button>
-             <button type="button" data-mtab="more" aria-label="更多" data-expr="▦ 更多 MORE — 地圖・收藏・設定"><span class="ti nh-ico" data-icon="grid"></span><span class="tab-dot" id="dotMore" style="display:none"></span></button>
+             <button type="button" data-mtab="hunter" aria-label="獵手" data-expr="🏹 獵手 HUNTER — 技能配點"><span class="ti nh-ico" data-icon="person"></span><span class="tab-dot" id="dotHunter" style="display:none"></span></button>
+             <button type="button" data-mtab="codex" aria-label="圖鑑" data-expr="📖 圖鑑 CODEX — 妖獸・名器・符文"><span class="ti nh-ico" data-icon="album"></span></button>
+             <button type="button" data-mtab="more" aria-label="更多" data-expr="▦ 更多 MORE — 地圖・收藏・設定"><span class="ti nh-ico" data-icon="menu"></span><span class="tab-dot" id="dotMore" style="display:none"></span></button>
            </nav>
           </div>
         </div>
@@ -1457,7 +1457,7 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
             <p class="dim" style="margin:0">世界已凍結 — 慢慢揀。㩒 <b>1–4</b> 或點按。</p>
             <div class="cards" id="draftCards"></div>
             <div id="draftLesson" role="img" hidden></div>
-            <button type="button" class="btn btn-info btn-tool" id="draftBuildBtn" aria-label="睇流派（睇完返嚟 — 牌唔會變）" title="睇流派（睇完返嚟 — 牌唔會變）"><span class="nh-ico" data-icon="nodes"></span></button>
+            <button type="button" class="btn btn-info btn-tool" id="draftBuildBtn" aria-label="睇流派（睇完返嚟 — 牌唔會變）" title="睇流派（睇完返嚟 — 牌唔會變）"><span class="nh-ico" data-icon="act-skill"></span></button>
             <!-- NH-FTUE-FIX 追加2：漸進披露層 — 運勢／元素／概率／行囊解釋全部收喺呢度，㩒【睇流派】先展開；決策面唔再印段落 -->
             <div id="draftMeta">
             <div id="draftLuck" style="text-align:left;font-size:.85rem;line-height:1.6;margin-top:.4rem"></div>
@@ -1484,7 +1484,7 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
             <div id="sealFinds" style="text-align:left;margin-top:.5rem"></div>
             <div id="extractRow" style="text-align:left;margin-top:.5rem;background:#1d1526;border:2px solid #6a4a8a;padding:.55rem .65rem;font-size:.82rem;line-height:1.6">
               <b style="color:#e8b4d8">提早返營 EXTRACTION</b>：而家返營，身上玉同已封存收穫全數入庫；未完成嘅波次／任務獎勵作廢，未封存收穫會失去。愈深愈肥 — 貪，係有價嘅。
-              <button class="btn btn-lg btn-bronze ico-btn" id="extractBtn" type="button" style="margin-top:.45rem" aria-label="提早返營 ・ 結算今局" title="提早返營 ・ 結算今局"><span class="nh-ico" data-icon="tent" data-size="24"></span></button>
+              <button class="btn btn-lg btn-bronze ico-btn" id="extractBtn" type="button" style="margin-top:.45rem" aria-label="提早返營 ・ 結算今局" title="提早返營 ・ 結算今局"><span class="nh-ico" data-icon="camp" data-size="24"></span></button>
             </div>
             <div id="attachRow" style="text-align:left;margin-top:.3rem"></div>
             <div class="shop-actions">
@@ -1544,7 +1544,7 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
               <div id="pauseStats" style="font-size:.88rem;line-height:1.75;margin-top:.3rem"></div>
               <button type="button" class="btn btn-info btn-tool" id="pauseInfoBtn" aria-label="詳情" aria-expanded="false" aria-controls="pauseDetail"><span class="nh-ico" data-icon="info"></span></button>
               <div id="pauseDetail" hidden></div>
-              <div class="pause-actions"><button class="btn btn-lg btn-bronze ico-btn" id="restartBtn2" type="button" data-i18n-aria="restart"><span class="nh-ico" data-icon="restart" data-size="24"></span></button><button class="btn btn-lg btn-primary ico-btn" id="resumeBtn" type="button" data-i18n-aria="resume"><span class="nh-ico" data-icon="play" data-size="28"></span> <span class="kh">[Tab]</span></button></div>
+              <div class="pause-actions"><button class="btn btn-lg btn-bronze ico-btn" id="restartBtn2" type="button" data-i18n-aria="restart"><span class="nh-ico" data-icon="retry" data-size="24"></span></button><button class="btn btn-lg btn-primary ico-btn" id="resumeBtn" type="button" data-i18n-aria="resume"><span class="nh-ico" data-icon="play" data-size="28"></span> <span class="kh">[Tab]</span></button></div>
             </div>
             <div class="tab-page" id="ptabPage-settings">
               <div class="px sub" style="margin-top:.2rem">SETTINGS 設定</div>
@@ -1592,9 +1592,9 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
            </div>
            <nav class="tab-bar" id="pauseTabBar">
              <button type="button" data-ptab="main" class="on" aria-label="繼續" data-expr="▶ 繼續 CONTINUE"><span class="ti nh-ico" data-icon="play"></span></button>
-             <button type="button" data-ptab="settings" aria-label="設定" data-expr="⚙ 設定 SETTINGS"><span class="ti nh-ico" data-icon="gear"></span></button>
+             <button type="button" data-ptab="settings" aria-label="設定" data-expr="⚙ 設定 SETTINGS"><span class="ti nh-ico" data-icon="settings"></span></button>
              <button type="button" data-ptab="map" aria-label="地圖" data-expr="🗺 地圖 MAP"><span class="ti nh-ico" data-icon="map"></span></button>
-             <button type="button" data-ptab="skills" aria-label="技能" data-expr="✦ 技能 SKILLS"><span class="ti nh-ico" data-icon="nodes"></span></button>
+             <button type="button" data-ptab="skills" aria-label="技能" data-expr="✦ 技能 SKILLS"><span class="ti nh-ico" data-icon="act-skill"></span></button>
              <button type="button" data-ptab="vault" aria-label="收藏" data-expr="🧰 收藏 VAULT"><span class="ti nh-ico" data-icon="chest"></span></button>
            </nav>
           </div>
@@ -1688,9 +1688,9 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
     </div>
 <!-- STRUCT-SPLIT 2026-12-15: main script split to nh-a/nh-b/nh-c.js (25MiB Pages limit); load order a->b->c, census counts html+all three -->
 <script src="/play/nh-fx.js" defer></script>
-<script src="/play/nh-a.js?v=20261231p"></script>
+<script src="/play/nh-a.js?v=20270101g"></script>
 <script src="/play/nh-b.js"></script>
-<script src="/play/nh-c.js?v=20261231p"></script>
+<script src="/play/nh-c.js?v=20270101g"></script>
 <script>
 /* NH-PERF 2026-12-31: the web fonts are 2.2 MB in 31 requests. They start after the first playable frame, so the game code has the
    phone's connection to itself; until then the title shows in the system font (it always did on a cold load). */
