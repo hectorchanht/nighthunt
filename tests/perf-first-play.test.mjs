@@ -56,12 +56,11 @@ test("a floor that failed to paint is still thrown away, a good one stays", asyn
 });
 
 test("a GPU reset that the floor check mistakes for a failed floor still gives the floor back", async () => {
-  await js("window.__f=floorLooksBlank; window.floorLooksBlank=()=>true; buildFloorCache(); return 1");
-  await game.page.waitFor("floorCanvas===null", 10000); // the check ran while the reset had the canvas transparent
+  // the check reads a transparent canvas twice, and no contextrestored ever comes: a canvas whose pixels were read may not get one
+  await js("window.__f=floorLooksBlank; window.__n=0; window.floorLooksBlank=c=>++__n<3||__f(c); buildFloorCache(); return 1");
+  await game.page.waitFor("__n>=2 && floorCanvas===null", 15000);
+  await game.page.waitFor("!!floorCanvas && !__f(floorCanvas)", 15000);
   await js("window.floorLooksBlank=__f; return 1");
-  await game.page.send("HeapProfiler.collectGarbage"); // the phone may collect the dropped canvas before the browser restores it
-  await game.page.send("Browser.crashGpuProcess").catch(() => {});
-  await game.page.waitFor("!!floorCanvas && !floorLooksBlank(floorCanvas)", 60000);
 });
 
 test("a test file that never closes its server still ends", () => {
