@@ -6,9 +6,7 @@
 
 Live site files for https://nighthunt.dawnstudio.app/ — this repo is the deploy source.
 
-**Pipeline (since 2026-11-30, G1):** Cloudflare Pages is git-connected to this repo; every push to `main` auto-deploys. To ship a new build: export the artifact, write the files into the local dist mirror, then push with
-
-    ~/workspace/venvs/deploy/bin/python ~/workspace/game-sites/gh-push-dist.py nighthunt <dist-dir> "<message>"
+**Pipeline (since 2026-11-30, G1):** Cloudflare Pages is git-connected to this repo; every push to `main` auto-deploys. A new build ships one way only: through the scope gate below.
 
 Do NOT direct-upload this project (pages-deploy-dir.py is rejected on git-connected projects).
 Baseline commit = byte-identical snapshot of the live site on 2026-11-30.
@@ -19,7 +17,15 @@ Baseline commit = byte-identical snapshot of the live site on 2026-11-30.
     node $S declare --op <ticket> --root <worktree> --plan '<path>=<reason>' --ship
     node $S ship <grant>
 
-It stops a wave that touches an undeclared file, or that was built on an old base (on 2026-11-30 such an export wiped the live startflow wave), runs `tests/`, pushes, then compares the live bytes. On the Macs a direct push to `main` is refused by a hook. `gh-push-dist.py` on the Muse VM does not pass the gate yet: before using it, base the dist on `origin/main`. Runbook: agent-board `docs/runbooks/scope-gate.md`.
+It stops a wave that touches an undeclared file, or that was built on an old base (on 2026-11-30 such an export wiped the live startflow wave), runs `tests/`, pushes, then compares the live bytes. On the Macs a direct push to `main` is refused by a hook.
+
+On the Muse VM the same gate is entered with `wave.py`; `gh-push-dist.py` is no longer used for this repo (on 2026-12-26 a stale dist overwrote live work):
+
+    W=~/workspace/tools/scope-gate/wave.py
+    python3 $W start <dir>     # a fresh worktree of the live main: edit and commit in it
+    tools/verify/deploy-gate.sh <dir> --op <ticket> --plan '<path>=<reason>'
+
+Runbook: agent-board `docs/runbooks/scope-gate.md`.
 
 ## zh-Hant script gate (2026-12-13)
 

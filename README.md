@@ -6,9 +6,7 @@
 
 此為 https://nighthunt.dawnstudio.app/ 的線上網站檔案，此 repo 即 deploy 來源。
 
-**Pipeline（自 2026-11-30 起，G1）：** Cloudflare Pages 已透過 git 連接此 repo；每次 push 到 `main` 均自動 deploy。推出新 build 的方法：匯出 artifact，將檔案寫入本機 dist mirror，然後以下列指令 push：
-
-    ~/workspace/venvs/deploy/bin/python ~/workspace/game-sites/gh-push-dist.py nighthunt <dist-dir> "<message>"
+**Pipeline（自 2026-11-30 起，G1）：** Cloudflare Pages 已透過 git 連接此 repo；每次 push 到 `main` 均自動 deploy。推出新 build 只有一條路：下文的 scope gate。
 
 切勿直接上載（direct upload）此項目（連接 git 的項目會拒絕 pages-deploy-dir.py）。
 Baseline commit = 2026-11-30 線上網站的 snapshot，每個 byte 均相同。
@@ -19,7 +17,15 @@ Baseline commit = 2026-11-30 線上網站的 snapshot，每個 byte 均相同。
     node $S declare --op <ticket> --root <worktree> --plan '<path>=<reason>' --ship
     node $S ship <grant>
 
-若 wave 觸及未申報的檔案，或建基於舊 base，gate 會將其攔下（2026-11-30 曾有此類匯出抹去線上的 startflow wave）；gate 會執行 `tests/`、push，然後比對線上的 bytes。在 Mac 上，直接 push 到 `main` 會被 hook 拒絕。Muse VM 上的 `gh-push-dist.py` 尚未經過此 gate：使用之前，dist 須以 `origin/main` 為 base。Runbook：agent-board `docs/runbooks/scope-gate.md`。
+若 wave 觸及未申報的檔案，或建基於舊 base，gate 會將其攔下（2026-11-30 曾有此類匯出抹去線上的 startflow wave）；gate 會執行 `tests/`、push，然後比對線上的 bytes。在 Mac 上，直接 push 到 `main` 會被 hook 拒絕。
+
+在 Muse VM 上，同一 gate 由 `wave.py` 進入；`gh-push-dist.py` 不再用於此 repo（2026-12-26 一個過期的 dist 曾蓋掉線上的改動）：
+
+    W=~/workspace/tools/scope-gate/wave.py
+    python3 $W start <dir>     # 線上 main 的全新 worktree，在其中修改並 commit
+    tools/verify/deploy-gate.sh <dir> --op <ticket> --plan '<path>=<reason>'
+
+Runbook：agent-board `docs/runbooks/scope-gate.md`。
 
 ## zh-Hant 字體 gate（2026-12-13）
 
