@@ -6,11 +6,14 @@ import assert from "node:assert/strict";
 import { openPlay } from "./lib/play-page.mjs";
 
 let game;
-const js = body => game.js(body);
+// Every call starts from the same random numbers, so a run gives the same answer every time.
+const js = body => game.js("window.A?.reset?.(); " + body);
 before(async () => {
   game = await openPlay();
-  await js(`window.A={
-    seed(n){ let s=n; if(!A.rnd) A.rnd=Math.random; Math.random=()=>{ s=(s*1664525+1013904223)>>>0; return s/4294967296; }; },
+  await js(`let st=11; window.A={
+    rnd(){ st=(st+0x6D2B79F5)|0; let t=Math.imul(st^(st>>>15),1|st); t=(t+Math.imul(t^(t>>>7),61|t))^t; return ((t^(t>>>14))>>>0)/4294967296; },
+    reset(){ st=11; Math.random=A.rnd; },
+    seed(n){ let s=n; Math.random=()=>{ s=(s*1664525+1013904223)>>>0; return s/4294967296; }; },
     save(o){ SAVE=normalizeSave({...defaultSave(),totals:{runs:1,kills:0,jade:0},tut:{state:"done"},...o}); w2Init(); },
     run(o,keep){ if(!keep) A.save(o); newGame(); launchRun(); hideAll(); G.mode="play"; for(const k of ["enemies","pickups","projs","eprojs","lairs","pits","walls","patches","cracks"]) G[k]=[]; G.waveBeat=null; G.terrainId="wild"; G.omen=null; G.haunt=false; G.waveT=G.spawnT=1e6; G.pet=null; const p=G.player; p.crit=p.dodge=p.block=p.armor=0; return G; },
     foe(o,t){ const e=spawnEnemy(t||"qiongqi",G.player.x+40,G.player.y,false); return Object.assign(e,{shield:0,monDodge:0,spd:0,dmg:0,hp:1e5,maxHp:1e5},o||{}); },
@@ -143,7 +146,7 @@ test("gate 符文語: all eight pairs switch on with both runes and only then, a
 });
 
 test("gate 紋提取 and 貼紋: a god affix leaves the weapon, survives a reload, and comes back on the next one; chase affixes stay", async () => {
-  const r = await js(`A.run(); const g=GOD_AFFIXES.find(x=>!CHASE_GODS.includes(x.id)).id; G.weapons=[{key:"sword",lv:1,tier:1,cd:0,god:g},{key:"bow",lv:1,tier:1,cd:0,god:"twin"}]; const o={chase:extractMarkAt(1),got:extractMarkAt(0)===g,left:G.weapons.length}; A.save({...SAVE}); o.kept=SAVE.affixMarks[g]; o.put=applyMark("sword",g); o.spent=SAVE.affixMarks[g]; A.save({...SAVE}); o.again=rollInstance({key:"sword",lv:1}).god===g; return o`);
+  const r = await js(`A.run(); const g=GOD_AFFIXES.find(x=>!CHASE_GODS.includes(x.id)).id; G.weapons=[{key:"sword",lv:1,tier:1,cd:0,god:g},{key:"bow",lv:1,tier:1,cd:0,god:"twin"}]; const o={chase:extractMarkAt(1),got:extractMarkAt(0)===g,left:G.weapons.length}; A.save({...SAVE}); o.kept=SAVE.affixMarks[g]; o.put=applyMark("sword",g); o.spent=SAVE.affixMarks[g]; A.save({...SAVE}); Math.random=()=>.99; /* no god affix of its own: 6% of weapons roll one, and that one wins */ o.again=rollInstance({key:"sword",lv:1}).god===g; Math.random=A.rnd; return o`);
   assert.deepEqual(r, { chase: null, got: true, left: 1, kept: 1, put: true, spent: 0, again: true });
 });
 
