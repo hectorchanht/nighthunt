@@ -6,9 +6,9 @@ source: .planning/audits/perf-2026-12-31.md
 
 # First playable under 3 s
 
-Now 6.4 s (Fast 4G, 4x CPU). The scripts alone are 3.2 MB on the wire, about 3.2 s at that speed.
+Now 13.7 s live on a busy Mac, 6.4 s in the lab (Fast 4G, 4x CPU). The scripts alone are 4.37 MB on the wire as Cloudflare compresses them, about 4.3 s at that speed.
 
-- Minifying whitespace, comments and syntax takes the wire size from 3.16 MB to 2.55 MB (brotli 5). It needs a build step, because `play/*.js` is both the source and the shipped file.
+- Minifying whitespace, comments and syntax takes the wire size from 3.16 MB to 2.55 MB (brotli 5; not yet measured at Cloudflare's weaker level). It needs a build step, because `play/*.js` is both the source and the shipped file.
 - Much of the rest is content of later waves. Load it after the title.
 
 ## Done when

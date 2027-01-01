@@ -2,6 +2,7 @@
 // Each shortcut must give what the slow way gave. NH_URL=https://… judges the deployed game.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { openPlay } from "./lib/play-page.mjs";
 import { playSrc } from "./lib/play-src.mjs";
 
@@ -52,6 +53,21 @@ test("a floor that failed to paint is still thrown away, a good one stays", asyn
   const bad = await look();
   await js("window.floorLooksBlank=__f; buildFloorCache(); return 1"); await wait();
   assert.deepEqual({ bad, good: await look() }, { bad: true, good: false });
+});
+
+test("a GPU reset that the floor check mistakes for a failed floor still gives the floor back", async () => {
+  await js("window.__f=floorLooksBlank; window.floorLooksBlank=()=>true; buildFloorCache(); return 1");
+  await game.page.waitFor("floorCanvas===null", 10000); // the check ran while the reset had the canvas transparent
+  await js("window.floorLooksBlank=__f; return 1");
+  await game.page.send("HeapProfiler.collectGarbage"); // the phone may collect the dropped canvas before the browser restores it
+  await game.page.send("Browser.crashGpuProcess").catch(() => {});
+  await game.page.waitFor("!!floorCanvas && !floorLooksBlank(floorCanvas)", 60000);
+});
+
+test("a test file that never closes its server still ends", () => {
+  const lib = new URL("./lib/cdp.mjs", import.meta.url).href;
+  const r = spawnSync(process.execPath, ["--input-type=module", "-e", `import { serveDir } from ${JSON.stringify(lib)}; await serveDir("/tmp")`], { timeout: 15000 });
+  assert.equal(r.status, 0);
 });
 
 test("no uncaught page error", () => assert.deepEqual(game.page.errors, []));
