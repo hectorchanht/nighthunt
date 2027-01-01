@@ -3137,7 +3137,7 @@ function nkondiBurstDmg104(e){ if(!e||NKONDI_IDS.indexOf(e.type)<0) return 0; le
 function nkondiBurstPlayerDmg104(e){ const d=nkondiBurstDmg104(e); if(!(d>0)) return 0; return (hasRuneCond("nkondiWard104"))? d*NKONDI_NAILS.runePlayerBurstMul : d; } /* WAVE-104-KONGO：釘力符玩家受釘爆 ×0.5（印＝計） */
 function nkondiNailBurst104(e){ const d=nkondiBurstDmg104(e); if(!(d>0)||!G||!G.enemies) return 0; let n=0;
   G._nkondiBurst104=true; for(const o of G.enemies){ if(o!==e && !o.dead && o.hp>0 && Math.hypot(o.x-e.x, o.y-e.y)<=NKONDI_NAILS.burstRadius){ damageEnemy(o, d, false, "burst"); n++; } } G._nkondiBurst104=false;
-  const p=G.player; if(p && G.mode==="play" && Math.hypot(p.x-e.x, p.y-e.y)<=NKONDI_NAILS.burstRadius){ const pd=nkondiBurstPlayerDmg104(e); p.hp-=pd; dmgNum(p.x, p.y-40, "釘爆 −"+pd, "#ff9a5c", true); }
+  const p=G.player; if(p && G.mode==="play" && Math.hypot(p.x-e.x, p.y-e.y)<=NKONDI_NAILS.burstRadius){ const pd=nkondiBurstPlayerDmg104(e); p.hp-=pd; dmgNum(p.x, p.y-40, "釘爆 −"+pd, "#ff9a5c", true); if(p.hp<=0){ p.hp=0; updateHUD(); die(); } }
   dmgNum(e.x, e.y-(e.r||14)-26, "釘爆 "+d+"（"+nkondiNailsOf104(e)+" 釘）", "#f2c94c", true);
   return n; } /* WAVE-104-KONGO：擊殺釘爆濺射附近敵人（NKONDI_NAILS 單一出處・印＝計） */
 const KALUNGA_PHASE_STR = { zh:"界水相：每隻剛果怪獨立 {c} 秒時鐘 — {living} 秒生界（受傷 ×{lt}、移速 ×{ls}）↔ {dead} 秒死界（受傷 ×{dt}、移速 ×{ds}、留淡水痕）；切換前 {warn} 秒預警（渡界算子拉到 {opWarn} 秒，怪身 pill 黃字）。破界裝備技對死界怪傷害 ×{gear}（×{dt} 之後計，淨 ×0.6）；卡倫加符／剛果符死界怪對玩家傷害 ×{rune}。", en:"Kalunga Phase: every Kongo kind runs its own {c}s clock — {living}s living side (takes x{lt}, speed x{ls}) and {dead}s dead side (takes x{dt}, speed x{ds}, leaves a faint water trace); warning {warn}s before each switch (the Crossing operator stretches it to {opWarn}s, yellow pill on the body). The Boundary-Break gear hits dead-side kinds x{gear} (after the x{dt}, net x0.6); the Kalunga/Kongo sigils make dead-side kinds hit you x{rune}.", ja:"界水相：剛果系は各自{c}秒の時計 — 生界{living}秒（被傷×{lt}）↔死界{dead}秒（被傷×{dt}・移速×{ds}）；切替{warn}秒前に予告（渡界で{opWarn}秒）。破界は死界へ×{gear}（正味×0.6）；卡倫加符は死界の傷害×{rune}。", ko:"계수상: 콩고계는 각자 {c}초 시계 — 생계 {living}초(피격 ×{lt}) ↔ 사계 {dead}초(피격 ×{dt}・이속 ×{ds}); 전환 {warn}초 전 예고(도계로 {opWarn}초). 파계는 사계에 ×{gear}(순 ×0.6); 칼룽가 부적은 사계 피해 ×{rune}." };
@@ -4727,7 +4727,7 @@ function skillChainTick(dt){ /* 每幀（jitTick 尾呼叫）：速・接近判�
   if(skillsRec().taught[f]) return;
   if(skillTeachEvent(f)) skillJitFire(f);
 }
-function defaultSave(){ return { schemaVersion:SAVE_VERSION, best:{wave:0,level:0,time:0,combo:0,kills:0,jade:0}, totals:{runs:0,kills:0,jade:0,bossKills:0,time:0}, history:[], bank:0, skyJade:0, nightsCleared:0, continueUses:0, goalActive:"", goalDone:[], missions:null, meta:{hp:0,dmg:0,atk:0,spd:0,crit:0,magnet:0,armor:0}, unlocks:{startWeapon:false,startWeaponKey:"jadeshot",thirdSkill:false,healPack:0,startPick:0,marrow:0}, profile:{name:"無名獵手"}, alloc:{crit:0,dmg:0,dash:0,spd:0,magnet:0,nova:0}, mastery:{}, vault:[], modeBests:{}, heroCalamity:{yuling:0,hunter:0,guardian:0,fushi:0,yushou:0,yexunren:0}, marks:{qilin:0}, zoneClear:{}, zoneFails:{}, meikiTrial:{}, flags:{}, vaultGear:[], weaponPerm:{}, skillLv:{dash:1,burst:1,aegis:1}, skillCeil:{dash:1,burst:1,aegis:1}, sockets:{}, skillMut:{dash:{m3:null,m5:null},burst:{m3:null,m5:null},aegis:{m3:null,m5:null}}, skillBookSeen:{}, petMut:{}, runewordsFound:[], affixMarks:{}, weaponGodPerm:{}, quenched:{}, permMods:{}, charmBag:0, lairMats:{}, patrolClaimed:[], firsts:{}, comebackAt:0, profession:null, profBranch:null, profDeep:false, skillAlloc:{dash:0,burst:0,aegis:0}, booksLearned:0, affinity:{metal:0,wood:0,water:0,fire:0,earth:0}, hunterPts:0, pathPicks:[], procBind:{}, skillUse:{dash:0,burst:0,aegis:0}, profDeepNight:0, dailyBest:{}, settings:{hero:"yuling",mode:"standard",calamity:1,lang:"zht",atkMode:"auto",stickSens:1,stickDead:0.08,gearMode:"auto",viewRange:"far",camDrift:true}, territory:{hunt:0,mine:0,altar:0,tower:0,store:0,market:0,court:0,spent:0,lastTick:0,pending:0}, civ:{tier:0,policy:{},tierBase:{},pendingJade:0,pendingMats:0,lastTick:0,matCursor:0}, pvp:{wins:0,losses:0,draws:0}, runes:{owned:{},socketed:[]}, lore:{shards:[]}, fires:[], firesDiscovered:[], socketedEver:[], fusionOwned:[], fusionBooks:{}, fusionSockets:{}, biomeMastery:{}, dashStyle:"base", speciesKills:{}, cosmetics:[], packsOwned:[], packSkillPts:0, packStorage:0, cosmeticDisplay:"", title:"", shelter:0, shelterClaimed:[], yyTokens:{yang:0,yin:0}, yyAttune:{}, windParts:0, windMods:0, investigations:{}, tut:{state:"active",step:1,jit:{}}, skills:{unlocked:["dash"],uses:{},taught:{}}, literacy:{}, createdAt:Date.now(), updatedAt:Date.now() }; }
+function defaultSave(){ return { schemaVersion:SAVE_VERSION, best:{wave:0,level:0,time:0,combo:0,kills:0,jade:0}, totals:{runs:0,kills:0,jade:0,bossKills:0,time:0}, history:[], bank:0, skyJade:0, nightsCleared:0, continueUses:0, goalActive:"", goalDone:[], missions:null, meta:{hp:0,dmg:0,atk:0,spd:0,crit:0,magnet:0,armor:0,capacity:0}, unlocks:{startWeapon:false,startWeaponKey:"jadeshot",thirdSkill:false,healPack:0,startPick:0,marrow:0}, profile:{name:"無名獵手"}, alloc:{crit:0,dmg:0,dash:0,spd:0,magnet:0,nova:0}, mastery:{}, vault:[], modeBests:{}, heroCalamity:{yuling:0,hunter:0,guardian:0,fushi:0,yushou:0,yexunren:0}, marks:{qilin:0}, zoneClear:{}, zoneFails:{}, meikiTrial:{}, flags:{}, vaultGear:[], weaponPerm:{}, skillLv:{dash:1,burst:1,aegis:1}, skillCeil:{dash:1,burst:1,aegis:1}, sockets:{}, skillMut:{dash:{m3:null,m5:null},burst:{m3:null,m5:null},aegis:{m3:null,m5:null}}, skillBookSeen:{}, petMut:{}, runewordsFound:[], affixMarks:{}, weaponGodPerm:{}, quenched:{}, permMods:{}, charmBag:0, lairMats:{}, patrolClaimed:[], firsts:{}, comebackAt:0, profession:null, profBranch:null, profDeep:false, skillAlloc:{dash:0,burst:0,aegis:0}, booksLearned:0, affinity:{metal:0,wood:0,water:0,fire:0,earth:0}, hunterPts:0, pathPicks:[], procBind:{}, skillUse:{dash:0,burst:0,aegis:0}, profDeepNight:0, dailyBest:{}, settings:{hero:"yuling",mode:"standard",calamity:1,lang:"zht",atkMode:"auto",stickSens:1,stickDead:0.08,gearMode:"auto",viewRange:"far",camDrift:true}, territory:{hunt:0,mine:0,altar:0,tower:0,store:0,market:0,court:0,spent:0,lastTick:0,pending:0}, civ:{tier:0,policy:{},tierBase:{},pendingJade:0,pendingMats:0,lastTick:0,matCursor:0}, pvp:{wins:0,losses:0,draws:0}, runes:{owned:{},socketed:[]}, lore:{shards:[]}, fires:[], firesDiscovered:[], socketedEver:[], fusionOwned:[], fusionBooks:{}, fusionSockets:{}, biomeMastery:{}, dashStyle:"base", speciesKills:{}, cosmetics:[], packsOwned:[], packSkillPts:0, packStorage:0, cosmeticDisplay:"", title:"", shelter:0, shelterClaimed:[], yyTokens:{yang:0,yin:0}, yyAttune:{}, windParts:0, windMods:0, investigations:{}, tut:{state:"active",step:1,jit:{}}, skills:{unlocked:["dash"],uses:{},taught:{}}, literacy:{}, createdAt:Date.now(), updatedAt:Date.now() }; }
 function num(v){ const n=Number(v); return isFinite(n)&&n>=0?n:0; }
 function normalizeSave(src){
   const out=defaultSave(); if(!src||typeof src!=="object") return out;
@@ -6145,7 +6145,7 @@ function endWave(){
   });
 }
 function bossDownFlow(){
-  G.bossDown=true; clearEnemiesOnly();
+  G.bossDown=true; G.bossDownDue=false; clearEnemiesOnly();
   startSweep(()=>{
     if(G.wave>=15 && !G.nightChoiceDone){ showNightChoice(); }
     else if(G.pendingLevels>0){ G.afterWave="milestone"; openDraft(); }
@@ -6544,8 +6544,8 @@ function applyFusionStatus(e, fus, dmg){
 function applyElementHit(e, elem, dmg, hvx, hvy, srcKey){
   const _prs=(G)?G._reactSrc:null; if(G) G._reactSrc=srcKey||null; /* WAVE-7-MEIKI：反應歸屬（巢狀呼叫還原返上一層） */
   { const fusE=fusionElemOf(srcKey); if(fusE){ applyFusionStatus(e, fusE, dmg); if(G) G._reactSrc=_prs; return; } }
-  const monElem = ENEMIES[e.type].element;
-  const durMul = (elem===monElem) ? 0.5 : 1; /* 同行： status resisted, duration halved */
+  const monEl = monElem(e); /* NH-AUDIT-1231：變行之後讀而家嗰行，唔讀圖鑑原行 */
+  const durMul = (elem===monEl) ? 0.5 : 1; /* 同行： status resisted, duration halved */
   const potency = (srcKey && WEAPONS[srcKey] && SAVE.sockets && SAVE.sockets[srcKey] && GENERATES[WEAPONS[srcKey].element]===SAVE.sockets[srcKey]) ? 1 : 0; /* 母生子鑲嵌： +1 potency */
 
   if(!elem || e.dead){ if(G) G._reactSrc=_prs; return; }
@@ -6607,7 +6607,7 @@ function fenrirStageUp(e){ if(!e||e.type!=="fenrir"||!e.chains) return e?e.chain
   announceEvent("芬里爾掙鏈", stageLine+"（階段 "+st+"／"+e.chains.length+"）");
   godTrialProgress("odin", 1); /* 試煉・斷鏈：奧丁關係帳 */
   return st; }
-/* NH-POLISH7: 828 damageEnemy factors = one data table + segmented runner (was ~97KB typeof+call chain per hit; order/kinds exact: !=mark(srcKey,e) apply>1, >=(e), #=()>1, plain=(); gap code verbatim between segments; stormmarkMarkMul twice = applied twice, kept) */
+/* NH-POLISH7: 828 damageEnemy factors = one data table + segmented runner (was ~97KB typeof+call chain per hit; order/kinds exact: !=mark(srcKey,e) apply>1, >=(e), #=()>1, plain=(); gap code verbatim between segments; stormmarkMarkMul was listed twice and hit for 1.69 while the card prints 1.30; the second slot is now empty, slots are indexed) */
 const _NH_DMG_MULS=[
 ">chargeTakenMul",">verdictTakenMul",">wrathTakenMul",">natWrathTakenMul",">bearWrathTakenMul",">dragonScaleTakenMul",
 ">balamStackTakenMul",">keranaStackTakenMul",">navajoTakenMul","haruspexRevealDmgMul","!echoMarkMul","!nightMarkMul",
@@ -6746,7 +6746,7 @@ const _NH_DMG_MULS=[
 "!soulmarkMul109","!nissemarkMul108","!nightmarkMul108","nightmareDmgMul108","!stormmarkMul107","!genmarkMul107",
 "!dragonMarkMul","!ghostclubMarkMul","!venombaneMarkMul","!featherMarkMul","!divebaneMarkMul","!terraceMarkMul",
 "!songmarkMarkMul","!sampoMarkMul","!windmarkMarkMul","!pairmarkMarkMul","!stormmarkMarkMul","!wishmarkMarkMul",
-"!stormmarkMarkMul","!packmarkMarkMul","!auroramarkMarkMul","!chillmarkMarkMul","!tidemarkMarkMul","!seamarkMarkMul",
+"","!packmarkMarkMul","!auroramarkMarkMul","!chillmarkMarkMul","!tidemarkMarkMul","!seamarkMarkMul",
 ];
 let _nhDmgFns=null;
 function _nhDmgMulRun(a,b,srcKey,e){
@@ -7093,7 +7093,7 @@ dmg*=_nhGearOpMulRun(23,26,e,srcKey);
   if(srcElem&&WEAPONS[srcKey]){ if(!G.affAcc) G.affAcc={}; const ag=dmg*0.002*affGainMul(srcElem); G.affAcc[srcElem]=(G.affAcc[srcElem]||0)+ag; if(pathOwnedId("hunt."+srcElem+".conv")){ const ge2=GENERATES[srcElem]; G.affAcc[ge2]=(G.affAcc[ge2]||0)+ag*0.5; } }
   /* 算子・裂變：武器命中 10% 裂出細彈打最近另一隻（40%・主傷已扣 ×0.95） */
   if(srcKey&&WEAPONS[srcKey]&&hasOp("liebian")&&Math.random()<0.10&&!G._lbGuard){ G._lbGuard=1; let bo=null,bd2=200; for(const o of G.enemies){ if(!o.dead&&o!==e){ const dd2=Math.hypot(o.x-e.x,o.y-e.y); if(dd2<bd2){ bd2=dd2; bo=o; } } } if(bo) damageEnemy(bo, dmg*0.4, false, "reaction"); G._lbGuard=0; }
-  if (srcKey && WEAPONS[srcKey]){ const seL=sustainEff(); if (seL.ls>0) G.lsAcc=(G.lsAcc||0)+dmg*seL.ls; }
+
   /* part-break: bosses shed addressed parts at 75/50/25% — the part drops at high rate */
   if (e.boss && e.partsLeft===undefined) e.partsLeft=3;
   if (e.boss && e.partsLeft>0 && e.hp < e.maxHp*(0.25*e.partsLeft)){ e.partsLeft--; const parts=PARTS_OF[e.type]||["角","鱗","牙"]; const part=parts[e.partsLeft%parts.length]; if(!SAVE.materials) SAVE.materials={}; SAVE.materials[part]=(SAVE.materials[part]||0)+1; G.pickups.push({x:e.x+(Math.random()*40-20),y:e.y+(Math.random()*40-20),v:0,vx:0,vy:0,ph:0,lootKind:"mat",matName:part}); dmgNum(e.x, e.y-e.r-26, "破位！跌出【"+part+"】", "#f2c94c", true); G.rings.push({x:e.x,y:e.y,r:8,life:0.4,max:0.4}); }
@@ -7144,7 +7144,7 @@ dmg*=_nhGearOpMulRun(23,26,e,srcKey);
   if(e.type==="herotwins" && e.twinRef &&!e.twinRef.dead && e.twinRef.hp>0){ const tw16=e.twinRef; const shBase16=dmg*twinShare(); let sh16=shBase16; if(hasOp("shuangsheng")) sh16+=dmg*TWIN.opEcho; tw16.hp-=sh16; dmg-=shBase16; if(tw16.hp<=0 &&!tw16.dead) killEnemy(tw16);} /* WAVE-16 英雄雙生・連結分傷：今擊按 twinShare 攤分去另一生（算子再加迴響傷 — TWIN 單一出處，印＝計） */
  if(e.ibejiPool && !e.ibejiBroken){ ibejiPoolDamage(e, dmg); dmg=0; } /* WAVE-37 伊貝吉命池：今擊 divert 入共用命池（ibejiPoolDamage 單一出處 — 死連結／狂怒喺嗰度結算；e.hp 已同步，唔再扣） */
  dmg=siriusShare113(e, dmg); /* WAVE-113-DOGON：雙星共命 50/50 分攤（破星 100/0・DOGON113 單一出處，印＝計） */ dmg=coilShareOnDamage67(e, dmg, srcKey); /* WAVE-67-AZTEC：羽蛇盤旋分傷／斷環（SERPENT_COIL 單一出處，印＝計） */
- { const hpBeforeC=e.hp; e.hp -= dmg; _nhEchoRun(e,dmg); /* WAVE-197-CHICKASAW：雙子迴響 25%（實扣後直扣另一隻，guard 防遞迴） */ if(e.type==="ammit" ) apepContributeSelf(Math.min(dmg, Math.max(0, hpBeforeC))); if((e.type==="rangda"||e.type==="leyak") ) danceContributeSelf(Math.min(dmg, Math.max(0, hpBeforeC))); } /* Wave C 共討 v0：打阿米特嘅實傷入阿佩普演習池（過閘先計・唔超剩餘血）— 個人日上限喺 apepContributeAs 單一出處 */ /* WAVE-17 舞框 v0：打蘭達／萊亞克嘅實傷入巴龍舞池（演習池・唔超剩餘血）— 個人日上限喺 danceContributeAs 單一出處 */
+ { const hpBeforeC=e.hp; e.hp -= dmg; _nhEchoRun(e,dmg); if(srcKey && WEAPONS[srcKey]){ const seL=sustainEff(); if(seL.ls>0) G.lsAcc=(G.lsAcc||0)+Math.max(0,Math.min(dmg,hpBeforeC))*seL.ls; } /* NH-AUDIT-1231：吸血讀實際入肉傷害（計埋暴擊／護甲／護盾；打空＝0），舊版喺半路讀 */ /* WAVE-197-CHICKASAW：雙子迴響 25%（實扣後直扣另一隻，guard 防遞迴） */ if(e.type==="ammit" ) apepContributeSelf(Math.min(dmg, Math.max(0, hpBeforeC))); if((e.type==="rangda"||e.type==="leyak") ) danceContributeSelf(Math.min(dmg, Math.max(0, hpBeforeC))); } /* Wave C 共討 v0：打阿米特嘅實傷入阿佩普演習池（過閘先計・唔超剩餘血）— 個人日上限喺 apepContributeAs 單一出處 */ /* WAVE-17 舞框 v0：打蘭達／萊亞克嘅實傷入巴龍舞池（演習池・唔超剩餘血）— 個人日上限喺 danceContributeAs 單一出處 */
   curupiraOnDamaged124(e, dmg); /* WAVE-124-BRAZIL 逆足迷蹤：林守線受傷換位（BRAZIL124 單一出處，印＝計） */ thunderMarkOnHit122(e, srcKey); /* WAVE-122-LATVIA 雷霆印記：武器命中計數／第 3 擊引爆（LATVIA122 單一出處，印＝計） */ if(e.hyakki119 && !(G && G._hyakkiSharing119)){ const sh119=dmg*hyakkiLinkMul119(); if(sh119>0){ G._hyakkiSharing119=1; for(const o of G.enemies.slice()){ if(o!==e && !o.dead && o.hp>0 && o.hyakki119===e.hyakki119){ o.hp-=sh119; dmgNum(o.x, o.y-o.r, fmtNum(sh119), "#b8a8d8", false); if(o.hp<=0){ o.killedByCrit=false; o.killedByElem=null; killEnemy(o); } } } G._hyakkiSharing119=0; } } /* WAVE-119-JAPAN2 百鬼夜行傷害連結：打中一隻，其餘各承 hyakkiLinkMul119 傳導傷（直接扣血・唔再觸發傳導 — JAPAN2119 單一出處，印＝計） */
   if(e.chainOn && typeof GEORGIA_IDS!=="undefined" && GEORGIA_IDS.indexOf(e.type)>=0 && !G._chainSharing){ const sh33=dmg*chainSharePct(); if(sh33>0){ G._chainSharing=1; for(const o of G.enemies.slice()){ if(o!==e && !o.dead && o.hp>0 && o.chainOn && GEORGIA_IDS.indexOf(o.type)>=0){ o.hp-=sh33; dmgNum(o.x, o.y-o.r, fmtNum(sh33), "#b08d57", false); if(o.hp<=0){ o.killedByCrit=false; o.killedByElem=null; killEnemy(o); } } } G._chainSharing=0; } } /* WAVE-33 阿米拉尼鎖鏈分傷：上鏈同系按 chainSharePct 分攤今擊（直接扣血・唔再觸發分傷 — AMIRANI_CHAIN.sharePct／解鏈符 chainWard 單一出處，印＝計） */
   e.flash = crit?0.13:0.09;
@@ -7590,7 +7590,7 @@ function killEnemy(e){
   }
   if(ENEMIES[e.type].rival){ // rival phantom drops everything it carried + an item draft
     if(G.duel && e===G.duelRef){ // 影子決鬥勝負判定
-      G.duel.done=true; G.endKind="duel"; G.endTimer=0.9;
+      if(G.endKind==="die") return; /* NH-AUDIT-1231：玩家先倒下 = 落敗 */ G.duel.done=true; G.endKind="duel"; G.endTimer=0.9;
       jadeShatter(e.x, e.y, 26); dmgNum(e.x, e.y-30, "決鬥勝利！", "#f2c94c", true); sfx.level();
       return;
     }
@@ -7654,7 +7654,7 @@ function killEnemy(e){
     grantHitStop(REDUCED?0.08:FEEL.hitStopBoss, true); G.trauma=Math.min(1,G.trauma+FEEL.traumaBoss); ceremonySlow(!!G.bossWave); sfx.kill();
     showLootCard(bossTheatre(e.type, null).drop);
     fireworks(e.x, e.y, true); /* 慶祝煙花：首領擊破儀式 */
-    G.endTimer=1.0; G.endKind="boss"; $("bossWrap").classList.remove("on");
+    G.bossDownDue=true; if(G.endKind!=="die"){ G.endTimer=1.0; G.endKind="boss"; } /* NH-AUDIT-1231：死咗就係死咗，遲到嘅擊殺唔准改寫結局 */ $("bossWrap").classList.remove("on");
   }
 }
 /* WAVE-10-SHANHAI 刃部甜區（sweet-spot）：近戰武器 def.sweet = {lo, hi, mul} — 命中嗰下，
@@ -8641,7 +8641,7 @@ function useSkyRevive(){
   G.skyReviveUsed=true; G.deathPrepared=false; G.deathBoss=null; G.deathRecap173=null; G.endKind=null; G.endTimer=-1; G._daDied=false; /* 復活咗：今局未算 lose */
   const p=G.player; p.hp=p.maxHp; p.shieldT=Math.max(p.shieldT||0,2); /* 原地復活：唔返波頭・唔重置全場 */
   for(const e of G.enemies.slice()){ if(!e.dead&&Math.hypot(e.x-p.x,e.y-p.y)<170) e.dead=true; } /* 身周清場（無掉落・印明） */
-  hideAll(); G.mode="play"; sfx.level();
+  hideAll(); G.mode="play"; sfx.level(); if(G.bossDownDue){ G.endKind="boss"; G.endTimer=1.0; } /* NH-AUDIT-1231：首領已倒，復活後接返首領結算，唔會困喺冇首領嘅首領波 */
   dmgNum(p.x,p.y-52,"天玉復活 — 原地全血・身周清場","#f2c94c",true);
   updateHUD();
 }
@@ -8654,6 +8654,7 @@ function useContinue(){
   clearEnemiesOnly(); G.focus=null;
   G.player.hp=G.player.maxHp;
   sfx.level();
+  if(G.bossDownDue){ hideAll(); G.mode="play"; G.endKind="boss"; G.endTimer=1.0; } else /* NH-AUDIT-1231：首領已倒 → 接返結算，唔使重打 */
   startWave(G.wave); // resume at wave start, HP restored, once per run
   updateHUD();
 }
@@ -8717,7 +8718,7 @@ function showEnd(){
   if(G.won) fireworks(p.x, p.y-30, true); /* 通夜勝利煙花（儀式時刻・governor 之下） */
 }
 function die(){
-  if(G.endKind==="die"||G.endTimer>0) return; /* P0 fix: 冪等 — 死亡窗（0.9s）內圍攻嘅重複致命傷唔准再重置 endTimer，否則被圍毆嗰陣永遠死唔到 */
+  if(G.endKind==="die"||(G.endKind==="duel"&&G.endTimer>0)) return; /* NH-AUDIT-1231：首領結算窗（1 秒）唔再擋死亡 — 舊版 HP 0 照入商店同下一波；清咗首領由 G.bossDownDue 記住，復活後接返 */ /* P0 fix: 冪等 — 死亡窗（0.9s）內圍攻嘅重複致命傷唔准再重置 endTimer，否則被圍毆嗰陣永遠死唔到 */
   /* WAVE-19 神鳥之羽・第二風：第二風備好嗰陣，倒下由西穆爾格接住（先於續命丹 — 羽係今局拾返嚟嘅信物，丹係帶入場嘅存貨；次序同羽規矩行一致） */
   if(featherSecondWind()) return;
   /* 續命丹： revive-once consumable (blood ladder top) */
@@ -18193,7 +18194,7 @@ $("importConfirmBtn").addEventListener("click", ()=>{
   try{
     const imported=decodeSaveCode(code);
     try{ const cur=localStorage.getItem(SAVE_KEY); if(cur) localStorage.setItem(SAVE_BACKUP_KEY, cur); }catch(e){}
-    SAVE=imported; persistSave(); renderRecordPanel();
+    SAVE=imported; w2Init(); persistSave(); renderRecordPanel();
     $("saveMsg").textContent="匯入成功 ✓ 獵績已還原（舊紀錄已備份）";
   }catch(e){ $("saveMsg").textContent="匯入失敗：code 唔完整或格式唔啱，冇改動現有獵績"; }
 });
@@ -18249,7 +18250,7 @@ function openPause(){
   { const st=(ic,val,label)=>'<span class="p-stat" role="img" aria-label="'+label+" "+val+'" title="'+label+'">'+iconSvg(ic,18)+"<b>"+val+"</b></span>";
     $("pauseStats").innerHTML=dualPanelHtml()+'<div class="p-stats">'+st("burst","×"+p.dmgMul.toFixed(2),"攻擊傷害")+st("speed","×"+p.atkMul.toFixed(2),"攻速")+st("boot",Math.round(p.spd),"移速")+st("crit",Math.round(p.crit*100)+"%","暴擊")+st("aegis",effArmor(),"護甲")+st("heart",p.maxHp,"最大生命")+st("star","Lv."+p.level,"等級")+st("wave",G.wave,"波次")+st("skull",G.kills,"擊殺")+st("gem",G.totalJade,"拾玉")+st("sword","×"+G.bestCombo,"最高連斬")+st("tstop",fmtTime(Math.floor(G.time||0)),"世界時間")+"</div>"; }
   $("pauseDetail").innerHTML="<b>今局收集</b><br/>"+owned.join(" ・ ")+"<br/><b>屬性</b><br/>獵手 "+(G.heroDef?G.heroDef.name:"")+" ・ 模式 "+(MODES[G.modeId]?MODES[G.modeId].name:"")+(G.modeId==="calamity"?' <span class="pill sm red">禍亂'+G.calamity+"</span>":"")+" ・ 流派 "+detectArchetype().name+'<br/>攻擊傷害 <span class="pill sm">×'+p.dmgMul.toFixed(2)+'</span> ・ 攻速 <span class="pill sm">×'+p.atkMul.toFixed(2)+'</span> ・ 移速 <span class="pill sm">'+Math.round(p.spd)+'</span> ・ 暴擊 <span class="pill sm">'+Math.round(p.crit*100)+'%</span><br/>護甲 <span class="pill sm">'+effArmor()+'（基 '+p.armor+'＋疊 '+Math.floor(G.armorStacks||0)+' 疊）</span> ・ 護盾 <span class="pill sm">'+Math.ceil(p.shieldHp||0)+'/'+(p.shieldMax||0)+'</span> ・ 格擋 <span class="pill sm">'+Math.round(Math.min(BLOCK_CAP,p.block||0)*100)+'%</span> ・ 閃避 <span class="pill sm">'+Math.round(Math.min(DODGE_CAP,p.dodge||0)*100)+'%</span> ・ 反傷 <span class="pill sm">'+thornsDamage(null)+'</span> ・ 磁吸 <span class="pill sm">'+Math.round(p.magnet)+'</span> ・ 最大生命 <span class="pill sm">'+p.maxHp+'</span> ・ 等級 <span class="pill sm gold">Lv.'+p.level+"</span>"+(p.harvest?' ・ 採玉 <span class="pill sm">'+p.harvest+"</span>":"")+"<br/>職業套裝："+(setTxt||"—")+"<br/>地形 "+TERRAINS[G.terrainId].name+" ・ 天氣 "+weatherDef().name+' ・ 地形擊殺 <span class="pill sm">'+(G.hazardKills||0)+"</span><br/>巢穴："+lairTxt+"<br/>幻影："+(rival?('在場，攜玉 <span class="pill sm">'+(rival.carried||0)+"</span>"):"未出現")+'<br/>今局：第 <span class="pill sm gold">'+G.wave+' 波</span> ・ 擊殺 <span class="pill sm">'+G.kills+'</span> ・ 拾玉 <span class="pill sm">'+G.totalJade+'</span> ・ 最高連斬 <span class="pill sm gold">×'+G.bestCombo+"</span>";
-  { const seP=sustainEff(); $("pauseDetail").innerHTML+='<br/>攻擊模式 <span class="pill sm">'+(atkMode()==="manual"?"手動 MANUAL":"自動 AUTO")+'</span> ・ 回復 ♥ <span class="pill sm">'+(Math.round((seP.regen+seP.ooc)*10)/10)+'/秒'+(seP.ls>0?" ・ 吸血 "+Math.round(seP.ls*1000)/10+"%":"")+(seP.onKill>0?" ・ 擊殺回 "+Math.round(seP.onKill*10)/10:"")+'</span> ・ 疊甲 <span class="pill sm">'+Math.floor(G.armorStacks||0)+' / '+stackMax()+' 疊</span>'; } /* 次要讀數（攻擊模式／回復／防禦）由頂欄搬入暫停頁 — 頂欄只留必需品 */
+  { const seP=sustainEff(); $("pauseDetail").innerHTML+='<br/>攻擊模式 <span class="pill sm">'+(atkMode()==="manual"?"手動 MANUAL":"自動 AUTO")+'</span> ・ 回復 ♥ <span class="pill sm">'+(Math.round(seP.regen*meikiForm2Factor()*venomHealMul()*10)/10)+'/秒'+(seP.ls>0?" ・ 吸血 "+Math.round(seP.ls*1000)/10+"%":"")+(seP.onKill>0?" ・ 擊殺回 "+Math.round(seP.onKill*10)/10:"")+'</span> ・ 疊甲 <span class="pill sm">'+Math.floor(G.armorStacks||0)+' / '+stackMax()+' 疊</span>'; } /* 次要讀數（攻擊模式／回復／防禦）由頂欄搬入暫停頁 — 頂欄只留必需品 */
   $("pauseDetail").innerHTML+='<br/>渲染 <span class="pill sm">'+(renderFallbackReason?("Canvas 2D 備援 — Pixi 世界層已停用（"+renderFallbackReason+"）・今個 session 唔會再試"):"Pixi WebGL")+"</span>"; /* P0：備援原因入檔，唔靜默 */
   { const tcMult=TIME_CTRL.speeds[G.speedIdx||0]; $("pauseDetail").innerHTML+='<br/>時間 <span class="pill sm">速 ×'+tcMult+'</span> ・ 凝時 '+(G.slowOn?('<span class="pill sm">×'+TIME_CTRL.slowRate.toFixed(2)+'・'+TIME_CTRL.slowCost+'玉/秒・餘 '+slowPool()+' 玉</span>'):'<span class="pill sm">關</span>')+' ・ '+t("breath")+' <span class="pill sm">'+(G.breathOn?(t("ps_breath_on").replace("{n}",(G.breathCycles||0))):(t("ps_breath_wait").replace("{x}",(G.noHurtT||0).toFixed(1)).replace("{n}",BREATH.need)))+'</span> ・ '+t("ps_world")+' <span class="pill sm">'+fmtTime(Math.floor(G.time||0))+'</span>'; } /* WAVE-TIME-CTRL：時間倍率／凝時狀態・價・餘玉印喺暫停頁，唔隱藏 */
   if(NH_LOG.length) $("pauseDetail").innerHTML+="<br/><b>戰報</b><br/>"+NH_LOG.slice(0,12).map(escHtml).join("<br/>"); /* what the battlefield signs said */
@@ -19027,6 +19028,7 @@ function _nhSpdMul(v,mag,mud){
   return m;
 }
 function update(dt){
+  if(G.player.hp<=0 && G.endKind!=="die" && !(G.endKind==="duel"&&G.endTimer>0)){ G.player.hp=0; updateHUD(); die(); } /* NH-AUDIT-1231 不變式：HP 0 = 死亡，每幀核一次，唔靠每個傷害來源自己記得叫 die() */
   if(G.traceJ){ G.traceJ.t-=dt; if(G.traceJ.t<=0) resolveTrace(false); return; } /* 描形判定：成個世界凍結，淨係倒數行 */
   /* NH-JIT（Hector 2026-11-30 22:10 裁決）：教學凍結閘成套廢除 — update() 永不因教學早退，世界任何時刻照行；
      JIT 提示只係最頂一條 slim bar，觸發／完成判定喺下面 jitTick(dt) 以真事件評估（唔停鐘、唔停怪、唔停玩家）。 */
@@ -19161,7 +19163,7 @@ function update(dt){
     const nearFire=(G.pits||[]).some(pit=>pit.lit&&Math.hypot(p.x-pit.x,p.y-pit.y)<170);
     const calm=!G.enemies.some(o=>!o.dead&&Math.hypot(o.x-p.x,o.y-p.y)<210);
     if(nearFire&&calm&&p.hp>0) p.hp=Math.min(p.maxHp, p.hp+(4+se2.ooc)*hf2*dt);
-    if(G.lsAcc>0){ const cap=p.maxHp*0.03*dt; const healAmt=Math.min(G.lsAcc, cap)*hf2; p.hp=Math.min(p.maxHp,p.hp+healAmt); G.lsAcc=Math.max(0,G.lsAcc-healAmt); }
+    if(G.lsAcc>0 && p.hp>0){ const cap=p.maxHp*0.03*dt; const healAmt=Math.min(G.lsAcc, cap)*hf2; p.hp=Math.min(p.maxHp,p.hp+healAmt); G.lsAcc=Math.max(0,G.lsAcc-healAmt); }
     if(G.bossRef&&!G.bossRef.dead) G.bossTime+=dt; else G.bossTime=0;
     /* WAVE 4: stacking armour decays out of combat (4s grace, then −6 stacks/s); shield regens after 5s untouched (6/s) */
     G.combatT=(G.combatT||0)+dt;

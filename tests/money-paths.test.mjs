@@ -29,7 +29,7 @@ test("camp: a bought upgrade is still there after a reload", async () => {
   const all = await js("return META_DEFS.map(d=>d.key)");
   assert.deepEqual(await keepsUpgrade(all.filter(k => k !== "capacity")), []);
 });
-test("camp: the bag upgrade is still there after a reload", { todo: "product bug: normalizeSave drops meta.capacity" }, async () => {
+test("camp: the bag upgrade is still there after a reload", async () => {
   assert.deepEqual(await keepsUpgrade(["capacity"]), []);
 });
 

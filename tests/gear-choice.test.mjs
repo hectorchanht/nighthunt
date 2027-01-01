@@ -60,7 +60,7 @@ const lairKill = `const kill=()=>{ newGame(); launchRun(); hideAll(); G.mode="pl
 test("the first kill of a lair boss always pays its named weapon", async () => {
   assert.equal(await js(`L.run(); ${lairKill} return kill()`), 1);
 });
-test("the same is true right after importing a save code from an old version", { todo: "product bug: importing skips w2Init, so SAVE.chaseGot is missing and killEnemy throws" }, async () => {
+test("the same is true right after importing a save code from an old version", async () => {
   assert.equal(await js(`L.run(); ${lairKill} const keep=SAVE; SAVE={bank:5,best:{wave:7}}; const old=encodeSaveCode(); SAVE=keep; $("saveCodeArea").value=old; $("importConfirmBtn").click(); if(SAVE.bank!==5) throw new Error("fixture: not imported"); try{ return kill(); } catch(e){ return e.message; } finally { SAVE=keep; }`), 1);
 });
 
