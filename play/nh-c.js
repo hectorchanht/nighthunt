@@ -4941,7 +4941,7 @@ const STRINGS = {
   axis_pow:{zht:"力",en:"POW",ja:"力",ko:"힘"}, axis_spd:{zht:"速",en:"SPD",ja:"速",ko:"속"}, axis_def:{zht:"防",en:"DEF",ja:"防",ko:"방"}, axis_tec:{zht:"技",en:"TEC",ja:"技",ko:"기"}, axis_soul:{zht:"靈",en:"SOUL",ja:"霊",ko:"령"}, axis_vit:{zht:"體",en:"VIT",ja:"体",ko:"체"},
 };
 const LANGS4=["zht","en","ja","ko"];
-let LANG=(SAVE.settings&&SAVE.settings.lang)||"zht"; if(!LANGS4.includes(LANG)) LANG="zht";
+let LANG=(window.DawnLang&&DawnLang.pick())||(SAVE.settings&&SAVE.settings.lang)||"zht"; /* NH-DAWNLANG: the language the visitor came with (?lang=, then dawn-lang) wins; dawn-lang follows setLang */ if(!LANGS4.includes(LANG)) LANG="zht";
 /* NH-POLISH26: MName/curLang/floatNote were called at 95 sites but defined nowhere (localized monster names, rule-line language and floating notes were dead); defined once here. Dead sunDawnSpdFactor67 call renamed to defined sunDawnSpdMul67 (dawn speed printed, never computed). */
 function MName(c){ return !c?"":(LANG==="en"&&c.en)?c.en:(LANG==="ja"&&c.ja)?c.ja:(c.name||""); }
 function curLang(){ return LANG==="zht"?"zh":LANG; }
