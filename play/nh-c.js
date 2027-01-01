@@ -5699,7 +5699,8 @@ function buildFloorCache(){
   function fstone(sx,sy,i){ fc.fillRect(sx-9,sy-6,18,12); fc.strokeRect(sx-9,sy-6,18,12); if(i%3===0){ fc.fillStyle="#f2c94c"; fc.fillRect(sx-1,sy-1,2,2); fc.fillStyle="#3a2f22"; } }
   for(let sx=step/2,i=0; sx<WORLD.w; sx+=step,i++){ fstone(sx,7,i); fstone(sx,WORLD.h-7,i+2); }
   for(let sy=step/2+10,i=0; sy<WORLD.h; sy+=step,i++){ fstone(7,sy,i+1); fstone(WORLD.w-7,sy,i+3); }
-  { const c=floorCanvas; clearTimeout(buildFloorCache._t); buildFloorCache._t=setTimeout(()=>{ if(floorCanvas===c && floorLooksBlank(c)) floorCanvas=null; },1000); } /* NH-PERF 2026-12-31：讀像素要等 GPU 畫完成塊地（開局阻塞主線程 ~170ms）— 遲一秒先驗，守門照舊 */ /* P0：畫完都係全透明 = 生成失敗 — 唔俾壞地板上 Pixi／2D 蓋住世界；render 改行底色＋格線，世界照畫 */
+  { const F=buildFloorCache, c=floorCanvas, look=()=>{ if(floorCanvas!==c) return; if(!floorLooksBlank(c)){ F._n=0; return; } floorCanvas=null; F._n=(F._n||0)+1; if(F._n<=6) F._t=setTimeout(()=>{ if(G && !floorCanvas) F(); },500*2**F._n); };
+    clearTimeout(F._t); if(F._n) look(); else F._t=setTimeout(look,1000); } /* NH-PERF 2026-12-31：讀像素要等 GPU 畫完成塊地（開局阻塞主線程 ~170ms）— 遲一秒先驗。GPU reset 都會讀到透明，而且塊 canvas 未必收到 contextrestored — 所以隔 1,2,4…32 秒重砌，重砌嗰次即刻驗 */ /* P0：畫完都係全透明 = 生成失敗 — 唔俾壞地板上 Pixi／2D 蓋住世界；render 改行底色＋格線，世界照畫 */
 }
 function genTerrain(){
   const rnd=mulberry(runId*3313+seedFromStr("world")%1000);

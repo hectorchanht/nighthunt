@@ -15,7 +15,7 @@ const round = (x, d = 1) => +x.toFixed(d)
 // Chrome DevTools "Fast 4G" preset
 const FAST_4G = { offline: false, latency: 165, downloadThroughput: 9e6 * 0.9 / 8, uploadThroughput: 1.5e6 * 0.9 / 8 }
 
-// Serves the checkout brotli-compressed at level 5, as Cloudflare Pages does for text.
+// Serves the checkout brotli-compressed at level 1: the live scripts are 4.37 MB, level 1 gives 4.44 MB, level 5 gave 3.16 MB.
 function serve () {
   const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png' }
   const cache = new Map()
@@ -23,7 +23,7 @@ function serve () {
     let f = path.join(root, decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (f.endsWith('/')) f += 'index.html'
     if (!f.startsWith(root) || !fs.existsSync(f)) { r.writeHead(404); return r.end() }
     const ext = path.extname(f), text = ext !== '.png'
-    if (!cache.has(f)) { const b = fs.readFileSync(f); cache.set(f, text ? zlib.brotliCompressSync(b, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 } }) : b) }
+    if (!cache.has(f)) { const b = fs.readFileSync(f); cache.set(f, text ? zlib.brotliCompressSync(b, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 1 } }) : b) }
     const body = cache.get(f)
     r.writeHead(200, { 'content-type': types[ext] || 'application/octet-stream', 'content-length': body.length, ...(text ? { 'content-encoding': 'br' } : {}) }); r.end(body)
   }).listen(0, '127.0.0.1', () => res({ url: `http://127.0.0.1:${s.address().port}/play/`, close: () => s.close() })) })

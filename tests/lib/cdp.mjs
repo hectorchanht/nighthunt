@@ -19,7 +19,7 @@ export async function openPage (url, { width = 430, height = 932, blockedUrls = 
     '--no-first-run', ...args, ...(process.env.CI ? ['--no-sandbox'] : []), '--no-default-browser-check', ...(process.platform === 'darwin' ? ['--use-angle=metal'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']),
     `--window-size=${width},${height}`, 'about:blank'], { stdio: 'ignore' })
   let target
-  for (let i = 0; i < 60 && !target; i++) {
+  for (let i = 0; i < 180 && !target; i++) { // 45 s: three cold starts at once took over 15 s on a GitHub runner
     await sleep(250)
     // Chrome picks a free port and writes it here. A random one of ours could belong to another test's Chrome, and drive its page.
     try { const port = fs.readFileSync(path.join(dir, 'DevToolsActivePort'), 'utf8').split('\n')[0]; target = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(t => t.type === 'page') } catch { /* not up yet */ }
@@ -74,5 +74,6 @@ export async function serveDir (root) {
     if (!f.startsWith(root) || !fs.existsSync(f)) { rsp.writeHead(404); return rsp.end() }
     rsp.writeHead(200, { 'content-type': f.endsWith('.html') ? 'text/html; charset=utf-8' : /\.m?js$/.test(f) ? 'text/javascript; charset=utf-8' : f.endsWith('.css') ? 'text/css' : f.endsWith('.json') ? 'application/json' : f.endsWith('.svg') ? 'image/svg+xml' : 'application/octet-stream' }); fs.createReadStream(f).pipe(rsp)
   }).listen(0, '127.0.0.1', () => res(s)) })
+  srv.unref() // a test file whose Chrome never started must end red, not wait for this server until the job times out
   return { url: `http://127.0.0.1:${srv.address().port}/`, close: () => srv.close() }
 }
