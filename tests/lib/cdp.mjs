@@ -61,7 +61,7 @@ export async function openPage (url, { width = 430, height = 932, blockedUrls = 
   async function close () {
     try { ws.close() } catch { /* already closed */ }
     chrome.kill(); await sleep(300); try { chrome.kill('SIGKILL') } catch { /* gone */ }
-    fs.rmSync(dir, { recursive: true, force: true })
+    fs.rmSync(dir, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 }) // Chrome's children may still write to it: ENOTEMPTY turned CI red
   }
   return { evaluate, waitFor, screenshot, close, errors, send }
 }
