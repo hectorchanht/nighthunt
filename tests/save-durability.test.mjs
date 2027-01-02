@@ -34,6 +34,7 @@ const SHAPED = {
   weaponPerm: "{[W]:2}", affixMarks: "{[GOD_AFFIXES[0].id]:2}", weaponGodPerm: "{[W]:GOD_AFFIXES[0].id}", yyTokens: "{yang:2,yin:1}",
   skillAlloc: "{dash:2}", skillMut: "{dash:{m3:'scar',m5:null}}", profession: "PROFESSIONS[0].id", quenched: "{[W]:'x'}",
   patrolClaimed: "[2]", permMods: "{[W]:{split:1}}", sockets: "{[W]:'fire'}", socketedEver: "['fire']", dashStyle: "DASH_STYLES.find(d=>d.id!=='base').id",
+  intel: "{deaths:2,by:{luwu:2}}",
   fusionSockets: "{[W]:F}", yyAttune: "{[W]:'yang'}", pvp: "{wins:1,losses:2,draws:3}",
 };
 

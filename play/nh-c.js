@@ -4409,7 +4409,7 @@ function loreGot(id){ return !!(SAVE.lore&&SAVE.lore.shards.includes(id)); }
 function lorePuzzleHtml(fresh){ /* fresh = lair ids collected this run: those pieces light up once */
   const rows=Math.ceil(LORE_SHARDS.length/LORE_COLS), got=LORE_SHARDS.filter(x=>loreGot(x.lair)).length;
   return '<div class="lore-puzzle" role="group" aria-label="故事拼圖 '+got+' / '+LORE_SHARDS.length+'">'+LORE_SHARDS.map((x,i)=>{ const lit=loreGot(x.lair), c=i%LORE_COLS, r=Math.floor(i/LORE_COLS);
-    return '<button type="button" class="lore-cell'+(lit&&!REDUCED&&(fresh||[]).includes(x.lair)?" just-lit":"")+'" data-lore="'+x.lair+'" data-shard-cell="'+(lit?"lit":"dark")+'" aria-label="'+nhAttr(lit?x.title:"未有嘅碎片")+'"'+(lit?' style="background-image:url(&quot;'+LORE_ART+'&quot;);background-size:'+LORE_COLS*100+'% '+rows*100+'%;background-position:'+(c/(LORE_COLS-1)*100)+'% '+(rows>1?r/(rows-1)*100:0)+'%"':"")+'>'+(lit?"":iconSvg("lock",16))+'</button>'; }).join("")+'</div>';
+    return '<button type="button" class="lore-cell'+(lit&&!REDUCED&&(fresh||[]).includes(x.lair)?" just-lit":"")+'" data-lore="'+x.lair+'" data-shard-cell="'+(lit?"lit":"dark")+'" aria-label="'+nhAttr(lit?x.title:"未有嘅碎片")+'">'+(lit?'<span class="lore-art" style="background-image:url(&quot;'+LORE_ART+'&quot;);background-size:'+LORE_COLS*100+'% '+rows*100+'%;background-position:'+(c/(LORE_COLS-1)*100)+'% '+(rows>1?r/(rows-1)*100:0)+'%"></span>':iconSvg("lock",16))+'</button>'; }).join("")+'</div>';
 }
 const LOCKED_LAIR = { name:"倒天柱", bossName:"共工", note:"未醒 — 正式版世界威脅" };
 /* ---------- 女媧指引（營地輪播小提示） ---------- */
