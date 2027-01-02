@@ -717,6 +717,11 @@
       .lore-cell.just-lit{ animation:loreLit 1.1s cubic-bezier(.16,1,.3,1) .35s backwards; }
       @keyframes loreLit{ from{ filter:brightness(.12) saturate(0); clip-path:inset(0 0 0 0); } 35%{ filter:brightness(2.4) saturate(1.4); } to{ filter:none; } }
       @media (prefers-reduced-motion:reduce){ .lore-cell.just-lit{ animation:none; } }
+      .death-more summary{ min-height:2.75rem; display:flex; align-items:center; justify-content:center; gap:.4rem; color:var(--ink); font-size:.95rem; cursor:pointer; list-style:none; }
+      .death-more summary::-webkit-details-marker{ display:none; }
+      .death-more summary::after{ content:""; width:.5rem; height:.5rem; border:solid var(--gold); border-width:0 2px 2px 0; transform:translateY(-.15rem) rotate(45deg); }
+      .death-more[open] summary::after{ transform:translateY(.1rem) rotate(225deg); }
+      .death-more summary:focus-visible{ outline:2px solid var(--jade-hi); outline-offset:-2px; }
       .death-bark{ color:#e8b4d8; font-size:.9rem; line-height:1.6; }
       #continueBtn:disabled{ opacity:.45; border-color:var(--bronze-lo); box-shadow:none; }
       /* ---------- WAVE 2: poise / stance / meal / contract / super / phase ---------- */
@@ -1556,9 +1561,11 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
             <button class="btn btn-lg btn-primary" id="continueBtn" type="button">玉續一次</button>
             <button class="btn btn-lg btn-primary" id="skyReviveBtn" type="button">天玉復活</button>
             <button class="btn btn-lg btn-bronze" id="finishBtn" type="button">收尾 ・ 睇結算</button>
+            <details class="death-more" id="deathMore"><summary>詳情</summary>
             <div id="deathTeach"></div>
             <div class="delivery-card" id="deathRecap" hidden></div>
             <div style="font-size:.74rem;color:var(--ink-dim);line-height:1.6;margin:.3rem 0">兩條續命路並存・唔衝突・各用一次：<b style="color:var(--ink)">玉續</b> — 返今波開頭・全血・敵人重置｜<b style="color:var(--ink)">天玉復活</b> — 原地全血・身周 170 清場（無掉落）・加 2 秒玉盾・唔返波頭。天玉係正式版 premium 貨幣，價錢印明「正式版價格」，唔會偷扣。</div>
+            </details>
           </div>
         </div>
 
@@ -1716,9 +1723,9 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
     </div>
 <!-- STRUCT-SPLIT 2026-12-15: main script split to nh-a/nh-b/nh-c.js (25MiB Pages limit); load order a->b->c, census counts html+all three -->
 <script src="/play/nh-fx.js" defer></script>
-<script src="/play/nh-a.js?v=20270101h"></script>
+<script src="/play/nh-a.js?v=20270101i"></script>
 <script src="/play/nh-b.js"></script>
-<script src="/play/nh-c.js?v=20270101h"></script>
+<script src="/play/nh-c.js?v=20270101i"></script>
 <script>
 /* NH-PERF 2026-12-31: the web fonts are 2.2 MB in 31 requests. They start after the first playable frame, so the game code has the
    phone's connection to itself; until then the title shows in the system font (it always did on a cold load). */

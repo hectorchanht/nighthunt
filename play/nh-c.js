@@ -8746,7 +8746,7 @@ function showDeathChoice(){
   prepareDeath();
   G.mode="deathchoice"; hideAll(); $("deathOverlay").classList.add("on");
   $("deathLine").textContent=computeNearMiss().txt;
-  $("deathDelivery").innerHTML=deathLegacyHtml();
+  $("deathMore").open=false; $("deathDelivery").innerHTML=deathLegacyHtml();
   { const rl=deathRecapLine173(), re=$("deathRecap"); re.textContent=rl; re.hidden=!rl; } /* WAVE-173-NIVKH：boss 死因提示一行（招名＋telegraph 名＋閃避提示） */
   $("deathBark").textContent=G.deathBark||"";
   $("deathTitle").textContent=G.deathBoss?("歿於 "+G.deathBoss.name):"獸使倒下";

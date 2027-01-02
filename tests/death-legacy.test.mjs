@@ -106,6 +106,8 @@ test('death screen: every choice is on the first screen, and the card opens its 
       const b = await js('return ["continueBtn","skyReviveBtn","finishBtn"].map(i=>Math.round($(i).getBoundingClientRect().bottom))')
       await shot(`death-${w}-${boss}`)
       assert.ok(b.every(y => y <= h), `${w}x${h} ${boss}: ${b}`)
+      const long = await js('return [...document.querySelectorAll("#deathOverlay .plaque *")].filter(x=>x.checkVisibility()&&!x.closest("button")&&[...x.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())&&x.textContent.trim().length>45).map(x=>x.textContent.slice(0,30))')
+      assert.deepEqual(long, [], `${w}x${h} ${boss}: no paragraph before 詳情 is opened`)
     }
   }
   await js('DL.fresh(); DL.die("leishen")'); await new Promise(r => setTimeout(r, 500))
@@ -115,7 +117,11 @@ test('death screen: every choice is on the first screen, and the card opens its 
   const d = await js('return {on:$("detailOverlay").classList.contains("on"), body:$("detailBody").textContent}')
   assert.equal(d.on, true, 'long press opens the detail layer'); assert.match(d.body, /擂鼓震雷/); assert.ok(!d.body.includes('雷撲'), 'the second move is still closed')
   await shot('detail-320'); await js('closeDetail()')
-  const click = await js('const r=$("finishBtn").getBoundingClientRect(); return {x:r.left+r.width/2,y:r.top+r.height/2}')
+  const press = async id => { const c = await js(`const e=$("${id}")||document.querySelector("${id}"); e.scrollIntoView({block:"nearest"}); const r=e.getBoundingClientRect(); return {x:r.left+r.width/2,y:r.top+r.height/2}`); for (const type of ['mousePressed', 'mouseReleased']) await page.send('Input.dispatchMouseEvent', { type, ...c, button: 'left', clickCount: 1 }) }
+  await press('#deathMore summary')
+  const more = await js('return {open:$("deathMore").open, recap:$("deathRecap").checkVisibility(), text:$("deathMore").textContent}')
+  assert.deepEqual([more.open, more.recap], [true, true], 'a real press opens the details'); assert.match(more.text, /死因：雷神/); assert.match(more.text, /兩條續命路並存/)
+  const click = await js('$("finishBtn").scrollIntoView({block:"nearest"}); const r=$("finishBtn").getBoundingClientRect(); return {x:r.left+r.width/2,y:r.top+r.height/2}')
   for (const type of ['mousePressed', 'mouseReleased']) await page.send('Input.dispatchMouseEvent', { type, ...click, button: 'left', clickCount: 1 })
   assert.equal(await js('return $("endOverlay").classList.contains("on")'), true, 'a real press on 收尾 settles the run')
   await shot('end-320')
