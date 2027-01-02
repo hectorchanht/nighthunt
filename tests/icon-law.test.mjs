@@ -20,7 +20,7 @@ const HELPERS = `
 before(async () => {
   srv = process.env.NH_URL ? { url: process.env.NH_URL, close () {} } : await serveDir(root)
   page = await openPage(srv.url + 'play/', { width: 320, height: 640 })
-  await page.waitFor('window.__nhReady')
+  await page.waitFor('window.__nhReady && !!window.DawnGlyph')
   await js(HELPERS)
 })
 after(async () => { await page?.close(); srv?.close() })
