@@ -169,6 +169,14 @@
       #mmLegend{ font-size:.6rem; font-weight:900; color:#e8dcc0; background:rgba(13,10,8,.78); padding:.14rem .3rem; margin-top:.2rem; line-height:1.5; }
       #miniMapWrap.on{ display:block; }
       #miniMap{ display:block; width:104px; height:104px; border:2px solid #6e5327; background:rgba(10,8,6,.8); image-rendering:pixelated; position:relative; margin-left:auto; } /* WAVE-OCC：position:relative 脫離通用 canvas{position:absolute} 規則（viewport-lab §5 恆常移位 bug）；margin-left:auto 令 canvas 右邊貼齊 wrap 右邊 −8（legend 闊過 104 都唔推歪） */
+      /* NH-GROUND: one ground of the Dawn Map Lib as glyph + number; a tap opens its words */
+      .nh-ground{ display:inline-flex; flex-wrap:wrap; align-items:center; gap:.3rem; max-width:100%; min-height:2.75rem; min-width:2.75rem; justify-content:center; padding:.2rem .5rem; vertical-align:middle; font:inherit; line-height:1.3; color:#f3e9d2; background:#14100c; border:2px solid #6e5327; cursor:pointer; }
+      .nh-ground.on{ border-color:#f2c94c; }
+      .nh-ground:focus-visible{ outline:2px solid #f2c94c; outline-offset:2px; }
+      .nh-ground .gd{ display:none; flex-basis:100%; text-align:left; }
+      .nh-ground.on .gd{ display:block; }
+      span.nh-ground{ min-height:0; min-width:0; padding:.1rem .35rem; }
+      .nh-grounds{ display:flex; flex-wrap:wrap; gap:.35rem; margin-bottom:.4rem; }
       #miniMapCap{ display:block; margin-top:2px; font-family:"Press Start 2P", monospace; font-size:7px; color:#c9b894; text-shadow:1px 1px 0 #000; white-space:nowrap; }
       /* focus target pill floats over the play field (top centre), out of the header */
       #focusChip{ position:absolute; left:50%; top:.5rem; transform:translateX(-50%); z-index:7; }
@@ -1301,7 +1309,7 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
                 <div style="margin-top:.35rem"><b style="color:var(--jade-hi)">Super 算子（每行一個・改寫規則，唔係 +傷五色）</b>：金・歸一（彈丸合一成重擊）・水・無岸（命中彈跳）・火・燎原（燃燒蔓延）・木・生生（擊殺生根域）・土・界域（身周領域增傷）。升級 draft 稀有出現，揀咗即成流派。</div>
                 <div><b style="color:var(--jade-hi)">相態 Stage B（技能書解鎖・營地切換）</b>：水→冰（寒 +50%・凍 +30%・直傷 −10%）・木→毒（毒傷 +40%・去纏根・直傷 −5%）・土→沙（擊退 −60%・留流沙・暈眩減半）・火→燼（燃轉燼疊・5 層爆發）・金→鋒（破甲 ×2・直傷 +8%・破甲時間 −25%）。只換狀態，唔換行唔換色。</div>
                 <div><b style="color:var(--jade-hi)">雙行武器</b>：主 60%／副 40% 分傷，各行各擲狀態，總傷 <span class="pill sm">×0.90</span> 彈性稅。卡面印兩個元素 pill。</div>
-                <div><b style="color:var(--jade-hi)">地形契合</b>：企喺本命地形，主行傷害 <span class="pill sm">+10%</span> — 熔岩→火・沼澤／寒原→水・荊棘／霧林→木・狹谷／荒野→土・礦脈（金）未分區以荒野土計。地圖頁印明。</div>
+                <div><b style="color:var(--jade-hi)">地形契合</b>：企喺本命地形，主行傷害 <span class="pill sm">+10%</span> — 火口→火・沼澤／冰面→水・荊棘地／霧林→木・狹谷／草原→土・礦脈（金）未分區以草原土計。地圖頁印明。</div>
                 <div><b style="color:var(--jade-hi)">Boss 破勢</b>：凍／暈／纏對 Boss 唔會靜默失效 — 改為填破勢表；滿表破防 <span class="pill sm">2.5 秒</span>＋受傷 <span class="pill sm">+30%</span>。Boss DoT 上限印喺 Boss 卡：每跳 ≤ 最大生命 <span class="pill sm">0.4%</span>。</div>
                 <div><b style="color:var(--jade-hi)">Boss 變行</b>：巢穴 Boss 半血後 3 秒預警，變成佢所生之行（火→土・土→金・金→水・水→木・木→火）— 第二階段要第二套答案。</div>
                 <div><b style="color:var(--jade-hi)">架式</b>：武器強化 +3 解鎖第二架式，Q／架式掣免費切換 — 散（闊・多體・每擊低）↔ 貫（窄・單體・每擊高＋穿透）。</div>
@@ -1312,8 +1320,8 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
                 <div><b style="color:var(--jade-hi)">融合行 Stage C</b>：五個相生融合行 — 燎（木火）・熔（火土）・磁（土金）・雷（金水）・霧瘴（水木）。解鎖條件印明：父母兩行都曾經鑲嵌過（lifetime）＋巢穴 Boss 跌 <b>融合書</b>（每巢 <span class="pill sm">30%</span>，合資格嗰行）。融合行取父母<b>較勁嗰條帶</b>（better-of-parents）、稅 <span class="pill sm">×0.85</span>、只出一個融合狀態。融合鑲嵌要父母行珠各一＋15 玉。五件融合名器（燎原・雙生刃／熔核・鎮山鉾／磁縛・璇璣輪／雷澤・喚雨珠／霧瘴・攝魂鈴）係 chase 級：融合書跌嗰陣一齊鍛成。</div>
                 <div><b style="color:var(--jade-hi)">陰陽軸 Stage D（首次通夜後）</b>：武器／靈寵／妖獸各有 ☀日／☾月 徽。唔同徽 <span class="pill sm">×1.2</span>・同徽 <span class="pill sm">×0.9</span> — 喺五行帶之後再乘，印喺武器卡同靈寵卡。徽係跟武器／物種定死，唔係擲骰，冇得刷。</div>
                 <div><b style="color:var(--danger)">魂鏡宮（巢穴）</b>：魂鏡會變成<b>剋你主武器</b>嗰行；你換主武器，佢 <span class="pill sm">3 秒</span>預警後跟住變 — 呢隻 Boss 迫你學識換答案先通到關，冇得一招走天涯。巢穴卡同地圖都印住呢條規則。</div>
-                <div><b style="color:var(--jade-hi)">地脈精通</b>：每個生物群系各自一條精通軌 — 喺嗰度擊殺累積（<span class="pill sm">120 殺／級</span>，上限 5 級），精通<b>唔過戶</b>（寒原練出嚟嘅，入熔岩唔計 — 呢個就係代價，印明）。企喺嗰個群系作戰：傷害 <span class="pill sm">+2%／級</span>，疊加地形契合 +10%。地圖頁印齊每區進度。</div>
-                <div><b style="color:var(--jade-hi)">疾風身份（營地揀・好似架式）</b>：疾風・穿印（疾風 Lv.3 解鎖 — 衝刺為擦過嘅敵人印上主武器元素印記）・疾風・留影（通夜 1 次解鎖 — 原地留低幻影 2 秒，敵人會打幻影，幻影散嗰陣爆開）・疾風・踏霜（寒原精通 Lv.1 解鎖 — 衝刺後 1.2 秒踩陷阱無傷，身後留低寒霜拖慢敵人）。揀邊個身份，代價係另外兩個冇得用 — 印喺營地卡。</div>
+                <div><b style="color:var(--jade-hi)">地脈精通</b>：每個生物群系各自一條精通軌 — 喺嗰度擊殺累積（<span class="pill sm">120 殺／級</span>，上限 5 級），精通<b>唔過戶</b>（冰面練出嚟嘅，入火口唔計 — 呢個就係代價，印明）。企喺嗰個群系作戰：傷害 <span class="pill sm">+2%／級</span>，疊加地形契合 +10%。地圖頁印齊每區進度。</div>
+                <div><b style="color:var(--jade-hi)">疾風身份（營地揀・好似架式）</b>：疾風・穿印（疾風 Lv.3 解鎖 — 衝刺為擦過嘅敵人印上主武器元素印記）・疾風・留影（通夜 1 次解鎖 — 原地留低幻影 2 秒，敵人會打幻影，幻影散嗰陣爆開）・疾風・踏霜（冰面精通 Lv.1 解鎖 — 衝刺後 1.2 秒踩陷阱無傷，身後留低寒霜拖慢敵人）。揀邊個身份，代價係另外兩個冇得用 — 印喺營地卡。</div>
               </div>
               <div id="wave4Panel" style="text-align:left;font-size:.8rem;line-height:1.65;margin-top:.7rem;background:#14202a;border:2px solid #5a8aa8;padding:.6rem .7rem">
                 <span class="px" style="font-size:.52rem;color:#9adbe8">WAVE 4 — 傷害類 × 防禦類 矩陣（每類有剋星・冇一對係死局）</span>
@@ -1406,7 +1414,7 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
                 <div style="margin-top:.35rem"><b>玩家保護圈</b>：你身邊 <span class="pill sm">120px</span> 內冇裝飾粒子、冇天氣、傷害數字只喺圈邊出世 — 你永遠搵得返自己。<b>彈丸語言</b>：敵彈永遠係圓珠＋白芯＋元素邊（形狀分敵我，顏色分元素）；你嘅彈永遠係長條 streak；拾取物永遠靜止脈動。</div>
                 <div><b>密度預算</b>：敵彈 ≤ <span class="pill sm">220</span> ・ 裝飾粒子 ≤ <span class="pill sm">420</span> ・ 傷害數字 ≤ <span class="pill sm">24</span>（反應＞暴擊＞破位＞普通＞DoT 優先，舊嘅普通數字先回收）。密度高嗰陣引擎自動調暗：天氣 → 擊殺粒子 → 你武器透明度 → 光暈；<b>預警、彈芯、狀態 icon 永遠唔暗</b>。</div>
                 <div><b>數字紀律</b>：持續射擊每目標 0.25 秒聚合一個數字；<b>你受到嘅傷害永遠唔係浮動數字</b> — 只有紅邊＋血 pill＋受傷聲。聲音有優先級：受傷＞預警＞反應＞武器＞拾取＞音樂＞天氣，高位出聲嗰陣低位自動 duck 6dB、同類聲音最多 4 把同時。</div>
-                <div><b>攻擊預警法（船閘）</b>：冇預警，冇傷害。敵彈出膛前有 <span class="pill sm">0.45 秒</span>蓄力光；彈本身係圓珠＋白芯，判定＝珠芯掂到你 <span class="pill sm">4.2px</span> 核心點先計（彈畫幾大都唔膨脹判定 — 掂到身邊唔掂粒點＝冇傷），擦身而過出「擦過」。衝刺／撲擊出手前，地面先畫出衝刺線，企出線外就安全。<b>高傷攻擊，預警升一級</b>：砸地（刑天／檮杌）有專用警報聲＋命名閃字＋脈衝填圈，<span class="pill sm">0.8 秒</span>先落地，圈外 32px 係擦過帶；Boss 撲擊有 Boss 警聲＋衝刺線。熔岩裂縫噴發前 <span class="pill sm">2.2 秒</span>縫光預警（尾段脈衝），傷害範圍＝畫出嚟嗰條裂縫，一寸不差。反傷怪身上有「棘」記號 — 未埋身打佢，已經睇到。危險永遠填滿、永遠出聲；安全位永遠安靜。</div>
+                <div><b>攻擊預警法（船閘）</b>：冇預警，冇傷害。敵彈出膛前有 <span class="pill sm">0.45 秒</span>蓄力光；彈本身係圓珠＋白芯，判定＝珠芯掂到你 <span class="pill sm">4.2px</span> 核心點先計（彈畫幾大都唔膨脹判定 — 掂到身邊唔掂粒點＝冇傷），擦身而過出「擦過」。衝刺／撲擊出手前，地面先畫出衝刺線，企出線外就安全。<b>高傷攻擊，預警升一級</b>：砸地（刑天／檮杌）有專用警報聲＋命名閃字＋脈衝填圈，<span class="pill sm">0.8 秒</span>先落地，圈外 32px 係擦過帶；Boss 撲擊有 Boss 警聲＋衝刺線。火口裂縫噴發前 <span class="pill sm">2.2 秒</span>縫光預警（尾段脈衝），傷害範圍＝畫出嚟嗰條裂縫，一寸不差。反傷怪身上有「棘」記號 — 未埋身打佢，已經睇到。危險永遠填滿、永遠出聲；安全位永遠安靜。</div>
                 <div><b>一閃判定・見切階（ms 制・唔數幀）</b>：開玉盾或者疾風之後 <span class="pill sm">260ms</span> 之內擋下攻擊 = 一閃，按擋下嗰刻離開窗幾耐分三階（越遲越值錢，結算嗰刻彈階名 pill）：<b style="color:#ffd968">紙一重</b>（≤60ms）反擊 ×2＋慢動作 0.24 秒（凍結最少隔 3.5 秒先再嚟）＋破勢 +40；<b style="color:#9adbe8">見切</b>（≤180ms）反擊（26＋波次×2）＋破勢 +15（冇慢動作）；<b>受流</b>（≤260ms）淨係抵消傷害，冇反擊。判定窗用真時間（ms）計，60Hz 同 120Hz 一模一樣，唔會數幀。觸感雙脈衝。</div>
                 <div><b>仁慈無敵（受擊回氣）</b>：任何一擊落地之後 <span class="pill sm">800ms</span> 內唔再入傷（角色閃爍）— 永遠有窗口行出怪嘅埋身範圍，連續埋身唔會屈死人。埋身傷本身每隻怪每 <span class="pill sm">0.65 秒</span> 先跳一次，唔會逐幀計。受擊嗰下：紅邊＋白閃格＋手機震動，三路一齊。</div>
                 <div><b>描形判定・石化</b>：首領血量跌穿一半會放石化凝視 — 全場凍結 <span class="pill sm">3.2 秒</span>，喺框入面描出 S 形：平均誤差 ≤ <span class="pill sm">8.5%</span>（禍亂 3+ 收緊到 5.5%）即解咒 + 破勢 35 + 反擊窗（全傷 +30%，2.5 秒）；失敗 = 石化 1.6 秒 + 受 8 傷。</div>
@@ -1723,9 +1731,12 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
     </div>
 <!-- STRUCT-SPLIT 2026-12-15: main script split to nh-a/nh-b/nh-c.js (25MiB Pages limit); load order a->b->c, census counts html+all three -->
 <script src="/play/nh-fx.js" defer></script>
-<script src="/play/nh-a.js?v=20270101i"></script>
+<!-- NH-GROUND: shared libs by URL, never a copy; async, so a slow host never holds the game back -->
+<script src="https://dawnstudio.app/lib/dawn-glyph/v1/dawn-glyph.js?v=1.17.0" async onload="window.nhGroundReady&&nhGroundReady()"></script>
+<script src="https://dawnstudio.app/lib/dawn-map/v1/dawn-map.js?v=1.1.0" async onload="window.nhGroundReady&&nhGroundReady()"></script>
+<script src="/play/nh-a.js?v=20270102a"></script>
 <script src="/play/nh-b.js"></script>
-<script src="/play/nh-c.js?v=20270101i"></script>
+<script src="/play/nh-c.js?v=20270102a"></script>
 <script>
 /* NH-PERF 2026-12-31: the web fonts are 2.2 MB in 31 requests. They start after the first playable frame, so the game code has the
    phone's connection to itself; until then the title shows in the system font (it always did on a cold load). */

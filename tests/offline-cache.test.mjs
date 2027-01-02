@@ -11,13 +11,13 @@ const HOST = "https://nighthunt.dawnstudio.app";
 const res = (body, ok = true) => ({ body, ok, status: ok ? 200 : 503, clone() { return res(body, ok); } });
 
 /** The worker with its caches; net(url) answers the network or throws like a phone without signal. */
-function worker(net) {
+function worker(net, missing = () => false) {
   const stores = new Map(), on = {}, log = [];
   const key = r => (typeof r === "string" ? new URL(r, HOST).href : r.url);
   const open = async n => {
     if (!stores.has(n)) stores.set(n, new Map());
     const s = stores.get(n);
-    return { put: async (r, v) => void s.set(key(r), v), addAll: async l => { for (const u of l) s.set(key(u), res("core " + u)); } };
+    return { put: async (r, v) => void s.set(key(r), v), addAll: async l => { if (l.some(u => missing(u))) throw new TypeError("Failed to fetch"); for (const u of l) s.set(key(u), res("core " + u)); } };
   };
   const caches = { open, keys: async () => [...stores.keys()], delete: async n => stores.delete(n), match: async r => { for (const s of stores.values()) if (s.has(key(r))) return s.get(key(r)); } };
   const self = { addEventListener: (t, f) => { on[t] = f; }, skipWaiting: async () => log.push("skipWaiting"), clients: { claim: async () => log.push("claim") } };
@@ -35,7 +35,7 @@ const offline = () => { throw new TypeError("Failed to fetch"); };
 
 test("install stores the whole core list, and every file on it is in the repo", async () => {
   const w = worker(offline); await w.install();
-  const urls = [...[...w.stores.values()][0].keys()].map(u => new URL(u).pathname);
+  const urls = [...[...w.stores.values()][0].keys()].filter(u => u.startsWith(HOST + "/")).map(u => new URL(u).pathname);
   assert.ok(urls.includes("/play/") && urls.length > 8, urls.join(" "));
   // addAll is all-or-nothing: one missing file and no player gets the new worker
   for (const u of urls) assert.ok(existsSync(join(root, u.endsWith("/") ? u + "index.html" : u)), `${u} is on the core list but not in the repo`);
@@ -83,4 +83,14 @@ test("a server error for a picture is not kept until the next version", { todo: 
   let net = () => res("503 page", false);
   const w = worker(u => net(u)); await w.install(); await w.get("/new.png"); net = () => res("picture");
   assert.equal(await w.get("/new.png"), "picture");
+});
+
+test("the shared Dawn libs: newest from the network, the saved copy offline, and a lib that is down does not stop the install", async () => {
+  const libs = [...readFileSync(join(root, "play/index.html"), "utf8").matchAll(/<script src="(https:\/\/dawnstudio\.app\/lib\/dawn-(?:glyph|map)\/[^"]+)"/g)].map(m => m[1]);
+  assert.equal(libs.length, 2);
+  let net = () => res("lib 2");
+  const w = worker(u => net(u)); await w.install();
+  for (const u of libs) { net = offline; assert.equal(await w.get(u), "core " + u); net = () => res("lib 2"); assert.equal(await w.get(u), "lib 2"); net = offline; assert.equal(await w.get(u), "lib 2"); }
+  const down = worker(offline, u => u.startsWith("https://dawnstudio.app/")); await down.install();
+  assert.ok(down.log.includes("skipWaiting")); assert.equal(await down.get("/play/", { mode: "navigate" }), "core /play/");
 });

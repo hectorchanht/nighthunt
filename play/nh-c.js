@@ -3674,13 +3674,13 @@ const SKILLS = [
 ];
 /* 生物群系表 — 世界分區，一行一區（favours = 偏好獸群，hazard = 地形 tag） */
 const BIOMES = [
-  { id:"wild", name:"荒野", icon:"🌾", hazard:null, favours:["qiongqi","bifang","feifei","xiezhi","qilin","tiangou","lushu","dafei","ershu","tianma","bo","jingwei","suanyu"] },
-  { id:"swamp", name:"沼澤", icon:"🟤", hazard:"mud", favours:["xuangui","taotie","gudiao","guiche","xiangliu","kun","chiru","yayu","yinglong","fuzhu","heluo","kappa","zaoyu","tuofei"] },
-  { id:"fogwood", name:"霧林", icon:"🌫️", hazard:"fog", favours:["jiuwei","yingzhao","hundun","gudiao","baize","jiuying","longzhi","dafei","wenyao","karasu","tengu","tamamo","bakeneko","oni","huan","mengji"] },
-  { id:"frost", name:"寒原", icon:"❄️", hazard:"slick", favours:["qiongqi","bifang","chenghuang","feifei","yinglong","tianma"] },
-  { id:"thorn", name:"荊棘地", icon:"🌵", hazard:"thorn", favours:["dijiang","xingtian","zhuyan","taowu","bashe","feiyi","zheng","lushu","xiqu","aoyin","paoxiao"] },
-  { id:"lava", name:"熔岩裂縫", icon:"🌋", hazard:"cracks", favours:["fenghuang","xingtian","zhuyan","jiuying","zhulong","jiufeng","zheng"] },
-  { id:"vale", name:"狹谷", icon:"⛰️", hazard:"walls", favours:["xuangui","xingtian","taowu","xiezhi","bashe","zuochi","feiyi","lili","menghuai"] },
+  { id:"wild", hazard:null, favours:["qiongqi","bifang","feifei","xiezhi","qilin","tiangou","lushu","dafei","ershu","tianma","bo","jingwei","suanyu"] },
+  { id:"swamp", hazard:"mud", favours:["xuangui","taotie","gudiao","guiche","xiangliu","kun","chiru","yayu","yinglong","fuzhu","heluo","kappa","zaoyu","tuofei"] },
+  { id:"fogwood", hazard:"fog", favours:["jiuwei","yingzhao","hundun","gudiao","baize","jiuying","longzhi","dafei","wenyao","karasu","tengu","tamamo","bakeneko","oni","huan","mengji"] },
+  { id:"frost", hazard:"slick", favours:["qiongqi","bifang","chenghuang","feifei","yinglong","tianma"] },
+  { id:"thorn", hazard:"thorn", favours:["dijiang","xingtian","zhuyan","taowu","bashe","feiyi","zheng","lushu","xiqu","aoyin","paoxiao"] },
+  { id:"lava", hazard:"cracks", favours:["fenghuang","xingtian","zhuyan","jiuying","zhulong","jiufeng","zheng"] },
+  { id:"vale", hazard:"walls", favours:["xuangui","xingtian","taowu","xiezhi","bashe","zuochi","feiyi","lili","menghuai"] },
 ];
 /* 天氣表 — 一行一種（vision = 視野倍率，slick = 地滑，wind = 風力） */
 const WEATHER_TABLE = [
@@ -4043,7 +4043,7 @@ const PROFESSIONS=[
  {id:"lei", name:"雷引師", origin:"雷澤出身 — 先聞雷，後見光", trait:"雷心：玉爆傷害 +12%", family:"burst", tags:["爆發","雷電","連鎖"], branches:[
    {id:"tianlei", name:"天雷君", vname:"引雷爆", vds:"玉爆額外電弧最近 2 隻（60% 爆傷）"},
    {id:"leihun", name:"雷魂", vname:"雷魂走", vds:"玉爆後疾風冷卻 −30% — 爆完即走"} ]},
- {id:"xue", name:"雪師", origin:"寒原出身 — 先凍，後碎", trait:"雪心：玉爆打凍結中嘅敵人 +25%", family:"burst", tags:["爆發","寒","凍結"], branches:[
+ {id:"xue", name:"雪師", origin:"冰面出身 — 先凍，後碎", trait:"雪心：玉爆打凍結中嘅敵人 +25%", family:"burst", tags:["爆發","寒","凍結"], branches:[
    {id:"xuebao", name:"雪爆君", vname:"碎雪爆", vds:"玉爆命中凍結中嘅敵人：嗰隻解凍爆裂，額外受 30 傷"},
    {id:"hanquan", name:"寒泉君", vname:"寒泉", vds:"玉爆後原地留寒泉 3 秒：域內敵人每秒寒意 +1 層"} ]},
  {id:"wu", name:"霧行者", origin:"霧林出身 — 先散，後聚", trait:"霧心：疾風冷卻 −8%", family:"dash", tags:["疾風","寒","控場"], branches:[
@@ -4349,7 +4349,7 @@ const FIRE_PITS = [
   { id:"fp_east", name:"東門火坑", x:795, y:655, cost:40 },
   { id:"fp_swamp", name:"沼澤火坑", x:210, y:290, cost:55 },
   { id:"fp_fog", name:"霧林火坑", x:865, y:230, cost:70 },
-  { id:"fp_frost", name:"寒原火坑", x:525, y:120, cost:85 },
+  { id:"fp_frost", name:"冰面火坑", x:525, y:120, cost:85 },
   { id:"fp_thorn", name:"荊棘火坑", x:360, y:900, cost:100 },
   { id:"fp_vale", name:"狹谷火坑", x:920, y:795, cost:120 },
 ];
@@ -5768,7 +5768,7 @@ function genDecor(){
   }
 }
 /* ---------- pre-rendered static floor (perf pass: tiles+decor+patches+walls+ruins+boundary baked once per run) ---------- */
-const FLOOR_PAINT = { wild:"#16120e", swamp:"#1a2113", fogwood:"#14201a", frost:"#1b2226", thorn:"#221709", lava:"#241209", vale:"#1d1712" };
+const FLOOR_DIM = 0.5; /* the lib tile at half strength over the night floor */
 /* 牆 — 阻擋物必須一眼可辨（Hector 實測：舊牆身 #3a332a 同地板同色，撞到先知）：淺石身＋銅光頂邊＋深描邊＋落地影；同地板嘅亮度差喺 harness 量（wall.contrast） */
 const WALL_PAINT = { top:"#d8b878", body:"#77684a", face:"#5d4f36", edge:"#a8895a", outline:"#0d0a06", shadow:"rgba(0,0,0,0.45)" };
 const WALL_H = 16; /* WAVE-1C 2.5D：牆身高度（立面深度・世界單位）— 頂面係碰撞足印，立面向南伸 WALL_H，牆從此有「高度」唔再係貼地色塊 */
@@ -5779,12 +5779,13 @@ function buildFloorCache(){
   PIXI_FLOOR_DIRTY=true;
   if(!floorCanvas){ floorCanvas=document.createElement("canvas"); floorCanvas.width=WORLD.w; floorCanvas.height=WORLD.h; floorCanvas.addEventListener("contextrestored", ()=>{ if(G) buildFloorCache(); }); /* GPU reset blanked it, or it was built while the context was lost */ }
   const fc=floorCanvas.getContext("2d"); if(!fc){ floorCanvas=null; return; } /* P0：拎唔到 2D context = 地板生成失敗 — 唔好留低一張壞地板 */
-  const BCOL=FLOOR_PAINT;
+  const GL=groundLib();
   fc.fillStyle="#14110d"; fc.fillRect(0,0,WORLD.w,WORLD.h);
   const T=78;
   for(let ty=0; ty<Math.ceil(WORLD.h/T); ty++) for(let tx=0; tx<Math.ceil(WORLD.w/T); tx++){
     const cxm=tx*T+T/2, cym=ty*T+T/2, hsh=((tx*73856093)^(ty*19349663))>>>0;
-    fc.fillStyle=BCOL[biomeAt(cxm,cym)]||"#16120e"; fc.fillRect(tx*T+1, ty*T+1, T-2, T-2);
+    const bio=biomeAt(cxm,cym); fc.fillStyle=groundPaint("")[0]; fc.fillRect(tx*T+1, ty*T+1, T-2, T-2);
+    if(GL){ fc.save(); fc.globalAlpha=FLOOR_DIM; GL.drawTile(fc, GROUND_ID[bio], tx*T+1, ty*T+1, T-2, {c:tx, r:ty}); fc.restore(); }
     if(hsh%5===0){ fc.fillStyle="rgba(0,0,0,.25)"; fc.fillRect(tx*T+8+(hsh%29), ty*T+10+(hsh%23), 12, 2); }
     if(hsh%13===0){ fc.fillStyle="rgba(125,240,187,.10)"; fc.fillRect(tx*T+14+(hsh%31), ty*T+16, 4, 4); }
   }
@@ -8556,7 +8557,7 @@ function buildTitle(){
   return detectArchetype().name+"・"+WEAPONS[best].name+suf;
 }
 function fmtTime(s){ const m=Math.floor(s/60), ss=Math.floor(s%60); return m+":"+(ss<10?"0":"")+ss; }
-function bestTerrain(){ const tt=G.terrainTime||{}; let bk="wild", bv=-1; for(const k in tt){ if(tt[k]>bv){bv=tt[k];bk=k;} } return TERRAINS[bk]?TERRAINS[bk].name:bk; }
+function bestTerrain(){ const tt=G.terrainTime||{}; let bk="wild", bv=-1; for(const k in tt){ if(tt[k]>bv){bv=tt[k];bk=k;} } return groundName(bk); }
 function buildKitLine(){
   const w=strongestWeapon(); if(!w) return "—";
   const m=w.mods||{}; const tags=[]; if(m.split)tags.push("分裂"); if(m.chain)tags.push("連鎖"); if(m.pierce)tags.push("貫穿"); if(m.homing)tags.push("追蹤"); if(m.size==="aoe")tags.push("擴散"); if(m.size==="conc")tags.push("凝聚");
@@ -10442,7 +10443,7 @@ function regionEgyptHtml(){
   +'<div style="margin-top:.3rem">'+st.cells.map(c=>'<span class="pill sm'+(c.done?' gold':'')+'" style="margin:0 .25rem .25rem 0">'+(c.done?'✓ ':'')+c.label+'（'+c.kind+'）</span>').join("")+'</div>'
   +ceremony
   +'<div style="margin-top:.5rem"><b style="color:var(--gold)">審判廳</b>：阿米特 — '+judgeRuleLine()+'。</div>'
-  +'<div style="margin-top:.35rem"><b style="color:var(--gold)">夜航</b>（拉・每日挑戰）：今日種子 <b>'+ns.seed+'</b>（seedFromStr 同源 — 同日同種子、唔同日唔同種子）・今夜首段地貌 '+ns.biome+'。</div>'
+  +'<div style="margin-top:.35rem"><b style="color:var(--gold)">夜航</b>（拉・每日挑戰）：今日種子 <b>'+ns.seed+'</b>（seedFromStr 同源 — 同日同種子、唔同日唔同種子）・今夜首段地貌 '+groundName(ns.biome)+'。</div>'
   +'<div style="margin-top:.35rem"><b style="color:var(--gold)">共討 v0</b>（阿佩普夜襲・演習池）：全池 '+APEP.poolMax+'・個人日上限 '+APEP.dailyCap+'・參與階梯 '+APEP.tiers.map(t=>t.at+" 傷 → +"+t.jade+" 玉").join("／")+' — 本地框架，唔係真人玩家在線數字（營地盤逐項分開列明）。</div>'
   +'<div style="margin-top:.5rem"><b style="color:var(--gold)">神頁</b>：<b>阿努比斯</b> — 結算第三主持（稱心審判・三方輪換）。<b>拉</b> — 每日挑戰「夜航」lore 框（種子由日期決定）。<b>塞特</b> — 灰色契主（混沌契線 2 張・代價／回報雙向印明）。<b>拉瑪蘇</b>（美索不達米亞預告位）— 營地守衛 NPC，深淵層第 2 格守門，未開放。古埃及屬文學遺產層（原典層）— 神只做 NPC，永不做怪／寵／血條（coreAudit 硬規則）；阿米特係例外：神話本身就係執行審判嗰位。</div>'
   +'<div style="margin-top:.35rem"><b style="color:var(--gold)">地區護符</b>：安卡符（ankhseal）— 埃及招牌可穿戴護符，入符文鑲嵌格：每拾一塊玉有 8% 機會額外生 1 玉。</div>'
@@ -18377,13 +18378,13 @@ function openPause(){
   const rival=G.enemies.find(e=>e.behaviour==="rival"&&!e.dead);
   { const st=(ic,val,label)=>'<span class="p-stat" role="img" aria-label="'+label+" "+val+'" title="'+label+'">'+iconSvg(ic,18)+"<b>"+val+"</b></span>";
     $("pauseStats").innerHTML=dualPanelHtml()+'<div class="p-stats">'+st("burst","×"+p.dmgMul.toFixed(2),"攻擊傷害")+st("speed","×"+p.atkMul.toFixed(2),"攻速")+st("boot",Math.round(p.spd),"移速")+st("crit",Math.round(p.crit*100)+"%","暴擊")+st("aegis",effArmor(),"護甲")+st("heart",p.maxHp,"最大生命")+st("star","Lv."+p.level,"等級")+st("wave",G.wave,"波次")+st("skull",G.kills,"擊殺")+st("gem",G.totalJade,"拾玉")+st("sword","×"+G.bestCombo,"最高連斬")+st("tstop",fmtTime(Math.floor(G.time||0)),"世界時間")+"</div>"; }
-  $("pauseDetail").innerHTML="<b>今局收集</b><br/>"+owned.join(" ・ ")+"<br/><b>屬性</b><br/>獵手 "+(G.heroDef?G.heroDef.name:"")+" ・ 模式 "+(MODES[G.modeId]?MODES[G.modeId].name:"")+(G.modeId==="calamity"?' <span class="pill sm red">禍亂'+G.calamity+"</span>":"")+" ・ 流派 "+detectArchetype().name+'<br/>攻擊傷害 <span class="pill sm">×'+p.dmgMul.toFixed(2)+'</span> ・ 攻速 <span class="pill sm">×'+p.atkMul.toFixed(2)+'</span> ・ 移速 <span class="pill sm">'+Math.round(p.spd)+'</span> ・ 暴擊 <span class="pill sm">'+Math.round(p.crit*100)+'%</span><br/>護甲 <span class="pill sm">'+effArmor()+'（基 '+p.armor+'＋疊 '+Math.floor(G.armorStacks||0)+' 疊）</span> ・ 護盾 <span class="pill sm">'+Math.ceil(p.shieldHp||0)+'/'+(p.shieldMax||0)+'</span> ・ 格擋 <span class="pill sm">'+Math.round(Math.min(BLOCK_CAP,p.block||0)*100)+'%</span> ・ 閃避 <span class="pill sm">'+Math.round(Math.min(DODGE_CAP,p.dodge||0)*100)+'%</span> ・ 反傷 <span class="pill sm">'+thornsDamage(null)+'</span> ・ 磁吸 <span class="pill sm">'+Math.round(p.magnet)+'</span> ・ 最大生命 <span class="pill sm">'+p.maxHp+'</span> ・ 等級 <span class="pill sm gold">Lv.'+p.level+"</span>"+(p.harvest?' ・ 採玉 <span class="pill sm">'+p.harvest+"</span>":"")+"<br/>職業套裝："+(setTxt||"—")+"<br/>地形 "+TERRAINS[G.terrainId].name+" ・ 天氣 "+weatherDef().name+' ・ 地形擊殺 <span class="pill sm">'+(G.hazardKills||0)+"</span><br/>巢穴："+lairTxt+"<br/>幻影："+(rival?('在場，攜玉 <span class="pill sm">'+(rival.carried||0)+"</span>"):"未出現")+'<br/>今局：第 <span class="pill sm gold">'+G.wave+' 波</span> ・ 擊殺 <span class="pill sm">'+G.kills+'</span> ・ 拾玉 <span class="pill sm">'+G.totalJade+'</span> ・ 最高連斬 <span class="pill sm gold">×'+G.bestCombo+"</span>";
+  $("pauseDetail").innerHTML="<b>今局收集</b><br/>"+owned.join(" ・ ")+"<br/><b>屬性</b><br/>獵手 "+(G.heroDef?G.heroDef.name:"")+" ・ 模式 "+(MODES[G.modeId]?MODES[G.modeId].name:"")+(G.modeId==="calamity"?' <span class="pill sm red">禍亂'+G.calamity+"</span>":"")+" ・ 流派 "+detectArchetype().name+'<br/>攻擊傷害 <span class="pill sm">×'+p.dmgMul.toFixed(2)+'</span> ・ 攻速 <span class="pill sm">×'+p.atkMul.toFixed(2)+'</span> ・ 移速 <span class="pill sm">'+Math.round(p.spd)+'</span> ・ 暴擊 <span class="pill sm">'+Math.round(p.crit*100)+'%</span><br/>護甲 <span class="pill sm">'+effArmor()+'（基 '+p.armor+'＋疊 '+Math.floor(G.armorStacks||0)+' 疊）</span> ・ 護盾 <span class="pill sm">'+Math.ceil(p.shieldHp||0)+'/'+(p.shieldMax||0)+'</span> ・ 格擋 <span class="pill sm">'+Math.round(Math.min(BLOCK_CAP,p.block||0)*100)+'%</span> ・ 閃避 <span class="pill sm">'+Math.round(Math.min(DODGE_CAP,p.dodge||0)*100)+'%</span> ・ 反傷 <span class="pill sm">'+thornsDamage(null)+'</span> ・ 磁吸 <span class="pill sm">'+Math.round(p.magnet)+'</span> ・ 最大生命 <span class="pill sm">'+p.maxHp+'</span> ・ 等級 <span class="pill sm gold">Lv.'+p.level+"</span>"+(p.harvest?' ・ 採玉 <span class="pill sm">'+p.harvest+"</span>":"")+"<br/>職業套裝："+(setTxt||"—")+"<br/>地形 "+groundName(G.terrainId)+" ・ 天氣 "+weatherDef().name+' ・ 地形擊殺 <span class="pill sm">'+(G.hazardKills||0)+"</span><br/>巢穴："+lairTxt+"<br/>幻影："+(rival?('在場，攜玉 <span class="pill sm">'+(rival.carried||0)+"</span>"):"未出現")+'<br/>今局：第 <span class="pill sm gold">'+G.wave+' 波</span> ・ 擊殺 <span class="pill sm">'+G.kills+'</span> ・ 拾玉 <span class="pill sm">'+G.totalJade+'</span> ・ 最高連斬 <span class="pill sm gold">×'+G.bestCombo+"</span>";
   { const seP=sustainEff(); $("pauseDetail").innerHTML+='<br/>攻擊模式 <span class="pill sm">'+(atkMode()==="manual"?"手動 MANUAL":"自動 AUTO")+'</span> ・ 回復 ♥ <span class="pill sm">'+(Math.round((seP.regen+seP.ooc)*10)/10)+'/秒'+(seP.ls>0?" ・ 吸血 "+Math.round(seP.ls*1000)/10+"%":"")+(seP.onKill>0?" ・ 擊殺回 "+Math.round(seP.onKill*10)/10:"")+'</span> ・ 疊甲 <span class="pill sm">'+Math.floor(G.armorStacks||0)+' / '+stackMax()+' 疊</span>'; } /* 次要讀數（攻擊模式／回復／防禦）由頂欄搬入暫停頁 — 頂欄只留必需品 */
   $("pauseDetail").innerHTML+='<br/>渲染 <span class="pill sm">'+(renderFallbackReason?("Canvas 2D 備援 — Pixi 世界層已停用（"+renderFallbackReason+"）・今個 session 唔會再試"):"Pixi WebGL")+"</span>"; /* P0：備援原因入檔，唔靜默 */
   { const tcMult=TIME_CTRL.speeds[G.speedIdx||0]; $("pauseDetail").innerHTML+='<br/>時間 <span class="pill sm">速 ×'+tcMult+'</span> ・ 凝時 '+(G.slowOn?('<span class="pill sm">×'+TIME_CTRL.slowRate.toFixed(2)+'・'+TIME_CTRL.slowCost+'玉/秒・餘 '+slowPool()+' 玉</span>'):'<span class="pill sm">關</span>')+' ・ '+t("breath")+' <span class="pill sm">'+(G.breathOn?(t("ps_breath_on").replace("{n}",(G.breathCycles||0))):(t("ps_breath_wait").replace("{x}",(G.noHurtT||0).toFixed(1)).replace("{n}",BREATH.need)))+'</span> ・ '+t("ps_world")+' <span class="pill sm">'+fmtTime(Math.floor(G.time||0))+'</span>'; } /* WAVE-TIME-CTRL：時間倍率／凝時狀態・價・餘玉印喺暫停頁，唔隱藏 */
   if(NH_LOG.length) $("pauseDetail").innerHTML+="<br/><b>戰報</b><br/>"+NH_LOG.slice(0,12).map(escHtml).join("<br/>"); /* what the battlefield signs said */
   setInfoOpen("pauseInfoBtn","pauseDetail",false);
-  const pm=$("pauseMapInfo"); if(pm) pm.innerHTML="地形 "+TERRAINS[G.terrainId].icon+" "+TERRAINS[G.terrainId].name+" ・ 天氣 "+weatherDef().icon+" "+weatherDef().name+"<br/>"+G.lairs.map(l=>"<b style='color:var(--gold)'>"+l.name+"</b>（"+ENEMIES[l.boss].name+"）"+" "+lairStateTxt(l)+" ・ 名器 "+WEAPONS[l.loot[0]].name+" ・ "+t("lair_rule")).join("<br/>")+'<br/>營火 已燃 <span class="pill sm">'+(G.pits||[]).filter(fp=>fp.lit).length+" / "+(G.pits||[]).length+"</span> 堆";
+  const pm=$("pauseMapInfo"); if(pm) pm.innerHTML="地形 "+groundPill(G.terrainId,{name:true})+" ・ 天氣 "+weatherDef().icon+" "+weatherDef().name+"<br/>"+G.lairs.map(l=>"<b style='color:var(--gold)'>"+l.name+"</b>（"+ENEMIES[l.boss].name+"）"+" "+lairStateTxt(l)+" ・ 名器 "+WEAPONS[l.loot[0]].name+" ・ "+t("lair_rule")).join("<br/>")+'<br/>營火 已燃 <span class="pill sm">'+(G.pits||[]).filter(fp=>fp.lit).length+" / "+(G.pits||[]).length+"</span> 堆";
   const pk=$("pauseSkills"); if(pk) pk.innerHTML=SKILL_GRID.map(g=>{ const lv=(SAVE.alloc||{})[g.key]||0; return g.row+"・"+g.name+' <span class="pill sm">'+lv+"/"+g.max+"</span>"; }).join("<br/>")+'<br/>可用技能點 <span class="pill sm gold">'+Math.max(0,skillPointsTotal()-skillPointsSpent())+"</span>";
   const pv2=$("pauseVault"); if(pv2){ const sock=(SAVE.runes&&SAVE.runes.socketed)||[]; const sockNames=sock.map(k=>{ const r=runeDef(k); return r?r.name:k; }).join("、"); pv2.innerHTML="名器："+(((SAVE.vault||[]).length)?SAVE.vault.map(k=>WEAPONS[k].name).join("、"):"未有（討伐巢穴首領）")+"<br/>已鑲嵌符文："+(sock.length?sockNames:"未鑲嵌")+'<br/>故事碎片：<span class="pill sm">'+((SAVE.lore&&SAVE.lore.shards)||[]).length+" / "+LORE_SHARDS.length+"</span>"
     +capBarHtml()
@@ -18589,7 +18590,7 @@ function doTeleport(){
 function doIgnite(){
   if(!G || G.mode!=="play" || !G.nearPit) return;
   const pit=G.nearPit, p=G.player;
-  { const pb=biomeAt(pit.x,pit.y); if(biomeMasteryLv(pb)<1){ dmgNum(p.x,p.y-44,"地脈未通："+(TERRAINS[pb]?TERRAINS[pb].name:pb)+"精通 Lv.1 先燃得呢區營火（喺嗰區擊殺 "+BIOME_MASTERY_PER_LV+" 隻）","#e0684a",true); beep(160,0.12,"square",0.04); return; } }
+  { const pb=biomeAt(pit.x,pit.y); if(biomeMasteryLv(pb)<1){ dmgNum(p.x,p.y-44,"地脈未通："+groundName(pb)+"精通 Lv.1 先燃得呢區營火（喺嗰區擊殺 "+BIOME_MASTERY_PER_LV+" 隻）","#e0684a",true); beep(160,0.12,"square",0.04); return; } }
   if(!pit.charged){ dmgNum(p.x,p.y-44,"火坑未充能 — 先喺附近擊殺精英／首領","#c9b894",true); beep(160,0.12,"square",0.04); return; }
   if(G.jade<pit.cost){ dmgNum(p.x,p.y-44,"玉唔夠燃火（要 "+pit.cost+" 玉）","#e0684a",true); beep(160,0.12,"square",0.04); return; }
   G.jade-=pit.cost; pit.lit=true; missionEvent("fire", {});
@@ -19212,9 +19213,9 @@ function update(dt){
       for(const tf of (G.dashTeleFoes||[])){ if(tf.dead) continue; if(tf.type==="tengu"){ const trG=trialState(); if((trG.miegiri||0)<3){ trG.miegiri=(trG.miegiri||0)+1; persistSave(); dmgNum(p.x, p.y-70, "見切・天狗居合（試煉 "+trG.miegiri+"／3）", "#9adbe8", true); trialCheck(); } } else if(tf.type==="orochi"){ orochiMiegiri(tf); } }
       G.dashTeleFoes=[]; }
   } else {
-    const mud = inPatch(p.x,p.y,"mud")? 0.55 : 1; // 沼澤 slows the hunter, not the beasts
+    const mud = inPatch(p.x,p.y,"mud")? GROUND_NUM.swamp.groundSpeedMul : 1; // a swamp slows every ground unit: the beasts below too
     const sp=p.spd*_nhSpdMul(v,mag,mud); /* WAVE-123-NORWAY：邊界緩速玩家移速（NORWAY123 單一出處，印＝計） */ /* WAVE-121-INUIT：寒意玩家移速（FROST121 單一出處，印＝計） */ /* WAVE-119-JAPAN2：吹雪場／絲牢玩家移速（JAPAN2119 單一出處，印＝計） */ /* WAVE-118-GREECE：石化期玩家移速（PETRIFY118 單一出處，印＝計） */ /* WAVE-117-SWISS：冰鬍結霜每層玩家移速（FROSTBEARD 單一出處，印＝計） */ /* WAVE-111-COLOMBIA：叢林低語每層移速（JUNGLE_WHISPER111 單一出處，印＝計） */ /* WAVE-107-PORTUGAL：避角預告窗移速（BOSS_SHIFT107 單一出處，印＝計） */ /* WAVE-106-UKRAINE：迷途徑每層移速（BLUD_PATH 單一出處，印＝計） */ /* WAVE-62-AKAN：網窗網域拖慢（破網放輕）＋故事疊層移速加成（WEB_CYCLE／TALE_STACK 單一出處，印＝計） */ /* WAVE-58-MAORI 塔維里風暴：風暴窗玩家移速 ×0.85（毛利符 → ×0.925・tawhiriStormSpdMul 單一出處，印＝計） */ /* WAVE-52-ETRUSCAN 羽兆：羽兆在身移速 +featherSpdPct（HARUSPEX 單一出處，印＝計） */ /* WAVE 5 疾行 +4%／級・玉降移速 +8%・FULLNESS 絕境逆轉移速（≤35% +10%／≤18% +15%）・WAVE-12 那伽纏縛移速因子（coilSpdMul・NAGA_COIL 單一出處）・WAVE-13 誓約移速／詛咒＋霧行霧中移速（geasSpdMul／mistSpdMul・GEAS／MIST 單一出處）・WAVE-17 歸路 2 級夜窗移速（wayhomeSpdMul）・WAVE-26 寒氣移速因子（chillSpdMul・CHILL 單一出處：每層 −6%・凍結中 = 0）・WAVE-27 洪水移速因子（floodSpdMul・FLOOD_TIDE 單一出處：洪窗低地 ×0.75・山之子 ×0.65・涉水／避洪符減成・高地／海之子 = 1） */
-    const slickF = (G.terrainId==="frost"?0.88:0) + (weatherDef().slick||0)*0.55;
+    const slickF = (G.terrainId==="frost"?(1-GROUND_NUM.ice.turnMul)*7/5.5:0) + (weatherDef().slick||0)*0.55;
     if(slickF>0.05){ // 寒原／雨地： inertia movement
       const k=Math.min(1, dt*(7-5.5*slickF));
       p.ivx += (v.x*sp-p.ivx)*k; p.ivy += (v.y*sp-p.ivy)*k;
@@ -19222,7 +19223,7 @@ function update(dt){
     } else { p.x += v.x*sp*dt; p.y += v.y*sp*dt; p.pvx=v.x*sp; p.pvy=v.y*sp; p.ivx=p.pvx; p.ivy=p.pvy; }
     p.walk = (v.x||v.y)? p.walk+dt*11 : 0;
     /* 荊棘地 hurts the hunter too */
-    if(inPatch(p.x,p.y,"thorn")){ G.thornTick=(G.thornTick||0)+dt; if(G.thornTick>0.55){ G.thornTick=0; if(G.dashT<=0&&!(p.shieldT>0)&&!(p.mercyT>0)&&!(G.frostStepT>0)){ G.lastHurtType="hazard"; p.hp-=2; p.mercyT=MERCY_MS/1000; G.hurtFlash=Math.max(G.hurtFlash||0,0.22); /* R5: damage taken is never a floating number — edge flash + HP pill + sound only */ if(p.hp<=0){ p.hp=0; updateHUD(); die(); return; } } } }
+    if(inPatch(p.x,p.y,"thorn")){ G.thornTick=(G.thornTick||0)+dt; if(G.thornTick>0.55){ G.thornTick=-0.45; /* first bite after 0.55 s, then one each second */ if(G.dashT<=0&&!(p.shieldT>0)&&!(p.mercyT>0)&&!(G.frostStepT>0)){ G.lastHurtType="hazard"; p.hp-=GROUND_NUM.thorn.dotPerSec; p.mercyT=MERCY_MS/1000; G.hurtFlash=Math.max(G.hurtFlash||0,0.22); /* R5: damage taken is never a floating number — edge flash + HP pill + sound only */ if(p.hp<=0){ p.hp=0; updateHUD(); die(); return; } } } }
   }
   p.x=Math.max(18,Math.min(WORLD.w-18,p.x)); p.y=Math.max(18,Math.min(WORLD.h-18,p.y));
   resolveWalls(p,14);
@@ -19363,7 +19364,7 @@ function update(dt){
   {
     let lr = Math.max(215, 430 - G.wave*12);
     lr *= ((G.heroDef&&G.heroDef.lightMul)||1);
-    if(G.terrainId==="fogwood") lr*=0.66;
+    if(G.terrainId==="fogwood") lr*=GROUND_NUM.fogwood.visionMul;
     if(G.eventFogT>0) lr*=0.7; // 霧襲 event beat closes the night in
     if(G.iwatoT>0) lr*=0.5; // 天岩戶：光躲起來世界變黑 — 視野減半（事件卡印明）
     lr *= (weatherDef().vision||1);
@@ -19395,9 +19396,9 @@ function update(dt){
   /* 熔岩裂縫： telegraph (bronze glow) then erupt */
   for(const c of G.cracks){
     c.t+=dt;
-    if(c.state===0 && c.t>2.2){ c.state=1; c.t=0; c.hit=false; c.fired=false; burst(c.x+c.w/2, c.y+7, "#e0683a", 12, 90, 0.4, 3); for(const o of G.enemies.slice()){ if(!o.dead && o.x>c.x-6&&o.x<c.x+c.w+6&&Math.abs(o.y-(c.y+7))<22) damageEnemy(o, 16, false, "lava", undefined, undefined, true); } }
-    else if(c.state===1){ if(!c.hit && p.x>c.x-PLAYER_CORE_R&&p.x<c.x+c.w+PLAYER_CORE_R&&Math.abs(p.y-(c.y+7))<16){ /* 傷害帶＝畫出嚟嗰條裂縫＋玩家核心點 4.2（同敵彈判定同一把尺，畫外唔傷人） */ c.hit=true; if(canDamagePlayer()){ G.lastHurtType="hazard"; let dmg=Math.max(1,13-effArmor()); const drc=rollDefence(dmg, false); dmg=drc.dmg; dmg=soakShield(dmg); p.hp-=dmg; p.mercyT=MERCY_MS/1000; G.whiteFlash=0.22; buzz("hurt"); G.hurtFlash=0.32; sfx.hurt(); /* R5: no floating number for damage taken */ updateHUD(); if(p.hp<=0){ p.hp=0; updateHUD(); die(); return; } } } if(c.t>0.55){ c.state=2; c.t=0; } }
-    else if(c.state===2 && c.t>1.6){ c.state=0; c.t=0; }
+    if(c.state===0 && c.t>LAVA_CYCLE.glow){ c.state=1; c.t=0; c.hit=false; c.fired=false; burst(c.x+c.w/2, c.y+7, "#e0683a", 12, 90, 0.4, 3); for(const o of G.enemies.slice()){ if(!o.dead && monElem(o)!=="fire" /* fleet meaning: a fire beast never burns on lava */ && o.x>c.x-6&&o.x<c.x+c.w+6&&Math.abs(o.y-(c.y+7))<22) damageEnemy(o, 16, false, "lava", undefined, undefined, true); } }
+    else if(c.state===1){ if(!c.hit && p.x>c.x-PLAYER_CORE_R&&p.x<c.x+c.w+PLAYER_CORE_R&&Math.abs(p.y-(c.y+7))<16){ /* 傷害帶＝畫出嚟嗰條裂縫＋玩家核心點 4.2（同敵彈判定同一把尺，畫外唔傷人） */ c.hit=true; if(canDamagePlayer()){ G.lastHurtType="hazard"; let dmg=Math.max(1,LAVA_HIT-effArmor()); const drc=rollDefence(dmg, false); dmg=drc.dmg; dmg=soakShield(dmg); p.hp-=dmg; p.mercyT=MERCY_MS/1000; G.whiteFlash=0.22; buzz("hurt"); G.hurtFlash=0.32; sfx.hurt(); /* R5: no floating number for damage taken */ updateHUD(); if(p.hp<=0){ p.hp=0; updateHUD(); die(); return; } } } if(c.t>LAVA_CYCLE.erupt){ c.state=2; c.t=0; } }
+    else if(c.state===2 && c.t>LAVA_CYCLE.cool){ c.state=0; c.t=0; }
   }
   /* ecology: roaming packs + rival phantoms + elite wanderers */
   if(G.wave>=1 && !G.duel){
@@ -19507,7 +19508,7 @@ function update(dt){
     const def=ENEMIES[e.type], slowMul=_nhSlowMul(e,(e.slow>0?0.55:1) * ((e.chill||0)>0?(1-0.16*e.chill):1) * ((e.freezeT>0||e.stunT>0||e.rootT>0)?0:1) * ((()=>{ if(G.mires) for(const mz of G.mires){ if(Math.hypot(e.x-mz.x,e.y-mz.y)<mz.r) return 0.55; } return 1; })()));
     let tx=p.x, ty=p.y, sp=e.spd*slowMul; /* NH-JIT：教學永不凍結 — 敵速唔因教學調整 */
     if(G.decoys && G.decoys.length && !e.boss){ let bd2=Math.hypot(p.x-e.x,p.y-e.y); for(const dc of G.decoys){ const dd2=Math.hypot(dc.x-e.x,dc.y-e.y); if(dd2<bd2){ bd2=dd2; tx=dc.x; ty=dc.y; } } }
-    if(G.aiTier>=2 && inPatch(e.x,e.y,"mud")) sp*=0.7; // deep mud slows beasts too at higher tiers
+    if(inPatch(e.x,e.y,"mud")) sp*=GROUND_NUM.swamp.groundSpeedMul; // fleet meaning (Dawn Map Lib): a swamp slows every ground unit
     if(G.fogHidden && Math.hypot(p.x-e.x,p.y-e.y)>170 && !e.boss && !e.lairId){ tx=G.lastKnownX||p.x; ty=G.lastKnownY||p.y; } // fog breaks tracking
     if(biomeAt(e.x,e.y)==="frost"){ e.x+=(e.slipX||0)*dt; e.y+=(e.slipY||0)*dt; e.slipX=(e.slipX||0)*0.92; e.slipY=(e.slipY||0)*0.92; if(Math.random()<dt*0.45){ const sa=Math.random()*Math.PI*2; e.slipX=Math.cos(sa)*38; e.slipY=Math.sin(sa)*38; } }
     if(e.type==="taotie"){ // eats loose jade first
@@ -20828,9 +20829,7 @@ function render(){
       if(!G.mmCanvas){ G.mmCanvas=document.createElement("canvas"); G.mmCanvas.width=mw; G.mmCanvas.height=mh; }
       if(!G.mmNext || performance.now()>=G.mmNext){ G.mmNext=performance.now()+100; /* 10Hz redraw, blit every frame */
         const mmc=G.mmCanvas.getContext("2d"), sc=mw/WORLD.w;
-        const BCOL2={wild:"#2a241c",swamp:"#33402a",fogwood:"#2c4638",frost:"#3d4a52",thorn:"#4a3418",lava:"#522a16",vale:"#3a3128"};
-        mmc.fillStyle="rgba(10,8,6,.8)"; mmc.fillRect(0,0,mw,mh);
-        for(let gy=0;gy<8;gy++) for(let gx=0;gx<8;gx++){ mmc.fillStyle=BCOL2[biomeAt((gx+0.5)*WORLD.w/8,(gy+0.5)*WORLD.h/8)]; mmc.fillRect(gx*mw/8,gy*mh/8,mw/8+1,mh/8+1); }
+        paintGroundMap(mmc,mw,mh,8);
         mmc.strokeStyle="#6e5327"; mmc.lineWidth=2; mmc.strokeRect(0,0,mw,mh);
         for(const lair of G.lairs){ mmc.fillStyle=lair.alive?"#f2c94c":"#6e5327"; mmc.fillRect(lair.x*sc-2,lair.y*sc-2,4,4); }
         for(const e of G.enemies){ if(e.hoardPile102 && hasOp("xun-hoard102")){ mmc.fillStyle="#ffe27a"; mmc.fillRect(e.x*sc-2.5,e.y*sc-2.5,5,5); } /* WAVE-102-ASTURIAS：尋寶藏算子 — 寶藏堆喺小地圖雷達標記（CUELEBRE_HOARD 單一出處） */ else if(e.puukPile103 && hasOp("xun-puuk103")){ mmc.fillStyle="#ffe27a"; mmc.fillRect(e.x*sc-2.5,e.y*sc-2.5,5,5); } /* WAVE-103-ESTONIA：尋普克寶算子 — 寶藏堆喺小地圖雷達標記（PUUK_HOARD 單一出處） */ else if(e.boss){ mmc.fillStyle="#f2c94c"; mmc.fillRect(e.x*sc-2,e.y*sc-2,4,4); } else if(e.behaviour==="rival"){ mmc.fillStyle="#e0684a"; mmc.fillRect(e.x*sc-1.5,e.y*sc-1.5,3,3); } else if(e.elite){ mmc.fillStyle="#ff9a5c"; mmc.fillRect(e.x*sc-1.5,e.y*sc-1.5,3,3); } }
@@ -20840,7 +20839,7 @@ function render(){
       }
       /* minimap renders into the DOM canvas pinned to the game-screen corner — always visible in-run, no separate screen */
       const mmDom=document.getElementById("miniMap");
-      if(mmDom){ mmDom.getContext("2d").drawImage(G.mmCanvas,0,0); const mmCap=document.getElementById("miniMapCap"); if(mmCap) mmCap.textContent=TERRAINS[G.terrainId].icon+" "+TERRAINS[G.terrainId].name+" "+weatherDef().icon+weatherDef().name; }
+      if(mmDom){ mmDom.getContext("2d").drawImage(G.mmCanvas,0,0); const mmCap=document.getElementById("miniMapCap"); const capKey=G.terrainId+weatherDef().id+curLang()+!!groundLib(); if(mmCap&&mmCap.dataset.k!==capKey){ mmCap.dataset.k=capKey; mmCap.innerHTML=groundGlyph(G.terrainId,10)+" "+groundName(G.terrainId)+" "+weatherDef().icon+weatherDef().name; } }
       /* edge indicators for important offscreen things */
       function edgeMark(wx,wy,col,diamond){ const ex=(wx-G.cam.x)*Z, ey=(wy-G.cam.y)*Z; if(ex>-24&&ex<W+24&&ey>-24&&ey<H+24) return; const cx2=Math.max(16,Math.min(W-16,ex)), cy2=Math.max(16,Math.min(H-16,ey)); const ang=Math.atan2(ey-H/2,ex-W/2); ctx.save(); ctx.translate(cx2,cy2); ctx.rotate(ang); ctx.fillStyle=col; ctx.beginPath(); if(diamond){ ctx.moveTo(8,0); ctx.lineTo(0,-6); ctx.lineTo(-8,0); ctx.lineTo(0,6); } else { ctx.moveTo(9,0); ctx.lineTo(-5,-5.5); ctx.lineTo(-5,5.5); } ctx.closePath(); ctx.fill(); ctx.restore(); }
       for(const e of G.enemies){ if(e.boss) edgeMark(e.x,e.y,"#f2c94c"); else if(e.behaviour==="rival") edgeMark(e.x,e.y,"#e0684a"); else if(e.elite) edgeMark(e.x,e.y,"#ff9a5c"); }
@@ -22445,13 +22444,13 @@ function renderMenu(){
   }
   const calAx=CALAMITY_AXES[selCalamity]||CALAMITY_AXES[1];
   $("modeGrid").innerHTML=Object.keys(MODES).map(k=>{ const m=MODES[k]; let axes="";
-    if(k==="standard") axes="🌾全生物群系 ・ 技能隨波次 ・ AI隨深度";
-    if(k==="speed") axes="❄️寒原/狹谷輪轉 ・ 15 秒波 ・ 玉×1.5";
+    if(k==="standard") axes="全生物群系 ・ 技能隨波次 ・ AI隨深度";
+    if(k==="speed") axes=groundPill("frost",{inCard:true})+" "+groundPill("vale",{inCard:true})+" 輪轉 ・ 15 秒波 ・ 玉×1.5";
     if(k==="daily") axes="📅 "+todayStr()+" 種子 ・ 人人同場";
-    if(k==="calamity") axes="地形 "+TERRAINS[calAx.terrain].icon+TERRAINS[calAx.terrain].name+" ・ 技能："+calAx.skills+" ・ AI："+calAx.ai;
+    if(k==="calamity") axes="地形 "+groundPill(calAx.terrain,{inCard:true,name:true})+" ・ 技能："+calAx.skills+" ・ AI："+calAx.ai;
     return '<button class="sel-btn'+(selMode===k?" sel":"")+'" data-mode="'+k+'"><div class="sn">'+locName(m)+' <span style="font-size:.58rem;color:var(--bronze-hi)">'+(LANG==="zht"?m.en:"")+'</span></div><div class="sd">'+m.desc+'<br/>'+axes+'</div></button>'; }).join("");
   $("calRow").style.display=selMode==="calamity"?"block":"none";
-  if(selMode==="calamity"){ $("calLabel").textContent=selCalamity+" — "+calAx.label; $("calBest").textContent=SAVE.heroCalamity[selHero]||0; }
+  if(selMode==="calamity"){ $("calLabel").textContent=selCalamity+" — "+groundName(calAx.terrain)+"＋"+calAx.label; $("calBest").textContent=SAVE.heroCalamity[selHero]||0; }
   { const pl=$("prepLine"); if(pl && !(SAVE.flags&&SAVE.flags.elem) && (SAVE.totals.runs||0)===0){ pl.innerHTML=""; }
     else if(pl){ const elemsPresent={}; for(const r of WAVE_TABLE) for(const pr2 of r.pool) elemsPresent[ENEMIES[pr2[0]].element]=true;
       const weak=Object.keys(elemsPresent).map(el=>{ const wk=Object.keys(COUNTERS).find(e=>COUNTERS[e]===el); return ELEMENTS[el].name+"獸弱 "+ELEMENTS[wk].name; }).join(" ・ ");
@@ -22459,13 +22458,13 @@ function renderMenu(){
       pl.innerHTML="備戰 PREP："+weak+"<br/>獵手屬性防禦：<span data-elemgo='"+res+"' style='color:"+ELEMENTS[res].col+";font-weight:900'>"+ELEMENTS[res].name+"</span>（"+ELEMENTS[res].name+"屬性攻擊 −25%）・ 起始武器 "+WEAPONS[(HEROES[selHero]||{}).startWeapon||"jadeshot"].name+"（"+weaponIdentityLine((HEROES[selHero]||{}).startWeapon||"jadeshot")+"）"; } }
   renderRunClock();
   $("dailyLine").style.display=selMode==="daily"?"block":"none";
-  if(selMode==="daily"){ const db=(SAVE.dailyBest||{})[todayStr()]; const ns=nightSailOf(todayStr()); $("dailyLine").textContent="📅 今日 "+todayStr()+" — 種子全員一致"+(db?(" ・ 你今日最佳：第 "+db.wave+" 波"):" ・ 今日未打")+" ・ ⛵ 拉夜航種子 "+ns.seed+"（同日同種子）・首段地貌 "+ns.biome; }
+  if(selMode==="daily"){ const db=(SAVE.dailyBest||{})[todayStr()]; const ns=nightSailOf(todayStr()); $("dailyLine").textContent="📅 今日 "+todayStr()+" — 種子全員一致"+(db?(" ・ 你今日最佳：第 "+db.wave+" 波"):" ・ 今日未打")+" ・ ⛵ 拉夜航種子 "+ns.seed+"（同日同種子）・首段地貌 "+groundName(ns.biome); }
   $("archetypePanel").innerHTML=ARCHETYPES.map(a=>"<b style='color:var(--ink)'>"+a.name+"</b> "+a.desc).join(" ・ ");
   if($("affixPanel")) $("affixPanel").innerHTML=ELITE_AFFIXES.map(a=>"<b style='color:var(--ink)'>精英・"+a.name+"</b> "+a.desc).join(" ・ ");
   if($("hdrLevel")){ const xp=(SAVE.totals.kills||0)*2+(SAVE.totals.jade||0)*0.5+(SAVE.totals.runs||0)*15, lv=accountLevel(), cur=xp-60*lv*lv, span=60*((lv+1)*(lv+1)-lv*lv); $("hdrLevel").textContent="Lv."+lv; /* NH-ICON-20261224 */ const xf=$("hdrXpFill"); if(xf) xf.style.width=Math.min(100,Math.round(cur/span*100))+"%"; tweenNum($("hdrBank"), SAVE.bank||0); tweenNum($("hdrPower"), computePower()); }
   if($("skillTabHead")) $("skillTabHead").innerHTML='獵人等級 <span class="pill sm gold">Lv.'+accountLevel()+'</span> ・ 可用技能點 <span class="pill sm">'+Math.max(0,skillPointsTotal()-skillPointsSpent())+'</span> ・ 已用 <span class="pill sm">'+skillPointsSpent()+' 點</span>';
   if(menuTab==="map"&&$("zonePortalList")){ try{ renderZonePortal(); }catch(e){} } /* WAVE-ZONE-DEMO7：裂界圖 portal 面（同 map tab 一齊 render） */
-  if(menuTab==="map"&&$("mapTabList")) $("mapTabList").innerHTML=LAIRS.map(l=>{ const prof=lairProfile(l.id); const inv=investigationOf(l); const mirrorRule = l.id==="hunmirror" ? " ・ <b style='color:#c9d8ff'>魂鏡規矩：佢變成剋你主武器嗰行；你換主武，佢 3 秒後跟住變 — 通關（通字護符）係呢場嘅老師。</b>" : ""; const keeperRule = _nhKeeperRule(l.id) || (l.id==="ararat" ? " ・ <b style='color:#8a6d3b'>守門者：瓦哈格恩 — 入場條件：通關高加索裂境或獻納 200 玉（營地神盤）；未開門巢主唔現身（現況："+(armeniaGateOpen()?"已開門":"未開門")+"）。亞拉臘裂境（WAVE-34-ARMENIA）全場行龍鱗輪轉／阿拉雷茲嚎喚規則："+scaleRuleLine()+" "+howlRuleLine()+" 目前鱗行：<b>"+scaleElemName(vishapScaleNowElem())+"</b></b>" : ""); /* NH-POLISH23 */ return "<b style='color:var(--gold)'>"+l.name+"</b>（"+ENEMIES[l.boss].name+"）・ 名器 "+WEAPONS[l.loot[0]].name+" ・ 重生 "+Math.round(l.respawn/60)+" 分鐘 ・ 追逐率 <span class='pill sm'>"+Math.round(pityChance(l.id)*100)+"%</span> 已試 <span class='pill sm'>"+((SAVE.attempts||{})[l.id]||0)+" 次</span> 保底 <span class='pill sm'>25 次必跌</span><br/>　"+gradeCardHtml(l.boss, GRADE_PAR_BOSS[l.boss]||60)+"<br/>　"+stagePillsHtml(prof)+" 考：<b>"+prof.tests.join("・")+"</b> — "+prof.note+mirrorRule+keeperRule /* NH-POLISH23 */ +_nhBreakHtml(l.id)+(l.id==="izumo"?("<br/>　"+orochiBreakTable()):"") /* NH-POLISH24 */ +_nhBossMoveHtml(l.id) /* WAVE-152-MALAY：石化蕉林巢穴卡 boss 招式表（招名＋傷害＋蓄力秒，MALAY152 插值，印＝計） */ +" ・ 地脈："+biomeAt(l.x,l.y)+" 精通 Lv."+biomeMasteryLv(biomeAt(l.x,l.y))+(inv?(inv.done?" ・ 調查 ✓ 已完成":(inv.unlocked?" ・ 調查已解鎖（討伐得 +50 玉）":" ・ 調查：地脈 Lv.2 解鎖")):""); }).join("<br/>")+"<br/><b style='color:var(--danger)'>"+LOCKED_LAIR.name+"（"+LOCKED_LAIR.bossName+"）</b> "+LOCKED_LAIR.note+" 🔒<br/>營火：已燃 <span class='pill sm'>"+(SAVE.fires||[]).length+" / "+FIRE_PITS.length+"</span> 堆（燃火要嗰區地脈精通 Lv.1）・ "+FIRE_PITS.map(fp=>fp.name+" <span class='pill sm gold'>"+fp.cost+" 玉</span>").join(" ・ ");
+  if(menuTab==="map"&&$("mapTabList")) $("mapTabList").innerHTML=LAIRS.map(l=>{ const prof=lairProfile(l.id); const inv=investigationOf(l); const mirrorRule = l.id==="hunmirror" ? " ・ <b style='color:#c9d8ff'>魂鏡規矩：佢變成剋你主武器嗰行；你換主武，佢 3 秒後跟住變 — 通關（通字護符）係呢場嘅老師。</b>" : ""; const keeperRule = _nhKeeperRule(l.id) || (l.id==="ararat" ? " ・ <b style='color:#8a6d3b'>守門者：瓦哈格恩 — 入場條件：通關高加索裂境或獻納 200 玉（營地神盤）；未開門巢主唔現身（現況："+(armeniaGateOpen()?"已開門":"未開門")+"）。亞拉臘裂境（WAVE-34-ARMENIA）全場行龍鱗輪轉／阿拉雷茲嚎喚規則："+scaleRuleLine()+" "+howlRuleLine()+" 目前鱗行：<b>"+scaleElemName(vishapScaleNowElem())+"</b></b>" : ""); /* NH-POLISH23 */ return "<b style='color:var(--gold)'>"+l.name+"</b>（"+ENEMIES[l.boss].name+"）・ 名器 "+WEAPONS[l.loot[0]].name+" ・ 重生 "+Math.round(l.respawn/60)+" 分鐘 ・ 追逐率 <span class='pill sm'>"+Math.round(pityChance(l.id)*100)+"%</span> 已試 <span class='pill sm'>"+((SAVE.attempts||{})[l.id]||0)+" 次</span> 保底 <span class='pill sm'>25 次必跌</span><br/>　"+gradeCardHtml(l.boss, GRADE_PAR_BOSS[l.boss]||60)+"<br/>　"+stagePillsHtml(prof)+" 考：<b>"+prof.tests.join("・")+"</b> — "+prof.note+mirrorRule+keeperRule /* NH-POLISH23 */ +_nhBreakHtml(l.id)+(l.id==="izumo"?("<br/>　"+orochiBreakTable()):"") /* NH-POLISH24 */ +_nhBossMoveHtml(l.id) /* WAVE-152-MALAY：石化蕉林巢穴卡 boss 招式表（招名＋傷害＋蓄力秒，MALAY152 插值，印＝計） */ +" ・ 地脈："+groundName(biomeAt(l.x,l.y))+" 精通 Lv."+biomeMasteryLv(biomeAt(l.x,l.y))+(inv?(inv.done?" ・ 調查 ✓ 已完成":(inv.unlocked?" ・ 調查已解鎖（討伐得 +50 玉）":" ・ 調查：地脈 Lv.2 解鎖")):""); }).join("<br/>")+"<br/><b style='color:var(--danger)'>"+LOCKED_LAIR.name+"（"+LOCKED_LAIR.bossName+"）</b> "+LOCKED_LAIR.note+" 🔒<br/>營火：已燃 <span class='pill sm'>"+(SAVE.fires||[]).length+" / "+FIRE_PITS.length+"</span> 堆（燃火要嗰區地脈精通 Lv.1）・ "+FIRE_PITS.map(fp=>fp.name+" <span class='pill sm gold'>"+fp.cost+" 玉</span>").join(" ・ ");
   { /* badges: at most ONE dotted tab — first actionable in priority order, clears when that tab is opened */
     const affordCamp = META_DEFS.some(d=>{ const lv=(SAVE.meta||{})[d.key]||0; return lv<d.max && (SAVE.bank||0)>=d.cost(lv); }) || TERRITORY_DEFS.some(d=>{ const lv=territoryLv(d.key); return lv<d.max && (d.civTier||0)<=civTierIdx() && (SAVE.bank||0)>=d.cost(lv); }) || Math.floor((SAVE.territory&&SAVE.territory.pending)||0)>0 || Math.floor(civOf().pendingJade)>0 || Math.floor(civOf().pendingMats)>0 || (civTierIdx()<CIV_TIERS.length-1 && civTierReady(civTierIdx()+1)) || (civTierIdx()>=1 && !civOf().policy[civTierIdx()]);
     const hasPoints = (skillPointsTotal()-skillPointsSpent()>0);
@@ -22612,14 +22611,13 @@ function openMap(from){ if(!G) return; G.mapFrom=from||G.mode; G.mode="map"; hid
 function closeMap(){ if(!G) return; const f=G.mapFrom; hideAll(); if(f==="pause"){ G.mode="play"; openPause(); } else if(f==="play"){ G.mode="play"; } else { G.mode="menu"; $("menuOverlay").classList.add("on"); } }
 function drawMap(){
   const mc=$("mapCanvas"); if(!mc||!G) return; const g=mc.getContext("2d"), sc=300/WORLD.w;
-  const BC={wild:"#2a241c",swamp:"#33402a",fogwood:"#2c4638",frost:"#3d4a52",thorn:"#4a3418",lava:"#522a16",vale:"#3a3128"};
-  for(let gy=0;gy<20;gy++) for(let gx=0;gx<20;gx++){ g.fillStyle=BC[biomeAt((gx+0.5)*WORLD.w/20,(gy+0.5)*WORLD.h/20)]; g.fillRect(gx*15,gy*15,15,15); }
+  paintGroundMap(g,300,300,20);
   g.fillStyle="#9adbe8"; g.beginPath(); g.arc(WORLD.w/2*sc,WORLD.h/2*sc,4,0,7); g.fill();
   for(const lair of G.lairs){ g.fillStyle=lair.alive?"#f2c94c":"#6e5327"; g.fillRect(lair.x*sc-3,lair.y*sc-3,6,6); if(lair.discovered){ g.fillStyle="#9adbe8"; g.fillRect(lair.x*sc-2,(lair.y+70)*sc-2,4,4); } }
   for(const pit of (G.pits||[])){ if(pit.lit){ g.fillStyle="#f2a03c"; g.beginPath(); g.arc(pit.x*sc,pit.y*sc,4.5,0,7); g.fill(); g.fillStyle="#fff2cc"; g.fillRect(pit.x*sc-1,pit.y*sc-1,2,2); } else if(pit.discovered||territoryLv("tower")>=2){ g.strokeStyle="#8a7a5c"; g.lineWidth=1.5; g.beginPath(); g.arc(pit.x*sc,pit.y*sc,3.5,0,7); g.stroke(); } }
   for(const e of G.enemies){ if(e.boss){ g.fillStyle="#f2c94c"; g.fillRect(e.x*sc-2,e.y*sc-2,4,4); } else if(e.behaviour==="rival"){ g.fillStyle="#e0684a"; g.fillRect(e.x*sc-2,e.y*sc-2,4,4); } }
   const p=G.player; g.fillStyle="#fff"; g.fillRect(p.x*sc-3,p.y*sc-3,6,6); g.strokeStyle="#fff"; g.strokeRect(G.cam.x*sc,G.cam.y*sc,Math.max(6,viewW()*sc),Math.max(6,viewH()*sc));
-  $("mapList").innerHTML="你喺度："+TERRAINS[G.terrainId].icon+" "+TERRAINS[G.terrainId].name+" ・ 天氣 "+weatherDef().icon+" "+weatherDef().name+" ・ 夜深 "+Math.round((G.night||0)*100)+"%<br/>"
+  $("mapList").innerHTML="<div class='nh-grounds'>"+BIOMES.map(b=>groundPill(b.id)).join("")+"</div>你喺度：<b>"+groundName(G.terrainId)+"</b> ・ 天氣 "+weatherDef().icon+" "+weatherDef().name+" ・ 夜深 "+Math.round((G.night||0)*100)+"%<br/>"
     +G.lairs.map(l=>"<b style='color:var(--gold)'>"+l.name+"</b>（"+ENEMIES[l.boss].name+"）— "+"<span style='color:var(--"+((l.alive&&lairUnlocked(l)&&!lairGateClosed(l))?"jade-hi":"danger")+")'>"+lairStateTxt(l)+"</span>"+" ・ 傳送石："+(l.discovered?"已記錄 ✓":"未發現")+" ・ 名器："+WEAPONS[l.loot[0]].name+"<br/>　"+gradeCardHtml(l.boss, GRADE_PAR_BOSS[l.boss]||60)).join("<br/>")
     +"<br/>傳送石：廢墟營地（地圖中心）＋已發現巢穴＋已燃營火 — 㩒 T／傳掣輪換傳送點。"
     +"<br/><b style='color:var(--danger)'>"+LOCKED_LAIR.name+"</b>（"+LOCKED_LAIR.bossName+"）— "+LOCKED_LAIR.note+" 🔒"

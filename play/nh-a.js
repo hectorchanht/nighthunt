@@ -1009,13 +1009,13 @@ function yyMulFor(srcKey, e){ if(!yyActive()) return 1; let b=null; if(srcKey&&W
 const BIOME_MASTERY_PER_LV = 120;
 function biomeMastery(id){ if(!SAVE) return {kills:0,hunts:0}; if(!SAVE.biomeMastery) SAVE.biomeMastery={}; if(!SAVE.biomeMastery[id]) SAVE.biomeMastery[id]={kills:0,hunts:0}; return SAVE.biomeMastery[id]; }
 function biomeMasteryLv(id){ return Math.min(5, Math.floor(biomeMastery(id).kills/BIOME_MASTERY_PER_LV)); }
-function biomeMasteryHtml(){ return BIOMES.map(b=>{ const m=biomeMastery(b.id), lv=biomeMasteryLv(b.id); return b.icon+" <b>"+b.name+"</b> 精通 <span class='pill sm'>Lv."+lv+"/5</span> 擊殺 "+m.kills+"（下一級 "+(lv>=5?"已滿":(BIOME_MASTERY_PER_LV-m.kills%BIOME_MASTERY_PER_LV)+" 殺")+"）・ 出獵 "+(m.hunts||0)+" 次"; }).join("<br/>")+"<br/><span style='color:var(--ink-dim)'>精通唔過戶：每區各自計 — 企喺嗰區作戰傷害 +"+Math.round((0.02+civLeyDmgPerLv())*100)+"%/級（疊地形契合 +10%"+((civLeyDmgPerLv()>0)?"・含文明層地脈「行脈」":"")+"）。</span>"; }
+function biomeMasteryHtml(){ return BIOMES.map(b=>{ const m=biomeMastery(b.id), lv=biomeMasteryLv(b.id); return groundPill(b.id,{name:true})+" 精通 <span class='pill sm'>Lv."+lv+"/5</span> 擊殺 "+m.kills+"（下一級 "+(lv>=5?"已滿":(BIOME_MASTERY_PER_LV-m.kills%BIOME_MASTERY_PER_LV)+" 殺")+"）・ 出獵 "+(m.hunts||0)+" 次"; }).join("<br/>")+"<br/><span style='color:var(--ink-dim)'>精通唔過戶：每區各自計 — 企喺嗰區作戰傷害 +"+Math.round((0.02+civLeyDmgPerLv())*100)+"%/級（疊地形契合 +10%"+((civLeyDmgPerLv()>0)?"・含文明層地脈「行脈」":"")+"）。</span>"; }
 /* 疾風身份 — dash styles as school traits, chosen at camp like stance; each prints its cost (the other two are off) */
 const DASH_STYLES = [
   { id:"base", name:"疾風・疾行", glyph:"行", ds:"純粹衝刺：無敵幀＋Dash-Strike（現行規則）", cost:"冇附加效果 — 最穩", unlock:()=>true, unlockLine:"預設" },
   { id:"mark", name:"疾風・穿印", glyph:"印", ds:"衝刺穿過敵人嗰陣，為佢印上主武器元素印記（狀態照常觸發）— 印記係俾你下一擊用嘅", cost:"代價：冇留影冇踏霜 — 印記要你自己返去收", unlock:()=>((SAVE.skillLv||{}).dash||1)>=3, unlockLine:"疾風 Lv.3 解鎖" },
   { id:"decoy", name:"疾風・留影", glyph:"影", ds:"衝刺原地留低幻影 2 秒：附近敵人會改打幻影，幻影散嗰陣爆開（半徑 90・40 傷）", cost:"代價：幻影唔識走，Boss 只會望一望（唔受嘲諷）", unlock:()=>(SAVE.nightsCleared||0)>=1, unlockLine:"通夜 1 次解鎖" },
-  { id:"froststep", name:"疾風・踏霜", glyph:"霜", ds:"衝刺後 1.2 秒踩地形陷阱無傷，身後留低寒霜（敵人緩速）— 寒原出身嘅腳法", cost:"代價：只保地形，唔保敵人攻擊", unlock:()=>biomeMasteryLv("frost")>=1, unlockLine:"寒原精通 Lv.1 解鎖" },
+  { id:"froststep", name:"疾風・踏霜", glyph:"霜", ds:"衝刺後 1.2 秒踩地形陷阱無傷，身後留低寒霜（敵人緩速）— 冰面出身嘅腳法", cost:"代價：只保地形，唔保敵人攻擊", unlock:()=>biomeMasteryLv("frost")>=1, get unlockLine(){ return groundName("frost")+"精通 Lv.1 解鎖"; } },
 ];
 function dashStyleDef(){ const id=(SAVE&&SAVE.dashStyle)||"base"; return DASH_STYLES.find(d=>d.id===id)||DASH_STYLES[0]; }
 /* ---------- RATCHET WEB teeth + STAGE CHALLENGE IDENTITY (all data) ---------- */
@@ -1586,7 +1586,7 @@ const LAIR_PROFILES = {
   zulu:{ vol:2, qual:3, terr:3, skill:3, tests:["踏破雷暴周期","走出曼拉姆博泥沼","持續輸出"], note:"大因卡尼亞姆巴（Inkanyamba）：祖魯口傳入面豪伊克瀑布（Howick Falls）深潭嗰條巨型水蛇 — 祖魯裂境場（WAVE-36-ZULU）＋象祖靈／黑曼巴蛇靈喺遠征段落壓陣（南部非洲雙精英）＋雷暴周期（全場 12 秒一輪：8 秒平靜／4 秒雷暴，雷暴前 2 秒 telegraph；雷暴中祖魯獸傷害 ×1.30、移速 ×1.15）＋泥沼（曼拉姆博行過留低泥沼，踩中移速 ×0.70 纏身 3 秒）— 守門者諾姆庫布爾瓦內管入場：通關努山塔拉裂境或獻納 200 玉（營地神盤）" },};
 const TERRAIN_PROFILES = {
   wild:{ vol:2, qual:1, terr:0, skill:1, tests:["範圍清場"], note:"開闊標準場" },
-  swamp:{ vol:2, qual:1, terr:3, skill:1, tests:["地形意識"], note:"泥沼拖慢你唔拖慢獸 — 走位稅最高" },
+  swamp:{ vol:2, qual:1, terr:3, skill:1, tests:["地形意識"], note:"泥沼拖慢你，亦拖慢獸 — 引獸入沼再打" },
   lava:{ vol:1, qual:2, terr:3, skill:2, tests:["地形意識","走位"], note:"裂縫噴發 — 企位即係生死" },
   vale:{ vol:2, qual:2, terr:3, skill:1, tests:["地形意識","貫穿"], note:"狹谷收窄 — 貫穿／直線武器食盡地形" },
   fogwood:{ vol:2, qual:1, terr:2, skill:3, tests:["走位","追蹤"], note:"霧鎖視野 — 追蹤武器同聽聲走位" },
@@ -3383,23 +3383,53 @@ function calamityMods(lv){
 }
 function todayStr(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 function seedFromStr(str){ let h=2166136261; for(let i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
-const TERRAINS = {
-  wild:{ name:"荒野", icon:"🌾", desc:"開闊夜野，無地形效果" },
-  swamp:{ name:"沼澤", icon:"🟤", desc:"泥沼拖慢你，唔拖慢妖獸" },
-  lava:{ name:"熔岩裂縫", icon:"🌋", desc:"裂縫先發光預警，再噴發" },
-  vale:{ name:"狹谷", icon:"⛰️", desc:"石牆收窄走位，逼你揀位" },
-  fogwood:{ name:"霧林", icon:"🌫️", desc:"濃霧收窄視野" },
-  thorn:{ name:"荊棘地", icon:"🌵", desc:"棘叢傷你，亦傷妖獸" },
-  frost:{ name:"寒原", icon:"❄️", desc:"冰面滑溜，移動帶慣性" },
+/* NH-GROUND: the biomes are grounds of the shared Dawn Map Lib (names, colours, glyphs, meanings: https://dawnstudio.app/lib/dawn-map/).
+   GROUND_ID: save key -> fleet ground (biomeMastery is stored by the key, so the keys stay). GROUND_NUM: every ground number of this game,
+   the only thing it may choose; tests/ground-lib.test.mjs holds it against DawnMap.checkTuning. What the pill prints is what the code below uses. */
+const GROUND_ID = { wild:"grass", swamp:"swamp", fogwood:"fogwood", frost:"ice", thorn:"thorn", lava:"lava", vale:"vale" };
+const GROUND_NUM = {
+  swamp:{ groundSpeedMul:0.55 },  /* hunter and beasts alike, in the mud pools */
+  fogwood:{ visionMul:0.66 },
+  ice:{ turnMul:0.31 },
+  thorn:{ dotPerSec:2 },          /* the hunter, in the thorn patches */
+  lava:{ dotPerSec:3 },           /* the hunter, standing on a crack: one eruption per LAVA_CYCLE */
 };
+const LAVA_CYCLE = { glow:2.2, erupt:0.55, cool:1.6 };
+const LAVA_HIT = Math.round(GROUND_NUM.lava.dotPerSec*(LAVA_CYCLE.glow+LAVA_CYCLE.erupt+LAVA_CYCLE.cool));
+/* both libs come by URL and may still be on their way, or blocked: then a ground has no name and shows the warning sign, and play goes on */
+function groundLib(){ return window.DawnMap&&window.DawnGlyph ? DawnMap : null; }
+function groundName(b){ const M=groundLib(); return M&&GROUND_ID[b] ? M.name(GROUND_ID[b],curLang()) : "—"; }
+function groundPaint(b){ const M=groundLib(); return M&&GROUND_ID[b] ? M.TERRAIN[GROUND_ID[b]].palette : ["#16120e","#2a241c"]; }
+function groundGlyph(b,sz){ const M=groundLib(); if(!M||!GROUND_ID[b]) return iconSvg("warn",sz||18); const T=M.TERRAIN[GROUND_ID[b]]; return DawnGlyph.svg(T.glyph,{size:sz||18,color:T.ink||T.palette[1]}); }
+/* glyph + number; a tap opens the words (and closes them). inCard: the pill sits inside a button, so it is not one itself. */
+let groundOpen="";
+function groundPill(b,o){
+  o=o||{}; const M=groundLib(), tag=o.inCard?"span":"button";
+  if(!M) return '<span class="nh-ground" role="img" aria-label="地形資料未載入">'+iconSvg("warn",18)+"</span>";
+  const id=GROUND_ID[b];
+  return "<"+tag+(o.inCard?"":' type="button" aria-expanded="'+(groundOpen===b)+'"')+' class="nh-ground'+(groundOpen===b?" on":"")+'" data-ground="'+b+'">'+DawnMap.pill(id,GROUND_NUM,{lang:curLang(),size:20})
+    +(o.name?"<b>"+groundName(b)+"</b>":"")+'<span class="gd" aria-hidden="true">'+DawnMap.detail(id,GROUND_NUM,curLang())+"</span></"+tag+">";
+}
+document.addEventListener("click",ev=>{ const el=ev.target.closest&&ev.target.closest(".nh-ground[data-ground]"); if(!el) return;
+  groundOpen=groundOpen===el.dataset.ground?"":el.dataset.ground;
+  document.querySelectorAll(".nh-ground[data-ground]").forEach(x=>{ const on=x.dataset.ground===groundOpen; x.classList.toggle("on",on); if(x.tagName==="BUTTON") x.setAttribute("aria-expanded",on); });
+},true); /* capture: a mode card redraws itself on the same tap, and reads groundOpen */
+/* called by the onload of each lib tag: what was drawn without them is drawn again */
+function nhGroundReady(){
+  if(!groundLib()||!window.__nhReady) return;
+  try{ if($("menuOverlay").classList.contains("on")) renderMenu(); if(G){ G.mmNext=0; if(floorCanvas) buildFloorCache(); if(G.mode==="map") drawMap(); } }catch(e){ console.error("ground redraw",e); }
+}
+/* the two map pictures: the lib's colour for each ground, dimmed so the markers stay on top */
+function paintGroundMap(g,w,h,n){ g.save(); g.fillStyle="#14110d"; g.fillRect(0,0,w,h); g.globalAlpha=0.42;
+  for(let gy=0;gy<n;gy++) for(let gx=0;gx<n;gx++){ g.fillStyle=groundPaint(biomeAt((gx+0.5)*WORLD.w/n,(gy+0.5)*WORLD.h/n))[1]; g.fillRect(gx*w/n,gy*h/n,w/n,h/n); } g.restore(); }
 const TERRAIN_CYCLE = ["wild","swamp","vale","fogwood","thorn","frost","lava"];
 const CALAMITY_AXES = [
   null,
-  { terrain:"wild", skills:"精英護盾", ai:"基礎", label:"禍亂1 ・ 荒野＋精英護盾" },
-  { terrain:"swamp", skills:"窮奇撲擊＋精英護盾", ai:"基礎", label:"禍亂2 ・ 沼澤＋撲擊解鎖" },
-  { terrain:"thorn", skills:"旋龜甲面＋帝江裂體", ai:"預判衝刺", label:"禍亂3 ・ 荊棘＋甲面/裂體＋預判AI" },
-  { terrain:"fogwood", skills:"鳳皇散射＋英招戰吼", ai:"風箏＋包抄", label:"禍亂4 ・ 霧林＋散射/戰吼＋聰明AI" },
-  { terrain:"lava", skills:"全部技能", ai:"全聰明＋坦克退卻", label:"禍亂5 ・ 熔岩/寒原輪轉＋全技能全AI" },
+  { terrain:"wild", skills:"精英護盾", ai:"基礎", label:"精英護盾" },
+  { terrain:"swamp", skills:"窮奇撲擊＋精英護盾", ai:"基礎", label:"撲擊解鎖" },
+  { terrain:"thorn", skills:"旋龜甲面＋帝江裂體", ai:"預判衝刺", label:"甲面/裂體＋預判AI" },
+  { terrain:"fogwood", skills:"鳳皇散射＋英招戰吼", ai:"風箏＋包抄", label:"散射/戰吼＋聰明AI" },
+  { terrain:"lava", skills:"全部技能", ai:"全聰明＋坦克退卻", label:"地形輪轉＋全技能全AI" },
 ];
 function terrainForSegment(seg){
   if(!G) return "wild";
