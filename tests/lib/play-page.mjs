@@ -7,6 +7,6 @@ export async function openPlay () {
   const srv = process.env.NH_URL ? { url: process.env.NH_URL, close () {} } : await serveDir(root)
   const page = await openPage(srv.url.replace(/\/(play\/)?$/, '') + '/play/', { width: 320, height: 640 })
   const close = async () => { await page.close(); srv.close() }
-  try { await page.waitFor('document.readyState==="complete" && window.__nhReady') } catch (err) { await close(); throw err }
+  try { await page.waitFor('document.readyState==="complete" && window.__nhReady && !!window.DawnGlyph') } catch (err) { await close(); throw err }
   return { page, js: body => page.evaluate(`JSON.stringify((()=>{${body}})()??null)`).then(JSON.parse), close }
 }

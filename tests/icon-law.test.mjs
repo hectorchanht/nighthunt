@@ -38,7 +38,7 @@ test('battlefield: no phrase reaches the canvas as letters, a rule gives its ico
     P.fillText=function(t){ got.push(String(t)); return real.apply(this,arguments) };
     try{ ctx.font='900 12px serif'; }finally{ P.fillText=real }
     const icons=['第一獵','毒','棘','燃','凍','驚醒中 5 秒 — 離圈可取消','護盾 −12','負重滿 — 回收【弓】+12 玉騰位','營火 — 先教後考','獸潮將至'].map(t=>signOf(t).icon+'|'+signOf(t).num);
-    const bad=Object.values(SIGN_RULES).map(x=>x[1]).filter(n=>!ICON_PATHS[n]);
+    const bad=Object.values(SIGN_RULES).map(x=>x[1]).filter(n=>!DawnGlyph.has(SIGN_ID[n]||n));
     const w=ctx.measureText('離圈可取消').width;
     return {icons,bad,w}`)
   assert.deepEqual(r.bad, [], 'every rule points at a real icon')
@@ -82,7 +82,7 @@ test('upgrade: names and the title only, badges on the icon corners', T, async (
 test('shop: icon + number rows, jade is a shard, the price closes the row, words are labels', T, async () => {
   const r = await js(`G.jade=120; G.wave=3; G.forkPicked=false; openShop(); document.getAnimations().forEach(a=>{ try{a.finish()}catch{} })
     const rows=[...document.querySelectorAll('#shopCards .card')].map(c=>{ const a=c.getBoundingClientRect(), p=c.querySelector('.price'), b=p.getBoundingClientRect(); return {gap:Math.round(a.right-b.right),n:/^\\d+$/.test(p.textContent.trim()),jade:p.querySelector('svg').innerHTML===document.querySelector('#shopOverlay .hud-chip.jade svg').innerHTML,label:!!c.getAttribute('aria-label')} })
-    return {words:__words('#shopOverlay','h2,.nm'),rows,gem:ICON_PATHS.gem,named:[...document.querySelectorAll('#shopOverlay button')].filter(b=>b.getClientRects().length&&!b.getAttribute('aria-label')).map(b=>b.id||b.className)}`)
+    return {words:__words('#shopOverlay','h2,.nm'),rows,gem:iconSvg("gem"),named:[...document.querySelectorAll('#shopOverlay button')].filter(b=>b.getClientRects().length&&!b.getAttribute('aria-label')).map(b=>b.id||b.className)}`)
   assert.deepEqual(r.words, [])
   assert.equal(r.rows.length, 4)
   for (const x of r.rows) assert.ok(x.gap <= 20 && x.n && x.jade && x.label, JSON.stringify(x))

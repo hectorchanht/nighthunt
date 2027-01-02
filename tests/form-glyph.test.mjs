@@ -13,7 +13,7 @@ after(() => game?.close())
 test('every form is taught with a real icon, and no form is lost from the save', async () => {
   const r = await js(`const d=Object.fromEntries(glyphDict().map(x=>[x.id,x.glyph])); const shape=h=>(h.match(/<svg[^>]*>(.*)<\\/svg>/)||[])[1];
     SAVE.literacy={}; const added=teachGlyphs(${JSON.stringify(FORMS)}); const kept=Object.keys(normalizeSave(JSON.parse(JSON.stringify(SAVE))).literacy);
-    return {added, kept, same:${JSON.stringify(FORMS)}.map(f=>[f, !!shape(d[f]||'') && shape(d[f])===ICON_PATHS[FORM_ICON[f]]])}`)
+    return {added, kept, same:${JSON.stringify(FORMS)}.map(f=>[f, !!shape(d[f]||'') && shape(d[f])===shape(iconSvg(FORM_ICON[f]))])}`)
   assert.deepEqual(r.same, FORMS.map(f => [f, true]))
   assert.equal(r.added, FORMS.length)
   assert.deepEqual(r.kept.sort(), [...FORMS].sort())
@@ -31,7 +31,7 @@ test('first draft: the lesson shows the same form icon as the card it explains',
 
 test('every element, fusions included, has its own drawn icon and the dictionary teaches it', async () => {
   const r = await js(`const d=Object.fromEntries(glyphDict().map(x=>[x.id,x.glyph])); const shape=h=>(h.match(/<svg[^>]*>(.*)<\\/svg>/)||[])[1];
-    return {ids:[...Object.keys(ELEMENTS),...Object.keys(FUSION_ELEMENTS)], shapes:${JSON.stringify(ELEMS)}.map(e=>ICON_PATHS[ELEM_ICON[e]]||null), taught:${JSON.stringify(ELEMS)}.map(e=>shape(d[e]||'')||null), gem:ICON_PATHS.gem}`)
+    return {ids:[...Object.keys(ELEMENTS),...Object.keys(FUSION_ELEMENTS)], shapes:${JSON.stringify(ELEMS)}.map(e=>ELEM_ICON[e]&&shape(iconSvg(ELEM_ICON[e]))||null), taught:${JSON.stringify(ELEMS)}.map(e=>shape(d[e]||'')||null), gem:shape(iconSvg("gem"))}`)
   assert.deepEqual(r.ids, ELEMS, 'a new element needs a registered icon and a row here')
   assert.ok(r.shapes.every(Boolean), 'every element id points at a real icon')
   assert.equal(new Set([...r.shapes, r.gem]).size, ELEMS.length + 1, 'no two elements share a mark, none falls back to the jade shard')
@@ -102,4 +102,10 @@ test('literacy panel: every learned mark is drawn, none is a character', async (
   const r = await js(`SAVE.literacy={}; teachGlyphs(${JSON.stringify(all)}); renderLiteracy(); return [...document.querySelectorAll("#literacyPanel .lit-cell.known")].map(c=>[c.querySelectorAll("svg").length, c.textContent])`)
   assert.deepEqual(r, all.map(() => [1, '']))
   if (process.env.NH_SHOTS) { await js(`hideAll(); const p=document.getElementById("literacyPanel"); document.body.append(p); p.style.cssText="position:fixed;inset:0;z-index:99999;background:#14100c;padding:12px"; return 1`); await page.screenshot(`${process.env.NH_SHOTS}/literacy.png`) }
+})
+
+test('a sign drawn before the shared lib arrives holds its size, and becomes the sign when it does', async () => {
+  const r = await js(`const lib=window.DawnGlyph, box=document.createElement("div"); document.body.append(box); try{ window.DawnGlyph=undefined; box.innerHTML=iconSvg("leaf",20); } finally { window.DawnGlyph=lib; }
+    const w=box.firstChild.getBoundingClientRect(), early=[box.querySelectorAll("svg").length,w.width,w.height]; nhSignsReady(); const late=!!box.querySelector("svg[data-glyph=elem-wood]")&&!box.querySelector(".nh-sign-wait"); box.remove(); return {early,late,sign:iconSvg("leaf",20).includes('data-glyph="elem-wood"')}`)
+  assert.deepEqual(r, { early: [0, 20, 20], late: true, sign: true })
 })

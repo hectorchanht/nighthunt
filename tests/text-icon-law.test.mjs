@@ -39,8 +39,7 @@ test("combat: no minimap legend, place labels gated whole play mode", () => {
 });
 test("emoji never icon: glyph strip maps emoji to game icons", () => {
   assert.match(jsA, /EMOJI_ICON=/);
-  assert.match(jsA, /spark:'<path/);
-  assert.match(jsA, /chevup:'<path/);
+  assert.match(jsA, /DawnGlyph\.svg\(/);
 });
 test("secondary screens scroll, never clip (NH-SCROLL-20261224)", () => {
   const block = html.slice(html.indexOf("NH-SCROLL-20261224"));

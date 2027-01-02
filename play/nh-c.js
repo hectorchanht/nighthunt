@@ -8923,6 +8923,7 @@ function _nhHash(str){ let h=2166136261; str=String(str||""); for(let i=0;i<str.
 /* NH-POLISH3 pickup icon cache: itemIconSvg -> Image, keyed by item identity */
 const _nhPickupIconCache=new Map();
 function _nhPickupIcon(pk){
+  if(!window.DawnGlyph) return null; /* not drawn yet: do not keep an empty picture */
   try{
     const key=pk.lootKind+"|"+(pk.wkey||pk.itemName||pk.consum||pk.skill||pk.matName||pk.glyph||"");
     let img=_nhPickupIconCache.get(key);
@@ -8944,7 +8945,7 @@ function itemIconSvg(it, sz){
     sil=NH_GLYPH_ICON[glyph]||weaponIconOf(key);
   else if(typeof CONSUM_ICON!=="undefined"&&CONSUM_ICON[it.id]) sil=CONSUM_ICON[it.id];
   else sil=itemIconOf(it);
-  if(!ICON_PATHS[sil]) sil="gem";
+  sil=signId(sil);
   let elem=it.elem||null;
   try{ if(!elem&&key) elem=effElement(key); }catch(e){}
   const col=(elem&&ELEMENTS[elem]&&ELEMENTS[elem].col)||it.col||(d&&d.color)||"#e8dcc0";
@@ -8974,9 +8975,10 @@ function itemIconSvg(it, sz){
   const stars=it.stars||0; let pips="";
   for(let i=0;i<stars;i++) pips+='<circle cx="'+(4.6+i*2.6)+'" cy="20.9" r="1" fill="#f2c94c"/>';
   const s2=sz||30;
-  return '<svg viewBox="0 0 24 24" width="'+s2+'" height="'+s2+'" aria-hidden="true" style="display:inline-block;vertical-align:-6px">'
+  const sign=window.DawnGlyph?DawnGlyph.svg(sil,{color:col,ink:"#14100c",accent:"#f4efe0"}).replace(/^<svg[^>]*>|<\/svg>$/g,""):"";
+  return '<svg data-glyph="'+sil+'" viewBox="0 0 24 24" width="'+s2+'" height="'+s2+'" aria-hidden="true" style="display:inline-block;vertical-align:-6px">'
     +frame
-    +'<g transform="rotate('+rot+' 12 12) translate('+(flip<0?20.4:3.6)+' 3.6) scale('+(0.7*flip)+' 0.7)" fill="none" stroke="'+col+'" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">'+ICON_PATHS[sil]+'</g>'
+    +'<g transform="rotate('+rot+' 12 12) translate('+(flip<0?20.4:3.6)+' 3.6) scale('+(0.7*flip)+' 0.7)">'+sign+'</g>'
     +hashMarks+badge+pips+'</svg>';
 }
 function glyphSvgHtml(it, sz){ const lb=(it&&it.en)||(it&&WEAPONS[it.key]&&WEAPONS[it.key].en)||(it&&it.name)||""; return itemIconSvg(it, sz||30)+(lb?'<span class="vh">'+lb+"</span>":""); }

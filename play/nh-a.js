@@ -2654,103 +2654,14 @@ function specId(){ return (SAVE.specMark)||""; }
 function isPhysicalRun(){ return specId()==="phys"; }
 function specMulFor(elem){ const s=specId(); if(!s||s==="phys"||!elem) return 1; let m = (s===elem)? 1.35 : 0.88; if(G&&G.specRun&&G.specRun[elem]) m *= 1+0.12*G.specRun[elem]; return m; }
 /* ---------- RUN CONSUMABLES 本局道具 — 只活今局，用咗先有價值 ---------- */
-/* NH-ICONS：universal SVG pictogram 系統（24 viewBox・stroke=currentColor・線寬一致）— 取代所有單字 glyph 掣面（Hector 裁決：單字冇圖像、唔跨語言、冇味道）。icon 自己講到係乜，唔靠文字補鑊。 */
-const ICON_PATHS = {
-  spark:'<path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>', /* NH-ICON-20261224 新/蛻變 */
-  chevup:'<path d="M5 15l7-7 7 7"/><path d="M5 20l7-7 7 7"/>', /* NH-ICON-20261224 升級 */
-  star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>',
-  dash:'<path d="M3 8h9.5a2.8 2.8 0 1 0-2.8-2.8"/><path d="M2 12.5h14.5a2.8 2.8 0 1 1-2.8 2.8"/><path d="M3 17h6"/>',
-  burst:'<circle cx="12" cy="12" r="2.2"/><path d="M12 3v3.5M12 17.5V21M3 12h3.5M17.5 12H21M5.6 5.6l2.5 2.5M15.9 15.9l2.5 2.5M18.4 5.6l-2.5 2.5M8.1 15.9l-2.5 2.5"/>',
-  aegis:'<path d="M12 3l7 2.8v5.4c0 4.8-3 7.9-7 9.8-4-1.9-7-5-7-9.8V5.8z"/><path d="M9 11.5l2.2 2.2 4.3-4.2"/>',
-  pouch:'<rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/><path d="M12 10.5v6M9 13.5h6"/>',
-  pouchbig:'<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M9 6V5a3 3 0 0 1 6 0v1"/><path d="M12 10v7M8.5 13.5h7"/>',
-  stance:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17 4.25 4.25 0 0 1 0-8.5 4.25 4.25 0 0 0 0-8.5"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="16.2" r="1.1"/>',
-  portal:'<ellipse cx="12" cy="12" rx="8" ry="10"/><ellipse cx="12" cy="12" rx="3.2" ry="5.5"/>',
-  campfire:'<path d="M12 2.5c.8 3.4-3.6 5.3-3.6 8.8a3.6 3.6 0 0 0 7.2 0c0-3.5-2.8-5.4-3.6-8.8z"/><path d="M4.5 20.2l15-2.4M19.5 20.2l-15-2.4"/>',
-  zone:'<path d="M12 2.5l4.2 5.8L12 14 7.8 8.3z"/><path d="M5 17.5l-1.2 2.5M19 17.5l1.2 2.5M12 17.5V21"/>',
-  tstop:'<path d="M6 3h12M6 21h12"/><path d="M7 3v2.5L12 11l5-5.5V3M7 21v-2.5L12 13l5 5.5V21"/>',
-  geass:'<path d="M8 3h8a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H8"/><path d="M8 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3"/><circle cx="12" cy="12" r="2.6"/>',
-  slow:'<path d="M12 2.5v19M4 7l16 10M20 7L4 17"/><path d="M9.8 4.6L12 2.5l2.2 2.1M9.8 19.4L12 21.5l2.2-2.1"/>',
-  speed:'<path d="M3.5 5.5L11 12l-7.5 6.5M11.5 5.5L19 12l-7.5 6.5"/>',
-  herb:'<path d="M5.5 19.5C5.5 11 11.5 4.8 20 4.3c-.4 8.4-6.3 14.7-14.5 15.2z"/><path d="M5.5 19.5c2.8-5.8 6.8-9.7 11-11.8"/>',
-  bomb:'<circle cx="11" cy="14.5" r="6.5"/><path d="M14.5 9L17 5.5"/><path d="M19.5 2.8l-.8 2M21 5.6l-2.2.7M20.6 9.4l-2.4-.6"/>',
-  flaskfire:'<path d="M10 3h4M10.5 3v4.8L5.8 17a2.4 2.4 0 0 0 2.1 3.5h8.2a2.4 2.4 0 0 0 2.1-3.5L13.5 7.8V3"/><path d="M12 11.5c.9 1.6-1.3 2.2-1.3 3.7a1.9 1.9 0 0 0 3.8 0c0-1.5-1.9-2.1-2.5-3.7z"/>',
-  flaskwater:'<path d="M10 3h4M10.5 3v4.8L5.8 17a2.4 2.4 0 0 0 2.1 3.5h8.2a2.4 2.4 0 0 0 2.1-3.5L13.5 7.8V3"/><path d="M12 11c1.1 1.5 1.9 2.5 1.9 3.6a1.9 1.9 0 1 1-3.8 0c0-1.1.8-2.1 1.9-3.6z"/>',
-  flaskmetal:'<path d="M10 3h4M10.5 3v4.8L5.8 17a2.4 2.4 0 0 0 2.1 3.5h8.2a2.4 2.4 0 0 0 2.1-3.5L13.5 7.8V3"/><path d="M9.5 11l2.8 2.8-2 2.4 2.8 2.3"/>',
-  frostbomb:'<circle cx="12" cy="12" r="7.5"/><path d="M12 7v10M7.7 9.5l8.6 5M15.3 9.5l-8.6 5"/>',
-  tonic:'<path d="M10 2.8h4M10 2.8v4L7.8 10v9.2A1.8 1.8 0 0 0 9.6 21h4.8a1.8 1.8 0 0 0 1.8-1.8V10L14 6.8v-4"/><path d="M2.5 9.5H6M2 13.5h3.8"/>',
-  talisman:'<rect x="7" y="3" width="10" height="18" rx="1"/><path d="M12 7.5v7M9.2 11h5.6M10 8.6l4 4.6M14 8.6l-4 4.6"/>',
-  sword:'<path d="M10 6l2-3.5L14 6v7.5h-4z"/><path d="M6.5 15.5h11M12 15.5V19"/><circle cx="12" cy="20.6" r="1.1"/>',
-  mist:'<path d="M7 15a4.2 4.2 0 1 1 .6-8.35A5.4 5.4 0 0 1 18 8.6 3.6 3.6 0 0 1 17.4 15z"/><circle cx="8" cy="19.5" r=".6" fill="currentColor" stroke="none"/><circle cx="12" cy="20.6" r=".6" fill="currentColor" stroke="none"/><circle cx="16" cy="19.5" r=".6" fill="currentColor" stroke="none"/>',
-  drop:'<path d="M12 3c2.8 4.3 5.8 7.9 5.8 11a5.8 5.8 0 1 1-11.6 0c0-3.1 3-6.7 5.8-11z"/><path d="M9.3 14.5a2.8 2.8 0 0 0 2 3.2"/>',
-  pill:'<circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r="8" stroke-dasharray="3.5 3.2"/>',
-  flame:'<path d="M12 2.8c.9 3.9-4.2 6-4.2 10.2a4.2 4.2 0 0 0 8.4 0C16.2 8.8 12.9 6.7 12 2.8z"/><path d="M12 21.2a2.4 2.4 0 0 1-2.4-2.4c0-1.8 1.6-2.6 2.4-4.2.8 1.6 2.4 2.4 2.4 4.2a2.4 2.4 0 0 1-2.4 2.4z"/>',
-  gem:'<path d="M13.5 2.5L18.5 9.5 16.5 19.5 9 21.5 5.5 13z"/><path d="M13.5 2.5L11.5 13.5 16.5 19.5M5.5 13l6 .5"/>', /* NH-ICONLAW-20261225: jade = a broken shard, never a cut diamond (Dawn-Glyph-Dictionary 2026-12-24) */
-  lock:'<rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/>',
-  unlock:'<rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V6.5a4 4 0 0 1 7.6-1.7M12 14.5v2.5"/>',
-  reroll:'<path d="M4 9.5h13M13.5 5.5l4 4-4 4"/><path d="M20 15.5H7M10.5 11.5l-4 4 4 4"/>',
-  retry:'<path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5"/><path d="M19.8 3v4.6h-4.6"/>',
-  check:'<path d="M4.5 12.5l5 5L19.5 6.5"/>',
-  info:'<circle cx="12" cy="12" r="8.8"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r="1.2" fill="currentColor" stroke="none"/>',
-  warn:'<path d="M12 3.5L21.5 20h-19z"/><path d="M12 9.5v5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor" stroke="none"/>',
-  stun:'<path d="M12 12a2.4 2.4 0 1 1 2.4 2.4A5 5 0 1 1 17 8.6"/><path d="M4 4.5l1.8 1.8M20 4l-1.8 1.8M4.5 20l1.8-1.8M20 20.5l-1.8-1.8"/>',
-  'poise-break':'<path d="M12 2.5l2 5 5-2-2 5 4.5 1.5-4.5 2 2 5-5-2-2 4.5-2-4.5-5 2 2-5-4.5-2L7 10.500l-2-5 5 2z"/>',
-  thorn:'<circle cx="12" cy="12" r="4"/><path d="M12 8V2.500M12 16v5.500M8 12H2.500M16 12h5.500M9.200 9.200L5.300 5.300M14.800 14.800l3.900 3.900M14.800 9.200l3.900-3.900M9.200 14.800l-3.900 3.900"/>',
-  crit:'<path d="M4 20L20 4"/><path d="M13.500 4H20v6.500"/><path d="M6 6l3.500 3.500M14.500 14.500L18 18"/>',
-  sun:'<circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100"/>',
-  beast:'<path d="M12 11.500c-3 0-5.500 2.700-5.500 5.300 0 1.900 1.500 2.900 3 2.500 1.700-.5 3.300-.5 5 0 1.500.4 3-.6 3-2.500 0-2.600-2.500-5.300-5.500-5.300z"/><circle cx="5" cy="10.500" r="1.700"/><circle cx="9.300" cy="6" r="1.800"/><circle cx="14.700" cy="6" r="1.800"/><circle cx="19" cy="10.500" r="1.700"/>',
-  chest:'<path d="M3.5 20.5v-9a8.5 6.5 0 0 1 17 0v9z"/><path d="M3.5 12.5h17M12 6v14.5"/><rect x="10.2" y="11" width="3.6" height="4.6" rx="1"/>',
-  loot:'<path d="M10 6l2-3.5L14 6v7.5h-4z"/><path d="M6.5 15.5h11M12 15.5V19"/><circle cx="12" cy="20.6" r="1.1"/>',
-/* WAVE-P0-CAP Dawn Glyph Lib — 數值類型＋武器／形態 pictogram（穩定 ID・silhouette） */
-star:'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"/>',
-wave:'<path d="M2.5 9c2.8-3 5.7-3 8.5 0s5.7 3 8.5 0"/><path d="M2.5 15c2.8-3 5.7-3 8.5 0s5.7 3 8.5 0"/>',
-range:'<path d="M4 20a11 11 0 0 1 16-13"/><path d="M20 3v4h-4"/><circle cx="4" cy="20" r="1.4" fill="currentColor" stroke="none"/>',
-weight:'<path d="M8.5 7.5a3.5 3.5 0 0 1 7 0"/><rect x="4" y="7.5" width="16" height="12.5" rx="2"/><path d="M4 12h16"/>',
-heart:'<path d="M12 20.5S3.8 15.4 3.8 9.6A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 8.2 3.2c0 5.8-8.2 10.9-8.2 10.9z"/>',
-boot:'<path d="M6 3v9.2L3.5 15v4h13.5v-3.4H9.5L8 13.5V3z"/><path d="M3.5 19h15"/>',
-bow:'<path d="M7 2.8c5.5 4.6 5.5 13.8 0 18.4"/><path d="M7 2.8v18.4"/><path d="M7 12h12.5"/><path d="M16.5 8.8L19.5 12l-3 3.2"/>',
-spear:'<path d="M12 2.5l2.2 4.5H9.8z"/><path d="M12 7v14.5"/>',
-hammer:'<path d="M4 5.5h10.5v5H4z"/><path d="M12.5 8l6 10.5"/><path d="M15.5 16.5l2-1.2"/>',
-bell:'<path d="M12 3.5a5.5 5.5 0 0 1 5.5 5.5c0 3.4 1 4.6 1.8 5.6H4.7C5.5 13.6 6.5 12.4 6.5 9A5.5 5.5 0 0 1 12 3.5z"/><path d="M10 19.6a2.2 2.2 0 0 0 4 0"/>',
-dart:'<path d="M4 20L16.5 7.5"/><path d="M13 4l7 7-4.5 1L14 8z"/><path d="M4 20l1-5 4 4z"/>',
-dagger:'<path d="M5 19L15.5 8.5"/><path d="M15.5 3.5l5 5L13 16l-2.5-2.5z"/><path d="M5 19l-1.5 1.5"/>',
-chain:'<path d="M9.5 14.5l-2.3 2.3a3.4 3.4 0 0 1-4.8-4.8l2.3-2.3"/><path d="M14.5 9.5l2.3-2.3a3.4 3.4 0 0 1 4.8 4.8l-2.3 2.3"/><path d="M8.5 15.5l7-7"/>',
-wheel:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.4"/><path d="M12 3.5v6M12 14.5v6M3.5 12h6M14.5 12h6"/>',
-drum:'<ellipse cx="12" cy="6" rx="7.5" ry="2.8"/><path d="M4.5 6v11c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8V6"/><path d="M15 2.8l4.5 4M9 2.8L4.5 6.8"/>',
-axe:'<path d="M13 4c3.5.5 6 3 6.5 6.5L13 12z"/><path d="M13 4L5 20"/>',
-pin:'<path d="M12 21V9"/><path d="M12 9c-3 0-5-2.2-5-5 1.8 0 3.4.7 4.4 1.9C12.4 4.7 14 4 15.8 4c0 2.8-2 5-3.8 5z"/>',
-staff:'<path d="M7 21L16 6"/><circle cx="17.5" cy="4.5" r="2.6"/><path d="M6 15l3 3"/>',
-fan:'<path d="M12 20L4 7a11 11 0 0 1 16 0z"/><path d="M12 20L8.5 6.5M12 20V5M12 20l3.5-13.5"/>',
-lantern:'<path d="M9 3.5h6M12 3.5V6"/><path d="M7.5 6h9l1.5 4-1.5 8h-9L6 10z"/><path d="M12 10.5a2 2 0 0 1 0 4"/>',
-target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/>',
-orbit:'<circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="9.5" ry="4.2" transform="rotate(-24 12 12)"/>',
-pulse:'<path d="M3 12h4.5l2-6 3.5 11 2.2-5H21"/>',
-ground:'<path d="M3 19.5h18"/><path d="M6 19.5a6 6 0 0 1 12 0"/><path d="M12 8V4M9 5.5L12 3l3 2.5"/>',
-arrow:'<path d="M4 20L19 5"/><path d="M10 5h9v9"/>',
-hex:'<path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/>',
-leaf:'<path d="M5.5 19.5C5.5 11 11.5 4.8 20 4.3c-.4 8.4-6.3 14.7-14.5 15.2z"/><path d="M5.5 19.5c2.8-5.8 6.8-9.7 11-11.8"/>',
-mount:'<path d="M3 20L10 7l3.5 5.5L16 9l5 11z"/>',
-moon:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/>',
-skull:'<circle cx="12" cy="10" r="7"/><path d="M9 20v-3.5M12 20.5V17M15 20v-3.5"/><circle cx="9.2" cy="10.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="14.8" cy="10.5" r="1.2" fill="currentColor" stroke="none"/>',
-  /* ids below follow the Dawn Glyph Lib v1.14 / Dawn-Glyph-Dictionary: a data-icon in the page names a registered glyph (design lint T23) */
-  camp:'<path d="M12 3.5L22 20H2z"/><path d="M12 11l4.5 9h-9z"/><circle cx="12" cy="16.5" r="1.2" fill="currentColor" stroke="none"/>',
-  person:'<circle cx="12" cy="7.5" r="4"/><path d="M4.5 21c.5-4.6 3.5-7 7.500-7s7 2.4 7.500 7"/>',
-  book:'<path d="M12 6c-2-1.6-5-2.2-8-2.2v14.4c3 0 6 .6 8 2.2 2-1.6 5-2.2 8-2.2V3.8c-3 0-6 .6-8 2.2z"/><path d="M12 6v14.4"/>',
-  menu:'<path d="M4 6.5h16M4 12h16M4 17.5h16"/>',
-  expand:'<path d="M5 9l7 7 7-7"/>',
-  play:'<path d="M7 4.5l13 7.5-13 7.5z"/>',
-  settings:'<path d="M10.1 4.9L10.2 1.8H13.8L13.9 4.9L15.7 5.6L18 3.5L20.5 6L18.4 8.3L19.1 10.1L22.2 10.2V13.8L19.1 13.9L18.4 15.7L20.5 18L18 20.5L15.7 18.4L13.9 19.1L13.8 22.2H10.2L10.1 19.1L8.3 18.4L6 20.5L3.5 18L5.6 15.7L4.9 13.9L1.8 13.8V10.2L4.9 10.1L5.6 8.3L3.5 6L6 3.5L8.3 5.6z"/><circle cx="12" cy="12" r="3.4"/>',
-  map:'<path d="M4 5.5l5-2 6 2 5-2v14l-5 2-6-2-5 2z"/><path d="M9 3.5v14M15 5.5v14"/>',
-  /* fusion elements: same ids and shapes as the shared Dawn Glyph Lib v1.13 */
-  'elem-blaze':'<path d="M12.5 2c.3 3 5 4.5 5 8.5a5.5 5.5 0 0 1-11 0c0-2 .8-3.5 2-5 .5 1.5 1 2.2 2 2.5 0-2.5.5-4.5 2-6z"/><path d="M8.5 16l2 5.5h3l2-5.5"/>',
-  'elem-molten':'<path d="M3.5 4h17v6.5a2 2 0 0 1-4 0 2 2 0 0 0-4 0V18a2 2 0 0 1-4 0v-5a2.5 2.5 0 0 0-5 0z"/>',
-  'elem-magnet':'<path d="M4.5 3.5V12a7.5 7.5 0 0 0 15 0V3.5H15V12a3 3 0 0 1-6 0V3.5z"/><path d="M4.5 8H9M15 8h4.5"/>',
-  'elem-thunder':'<path d="M13.5 2.5L5 13.5h6L9.5 21.5 19 10h-6.5z"/>',
-  'elem-miasma':'<path d="M6 16.5c-2.5-3 2.5-4.5 0-7.5S7.5 5 6 3M12 16.5c-2.5-3 2.5-4.5 0-7.5s1.5-4 0-6M18 16.5c-2.5-3 2.5-4.5 0-7.5s1.5-4 0-6"/><path d="M3 20.5h18"/>',
-  nodes:'<circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="M10.8 7L6.2 15.8M13.2 7l4.6 8.8M7.4 18h9.2"/>',
-};
-ICON_PATHS.album=ICON_PATHS.book; ICON_PATHS['act-skill']=ICON_PATHS.spark; /* codex tab, skill signs: the registered id for the same drawing */
-function iconSvg(n, sz){ const p=ICON_PATHS[n]||ICON_PATHS.gem; const s=sz||22; return '<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'; }
+/* NH-ICONS: every sign is drawn by the shared Dawn Glyph Lib (dawnstudio.app/lib/dawn-glyph/v1), registered there first. SIGN_ID: this game's
+   word for a sign the dictionary has under another id, one meaning = one id. An id the lib lacks falls back to the jade shard; while the lib
+   is on its way a sign is an empty box of its size, and nhSignsReady() draws it. */
+const SIGN_ID = { leaf:"elem-wood", drop:"elem-water", hex:"elem-metal", mount:"elem-earth", moon:"night", herb:"res-herb", spark:"act-skill", book:"album" };
+function signId(n){ n=SIGN_ID[n]||n; return window.DawnGlyph&&!DawnGlyph.has(n) ? "gem" : n; }
+/* --sign-ink: the dark detail inside a sign; a button with dark signs sets it light */
+function iconSvg(n, sz){ const s=sz||22, id=signId(n); return window.DawnGlyph ? DawnGlyph.svg(id,{size:s,color:"currentColor",ink:"var(--sign-ink,#14100c)",accent:"currentColor"}) : '<span class="nh-sign-wait" data-sign="'+id+'" data-sz="'+s+'" style="display:inline-block;width:'+s+'px;height:'+s+'px"></span>'; }
+function nhSignsReady(){ if(window.DawnGlyph) document.querySelectorAll(".nh-sign-wait").forEach(el=>{ el.outerHTML=iconSvg(el.dataset.sign,+el.dataset.sz); }); }
 
 /* ===== NH-ICONLAW-20261225 (conv-1771: 只要有可能用icon就不可能顯示文字) =====
    signOf(text) is the ONE place that turns a phrase into icon + number. The battlefield context (ctx) and the DOM toasts
@@ -2807,24 +2718,10 @@ function nhPlain(h){ return String(h==null?"":h).replace(/<[^>]*>/g," ").replace
 function nhAttr(s){ return nhPlain(s).replace(/&(?!\w+;)/g,"&amp;").replace(/"/g,"&quot;"); }
 /* DOM twin: icon + number, the words stay as the accessible name */
 function signHtml(txt, sz, icon){ const r=signOf(txt), ic=icon||r.icon; return '<span class="nh-sign" role="img" aria-label="'+nhAttr(txt)+'">'+(ic?iconSvg(ic,sz||20):"")+(r.num?"<b>"+r.num+"</b>":"")+"</span>"; }
-/* ICON_PATHS markup -> Path2D (cached): the canvas draws the same shapes as the DOM */
-const _iconPaths={};
-function iconPath2D(n){
-  if(_iconPaths[n]) return _iconPaths[n];
-  const line=new Path2D(), dots=new Path2D(), at=(m,k,d)=>{ const v=m.match(new RegExp("\\b"+k+'="([^"]*)"')); return v?parseFloat(v[1]):(d||0); };
-  for(const m of (ICON_PATHS[n]||"").match(/<(?:path|circle|ellipse|rect)[^>]*>/g)||[]){
-    const to=/fill="currentColor"/.test(m)?dots:line, p=new Path2D();
-    if(m.startsWith("<path")) p.addPath(new Path2D(m.match(/\bd="([^"]*)"/)[1]));
-    else if(m.startsWith("<circle")) p.arc(at(m,"cx"),at(m,"cy"),at(m,"r"),0,Math.PI*2);
-    else if(m.startsWith("<ellipse")){ const t=m.match(/rotate\((-?[\d.]+)/); p.ellipse(at(m,"cx"),at(m,"cy"),at(m,"rx"),at(m,"ry"),t?t[1]*Math.PI/180:0,0,Math.PI*2); }
-    else p.rect(at(m,"x"),at(m,"y"),at(m,"width"),at(m,"height"));
-    to.addPath(p);
-  }
-  return _iconPaths[n]={line,dots};
-}
+/* the canvas draws the same sign as the DOM; lw = line width of an outline pass, drawn round the sign */
 function drawIcon(c,n,cx,cy,sz,col,lw){
-  const p=iconPath2D(n), k=sz/24; c.save(); c.translate(cx-sz/2,cy-sz/2); c.scale(k,k); c.setLineDash([]);
-  c.lineCap=c.lineJoin="round"; c.lineWidth=lw||2.6; c.strokeStyle=c.fillStyle=col; c.stroke(p.line); c.fill(p.dots); c.restore();
+  if(!window.DawnGlyph) return;
+  DawnGlyph.draw(c,signId(n),cx,cy,sz,{color:col,ink:/^#0/.test(col)?"#f4efe0":"#14100c",accent:col,halo:Math.max(0,(lw||0)-2.6)/2*sz/24,haloColor:col});
 }
 { /* the battlefield context: every fillText / measureText with letters in it becomes a sign */
   const fill=ctx.fillText.bind(ctx), stroke=ctx.strokeText.bind(ctx), measure=ctx.measureText.bind(ctx);
@@ -3416,6 +3313,7 @@ document.addEventListener("click",ev=>{ const el=ev.target.closest&&ev.target.cl
 },true); /* capture: a mode card redraws itself on the same tap, and reads groundOpen */
 /* called by the onload of each lib tag: what was drawn without them is drawn again */
 function nhGroundReady(){
+  nhSignsReady();
   if(!groundLib()||!window.__nhReady) return;
   try{ if($("menuOverlay").classList.contains("on")) renderMenu(); if(G){ G.mmNext=0; if(floorCanvas) buildFloorCache(); if(G.mode==="map") drawMap(); } }catch(e){ console.error("ground redraw",e); }
 }

@@ -1661,11 +1661,11 @@ document.getElementById('titleEnterBtn').addEventListener('click',function(){
 <!-- STRUCT-SPLIT 2026-12-15: main script split to nh-a/nh-b/nh-c.js (25MiB Pages limit); load order a->b->c, census counts html+all three -->
 <script src="/play/nh-fx.js" defer></script>
 <!-- NH-GROUND: shared libs by URL, never a copy; async, so a slow host never holds the game back -->
-<script src="https://dawnstudio.app/lib/dawn-glyph/v1/dawn-glyph.js?v=1.17.0" async onload="window.nhGroundReady&&nhGroundReady()"></script>
+<script src="https://dawnstudio.app/lib/dawn-glyph/v1/dawn-glyph.js?v=1.18.0" async onload="window.nhGroundReady&&nhGroundReady()"></script>
 <script src="https://dawnstudio.app/lib/dawn-map/v1/dawn-map.js?v=1.1.0" async onload="window.nhGroundReady&&nhGroundReady()"></script>
-<script src="/play/nh-a.js?v=20270102a"></script>
+<script src="/play/nh-a.js?v=20270102b"></script>
 <script src="/play/nh-b.js"></script>
-<script src="/play/nh-c.js?v=20270102a"></script>
+<script src="/play/nh-c.js?v=20270102b"></script>
 <script>
 /* NH-PERF 2026-12-31: the web fonts are 2.2 MB in 31 requests. They start after the first playable frame, so the game code has the
    phone's connection to itself; until then the title shows in the system font (it always did on a cold load). */

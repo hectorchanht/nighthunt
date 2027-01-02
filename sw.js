@@ -1,7 +1,7 @@
-const CACHE = 'nighthunt-v21-20270102-ground-lib';
-const CORE = ['/', '/play/', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png', '/og.png', '/logo.png', '/play/avatar.png', '/play/buttons.css?v=12316055', '/play/nh-a.js?v=20270102a', '/play/nh-b.js', '/play/nh-c.js?v=20270102a', '/play/nh-fx.js'];
+const CACHE = 'nighthunt-v22-20270102-shared-signs';
+const CORE = ['/', '/play/', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png', '/og.png', '/logo.png', '/play/avatar.png', '/play/buttons.css?v=12316055', '/play/nh-a.js?v=20270102b', '/play/nh-b.js', '/play/nh-c.js?v=20270102b', '/play/nh-fx.js'];
 // shared Dawn libs the game loads by URL: saved for offline play, but never a reason for the install to fail
-const SHARED = ['https://dawnstudio.app/lib/dawn-glyph/v1/dawn-glyph.js?v=1.17.0', 'https://dawnstudio.app/lib/dawn-map/v1/dawn-map.js?v=1.1.0'];
+const SHARED = ['https://dawnstudio.app/lib/dawn-glyph/v1/dawn-glyph.js?v=1.18.0', 'https://dawnstudio.app/lib/dawn-map/v1/dawn-map.js?v=1.1.0'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).then(() => c.addAll(SHARED).catch(() => {}))).then(() => self.skipWaiting()));
 });

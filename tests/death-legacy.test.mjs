@@ -67,7 +67,7 @@ test('third death: the next move is shown before it starts, and nothing about th
 })
 
 test('every lair boss can fill a card: known moves, different icons, a weakness, a picture', async () => {
-  const bad = await js(`return LAIRS.map(l=>l.boss).filter(b=>{ const m=intelMoves(b); return !m.length||m.some(x=>!ICON_PATHS[x.icon]||x.icon==="warn")||new Set(m.map(x=>x.icon)).size!==m.length||!ELEM_ICON[ENEMIES[b].weakness]||!SPR[ENEMIES[b].spr]||!isLairBossType(b); })`)
+  const bad = await js(`return LAIRS.map(l=>l.boss).filter(b=>{ const m=intelMoves(b); return !m.length||m.some(x=>!DawnGlyph.has(SIGN_ID[x.icon]||x.icon)||x.icon==="warn")||new Set(m.map(x=>x.icon)).size!==m.length||!ELEM_ICON[ENEMIES[b].weakness]||!SPR[ENEMIES[b].spr]||!isLairBossType(b); })`)
   assert.deepEqual(bad, [])
 })
 
