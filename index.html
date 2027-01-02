@@ -25,18 +25,20 @@
 <meta name="theme-color" content="#0d100e">
 <link rel="canonical" href="https://nighthunt.dawnstudio.app/">
 <script>try{var t=localStorage.getItem("dawn-theme");if(["dark","light"].indexOf(t)<0){t="dark";}var r=document.documentElement;r.setAttribute("data-theme",t);r.style.colorScheme=({"dark":"dark","light":"light"}[t]||"light");var m=document.querySelector('meta[name="theme-color"]');if(m){var col=({"dark":"#0d100e","light":"#f8f3e6"}[t]||{"dark":"#0d100e","light":"#f8f3e6"}["dark"]);if(col)m.setAttribute("content",col);}var fav=({}[t]);if(fav){var l=document.querySelector('link[rel="icon"]');if(l)l.href=fav;}}catch(e){}</script>
+<link rel="stylesheet" href="/play/buttons.css?v=12316055">
 <style>
 :root{--bg:#0d100e;--panel:#151a16;--panel2:#1a211b;--ink:#e8e2cc;--dim:#9aa78f;--jade:#4abe8c;--jade2:#8fe8bc;--bronze:#c79a5b;--gold:#e8c268;--red:#d96a4a;--line:#2a332a;--body:#cfd4bd}
 /* light theme: the landing page. The game itself opens at /play/ */
 :root[data-theme="light"]{--bg:#f8f3e6;--panel:#fdfaf2;--panel2:#efe8d5;--ink:#1f2a22;--dim:#56644f;--jade:#17694a;--jade2:#17694a;--bronze:#80551c;--gold:#7a5608;--red:#a63a1e;--line:#d5cbb2;--body:#38463b}
 :root[data-theme="light"] .cta{color:#fdfaf2;border-color:#0f4c35;box-shadow:0 4px 0 #0f4c35}
-#themeBtn{position:absolute;top:10px;right:10px;width:44px;height:44px;display:grid;place-items:center;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;cursor:pointer}
+/* buttons: play/buttons.css paints them; a page only sizes, places and tints them */
+#themeBtn{--btn-bg:var(--panel2);--btn-ink:var(--ink);--btn-edge:var(--bronze);--btn-line:1px;width:44px;height:44px;display:grid;place-items:center;padding:0;border-radius:10px;cursor:pointer}
 #themeBtn:focus-visible{outline:2px solid var(--jade2);outline-offset:2px}
 :root[data-theme="light"] #themeBtn .moon,:root:not([data-theme="light"]) #themeBtn .sun{display:none;}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font-family:"Noto Serif TC",serif;line-height:1.75;-webkit-font-smoothing:antialiased}
 .wrap{max-width:880px;margin:0 auto;padding:0 20px}
-header{padding:64px 0 8px;text-align:center}
+.hero{padding:44px 0 8px;text-align:center}
 .kicker{letter-spacing:.35em;color:var(--bronze);font-size:12px;text-transform:uppercase}
 h1{font-size:52px;letter-spacing:.08em;margin:10px 0 2px;color:var(--ink)}
 h1 .jade{color:var(--jade2)}
@@ -62,25 +64,57 @@ p{margin-bottom:12px}
 .chip b{color:var(--jade2);font-weight:600}
 .status{background:var(--panel);border:1px solid var(--line);padding:16px 18px;font-size:14.5px}
 .status b{color:var(--gold)}
-footer{padding:44px 0 54px;text-align:center;color:var(--dim);font-size:13px}
-footer a{color:var(--bronze);text-decoration:none}
+.again{padding:44px 0 0;text-align:center}
+:root .dawn-footer[data-dawn-chrome] .dawn-footer__legal{opacity:.8}
 .small{font-size:13.5px;color:var(--dim)}
 
 @media(max-width:640px){
- header{padding:26px 0 4px} h1{font-size:34px} .kicker{font-size:10px;letter-spacing:.22em}
- header .kicker{padding:0 38px;letter-spacing:.04em}
- .en{font-size:11px;letter-spacing:.18em} header img{width:60px!important;height:60px!important;margin-top:10px!important}
+ .hero{padding:20px 0 4px} h1{font-size:34px} .kicker{font-size:10px;letter-spacing:.22em}
+ .hero .kicker{letter-spacing:.04em}
+ .en{font-size:11px;letter-spacing:.18em} .hero img{width:60px!important;height:60px!important;margin-top:10px!important}
  .tagline{font-size:16px;margin:12px auto 4px;line-height:1.6} .tagline-en{display:none}
  .cta{display:block;margin:16px 0 6px;padding:15px 20px;font-size:20px}
  section{padding:26px 0 4px} h2{font-size:20px}
 }
 </style>
 <script src="https://dawnstudio.app/lib/dawn-lang/v1/dawn-lang.js" data-langs="zh-Hant"></script>
+<!--dawn-chrome:style-->
+<style data-dawn-chrome="style" data-v="1">
+header.dawn-header[data-dawn-chrome],footer.dawn-footer[data-dawn-chrome]{box-sizing:border-box;display:block;position:relative;width:100%;max-width:none;min-height:0;margin:0;padding:14px var(--dawn-pad,20px);background:var(--dawn-bg,transparent);color:inherit;font:inherit;border:0;flex:none}
+header.dawn-header[data-dawn-chrome]{--logo-max:40px;margin-bottom:var(--dawn-gap,0);border-bottom:1px solid var(--dawn-line,color-mix(in srgb,currentColor 14%,transparent))}
+header.dawn-header--fixed[data-dawn-chrome]{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--dawn-bg,var(--bg,#111214))}
+header.dawn-header--sticky[data-dawn-chrome]{position:sticky;top:0;z-index:50;background:var(--dawn-bg,var(--bg,#111214))}
+.dawn-header__inner,.dawn-footer__inner{max-width:var(--dawn-max,1080px);margin:0 auto}
+.dawn-header__inner{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;min-height:44px}
+.dawn-header[data-dawn-chrome] .dawn-header__brand{display:inline-flex;align-items:center;gap:10px;margin-right:auto;color:inherit;font-weight:800;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+.dawn-header__brand img{height:var(--logo-max);width:auto;max-width:none;object-fit:contain;border-radius:8px;flex:none}
+.dawn-header__nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0}
+.dawn-header[data-dawn-chrome] .dawn-header__nav a{color:inherit;opacity:.75;font-weight:600;text-decoration:none;white-space:nowrap;display:inline-block;padding-block:12px}
+.dawn-header[data-dawn-chrome] .dawn-header__nav a:hover,.dawn-header[data-dawn-chrome] .dawn-header__nav a:focus-visible{opacity:1;color:var(--dawn-accent,inherit)}
+.dawn-header__actions{display:flex;align-items:center;gap:8px}
+@media (max-width:640px){.dawn-header__nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}}
+footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bottom:40px;border-top:1px solid var(--dawn-line,color-mix(in srgb,currentColor 14%,transparent));font-size:.875rem;line-height:1.6}
+.dawn-footer__inner{display:flex;flex-direction:column;gap:10px}
+.dawn-footer[data-dawn-chrome] p{margin:0;color:inherit}
+.dawn-footer__links,.dawn-footer__fleet{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0}
+.dawn-footer[data-dawn-chrome] a{color:inherit;opacity:.75;text-decoration:none;display:inline-block;padding-block:10px}
+.dawn-footer[data-dawn-chrome] a:hover,.dawn-footer[data-dawn-chrome] a:focus-visible{opacity:1;color:var(--dawn-accent,inherit)}
+.dawn-footer[data-dawn-chrome] .dawn-footer__fleet a:first-child{font-weight:700;opacity:.9}
+.dawn-footer[data-dawn-chrome] .dawn-footer__legal{opacity:.6}
+</style>
+<!--/dawn-chrome:style-->
 </head>
 <body>
-<button type="button" id="themeBtn" class="btn" role="switch" aria-checked="false" aria-label="淺色主題 · Light theme"><svg class="moon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg class="sun" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
-<div class="wrap">
-<header>
+<!--dawn-chrome:header-->
+<header class="dawn-header dawn-header--sticky" data-dawn-chrome="header" style="--dawn-max:840px;--dawn-line:var(--line);--dawn-bg:var(--bg)">
+  <div class="dawn-header__inner">
+    <a class="dawn-header__brand" href="/" aria-label="夜獵 Night Hunt home"><img src="/logo.png" alt="" width="40" height="40"><span>夜獵 Night Hunt</span></a>
+    <div class="dawn-header__actions"><button type="button" id="themeBtn" class="btn" role="switch" aria-checked="false" aria-label="淺色主題 · Light theme"><svg class="moon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg class="sun" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button></div>
+  </div>
+</header>
+<!--/dawn-chrome:header-->
+<main class="wrap">
+<div class="hero">
   <div class="kicker">Dawn Studio ・ JadeFall Universe</div>
   <h1>玉降・<span class="jade">夜獵</span></h1>
   <div class="en">Night Hunt — JadeFall Arena</div>
@@ -89,7 +123,7 @@ footer a{color:var(--bronze);text-decoration:none}
   <p class="tagline-en">After the jade fell and the world broke, survivors light campfires in the wild and hunt the beasts of the Classic of Mountains and Seas. One stick. Endless night. Your fire spreads.</p>
   <a class="cta" href="/play/">開始夜獵</a>
   <div class="cta-note">免費 ・ 唔使下載 ・ 手機同電腦都玩得 ・ 全鍵盤支援</div>
-</header>
+</div>
 
 <section>
   <h2><span class="n">壹</span>玉降之劫 — 故事</h2>
@@ -155,11 +189,17 @@ footer a{color:var(--bronze);text-decoration:none}
   </div>
 </section>
 
-<footer>
-  <a class="cta" href="/play/" style="margin-top:0">進入荒野</a>
-  <p style="margin-top:26px">玉降・夜獵 Night Hunt — a <a href="https://dawnstudio.app">Dawn Studio</a> game ・ 玉降宇宙 JadeFall Universe</p>
+<div class="again"><a class="cta" href="/play/" style="margin-top:0">進入荒野</a></div>
+</main>
+<!--dawn-chrome:footer-->
+<footer class="dawn-footer" data-dawn-chrome="footer" style="--dawn-max:840px;--dawn-line:var(--line);--dawn-bg:var(--bg)">
+  <div class="dawn-footer__inner">
+    <p class="dawn-footer__product"><strong>玉降・夜獵 Night Hunt</strong> ・ a Dawn Studio game ・ 玉降宇宙 JadeFall Universe</p>
+    <nav class="dawn-footer__fleet" aria-label="Dawn Studio"><a href="https://dawnstudio.app/">Dawn Studio</a><a href="https://dawnstudio.app/apps">Apps</a><a href="https://dawnstudio.app/games">Games</a><a href="https://dawnstudio.app/open">Open Series</a><a href="https://dawnstudio.app/blog">Blog</a><a href="https://dawnstudio.app/changelog">Changelog</a><a href="https://dawnstudio.app/privacy">Privacy</a></nav>
+    <p class="dawn-footer__legal">© 2026 Dawn Studio · Built in the open by one human + AI</p>
+  </div>
 </footer>
-</div>
+<!--/dawn-chrome:footer-->
 <!-- LIGHT / DARK: the shared @dawn-studio/theme, loaded by URL only. Dark opens first, a saved choice wins (first script in <head>).
      The choice is shared with /play/ (same key, same site). -->
 <script type="module">

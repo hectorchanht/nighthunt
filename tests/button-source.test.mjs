@@ -1,20 +1,28 @@
-// One button source (conv-676): the look of every button lives in the "BUTTONS: the one source" block of
-// play/index.html. A second look, an inline-painted <button>, or markup wearing a class the block does not define
+// One button source (conv-676): the look of every button lives in play/buttons.css, linked by the landing and the game.
+// After an edit of that file run `node tests/button-source.test.mjs --stamp` (new ?v= in both pages and sw.js). A second look, an inline-painted <button>, or markup wearing a class the block does not define
 // (the game scripts build buttons too) fails here. NH_URL=https://… judges a deployed copy in the rendered half.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { playSrc, root } from './lib/play-src.mjs'
 import { openPage, serveDir } from './lib/cdp.mjs'
 
+const SHEET = 'play/buttons.css', LINKERS = ['index.html', 'play/index.html', 'sw.js'], read = f => readFileSync(join(root, f), 'utf8')
+const sheet = read(SHEET), sheetUrl = `/play/buttons.css?v=${createHash('md5').update(sheet).digest('hex').slice(0, 8)}`
+if (process.argv.includes('--stamp')) {
+  for (const f of LINKERS) writeFileSync(join(root, f), read(f).replace(/\/play\/buttons\.css\?v=\w+/g, sheetUrl))
+  console.log('stamped ' + sheetUrl); process.exit(0)
+}
 const html = playSrc('index.html')
 const scripts = ['nh-a.js', 'nh-b.js', 'nh-c.js']
 const src = { 'index.html': html, ...Object.fromEntries(scripts.map(f => [f, playSrc(f)])) }
 const PAINT = /(?:^|;)\s*(?:background(?:-color|-image)?|border(?:-(?:top|right|bottom|left|color))?|box-shadow)\s*:/
 const buttonTags = s => s.match(/<button\b[^>]*>/g) || []
 const classesOf = tag => ((tag.match(/\bclass="([^"]*)"/) || [])[1] || '').split(/\s+/).filter(Boolean)
-const css = html.slice(html.indexOf('<style>'), html.indexOf('</style>')).replace(/\/\*[\s\S]*?\*\//g, '')
+const strip = s => s.replace(/\/\*[\s\S]*?\*\//g, ''), styleOf = s => strip(s.slice(s.indexOf('<style>'), s.indexOf('</style>')))
+const css = strip(sheet) + styleOf(html)
 const FAMILY = /^btn(-[a-z]+)?$/
 
 const inlinePainted = s => buttonTags(s).filter(t => PAINT.test((t.match(/\bstyle="([^"]*)"/) || [])[1] || ''))
@@ -59,6 +67,19 @@ test('every btn class worn in the page or built by a script is defined in the so
   }
   assert.ok(worn > 40, 'buttons wear the source: ' + worn)
   assert.deepEqual(bad, [])
+})
+
+test('both pages and the offline cache link buttons.css by the hash of its bytes', () => {
+  // an old hash = a player with the cached old sheet under new markup; no link = a page with naked buttons
+  for (const f of LINKERS) assert.deepEqual(read(f).match(/\/play\/buttons\.css[^"']*/g), [sheetUrl], f + ': run `node tests/button-source.test.mjs --stamp`')
+})
+
+test('no page paints a button: button rules with a fill or an edge are in buttons.css only', () => {
+  const BUTTON = /(?:^|[\s>+~])button(?![\w-])|\.btn(?![\w-])|#themeBtn|\.icon-btn/
+  const painted = (name, s) => [...s.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(([, sel, body]) => BUTTON.test(sel.trim().split(/\s+/).pop()) && PAINT.test(body)).map(m => `${name}: ${m[1].trim()}`)
+  assert.equal(painted('x', '#themeBtn{position:absolute;background:var(--panel2)}').length, 1) // what the landing had until 2027-01-02
+  assert.deepEqual(['index.html', 'play/index.html'].flatMap(f => painted(f, styleOf(read(f)))), [])
+  assert.match(read('index.html'), /<button[^>]*id="themeBtn"[^>]*class="btn"/)
 })
 
 test('the page and the offline cache load the same script URLs', () => {

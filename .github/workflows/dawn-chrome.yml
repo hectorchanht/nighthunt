@@ -1,0 +1,19 @@
+# The landing's header/footer come from the ONE shared Dawn Chrome. Red when index.html drifts from the current component
+# on dawnstudio.app or a hand-rolled header/footer comes back. Weekly: a canon change nobody synced shows up.
+name: dawn-chrome
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '41 2 * * 1'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/dawn-chrome.mjs check

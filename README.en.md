@@ -53,6 +53,12 @@ New or removed site file (outside `play/`): regenerate the allowlist before the 
 
 The `dawn-publish` workflow checks every push, the branch preview and the live site. The guard is shared: change it in dawn-studio `lib/dawn-publish`, never here.
 
+## Landing header/footer and the button source (2027-01-02)
+
+The landing's (`index.html`) header and footer come from the shared Dawn Chrome, not from this repo: edit `dawn-chrome.json`, then run `node tools/dawn-chrome.mjs sync`. The `dawn-chrome` workflow compares them with the live component on every push and every week. A mirror push must keep `dawn-chrome.json`, `tools/dawn-chrome.mjs` and that workflow.
+
+Every button's look is in `play/buttons.css` only, shared by the landing and the game. After an edit run `node tests/button-source.test.mjs --stamp` to renew the `?v=` in both pages and `sw.js`.
+
 ## Lair effects (pixelfx)
 
 `play/nh-fx.js` is built from `tools/nh-fx/` (vendored pixelfx, MIT, pinned commit 5294518): `node tools/nh-fx/build.mjs`. The game runs without it. A mirror push must keep `play/nh-fx.js` and `tools/nh-fx/`.
