@@ -1,0 +1,78 @@
+{
+  "about": "Design-eval checklist per page (conv-509, design lint E1). primaryAction.selector must be on the 360x740 first screen. Gate: tests/landing-chrome.test.mjs, and the fleet lint at ship time.",
+  "surfaces": [
+    {
+      "surface": "index.html",
+      "primaryAction": {
+        "label": "開始夜獵 (play now, in the browser)",
+        "selector": "a.cta"
+      },
+      "automated": [
+        {
+          "step": "open in the theme the player chose last, dark the first time",
+          "by": "the head script and the shared dawn-theme lib; the choice is shared with /play/"
+        },
+        {
+          "step": "keep header and footer the same as the other Dawn sites",
+          "by": "tools/dawn-chrome.mjs sync; check in .github/workflows/dawn-chrome.yml"
+        }
+      ],
+      "userEffort": [
+        "tap 開始夜獵"
+      ],
+      "evaluated": "2027-01-02"
+    },
+    {
+      "surface": "404.html",
+      "primaryAction": {
+        "label": "Back to Night Hunt",
+        "selector": "a[href='/']"
+      },
+      "automated": [
+        {
+          "step": "show this page for an address that is not on the site",
+          "by": "functions/_middleware.js"
+        },
+        {
+          "step": "draw the page and offer the way back",
+          "by": "shared dawnstudio.app/lib/dawn-404/v1/dawn-404.js"
+        }
+      ],
+      "userEffort": [
+        "tap the link home"
+      ],
+      "evaluated": "2027-01-02"
+    },
+    {
+      "surface": "play/index.html",
+      "primaryAction": {
+        "label": "入夜 (enter the night)",
+        "selector": "#titleEnterBtn"
+      },
+      "automated": [
+        {
+          "step": "aim and fire at the nearest beast",
+          "by": "the weapon loop in play/nh-c.js; the player only moves"
+        },
+        {
+          "step": "teach each control the moment it matters, never freezing the hunt",
+          "by": "the G.jit lessons in play/nh-c.js; gates tests/jit-teaching.test.mjs and tests/lesson-freeze.test.mjs"
+        },
+        {
+          "step": "keep bank, unlocks and best waves, old saves included",
+          "by": "normalizeSave() on the device; gate tests/save-durability.test.mjs"
+        },
+        {
+          "step": "play offline after the first visit",
+          "by": "sw.js core list; gate tests/offline-cache.test.mjs"
+        }
+      ],
+      "userEffort": [
+        "tap 入夜, then 出獵 in the camp",
+        "move with one thumb (WASD on a desktop), dash and burst when it counts",
+        "pick one of three cards at each level-up"
+      ],
+      "evaluated": "2027-01-02"
+    }
+  ]
+}

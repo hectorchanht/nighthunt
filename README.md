@@ -53,6 +53,12 @@ Cloudflare Pages 會上載整個 repo；只有 `_routes.json` 的 `exclude` 所�
 
 `dawn-publish` workflow 會檢查每次 push、branch preview 及線上網站。此 guard 為共用：須在 dawn-studio 的 `lib/dawn-publish` 修改，永不在此修改。
 
+## Landing 的 header／footer 及 button 來源（2027-01-02）
+
+Landing（`index.html`）的 header 及 footer 由共用的 Dawn Chrome 產生，不在此 repo 手寫：改 `dawn-chrome.json`，再執行 `node tools/dawn-chrome.mjs sync`。`dawn-chrome` workflow 於每次 push 及每星期比對線上元件。Mirror push 必須保留 `dawn-chrome.json`、`tools/dawn-chrome.mjs` 及該 workflow。
+
+所有 button 的樣式只在 `play/buttons.css`，landing 與遊戲共用。修改後執行 `node tests/button-source.test.mjs --stamp`，更新兩頁及 `sw.js` 內的 `?v=`。
+
 ## 巢穴特效（pixelfx）
 
 `play/nh-fx.js` 由 `tools/nh-fx/` build 而成（vendored pixelfx，MIT，鎖定 commit 5294518）：`node tools/nh-fx/build.mjs`。沒有它，遊戲仍可運行。Mirror push 必須保留 `play/nh-fx.js` 及 `tools/nh-fx/`。
