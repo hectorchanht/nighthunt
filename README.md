@@ -60,3 +60,7 @@ Cloudflare Pages 會上載整個 repo；只有 `_routes.json` 的 `exclude` 所�
 ## Start-flow gate
 
 `cd tests && node --test start-flow.test.mjs` 會在 headless Chrome 中由頭開始遊玩一次（可用 `CHROME_BIN` 覆寫）；加上 `NH_URL=https://nighthunt.dawnstudio.app/` 即可檢查已 deploy 的遊戲。
+
+## 死亡遺產 gate（2026-12-03，第一批）
+
+`cd tests && node --test death-legacy.test.mjs` 以真實擊殺驗證：敵情卡逐次解鎖（`SAVE.intel`）、巢主身上的破勢錶與弱點、結算主持對白、故事拼圖，以及死亡畫面的行動掣均在首屏。加上 `NH_URL=https://nighthunt.dawnstudio.app/` 即可檢查線上遊戲。新增巢主時，其招式 id 須見於 `INTEL_MOVES`，否則 test 轉紅。
